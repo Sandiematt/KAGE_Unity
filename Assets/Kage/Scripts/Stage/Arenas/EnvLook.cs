@@ -77,8 +77,8 @@ namespace Kage
         };
 
         /// <summary>
-        /// The placeholder look of a screenplay location (SAN-134) until its own look is built (SAN-138): Raikon's storm on the Gate Bridge, the
-        /// districts' slate city everywhere else.
+        /// The old painted look standing in for a location (SAN-134): Raikon's storm on the Gate Bridge (until SAN-148), the districts' slate city
+        /// elsewhere. Stages use <see cref="LocationBackdrop"/> (SAN-138); this stays for the sub-boss VFX screenshot sheet.
         /// </summary>
         public static EnvLook ForLocation(Rules.Location location) => location == Rules.Location.GateBridge ? RaikonStorm : Districts;
 
