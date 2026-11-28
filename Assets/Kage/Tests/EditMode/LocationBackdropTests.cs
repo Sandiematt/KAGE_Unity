@@ -191,6 +191,23 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void The_archive_outskirts_flash_red_on_the_horizon_and_never_touch_the_fight()
+        {
+            _root = new GameObject("Flashes");
+            var b = LocationBackdrop.Build(_root.transform, null, Location.ArchiveOutskirts, 0f, 40f);
+            var fx = b.GetComponentInChildren<FlashFx>();
+            Assert.IsNotNull(fx, "the storm ahead flashes");
+            float timeScale = Time.timeScale, trauma = GameFeel.trauma, punch = GameFeel.punch;
+            float peak = 0f;
+            for (int i = 0; i < 60 * 20; i++) { fx.Tick(1f / 60f); peak = Mathf.Max(peak, fx.Level); }
+            Assert.GreaterOrEqual(fx.Flashes, 2, "several flashes in 20 s");
+            Assert.Greater(peak, 0.9f);
+            Assert.AreEqual(timeScale, Time.timeScale, "no hitstop, no slow motion");
+            Assert.AreEqual(trauma, GameFeel.trauma, "no shake");
+            Assert.AreEqual(punch, GameFeel.punch, "no zoom punch");
+        }
+
+        [Test]
         public void The_ash_keeps_falling_round_the_camera()
         {
             _root = new GameObject("Ash");

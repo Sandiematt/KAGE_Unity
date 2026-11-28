@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Kage
@@ -61,6 +62,32 @@ namespace Kage
             {
                 float h = KMath.Hash(seed * 37 + i * 5);
                 return (mesh, new Vector2(0.12f + 0.1f * h, 0.1f + 0.08f * KMath.Hash(seed + i * 17)), 0.8f + 1.1f * h, false, box);
+            }, order, MeshKit.Alpha);
+            return fx;
+        }
+
+        /// <summary>
+        /// Scorched paper on the wind (the Burned Registry): <paramref name="count"/> small pale scraps with charred edges, blown sideways,
+        /// sinking slowly and tumbling.
+        /// </summary>
+        public static WeatherFx Paper(Transform layer, int count, Color paper, Color burnt, int order, int seed)
+        {
+            var fx = Make(layer, "Paper", sway: 0.6f);
+            var meshA = MeshKit.PolyMulti(new List<(Vector2[], Color)>
+            {
+                (new[] { new Vector2(-0.05f, -0.035f), new Vector2(0.05f, -0.03f), new Vector2(0.045f, 0.035f), new Vector2(-0.04f, 0.04f) }, paper),
+                (new[] { new Vector2(0.02f, -0.03f), new Vector2(0.05f, -0.03f), new Vector2(0.045f, 0.035f), new Vector2(0.03f, 0.01f) }, burnt),
+            }, Vector2.zero, "PaperA");
+            var meshB = MeshKit.PolyMulti(new List<(Vector2[], Color)>
+            {
+                (new[] { new Vector2(-0.035f, -0.025f), new Vector2(0.035f, -0.03f), new Vector2(0.03f, 0.03f), new Vector2(-0.03f, 0.025f) }, paper),
+                (new[] { new Vector2(-0.035f, -0.025f), new Vector2(-0.01f, -0.026f), new Vector2(-0.02f, 0.025f), new Vector2(-0.03f, 0.025f) }, burnt),
+            }, Vector2.zero, "PaperB");
+            var box = Rect.MinMaxRect(-HalfWidth, -0.6f, HalfWidth, 3.8f);
+            fx.Init(count, seed, i =>
+            {
+                float h = KMath.Hash(seed * 43 + i * 7);
+                return (i % 2 == 0 ? meshA : meshB, new Vector2(0.5f + 0.5f * h, -(0.08f + 0.1f * KMath.Hash(seed + i * 29))), 0.8f + 0.6f * h, true, box);
             }, order, MeshKit.Alpha);
             return fx;
         }
