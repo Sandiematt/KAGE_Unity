@@ -13,17 +13,29 @@ namespace Kage.Tests
     [Explicit("renders review images")]
     public class BackdropReviewRender
     {
-        /// <summary>(stage, file name, shots as (camera x, orthographic size, Kage x or NaN)).</summary>
-        static readonly (string stage, string file, (float x, float size, float kage)[] shots)[] Sheets =
+        /// <summary>(stage, file name, foe standing beside Kage, shots as (camera x, orthographic size, Kage x or NaN)). A boss stage is its arena.</summary>
+        static readonly (string stage, string file, string foe, (float x, float size, float kage)[] shots)[] Sheets =
         {
-            ("prologue.1", "san138_hoshimura.png", new[] { (6.5f, 4.2f, float.NaN), (13f, 2.3f, 12.4f), (26f, 4.2f, float.NaN) }),
+            ("prologue.1", "san138_hoshimura.png", null, new[] { (6.5f, 4.2f, float.NaN), (13f, 2.3f, 12.4f), (26f, 4.2f, float.NaN) }),
+            ("act1.stretch1", "san144_outer_districts.png", OrderFootman.Id, new[] { (4f, 4.2f, float.NaN), (14f, 2.3f, 13.4f), (28f, 4.2f, float.NaN) }),
+            ("act1.sub1", "san144_kuroe_arena.png", null, new[] { (0f, 4.2f, float.NaN), (-1.5f, 2.3f, -0.6f) }),
+            ("act1.stretch2", "san145_checkpoint_row.png", OrderChainthrower.Id, new[] { (5f, 4.2f, float.NaN), (16f, 2.3f, 15.4f), (32f, 4.2f, float.NaN) }),
+            ("act1.sub2", "san145_garan_arena.png", null, new[] { (0f, 4.2f, float.NaN), (1.5f, 2.3f, 0.8f) }),
+            ("act1.stretch3", "san146_archive_outskirts.png", OrderShieldbearer.Id, new[] { (6f, 4.2f, float.NaN), (18f, 2.3f, 17.4f), (34f, 4.2f, float.NaN) }),
+            ("act1.sub3", "san146_hisame_arena.png", null, new[] { (0f, 4.2f, float.NaN), (0.5f, 2.3f, -0.2f) }),
         };
 
         [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        [TestCase(5)]
+        [TestCase(6)]
         public void Render_a_location_sheet(int sheet)
         {
             Assert.IsFalse(Application.isPlaying, "edit mode only");
-            var (stage, file, shots) = Sheets[sheet];
+            var (stage, file, foeId, shots) = Sheets[sheet];
             const int w = 1600, h = 900;
             var sheetTex = new Texture2D(w, h * shots.Length, TextureFormat.RGB24, false);
             var root = new GameObject("BackdropReview");
@@ -38,18 +50,32 @@ namespace Kage.Tests
                 camera.aspect = w / (float)h;
                 var rig = camGo.AddComponent<CameraRig>();
                 rig.cam = camera;
-                StretchRoad.Build(root.transform, StretchData.FromId(stage), new StageBounds(), rig);
+                if (GameRules.Stage(stage).Kind == "stretch") StretchRoad.Build(root.transform, StretchData.FromId(stage), new StageBounds(), rig);
+                else BossArena.TryBuildForStage(root.transform, rig, stage);
                 var weather = root.GetComponentsInChildren<WeatherFx>();
                 foreach (var fx in weather) for (int i = 0; i < 120; i++) fx.Tick(1f / 60f);
+                var flashFx = root.GetComponentsInChildren<FlashFx>();
 
-                FighterRig kage = null;
+                FighterRig kage = null, foe = null;
                 var rt = new RenderTexture(w, h, 24);
                 camera.targetTexture = rt;
                 for (int s = 0; s < shots.Length; s++)
                 {
                     var (x, size, kx) = shots[s];
                     if (kage != null) Object.DestroyImmediate(kage.gameObject);
-                    kage = null;
+                    if (foe != null) Object.DestroyImmediate(foe.gameObject);
+                    kage = foe = null;
+                    if (!float.IsNaN(kx) && foeId != null)
+                    {
+                        foe = new GameObject("Foe").AddComponent<FighterRig>();
+                        foe.transform.SetParent(root.transform, false);
+                        var fd = CharacterCatalog.Get(foeId);
+                        foe.Build(CharacterCatalog.PartSet(fd.partSet).Build(fd), FightBuilder.FoeSortOrder);
+                        foe.transform.position = new Vector3(kx + 1.6f, 0f, 0f);
+                        foe.facing = -1f;
+                        foe.Apply(PoseLib.Stance());
+                        foe.Secondary(1f / 60f, Vector2.zero);
+                    }
                     if (!float.IsNaN(kx))
                     {
                         kage = new GameObject("Kage").AddComponent<FighterRig>();
@@ -60,6 +86,8 @@ namespace Kage.Tests
                         kage.Apply(PoseLib.Stance());
                         kage.Secondary(1f / 60f, Vector2.zero);
                     }
+                    // a flash at its peak in the middle shot, the sky quiet in the others
+                    foreach (var ff in flashFx) { for (int i = 0; i < 600 && (ff.Level < 0.9f) == (s == 1); i++) ff.Tick(1f / 60f); }
                     rig.useOverride = true;
                     rig.overrideCenter = new Vector2(x, 1.4f + (size - 2.3f) * 0.55f);
                     rig.overrideSize = size;

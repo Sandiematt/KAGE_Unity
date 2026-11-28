@@ -116,6 +116,34 @@ namespace Kage
             return false;
         }
 
+        /// <summary>
+        /// The scene at <paramref name="hook"/> (<see cref="StoryHook.EncounterStart"/> or <see cref="StoryHook.EncounterEnd"/>) of the road's
+        /// <paramref name="encounter"/> (1-based) starts, when it exists and is unseen. The caller says when the moment has come (<see cref="TryStretchScene"/>).
+        /// </summary>
+        public bool TryEncounterScene(StoryHook hook, int encounter)
+        {
+            if (Now != Beat.Play) return false;
+            var sc = _script.EncounterScene(StageId, hook, encounter);
+            if (!Plays(sc)) return false;
+            Now = Beat.RoadScene;
+            Start(sc);
+            return true;
+        }
+
+        /// <summary>
+        /// One look at a road in play (the stage world calls it each frame): a road-position scene when Kage reaches its place outside an
+        /// encounter; an encounter's start scene once its first wave has appeared (before anyone fights); an encounter's end scene once its last
+        /// foe has fallen and the gate has opened. Returns true when a scene started. A scene never starts mid-fight: the start scene
+        /// comes the frame the wave arrives, the end scene when no foe is left standing.
+        /// </summary>
+        public bool TryStretchScene(StretchSession road)
+        {
+            if (road == null || Now != Beat.Play || road.Failed) return false;
+            if (TryRoadScene(road.Kage.Pos.x, road.GateClosed || road.FoesLeft > 0)) return true;
+            if (road.EncounterNumber > 0 && road.WaveNumber > 0 && road.FoesLeft > 0 && TryEncounterScene(StoryHook.EncounterStart, road.EncounterNumber)) return true;
+            return road.EncountersCleared > 0 && !road.GateClosed && TryEncounterScene(StoryHook.EncounterEnd, road.EncountersCleared);
+        }
+
         /// <summary>Play is over: on a win the after-scene starts (if any, not yet seen); otherwise, or with none, the results may show.</summary>
         public void PlayDone(bool won)
         {
