@@ -169,6 +169,8 @@ namespace KageEditor
                 written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks.png", frames: 70));                // 4.2 s: both cuts in
                 d6.Advance(); d6.Update(1f);
                 written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks_kage.png"));
+                d6.Update(9f);                                  // the whole of the screenplay's line
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks_kage_full.png"));
                 d6.Skip();
                 if (!d6.TryRoadScene(archive.Clues[1].X + 0.1, false)) throw new InvalidOperationException("the report's scene did not start");
                 d6.Update(0.3f);                                // the first fragments coming up

@@ -21,7 +21,7 @@ namespace Kage
         float _barW, _barX0, _barStep, _screenMid, _screenH;
         RadialGlow _glow, _ledGlow;
         Image _led;
-        PolyRing _screenRim;
+        PolyRing _screenRim, _casingRim;
 
         static readonly Color Iron = KMath.Hex("#2a2630"), IronDeep = KMath.Hex("#15121a"), IronLit = KMath.Hex("#4a4452"), Black = KMath.Hex("#06040a");
 
@@ -38,7 +38,7 @@ namespace Kage
             var body = Ui.Chamfer(w * 0.04f, h * 0.17f, w * 0.92f, h * 0.77f, w * 0.04f);
             Ui.Shape(m.Root, 0, 0, w, h, body, Iron, IronDeep, IronDeep, false, "Casing");
             Ui.Box(m.Root, w * 0.07f, h * 0.17f, w * 0.86f, Mathf.Max(2f, h * 0.012f), IronLit, "TopLip");
-            Ui.Stroke(m.Root, 0, 0, w, h, body, Mathf.Max(1.5f, h * 0.008f), Ui.A(tint, 0.45f), 0f, "CasingRim");
+            m._casingRim = Ui.Stroke(m.Root, 0, 0, w, h, body, Mathf.Max(1.5f, h * 0.008f), Ui.A(tint, 0.45f), 0f, "CasingRim");
             Ui.Box(m.Root, w * 0.12f, h * 0.94f, w * 0.12f, h * 0.04f, IronDeep, "FootL");
             Ui.Box(m.Root, w * 0.76f, h * 0.94f, w * 0.12f, h * 0.04f, IronDeep, "FootR");
 
@@ -108,6 +108,7 @@ namespace Kage
             _glow.color = Ui.A(c, 0.26f);
             _ledGlow.color = Ui.A(c, 0.6f);
             _screenRim.color = Ui.A(c, 0.7f);
+            _casingRim.color = Ui.A(c, 0.45f);
             foreach (var b in _bars) b.color = c;
         }
 

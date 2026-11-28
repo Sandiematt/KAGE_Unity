@@ -36,7 +36,7 @@ namespace Kage
             public Vector2[] Path;
             public float[] Along;               // arc length at each path point, 0..1
             public float Length;
-            public ShapeGraphic Scar, Groove;
+            public StripGraphic Scar, Groove;
             public PolyLine LipLit, LipDark;
             public ShapeGraphic[] Flakes;
             public float[] FlakeAt;
@@ -57,8 +57,10 @@ namespace Kage
             const float L = 86f, R = 612f;
             // the pillar: a column that runs off the top and the bottom of the picture, its corners chipped; the light falls from the left
             var body = new[] { new Vector2(L + 6, 0), new Vector2(R - 4, 0), new Vector2(R + 3, 90), new Vector2(R - 2, 300), new Vector2(R + 4, 470), new Vector2(R, H), new Vector2(L + 2, H), new Vector2(L - 4, 520), new Vector2(L + 2, 330), new Vector2(L - 3, 150) };
-            Ui.Box(root, L + 10f, 12f, R - L + 12f, H - 10f, new Color(0f, 0f, 0f, 0.35f), "Shadow");
-            Ui.Shape(root, 0, 0, W, H, body, KMath.Hex("#5e5d64"), KMath.Hex("#8a898f"), KMath.Hex("#2b2a31"), true, "Pillar");
+            var shadow = new Vector2[body.Length];
+            for (int i = 0; i < body.Length; i++) shadow[i] = body[i] + new Vector2(12f, 8f);
+            Ui.Shape(root, 0, 0, W, H, shadow, new Color(0f, 0f, 0f, 0.4f), null, null, false, "Shadow");
+            Ui.Shape(root, 0, 0, W, H, body, KMath.Hex("#6c6b73"), KMath.Hex("#999aa1"), KMath.Hex("#1f1e25"), true, "Pillar");
             // a second, darker wash down the right-hand third so the column reads round
             Ui.Shape(root, 0, 0, W, H, new[] { new Vector2(430, 0), new Vector2(R - 4, 0), new Vector2(R + 3, 90), new Vector2(R - 2, 300), new Vector2(R + 4, 470), new Vector2(R, H), new Vector2(450, H) }, Ui.A(Dark, 0f), Ui.A(Dark, 0.28f), Ui.A(Dark, 0.42f), true, "RoundShade");
             Ui.Box(root, L - 1f, 30f, 7f, H - 60f, Ui.A(Lit, 0.3f), "RimLight");
@@ -104,8 +106,8 @@ namespace Kage
             _cuts[1] = NewCut(root, new Vector2(566f, 96f), new Vector2(162f, 520f), 5, 7);
 
             // the picture fades into the dark above and below, so the pillar seems to go on
-            Ui.Grad(root, 0f, 0f, W, 110f, Ui.A(Dark, 0.95f), Ui.A(Dark, 0f));
-            Ui.Grad(root, 0f, H - 120f, W, 120f, Ui.A(Dark, 0f), Ui.A(Dark, 0.95f));
+            Ui.Grad(root, L - 6f, 0f, R - L + 14f, 110f, Ui.A(Dark, 0.95f), Ui.A(Dark, 0f));
+            Ui.Grad(root, L - 6f, H - 120f, R - L + 14f, 120f, Ui.A(Dark, 0f), Ui.A(Dark, 0.95f));
 
             // the flash at the blade's tip and the sparks it throws
             _glint = Ui.Glow(root, 0f, 0f, 56f, Ui.A(Spark, 0f), 2f);
@@ -134,8 +136,8 @@ namespace Kage
             for (int i = 1; i <= n; i++) cut.Along[i] /= len;
             cut.Length = len;
 
-            cut.Scar = Ui.Shape(root, 0, 0, W, H, Quad(), Scar, null, null, false, "CutScar");
-            cut.Groove = Ui.Shape(root, 0, 0, W, H, Quad(), Groove, null, null, false, "CutGroove");
+            cut.Scar = NewStrip(root, "CutScar");
+            cut.Groove = NewStrip(root, "CutGroove");
             cut.LipLit = Ui.Line(root, new[] { Vector2.zero, Vector2.one }, 2.6f, Ui.A(Lit, 0.8f));
             cut.LipDark = Ui.Line(root, new[] { Vector2.zero, Vector2.one }, 2f, Ui.A(Dark, 0.7f));
             // flakes of stone chipped out beside the groove, each coming up as the blade passes
@@ -156,7 +158,13 @@ namespace Kage
             return cut;
         }
 
-        static Vector2[] Quad() => new[] { Vector2.zero, new Vector2(1f, 0f), new Vector2(1f, 1f) };
+        static StripGraphic NewStrip(RectTransform root, string name)
+        {
+            var rt = Ui.Node(root, name, 0, 0, W, H);
+            var g = rt.gameObject.AddComponent<StripGraphic>();
+            g.raycastTarget = false;
+            return g;
+        }
 
         /// <summary>The path point (and its direction and normal) at fraction <paramref name="k"/> of the cut's length.</summary>
         static Vector2 Sample(Cut c, float k, out Vector2 dir, out Vector2 normal)
@@ -198,8 +206,10 @@ namespace Kage
             pts.Add(Sample(c, p, out _, out _));
             widths.Add(WidthAt(p));
             if (pts.Count < 2) return;
-            c.Scar.Set(Wedge(pts, widths, 2.1f), Scar, Scar, Scar, false);
-            c.Groove.Set(Wedge(pts, widths, 1f), Groove, Groove, Groove, false);
+            var scarW = new float[widths.Count];
+            for (int i = 0; i < scarW.Length; i++) scarW[i] = widths[i] * 2.1f + 3f;
+            c.Scar.Set(pts.ToArray(), scarW, Scar);
+            c.Groove.Set(pts.ToArray(), widths.ToArray(), Groove);
             var lit = new Vector2[pts.Count];
             var dark = new Vector2[pts.Count];
             for (int i = 0; i < pts.Count; i++)
@@ -211,22 +221,6 @@ namespace Kage
             }
             c.LipLit.Set(lit, 2.6f, Ui.A(Lit, 0.8f), 0f, 0f);
             c.LipDark.Set(dark, 2f, Ui.A(Dark, 0.7f), 0f, 0f);
-        }
-
-        /// <summary>A strip along <paramref name="pts"/>: each point's width times <paramref name="scale"/>, left side forward and right side back.</summary>
-        static Vector2[] Wedge(List<Vector2> pts, List<float> widths, float scale)
-        {
-            int n = pts.Count;
-            var poly = new Vector2[n * 2];
-            for (int i = 0; i < n; i++)
-            {
-                var dir = (pts[Mathf.Min(i + 1, n - 1)] - pts[Mathf.Max(i - 1, 0)]).normalized;
-                var nrm = new Vector2(-dir.y, dir.x);
-                float half = widths[i] * scale * 0.5f;
-                poly[i] = pts[i] + nrm * half;
-                poly[n * 2 - 1 - i] = pts[i] - nrm * half;
-            }
-            return poly;
         }
 
         public override void Apply(in DialogueBoxView view, float t)

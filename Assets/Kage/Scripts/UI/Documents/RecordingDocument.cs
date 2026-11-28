@@ -45,6 +45,9 @@ namespace Kage
             _marker.color = tint;
             Color ink = Color.Lerp(tint, Color.white, 0.62f);
             _line.color = ink;
+            // a long recording (Takashi's evacuation order) is set smaller, so it stays on the readout
+            int len = v.text != null ? v.text.Length : 0;
+            _line.fontSize = len <= 95 ? 35 : len <= 140 ? 30 : 27;
             int tick = Mathf.FloorToInt(t * 8f);
             string typed = WhisperText.Apply(v.Visible, tick);
             // a cursor while the line is still being typed; the part still to come is clear, so the line never reflows
