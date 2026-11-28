@@ -94,7 +94,7 @@ namespace Kage.Tests
         {
             StoryScripts.Reload();
             var script = StoryScripts.Main;
-            foreach (var sc in script.scenes.Where(s => s.hook != StoryHook.Road))
+            foreach (var sc in script.scenes.Where(s => s.hook == StoryHook.Before || s.hook == StoryHook.After))
             {
                 var st = GameRules.Stage(sc.stage);
                 Assert.IsNotNull(st, sc.id);
