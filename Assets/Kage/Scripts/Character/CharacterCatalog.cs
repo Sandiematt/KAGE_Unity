@@ -63,6 +63,7 @@ namespace Kage
             Add(new GaranPartSet());
             Add(new HisamePartSet());
             Add(new ShidenPartSet());
+            Add(new SurvivorPartSet());    // a speaker's look: no character entry here, he never fights (SAN-136)
         }
 
         static void Add(CharacterDef d) => _defs[d.id] = d;
