@@ -33,7 +33,11 @@ namespace Kage.Rules
         Line,
         /// <summary>A staging cue (<see cref="StoryStep.cue"/>): a speaker moves or poses, the camera frames speakers, a prop changes.</summary>
         Cue,
-        /// <summary>A clue's document opens (<see cref="StoryStep.clue"/>); drawn by the clue documents ticket (SAN-133 A3).</summary>
+        /// <summary>
+        /// A clue's document opens (<see cref="StoryStep.clue"/>), drawn by the HUD as the object itself (SAN-143): <see cref="StoryStep.text"/>
+        /// is what the object says (the recording's line, the letter), <see cref="StoryStep.speaker"/> the recording speaker whose waveform
+        /// colour it takes, <see cref="StoryStep.direction"/> the caption under it. A scene with a document ends with Kage's lines.
+        /// </summary>
         Document,
         /// <summary>A video placeholder: a black card with a one-line caption, held <see cref="StoryStep.seconds"/>.</summary>
         Video,
@@ -134,8 +138,8 @@ namespace Kage.Rules
         public string prop;
         public string state;
 
-        // ---- a document ----
-        /// <summary>The clue whose document opens.</summary>
+        // ---- a document (text, speaker and direction as above: what it says, whose waveform it takes, its caption) ----
+        /// <summary>The clue whose document opens: an id on the scene's stage road (<see cref="StageRoad.Clues"/>).</summary>
         public string clue;
 
         // ---- a video placeholder ----
@@ -268,6 +272,17 @@ namespace Kage.Rules
             return null;
         }
 
+        /// <summary>The road scene whose document opens the clue <paramref name="clueId"/> of the stage's road (SAN-143), or null: a clue's scene.</summary>
+        public StoryScene ClueScene(string stageId, string clueId)
+        {
+            foreach (var sc in scenes)
+            {
+                if (sc == null || sc.stage != stageId || sc.hook != StoryHook.Road || sc.steps == null) continue;
+                foreach (var st in sc.steps) if (st != null && st.kind == StoryStepKind.Document && st.clue == clueId) return sc;
+            }
+            return null;
+        }
+
         /// <summary>The stage's road-position scenes, nearest the road's start first.</summary>
         public List<StoryScene> RoadScenes(string stageId)
         {
@@ -282,10 +297,16 @@ namespace Kage.Rules
         /// at most one scene per before/after hook; every step has what its kind needs; every speaker a line or a cue names exists; every
         /// speaker has a name and a portrait source; every fight line names a speaker, a trigger target and text.
         /// </summary>
-        public List<string> Problems(Func<string, bool> stageExists = null, Func<string, int> encounterCount = null)
+        public List<string> Problems(Func<string, bool> stageExists = null, Func<string, int> encounterCount = null, Func<string, string, ClueKind?> clueKind = null)
         {
             stageExists = stageExists ?? (id => GameRules.Stage(id) != null);
             encounterCount = encounterCount ?? (id => StretchData.FromId(id)?.Encounters.Length ?? 0);
+            clueKind = clueKind ?? ((stage, clue) =>
+            {
+                var clues = StretchData.FromId(stage)?.Clues;
+                if (clues != null) foreach (var k in clues) if (k.Id == clue) return k.Kind;
+                return (ClueKind?)null;
+            });
             var p = new List<string>();
             var speakerIds = new HashSet<string>();
             foreach (var sp in speakers)
@@ -345,7 +366,13 @@ namespace Kage.Rules
                             if (st.cue == StagingCueKind.Turn && st.face == 0) p.Add(at + ": a turn cue needs face 1 or -1");
                             break;
                         case StoryStepKind.Document:
-                            if (string.IsNullOrEmpty(st.clue)) p.Add(at + ": a document names no clue");
+                            if (string.IsNullOrEmpty(st.clue)) { p.Add(at + ": a document names no clue"); break; }
+                            if (!string.IsNullOrEmpty(st.speaker) && !speakerIds.Contains(st.speaker)) p.Add($"{at}: the document's speaker '{st.speaker}' does not exist");
+                            if (sc.hook != StoryHook.Road) p.Add($"{at}: a clue's document belongs to a road scene, not a {sc.hook} scene");
+                            if (string.IsNullOrEmpty(sc.stage) || !stageExists(sc.stage)) break;
+                            var kind = clueKind(sc.stage, st.clue);
+                            if (!kind.HasValue) p.Add($"{at}: stage {sc.stage} has no clue '{st.clue}' on its road");
+                            else if ((kind == ClueKind.Recording || kind == ClueKind.Letter) && string.IsNullOrWhiteSpace(st.text)) p.Add($"{at}: the {kind} document '{st.clue}' says nothing (no text)");
                             break;
                         case StoryStepKind.Video:
                             if (string.IsNullOrWhiteSpace(st.caption)) p.Add(at + ": a video placeholder with no caption");
@@ -353,6 +380,21 @@ namespace Kage.Rules
                             break;
                     }
                 }
+            }
+
+            // a clue's scene ends with Kage's own lines: what he makes of it (SAN-133)
+            foreach (var sc in scenes)
+            {
+                if (sc == null || string.IsNullOrEmpty(sc.id) || sc.steps == null) continue;
+                bool hasDocument = false;
+                StoryStep last = null;
+                foreach (var st in sc.steps)
+                {
+                    if (st == null) continue;
+                    if (st.kind == StoryStepKind.Document) hasDocument = true;
+                    if (st.kind != StoryStepKind.Cue) last = st;
+                }
+                if (hasDocument && (last == null || last.kind != StoryStepKind.Line || last.speaker != Kage)) p.Add($"scene {sc.id}: a scene with a document must end with Kage's lines");
             }
 
             for (int i = 0; i < fightLines.Length; i++)

@@ -22,6 +22,10 @@ namespace Kage
         Transform _wallL, _wallR;
         readonly List<GameObject> _barriers = new();
         readonly List<GameObject> _beams = new();
+        readonly List<ClueProp> _clues = new();
+
+        /// <summary>The road's clue props (SAN-143), in road order: none on the headless floor (<see cref="BuildPhysics"/>).</summary>
+        public IReadOnlyList<ClueProp> Clues => _clues;
 
         StretchRoad(Transform root, StretchData data, StageBounds bounds)
         {
@@ -151,6 +155,10 @@ namespace Kage
                 barrier.SetActive(false);
                 beam.SetActive(false);
             }
+
+            // the road's clues lie where the stage table puts them, each with a small glow (SAN-143)
+            var props = Group(scenery, "Clues");
+            foreach (var c in Data.Clues) _clues.Add(ClueProp.Build(props, c));
         }
 
         // ---------------- little shapes ----------------

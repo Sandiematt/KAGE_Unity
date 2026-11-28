@@ -81,6 +81,7 @@ namespace Kage
         bool _paused, _koHandled, _controlWas, _tutorialHold, _roadBegun, _afterAsked;
         SaveData _save;
         StoryPortraits _portraits;
+        readonly HashSet<string> _openedClues = new();
         FightStatsRecorder _stats;
         Fighter _winner;
         string _target;
@@ -213,6 +214,7 @@ namespace Kage
             Func<string, bool> done = id => !GameRules.ScenePlays(_save, id);
             SurvivorStaging.SetUp(StageId, transform, Stager, done);
             Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
+            Story.SceneBegan += OnClueSceneBegan;
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
             // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
             if (Foe != null) Lines = new FightLines(Fight, Foe, script);
@@ -221,6 +223,24 @@ namespace Kage
 
         /// <summary>The boss fight's fight lines (null on a road).</summary>
         public FightLines Lines { get; private set; }
+
+        /// <summary>A clue's scene opens (SAN-143): its prop's glow goes out and its prompt is gone for the rest of this visit.</summary>
+        void OnClueSceneBegan(StoryScene sc)
+        {
+            if (Road == null || sc.hook != StoryHook.Road) return;
+            foreach (var prop in Road.Clues)
+                if (StoryScripts.Main.ClueScene(StageId, prop.Clue.Id) == sc) { _openedClues.Add(prop.Clue.Id); prop.SetOpened(true); }
+        }
+
+        /// <summary>The prompt over the clue Kage is walking up to: shown on the road when no scene runs and no encounter is on.</summary>
+        void UpdateClueHint()
+        {
+            if (Road == null || Hud == null || Stretch == null) return;
+            StretchClue near = null;
+            if (phase == Phase.Fight && !Story.SceneRunning)
+                near = ClueHint.Find(Stretch.Data.Clues, Player.Pos.x, c => _openedClues.Contains(c.Id), Stretch.GateClosed || Stretch.FoesLeft > 0);
+            Hud.SetClueHint(near?.Label, near != null ? new Vector2((float)near.X, 1.5f) : Vector2.zero);
+        }
 
         /// <summary>A story scene changes a prop. The Hollow meeting's "hollow_ash" gathers: purple ash drifts in from a ring round the Hollow into its body.</summary>
         void OnStageProp(string prop, string state, bool instant)
@@ -451,6 +471,7 @@ namespace Kage
             string name = target != null ? target.Character.displayName.ToUpperInvariant() : "";
             if (name != _target) { _target = name; Hud.SetNames("KAGE  影", name); }
             UpdateTutorialHud();
+            UpdateClueHint();
             Hud.Tick(Player, target, 0f, 1, false);
             ResetComboIfRecovered(Player, Player.opponent);
             foreach (var f in foes) ResetComboIfRecovered(f, Player);

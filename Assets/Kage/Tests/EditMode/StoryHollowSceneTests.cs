@@ -97,6 +97,8 @@ namespace Kage.Tests
             var r = new Road { root = new GameObject("PrologueRoad") };
             _roots.Add(r.root);
             r.seen.Add(Opening);
+            // the three clue scenes (SAN-143) lie on the road before the Hollow: these tests are about the Hollow, so they are seen
+            foreach (var clue in new[] { "recording", "photograph", "note" }) r.seen.Add("prologue.1.clue_" + clue);
             foreach (var s in seenScenes) r.seen.Add(s);
             var data = StretchData.FromId("prologue.1");
             r.b = new FightBuilder(r.root.transform, 139, manualClock: true);
