@@ -125,7 +125,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void A_sub_boss_arena_paints_its_location_and_raikon_keeps_his_storm_for_now()
+        public void A_sub_boss_arena_paints_its_location_and_raikon_fights_on_the_gate_bridge()
         {
             _root = new GameObject("ArenaTest");
             var cam = new GameObject("Cam").AddComponent<CameraRig>();
@@ -135,7 +135,7 @@ namespace Kage.Tests
             Assert.AreEqual("Backdrop_OuterDistricts", Backdrop(a).name, "Kuroe fights where road 1 ends");
             var r = new GameObject("Raikon").transform; r.SetParent(_root.transform, false);
             Assert.IsTrue(BossArena.TryBuildForStage(r, cam, "act1.boss"));
-            Assert.AreEqual("Backdrop_rooftops_storm", Backdrop(r).name, "the Gate Bridge is SAN-148");
+            Assert.AreEqual("Backdrop_GateBridge", Backdrop(r).name, "SAN-148");
             Assert.IsFalse(BossArena.TryBuildForStage(new GameObject("Road").transform, cam, "prologue.1"), "a road has no arena");
         }
 
@@ -205,6 +205,45 @@ namespace Kage.Tests
             Assert.AreEqual(timeScale, Time.timeScale, "no hitstop, no slow motion");
             Assert.AreEqual(trauma, GameFeel.trauma, "no shake");
             Assert.AreEqual(punch, GameFeel.punch, "no zoom punch");
+        }
+
+        [Test]
+        public void The_cut_pillar_stands_at_the_sword_marks_clue_where_no_encounter_is_running()
+        {
+            var road = StretchData.FromId("act1.stretch4");
+            float x = MilitaryArchiveBackdrop.PillarX;
+            Assert.AreEqual((float)road.Clues.Single(c => c.Kind == ClueKind.SwordMarks).X, x, 1e-4f, "the pillar is where the sword-marks clue lies (SAN-137)");
+            Assert.That(x, Is.InRange(0f, (float)road.Length));
+            int before = road.Encounters.Count(e => e.Gate < x), after = road.Encounters.Count(e => e.X > x);
+            Assert.AreEqual(road.Encounters.Length, before + after, "the pillar is past one encounter's gate and short of the next one's trigger");
+            Assert.Greater(before, 0, "Kage has fought his way in by then");
+            var (scenery, _) = Road("act1.stretch4");
+            Assert.IsNotNull(scenery.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CutPillar"));
+        }
+
+        [Test]
+        public void The_prologue_clues_lie_in_the_house_of_the_clues()
+        {
+            var road = StretchData.FromId("prologue.1");
+            Assert.IsNotEmpty(road.Clues);
+            foreach (var clue in road.Clues)
+                Assert.That((float)clue.X, Is.InRange(HoshimuraBackdrop.ClueHouseX, HoshimuraBackdrop.ClueHouseX + HoshimuraBackdrop.ClueHouseW), clue.Id);
+        }
+
+        [Test]
+        public void Rain_in_the_archive_falls_only_through_the_holes_in_the_ceiling()
+        {
+            _root = new GameObject("ArchiveRain");
+            var b = LocationBackdrop.Build(_root.transform, null, Location.MilitaryArchive, 0f, 48f);
+            var rain = LayerOf(b, BackdropLayer.Near).GetComponentInChildren<WeatherFx>();
+            Assert.IsNotNull(rain);
+            for (int i = 0; i < 300; i++) rain.Tick(1f / 60f);
+            for (int i = 0; i < rain.Count; i++)
+            {
+                var box = rain.BoxOf(i);
+                Assert.IsTrue(MilitaryArchiveBackdrop.RoadHoles.Any(h => Mathf.Abs(box.center.x - h) < 0.01f), "each drop's column is under a hole");
+                Assert.LessOrEqual(box.width, 1.3f);
+            }
         }
 
         [Test]

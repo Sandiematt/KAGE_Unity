@@ -71,6 +71,11 @@ namespace Kage.Rules
         Whisper,
         /// <summary>A recording: the voice of a machine.</summary>
         Recording,
+        /// <summary>
+        /// A voice over the radio (SAN-136 rework): the Survivor speaking through the old army set he gives Kage at the end of his first scene,
+        /// from wherever he is. The speaker needn't stand in the stage; his portrait shows tinted, as heard over a wire.
+        /// </summary>
+        Radio,
     }
 
     /// <summary>Where a speaker's portrait comes from.</summary>
@@ -404,8 +409,9 @@ namespace Kage.Rules
         }
     }
 
-    // The seen-once rule of story scenes (SAN-135, ADR-0009): the save keeps the ids of the scenes the player has seen (`seenScenes`, a JS
-    // save field), and a seen scene doesn't play again. An older save without the field loads with none seen (NormalizeSave).
+    // Story scenes and the save (SAN-135, ADR-0009; SAN-141 rework, ADR-0011): the save keeps the ids of the scenes the player has seen
+    // (`seenScenes`, a JS save field), but a scene plays again on every visit to its stage, so a revisit shows its dialogue again; it can
+    // always be skipped. An older save without the field loads with none seen (NormalizeSave).
     public static partial class GameRules
     {
         /// <summary>True when the scene has been seen (ended or skipped) on this save.</summary>
@@ -415,8 +421,8 @@ namespace Kage.Rules
             return save != null && save.seenScenes != null && sceneId != null && save.seenScenes.TryGetValue(sceneId, out seen) && seen;
         }
 
-        /// <summary>A scene plays only while it is unseen.</summary>
-        public static bool ScenePlays(SaveData save, string sceneId) => sceneId != null && !IsSceneSeen(save, sceneId);
+        /// <summary>A scene plays on every visit to its stage, seen before or not (the owner, SAN-141: a revisit shows the dialogue again).</summary>
+        public static bool ScenePlays(SaveData save, string sceneId) => sceneId != null;
 
         /// <summary>Marks the scene seen. Returns false when it already was (nothing changed).</summary>
         public static bool MarkSceneSeen(SaveData save, string sceneId)
