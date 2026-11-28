@@ -209,6 +209,7 @@ namespace Kage
             Stager = new FightStager(Fight, Player, Cam);
             Stager.CastCharacters(script);
             Stager.OnProp = OnStageProp;
+            SurvivorStaging.SetUp(StageId, transform, Stager, id => GameRules.IsSceneSeen(_save, id));      // by his fire at road 1's start (SAN-141)
             Story = new StoryDirector(Fight, script, StageId, id => GameRules.IsSceneSeen(_save, id), OnSceneSeen, Stager);
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
         }
@@ -332,6 +333,7 @@ namespace Kage
                 else if (KeyBindings.Pressed(GameAction.Confirm, kb, gp) || KeyBindings.Pressed(GameAction.Punch, kb, gp) || KeyBindings.Pressed(GameAction.Weapon, kb, gp)) Story.Advance();
             }
             Story.Update(dt);
+            Stager?.Tick(dt);       // a speaker who walked in turns to the face his cue asked for
         }
 
         /// <summary>
