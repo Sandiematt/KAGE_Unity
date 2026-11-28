@@ -19,11 +19,15 @@ namespace Kage.Tests
             ("prologue.1", "san138_hoshimura.png", null, new[] { (6.5f, 4.2f, float.NaN), (13f, 2.3f, 12.4f), (26f, 4.2f, float.NaN) }),
             ("act1.stretch1", "san144_outer_districts.png", OrderFootman.Id, new[] { (4f, 4.2f, float.NaN), (14f, 2.3f, 13.4f), (28f, 4.2f, float.NaN) }),
             ("act1.sub1", "san144_kuroe_arena.png", null, new[] { (0f, 4.2f, float.NaN), (-1.5f, 2.3f, -0.6f) }),
+            ("act1.stretch2", "san145_checkpoint_row.png", OrderChainthrower.Id, new[] { (5f, 4.2f, float.NaN), (16f, 2.3f, 15.4f), (32f, 4.2f, float.NaN) }),
+            ("act1.sub2", "san145_garan_arena.png", null, new[] { (0f, 4.2f, float.NaN), (1.5f, 2.3f, 0.8f) }),
         };
 
         [TestCase(0)]
         [TestCase(1)]
         [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
         public void Render_a_location_sheet(int sheet)
         {
             Assert.IsFalse(Application.isPlaying, "edit mode only");
