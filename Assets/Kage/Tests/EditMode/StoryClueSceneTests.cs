@@ -169,7 +169,7 @@ namespace Kage.Tests
             r.ReadScene();
             r.Frame(); r.Frame();
             Assert.IsNotInstanceOf<HeldInput>(r.kage.input, "his own input is back");
-            Assert.IsTrue(r.RunUntil(() => r.kage.Pos.x > x + 0.8f, 600), "and he walks on");
+            Assert.IsTrue(r.RunUntil(() => r.kage.Pos.x > x + 0.3f, 600), "and he walks on (the photograph is a little way ahead)");
         }
 
         // ---------------- once per visit, and on replays ----------------
