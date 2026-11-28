@@ -31,7 +31,7 @@ namespace Kage
         /// True while nothing turns this fighter on its own: a move's wind-up and blows (a move with no blows, such as a roll, throughout),
         /// a dash, the air, a reel, a block, a fall, lying, being thrown, the rage art, the intro and the victory.
         /// </summary>
-        public bool FacingLocked => state switch
+        public bool FacingLocked => StoryFacing || state switch
         {
             FState.Attack => move == null || !InRecovery(move),
             FState.Dash or FState.Air or FState.Hitstun or FState.Blockstun or FState.Launched or FState.Down or FState.Thrown
@@ -56,7 +56,7 @@ namespace Kage
         /// <summary>Neutral: turn to the target when it stands past the dead zone on the other side, unless this fighter only just turned.</summary>
         void FaceOpponent()
         {
-            if (opponent == null || opponent.state == FState.Thrown) return;
+            if (StoryFacing || opponent == null || opponent.state == FState.Thrown) return;      // a story scene turned it (SAN-142)
             var t = FlowT;
             float dx = opponent.Pos.x - Pos.x;
             if (Mathf.Abs(dx) <= t.turnDeadZone || Mathf.Sign(dx) == facing) return;

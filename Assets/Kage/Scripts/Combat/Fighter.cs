@@ -235,6 +235,8 @@ namespace Kage
         public void ResetForRound(float x, float face)
         {
             rig?.ClearImpactPose();
+            ClearStoryPose();
+            StoryFacing = false;
             _dodgeAfterglow = false;
             if (_ragdoll != null) { _ragdoll.Restore(); _ragdoll = null; }
             SetHurtboxesActive(true);

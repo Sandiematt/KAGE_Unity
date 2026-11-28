@@ -236,8 +236,51 @@
         {"kind": "line", "speaker": "kage", "text": "Then he was here ten years ago."},
         {"kind": "line", "speaker": "survivor_radio", "text": "He was. If anyone saw what really happened to Rem, it's him. But that spear of his… don't rush him. He's waiting for exactly that."}
       ]
+    },
+    {
+      "id": "act1.sub1.before", "stage": "act1.sub1", "hook": "before",
+      "steps": [
+        {"kind": "cue", "cue": "enter", "who": "kuroe", "x": -1.7, "face": -1},
+        {"kind": "cue", "cue": "enter", "who": "kage", "x": 0.9, "face": -1},
+        {"kind": "cue", "cue": "prop", "prop": "board", "state": "inking"},
+        {"kind": "cue", "cue": "frame", "speakers": ["kage", "kuroe"]},
+        {"kind": "line", "speaker": "kuroe", "direction": "Kuroe brushes red ink over names on a notice board. She doesn't turn around.", "text": "If you're here to report a neighbour, the line starts tomorrow."},
+        {"kind": "line", "speaker": "kage", "text": "I'm not reporting anyone. I'm looking for someone."},
+        {"kind": "line", "speaker": "kuroe", "text": "Everyone is. Most stop looking once I've finished the wall."},
+        {"kind": "line", "speaker": "kage", "text": "His name is Rem."},
+        {"kind": "cue", "cue": "turn", "who": "kuroe", "face": 1},
+        {"kind": "line", "speaker": "kuroe", "direction": "The brush stops; she turns around.", "text": "…Now there's a name I haven't painted in a while."},
+        {"kind": "line", "speaker": "kage", "text": "You knew him?"},
+        {"kind": "line", "speaker": "kuroe", "text": "I knew the word. Ten years ago I wrote it on every wall from here to the river. In red. Red's for traitors."},
+        {"kind": "line", "speaker": "kage", "text": "He wasn't a traitor."},
+        {"kind": "line", "speaker": "kuroe", "text": "Maybe not. Nobody tells me what's true, stranger. They tell me what to write. People read it enough times and it becomes true. That's how the Order keeps the peace."},
+        {"kind": "line", "speaker": "kage", "text": "That isn't peace. Just tell me where this road goes."},
+        {"kind": "line", "speaker": "kuroe", "direction": "Sighs, sets down the brush, picks up her staff.", "text": "Past the checkpoints. Past the archive. All the way to General Raikon's gate. Nobody walks it. Least of all a man whose name I crossed out myself."},
+        {"kind": "line", "speaker": "kage", "text": "…Mine too?"},
+        {"kind": "line", "speaker": "kuroe", "text": "Lie down and stay unwritten. It's kinder that way."},
+        {"kind": "line", "speaker": "kage", "text": "Not today."},
+        {"kind": "cue", "cue": "frame", "speakers": []}
+      ]
+    },
+    {
+      "id": "act1.sub1.after", "stage": "act1.sub1", "hook": "after",
+      "steps": [
+        {"kind": "cue", "cue": "kneel", "who": "kuroe"},
+        {"kind": "cue", "cue": "frame", "speakers": ["kage", "kuroe"]},
+        {"kind": "line", "speaker": "kuroe", "direction": "On one knee, half laughing, out of breath.", "text": "Huh. The ink really won't take you."},
+        {"kind": "line", "speaker": "kage", "text": "Rem. Please. Anything."},
+        {"kind": "line", "speaker": "kuroe", "text": "…I'd tell you if I knew. Honestly. They handed me that story already finished. Whatever really happened, it's behind Raikon's gate, and he's kept it shut for ten years."},
+        {"kind": "line", "speaker": "kage", "text": "Then I'm going through it."},
+        {"kind": "line", "speaker": "kuroe", "text": "Then go by Checkpoint Row. Garan's hiding out there. He ran from Raikon once, so he knows that road better than anyone."},
+        {"kind": "line", "speaker": "kuroe", "direction": "A pause.", "text": "And if he asks… tell him the Censor never painted his name. He'll understand."},
+        {"kind": "cue", "cue": "frame", "speakers": []}
+      ]
     }
   ],
 
-  "fightLines": []
+  "fightLines": [
+    {"speaker": "kuroe", "trigger": "start", "text": "Every name ends in ink."},
+    {"speaker": "kuroe", "trigger": "move", "move": "kuroe.censurePunish", "text": "Struck out!"},
+    {"speaker": "kuroe", "trigger": "phase", "phase": 1, "text": "Then I'll write you out in full!"}
+  ]
 }
