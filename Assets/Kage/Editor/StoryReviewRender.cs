@@ -69,7 +69,8 @@ namespace KageEditor
                 var fight = new FightBuilder(world.transform, 5, manualClock: false);
                 var data = StretchData.FromId("prologue.1");
                 var rig = cam.GetComponent<CameraRig>();
-                try { StretchRoad.Build(world.transform, data, fight.Context.Bounds, rig); }
+                StretchRoad scenery = null;
+                try { scenery = StretchRoad.Build(world.transform, data, fight.Context.Bounds, rig); }
                 catch (Exception e) { Debug.LogWarning("StoryReviewRender: no road scenery in edit mode (" + e.Message + ")"); fight.AddGround(); }
                 var kage = fight.Spawn(KageCharacter.Def(save), 0, HeldInput.Instance);
                 var ctx = fight.Build();
@@ -129,6 +130,54 @@ namespace KageEditor
                 d4.Advance(); d4.Update(1f);                    // Kage's answer
                 d4.Advance(); d4.Update(0.9f);                  // the Hollow again
                 written.Add(Shot(cam, hud, d4.View(InputDeviceKind.Keyboard), portraits, outDir, "san139_hollow_whisper_where_am_i.png"));
+                // ---- the clues (SAN-143): each Prologue document and Kage's lines after it, the recording speaker's portrait, the props on the road ----
+                var documents = Path.Combine(outDir, "story-documents");
+                Directory.CreateDirectory(documents);
+                var d5 = new StoryDirector(ctx, script, "prologue.1", id => id == "prologue.1.before");
+                d5.TitleCardDone();
+                var recordingClue = data.Clues[0];
+                if (!d5.TryRoadScene(recordingClue.X + 0.1, false)) throw new InvalidOperationException("the recording's scene did not start");
+                d5.Update(1.6f);                                // the line typing out
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_recording_typing.png"));
+                d5.Advance(); d5.Update(0.1f);                  // finished
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_recording.png"));
+                d5.Advance(); d5.Update(1f);                    // Kage's line after it
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_recording_kage.png"));
+                d5.Skip();
+                if (!d5.TryRoadScene(data.Clues[1].X + 0.1, false)) throw new InvalidOperationException("the photograph's scene did not start");
+                d5.Update(0.5f);
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_photograph.png"));
+                d5.Advance(); d5.Update(1f);
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_photograph_kage.png"));
+                d5.Skip();
+                if (!d5.TryRoadScene(data.Clues[2].X + 0.1, false)) throw new InvalidOperationException("the note's scene did not start");
+                d5.Update(2.0f);                                // the handwriting appearing
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_note_writing.png"));
+                d5.Advance(); d5.Update(0.5f);                  // the whole letter, the seal pressed
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_note.png"));
+                d5.Advance(); d5.Update(1f);
+                written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_note_kage.png"));
+
+                // a recording speaker has its machine and waveform in place of a portrait
+                var dRec = new StoryDirector(ctx, sample, "act1.stretch2");
+                dRec.TitleCardDone();
+                dRec.Update(1f);
+                written.Add(Shot(cam, hud, dRec.View(InputDeviceKind.Keyboard), samplePortraits, documents, "clue_recording_speaker_portrait.png"));
+
+                // the clue props on the road, with the prompt over the one Kage is walking up to
+                kage.ResetForRound(2.9f, 1f);
+                cam.orthographicSize = 3.3f;
+                cam.transform.position = new Vector3(6.2f, 2.3f, -10f);
+                written.Add(Shot(cam, hud, null, portraits, documents, "clue_props_on_the_road.png", () =>
+                {
+                    if (scenery != null) foreach (var p in scenery.Clues) p.Tick(0.1f);
+                    hud.SetClueHint(data.Clues[0].Label, new Vector2((float)data.Clues[0].X, 1.5f));
+                }));
+                written.Add(Shot(cam, hud, null, portraits, documents, "clue_props_opened_recording.png", () =>
+                {
+                    if (scenery != null) foreach (var p in scenery.Clues) { if (p.Clue.Id == "recording") p.SetOpened(true); p.Tick(0.2f); }
+                    hud.SetClueHint(null, Vector2.zero);
+                }));
                 portraits.Dispose();
                 samplePortraits.Dispose();
             }
@@ -145,6 +194,9 @@ namespace KageEditor
                 { ""kind"": ""line"", ""speaker"": ""kuroe"", ""direction"": ""Kuroe brushes red ink over names on a notice board. She doesn't turn around."",
                   ""text"": ""If you're here to report a neighbour, the line starts tomorrow."" },
                 { ""kind"": ""line"", ""speaker"": ""kage"", ""text"": ""I'm not reporting anyone. I'm looking for someone."" }
+            ] },
+            { ""id"": ""review.recording"", ""stage"": ""act1.stretch2"", ""hook"": ""before"", ""steps"": [
+                { ""kind"": ""line"", ""speaker"": ""broken_recording"", ""text"": ""...Find the Witness... Don't trust the memories they give you..."" }
             ] },
             { ""id"": ""review.survivor"", ""stage"": ""act1.stretch1"", ""hook"": ""before"", ""steps"": [
                 { ""kind"": ""line"", ""speaker"": ""survivor"", ""direction"": ""Taps his temple, almost smiling."",
@@ -170,13 +222,13 @@ namespace KageEditor
             return cam;
         }
 
-        static string Shot(Camera cam, Hud hud, DialogueBoxView? view, StoryPortraits portraits, string dir, string name)
+        static string Shot(Camera cam, Hud hud, DialogueBoxView? view, StoryPortraits portraits, string dir, string name, Action each = null)
         {
             var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
             rt.Create();
             cam.targetTexture = rt;
             cam.aspect = W / (float)H;
-            for (int i = 0; i < 20; i++) hud.SetDialogue(view, portraits);     // the box settles in (its fade and the portraits' light)
+            for (int i = 0; i < 20; i++) { hud.SetDialogue(view, portraits); each?.Invoke(); }     // the box settles in (its fade and the portraits' light)
             Canvas.ForceUpdateCanvases();
             cam.Render();
             var prev = RenderTexture.active;
