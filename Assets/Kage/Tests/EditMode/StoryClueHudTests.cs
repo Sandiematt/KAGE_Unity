@@ -99,6 +99,88 @@ namespace Kage.Tests
             Assert.IsNull(_hud.DocumentKind);
         }
 
+        // ---------------- the archive documents (SAN-150) ----------------
+
+        static StoryScenePlayer ArchivePlayer(string clue)
+        {
+            var script = StoryScripts.Main;
+            return new StoryScenePlayer(script, script.ClueScene("act1.stretch4", clue), null);
+        }
+
+        [TestCase("marks", ClueKind.SwordMarks)]
+        [TestCase("report", ClueKind.Report)]
+        [TestCase("recording", ClueKind.Recording)]
+        public void An_archive_clues_document_shows_as_its_own_kind_in_place_of_the_dialogue_box(string clue, ClueKind kind)
+        {
+            Show(ArchivePlayer(clue));
+            Assert.IsTrue(_hud.DocumentShowing);
+            Assert.AreEqual(kind, _hud.DocumentKind);
+            Assert.IsFalse(_hud.DialogueShowing);
+        }
+
+        [Test]
+        public void The_pillars_two_cuts_trace_in_one_after_the_other_and_both_stay_cut()
+        {
+            var p = ArchivePlayer("marks");
+            SwordMarksDocument marks = null;
+            int firstStartsAt = -1, firstDoneAt = -1, secondStartsAt = -1, secondDoneAt = -1;
+            for (int f = 0; f < 150; f++)
+            {
+                _hud.SetDialogue(p.View(InputDeviceKind.Keyboard), null);
+                marks ??= _hud.DocumentArtShowing as SwordMarksDocument;
+                Assert.IsNotNull(marks, "the pillar's art is up");
+                float a = marks.Traced(0), b = marks.Traced(1);
+                if (firstStartsAt < 0 && a > 0f) firstStartsAt = f;
+                if (firstDoneAt < 0 && a >= 1f) firstDoneAt = f;
+                if (secondStartsAt < 0 && b > 0f) secondStartsAt = f;
+                if (secondDoneAt < 0 && b >= 1f) secondDoneAt = f;
+                Assert.That(b, Is.InRange(0f, 1f));
+                if (b > 0f) Assert.AreEqual(1f, a, "the second cut starts only once the first is all the way in");
+            }
+            Assert.That(firstStartsAt, Is.GreaterThanOrEqualTo(0), "the first cut traces in");
+            Assert.Greater(firstDoneAt, firstStartsAt, "it takes a moment, not a frame");
+            Assert.GreaterOrEqual(secondStartsAt, firstDoneAt, "then the second");
+            Assert.Greater(secondDoneAt, secondStartsAt);
+            Assert.AreEqual(1f, marks.Traced(0));
+            Assert.AreEqual(1f, marks.Traced(1), "both cuts are in well within five seconds");
+        }
+
+        [Test]
+        public void The_pillars_cuts_start_over_when_the_document_opens_again()
+        {
+            for (int i = 0; i < 100; i++) _hud.SetDialogue(ArchivePlayer("marks").View(InputDeviceKind.Keyboard), null);
+            Assert.AreEqual(1f, ((SwordMarksDocument)_hud.DocumentArtShowing).Traced(1));
+            _hud.SetDialogue(null, null);
+            _hud.SetDialogue(ArchivePlayer("marks").View(InputDeviceKind.Keyboard), null);
+            Assert.AreEqual(0f, ((SwordMarksDocument)_hud.DocumentArtShowing).Traced(0), "a fresh document: the cuts are not in yet");
+        }
+
+        [Test]
+        public void The_reports_readable_fragments_come_up_in_order_among_the_blacked_out_lines()
+        {
+            var p = ArchivePlayer("report");
+            for (int i = 0; i < 3; i++) _hud.SetDialogue(p.View(InputDeviceKind.Keyboard), null);
+            var report = (ReportDocument)_hud.DocumentArtShowing;
+            CollectionAssert.IsEmpty(report.ReadableLines, "nothing legible at the start");
+            p.Update(0.3f);
+            for (int i = 0; i < 3; i++) _hud.SetDialogue(p.View(InputDeviceKind.Keyboard), null);
+            Assert.AreEqual("Operation —", report.ReadableLines[0], "the first fragment comes first");
+            p.Advance();
+            for (int i = 0; i < 3; i++) _hud.SetDialogue(p.View(InputDeviceKind.Keyboard), null);
+            CollectionAssert.AreEqual(new[] { "Operation —", "subject: REM", "Core access: SEALED", "witnesses: none" }, report.ReadableLines);
+            Assert.Greater(report.RedactedLines, 4, "most of the report is blacked out");
+        }
+
+        [Test]
+        public void Takashis_recorder_shows_its_waveform_in_gold_and_the_broken_recorder_in_violet()
+        {
+            Show(ArchivePlayer("recording"));
+            var gold = (RecordingDocument)_hud.DocumentArtShowing;
+            Assert.AreEqual(KMath.Hex("#c9a45c"), gold.WaveformTint);
+            Show(Player("recording"));
+            Assert.AreEqual(KMath.Hex("#9b6bff"), ((RecordingDocument)_hud.DocumentArtShowing).WaveformTint, "the same machine art, recoloured by the speaker's data");
+        }
+
         [Test]
         public void The_clue_prompt_shows_its_label_while_Kage_is_near_and_goes_when_he_is_not()
         {

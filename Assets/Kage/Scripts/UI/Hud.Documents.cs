@@ -24,6 +24,8 @@ namespace Kage
 
         /// <summary>A clue document is on screen.</summary>
         public bool DocumentShowing => _doc != null && _doc.gameObject.activeSelf;
+        /// <summary>The art drawing the document on screen (SAN-150: tests and renders read what it has drawn); null when none shows.</summary>
+        public DocumentArt DocumentArtShowing => DocumentShowing ? _docArt : null;
         /// <summary>What the document on screen is drawn as; null when none shows or its clue has no kind.</summary>
         public ClueKind? DocumentKind => DocumentShowing ? _docKind : null;
         ClueKind? _docKind;
