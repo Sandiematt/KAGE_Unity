@@ -29,6 +29,55 @@
         { "kind": "cue", "cue": "turn", "who": "kage", "face": 1 },
         { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
+    },
+
+    {
+      "id": "prologue.1.hollow_meeting",
+      "stage": "prologue.1",
+      "hook": "encounterStart",
+      "encounter": 1,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "hollow" ] },
+        { "kind": "cue", "cue": "prop", "prop": "hollow_ash", "state": "gather" },
+        { "kind": "cue", "cue": "turn", "who": "hollow", "face": -1 },
+        { "kind": "line", "speaker": "kage", "direction": "Purple ash swirls together on the road, forming a dark, shadowy figure. The Hollow raises its weapon and copies Kage's exact fighting stance.",
+          "text": "What is that thing? It's standing just like me…" },
+        { "kind": "line", "speaker": "hollow", "direction": "A cracked whisper, in Kage's own voice.",
+          "text": "…Rem… where are you…" },
+        { "kind": "line", "speaker": "kage",
+          "text": "That's my voice. Those are my words, from this morning." },
+        { "kind": "line", "speaker": "hollow",
+          "text": "…where… am I…" },
+        { "kind": "line", "speaker": "kage", "direction": "Kage draws Kagetsu.",
+          "text": "Whatever you are, you don't get to wear my face." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "prologue.1.hollow_shade",
+      "stage": "prologue.1",
+      "hook": "encounterStart",
+      "encounter": 2,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "line", "speaker": "kage",
+          "text": "Another one, and faster. As if it learned from the first." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "prologue.1.last_hollow",
+      "stage": "prologue.1",
+      "hook": "encounterEnd",
+      "encounter": 2,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "line", "speaker": "kage",
+          "text": "It wasn't human. It felt like a broken piece of a memory. The trail of purple ash leads toward the outer gates of Yomi. Someone out there has to know where Rem went." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
     }
   ],
 

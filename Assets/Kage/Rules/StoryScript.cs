@@ -19,6 +19,10 @@ namespace Kage.Rules
         After,
         /// <summary>On a road, when Kage reaches <see cref="StoryScene.at"/> metres outside an encounter (the Survivor at a road start, a clue, the Hollow meeting).</summary>
         Road,
+        /// <summary>On a road, when the first wave of <see cref="StoryScene.encounter"/> has appeared and before it fights (the Hollow meeting).</summary>
+        EncounterStart,
+        /// <summary>On a road, when the last foe of <see cref="StoryScene.encounter"/> has fallen and its gate has opened (the Prologue's closing line).</summary>
+        EncounterEnd,
     }
 
     /// <summary>What one step of a scene is.</summary>
@@ -154,6 +158,8 @@ namespace Kage.Rules
         public StoryHook hook;
         /// <summary>A <see cref="StoryHook.Road"/> scene's road position, in metres from the road's left end.</summary>
         public double at;
+        /// <summary>The road's encounter (1-based, in road order) that an <see cref="StoryHook.EncounterStart"/> or <see cref="StoryHook.EncounterEnd"/> scene belongs to.</summary>
+        public int encounter;
         public StoryStep[] steps = new StoryStep[0];
 
         /// <summary>The scene's staging cues from step <paramref name="from"/> on, in order: what skipping the scene there still applies.</summary>
@@ -247,6 +253,13 @@ namespace Kage.Rules
             return null;
         }
 
+        /// <summary>The scene that plays at <paramref name="hook"/> (<see cref="StoryHook.EncounterStart"/> or <see cref="StoryHook.EncounterEnd"/>) of the stage's <paramref name="encounter"/> (1-based), or null.</summary>
+        public StoryScene EncounterScene(string stageId, StoryHook hook, int encounter)
+        {
+            foreach (var sc in scenes) if (sc != null && sc.stage == stageId && sc.hook == hook && sc.encounter == encounter) return sc;
+            return null;
+        }
+
         /// <summary>The stage's road-position scenes, nearest the road's start first.</summary>
         public List<StoryScene> RoadScenes(string stageId)
         {
@@ -261,9 +274,10 @@ namespace Kage.Rules
         /// at most one scene per before/after hook; every step has what its kind needs; every speaker a line or a cue names exists; every
         /// speaker has a name and a portrait source; every fight line names a speaker, a trigger target and text.
         /// </summary>
-        public List<string> Problems(Func<string, bool> stageExists = null)
+        public List<string> Problems(Func<string, bool> stageExists = null, Func<string, int> encounterCount = null)
         {
             stageExists = stageExists ?? (id => GameRules.Stage(id) != null);
+            encounterCount = encounterCount ?? (id => StretchData.FromId(id)?.Encounters.Length ?? 0);
             var p = new List<string>();
             var speakerIds = new HashSet<string>();
             foreach (var sp in speakers)
@@ -287,7 +301,14 @@ namespace Kage.Rules
                 string who = "scene " + sc.id;
                 if (!sceneIds.Add(sc.id)) p.Add(who + ": the id is used twice");
                 if (string.IsNullOrEmpty(sc.stage) || !stageExists(sc.stage)) p.Add($"{who}: no stage '{sc.stage}'");
-                if (sc.hook != StoryHook.Road && !hooks.Add(sc.stage + "/" + sc.hook)) p.Add($"{who}: stage {sc.stage} already has a {sc.hook} scene");
+                bool atEncounter = sc.hook == StoryHook.EncounterStart || sc.hook == StoryHook.EncounterEnd;
+                if (sc.hook != StoryHook.Road && !hooks.Add(sc.stage + "/" + sc.hook + (atEncounter ? "/" + sc.encounter : "")))
+                    p.Add($"{who}: stage {sc.stage} already has a {sc.hook} scene" + (atEncounter ? $" for encounter {sc.encounter}" : ""));
+                if (atEncounter)
+                {
+                    if (sc.encounter < 1) p.Add($"{who}: a {sc.hook} scene needs an encounter (1 or more)");
+                    else if (!string.IsNullOrEmpty(sc.stage) && stageExists(sc.stage) && sc.encounter > encounterCount(sc.stage)) p.Add($"{who}: stage {sc.stage} has no encounter {sc.encounter}");
+                }
                 if (sc.hook == StoryHook.Road && sc.at < 0) p.Add(who + ": a road position before the road's start");
                 if (sc.steps.Length == 0) p.Add(who + ": no steps");
                 for (int i = 0; i < sc.steps.Length; i++)

@@ -316,7 +316,7 @@ namespace Kage
             if (f == null) return;
             f.Dismiss();
             _ctx.Fighters.Remove(f);
-            Object.Destroy(f.gameObject);
+            Discard(f.gameObject);
         }
 
         int LiveFoes()
@@ -324,6 +324,12 @@ namespace Kage
             int n = 0;
             foreach (var f in _foes) if (!f.extra && f.fighter != null && f.fighter.state != FState.KO) n++;
             return n;
+        }
+
+        /// <summary>Takes a fighter's object away: at the end of the frame in play, at once in edit mode (headless tests step a stretch there).</summary>
+        static void Discard(GameObject go)
+        {
+            if (Application.isPlaying) Object.Destroy(go); else Object.DestroyImmediate(go);
         }
 
         void RemoveCorpses()
@@ -339,7 +345,7 @@ namespace Kage
                 _foes.RemoveAt(i);
                 f.Dismiss();
                 _ctx.Fighters.Remove(f);
-                Object.Destroy(f.gameObject);
+                Discard(f.gameObject);
             }
         }
     }

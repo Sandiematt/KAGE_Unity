@@ -51,6 +51,20 @@ namespace Kage
         /// <summary>Casts <paramref name="f"/> as <paramref name="speakerId"/>.</summary>
         public void Cast(string speakerId, Fighter f) { if (f != null) _cast[speakerId] = f; }
 
+        /// <summary>
+        /// Casts, as each speaker of <paramref name="script"/> whose portrait is a rig of another character than its own id, whichever fighter of
+        /// that character stands in the stage (the Hollow speaker is the tutorial Hollow on the road). Resolved when a cue needs the fighter.
+        /// </summary>
+        public void CastCharacters(StoryScript script)
+        {
+            if (script == null) return;
+            foreach (var sp in script.speakers)
+                if (sp != null && sp.portrait != null && sp.portrait.kind == PortraitKind.Rig && !string.IsNullOrEmpty(sp.portrait.character) && sp.portrait.character != sp.id)
+                    _castCharacter[sp.id] = sp.portrait.character;
+        }
+
+        readonly Dictionary<string, string> _castCharacter = new();
+
         /// <summary>Casts the non-fighting <paramref name="actor"/> as <paramref name="speakerId"/>.</summary>
         public void CastActor(string speakerId, StoryActor actor) { if (actor != null) _actors[speakerId] = actor; }
 
@@ -63,7 +77,8 @@ namespace Kage
         {
             if (string.IsNullOrEmpty(speakerId)) return null;
             if (_cast.TryGetValue(speakerId, out var f) && f != null) return f;
-            foreach (var g in _ctx.Fighters) if (g != null && g.CharacterId == speakerId) return g;
+            string character = _castCharacter.TryGetValue(speakerId, out var c) ? c : speakerId;
+            foreach (var g in _ctx.Fighters) if (g != null && g.CharacterId == character) return g;
             return null;
         }
 
