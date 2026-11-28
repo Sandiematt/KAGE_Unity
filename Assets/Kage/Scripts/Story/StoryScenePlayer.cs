@@ -46,8 +46,14 @@ namespace Kage
         public string caption;
         /// <summary>0..1 through the card's hold.</summary>
         public float videoProgress;
-        // ---- a document ----
+        // ---- a document (SAN-143): its words and caption reuse text and direction, its revealed part shown, the whole of it done as lineDone ----
         public string clue;
+        /// <summary>What the document is drawn as; null when the stage's road has no such clue (the HUD draws plain paper).</summary>
+        public ClueKind? clueKind;
+        /// <summary>The clue's label on the road ("A broken recording").</summary>
+        public string clueLabel;
+        /// <summary>The waveform colour of a recording ("#rrggbb", from its speaker's machine), or null.</summary>
+        public string documentColour;
         // ---- the controls, from the key bindings of the device used last ----
         public string advanceKey, skipKey;
 
@@ -65,6 +71,8 @@ namespace Kage
     {
         /// <summary>Characters revealed per second: quick, so a line reads at once.</summary>
         public const float RevealPerSecond = 60f;
+        /// <summary>A recording's line is typed out slowly, a letter's handwriting appears quickly (SAN-143).</summary>
+        public const float RecordingTypePerSecond = 24f, DocumentRevealPerSecond = 80f;
 
         readonly StoryScript _script;
         readonly IStoryStager _stager;
@@ -132,8 +140,28 @@ namespace Kage
         }
 
         int Length => Step != null && Step.text != null ? Step.text.Length : 0;
-        int Shown => Mathf.Min(Length, Mathf.FloorToInt(_t * RevealPerSecond));
-        public bool LineDone => Step != null && Step.kind == StoryStepKind.Line && Shown >= Length;
+        int Shown => Mathf.Min(Length, Mathf.FloorToInt(_t * Rate));
+        /// <summary>A line's reveal is done (and its continue marker shows), or a document's words are all out.</summary>
+        public bool LineDone => Step != null && (Step.kind == StoryStepKind.Line || Step.kind == StoryStepKind.Document) && Shown >= Length;
+
+        float Rate
+        {
+            get
+            {
+                if (Step == null || Step.kind != StoryStepKind.Document) return RevealPerSecond;
+                return ClueKindOf(Step.clue) == ClueKind.Recording ? RecordingTypePerSecond : DocumentRevealPerSecond;
+            }
+        }
+
+        /// <summary>What the clue <paramref name="clueId"/> of this scene's stage road is drawn as; null when the road has no such clue.</summary>
+        ClueKind? ClueKindOf(string clueId) => ClueOf(clueId)?.Kind;
+
+        StretchClue ClueOf(string clueId)
+        {
+            var clues = StretchData.FromId(Scene.stage)?.Clues;
+            if (clues != null) foreach (var c in clues) if (c.Id == clueId) return c;
+            return null;
+        }
 
         /// <summary>Confirm or Attack: finishes the line's reveal, or moves on (a line once revealed, a video card, a document).</summary>
         public void Advance()
@@ -143,11 +171,11 @@ namespace Kage
             switch (st.kind)
             {
                 case StoryStepKind.Line:
-                    if (!LineDone) { _t = (Length + 1) / RevealPerSecond; return; }
+                case StoryStepKind.Document:
+                    if (!LineDone) { _t = (Length + 1) / Rate; return; }
                     Next();
                     break;
                 case StoryStepKind.Video:
-                case StoryStepKind.Document:
                     Next();
                     break;
             }
@@ -201,8 +229,17 @@ namespace Kage
                     v.videoProgress = st.seconds > 0 ? Mathf.Clamp01(_t / (float)st.seconds) : 1f;
                     break;
                 case StoryStepKind.Document:
+                    var clue = ClueOf(st.clue);
+                    var machine = _script.Speaker(st.speaker);
                     v.kind = DialogueKind.Document;
                     v.clue = st.clue;
+                    v.clueKind = clue?.Kind;
+                    v.clueLabel = clue?.Label;
+                    v.documentColour = machine != null && machine.portrait != null && machine.portrait.kind == PortraitKind.Machine ? machine.portrait.colour : null;
+                    v.text = st.text ?? "";
+                    v.shown = Shown;
+                    v.direction = string.IsNullOrWhiteSpace(st.direction) ? null : st.direction;
+                    v.lineDone = LineDone;
                     break;
                 default:
                     v.kind = DialogueKind.Staging;
