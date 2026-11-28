@@ -129,6 +129,7 @@ namespace Kage
         public void Update(float dt)
         {
             if (_releasePending && Scene == null) Release();
+            _stager?.Tick(dt);
             if (Scene == null) return;
             HoldAll();
             Scene.Update(dt);

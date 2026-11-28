@@ -46,7 +46,7 @@ namespace Kage
                 switch (sp.portrait.kind)
                 {
                     case PortraitKind.Rig:
-                        var def = _defOf?.Invoke(sp.portrait.character) ?? CharacterCatalog.Get(sp.portrait.character);
+                        var def = _defOf?.Invoke(sp.portrait.character) ?? DefOf(sp.portrait.character);
                         if (def != null) t = Render(def, sp.Left ? 1f : -1f);
                         break;
                     case PortraitKind.Card:
@@ -58,6 +58,10 @@ namespace Kage
             return t;
         }
 
+        /// <summary>The character a rig portrait draws: the fight catalog's, or a speaker who never fights (the Survivor, SAN-136).</summary>
+        public static CharacterDef DefOf(string characterId) =>
+            CharacterCatalog.Get(characterId) ?? (characterId == Survivor.Id ? Survivor.Def() : null);
+
         /// <summary>A machine portrait's waveform colour, or null for any other speaker.</summary>
         public Color? MachineColour(string speakerId)
         {
@@ -68,7 +72,8 @@ namespace Kage
 
         /// <summary>
         /// Draws <paramref name="def"/> head and shoulders, facing <paramref name="face"/> (Kage on the left looks right, into the box).
-        /// The fighter stands in its reference pose (<see cref="Fighter.ResetForRound"/>) for the one frame of the render.
+        /// A fighter stands in its reference pose (<see cref="Fighter.ResetForRound"/>) for the one frame of the render; a speaker who never
+        /// fights (<see cref="CharacterFlags.NonFighter"/>) stands as a <see cref="StoryActor"/>.
         /// </summary>
         public static RenderTexture Render(CharacterDef def, float face)
         {
@@ -79,13 +84,25 @@ namespace Kage
             GameObject camGo = null;
             try
             {
-                var fight = new FightBuilder(root.transform, 3, manualClock: false);
-                fight.Context.Bounds.Set(StudioX - StageBounds.DefaultHalf, StudioX + StageBounds.DefaultHalf);
-                var f = fight.Spawn(def, 0, HeldInput.Instance);
-                f.ResetForRound(StudioX, face);
-                if (f.rb != null) f.rb.simulated = false;
-                var head = f.rig != null ? f.rig.Bone(B.Head) : null;
-                foreach (var r in f.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = Layer;
+                Transform head;
+                GameObject drawn;
+                if ((def.flags & CharacterFlags.NonFighter) != 0)
+                {
+                    var a = StoryActor.Spawn(root.transform, def, StudioX, 0f, face);
+                    head = a.Rig != null ? a.Rig.Bone(B.Head) : null;
+                    drawn = a.gameObject;
+                }
+                else
+                {
+                    var fight = new FightBuilder(root.transform, 3, manualClock: false);
+                    fight.Context.Bounds.Set(StudioX - StageBounds.DefaultHalf, StudioX + StageBounds.DefaultHalf);
+                    var f = fight.Spawn(def, 0, HeldInput.Instance);
+                    f.ResetForRound(StudioX, face);
+                    if (f.rb != null) f.rb.simulated = false;
+                    head = f.rig != null ? f.rig.Bone(B.Head) : null;
+                    drawn = f.gameObject;
+                }
+                foreach (var r in drawn.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = Layer;
 
                 camGo = new GameObject("StoryPortraitCamera") { hideFlags = HideFlags.HideAndDontSave };
                 var cam = camGo.AddComponent<Camera>();

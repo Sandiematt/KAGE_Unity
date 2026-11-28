@@ -61,6 +61,7 @@ namespace KageEditor
                 var samplePortraits = new StoryPortraits(sample, id => id == KageCharacter.Id ? KageCharacter.Def(save) : null);
                 samplePortraits.Get("kage");
                 samplePortraits.Get("kuroe");
+                samplePortraits.Get("survivor");
 
                 var cam = BuildCamera();
                 var world = new GameObject("ReviewWorld");
@@ -111,6 +112,10 @@ namespace KageEditor
                 written.Add(Shot(cam, hud, d2.View(InputDeviceKind.Keyboard), samplePortraits, outDir, "san135_dialogue_kuroe_speaks.png"));
                 d2.Advance(); d2.Advance();
                 written.Add(Shot(cam, hud, d2.View(InputDeviceKind.Keyboard), samplePortraits, outDir, "san135_dialogue_kage_answers.png"));
+                var d3 = new StoryDirector(ctx, sample, "act1.stretch1");
+                d3.TitleCardDone();
+                d3.Advance();
+                written.Add(Shot(cam, hud, d3.View(InputDeviceKind.Keyboard), samplePortraits, outDir, "san135_dialogue_survivor_speaks.png"));
                 portraits.Dispose();
                 samplePortraits.Dispose();
             }
@@ -127,6 +132,10 @@ namespace KageEditor
                 { ""kind"": ""line"", ""speaker"": ""kuroe"", ""direction"": ""Kuroe brushes red ink over names on a notice board. She doesn't turn around."",
                   ""text"": ""If you're here to report a neighbour, the line starts tomorrow."" },
                 { ""kind"": ""line"", ""speaker"": ""kage"", ""text"": ""I'm not reporting anyone. I'm looking for someone."" }
+            ] },
+            { ""id"": ""review.survivor"", ""stage"": ""act1.stretch1"", ""hook"": ""before"", ""steps"": [
+                { ""kind"": ""line"", ""speaker"": ""survivor"", ""direction"": ""Taps his temple, almost smiling."",
+                  ""text"": ""Oh, they took plenty. My name, my family, whatever I did in the war... all gone. I wake up, I keep this fire going, I sleep. It's a quiet life."" }
             ] } ] }");
             s.speakers = main.speakers;
             return s;

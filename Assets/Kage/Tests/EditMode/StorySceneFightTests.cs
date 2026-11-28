@@ -160,6 +160,61 @@ namespace Kage.Tests
             Assert.AreEqual("painted", stager.PropStates["notice_board"], "the prop ends in its final state");
         }
 
+        [Test]
+        public void Skipping_places_a_speaker_who_never_fights_where_the_scene_leaves_him()
+        {
+            var f = Build();
+            var actor = StoryActor.Spawn(_roots[0].transform, Survivor.Def(), -4f, 0f, 1f, ActorPose.Sit);
+            var stager = new FightStager(f.ctx, f.kage);
+            stager.CastActor("survivor", actor);
+            var s = StoryScript.Parse(@"{
+                ""speakers"": [
+                  { ""id"": ""kage"", ""name"": ""Kage"", ""portrait"": { ""kind"": ""rig"", ""character"": ""kage"" } },
+                  { ""id"": ""survivor"", ""name"": ""The Survivor"", ""portrait"": { ""kind"": ""rig"", ""character"": ""survivor"" } }
+                ],
+                ""scenes"": [ { ""id"": ""s"", ""stage"": ""act1.stretch1"", ""hook"": ""before"", ""steps"": [
+                    { ""kind"": ""line"", ""speaker"": ""survivor"", ""text"": ""Hold on. Hold on, I'm coming with you."" },
+                    { ""kind"": ""cue"", ""cue"": ""stand"", ""who"": ""survivor"" },
+                    { ""kind"": ""cue"", ""cue"": ""enter"", ""who"": ""survivor"", ""x"": -2.5, ""face"": 1 },
+                    { ""kind"": ""cue"", ""cue"": ""frame"", ""speakers"": [ ""kage"", ""survivor"" ] }
+                ] } ] }");
+            var d = new StoryDirector(f.ctx, s, "act1.stretch1", stager: stager);
+            d.TitleCardDone();
+            Assert.AreEqual(ActorPose.Sit, actor.State, "he sits until the scene says otherwise");
+            d.Skip();
+            Assert.AreEqual(ActorPose.Stand, actor.State, "on his feet");
+            Assert.AreEqual(-2.5f, actor.X, 1e-4f, "where the walk would have ended");
+            Assert.AreEqual(1f, actor.Facing);
+            Assert.IsFalse(actor.Busy, "placed at once, not walking");
+            CollectionAssert.DoesNotContain(f.ctx.Fighters, actor.GetComponent<Fighter>(), "still no fighter");
+        }
+
+        [Test]
+        public void A_walk_in_holds_the_scene_until_the_speaker_arrives()
+        {
+            var f = Build();
+            var actor = StoryActor.Spawn(_roots[0].transform, Survivor.Def(), -4f, 0f, 1f);
+            var stager = new FightStager(f.ctx, f.kage);
+            stager.CastActor("survivor", actor);
+            var s = StoryScript.Parse(@"{
+                ""speakers"": [ { ""id"": ""kage"", ""name"": ""Kage"", ""portrait"": { ""kind"": ""rig"", ""character"": ""kage"" } },
+                                { ""id"": ""survivor"", ""name"": ""The Survivor"", ""portrait"": { ""kind"": ""rig"", ""character"": ""survivor"" } } ],
+                ""scenes"": [ { ""id"": ""w"", ""stage"": ""act1.stretch1"", ""hook"": ""before"", ""steps"": [
+                    { ""kind"": ""cue"", ""cue"": ""enter"", ""who"": ""survivor"", ""x"": -3.15 },
+                    { ""kind"": ""line"", ""speaker"": ""survivor"", ""text"": ""Ha! That part I'll remember."" }
+                ] } ] }");
+            var d = new StoryDirector(f.ctx, s, "act1.stretch1", stager: stager);
+            d.TitleCardDone();
+            Assert.AreEqual(DialogueKind.Staging, d.View(InputDeviceKind.Keyboard).Value.kind, "no line while he walks");
+            for (int i = 0; i < 60 * 3 && d.View(InputDeviceKind.Keyboard).Value.kind == DialogueKind.Staging; i++)
+            {
+                actor.Tick(Dt);
+                d.Update(Dt);
+            }
+            Assert.AreEqual(DialogueKind.Line, d.View(InputDeviceKind.Keyboard).Value.kind, "the line once he has arrived");
+            Assert.AreEqual(-3.15f, actor.X, 0.05f);
+        }
+
         // ---------------- the event stream and the seen-once rule ----------------
 
         [Test]

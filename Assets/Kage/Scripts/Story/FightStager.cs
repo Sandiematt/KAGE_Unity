@@ -7,7 +7,9 @@ namespace Kage
 {
     /// <summary>
     /// Stages a story scene's cues on the fighters of a stage (SAN-135): the stage world's stager, and the headless tests'. A speaker is
-    /// the fighter cast for it (<see cref="Cast"/>; Kage is always cast), or else the fighter whose character id is the speaker's id.
+    /// the fighter cast for it (<see cref="Cast"/>; Kage is always cast), or else the fighter whose character id is the speaker's id. A speaker
+    /// who never fights (the Survivor, SAN-136) is a <see cref="StoryActor"/> cast with <see cref="CastActor"/>: an enter cue walks him there
+    /// (the scene waits for the walk), sit and stand play his poses, a turn turns him; skipping places him at once in his final pose.
     /// <list type="bullet">
     /// <item><b>Enter</b>: the speaker stands at x (facing the cue's face when given). <b>Turn</b>: the speaker faces left or right.
     /// <b>Leave</b>: the speaker is taken off the stage.</item>
@@ -24,6 +26,7 @@ namespace Kage
         readonly FightContext _ctx;
         readonly CameraRig _cam;
         readonly Dictionary<string, Fighter> _cast = new();
+        readonly Dictionary<string, StoryActor> _actors = new();
         bool _framing;
 
         /// <summary>The state each prop was last given ("gate" → "open").</summary>
@@ -48,6 +51,13 @@ namespace Kage
         /// <summary>Casts <paramref name="f"/> as <paramref name="speakerId"/>.</summary>
         public void Cast(string speakerId, Fighter f) { if (f != null) _cast[speakerId] = f; }
 
+        /// <summary>Casts the non-fighting <paramref name="actor"/> as <paramref name="speakerId"/>.</summary>
+        public void CastActor(string speakerId, StoryActor actor) { if (actor != null) _actors[speakerId] = actor; }
+
+        /// <summary>The actor that plays <paramref name="speakerId"/>, or null.</summary>
+        public StoryActor ActorFor(string speakerId) =>
+            !string.IsNullOrEmpty(speakerId) && _actors.TryGetValue(speakerId, out var a) && a != null ? a : null;
+
         /// <summary>The fighter that plays <paramref name="speakerId"/> in this stage, or null when the speaker isn't there.</summary>
         public Fighter Resolve(string speakerId)
         {
@@ -60,6 +70,8 @@ namespace Kage
         public float Apply(StoryStep cue, bool instant)
         {
             if (cue == null) return 0f;
+            var actor = cue.cue == StagingCueKind.Frame || cue.cue == StagingCueKind.Prop ? null : ActorFor(cue.who);
+            if (actor != null) return ApplyActor(actor, cue, instant);
             switch (cue.cue)
             {
                 case StagingCueKind.Enter:
@@ -111,6 +123,62 @@ namespace Kage
             return 0f;
         }
 
+        /// <summary>A cue on a speaker who never fights; returns the seconds the scene waits (a walk, a pose's blend).</summary>
+        float ApplyActor(StoryActor a, StoryStep cue, bool instant)
+        {
+            switch (cue.cue)
+            {
+                case StagingCueKind.Enter:
+                {
+                    if (!a.gameObject.activeSelf) a.gameObject.SetActive(true);
+                    float x = (float)(cue.x ?? a.X);
+                    float face = cue.face != 0 ? cue.face : a.Facing;
+                    if (instant) { a.Place(x, face, ActorPose.Stand); return 0f; }
+                    float seconds = Mathf.Abs(x - a.X) / StoryActor.WalkSpeed;
+                    a.WalkTo(x);
+                    if (cue.face != 0) _pendingFace[a] = cue.face;
+                    return seconds;
+                }
+                case StagingCueKind.Turn:
+                    if (cue.face == 0) return 0f;
+                    if (instant) { a.Place(a.X, cue.face, a.State); return 0f; }
+                    a.Face(cue.face);
+                    return StoryActor.TurnSeconds;
+                case StagingCueKind.Leave:
+                    if (a.gameObject.activeSelf) a.gameObject.SetActive(false);
+                    return 0f;
+                case StagingCueKind.Sit:
+                case StagingCueKind.Stand:
+                {
+                    var pose = cue.cue == StagingCueKind.Sit ? ActorPose.Sit : ActorPose.Stand;
+                    Poses[cue.who] = cue.cue;
+                    if (instant) { a.Place(a.X, a.Facing, pose); return 0f; }
+                    a.Play(pose);
+                    return StoryActor.RiseSeconds * 2f;
+                }
+                default:
+                    Poses[cue.who] = cue.cue;       // a kneel: the actors have no kneeling pose yet
+                    return 0f;
+            }
+        }
+
+        readonly Dictionary<StoryActor, int> _pendingFace = new();
+
+        /// <summary>Turns an actor that walked in to the face its enter cue asked for, once the walk is done (call each frame).</summary>
+        public void Tick(float dt)
+        {
+            if (_pendingFace.Count == 0) return;
+            List<StoryActor> done = null;
+            foreach (var kv in _pendingFace)
+                if (kv.Key == null || !kv.Key.Busy) (done ??= new List<StoryActor>()).Add(kv.Key);
+            if (done == null) return;
+            foreach (var a in done)
+            {
+                if (a != null) a.Face(_pendingFace[a]);
+                _pendingFace.Remove(a);
+            }
+        }
+
         /// <summary>Frames the speakers who stand in the stage; none gives the camera back to play.</summary>
         void Frame(string[] speakers)
         {
@@ -120,11 +188,14 @@ namespace Kage
                 foreach (var id in speakers)
                 {
                     var f = Resolve(id);
-                    if (f == null) continue;
+                    var a = f == null ? ActorFor(id) : null;
+                    if (f == null && a == null) continue;
                     Framed.Add(id);
-                    minX = Mathf.Min(minX, f.Pos.x);
-                    maxX = Mathf.Max(maxX, f.Pos.x);
-                    top = Mathf.Max(top, f.Character != null ? f.Character.bodyScale : 1f);
+                    float x = f != null ? f.Pos.x : a.X;
+                    float scale = f != null ? (f.Character != null ? f.Character.bodyScale : 1f) : (a.Def != null ? a.Def.bodyScale : 1f);
+                    minX = Mathf.Min(minX, x);
+                    maxX = Mathf.Max(maxX, x);
+                    top = Mathf.Max(top, scale);
                 }
             if (_cam == null) return;
             if (Framed.Count == 0) { Release(); return; }

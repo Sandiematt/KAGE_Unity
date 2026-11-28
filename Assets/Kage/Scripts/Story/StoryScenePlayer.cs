@@ -13,6 +13,8 @@ namespace Kage
         float Apply(StoryStep cue, bool instant);
         /// <summary>The scene is over: give the camera back to play.</summary>
         void SceneOver();
+        /// <summary>One rendered frame of staging (a walk that ends in a turn), <paramref name="dt"/> unscaled seconds.</summary>
+        void Tick(float dt);
     }
 
     /// <summary>What the dialogue box shows now.</summary>
