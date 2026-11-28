@@ -1,0 +1,191 @@
+using System.Collections.Generic;
+using UnityEngine;
+using static Kage.Silhouettes;
+
+namespace Kage
+{
+    /// <summary>
+    /// Checkpoint Row (SAN-145; screenplay Act I Scene 1: "rusted checkpoints and shattered war banners"): road 2 and Garan's arena. An evening
+    /// sky a shade deeper than the districts', the first light drizzle; the Order's long wall line with watchtowers, a lit window in a few,
+    /// roofs behind it; on the road, rusted checkpoint gates with barrier poles, shattered crimson war banners with the Order's crest hanging
+    /// torn from their poles, stacked sandbags and hanging lanterns giving warm pools of light; packed earth and broken paving with puddles
+    /// catching the lanterns. Drizzle falls and lantern motes float. Palette: deep slate, rust, the banners' crimson and warm lantern light.
+    /// </summary>
+    public sealed class CheckpointRowBackdrop : ILocationPainter
+    {
+        public static readonly CheckpointRowBackdrop Instance = new();
+
+        public string Name => "CheckpointRow";
+
+        static readonly Color SkyTop = KMath.Hex("#0F1218"), SkyHigh = KMath.Hex("#181C24"), SkyMid = KMath.Hex("#252A33"),
+            SkyLow = KMath.Hex("#363B44"), Horizon = KMath.Hex("#4A4A4E"),
+            CloudC = KMath.Hex("#1A1E25"),
+            WallFar = KMath.Hex("#1C2027"), WallMid = KMath.Hex("#161A20"), Tower = KMath.Hex("#13161B"), TowerLight = KMath.Hex("#D69A52"),
+            Rust = KMath.Hex("#5E3826"), RustDark = KMath.Hex("#3C2519"), RustLit = KMath.Hex("#8A5536"),
+            PoleRed = KMath.Hex("#7A2A26"), PoleBone = KMath.Hex("#9C9585"),
+            Banner = KMath.Hex("#7E1F24"), BannerDark = KMath.Hex("#56151A"), Crest = KMath.Hex("#1A1C21"), CrestRing = KMath.Hex("#B9B3A6"),
+            Sandbag = KMath.Hex("#4B463B"), SandbagLit = KMath.Hex("#605A4C"), Wood = KMath.Hex("#2A2624"),
+            LanternC = KMath.Hex("#E7A452"),
+            Earth = KMath.Hex("#1E1F22"), EarthTop = KMath.Hex("#3C3B3A"), Paving = KMath.Hex("#4A4A4B"), Crack = KMath.Hex("#151618"), Puddle = KMath.Hex("#7C8592"),
+            Front = KMath.Hex("#0C0E11"), Drizzle = KMath.Hex("#A6B0BD"), Mote = KMath.Hex("#F0B868");
+
+        public void Paint(BackdropCanvas c)
+        {
+            // ---- sky: evening, deep slate, a low grey glow under the cloud ----
+            c.Sky(new[] { -6f, -0.3f, 0.7f, 1.8f, 3.2f, 5f, 14f }, new[] { Horizon, Horizon, SkyLow, SkyMid, SkyHigh, SkyTop, SkyTop });
+
+            // ---- far weather: low cloud and the grey veil of the drizzle ----
+            const BackdropLayer FW = BackdropLayer.FarWeather;
+            var clouds = new List<(Vector2[], Color)>();
+            for (int i = 0; i < 14; i++)
+            {
+                float cx = Mathf.Lerp(-18f, 18f, c.H(10 + i)), cy = 1.4f + c.H(20 + i) * 3.4f, w = 2.8f + c.H(30 + i) * 3.4f;
+                clouds.Add((Ellipse(new Vector2(cx, cy), w, 0.3f + 0.22f * c.H(40 + i), 26), CloudC.WithA(0.8f)));
+            }
+            c.Multi(FW, "LowCloud", clouds);
+            c.Band(FW, "Veil", -30f, 30f, -1f, 3f, SkyLow.WithA(0.35f), SkyLow.WithA(0f), 1);
+
+            // ---- far: the Order's long wall with watchtowers, roofs behind it ----
+            const BackdropLayer F = BackdropLayer.Far;
+            var wall = new List<(Vector2[], Color)>();
+            var lights = new List<(Vector2[], Color)>();
+            float x0 = c.From(F), x1 = c.To(F);
+            wall.Add((Range(x0, x1, 0.35f, 0.25f, 0.8f, 19, -3f, 1.2f), WallFar));                     // roofs behind the wall
+            wall.Add((Rect(x0, -3f, x1, 0.55f), WallMid));
+            for (float x = x0; x < x1; x += 0.22f) wall.Add((Rect(x, 0.55f, x + 0.12f, 0.66f), WallMid));    // crenels
+            int n = 0;
+            for (float x = x0 + 1f; x < x1; x += 3.4f + c.H(100 + n) * 2.6f, n++)
+            {
+                float h = 1.4f + c.H(120 + n) * 0.6f;
+                wall.Add((Rect(x - 0.24f, 0.4f, x + 0.24f, h), Tower));
+                wall.Add((new[] { new Vector2(x - 0.38f, h), new Vector2(x + 0.38f, h), new Vector2(x + 0.06f, h + 0.3f), new Vector2(x - 0.06f, h + 0.3f) }, Tower));
+                if (c.H(140 + n) < 0.6f) lights.Add((Rect(x - 0.05f, h - 0.32f, x + 0.05f, h - 0.2f), TowerLight.WithA(0.85f)));
+            }
+            c.Multi(F, "Wall", wall);
+            c.Multi(F, "TowerLights", lights, 1);
+
+            // ---- mid: a nearer stretch of wall and gatehouses, dark, with rain haze over the foot ----
+            const BackdropLayer M = BackdropLayer.Mid;
+            var mid = new List<(Vector2[], Color)>();
+            n = 0;
+            for (float x = c.From(M); x < c.To(M); x += 4.5f + c.H(200 + n) * 3f, n++)
+            {
+                float w = 2.2f + c.H(220 + n) * 1.6f, h = 0.9f + c.H(240 + n) * 0.5f;
+                mid.Add((Rect(x, -2f, x + w, h), Tower));
+                mid.Add((new[] { new Vector2(x - 0.2f, h), new Vector2(x + w + 0.2f, h), new Vector2(x + w * 0.5f + 0.15f, h + 0.45f), new Vector2(x + w * 0.5f - 0.15f, h + 0.45f) }, Tower));
+                mid.Add((Rect(x + w * 0.5f - 0.3f, -2f, x + w * 0.5f + 0.3f, h * 0.55f), Color.Lerp(Tower, Color.black, 0.4f)));     // the gate arch
+            }
+            c.Multi(M, "Gatehouses", mid);
+            c.Band(M, "RainHaze", c.From(M), c.To(M), -0.2f, 0.9f, SkyLow.WithA(0.5f), SkyLow.WithA(0f), 1);
+
+            // ---- floor: packed earth, broken paving, puddles catching the lanterns ----
+            const BackdropLayer FL = BackdropLayer.Floor;
+            float fx0 = c.SpanStart - 25f, fx1 = c.SpanEnd + 25f;
+            c.Band(FL, "Earth", fx0, fx1, -9f, 0f, Earth, EarthTop);
+            var floor = new List<(Vector2[], Color)> { (Rect(fx0, -0.02f, fx1, 0.02f), Paving) };
+            n = 0;
+            for (float x = fx0; x < fx1; x += 0.7f + c.H(300 + n) * 1.6f, n++)
+            {
+                if (c.H(320 + n) < 0.5f) floor.Add((Rect(x, -0.18f - c.H(340 + n) * 0.5f, x + 0.5f + c.H(360 + n) * 0.6f, -0.1f - c.H(340 + n) * 0.5f), Paving.WithA(0.7f)));
+                if (c.H(380 + n) < 0.3f) floor.Add((Line(new Vector2(x, -0.05f), new Vector2(x + 0.4f, -0.5f), 0.02f), Crack));
+                if (c.H(400 + n) < 0.22f) floor.Add((Ellipse(new Vector2(x, -0.3f - c.H(420 + n) * 0.6f), 0.35f + c.H(440 + n) * 0.4f, 0.03f, 16), Puddle.WithA(0.32f)));
+            }
+            c.Multi(FL, "Paving", floor, 1);
+
+            // ---- near: checkpoint gates, barrier poles, war banners, sandbags, lanterns ----
+            const BackdropLayer N = BackdropLayer.Near;
+            var props = new List<(Vector2[], Color)>();
+            var cloth = new List<(Vector2[], Color)>();
+            var lanterns = new List<Vector2>();
+            n = 0;
+            for (float x = c.SpanStart - 9f; x < c.SpanEnd + 9f; n++)
+            {
+                float pick = c.H(500 + n);
+                if (pick < 0.3f) { CheckpointGate(props, x, 2.6f, c.H(520 + n)); lanterns.Add(new Vector2(x + 0.15f, 2.2f)); x += 3.4f; }
+                else if (pick < 0.6f) { WarBanner(props, cloth, x, 2.6f + c.H(540 + n) * 0.6f, c.H(560 + n)); x += 1.8f; }
+                else if (pick < 0.82f) { Sandbags(props, x, 3 + (int)(c.H(580 + n) * 3f)); x += 2.2f; }
+                else { LanternPole(props, x); lanterns.Add(new Vector2(x + 0.32f, 1.9f)); x += 1.6f; }
+                x += 1.2f + c.H(600 + n) * 2.4f;
+            }
+            c.Multi(N, "Props", props);
+            c.Multi(N, "Banners", cloth, 1);
+            int li = 0;
+            foreach (var l in lanterns)
+            {
+                c.Glow(N, "LanternPool" + li, new Vector2(l.x, 0.05f), 0.9f, LanternC.WithA(0.18f), 1.4f, 0.25f, 2);
+                c.Glow(N, "LanternGlow" + li, l, 0.5f, LanternC.WithA(0.38f), 1f, 1f, 2);
+                c.Poly(N, "Lantern" + li++, Ellipse(l, 0.08f, 0.12f, 12), LanternC, 3);
+            }
+
+            // ---- foreground: low broken paving slabs and a fallen pole at the bottom edge ----
+            const BackdropLayer FG = BackdropLayer.Foreground;
+            var front = new List<(Vector2[], Color)>();
+            n = 0;
+            for (float x = c.From(FG) - 4f; x < c.To(FG) + 8f; x += 10.5f + c.H(700 + n) * 4.5f, n++)
+            {
+                front.Add((Tufts(x, x + 2.2f + c.H(720 + n) * 1.6f, -0.62f, 0.26f, 23 + n, 0.12f), Front));
+                front.Add((Line(new Vector2(x + 0.4f, -0.68f), new Vector2(x + 2.6f, -0.42f), 0.07f), Front));
+            }
+            c.Multi(FG, "Slabs", front);
+
+            // ---- particles: the first drizzle, lantern motes ----
+            var p = c.Layer(BackdropLayer.Particles);
+            WeatherFx.Rain(p, 110, Drizzle.WithA(0.28f), 10f, 5.5f, 0.22f, 0.012f, BackdropCanvas.OrderOf(BackdropLayer.Particles), c.Seed);
+            WeatherFx.Embers(p, 10, Mote.WithA(0.7f), BackdropCanvas.OrderOf(BackdropLayer.Particles) + 1, c.Seed + 3);
+        }
+
+        /// <summary>A rusted checkpoint: two posts and a crossbar, a barrier pole (red and bone, faded) dropped across or broken off.</summary>
+        static void CheckpointGate(List<(Vector2[], Color)> into, float x, float h, float r)
+        {
+            into.Add((Rect(x - 0.08f, 0f, x + 0.08f, h), Rust));
+            into.Add((Rect(x + 2.2f - 0.08f, 0f, x + 2.2f + 0.08f, h * 0.85f), RustDark));
+            into.Add((Rect(x - 0.15f, h - 0.12f, x + 2.4f, h), Rust));
+            into.Add((Rect(x - 0.15f, h - 0.02f, x + 2.4f, h + 0.02f), RustLit));
+            into.Add((Rect(x - 0.02f, h * 0.2f, x + 0.03f, h - 0.15f), RustLit));
+            // the barrier pole: down across the road, or snapped and hanging
+            Vector2 a = new(x + 0.1f, 0.95f), b = r < 0.5f ? new Vector2(x + 2.3f, 0.95f) : new Vector2(x + 1.5f, 0.15f);
+            Vector2 d = (b - a) / 6f;
+            for (int i = 0; i < 6; i++) into.Add((Line(a + d * i, a + d * (i + 1), 0.09f), i % 2 == 0 ? PoleRed : PoleBone));
+            into.Add((Rect(x - 0.12f, 0.85f, x + 0.24f, 1.05f), RustDark));      // the pole's pivot box
+        }
+
+        /// <summary>A war banner on a pole: crimson cloth with the Order's crest, torn ragged at the foot, one corner ripped away.</summary>
+        static void WarBanner(List<(Vector2[], Color)> into, List<(Vector2[], Color)> cloth, float x, float h, float r)
+        {
+            into.Add((Rect(x - 0.04f, 0f, x + 0.04f, h + 0.1f), Wood));
+            into.Add((Rect(x - 0.05f, h - 0.04f, x + 0.62f, h + 0.02f), Wood));
+            float bw = 0.56f, top = h - 0.04f, bot = h - 1.3f - r * 0.4f;
+            var pts = new List<Vector2> { new(x + 0.04f, top), new(x + bw, top) };
+            // torn edge: zig-zag up from the foot, one corner gone
+            pts.Add(new Vector2(x + bw, bot + 0.4f + r * 0.3f));
+            for (int i = 6; i >= 0; i--) pts.Add(new Vector2(x + 0.04f + bw * i / 6f, bot + ((i % 2 == 0) ? 0f : 0.16f) + (i > 3 ? 0.25f * r : 0f)));
+            cloth.Add((pts.ToArray(), Banner));
+            cloth.Add((Rect(x + 0.04f, top - 0.08f, x + bw, top), BannerDark));
+            Vector2 crest = new(x + 0.04f + bw * 0.5f, top - 0.45f);
+            cloth.Add((Ellipse(crest, 0.17f, 0.17f, 20), CrestRing));
+            cloth.Add((Ellipse(crest, 0.13f, 0.13f, 20), Crest));
+            cloth.Add((Rect(crest.x - 0.15f, crest.y - 0.025f, crest.x + 0.15f, crest.y + 0.025f), CrestRing));
+            // a slash through it
+            cloth.Add((Line(new Vector2(x + 0.1f, top - 0.2f), new Vector2(x + bw - 0.05f, bot + 0.5f), 0.03f), BannerDark));
+        }
+
+        /// <summary>A low wall of stacked sandbags, <paramref name="rows"/> high.</summary>
+        static void Sandbags(List<(Vector2[], Color)> into, float x, int rows)
+        {
+            for (int r = 0; r < rows; r++)
+                for (int i = 0; i < 4 - r % 2; i++)
+                {
+                    float cx = x + 0.22f + i * 0.42f + (r % 2) * 0.21f, cy = 0.12f + r * 0.2f;
+                    into.Add((Ellipse(new Vector2(cx, cy), 0.23f, 0.12f, 14), r % 2 == 0 ? Sandbag : SandbagLit));
+                }
+        }
+
+        /// <summary>A pole with a hanging lantern on an arm.</summary>
+        static void LanternPole(List<(Vector2[], Color)> into, float x)
+        {
+            into.Add((Rect(x - 0.04f, 0f, x + 0.04f, 2.2f), Wood));
+            into.Add((Rect(x - 0.04f, 2.12f, x + 0.36f, 2.18f), Wood));
+            into.Add((Rect(x + 0.31f, 2.0f, x + 0.33f, 2.14f), Wood));
+        }
+    }
+}
