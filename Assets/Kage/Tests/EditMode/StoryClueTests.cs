@@ -71,7 +71,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_Prologue_clue_scenes_are_unseen_road_scenes_in_road_order()
+        public void The_Prologue_clue_scenes_are_the_roads_first_scenes_in_road_order()
         {
             var ids = StoryScripts.Main.RoadScenes("prologue.1").Select(s => s.id).ToArray();
             CollectionAssert.AreEqual(new[] { "prologue.1.clue_recording", "prologue.1.clue_photograph", "prologue.1.clue_note" }, ids);

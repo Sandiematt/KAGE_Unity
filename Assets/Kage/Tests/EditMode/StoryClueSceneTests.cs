@@ -38,7 +38,8 @@ namespace Kage.Tests
             public StretchSession session;
             public CombatEventLog log;
             public StoryDirector director;
-            public readonly HashSet<string> seen = new();
+            /// <summary>The save: the stage world marks a scene seen on it when it ends, and (SAN-141) a seen scene still plays on every visit.</summary>
+            public readonly SaveData save = GameRules.DefaultSave(false);
 
             public void Frame()
             {
@@ -86,14 +87,16 @@ namespace Kage.Tests
             Physics2D.simulationMode = _simMode;
         }
 
-        /// <summary>The Prologue's road with Kage at its start. The opening is seen, so the road starts at once; <paramref name="seenScenes"/> too.</summary>
+        /// <summary>
+        /// The Prologue's road with Kage at its start, directed as the stage world does (the save's rule: every scene plays on every visit).
+        /// The opening is skipped so the road starts at once; <paramref name="seenScenes"/> are already marked seen on the save.
+        /// </summary>
         Road Build(StoryScript script, params string[] seenScenes)
         {
             var root = new GameObject("ClueRoad");
             _roots.Add(root);
             var r = new Road();
-            r.seen.Add(Opening);
-            foreach (var s in seenScenes) r.seen.Add(s);
+            foreach (var s in seenScenes) GameRules.MarkSceneSeen(r.save, s);
             var data = StretchData.FromId("prologue.1");
             r.b = new FightBuilder(root.transform, 143, manualClock: true);
             var input = new RoadKage();
@@ -111,7 +114,7 @@ namespace Kage.Tests
             r.session.Begin();
             var stager = new FightStager(ctx, r.kage);
             stager.CastCharacters(script);
-            r.director = new StoryDirector(ctx, script, "prologue.1", r.seen.Contains, id => r.seen.Add(id), stager);
+            r.director = new StoryDirector(ctx, script, "prologue.1", id => id == Opening || !GameRules.ScenePlays(r.save, id), id => GameRules.MarkSceneSeen(r.save, id), stager);
             r.director.TitleCardDone();
             Assert.AreEqual(StoryDirector.Beat.Play, r.director.Now, "the opening is seen: the road starts");
             return r;
@@ -159,6 +162,7 @@ namespace Kage.Tests
             var r = Build(StoryScripts.Main);
             Assert.IsTrue(r.RunUntil(() => r.director.SceneRunning, 3000));
             Assert.IsInstanceOf<HeldInput>(r.kage.input);
+            for (int i = 0; i < 45; i++) r.Frame();      // the last of his stride settles
             float x = r.kage.Pos.x;
             for (int i = 0; i < 90; i++) r.Frame();
             Assert.AreEqual(x, r.kage.Pos.x, 0.02f, "Kage does not walk on while the document is up");
@@ -171,23 +175,22 @@ namespace Kage.Tests
         // ---------------- once per visit, and on replays ----------------
 
         [Test]
-        public void A_clue_opens_once_per_visit_even_when_the_save_forgot_it()
+        public void A_clue_opens_once_per_visit_and_does_not_reopen_as_Kage_walks_on()
         {
             var r = Build(StoryScripts.Main);
             for (int n = 0; n < 3; n++) { Assert.IsTrue(r.RunUntil(() => r.director.SceneRunning, 3000)); r.ReadScene(); }
             Assert.IsTrue(r.RunUntil(() => r.kage.Pos.x > 12f, 3000));
-            r.seen.Clear();                     // even a save that forgot them: this visit already played them
             for (int i = 0; i < 300; i++) r.Frame();
             Assert.AreEqual(3, r.Started().Count(id => ClueScenes.Contains(id)), "each exactly once");
         }
 
         [Test]
-        public void Clues_already_seen_do_not_reopen_on_a_replay()
+        public void A_replay_opens_the_clues_again_even_though_the_save_has_them_seen()
         {
             var r = Build(StoryScripts.Main, ClueScenes);
-            Assert.IsFalse(r.RunUntil(() => r.director.SceneRunning, 900), "Kage walks past all three clues untouched");
-            Assert.Greater(r.kage.Pos.x, (float)StretchData.FromStage("prologue.1").Clues.Last().X + 0.5f);
-            CollectionAssert.IsEmpty(r.Started());
+            foreach (var id in ClueScenes) Assert.IsTrue(GameRules.IsSceneSeen(r.save, id), "the save has them seen");
+            for (int n = 0; n < 3; n++) { Assert.IsTrue(r.RunUntil(() => r.director.SceneRunning, 3000), "clue " + (n + 1) + " opens again"); r.ReadScene(); }
+            CollectionAssert.AreEqual(ClueScenes, r.Started());
         }
 
         [Test]
@@ -195,9 +198,9 @@ namespace Kage.Tests
         {
             var r = Build(StoryScripts.Main);
             Assert.IsTrue(r.RunUntil(() => r.director.SceneRunning, 3000));
-            Assert.IsFalse(r.seen.Contains(ClueScenes[0]));
+            Assert.IsFalse(GameRules.IsSceneSeen(r.save, ClueScenes[0]));
             r.ReadScene();
-            Assert.IsTrue(r.seen.Contains(ClueScenes[0]));
+            Assert.IsTrue(GameRules.IsSceneSeen(r.save, ClueScenes[0]));
         }
 
         // ---------------- never during an encounter ----------------

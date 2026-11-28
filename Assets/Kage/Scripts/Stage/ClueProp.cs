@@ -26,7 +26,7 @@ namespace Kage
         float _time;
         Color _tint;
 
-        static readonly Color Wood = KMath.Hex("#2b2019"), WoodLit = KMath.Hex("#4a3828"), Iron = KMath.Hex("#2a2630"), IronLit = KMath.Hex("#4a4452"),
+        static readonly Color Black = KMath.Hex("#06040a"), Wood = KMath.Hex("#2b2019"), WoodLit = KMath.Hex("#4a3828"), Iron = KMath.Hex("#2a2630"), IronLit = KMath.Hex("#4a4452"),
             Paper = KMath.Hex("#d8cba6"), PaperDeep = KMath.Hex("#b9a97d"), Stone = KMath.Hex("#454a50"), Violet = KMath.Hex("#9b6bff"), Warm = KMath.Hex("#e8c987");
 
         /// <summary>Builds the prop of <paramref name="clue"/> at its road position, on the ground at <paramref name="groundY"/>.</summary>
@@ -71,14 +71,18 @@ namespace Kage
             // the machine
             Poly("Body", new[] { new Vector2(-0.2f, 0.56f), new Vector2(0.2f, 0.56f), new Vector2(0.21f, 0.62f), new Vector2(0.19f, 0.8f), new Vector2(-0.19f, 0.8f), new Vector2(-0.21f, 0.62f) }, Iron, 1);
             Poly("Lip", new[] { new Vector2(-0.19f, 0.78f), new Vector2(0.19f, 0.78f), new Vector2(0.19f, 0.8f), new Vector2(-0.19f, 0.8f) }, IronLit, 2);
-            foreach (float x in new[] { -0.09f, 0.09f })
+            // two reels on the left, a speaker grille on the right, a handle over the top
+            Poly("Handle", new[] { new Vector2(-0.15f, 0.8f), new Vector2(-0.14f, 0.865f), new Vector2(0.06f, 0.865f), new Vector2(0.07f, 0.8f), new Vector2(0.055f, 0.8f), new Vector2(0.05f, 0.85f), new Vector2(-0.13f, 0.85f), new Vector2(-0.135f, 0.8f) }, IronLit, 2);
+            foreach (float x in new[] { -0.12f, -0.02f })
             {
-                MeshKit.MakeRenderer("Reel", transform, MeshKit.Disc(new Vector2(x, 0.7f), 0.055f, IronLit, Wood, 14), MeshKit.Alpha, SortOrder + 3);
-                MeshKit.MakeRenderer("Hub", transform, MeshKit.Disc(new Vector2(x, 0.7f), 0.016f, Color.black, Color.black, 8), MeshKit.Alpha, SortOrder + 4);
+                MeshKit.MakeRenderer("Reel", transform, MeshKit.Disc(new Vector2(x, 0.715f), 0.05f, IronLit, Wood, 14), MeshKit.Alpha, SortOrder + 3);
+                MeshKit.MakeRenderer("Hub", transform, MeshKit.Disc(new Vector2(x, 0.715f), 0.015f, Color.black, Color.black, 8), MeshKit.Alpha, SortOrder + 4);
             }
-            Poly("Screen", new[] { new Vector2(-0.14f, 0.585f), new Vector2(0.14f, 0.585f), new Vector2(0.14f, 0.625f), new Vector2(-0.14f, 0.625f) }, KMath.Hex("#06040a"), 3);
-            Poly("Wave", new[] { new Vector2(-0.12f, 0.6f), new Vector2(-0.07f, 0.615f), new Vector2(-0.03f, 0.592f), new Vector2(0.01f, 0.618f), new Vector2(0.05f, 0.598f), new Vector2(0.12f, 0.607f), new Vector2(0.12f, 0.611f), new Vector2(0.05f, 0.603f), new Vector2(0.01f, 0.624f), new Vector2(-0.03f, 0.598f), new Vector2(-0.07f, 0.621f), new Vector2(-0.12f, 0.604f) }, Violet, 4);
-            Poly("Crack", new[] { new Vector2(0.09f, 0.8f), new Vector2(0.075f, 0.74f), new Vector2(0.1f, 0.7f), new Vector2(0.085f, 0.64f), new Vector2(0.092f, 0.64f), new Vector2(0.106f, 0.7f), new Vector2(0.083f, 0.745f), new Vector2(0.098f, 0.8f) }, Color.black, 5);
+            MeshKit.MakeRenderer("Grille", transform, MeshKit.Disc(new Vector2(0.115f, 0.7f), 0.06f, KMath.Hex("#1c1822"), Black, 16), MeshKit.Alpha, SortOrder + 3);
+            for (int i = -1; i <= 1; i++) Poly("Slot", new[] { new Vector2(0.075f, 0.7f + i * 0.02f), new Vector2(0.155f, 0.7f + i * 0.02f), new Vector2(0.155f, 0.706f + i * 0.02f), new Vector2(0.075f, 0.706f + i * 0.02f) }, Color.black, 4);
+            Poly("Screen", new[] { new Vector2(-0.17f, 0.585f), new Vector2(0.17f, 0.585f), new Vector2(0.17f, 0.63f), new Vector2(-0.17f, 0.63f) }, KMath.Hex("#06040a"), 3);
+            Poly("Wave", new[] { new Vector2(-0.15f, 0.605f), new Vector2(-0.1f, 0.62f), new Vector2(-0.05f, 0.597f), new Vector2(0.0f, 0.623f), new Vector2(0.06f, 0.6f), new Vector2(0.15f, 0.61f), new Vector2(0.15f, 0.614f), new Vector2(0.06f, 0.606f), new Vector2(0.0f, 0.627f), new Vector2(-0.05f, 0.603f), new Vector2(-0.1f, 0.626f), new Vector2(-0.15f, 0.609f) }, Violet, 4);
+            Poly("Crack", new[] { new Vector2(0.05f, 0.8f), new Vector2(0.035f, 0.74f), new Vector2(0.06f, 0.7f), new Vector2(0.045f, 0.64f), new Vector2(0.052f, 0.64f), new Vector2(0.066f, 0.7f), new Vector2(0.043f, 0.745f), new Vector2(0.058f, 0.8f) }, Color.black, 5);
             return 0.9f;
         }
 

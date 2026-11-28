@@ -64,10 +64,10 @@ namespace Kage
             Gouge(photo, new Vector2(170f, 226f), 19f, 2);
 
             // age: the folds, stains, a darker edge round the picture
-            Ui.Box(photo, 318f, 0f, 2.5f, H, new Color(1f, 0.98f, 0.9f, 0.32f), "FoldLight");
-            Ui.Box(photo, 320.5f, 0f, 3f, H, new Color(0.2f, 0.12f, 0.04f, 0.16f), "FoldShade");
-            Ui.Box(photo, 0f, 258f, W, 2f, new Color(1f, 0.98f, 0.9f, 0.22f), "CreaseLight");
-            Ui.Box(photo, 0f, 260f, W, 2.5f, new Color(0.2f, 0.12f, 0.04f, 0.13f), "CreaseShade");
+            Ui.Box(photo, 318f, 0f, 2.5f, H, new Color(1f, 0.98f, 0.9f, 0.18f), "FoldLight");
+            Ui.Box(photo, 320.5f, 0f, 3f, H, new Color(0.2f, 0.12f, 0.04f, 0.1f), "FoldShade");
+            Ui.Box(photo, 0f, 258f, W, 2f, new Color(1f, 0.98f, 0.9f, 0.14f), "CreaseLight");
+            Ui.Box(photo, 0f, 260f, W, 2.5f, new Color(0.2f, 0.12f, 0.04f, 0.08f), "CreaseShade");
             Ui.Glow(photo, 90f, 438f, 80f, Ui.A(Stain, 0.22f), 1.5f);
             Ui.Glow(photo, 560f, 60f, 95f, Ui.A(Stain, 0.2f), 1.6f);
             Ui.Glow(photo, 520f, 470f, 70f, Ui.A(Stain, 0.14f), 1.4f);

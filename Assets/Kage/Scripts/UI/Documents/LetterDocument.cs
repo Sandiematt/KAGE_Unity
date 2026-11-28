@@ -40,17 +40,19 @@ namespace Kage
             outline.AddRange(TornEdge(new Vector2(0f, PaperH - 10f), new Vector2(0f, 0f), 2f, 40f, 5));
             var pts = outline.ToArray();
 
-            Ui.Box(paper, 12f, 16f, PaperW - 10f, PaperH - 4f, new Color(0f, 0f, 0f, 0.42f), "Shadow");
+            var shadow = new Vector2[pts.Length];
+            for (int i = 0; i < pts.Length; i++) shadow[i] = pts[i] + new Vector2(10f, 14f);
+            Ui.Shape(paper, 0, 0, PaperW + 20f, PaperH + 20f, shadow, new Color(0f, 0f, 0f, 0.42f), null, null, false, "Shadow");
             Ui.Shape(paper, 0, 0, PaperW, PaperH, pts, KMath.Hex("#e0d0a2"), KMath.Hex("#d1bc8b"), KMath.Hex("#bea270"), false, "Sheet");
             // age: stains, a coffee ring, the folds, a dark worn edge
             Ui.Glow(paper, 90f, 560f, 110f, Ui.A(Stain, 0.22f), 1.5f);
             Ui.Glow(paper, 640f, 330f, 120f, Ui.A(Stain, 0.2f), 1.6f);
             Ui.Glow(paper, 300f, 30f, 90f, Ui.A(Stain, 0.12f), 1.5f);
-            Ui.Stroke(paper, 0, 0, PaperW, PaperH, Ui.Circle(560f, 520f, 44f, 36), 4f, Ui.A(Stain, 0.2f), 0f, "Ring");
-            Ui.Box(paper, 0f, 214f, PaperW, 2f, new Color(1f, 0.98f, 0.88f, 0.3f), "FoldLight1");
-            Ui.Box(paper, 0f, 216f, PaperW, 3f, new Color(0.25f, 0.15f, 0.05f, 0.14f), "FoldShade1");
-            Ui.Box(paper, 0f, 428f, PaperW, 2f, new Color(1f, 0.98f, 0.88f, 0.26f), "FoldLight2");
-            Ui.Box(paper, 0f, 430f, PaperW, 3f, new Color(0.25f, 0.15f, 0.05f, 0.12f), "FoldShade2");
+            Ui.Stroke(paper, 0, 0, PaperW, PaperH, Ui.Circle(150f, 545f, 44f, 36), 4f, Ui.A(Stain, 0.2f), 0f, "Ring");
+            Ui.Box(paper, 4f, 214f, PaperW - 40f, 2f, new Color(1f, 0.98f, 0.88f, 0.3f), "FoldLight1");
+            Ui.Box(paper, 4f, 216f, PaperW - 40f, 3f, new Color(0.25f, 0.15f, 0.05f, 0.14f), "FoldShade1");
+            Ui.Box(paper, 4f, 428f, PaperW - 40f, 2f, new Color(1f, 0.98f, 0.88f, 0.26f), "FoldLight2");
+            Ui.Box(paper, 4f, 430f, PaperW - 40f, 3f, new Color(0.25f, 0.15f, 0.05f, 0.12f), "FoldShade2");
             Ui.Stroke(paper, 0, 0, PaperW, PaperH, pts, 3f, Ui.A(KMath.Hex("#5e4826"), 0.55f), 0f, "WornEdge");
             // the letter's ink; text still to come is clear, so the lines never move
             _body = Ui.Label(paper, "", UiFont.Mincho, 25, Ink, TextX, TextY, TextW, 420f, TextAnchor.UpperLeft, 0f, true, 1.16f);

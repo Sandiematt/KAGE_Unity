@@ -43,25 +43,39 @@ namespace Kage
             Ui.Box(m.Root, w * 0.76f, h * 0.94f, w * 0.12f, h * 0.04f, IronDeep, "FootR");
 
             // two tape reels on top, the tape sagging between them
-            float r = h * 0.155f, cy = h * 0.40f;
-            foreach (float cx in new[] { w * 0.29f, w * 0.71f })
+            // a carrying handle over the top
+            Ui.Line(m.Root, new[] { new Vector2(w * 0.16f, h * 0.18f), new Vector2(w * 0.18f, h * 0.075f), new Vector2(w * 0.66f, h * 0.075f), new Vector2(w * 0.68f, h * 0.18f) }, Mathf.Max(6f, h * 0.022f), IronLit);
+            float r = h * 0.14f, cy = h * 0.40f;
+            float reelA = w * 0.2f, reelB = w * 0.47f;
+            foreach (float cx in new[] { reelA, reelB })
             {
                 Ui.Disc(m.Root, cx, cy, r * 1.12f, Black);
                 Ui.Disc(m.Root, cx, cy, r, IronLit);
                 Ui.Disc(m.Root, cx, cy, r * 0.84f, KMath.Hex("#0d0b11"));
                 for (int s = 0; s < 3; s++)
                 {
-                    float a = (s * 120f + (cx < w / 2f ? 12f : 48f)) * Mathf.Deg2Rad;
+                    float a = (s * 120f + (cx == reelA ? 12f : 48f)) * Mathf.Deg2Rad;
                     var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r * 0.78f;
                     Ui.Line(m.Root, new[] { new Vector2(cx, cy) - d, new Vector2(cx, cy) + d }, Mathf.Max(3f, h * 0.014f), Iron);
                 }
                 Ui.Disc(m.Root, cx, cy, r * 0.26f, IronLit);
                 Ui.Disc(m.Root, cx, cy, r * 0.1f, Black);
             }
-            Ui.Line(m.Root, new[] { new Vector2(w * 0.29f, cy + r), new Vector2(w * 0.40f, cy + r * 1.28f), new Vector2(w * 0.60f, cy + r * 1.28f), new Vector2(w * 0.71f, cy + r) }, Mathf.Max(2f, h * 0.008f), KMath.Hex("#4a3a2a"));
+            Ui.Line(m.Root, new[] { new Vector2(reelA, cy + r), new Vector2(reelA + w * 0.07f, cy + r * 1.3f), new Vector2(reelB - w * 0.07f, cy + r * 1.3f), new Vector2(reelB, cy + r) }, Mathf.Max(2f, h * 0.008f), KMath.Hex("#4a3a2a"));
+
+            // the speaker grille and two knobs on the right-hand panel
+            float gx = w * 0.79f, gy = h * 0.37f, gr = h * 0.17f;
+            Ui.Disc(m.Root, gx, gy, gr * 1.1f, Black);
+            Ui.Disc(m.Root, gx, gy, gr, KMath.Hex("#1c1822"));
+            for (int s = -2; s <= 2; s++)
+                Ui.Box(m.Root, gx - gr * 0.72f * Mathf.Sqrt(1f - (s * 0.3f) * (s * 0.3f)), gy + s * gr * 0.3f - 2f, gr * 1.44f * Mathf.Sqrt(1f - (s * 0.3f) * (s * 0.3f)), 4f, Black, "Slot" + s);
+            Ui.Disc(m.Root, w * 0.71f, h * 0.55f, h * 0.035f, IronLit);
+            Ui.Disc(m.Root, w * 0.87f, h * 0.55f, h * 0.035f, IronLit);
+            Ui.Disc(m.Root, w * 0.71f, h * 0.55f, h * 0.012f, Black);
+            Ui.Disc(m.Root, w * 0.87f, h * 0.55f, h * 0.012f, Black);
 
             // the screen, with the waveform's bars
-            float sx = w * 0.12f, sy = h * 0.62f, sw = w * 0.76f, sh = h * 0.24f;
+            float sx = w * 0.09f, sy = h * 0.64f, sw = w * 0.82f, sh = h * 0.22f;
             var screen = Ui.Chamfer(sx, sy, sw, sh, 5f);
             Ui.Shape(m.Root, 0, 0, w, h, screen, Black, KMath.Hex("#0b0812"), Black, false, "Screen");
             m._screenRim = Ui.Stroke(m.Root, 0, 0, w, h, screen, 2f, Ui.A(tint, 0.7f), 0f, "ScreenRim");
@@ -75,9 +89,9 @@ namespace Kage
                 m._bars[i] = Ui.Box(m.Root, m._barX0 + i * m._barStep, m._screenMid - 2f, m._barW, 4f, tint, "Bar" + i);
 
             // the blinking light, and the crack that runs from the lip down to the screen
-            m._ledGlow = Ui.Glow(m.Root, w * 0.88f, h * 0.27f, h * 0.09f, Ui.A(tint, 0.6f), 1.4f);
-            m._led = Ui.Box(m.Root, w * 0.88f - 5f, h * 0.27f - 5f, 10f, 10f, tint, "Led");
-            var crack = new[] { new Vector2(w * 0.60f, h * 0.17f), new Vector2(w * 0.575f, h * 0.27f), new Vector2(w * 0.61f, h * 0.35f), new Vector2(w * 0.565f, h * 0.47f), new Vector2(w * 0.595f, h * 0.55f), new Vector2(w * 0.57f, h * 0.64f) };
+            m._ledGlow = Ui.Glow(m.Root, w * 0.64f, h * 0.27f, h * 0.08f, Ui.A(tint, 0.6f), 1.4f);
+            m._led = Ui.Box(m.Root, w * 0.64f - 5f, h * 0.27f - 5f, 10f, 10f, tint, "Led");
+            var crack = new[] { new Vector2(w * 0.60f, h * 0.17f), new Vector2(w * 0.575f, h * 0.27f), new Vector2(w * 0.61f, h * 0.36f), new Vector2(w * 0.565f, h * 0.47f), new Vector2(w * 0.60f, h * 0.55f), new Vector2(w * 0.57f, h * 0.65f), new Vector2(w * 0.585f, h * 0.74f) };
             Ui.Line(m.Root, crack, Mathf.Max(2.5f, h * 0.011f), Black);
             var lit = new Vector2[crack.Length];
             for (int i = 0; i < crack.Length; i++) lit[i] = crack[i] + new Vector2(2.5f, 0f);
