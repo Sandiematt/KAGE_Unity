@@ -26,7 +26,8 @@ namespace Kage
         StageFailed,      // Name = stage id
         CounterHit,       // Source's MoveId was a counter hit on Target, the fighter Source parried (after the Hit; Damage = the Hit's)
         SceneStarted,     // a story scene began: Name = scene id (SAN-135, StoryDirector)
-        SceneEnded        // a story scene ended: Name = scene id, Index = 1 when it was skipped, 0 when it played to its end (SAN-135)
+        SceneEnded,       // a story scene ended: Name = scene id, Index = 1 when it was skipped, 0 when it played to its end (SAN-135)
+        FightLineSaid     // a foe said a fight line: Source = the speaking fighter, SourceId = the speaker id, Name = the text, MoveId = the voice clip id (null until voice), Index = the line's number in the script (SAN-140, FightLines)
     }
 
     /// <summary>
@@ -137,6 +138,14 @@ namespace Kage
         /// <summary>A story scene ended (SAN-135): <paramref name="sceneId"/> in Name, Index 1 when it was skipped.</summary>
         public static CombatEvent SceneEnded(int frame, string sceneId, bool skipped) =>
             new(frame, CombatEventType.SceneEnded, null, null, null, null, null, index: skipped ? 1 : 0, name: sceneId);
+
+        /// <summary>
+        /// <paramref name="speaker"/> (the speaker id; <paramref name="who"/> is its fighter, null in a recorded stream) said a fight line (SAN-140):
+        /// <paramref name="text"/> in Name, the reserved <paramref name="voice"/> clip id in MoveId, its number in the script (1-based) in Index.
+        /// Nothing in the fight reads it: the HUD shows it as a popup and the fight goes on.
+        /// </summary>
+        public static CombatEvent FightLineSaid(int frame, Fighter who, string speaker, string text, string voice, int line) =>
+            new(frame, CombatEventType.FightLineSaid, who, null, speaker, null, voice, index: line, name: text);
 
         /// <summary>
         /// The canonical line: the baseline replay format and every "identical event log" check.
