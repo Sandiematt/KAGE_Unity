@@ -246,6 +246,7 @@ namespace Kage
         /// <summary>A story scene changes a prop. The Hollow meeting's "hollow_ash" gathers: purple ash drifts in from a ring round the Hollow into its body.</summary>
         void OnStageProp(string prop, string state, bool instant)
         {
+            if (GateBridgeStaging.OnProp(transform, prop, state, instant, Player, Foe)) return;      // Raikon's strike, his token, his storm (SAN-152)
             foreach (var p in GetComponentsInChildren<StageProp>(true)) if (p.Id == prop) p.SetState(state, instant);      // the gates (SAN-148)
             if (instant || prop != "hollow_ash" || state != "gather" || Vfx.I == null) return;
             var hollow = Stager.Resolve("hollow");

@@ -80,7 +80,7 @@ namespace Kage.Tests
             Assert.AreEqual(StoryHook.Before, before.hook);
             Assert.AreEqual(StoryHook.After, after.hook);
             CollectionAssert.AreEqual(Before, Lines(before));
-            CollectionAssert.AreEqual(After, Lines(after));
+            CollectionAssert.AreEqual(After, Lines(after).TakeWhile(l => l.speaker != "survivor_radio").ToList(), "her lines, before the Survivor's comment over the radio (SAN-151)");
             var problems = StoryScripts.Main.Problems();
             Assert.IsEmpty(problems, string.Join("; ", problems));
         }
