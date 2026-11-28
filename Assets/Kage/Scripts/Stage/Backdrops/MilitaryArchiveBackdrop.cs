@@ -18,10 +18,20 @@ namespace Kage
         public string Name => "MilitaryArchive";
 
         /// <summary>
-        /// Where the cut stone pillar stands on road 4 (metres): between the first gate (14.3 m) and the second encounter (20.9 m), so the
-        /// sword-marks clue (SAN-150) can be read outside the fights. The burnt report and the recorder go just after it.
+        /// Where the cut stone pillar stands on road 4 (metres): at the sword-marks clue of the stage table (SAN-137: past the last gate,
+        /// outside every encounter), so the clue (SAN-150) is read at the pillar it is about. 41.3 m if the table has no such clue.
         /// </summary>
-        public const float PillarX = 17.4f;
+        public static float PillarX
+        {
+            get
+            {
+                var road = Rules.StretchData.FromId("act1.stretch4");
+                if (road != null)
+                    foreach (var clue in road.Clues)
+                        if (clue.Kind == Rules.ClueKind.SwordMarks) return (float)clue.X;
+                return 41.3f;
+            }
+        }
 
         /// <summary>The middles of the holes in the ceiling on road 4 (metres), where the rain comes through; the arena has its own two.</summary>
         public static readonly float[] RoadHoles = { 5f, 12.6f, 22.5f, 30.8f, 39.4f, 46.5f }, ArenaHoles = { -4.2f, 3.6f };
@@ -44,6 +54,7 @@ namespace Kage
         {
             bool arena = c.SpanEnd - c.SpanStart < 20f;
             float[] holes = arena ? ArenaHoles : RoadHoles;
+            float pillarX = PillarX;
 
             // ---- sky: the storm, seen only through the holes in the ceiling ----
             c.Sky(new[] { -6f, 0f, 2.5f, 5f, 14f }, new[] { SkyLow, SkyLow, SkyMid, SkyTop, SkyTop });
@@ -130,7 +141,7 @@ namespace Kage
             int li = 0;
             for (float x = c.SpanStart - 6f; x < c.SpanEnd + 6f; x += 5.5f + c.H(500 + n) * 3f, n++)
             {
-                if (!arena && Mathf.Abs(x - PillarX) < 1.2f) continue;
+                if (!arena && Mathf.Abs(x - pillarX) < 1.2f) continue;
                 lampBoxes.Add((Rect(x - 0.12f, 2.25f, x + 0.12f, 2.45f), LampBox));
                 lampBoxes.Add((Rect(x - 0.02f, 2.45f, x + 0.02f, CeilingY), LampBox));
                 c.Glow(N, "LampGlow" + li, new Vector2(x, 2.2f), 0.7f, Gold.WithA(0.45f), 1f, 1f, 2);
@@ -154,14 +165,14 @@ namespace Kage
             {
                 var pillar = new List<(Vector2[], Color)>
                 {
-                    (Rect(PillarX - 0.32f, 0f, PillarX + 0.32f, 0.22f), StoneShade),
-                    (Rect(PillarX - 0.24f, 0.22f, PillarX + 0.24f, 2.9f), Stone),
-                    (Rect(PillarX + 0.1f, 0.22f, PillarX + 0.24f, 2.9f), StoneShade),
-                    (Rect(PillarX - 0.34f, 2.9f, PillarX + 0.34f, 3.1f), StoneShade),
-                    (Rect(PillarX - 0.4f, 3.1f, PillarX + 0.4f, CeilingY), Stone),
-                    (Line(new Vector2(PillarX - 0.2f, 1.75f), new Vector2(PillarX + 0.18f, 1.05f), 0.035f), Cut),
-                    (Line(new Vector2(PillarX + 0.2f, 1.8f), new Vector2(PillarX - 0.18f, 1.1f), 0.035f), Cut),
-                    (Line(new Vector2(PillarX - 0.2f, 1.75f) + new Vector2(0.015f, -0.02f), new Vector2(PillarX + 0.18f, 1.05f) + new Vector2(0.015f, -0.02f), 0.012f), StoneShade),
+                    (Rect(pillarX - 0.32f, 0f, pillarX + 0.32f, 0.22f), StoneShade),
+                    (Rect(pillarX - 0.24f, 0.22f, pillarX + 0.24f, 2.9f), Stone),
+                    (Rect(pillarX + 0.1f, 0.22f, pillarX + 0.24f, 2.9f), StoneShade),
+                    (Rect(pillarX - 0.34f, 2.9f, pillarX + 0.34f, 3.1f), StoneShade),
+                    (Rect(pillarX - 0.4f, 3.1f, pillarX + 0.4f, CeilingY), Stone),
+                    (Line(new Vector2(pillarX - 0.2f, 1.75f), new Vector2(pillarX + 0.18f, 1.05f), 0.035f), Cut),
+                    (Line(new Vector2(pillarX + 0.2f, 1.8f), new Vector2(pillarX - 0.18f, 1.1f), 0.035f), Cut),
+                    (Line(new Vector2(pillarX - 0.2f, 1.75f) + new Vector2(0.015f, -0.02f), new Vector2(pillarX + 0.18f, 1.05f) + new Vector2(0.015f, -0.02f), 0.012f), StoneShade),
                 };
                 c.Multi(N, "CutPillar", pillar, 3);
             }
