@@ -217,7 +217,13 @@ namespace Kage
             Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             Story.SceneBegan += OnClueSceneBegan;
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
+            // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
+            if (Foe != null) Lines = new FightLines(Fight, Foe, script);
+            Hud.SetFightLineSpeakers(_portraits, script);
         }
+
+        /// <summary>The boss fight's fight lines (null on a road).</summary>
+        public FightLines Lines { get; private set; }
 
         /// <summary>A clue's scene opens (SAN-143): its prop's glow goes out and its prompt is gone for the rest of this visit.</summary>
         void OnClueSceneBegan(StoryScene sc)
@@ -321,6 +327,7 @@ namespace Kage
             _stats.MarkFightStart(Fight.Clock.Frame);
             Hud.Announce("FIGHT!", Palette.TrimBright, 0.9f);
             SetPhase(Phase.Fight);
+            Lines?.Begin();
         }
 
         /// <summary>The fight's match is decided (the K.O. has played out): the stage is over.</summary>
@@ -682,6 +689,7 @@ namespace Kage
         void OnDestroy()
         {
             Story?.Dispose();
+            Lines?.Dispose();
             _portraits?.Dispose();
             Tutorial?.Dispose();
             Stretch?.Dispose();

@@ -98,6 +98,19 @@ namespace Kage
             return new HudRageCue { On = true, World = t.Pos + Vector2.up * (2.2f * scale) };
         }
 
+        /// <summary>
+        /// The point over <paramref name="speaker"/>'s head that a fight line's popup points at (SAN-140): above the head bone, clear of the
+        /// rage art's cue; off for no fighter or one that is gone.
+        /// </summary>
+        public static HudSpeakerAnchor FightLineAnchor(Fighter speaker)
+        {
+            if (speaker == null || !speaker.isActiveAndEnabled) return default;
+            float scale = speaker.Character != null ? speaker.Character.bodyScale : 1f;
+            var head = speaker.rig != null ? speaker.rig.Bone(B.Head) : null;
+            Vector2 top = head != null ? (Vector2)head.position + Vector2.up * (0.62f * scale) : speaker.Pos + Vector2.up * (2.45f * scale);
+            return new HudSpeakerAnchor { On = true, World = top };
+        }
+
         /// <summary>The boss bar's boss.</summary>
         public static HudBossInfo Boss(Fighter boss, BossDef def)
         {

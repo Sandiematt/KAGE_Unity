@@ -230,6 +230,7 @@ namespace Kage
             ApplyCombo(_model.Combo);
             ApplyCallouts(_model.Callouts);
             ApplyRageCue(_model.RageCue);
+            ApplyFightLine(_model.FightLine);
             ApplyMiniBars(_model.MiniBars);
             _mode.enabled = _hint.enabled = _training.enabled = _devText;
             TickStageCard(dt);

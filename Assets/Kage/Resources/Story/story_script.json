@@ -281,6 +281,16 @@
   "fightLines": [
     {"speaker": "kuroe", "trigger": "start", "text": "Every name ends in ink."},
     {"speaker": "kuroe", "trigger": "move", "move": "kuroe.censurePunish", "text": "Struck out!"},
-    {"speaker": "kuroe", "trigger": "phase", "phase": 1, "text": "Then I'll write you out in full!"}
+    {"speaker": "kuroe", "trigger": "phase", "phase": 1, "text": "Then I'll write you out in full!"},
+    { "speaker": "raikon", "trigger": "start",
+      "text": "Nobody passes this gate! NOBODY!", "voice": null },
+    { "speaker": "raikon", "trigger": "ability", "ability": "raijinArc", "minGap": 12.0,
+      "text": "Swallow the storm! THUNDER SWING!", "voice": null },
+    { "speaker": "raikon", "trigger": "ability", "ability": "tsubaPress", "minGap": 12.0,
+      "text": "I'll smash you into the dirt!", "voice": null },
+    { "speaker": "raikon", "trigger": "move", "move": "raikon.ironGuardSlash", "minGap": 12.0,
+      "text": "Too slow, boy! I know all of Takashi's moves!", "voice": null },
+    { "speaker": "raikon", "trigger": "phase", "phase": 1,
+      "text": "YOU THINK YOU CAN BEAT ME?! I am the Lightning Ascendant! Dodge this early and you DIE!", "voice": null }
   ]
 }
