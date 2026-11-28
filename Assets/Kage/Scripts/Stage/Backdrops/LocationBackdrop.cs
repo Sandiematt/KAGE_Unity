@@ -186,6 +186,7 @@ namespace Kage
         public static ILocationPainter For(Location? location) => location switch
         {
             Location.Hoshimura => HoshimuraBackdrop.Instance,
+            Location.OuterDistricts => OuterDistrictsBackdrop.Instance,
             _ => Fallback,
         };
 
