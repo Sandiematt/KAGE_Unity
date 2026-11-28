@@ -207,8 +207,27 @@ namespace Kage
             try { script = StoryScripts.Main; }
             catch (FormatException e) { Debug.LogError("Kage: the story script can't be read, so no scene plays: " + e.Message); script = new StoryScript(); }
             Stager = new FightStager(Fight, Player, Cam);
+            Stager.CastCharacters(script);
+            Stager.OnProp = OnStageProp;
             Story = new StoryDirector(Fight, script, StageId, id => GameRules.IsSceneSeen(_save, id), OnSceneSeen, Stager);
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
+        }
+
+        /// <summary>A story scene changes a prop. The Hollow meeting's "hollow_ash" gathers: purple ash drifts in from a ring round the Hollow into its body.</summary>
+        void OnStageProp(string prop, string state, bool instant)
+        {
+            if (instant || prop != "hollow_ash" || state != "gather" || Vfx.I == null) return;
+            var hollow = Stager.Resolve("hollow");
+            if (hollow == null) return;
+            Vector2 centre = hollow.Pos + Vector2.up * 0.95f;
+            const int n = 28;
+            const float life = 0.9f, radius = 1.3f;
+            for (int i = 0; i < n; i++)
+            {
+                float a = i * (Mathf.PI * 2f / n);
+                var offset = new Vector2(Mathf.Cos(a) * radius, Mathf.Sin(a) * radius * 0.8f + (i % 3) * 0.12f);
+                Vfx.I.Puff(centre + offset, -offset / life, HollowPalette.Glow, 0.16f + 0.05f * (i % 3), life);
+            }
         }
 
         void OnSceneSeen(string id)
@@ -394,8 +413,9 @@ namespace Kage
                     }
                     break;
                 case Phase.Fight:
-                    if (!_paused && (Stretch.Cleared || Stretch.Failed)) EndRoad(Stretch.Cleared);
-                    else if (!_paused && Story.TryRoadScene(Player.Pos.x, Stretch.GateClosed || Stretch.FoesLeft > 0)) SetPhase(Phase.Scene);
+                    // a scene at the road's end (the Prologue's closing line) plays before the stage is cleared
+                    if (!_paused && Story.TryStretchScene(Stretch)) SetPhase(Phase.Scene);
+                    else if (!_paused && (Stretch.Cleared || Stretch.Failed)) EndRoad(Stretch.Cleared);
                     break;
                 case Phase.Scene:
                     if (AfterScene()) return true;

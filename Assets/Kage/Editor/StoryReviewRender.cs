@@ -57,6 +57,7 @@ namespace KageEditor
                 // the portraits first: the studio is a fight of its own, built before anything else is in the scene
                 var portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? KageCharacter.Def(save) : null);
                 portraits.Get("kage");
+                portraits.Get("hollow");
                 var sample = SampleScript(script);
                 var samplePortraits = new StoryPortraits(sample, id => id == KageCharacter.Id ? KageCharacter.Def(save) : null);
                 samplePortraits.Get("kage");
@@ -116,6 +117,18 @@ namespace KageEditor
                 d3.TitleCardDone();
                 d3.Advance();
                 written.Add(Shot(cam, hud, d3.View(InputDeviceKind.Keyboard), samplePortraits, outDir, "san135_dialogue_survivor_speaks.png"));
+                // ---- the Hollow meeting (SAN-139): the Hollow whispers in Kage's voice ----
+                var d4 = new StoryDirector(ctx, script, "prologue.1", id => id == "prologue.1.before");
+                d4.TitleCardDone();
+                if (!d4.TryEncounterScene(StoryHook.EncounterStart, 1)) throw new InvalidOperationException("the Hollow meeting scene did not start");
+                d4.Update(1f);
+                written.Add(Shot(cam, hud, d4.View(InputDeviceKind.Keyboard), portraits, outDir, "san139_hollow_meeting_kage.png"));
+                d4.Advance();                                   // Kage's line is out: the Hollow's
+                d4.Update(0.9f);
+                written.Add(Shot(cam, hud, d4.View(InputDeviceKind.Keyboard), portraits, outDir, "san139_hollow_whisper.png"));
+                d4.Advance(); d4.Update(1f);                    // Kage's answer
+                d4.Advance(); d4.Update(0.9f);                  // the Hollow again
+                written.Add(Shot(cam, hud, d4.View(InputDeviceKind.Keyboard), portraits, outDir, "san139_hollow_whisper_where_am_i.png"));
                 portraits.Dispose();
                 samplePortraits.Dispose();
             }

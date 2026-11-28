@@ -107,8 +107,10 @@ namespace Kage
             _dlgDirection.text = line && view.direction != null ? view.direction : "";
             bool hasDirection = _dlgDirection.text.Length > 0;
             _dlgDirection.gameObject.SetActive(hasDirection);
-            _dlgText.text = line ? view.Visible : "";
-            _dlgText.color = view.style == SpeakerTextStyle.Whisper ? KMath.Hex("#4b3d66") : view.style == SpeakerTextStyle.Recording ? KMath.Hex("#3a3046") : Ink;
+            // a whisper breaks up: letters drop out as glitch gaps that flicker about eight times a second (SAN-139)
+            _dlgText.supportRichText = true;
+            _dlgText.text = !line ? "" : view.style == SpeakerTextStyle.Whisper ? WhisperText.Apply(view.Visible, Mathf.FloorToInt(_dlgT * 8f)) : view.Visible;
+            _dlgText.color = view.style == SpeakerTextStyle.Whisper ? KMath.Hex("#5a2fb0") : view.style == SpeakerTextStyle.Recording ? KMath.Hex("#3a3046") : Ink;
             _dlgText.fontStyle = view.style == SpeakerTextStyle.Whisper ? FontStyle.Italic : FontStyle.Normal;
             // the direction above the line, as tall as it wraps; the line below it
             float dirH = hasDirection ? Mathf.Min(56f, _dlgDirection.preferredHeight) : 0f;
