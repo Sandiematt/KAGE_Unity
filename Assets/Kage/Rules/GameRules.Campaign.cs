@@ -51,14 +51,39 @@ namespace Kage.Rules
         // Progress is save.cleared[stageId]. Stages unlock strictly in story order (a stage opens once the one before it
         // is cleared) and cleared stages stay open for replay. Dev mode opens every stage, in any order.
 
-        public static JsChapter[] Chapters { get { return JsTables.Chapters; } }
+        // The rows handed out here carry the screenplay's names (SAN-134, Screenplay): copies of the generated rows, built once.
+        static JsStage[] _stages;
+        static Dictionary<string, JsStage> _stageById;
+        static JsChapter[] _chapters;
+
+        static void EnsureCampaign()
+        {
+            if (_chapters != null) return;
+            var stages = Array.ConvertAll(JsTables.Stages, Screenplay.Apply);
+            var byId = new Dictionary<string, JsStage>();
+            foreach (var s in stages) byId[s.Id] = s;
+            _stages = stages;
+            _stageById = byId;
+            _chapters = Array.ConvertAll(JsTables.Chapters, c => Screenplay.Apply(c, id => byId.TryGetValue(id, out var s) ? s : null));
+        }
+
+        public static JsChapter[] Chapters { get { EnsureCampaign(); return _chapters; } }
 
         /// <summary>Every stage of the Prologue and Act I in play order.</summary>
-        public static JsStage[] Stages { get { return JsTables.Stages; } }
+        public static JsStage[] Stages { get { EnsureCampaign(); return _stages; } }
 
-        public static JsChapter Chapter(string id) { return JsTables.Chapter(id); }
+        public static JsChapter Chapter(string id)
+        {
+            EnsureCampaign();
+            foreach (var c in _chapters) if (c.Id == id) return c;
+            return null;
+        }
 
-        public static JsStage Stage(string id) { return JsTables.Stage(id); }
+        public static JsStage Stage(string id)
+        {
+            EnsureCampaign();
+            return id != null && _stageById.TryGetValue(id, out var s) ? s : null;
+        }
 
         public static JsChapter ChapterOf(string stageId)
         {

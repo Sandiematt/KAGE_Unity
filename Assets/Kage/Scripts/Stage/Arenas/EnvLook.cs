@@ -76,6 +76,12 @@ namespace Kage
             wash = KMath.Hex("#6A1210").WithA(0.2f),
         };
 
+        /// <summary>
+        /// The placeholder look of a screenplay location (SAN-134) until its own look is built (SAN-138): Raikon's storm on the Gate Bridge, the
+        /// districts' slate city everywhere else.
+        /// </summary>
+        public static EnvLook ForLocation(Rules.Location location) => location == Rules.Location.GateBridge ? RaikonStorm : Districts;
+
         /// <summary>The look of a JS env id; the rooftops for an env with no look of its own.</summary>
         public static EnvLook For(string env) => env switch
         {

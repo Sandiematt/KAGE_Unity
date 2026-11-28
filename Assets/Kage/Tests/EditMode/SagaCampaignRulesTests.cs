@@ -52,14 +52,14 @@ namespace Kage.Tests
             Assert.Throws<ArgumentException>(() => GameRules.WorldKindOf("act9.nothing"));
         }
 
-        [TestCase("act1.sub1", "rooftops")]
-        [TestCase("act1.sub2", "districts")]
-        [TestCase("act1.sub3", "districts")]
-        [TestCase("act1.sub4", "districts")]
-        [TestCase("act1.boss", "rooftops", Description = "Raikon's stage names no env: the chapter's (JS st.env || ch.env)")]
-        public void A_boss_stage_is_fought_in_the_JS_environment(string stage, string env)
+        [TestCase("act1.sub1", Location.OuterDistricts)]
+        [TestCase("act1.sub2", Location.CheckpointRow)]
+        [TestCase("act1.sub3", Location.ArchiveOutskirts)]
+        [TestCase("act1.sub4", Location.MilitaryArchive)]
+        [TestCase("act1.boss", Location.GateBridge)]
+        public void A_boss_stage_is_fought_in_its_screenplay_location(string stage, Location location)
         {
-            Assert.AreEqual(env, GameRules.BossEnvOf(stage));
+            Assert.AreEqual(location, GameRules.LocationOf(stage), "SAN-134");
         }
 
         // ---------------- foes ----------------

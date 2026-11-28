@@ -101,7 +101,7 @@ namespace Kage.Tests
             var d = StretchData.FromId("prologue.1");
             Assert.AreEqual(4200 / Px, d.Length, 1e-4);
             Assert.AreEqual(160 / Px, d.Start, 1e-4);
-            Assert.AreEqual("The Empty Village", d.Name);
+            Assert.AreEqual("The Ruined Village", d.Name, "the screenplay's name (SAN-134)");
             Assert.AreEqual("Prologue", d.ChapterName);
         }
 
