@@ -147,6 +147,7 @@ namespace KageEditor
         static IEnumerable<string> RenderFightLines(string outDir, SaveData save, StoryScript script)
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Time.captureDeltaTime = 1f / 30f;      // the HUD's clock in edit mode (Hud.UiDeltaTime); a new scene sets it back to 0
             var written = new List<string>();
             var portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? KageCharacter.Def(save) : null);
             portraits.Get("raikon");
@@ -191,6 +192,7 @@ namespace KageEditor
             hud.BindEvents(ctx.Events);
             hud.SetFightLineSpeakers(portraits, script);
 
+            for (int i = 0; i < 6; i++) { Canvas.ForceUpdateCanvases(); hud.Tick(kage, raikon, 0f, 1, false); }     // the HUD settles to the frame's size
             var lines = new FightLines(ctx, raikon, script);
             ctx.Begin();                                        // the fight begins: "Nobody passes this gate! NOBODY!"
             if (!hud.FightLine.Visible) throw new InvalidOperationException("the start line opened no popup");

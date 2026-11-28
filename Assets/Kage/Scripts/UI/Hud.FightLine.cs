@@ -142,7 +142,13 @@ namespace Kage
             if (tex != null)
             {
                 bool card = sp != null && sp.portrait != null && sp.portrait.kind == PortraitKind.Card;
-                if (card) Ui.CoverUv(_flPortrait, FightLinePortraitW - 8f, FightLinePortraitH - 8f, 0.5f, 0.86f);      // the painted card's face, near its top
+                if (card)
+                {
+                    // the painted card's head and shoulders: the middle 60 % of its width, from near its top, at the frame's aspect
+                    float uw = 0.6f, uh = uw * tex.width / Mathf.Max(1f, tex.height) * (FightLinePortraitH - 8f) / (FightLinePortraitW - 8f);
+                    uh = Mathf.Min(uh, 1f);
+                    _flPortrait.uvRect = new Rect(0.2f, Mathf.Max(0f, 0.97f - uh), uw, uh);
+                }
                 else _flPortrait.uvRect = new Rect(0f, 0f, 1f, 1f);
             }
         }
