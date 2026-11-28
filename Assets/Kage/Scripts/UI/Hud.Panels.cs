@@ -758,6 +758,7 @@ namespace Kage
 
         void OnCombatEvent(CombatEvent e)
         {
+            if (e.Type == CombatEventType.FightLineSaid) _lineSpeaker = e.Source;       // the popup follows this fighter (Hud.FightLine.cs)
             bool perfectParry = e.Type == CombatEventType.Parried && e.Target != null && e.Target.LastParryPerfect;
             _model.Handle(e, perfectParry);
             if (e.Type == CombatEventType.BossPhaseChanged && _boss != null && e.TargetId == _model.Boss.Id && e.Index > 0)
@@ -783,6 +784,7 @@ namespace Kage
             if (f.HasFoe) f.Foe = HudReader.Fighter(r, _foeName);
             if (f.Layout == HudLayout.Stretch) { HudReader.MiniBars(_stretch, _miniBars); f.MiniBars = _miniBars; }
             f.RageCue = HudReader.RageCue(l);           // a boss open to the rage art (Hud.RageCue.cs)
+            f.Speaker = _model.FightLine.Visible ? HudReader.FightLineAnchor(_lineSpeaker) : default;
             return f;
         }
 

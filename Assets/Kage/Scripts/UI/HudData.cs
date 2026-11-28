@@ -89,6 +89,8 @@ namespace Kage
         public IReadOnlyList<HudMiniBar> MiniBars;
         /// <summary>The rage art's opening on Kage's target (<see cref="HudReader.RageCue"/>): the cue over a boss that would take the art now.</summary>
         public HudRageCue RageCue;
+        /// <summary>Over the head of the foe saying the current fight line (<see cref="HudReader.FightLineAnchor"/>); off when nobody speaks.</summary>
+        public HudSpeakerAnchor Speaker;
     }
 
     /// <summary>

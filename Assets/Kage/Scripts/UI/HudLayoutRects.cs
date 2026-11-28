@@ -23,6 +23,33 @@ namespace Kage
         /// <summary>The widest the road's label can read ("FOES 12 · WAVE 3/3") with room to spare; the label is centred in a box this wide.</summary>
         public const float RoadLabelW = 260f;
 
+        public const float StageH = 720f;
+
+        // the boss bar at the bottom (Hud.Boss.cs): 76 px tall, 25.6 px off the bottom edge, its art card rising 69.6 px above it
+        public const float BossBarBottom = 25.6f, BossBarH = 76f, BossCardH = 153.6f, BossCardDrop = 8f;
+        /// <summary>The top of the boss bar with its art card, y down: nothing that must stay readable goes below this.</summary>
+        public const float BossBarTop = StageH - BossBarBottom - BossBarH - (BossCardH - BossBarH - BossCardDrop);
+
+        // a fight line's popup (Hud.FightLine.cs): its tail points down at the speaker's head
+        public const float FightLineTail = 12f, FightLineMargin = 10f;
+        /// <summary>The highest a fight line's popup goes: under the side panels.</summary>
+        public const float FightLineTopMin = PanelTop + Medal + FightLineMargin;
+
+        /// <summary>
+        /// Where a fight line's popup of <paramref name="w"/> x <paramref name="h"/> sits (y down) for a speaker whose head is at <paramref name="head"/>:
+        /// centred over the head with its tail touching it, kept on the stage, under the side panels and clear of the boss bar (with its card)
+        /// when <paramref name="bossBar"/>; a head off the top of the screen leaves the popup at the top, one near the boss bar puts it above.
+        /// </summary>
+        public static Rect FightLinePopup(Vector2 head, float w, float h, bool bossBar)
+        {
+            float x = Mathf.Clamp(head.x - w / 2f, PanelInset, Mathf.Max(PanelInset, StageW - PanelInset - w));
+            float y = head.y - FightLineTail - h;
+            float bottom = bossBar ? BossBarTop - FightLineMargin : StageH - FightLineMargin;
+            y = Mathf.Min(y, bottom - h);
+            y = Mathf.Max(y, FightLineTopMin);
+            return new Rect(x, y, w, h);
+        }
+
         static float ValueY(float bodyH) { return PanelTop + (Medal - bodyH) / 2f + HpY - 3f; }
 
         /// <summary>Kage's health number, at the right end of his bar.</summary>
