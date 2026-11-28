@@ -14,9 +14,7 @@ namespace Kage.Rules
         static Dictionary<string, JsAiRole> aiRoleById;
         static Dictionary<string, JsDifficulty> difficultyById;
         static Dictionary<string, JsFightStyle> fightStyleById;
-        static Dictionary<string, JsStage> stageById;
         static Dictionary<string, JsTier> tierById;
-        static JsStage[] allStages;
 
         static Dictionary<string, T> Index<T>(IEnumerable<T> rows, System.Func<T, string> id)
         {
@@ -114,21 +112,6 @@ namespace Kage.Rules
             return Find(tierById, id);
         }
 
-        /// <summary>Every stage of the Prologue and Act I, in play order.</summary>
-        public static JsStage[] Stages
-        {
-            get
-            {
-                if (allStages == null)
-                {
-                    var list = new List<JsStage>();
-                    foreach (var ch in Chapters) list.AddRange(ch.Stages);
-                    allStages = list.ToArray();
-                }
-                return allStages;
-            }
-        }
-
         /// <summary>The boss ability with this id (one the exported foes use), or null.</summary>
         public static JsBossAbility BossAbility(string id)
         {
@@ -169,20 +152,6 @@ namespace Kage.Rules
         {
             if (fightStyleById == null) fightStyleById = Index(FightStyles, s => s.Id);
             return Find(fightStyleById, id);
-        }
-
-        /// <summary>The stage with this id, or null.</summary>
-        public static JsStage Stage(string id)
-        {
-            if (stageById == null) stageById = Index(Stages, s => s.Id);
-            return Find(stageById, id);
-        }
-
-        /// <summary>The chapter with this id (prologue or act1), or null.</summary>
-        public static JsChapter Chapter(string id)
-        {
-            foreach (var ch in Chapters) if (ch.Id == id) return ch;
-            return null;
         }
     }
 }

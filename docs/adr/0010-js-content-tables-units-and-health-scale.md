@@ -1,6 +1,6 @@
 # ADR-0010: JS content tables, units and the health scale
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). The `Campaign` part is **superseded by ADR-0011** (SAN-137, 2026-11-28): the stage table is Unity's own data (`Assets/Kage/Rules/StageTable.cs`) and the export no longer writes `Campaign`. Everything else here (the other tables, the units, the health scale) stands.
 - Affects: SAN-62 (builds the export), SAN-64, SAN-66, SAN-70, SAN-84, SAN-89, SAN-95, SAN-96, SAN-102 to SAN-110
 
 ## Context
@@ -23,7 +23,7 @@ Many tickets need JS numbers: weapon, helmet and armour stats and prices, enemy 
   - `Moves`, `Projectiles`, `AiRoles`, `Difficulties`, `FightStyles` (SAN-104): the basic moves a sub-boss ability is measured against or built from (`MOVES.p1`, the jab, `MOVES.grab`, and since SAN-105 `MOVES.tw1`, the twin blades' first cut that ends Hisame's Kocho: timing, damage, box), every `PROJ` row (the Storm Break shockwave `shock`, kunai, orbs...), the `BUDO.roles` multipliers (a sub-boss's tell is the mode's wind-up × the `sub` role's 0.98), the `DIFFICULTIES` multipliers, and the exported foes' `FIGHT_STYLES` (the school and the strings: each string's moves, range in px, weight, tell, and whether it is played only in a situation; since SAN-106 also the style's `poise`, 1 when it has none). `JsTables.Move(id)`, `Projectile(id)`, `AiRole(id)`, `Difficulty(id)`, `FightStyle(id)`.
   - `ShidenBrace` (SAN-106): Shiden's Braced Spear, the const `SHIDEN_BRACE` of `41-styles/shiden.js` (hold s, reach px, trigger px, damage, open s), which is not a `BOSS_ABILITIES` field.
   - `Ai`: the JS `AI_PROFILES` (regular, agile, defensive, ranged, heavy, boss) as a design brief for SAN-95.
-  - `Campaign`: the `prologue` and `act1` chapters: stage ids in play order, kind (`stretch`, `subboss`, `boss`), enemy, fight format, rewards, story scene ids (kept, not played), and for stretches the road length, start, encounters (position, gate, waves), tutorial steps and clue ids.
+  - `Campaign` (superseded by ADR-0011: no longer exported since SAN-137): the `prologue` and `act1` chapters: stage ids in play order, kind (`stretch`, `subboss`, `boss`), enemy, fight format, rewards, story scene ids (kept, not played), and for stretches the road length, start, encounters (position, gate, waves), tutorial steps and clue ids.
 - An EditMode test checks a handful of exported values against the JS rules tests' expected values (SAN-62).
 
 ### Units
@@ -47,11 +47,15 @@ Many tickets need JS numbers: weapon, helmet and armour stats and prices, enemy 
 
 ## Notes from the implementation (SAN-89)
 
+*Since SAN-137 roads are read from the Unity stage table (ADR-0011), still in JS pixels converted with `JsUnits`; the rules below are unchanged.*
+
 - Stretch roads are read from the generated tables by `StretchData.FromStage(stageId)` (`Kage.Rules`, pure C#): `Length`, `Start`, and each encounter's `X` (trigger), `Gate` and `Waves`, all converted to **metres with `JsUnits.PxToMetres`** (`act1.stretch1` is 4400 px = 38.26 m long, Kage starts at 1.39 m, its first gate is at 15.2 m). The JS rules `encounterAt`, `stretchLimit` and `isStretchComplete` (reach 60 px) are `EncounterAt`, `Limit` and `IsComplete`; the locked arena is the JS `STRETCH.arena` of 1500 px ending at the gate (`ArenaLeft`). Nothing about a road is typed in Unity except the test stretch `dev.footmen` (`StretchData.DevFootmen()`, not JS data: 3000 px, two encounters of Footmen), which exists so a road can be played with the one foe that is built.
 - Clues, props and tutorial prompts of a stretch stay in the table (`JsStretch.Clues`, `Tutorial`); SAN-89 does not read them (SAN-96 reads the prompts; clues are not built).
 - `PxPerMetre` is still the one place to change if roads feel too long or too short.
 
 ## Notes from the implementation (SAN-96: Unity additions to the JS Prologue)
+
+*Superseded by SAN-137 (ADR-0011): the additions below are ordinary rows of the Unity stage table, `PrologueAdditions` and `StretchData.Added` are gone, and `FromStage` and `FromId` return the same road. Kept as history.*
 
 The JS `prologue.1` ("The Empty Village") has one encounter (x 2600, gate 3200, wave `[hollow_tutorial]`) and five tutorial steps (move 0, jump 520, slash 1000, block 1420, dodge 1780 px); the ticket and spec stories 74 and 75 want a parry step and a Hollow Shade encounter as well. Those are **Unity-authored additions**, kept in one file and never written into the generated tables:
 

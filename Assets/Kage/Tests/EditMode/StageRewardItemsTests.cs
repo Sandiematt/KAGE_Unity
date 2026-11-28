@@ -19,7 +19,7 @@ namespace Kage.Tests
             }
         }
 
-        static string[] Items(JsStage st)
+        static string[] Items(CampaignStage st)
         {
             if (st.Reward == null) return new string[0];
             return st.Reward.Weapons.Concat(st.Reward.Helmets).Concat(st.Reward.Armors).ToArray();

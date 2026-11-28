@@ -4,7 +4,7 @@ namespace Kage
 {
     /// <summary>
     /// The colours of one JS stage environment (SAN-103), the data <see cref="EnvBackdrop"/> paints a boss arena placeholder from. The ids are
-    /// the JS <c>env</c> ids of the campaign stages (<c>JsStage.Env</c>); the colours are the JS <c>ENVS</c> in <c>50-world.js</c>. Art, not
+    /// the JS <c>env</c> ids of the campaign stages (the old JS export's stage <c>env</c>); the colours are the JS <c>ENVS</c> in <c>50-world.js</c>. Art, not
     /// gameplay: nothing here is a JS number the game rules read. An env with no entry of its own paints as the rooftops.
     /// </summary>
     public sealed class EnvLook

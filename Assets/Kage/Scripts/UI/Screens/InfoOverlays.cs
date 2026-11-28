@@ -90,7 +90,7 @@ namespace Kage
         protected override void Build()
         {
             var s = C.Save;
-            var rows = new System.Collections.Generic.List<JsStage>();
+            var rows = new System.Collections.Generic.List<CampaignStage>();
             foreach (var st in GameRules.Stages) if (st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo") rows.Add(st);
             const float w = 1160f;
             int lines = Mathf.Max(1, (rows.Count + 2) / 3);

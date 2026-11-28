@@ -112,7 +112,7 @@ namespace Kage
                 if (c.Id == open.Id) v.Chapter = v.Chapters[i];
             }
 
-            JsStage selected = GameRules.Stage(selectedStageId);
+            CampaignStage selected = GameRules.Stage(selectedStageId);
             if (selected == null || selected.Chapter != open.Id)
             {
                 selected = null;
@@ -146,7 +146,7 @@ namespace Kage
             return v;
         }
 
-        static StageCard BuildCard(SaveData save, JsChapter ch, JsStage sel, StageView[] stages)
+        static StageCard BuildCard(SaveData save, CampaignChapter ch, CampaignStage sel, StageView[] stages)
         {
             bool unlocked = GameRules.IsStageUnlocked(save, sel.Id), done = GameRules.IsStageComplete(save, sel.Id);
             var foe = JsTables.Enemy(sel.Enemy);
@@ -155,9 +155,9 @@ namespace Kage
             bool numbered = sel.Kind == "stretch" && ch.Stages.Length > 1;      // a sub-boss is named, not numbered (SAN-134)
 
             string desc;
-            if (sel.Kind == "stretch" && sel.Stretch != null)
+            if (sel.Kind == "stretch" && sel.Road != null)
             {
-                int e = (StretchData.FromId(sel.Id) ?? StretchData.FromStage(sel.Id)).Encounters.Length;      // the road that is played (the Prologue has its Unity additions, SAN-96)
+                int e = sel.Road.Encounters.Length;
                 desc = e + (e == 1 ? " encounter holds the road." : " encounters hold the road.");
             }
             else
@@ -196,7 +196,7 @@ namespace Kage
         }
 
         /// <summary>What the stage's first clear grants (GameRules.GrantStageReward): withheld items and New Game+ drops outside it are left out.</summary>
-        static StageSpoil[] SpoilsOf(SaveData save, JsStage st)
+        static StageSpoil[] SpoilsOf(SaveData save, CampaignStage st)
         {
             var list = new System.Collections.Generic.List<StageSpoil>();
             if (st.Reward == null) return list.ToArray();

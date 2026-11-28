@@ -74,7 +74,7 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(ActOrder, SubBossTier.Ladder.Select(t => t.id).ToArray());
             CollectionAssert.AreEqual(new[] { 1, 2, 3, 4 }, SubBossTier.Ladder.Select(t => t.rank).ToArray());
             for (int i = 0; i < 4; i++)
-                Assert.AreEqual(ActOrder[i], Rules.JsTables.Stage("act1.sub" + (i + 1)).Enemy, "act1.sub" + (i + 1));
+                Assert.AreEqual(ActOrder[i], Rules.GameRules.Stage("act1.sub" + (i + 1)).Enemy, "act1.sub" + (i + 1));
         }
 
         [Test]

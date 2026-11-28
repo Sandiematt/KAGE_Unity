@@ -15,14 +15,11 @@ namespace Kage.Rules
 
     /// <summary>
     /// The ids of the tutorial steps (SAN-96), in the glossary's words: move, jump, attack, guard, parry, dodge (the perfect dodge).
-    /// The JS data names two of them differently (slash, block) and has no parry; <see cref="FromJs"/> maps them.
+    /// (The JS game called the attack and the guard slash and block, and had no parry step.)
     /// </summary>
     public static class PromptStep
     {
         public const string Move = "move", Jump = "jump", Attack = "attack", Guard = "guard", Parry = "parry", Dodge = "dodge";
-
-        /// <summary>The Unity step for a JS tutorial step id (slash is attack, block is guard); other ids are kept.</summary>
-        public static string FromJs(string jsStep) => jsStep == "slash" ? Attack : jsStep == "block" ? Guard : jsStep;
 
         /// <summary>The prompt's verb as the glossary says it: Move, Jump, Attack, Guard, Parry, Dodge.</summary>
         public static string Verb(string step) => string.IsNullOrEmpty(step) ? "" : char.ToUpperInvariant(step[0]) + step.Substring(1);
@@ -41,18 +38,19 @@ namespace Kage.Rules
         public string Verb, Hint, Partner;
     }
 
-    /// <summary>A clue lying on a road (JS stretch clue). Kept in the data; clues and their scenes are not played (spec: no story).</summary>
+    /// <summary>A clue lying on a road (GLOSSARY: clue): what its document is drawn as, the label of its prompt, and where it lies.</summary>
     public sealed class StretchClue
     {
-        public string Id, Label, Scene;
+        public string Id, Label;
+        public ClueKind Kind;
         /// <summary>Road position in metres.</summary>
         public double X;
     }
 
     /// <summary>
     /// The road of a stretch stage in metres (ADR-0010: JS pixels / 115), and the JS rules for it (Logic.encounterAt, stretchLimit,
-    /// isStretchComplete). Read from the generated JS tables with <see cref="FromStage"/>; <see cref="FromId"/> also knows the
-    /// dev test stretch of Footmen. Pure data and arithmetic: the session that plays it is <c>StretchSession</c>.
+    /// isStretchComplete). Read from the stage table (<see cref="StageTable"/>, SAN-137) with <see cref="FromStage"/>; <see cref="FromId"/>
+    /// also knows the dev test stretch of Footmen. Pure data and arithmetic: the session that plays it is <c>StretchSession</c>.
     /// </summary>
     public sealed class StretchData
     {
@@ -65,77 +63,61 @@ namespace Kage.Rules
         /// <summary>Kage is at the end of the road when this close to it (the JS isStretchComplete default, 60 px).</summary>
         public static readonly double EndReach = JsUnits.PxToMetres(60);
 
-        public string Id, Name, Env;
+        public string Id, Name;
         /// <summary>The chapter's id and display name (the title card's kicker); null on the dev road.</summary>
         public string Chapter, ChapterName;
-        /// <summary>Story scene ids of the JS stage (kept, not played, SAN-96).</summary>
-        public string SceneBefore, SceneAfter, SceneDefeat;
+        /// <summary>The stage's story scene ids (the story script's before and after scenes), or null.</summary>
+        public string SceneBefore, SceneAfter;
         /// <summary>Length of the road and where Kage starts on it (metres from its left end).</summary>
         public double Length, Start;
         public StretchEncounter[] Encounters = new StretchEncounter[0];
         /// <summary>Tutorial prompts in road order (SAN-96); empty when the road teaches nothing.</summary>
         public StretchPrompt[] Prompts = new StretchPrompt[0];
-        /// <summary>Clues (ids kept, never played).</summary>
+        /// <summary>Clues in road order.</summary>
         public StretchClue[] Clues = new StretchClue[0];
-        /// <summary>What <see cref="PrologueAdditions"/> (or another Unity-authored addition) put on top of the JS data, as short names; empty for pure JS data.</summary>
-        public string[] Added = new string[0];
 
-        /// <summary>The road of a stretch stage of the JS campaign, or null when the stage doesn't exist or isn't a stretch.</summary>
+        /// <summary>The road of a stretch stage of the campaign, or null when the stage doesn't exist or isn't a stretch.</summary>
         public static StretchData FromStage(string stageId)
         {
-            var st = GameRules.Stage(stageId);      // with the screenplay's name (SAN-134)
-            if (st == null || st.Kind != "stretch" || st.Stretch == null) return null;
-            var s = st.Stretch;
+            var st = GameRules.Stage(stageId);
+            if (st == null || st.Kind != StageKind.Stretch || st.Road == null) return null;
+            var r = st.Road;
             var d = new StretchData
             {
                 Id = st.Id,
                 Name = st.Name,
-                Env = s.Env,
                 Chapter = st.Chapter,
                 ChapterName = GameRules.ChapterOf(st.Id)?.Name,
                 SceneBefore = st.SceneBefore,
                 SceneAfter = st.SceneAfter,
-                SceneDefeat = st.SceneDefeat,
-                Length = JsUnits.PxToMetres(s.Length),
-                Start = JsUnits.PxToMetres(s.Start),
-                Encounters = new StretchEncounter[s.Encounters.Length],
+                Length = JsUnits.PxToMetres(r.Length),
+                Start = JsUnits.PxToMetres(r.Start),
+                Encounters = new StretchEncounter[r.Encounters.Length],
+                Prompts = new StretchPrompt[r.Prompts.Length],
+                Clues = new StretchClue[r.Clues.Length],
             };
-            for (int i = 0; i < s.Encounters.Length; i++)
+            for (int i = 0; i < r.Encounters.Length; i++)
             {
-                var e = s.Encounters[i];
+                var e = r.Encounters[i];
                 var waves = new string[e.Waves.Length][];
                 for (int w = 0; w < waves.Length; w++) waves[w] = (string[])e.Waves[w].Clone();
                 d.Encounters[i] = new StretchEncounter { X = JsUnits.PxToMetres(e.X), Gate = JsUnits.PxToMetres(e.Gate), Waves = waves };
             }
-            var steps = new System.Collections.Generic.Dictionary<string, JsTutorialStep>();
-            foreach (var t in JsTables.TutorialSteps) steps[t.Id] = t;
-            d.Prompts = new StretchPrompt[s.Tutorial.Length];
-            for (int i = 0; i < s.Tutorial.Length; i++)
+            for (int i = 0; i < r.Prompts.Length; i++)
             {
-                var t = s.Tutorial[i];
-                steps.TryGetValue(t.Step, out var js);
-                string step = PromptStep.FromJs(t.Step);
-                d.Prompts[i] = new StretchPrompt { Step = step, At = JsUnits.PxToMetres(t.At), Verb = PromptStep.Verb(step), Hint = js != null ? js.Hint : "" };
+                var p = r.Prompts[i];
+                d.Prompts[i] = new StretchPrompt { Step = p.Step, At = JsUnits.PxToMetres(p.At), Verb = PromptStep.Verb(p.Step), Hint = p.Hint ?? "", Partner = p.Partner };
             }
-            d.Clues = new StretchClue[s.Clues.Length];
-            for (int i = 0; i < s.Clues.Length; i++)
+            for (int i = 0; i < r.Clues.Length; i++)
             {
-                var c = s.Clues[i];
-                d.Clues[i] = new StretchClue { Id = c.Id, Label = c.Label, Scene = c.Scene, X = JsUnits.PxToMetres(c.X) };
+                var c = r.Clues[i];
+                d.Clues[i] = new StretchClue { Id = c.Id, Label = c.Label, Kind = c.Kind, X = JsUnits.PxToMetres(c.X) };
             }
             return d;
         }
 
-        /// <summary>
-        /// The road to play: a campaign stretch stage or the dev test stretch (<see cref="DevFootmenId"/>); null for anything else. The Prologue
-        /// is the JS road plus <see cref="PrologueAdditions"/> (<see cref="FromStage"/> stays the pure JS road).
-        /// </summary>
-        public static StretchData FromId(string id)
-        {
-            if (id == DevFootmenId) return DevFootmen();
-            var d = FromStage(id);
-            return d != null && id == PrologueAdditions.StageId ? PrologueAdditions.Apply(d) : d;
-        }
+        /// <summary>The road to play: a campaign stretch stage (<see cref="FromStage"/>) or the dev test stretch (<see cref="DevFootmenId"/>); null for anything else.</summary>
+        public static StretchData FromId(string id) => id == DevFootmenId ? DevFootmen() : FromStage(id);
 
         /// <summary>
         /// The test stretch of Footmen: a 3000 px road with two encounters (a pair, then three; a pair, then four), for the dev arena
@@ -150,7 +132,6 @@ namespace Kage.Rules
             {
                 Id = DevFootmenId,
                 Name = "Footmen Road",
-                Env = "rooftops",
                 Length = JsUnits.PxToMetres(3000),
                 Start = JsUnits.PxToMetres(160),
                 Encounters = new[]

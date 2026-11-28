@@ -16,6 +16,9 @@
  *
  * The output is deterministic (no timestamp), so a re-run on the same JS commit gives an identical file.
  * The row types are in Assets/Kage/Rules/JsTableTypes.cs.
+ *
+ * It writes no campaign table (SAN-137, ADR-0011): the chapters, stages, roads, encounters, prompts, rewards, clues and story scene
+ * ids are Unity's own data (Assets/Kage/Rules/StageTable.cs). The JS campaign is still read, only to choose which foes to export.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,7 +31,7 @@ const JS_DIR = path.resolve(opt('--js') || process.env.KAGE_JS_DIR || 'E:\\PROJE
 const OUT = path.resolve(opt('--out') || path.join(REPO_ROOT, 'Assets', 'Kage', 'Rules', 'Generated', 'JsTables.g.cs'));
 const CHECK = args.includes('--check');
 
-// The chapters this scope ports (the Prologue and Act I). Everything the stages use is exported with them.
+// The JS chapters this scope ports (the Prologue and Act I). Every foe their stages fight is exported (the stage table itself is Unity's).
 const CHAPTERS = ['prologue', 'act1'];
 
 const { loadSim } = require(path.join(JS_DIR, 'tests', 'helpers', 'load-sim.js'));
@@ -143,32 +146,6 @@ function styleRow(id, st, level) {
       ['Seq', strArray(x.seq)], ['Range', numArray(x.range, 'double')], ['W', scalar(x.w)], ['Tell', scalar(x.tell)], ['When', truthy(x.when)],
     ], level + 2)), level + 1)]], level);
 }
-function rewardObj(r, level) {
-  if (!r) return undefined;
-  const list = (k) => (r[k] && r[k].length ? strArray(r[k]) : undefined);
-  return obj('JsReward', [['Weapons', list('weapons')], ['Helmets', list('helmets')], ['Armors', list('armors')]], level);
-}
-function stretchObj(s, level) {
-  if (!s) return undefined;
-  return obj('JsStretch', [
-    ...pick(s, ['length', 'start', 'env']),
-    ['Encounters', arr('JsEncounter', s.encounters.map((e) => obj('JsEncounter', [
-      ['X', num(e.x)], ['Gate', num(e.gate)], ['MimicIntro', scalar(e.mimicIntro)],
-      ['Waves', `new string[][] { ${e.waves.map(strArray).join(', ')} }`],
-    ], level + 2)), level + 1)],
-    ['Tutorial', s.tutorial ? arr('JsTutorialPrompt', s.tutorial.map((t) => obj('JsTutorialPrompt', [['Step', str(t.step)], ['At', num(t.at)]], level + 2)), level + 1) : undefined],
-    ['Clues', s.clues && s.clues.length ? arr('JsClue', s.clues.map((c) => obj('JsClue', [['Id', str(c.id)], ['X', num(c.x)], ['Label', str(c.label)], ['Scene', scalar(c.scene)]], level + 2)), level + 1) : undefined],
-  ], level);
-}
-function stageRow(st, level) {
-  const sc = st.scenes;
-  return obj('JsStage', [
-    ...pick(st, ['id', 'kind', 'chapter', 'name', 'enemy', 'foe', 'foeTitle', 'format', 'env', 'pos']),
-    ['Reward', rewardObj(st.reward, level + 1)],
-    ['SceneBefore', sc && sc.before ? str(sc.before) : undefined], ['SceneAfter', sc && sc.after ? str(sc.after) : undefined], ['SceneDefeat', sc && sc.defeat ? str(sc.defeat) : undefined],
-    ['Stretch', stretchObj(st.stretch, level + 1)],
-  ], level);
-}
 
 /* ---------------- gather ---------------- */
 const chapters = CHAPTERS.map((id) => {
@@ -246,10 +223,7 @@ out.push(`        public static readonly JsRaikonRedline RaikonRedline = ${obj('
 `);
 member('JsAiProfile', 'AiProfiles', Object.entries(js.AI_PROFILES).map(([id, a]) => aiRow(id, a, L + 1)));
 member('JsTutorialStep', 'TutorialSteps', Object.entries(js.TUTORIAL_STEPS).map(([id, t]) => obj('JsTutorialStep', [['Id', str(id)], ['Verb', str(t.verb)], ['Hint', str(t.hint)]], L + 1)));
-member('JsChapter', 'Chapters', chapters.map((ch) => obj('JsChapter', [
-  ...pick(ch, ['id', 'name', 'title', 'place', 'env', 'diff']),
-  ['Stages', arr('JsStage', ch.stages.map((st) => stageRow(st, L + 2)), L + 1)],
-], L + 1)));
+// No campaign table: the stage table is Unity's own since SAN-137 (Assets/Kage/Rules/StageTable.cs, ADR-0011).
 out.push('    }\n}\n');
 
 const text = out.join('\n').replace(/\r?\n/g, '\n');
@@ -260,5 +234,5 @@ if (CHECK) {
 } else {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, text, 'utf8');
-  console.log(`wrote ${path.relative(REPO_ROOT, OUT)}: ${Object.keys(js.WEAPONS).length} weapons, ${Object.keys(js.HELMETS).length} helmets, ${Object.keys(js.ARMORS).length} armours, ${enemyIds.length} enemies, ${abilityIds.length} boss abilities, ${chapters.length} chapters`);
+  console.log(`wrote ${path.relative(REPO_ROOT, OUT)}: ${Object.keys(js.WEAPONS).length} weapons, ${Object.keys(js.HELMETS).length} helmets, ${Object.keys(js.ARMORS).length} armours, ${enemyIds.length} enemies, ${abilityIds.length} boss abilities (the foes of ${chapters.length} JS chapters)`);
 }

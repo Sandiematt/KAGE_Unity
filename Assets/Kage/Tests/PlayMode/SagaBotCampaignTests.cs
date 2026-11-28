@@ -59,7 +59,7 @@ namespace Kage.Tests
         static Run PlayRoad(string stage, int seed, bool boosted)
         {
             var road = StretchData.FromId(stage);
-            bool prologue = stage == PrologueAdditions.StageId;
+            bool prologue = stage == "prologue.1";
             var bot = new PrologueBot(0.9f);
             using var f = new StretchFight(seed, road, KageDef(boosted), foeLevel: StageWorld.FoeLevel(StageWorldKind.Road), tutorial: prologue,
                 kageInput: prologue ? sf => { bot.Fight = sf; return bot; } : null);
@@ -113,7 +113,7 @@ namespace Kage.Tests
         static bool IsFight(string stage) => GameRules.WorldKindOf(stage) != StageWorldKind.Road;
 
         static Run Play(string stage, int seed, bool boostRoads, CharacterDef bossKage = null) =>
-            IsFight(stage) ? PlayBoss(stage, seed, kage: bossKage) : PlayRoad(stage, seed, boostRoads && stage != PrologueAdditions.StageId);
+            IsFight(stage) ? PlayBoss(stage, seed, kage: bossKage) : PlayRoad(stage, seed, boostRoads && stage != "prologue.1");
 
         static void AssertNoSoftlock(Run r)
         {
@@ -144,7 +144,7 @@ namespace Kage.Tests
             foreach (var id in Order)
             {
                 sb.AppendLine(Row("starter Kage", id, Many(seed => Play(id, seed, boostRoads: false))));
-                if (!IsFight(id) && id != PrologueAdditions.StageId) sb.AppendLine(Row("boosted Kage (x4 dmg, x20 hp)", id, Many(seed => Play(id, seed, boostRoads: true))));
+                if (!IsFight(id) && id != "prologue.1") sb.AppendLine(Row("boosted Kage (x4 dmg, x20 hp)", id, Many(seed => Play(id, seed, boostRoads: true))));
             }
             Debug.Log(sb.ToString());
         }

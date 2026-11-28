@@ -17,7 +17,7 @@ namespace Kage.Rules
     public static partial class GameRules
     {
         /// <summary>
-        /// What the world of a stage is built as, from the stage's kind in the generated JS campaign (stretch is a road, subboss and boss
+        /// What the world of a stage is built as, from the stage's kind in the stage table (stretch is a road, subboss and boss
         /// are fights). Throws for a stage the campaign doesn't have or a kind this scope doesn't play (scene, echo).
         /// </summary>
         public static StageWorldKind WorldKindOf(string stageId)
@@ -35,12 +35,12 @@ namespace Kage.Rules
 
         /// <summary>
         /// The screenplay location a stage is set in (SAN-134, ADR-0011): a road and the sub-boss at its end share one; Raikon fights on the
-        /// Gate Bridge. Replaces the JS env lookup (<c>st.env || ch.env</c>). Throws for a stage the screenplay doesn't place.
+        /// Gate Bridge, as the stage table says. Throws for a stage the table doesn't have.
         /// </summary>
         public static Location LocationOf(string stageId) => Screenplay.LocationOf(stageId);
 
         /// <summary>
-        /// Every character id a stage plays, in the order they first appear: a road's waves (with the Prologue's additions and its practice
+        /// Every character id a stage plays, in the order they first appear: a road's waves (with the Prologue's practice
         /// partner, <see cref="StretchData.FromId"/>), or the boss. Each must be a character of the catalog (SAN-109 test).
         /// </summary>
         public static IReadOnlyList<string> StageFoeIds(string stageId)
