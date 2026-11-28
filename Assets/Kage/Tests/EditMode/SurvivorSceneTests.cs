@@ -70,6 +70,15 @@ namespace Kage.Tests
             "Ha! That part I'll remember.",
         };
 
+        static readonly string[] Radio =
+        {
+            "Here, take this. An old army set, from the war, I think. Don't ask me how I know how to work it. My hands remember, even if I don't.",
+            "What do I need it for?",
+            "These old legs won't keep up with you, my Lord. I'll keep the other one. Whatever's waiting up ahead, you'll hear it from me first.",
+            "…Fine. Just don't talk my ear off.",
+            "No promises.",
+        };
+
         // ---------------------------------------------------------------- the script
 
         [Test]
@@ -93,6 +102,7 @@ namespace Kage.Tests
             expected.AddRange(FirstInsert);
             expected.AddRange(Screenplay.Skip(8));
             expected.AddRange(SecondInsert);
+            expected.AddRange(Radio);      // he gives Kage the radio (SAN-136 rework)
             CollectionAssert.AreEqual(expected, lines);
             var speakers = Scene().steps.Where(s => s.kind == StoryStepKind.Line).Select(s => s.speaker).Distinct().ToList();
             CollectionAssert.AreEquivalent(new[] { "kage", "survivor" }, speakers);

@@ -62,6 +62,9 @@ namespace Kage
         public static CharacterDef DefOf(string characterId) =>
             CharacterCatalog.Get(characterId) ?? (characterId == Survivor.Id ? Survivor.Def() : null);
 
+        /// <summary>True for a speaker heard over the radio (<see cref="SpeakerTextStyle.Radio"/>): the dialogue box tints the portrait.</summary>
+        public bool IsRadio(string speakerId) => _script?.Speaker(speakerId)?.style == SpeakerTextStyle.Radio;
+
         /// <summary>A machine portrait's waveform colour, or null for any other speaker.</summary>
         public Color? MachineColour(string speakerId)
         {
