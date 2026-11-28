@@ -82,6 +82,7 @@ namespace Kage
                 if (!Headless && ctx != null) alpha = Mathf.Clamp01(ctx.Clock.WorldPhase + alpha * _worldApplied);
                 dt *= _worldApplied;
             }
+            if (StoryPoseOutput(dt)) return;      // a story scene holds the fighter (a beaten foe on one knee, SAN-142)
             if (state == FState.KO || FallingPhysically)
             {
                 if (state == FState.KO) KoLandingJolt();

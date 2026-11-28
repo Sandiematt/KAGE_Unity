@@ -111,7 +111,11 @@ namespace Kage
             var ink = new List<(Vector2[], Color)>();
             var glows = new List<Vector2>();
             n = 0;
-            if (arena) NoticeBoard(props, ink, KuroeBoardX, 1.7f, 1.25f, 7, c);
+            if (arena)
+            {
+                NoticeBoard(props, ink, KuroeBoardX, 1.7f, 1.25f, 7, c);
+                NoticeBoardInk.Build(c.Layer(N), KuroeBoardX, 1.7f, 1.25f, BackdropCanvas.OrderOf(N) + 3);      // the notice she strikes out (SAN-142)
+            }
             for (float x = c.SpanStart - 8f; x < c.SpanEnd + 8f; n++)
             {
                 if (!arena && Mathf.Abs(x - FireSpotX) < FireSpotHalf) { x = FireSpotX + FireSpotHalf; continue; }
