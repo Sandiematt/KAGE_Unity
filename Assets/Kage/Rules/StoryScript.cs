@@ -187,23 +187,26 @@ namespace Kage.Rules
         Start,
         /// <summary>The foe starts the move <see cref="FightLine.move"/>.</summary>
         Move,
-        /// <summary>The foe uses its ability slot <see cref="FightLine.ability"/> (1-based).</summary>
+        /// <summary>The foe starts the ability <see cref="FightLine.ability"/>: one of its ability slots, named by the slot's ability id.</summary>
         Ability,
         /// <summary>The boss enters phase <see cref="FightLine.phase"/> (0 = the first).</summary>
         Phase,
     }
 
     /// <summary>
-    /// A short line a sub-boss or the boss says during the fight (GLOSSARY: fight line). Held here with the scenes; the boss fight session
-    /// plays them (a later ticket). <see cref="voice"/> is the place kept for its voice clip.
+    /// A short line a sub-boss or the boss says during the fight (GLOSSARY: fight line). Held here with the scenes; the boss fight session says
+    /// them (<c>FightLines</c>, SAN-140) and the HUD shows each as a popup over the speaker. <see cref="voice"/> is the place kept for its voice clip.
     /// </summary>
     public sealed class FightLine
     {
-        /// <summary>The speaker who says it (its foe).</summary>
+        /// <summary>The speaker who says it: a foe, whose character id is the speaker id ("raikon", "kuroe").</summary>
         public string speaker;
         public FightLineTrigger trigger;
+        /// <summary>A <see cref="FightLineTrigger.Move"/> line's move id: any move the foe can start (an ability's, a follow-up, a counter's answer).</summary>
         public string move;
-        public int ability;
+        /// <summary>An <see cref="FightLineTrigger.Ability"/> line's ability id (one of the foe's slots); the ability's move in every phase's version counts.</summary>
+        public string ability;
+        /// <summary>A <see cref="FightLineTrigger.Phase"/> line's phase (0 = the first; the screenplay's "phase 2" is 1).</summary>
         public int phase;
         public string text;
         /// <summary>Reserved voice clip id; null until voice exists.</summary>
@@ -402,11 +405,66 @@ namespace Kage.Rules
                 if (!speakerIds.Contains(fl.speaker ?? "")) p.Add($"{at}: no speaker '{fl.speaker}'");
                 if (string.IsNullOrWhiteSpace(fl.text)) p.Add(at + ": no text");
                 if (fl.trigger == FightLineTrigger.Move && string.IsNullOrEmpty(fl.move)) p.Add(at + ": a move trigger names no move");
-                if (fl.trigger == FightLineTrigger.Ability && fl.ability <= 0) p.Add(at + ": an ability trigger names no slot");
+                if (fl.trigger == FightLineTrigger.Ability && string.IsNullOrEmpty(fl.ability)) p.Add(at + ": an ability trigger names no ability");
+                if (fl.trigger == FightLineTrigger.Phase && fl.phase < 0) p.Add(at + ": a phase trigger before the first phase");
                 if (fl.minGap < 0) p.Add(at + ": a negative gap");
             }
             return p;
         }
+
+        /// <summary>The fight lines <paramref name="speaker"/> says, in script order.</summary>
+        public List<FightLine> FightLinesOf(string speaker)
+        {
+            var list = new List<FightLine>();
+            foreach (var fl in fightLines) if (fl != null && fl.speaker == speaker) list.Add(fl);
+            return list;
+        }
+
+        /// <summary>
+        /// Script integrity of the fight lines against their foes (SAN-140): every line's speaker is a foe that <paramref name="foeOf"/> knows,
+        /// and every trigger names a real ability, move or phase of that foe (an ability some phase enables, so the line can be said).
+        /// <paramref name="foeOf"/> describes the foe a speaker id names, or returns null when the speaker fights nobody; the runtime gives the
+        /// character catalog's (<c>FightLines.FoeOf</c>).
+        /// </summary>
+        public List<string> FightLineProblems(Func<string, FightLineFoe> foeOf)
+        {
+            var p = new List<string>();
+            for (int i = 0; i < fightLines.Length; i++)
+            {
+                var fl = fightLines[i];
+                if (fl == null) continue;
+                string at = $"fight line {i + 1} ({fl.speaker} {fl.trigger})";
+                var foe = foeOf(fl.speaker);
+                if (foe == null) { p.Add($"{at}: '{fl.speaker}' is no foe"); continue; }
+                switch (fl.trigger)
+                {
+                    case FightLineTrigger.Ability:
+                        if (foe.abilities == null || Array.IndexOf(foe.abilities, fl.ability) < 0) p.Add($"{at}: {fl.speaker} has no ability '{fl.ability}'");
+                        else if (foe.unused != null && foe.unused.Contains(fl.ability)) p.Add($"{at}: no phase of {fl.speaker} enables '{fl.ability}', so the line is never said");
+                        break;
+                    case FightLineTrigger.Move:
+                        if (foe.moves == null || !foe.moves.Contains(fl.move ?? "")) p.Add($"{at}: {fl.speaker} has no move '{fl.move}'");
+                        break;
+                    case FightLineTrigger.Phase:
+                        if (fl.phase < 0 || fl.phase >= foe.phases) p.Add($"{at}: {fl.speaker} has no phase {fl.phase} (its fight has {foe.phases})");
+                        break;
+                }
+            }
+            return p;
+        }
+    }
+
+    /// <summary>What a fight line's foe can do, as the integrity check sees it: its ability slots, every move it can start, its phases.</summary>
+    public sealed class FightLineFoe
+    {
+        /// <summary>The ability ids of its slots, in slot order.</summary>
+        public string[] abilities = new string[0];
+        /// <summary>Slots no phase enables (a boss keeps old slots it no longer uses): a line on one would never be said.</summary>
+        public HashSet<string> unused = new HashSet<string>();
+        /// <summary>Every move id it can start.</summary>
+        public HashSet<string> moves = new HashSet<string>();
+        /// <summary>How many phases its fight has (1 for a foe without boss phases).</summary>
+        public int phases = 1;
     }
 
     // Story scenes and the save (SAN-135, ADR-0009; SAN-141 rework, ADR-0011): the save keeps the ids of the scenes the player has seen

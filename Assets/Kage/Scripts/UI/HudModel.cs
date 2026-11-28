@@ -102,6 +102,8 @@ namespace Kage
         public readonly HudCalloutQueue Callouts = new();
         /// <summary>The cue over a boss that would take the rage art now (HudRageCue.cs).</summary>
         public readonly HudRageCueView RageCue = new();
+        /// <summary>The popup of the fight line a foe is saying (HudFightLine.cs, SAN-140).</summary>
+        public readonly HudFightLineView FightLine = new();
         readonly List<HudMiniBar> _mini = new();
         /// <summary>The foes' small bars in a stretch.</summary>
         public IReadOnlyList<HudMiniBar> MiniBars => _mini;
@@ -148,6 +150,7 @@ namespace Kage
             Player.TimingState = HudTimingState.Ready;
             Callouts.Clear();
             RageCue.Reset();
+            FightLine.Reset();
             if (_boss != null) SetPhase(0);
         }
 
@@ -214,6 +217,9 @@ namespace Kage
                     SetPhase(e.Index);
                     if (changed && e.Index > 0) Boss.PhaseGlitch = 1f;
                     break;
+                case CombatEventType.FightLineSaid:
+                    FightLine.Say(e.SourceId, e.Name, e.MoveId);
+                    break;
                 case CombatEventType.WaveStarted:
                     Road.WaveNumber = e.Index;
                     Road.WavePulse = 1f;
@@ -279,6 +285,7 @@ namespace Kage
             UpdateCombo(f.Player.Combo, dt);
             Callouts.Tick(dt);
             RageCue.Step(dt, f.RageCue);
+            FightLine.Step(dt, f.Speaker);
 
             _mini.Clear();
             if (f.Layout == HudLayout.Stretch && f.MiniBars != null) for (int i = 0; i < f.MiniBars.Count; i++) _mini.Add(f.MiniBars[i]);

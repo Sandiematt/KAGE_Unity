@@ -208,12 +208,104 @@ namespace KageEditor
                 }));
                 portraits.Dispose();
                 samplePortraits.Dispose();
+                written.AddRange(RenderFightLines(outDir, save, script));
             }
             finally
             {
                 Time.captureDeltaTime = captureWas;
             }
             return string.Join("\n", written);
+        }
+
+        /// <summary>
+        /// Raikon's fight lines (SAN-140) on the Gate Bridge with the fight HUD up (Kage's panel, the boss bar with its card): the start line said
+        /// by the boss fight session as the fight begins, popping in and then held over his head, and the long phase 2 line.
+        /// </summary>
+        static IEnumerable<string> RenderFightLines(string outDir, SaveData save, StoryScript script)
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Time.captureDeltaTime = 1f / 30f;      // the HUD's clock in edit mode (Hud.UiDeltaTime); a new scene sets it back to 0
+            var written = new List<string>();
+            var portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? KageCharacter.Def(save) : null);
+            portraits.Get("raikon");
+            var cam = BuildCamera();
+            var rig = cam.GetComponent<CameraRig>();
+            var world = new GameObject("FightLineReview");
+            var fight = new FightBuilder(world.transform, 7, manualClock: false);
+            var arena = new GameObject("Stage");
+            arena.transform.SetParent(world.transform, false);
+            if (!BossArena.TryBuildForStage(arena.transform, rig, "act1.boss")) fight.AddGround();
+            var kage = fight.Spawn(KageCharacter.Def(save), 0, HeldInput.Instance);
+            var raikon = fight.Spawn(CharacterCatalog.Get(Raikon.Id), 1, HeldInput.Instance);
+            var ctx = fight.Build();
+            kage.ResetForRound(-1.6f, 1f);
+            raikon.ResetForRound(1.6f, -1f);
+            foreach (var f in new[] { kage, raikon }) { f.rig.Apply(PoseLib.Stance()); f.rig.Secondary(1f / 60f, Vector2.zero); }
+            foreach (var fx in world.GetComponentsInChildren<WeatherFx>()) for (int i = 0; i < 60; i++) fx.Tick(1f / 60f);
+            // the boss fight's framing: both fighters, the bridge under them
+            rig.useOverride = true;
+            rig.overrideCenter = new Vector2(0f, 2.3f);
+            rig.overrideSize = 3.7f;
+            rig.Snap();
+
+            var hudGo = new GameObject("HUD", typeof(RectTransform));
+            var hud = hudGo.AddComponent<Hud>();
+            hud.Build(cam);
+            var canvas = hudGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 1f;
+            canvas.sortingOrder = 32000;
+            foreach (var name in new[] { "Hint", "Round", "Mode", "Training" })
+            {
+                var t = hudGo.transform.Find(name);
+                if (t != null) t.gameObject.SetActive(false);
+            }
+            hud.DevText = false;
+            hud.Bind(kage);
+            hud.SetNames("KAGE  影", "RAIKON");
+            hud.SetFormat(FightFormat.Boss);
+            hud.BindBoss(raikon, BossCatalog.Get(Raikon.Id), ctx.Events);
+            hud.BindEvents(ctx.Events);
+            hud.SetFightLineSpeakers(portraits, script);
+
+            for (int i = 0; i < 6; i++) { Canvas.ForceUpdateCanvases(); hud.Tick(kage, raikon, 0f, 1, false); }     // the HUD settles to the frame's size
+            var lines = new FightLines(ctx, raikon, script);
+            ctx.Begin();                                        // the fight begins: "Nobody passes this gate! NOBODY!"
+            if (!hud.FightLine.Visible) throw new InvalidOperationException("the start line opened no popup");
+            written.Add(HudShot(cam, hud, kage, raikon, 2, outDir, "san140_fight_line_pop_in.png"));
+            written.Add(HudShot(cam, hud, kage, raikon, 20, outDir, "san140_fight_line_start.png"));
+            var phase2 = script.FightLinesOf(Raikon.Id).Find(l => l.trigger == FightLineTrigger.Phase);
+            ctx.Events.Publish(CombatEvent.FightLineSaid(ctx.Clock.Frame, raikon, phase2.speaker, phase2.text, phase2.voice, 5));
+            written.Add(HudShot(cam, hud, kage, raikon, 20, outDir, "san140_fight_line_phase2.png"));
+            lines.Dispose();
+            portraits.Dispose();
+            return written;
+        }
+
+        /// <summary>Steps the fight HUD <paramref name="ticks"/> times (its edit-mode clock is the capture step) and renders the camera to a PNG.</summary>
+        static string HudShot(Camera cam, Hud hud, Fighter kage, Fighter raikon, int ticks, string dir, string name)
+        {
+            var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            rt.Create();
+            cam.targetTexture = rt;
+            cam.aspect = W / (float)H;
+            for (int i = 0; i < ticks; i++) { Canvas.ForceUpdateCanvases(); hud.Tick(kage, raikon, 0f, 1, false); }
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+            tex.Apply();
+            RenderTexture.active = prev;
+            cam.targetTexture = null;
+            string path = Path.Combine(dir, name);
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(tex);
+            rt.Release();
+            UnityEngine.Object.DestroyImmediate(rt);
+            return path;
         }
 
         static StoryScript SampleScript(StoryScript main)

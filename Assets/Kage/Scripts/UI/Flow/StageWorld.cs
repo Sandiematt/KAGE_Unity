@@ -210,13 +210,20 @@ namespace Kage
             Stager = new FightStager(Fight, Player, Cam);
             Stager.CastCharacters(script);
             Stager.OnProp = OnStageProp;
+            Stager.OnPose = OnStagePose;
             // every visit plays the stage's scenes again (SAN-141 rework), so the Survivor is by his fire at road 1's start each time
             Func<string, bool> done = id => !GameRules.ScenePlays(_save, id);
             SurvivorStaging.SetUp(StageId, transform, Stager, done);
             Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             Story.SceneBegan += OnClueSceneBegan;
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
+            // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
+            if (Foe != null) Lines = new FightLines(Fight, Foe, script);
+            Hud.SetFightLineSpeakers(_portraits, script);
         }
+
+        /// <summary>The boss fight's fight lines (null on a road).</summary>
+        public FightLines Lines { get; private set; }
 
         /// <summary>A clue's scene opens (SAN-143): its prop's glow goes out and its prompt is gone for the rest of this visit.</summary>
         void OnClueSceneBegan(StoryScene sc)
@@ -252,6 +259,17 @@ namespace Kage
                 var offset = new Vector2(Mathf.Cos(a) * radius, Mathf.Sin(a) * radius * 0.8f + (i % 3) * 0.12f);
                 Vfx.I.Puff(centre + offset, -offset / life, HollowPalette.Glow, 0.16f + 0.05f * (i % 3), life);
             }
+        }
+
+        /// <summary>
+        /// A story scene poses a fighter (SAN-142): a kneel puts a beaten foe on one knee a step from Kage, facing him (its after-scene);
+        /// a stand lets it go.
+        /// </summary>
+        void OnStagePose(Fighter f, StagingCueKind pose, bool instant)
+        {
+            if (f == null) return;
+            if (pose == StagingCueKind.Kneel) f.StoryKneel(Player, instant);
+            else if (pose == StagingCueKind.Stand) f.ClearStoryPose();
         }
 
         void OnSceneSeen(string id)
@@ -297,15 +315,19 @@ namespace Kage
         {
             // the title card has gone: the stage's before-scene plays first, if it has one not yet seen (the fighters are held through it)
             Story.TitleCardDone();
-            if (Story.SceneRunning) { SetPhase(Phase.Scene); return; }
+            if (Story.SceneRunning) { _backToMarks = true; SetPhase(Phase.Scene); return; }
             BeginBossPlay();
         }
+
+        /// <summary>A before-scene staged the fighters where its story needs them: they go back to their marks before "FIGHT!".</summary>
+        bool _backToMarks;
 
         void BeginBossPlay()
         {
             _stats.MarkFightStart(Fight.Clock.Frame);
             Hud.Announce("FIGHT!", Palette.TrimBright, 0.9f);
             SetPhase(Phase.Fight);
+            Lines?.Begin();
         }
 
         /// <summary>The fight's match is decided (the K.O. has played out): the stage is over.</summary>
@@ -372,7 +394,16 @@ namespace Kage
                 if (!_roadBegun) StartRoad();
                 else SetPhase(Phase.Fight);
             }
-            else BeginBossPlay();
+            else
+            {
+                if (_backToMarks)
+                {
+                    _backToMarks = false;
+                    Player.BackToMark(-1.25f, 1f);
+                    Foe.BackToMark(1.25f, -1f);
+                }
+                BeginBossPlay();
+            }
             return false;
         }
 
@@ -658,6 +689,7 @@ namespace Kage
         void OnDestroy()
         {
             Story?.Dispose();
+            Lines?.Dispose();
             _portraits?.Dispose();
             Tutorial?.Dispose();
             Stretch?.Dispose();

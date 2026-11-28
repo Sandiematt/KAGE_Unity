@@ -28,6 +28,7 @@ namespace Kage
         readonly Dictionary<string, Fighter> _cast = new();
         readonly Dictionary<string, StoryActor> _actors = new();
         bool _framing;
+        readonly HashSet<Fighter> _turned = new();
 
         /// <summary>The state each prop was last given ("gate" → "open").</summary>
         public readonly Dictionary<string, string> PropStates = new();
@@ -101,13 +102,13 @@ namespace Kage
                         f.rb.linearVelocity = Vector2.zero;
                     }
                     f.transform.position = new Vector3(x, f.transform.position.y, f.transform.position.z);
-                    if (cue.face != 0) f.SetFacing(cue.face, true);
+                    if (cue.face != 0) Turn(f, cue.face);
                     break;
                 }
                 case StagingCueKind.Turn:
                 {
                     var f = Resolve(cue.who);
-                    if (f != null && cue.face != 0) f.SetFacing(cue.face, true);
+                    if (f != null && cue.face != 0) Turn(f, cue.face);
                     break;
                 }
                 case StagingCueKind.Leave:
@@ -235,6 +236,19 @@ namespace Kage
             _framing = false;
         }
 
-        public void SceneOver() => Release();
+        /// <summary>A fighter the scene turns keeps that facing until the scene is over (SAN-142: Kuroe's back to Kage at her board).</summary>
+        void Turn(Fighter f, int face)
+        {
+            f.SetFacing(face, true);
+            f.StoryFacing = true;
+            _turned.Add(f);
+        }
+
+        public void SceneOver()
+        {
+            Release();
+            foreach (var f in _turned) if (f != null) f.StoryFacing = false;
+            _turned.Clear();
+        }
     }
 }
