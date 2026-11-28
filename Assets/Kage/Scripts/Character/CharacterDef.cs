@@ -14,6 +14,7 @@ namespace Kage
         FrontalArmour = 4,   // hits from the front don't flinch (Shieldbearer) — SAN-98
         CanRageArt = 8,      // Special + Down with full Rage (Kage)
         CanThrowKunai = 16,  // Special + Down kunai (Kage) — SAN-88
+        NonFighter = 32,     // a speaker, never a fighter: a fight refuses to spawn it (the Survivor) — SAN-136
     }
 
     /// <summary>A character's effect colours: trails, hit bursts, dash ghosts, shadow glow. Its part set also uses them as its trim.</summary>
