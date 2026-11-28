@@ -209,10 +209,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void He_is_only_on_road_one()
+        public void His_fire_is_only_on_road_one()
         {
             _root = new GameObject("Elsewhere");
-            foreach (var id in new[] { "prologue.1", "act1.sub1", "act1.stretch2", "act1.boss" })
+            // (he comes to the Gate Bridge too, for his goodbye: SAN-152, ActOneEndingTests)
+            foreach (var id in new[] { "prologue.1", "act1.sub1", "act1.stretch2" })
                 Assert.IsNull(SurvivorStaging.SetUp(id, _root.transform, null, _ => false), id);
             Assert.IsNull(_root.GetComponentInChildren<Campfire>());
         }

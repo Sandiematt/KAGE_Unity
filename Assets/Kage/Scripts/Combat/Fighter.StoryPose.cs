@@ -52,7 +52,8 @@ namespace Kage
             if (kage != null)
             {
                 float side = Mathf.Abs(x - kage.Pos.x) < 0.05f ? -kage.facing : Mathf.Sign(x - kage.Pos.x);
-                x = kage.Pos.x + side * KneelDistance;
+                // Raikon, his cape and his great sword spread wide, kneels a little further off (SAN-152)
+                x = kage.Pos.x + side * (KneelDistance + (CharacterId == Raikon.Id ? 0.6f : 0f));
             }
             if (ctx != null) x = Mathf.Clamp(x, ctx.Bounds.Left + 0.4f, ctx.Bounds.Right - 0.4f);
             float oldX = transform.position.x;

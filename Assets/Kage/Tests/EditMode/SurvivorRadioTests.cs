@@ -28,8 +28,9 @@ namespace Kage.Tests
 
         static StoryScript Script => StoryScripts.Main;
 
+        /// <summary>His calls on the road (his comments in the sub-bosses' after-scenes, SAN-151, are checked with those scenes).</summary>
         static List<StoryScene> RadioScenes() =>
-            Script.scenes.Where(s => s.steps.Any(st => st.kind == StoryStepKind.Line && st.speaker == Radio)).ToList();
+            Script.scenes.Where(s => s.hook == StoryHook.Road && s.steps.Any(st => st.kind == StoryStepKind.Line && st.speaker == Radio)).ToList();
 
         static List<CampaignStage> Act1 => GameRules.Stages.Where(s => s.Chapter == "act1").ToList();
 

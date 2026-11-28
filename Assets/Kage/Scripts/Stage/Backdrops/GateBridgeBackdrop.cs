@@ -165,6 +165,10 @@ namespace Kage
             var lipFlash = c.Poly(N, "ParapetLipFlash", Rect(px0, ParapetY - 0.04f, px1, ParapetY + 0.02f), Glint, 2);
             flashes.Add(lipFlash, 0.8f);
             GateBridgeGates.Build(c.Layer(N), gx, BackdropCanvas.OrderOf(N) + 4);
+            // Raikon's story (SAN-152): the red bolt that strikes the deck, and the access token he throws down
+            var strike = BridgeStrike.Build(c.Layer(N), BackdropCanvas.OrderOf(N) + 8, c.Seed);
+            strike.Lights(flashes);
+            AccessToken.Build(c.Layer(N), BackdropCanvas.OrderOf(N) + 12);
 
             // ---- foreground: chunks of broken balustrade low at the bottom edge ----
             const BackdropLayer FG = BackdropLayer.Foreground;
