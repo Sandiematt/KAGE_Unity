@@ -84,6 +84,8 @@ namespace Kage
         /// </summary>
         public Fighter Spawn(CharacterDef def, int team, IInputSource input)
         {
+            if ((def.flags & CharacterFlags.NonFighter) != 0)
+                throw new System.ArgumentException($"character {def.id} is not a fighter (a speaker, SAN-136): stand it in the stage as a StoryActor");
             var partSet = CharacterCatalog.PartSet(def.partSet);
             if (partSet == null) throw new System.ArgumentException($"character {def.id}: no part set '{def.partSet}'");
             var rigDef = partSet.Build(def);
