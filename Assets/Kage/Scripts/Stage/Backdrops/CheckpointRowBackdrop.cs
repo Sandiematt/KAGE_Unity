@@ -8,7 +8,8 @@ namespace Kage
     /// Checkpoint Row (SAN-145; screenplay Act I Scene 1: "rusted checkpoints and shattered war banners"): road 2 and Garan's arena. An evening
     /// sky a shade deeper than the districts', the first light drizzle; the Order's long wall line with watchtowers, a lit window in a few,
     /// roofs behind it; on the road, rusted checkpoint gates with barrier poles, shattered crimson war banners with the Order's crest hanging
-    /// torn from their poles, stacked sandbags and hanging lanterns giving warm pools of light; packed earth and broken paving with puddles
+    /// torn from their poles, the Order's name painted down them ("ORDER OF SILENCE", SAN-145 rework) and across a long banner hung from
+    /// each checkpoint's crossbar, stacked sandbags and hanging lanterns giving warm pools of light; packed earth and broken paving with puddles
     /// catching the lanterns. Drizzle falls and lantern motes float. Palette: deep slate, rust, the banners' crimson and warm lantern light.
     /// </summary>
     public sealed class CheckpointRowBackdrop : ILocationPainter
@@ -27,7 +28,14 @@ namespace Kage
             Sandbag = KMath.Hex("#4B463B"), SandbagLit = KMath.Hex("#605A4C"), Wood = KMath.Hex("#2A2624"),
             LanternC = KMath.Hex("#E7A452"),
             Earth = KMath.Hex("#1E1F22"), EarthTop = KMath.Hex("#3C3B3A"), Paving = KMath.Hex("#4A4A4B"), Crack = KMath.Hex("#151618"), Puddle = KMath.Hex("#7C8592"),
-            Front = KMath.Hex("#0C0E11"), Drizzle = KMath.Hex("#A6B0BD"), Mote = KMath.Hex("#F0B868");
+            Front = KMath.Hex("#0C0E11"), Drizzle = KMath.Hex("#A6B0BD"), Mote = KMath.Hex("#F0B868"),
+            Lettering = KMath.Hex("#D8CDB4");
+
+        /// <summary>The Order's name as it is painted on its banners.</summary>
+        public const string OrderName = "ORDER OF SILENCE";
+
+        /// <summary>A line break: the tall banners stack the name a word to a line.</summary>
+        const string StackedBreak = "\n";
 
         public void Paint(BackdropCanvas c)
         {
@@ -97,18 +105,21 @@ namespace Kage
             var props = new List<(Vector2[], Color)>();
             var cloth = new List<(Vector2[], Color)>();
             var lanterns = new List<Vector2>();
+            var words = new List<(Vector2 at, string text, float h)>();
             n = 0;
             for (float x = c.SpanStart - 9f; x < c.SpanEnd + 9f; n++)
             {
                 float pick = c.H(500 + n);
-                if (pick < 0.3f) { CheckpointGate(props, x, 2.6f, c.H(520 + n)); lanterns.Add(new Vector2(x + 0.15f, 2.2f)); x += 3.4f; }
-                else if (pick < 0.6f) { WarBanner(props, cloth, x, 2.6f + c.H(540 + n) * 0.6f, c.H(560 + n)); x += 1.8f; }
+                if (pick < 0.3f) { CheckpointGate(props, cloth, words, x, 2.6f, c.H(520 + n)); lanterns.Add(new Vector2(x + 0.15f, 2.2f)); x += 3.4f; }
+                else if (pick < 0.6f) { WarBanner(props, cloth, words, x, 2.6f + c.H(540 + n) * 0.6f, c.H(560 + n)); x += 1.8f; }
                 else if (pick < 0.82f) { Sandbags(props, x, 3 + (int)(c.H(580 + n) * 3f)); x += 2.2f; }
                 else { LanternPole(props, x); lanterns.Add(new Vector2(x + 0.32f, 1.9f)); x += 1.6f; }
                 x += 1.2f + c.H(600 + n) * 2.4f;
             }
             c.Multi(N, "Props", props);
             c.Multi(N, "Banners", cloth, 1);
+            int wi = 0;
+            foreach (var (at, text, h) in words) BackdropText.Write(c.Layer(N), "OrderName" + wi++, text, at, h, Lettering.WithA(0.88f), BackdropCanvas.OrderOf(N) + 2);
             int li = 0;
             foreach (var l in lanterns)
             {
@@ -134,8 +145,11 @@ namespace Kage
             WeatherFx.Embers(p, 10, Mote.WithA(0.7f), BackdropCanvas.OrderOf(BackdropLayer.Particles) + 1, c.Seed + 3);
         }
 
-        /// <summary>A rusted checkpoint: two posts and a crossbar, a barrier pole (red and bone, faded) dropped across or broken off.</summary>
-        static void CheckpointGate(List<(Vector2[], Color)> into, float x, float h, float r)
+        /// <summary>
+        /// A rusted checkpoint: two posts and a crossbar, a barrier pole (red and bone, faded) dropped across or broken off, and a long crimson banner
+        /// hung from the crossbar with the Order's crest at each end and its name between them.
+        /// </summary>
+        static void CheckpointGate(List<(Vector2[], Color)> into, List<(Vector2[], Color)> cloth, List<(Vector2, string, float)> words, float x, float h, float r)
         {
             into.Add((Rect(x - 0.08f, 0f, x + 0.08f, h), Rust));
             into.Add((Rect(x + 2.2f - 0.08f, 0f, x + 2.2f + 0.08f, h * 0.85f), RustDark));
@@ -147,26 +161,46 @@ namespace Kage
             Vector2 d = (b - a) / 6f;
             for (int i = 0; i < 6; i++) into.Add((Line(a + d * i, a + d * (i + 1), 0.09f), i % 2 == 0 ? PoleRed : PoleBone));
             into.Add((Rect(x - 0.12f, 0.85f, x + 0.24f, 1.05f), RustDark));      // the pole's pivot box
+
+            // the long banner under the crossbar, its foot torn and sagging a little to one side
+            float l = x + 0.34f, rr = x + 2.1f, top = h - 0.12f, bot = top - 0.46f;      // clear of the lantern on the left post
+            var pts = new List<Vector2> { new(l, top), new(rr, top) };
+            for (int i = 10; i >= 0; i--) pts.Add(new Vector2(Mathf.Lerp(l, rr, i / 10f), bot + ((i % 2 == 0) ? 0f : 0.05f) + (i < 3 ? 0.06f * r : 0f)));
+            cloth.Add((pts.ToArray(), Banner));
+            cloth.Add((Rect(l, top - 0.05f, rr, top), BannerDark));
+            float mid = (top - 0.05f + bot) * 0.5f;
+            foreach (float cx in new[] { l + 0.16f, rr - 0.16f }) DrawCrest(cloth, new Vector2(cx, mid), 0.11f);
+            words.Add((new Vector2((l + rr) * 0.5f, mid), OrderName, 0.105f));
         }
 
-        /// <summary>A war banner on a pole: crimson cloth with the Order's crest, torn ragged at the foot, one corner ripped away.</summary>
-        static void WarBanner(List<(Vector2[], Color)> into, List<(Vector2[], Color)> cloth, float x, float h, float r)
+        /// <summary>The Order's crest: a bone ring round a dark disc, barred across.</summary>
+        static void DrawCrest(List<(Vector2[], Color)> cloth, Vector2 at, float r)
+        {
+            cloth.Add((Ellipse(at, r, r, 20), CrestRing));
+            cloth.Add((Ellipse(at, r * 0.76f, r * 0.76f, 20), Crest));
+            cloth.Add((Rect(at.x - r * 0.88f, at.y - r * 0.15f, at.x + r * 0.88f, at.y + r * 0.15f), CrestRing));
+        }
+
+        /// <summary>
+        /// A war banner on a pole: crimson cloth with the Order's crest and its name painted down it, torn ragged at the foot, one corner ripped
+        /// away, a cut across its tail.
+        /// </summary>
+        static void WarBanner(List<(Vector2[], Color)> into, List<(Vector2[], Color)> cloth, List<(Vector2, string, float)> words, float x, float h, float r)
         {
             into.Add((Rect(x - 0.04f, 0f, x + 0.04f, h + 0.1f), Wood));
             into.Add((Rect(x - 0.05f, h - 0.04f, x + 0.62f, h + 0.02f), Wood));
-            float bw = 0.56f, top = h - 0.04f, bot = h - 1.3f - r * 0.4f;
+            float bw = 0.56f, top = h - 0.04f, bot = h - 1.45f - r * 0.35f;
             var pts = new List<Vector2> { new(x + 0.04f, top), new(x + bw, top) };
             // torn edge: zig-zag up from the foot, one corner gone
             pts.Add(new Vector2(x + bw, bot + 0.4f + r * 0.3f));
             for (int i = 6; i >= 0; i--) pts.Add(new Vector2(x + 0.04f + bw * i / 6f, bot + ((i % 2 == 0) ? 0f : 0.16f) + (i > 3 ? 0.25f * r : 0f)));
             cloth.Add((pts.ToArray(), Banner));
             cloth.Add((Rect(x + 0.04f, top - 0.08f, x + bw, top), BannerDark));
-            Vector2 crest = new(x + 0.04f + bw * 0.5f, top - 0.45f);
-            cloth.Add((Ellipse(crest, 0.17f, 0.17f, 20), CrestRing));
-            cloth.Add((Ellipse(crest, 0.13f, 0.13f, 20), Crest));
-            cloth.Add((Rect(crest.x - 0.15f, crest.y - 0.025f, crest.x + 0.15f, crest.y + 0.025f), CrestRing));
-            // a slash through it
-            cloth.Add((Line(new Vector2(x + 0.1f, top - 0.2f), new Vector2(x + bw - 0.05f, bot + 0.5f), 0.03f), BannerDark));
+            Vector2 crest = new(x + 0.04f + bw * 0.5f, top - 0.3f);
+            DrawCrest(cloth, crest, 0.17f);
+            words.Add((new Vector2(crest.x, top - 0.72f), string.Join(StackedBreak, "ORDER", "OF", "SILENCE"), 0.1f));
+            // a cut across its tail, under the words
+            cloth.Add((Line(new Vector2(x + 0.08f, bot + 0.42f), new Vector2(x + bw - 0.04f, bot + 0.24f), 0.03f), BannerDark));
         }
 
         /// <summary>A low wall of stacked sandbags, <paramref name="rows"/> high.</summary>

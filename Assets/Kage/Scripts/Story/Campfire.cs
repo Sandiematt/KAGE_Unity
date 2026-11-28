@@ -10,9 +10,26 @@ namespace Kage
     /// <see cref="Tick"/> advances it (Update calls it; tests and edit-mode renders call it directly). Flicker comes from a fixed seed, never
     /// the fight's random streams.
     /// </summary>
-    public sealed class Campfire : MonoBehaviour
+    public sealed class Campfire : StageProp
     {
         public enum FireState { Burning, Dying, Out }
+
+        /// <summary>The story prop id and its states (SAN-141): a scene's cue "fire" → "out" puts it out.</summary>
+        public const string PropId = "fire", Lit = "lit", OutState = "out";
+
+        public override string Id => PropId;
+        public override string State => Fire == FireState.Burning ? Lit : OutState;
+
+        /// <summary>Who keeps this fire (the Survivor): putting it out has him sweep a foot over it, kicking the dirt in.</summary>
+        public StoryActor Tender;
+
+        public override void SetState(string state, bool instant)
+        {
+            if (state != OutState) return;
+            if (instant) { SetOut(); return; }
+            if (Tender != null && Tender.gameObject.activeInHierarchy) { Tender.Play(ActorPose.Kick); Tender.Play(ActorPose.Stand); }
+            PutOut();
+        }
 
         /// <summary>Seconds from <see cref="PutOut"/> to the last ember.</summary>
         public const float DieSeconds = 0.9f;
@@ -20,7 +37,7 @@ namespace Kage
         /// <summary>Draw order: behind the actors (<see cref="StoryActor.SortOrder"/>) and the fighters, in front of the backdrop.</summary>
         public const int SortOrder = 700;
 
-        public FireState State { get; private set; } = FireState.Burning;
+        public FireState Fire { get; private set; } = FireState.Burning;
         /// <summary>How strongly the fire burns, 1 lit to 0 out.</summary>
         public float Strength { get; private set; } = 1f;
         /// <summary>The embers in the air now (they stop rising once the fire is out).</summary>
@@ -100,8 +117,8 @@ namespace Kage
         /// <summary>Puts the fire out (the kicked dirt): it dies over <see cref="DieSeconds"/> with a puff of smoke. Nothing happens if it is already going out.</summary>
         public void PutOut()
         {
-            if (State != FireState.Burning) return;
-            State = FireState.Dying;
+            if (Fire != FireState.Burning) return;
+            Fire = FireState.Dying;
             _dieT = 0f;
             _dirt.gameObject.SetActive(true);
             for (int i = 0; i < 5; i++) Spawn(_smoke, "Smoke", new Vector2(-0.16f + 0.08f * i, 0.18f), new Vector2(0.05f * (Rand() - 0.5f), 0.35f + 0.2f * Rand()), 1.6f, true);
@@ -110,7 +127,7 @@ namespace Kage
         /// <summary>Snaps to the out state with no smoke (staging that skips to its end).</summary>
         public void SetOut()
         {
-            State = FireState.Out;
+            Fire = FireState.Out;
             Strength = 0f;
             _dirt.gameObject.SetActive(true);
             Clear(_embers);
@@ -124,15 +141,15 @@ namespace Kage
         {
             if (dt <= 0f) return;
             _time += dt;
-            if (State == FireState.Dying)
+            if (Fire == FireState.Dying)
             {
                 _dieT += dt;
                 Strength = Mathf.Clamp01(1f - _dieT / DieSeconds);
-                if (Strength <= 0f) State = FireState.Out;
+                if (Strength <= 0f) Fire = FireState.Out;
             }
 
             // embers rise while it burns
-            if (State == FireState.Burning)
+            if (Fire == FireState.Burning)
             {
                 _emberClock += dt;
                 while (_emberClock > 0.16f)

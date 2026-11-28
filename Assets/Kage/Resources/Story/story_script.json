@@ -2,6 +2,7 @@
   "speakers": [
     { "id": "kage",              "name": "Kage",                "portrait": { "kind": "rig", "character": "kage" },            "style": "plain" },
     { "id": "survivor",          "name": "The Survivor",        "portrait": { "kind": "rig", "character": "survivor" },        "style": "plain" },
+    { "id": "survivor_radio",    "name": "The Survivor (radio)", "portrait": { "kind": "rig", "character": "survivor" },       "style": "radio" },
     { "id": "kuroe",             "name": "Kuroe",               "portrait": { "kind": "rig", "character": "kuroe" },           "style": "plain" },
     { "id": "garan",             "name": "Garan",               "portrait": { "kind": "rig", "character": "garan" },           "style": "plain" },
     { "id": "hisame",            "name": "Hisame",              "portrait": { "kind": "rig", "character": "hisame" },          "style": "plain" },
@@ -77,6 +78,119 @@
         { "kind": "line", "speaker": "kage",
           "text": "It wasn't human. It felt like a broken piece of a memory. The trail of purple ash leads toward the outer gates of Yomi. Someone out there has to know where Rem went." },
         { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+    {
+      "id": "act1.stretch1.survivor", "stage": "act1.stretch1", "hook": "road", "at": 1.8,
+      "steps": [
+        {"kind": "cue", "cue": "frame", "speakers": ["kage", "survivor"]},
+        {"kind": "line", "speaker": "kage", "direction": "Kage walks past rusted checkpoints and shattered war banners into the Outer Districts of Yomi. An old man—a survivor of the war—sits beside a small fire, warming his hands.", "text": "Excuse me, old man. Tell me where I am."},
+        {"kind": "line", "speaker": "survivor", "direction": "Looks up, squinting at Kage's sword", "text": "Keep your voice down, stranger. You are in the outer districts of Yomi—once the proudest region in all of Japan, before the Silent War tore it apart. Now, Lord Takashi and his Order of Silence rule everything from the high fortress."},
+        {"kind": "line", "speaker": "kage", "text": "Lord Takashi... You said he rules Yomi?"},
+        {"kind": "line", "speaker": "survivor", "text": "Of course he does. After the war, Lord Takashi built the Echo System—a great machine that controls people's memories. He told us that if he erased our painful memories of the war, there would never be another war again. Most people obeyed. The ones who didn't were silenced."},
+        {"kind": "line", "speaker": "kage", "text": "I'm looking for someone. A young swordsman named Rem. He is Takashi's younger son. Have you seen him?"},
+        {"kind": "line", "speaker": "survivor", "direction": "Gasps and pulls back in fear, looking carefully at Kage's face-wrap and red sash", "text": "Wait... That stance. That sword at your hip. Lord Takashi had two sons—Lord Kage, the older brother, and Lord Rem, the younger. Everyone in Yomi knew them. Wait... are you...?"},
+        {"kind": "line", "speaker": "kage", "text": "I don't care about titles. Just tell me what happened to Rem."},
+        {"kind": "line", "speaker": "survivor", "text": "You really don't remember, do you? Ten years ago, the Order announced that both of you were gone. They told the whole district that Rem turned traitor. They said Rem grew jealous of his family, attacked you from behind, wiped your memories clean, and died when the Memory Core exploded. Here in Yomi, the name 'Rem' means traitor."},
+        {"kind": "line", "speaker": "kage", "text": "Wait. You said the Order wipes people's memories. How do you still know all this?"},
+        {"kind": "line", "speaker": "survivor", "direction": "Taps his temple, almost smiling.", "text": "Oh, they took plenty. My name, my family, whatever I did in the war… all gone. I wake up, I keep this fire going, I sleep. It's a quiet life. Some days I think I'm better off not knowing."},
+        {"kind": "line", "speaker": "survivor", "text": "But your face… somehow they missed that. I couldn't tell you how, but I know you. My Lord."},
+        {"kind": "line", "speaker": "kage", "text": "I'm sorry. I don't remember you."},
+        {"kind": "line", "speaker": "survivor", "text": "Don't be. That makes two of us, eh?"},
+        {"kind": "line", "speaker": "kage", "text": "That's a lie. Rem was fiercely loyal. He would never betray me for power. Where did this happen?"},
+        {"kind": "line", "speaker": "survivor", "text": "Beyond the old military archive at the edge of town. Look, if you really are Lord Kage, turn back now! Lord Takashi stationed his cruelest disciple at the archive gate—General Raikon. No one has gone through that gate in ten years!"},
+        {"kind": "line", "speaker": "kage", "text": "Then I'll make him move. Thank you, old man."},
+        {"kind": "cue", "cue": "stand", "who": "survivor"},
+        {"kind": "cue", "cue": "prop", "prop": "fire", "state": "out"},
+        {"kind": "line", "speaker": "survivor", "direction": "Gets up slowly and kicks dirt over the fire.", "text": "Hold on. Hold on, I'm coming with you."},
+        {"kind": "line", "speaker": "kage", "text": "You just told me you have a quiet life here."},
+        {"kind": "line", "speaker": "survivor", "text": "A quiet life I don't even remember choosing. Your face is the only thing they left me, my Lord. So I'll go. I'll stand with you. I know every back street from here to that archive. Let me guide you."},
+        {"kind": "line", "speaker": "kage", "text": "…All right. But when the fighting starts, you stay behind me."},
+        {"kind": "line", "speaker": "survivor", "text": "Ha! That part I'll remember."},
+        {"kind": "line", "speaker": "survivor", "direction": "Digs in his coat and holds out a battered field radio, an earpiece on a cord.", "text": "Here, take this. An old army set, from the war, I think. Don't ask me how I know how to work it. My hands remember, even if I don't."},
+        {"kind": "line", "speaker": "kage", "text": "What do I need it for?"},
+        {"kind": "line", "speaker": "survivor", "text": "These old legs won't keep up with you, my Lord. I'll keep the other one. Whatever's waiting up ahead, you'll hear it from me first."},
+        {"kind": "line", "speaker": "kage", "direction": "Hooks the earpiece over his ear.", "text": "…Fine. Just don't talk my ear off."},
+        {"kind": "line", "speaker": "survivor", "text": "No promises."},
+        {"kind": "cue", "cue": "enter", "who": "survivor", "x": -0.8, "face": -1},
+        {"kind": "cue", "cue": "leave", "who": "survivor"},
+        {"kind": "cue", "cue": "frame", "speakers": []}
+      ]
+    },
+    {
+      "id": "act1.stretch1.radio_patrol", "stage": "act1.stretch1", "hook": "road", "at": 7.0,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "—hear me? Lord Kage, can you hear me?"},
+        {"kind": "line", "speaker": "kage", "text": "I hear you. You don't have to shout."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "Sorry, sorry. Listen: the Order's foot soldiers walk this street every evening, just past the next corner. And watch the runners with them, the quick ones. If one gets away, the whole district knows you're here."},
+        {"kind": "line", "speaker": "kage", "text": "Then none of them gets away."}
+      ]
+    },
+    {
+      "id": "act1.stretch1.radio_kuroe", "stage": "act1.stretch1", "hook": "road", "at": 33.5,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord. The square at the end of this street belongs to Kuroe. They call her the Ink Censor."},
+        {"kind": "line", "speaker": "kage", "text": "What does she censor?"},
+        {"kind": "line", "speaker": "survivor_radio", "text": "Names. Letters. Anything with a past written on it. She paints it all black with that great brush of hers, and they say a stroke of her ink cuts like a blade."},
+        {"kind": "line", "speaker": "kage", "text": "If she's been blacking out names, she's seen Rem's."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "Then ask her. Just keep clear of that brush."}
+      ]
+    },
+    {
+      "id": "act1.stretch2.radio_chains", "stage": "act1.stretch2", "hook": "road", "at": 6.3,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "Checkpoint Row. This is where the Order holds the road. See the men with chains? Chainthrowers. They'll hook you from further off than your sword can reach and drag you in."},
+        {"kind": "line", "speaker": "kage", "text": "Then I'll close the distance before they throw."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "Ha. Or that."}
+      ]
+    },
+    {
+      "id": "act1.stretch2.radio_garan", "stage": "act1.stretch2", "hook": "road", "at": 39.5,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "Lord Kage, the big man at the end of the row. That's Garan. The Stormbroken."},
+        {"kind": "line", "speaker": "kage", "text": "Stormbroken?"},
+        {"kind": "line", "speaker": "survivor_radio", "text": "Took a storm full in the face in the war and kept walking, they say. Now he hits like one. If he gets those iron hands on you, he'll throw you over his head. Don't just stand there blocking."},
+        {"kind": "line", "speaker": "kage", "text": "Noted."}
+      ]
+    },
+    {
+      "id": "act1.stretch3.radio_registry", "stage": "act1.stretch3", "hook": "road", "at": 7.0,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "The Burned Registry. They kept every family's name in there, once. Careful: the soldiers ahead carry tower shields. You won't cut through the front of those."},
+        {"kind": "line", "speaker": "kage", "text": "Then I'll go around."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "And those violet shapes, the ones that flicker. I've seen them drift through the ruins at night. They come and go like a bad memory. Don't let one get behind you."}
+      ]
+    },
+    {
+      "id": "act1.stretch3.radio_hisame", "stage": "act1.stretch3", "hook": "road", "at": 42.0,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord, someone's waiting in the rain up ahead. A woman with a fan. That's Hisame, the Rain Courier. She carries the Order's messages to Raikon himself."},
+        {"kind": "line", "speaker": "kage", "text": "Then she knows the way to him."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "She knows it. Whether she'll tell you is another thing. She's quick, and she won't stay in front of you. Watch your back."}
+      ]
+    },
+    {
+      "id": "act1.stretch4.radio_ironclad", "stage": "act1.stretch4", "hook": "road", "at": 18.0,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "Kage, wait. Something heavy is coming down the corridor. An Ironclad, a soldier sealed in plate. Your sword will just ring off that armour while he's steady."},
+        {"kind": "line", "speaker": "kage", "text": "So I wait for him to swing."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "And hit him while he's open. Yes."}
+      ]
+    },
+    {
+      "id": "act1.stretch4.radio_husk", "stage": "act1.stretch4", "hook": "road", "at": 30.5,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "Something's moving in the dark ahead. Bigger than those violet things. Like a shell with nothing left inside."},
+        {"kind": "line", "speaker": "kage", "text": "I see it."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "Be careful, my Lord."}
+      ]
+    },
+    {
+      "id": "act1.stretch4.radio_shiden", "stage": "act1.stretch4", "hook": "road", "at": 46.5,
+      "steps": [
+        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord, the hall ahead. One man is still guarding this archive after all these years. Shiden, the Last Lieutenant. He held this place when everyone else ran."},
+        {"kind": "line", "speaker": "kage", "text": "Then he was here ten years ago."},
+        {"kind": "line", "speaker": "survivor_radio", "text": "He was. If anyone saw what really happened to Rem, it's him. But that spear of his… don't rush him. He's waiting for exactly that."}
       ]
     }
   ],

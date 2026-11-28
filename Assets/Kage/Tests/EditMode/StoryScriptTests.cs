@@ -28,7 +28,7 @@ namespace Kage.Tests
         public void The_speakers_are_the_closed_set_of_the_spec()
         {
             CollectionAssert.AreEquivalent(
-                new[] { "kage", "survivor", "kuroe", "garan", "hisame", "shiden", "raikon", "hollow", "broken_recording", "takashi_recording" },
+                new[] { "kage", "survivor", "survivor_radio", "kuroe", "garan", "hisame", "shiden", "raikon", "hollow", "broken_recording", "takashi_recording" },      // the Survivor over his radio: SAN-136 rework
                 Main.speakers.Select(s => s.id).ToArray());
             Assert.IsTrue(Main.Speaker("kage").Left, "Kage's portrait is on the left");
             Assert.IsFalse(Main.Speaker("survivor").Left, "everyone else's is on the right");
@@ -215,17 +215,18 @@ namespace Kage.Tests
             Assert.AreEqual("Rem", WhisperText.Apply("Rem", -1), "a negative tick shows the line plain");
         }
 
-        // ---------------- seen once ----------------
+        // ---------------- seen scenes ----------------
 
         [Test]
-        public void A_scene_plays_while_unseen_and_is_skipped_once_seen()
+        public void A_scene_plays_on_every_visit_and_the_save_still_records_it_seen()
         {
             var save = GameRules.DefaultSave(false);
             Assert.IsTrue(GameRules.ScenePlays(save, "prologue.1.before"));
             Assert.IsTrue(GameRules.MarkSceneSeen(save, "prologue.1.before"));
-            Assert.IsFalse(GameRules.ScenePlays(save, "prologue.1.before"));
+            Assert.IsTrue(GameRules.IsSceneSeen(save, "prologue.1.before"), "the save records it");
+            Assert.IsTrue(GameRules.ScenePlays(save, "prologue.1.before"), "a revisit shows the dialogue again (SAN-141)");
             Assert.IsFalse(GameRules.MarkSceneSeen(save, "prologue.1.before"), "marking it again changes nothing");
-            Assert.IsTrue(GameRules.ScenePlays(save, "act1.sub1.before"), "other scenes still play");
+            Assert.IsFalse(GameRules.ScenePlays(save, null));
         }
 
         [Test]

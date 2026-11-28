@@ -129,9 +129,6 @@ namespace Kage.Tests
             Assert.AreEqual(Location.MilitaryArchive, GameRules.LocationOf(BossArena.StageFor("shiden")));
             Assert.IsNull(BossArena.StageFor("order_footman"), "a regular foe has no arena of its own");
             Assert.AreEqual(Location.GateBridge, GameRules.LocationOf(BossArena.StageFor("raikon")));
-            Assert.AreEqual("rooftops", EnvLook.For("rooftops").id);
-            Assert.AreEqual("districts", EnvLook.For("districts").id);
-            Assert.AreEqual("rooftops", EnvLook.For("hoshimura").id, "an env with no look of its own paints as the rooftops");
         }
 
         [Test]

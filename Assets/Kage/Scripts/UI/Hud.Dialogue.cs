@@ -26,6 +26,7 @@ namespace Kage
             public ShapeGraphic shade;
             public string shownSpeaker;
             public float lit;
+            public bool radio;
         }
 
         RectTransform _dlg, _dlgBox, _dlgTab, _dlgMarker, _video;
@@ -49,6 +50,8 @@ namespace Kage
         static readonly Color Ink = KMath.Hex("#1A1512");
         static readonly Color Lacquer = KMath.Hex("#120b0a");
         static readonly Color LacquerRed = KMath.Hex("#7a1c1c");
+        /// <summary>A voice over the radio (SAN-136): its words in a dark radio green, its portrait washed in that green like a picture down a wire.</summary>
+        static readonly Color RadioInk = KMath.Hex("#1F4A3F"), RadioTint = new Color(0.62f, 0.86f, 0.76f, 1f), RadioGlow = KMath.Hex("#4FD1A5");
 
         /// <summary>
         /// Shows the running scene's dialogue box (<paramref name="v"/>), or takes it off (null). <paramref name="portraits"/> gives each speaker's
@@ -110,7 +113,8 @@ namespace Kage
             // a whisper breaks up: letters drop out as glitch gaps that flicker about eight times a second (SAN-139)
             _dlgText.supportRichText = true;
             _dlgText.text = !line ? "" : view.style == SpeakerTextStyle.Whisper ? WhisperText.Apply(view.Visible, Mathf.FloorToInt(_dlgT * 8f)) : view.Visible;
-            _dlgText.color = view.style == SpeakerTextStyle.Whisper ? KMath.Hex("#5a2fb0") : view.style == SpeakerTextStyle.Recording ? KMath.Hex("#3a3046") : Ink;
+            _dlgText.color = view.style == SpeakerTextStyle.Whisper ? KMath.Hex("#5a2fb0") : view.style == SpeakerTextStyle.Recording ? KMath.Hex("#3a3046")
+                : view.style == SpeakerTextStyle.Radio ? RadioInk : Ink;
             _dlgText.fontStyle = view.style == SpeakerTextStyle.Whisper ? FontStyle.Italic : FontStyle.Normal;
             // the direction above the line, as tall as it wraps; the line below it
             float dirH = hasDirection ? Mathf.Min(56f, _dlgDirection.preferredHeight) : 0f;
@@ -137,8 +141,9 @@ namespace Kage
                 s.portrait.color = tex != null ? Color.white : Color.clear;
                 var machine = portraits != null ? portraits.MachineColour(speaker) : null;
                 s.machine.gameObject.SetActive(machine.HasValue);
+                s.radio = portraits != null && portraits.IsRadio(speaker);
                 if (machine.HasValue) { s.machine.color = machine.Value; s.glow.color = Ui.A(machine.Value, 0.5f); }
-                else s.glow.color = Ui.A(Ui.Acc, 0.42f);
+                else s.glow.color = s.radio ? Ui.A(RadioGlow, 0.45f) : Ui.A(Ui.Acc, 0.42f);
                 s.lit = lit ? 1f : 0f;
             }
             s.lit = Mathf.MoveTowards(s.lit, lit ? 1f : 0f, dt / 0.15f);
@@ -147,7 +152,7 @@ namespace Kage
             s.shade.color = new Color(0.03f, 0.02f, 0.02f, 0.58f * (1f - s.lit));
             float k = Mathf.Lerp(0.93f, 1f, s.lit);
             s.root.localScale = new Vector3(k, k, 1f);
-            if (s.portrait.texture != null) s.portrait.color = Color.white;
+            if (s.portrait.texture != null) s.portrait.color = s.radio ? RadioTint : Color.white;
         }
 
         void EnsureDialogue()

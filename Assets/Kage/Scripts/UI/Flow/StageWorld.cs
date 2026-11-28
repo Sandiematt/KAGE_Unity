@@ -209,13 +209,17 @@ namespace Kage
             Stager = new FightStager(Fight, Player, Cam);
             Stager.CastCharacters(script);
             Stager.OnProp = OnStageProp;
-            Story = new StoryDirector(Fight, script, StageId, id => GameRules.IsSceneSeen(_save, id), OnSceneSeen, Stager);
+            // every visit plays the stage's scenes again (SAN-141 rework), so the Survivor is by his fire at road 1's start each time
+            Func<string, bool> done = id => !GameRules.ScenePlays(_save, id);
+            SurvivorStaging.SetUp(StageId, transform, Stager, done);
+            Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
         }
 
         /// <summary>A story scene changes a prop. The Hollow meeting's "hollow_ash" gathers: purple ash drifts in from a ring round the Hollow into its body.</summary>
         void OnStageProp(string prop, string state, bool instant)
         {
+            foreach (var p in GetComponentsInChildren<StageProp>(true)) if (p.Id == prop) p.SetState(state, instant);      // the gates (SAN-148)
             if (instant || prop != "hollow_ash" || state != "gather" || Vfx.I == null) return;
             var hollow = Stager.Resolve("hollow");
             if (hollow == null) return;
@@ -331,6 +335,7 @@ namespace Kage
                 else if (KeyBindings.Pressed(GameAction.Confirm, kb, gp) || KeyBindings.Pressed(GameAction.Punch, kb, gp) || KeyBindings.Pressed(GameAction.Weapon, kb, gp)) Story.Advance();
             }
             Story.Update(dt);
+            Stager?.Tick(dt);       // a speaker who walked in turns to the face his cue asked for
         }
 
         /// <summary>
