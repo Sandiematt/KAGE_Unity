@@ -19,8 +19,11 @@ namespace Kage
         /// <summary>The standing aura's red: deeper than the bolt crimson, so the bolts still name the element.</summary>
         public static readonly Color AuraRed = new(1f, 0.06f, 0.09f, 1f);
 
-        /// <summary>The backdrop flash's order: over the backdrop's wash (EnvBackdrop, -2550), under its floor (-1200) and everything in the fight.</summary>
+        /// <summary>The backdrop flash's order: over the location's mid layer (-2700), under its floor (-1250) and everything in the fight.</summary>
         public const int BackdropFlashOrder = -2540;
+
+        /// <summary>Raised with each environment flash (peak, life): the location's wet surfaces flash with it (SAN-148). Cosmetic listeners only.</summary>
+        public static event System.Action<float, float> BackdropFlashed;
 
         const float Tau = Mathf.PI * 2f;
 
@@ -126,6 +129,7 @@ namespace Kage
         public void BackdropFlash(float peak, float life, Camera cam = null)
         {
             if (peak <= 0f) return;
+            BackdropFlashed?.Invoke(peak, life);
             Dyn("BackdropFlash", AddHDR(1.3f), BackdropFlashOrder, life, false, (rib, u) =>
             {
                 float e = StrokeEnvelope(u) * peak;

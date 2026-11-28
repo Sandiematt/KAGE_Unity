@@ -190,6 +190,7 @@ namespace Kage
             Location.CheckpointRow => CheckpointRowBackdrop.Instance,
             Location.ArchiveOutskirts => ArchiveOutskirtsBackdrop.Instance,
             Location.MilitaryArchive => MilitaryArchiveBackdrop.Instance,
+            Location.GateBridge => GateBridgeBackdrop.Instance,
             _ => Fallback,
         };
 
