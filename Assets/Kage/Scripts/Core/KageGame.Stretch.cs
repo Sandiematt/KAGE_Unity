@@ -38,11 +38,11 @@ namespace Kage
         bool _stretchEnded;
         string _stretchTarget;
 
-        /// <summary>The roads F10 offers: the test stretch of Footmen, then every JS stretch stage in campaign order.</summary>
+        /// <summary>The roads F10 offers: the test stretch of Footmen, then every stretch stage in campaign order.</summary>
         public static List<string> DevStretchIds()
         {
             var ids = new List<string> { StretchData.DevFootmenId };
-            foreach (var st in JsTables.Stages) if (st.Kind == "stretch") ids.Add(st.Id);
+            foreach (var st in GameRules.Stages) if (st.Kind == StageKind.Stretch) ids.Add(st.Id);
             return ids;
         }
 

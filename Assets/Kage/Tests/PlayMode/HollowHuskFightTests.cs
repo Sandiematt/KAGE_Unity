@@ -148,7 +148,7 @@ namespace Kage.Tests
             var last = full.Encounters.Last();
             var data = new StretchData
             {
-                Id = full.Id, Name = full.Name, Env = full.Env, Length = full.Length,
+                Id = full.Id, Name = full.Name, Length = full.Length,
                 Start = last.X - 4.0,
                 Encounters = new[] { last },
             };

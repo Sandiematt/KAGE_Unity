@@ -69,7 +69,7 @@ namespace Kage
             return GameRules.Stages.Any(s => s.Reward != null && Rewards(s.Reward, it.Kind).Contains(it.Id));
         }
 
-        static string[] Rewards(JsReward r, GearKind kind)
+        static string[] Rewards(StageReward r, GearKind kind)
         {
             var list = kind == GearKind.Weapons ? r.Weapons : r.Armors;
             return list ?? new string[0];

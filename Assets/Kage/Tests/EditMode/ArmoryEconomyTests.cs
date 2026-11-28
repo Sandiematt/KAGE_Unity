@@ -207,7 +207,7 @@ namespace Kage.Tests
         {
             var save = Fresh();
             save.equipped.hairstyle = "topknot";
-            var stage = new JsStage { Reward = new JsReward { Armors = new[] { "kudamaki_do" } } };
+            var stage = new CampaignStage { Reward = new StageReward { Armors = new[] { "kudamaki_do" } } };
             Assert.AreEqual(1, GameRules.GrantStageReward(save, stage).Count);
             Assert.IsEmpty(GameRules.GrantStageReward(save, stage));
             Assert.IsTrue(GameRules.EquipItem(save, GearKind.Armors, "kudamaki_do"));

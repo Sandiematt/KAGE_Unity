@@ -94,7 +94,7 @@ namespace Kage.Tests
         [UnityTest]
         public IEnumerator A_stretch_shows_the_road_strip_and_no_foe_panel_clock_or_boss_bar_and_the_prologue_card_and_prompts_still_show()
         {
-            KageGame.NextStretchId = PrologueAdditions.StageId;
+            KageGame.NextStretchId = "prologue.1";
             var game = Start();
             yield return Frames(3);
             var m = game.Hud.Model;

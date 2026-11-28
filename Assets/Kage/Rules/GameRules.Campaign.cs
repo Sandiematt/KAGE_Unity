@@ -27,7 +27,7 @@ namespace Kage.Rules
     }
 
     // The pure rules of the JS game's Logic module (src/js/15-logic.js) for the Prologue and Act I: stage unlocks, rewards,
-    // rating, buy / upgrade / equip, gear stats. No Unity types: it works on plain SaveData and the generated JS tables.
+    // rating, buy / upgrade / equip, gear stats. No Unity types: it works on plain SaveData, the stage table and the generated JS tables.
     // Out of scope (ADR-0009, spec): New Game+, difficulties other than Normal, Echo Trials, Boss Rush, scenes, clues.
     public static partial class GameRules
     {
@@ -47,45 +47,42 @@ namespace Kage.Rules
         }
 
         // ---------------- campaign map ----------------
-        // The map is the generated JS campaign: chapters in story order, stages in play order, each with a stable id.
+        // The map is the stage table (StageTable, SAN-137): chapters in story order, stages in play order, each with a stable id.
         // Progress is save.cleared[stageId]. Stages unlock strictly in story order (a stage opens once the one before it
         // is cleared) and cleared stages stay open for replay. Dev mode opens every stage, in any order.
 
-        // The rows handed out here carry the screenplay's names (SAN-134, Screenplay): copies of the generated rows, built once.
-        static JsStage[] _stages;
-        static Dictionary<string, JsStage> _stageById;
-        static JsChapter[] _chapters;
+        static CampaignStage[] _stages;
+        static Dictionary<string, CampaignStage> _stageById;
 
         static void EnsureCampaign()
         {
-            if (_chapters != null) return;
-            var stages = Array.ConvertAll(JsTables.Stages, Screenplay.Apply);
-            var byId = new Dictionary<string, JsStage>();
-            foreach (var s in stages) byId[s.Id] = s;
-            _stages = stages;
+            if (_stages != null) return;
+            var list = new List<CampaignStage>();
+            foreach (var ch in StageTable.Chapters) list.AddRange(ch.Stages);
+            var byId = new Dictionary<string, CampaignStage>();
+            foreach (var s in list) byId[s.Id] = s;
             _stageById = byId;
-            _chapters = Array.ConvertAll(JsTables.Chapters, c => Screenplay.Apply(c, id => byId.TryGetValue(id, out var s) ? s : null));
+            _stages = list.ToArray();
         }
 
-        public static JsChapter[] Chapters { get { EnsureCampaign(); return _chapters; } }
+        public static CampaignChapter[] Chapters => StageTable.Chapters;
 
         /// <summary>Every stage of the Prologue and Act I in play order.</summary>
-        public static JsStage[] Stages { get { EnsureCampaign(); return _stages; } }
+        public static CampaignStage[] Stages { get { EnsureCampaign(); return _stages; } }
 
-        public static JsChapter Chapter(string id)
+        public static CampaignChapter Chapter(string id)
         {
-            EnsureCampaign();
-            foreach (var c in _chapters) if (c.Id == id) return c;
+            foreach (var c in StageTable.Chapters) if (c.Id == id) return c;
             return null;
         }
 
-        public static JsStage Stage(string id)
+        public static CampaignStage Stage(string id)
         {
             EnsureCampaign();
             return id != null && _stageById.TryGetValue(id, out var s) ? s : null;
         }
 
-        public static JsChapter ChapterOf(string stageId)
+        public static CampaignChapter ChapterOf(string stageId)
         {
             var st = Stage(stageId);
             return st == null ? null : Chapter(st.Chapter);
@@ -170,7 +167,7 @@ namespace Kage.Rules
         /// Gear a stage gives when it is cleared. Each item is granted exactly once, at level 1, while the player
         /// does not own it; an item flagged NgOnly only drops in New Game+ (save.ng > 0). JS grantStageReward.
         /// </summary>
-        public static List<StageUnlock> GrantStageReward(SaveData save, JsStage stage)
+        public static List<StageUnlock> GrantStageReward(SaveData save, CampaignStage stage)
         {
             var got = new List<StageUnlock>();
             if (stage == null || stage.Reward == null) return got;

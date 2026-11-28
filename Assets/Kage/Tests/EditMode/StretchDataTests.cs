@@ -5,9 +5,9 @@ using Kage.Rules;
 namespace Kage.Tests
 {
     /// <summary>
-    /// Stretch data (SAN-89): the road of a JS stretch stage read from the generated tables (ADR-0010), in metres, and the JS
-    /// rules for where the road ends (Logic.encounterAt, stretchLimit, isStretchComplete). Expected numbers are the JS stage
-    /// data (10-data.js ACT1) divided by the 115 px per metre of ADR-0010, not read back from the tables.
+    /// Stretch data (SAN-89): the road of a stretch stage read from the stage table (SAN-137), in metres, and the JS rules for where
+    /// the road ends (Logic.encounterAt, stretchLimit, isStretchComplete). Expected numbers are the JS stage data (10-data.js ACT1)
+    /// divided by the 115 px per metre of ADR-0010, not read back from the table.
     /// </summary>
     public class StretchDataTests
     {
@@ -47,8 +47,9 @@ namespace Kage.Tests
         {
             var p = StretchData.FromStage("prologue.1");
             Assert.AreEqual(4200 / Px, p.Length, 1e-4);
-            Assert.AreEqual(1, p.Encounters.Length);
+            Assert.AreEqual(2, p.Encounters.Length, "the tutorial Hollow, then the Hollow Shade");
             CollectionAssert.AreEqual(new[] { "hollow_tutorial" }, p.Encounters[0].Waves[0]);
+            CollectionAssert.AreEqual(new[] { "hollow_shade" }, p.Encounters[1].Waves[0]);
             Assert.IsNull(StretchData.FromStage("act1.sub1"), "a sub-boss stage has no road");
             Assert.IsNull(StretchData.FromStage("nowhere"));
         }
@@ -57,7 +58,7 @@ namespace Kage.Tests
         public void Every_stretch_stage_of_the_campaign_converts_with_ordered_encounters_and_small_waves()
         {
             int n = 0;
-            foreach (var st in JsTables.Stages.Where(s => s.Kind == "stretch"))
+            foreach (var st in GameRules.Stages.Where(s => s.Kind == "stretch"))
             {
                 n++;
                 var d = StretchData.FromStage(st.Id);

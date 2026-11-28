@@ -5,8 +5,8 @@ using NUnit.Framework;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The screenplay's layer over the campaign (SAN-134, ADR-0011): every Prologue and Act I stage has a location, the chapters carry the
-    /// screenplay's titles and the stages its names, and a sub-boss stage is named after its foe. The generated JS rows stay as exported.
+    /// The screenplay's places and names in the stage table (SAN-134, SAN-137, ADR-0011): every Prologue and Act I stage has a location, the
+    /// chapters carry the screenplay's titles and the stages its names, and a sub-boss stage is named after its foe.
     /// </summary>
     public class ScreenplayTests
     {
@@ -72,18 +72,38 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void A_chapter_lists_the_same_renamed_stages_as_the_stage_lookup()
+        public void A_chapter_lists_the_same_stages_as_the_stage_lookup()
         {
             foreach (var ch in GameRules.Chapters)
-                foreach (var st in ch.Stages) Assert.AreSame(GameRules.Stage(st.Id), st, st.Id);
-            CollectionAssert.AreEqual(GameRules.Stages.Select(s => s.Id), JsTables.Stages.Select(s => s.Id), "same stages, same order");
+                foreach (var st in ch.Stages)
+                {
+                    Assert.AreSame(GameRules.Stage(st.Id), st, st.Id);
+                    Assert.AreEqual(ch.Id, st.Chapter, st.Id);
+                }
         }
 
         [Test]
-        public void The_generated_rows_are_left_as_exported()
+        public void A_sub_boss_stage_is_named_after_its_foe_and_title()
         {
-            Assert.AreEqual("Sub-boss I", JsTables.Stage("act1.sub1").Name, "ADR-0010: the layer copies, it never writes the generated table");
-            Assert.AreEqual("Hoshimura", JsTables.Chapter("prologue").Title);
+            foreach (var st in GameRules.Stages.Where(s => s.Kind == "subboss"))
+                Assert.AreEqual(st.Foe + ", " + st.FoeTitle, st.Name, st.Id);
+        }
+
+        [Test]
+        public void A_sub_boss_is_fought_where_the_road_before_it_runs()
+        {
+            var stages = GameRules.Stages;
+            for (int i = 1; i < stages.Length; i++)
+                if (stages[i].Kind == "subboss")
+                    Assert.AreEqual(GameRules.LocationOf(stages[i - 1].Id), GameRules.LocationOf(stages[i].Id), stages[i].Id);
+        }
+
+        [Test]
+        public void The_chapter_title_rule_reads_the_stage_table()
+        {
+            Assert.AreEqual("The Man With No Past", Screenplay.ChapterTitle("prologue"));
+            Assert.AreEqual("The Missing Brother", Screenplay.ChapterTitle("act1"));
+            Assert.IsNull(Screenplay.ChapterTitle("act9"));
         }
 
         [Test]

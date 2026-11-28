@@ -340,10 +340,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Every_foe_id_the_JS_stretches_name_resolves_to_that_character()
+        public void Every_foe_id_the_stretches_name_resolves_to_that_character()
         {
             var ids = new HashSet<string>();
-            foreach (var st in JsTables.Stages.Where(s => s.Kind == "stretch"))
+            foreach (var st in GameRules.Stages.Where(s => s.Kind == "stretch"))
                 foreach (var e in StretchData.FromStage(st.Id).Encounters)
                     foreach (var w in e.Waves) foreach (var id in w) ids.Add(id);
             Assert.Contains("order_runner", ids.ToList());

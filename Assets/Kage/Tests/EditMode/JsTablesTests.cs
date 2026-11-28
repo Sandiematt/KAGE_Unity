@@ -72,7 +72,7 @@ namespace Kage.Tests
         public void Every_stage_fights_an_enemy_that_exists_of_the_right_weight_class()
         {
             var type = new System.Collections.Generic.Dictionary<string, string> { { "stretch", "regular" }, { "subboss", "sub" }, { "boss", "boss" } };
-            foreach (var st in JsTables.Stages)
+            foreach (var st in GameRules.Stages)
             {
                 var e = JsTables.Enemy(st.Enemy);
                 Assert.IsNotNull(e, st.Id + " -> " + st.Enemy);
@@ -83,8 +83,8 @@ namespace Kage.Tests
         [Test]
         public void Every_wave_names_foes_that_exist()
         {
-            foreach (var st in JsTables.Stages.Where(s => s.Stretch != null))
-                foreach (var enc in st.Stretch.Encounters)
+            foreach (var st in GameRules.Stages.Where(s => s.Road != null))
+                foreach (var enc in st.Road.Encounters)
                     foreach (var wave in enc.Waves)
                         foreach (var id in wave)
                             Assert.IsNotNull(JsTables.Enemy(id), st.Id + " wave foe " + id);
@@ -93,7 +93,7 @@ namespace Kage.Tests
         [Test]
         public void Gear_rewards_only_name_items_that_exist()
         {
-            foreach (var st in JsTables.Stages.Where(s => s.Reward != null))
+            foreach (var st in GameRules.Stages.Where(s => s.Reward != null))
             {
                 foreach (var id in st.Reward.Weapons) Assert.IsNotNull(JsTables.Weapon(id), st.Id + " " + id);
                 foreach (var id in st.Reward.Helmets) Assert.IsNotNull(JsTables.Helmet(id), st.Id + " " + id);

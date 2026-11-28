@@ -100,7 +100,7 @@ namespace Kage
             Enter(subLabel.transform, UiAnims.WRise(.6f, .08f));
             // chips, right aligned
             var reward = GameRules.StageRewardPreview(save, stage.Id);
-            string kindChip = stretch ? (stage.Stretch.Encounters.Length + " encounter" + (stage.Stretch.Encounters.Length == 1 ? "" : "s")) : kind;
+            string kindChip = stretch ? (stage.Road.Encounters.Length + " encounter" + (stage.Road.Encounters.Length == 1 ? "" : "s")) : kind;
             var chipRow = Ui.Node(Root, "Chips", 956, 244, 580, 38);
             Enter(chipRow, UiAnims.WRise(.6f, .08f));
             string coinChip = "+" + reward.Coins;
@@ -161,7 +161,7 @@ namespace Kage
 
         // ---------------- dock ----------------
 
-        void Dock(SaveData save, JsStage stage)
+        void Dock(SaveData save, CampaignStage stage)
         {
             Ui.Grad(Root, 0, 780, 1600, 120, Ui.A(Ui.Sky3, 0f), Ui.A(Ui.Sky3, 0.88f), false);
             Ui.Box(Root, 0, 836, 1600, 64, Ui.A(Ui.Sky3, 0.5f));
