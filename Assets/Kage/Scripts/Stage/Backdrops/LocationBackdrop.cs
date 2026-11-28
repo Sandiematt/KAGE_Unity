@@ -188,6 +188,7 @@ namespace Kage
             Location.Hoshimura => HoshimuraBackdrop.Instance,
             Location.OuterDistricts => OuterDistrictsBackdrop.Instance,
             Location.CheckpointRow => CheckpointRowBackdrop.Instance,
+            Location.ArchiveOutskirts => ArchiveOutskirtsBackdrop.Instance,
             _ => Fallback,
         };
 

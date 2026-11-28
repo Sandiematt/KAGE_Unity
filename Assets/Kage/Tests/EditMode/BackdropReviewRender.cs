@@ -21,6 +21,8 @@ namespace Kage.Tests
             ("act1.sub1", "san144_kuroe_arena.png", null, new[] { (0f, 4.2f, float.NaN), (-1.5f, 2.3f, -0.6f) }),
             ("act1.stretch2", "san145_checkpoint_row.png", OrderChainthrower.Id, new[] { (5f, 4.2f, float.NaN), (16f, 2.3f, 15.4f), (32f, 4.2f, float.NaN) }),
             ("act1.sub2", "san145_garan_arena.png", null, new[] { (0f, 4.2f, float.NaN), (1.5f, 2.3f, 0.8f) }),
+            ("act1.stretch3", "san146_archive_outskirts.png", OrderShieldbearer.Id, new[] { (6f, 4.2f, float.NaN), (18f, 2.3f, 17.4f), (34f, 4.2f, float.NaN) }),
+            ("act1.sub3", "san146_hisame_arena.png", null, new[] { (0f, 4.2f, float.NaN), (0.5f, 2.3f, -0.2f) }),
         };
 
         [TestCase(0)]
@@ -28,6 +30,8 @@ namespace Kage.Tests
         [TestCase(2)]
         [TestCase(3)]
         [TestCase(4)]
+        [TestCase(5)]
+        [TestCase(6)]
         public void Render_a_location_sheet(int sheet)
         {
             Assert.IsFalse(Application.isPlaying, "edit mode only");
@@ -50,6 +54,7 @@ namespace Kage.Tests
                 else BossArena.TryBuildForStage(root.transform, rig, stage);
                 var weather = root.GetComponentsInChildren<WeatherFx>();
                 foreach (var fx in weather) for (int i = 0; i < 120; i++) fx.Tick(1f / 60f);
+                var flashFx = root.GetComponentsInChildren<FlashFx>();
 
                 FighterRig kage = null, foe = null;
                 var rt = new RenderTexture(w, h, 24);
@@ -81,6 +86,8 @@ namespace Kage.Tests
                         kage.Apply(PoseLib.Stance());
                         kage.Secondary(1f / 60f, Vector2.zero);
                     }
+                    // a flash at its peak in the middle shot, the sky quiet in the others
+                    foreach (var ff in flashFx) { for (int i = 0; i < 600 && (ff.Level < 0.9f) == (s == 1); i++) ff.Tick(1f / 60f); }
                     rig.useOverride = true;
                     rig.overrideCenter = new Vector2(x, 1.4f + (size - 2.3f) * 0.55f);
                     rig.overrideSize = size;
