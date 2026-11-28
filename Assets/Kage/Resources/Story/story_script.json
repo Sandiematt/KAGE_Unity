@@ -1,0 +1,36 @@
+{
+  "speakers": [
+    { "id": "kage",              "name": "Kage",                "portrait": { "kind": "rig", "character": "kage" },            "style": "plain" },
+    { "id": "survivor",          "name": "The Survivor",        "portrait": { "kind": "rig", "character": "survivor" },        "style": "plain" },
+    { "id": "kuroe",             "name": "Kuroe",               "portrait": { "kind": "rig", "character": "kuroe" },           "style": "plain" },
+    { "id": "garan",             "name": "Garan",               "portrait": { "kind": "rig", "character": "garan" },           "style": "plain" },
+    { "id": "hisame",            "name": "Hisame",              "portrait": { "kind": "rig", "character": "hisame" },          "style": "plain" },
+    { "id": "shiden",            "name": "Shiden",              "portrait": { "kind": "rig", "character": "shiden" },          "style": "plain" },
+    { "id": "raikon",            "name": "Raikon",              "portrait": { "kind": "card", "card": "boss_raikon" }, "style": "plain" },
+    { "id": "hollow",            "name": "Hollow",              "portrait": { "kind": "rig", "character": "hollow_tutorial" }, "style": "whisper" },
+    { "id": "broken_recording",  "name": "Broken Recording",    "portrait": { "kind": "machine", "colour": "#9b6bff" },        "style": "recording" },
+    { "id": "takashi_recording", "name": "Takashi's Recording", "portrait": { "kind": "machine", "colour": "#c9a45c" },        "style": "recording" }
+  ],
+
+  "scenes": [
+    {
+      "id": "prologue.1.before",
+      "stage": "prologue.1",
+      "hook": "before",
+      "steps": [
+        { "kind": "video", "caption": "Gray and purple ash falls like snow over broken wooden houses. Kage lies on the ground with his sword, Kagetsu, beside him.", "seconds": 4.0 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "line", "speaker": "kage", "direction": "Kage gasps, sitting up quickly and reaching out his hand.",
+          "text": "Rem! Rem, where are you?!" },
+        { "kind": "line", "speaker": "kage", "direction": "Only the wind answers. Kage looks around at the burned trees and collapsed roofs, holding his head in pain.",
+          "text": "Where am I? What happened to this village... and why can't I remember anything?" },
+        { "kind": "line", "speaker": "kage", "direction": "Kage stands up slowly and picks up his sword. He swings it once—a clean, sharp cut through the air.",
+          "text": "My hands still remember how to fight, even if my mind is completely blank. I know my name is Kage. I know Rem is my little brother. Everything else is just fog." },
+        { "kind": "cue", "cue": "turn", "who": "kage", "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    }
+  ],
+
+  "fightLines": []
+}

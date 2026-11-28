@@ -24,7 +24,9 @@ namespace Kage
         WaveCleared,      // same fields (SAN-89)
         StageCleared,     // Name = stage id
         StageFailed,      // Name = stage id
-        CounterHit        // Source's MoveId was a counter hit on Target, the fighter Source parried (after the Hit; Damage = the Hit's)
+        CounterHit,       // Source's MoveId was a counter hit on Target, the fighter Source parried (after the Hit; Damage = the Hit's)
+        SceneStarted,     // a story scene began: Name = scene id (SAN-135, StoryDirector)
+        SceneEnded        // a story scene ended: Name = scene id, Index = 1 when it was skipped, 0 when it played to its end (SAN-135)
     }
 
     /// <summary>
@@ -127,6 +129,14 @@ namespace Kage
         /// <summary>A stage fight ended with Kage beaten; Name = the stage id (SAN-102, FightSession).</summary>
         public static CombatEvent StageFailed(int frame, string stageId) =>
             new(frame, CombatEventType.StageFailed, null, null, null, null, null, name: stageId);
+
+        /// <summary>A story scene began (SAN-135): <paramref name="sceneId"/> in Name. Every fighter's input is held until it ends.</summary>
+        public static CombatEvent SceneStarted(int frame, string sceneId) =>
+            new(frame, CombatEventType.SceneStarted, null, null, null, null, null, name: sceneId);
+
+        /// <summary>A story scene ended (SAN-135): <paramref name="sceneId"/> in Name, Index 1 when it was skipped.</summary>
+        public static CombatEvent SceneEnded(int frame, string sceneId, bool skipped) =>
+            new(frame, CombatEventType.SceneEnded, null, null, null, null, null, index: skipped ? 1 : 0, name: sceneId);
 
         /// <summary>
         /// The canonical line: the baseline replay format and every "identical event log" check.

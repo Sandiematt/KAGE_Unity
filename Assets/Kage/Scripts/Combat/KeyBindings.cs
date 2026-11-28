@@ -6,8 +6,11 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace Kage
 {
-    /// <summary>A fight action the player can bind (ADR-0004). Directions on a gamepad are the left stick and the d-pad.</summary>
-    public enum GameAction { Left, Right, Up, Down, Jump, Punch, Kick, Weapon, Special, Guard, Dash }
+    /// <summary>
+    /// A fight action the player can bind (ADR-0004). Directions on a gamepad are the left stick and the d-pad. <see cref="Confirm"/> and
+    /// <see cref="SkipScene"/> are the story scene's (SAN-135): Confirm (or an attack) finishes a line or moves to the next, Skip scene ends it.
+    /// </summary>
+    public enum GameAction { Left, Right, Up, Down, Jump, Punch, Kick, Weapon, Special, Guard, Dash, Confirm, SkipScene }
 
     /// <summary>Which kind of device a prompt shows the binding for.</summary>
     public enum InputDeviceKind { Keyboard, Gamepad }
@@ -37,6 +40,8 @@ namespace Kage
             [GameAction.Special] = new[] { Key.I, Key.V },
             [GameAction.Guard] = new[] { Key.O, Key.B },
             [GameAction.Dash] = new[] { Key.LeftShift, Key.RightShift },
+            [GameAction.Confirm] = new[] { Key.Enter, Key.Space, Key.NumpadEnter },
+            [GameAction.SkipScene] = new[] { Key.Tab, Key.Backspace },
         };
 
         static readonly Dictionary<GameAction, GamepadButton[]> Buttons = new()
@@ -52,6 +57,8 @@ namespace Kage
             [GameAction.Special] = new[] { GamepadButton.East },
             [GameAction.Guard] = new[] { GamepadButton.RightShoulder, GamepadButton.RightTrigger },
             [GameAction.Dash] = new[] { GamepadButton.LeftShoulder, GamepadButton.LeftTrigger },
+            [GameAction.Confirm] = new[] { GamepadButton.South },
+            [GameAction.SkipScene] = new[] { GamepadButton.Select },
         };
 
         /// <summary>The keyboard keys bound to <paramref name="action"/>, first one first.</summary>
@@ -97,10 +104,19 @@ namespace Kage
             return sb.ToString();
         }
 
+        /// <summary>The first bound key (keyboard) or button (gamepad) alone, for a short hint ("Enter", "Tab", "A / ✕").</summary>
+        public static string ShortLabel(GameAction action, InputDeviceKind device)
+        {
+            if (device == InputDeviceKind.Gamepad) return Label(action, device);
+            var ks = Keys[action];
+            return ks.Length > 0 ? KeyName(ks[0]) : "";
+        }
+
         static string KeyName(Key k) => k switch
         {
             Key.LeftArrow => "←", Key.RightArrow => "→", Key.UpArrow => "↑", Key.DownArrow => "↓",
             Key.LeftShift => "Shift", Key.RightShift => "Right Shift", Key.Space => "Space",
+            Key.Enter => "Enter", Key.NumpadEnter => "Num Enter", Key.Backspace => "Backspace",
             _ => k.ToString(),
         };
 
@@ -109,6 +125,7 @@ namespace Kage
             GamepadButton.West => "X / □", GamepadButton.South => "A / ✕", GamepadButton.North => "Y / △", GamepadButton.East => "B / ○",
             GamepadButton.RightShoulder => "RB / R1", GamepadButton.RightTrigger => "RT / R2",
             GamepadButton.LeftShoulder => "LB / L1", GamepadButton.LeftTrigger => "LT / L2",
+            GamepadButton.Select => "View / Share",
             GamepadButton.DpadLeft => "←", GamepadButton.DpadRight => "→", GamepadButton.DpadUp => "↑", GamepadButton.DpadDown => "↓",
             _ => b.ToString(),
         };
