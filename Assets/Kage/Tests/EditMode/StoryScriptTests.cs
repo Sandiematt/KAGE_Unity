@@ -28,7 +28,7 @@ namespace Kage.Tests
         public void The_speakers_are_the_closed_set_of_the_spec()
         {
             CollectionAssert.AreEquivalent(
-                new[] { "kage", "survivor", "kuroe", "garan", "hisame", "shiden", "raikon", "hollow", "broken_recording", "takashi_recording" },
+                new[] { "kage", "survivor", "survivor_radio", "kuroe", "garan", "hisame", "shiden", "raikon", "hollow", "broken_recording", "takashi_recording" },      // the Survivor over his radio: SAN-136 rework
                 Main.speakers.Select(s => s.id).ToArray());
             Assert.IsTrue(Main.Speaker("kage").Left, "Kage's portrait is on the left");
             Assert.IsFalse(Main.Speaker("survivor").Left, "everyone else's is on the right");

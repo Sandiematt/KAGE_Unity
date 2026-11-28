@@ -67,6 +67,11 @@ namespace Kage.Rules
         Whisper,
         /// <summary>A recording: the voice of a machine.</summary>
         Recording,
+        /// <summary>
+        /// A voice over the radio (SAN-136 rework): the Survivor speaking through the old army set he gives Kage at the end of his first scene,
+        /// from wherever he is. The speaker needn't stand in the stage; his portrait shows tinted, as heard over a wire.
+        /// </summary>
+        Radio,
     }
 
     /// <summary>Where a speaker's portrait comes from.</summary>
