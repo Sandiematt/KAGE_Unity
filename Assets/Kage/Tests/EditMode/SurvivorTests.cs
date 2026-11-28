@@ -194,7 +194,7 @@ namespace Kage.Tests
         {
             var f = Campfire.Build(Root("Fire").transform, 0f, 0f);
             for (int i = 0; i < 60; i++) f.Tick(1f / 60f);
-            Assert.AreEqual(Campfire.FireState.Burning, f.State);
+            Assert.AreEqual(Campfire.FireState.Burning, f.Fire);
             Assert.AreEqual(1f, f.Strength);
             Assert.Greater(f.EmberCount, 0, "embers in the air");
         }
@@ -205,15 +205,15 @@ namespace Kage.Tests
             var f = Campfire.Build(Root("FireOut").transform, 0f, 0f);
             for (int i = 0; i < 60; i++) f.Tick(1f / 60f);
             f.PutOut();
-            Assert.AreEqual(Campfire.FireState.Dying, f.State);
+            Assert.AreEqual(Campfire.FireState.Dying, f.Fire);
             Assert.Greater(f.SmokeCount, 0, "a puff of smoke");
             for (float t = 0f; t < Campfire.DieSeconds + 0.05f; t += 1f / 60f) f.Tick(1f / 60f);
-            Assert.AreEqual(Campfire.FireState.Out, f.State);
+            Assert.AreEqual(Campfire.FireState.Out, f.Fire);
             Assert.AreEqual(0f, f.Strength);
             for (int i = 0; i < 180; i++) f.Tick(1f / 60f);
             Assert.AreEqual(0, f.EmberCount, "no embers once it is out");
             f.PutOut();
-            Assert.AreEqual(Campfire.FireState.Out, f.State, "putting out a dead fire does nothing");
+            Assert.AreEqual(Campfire.FireState.Out, f.Fire, "putting out a dead fire does nothing");
         }
 
         [Test]
@@ -221,7 +221,7 @@ namespace Kage.Tests
         {
             var f = Campfire.Build(Root("FireSkip").transform, 0f, 0f);
             f.SetOut();
-            Assert.AreEqual(Campfire.FireState.Out, f.State);
+            Assert.AreEqual(Campfire.FireState.Out, f.Fire);
             Assert.AreEqual(0, f.SmokeCount);
             Assert.AreEqual(0, f.EmberCount);
         }
