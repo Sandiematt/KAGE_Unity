@@ -7,7 +7,7 @@ namespace Kage
     /// <summary>
     /// A recording's document (SAN-143): its small machine with the waveform flickering in the speaker's colour, and the recorded line typed
     /// out on a dark readout under it with glitch gaps (<see cref="WhisperText"/>: letters drop out and the gaps move, as on a damaged
-    /// recording). The broken recording is violet; Takashi's recording (a later ticket) is gold, with the same art.
+    /// recording). The broken recording is violet; Takashi's recording in the archive (SAN-150) is gold, with the same art: the colour is the speaker's, by data alone.
     /// </summary>
     public sealed class RecordingDocument : DocumentArt
     {
@@ -19,6 +19,9 @@ namespace Kage
         static readonly Color DefaultTint = KMath.Hex("#9b6bff");
 
         public override Vector2 Size => new Vector2(1000f, 600f);
+
+        /// <summary>The colour the waveform is drawn in now: the speaker's (violet for the broken recording, gold for Takashi's).</summary>
+        public Color WaveformTint => _machine != null ? _machine.Tint : DefaultTint;
 
         protected override void Build(RectTransform root)
         {

@@ -63,6 +63,8 @@ namespace Kage.Rules
         public ClueKind Kind;
         /// <summary>Road position (px).</summary>
         public double X;
+        /// <summary>The colour of the prop's glow as hex, or null for the kind's own (Takashi's recording glows gold where the broken recording glows violet).</summary>
+        public string Tint;
     }
 
     /// <summary>The road of a stretch stage. Positions are JS pixels.</summary>
@@ -235,7 +237,7 @@ namespace Kage.Rules
                             {
                                 new RoadClue { Id = "marks", Kind = ClueKind.SwordMarks, Label = "Crossed sword marks", X = 4750 },
                                 new RoadClue { Id = "report", Kind = ClueKind.Report, Label = "A burnt mission report", X = 4950 },
-                                new RoadClue { Id = "recording", Kind = ClueKind.Recording, Label = "Takashi's recording", X = 5150 },
+                                new RoadClue { Id = "recording", Kind = ClueKind.Recording, Label = "Takashi's recording", X = 5150, Tint = "#c9a45c" },
                             },
                         },
                     },

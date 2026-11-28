@@ -15,8 +15,7 @@ namespace Kage.Tests
         [SetUp]
         public void SetUp() => StoryScripts.Reload();
 
-        // The Act I archive clues (the sword marks, the burnt report, Takashi's recording) get their scenes in SAN-133 A8; the Prologue's are this ticket's.
-        static readonly string[] WaitingForTheArchiveScenes = { "act1.stretch4" };
+        static readonly string[] ArchiveScenes = { "act1.stretch4.clue_marks", "act1.stretch4.clue_report", "act1.stretch4.clue_recording" };
 
         static string[] Lines(StoryScene sc) => sc.steps.Where(s => s.kind == StoryStepKind.Line).Select(s => s.text).ToArray();
 
@@ -36,10 +35,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Every_stage_clue_has_a_scene_except_the_archive_clues_waiting_for_their_ticket()
+        public void Every_clue_on_every_road_has_a_scene()
         {
             var script = StoryScripts.Main;
-            foreach (var st in GameRules.Stages.Where(s => s.Road != null && !WaitingForTheArchiveScenes.Contains(s.Id)))
+            foreach (var st in GameRules.Stages.Where(s => s.Road != null))
                 foreach (var c in StretchData.FromStage(st.Id).Clues)
                     Assert.IsNotNull(script.ClueScene(st.Id, c.Id), $"{st.Id}/{c.Id}: a clue has a scene");
         }
@@ -59,7 +58,7 @@ namespace Kage.Tests
                     Assert.AreEqual(StoryScript.Kage, last.speaker, sc.id + ": Kage has the last word");
                     checkedScenes++;
                 }
-            Assert.GreaterOrEqual(checkedScenes, 3, "the three Prologue clue scenes were checked");
+            Assert.GreaterOrEqual(checkedScenes, 6, "the three Prologue and the three archive clue scenes were checked");
         }
 
         [Test]
@@ -117,6 +116,72 @@ namespace Kage.Tests
             Assert.AreEqual(PortraitKind.Machine, sp.portrait.kind);
             Assert.AreEqual(SpeakerTextStyle.Recording, sp.style);
             Assert.AreEqual("#9b6bff", sp.portrait.colour);
+        }
+
+        // ---------------- the archive clues (SAN-150) ----------------
+
+        [Test]
+        public void The_archive_road_has_the_three_clues_in_the_screenplays_order_each_with_a_scene_that_opens_its_document_first()
+        {
+            var script = StoryScripts.Main;
+            var clues = StretchData.FromStage("act1.stretch4").Clues;
+            CollectionAssert.AreEqual(new[] { "marks", "report", "recording" }, clues.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { ClueKind.SwordMarks, ClueKind.Report, ClueKind.Recording }, clues.Select(c => c.Kind).ToArray());
+            foreach (var c in clues)
+            {
+                var sc = script.ClueScene("act1.stretch4", c.Id);
+                Assert.IsNotNull(sc, c.Id + ": a clue has a scene");
+                Assert.AreEqual(StoryHook.Road, sc.hook);
+                Assert.AreEqual(StoryStepKind.Document, sc.steps.First(s => s.kind != StoryStepKind.Cue).kind, c.Id + ": the document opens first");
+                Assert.AreEqual(c.X, sc.at, 0.001, c.Id + ": the scene opens where the clue lies");
+            }
+            var ids = script.RoadScenes("act1.stretch4").Select(s => s.id).Where(id => ArchiveScenes.Contains(id)).ToArray();
+            CollectionAssert.AreEqual(ArchiveScenes, ids, "in road order");
+        }
+
+        [Test]
+        public void The_archive_clues_lie_past_the_last_gate_outside_every_encounters_arena()
+        {
+            var d = StretchData.FromStage("act1.stretch4");
+            double lastGate = d.Encounters.Max(e => e.Gate);
+            foreach (var c in d.Clues) Assert.Greater(c.X, lastGate, c.Id + ": outside every encounter");
+        }
+
+        [Test]
+        public void The_sword_marks_are_followed_by_Kages_screenplay_lines_word_for_word()
+        {
+            var sc = StoryScripts.Main.ClueScene("act1.stretch4", "marks");
+            Assert.AreEqual(1, sc.steps.Count(s => s.kind == StoryStepKind.Document));
+            CollectionAssert.AreEqual(new[]
+            {
+                "Look at these marks. The official story says Rem attacked me from behind, where only one blade should have struck. " +
+                "But there are two sword marks crossed right here. We didn't have an ambush—we had a duel. And here is a torn mission report on the floor...",
+            }, Lines(sc));
+        }
+
+        [Test]
+        public void The_burnt_report_shows_the_four_approved_readable_fragments_and_Kage_remarks_on_them()
+        {
+            var sc = StoryScripts.Main.ClueScene("act1.stretch4", "report");
+            var doc = sc.steps.Single(s => s.kind == StoryStepKind.Document);
+            CollectionAssert.AreEqual(new[] { "Operation —", "subject: REM", "Core access: SEALED", "witnesses: none" }, doc.text.Split('\n'));
+            Assert.AreEqual(1, Lines(sc).Length, "one remark of Kage's closes it");
+        }
+
+        [Test]
+        public void Takashis_recording_is_the_screenplays_evacuation_order_in_a_gold_recorders_voice_and_Kage_answers_it()
+        {
+            var script = StoryScripts.Main;
+            var sc = script.ClueScene("act1.stretch4", "recording");
+            var doc = sc.steps.Single(s => s.kind == StoryStepKind.Document);
+            Assert.AreEqual("This is Lord Takashi. All soldiers, evacuate the Core immediately! Seal the blast doors! Rem has broken inside with Kage! " +
+                            "Cut the power before Rem ruins the entire project!", doc.text);
+            Assert.AreEqual("takashi_recording", doc.speaker);
+            var sp = script.Speaker("takashi_recording");
+            Assert.AreEqual(PortraitKind.Machine, sp.portrait.kind);
+            Assert.AreEqual(SpeakerTextStyle.Recording, sp.style);
+            Assert.AreEqual("#c9a45c", sp.portrait.colour, "gold, where the broken recording is violet");
+            CollectionAssert.AreEqual(new[] { "Father ordered the evacuation. Rem wasn't trying to steal power... he was trying to stop Father's plan!" }, Lines(sc));
         }
 
         // ---------------- script integrity ----------------
@@ -285,6 +350,49 @@ namespace Kage.Tests
             DocumentView("recording", out var r);
             r.Update(1f);
             Assert.Greater(letter, r.View(InputDeviceKind.Keyboard).shown, "handwriting appears faster than a recording is typed");
+        }
+
+        [Test]
+        public void The_sword_marks_document_is_the_pillar_with_no_words_so_its_first_press_closes_it()
+        {
+            var v = DocumentView("marks", out var p, "act1.stretch4");
+            Assert.AreEqual(DialogueKind.Document, v.kind);
+            Assert.AreEqual(ClueKind.SwordMarks, v.clueKind);
+            Assert.AreEqual("Crossed sword marks", v.clueLabel);
+            Assert.IsTrue(v.lineDone, "nothing to type");
+            p.Advance();
+            var next = p.View(InputDeviceKind.Keyboard);
+            Assert.AreEqual(DialogueKind.Line, next.kind);
+            Assert.AreEqual("kage", next.speakerId);
+        }
+
+        [Test]
+        public void The_report_document_reveals_its_readable_fragments_in_order_and_a_press_finishes_them()
+        {
+            var v = DocumentView("report", out var p, "act1.stretch4");
+            Assert.AreEqual(ClueKind.Report, v.clueKind);
+            Assert.AreEqual("A burnt mission report", v.clueLabel);
+            Assert.AreEqual("", v.Visible, "nothing is legible yet");
+            p.Update(0.2f);
+            var part = p.View(InputDeviceKind.Keyboard);
+            Assert.That(part.Visible, Does.StartWith("Operation").And.Length.LessThan(part.text.Length), "the fragments come up in order");
+            p.Advance();
+            var done = p.View(InputDeviceKind.Keyboard);
+            Assert.IsTrue(done.lineDone);
+            Assert.AreEqual("Operation —\nsubject: REM\nCore access: SEALED\nwitnesses: none", done.Visible);
+            Assert.IsNull(done.documentColour, "paper has no waveform");
+        }
+
+        [Test]
+        public void Takashis_recording_document_is_a_recording_in_gold_typed_out_like_the_broken_one()
+        {
+            var v = DocumentView("recording", out var p, "act1.stretch4");
+            Assert.AreEqual(ClueKind.Recording, v.clueKind);
+            Assert.AreEqual("Takashi's recording", v.clueLabel);
+            Assert.AreEqual("#c9a45c", v.documentColour, "gold, not the broken recording's violet");
+            Assert.IsFalse(v.lineDone);
+            p.Update(1f);
+            Assert.That(p.View(InputDeviceKind.Keyboard).shown, Is.InRange(10, 40), "typed at the recording's pace");
         }
 
         [Test]

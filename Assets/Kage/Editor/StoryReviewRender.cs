@@ -158,6 +158,34 @@ namespace KageEditor
                 d5.Advance(); d5.Update(1f);
                 written.Add(Shot(cam, hud, d5.View(InputDeviceKind.Keyboard), portraits, documents, "clue_note_kage.png"));
 
+                // ---- the Act I archive clues (SAN-150): the pillar's two cuts tracing in, the burnt report, Takashi's gold recording ----
+                var archive = StretchData.FromId("act1.stretch4");
+                var d6 = new StoryDirector(ctx, script, "act1.stretch4", id => id == "act1.stretch4.before" || id.Contains(".radio_"));
+                d6.TitleCardDone();
+                if (!d6.TryRoadScene(archive.Clues[0].X + 0.1, false)) throw new InvalidOperationException("the sword marks' scene did not start");
+                // the HUD's document clock counts its own frames (1/30 s each) since the document opened, so these shots are cumulative
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks_first_cut.png", frames: 22));       // 0.73 s: the first cut half in
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks_second_cut.png", frames: 33));      // 1.83 s: the second cut half in
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks.png", frames: 70));                // 4.2 s: both cuts in
+                d6.Advance(); d6.Update(1f);
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_marks_kage.png"));
+                d6.Skip();
+                if (!d6.TryRoadScene(archive.Clues[1].X + 0.1, false)) throw new InvalidOperationException("the report's scene did not start");
+                d6.Update(0.3f);                                // the first fragments coming up
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_report_reading.png"));
+                d6.Advance(); d6.Update(0.1f);                  // every fragment readable
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_report.png", frames: 24));
+                d6.Advance(); d6.Update(1f);
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_report_kage.png"));
+                d6.Skip();
+                if (!d6.TryRoadScene(archive.Clues[2].X + 0.1, false)) throw new InvalidOperationException("Takashi's recording's scene did not start");
+                d6.Update(2.4f);                                // the evacuation order typing out
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_takashi_recording_typing.png"));
+                d6.Advance(); d6.Update(0.1f);                  // finished
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_takashi_recording.png"));
+                d6.Advance(); d6.Update(1f);
+                written.Add(Shot(cam, hud, d6.View(InputDeviceKind.Keyboard), portraits, documents, "clue_takashi_recording_kage.png"));
+
                 // a recording speaker has its machine and waveform in place of a portrait
                 var dRec = new StoryDirector(ctx, sample, "act1.stretch2");
                 dRec.TitleCardDone();
@@ -222,13 +250,13 @@ namespace KageEditor
             return cam;
         }
 
-        static string Shot(Camera cam, Hud hud, DialogueBoxView? view, StoryPortraits portraits, string dir, string name, Action each = null)
+        static string Shot(Camera cam, Hud hud, DialogueBoxView? view, StoryPortraits portraits, string dir, string name, Action each = null, int frames = 20)
         {
             var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
             rt.Create();
             cam.targetTexture = rt;
             cam.aspect = W / (float)H;
-            for (int i = 0; i < 20; i++) { hud.SetDialogue(view, portraits); each?.Invoke(); }     // the box settles in (its fade and the portraits' light)
+            for (int i = 0; i < frames; i++) { hud.SetDialogue(view, portraits); each?.Invoke(); }     // the box settles in (its fade and the portraits' light)
             Canvas.ForceUpdateCanvases();
             cam.Render();
             var prev = RenderTexture.active;

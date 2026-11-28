@@ -7,8 +7,8 @@ namespace Kage
     /// One kind of clue document, drawn as the object itself (SAN-143, GLOSSARY: clue). The HUD's document panel (<see cref="Hud"/>) builds the
     /// art for a clue's <see cref="ClueKind"/> once, shows it while that document is up and feeds it the dialogue box's view every frame:
     /// <see cref="DialogueBoxView.Visible"/> is the words revealed so far, <see cref="DialogueBoxView.documentColour"/> the waveform colour.
-    /// <para>To add a kind (the sword marks close-up, the burnt report, Takashi's gold recording): write a class like
-    /// <see cref="PhotographDocument"/> and give <see cref="DocumentArts.Make"/> its case. The scene data needs nothing new: a document step
+    /// <para>To add a kind: write a class like <see cref="PhotographDocument"/> and give <see cref="DocumentArts.Make"/> its case (the sword marks
+    /// close-up and the burnt report are <see cref="SwordMarksDocument"/> and <see cref="ReportDocument"/>; Takashi's gold recording is the recording's art in the speaker's colour). The scene data needs nothing new: a document step
     /// names its clue, and the clue's kind comes from the stage table.</para>
     /// </summary>
     public abstract class DocumentArt
@@ -76,6 +76,8 @@ namespace Kage
             {
                 case ClueKind.Recording: return new RecordingDocument();
                 case ClueKind.Photograph: return new PhotographDocument();
+                case ClueKind.SwordMarks: return new SwordMarksDocument();
+                case ClueKind.Report: return new ReportDocument();
                 default: return new LetterDocument();
             }
         }

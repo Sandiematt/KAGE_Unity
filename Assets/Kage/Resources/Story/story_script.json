@@ -230,6 +230,47 @@
       ]
     },
     {
+      "id": "act1.stretch4.clue_marks",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 41.3043,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "document", "clue": "marks",
+          "direction": "Kage fights through patrols and enters a half-destroyed military building before the main gate. He inspects the walls and floor." },
+        { "kind": "line", "speaker": "kage", "direction": "Touching deep sword cuts on a stone pillar",
+          "text": "Look at these marks. The official story says Rem attacked me from behind, where only one blade should have struck. But there are two sword marks crossed right here. We didn't have an ambush—we had a duel. And here is a torn mission report on the floor..." }
+      ]
+    },
+    {
+      "id": "act1.stretch4.clue_report",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 43.0435,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "document", "clue": "report",
+          "direction": "Kage picks up a burnt page.",
+          "text": "Operation —\nsubject: REM\nCore access: SEALED\nwitnesses: none" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Subject: Rem. Core access sealed. Witnesses: none. Whatever happened that night, someone made sure nobody would ever see it." }
+      ]
+    },
+    {
+      "id": "act1.stretch4.clue_recording",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 44.7826,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "document", "clue": "recording", "speaker": "takashi_recording",
+          "direction": "Kage activates a cracked voice recorder beside it.",
+          "text": "This is Lord Takashi. All soldiers, evacuate the Core immediately! Seal the blast doors! Rem has broken inside with Kage! Cut the power before Rem ruins the entire project!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Father ordered the evacuation. Rem wasn't trying to steal power... he was trying to stop Father's plan!" }
+      ]
+    },
+    {
       "id": "act1.stretch4.radio_shiden", "stage": "act1.stretch4", "hook": "road", "at": 46.5,
       "steps": [
         {"kind": "line", "speaker": "survivor_radio", "text": "My Lord, the hall ahead. One man is still guarding this archive after all these years. Shiden, the Last Lieutenant. He held this place when everyone else ran."},
