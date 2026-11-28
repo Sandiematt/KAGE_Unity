@@ -255,6 +255,38 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void A_sub_boss_says_her_lines_through_the_same_session()
+        {
+            // Kuroe (SAN-142): only data was added for her; the start, her Censure's answer and her phase 2
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = new GameObject("KuroeLines");
+            var b = new FightBuilder(_root.transform, 4242, manualClock: true);
+            b.AddGround();
+            var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new StandStill());
+            var kuroe = b.Spawn(CharacterCatalog.Get(Kuroe.Id), 1, new StandStill());
+            var ctx = b.Build();
+            var log = new CombatEventLog(ctx.Events);
+            using var lines = new FightLines(ctx, kuroe, Main);
+            ctx.Begin();
+            kage.ResetForRound(-2f, 1f); kage.BeginFight();
+            kuroe.ResetForRound(2f, -1f); kuroe.BeginFight();
+            b.Loop.StepHeadless();
+            string[] Said() => log.All.Where(e => e.Type == CombatEventType.FightLineSaid).Select(e => e.Name).ToArray();
+            CollectionAssert.AreEqual(new[] { "Every name ends in ink." }, Said());
+
+            kuroe.StartMove(AbilityCatalog.Get(KuroeAbilities.CensureId).move.counterAnswer);
+            Assert.AreEqual("Struck out!", Said().Last(), "her Censure strikes back");
+            for (int i = 0; i < 200 && kuroe.Busy; i++) { b.Loop.StepHeadless(); kage.health = kage.maxHealth; }
+
+            kuroe.health = kuroe.maxHealth * (BossCatalog.Get(kuroe.Character.bossId).phases[1].at - 0.01f);
+            b.Loop.StepHeadless();
+            Assert.AreEqual(1, kuroe.Phases.Index);
+            Assert.AreEqual("Then I'll write you out in full!", Said().Last());
+            Assert.IsTrue(log.All.Where(e => e.Type == CombatEventType.FightLineSaid).All(e => e.SourceId == "kuroe" && e.Source == kuroe));
+            log.Dispose();
+        }
+
+        [Test]
         public void Fight_lines_change_neither_the_fight_clock_nor_hitstop_nor_the_world_time_scale()
         {
             // the same fight twice, with and without the lines: frame for frame the clock, hitstop, the world's scale, Unity's time scale and

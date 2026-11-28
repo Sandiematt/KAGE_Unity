@@ -210,6 +210,7 @@ namespace Kage
             Stager = new FightStager(Fight, Player, Cam);
             Stager.CastCharacters(script);
             Stager.OnProp = OnStageProp;
+            Stager.OnPose = OnStagePose;
             // every visit plays the stage's scenes again (SAN-141 rework), so the Survivor is by his fire at road 1's start each time
             Func<string, bool> done = id => !GameRules.ScenePlays(_save, id);
             SurvivorStaging.SetUp(StageId, transform, Stager, done);
@@ -260,6 +261,17 @@ namespace Kage
             }
         }
 
+        /// <summary>
+        /// A story scene poses a fighter (SAN-142): a kneel puts a beaten foe on one knee a step from Kage, facing him (its after-scene);
+        /// a stand lets it go.
+        /// </summary>
+        void OnStagePose(Fighter f, StagingCueKind pose, bool instant)
+        {
+            if (f == null) return;
+            if (pose == StagingCueKind.Kneel) f.StoryKneel(Player, instant);
+            else if (pose == StagingCueKind.Stand) f.ClearStoryPose();
+        }
+
         void OnSceneSeen(string id)
         {
             var h = SceneSeen;
@@ -303,9 +315,12 @@ namespace Kage
         {
             // the title card has gone: the stage's before-scene plays first, if it has one not yet seen (the fighters are held through it)
             Story.TitleCardDone();
-            if (Story.SceneRunning) { SetPhase(Phase.Scene); return; }
+            if (Story.SceneRunning) { _backToMarks = true; SetPhase(Phase.Scene); return; }
             BeginBossPlay();
         }
+
+        /// <summary>A before-scene staged the fighters where its story needs them: they go back to their marks before "FIGHT!".</summary>
+        bool _backToMarks;
 
         void BeginBossPlay()
         {
@@ -379,7 +394,16 @@ namespace Kage
                 if (!_roadBegun) StartRoad();
                 else SetPhase(Phase.Fight);
             }
-            else BeginBossPlay();
+            else
+            {
+                if (_backToMarks)
+                {
+                    _backToMarks = false;
+                    Player.BackToMark(-1.25f, 1f);
+                    Foe.BackToMark(1.25f, -1f);
+                }
+                BeginBossPlay();
+            }
             return false;
         }
 
