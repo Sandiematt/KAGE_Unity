@@ -125,7 +125,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void A_sub_boss_arena_paints_its_location_and_raikon_keeps_his_storm_for_now()
+        public void A_sub_boss_arena_paints_its_location_and_raikon_fights_on_the_gate_bridge()
         {
             _root = new GameObject("ArenaTest");
             var cam = new GameObject("Cam").AddComponent<CameraRig>();
@@ -135,7 +135,7 @@ namespace Kage.Tests
             Assert.AreEqual("Backdrop_OuterDistricts", Backdrop(a).name, "Kuroe fights where road 1 ends");
             var r = new GameObject("Raikon").transform; r.SetParent(_root.transform, false);
             Assert.IsTrue(BossArena.TryBuildForStage(r, cam, "act1.boss"));
-            Assert.AreEqual("Backdrop_rooftops_storm", Backdrop(r).name, "the Gate Bridge is SAN-148");
+            Assert.AreEqual("Backdrop_GateBridge", Backdrop(r).name, "SAN-148");
             Assert.IsFalse(BossArena.TryBuildForStage(new GameObject("Road").transform, cam, "prologue.1"), "a road has no arena");
         }
 

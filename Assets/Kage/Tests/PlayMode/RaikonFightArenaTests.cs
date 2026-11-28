@@ -56,7 +56,7 @@ namespace Kage.Tests
             Assert.AreEqual(3, bar.PhaseCount);
             CollectionAssert.AreEqual(new[] { 0.66f, 0.33f }, bar.Marks.ToArray(), "a mark where each later phase opens");
 
-            Assert.IsNotNull(Find(game.transform, "Backdrop_" + EnvLook.RaikonStorm.id), "his arena placeholder");
+            Assert.IsNotNull(Find(game.transform, "Backdrop_GateBridge"), "his arena: the Gate Bridge (SAN-148)");
             Assert.IsNull(Find(game.transform, "Pagoda"), "not the shrine");
             Assert.IsNotNull(Find(game.transform, "Ground"), "with the arena's floor");
         }

@@ -23,7 +23,11 @@ namespace Kage
         /// <summary>How many flashes have started.</summary>
         public int Flashes { get; private set; }
 
-        public static FlashFx Make(Transform parent, int seed, float gapMin, float gapMax)
+        /// <summary>
+        /// Flashes on its own every <paramref name="gapMin"/>..<paramref name="gapMax"/> seconds; with a gap of 0 or less it never flashes on its own,
+        /// only on <see cref="Trigger"/> or, with <paramref name="followBackdrop"/>, on every environment flash of a strike (<see cref="Vfx.BackdropFlashed"/>).
+        /// </summary>
+        public static FlashFx Make(Transform parent, int seed, float gapMin, float gapMax, bool followBackdrop = false)
         {
             var go = new GameObject("Flashes");
             go.transform.SetParent(parent, false);
@@ -31,9 +35,30 @@ namespace Kage
             f._seed = (uint)(seed * 2654435761u + 1u);
             f._gapMin = gapMin;
             f._gapMax = gapMax;
-            f._next = f.Rand(0.5f, gapMin);
+            f._next = gapMin > 0f ? f.Rand(0.5f, gapMin) : float.PositiveInfinity;
+            f._follow = followBackdrop;
+            if (followBackdrop) Vfx.BackdropFlashed += f.OnBackdropFlash;
             f.Apply();
             return f;
+        }
+
+        bool _follow;
+        float _amp = 1f;
+
+        /// <summary>Starts a flash now at <paramref name="amp"/> (0..1) of full brightness.</summary>
+        public void Trigger(float amp = 1f)
+        {
+            _age = 0f;
+            _amp = Mathf.Clamp01(amp);
+            _second = -1f;
+            Flashes++;
+        }
+
+        void OnBackdropFlash(float peak, float life) => Trigger(Mathf.Clamp01(peak * 4f));
+
+        void OnDestroy()
+        {
+            if (_follow) Vfx.BackdropFlashed -= OnBackdropFlash;
         }
 
         /// <summary>Adds a renderer that lights with the flash: its alpha is the flash level times <paramref name="strength"/>.</summary>
@@ -54,13 +79,14 @@ namespace Kage
             if (_t >= _next)
             {
                 _age = 0f;
+                _amp = 1f;
                 Flashes++;
                 _second = Rand(0f, 1f) < 0.45f ? Rand(0.12f, 0.22f) : -1f;      // sometimes a second flicker
                 _next = _t + Rand(_gapMin, _gapMax);
             }
             float a = Pulse(_age);
             if (_second > 0f) a = Mathf.Max(a, 0.7f * Pulse(_age - _second));
-            Level = Mathf.Clamp01(a);
+            Level = Mathf.Clamp01(a * _amp);
             Apply();
         }
 

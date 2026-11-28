@@ -21,8 +21,9 @@ namespace Kage
     [DefaultExecutionOrder(260)]
     public sealed class RaikonSkyStorm : MonoBehaviour
     {
-        /// <summary>Sorting orders inside EnvBackdrop's layers: the bank over its moon (-2985) and clouds (-2980); far bolts over the bank, behind the far
-        /// city (-2900); near strikes over its lanterns (-2650), behind its roof ridges (-2600).</summary>
+        /// <summary>Sorting orders among the Gate Bridge's layers (SAN-148, <see cref="GateBridgeBackdrop"/>): the bank over the sky and the far
+        /// weather's low cloud (kept under -2978); far bolts over the bank, behind the far ridge and fortress (-2900); near strikes over the gorge (-2700),
+        /// behind the bridge's parapet and gates (-1150), which hide their foot.</summary>
         public const int OrderBankBack = -2978, OrderBank = -2977, OrderBankGlow = -2975, OrderFarGlow = -2958, OrderFar = -2950, OrderNear = -2606;
 
         const int Puffs = 28;
@@ -43,6 +44,9 @@ namespace Kage
 
         /// <summary>The storm's level (0..3).</summary>
         public int Level => _level;
+
+        /// <summary>The seconds between storm events at a level (min, max): shorter each phase, so strikes come more often (SAN-148).</summary>
+        public static Vector2 IntervalAt(int level) => IntervalOf[Mathf.Clamp(level, 0, IntervalOf.Length - 1)];
 
         /// <summary>The backdrop storm of <paramref name="f"/>'s fight at the level of boss phase <paramref name="phase"/>; a level up sets off a burst.</summary>
         public static RaikonSkyStorm Attach(Fighter f, int phase)

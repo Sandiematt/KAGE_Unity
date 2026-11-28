@@ -25,6 +25,7 @@ namespace Kage.Tests
             ("act1.sub3", "san146_hisame_arena.png", null, new[] { (0f, 4.2f, float.NaN), (0.5f, 2.3f, -0.2f) }),
             ("act1.stretch4", "san147_military_archive.png", OrderIronclad.Id, new[] { (12f, 4.2f, float.NaN), (40.4f, 2.3f, 39.2f), (44f, 4.2f, float.NaN) }),
             ("act1.sub4", "san147_shiden_arena.png", null, new[] { (0f, 4.2f, float.NaN), (2.6f, 2.3f, 1.8f) }),
+            ("act1.boss", "san148_gate_bridge.png", Raikon.Id, new[] { (0f, 4.2f, float.NaN), (3.6f, 2.3f, 2.6f), (4.2f, 4.2f, float.NaN) }),
         };
 
         [TestCase(0)]
@@ -36,6 +37,7 @@ namespace Kage.Tests
         [TestCase(6)]
         [TestCase(7)]
         [TestCase(8)]
+        [TestCase(9)]
         public void Render_a_location_sheet(int sheet)
         {
             Assert.IsFalse(Application.isPlaying, "edit mode only");
@@ -90,8 +92,13 @@ namespace Kage.Tests
                         kage.Apply(PoseLib.Stance());
                         kage.Secondary(1f / 60f, Vector2.zero);
                     }
-                    // a flash at its peak in the middle shot, the sky quiet in the others
-                    foreach (var ff in flashFx) { for (int i = 0; i < 600 && (ff.Level < 0.9f) == (s == 1); i++) ff.Tick(1f / 60f); }
+                    // a flash at its peak in the middle shot, the sky quiet in the others; the last shot of a stage with gates opens them
+                    foreach (var ff in flashFx)
+                    {
+                        if (s == 1) { ff.Trigger(1f); ff.Tick(0.05f); }
+                        else for (int i = 0; i < 120 && ff.Level > 0.05f; i++) ff.Tick(1f / 60f);
+                    }
+                    foreach (var prop in root.GetComponentsInChildren<StageProp>(true)) prop.SetState(s == shots.Length - 1 ? "open" : "closed", true);
                     rig.useOverride = true;
                     rig.overrideCenter = new Vector2(x, 1.4f + (size - 2.3f) * 0.55f);
                     rig.overrideSize = size;
