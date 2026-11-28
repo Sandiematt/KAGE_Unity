@@ -41,6 +41,15 @@ namespace Kage
             _layers.Add(new Layer { t = t, factor = factor, baseX = t.position.x, baseY = t.position.y, yFactor = yFactor });
         }
 
+        /// <summary>The parallax factors a layer was registered with (SAN-138 tests); false for a transform that isn't a layer.</summary>
+        public bool TryGetParallax(Transform t, out float factor, out float yFactor)
+        {
+            foreach (var l in _layers)
+                if (l.t == t) { factor = l.factor; yFactor = l.yFactor; return true; }
+            factor = yFactor = 0f;
+            return false;
+        }
+
         public void Snap()
         {
             if (_focus != null) _look = _focus.facing * lookAhead;
