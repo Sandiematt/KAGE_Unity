@@ -23,6 +23,20 @@ namespace Kage
         bool _fade;
         static MaterialPropertyBlock _mpb;
 
+        // a downpour's own state: each drop's slant and speed, the shared gusting wind, and its own material so a lightning flash lights it
+        float[] _ang, _spd;
+        float _gustDeg, _t;
+        Material _ownMat;
+
+        /// <summary>The wind's current extra slant (degrees) of a downpour: it gusts, the same for every layer of rain at the same time.</summary>
+        public float Gust => _gustDeg <= 0f ? 0f : GustAt(_t, _gustDeg);
+
+        /// <summary>The slant (degrees from straight down) drop <paramref name="i"/> of a downpour falls at now.</summary>
+        public float SlantOf(int i) => _ang == null ? 0f : _ang[i] + Gust;
+
+        /// <summary>The velocity (layer-local m/s) particle <paramref name="i"/> moves at.</summary>
+        public Vector2 VelocityOf(int i) => _vel[i];
+
         public int Count => _items?.Length ?? 0;
 
         /// <summary>The box particle <paramref name="i"/> wraps round (layer-local).</summary>
@@ -121,11 +135,81 @@ namespace Kage
                 Rect box = columns != null && columns.Length > 0 ? columns[i % columns.Length] : DefaultBox;
                 return (mesh, dir * (speed * (0.85f + 0.3f * h)), 0.7f + 0.5f * h, false, box);
             }, order, MeshKit.Alpha);
-            // the streaks point along their fall
-            float ang = Mathf.Atan2(-dir.x, -dir.y) * Mathf.Rad2Deg;
-            foreach (var t in fx._items) t.localRotation = Quaternion.Euler(0f, 0f, ang);
+            // the streaks point along their fall: the tail (+y in the mesh) trails up and back against it
+            foreach (var t in fx._items) t.localRotation = Quaternion.Euler(0f, 0f, slantDeg);
             fx._spin = new float[fx._items.Length];
             return fx;
+        }
+
+        /// <summary>
+        /// A downpour (the Gate Bridge, SAN-148): <paramref name="count"/> streaks of <paramref name="c"/>, bright at the head and fading up the tail
+        /// like a drop seen falling fast, each <paramref name="length"/> metres long (±30%) and falling at <paramref name="speed"/> m/s (±20%), slanted
+        /// <paramref name="slantDeg"/> degrees from straight down, each drop a little off that (±<paramref name="spreadDeg"/>), and the whole sheet
+        /// leaning further and back as the wind gusts (up to <paramref name="gustDeg"/>). Layer several, far ones short, faint and slow behind the
+        /// fight, near ones long and fast in front of it, for depth. It has its own material, so <see cref="Light"/> can light it with a flash.
+        /// </summary>
+        public static WeatherFx Downpour(Transform layer, string name, int count, Color c, float slantDeg, float spreadDeg, float gustDeg, float speed, float length, float width, int order, int seed, Rect? box = null)
+        {
+            var fx = Make(layer, name, sway: 0f);
+            fx._ownMat = new Material(MeshKit.Alpha) { name = name };
+            fx._gustDeg = gustDeg;
+            var meshes = new Mesh[3];
+            for (int k = 0; k < 3; k++) meshes[k] = Streak(width, length * (0.7f + 0.3f * k), c, name + k);
+            fx._ang = new float[count];
+            fx._spd = new float[count];
+            Rect b = box ?? DefaultBox;
+            fx.Init(count, seed, i =>
+            {
+                float h = KMath.Hash(seed * 41 + i * 3);
+                fx._ang[i] = slantDeg + spreadDeg * (2f * KMath.Hash(seed * 53 + i * 7) - 1f);
+                fx._spd[i] = speed * (0.8f + 0.4f * h);
+                return (meshes[i % 3], Dir(fx._ang[i]) * fx._spd[i], 0.85f + 0.3f * KMath.Hash(seed * 59 + i), false, b);
+            }, order, fx._ownMat);
+            fx.Steer();
+            return fx;
+        }
+
+        /// <summary>Lights a downpour with a flash: 0 its own colour, 1 lit bright (HDR) by lightning. Nothing for other weather.</summary>
+        public void Light(float level)
+        {
+            if (_ownMat == null) return;
+            float l = Mathf.Clamp01(level);
+            _ownMat.SetColor("_Color", new Color(1f + 2.2f * l, 1f + 1.7f * l, 1f + 1.8f * l, 1f));
+        }
+
+        /// <summary>The wind's gust at time <paramref name="t"/>: two slow swells, never steady, never more than <paramref name="amp"/>.</summary>
+        static float GustAt(float t, float amp) => amp * (0.5f + 0.3f * Mathf.Sin(t * 0.83f) + 0.2f * Mathf.Sin(t * 2.07f + 1.3f));
+
+        static Vector2 Dir(float deg) => new Vector2(Mathf.Sin(deg * Mathf.Deg2Rad), -Mathf.Cos(deg * Mathf.Deg2Rad));
+
+        /// <summary>A rain streak: its head (the drop) at the origin in full colour, its tail <paramref name="length"/> up, fading out.</summary>
+        static Mesh Streak(float width, float length, Color c, string name)
+        {
+            var m = new Mesh { name = name };
+            Color head = MeshKit.L(c), tail = MeshKit.L(c.WithA(0f));
+            m.vertices = new Vector3[] { new(-width * 0.5f, 0f), new(width * 0.5f, 0f), new(width * 0.15f, length), new(-width * 0.15f, length) };
+            m.colors = new[] { head, head, tail, tail };
+            m.triangles = new[] { 0, 2, 1, 0, 3, 2 };
+            m.RecalculateBounds();
+            return m;
+        }
+
+        /// <summary>Points each drop of a downpour along its fall and sets its velocity, with the wind's gust.</summary>
+        void Steer()
+        {
+            float g = Gust;
+            for (int i = 0; i < _items.Length; i++)
+            {
+                float a = _ang[i] + g;
+                _vel[i] = Dir(a) * _spd[i];
+                _items[i].localRotation = Quaternion.Euler(0f, 0f, a);
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (_ownMat == null) return;
+            if (Application.isPlaying) Destroy(_ownMat); else DestroyImmediate(_ownMat);
         }
 
         static WeatherFx Make(Transform layer, string name, float sway)
@@ -167,6 +251,8 @@ namespace Kage
         public void Tick(float dt)
         {
             if (_items == null || dt <= 0f) return;
+            _t += dt;
+            if (_ang != null) Steer();
             for (int i = 0; i < _items.Length; i++)
             {
                 var t = _items[i];
