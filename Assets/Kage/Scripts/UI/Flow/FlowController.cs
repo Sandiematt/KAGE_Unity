@@ -177,6 +177,16 @@ namespace Kage
             Raise();
         }
 
+        /// <summary>
+        /// A story scene ended or was skipped (SAN-135): it is marked seen in the save, and the save is written at once, so a scene seen
+        /// before quitting mid-stage doesn't play again. A scene already seen changes nothing.
+        /// </summary>
+        public void MarkSceneSeen(string sceneId)
+        {
+            if (!GameRules.MarkSceneSeen(Save, sceneId)) return;
+            Persist();
+        }
+
         // ---------------- results ----------------
 
         /// <summary>Results to the map. After a first clear the map lands on the stage that just opened.</summary>

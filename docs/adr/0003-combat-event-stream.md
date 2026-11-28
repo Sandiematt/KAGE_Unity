@@ -152,3 +152,7 @@ A ticket that needs a new event type adds it to the end of the enum, so the orde
 - **Events the HUD reads**: `Hit` with `Damage > 0` shakes the panel of its `TargetId` (Kage's, the foe's or the boss bar, the JS `hudHurt`; a blocked, parried or zero-damage hit does not); `BossPhaseChanged` moves the boss bar to `Index` and glitches its card when it is a later phase (the opening event, `Index` 0, does not); `WaveStarted` sets the road's wave number and flashes its label, `WaveCleared` a half flash; `StageCleared` and `StageFailed` mark the stretch finished. Health, Rage, kunai, posture, combo, rounds and road progress come from state (`HudReader`), not from events, so they cannot drift from the fight.
 - `CombatEvent.BossPhaseChanged(frame, string bossFighterId, index, name)` is a second factory for a boss known only by its id (`TargetId`, no `Target`), for a recorded stream or a test; `PhaseController` still uses the `Fighter` one.
 - The boss bar's `HudBossInfo.Id` is the boss's `FighterId`, which is what its events carry in `TargetId`.
+
+## Notes from the implementation (SAN-135)
+
+- `SceneStarted` and `SceneEnded` (`CombatEvent.SceneStarted(frame, sceneId)`, `SceneEnded(frame, sceneId, skipped)`) are published by the `StoryDirector` when a story scene begins and ends. `Name` is the scene id; `SceneEnded`'s `Index` is 1 when the scene was skipped, 0 when it played to its end. No actor, no target. Between the two, every fighter's input is held (no `MoveStarted` from anyone).

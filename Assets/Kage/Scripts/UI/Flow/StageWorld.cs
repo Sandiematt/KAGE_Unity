@@ -18,12 +18,16 @@ namespace Kage
     /// <c>StageCleared</c> or <c>StageFailed</c>), in the sub-boss's JS environment (<see cref="BossArena"/>) or the shrine, with the boss bar.</item>
     /// </list>
     /// It shows the pre-fight tableau behind the loadout, then the title card (the flow's <c>StageHudPanel</c> draws it over the
-    /// intro), the fight, and reports a <see cref="FightResult"/> (from <see cref="FightStatsRecorder"/>) when the stage is over.
+    /// intro), the stage's story scene before play (if it has one the save hasn't seen, SAN-135), the fight, the scene after a win, and
+    /// reports a <see cref="FightResult"/> (from <see cref="FightStatsRecorder"/>) when the stage is over. The story is run by
+    /// <see cref="Story"/> (<see cref="StoryDirector"/>): while a scene plays the world is in <see cref="Phase.Scene"/>, every fighter is held,
+    /// and the dialogue box reads Confirm / Attack and Skip scene from the key bindings of the device used last.
     /// Pausing is <see cref="Paused"/>: it stops game time and mutes Kage's input.
     /// </summary>
     public sealed class StageWorld : MonoBehaviour
     {
-        public enum Phase { Tableau, Intro, Fight, Over }
+        /// <summary><see cref="Scene"/>: a story scene plays (before play, at a road position, or after the win).</summary>
+        public enum Phase { Tableau, Intro, Fight, Over, Scene }
 
         /// <summary>The title card's and the intro's length: a fight's own intro (<see cref="FightSession.IntroTime"/>).</summary>
         public const float IntroSeconds = FightSession.IntroTime;
@@ -58,13 +62,25 @@ namespace Kage
         /// <summary>Raised once when the stage is over (win or loss), after the K.O. or the end of the road has played out.</summary>
         public event Action<FightResult> Finished;
 
+        /// <summary>The stage's story (SAN-135): its scenes before play, on the road and after the win.</summary>
+        public StoryDirector Story { get; private set; }
+        /// <summary>Stages the scenes' cues on this world's fighters and camera.</summary>
+        public FightStager Stager { get; private set; }
+        /// <summary>
+        /// A story scene ended or was skipped: its id, to mark seen in the save (the flow does, and writes the save). With no listener the
+        /// world marks its own save.
+        /// </summary>
+        public event Action<string> SceneSeen;
+
         Camera _camera;
         Volume _volume;
         ChromaticAberration _ca;
         Vignette _vig;
         Bloom _bloom;
         Transform _shadowP, _shadowE;
-        bool _paused, _koHandled, _controlWas, _tutorialHold;
+        bool _paused, _koHandled, _controlWas, _tutorialHold, _roadBegun, _afterAsked;
+        SaveData _save;
+        StoryPortraits _portraits;
         FightStatsRecorder _stats;
         Fighter _winner;
         string _target;
@@ -151,6 +167,7 @@ namespace Kage
             Hud.DevText = false;
             Fight.Begin();
             Player.controlEnabled = false;
+            BuildStory(save);
 
             if (road)
             {
@@ -182,6 +199,25 @@ namespace Kage
             Cam.Snap();
         }
 
+        /// <summary>The stage's story director, its stager (this world's fighters and camera) and the speakers' portraits (Kage in his loadout).</summary>
+        void BuildStory(SaveData save)
+        {
+            _save = save;
+            StoryScript script;
+            try { script = StoryScripts.Main; }
+            catch (FormatException e) { Debug.LogError("Kage: the story script can't be read, so no scene plays: " + e.Message); script = new StoryScript(); }
+            Stager = new FightStager(Fight, Player, Cam);
+            Story = new StoryDirector(Fight, script, StageId, id => GameRules.IsSceneSeen(_save, id), OnSceneSeen, Stager);
+            _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
+        }
+
+        void OnSceneSeen(string id)
+        {
+            var h = SceneSeen;
+            if (h != null) h(id);
+            else GameRules.MarkSceneSeen(_save, id);
+        }
+
         /// <summary>The boss fight's marks: Kage on the left, the boss on the right, both held until the intro is over.</summary>
         void PlaceFighters()
         {
@@ -207,6 +243,7 @@ namespace Kage
         /// <summary>A road starts when the title card has gone: Kage walks. (A boss fight is started by its <see cref="FightSession"/>.)</summary>
         void StartRoad()
         {
+            _roadBegun = true;
             _tutorialHold = false;
             Stretch.Begin();
             _stats.MarkFightStart(Fight.Clock.Frame);
@@ -214,6 +251,14 @@ namespace Kage
         }
 
         void OnMatchFightBegan()
+        {
+            // the title card has gone: the stage's before-scene plays first, if it has one not yet seen (the fighters are held through it)
+            Story.TitleCardDone();
+            if (Story.SceneRunning) { SetPhase(Phase.Scene); return; }
+            BeginBossPlay();
+        }
+
+        void BeginBossPlay()
         {
             _stats.MarkFightStart(Fight.Clock.Frame);
             Hud.Announce("FIGHT!", Palette.TrimBright, 0.9f);
@@ -244,11 +289,56 @@ namespace Kage
             float dt = Time.unscaledDeltaTime;
             if (!_paused) PhaseTime += dt;
 
+            if (phase != Phase.Tableau && !_paused) UpdateStory(dt);
             if (Kind == StageWorldKind.Road) { if (UpdateRoad()) return; }
             else if (UpdateBoss(dt)) return;
+            if (phase != Phase.Tableau) Hud.SetDialogue(Story.View(_device.Device), _portraits);
 
             UpdatePost();
             UpdateShadows();
+        }
+
+        // ---------------- story scenes ----------------
+
+        /// <summary>The scene's controls (Confirm or Attack moves on, Skip scene ends it) and its time; the held fighters come back when it ends.</summary>
+        void UpdateStory(float dt)
+        {
+            if (phase == Phase.Scene && Story.SceneRunning)
+            {
+                var kb = UnityEngine.InputSystem.Keyboard.current;
+                var gp = UnityEngine.InputSystem.Gamepad.current;
+                _device.Poll();
+                if (KeyBindings.Pressed(GameAction.SkipScene, kb, gp)) Story.Skip();
+                else if (KeyBindings.Pressed(GameAction.Confirm, kb, gp) || KeyBindings.Pressed(GameAction.Punch, kb, gp) || KeyBindings.Pressed(GameAction.Weapon, kb, gp)) Story.Advance();
+            }
+            Story.Update(dt);
+        }
+
+        /// <summary>
+        /// A scene has ended: what was waiting on it goes on. Before play: the road begins, or the boss fight's "FIGHT!". On the road: the walk
+        /// goes on. After the win: the results. Returns true when the stage was completed (the world may be gone).
+        /// </summary>
+        bool AfterScene()
+        {
+            if (Story.SceneRunning) return false;
+            if (Story.Now == StoryDirector.Beat.Results) { Complete(); return true; }
+            if (Story.Now != StoryDirector.Beat.Play) return false;
+            if (Kind == StageWorldKind.Road)
+            {
+                if (!_roadBegun) StartRoad();
+                else SetPhase(Phase.Fight);
+            }
+            else BeginBossPlay();
+            return false;
+        }
+
+        /// <summary>The stage's play is over and its end has played out: the after-scene on a win (if any, unseen), else the results.</summary>
+        bool PlayOver(bool won)
+        {
+            if (!_afterAsked) { _afterAsked = true; Story.PlayDone(won); }
+            if (Story.SceneRunning) { SetPhase(Phase.Scene); return false; }
+            Complete();
+            return true;
         }
 
         // ---------------- a boss fight ----------------
@@ -259,7 +349,8 @@ namespace Kage
             if (phase != Phase.Tableau && !_paused) Match.Update(dt, Time.deltaTime);
             if (phase == Phase.Fight) TrackCombo();
             if (phase != Phase.Tableau) Hud.Tick(Player, Foe, 0f, 1, false);
-            if (_matchDone) { Complete(); return true; }
+            if (phase == Phase.Scene && !_matchDone) return AfterScene();
+            if (_matchDone) return phase == Phase.Scene ? AfterScene() : PlayOver(Match.MatchWinner == Player);
             return false;
         }
 
@@ -294,14 +385,24 @@ namespace Kage
             switch (phase)
             {
                 case Phase.Intro:
-                    if (PhaseTime >= IntroSeconds) StartRoad();
+                    if (PhaseTime >= IntroSeconds)
+                    {
+                        // the title card has gone: the before-scene (if any, unseen) holds Kage at the road's start, then the road begins
+                        Story.TitleCardDone();
+                        if (Story.SceneRunning) SetPhase(Phase.Scene);
+                        else StartRoad();
+                    }
                     break;
                 case Phase.Fight:
                     if (!_paused && (Stretch.Cleared || Stretch.Failed)) EndRoad(Stretch.Cleared);
+                    else if (!_paused && Story.TryRoadScene(Player.Pos.x, Stretch.GateClosed || Stretch.FoesLeft > 0)) SetPhase(Phase.Scene);
+                    break;
+                case Phase.Scene:
+                    if (AfterScene()) return true;
                     break;
                 case Phase.Over:
                     if (PhaseTime > 1.3f && _winner != null && _winner.state != FState.Victory && _winner.Grounded && !_winner.Busy) _winner.Win();
-                    if (PhaseTime >= OverSeconds) { Complete(); return true; }
+                    if (PhaseTime >= OverSeconds && PlayOver(_winner == Player)) return true;
                     break;
             }
             if (phase == Phase.Tableau) return false;
@@ -341,7 +442,8 @@ namespace Kage
             if (t == null) return;
             t.Device = _device.Poll();
             Vector2 head = Player.Pos + Vector2.up * 2.3f;
-            Hud.SetPrompt(_tutorialHold ? null : t.NowView(), t.DoneView(), head);
+            bool hold = _tutorialHold || (Story != null && Story.SceneRunning);
+            Hud.SetPrompt(hold ? null : t.NowView(), hold ? null : t.DoneView(), head);
         }
 
         // ---------------- the end ----------------
@@ -509,6 +611,8 @@ namespace Kage
 
         void OnDestroy()
         {
+            Story?.Dispose();
+            _portraits?.Dispose();
             Tutorial?.Dispose();
             Stretch?.Dispose();
             Road?.Dispose();
