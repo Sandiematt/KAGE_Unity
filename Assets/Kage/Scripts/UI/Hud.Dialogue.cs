@@ -22,7 +22,7 @@ namespace Kage
             public CanvasGroup group;
             public RawImage portrait;
             public RadialGlow glow;
-            public Image machine;
+            public MachineArt machine;
             public ShapeGraphic shade;
             public string shownSpeaker;
             public float lit;
@@ -58,6 +58,7 @@ namespace Kage
         {
             _dlgView = v;
             float dt = UiDeltaTime;
+            SetDocument(v, dt);          // a clue's document (SAN-143) has its own panel; it stands in for the box
             if (v == null)
             {
                 if (_dlg != null && _dlg.gameObject.activeSelf) _dlg.gameObject.SetActive(false);
@@ -68,8 +69,10 @@ namespace Kage
             EnsureDialogue();
             var view = v.Value;
             bool video = view.kind == DialogueKind.Video;
+            bool document = view.kind == DialogueKind.Document;
             _video.gameObject.SetActive(video);
-            _dlg.gameObject.SetActive(!video && view.kind != DialogueKind.Staging);
+            _dlg.gameObject.SetActive(!video && !document && view.kind != DialogueKind.Staging);
+            if (document) _dlgAlpha = 0f;      // Kage's lines after it slide in afresh
             _dlgT += dt;
             if (video)
             {
@@ -136,11 +139,13 @@ namespace Kage
                 s.portrait.texture = tex;
                 s.portrait.color = tex != null ? Color.white : Color.clear;
                 var machine = portraits != null ? portraits.MachineColour(speaker) : null;
-                s.machine.gameObject.SetActive(machine.HasValue);
-                if (machine.HasValue) { s.machine.color = machine.Value; s.glow.color = Ui.A(machine.Value, 0.5f); }
+                s.machine.Root.gameObject.SetActive(machine.HasValue);
+                if (machine.HasValue) { s.machine.SetTint(machine.Value); s.glow.color = Ui.A(machine.Value, 0.5f); }
                 else s.glow.color = Ui.A(Ui.Acc, 0.42f);
                 s.lit = lit ? 1f : 0f;
             }
+            // a recording speaker is its machine, its waveform playing while it speaks
+            if (s.machine.Root.gameObject.activeSelf) s.machine.Tick(_dlgT, lit ? 1f : 0.3f);
             s.lit = Mathf.MoveTowards(s.lit, lit ? 1f : 0f, dt / 0.15f);
             // lit: full colour, standing tall; dimmed: darker, a little smaller and lower
             s.group.alpha = 1f;
@@ -246,8 +251,10 @@ namespace Kage
             var inner = Ui.Chamfer(b, b, w - 2 * b, h - 2 * b, 9);
             Ui.Shape(s.root, 0, 0, w, h, inner, Ui.Sky1, Ui.Sky3, Ui.Sky3, false, "Inside");
             s.glow = Ui.Glow(s.root, w / 2f, h * 0.44f, w * 0.52f, Ui.A(Ui.Acc, 0.42f), 1.4f);
-            s.machine = Ui.Box(s.root, w / 2f - 50f, h / 2f - 3f, 100f, 6f, Ui.Gold, "Waveform");
-            s.machine.gameObject.SetActive(false);
+            // a recording speaker has no face: its machine and waveform stand here instead
+            float mw = w - 2f * b - 16f;
+            s.machine = MachineArt.Build(s.root, b + 8f, h * 0.5f - mw * 0.3f, mw, mw * 0.6f, Ui.Gold);
+            s.machine.Root.gameObject.SetActive(false);
             var pic = Ui.Node(s.root, "Portrait", b + 3f, b + 3f, w - 2 * b - 6f, h - 2 * b - 6f);
             s.portrait = pic.gameObject.AddComponent<RawImage>();
             s.portrait.raycastTarget = false;

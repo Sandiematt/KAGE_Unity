@@ -32,6 +32,50 @@
     },
 
     {
+      "id": "prologue.1.clue_recording",
+      "stage": "prologue.1",
+      "hook": "road",
+      "at": 4.8696,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "document", "clue": "recording", "speaker": "broken_recording",
+          "direction": "Kage walks into a ruined house nearby. On a broken table, a small machine blinks with a weak purple light, playing a damaged voice recording over and over.",
+          "text": "...Find the Witness... Don't trust the memories they give you... Find the Witness..." },
+        { "kind": "line", "speaker": "kage",
+          "text": "The Witness? Who left this here?" }
+      ]
+    },
+
+    {
+      "id": "prologue.1.clue_photograph",
+      "stage": "prologue.1",
+      "hook": "road",
+      "at": 6.2609,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "document", "clue": "photograph",
+          "direction": "Beside the machine, Kage picks up an old photograph and a folded piece of torn paper. In the photo, three people stand side by side: a tall man in the center and two brothers. Someone has used a blade to scratch out the faces of the tall man and Kage, leaving only Rem's face clear." },
+        { "kind": "line", "speaker": "kage",
+          "text": "That's Rem. And the other two... one must be me, and the other is our father. Why did someone scratch our faces out? What is this note?" }
+      ]
+    },
+
+    {
+      "id": "prologue.1.clue_note",
+      "stage": "prologue.1",
+      "hook": "road",
+      "at": 7.6522,
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "document", "clue": "note",
+          "direction": "Kage unfolds the torn note.",
+          "text": "To my son,\nIf you are reading this, the erasure worked, and you are awake in Hoshimura. Do not try to remember what happened here. As the ruler of Yomi, I did what I had to do to end the Silent War and keep our land at peace. Forget your brother. Forget the Echo System. Stay in the shadows and live a quiet life. If you remember everything, he will find you.\n— Your Father, Takashi" },
+        { "kind": "line", "speaker": "kage", "direction": "Crumpling the edge of the paper.",
+          "text": "Forget my brother? Never. If Father is hiding the truth, I'll find it myself. I don't care what happened in the war—I am not leaving Rem behind." }
+      ]
+    },
+
+    {
       "id": "prologue.1.hollow_meeting",
       "stage": "prologue.1",
       "hook": "encounterStart",
