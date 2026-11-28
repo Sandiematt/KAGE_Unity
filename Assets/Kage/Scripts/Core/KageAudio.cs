@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary><c>Clang</c> is Kage's parry (a bright ringing steel), <c>FoeParry</c> a foe's parry of his blow (lower, harsher, a warning).</summary>
-    public enum SfxKind { Whoosh, SwordWhoosh, Hit, HitHeavy, Slash, Block, Thud, Land, Grab, KO, Counter, Crescent, Ultimate, Gong, Clang, FoeParry, PerfectChime, Shatter, TimeSlice, ClashRing, PunishConfirm }
+    public enum SfxKind { Whoosh, SwordWhoosh, Hit, HitHeavy, Slash, Block, Thud, Land, Grab, KO, Counter, Crescent, Ultimate, Gong, Clang, FoeParry, PerfectChime, Shatter, TimeSlice, ClashRing, PunishConfirm, Thunder }
 
     /// <summary>
     /// Synthesised sound effects (no audio files): filtered noise for whooshes and cloth,
@@ -68,6 +68,8 @@ namespace Kage
             _ambience.loop = true;
             _ambience.volume = 0.32f;
             _ambience.Play();
+
+            _clips[SfxKind.Thunder] = Variants(2, v => Thunder(3.4f, v));      // after the ambience, so its noise stays as it was
         }
 
         void OnDestroy()
@@ -264,6 +266,30 @@ namespace Kage
                 d[i] = (Mathf.Sin(ph) * 0.5f + Mathf.Sin(ph * 2.01f) * 0.2f + lp * 1.5f) * env * vol;
             }
             return Make("rise", d);
+        }
+
+        /// <summary>Thunder far off (SAN-148): a short crack, then a low rumble that rolls in swells and dies away.</summary>
+        AudioClip Thunder(float dur, int v)
+        {
+            int n = (int)(dur * Rate);
+            var d = new float[n];
+            float lp = 0f, lp2 = 0f, hp = 0f, peak = 1e-4f;
+            float aLow = Mathf.Clamp01(2f * Mathf.PI * (95f + v * 25f) / Rate), aCrack = Mathf.Clamp01(2f * Mathf.PI * 1800f / Rate);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)Rate;
+                float nz = Noise();
+                lp += aLow * (nz - lp);
+                lp2 += aLow * (lp - lp2);
+                hp += aCrack * (nz - hp);
+                float roll = 0.5f + 0.5f * Mathf.Sin(t * (4.3f + v * 1.7f) + 1.6f * Mathf.Sin(t * 1.1f + v));
+                float env = Mathf.Clamp01(t / 0.12f) * Mathf.Exp(-t * 1.05f);
+                float crack = Mathf.Exp(-t * 16f) * (v == 0 ? 0.45f : 0.25f);
+                d[i] = lp2 * roll * env + hp * crack * 0.15f;
+                peak = Mathf.Max(peak, Mathf.Abs(d[i]));
+            }
+            for (int i = 0; i < n; i++) d[i] *= 0.85f / peak;
+            return Make("thunder", d);
         }
 
         AudioClip Ambience(float dur)

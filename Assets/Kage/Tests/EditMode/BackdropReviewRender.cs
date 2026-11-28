@@ -61,6 +61,9 @@ namespace Kage.Tests
                 var weather = root.GetComponentsInChildren<WeatherFx>();
                 foreach (var fx in weather) for (int i = 0; i < 120; i++) fx.Tick(1f / 60f);
                 var flashFx = root.GetComponentsInChildren<FlashFx>();
+                var splashes = root.GetComponentsInChildren<RainSplashFx>();
+                foreach (var sp in splashes) for (int i = 0; i < 60; i++) sp.Tick(1f / 60f);
+                var thunder = root.GetComponentsInChildren<ThunderFx>();
 
                 FighterRig kage = null, foe = null;
                 var rt = new RenderTexture(w, h, 24);
@@ -97,6 +100,13 @@ namespace Kage.Tests
                     {
                         if (s == 1) { ff.Trigger(1f); ff.Tick(0.05f); }
                         else for (int i = 0; i < 120 && ff.Level > 0.05f; i++) ff.Tick(1f / 60f);
+                    }
+                    // a stage with its own storm shows a bolt in every shot, somewhere new each time, the deck catching it
+                    foreach (var th in thunder)
+                    {
+                        th.Strike(true, s == 0 ? 0.25f : s == 1 ? 0.82f : 0.3f, 1f);
+                        th.Tick(0.02f);
+                        foreach (var ff in flashFx) ff.Tick(0.02f);
                     }
                     foreach (var prop in root.GetComponentsInChildren<StageProp>(true)) prop.SetState(s == shots.Length - 1 ? "open" : "closed", true);
                     rig.useOverride = true;
