@@ -1,0 +1,555 @@
+{
+  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate.",
+  "chapters": [
+    {
+      "id": "prologue",
+      "name": "Prologue",
+      "title": "The Man With No Past",
+      "jsTitle": "Hoshimura",
+      "place": "The abandoned village",
+      "diff": 1,
+      "stages": [
+        "prologue.1"
+      ]
+    },
+    {
+      "id": "act1",
+      "name": "Act I",
+      "title": "The Missing Brother",
+      "jsTitle": "The Outer Districts",
+      "place": "Order territory",
+      "diff": 1,
+      "stages": [
+        "act1.stretch1",
+        "act1.sub1",
+        "act1.stretch2",
+        "act1.sub2",
+        "act1.stretch3",
+        "act1.sub3",
+        "act1.stretch4",
+        "act1.sub4",
+        "act1.boss"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "prologue.1",
+      "kind": "stretch",
+      "chapter": "prologue",
+      "name": "The Ruined Village",
+      "jsName": "The Empty Village",
+      "location": "Hoshimura",
+      "enemy": "hollow_shade",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "prologue.open",
+        "after": "prologue.close",
+        "defeat": null
+      },
+      "road": {
+        "name": "The Ruined Village",
+        "chapterName": "Prologue",
+        "length": 36.52173913043478,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 22.608695652173914,
+            "gate": 27.82608695652174,
+            "waves": [
+              [
+                "hollow_tutorial"
+              ]
+            ]
+          },
+          {
+            "x": 30.0,
+            "gate": 35.21739130434783,
+            "waves": [
+              [
+                "hollow_shade"
+              ]
+            ]
+          }
+        ],
+        "prompts": [
+          {
+            "step": "move",
+            "at": 0.0,
+            "verb": "Move",
+            "hint": "Walk down the road",
+            "partner": null
+          },
+          {
+            "step": "jump",
+            "at": 4.521739130434782,
+            "verb": "Jump",
+            "hint": "Leap the fallen beam",
+            "partner": null
+          },
+          {
+            "step": "attack",
+            "at": 8.695652173913043,
+            "verb": "Attack",
+            "hint": "Your hands remember the sword",
+            "partner": null
+          },
+          {
+            "step": "guard",
+            "at": 12.347826086956522,
+            "verb": "Guard",
+            "hint": "Hold Guard as the blow lands",
+            "partner": "hollow_tutorial"
+          },
+          {
+            "step": "parry",
+            "at": 13.91304347826087,
+            "verb": "Parry",
+            "hint": "Press Guard just before the blow lands",
+            "partner": "hollow_tutorial"
+          },
+          {
+            "step": "dodge",
+            "at": 15.478260869565217,
+            "verb": "Dodge",
+            "hint": "Dash just before the blow lands: a perfect dodge",
+            "partner": "hollow_tutorial"
+          }
+        ],
+        "jsClues": [
+          {
+            "id": "recording",
+            "label": "A broken recording",
+            "scene": "prologue.clue.recording",
+            "x": 7.130434782608695
+          },
+          {
+            "id": "photograph",
+            "label": "A scratched photograph",
+            "scene": "prologue.clue.photograph",
+            "x": 18.782608695652176
+          },
+          {
+            "id": "message",
+            "label": "A second message",
+            "scene": "prologue.clue.message",
+            "x": 31.652173913043477
+          }
+        ],
+        "totalWaves": 2
+      }
+    },
+    {
+      "id": "act1.stretch1",
+      "kind": "stretch",
+      "chapter": "act1",
+      "name": "The Outer Districts",
+      "jsName": "The Silent Ward",
+      "location": "OuterDistricts",
+      "enemy": "order_footman",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act1.stretch1.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "The Outer Districts",
+        "chapterName": "Act I",
+        "length": 38.26086956521739,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 9.565217391304348,
+            "gate": 15.217391304347826,
+            "waves": [
+              [
+                "order_footman",
+                "order_footman"
+              ],
+              [
+                "order_footman",
+                "order_runner"
+              ]
+            ]
+          },
+          {
+            "x": 25.217391304347824,
+            "gate": 31.304347826086957,
+            "waves": [
+              [
+                "order_runner",
+                "order_footman"
+              ],
+              [
+                "order_footman",
+                "order_footman",
+                "hollow_shade"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [
+          {
+            "id": "report",
+            "label": "A torn mission report",
+            "scene": "act1.clue.report",
+            "x": 20.0
+          }
+        ],
+        "totalWaves": 4
+      }
+    },
+    {
+      "id": "act1.sub1",
+      "kind": "subboss",
+      "chapter": "act1",
+      "name": "Kuroe, the Ink Censor",
+      "jsName": "Sub-boss I",
+      "location": "OuterDistricts",
+      "enemy": "kuroe",
+      "foe": "Kuroe",
+      "foeTitle": "the Ink Censor",
+      "reward": {
+        "weapons": [],
+        "helmets": [
+          "sumi_eboshi"
+        ],
+        "armors": []
+      },
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act1.stretch2",
+      "kind": "stretch",
+      "chapter": "act1",
+      "name": "Checkpoint Row",
+      "jsName": "Checkpoint Row",
+      "location": "CheckpointRow",
+      "enemy": "order_chainthrower",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act1.stretch2.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "Checkpoint Row",
+        "chapterName": "Act I",
+        "length": 42.608695652173914,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 8.695652173913043,
+            "gate": 14.347826086956522,
+            "waves": [
+              [
+                "order_footman",
+                "order_chainthrower"
+              ],
+              [
+                "order_footman",
+                "order_footman"
+              ]
+            ]
+          },
+          {
+            "x": 20.0,
+            "gate": 25.652173913043477,
+            "waves": [
+              [
+                "order_runner",
+                "order_runner"
+              ],
+              [
+                "order_chainthrower",
+                "order_footman",
+                "order_runner"
+              ]
+            ]
+          },
+          {
+            "x": 31.304347826086957,
+            "gate": 37.391304347826086,
+            "waves": [
+              [
+                "order_footman",
+                "order_chainthrower",
+                "order_footman"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [
+          {
+            "id": "marks",
+            "label": "Two sword marks",
+            "scene": "act1.clue.marks",
+            "x": 27.82608695652174
+          }
+        ],
+        "totalWaves": 5
+      }
+    },
+    {
+      "id": "act1.sub2",
+      "kind": "subboss",
+      "chapter": "act1",
+      "name": "Garan, the Stormbroken",
+      "jsName": "Sub-boss II",
+      "location": "CheckpointRow",
+      "enemy": "garan",
+      "foe": "Garan",
+      "foeTitle": "the Stormbroken",
+      "reward": {
+        "weapons": [],
+        "helmets": [],
+        "armors": [
+          "ikazuchi_do"
+        ]
+      },
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act1.stretch3",
+      "kind": "stretch",
+      "chapter": "act1",
+      "name": "The Burned Registry",
+      "jsName": "The Burned Registry",
+      "location": "ArchiveOutskirts",
+      "enemy": "order_shieldbearer",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act1.stretch3.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "The Burned Registry",
+        "chapterName": "Act I",
+        "length": 45.21739130434783,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 9.565217391304348,
+            "gate": 15.217391304347826,
+            "waves": [
+              [
+                "order_shieldbearer",
+                "order_footman"
+              ],
+              [
+                "order_runner",
+                "hollow_flicker"
+              ]
+            ]
+          },
+          {
+            "x": 21.73913043478261,
+            "gate": 27.391304347826086,
+            "waves": [
+              [
+                "order_footman",
+                "order_shieldbearer",
+                "order_chainthrower"
+              ],
+              [
+                "hollow_shade",
+                "hollow_flicker"
+              ]
+            ]
+          },
+          {
+            "x": 33.91304347826087,
+            "gate": 40.0,
+            "waves": [
+              [
+                "order_shieldbearer",
+                "order_runner"
+              ],
+              [
+                "order_footman",
+                "order_chainthrower",
+                "order_runner",
+                "hollow_shade"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [
+          {
+            "id": "recording",
+            "label": "A sealed recording",
+            "scene": "act1.clue.recording",
+            "x": 30.0
+          }
+        ],
+        "totalWaves": 6
+      }
+    },
+    {
+      "id": "act1.sub3",
+      "kind": "subboss",
+      "chapter": "act1",
+      "name": "Hisame, the Rain Courier",
+      "jsName": "Sub-boss III",
+      "location": "ArchiveOutskirts",
+      "enemy": "hisame",
+      "foe": "Hisame",
+      "foeTitle": "the Rain Courier",
+      "reward": {
+        "weapons": [],
+        "helmets": [
+          "hisame_zukin"
+        ],
+        "armors": []
+      },
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act1.stretch4",
+      "kind": "stretch",
+      "chapter": "act1",
+      "name": "The Ruined Military Archive",
+      "jsName": "The Archive Road",
+      "location": "MilitaryArchive",
+      "enemy": "order_shieldbearer",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act1.stretch4.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "The Ruined Military Archive",
+        "chapterName": "Act I",
+        "length": 48.69565217391305,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 8.695652173913043,
+            "gate": 14.347826086956522,
+            "waves": [
+              [
+                "order_footman",
+                "order_shieldbearer",
+                "order_footman"
+              ],
+              [
+                "order_chainthrower",
+                "order_runner"
+              ]
+            ]
+          },
+          {
+            "x": 20.869565217391305,
+            "gate": 26.52173913043478,
+            "waves": [
+              [
+                "order_ironclad"
+              ],
+              [
+                "order_shieldbearer",
+                "order_chainthrower",
+                "order_footman"
+              ]
+            ]
+          },
+          {
+            "x": 33.04347826086956,
+            "gate": 40.0,
+            "waves": [
+              [
+                "order_ironclad",
+                "order_runner",
+                "order_footman"
+              ],
+              [
+                "order_shieldbearer",
+                "order_footman",
+                "order_chainthrower",
+                "hollow_husk"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [],
+        "totalWaves": 6
+      }
+    },
+    {
+      "id": "act1.sub4",
+      "kind": "subboss",
+      "chapter": "act1",
+      "name": "Shiden, the Last Lieutenant",
+      "jsName": "Sub-boss IV",
+      "location": "MilitaryArchive",
+      "enemy": "shiden",
+      "foe": "Shiden",
+      "foeTitle": "the Last Lieutenant",
+      "reward": {
+        "weapons": [],
+        "helmets": [],
+        "armors": [
+          "shiden_yoroi"
+        ]
+      },
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act1.boss",
+      "kind": "boss",
+      "chapter": "act1",
+      "name": "Raikon — The Gate Bridge",
+      "jsName": "Raikon",
+      "location": "GateBridge",
+      "enemy": "raikon",
+      "foe": "Raikon",
+      "foeTitle": "the Lightning Ascendant",
+      "reward": {
+        "weapons": [
+          "raiko_no_tachi"
+        ],
+        "helmets": [
+          "raijin_kabuto"
+        ],
+        "armors": []
+      },
+      "jsScenes": {
+        "before": "act1.raikon.before",
+        "after": null,
+        "defeat": "act1.raikon.defeat"
+      }
+    }
+  ]
+}
