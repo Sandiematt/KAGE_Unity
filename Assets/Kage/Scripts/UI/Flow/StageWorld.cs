@@ -209,8 +209,10 @@ namespace Kage
             Stager = new FightStager(Fight, Player, Cam);
             Stager.CastCharacters(script);
             Stager.OnProp = OnStageProp;
-            SurvivorStaging.SetUp(StageId, transform, Stager, id => GameRules.IsSceneSeen(_save, id));      // by his fire at road 1's start (SAN-141)
-            Story = new StoryDirector(Fight, script, StageId, id => GameRules.IsSceneSeen(_save, id), OnSceneSeen, Stager);
+            // every visit plays the stage's scenes again (SAN-141 rework), so the Survivor is by his fire at road 1's start each time
+            Func<string, bool> done = id => !GameRules.ScenePlays(_save, id);
+            SurvivorStaging.SetUp(StageId, transform, Stager, done);
+            Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
         }
 
