@@ -208,16 +208,26 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_cut_pillar_stands_on_road_four_where_no_encounter_is_running()
+        public void The_cut_pillar_stands_at_the_sword_marks_clue_where_no_encounter_is_running()
         {
             var road = StretchData.FromId("act1.stretch4");
             float x = MilitaryArchiveBackdrop.PillarX;
+            Assert.AreEqual((float)road.Clues.Single(c => c.Kind == ClueKind.SwordMarks).X, x, 1e-4f, "the pillar is where the sword-marks clue lies (SAN-137)");
             Assert.That(x, Is.InRange(0f, (float)road.Length));
             int before = road.Encounters.Count(e => e.Gate < x), after = road.Encounters.Count(e => e.X > x);
             Assert.AreEqual(road.Encounters.Length, before + after, "the pillar is past one encounter's gate and short of the next one's trigger");
             Assert.Greater(before, 0, "Kage has fought his way in by then");
             var (scenery, _) = Road("act1.stretch4");
             Assert.IsNotNull(scenery.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CutPillar"));
+        }
+
+        [Test]
+        public void The_prologue_clues_lie_in_the_house_of_the_clues()
+        {
+            var road = StretchData.FromId("prologue.1");
+            Assert.IsNotEmpty(road.Clues);
+            foreach (var clue in road.Clues)
+                Assert.That((float)clue.X, Is.InRange(HoshimuraBackdrop.ClueHouseX, HoshimuraBackdrop.ClueHouseX + HoshimuraBackdrop.ClueHouseW), clue.Id);
         }
 
         [Test]
