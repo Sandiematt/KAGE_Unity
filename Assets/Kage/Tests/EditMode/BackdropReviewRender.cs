@@ -23,6 +23,8 @@ namespace Kage.Tests
             ("act1.sub2", "san145_garan_arena.png", null, new[] { (0f, 4.2f, float.NaN), (1.5f, 2.3f, 0.8f) }),
             ("act1.stretch3", "san146_archive_outskirts.png", OrderShieldbearer.Id, new[] { (6f, 4.2f, float.NaN), (18f, 2.3f, 17.4f), (34f, 4.2f, float.NaN) }),
             ("act1.sub3", "san146_hisame_arena.png", null, new[] { (0f, 4.2f, float.NaN), (0.5f, 2.3f, -0.2f) }),
+            ("act1.stretch4", "san147_military_archive.png", OrderIronclad.Id, new[] { (12f, 4.2f, float.NaN), (17.4f, 2.3f, 15.8f), (31f, 4.2f, float.NaN) }),
+            ("act1.sub4", "san147_shiden_arena.png", null, new[] { (0f, 4.2f, float.NaN), (2.6f, 2.3f, 1.8f) }),
         };
 
         [TestCase(0)]
@@ -32,6 +34,8 @@ namespace Kage.Tests
         [TestCase(4)]
         [TestCase(5)]
         [TestCase(6)]
+        [TestCase(7)]
+        [TestCase(8)]
         public void Render_a_location_sheet(int sheet)
         {
             Assert.IsFalse(Application.isPlaying, "edit mode only");

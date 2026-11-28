@@ -208,6 +208,35 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void The_cut_pillar_stands_on_road_four_where_no_encounter_is_running()
+        {
+            var road = StretchData.FromId("act1.stretch4");
+            float x = MilitaryArchiveBackdrop.PillarX;
+            Assert.That(x, Is.InRange(0f, (float)road.Length));
+            int before = road.Encounters.Count(e => e.Gate < x), after = road.Encounters.Count(e => e.X > x);
+            Assert.AreEqual(road.Encounters.Length, before + after, "the pillar is past one encounter's gate and short of the next one's trigger");
+            Assert.Greater(before, 0, "Kage has fought his way in by then");
+            var (scenery, _) = Road("act1.stretch4");
+            Assert.IsNotNull(scenery.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "CutPillar"));
+        }
+
+        [Test]
+        public void Rain_in_the_archive_falls_only_through_the_holes_in_the_ceiling()
+        {
+            _root = new GameObject("ArchiveRain");
+            var b = LocationBackdrop.Build(_root.transform, null, Location.MilitaryArchive, 0f, 48f);
+            var rain = LayerOf(b, BackdropLayer.Near).GetComponentInChildren<WeatherFx>();
+            Assert.IsNotNull(rain);
+            for (int i = 0; i < 300; i++) rain.Tick(1f / 60f);
+            for (int i = 0; i < rain.Count; i++)
+            {
+                var box = rain.BoxOf(i);
+                Assert.IsTrue(MilitaryArchiveBackdrop.RoadHoles.Any(h => Mathf.Abs(box.center.x - h) < 0.01f), "each drop's column is under a hole");
+                Assert.LessOrEqual(box.width, 1.3f);
+            }
+        }
+
+        [Test]
         public void The_ash_keeps_falling_round_the_camera()
         {
             _root = new GameObject("Ash");
