@@ -3,21 +3,31 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Weather in the air (SAN-138): flakes or drops in a box round the camera, drifting and wrapping, never touching gameplay. Lives in the
-    /// <see cref="BackdropLayer.Particles"/> layer (fixed to the camera). Cosmetic seed, never the fight's random streams. <see cref="Tick"/>
-    /// advances it (Update calls it; tests and edit-mode renders call it directly).
+    /// Weather in the air (SAN-138, SAN-144…): flakes, smoke or drops drifting through a box and wrapping round it, never touching gameplay.
+    /// The box is round the camera in the <see cref="BackdropLayer.Particles"/> layer (fixed to the camera), or fixed in the world for rain
+    /// falling through holes in a roof (columns in the <see cref="BackdropLayer.Near"/> layer). Cosmetic seed, never the fight's random
+    /// streams. <see cref="Tick"/> advances it (Update calls it; tests and edit-mode renders call it directly).
     /// </summary>
     public sealed class WeatherFx : MonoBehaviour
     {
-        /// <summary>The box (camera-relative metres) the particles live in and wrap round.</summary>
+        /// <summary>The default box (camera-relative metres) the particles live in and wrap round.</summary>
         public const float HalfWidth = 9.5f, Bottom = -2.6f, Top = 4.8f;
 
         Transform[] _items;
+        MeshRenderer[] _renderers;
         Vector2[] _vel;
         float[] _phase, _spin;
-        float _sway;
+        Rect[] _box;
+        float _sway, _grow;
+        bool _fade;
+        static MaterialPropertyBlock _mpb;
 
         public int Count => _items?.Length ?? 0;
+
+        /// <summary>The box particle <paramref name="i"/> wraps round (layer-local).</summary>
+        public Rect BoxOf(int i) => _box[i];
+
+        static Rect DefaultBox => Rect.MinMaxRect(-HalfWidth, Bottom, HalfWidth, Top);
 
         /// <summary>
         /// Falling ash (Hoshimura): <paramref name="count"/> small flakes of <paramref name="a"/> and <paramref name="b"/>, falling slowly and
@@ -25,38 +35,104 @@ namespace Kage
         /// </summary>
         public static WeatherFx Ash(Transform layer, int count, Color a, Color b, int order, int seed)
         {
-            var go = new GameObject("Ash");
-            go.transform.SetParent(layer, false);
-            var fx = go.AddComponent<WeatherFx>();
-            fx._sway = 0.35f;
+            var fx = Make(layer, "Ash", sway: 0.35f);
             var meshA = MeshKit.Poly(new[] { new Vector2(-0.022f, -0.012f), new Vector2(0.02f, -0.016f), new Vector2(0.024f, 0.012f), new Vector2(-0.016f, 0.018f) }, a, "AshA");
             var meshB = MeshKit.Poly(new[] { new Vector2(-0.016f, -0.01f), new Vector2(0.016f, -0.012f), new Vector2(0.014f, 0.012f), new Vector2(-0.012f, 0.012f) }, b, "AshB");
             fx.Init(count, seed, i =>
             {
                 float h = KMath.Hash(seed * 31 + i * 7);
-                return (i % 3 == 0 ? meshB : meshA, new Vector2(0.05f + 0.1f * h, -(0.18f + 0.22f * KMath.Hash(seed + i * 13))), 0.6f + 0.9f * h);
-            }, order);
+                return (i % 3 == 0 ? meshB : meshA, new Vector2(0.05f + 0.1f * h, -(0.18f + 0.22f * KMath.Hash(seed + i * 13))), 0.6f + 0.9f * h, true, DefaultBox);
+            }, order, MeshKit.Alpha);
             return fx;
         }
 
-        void Init(int count, int seed, System.Func<int, (Mesh mesh, Vector2 vel, float scale)> make, int order)
+        /// <summary>
+        /// Smoke drifting up across the view (the Outer Districts' chimneys): <paramref name="count"/> soft blobs of <paramref name="c"/> rising
+        /// slowly with the wind, swelling as they rise and fading in and out at the ends of their box so the wrap never shows.
+        /// </summary>
+        public static WeatherFx Smoke(Transform layer, int count, Color c, int order, int seed, float lowY = 0.4f, float highY = 4.8f)
+        {
+            var fx = Make(layer, "Smoke", sway: 0.12f);
+            fx._grow = 0.08f;
+            fx._fade = true;
+            var mesh = MeshKit.Disc(Vector2.zero, 0.55f, c, c.WithA(0f), 24, 1.6f, 1f);
+            var box = Rect.MinMaxRect(-HalfWidth, lowY, HalfWidth, highY);
+            fx.Init(count, seed, i =>
+            {
+                float h = KMath.Hash(seed * 37 + i * 5);
+                return (mesh, new Vector2(0.12f + 0.1f * h, 0.1f + 0.08f * KMath.Hash(seed + i * 17)), 0.8f + 1.1f * h, false, box);
+            }, order, MeshKit.Alpha);
+            return fx;
+        }
+
+        /// <summary>
+        /// Embers drifting up (the Survivor's district, a forge somewhere): <paramref name="count"/> tiny glowing motes, additive.
+        /// </summary>
+        public static WeatherFx Embers(Transform layer, int count, Color c, int order, int seed)
+        {
+            var fx = Make(layer, "Embers", sway: 0.5f);
+            fx._fade = true;
+            var mesh = MeshKit.Disc(Vector2.zero, 0.014f, c, c, 8);
+            var box = Rect.MinMaxRect(-HalfWidth, -0.8f, HalfWidth, 3.6f);
+            fx.Init(count, seed, i => (mesh, new Vector2(0.08f * (KMath.Hash(seed + i) - 0.3f), 0.3f + 0.3f * KMath.Hash(seed * 3 + i)), 1f, false, box), order, MeshKit.Additive);
+            return fx;
+        }
+
+        /// <summary>
+        /// Rain (Checkpoint Row's drizzle, the archive's downpour): <paramref name="count"/> thin streaks of <paramref name="c"/>,
+        /// <paramref name="length"/> metres long, falling at <paramref name="speed"/> m/s slanted <paramref name="slantDeg"/> degrees from
+        /// straight down. With <paramref name="columns"/>, each drop falls only inside one of them (layer-local): rain through holes in a roof.
+        /// </summary>
+        public static WeatherFx Rain(Transform layer, int count, Color c, float slantDeg, float speed, float length, float width, int order, int seed, Rect[] columns = null)
+        {
+            var fx = Make(layer, "Rain", sway: 0f);
+            Vector2 dir = new Vector2(Mathf.Sin(slantDeg * Mathf.Deg2Rad), -Mathf.Cos(slantDeg * Mathf.Deg2Rad));
+            var mesh = MeshKit.Poly(new[] { new Vector2(-width * 0.5f, 0f), new Vector2(width * 0.5f, 0f), new Vector2(width * 0.2f, length), new Vector2(-width * 0.2f, length) }, c, "Drop");
+            fx.Init(count, seed, i =>
+            {
+                float h = KMath.Hash(seed * 41 + i * 3);
+                Rect box = columns != null && columns.Length > 0 ? columns[i % columns.Length] : DefaultBox;
+                return (mesh, dir * (speed * (0.85f + 0.3f * h)), 0.7f + 0.5f * h, false, box);
+            }, order, MeshKit.Alpha);
+            // the streaks point along their fall
+            float ang = Mathf.Atan2(-dir.x, -dir.y) * Mathf.Rad2Deg;
+            foreach (var t in fx._items) t.localRotation = Quaternion.Euler(0f, 0f, ang);
+            fx._spin = new float[fx._items.Length];
+            return fx;
+        }
+
+        static WeatherFx Make(Transform layer, string name, float sway)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(layer, false);
+            var fx = go.AddComponent<WeatherFx>();
+            fx._sway = sway;
+            return fx;
+        }
+
+        void Init(int count, int seed, System.Func<int, (Mesh mesh, Vector2 vel, float scale, bool spin, Rect box)> make, int order, Material mat)
         {
             _items = new Transform[count];
+            _renderers = new MeshRenderer[count];
             _vel = new Vector2[count];
             _phase = new float[count];
             _spin = new float[count];
+            _box = new Rect[count];
             for (int i = 0; i < count; i++)
             {
-                var (mesh, vel, scale) = make(i);
-                var r = MeshKit.MakeRenderer("P", transform, mesh, MeshKit.Alpha, order);
+                var (mesh, vel, scale, spin, box) = make(i);
+                var r = MeshKit.MakeRenderer("P", transform, mesh, mat, order);
                 var t = r.transform;
-                t.localPosition = new Vector3(Mathf.Lerp(-HalfWidth, HalfWidth, KMath.Hash(seed * 7 + i * 3)), Mathf.Lerp(Bottom, Top, KMath.Hash(seed * 11 + i * 5)), 0f);
+                t.localPosition = new Vector3(Mathf.Lerp(box.xMin, box.xMax, KMath.Hash(seed * 7 + i * 3)), Mathf.Lerp(box.yMin, box.yMax, KMath.Hash(seed * 11 + i * 5)), 0f);
                 t.localScale = Vector3.one * scale;
                 _items[i] = t;
+                _renderers[i] = r;
                 _vel[i] = vel;
+                _box[i] = box;
                 _phase[i] = KMath.Hash(seed * 17 + i) * 6.28f;
-                _spin[i] = (KMath.Hash(seed * 19 + i) - 0.5f) * 240f;
+                _spin[i] = spin ? (KMath.Hash(seed * 19 + i) - 0.5f) * 240f : 0f;
             }
+            if (_fade) Fade();
         }
 
         void Update() => Tick(Time.deltaTime);
@@ -67,13 +143,36 @@ namespace Kage
             for (int i = 0; i < _items.Length; i++)
             {
                 var t = _items[i];
+                var b = _box[i];
                 _phase[i] += dt * 1.6f;
                 Vector3 p = t.localPosition + (Vector3)(_vel[i] * dt) + new Vector3(Mathf.Sin(_phase[i]) * _sway * dt, 0f, 0f);
-                if (p.y < Bottom) p.y += Top - Bottom;
-                if (p.x > HalfWidth) p.x -= HalfWidth * 2f;
-                if (p.x < -HalfWidth) p.x += HalfWidth * 2f;
+                if (p.y < b.yMin) p.y += b.height;
+                if (p.y > b.yMax) p.y -= b.height;
+                if (p.x > b.xMax) p.x -= b.width;
+                if (p.x < b.xMin) p.x += b.width;
                 t.localPosition = p;
-                t.localRotation = Quaternion.Euler(0f, 0f, t.localEulerAngles.z + _spin[i] * dt);
+                if (_spin[i] != 0f) t.localRotation = Quaternion.Euler(0f, 0f, t.localEulerAngles.z + _spin[i] * dt);
+                if (_grow > 0f)
+                {
+                    float u = Mathf.InverseLerp(b.yMin, b.yMax, p.y);
+                    t.localScale = Vector3.one * (0.8f + 1.1f * KMath.Hash(i * 5 + 3)) * (1f + _grow * 10f * u);
+                }
+            }
+            if (_fade) Fade();
+        }
+
+        /// <summary>Fades each particle in and out near the ends of its box, so wrapping round never pops.</summary>
+        void Fade()
+        {
+            _mpb ??= new MaterialPropertyBlock();
+            for (int i = 0; i < _items.Length; i++)
+            {
+                var b = _box[i];
+                float u = Mathf.InverseLerp(b.yMin, b.yMax, _items[i].localPosition.y);
+                float a = Mathf.Clamp01(u / 0.2f) * Mathf.Clamp01((1f - u) / 0.3f);
+                _renderers[i].GetPropertyBlock(_mpb);
+                _mpb.SetColor("_Color", new Color(1f, 1f, 1f, a));
+                _renderers[i].SetPropertyBlock(_mpb);
             }
         }
     }

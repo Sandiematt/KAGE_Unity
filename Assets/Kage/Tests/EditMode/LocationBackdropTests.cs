@@ -120,7 +120,7 @@ namespace Kage.Tests
             var (scenery, _) = Road("act1.stretch1");
             var names = scenery.GetComponentsInChildren<Transform>(true).Select(t => t.name).ToList();
             foreach (var old in new[] { "Moon", "MountainsFar", "MountainsMid", "ToriiLine", "PineLine" }) CollectionAssert.DoesNotContain(names, old);
-            Assert.AreEqual("Backdrop_Fallback", Backdrop(scenery).name, "road 1 waits for the Outer Districts look (SAN-144)");
+            Assert.AreEqual("Backdrop_OuterDistricts", Backdrop(scenery).name, "road 1 is the Outer Districts (SAN-144)");
             CollectionAssert.Contains(names, "Gates", "the encounter gates are still on the road");
         }
 
@@ -132,11 +132,62 @@ namespace Kage.Tests
             cam.transform.SetParent(_root.transform, false);
             var a = new GameObject("Kuroe").transform; a.SetParent(_root.transform, false);
             Assert.IsTrue(BossArena.TryBuildForStage(a, cam, "act1.sub1"));
-            Assert.AreEqual("Backdrop_Fallback", Backdrop(a).name);
+            Assert.AreEqual("Backdrop_OuterDistricts", Backdrop(a).name, "Kuroe fights where road 1 ends");
             var r = new GameObject("Raikon").transform; r.SetParent(_root.transform, false);
             Assert.IsTrue(BossArena.TryBuildForStage(r, cam, "act1.boss"));
             Assert.AreEqual("Backdrop_rooftops_storm", Backdrop(r).name, "the Gate Bridge is SAN-148");
             Assert.IsFalse(BossArena.TryBuildForStage(new GameObject("Road").transform, cam, "prologue.1"), "a road has no arena");
+        }
+
+        [Test]
+        public void Every_location_with_its_own_look_paints_every_layer_on_a_road_and_in_an_arena()
+        {
+            foreach (Location l in Enum.GetValues(typeof(Location)))
+            {
+                if (!LocationLooks.HasOwnLook(l)) continue;
+                foreach (var (from, to) in new[] { (0f, 40f), (-BossArena.ArenaHalf, BossArena.ArenaHalf) })
+                {
+                    if (_root != null) Object.DestroyImmediate(_root);
+                    _root = new GameObject("Paint_" + l);
+                    var b = LocationBackdrop.Build(_root.transform, null, l, from, to);
+                    foreach (BackdropLayer layer in Enum.GetValues(typeof(BackdropLayer)))
+                    {
+                        var t = LayerOf(b, layer);
+                        Assert.IsNotNull(t, $"{l} ({from}..{to}): {layer}");
+                        Assert.IsNotEmpty(t.GetComponentsInChildren<MeshRenderer>(true), $"{l} ({from}..{to}): {layer} is empty");
+                    }
+                    foreach (var r in LayerOf(b, BackdropLayer.Foreground).GetComponentsInChildren<MeshRenderer>(true))
+                        Assert.Less(r.bounds.max.y, -0.2f, $"{l}: foreground stays below the fighters' feet");
+                    foreach (var r in LayerOf(b, BackdropLayer.Near).GetComponentsInChildren<MeshRenderer>(true))
+                        Assert.Less(r.sortingOrder, FightBuilder.FoeSortOrder, $"{l}: near props stay behind the fighters");
+                    Assert.IsEmpty(b.GetComponentsInChildren<Collider2D>(true), $"{l}: no collision");
+                }
+            }
+        }
+
+        [Test]
+        public void The_dev_road_with_no_location_paints_the_fallback()
+        {
+            _root = new GameObject("Fallback");
+            Assert.AreEqual("Backdrop_Fallback", LocationBackdrop.Build(_root.transform, null, null, 0f, 30f).name);
+        }
+
+        [Test]
+        public void Road_one_leaves_the_survivors_fire_spot_clear()
+        {
+            var (scenery, _) = Road("act1.stretch1");
+            var near = LayerOf(Backdrop(scenery), BackdropLayer.Near);
+            Assert.IsNotNull(near);
+            foreach (var mf in near.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (!mf.name.StartsWith("Props")) continue;
+                foreach (var v in mf.sharedMesh.vertices)
+                {
+                    Vector3 w = mf.transform.TransformPoint(v);
+                    bool inSpot = Mathf.Abs(w.x - OuterDistrictsBackdrop.FireSpotX) < OuterDistrictsBackdrop.FireSpotHalf - 0.3f && w.y > 0.05f;
+                    Assert.IsFalse(inSpot, $"a prop stands at {w.x:0.00} in the Survivor's fire spot");
+                }
+            }
         }
 
         [Test]
