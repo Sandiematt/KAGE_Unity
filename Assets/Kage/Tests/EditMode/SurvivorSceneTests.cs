@@ -9,7 +9,7 @@ namespace Kage.Tests
     /// <summary>
     /// The Survivor's Outer Districts scene (SAN-141): the screenplay's Act I Scene 1 at the start of road 1, every line verbatim with the
     /// approved inserts. He sits by his fire until it plays, gets up, kicks the fire out, walks back off the road and is gone; skipping leaves
-    /// the same end state; once seen, he and his fire aren't on the road again; no fighter ever targets him.
+    /// the same end state; on a revisit he is by his fire again and his scene plays again (SAN-141 rework); no fighter ever targets him.
     /// </summary>
     public class SurvivorSceneTests
     {
@@ -100,7 +100,7 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------- staged in a fight
 
-        (FightContext ctx, FightBuilder b, FightStager stager, StoryActor actor, Campfire fire) Stage(bool seen = false)
+        (FightContext ctx, FightBuilder b, FightStager stager, StoryActor actor, Campfire fire) Stage(bool seen = false, System.Func<string, bool> done = null)
         {
             _root = new GameObject("RoadOne");
             var b = new FightBuilder(_root.transform, 2211, manualClock: true);
@@ -112,7 +112,7 @@ namespace Kage.Tests
             kage.ResetForRound(1.8f, 1f); kage.BeginFight();
             foe.ResetForRound(9f, -1f); foe.BeginFight();
             var stager = new FightStager(ctx, kage);
-            var actor = SurvivorStaging.SetUp("act1.stretch1", _root.transform, stager, _ => seen);
+            var actor = SurvivorStaging.SetUp("act1.stretch1", _root.transform, stager, done ?? (_ => seen));
             return (ctx, b, stager, actor, _root.GetComponentInChildren<Campfire>());
         }
 
@@ -172,7 +172,25 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Once_seen_neither_he_nor_his_fire_is_on_the_road()
+        public void On_a_revisit_he_is_by_his_fire_again_and_his_dialogue_plays_again()
+        {
+            var save = GameRules.DefaultSave(false);
+            GameRules.MarkSceneSeen(save, SurvivorStaging.RoadOneScene);
+            System.Func<string, bool> done = id => !GameRules.ScenePlays(save, id);      // as the stage world asks
+            var (ctx, _, stager, actor, fire) = Stage(done: done);
+            Assert.IsNotNull(actor, "he is back on the road");
+            Assert.AreEqual(ActorPose.Sit, actor.State);
+            Assert.AreEqual(Campfire.FireState.Burning, fire.Fire, "his fire lit again");
+            var d = new StoryDirector(ctx, StoryScripts.Main, "act1.stretch1", done, null, stager);
+            d.TitleCardDone();
+            Assert.IsTrue(d.TryRoadScene(Scene().at + 0.1, false), "his dialogue plays again");
+            Assert.IsTrue(d.SceneRunning);
+            d.Skip();
+            Assert.IsFalse(d.SceneRunning, "and it can be skipped");
+        }
+
+        [Test]
+        public void Told_his_scene_is_done_neither_he_nor_his_fire_is_staged()
         {
             var (_, _, stager, actor, fire) = Stage(seen: true);
             Assert.IsNull(actor);
