@@ -137,7 +137,7 @@ namespace Kage
                 {
                     Id = st.Id, Name = st.Name, Kind = st.Kind, Number = n, State = state, IsNext = isNext,
                     Selected = st.Id == selected.Id,
-                    Label = st.Kind == "boss" ? (st.Foe ?? st.Name) : st.Name,
+                    Label = st.Name,      // the screenplay's name (SAN-134): never "Sub-boss I"
                     TypeLine = typeLine,
                 };
             }
@@ -152,7 +152,7 @@ namespace Kage
             var foe = JsTables.Enemy(sel.Enemy);
             int number = 0;
             foreach (var s in stages) if (s.Id == sel.Id) number = s.Number;
-            bool numbered = (sel.Kind == "stretch" || sel.Kind == "subboss") && ch.Stages.Length > 1;
+            bool numbered = sel.Kind == "stretch" && ch.Stages.Length > 1;      // a sub-boss is named, not numbered (SAN-134)
 
             string desc;
             if (sel.Kind == "stretch" && sel.Stretch != null)
@@ -175,7 +175,7 @@ namespace Kage
             return new StageCard
             {
                 StageId = sel.Id,
-                Title = sel.Kind == "boss" ? (sel.Foe ?? sel.Name) : sel.Name,
+                Title = sel.Name,
                 KindLine = ch.Name + " · " + KindName(sel.Kind) + (numbered ? " " + RomanOf(number) : ""),
                 Description = desc,
                 Action = !unlocked ? "Locked" : done ? "Replay" : "Fight",

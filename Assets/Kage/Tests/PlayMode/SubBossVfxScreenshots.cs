@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.TestTools;
+using Kage.Rules;
 
 namespace Kage.Tests
 {
@@ -104,7 +105,7 @@ namespace Kage.Tests
                     fight.Run(30);
                     var camera = fight.Root.AddComponent<CameraRig>();
                     camera.enabled = false;
-                    EnvBackdrop.Build(fight.Root.transform, camera, EnvLook.For(BossArena.EnvFor(id)));
+                    EnvBackdrop.Build(fight.Root.transform, camera, EnvLook.ForLocation(GameRules.LocationOf(BossArena.StageFor(id))));
                     var pixels = Render(new Vector2(0f, 1.55f), 1.72f, width, height, true);
                     sheet.SetPixels32(i % 2 * width, (1 - i / 2) * height, width, height, pixels);
                     float headHeight = fight.Ronin.rig.World(B.Head, Vector2.zero).y - fight.Ronin.Pos.y;
@@ -134,7 +135,7 @@ namespace Kage.Tests
                     var boss = fight.Ronin;
                     var stageCamera = fight.Root.AddComponent<CameraRig>();
                     stageCamera.enabled = false;
-                    EnvBackdrop.Build(fight.Root.transform, stageCamera, EnvLook.For(BossArena.EnvFor(id)));
+                    EnvBackdrop.Build(fight.Root.transform, stageCamera, EnvLook.ForLocation(GameRules.LocationOf(BossArena.StageFor(id))));
                     fight.KageInput.Add(240);
                     fight.RoninInput.Add(28).Add(11, fwd: 1).Add(6, fwd: 1, dash: true)
                         .Add(55).Add(6, buttons: "G").Add(8).Add(1, buttons: "S").Add(100);

@@ -1,6 +1,7 @@
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using Kage.Rules;
 
 namespace Kage.Tests
 {
@@ -120,13 +121,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Her_arena_is_the_env_of_her_JS_stage_and_the_other_sub_bosses_get_theirs()
+        public void Her_arena_is_the_location_of_her_stage_and_the_other_sub_bosses_get_theirs()
         {
-            Assert.AreEqual("rooftops", BossArena.EnvFor(Id), "act1.sub1");
-            Assert.AreEqual("districts", BossArena.EnvFor("garan"), "act1.sub2");
-            Assert.AreEqual("districts", BossArena.EnvFor("shiden"), "act1.sub4");
-            Assert.IsNull(BossArena.EnvFor("order_footman"), "a regular foe has no arena of its own");
-            Assert.AreEqual("rooftops", BossArena.EnvFor("raikon"), "the boss stage (SAN-107) has no env of its own: Act I's");
+            Assert.AreEqual("act1.sub1", BossArena.StageFor(Id));
+            Assert.AreEqual(Location.OuterDistricts, GameRules.LocationOf(BossArena.StageFor(Id)), "SAN-134");
+            Assert.AreEqual(Location.CheckpointRow, GameRules.LocationOf(BossArena.StageFor("garan")));
+            Assert.AreEqual(Location.MilitaryArchive, GameRules.LocationOf(BossArena.StageFor("shiden")));
+            Assert.IsNull(BossArena.StageFor("order_footman"), "a regular foe has no arena of its own");
+            Assert.AreEqual(Location.GateBridge, GameRules.LocationOf(BossArena.StageFor("raikon")));
             Assert.AreEqual("rooftops", EnvLook.For("rooftops").id);
             Assert.AreEqual("districts", EnvLook.For("districts").id);
             Assert.AreEqual("rooftops", EnvLook.For("hoshimura").id, "an env with no look of its own paints as the rooftops");

@@ -34,15 +34,10 @@ namespace Kage.Rules
         }
 
         /// <summary>
-        /// The id of the JS environment a boss stage is fought in: the stage's own <c>env</c>, else its chapter's (JS <c>st.env || ch.env</c>).
-        /// Null for a stretch (its road names its own).
+        /// The screenplay location a stage is set in (SAN-134, ADR-0011): a road and the sub-boss at its end share one; Raikon fights on the
+        /// Gate Bridge. Replaces the JS env lookup (<c>st.env || ch.env</c>). Throws for a stage the screenplay doesn't place.
         /// </summary>
-        public static string BossEnvOf(string stageId)
-        {
-            var st = Stage(stageId);
-            if (st == null || st.Kind == "stretch") return null;
-            return !string.IsNullOrEmpty(st.Env) ? st.Env : ChapterOf(stageId)?.Env;
-        }
+        public static Location LocationOf(string stageId) => Screenplay.LocationOf(stageId);
 
         /// <summary>
         /// Every character id a stage plays, in the order they first appear: a road's waves (with the Prologue's additions and its practice

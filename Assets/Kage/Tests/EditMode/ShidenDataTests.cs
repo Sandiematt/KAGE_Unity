@@ -1,6 +1,7 @@
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using Kage.Rules;
 
 namespace Kage.Tests
 {
@@ -252,9 +253,9 @@ namespace Kage.Tests
         // ---------------------------------------------------------------- look and arena
 
         [Test]
-        public void His_arena_is_the_districts()
+        public void His_arena_is_the_ruined_military_archive()
         {
-            Assert.AreEqual("districts", BossArena.EnvFor(Id), "act1.sub4");
+            Assert.AreEqual(Location.MilitaryArchive, GameRules.LocationOf(BossArena.StageFor(Id)), "act1.sub4 (SAN-134)");
         }
 
         [Test]

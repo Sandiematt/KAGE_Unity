@@ -18,8 +18,8 @@ namespace Kage.Tests
         {
             var v = View(GameRules.DefaultSave(false));
             CollectionAssert.AreEqual(new[] { "prologue", "act1" }, v.Chapters.Select(c => c.Id).ToArray());
-            Assert.AreEqual("Hoshimura", v.Chapters[0].Title);
-            Assert.AreEqual("The Outer Districts", v.Chapters[1].Title);
+            Assert.AreEqual("The Man With No Past", v.Chapters[0].Title, "the screenplay's title (SAN-134)");
+            Assert.AreEqual("The Missing Brother", v.Chapters[1].Title);
         }
 
         [Test]
@@ -100,7 +100,7 @@ namespace Kage.Tests
             var save = GameRules.DefaultSave(false);
             var card = View(save, "prologue", "prologue.1").Card;
             Assert.AreEqual("prologue.1", card.StageId);
-            Assert.AreEqual("The Empty Village", card.Title);
+            Assert.AreEqual("The Ruined Village", card.Title);
             Assert.AreEqual("Prologue · Stretch", card.KindLine);
             Assert.AreEqual("Fight", card.Action);
             Assert.IsTrue(card.CanStart);
@@ -132,7 +132,7 @@ namespace Kage.Tests
         {
             var save = GameRules.SetDevMode(GameRules.DefaultSave(false), true);
             var card = View(save, "act1", "act1.boss").Card;
-            Assert.AreEqual("Raikon", card.Title);
+            Assert.AreEqual("Raikon — The Gate Bridge", card.Title);
             Assert.AreEqual("Act I · Main boss", card.KindLine);
             Assert.AreEqual("raikon", card.BossArt);
             Assert.IsNull(View(save, "act1", "act1.sub1").Card.BossArt);
@@ -143,7 +143,8 @@ namespace Kage.Tests
         {
             var save = GameRules.SetDevMode(GameRules.DefaultSave(false), true);
             var card = View(save, "act1", "act1.sub1").Card;
-            Assert.AreEqual("Sub-boss I", card.Title);
+            Assert.AreEqual("Kuroe, the Ink Censor", card.Title, "a sub-boss stage is named after its foe, never 'Sub-boss I' (SAN-134)");
+            Assert.AreEqual("Act I · Sub-boss", card.KindLine, "named, not numbered");
             StringAssert.Contains("Kuroe, the Ink Censor", card.Description);
         }
 
