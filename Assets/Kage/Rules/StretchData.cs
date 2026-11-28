@@ -45,6 +45,8 @@ namespace Kage.Rules
         public ClueKind Kind;
         /// <summary>Road position in metres.</summary>
         public double X;
+        /// <summary>The prop's glow colour as hex, or null for the kind's own.</summary>
+        public string Tint;
     }
 
     /// <summary>
@@ -111,7 +113,7 @@ namespace Kage.Rules
             for (int i = 0; i < r.Clues.Length; i++)
             {
                 var c = r.Clues[i];
-                d.Clues[i] = new StretchClue { Id = c.Id, Label = c.Label, Kind = c.Kind, X = JsUnits.PxToMetres(c.X) };
+                d.Clues[i] = new StretchClue { Id = c.Id, Label = c.Label, Kind = c.Kind, X = JsUnits.PxToMetres(c.X), Tint = c.Tint };
             }
             return d;
         }
