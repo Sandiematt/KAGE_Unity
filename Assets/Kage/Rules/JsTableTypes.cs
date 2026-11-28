@@ -225,6 +225,9 @@ namespace Kage.Rules
         public JsReward Reward;
         public string SceneBefore, SceneAfter, SceneDefeat;
         public JsStretch Stretch;
+
+        /// <summary>A shallow copy (the road and reward are shared), for a Unity-side layer that renames a stage (<see cref="Screenplay"/>).</summary>
+        public JsStage Copy() => (JsStage)MemberwiseClone();
     }
 
     public sealed class JsChapter
@@ -233,6 +236,9 @@ namespace Kage.Rules
         /// <summary>Chapter difficulty tier: scales coins and XP.</summary>
         public int Diff;
         public JsStage[] Stages = new JsStage[0];
+
+        /// <summary>A shallow copy, for a Unity-side layer that retitles a chapter (<see cref="Screenplay"/>).</summary>
+        public JsChapter Copy() => (JsChapter)MemberwiseClone();
     }
 
     /// <summary>Unit conversion from the JS game (ADR-0010).</summary>

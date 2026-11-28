@@ -236,7 +236,7 @@ namespace Kage
             var stage = GameRules.Stage(C.StageId);
             if (stage == null) return;
             var ch = GameRules.ChapterOf(stage.Id);
-            string name = stage.Kind != "stretch" && !string.IsNullOrEmpty(stage.Foe) ? stage.Foe : stage.Name;
+            string name = stage.Name;      // the screenplay's name: a sub-boss stage is "Kuroe, the Ink Censor" (SAN-134)
             var c = Ui.Node(Root, "TitleCard", 0, 330, 1600, 240);
             card = c.gameObject.AddComponent<CanvasGroup>();
             Ui.Grad(c, 0, 0, 1600, 240, Ui.A(Color.black, 0f), Ui.A(Color.black, 0f), false, Ui.A(Color.black, 0.72f));

@@ -83,7 +83,7 @@ namespace Kage.Rules
         /// <summary>The road of a stretch stage of the JS campaign, or null when the stage doesn't exist or isn't a stretch.</summary>
         public static StretchData FromStage(string stageId)
         {
-            var st = JsTables.Stage(stageId);
+            var st = GameRules.Stage(stageId);      // with the screenplay's name (SAN-134)
             if (st == null || st.Kind != "stretch" || st.Stretch == null) return null;
             var s = st.Stretch;
             var d = new StretchData

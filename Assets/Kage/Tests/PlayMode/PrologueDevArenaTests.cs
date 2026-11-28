@@ -41,7 +41,7 @@ namespace Kage.Tests
             Assert.IsNotNull(game.Tutorial, "a road with prompts has a tutorial");
             Assert.AreEqual(6, game.Tutorial.Count);
             Assert.IsTrue(game.Hud.TitleCardShowing, "the title card is up");
-            Assert.AreEqual("The Empty Village", game.Hud.TitleCardName);
+            Assert.AreEqual("The Ruined Village", game.Hud.TitleCardName);
             Assert.AreEqual("PROLOGUE · STRETCH", game.Hud.TitleCardKicker);
             Assert.IsFalse(game.player.controlEnabled, "Kage stands still while the card shows");
             Assert.IsNull(game.Hud.PromptVerb, "no prompt over the card");

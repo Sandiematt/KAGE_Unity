@@ -333,9 +333,9 @@ namespace Kage.Tests
         // ---------------------------------------------------------------- look and arena
 
         [Test]
-        public void His_arena_is_the_rooftops_of_his_JS_stage()
+        public void His_arena_is_the_gate_bridge()
         {
-            Assert.AreEqual("rooftops", BossArena.EnvFor(Id), "act1.boss has no env of its own: Act I's");
+            Assert.AreEqual(Location.GateBridge, GameRules.LocationOf(BossArena.StageFor(Id)), "act1.boss (SAN-134)");
         }
     }
 }
