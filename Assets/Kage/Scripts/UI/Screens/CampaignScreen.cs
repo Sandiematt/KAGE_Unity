@@ -32,6 +32,8 @@ namespace Kage
 
         // the open sub-boss card's foe, drawn live in its portrait (put away when the map shows no sub-boss card)
         ProfileKage foe;
+        // the open stage card's location, drawn live in the card's top (put away when no stage card shows)
+        ProfileKage place;
 
         public CampaignScreen(GameFlow flow, RectTransform stage) : base(flow, stage, "Campaign") { }
 
@@ -116,6 +118,8 @@ namespace Kage
             // a sub-boss's card shows the foe himself, live; any other card puts his studio away
             bool subCard = cardShown && view.Card.PortraitFoe != null && CharacterCatalog.Get(view.Card.PortraitFoe) != null;
             if (!subCard && foe != null) { Object.Destroy(foe.gameObject); foe = null; }
+            bool placeCard = cardShown && !subCard && Screenplay.TryLocationOf(view.Card.StageId, out _);
+            if (!placeCard && place != null) { Object.Destroy(place.gameObject); place = null; }
             if (subCard) SubBossCardPanel(view);
             else if (cardShown)
             {
@@ -349,8 +353,9 @@ namespace Kage
             }
             cy += 8;
 
-            // the strip above the body (a sunset over the bridge)
-            Strip(rt, w, top);
+            // the strip above the body: the stage's own location, as the stage draws it (a sunset over the bridge for a stage with none)
+            if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceStrip(rt, location, w, top);
+            else Strip(rt, w, top);
             Ui.Box(rt, 0, 0, w, 2, Ui.Gold);
             Ui.Frame(rt, 0, 0, w, cardH, 1.5f, Ui.Gold);
 
@@ -435,7 +440,9 @@ namespace Kage
         {
             var port = Ui.Node(card, "Portrait", x, y, w, h);
             Ui.Box(port, 0, 0, w, h, Ui.Sky3);
-            var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h);
+            // he stands in his stage's location, as he is fought there
+            bool placed = Screenplay.TryLocationOf(c.StageId, out var location);
+            var k = ProfileKage.EnsureFoe(ref foe, flow.transform, Root, c.PortraitFoe, w, h, placed ? location : (Location?)null);
             var pic = Ui.Node(port, "Foe", 0, 0, w, h).gameObject.AddComponent<RawImage>();
             pic.raycastTarget = false;
             pic.texture = k != null ? k.Texture : null;
@@ -452,6 +459,7 @@ namespace Kage
             if (c.FoeTitle != "")
                 Ui.Label(port, c.FoeTitle.ToUpperInvariant(), UiFont.Title, 12, c.Locked ? Ui.A(Ui.Muted, 0.8f) : Ui.Gold, 35, h - 40, w - 60, 16, TextAnchor.MiddleLeft, 3.6f);
 
+            if (placed) PlaceTag(port, location, 20, 18, w - 120);
             if (c.Locked) Seal(port, w, h);
             else if (c.Cleared) Stamp(port, w - 82, 18);
 
@@ -543,6 +551,36 @@ namespace Kage
             Ui.Label(row, s.Name, UiFont.Cond, 20, s.Owned ? Ui.Muted : Ui.Bone, lx, 6, w - lx - 110, 24, TextAnchor.MiddleLeft);
             Ui.Label(row, kind.ToUpperInvariant(), UiFont.Cond, 12, Ui.Muted, lx, 30, 160, 16, TextAnchor.MiddleLeft, 2.8f);
             Ui.Label(row, s.Owned ? "CLAIMED" : "FIRST CLEAR", UiFont.Cond, 12, s.Owned ? Ui.Muted : Ui.Gold, w - 120, 0, 106, SpoilH, TextAnchor.MiddleRight, 2.4f);
+        }
+
+        /// <summary>
+        /// The top of a stage card: the stage's location, live (<see cref="ProfileKage.EnsurePlace"/>: the same backdrop, weather and
+        /// motion the stage is fought in), its name on a tag, fading into the card's body.
+        /// </summary>
+        void PlaceStrip(Transform card, Location location, float w, float h)
+        {
+            if (h < 20f) return;
+            var rt = Ui.Node(card, "Place", 0, 0, w, h);
+            rt.gameObject.AddComponent<RectMask2D>();
+            Ui.Box(rt, 0, 0, w, h, Ui.Sky3);
+            var k = ProfileKage.EnsurePlace(ref place, flow.transform, Root, location, w, h);
+            var pic = Ui.Node(rt, "Scene", 0, 0, w, h).gameObject.AddComponent<RawImage>();
+            pic.raycastTarget = false;
+            pic.texture = k != null ? k.Texture : null;
+            pic.color = k != null ? Color.white : Color.clear;
+            Ui.Grad(rt, 0, 0, w, 70, Ui.PanelA(0.55f), Ui.PanelA(0f));
+            PlaceTag(rt, location, 28, 22, w - 56);
+            Ui.Grad(rt, 0, h - 60, w, 60, Ui.PanelA(0f), Ui.PanelA(0.95f));
+        }
+
+        /// <summary>Where the stage is fought: a gold diamond and the location's name, small caps, over the picture.</summary>
+        static void PlaceTag(Transform p, Location location, float x, float y, float w)
+        {
+            Ui.Diamond(p, x + 5, y + 9, 9, Ui.Gold, Ui.Gold, 0);
+            var t = Ui.Label(p, Screenplay.NameOf(location).ToUpperInvariant(), UiFont.Title, 12, Ui.Bone, x + 18, y, w - 18, 18, TextAnchor.MiddleLeft, 3.6f);
+            var sh = t.gameObject.AddComponent<Shadow>();
+            sh.effectColor = new Color(0f, 0f, 0f, 0.92f);
+            sh.effectDistance = new Vector2(0f, -1.5f);
         }
 
         static void Strip(Transform card, float w, float h)

@@ -36,6 +36,9 @@ namespace Kage
         static MaterialPropertyBlock _mpb;
         KageAudio _audio;
 
+        /// <summary>True for a storm painted outside play (the campaign card's view of the location): its thunder is never heard.</summary>
+        public bool Silent { get; set; }
+
         /// <summary>How bright the sky is lit now, 0..1.</summary>
         public float Level { get; private set; }
 
@@ -153,7 +156,7 @@ namespace Kage
                 if (_rumbles[i] > 0f) continue;
                 _rumbles.RemoveAt(i);
                 Rumbles++;
-                if (Application.isPlaying)
+                if (Application.isPlaying && !Silent)
                 {
                     if (_audio == null) _audio = FindAnyObjectByType<KageAudio>();
                     if (_audio != null) _audio.Play(SfxKind.Thunder, 0.3f + 0.3f * _amp);

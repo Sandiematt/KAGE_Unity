@@ -38,6 +38,21 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(Weapons(Dev()), Weapons(Fresh()), "what is owned does not change what is listed");
         }
 
+        [Test]
+        public void The_pre_fight_weapon_row_shows_owned_weapons_in_the_Armory_order_with_the_legendaries_last()
+        {
+            var row = LoadoutScreen.OwnedWeapons(Dev()).Select(w => w.Id).ToArray();
+            CollectionAssert.AreEqual(Weapons(Dev()), row, "the same order as the Armory's weapon list");
+            CollectionAssert.AreEqual(new[] { "yamigama", "iwakudaki" }, row.Skip(row.Length - 2).ToArray(), "the two legendary weapons are the last cards");
+
+            // a save that owns only some: the starter first, then by tier (the epic Shizuka before the legendary Yamigama)
+            var some = Fresh();
+            some.owned.weapons["yamigama"] = 1;
+            some.owned.weapons["shizuka"] = 1;
+            some.owned.weapons["tsubame"] = 1;
+            CollectionAssert.AreEqual(new[] { "mumei", "tsubame", "shizuka", "yamigama" }, LoadoutScreen.OwnedWeapons(some).Select(w => w.Id).ToArray());
+        }
+
         [TestCase("shinsen")]
         [TestCase("raiko_no_tachi")]
         [TestCase("kagehira_yurei")]

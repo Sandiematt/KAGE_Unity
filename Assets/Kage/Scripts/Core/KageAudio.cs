@@ -72,6 +72,20 @@ namespace Kage
             _clips[SfxKind.Thunder] = Variants(2, v => Thunder(3.4f, v));      // after the ambience, so its noise stays as it was
         }
 
+        /// <summary>
+        /// The looping wind-and-taiko ambience. The campaign keeps it off on the pre-fight loadout, where the menu theme plays, and
+        /// turns it on when the stage begins.
+        /// </summary>
+        public bool AmbienceOn
+        {
+            get { return _ambience != null && _ambience.isPlaying; }
+            set
+            {
+                if (_ambience == null || value == _ambience.isPlaying) return;
+                if (value) _ambience.Play(); else _ambience.Stop();
+            }
+        }
+
         void OnDestroy()
         {
             foreach (var variants in _clips.Values)

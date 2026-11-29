@@ -602,6 +602,18 @@ def main(cfg_path):
     if painted: T = cut.despeck(T)
     Treg = cut.inpaint(T, sil, masks, rough)
 
+    # Hand-painted surfaces hidden in the reference pose. Keep the visible cut on top.
+    # Rasterise these before contouring so cloth bends on the same cells as its painted edges.
+    for name, region in cfg['regions'].items():
+        if 'underpaint' not in region: continue
+        exposed = masks[name] == 0
+        tones = Treg.get(name, T).copy()
+        for tone, polygon in region['underpaint']:
+            fill = cut.poly_mask(polygon).astype(bool) & exposed
+            tones[fill] = cut.tone_names.index(tone)
+            masks[name][fill] = 1
+        Treg[name] = tones
+
     eps = cfg.get('eps', 0.45)
     soft_regions = set()
     for p in cfg['parts']:

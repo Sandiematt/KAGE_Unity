@@ -12,6 +12,10 @@ namespace Kage
     public sealed class ResultsScreen : FlowPanel
     {
         const float ColX = 944f, ColY = 117f, ColW = 496f;
+        /// <summary>How dark the wash behind the column is (the UI blends in linear light, so this leaves about a quarter of the stage's brightness).</summary>
+        const float WashAlpha = 0.93f;
+        /// <summary>The loss's tip card: its padding and the height of its "Tip" line; the card grows with the tip's text.</summary>
+        const float TipPad = 18f;
         const float CountDelay = 0.5f, CountSeconds = 0.9f, BarDelay = 0.6f, BarSeconds = 1.1f;
 
         ResultsView view;
@@ -48,13 +52,15 @@ namespace Kage
             var v = view;
             var accent = v.Win ? Hex("#f3d48f") : Hex("#e8443a");
 
-            // Smooth obsidian gradient wash on the right so the results column reads cleanly with zero vertical banding
-            Ui.Grad(Root, 700, 0, 380, 900, Ui.A(Ui.Void, 0f), Ui.A(Ui.Void, 0.80f), true);
-            Ui.Box(Root, 1080, 0, 520, 900, Ui.A(Ui.Void, 0.80f), "Wash");
+            // the obsidian wash under the results column: it fades in from the fighters' side and is nearly solid behind the text, so the
+            // column reads the same over any stage (a bright sky, a lit sign, the foe's coat)
+            Ui.Grad(Root, 620, 0, 300, 900, Ui.A(Ui.Void, 0f), Ui.A(Ui.Void, WashAlpha), true);
+            Ui.Box(Root, 920, 0, 680, 900, Ui.A(Ui.Void, WashAlpha), "Wash");
             Ui.Grad(Root, 916, 112, 1.5f, 676, Color.clear, Color.clear, false, Ui.A(accent, 0.35f));
 
             float y = ColY;
-            Ui.Label(Root, v.Eyebrow.ToUpperInvariant(), UiFont.Cond, 13, Ui.Muted, ColX, y, ColW, 18, TextAnchor.MiddleLeft, 3.1f);
+            // the Continue card's eyebrow: "CHAPTER › STAGE" in gold Cinzel
+            Eyebrow(Root, ColX, y - 3, ColW, v.Eyebrow);
             y += 18 + 6;
             var titleNode = Ui.Node(Root, "Title", ColX, y, ColW, 112);
             Ui.Label(titleNode, v.Title, UiFont.Mincho, 100, Ui.A(Color.black, 0.5f), 0, 4, ColW, 108, TextAnchor.MiddleLeft);
@@ -75,37 +81,40 @@ namespace Kage
                     Enter(sealNode, UiAnims.CardIn(.5f, .25f + i * .12f));
                     Ui.Diamond(sealNode, 60, 32, 40, on ? Ui.Acc : Color.clear, on ? Hex("#e05a4f") : Ui.Hex("#3a342b"), 2f);
                     if (on) Ui.Diamond(sealNode, 60, 32, 12, Ui.Bone, Ui.Bone, 0);
-                    Ui.Label(sealNode, v.SealNames[i].ToUpperInvariant(), UiFont.Cond, 13, on ? Ui.Bone : Ui.Muted, 0, 74, 120, 18, TextAnchor.MiddleCenter, 2.6f);
+                    Ui.Label(sealNode, v.SealNames[i].ToUpperInvariant(), UiFont.Title, 12, on ? Ui.Gold : Ui.Muted, 0, 74, 120, 18, TextAnchor.MiddleCenter, 1.8f);
                 }
                 var ratingNode = Ui.Node(Root, "Rating", ColX + ColW - 110, y + 2, 110, 90);
                 Enter(ratingNode, UiAnims.VsPop(.6f, .6f, 2.4f, -8f));
                 Ui.Label(ratingNode, v.Rating, UiFont.Mincho, 56, Ui.Gold, 0, 0, 110, 66, TextAnchor.MiddleCenter);
-                Ui.Label(ratingNode, "RATING", UiFont.Cond, 12, Ui.Muted, 0, 68, 110, 18, TextAnchor.MiddleCenter, 2.8f);
+                Ui.Label(ratingNode, "RATING", UiFont.Title, 12, Ui.Gold, 0, 68, 110, 18, TextAnchor.MiddleCenter, 1.8f);
                 y += 100 + 28;
 
                 // rewards: the coins, the gems and each item pop in (cardIn2, .45 s; the first two after .5 and .62 s)
-                Ui.Box(Root, ColX, y, ColW, 1, Ui.Hair);
+                Rule(ColX, y);
                 float rx = ColX, ry = y + 20;
                 var coinNode = Ui.Node(Root, "Coins", rx, ry - 2, 150, 44);
                 Enter(coinNode, UiAnims.CardIn(.45f, .5f));
                 Ui.Disc(coinNode, 10, 22, 10, Ui.Gold);
                 Ui.Disc(coinNode, 10, 22, 6, Ui.Mix(Ui.Gold, Ui.Panel, 0.45f));
                 Ui.Disc(coinNode, 10, 22, 3.2f, Ui.Gold);
-                coinText = Ui.Label(coinNode, "+0", UiFont.Cond, 27, Ui.Bone, 30, 2, 120, 40, TextAnchor.MiddleLeft);
+                coinText = Ui.Label(coinNode, "+0", UiFont.Title, 24, Ui.Bone, 30, 2, 120, 40, TextAnchor.MiddleLeft);
                 rx += 30 + 120;
                 if (v.Gems > 0)
                 {
                     var gemNode = Ui.Node(Root, "Gems", rx, ry - 2, 90, 44);
                     Enter(gemNode, UiAnims.CardIn(.45f, .62f));
                     Ui.Diamond(gemNode, 9, 22, 13, Ui.Ruby, Ui.Ruby, 0);
-                    Ui.Label(gemNode, "+" + v.Gems, UiFont.Cond, 27, Ui.Bone, 26, 2, 60, 40, TextAnchor.MiddleLeft);
+                    Ui.Label(gemNode, "+" + v.Gems, UiFont.Title, 24, Ui.Bone, 26, 2, 60, 40, TextAnchor.MiddleLeft);
                     rx += 26 + 62;
                 }
+                float extra = 0f;
                 for (int n = 0; n < v.Items.Count; n++)
                 {
                     string name = v.Items[n];
-                    var label = Ui.Label(Root, name.ToUpperInvariant(), UiFont.Cond, 16, Ui.Bone, 0, 0, 220, 40, TextAnchor.MiddleLeft, 2.5f);
-                    float lw = UiParts.Width(label, 2.5f);
+                    var label = Ui.Label(Root, name.ToUpperInvariant(), UiFont.Title, 14, Ui.Bone, 0, 0, 220, 40, TextAnchor.MiddleLeft, 1.6f);
+                    float lw = UiParts.Width(label, 1.6f);
+                    // a chip that would run past the column starts a new line under the first
+                    if (rx > ColX && rx + 56 + lw > ColX + ColW) { rx = ColX; ry += 56f; extra += 56f; }
                     var chip = Ui.Node(Root, "Item" + n, rx, ry - 2, 56 + lw + 8, 44);
                     Enter(chip, UiAnims.CardIn(.45f));
                     Ui.Box(chip, 0, 0, 44, 44, Ui.Charcoal);
@@ -122,39 +131,33 @@ namespace Kage
                     label.rectTransform.anchoredPosition = new Vector2(56, -2);
                     rx += 56 + lw + 24;
                 }
-                y += 80;
-                Ui.Box(Root, ColX, y, ColW, 1, Ui.Hair);
+                y += 80 + extra;
+                Rule(ColX, y);
                 y += 1 + 32;
             }
             else
             {
-                Ui.Box(Root, ColX, y, ColW, 1, Ui.Hair);
-                Ui.Label(Root, v.EnemyDamagePct + "%", UiFont.Cond, 27, Ui.Bone, ColX, y + 20, 180, 36, TextAnchor.MiddleLeft);
-                Ui.Label(Root, (JsTables.Enemy(GameRules.Stage(v.StageId).Enemy) != null && JsTables.Enemy(GameRules.Stage(v.StageId).Enemy).Type == "regular" ? "ENEMY" : "BOSS") + " HEALTH TAKEN", UiFont.Cond, 12, Ui.Muted, ColX, y + 56, 220, 18, TextAnchor.MiddleLeft, 2.6f);
+                Rule(ColX, y);
+                Ui.Label(Root, v.EnemyDamagePct + "%", UiFont.Title, 26, Ui.Bone, ColX, y + 20, 180, 36, TextAnchor.MiddleLeft);
+                Ui.Label(Root, (JsTables.Enemy(GameRules.Stage(v.StageId).Enemy) != null && JsTables.Enemy(GameRules.Stage(v.StageId).Enemy).Type == "regular" ? "ENEMY" : "BOSS") + " HEALTH TAKEN", UiFont.Title, 12, Ui.Gold, ColX, y + 56, 260, 18, TextAnchor.MiddleLeft, 1.8f);
                 Ui.Disc(Root, ColX + 270 + 10, y + 38, 10, Ui.Gold);
                 Ui.Disc(Root, ColX + 270 + 10, y + 38, 6, Ui.Mix(Ui.Gold, Ui.Panel, 0.45f));
                 Ui.Disc(Root, ColX + 270 + 10, y + 38, 3.2f, Ui.Gold);
-                Ui.Label(Root, "+" + v.Coins, UiFont.Cond, 27, Ui.Bone, ColX + 270 + 30, y + 20, 140, 36, TextAnchor.MiddleLeft);
-                Ui.Label(Root, "KEPT", UiFont.Cond, 12, Ui.Muted, ColX + 270, y + 56, 120, 18, TextAnchor.MiddleLeft, 2.6f);
+                Ui.Label(Root, "+" + v.Coins, UiFont.Title, 24, Ui.Bone, ColX + 270 + 30, y + 20, 140, 36, TextAnchor.MiddleLeft);
+                Ui.Label(Root, "KEPT", UiFont.Title, 12, Ui.Gold, ColX + 270, y + 56, 120, 18, TextAnchor.MiddleLeft, 1.8f);
                 y += 96;
-                Ui.Box(Root, ColX, y, ColW, 1, Ui.Hair);
+                Rule(ColX, y);
                 y += 1 + 20;
-                var tipCard = Ui.Node(Root, "TipCard", ColX, y, ColW, 88);
-                Ui.Box(tipCard, 0, 0, ColW, 88, Ui.PanelA(0.82f));
-                Ui.Box(tipCard, 0, 0, 3, 88, Ui.Gold);
-                Ui.Frame(tipCard, 0, 0, ColW, 88, 1, Ui.Hair);
-                Ui.Diamond(tipCard, 18, 22, 7, Ui.Gold, Ui.Gold, 0);
-                Ui.Label(tipCard, v.Tip, UiFont.Body, 15, Ui.Bone, 32, 12, ColW - 46, 68, TextAnchor.UpperLeft, 0f, true, 1.2f);
-                y += 88 + 20;
+                y += TipCard(y, v.Tip) + 22;
             }
 
             // experience
             string lvl = ("Level " + v.Level + (v.LevelUp ? " · Level up" : "")).ToUpperInvariant();
-            Ui.Label(Root, lvl, UiFont.Cond, 15, Ui.Bone, ColX, y, 260, 22, TextAnchor.MiddleLeft, 3f);
+            Ui.Label(Root, lvl, UiFont.Title, 14, Ui.Gold, ColX, y, 300, 22, TextAnchor.MiddleLeft, 2.2f);
             string xp = UiParts.Num(v.Xp) + " / " + UiParts.Num(v.XpNeed) + " · ";
-            Ui.Label(Root, xp + "+" + v.XpGain, UiFont.Body, 15, Ui.Muted, ColX + 200, y, ColW - 200, 22, TextAnchor.MiddleRight);
+            Ui.Label(Root, xp + "+" + v.XpGain, UiFont.Title, 14, Ui.Bone, ColX + 200, y, ColW - 200, 22, TextAnchor.MiddleRight);
             y += 22 + 10;
-            Ui.Box(Root, ColX, y, ColW, 6, Ui.Hex("#3a342b"));
+            Ui.Box(Root, ColX, y, ColW, 6, Ui.Mix(Ui.Acc, Ui.Panel, 0.2f));
             barBase = (float)(v.XpBasePct / 100.0) * ColW;
             barGainW = (float)(v.XpGainPct / 100.0) * ColW;
             Ui.Box(Root, ColX, y, barBase, 6, Ui.GoldDim);
@@ -162,27 +165,81 @@ namespace Kage
             barGain = gainNode.rectTransform;
             y += 6 + 32;
 
-            // buttons
-            float bx = ColX;
+            // the way on: home menu rows (a kanji diamond, the label, the crimson pennant on focus) side by side
+            float bx = ColX - 6f;
             for (int i = 0; i < v.Buttons.Length; i++)
             {
                 var b = v.Buttons[i];
-                bool primary = i == 0;
-                // a loss has three buttons (JS: Retry, Upgrade, Map) and the column is only 496 wide
-                float bw = v.Buttons.Length > 2 ? (i == 0 ? 210 : i == 1 ? 170 : 96) : primary ? 256 : 190;
                 string key = b.Key;
-                UiParts.Plate(Root, Nav, key, bx, y, bw, 60, b.Label, primary, () =>
+                float bw = HomeKit.CompactWidth(Root, b.Label) + (v.Buttons.Length > 2 ? 4f : 30f);
+                HomeKit.Row(Root, Nav, key, bx, y, bw, GlyphFor(b.Label), b.Label, () =>
                 {
                     if (key == "continue") C.ContinueFromResults();
                     else if (key == "armory") C.OpenArmory();
                     else C.RetryFromResults();
-                });
-                bx += bw + 16;
+                }, compact: true, enter: Fresh, delay: .7f + i * .06f);
+                bx += bw + 8f;
             }
             Tick();
         }
 
         static Color Hex(string h) { return Ui.Hex(h); }
+
+        /// <summary>
+        /// The loss's tip (the foe's tell, or the general advice): a gold "Tip" line and the text under it, in a card as tall as the text, so
+        /// a one-line tip leaves no empty box and a four-line one never runs into the experience bar. Returns the card's height.
+        /// </summary>
+        float TipCard(float y, string tip)
+        {
+            var stage = GameRules.Stage(view.StageId);
+            string who = stage == null ? "" : !string.IsNullOrEmpty(stage.Foe) ? stage.Foe : "The road";
+            float textY = TipPad + 22f + 8f, textW = ColW - TipPad * 2 - 12f;
+            // measure the text first: the card is as tall as it
+            var probe = Ui.Label(Root, tip, UiFont.Body, 15, Color.clear, 0, 0, textW, 20, TextAnchor.UpperLeft, 0f, true, 1.25f);
+            float th = Mathf.Max(20f, Mathf.Ceil(probe.preferredHeight));
+            probe.gameObject.SetActive(false);
+            if (Application.isPlaying) Object.Destroy(probe.gameObject); else Object.DestroyImmediate(probe.gameObject);
+            float h = textY + th + TipPad + 4f;
+            // a small home panel: the crimson card with its hills and petals, no moon (the text runs the whole width)
+            var card = HomeKit.Panel(Root, ColX, y, ColW, h, false, true, "TipCard", moon: false);
+            Enter(card, UiAnims.WRise(.5f, .5f));
+            Ui.Diamond(card, TipPad + 5, TipPad + 11, 7, Ui.Gold, Ui.Gold, 0);
+            Eyebrow(card, TipPad + 18, TipPad, ColW - TipPad * 2 - 18, "Tip · " + who);
+            Ui.Label(card, tip, UiFont.Body, 15, Ui.Bone, TipPad + 12, textY, textW, th, TextAnchor.UpperLeft, 0f, true, 1.25f);
+            return h;
+        }
+
+        /// <summary>"A · B" as the Continue card's eyebrow: "A › B" in gold tracked Cinzel.</summary>
+        static void Eyebrow(Transform p, float x, float y, float w, string text)
+        {
+            int cut = text.IndexOf(" · ", System.StringComparison.Ordinal);
+            string a = cut >= 0 ? text.Substring(0, cut) : text, b = cut >= 0 ? text.Substring(cut + 3) : null;
+            var ea = Ui.Label(p, a.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, x, y, w, 22, TextAnchor.MiddleLeft, 1.8f);
+            if (b == null) return;
+            float aw = UiParts.Width(ea, 1.8f);
+            Ui.Label(p, "›", UiFont.Title, 14, Ui.Gold, x + aw + 12, y, 16, 22, TextAnchor.MiddleLeft);
+            Ui.Label(p, b.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, x + aw + 40, y, w - aw - 40, 22, TextAnchor.MiddleLeft, 1.8f);
+        }
+
+        /// <summary>A rule across the column that fades out to the right, in the home's dim gold.</summary>
+        void Rule(float x, float y)
+        {
+            Ui.Grad(Root, x, y, ColW, 1, Ui.A(Ui.GoldDim, 0.7f), Ui.A(Ui.GoldDim, 0.05f), true);
+        }
+
+        /// <summary>The kanji of a results button: the home's own where it has one (戦 the map, 鎧 the Armory).</summary>
+        static string GlyphFor(string label)
+        {
+            switch (label)
+            {
+                case "Continue": return "影";
+                case "Replay": return "斬";
+                case "Retry": return "昇";
+                case "Upgrade": return "鎧";
+                case "Map": return "戦";
+                default: return "影";
+            }
+        }
 
         static void FitPic(UnityEngine.UI.RawImage pic, float w, float h)
         {

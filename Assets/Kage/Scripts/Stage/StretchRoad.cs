@@ -138,9 +138,7 @@ namespace Kage
             {
                 var g = Group(floor, "Gate" + (i + 1));
                 g.position = new Vector3((float)Data.Encounters[i].Gate + 0.45f, 0f, 0f);
-                Poly(g, "PostNear", Post(-0.28f, 0f, 0.16f, 3.3f), KMath.Hex("#0C0507"), -1050);
-                Poly(g, "PostFar", Post(0.28f, 0f, 0.16f, 3.3f), KMath.Hex("#0C0507"), -1050);
-                Poly(g, "Lintel", new[] { new Vector2(-0.5f, 3.1f), new Vector2(0.5f, 3.1f), new Vector2(0.56f, 3.3f), new Vector2(-0.56f, 3.3f) }, KMath.Hex("#0C0507"), -1050);
+                DrawGateFrame(g);
                 var barrier = new GameObject("Barrier");
                 barrier.transform.SetParent(g, false);
                 barrier.transform.localPosition = new Vector3(0f, 1.6f, 0f);
@@ -170,11 +168,24 @@ namespace Kage
             return t;
         }
 
-        static MeshRenderer Poly(Transform parent, string name, IList<Vector2> pts, Color c, int order) =>
-            MeshKit.MakeRenderer(name, parent, MeshKit.Poly(pts, c, name), MeshKit.Alpha, order);
-
-        static Vector2[] Post(float cx, float y, float halfW, float h) =>
-            new[] { new Vector2(cx - halfW, y), new Vector2(cx + halfW, y), new Vector2(cx + halfW, y + h), new Vector2(cx - halfW, y + h) };
+        static void DrawGateFrame(Transform parent)
+        {
+            Color wood = KMath.Hex("#604F58"), endGrain = KMath.Hex("#877577"), iron = KMath.Hex("#403F4A");
+            var frame = new List<(Vector2[], Color)>();
+            foreach (float x in new[] { -0.32f, 0.32f })
+            {
+                frame.Add((Silhouettes.Rect(x - 0.075f, 0.10f, x + 0.075f, 3.22f), wood));
+                frame.Add((Silhouettes.Rect(x - 0.07f, 0.12f, x - 0.041f, 3.22f), endGrain));
+                frame.Add((Silhouettes.Rect(x - 0.14f, 0f, x + 0.14f, 0.22f), iron));
+                foreach (float y in new[] { 0.76f, 2.75f, 3.01f })
+                    frame.Add((Silhouettes.Rect(x - 0.09f, y, x + 0.09f, y + 0.055f), iron));
+            }
+            frame.Add((Silhouettes.Rect(-0.48f, 2.89f, 0.48f, 2.99f), wood));
+            frame.Add((new Vector2[] { new(-0.61f, 3.3f), new(0f, 3.26f), new(0.61f, 3.3f),
+                new(0.52f, 3.15f), new(-0.52f, 3.15f) }, endGrain));
+            MeshKit.MakeRenderer("Gate frame", parent, MeshKit.PolyMulti(SceneryInk.Draw(frame, 0.018f),
+                Vector2.zero, "Gate frame"), MeshKit.Alpha, -1050);
+        }
 
     }
 }

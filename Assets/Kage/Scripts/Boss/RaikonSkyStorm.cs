@@ -102,16 +102,16 @@ namespace Kage
             float drift = (0.004f + 0.004f * _level) * dt;
             float w = view.width;
             _back.Begin(); _body.Begin(); _glow.Begin();
-            Color body = Color.Lerp(new Color(0.16f, 0.08f, 0.1f, 1f), new Color(0.22f, 0.07f, 0.09f, 1f), _level / 3f);
+            Color body = Color.Lerp(new Color(0.38f, 0.055f, 0.14f), new Color(0.60f, 0.07f, 0.15f), _level / 3f);
             for (int i = 0; i < Puffs; i++)
             {
                 _u[i] += drift;
                 if (_u[i] > 0.8f) _u[i] -= 1.6f;
                 float r = thick * _r[i] * (1f + 0.06f * Mathf.Sin(_ph[i] + _t * 0.9f));
                 Vector2 p = new(view.center.x + _u[i] * w, view.yMax - thick * (0.15f + 0.6f * _v[i]) + 0.04f * Mathf.Sin(_ph[i] * 2f + _t * 0.6f));
-                Vfx.SoftBlob(_back, p + Vector2.down * 0.05f, r * 1.35f, r * 0.75f, Vfx.CloudDark.WithA(0.9f), 0.45f, 18);
+                Vfx.SoftBlob(_back, p + Vector2.down * 0.05f, r * 1.35f, r * 0.75f, new Color(0.23f, 0.035f, 0.095f, 0.9f), 0.45f, 18);
                 Vfx.SoftBlob(_body, p, r * 1.1f, r * 0.6f, body.WithA(0.85f), 0.45f, 18);
-                Vfx.SoftBlob(_body, p + new Vector2(0f, r * 0.22f), r * 0.65f, r * 0.3f, new Color(0.3f, 0.2f, 0.22f, 0.25f), 0.2f, 14);
+                Vfx.SoftBlob(_body, p - new Vector2(0f, r * 0.22f), r * 0.8f, r * 0.23f, new Color(0.94f, 0.16f, 0.22f, 0.32f), 0.2f, 14);
             }
             // the under-glow: a dim steady red, and every flash
             float steady = 0.04f + 0.035f * _level;

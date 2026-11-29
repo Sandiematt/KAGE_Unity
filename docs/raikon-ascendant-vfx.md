@@ -73,14 +73,41 @@ crimson body inside a dark rim. A scorch decal and rising ash do the dissipation
 | Phase | Opens at | Wind on both rigs | Abilities |
 |---|---|---|---|
 | 1 — Pure Samurai | 100 % | Calm | kesaGiri, pommelKick, crimsonFlash, lowSweep, ironGuard, **sheatheCross, tsubaPress, whirlwindFeint** |
-| 2 — Storm Blade | 65 % (entry move: Storm Kindling) | Moderate Gust (2.2 m/s, gusts 2.6) | phase 1 (with the upgrades) + raijinArc, thunderStep, skySplitter, staticPalm, tempestWheel, **fulminationDrag, arcAnchor, galeSever** |
-| 3 — Lightning Ascendant | 30 % (entry move: Ascension) | Storm Gale (4.6 m/s, gusts 5.4, 1.2 gusts/s) | everything (with the upgrades) + blinkFlurry, heavensVerdict, ascendantRush, afterimageFeint, **tempestCage, zenithGuillotine, mirageSeverance** |
-| 3b — Final Overload | 12 % (entry move: Final Overload, once) | Storm Gale | as phase 3 (see "Phase 3b inheritance") |
+| 2 — Storm Blade | 80 % (entry move: Storm Kindling) | Moderate Gust (2.2 m/s, gusts 2.6) | phase 1 (with the upgrades) + raijinArc, thunderStep, skySplitter, staticPalm, tempestWheel, **fulminationDrag, arcAnchor, galeSever** |
+| 3 — Lightning Ascendant | 45 % (entry move: Ascension) | Storm Gale (4.6 m/s, gusts 5.4, 1.2 gusts/s) | everything (with the upgrades) + blinkFlurry, heavensVerdict, ascendantRush, afterimageFeint, **tempestCage, zenithGuillotine, mirageSeverance** |
+| 3b — Final Overload | 15 % (entry move: Final Overload, once) | Storm Gale | as phase 3 (see "Phase 3b inheritance") |
 
 The four SAN-107 abilities (thunderSwing, stormBreak, skyfall, redlineCounter) stay registered in their slots, but no
 phase enables them any more. The new kit replaces them. A phase's new abilities keep their weight in the random pick
 (`AbilityDef.weight`): phase 2's ×1.5, phase 3's ×2, phase 1's ×1; the expansion's nine moves are weighted a further ×1.5
 (`RaikonAscendant.ExpansionWeight`) so they come up in a playtest.
+
+**Hard-mode retune (2026-11-29, owner: "very hard", "I need to see those VFX more").** The thresholds moved to 80 / 45 / 15 %
+(the move headings below still give the original 65 / 30 / 12 %), so the lightning kits fill most of the fight. Each phase
+sets multipliers above the rank-4 sub-boss Shiden (`RaikonAscendant.Phase*` arrays):
+
+| Phase | Attack speed | Damage | Ability cooldowns | Footwork | Aggressive |
+|---|---|---|---|---|---|
+| 1 — Pure Samurai | ×1.1 | ×1.25 | ×0.65 | ×1 | no |
+| 2 — Storm Blade | ×1.14 | ×1.35 | ×0.55 | ×1.08 | yes |
+| 3 — Lightning Ascendant | ×1.2 | ×1.45 | ×0.45 | ×1.15 | yes |
+| 3b — Final Overload | ×1.2 | ×1.5 | ×0.4 | ×1.15 | yes |
+
+He also gets AI skill +0.3, ground speed ×1.35 and a run-in beyond 2.4 m (`Raikon.Def`). His strings
+chain at 65 / 82 / 93 / 97 % on a 10 / 6 / 3 / 2 frame beat. His health multiplier in `Tuning/health.json` is 1.7 (was 1.4).
+
+**Combat look (2026-11-29).** Before this, only his abilities had his effects: every ordinary blow played the generic
+spark. Now three things put his storm on screen through the whole fight:
+- `RaikonLook` (`VFX/SubBoss/Vfx.Raikon.cs`) gives every contact and guard his own effect, grown by phase. Phase 1 has a
+  white-hot star, warm metal sparks and a crimson cut, with no lightning. Phase 2 adds a crimson fork along the blow and
+  arcs crackling round the contact and along the guard. Phase 3 adds a shock ring, an arc into the floor, and scorch and a
+  shake under heavy blows.
+- `RaikonBladeTrail` draws his blade path in layers: a blood-black sheet, a crimson sheet and a white-hot edge. From
+  phase 2 a re-struck lightning line runs beside it, thicker in phase 3, and arcs come off a fast point.
+- `VFX_Raikon_Blade_Charge` plays every 5 frames through every move of his. Phase 1 gets white static. Phase 2 gets one
+  crimson arc on the blade, and phase 3 gets two plus a spark off the point.
+
+The steel colour stays reserved for the blockable tell, and none of this uses aura shapes.
 
 **Reviewing the kit in the dev arena** (`KageGame.BossReview.cs`): **F11** drops the boss just under its next phase's
 threshold, so the phase opens the way it does in a fight (entry move, wind, storm); **F12** / **Shift+F12** make the foe

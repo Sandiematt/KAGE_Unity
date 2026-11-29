@@ -1,30 +1,41 @@
+using System.Collections.Generic;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine;
 using Kage.Rules;
 
 namespace Kage
 {
-    /// <summary>Shared look of the JS overlay card (.ov-card): charcoal, a gold line on top, a dimmed screen behind.</summary>
+    /// <summary>The overlay card: a home panel (<see cref="HomeKit.Panel"/>) over the dimmed screen.</summary>
     static class OverlayKit
     {
         /// <summary>The card of an overlay; when the overlay is opening (<paramref name="enter"/>) it pops in like the JS <c>cardIn2</c> (.45 s, up and in with the pop curve).</summary>
-        public static RectTransform Card(Transform root, float x, float y, float w, float h, bool enter = false)
+        public static RectTransform Card(Transform root, float x, float y, float w, float h, bool enter = false, bool art = true)
         {
-            Ui.Box(root, 0, 0, 1600, 900, new Color(0f, 0f, 0f, 0.70f), "Dim");
-            var card = Ui.Node(root, "Card", x, y, w, h);
-            if (enter) UiFx.In(card, UiAnims.CardIn(.45f));
-            Ui.Box(card, -4, 4, w + 8, h + 4, new Color(0f, 0f, 0f, 0.45f), "Shadow");
-            Ui.Box(card, 0, 0, w, h, Ui.Charcoal);
-            Ui.Grad(card, 0, 0, w, 120, Ui.A(Ui.Acc, 0.08f), Color.clear, false);
-            Ui.Box(card, 0, 0, w, 2.5f, Ui.Gold);
-            Ui.Frame(card, 0, 0, w, h, 1.2f, Ui.A(Ui.GoldDim, 0.78f));
-            Ui.Frame(card, 4, 4, w - 8, h - 8, 1f, Ui.A(Ui.Bone, 0.04f));
-            return card;
+            HomeKit.Dim(root);
+            return HomeKit.Panel(root, x, y, w, h, enter, art, "Card");
+        }
+
+        /// <summary>The card of an overlay, centred on the 1600 x 900 stage; it never comes closer than <see cref="Margin"/> to the top or bottom.</summary>
+        public static RectTransform Centered(Transform root, float w, float h, bool enter = false, bool art = true)
+        {
+            h = Mathf.Min(h, 900f - Margin * 2f);
+            return Card(root, Mathf.Round((1600f - w) / 2f), Mathf.Round((900f - h) / 2f), w, h, enter, art);
+        }
+
+        /// <summary>The space every overlay card keeps from the top and bottom of the screen (clear of the coin and gem pills).</summary>
+        public const float Margin = 70f;
+
+        /// <summary>The overlay's way out: a home row (後, "back") along the card's foot.</summary>
+        public static NavItem CloseRow(Transform card, NavGroup nav, float x, float y, string label, System.Action onSubmit)
+        {
+            return HomeKit.Row(card, nav, "close", x, y, HomeKit.CompactWidth(card, label) + 40f, "後", label, onSubmit, compact: true);
         }
     }
 
     /// <summary>
-    /// The pause menu (JS openPause): Resume, Retry and Quit to map, with the game's settings under them. It is the same menu in
-    /// any fight; the fight is stopped (the stage world's pause) while it is open.
+    /// The pause menu (JS openPause), laid out like the home screen: on the darkened left the foe's name and the menu rows (Resume,
+    /// Retry, Controls, Quit to map) with their kanji diamonds and crimson pennant; on the right a home panel with the game's feel and
+    /// sound settings. It is the same menu in any fight; the fight is stopped (the stage world's pause) while it is open.
     /// </summary>
     public sealed class PauseOverlay : FlowPanel
     {
@@ -38,45 +49,64 @@ namespace Kage
             return base.Handle(cmd);
         }
 
+        const float CardX = 964f, CardW = 592f, CardPad = 36f, RowH = 74f;
+
         protected override void Build()
         {
             var s = C.Save;
             var stage = GameRules.Stage(C.StageId);
-            string name = stage == null ? "" : (stage.Kind == "boss" || stage.Kind == "subboss") && !string.IsNullOrEmpty(stage.Foe) ? stage.Foe : stage.Name;
-            const float x = 460, y = 40, w = 680, h = 772;
-            var card = OverlayKit.Card(Root, x, y, w, h, Fresh);
-            Ui.Label(card, "PAUSED · NORMAL", UiFont.Cond, 15, Ui.Gold, 48, 34, 560, 22, TextAnchor.MiddleLeft, 3.9f);
-            Ui.Label(card, name.ToUpperInvariant(), UiFont.TitleHeavy, 44, Ui.Bone, 48, 62, 600, 60, TextAnchor.MiddleLeft, 1f);
+            bool foe = stage != null && (stage.Kind == "boss" || stage.Kind == "subboss") && !string.IsNullOrEmpty(stage.Foe);
+            string name = stage == null ? "Paused" : foe ? stage.Foe : stage.Name;
+            string place = stage == null ? "" : GameRules.ChapterOf(stage.Id).Name + " · " + CampaignView.KindName(stage.Kind);
 
-            float by = 148;
-            UiParts.Plate(card, Nav, "resume", 48, by, 584, 62, "Resume", true, () => C.Resume());
-            UiParts.Plate(card, Nav, "retry", 48, by + 76, 584, 62, "Retry", false, () => C.Retry());
+            HomeKit.Dim(Root, 0.6f);
+            HomeKit.SideShade(Root, 720f, 0.95f);
+
+            // the left: where the fight stands, then the menu (the home's rows, 82 px apart)
+            var head = Ui.Node(Root, "Head", 64, 150, 560, 150);
+            Enter(head, UiAnims.WRise(.5f));
+            var paused = Ui.Label(head, "PAUSED", UiFont.Title, 16, Ui.Gold, 0, 0, 200, 24, TextAnchor.MiddleLeft, 1.92f);
+            float pw = UiParts.Width(paused, 1.92f);
+            Ui.Label(head, "›", UiFont.Title, 16, Ui.Gold, pw + 14, 0, 20, 24, TextAnchor.MiddleLeft);
+            Ui.Label(head, place.ToUpperInvariant(), UiFont.Title, 16, Ui.Gold, pw + 48, 0, 480, 24, TextAnchor.MiddleLeft, 1.92f);
+            var nm = Ui.Label(head, name, UiFont.Mincho, 60, Ui.Bone, -2, 26, 600, 80, TextAnchor.MiddleLeft);
+            var sh = nm.gameObject.AddComponent<UnityEngine.UI.Shadow>();
+            sh.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            sh.effectDistance = new Vector2(0f, -2.5f);
+            if (foe && !string.IsNullOrEmpty(stage.FoeTitle)) Ui.Label(head, stage.FoeTitle.ToUpperInvariant(), UiFont.Title, 15, Ui.Muted, 0, 108, 560, 22, TextAnchor.MiddleLeft, 3f);
+
+            float ry = 330f;
+            HomeKit.Row(Root, Nav, "resume", 40, ry, 380, "戦", "Resume", () => C.Resume(), enter: Fresh, delay: 0f);
+            HomeKit.Row(Root, Nav, "retry", 40, ry + 82, 380, "昇", "Retry", () => C.Retry(), enter: Fresh, delay: .05f);
             // the JS pause menu has a Controls button between Restart and Quit
-            UiParts.Plate(card, Nav, "controls", 48, by + 152, 584, 62, "Controls", false, () => flow.OpenControls());
-            UiParts.Plate(card, Nav, "quit", 48, by + 228, 584, 62, "Quit to map", false, () => C.QuitToMap());
+            HomeKit.Row(Root, Nav, "controls", 40, ry + 164, 380, "武", "Controls", () => flow.OpenControls(), enter: Fresh, delay: .1f);
+            HomeKit.Row(Root, Nav, "quit", 40, ry + 246, 380, "後", "Quit to map", () => C.QuitToMap(), enter: Fresh, delay: .15f);
+            UiParts.Keys(Root, 64, 806, new[] { "ENTER", "Select" }, new[] { "ESC", "Resume" }, new[] { "← / →", "Change" });
 
-            float ry = by + 228 + 62 + 30;
-            Ui.Box(card, 48, ry - 8, 584, 1, Ui.Hair);
-            ry += 4;
-            SettingRow(card, ref ry, "Screen Shake", "Camera shake on heavy impacts", "shake", new[] { "Full", "Half", "Off" }, Idx(new[] { "full", "half", "off" }, s.settings.shake),
-                i => C.UpdateSettings(v => v.shake = new[] { "full", "half", "off" }[i]));
-            SettingRow(card, ref ry, "Reduced Flashing", "Soft dim instead of inverted frames", "flash", new[] { "Off", "On" }, s.settings.reduceFlash ? 1 : 0, i => C.UpdateSettings(v => v.reduceFlash = i == 1));
-            SettingRow(card, ref ry, "Sound Effects", "", "sound", new[] { "On", "Off" }, s.settings.sound ? 0 : 1, i => C.UpdateSettings(v => v.sound = i == 0));
-            SettingRow(card, ref ry, "Music", "", "music", new[] { "On", "Off" }, s.settings.music ? 0 : 1, i => C.UpdateSettings(v => v.music = i == 0));
+            // the right: the settings in a home panel, where the home has its Continue card
+            const int Rows = 4;
+            float top = 136f;
+            float h = top + Rows * RowH + 28f;
+            var card = HomeKit.Panel(Root, CardX, 450f - h / 2f + 20f, CardW, h, Fresh);
+            HomeKit.Header(card, CardPad, 30, "Settings", "In battle", "Feel & Sound", 34, CardW - CardPad * 2);
+            float w = CardW - CardPad * 2, y = top;
+            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Screen Shake", "Camera shake on heavy impacts", "shake", new[] { "Full", "Half", "Off" },
+                Idx(new[] { "full", "half", "off" }, s.settings.shake), i => C.UpdateSettings(v => v.shake = new[] { "full", "half", "off" }[i]), true);
+            y += RowH;
+            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Reduced Flashing", "A soft dim, not inverted frames", "flash", new[] { "Off", "On" },
+                s.settings.reduceFlash ? 1 : 0, i => C.UpdateSettings(v => v.reduceFlash = i == 1), true);
+            y += RowH;
+            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Sound Effects", "", "sound", new[] { "On", "Off" },
+                s.settings.sound ? 0 : 1, i => C.UpdateSettings(v => v.sound = i == 0), true);
+            y += RowH;
+            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Music", "", "music", new[] { "On", "Off" },
+                s.settings.music ? 0 : 1, i => C.UpdateSettings(v => v.music = i == 0), false);
         }
 
         static int Idx(string[] values, string v)
         {
             int i = System.Array.IndexOf(values, v);
             return i < 0 ? 0 : i;
-        }
-
-        void SettingRow(Transform card, ref float y, string label, string hint, string key, string[] opts, int active, System.Action<int> pick)
-        {
-            Ui.Label(card, label.ToUpperInvariant(), UiFont.Cond, 16, Ui.Bone, 48, y, 300, 22, TextAnchor.MiddleLeft, 2.4f);
-            if (!string.IsNullOrEmpty(hint)) Ui.Label(card, hint, UiFont.Body, 12, Ui.Muted, 48, y + 22, 300, 18, TextAnchor.UpperLeft);
-            UiParts.Seg(card, Nav, key, 632, y - 6, opts, active, pick);
-            y += 56;
         }
     }
 
@@ -95,18 +125,21 @@ namespace Kage
 
         protected override void Build()
         {
-            const float x = 480, y = 286, w = 640, h = 328;
-            var card = OverlayKit.Card(Root, x, y, w, h, Fresh);
-            Ui.Label(card, "CONFIRM", UiFont.Cond, 15, Ui.Gold, 40, 28, 400, 22, TextAnchor.MiddleLeft, 3.9f);
-            Ui.Label(card, "Turn dev mode off?", UiFont.TitleHeavy, 36, Ui.Bone, 40, 54, 560, 48, TextAnchor.MiddleLeft);
-            Ui.Box(card, 40, 118, 3, 66, Ui.Acc);
-            Ui.Label(card, "The real economy starts from a fresh save: the dev save's progress, coins and unlocked items are lost.", UiFont.Body, 17, Ui.Muted, 56, 118, 544, 72, TextAnchor.UpperLeft, 0, true, 1.35f);
-            UiParts.Plate(card, Nav, "yes", 40, 226, 270, 58, "Yes, start fresh", true, () => C.ConfirmDevOff());
-            UiParts.Plate(card, Nav, "cancel", 330, 226, 270, 58, "Cancel", false, () => C.CancelDevOff());
+            const float w = 700, h = 352, pad = 44;
+            var card = OverlayKit.Centered(Root, w, h, Fresh);
+            float y = HomeKit.Header(card, pad, 34, "Confirm", "Dev mode", "Turn dev mode off?", 36, w - pad * 2);
+            Ui.Box(card, pad, y + 14, 3, 60, Ui.Acc);
+            Ui.Label(card, "The real economy starts from a fresh save: the dev save's progress, coins and unlocked items are lost.", UiFont.Body, 17, Ui.Bone, pad + 18, y + 12, w - pad * 2 - 30, 70, TextAnchor.UpperLeft, 0, true, 1.35f);
+            float by = h - 40 - 52;
+            HomeKit.Row(card, Nav, "yes", pad - 6, by, HomeKit.CompactWidth(card, "Yes, start fresh") + 40f, "設", "Yes, start fresh", () => C.ConfirmDevOff(), compact: true);
+            HomeKit.Row(card, Nav, "cancel", w / 2f + 20, by, HomeKit.CompactWidth(card, "Cancel") + 60f, "後", "Cancel", () => C.CancelDevOff(), compact: true);
         }
     }
 
-    /// <summary>The controls guide (JS openHelp): what each key and gamepad button does in a fight and in the menus.</summary>
+    /// <summary>
+    /// The controls guide (JS openHelp): what each key and gamepad button does in a fight, in the menus and in a story scene. The fight
+    /// rows are read from <see cref="KeyBindings"/>, the table the fight itself reads, so the guide cannot drift from the real controls.
+    /// </summary>
     public sealed class ControlsOverlay : FlowPanel
     {
         public ControlsOverlay(GameFlow flow, RectTransform stage) : base(flow, stage, "Controls") { }
@@ -119,48 +152,169 @@ namespace Kage
             return base.Handle(cmd);
         }
 
-        protected override void Build()
-        {
-            const float x = 320, y = 44, w = 960, h = 812;
-            var card = OverlayKit.Card(Root, x, y, w, h, Fresh);
-            Ui.Label(card, "CONTROLS GUIDE", UiFont.Cond, 15, Ui.Gold, 48, 28, 400, 22, TextAnchor.MiddleLeft, 3.9f);
-            Ui.Label(card, "Every move in one place", UiFont.TitleHeavy, 34, Ui.Bone, 48, 52, 700, 46, TextAnchor.MiddleLeft);
-            Ui.Box(card, 48, 108, w - 96, 1, Ui.Hair);
+        // a home panel 1360 wide: three columns (keyboard and gamepad in a fight; the menus and story scenes), the way out along the foot
+        const float W = 1360f, Pad = 48f, ColGap = 40f, LabelW = 112f, Pitch = 32f, HeadH = 36f, SectionGap = 22f;
+        const float TopY = 136f;
 
-            // Top row: Keyboard fight (9 rows: y 124..437) and Gamepad fight (7 rows: y 124..375) side by side
-            Column(card, 48, 124, 412, 136, "Keyboard · fight", new[]
+        static string Join(List<string> parts) { return string.Join("  ·  ", parts.ToArray()); }
+
+        /// <summary>The keyboard keys of an action as the guide shows them ("J  ·  Z"; both Shift keys are one "Shift").</summary>
+        public static string Keys(GameAction a)
+        {
+            var parts = new List<string>();
+            foreach (var k in KeyBindings.Label(a, InputDeviceKind.Keyboard).Split(new[] { " / " }, System.StringSplitOptions.RemoveEmptyEntries))
             {
-                new[] { "Move", "A  D  ·  ←  →" }, new[] { "Jump", "W  ·  Space  ·  ↑" }, new[] { "Crouch", "S  ·  ↓" },
-                new[] { "Punch", "J" }, new[] { "Kick", "K" }, new[] { "Katana", "L" }, new[] { "Shadow art", "I   (full meter: ↓ + I)" },
-                new[] { "Dash", "Shift" }, new[] { "Pause", "Esc  ·  P" },
-            });
-            Column(card, 500, 124, 412, 136, "Gamepad · fight", new[]
-            {
-                new[] { "Move", "Stick  ·  D-pad" }, new[] { "Punch", "West (X)" }, new[] { "Kick", "South (A)" }, new[] { "Katana", "North (Y)" },
-                new[] { "Shadow art", "East (B)  ·  RB" }, new[] { "Dash", "LB  ·  LT  ·  RT" }, new[] { "Pause", "Start" },
-            });
-            // Bottom section cleanly separated below both fight columns (y 462..656, zero overlap with Keyboard Pause row)
-            Column(card, 48, 462, w - 96, 180, "Menus", new[]
-            {
-                new[] { "Move", "Arrows  ·  W A S D  ·  D-pad  ·  Stick" }, new[] { "Choose", "Enter  ·  Space  ·  J  ·  A" },
-                new[] { "Back", "Esc  ·  K  ·  B" }, new[] { "Chapter / Tab", "Q / E  ·  LB / RB" }, new[] { "Mouse", "Hover to focus, click to choose" },
-            });
-            UiParts.Plate(card, Nav, "close", 48, 722, w - 96, 58, "Got it", true, () => flow.CloseControls());
+                string name = k == "Right Shift" ? "Shift" : k == "Num Enter" ? "Enter" : k;
+                if (!parts.Contains(name)) parts.Add(name);
+            }
+            return Join(parts);
         }
 
-        static void Column(Transform card, float x, float y, float width, float labelW, string head, string[][] rows)
+        /// <summary>The gamepad buttons of an action by their Xbox names ("RB  ·  RT"); the PlayStation symbols are not in the guide's font.</summary>
+        public static string Buttons(GameAction a)
         {
-            Ui.Diamond(card, x + 4.5f, y + 11, 6.4f, Ui.Acc, Ui.Acc, 0);
-            Ui.Label(card, head.ToUpperInvariant(), UiFont.Cond, 15, Ui.Gold, x + 20, y, width - 20, 22, TextAnchor.MiddleLeft, 3f);
-            float ry = y + 34;
+            var parts = new List<string>();
+            foreach (var b in KeyBindings.ButtonsOf(a))
+            {
+                string name;
+                switch (b)
+                {
+                    case GamepadButton.West: name = "X"; break;
+                    case GamepadButton.South: name = "A"; break;
+                    case GamepadButton.North: name = "Y"; break;
+                    case GamepadButton.East: name = "B"; break;
+                    case GamepadButton.RightShoulder: name = "RB"; break;
+                    case GamepadButton.RightTrigger: name = "RT"; break;
+                    case GamepadButton.LeftShoulder: name = "LB"; break;
+                    case GamepadButton.LeftTrigger: name = "LT"; break;
+                    case GamepadButton.Select: name = "View"; break;
+                    case GamepadButton.Start: name = "Start"; break;
+                    default: name = b.ToString(); break;
+                }
+                if (!parts.Contains(name)) parts.Add(name);
+            }
+            return Join(parts);
+        }
+
+        /// <summary>The keyboard rows of a fight, in the order the guide lists them.</summary>
+        public static string[][] KeyboardRows()
+        {
+            string art = KeyBindings.ShortLabel(GameAction.Special, InputDeviceKind.Keyboard);
+            return new[]
+            {
+                new[] { "Move", "A  D  ·  ←  →" },
+                new[] { "Jump", Keys(GameAction.Jump) },
+                new[] { "Crouch", Keys(GameAction.Down) },
+                new[] { "Punch", Keys(GameAction.Punch) },
+                new[] { "Kick", Keys(GameAction.Kick) },
+                new[] { "Katana", Keys(GameAction.Weapon) },
+                new[] { "Shadow art", Keys(GameAction.Special) + "     full meter: ↓ + " + art },
+                new[] { "Guard", Keys(GameAction.Guard) + "     low: ↓ + guard" },
+                new[] { "Dash", Keys(GameAction.Dash) },
+                new[] { "Pause", "Esc  ·  P" },
+            };
+        }
+
+        /// <summary>The gamepad rows of a fight, in the keyboard's order.</summary>
+        public static string[][] GamepadRows()
+        {
+            string art = Buttons(GameAction.Special);
+            return new[]
+            {
+                new[] { "Move", "Stick  ·  D-pad" },
+                new[] { "Jump", "Stick ↑  ·  D-pad ↑" },
+                new[] { "Crouch", "Stick ↓  ·  D-pad ↓" },
+                new[] { "Punch", Buttons(GameAction.Punch) },
+                new[] { "Kick", Buttons(GameAction.Kick) },
+                new[] { "Katana", Buttons(GameAction.Weapon) },
+                new[] { "Shadow art", art + "     full meter: ↓ + " + art },
+                new[] { "Guard", Buttons(GameAction.Guard) + "     low: ↓ + guard" },
+                new[] { "Dash", Buttons(GameAction.Dash) },
+                new[] { "Pause", "Start" },
+            };
+        }
+
+        protected override void Build()
+        {
+            var kb = KeyboardRows();
+            var gp = GamepadRows();
+            var menus = new[]
+            {
+                new[] { "Move", "Arrows  ·  WASD  ·  D-pad  ·  Stick" },
+                new[] { "Choose", "Enter  ·  Space  ·  J  ·  A" },
+                new[] { "Back", "Esc  ·  Backspace  ·  K  ·  B" },
+                new[] { "Chapter / Tab", "Q  E  ·  LB  RB" },
+                new[] { "Mouse", NoteMark + "Hover to focus, click to choose" },
+            };
+            var story = new[]
+            {
+                new[] { "Next line", Keys(GameAction.Confirm) + "  ·  " + Buttons(GameAction.Confirm) },
+                new[] { "Or", NoteMark + "Any attack finishes the line" },
+                new[] { "Skip scene", Keys(GameAction.SkipScene) + "  ·  " + Buttons(GameAction.SkipScene) },
+            };
+            int fightRows = Mathf.Max(kb.Length, gp.Length);
+            float colH = HeadH + fightRows * Pitch;
+            float storyY = TopY + HeadH + menus.Length * Pitch + SectionGap;
+            float btnY = TopY + Mathf.Max(colH, storyY - TopY + HeadH + story.Length * Pitch) + 26f;
+            float h = btnY + 52f + 34f;
+
+            var card = OverlayKit.Centered(Root, W, h, Fresh);
+            HomeKit.Header(card, Pad, 30, "Codex", "Controls", "Every move in one place", 36, 800f);
+            float colW = (W - Pad * 2 - ColGap * 2) / 3f;
+            float x1 = Pad, x2 = Pad + colW + ColGap, x3 = Pad + (colW + ColGap) * 2;
+            // faint rules down the two gutters
+            Ui.Box(card, x2 - ColGap / 2f, TopY + 2, 1, btnY - TopY - 26f, Ui.A(HomeKit.Edge, 0.22f));
+            Ui.Box(card, x3 - ColGap / 2f, TopY + 2, 1, btnY - TopY - 26f, Ui.A(HomeKit.Edge, 0.22f));
+
+            Column(card, x1, TopY, colW, "Keyboard · fight", kb);
+            Column(card, x2, TopY, colW, "Gamepad · fight", gp);
+            Column(card, x3, TopY, colW, "Menus", menus);
+            Column(card, x3, storyY, colW, "Story scenes", story);
+            OverlayKit.CloseRow(card, Nav, Pad - 6, btnY, "Got it", () => flow.CloseControls());
+        }
+
+        /// <summary>A row value that starts with this is a plain note, not keys.</summary>
+        const string NoteMark = "~";
+
+        static void Column(Transform card, float x, float y, float width, string head, string[][] rows)
+        {
+            HomeKit.Section(card, x, y, width, head);
+            float ry = y + HeadH;
             for (int i = 0; i < rows.Length; i++)
             {
                 var r = rows[i];
-                Ui.Label(card, r[0], UiFont.Body, 16, Ui.Muted, x, ry, labelW, 25, TextAnchor.MiddleLeft);
-                Ui.Label(card, r[1], UiFont.Cond, 17, Ui.Bone, x + labelW, ry, width - labelW, 25, TextAnchor.MiddleLeft, 1f);
-                if (i + 1 < rows.Length) Ui.Box(card, x, ry + 28, width, 1, Ui.Hair);
-                ry += 31;
+                Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, LabelW, Pitch - 6, TextAnchor.MiddleLeft);
+                // the keys as caps, then any note after them ("full meter: ↓ + I") in muted text
+                string value = r[1], note = null;
+                if (value.StartsWith(NoteMark)) { note = value.Substring(NoteMark.Length); value = ""; }
+                else
+                {
+                    int cut = value.IndexOf("     ", System.StringComparison.Ordinal);
+                    if (cut >= 0) { note = value.Substring(cut).Trim(); value = value.Substring(0, cut); }
+                }
+                float cx = x + LabelW;
+                foreach (var key in value.Split(new[] { "  ·  " }, System.StringSplitOptions.RemoveEmptyEntries))
+                    cx += Cap(card, cx, ry + 1, key.Trim()) + 6f;
+                if (note != null) Ui.Label(card, note, UiFont.Body, 14, Ui.A(Ui.Bone, note.Length > 24 ? 0.82f : 0.6f), cx + (value.Length > 0 ? 6f : 0f), ry, x + width - cx, Pitch - 6, TextAnchor.MiddleLeft);
+                if (i + 1 < rows.Length) Ui.Grad(card, x, ry + Pitch - 4, width, 1, Ui.A(Ui.GoldDim, 0.35f), Ui.A(Ui.GoldDim, 0.04f), true);
+                ry += Pitch;
             }
         }
+
+        /// <summary>One key as a cap (the home's key hints): a dark box, a warm frame and a gold foot. Returns its width.</summary>
+        static float Cap(Transform card, float x, float y, string key)
+        {
+            var t = Ui.Label(card, key, UiFont.Cond, 15, Ui.Bone, x + 9, y, 200, CapH, TextAnchor.MiddleLeft, 1f);
+            float w = Mathf.Max(CapH, UiParts.Width(t, 1f) + 18f);
+            t.rectTransform.sizeDelta = new Vector2(w - 18f, CapH);
+            if (w == CapH) { t.alignment = TextAnchor.MiddleCenter; t.rectTransform.anchoredPosition = new Vector2(x, -y); t.rectTransform.sizeDelta = new Vector2(w, CapH); }
+            var bg = Ui.Box(card, x, y, w, CapH, Ui.PanelA(0.9f));
+            bg.transform.SetSiblingIndex(t.transform.GetSiblingIndex());
+            Ui.Box(card, x, y + CapH - 2, w, 2, Ui.A(Ui.Gold, 0.6f));
+            Ui.Frame(card, x, y, w, CapH, 1, Ui.A(HomeKit.Edge, 0.55f));
+            return w;
+        }
+
+        const float CapH = 24f;
     }
 }

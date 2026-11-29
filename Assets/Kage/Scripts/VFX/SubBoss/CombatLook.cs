@@ -44,6 +44,7 @@ namespace Kage
                 [Garan.Id] = new GaranLook(),
                 [Hisame.Id] = new HisameLook(),
                 [Shiden.Id] = new ShidenLook(),
+                [Raikon.Id] = new RaikonLook(),         // the Act I boss: crimson lightning on every blade path and contact, grown by phase
             };
         }
 

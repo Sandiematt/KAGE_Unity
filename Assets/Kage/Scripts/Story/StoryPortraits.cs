@@ -58,9 +58,9 @@ namespace Kage
             return t;
         }
 
-        /// <summary>The character a rig portrait draws: the fight catalog's, or a speaker who never fights (the Survivor, SAN-136).</summary>
+        /// <summary>The character a rig portrait draws: the fight catalog's, or a speaker who never fights (the Survivor, checkpoint NPCs).</summary>
         public static CharacterDef DefOf(string characterId) =>
-            CharacterCatalog.Get(characterId) ?? (characterId == Survivor.Id ? Survivor.Def() : null);
+            CharacterCatalog.Get(characterId) ?? (characterId == Survivor.Id ? Survivor.Def() : CheckpointNpc.TryDef(characterId));
 
         /// <summary>True for a speaker heard over the radio (<see cref="SpeakerTextStyle.Radio"/>): the dialogue box tints the portrait.</summary>
         public bool IsRadio(string speakerId) => _script?.Speaker(speakerId)?.style == SpeakerTextStyle.Radio;

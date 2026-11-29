@@ -93,7 +93,7 @@ namespace Kage.Tests
             var b = BossCatalog.Get(Raikon.Id);
             Assert.AreEqual(4, b.Count);
             CollectionAssert.AreEqual(new[] { "Pure Samurai", "Storm Blade", "Lightning Ascendant", "Final Overload" }, b.phases.Select(p => p.name).ToArray());
-            CollectionAssert.AreEqual(new[] { 1f, 0.65f, 0.30f, 0.12f }, b.phases.Select(p => p.at).ToArray());
+            CollectionAssert.AreEqual(new[] { 1f, 0.80f, 0.45f, 0.15f }, b.phases.Select(p => p.at).ToArray());
             CollectionAssert.AreEquivalent(RaikonAscendant.Phase1, b.phases[0].abilities);
             CollectionAssert.AreEquivalent(RaikonAscendant.Phase1.Concat(RaikonAscendant.Phase2Adds), b.phases[1].abilities);
             CollectionAssert.AreEquivalent(RaikonAscendant.AllIds, b.phases[2].abilities);
@@ -105,8 +105,17 @@ namespace Kage.Tests
             Assert.AreSame(RaikonAscendant.StormKindling, b.phases[1].enterMove);
             Assert.AreSame(RaikonAscendant.Ascension, b.phases[2].enterMove);
             Assert.AreSame(RaikonAscendant.FinalOverload, b.phases[3].enterMove);
-            Assert.IsFalse(b.phases[0].aggressive || b.phases[1].aggressive);
-            Assert.IsTrue(b.phases[2].aggressive && b.phases[3].aggressive, "the last phase is high tempo");
+            Assert.IsFalse(b.phases[0].aggressive, "Pure Samurai reads his tells");
+            Assert.IsTrue(b.phases[1].aggressive && b.phases[2].aggressive && b.phases[3].aggressive, "the storm phases are high tempo (2026-11-29)");
+            for (int i = 1; i < b.Count; i++)
+            {
+                Assert.GreaterOrEqual(b.phases[i].moveRateMul, b.phases[i - 1].moveRateMul, "each phase attacks at least as fast as the last");
+                Assert.GreaterOrEqual(b.phases[i].damageMul, b.phases[i - 1].damageMul);
+                Assert.LessOrEqual(b.phases[i].cooldownMul, b.phases[i - 1].cooldownMul, "and brings its kit round at least as often");
+            }
+            Assert.Greater(Raikon.Def().aiSkill, SubBossTier.Shiden.skill, "a sharper brain than the rank-4 sub-boss");
+            Assert.Less(b.phases[0].cooldownMul, SubBossTier.Shiden.cooldown1, "and his kit comes round faster from the first phase");
+            Assert.Greater(b.phases[1].damageMul, SubBossTier.Shiden.damage1);
 
             Assert.IsTrue(b.phases[0].wind.Value.IsCalm, "phase 1: calm");
             float gust = b.phases[1].wind.Value.steady.magnitude, gale = b.phases[2].wind.Value.steady.magnitude;
@@ -430,7 +439,8 @@ namespace Kage.Tests
             Assert.AreEqual(RaikonAscendant.AfterimageFeint, raikon.ForcedMove, "the fourth");
             Run(loop, 1);
             Assert.AreEqual(RaikonAscendant.AfterimageFeint, raikon.move);
-            Assert.Greater(raikon.AbilityCooldownLeft(RaikonAscendant.AfterimageFeintId), 500, "and it cools down");
+            Assert.Greater(raikon.AbilityCooldownLeft(RaikonAscendant.AfterimageFeintId), RaikonAscendant.FeintCooldown * 60f * RaikonAscendant.PhaseCooldown[2] - 10f,
+                "and it cools down (phase 3's cooldown multiplier on it)");
         }
 
         [Test]
@@ -505,6 +515,23 @@ namespace Kage.Tests
             Assert.AreEqual(HitResult.Blocked, kage.ReceiveHit(Blow(raikon, kage, plain)), "a plain cut is guarded");
             Run(loop, 30);
             Assert.AreEqual(HitResult.Hit, kage.ReceiveHit(Blow(raikon, kage, w)), "the iaijutsu goes through the held guard");
+        }
+
+        [Test]
+        public void Every_move_of_his_carries_the_blade_charge_and_his_blows_have_their_own_look()
+        {
+            Raikon.Def();
+            Assert.Contains(RaikonAscendant.BladeChargeCue, RaikonAscendant.CueIds);
+            int n = 0;
+            foreach (var fi in typeof(RaikonAscendant).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            {
+                if (fi.GetValue(null) is not MoveDef m) continue;
+                n++;
+                int charges = m.cues.Count(c => c.cue == RaikonAscendant.BladeChargeCue);
+                Assert.AreEqual((m.total - 1 + RaikonAscendant.BladeChargeStep - 1) / RaikonAscendant.BladeChargeStep, charges, m.id + ": the storm on the blade all through, once");
+            }
+            Assert.Greater(n, 30, "the whole kit, the expansion and the phase shifts");
+            Assert.IsInstanceOf<RaikonLook>(CombatLook.For(Raikon.Id), "his blade path and contacts are his own, not the generic spark");
         }
     }
 }

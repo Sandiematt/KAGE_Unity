@@ -53,6 +53,7 @@ namespace Kage
         RectTransform canvasRoot;
         ScreenWipe wipe;
         SplashPanel splash;
+        MenuMusic music;
         readonly MenuInput input = new MenuInput();
         readonly List<MenuCommand> commands = new List<MenuCommand>();
         Vector2 lastMouse;
@@ -92,6 +93,8 @@ namespace Kage
             profile = new ProfileOverlay(this, Stage);
             toasts = ToastLayer.Create(Stage);
             Controller.Toasted += (e, t, red) => toasts.Show(e, t, red);
+            music = MenuMusic.Create(transform);
+            music.Held = splash != null;
             Sync();
         }
 
@@ -116,7 +119,7 @@ namespace Kage
             canvasRoot = (RectTransform)go.transform;
             // over the stage: the ink wipe between screens and, on a real start, the opening splash
             wipe = ScreenWipe.Create(canvasRoot);
-            if (showSplash) splash = SplashPanel.Create(canvasRoot);
+            if (showSplash) splash = SplashPanel.Create(canvasRoot, Controller.Save.settings.sound);
         }
 
         /// <summary>The opening splash while it is up (null when the flow opened on the title).</summary>
@@ -223,7 +226,11 @@ namespace Kage
             Overlay(trophies, info == InfoView.Trophies);
             Overlay(profile, info == InfoView.Profile);
             if (World != null && scr == FlowScreen.Stage) World.Paused = c.Paused;
+            if (music != null) music.Want(c.Save.settings.music ? MenuMusic.LevelOn(scr) : 0f);
         }
+
+        /// <summary>The menu theme on the title and the act select.</summary>
+        public MenuMusic Music { get { return music; } }
 
         /// <summary>A still copy of a screen: what stays on show under the wipe's stroke until it covers the screen.</summary>
         GameObject MakeGhost(FlowPanel old)
@@ -338,6 +345,8 @@ namespace Kage
 
         void Update()
         {
+            // the splash has only its slash sounds: the menu theme waits until it is dismissed
+            if (music != null) music.Held = splash != null && splash.Active;
             // the splash takes the first press (any key, click or button); the menu hears nothing until it is open
             if (splash != null && splash.Active) return;
             commands.Clear();

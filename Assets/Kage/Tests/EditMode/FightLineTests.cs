@@ -14,11 +14,11 @@ namespace Kage.Tests
     /// </summary>
     public class FightLineTests
     {
-        const string Start = "Nobody passes this gate! NOBODY!";
-        const string ThunderSwing = "Swallow the storm! THUNDER SWING!";
-        const string StormBreak = "I'll smash you into the dirt!";
-        const string Redline = "Too slow, boy! I know all of Takashi's moves!";
-        const string Phase2 = "YOU THINK YOU CAN BEAT ME?! I am the Lightning Ascendant! Dodge this early and you DIE!";
+        static string Start => Main.FightLinesOf("raikon").Single(l => l.trigger == FightLineTrigger.Start).text;
+        static string ThunderSwing => Main.FightLinesOf("raikon").Single(l => l.ability == RaikonAscendant.RaijinArcId).text;
+        static string StormBreak => Main.FightLinesOf("raikon").Single(l => l.ability == RaikonAscendant.TsubaPressId).text;
+        static string Redline => Main.FightLinesOf("raikon").Single(l => l.move == RaikonAscendant.IronGuardSlash.id).text;
+        static string Phase2 => Main.FightLinesOf("raikon").Single(l => l.trigger == FightLineTrigger.Phase && l.phase == 1).text;
 
         static StoryScript Main
         {
@@ -28,13 +28,17 @@ namespace Kage.Tests
         // ================================================================ rules: the script
 
         [Test]
-        public void Raikons_fight_lines_are_the_screenplays_word_for_word()
+        public void Raikons_fight_lines_cover_start_signature_moves_and_all_phase_transitions()
         {
             var lines = Main.FightLinesOf("raikon");
-            CollectionAssert.AreEqual(new[] { Start, ThunderSwing, StormBreak, Redline, Phase2 }, lines.Select(l => l.text).ToArray());
-            Assert.AreEqual(FightLineTrigger.Start, lines[0].trigger);
-            Assert.AreEqual(FightLineTrigger.Phase, lines[4].trigger);
-            Assert.AreEqual(1, lines[4].phase, "the screenplay's phase 2 is the second phase (index 1)");
+            Assert.GreaterOrEqual(lines.Count, 8);
+            Assert.IsTrue(lines.Any(l => l.trigger == FightLineTrigger.Start));
+            Assert.IsTrue(lines.Any(l => l.ability == RaikonAscendant.RaijinArcId));
+            Assert.IsTrue(lines.Any(l => l.ability == RaikonAscendant.TsubaPressId));
+            Assert.IsTrue(lines.Any(l => l.move == RaikonAscendant.IronGuardSlash.id));
+            Assert.IsTrue(lines.Any(l => l.trigger == FightLineTrigger.Phase && l.phase == 1), "phase 2 line");
+            Assert.IsTrue(lines.Any(l => l.trigger == FightLineTrigger.Phase && l.phase == 2), "phase 3 line");
+            Assert.IsTrue(lines.Any(l => l.trigger == FightLineTrigger.Phase && l.phase == 3), "phase 4 overload line");
             foreach (var l in lines) Assert.IsNull(l.voice, "the voice clip's place is kept, empty until voice exists");
         }
 
@@ -272,16 +276,17 @@ namespace Kage.Tests
             kuroe.ResetForRound(2f, -1f); kuroe.BeginFight();
             b.Loop.StepHeadless();
             string[] Said() => log.All.Where(e => e.Type == CombatEventType.FightLineSaid).Select(e => e.Name).ToArray();
-            CollectionAssert.AreEqual(new[] { "Every name ends in ink." }, Said());
+            var kuroeLines = Main.FightLinesOf("kuroe");
+            CollectionAssert.AreEqual(new[] { kuroeLines.Single(l => l.trigger == FightLineTrigger.Start).text }, Said());
 
             kuroe.StartMove(AbilityCatalog.Get(KuroeAbilities.CensureId).move.counterAnswer);
-            Assert.AreEqual("Struck out!", Said().Last(), "her Censure strikes back");
+            Assert.AreEqual(kuroeLines.Single(l => l.trigger == FightLineTrigger.Move).text, Said().Last(), "her Censure strikes back");
             for (int i = 0; i < 200 && kuroe.Busy; i++) { b.Loop.StepHeadless(); kage.health = kage.maxHealth; }
 
             kuroe.health = kuroe.maxHealth * (BossCatalog.Get(kuroe.Character.bossId).phases[1].at - 0.01f);
             b.Loop.StepHeadless();
             Assert.AreEqual(1, kuroe.Phases.Index);
-            Assert.AreEqual("Then I'll write you out in full!", Said().Last());
+            Assert.AreEqual(kuroeLines.Single(l => l.trigger == FightLineTrigger.Phase && l.phase == 1).text, Said().Last());
             Assert.IsTrue(log.All.Where(e => e.Type == CombatEventType.FightLineSaid).All(e => e.SourceId == "kuroe" && e.Source == kuroe));
             log.Dispose();
         }

@@ -24,6 +24,10 @@ namespace Kage
             d.moveRate = 1f / WeaponStats.Combat(d.weaponId, 1).speed;    // raikon_tachi's JS speed (40 against Onikiri's 35) would shorten every tell: his moves play as authored
             d.bladeLength = RaikonPartSet.PaintedBladeLength;             // his hit line is his painted blade, not the family's 1.5 m (SAN-107)
             d.colors = new FighterColors(KMath.Hex("#FF4A3C"), KMath.Hex("#FFE2DC"), KMath.Hex("#7A0E14"));
+            // the final boss of Act I fights above the sub-boss ladder (2026-11-29): a sharper brain (quicker reads and guards), and he runs the gap down
+            d.aiSkill = RaikonAscendant.AiSkill;
+            d.groundSpeedMul = 1.35f;
+            d.runInBeyond = 2.4f;
             RaikonAbilities.Register(d.bodyScale);
             // the Lightning Ascendant's kit (RaikonAscendant): its slots follow the four SAN-107 ones, which no phase enables any more
             foreach (var id in RaikonAscendant.AllIds) if (!d.abilities.Contains(id)) d.abilities.Add(id);

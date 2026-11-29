@@ -91,7 +91,8 @@ namespace Kage
             UiParts.Pips(pipsHolder, 1536 - UiParts.Width(eye, 3.6f) - 14 - 76, 118, lit);
             Enter(pipsHolder, UiAnims.WRise(.6f, .08f));
             string title = stretch ? stage.Name : (stage.Foe ?? (foe != null ? foe.Name : stage.Name));
-            string sub = stretch ? ch.Place : (stage.FoeTitle ?? (foe != null ? foe.Title : ""));
+            // a stretch names where it is fought (the stage's location, not the chapter's region), a foe his title
+            string sub = stretch ? (Screenplay.TryLocationOf(stage.Id, out var location) ? Screenplay.NameOf(location) : ch.Place) : (stage.FoeTitle ?? (foe != null ? foe.Title : ""));
             var titleLabel = Ui.Label(Root, title, UiFont.Mincho, 50, Ui.Bone, 856, 136, 680, 66, TextAnchor.MiddleRight);
             Soften(titleLabel);
             Enter(titleLabel.transform, UiAnims.WRise(.6f, .08f));
@@ -161,17 +162,30 @@ namespace Kage
 
         // ---------------- dock ----------------
 
+        /// <summary>
+        /// The weapons the row offers, in the Armory's order (<see cref="ArmoryView.OrderWeapons"/>): the starter first, then tier by
+        /// tier from common to legendary, so the legendary weapons are always the last cards.
+        /// </summary>
+        public static List<JsWeapon> OwnedWeapons(SaveData save)
+        {
+            var items = new List<GearItem>();
+            foreach (var w in JsTables.AllWeapons)
+            {
+                if (w.Enemy || GameRules.IsWithheld(GearKind.Weapons, w.Id) || !save.owned.weapons.ContainsKey(w.Id)) continue;
+                var it = GameRules.Item(GearKind.Weapons, w.Id);
+                if (it != null) items.Add(it);
+            }
+            var owned = new List<JsWeapon>();
+            foreach (var it in ArmoryView.OrderWeapons(items)) owned.Add(it.Weapon);
+            return owned;
+        }
+
         void Dock(SaveData save, CampaignStage stage)
         {
             Ui.Grad(Root, 0, 780, 1600, 120, Ui.A(Ui.Sky3, 0f), Ui.A(Ui.Sky3, 0.88f), false);
             Ui.Box(Root, 0, 836, 1600, 64, Ui.A(Ui.Sky3, 0.5f));
 
-            var owned = new List<JsWeapon>();
-            foreach (var w in JsTables.AllWeapons)
-                if (!w.Enemy && !GameRules.IsWithheld(GearKind.Weapons, w.Id) && save.owned.weapons.ContainsKey(w.Id)) owned.Add(w);
-            // the starter weapon leads, as it does on the JS screen
-            int starter = owned.FindIndex(w => w.Id == GameRules.StarterWeaponId);
-            if (starter > 0) { var k = owned[starter]; owned.RemoveAt(starter); owned.Insert(0, k); }
+            var owned = OwnedWeapons(save);
 
             var head = Ui.Label(Root, "CHOOSE WEAPON", UiFont.Title, 13, Ui.Muted, 56, 788, 300, 18, TextAnchor.MiddleLeft, 4.42f);
             float hw = UiParts.Width(head, 4.42f);

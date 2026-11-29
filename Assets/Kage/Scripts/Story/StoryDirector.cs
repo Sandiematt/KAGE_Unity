@@ -47,7 +47,7 @@ namespace Kage
     /// </summary>
     public sealed class StoryDirector
     {
-        public enum Beat { TitleCard, BeforeScene, Play, RoadScene, AfterScene, Results }
+        public enum Beat { TitleCard, BeforeScene, Play, RoadScene, PhaseScene, AfterScene, Results }
 
         readonly FightContext _ctx;
         readonly StoryScript _script;
@@ -57,6 +57,7 @@ namespace Kage
         readonly Dictionary<Fighter, IInputSource> _held = new();
         readonly HashSet<string> _played = new();
         readonly List<StoryScene> _road;
+        readonly List<StoryScene> _optional;
         bool _releasePending;
 
         public string StageId { get; }
@@ -84,10 +85,14 @@ namespace Kage
             _markSeen = markSeen ?? (_ => { });
             _stager = stager;
             _road = _script.RoadScenes(stageId);
+            _optional = _script.OptionalScenes(stageId);
         }
 
         /// <summary>True when <paramref name="scene"/> exists and plays (not yet seen).</summary>
         public bool Plays(StoryScene scene) => scene != null && !_seen(scene.id) && !_played.Contains(scene.id);
+
+        /// <summary>True when <paramref name="sceneId"/> has already played on this visit.</summary>
+        public bool HasPlayed(string sceneId) => !string.IsNullOrEmpty(sceneId) && _played.Contains(sceneId);
 
         /// <summary>The title card has gone: the before-scene starts, or play begins when there is none to play.</summary>
         public void TitleCardDone()
@@ -127,6 +132,50 @@ namespace Kage
             if (!Plays(sc)) return false;
             Now = Beat.RoadScene;
             Start(sc);
+            return true;
+        }
+
+        /// <summary>
+        /// The stage's phase-transition dialogue scene for <paramref name="phase"/> (1 = phase 2, 2 = phase 3, 3 = final overload) starts if it
+        /// exists and hasn't played yet this visit. Fighters are held while it runs and released seamlessly back into play when it ends.
+        /// </summary>
+        public bool TryPhaseScene(int phase)
+        {
+            if (Now != Beat.Play) return false;
+            var sc = _script.PhaseScene(StageId, phase);
+            if (!Plays(sc)) return false;
+            Now = Beat.PhaseScene;
+            if (_ctx != null) _ctx.FightPaused = true;
+            Start(sc);
+            return true;
+        }
+
+        /// <summary>
+        /// The nearest unplayed optional checkpoint NPC scene within <paramref name="range"/> metres of <paramref name="position"/> (outside any
+        /// encounter), or null. Optional scenes never start automatically: the player chooses to talk to them.
+        /// </summary>
+        public StoryScene NearestOptionalScene(double position, bool inEncounter, double range = ClueHint.Range)
+        {
+            if (Now != Beat.Play || inEncounter || _optional.Count == 0) return null;
+            StoryScene best = null;
+            double bestDist = double.MaxValue;
+            foreach (var sc in _optional)
+            {
+                if (!Plays(sc)) continue;
+                double d = Math.Abs(sc.at - position);
+                if (d > range || d >= bestDist) continue;
+                best = sc;
+                bestDist = d;
+            }
+            return best;
+        }
+
+        /// <summary>Starts the player-initiated optional checkpoint NPC conversation <paramref name="scene"/>.</summary>
+        public bool TryOptionalScene(StoryScene scene)
+        {
+            if (Now != Beat.Play || scene == null || scene.hook != StoryHook.Optional || !Plays(scene)) return false;
+            Now = Beat.RoadScene;
+            Start(scene);
             return true;
         }
 
@@ -198,6 +247,7 @@ namespace Kage
             var sc = Scene.Scene;
             bool skipped = Scene.Skipped;
             Scene = null;
+            if (_ctx != null) _ctx.FightPaused = false;
             _stager?.SceneOver();
             _markSeen(sc.id);
             _ctx.Events.Publish(CombatEvent.SceneEnded(_ctx.Clock.Frame, sc.id, skipped));
@@ -229,6 +279,7 @@ namespace Kage
         public void Dispose()
         {
             Scene = null;
+            if (_ctx != null) _ctx.FightPaused = false;
             Release();
         }
     }

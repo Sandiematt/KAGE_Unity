@@ -352,8 +352,8 @@ namespace Kage.Tests
                     Assert.AreSame(want, AbilityCatalog.Get(u.id).move.variantFor(raikon), $"{u.id} in phase index {phase}");
                 }
             }
-            Assert.AreEqual(0.92f, RaikonAscendant.ChainChance(raikon), 1e-4f);
-            Assert.AreEqual(3, RaikonAscendant.ChainBeat(raikon));
+            Assert.AreEqual(0.97f, RaikonAscendant.ChainChance(raikon), 1e-4f);
+            Assert.AreEqual(2, RaikonAscendant.ChainBeat(raikon));
         }
 
         // ================================================================ headless fights
@@ -425,7 +425,9 @@ namespace Kage.Tests
                 foreach (var h in ctx.Hazards) if (h.Def == RaikonAscendant.CageSpear) spears.Add(h);
                 at[raikon.moveFrame] = raikon.Pos.x;
             });
-            float atChord1 = at[43], afterChord1 = at[53], afterChord2 = at[67];
+            // his phase plays the move faster than one frame a step (PhaseDef.moveRateMul), so a frame may be skipped: the last step at or before it
+            float At(int f) => at.Where(kv => kv.Key <= f).OrderBy(kv => kv.Key).Last().Value;
+            float atChord1 = At(43), afterChord1 = At(53), afterChord2 = At(67);
             var c = RaikonAscendant.StateOf(raikon).cageCentre;
             Assert.AreEqual(kx, c, 0.3f, "the ring locked on Kage");
             Assert.AreEqual(2, spears.Count, "both sides of the ring");

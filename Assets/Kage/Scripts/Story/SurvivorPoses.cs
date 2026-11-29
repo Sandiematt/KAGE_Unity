@@ -15,6 +15,10 @@ namespace Kage
         Kick,
         /// <summary>Walking (a cycle, see <see cref="SurvivorPoses.Walk"/>).</summary>
         Walk,
+        /// <summary>Cut down by the Order's footmen and left on his back: legs out straight, one hand pressed to the wound, the head lifted to talk.</summary>
+        LieDown,
+        /// <summary>Cut down face first, as if he fell running: one arm reaching out along the ground, the head turned up off the dirt.</summary>
+        Prone,
     }
 
     /// <summary>
@@ -45,6 +49,32 @@ namespace Kage
         public static Pose Kick() => new Pose().Hip(-0.03f, -0.05f, 4f).Chest(-8f).Neck(2f).Head(8f)
             .ArmN(-22f, 18f).ArmF(14f, 12f).FootN(0.44f, 0.18f, -12f).FootF(-0.16f, 0.13f);
 
+        /// <summary>
+        /// On his back where the footmen left him (the fighters' <see cref="PoseLib.Lie"/>, held as a wounded man holds it): the near hand
+        /// pressed to the cut in his chest, the far arm flung out, both legs out straight, the head lifted off the ground to talk.
+        /// </summary>
+        public static Pose LieDown() => new Pose().Hip(0.25f, -0.54f, 90f).Chest(-8f).Neck(-14f).Head(-10f)
+            .ArmN(40f, 105f, 10f).ArmF(-34f, 18f).LegN(-8f, 0f).LegF(10f, 0f);
+
+        /// <summary>
+        /// Face down where he fell running (the fighters' <see cref="PoseLib.LieFront"/>): the near arm reaching on along the ground, the far
+        /// one limp along his side, the head turned up off the dirt, both legs out straight.
+        /// </summary>
+        public static Pose Prone() => new Pose().Hip(-0.2f, -0.56f, -90f).Chest(4f).Neck(4f).Head(18f)
+            .ArmN(160f, 6f).ArmF(-14f, 6f).LegN(-2f, 0f).LegF(16f, 0f);
+
+        /// <summary>
+        /// Parses a scene pose name into an <see cref="ActorPose"/>: "lie" (on his back, wounded) or "prone" (face down), plus "sit" and
+        /// "stand". Nobody on Act I's roads kneels or sits working by a fire any more: anything else ("crouch", "rest") lies wounded.
+        /// </summary>
+        public static ActorPose Parse(string name) => (name ?? "").ToLowerInvariant() switch
+        {
+            "prone" or "fallen" => ActorPose.Prone,
+            "sit" => ActorPose.Sit,
+            "stand" => ActorPose.Stand,
+            _ => ActorPose.LieDown,
+        };
+
         /// <summary>The pose for a held state (the walk is a cycle: phase 0).</summary>
         public static Pose For(ActorPose p) => p switch
         {
@@ -52,6 +82,8 @@ namespace Kage
             ActorPose.Rise => Rise(),
             ActorPose.Kick => Kick(),
             ActorPose.Walk => Walk(0f, new Pose()),
+            ActorPose.LieDown => LieDown(),
+            ActorPose.Prone => Prone(),
             _ => Stand(),
         };
 

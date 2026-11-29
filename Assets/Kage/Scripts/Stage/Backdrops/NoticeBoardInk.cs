@@ -42,14 +42,18 @@ namespace Kage
                 (Silhouettes.Rect(l - 0.015f, b - 0.015f, r + 0.015f, t + 0.015f), PaperEdge),
                 (Silhouettes.Rect(l, b, r, t), Paper),
             };
-            // a name in three brushed characters, and a line of small print under it
-            for (int i = 0; i < 3; i++)
+            // A register slip with a ruled entry and the censor's square seal.
+            float mid = (l + r) * 0.5f;
+            BackdropText.Write(go.transform, "Register heading", "REGISTER", new(mid, t - 0.065f), 0.069f, Name, order + 1);
+            paper.Add((Silhouettes.Rect(l + 0.05f, t - 0.12f, r - 0.05f, t - 0.112f), Name));
+            for (int i = 0; i < 8; i++)
             {
-                float cx = l + 0.1f + i * (r - l - 0.2f) / 2f;
-                paper.Add((Silhouettes.Rect(cx - 0.05f, b + (t - b) * 0.5f, cx + 0.05f, b + (t - b) * 0.54f), Name));
-                paper.Add((Silhouettes.Rect(cx - 0.012f, b + (t - b) * 0.36f, cx + 0.012f, b + (t - b) * 0.78f), Name));
+                float penX = l + 0.055f + i * 0.058f, y = b + 0.16f + Mathf.Sin(i * 2f) * 0.014f;
+                paper.Add((new Vector2[] { new(penX, y), new(penX + 0.018f, y + 0.058f), new(penX + 0.027f, y + 0.046f),
+                    new(penX + 0.018f, y + 0.018f), new(penX + 0.057f, y + 0.032f) }, Name));
             }
-            paper.Add((Silhouettes.Rect(l + 0.06f, b + 0.04f, r - 0.06f, b + 0.055f), Name.WithA(0.6f)));
+            paper.Add((Silhouettes.Rect(r - 0.11f, b + 0.035f, r - 0.04f, b + 0.105f), Wet));
+            paper.Add((Silhouettes.Rect(r - 0.095f, b + 0.049f, r - 0.054f, b + 0.091f), Paper));
             MeshKit.MakeRenderer("Notice", go.transform, MeshKit.PolyMulti(paper, Vector2.zero, "Notice"), MeshKit.Alpha, order);
             // the stroke: from its left end, scaled out along x as the brush goes
             var strokeGo = new GameObject("Stroke");

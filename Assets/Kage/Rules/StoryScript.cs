@@ -23,6 +23,10 @@ namespace Kage.Rules
         EncounterStart,
         /// <summary>On a road, when the last foe of <see cref="StoryScene.encounter"/> has fallen and its gate has opened (the Prologue's closing line).</summary>
         EncounterEnd,
+        /// <summary>In a boss fight, when the boss enters <see cref="StoryScene.phase"/> (1 = phase 2, 2 = phase 3, 3 = final overload).</summary>
+        Phase,
+        /// <summary>On a road, an optional checkpoint NPC at <see cref="StoryScene.at"/> metres that Kage may choose to talk to outside an encounter.</summary>
+        Optional,
     }
 
     /// <summary>What one step of a scene is.</summary>
@@ -169,6 +173,14 @@ namespace Kage.Rules
         public double at;
         /// <summary>The road's encounter (1-based, in road order) that an <see cref="StoryHook.EncounterStart"/> or <see cref="StoryHook.EncounterEnd"/> scene belongs to.</summary>
         public int encounter;
+        /// <summary>The boss phase index (1 = phase 2, 2 = phase 3, 3 = phase 4) that a <see cref="StoryHook.Phase"/> scene plays on.</summary>
+        public int phase;
+        /// <summary>For an <see cref="StoryHook.Optional"/> checkpoint scene: the speaker id of the resting NPC standing/lying at <see cref="at"/> metres.</summary>
+        public string npc;
+        /// <summary>For an <see cref="StoryHook.Optional"/> checkpoint scene: initial pose ("lie", "rest", "sit", "crouch").</summary>
+        public string pose;
+        /// <summary>For an <see cref="StoryHook.Optional"/> checkpoint scene: short prompt label shown over the NPC.</summary>
+        public string prompt;
         public StoryStep[] steps = new StoryStep[0];
 
         /// <summary>The scene's staging cues from step <paramref name="from"/> on, in order: what skipping the scene there still applies.</summary>
@@ -292,6 +304,22 @@ namespace Kage.Rules
             return list;
         }
 
+        /// <summary>The scene that plays when the stage's boss enters <paramref name="phase"/> (1 = phase 2, etc.), or null.</summary>
+        public StoryScene PhaseScene(string stageId, int phase)
+        {
+            foreach (var sc in scenes) if (sc != null && sc.stage == stageId && sc.hook == StoryHook.Phase && sc.phase == phase) return sc;
+            return null;
+        }
+
+        /// <summary>The stage's optional checkpoint NPC scenes, nearest the road's start first.</summary>
+        public List<StoryScene> OptionalScenes(string stageId)
+        {
+            var list = new List<StoryScene>();
+            foreach (var sc in scenes) if (sc != null && sc.stage == stageId && sc.hook == StoryHook.Optional) list.Add(sc);
+            list.Sort((a, b) => a.at.CompareTo(b.at));
+            return list;
+        }
+
         /// <summary>
         /// The script's mistakes, one line each (empty when it is sound): every scene has a unique id, names a stage the campaign has and
         /// at most one scene per before/after hook; every step has what its kind needs; every speaker a line or a cue names exists; every
@@ -331,14 +359,17 @@ namespace Kage.Rules
                 if (!sceneIds.Add(sc.id)) p.Add(who + ": the id is used twice");
                 if (string.IsNullOrEmpty(sc.stage) || !stageExists(sc.stage)) p.Add($"{who}: no stage '{sc.stage}'");
                 bool atEncounter = sc.hook == StoryHook.EncounterStart || sc.hook == StoryHook.EncounterEnd;
-                if (sc.hook != StoryHook.Road && !hooks.Add(sc.stage + "/" + sc.hook + (atEncounter ? "/" + sc.encounter : "")))
-                    p.Add($"{who}: stage {sc.stage} already has a {sc.hook} scene" + (atEncounter ? $" for encounter {sc.encounter}" : ""));
+                bool atPhase = sc.hook == StoryHook.Phase;
+                if (sc.hook != StoryHook.Road && sc.hook != StoryHook.Optional && !hooks.Add(sc.stage + "/" + sc.hook + (atEncounter ? "/" + sc.encounter : atPhase ? "/" + sc.phase : "")))
+                    p.Add($"{who}: stage {sc.stage} already has a {sc.hook} scene" + (atEncounter ? $" for encounter {sc.encounter}" : atPhase ? $" for phase {sc.phase}" : ""));
                 if (atEncounter)
                 {
                     if (sc.encounter < 1) p.Add($"{who}: a {sc.hook} scene needs an encounter (1 or more)");
                     else if (!string.IsNullOrEmpty(sc.stage) && stageExists(sc.stage) && sc.encounter > encounterCount(sc.stage)) p.Add($"{who}: stage {sc.stage} has no encounter {sc.encounter}");
                 }
-                if (sc.hook == StoryHook.Road && sc.at < 0) p.Add(who + ": a road position before the road's start");
+                if (atPhase && sc.phase < 1) p.Add($"{who}: a phase scene needs a phase (1 or more)");
+                if ((sc.hook == StoryHook.Road || sc.hook == StoryHook.Optional) && sc.at < 0) p.Add(who + ": a road position before the road's start");
+                if (sc.hook == StoryHook.Optional && !speakerIds.Contains(sc.npc ?? "")) p.Add($"{who}: optional scene names no speaker '{sc.npc}'");
                 if (sc.steps.Length == 0) p.Add(who + ": no steps");
                 for (int i = 0; i < sc.steps.Length; i++)
                 {

@@ -48,15 +48,24 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void He_gives_kage_the_radio_before_he_leaves_the_road()
+        public void He_gives_kage_the_radio_and_stays_behind()
         {
             var steps = Script.scenes.Single(s => s.id == SurvivorStaging.RoadOneScene).steps;
-            int lastInsert = System.Array.FindIndex(steps, st => st.kind == StoryStepKind.Line && st.text == "Ha! That part I'll remember.");
-            int gives = System.Array.FindIndex(steps, st => st.kind == StoryStepKind.Line && st.speaker == "survivor" && st.direction != null && st.direction.Contains("radio"));
+            int gives = System.Array.FindIndex(steps, st => st.kind == StoryStepKind.Line && st.speaker == "survivor" && st.direction != null && st.direction.ToLowerInvariant().Contains("earpiece"));
             int leaves = System.Array.FindIndex(steps, st => st.kind == StoryStepKind.Cue && st.cue == StagingCueKind.Leave);
-            Assert.Greater(lastInsert, 0);
-            Assert.Greater(gives, lastInsert, "after he decides to go with Kage");
-            Assert.Less(gives, leaves, "and before he steps off the road");
+            Assert.Greater(gives, 0, "he hands over the communication device");
+            Assert.AreEqual(-1, leaves, "he stays by his fire instead of following Kage");
+        }
+
+        [Test]
+        public void He_warns_how_raikon_operates_each_act_one_district()
+        {
+            foreach (var stageId in new[] { "act1.stretch1", "act1.stretch2", "act1.stretch3", "act1.stretch4" })
+            {
+                var roadCalls = RadioScenes().Where(s => s.stage == stageId).ToList();
+                Assert.IsTrue(roadCalls.Any(sc => sc.steps.Any(st => st.speaker == Radio && st.text.Contains("Raikon"))),
+                    $"{stageId}: Survivor warns over radio how Raikon operates this area");
+            }
         }
 
         [Test]

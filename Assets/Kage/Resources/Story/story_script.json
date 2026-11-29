@@ -7,10 +7,17 @@
     { "id": "garan",             "name": "Garan",               "portrait": { "kind": "rig", "character": "garan" },           "style": "plain" },
     { "id": "hisame",            "name": "Hisame",              "portrait": { "kind": "rig", "character": "hisame" },          "style": "plain" },
     { "id": "shiden",            "name": "Shiden",              "portrait": { "kind": "rig", "character": "shiden" },          "style": "plain" },
-    { "id": "raikon",            "name": "Raikon",              "portrait": { "kind": "card", "card": "boss_raikon" }, "style": "plain" },
+    { "id": "raikon",            "name": "Raikon",              "portrait": { "kind": "card", "card": "boss_raikon" },         "style": "plain" },
     { "id": "hollow",            "name": "Hollow",              "portrait": { "kind": "rig", "character": "hollow_tutorial" }, "style": "whisper" },
     { "id": "broken_recording",  "name": "Broken Recording",    "portrait": { "kind": "machine", "colour": "#9b6bff" },        "style": "recording" },
-    { "id": "takashi_recording", "name": "Takashi's Recording", "portrait": { "kind": "machine", "colour": "#c9a45c" },        "style": "recording" }
+    { "id": "takashi_recording", "name": "Takashi's Recording", "portrait": { "kind": "machine", "colour": "#c9a45c" },        "style": "recording" },
+    { "id": "npc_peddler",       "name": "Taro",                "portrait": { "kind": "rig", "character": "npc_peddler" },     "style": "plain" },
+    { "id": "npc_watcher",       "name": "Sana",                "portrait": { "kind": "rig", "character": "npc_watcher" },     "style": "plain" },
+    { "id": "npc_porter",        "name": "Kenji",               "portrait": { "kind": "rig", "character": "npc_porter" },      "style": "plain" },
+    { "id": "npc_deserter",      "name": "Goro",                "portrait": { "kind": "rig", "character": "npc_deserter" },    "style": "plain" },
+    { "id": "npc_clerk",         "name": "Fumi",                "portrait": { "kind": "rig", "character": "npc_clerk" },       "style": "plain" },
+    { "id": "npc_scavenger",     "name": "Hideo",               "portrait": { "kind": "rig", "character": "npc_scavenger" },   "style": "plain" },
+    { "id": "npc_archivist",     "name": "Mitsu",               "portrait": { "kind": "rig", "character": "npc_archivist" },   "style": "plain" }
   ],
 
   "scenes": [
@@ -19,14 +26,14 @@
       "stage": "prologue.1",
       "hook": "before",
       "steps": [
-        { "kind": "video", "caption": "Gray and purple ash falls like snow over broken wooden houses. Kage lies on the ground with his sword, Kagetsu, beside him.", "seconds": 4.0 },
+        { "kind": "video", "caption": "Gray and purple ash drifts over collapsed wooden eaves in Hoshimura. Kage lies in the dirt beside his blade, Kagetsu.", "seconds": 4.0 },
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
-        { "kind": "line", "speaker": "kage", "direction": "Kage gasps, sitting up quickly and reaching out his hand.",
-          "text": "Rem! Rem, where are you?!" },
-        { "kind": "line", "speaker": "kage", "direction": "Only the wind answers. Kage looks around at the burned trees and collapsed roofs, holding his head in pain.",
-          "text": "Where am I? What happened to this village... and why can't I remember anything?" },
-        { "kind": "line", "speaker": "kage", "direction": "Kage stands up slowly and picks up his sword. He swings it once—a clean, sharp cut through the air.",
-          "text": "My hands still remember how to fight, even if my mind is completely blank. I know my name is Kage. I know Rem is my little brother. Everything else is just fog." },
+        { "kind": "line", "speaker": "kage", "direction": "Kage bolts upright, gasping, reaching into empty air.",
+          "text": "Rem—! Rem, grab my hand!" },
+        { "kind": "line", "speaker": "kage", "direction": "Only dry ash and wind answer. He presses a palm hard against his temple, wincing.",
+          "text": "Wait... where is this? These houses—this whole village is dead. Why is my head completely empty?" },
+        { "kind": "line", "speaker": "kage", "direction": "He pushes himself up, lifts Kagetsu from the ash, and cuts once through the still air. The balance is effortless.",
+          "text": "Kage. That's my name. Rem is my brother. And my fingers still know this hilt like they were born on it... Everything else is just smoke." },
         { "kind": "cue", "cue": "turn", "who": "kage", "face": 1 },
         { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
@@ -40,10 +47,10 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "document", "clue": "recording", "speaker": "broken_recording",
-          "direction": "Kage walks into a ruined house nearby. On a broken table, a small machine blinks with a weak purple light, playing a damaged voice recording over and over.",
+          "direction": "Inside a caved-in house, a cracked recorder blinks violet on a splintered table, looping a dying message.",
           "text": "...Find the Witness... Don't trust the memories they give you... Find the Witness..." },
         { "kind": "line", "speaker": "kage",
-          "text": "The Witness? Who left this here?" }
+          "text": "'Don't trust the memories they give you...' Who left this running here? And who's the Witness?" }
       ]
     },
 
@@ -55,9 +62,9 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "document", "clue": "photograph",
-          "direction": "Beside the machine, Kage picks up an old photograph and a folded piece of torn paper. In the photo, three people stand side by side: a tall man in the center and two brothers. Someone has used a blade to scratch out the faces of the tall man and Kage, leaving only Rem's face clear." },
+          "direction": "Beside the machine lies an old photograph: a tall man flanked by two boys. A blade has violently gouged out the tall man's face and Kage's—leaving only Rem untouched." },
         { "kind": "line", "speaker": "kage",
-          "text": "That's Rem. And the other two... one must be me, and the other is our father. Why did someone scratch our faces out? What is this note?" }
+          "text": "That's Rem... I'd know that grin anywhere. Which means the other boy is me, and the man in the middle is our father. Someone took a knife to our faces—left only him." }
       ]
     },
 
@@ -69,10 +76,10 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "document", "clue": "note",
-          "direction": "Kage unfolds the torn note.",
+          "direction": "Tucked under the photograph is a folded sheet of torn paper. Kage opens it.",
           "text": "To my son,\nIf you are reading this, the erasure worked, and you are awake in Hoshimura. Do not try to remember what happened here. As the ruler of Yomi, I did what I had to do to end the Silent War and keep our land at peace. Forget your brother. Forget the Echo System. Stay in the shadows and live a quiet life. If you remember everything, he will find you.\n— Your Father, Takashi" },
-        { "kind": "line", "speaker": "kage", "direction": "Crumpling the edge of the paper.",
-          "text": "Forget my brother? Never. If Father is hiding the truth, I'll find it myself. I don't care what happened in the war—I am not leaving Rem behind." }
+        { "kind": "line", "speaker": "kage", "direction": "His fingers tighten, crumpling the corner of the page.",
+          "text": "'Forget your brother. Live a quiet life.' Like hell I will. If you buried the truth to keep your peace, Father, I'm digging it right back up. I'm not leaving Rem out there." }
       ]
     },
 
@@ -85,16 +92,16 @@
         { "kind": "cue", "cue": "frame", "speakers": [ "kage", "hollow" ] },
         { "kind": "cue", "cue": "prop", "prop": "hollow_ash", "state": "gather" },
         { "kind": "cue", "cue": "turn", "who": "hollow", "face": -1 },
-        { "kind": "line", "speaker": "kage", "direction": "Purple ash swirls together on the road, forming a dark, shadowy figure. The Hollow raises its weapon and copies Kage's exact fighting stance.",
-          "text": "What is that thing? It's standing just like me…" },
-        { "kind": "line", "speaker": "hollow", "direction": "A cracked whisper, in Kage's own voice.",
-          "text": "…Rem… where are you…" },
+        { "kind": "line", "speaker": "kage", "direction": "Violet ash twists off the road and knits into a hunched silhouette. It lifts its blade—mirroring Kage's exact stance.",
+          "text": "Hold on... what is that thing? It's holding its sword just like me." },
+        { "kind": "line", "speaker": "hollow", "direction": "A jagged whisper leaks out of it—in Kage's own voice.",
+          "text": "…Rem… grab my hand…" },
         { "kind": "line", "speaker": "kage",
-          "text": "That's my voice. Those are my words, from this morning." },
+          "text": "Wait—that's my voice. I said that five minutes ago." },
         { "kind": "line", "speaker": "hollow",
-          "text": "…where… am I…" },
+          "text": "…where… is this…" },
         { "kind": "line", "speaker": "kage", "direction": "Kage draws Kagetsu.",
-          "text": "Whatever you are, you don't get to wear my face." },
+          "text": "Stop wearing my voice. Whatever you are, stay back." },
         { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
@@ -107,7 +114,7 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "line", "speaker": "kage",
-          "text": "Another one, and faster. As if it learned from the first." },
+          "text": "Another one—sharper, faster. Like it watched the first one die and took notes." },
         { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
@@ -120,115 +127,554 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "line", "speaker": "kage",
-          "text": "It wasn't human. It felt like a broken piece of a memory. The trail of purple ash leads toward the outer gates of Yomi. Someone out there has to know where Rem went." },
+          "text": "Not flesh, not blood—just a shredded memory left to rot in the street. And the ash is blowing straight toward Yomi's outer gates. Somebody past that wall knows what happened to Rem." },
         { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch1.survivor", "stage": "act1.stretch1", "hook": "road", "at": 1.8,
+      "id": "act1.stretch1.survivor",
+      "stage": "act1.stretch1",
+      "hook": "road",
+      "at": 1.8,
       "steps": [
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "survivor"]},
-        {"kind": "line", "speaker": "kage", "direction": "Kage walks past rusted checkpoints and shattered war banners into the Outer Districts of Yomi. An old man—a survivor of the war—sits beside a small fire, warming his hands.", "text": "Excuse me, old man. Tell me where I am."},
-        {"kind": "line", "speaker": "survivor", "direction": "Looks up, squinting at Kage's sword", "text": "Keep your voice down, stranger. You are in the outer districts of Yomi—once the proudest region in all of Japan, before the Silent War tore it apart. Now, Lord Takashi and his Order of Silence rule everything from the high fortress."},
-        {"kind": "line", "speaker": "kage", "text": "Lord Takashi... You said he rules Yomi?"},
-        {"kind": "line", "speaker": "survivor", "text": "Of course he does. After the war, Lord Takashi built the Echo System—a great machine that controls people's memories. He told us that if he erased our painful memories of the war, there would never be another war again. Most people obeyed. The ones who didn't were silenced."},
-        {"kind": "line", "speaker": "kage", "text": "I'm looking for someone. A young swordsman named Rem. He is Takashi's younger son. Have you seen him?"},
-        {"kind": "line", "speaker": "survivor", "direction": "Gasps and pulls back in fear, looking carefully at Kage's face-wrap and red sash", "text": "Wait... That stance. That sword at your hip. Lord Takashi had two sons—Lord Kage, the older brother, and Lord Rem, the younger. Everyone in Yomi knew them. Wait... are you...?"},
-        {"kind": "line", "speaker": "kage", "text": "I don't care about titles. Just tell me what happened to Rem."},
-        {"kind": "line", "speaker": "survivor", "text": "You really don't remember, do you? Ten years ago, the Order announced that both of you were gone. They told the whole district that Rem turned traitor. They said Rem grew jealous of his family, attacked you from behind, wiped your memories clean, and died when the Memory Core exploded. Here in Yomi, the name 'Rem' means traitor."},
-        {"kind": "line", "speaker": "kage", "text": "Wait. You said the Order wipes people's memories. How do you still know all this?"},
-        {"kind": "line", "speaker": "survivor", "direction": "Taps his temple, almost smiling.", "text": "Oh, they took plenty. My name, my family, whatever I did in the war… all gone. I wake up, I keep this fire going, I sleep. It's a quiet life. Some days I think I'm better off not knowing."},
-        {"kind": "line", "speaker": "survivor", "text": "But your face… somehow they missed that. I couldn't tell you how, but I know you. My Lord."},
-        {"kind": "line", "speaker": "kage", "text": "I'm sorry. I don't remember you."},
-        {"kind": "line", "speaker": "survivor", "text": "Don't be. That makes two of us, eh?"},
-        {"kind": "line", "speaker": "kage", "text": "That's a lie. Rem was fiercely loyal. He would never betray me for power. Where did this happen?"},
-        {"kind": "line", "speaker": "survivor", "text": "Beyond the old military archive at the edge of town. Look, if you really are Lord Kage, turn back now! Lord Takashi stationed his cruelest disciple at the archive gate—General Raikon. No one has gone through that gate in ten years!"},
-        {"kind": "line", "speaker": "kage", "text": "Then I'll make him move. Thank you, old man."},
-        {"kind": "cue", "cue": "stand", "who": "survivor"},
-        {"kind": "cue", "cue": "prop", "prop": "fire", "state": "out"},
-        {"kind": "line", "speaker": "survivor", "direction": "Gets up slowly and kicks dirt over the fire.", "text": "Hold on. Hold on, I'm coming with you."},
-        {"kind": "line", "speaker": "kage", "text": "You just told me you have a quiet life here."},
-        {"kind": "line", "speaker": "survivor", "text": "A quiet life I don't even remember choosing. Your face is the only thing they left me, my Lord. So I'll go. I'll stand with you. I know every back street from here to that archive. Let me guide you."},
-        {"kind": "line", "speaker": "kage", "text": "…All right. But when the fighting starts, you stay behind me."},
-        {"kind": "line", "speaker": "survivor", "text": "Ha! That part I'll remember."},
-        {"kind": "line", "speaker": "survivor", "direction": "Digs in his coat and holds out a battered field radio, an earpiece on a cord.", "text": "Here, take this. An old army set, from the war, I think. Don't ask me how I know how to work it. My hands remember, even if I don't."},
-        {"kind": "line", "speaker": "kage", "text": "What do I need it for?"},
-        {"kind": "line", "speaker": "survivor", "text": "These old legs won't keep up with you, my Lord. I'll keep the other one. Whatever's waiting up ahead, you'll hear it from me first."},
-        {"kind": "line", "speaker": "kage", "direction": "Hooks the earpiece over his ear.", "text": "…Fine. Just don't talk my ear off."},
-        {"kind": "line", "speaker": "survivor", "text": "No promises."},
-        {"kind": "cue", "cue": "enter", "who": "survivor", "x": -0.8, "face": -1},
-        {"kind": "cue", "cue": "leave", "who": "survivor"},
-        {"kind": "cue", "cue": "frame", "speakers": []}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "survivor" ] },
+        { "kind": "line", "speaker": "kage", "direction": "Past rusted barricades and shuttered stalls, an old man sits hunched beside a small wood fire, warming his knuckles.",
+          "text": "Hey—old man. Sorry to startle you. Where am I?" },
+        { "kind": "line", "speaker": "survivor", "direction": "He glances up, squinting at the katana at Kage's hip, and drops his voice.",
+          "text": "Easy there, keep it down. You're in the Outer Districts of Yomi. Used to be the proudest stretch in Japan, before the Silent War chewed it to pieces. Now it's all Lord Takashi and his Order of Silence up on that ridge." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Takashi... he's still ruling from up there?" },
+        { "kind": "line", "speaker": "survivor",
+          "text": "Still? He's got the whole place in a fist. Built a machine after the war—the Echo System. Told everyone if he shaved off the bad memories, nobody'd ever pick up a sword again. Most folks bowed their heads and let him do it. The ones who argued stopped showing up." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I'm looking for someone. Younger than me, carries a blade. His name's Rem—Takashi's son. You ever hear of him?" },
+        { "kind": "line", "speaker": "survivor", "direction": "The old man freezes. His eyes drop from Kage's stance to the red sash, then snap back to his face.",
+          "text": "Hold everything... That sash. The way you hold your shoulders. Takashi had two boys—Lord Kage and Lord Rem. Half the city knew your faces. Wait... no. You can't be—" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Forget the 'Lord' part. Just tell me where Rem is." },
+        { "kind": "line", "speaker": "survivor",
+          "text": "Gods, you really don't know, do you? Ten years ago the Order posted it on every board in town. Said both brothers were gone—said Rem snapped out of jealousy, stabbed you in the back, scrubbed your mind clean, and died when the Memory Core blew. Say 'Rem' on these streets now and people spit." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Wait a second. If the Order wipes everyone's head clean, how do you still remember all this?" },
+        { "kind": "line", "speaker": "survivor", "direction": "He taps his temple with a crooked, tired half-smile.",
+          "text": "Oh, they cleaned me out plenty. My real name, my wife's face, whatever uniform I bled in during the war—gone. I keep this fire lit, I boil water, I sleep. Some mornings I'm grateful for the quiet." },
+        { "kind": "line", "speaker": "survivor",
+          "text": "Somehow they missed your face, though. Couldn't tell you why. Soon as you stepped into the firelight, my gut knew you. My Lord." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I'm sorry. I wish I remembered you." },
+        { "kind": "line", "speaker": "survivor",
+          "text": "Ha—don't sweat it. I barely remember myself." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Listen to me. Whatever they painted on those walls is garbage. Rem would never stab me in the back. Where did it happen—the Core?" },
+        { "kind": "line", "speaker": "survivor", "direction": "His smile vanishes completely.",
+          "text": "Past the checkpoints, past the burned registry, right behind the old military archive. But if you've got any sense left, turn around right now. Takashi put General Raikon at that archive gate—and Raikon doesn't just guard the bridge. He runs every street between here and there through his disciples. Ten years, nobody's walked past him." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Then I'll be the first. Thanks for the fire, old man." },
+        { "kind": "line", "speaker": "survivor", "direction": "He reaches into his patched coat and holds out a scuffed military earpiece on a coiled wire, staying seated by the fire.",
+          "text": "Wait—before you go. Take this. Old wartime field comms. Don't ask how I still know how to tune it; my fingers remember even if my head doesn't." },
+        { "kind": "line", "speaker": "kage",
+          "text": "What's this for? You coming?" },
+        { "kind": "line", "speaker": "survivor",
+          "text": "Are you kidding? Look at these knees, my Lord—I wouldn't last ten seconds past the first barricade. I'd only get in your way and get us both killed. I'm staying right here by my fire with the other half of the set." },
+        { "kind": "line", "speaker": "survivor",
+          "text": "I listen to the Order's patrols every night from this corner. Everywhere you go—every district, every checkpoint, every one of Raikon's disciples—I'll be in your ear telling you how he runs the place and what's waiting around the bend." },
+        { "kind": "line", "speaker": "kage", "direction": "Kage hooks the worn earpiece over his ear and tests the cord.",
+          "text": "...Fair enough. Stay by the fire where it's safe. Just don't talk my ear off while I'm fighting." },
+        { "kind": "line", "speaker": "survivor",
+          "text": "No promises, my Lord. Oh—and if you spot folks hunched along the checkpoints ahead, talk to 'em if you've got a second. They watch the Footmen all day. Or walk right past 'em—your call. Now go." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch1.radio_patrol", "stage": "act1.stretch1", "hook": "road", "at": 7.0,
+      "id": "act1.stretch1.npc_peddler",
+      "stage": "act1.stretch1",
+      "hook": "optional",
+      "at": 5.6,
+      "npc": "npc_peddler",
+      "pose": "prone",
+      "prompt": "Taro, Street Peddler",
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "—hear me? Lord Kage, can you hear me?"},
-        {"kind": "line", "speaker": "kage", "text": "I hear you. You don't have to shout."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Sorry, sorry. Listen: the Order's foot soldiers walk this street every evening, just past the next corner. And watch the runners with them, the quick ones. If one gets away, the whole district knows you're here."},
-        {"kind": "line", "speaker": "kage", "text": "Then none of them gets away."}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_peddler" ] },
+        { "kind": "line", "speaker": "npc_peddler", "direction": "Crouched beside a battered pack, furiously tying a torn strap by a dim lantern. He barely looks up.",
+          "text": "If you're Order, I already paid the lantern tax twice this week—wait. No slate armor. Who the hell are you?" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Just passing through. You're bleeding. Who cut you?" },
+        { "kind": "line", "speaker": "npc_peddler",
+          "text": "Order Footmen, who else. They took my stock and opened my side for the trouble, and they just changed shift past that next corner. You carrying steel out in the open like that? Buddy, you're asking to get gutted." },
+        { "kind": "line", "speaker": "kage",
+          "text": "How do they fight?" },
+        { "kind": "line", "speaker": "npc_peddler", "direction": "He lowers his voice and jerks his chin down the alley.",
+          "text": "Those Footmen don't rush alone anymore—Raikon drilled 'em mean. One steps in to test your guard with a steady katana cut while his buddy slides around your shoulder. And watch the Runners with 'em—fast bastards with twin blades who'll dart right through your guard if you blink." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Good to know. Keep your head down, Taro." },
+        { "kind": "line", "speaker": "npc_peddler",
+          "text": "Don't worry about me. Just don't bleed on my stock." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch1.radio_kuroe", "stage": "act1.stretch1", "hook": "road", "at": 33.5,
+      "id": "act1.stretch1.radio_patrol",
+      "stage": "act1.stretch1",
+      "hook": "road",
+      "at": 7.5,
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord. The square at the end of this street belongs to Kuroe. They call her the Ink Censor."},
-        {"kind": "line", "speaker": "kage", "text": "What does she censor?"},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Names. Letters. Anything with a past written on it. She paints it all black with that great brush of hers, and they say a stroke of her ink cuts like a blade."},
-        {"kind": "line", "speaker": "kage", "text": "If she's been blacking out names, she's seen Rem's."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Then ask her. Just keep clear of that brush."}
+        { "kind": "line", "speaker": "survivor_radio", "text": "—crackle— Testing, testing... Lord Kage, you got me?" },
+        { "kind": "line", "speaker": "kage", "text": "Loud and clear. You don't have to yell into it." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "Right, right, sorry. Listen up—here's how Raikon runs the Outer Districts. He doesn't bother occupying every house. He keeps the whole quarter choking on fear: curfew sweeps by Order Footmen, twin-blade Runners to hunt anyone who bolts, and red-ink boards on every corner so neighbors turn on each other." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "There's a patrol right past the barricade ahead. Footmen and Runners. If a Runner gets past you, he'll ring the whole street." },
+        { "kind": "line", "speaker": "kage", "text": "Then nobody gets past me." }
       ]
     },
+
     {
-      "id": "act1.stretch2.radio_chains", "stage": "act1.stretch2", "hook": "road", "at": 6.3,
+      "id": "act1.stretch1.npc_watcher",
+      "stage": "act1.stretch1",
+      "hook": "optional",
+      "at": 20.2,
+      "npc": "npc_watcher",
+      "pose": "lie",
+      "prompt": "Sana, Gate Watcher",
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "Checkpoint Row. This is where the Order holds the road. See the men with chains? Chainthrowers. They'll hook you from further off than your sword can reach and drag you in."},
-        {"kind": "line", "speaker": "kage", "text": "Then I'll close the distance before they throw."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Ha. Or that."}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_watcher" ] },
+        { "kind": "line", "speaker": "npc_watcher", "direction": "Lying propped on one elbow on a thin straw mat against the alley wall, staring flatly at the dusk sky.",
+          "text": "Heard steel clanging back there. Thought I was dreaming. Nobody fights back in the Outer Districts anymore." },
+        { "kind": "line", "speaker": "kage",
+          "text": "You hurt? Why are you lying out here in the cold?" },
+        { "kind": "line", "speaker": "npc_watcher",
+          "text": "A Footman's blade, stranger, for not handing over the gate key fast enough. They painted my brother's name off the board last month—now I can't even remember what his laugh sounded like. Figured if I lie flat enough, they won't come back to finish it." },
+        { "kind": "line", "speaker": "kage",
+          "text": "What's waiting past this next bend?" },
+        { "kind": "line", "speaker": "npc_watcher",
+          "text": "More Order Footmen—three of 'em, backed by a Runner. They lock the street gate soon as they spot a weapon. Oh, and... keep your eyes open. A purple mist-thing drifted in from the ruins earlier, walking right beside the Footmen. They didn't even touch it." },
+        { "kind": "line", "speaker": "kage",
+          "text": "A Hollow... Thanks. Stay off the main road." },
+        { "kind": "line", "speaker": "npc_watcher",
+          "text": "Wasn't planning on getting up anyway. Give 'em hell for me." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch2.radio_garan", "stage": "act1.stretch2", "hook": "road", "at": 39.5,
+      "id": "act1.stretch1.radio_kuroe",
+      "stage": "act1.stretch1",
+      "hook": "road",
+      "at": 33.5,
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "Lord Kage, the big man at the end of the row. That's Garan. The Stormbroken."},
-        {"kind": "line", "speaker": "kage", "text": "Stormbroken?"},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Took a storm full in the face in the war and kept walking, they say. Now he hits like one. If he gets those iron hands on you, he'll throw you over his head. Don't just stand there blocking."},
-        {"kind": "line", "speaker": "kage", "text": "Noted."}
+        { "kind": "line", "speaker": "survivor_radio", "text": "Hold up, my Lord. That square ahead—that's Kuroe's turf. The Ink Censor." },
+        { "kind": "line", "speaker": "kage", "text": "One of Raikon's disciples?" },
+        { "kind": "line", "speaker": "survivor_radio", "text": "First link in his chain. Raikon uses her to own the minds of the Outer Districts—she paints names off the public boards, erases families, and makes the Order's lies look official. Don't let that calligraphy brush fool you, either. Raikon trained her himself; her ink cuts steel and sparks crimson when she gets serious." },
+        { "kind": "line", "speaker": "kage", "text": "If she's the one painting over names, she's painted Rem's." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "Guaranteed. Watch her counter stance—she loves waiting for folks to swing first." }
       ]
     },
+
     {
-      "id": "act1.stretch3.radio_registry", "stage": "act1.stretch3", "hook": "road", "at": 7.0,
+      "id": "act1.sub1.before",
+      "stage": "act1.sub1",
+      "hook": "before",
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "The Burned Registry. They kept every family's name in there, once. Careful: the soldiers ahead carry tower shields. You won't cut through the front of those."},
-        {"kind": "line", "speaker": "kage", "text": "Then I'll go around."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "And those violet shapes, the ones that flicker. I've seen them drift through the ruins at night. They come and go like a bad memory. Don't let one get behind you."}
+        { "kind": "cue", "cue": "enter", "who": "kuroe", "x": -1.7, "face": -1 },
+        { "kind": "cue", "cue": "enter", "who": "kage", "x": 0.9, "face": -1 },
+        { "kind": "cue", "cue": "prop", "prop": "board", "state": "inking" },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "kuroe" ] },
+        { "kind": "line", "speaker": "kuroe", "direction": "Kuroe draws a wet line of crimson ink across a name on the notice board without glancing back.",
+          "text": "If you're here to turn in a neighbor, come back at dawn. My wrist is tired and the ledger's full." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I'm not turning anyone in. I'm looking for someone." },
+        { "kind": "line", "speaker": "kuroe",
+          "text": "Everyone's looking for someone. Give it a week after I finish the wall—you'll forget why you bothered." },
+        { "kind": "line", "speaker": "kage",
+          "text": "His name is Rem." },
+        { "kind": "cue", "cue": "turn", "who": "kuroe", "face": 1 },
+        { "kind": "line", "speaker": "kuroe", "direction": "The brush freezes mid-stroke. Slowly, she turns to face him.",
+          "text": "...Now there's a name I haven't heard spoken out loud in ten years." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Then you remember him." },
+        { "kind": "line", "speaker": "kuroe",
+          "text": "I remember the order Master Raikon gave me. 'Paint it in red from the fortress steps to the river. Make sure nobody remembers a boy—only a traitor.' And look how clean the district stayed." },
+        { "kind": "line", "speaker": "kage",
+          "text": "He wasn't a traitor. And you don't get to erase people with a brush." },
+        { "kind": "line", "speaker": "kuroe", "direction": "Her eyes narrow as she takes in his sword and red sash. A cold little smile curls her lip.",
+          "text": "Wait... I know that face. I crossed your name out right beside his. Master Raikon told us we'd never see Takashi's ghost walking these cobbles again." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Tell me where Raikon is. I'm done talking to his clerks." },
+        { "kind": "line", "speaker": "kuroe", "direction": "She spins the heavy ink-staff into a calm, lethal guard.",
+          "text": "Clerks? Cute. I am Master Raikon's disciple, little ghost. And when an erased name walks back onto my street, I don't send it forward—I blot it out for good." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Try it." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch3.radio_hisame", "stage": "act1.stretch3", "hook": "road", "at": 42.0,
+      "id": "act1.sub1.after",
+      "stage": "act1.sub1",
+      "hook": "after",
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord, someone's waiting in the rain up ahead. A woman with a fan. That's Hisame, the Rain Courier. She carries the Order's messages to Raikon himself."},
-        {"kind": "line", "speaker": "kage", "text": "Then she knows the way to him."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "She knows it. Whether she'll tell you is another thing. She's quick, and she won't stay in front of you. Watch your back."}
+        { "kind": "cue", "cue": "kneel", "who": "kuroe" },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "kuroe" ] },
+        { "kind": "line", "speaker": "kuroe", "direction": "Down on one knee, clutching her cracked staff, coughing out a bitter laugh.",
+          "text": "Tch... ten years of Master Raikon's drills, and the ink still won't stick to you." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Talk. What did Raikon have you bury about Rem?" },
+        { "kind": "line", "speaker": "kuroe",
+          "text": "Save your breath. Even if you cut my throat, I don't know what really happened in that archive. Master Raikon handed me the script already signed. All we disciples do is keep the road shut." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Then tell me who's next on this road." },
+        { "kind": "line", "speaker": "kuroe", "direction": "She looks up with a cold, mocking glint in her eyes.",
+          "text": "Checkpoint Row. Straight past the tannery. Garan holds the barriers there for Master Raikon—the Stormbroken. If you think my brush was unkind, wait until Raikon's iron-fisted hound gets his hands on you." },
+        { "kind": "line", "speaker": "kuroe",
+          "text": "Go on, then. Tell Garan the Censor missed a line. He loves cleaning up my messes." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "My Lord—I caught all of that over the wire. Garan... gods, he's still holding Checkpoint Row? That man took Master Raikon's lightning straight to the chest during training and laughed through it." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Where's Checkpoint Row?" },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Straight up the main road past the gates. Stay sharp—Raikon runs that whole stretch like a prison yard. I'll walk you through it once you're in." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch4.radio_ironclad", "stage": "act1.stretch4", "hook": "road", "at": 18.0,
+      "id": "act1.stretch2.npc_porter",
+      "stage": "act1.stretch2",
+      "hook": "optional",
+      "at": 4.2,
+      "npc": "npc_porter",
+      "pose": "lie",
+      "prompt": "Kenji, Wounded Porter",
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "Kage, wait. Something heavy is coming down the corridor. An Ironclad, a soldier sealed in plate. Your sword will just ring off that armour while he's steady."},
-        {"kind": "line", "speaker": "kage", "text": "So I wait for him to swing."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "And hit him while he's open. Yes."}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_porter" ] },
+        { "kind": "line", "speaker": "npc_porter", "direction": "Lying flat on a straw mat beside the mud, wincing as he shifts his bandaged arm.",
+          "text": "Ugh... don't step on my ribs, pal. If you're looking for a pass through the gate, they're not stamping papers today." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Who did that to you?" },
+        { "kind": "line", "speaker": "npc_porter",
+          "text": "Order Footmen at the first barrier. Told 'em my cart axle snapped and I just needed five minutes. Didn't even answer—one cracked my arm with his hilt, another kicked me into the ditch." },
+        { "kind": "line", "speaker": "kage",
+          "text": "How many of them are up there?" },
+        { "kind": "line", "speaker": "npc_porter",
+          "text": "Pair of Footmen right at the post, and worse—a Chainthrower standing behind 'em. Don't get caught staring at the Footman's sword, because the moment you raise your guard, that chain's gonna snag your ribs and yank you right onto their steel." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I'll cut the chain first. Rest up." },
+        { "kind": "line", "speaker": "npc_porter",
+          "text": "Hey—if you break the nose of the tall Footman with the chipped helmet, that one's for me." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch4.radio_husk", "stage": "act1.stretch4", "hook": "road", "at": 30.5,
+      "id": "act1.stretch2.radio_chains",
+      "stage": "act1.stretch2",
+      "hook": "road",
+      "at": 6.3,
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "Something's moving in the dark ahead. Bigger than those violet things. Like a shell with nothing left inside."},
-        {"kind": "line", "speaker": "kage", "text": "I see it."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Be careful, my Lord."}
+        { "kind": "line", "speaker": "survivor_radio", "text": "You're on Checkpoint Row now, my Lord. See all those red banners and rusted gates? This is how Raikon strangles the city." },
+        { "kind": "line", "speaker": "kage", "text": "Three barriers on one road?" },
+        { "kind": "line", "speaker": "survivor_radio", "text": "He turned the whole street into a meat grinder. Nobody leaves the districts without his seal, nobody gets near the Archive without bleeding through his checkpoints. And watch those soldiers swinging iron hooks—Chainthrowers. They stay behind the Footmen and drag you off balance from across the road." },
+        { "kind": "line", "speaker": "kage", "text": "Then I won't give them room to swing." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "That's the spirit. Cut in close and don't let 'em box you in." }
       ]
     },
+
+    {
+      "id": "act1.stretch2.npc_deserter",
+      "stage": "act1.stretch2",
+      "hook": "optional",
+      "at": 17.2,
+      "npc": "npc_deserter",
+      "pose": "prone",
+      "prompt": "Goro, Broken Sentry",
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_deserter" ] },
+        { "kind": "line", "speaker": "npc_deserter", "direction": "Hunched low behind his pack, furiously scraping red paint off an old Order tunic with a dull knife.",
+          "text": "Whoa—hands off the hilt! I'm done! Look, I tore the crest off, I threw my spear in the drain! I'm not fighting for Raikon anymore!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Relax. I'm not here for deserters. Why'd you walk off your post?" },
+        { "kind": "line", "speaker": "npc_deserter",
+          "text": "Because General Garan broke a recruit's spine this morning for yawning on watch! Raikon turned this whole row into a slaughterhouse. They don't even let us sleep—just drill, beat, march, repeat. So I walked, and my own squad put a blade in my back for it." },
+        { "kind": "line", "speaker": "kage",
+          "text": "What's ahead at the next checkpoint?" },
+        { "kind": "line", "speaker": "npc_deserter", "direction": "He swallows hard and wipes rain off his brow.",
+          "text": "Runners first—fast ones trying to panic you. Soon as you chase 'em, the Footman and Chainthrower drop in from the flank. The Footmen here are trained to punish anyone who swings wild—wait for their cut, parry it clean, then take 'em apart." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Get out of those rags before your old squad spots you." },
+        { "kind": "line", "speaker": "npc_deserter",
+          "text": "Way ahead of you. And... if you actually make it to Garan, don't stand there blocking. He grabs right through guards." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.stretch2.radio_garan",
+      "stage": "act1.stretch2",
+      "hook": "road",
+      "at": 39.5,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "Easy, my Lord—that wall of muscle waiting past the last barrier? That's Garan. The Stormbroken." },
+        { "kind": "line", "speaker": "kage", "text": "Kuroe called him Raikon's hound." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "She wasn't exaggerating. He was vanguard of Raikon's thunder guard—took his master's lightning across the chest just to prove he wouldn't bend. Now Raikon uses him to break anyone who forces Checkpoint Row. Whatever you do, don't turtle behind your sword; he'll grab you out of a block and slam you through the stone." },
+        { "kind": "line", "speaker": "kage", "text": "Got it. Keep moving, stay out of his hands." }
+      ]
+    },
+
+    {
+      "id": "act1.sub2.before",
+      "stage": "act1.sub2",
+      "hook": "before",
+      "steps": [
+        { "kind": "cue", "cue": "enter", "who": "garan", "x": 1.35, "face": -1 },
+        { "kind": "cue", "cue": "enter", "who": "kage", "x": -1.35, "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "garan" ] },
+        { "kind": "line", "speaker": "garan", "direction": "Garan rolls his massive shoulders, static crackling across the burnt scar on his chest.",
+          "text": "Ha! So the rumors weren't drunk talk after all. Someone actually walked through Kuroe's ink and all three of my checkpoints." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Kuroe sent me. Said you're the next dog on Raikon's leash." },
+        { "kind": "line", "speaker": "garan", "direction": "He barks a harsh, thunderous laugh, slapping his iron-plated gauntlet against his scarred cuirass.",
+          "text": "A leash? Kid, you see this scar across my ribs? Master Raikon carved that into me with bare lightning when I swore my oath—and I didn't drop to one knee! That's what it takes to call yourself his disciple!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "I don't care what he burned into you. I'm going to the Archive. Move." },
+        { "kind": "line", "speaker": "garan",
+          "text": "Kuroe's too soft—she plays with ink and paper. Me? Master Raikon put me on Checkpoint Row for one reason: if something big enough to rattle the fortress comes knocking, I crush it flat before he has to hear it." },
+        { "kind": "line", "speaker": "kage",
+          "text": "You're welcome to try. You're still in my way." },
+        { "kind": "line", "speaker": "garan", "direction": "He drops into a heavy sumo stance, the paving cracking under his heel.",
+          "text": "Good! Let's see how long Takashi's lost little ghost lasts when the storm hits him in the teeth!" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.sub2.after",
+      "stage": "act1.sub2",
+      "hook": "after",
+      "steps": [
+        { "kind": "cue", "cue": "kneel", "who": "garan" },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "garan" ] },
+        { "kind": "line", "speaker": "garan", "direction": "On one knee, chest heaving, gripping his grounded cleaver to keep from tipping forward.",
+          "text": "Ghh... damn it... my legs won't listen. You cut straight through my guard like it was wet paper." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Two of Raikon's disciples down. Tell me what you know about Rem—and who's waiting past this row." },
+        { "kind": "line", "speaker": "garan",
+          "text": "I don't know a damn thing about your brother except what Master Raikon told us—that the two of you ruined everything we bled for. You want answers? You're still two graves short of the bridge." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Who's next?" },
+        { "kind": "line", "speaker": "garan", "direction": "He spits blood onto the wet stone and smirks grimly.",
+          "text": "Hisame. Waiting in the rain at the Burned Registry. You beat me by reading my weight—try reading Master Raikon's Rain Courier when she vanishes behind your spine in the dark. She's already heard my checkpoints fell." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Still breathing, my Lord? Good. Garan wasn't bluffing about the Burned Registry—that road's dead ahead, and the rain's turning mean out there." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Hisame's expecting me." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "She always knows before anybody else does. Take a breath, then push into the Registry. I'll stay on the line." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.stretch3.npc_clerk",
+      "stage": "act1.stretch3",
+      "hook": "optional",
+      "at": 4.5,
+      "npc": "npc_clerk",
+      "pose": "lie",
+      "prompt": "Fumi, Registry Clerk",
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_clerk" ] },
+        { "kind": "line", "speaker": "npc_clerk", "direction": "Crouched in the rain over a stack of wet, charred pages, frantically pressing them flat under her sleeve.",
+          "text": "Don't—don't kick the mud! These are the last birth ledgers from the East Ward! If the rain dissolves the ink, half these families never existed!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Sorry. You're hurt. You shouldn't be out here in this storm." },
+        { "kind": "line", "speaker": "npc_clerk",
+          "text": "Someone has to remember who lived here! When Raikon ordered this place torched, his soldiers stood at the doors with spears and laughed while the roof caved in." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Are his men still patrolling these ruins?" },
+        { "kind": "line", "speaker": "npc_clerk", "direction": "She shivers, glancing toward the smoking walls ahead.",
+          "text": "Every night. Footmen walking right behind big tower-shield brutes. The shield guy takes your blade head-on while the Footman lunges around his hip to gut you. And those violet ghosts—Flickers—they blink right out of the rain when the fighting starts." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Get somewhere dry before they circle back." },
+        { "kind": "line", "speaker": "npc_clerk",
+          "text": "Soon as I dry these last four pages... Be careful out there." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.stretch3.radio_registry",
+      "stage": "act1.stretch3",
+      "hook": "road",
+      "at": 7.0,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "You've hit the Burned Registry, my Lord. This is the ugliest piece of how Raikon holds Yomi." },
+        { "kind": "line", "speaker": "kage", "text": "Why burn a whole civil registry?" },
+        { "kind": "line", "speaker": "survivor_radio", "text": "Because the Echo System only scrubs what's in your head. Paper still remembers. So Raikon had every deed, census, and family record put to the torch—turned the whole outskirts into an ash-pit patrolled by Shieldbearers and Footmen so nobody can dig up who they used to be." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "Watch those tower shields up ahead—you won't chop through the front of 'em. And keep an eye on the violet Flickers drifting through the smoke; they vanish and swing at your back." },
+        { "kind": "line", "speaker": "kage", "text": "I'll get around the shields and cut the ghosts down." }
+      ]
+    },
+
+    {
+      "id": "act1.stretch3.npc_scavenger",
+      "stage": "act1.stretch3",
+      "hook": "optional",
+      "at": 18.5,
+      "npc": "npc_scavenger",
+      "pose": "prone",
+      "prompt": "Hideo, Ash Scavenger",
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_scavenger" ] },
+        { "kind": "line", "speaker": "npc_scavenger", "direction": "Lying back on a folded tarp under a broken eaves-beam, pulling his wet hood low over his eyes.",
+          "text": "Shh—keep walking if you're picking fights. I'm playing dead till this patrol passes. Already caught one Order spear in the side tonight." },
+        { "kind": "line", "speaker": "kage",
+          "text": "You live out here in the ruins?" },
+        { "kind": "line", "speaker": "npc_scavenger",
+          "text": "Beats living under Kuroe's red boards. Out here, long as you stay low when the patrols pass, nobody checks your papers. Though tonight they're stirred up like hornets—red lightning's been flashing off the bridge all evening." },
+        { "kind": "line", "speaker": "kage",
+          "text": "What's waiting past this next wall?" },
+        { "kind": "line", "speaker": "npc_scavenger",
+          "text": "Heavy squad. Order Footmen flanked by a Shieldbearer and a Chainthrower. Nasty combo—the Footman pressures you into backing up, right into the chain. Keep your feet moving and break the Footman fast before the shield pins you against the wall." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Appreciate the warning. Stay dry." },
+        { "kind": "line", "speaker": "npc_scavenger",
+          "text": "Hah—too late for that. Good luck, swordsman." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.stretch3.radio_hisame",
+      "stage": "act1.stretch3",
+      "hook": "road",
+      "at": 42.0,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "Stop a second, my Lord. See that silhouette standing right in the downpour with twin iron fans? That's Hisame—the Rain Courier." },
+        { "kind": "line", "speaker": "kage", "text": "Raikon's third disciple." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "She's his shadow-network. Every execution warrant, every secret order from the Gate Bridge to the Outer Districts goes through her hands. Raikon taught her how to turn a step into a lightning blur—don't chase her blind, because she'll vault right over your head and slash your spine." },
+        { "kind": "line", "speaker": "kage", "text": "Then I'll wait for her to land." }
+      ]
+    },
+
+    {
+      "id": "act1.sub3.before",
+      "stage": "act1.sub3",
+      "hook": "before",
+      "steps": [
+        { "kind": "cue", "cue": "enter", "who": "hisame", "x": 1.4, "face": -1 },
+        { "kind": "cue", "cue": "enter", "who": "kage", "x": -1.4, "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "hisame" ] },
+        { "kind": "line", "speaker": "hisame", "direction": "Hisame snaps an iron-ribbed fan shut, shaking rainwater off the edge with an eerie, unhurried smile.",
+          "text": "My, my... Garan always bragged nothing could topple him. I almost feel bad delivering his death notice to Master Raikon." },
+        { "kind": "line", "speaker": "kage",
+          "text": "He's still breathing. Unlike whoever gets in my way next." },
+        { "kind": "line", "speaker": "hisame",
+          "text": "Oh, how fierce. Look at you, dripping wet, chasing a brother's name through charred paper like a lost puppy. Kuroe paints the silence, Garan breaks the bones... and me? I make sure no whisper ever reaches the Archive doors." },
+        { "kind": "line", "speaker": "kage",
+          "text": "You carry Raikon's orders. That means you've been inside the Archive." },
+        { "kind": "line", "speaker": "hisame", "direction": "She tilts her head, her eyes gleaming cold beneath the rain.",
+          "text": "I've walked those halls a hundred times, little lord. You know what's funny? Even after ten years, Master Raikon still smells thunder whenever someone mentions Takashi's sons. He's going to be furious if I don't bring him your head neatly wrapped." },
+        { "kind": "line", "speaker": "kage",
+          "text": "You're welcome to try taking it." },
+        { "kind": "line", "speaker": "hisame", "direction": "Both Mist Fans flare open with a sharp metallic hiss, rain mist curling around her heels.",
+          "text": "Hold your breath, then. You can't cut rain—and you won't even hear me land." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.sub3.after",
+      "stage": "act1.sub3",
+      "hook": "after",
+      "steps": [
+        { "kind": "cue", "cue": "kneel", "who": "hisame" },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "hisame" ] },
+        { "kind": "line", "speaker": "hisame", "direction": "Down on one knee, one fan cracked half-shut, breathing raggedly through a thin, bloody smile.",
+          "text": "Hah... alright, I'll admit it. You've got eyes in the back of your skull, don't you?" },
+        { "kind": "line", "speaker": "kage",
+          "text": "Where's the entrance to the Archive—and who else is Raikon hiding in there?" },
+        { "kind": "line", "speaker": "hisame",
+          "text": "You really think beating the three of us gets you onto Master Raikon's bridge? Oh, sweetie... we're just the outer storm. You haven't met his pride and joy yet." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Give me a name." },
+        { "kind": "line", "speaker": "hisame",
+          "text": "Shiden. The Last Lieutenant. Master Raikon's first disciple—the one who stood inside the Military Archive ten years ago and never took a single step back since. Kuroe erases, Garan crushes, I hunt... Shiden executes. Walk through those Archive doors and see how far your little blade carries you." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Rain's thinning a touch, my Lord. Just beyond those scorched walls is the Ruined Military Archive. If there's any proof left of what really happened to Rem, it's in there." },
+        { "kind": "line", "speaker": "kage",
+          "text": "And Shiden's waiting at the far end of it." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Yeah. Raikon's right hand. Watch your step going in—the roof's caved half to pieces and the Order packed those corridors tight." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.stretch4.radio_archive",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 4.0,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "You're inside, my Lord. The Ruined Military Archive. Feel how dead the air is in there?" },
+        { "kind": "line", "speaker": "kage", "text": "Smells like wet stone and rust. Nobody's cleaned this place since the war." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "Because Raikon treats this whole building like a locked coffin. After that night ten years ago, he sealed the blast doors, stationed his toughest Shieldbearers, Footmen, and plated Ironclads inside, and swore nobody would ever read a word of what's left on these floors. Keep your eyes peeled for evidence once you clear the halls." }
+      ]
+    },
+
+    {
+      "id": "act1.stretch4.npc_archivist",
+      "stage": "act1.stretch4",
+      "hook": "optional",
+      "at": 6.4,
+      "npc": "npc_archivist",
+      "pose": "lie",
+      "prompt": "Mitsu, Trapped Archivist",
+      "steps": [
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "npc_archivist" ] },
+        { "kind": "line", "speaker": "npc_archivist", "direction": "Slumped exhausted on the cracked floor with knees drawn up, clutching a damp shawl tight.",
+          "text": "Oh—thank the heavens, you're not one of them... Wait, keep your voice down. Sound carries down these stone halls." },
+        { "kind": "line", "speaker": "kage",
+          "text": "How'd you even get inside a sealed military archive?" },
+        { "kind": "line", "speaker": "npc_archivist",
+          "text": "I worked here before the blast doors came down... slipped through a drainage grate looking for my son's service file. Now the patrols have boxed me in. A Footman's blade caught me at the grate, and I've been lying in the dark for two days." },
+        { "kind": "line", "speaker": "kage",
+          "text": "What kind of patrols are down this corridor?" },
+        { "kind": "line", "speaker": "npc_archivist",
+          "text": "Order Footmen sweeping in pairs with a Shieldbearer right in front—and past the second bulkhead, monsters in full plate armor. The Footmen here are veterans; they'll cut you down the instant you bounce your blade off a shield. Break their rhythm first, or slip behind the shield." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Once I clear this hallway, head straight back out the way I came. The Registry is clear." },
+        { "kind": "line", "speaker": "npc_archivist",
+          "text": "Bless you... and if you reach the back hall past the last gate, look at the stone pillars. The Order couldn't erase the stone." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
+      ]
+    },
+
+    {
+      "id": "act1.stretch4.radio_ironclad",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 18.0,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "Kage—hold up! Hear that stomping through the mic? That's an Ironclad coming down the hall." },
+        { "kind": "line", "speaker": "kage", "text": "Full plate and a cleaver?" },
+        { "kind": "line", "speaker": "survivor_radio", "text": "Raikon's personal wall-breakers. Light cuts won't even make him flinch while he's mid-swing. Don't trade blows with him—bait the swing, parry or dodge, and tear into him while he's off balance." },
+        { "kind": "line", "speaker": "kage", "text": "He's heavy. That means he's slow." }
+      ]
+    },
+
+    {
+      "id": "act1.stretch4.radio_husk",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 30.5,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "Wait... my radio's buzzing strange. Something big is moving in the dark ahead—bigger than those violet Shades." },
+        { "kind": "line", "speaker": "kage", "text": "I see it. Looks like a hollowed-out warrior shell—nothing human left inside." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "A Hollow Husk... The Core must be leaking straight through the archive walls. Watch yourself in there, my Lord." }
+      ]
+    },
+
     {
       "id": "act1.stretch4.clue_marks",
       "stage": "act1.stretch4",
@@ -237,11 +683,12 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "document", "clue": "marks",
-          "direction": "Kage fights through patrols and enters a half-destroyed military building before the main gate. He inspects the walls and floor." },
-        { "kind": "line", "speaker": "kage", "direction": "Touching deep sword cuts on a stone pillar",
-          "text": "Look at these marks. The official story says Rem attacked me from behind, where only one blade should have struck. But there are two sword marks crossed right here. We didn't have an ambush—we had a duel. And here is a torn mission report on the floor..." }
+          "direction": "Past the last shattered bulkhead, Kage stops beside a scarred stone pillar and traces two deep, intersecting blade gouges." },
+        { "kind": "line", "speaker": "kage", "direction": "His fingers follow the crossed grooves in the stone.",
+          "text": "The Order said Rem stabbed me in the back. One blade, an ambush. Then why are there two swords locked straight across this pillar? We stood face to face—we fought a duel. And wait... there's a burnt page down by the rubble." }
       ]
     },
+
     {
       "id": "act1.stretch4.clue_report",
       "stage": "act1.stretch4",
@@ -250,12 +697,13 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "document", "clue": "report",
-          "direction": "Kage picks up a burnt page.",
+          "direction": "Kage lifts a charred Order mission report from the wet tile.",
           "text": "Operation —\nsubject: REM\nCore access: SEALED\nwitnesses: none" },
         { "kind": "line", "speaker": "kage",
-          "text": "Subject: Rem. Core access sealed. Witnesses: none. Whatever happened that night, someone made sure nobody would ever see it." }
+          "text": "'Subject: Rem. Core access: SEALED. Witnesses: none.' They didn't investigate a betrayal—they covered up a crime scene." }
       ]
     },
+
     {
       "id": "act1.stretch4.clue_recording",
       "stage": "act1.stretch4",
@@ -264,178 +712,247 @@
       "steps": [
         { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
         { "kind": "document", "clue": "recording", "speaker": "takashi_recording",
-          "direction": "Kage activates a cracked voice recorder beside it.",
+          "direction": "Beside the report sits a gold-cased military recorder. Kage presses the cracked switch.",
           "text": "This is Lord Takashi. All soldiers, evacuate the Core immediately! Seal the blast doors! Rem has broken inside with Kage! Cut the power before Rem ruins the entire project!" },
+        { "kind": "line", "speaker": "kage", "direction": "His jaw clenches tight, staring down at the dying gold light.",
+          "text": "Father ordered the lockdown himself... Rem wasn't trying to steal the Core's power. He broke in to destroy Father's machine—and I was right there with him." }
+      ]
+    },
+
+    {
+      "id": "act1.stretch4.radio_shiden",
+      "stage": "act1.stretch4",
+      "hook": "road",
+      "at": 46.5,
+      "steps": [
+        { "kind": "line", "speaker": "survivor_radio", "text": "My Lord—did you hear that recording? Takashi sealed you both inside! Wait... before you celebrate, there's one last wall between you and the bridge." },
+        { "kind": "line", "speaker": "kage", "text": "Shiden." },
+        { "kind": "line", "speaker": "survivor_radio", "text": "The Last Lieutenant. Raikon's oldest, deadliest disciple. When Takashi shouted 'evacuate,' everyone else ran—Shiden stayed right at his master's side and guarded this archive for ten straight years. Don't charge straight into that spear of his; he sets his stance and waits for impatient fools to impale themselves." },
+        { "kind": "line", "speaker": "kage", "text": "Ten years is long enough. I'm relieving him of duty." }
+      ]
+    },
+
+    {
+      "id": "act1.sub4.before",
+      "stage": "act1.sub4",
+      "hook": "before",
+      "steps": [
+        { "kind": "cue", "cue": "enter", "who": "shiden", "x": 1.4, "face": -1 },
+        { "kind": "cue", "cue": "enter", "who": "kage", "x": -1.4, "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "shiden" ] },
+        { "kind": "line", "speaker": "shiden", "direction": "Shiden stands motionless before the archive's rear doors, spear planted vertical like a banner pole.",
+          "text": "Kuroe. Garan. Hisame. Three disciples of Master Raikon, felled in a single night. And the man standing in front of me wears Lord Kage's stance." },
         { "kind": "line", "speaker": "kage",
-          "text": "Father ordered the evacuation. Rem wasn't trying to steal power... he was trying to stop Father's plan!" }
+          "text": "You were here ten years ago. Tell me what happened when the blast doors closed." },
+        { "kind": "line", "speaker": "shiden",
+          "text": "I stood three paces behind Master Raikon and watched two spoiled sons tear down everything our soldiers died to build. When the evacuation sounded, the cowards fled. Master Raikon took the bridge. I took this hall." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Takashi lied to all of you. I just heard his own voice on the recorder—Rem was trying to stop the Echo System!" },
+        { "kind": "line", "speaker": "shiden", "direction": "Violet-crimson sparks ripple down his spear shaft. His voice stays ice-cold.",
+          "text": "I don't answer to Takashi's recordings, boy. I answer to Master Raikon. He gave me this spear, taught me the storm, and gave me one order: nothing living walks past this threshold onto his bridge." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Then you're going to die for a lie." },
+        { "kind": "line", "speaker": "shiden", "direction": "He lowers the yari point dead-center at Kage's chest.",
+          "text": "Then let us see whose conviction breaks first. Draw." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.stretch4.radio_shiden", "stage": "act1.stretch4", "hook": "road", "at": 46.5,
+      "id": "act1.sub4.after",
+      "stage": "act1.sub4",
+      "hook": "after",
       "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord, the hall ahead. One man is still guarding this archive after all these years. Shiden, the Last Lieutenant. He held this place when everyone else ran."},
-        {"kind": "line", "speaker": "kage", "text": "Then he was here ten years ago."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "He was. If anyone saw what really happened to Rem, it's him. But that spear of his… don't rush him. He's waiting for exactly that."}
+        { "kind": "cue", "cue": "kneel", "who": "shiden" },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "shiden" ] },
+        { "kind": "line", "speaker": "shiden", "direction": "Down on one knee, hands white-knuckled on his planted spear to hold himself upright.",
+          "text": "...Clean steel. No hesitation. Even without your memories, your blade remembers who you are." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Your watch is over, Shiden. Tell me about Rem before I walk out those doors." },
+        { "kind": "line", "speaker": "shiden",
+          "text": "I never set foot inside the Core. Only Master Raikon saw the end of that night before the iron gates slammed shut. You beat all four of his disciples, Kage—I'll grant you that much." },
+        { "kind": "line", "speaker": "shiden", "direction": "He raises his head, a grim, almost fearful awe in his voice.",
+          "text": "Do not mistake us for him. Kuroe, Garan, Hisame, even me—we are only stray sparks shaken off his blade. Beyond those doors waits the Gate Bridge, and Master Raikon is already listening to your footsteps." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "My Lord... Shiden's down. You actually cut through every single one of Raikon's disciples." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Only the bridge left." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Wait—hear that thunder even through the radio? Raikon's turned that Gate Bridge into a killing ground. Ten years in the rain, stewing in rage, nobody allowed in or out. Don't let him get in your head, Kage. He wants you angry and careless." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Too late for that. Stay on the line, old man." },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.sub1.before", "stage": "act1.sub1", "hook": "before",
+      "id": "act1.boss.before",
+      "stage": "act1.boss",
+      "hook": "before",
       "steps": [
-        {"kind": "cue", "cue": "enter", "who": "kuroe", "x": -1.7, "face": -1},
-        {"kind": "cue", "cue": "enter", "who": "kage", "x": 0.9, "face": -1},
-        {"kind": "cue", "cue": "prop", "prop": "board", "state": "inking"},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "kuroe"]},
-        {"kind": "line", "speaker": "kuroe", "direction": "Kuroe brushes red ink over names on a notice board. She doesn't turn around.", "text": "If you're here to report a neighbour, the line starts tomorrow."},
-        {"kind": "line", "speaker": "kage", "text": "I'm not reporting anyone. I'm looking for someone."},
-        {"kind": "line", "speaker": "kuroe", "text": "Everyone is. Most stop looking once I've finished the wall."},
-        {"kind": "line", "speaker": "kage", "text": "His name is Rem."},
-        {"kind": "cue", "cue": "turn", "who": "kuroe", "face": 1},
-        {"kind": "line", "speaker": "kuroe", "direction": "The brush stops; she turns around.", "text": "…Now there's a name I haven't painted in a while."},
-        {"kind": "line", "speaker": "kage", "text": "You knew him?"},
-        {"kind": "line", "speaker": "kuroe", "text": "I knew the word. Ten years ago I wrote it on every wall from here to the river. In red. Red's for traitors."},
-        {"kind": "line", "speaker": "kage", "text": "He wasn't a traitor."},
-        {"kind": "line", "speaker": "kuroe", "text": "Maybe not. Nobody tells me what's true, stranger. They tell me what to write. People read it enough times and it becomes true. That's how the Order keeps the peace."},
-        {"kind": "line", "speaker": "kage", "text": "That isn't peace. Just tell me where this road goes."},
-        {"kind": "line", "speaker": "kuroe", "direction": "Sighs, sets down the brush, picks up her staff.", "text": "Past the checkpoints. Past the archive. All the way to General Raikon's gate. Nobody walks it. Least of all a man whose name I crossed out myself."},
-        {"kind": "line", "speaker": "kage", "text": "…Mine too?"},
-        {"kind": "line", "speaker": "kuroe", "text": "Lie down and stay unwritten. It's kinder that way."},
-        {"kind": "line", "speaker": "kage", "text": "Not today."},
-        {"kind": "cue", "cue": "frame", "speakers": []}
+        { "kind": "video", "caption": "Kage steps out of the ruined archive onto a rain-lashed stone bridge. Massive iron gates bar the far end. A pillar of blood-red lightning splits the deck—and General Raikon steps out of the smoke, gripping Raiko no Tachi.", "seconds": 4.0 },
+        { "kind": "cue", "cue": "prop", "prop": "strike", "state": "center" },
+        { "kind": "cue", "cue": "enter", "who": "raikon", "x": 1.25, "face": -1 },
+        { "kind": "cue", "cue": "enter", "who": "kage", "x": -1.25, "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "raikon" ] },
+        { "kind": "line", "speaker": "raikon", "direction": "Rain hisses off his crimson armor. His voice rumbles low, mocking, terrifyingly calm.",
+          "text": "Well, well... look what crawled out of the gutter. Four of my disciples broken in the mud—and all of it just to drag Takashi's lobotomized little dog back to my doorstep." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Raikon. Open the gate. I'm here for the truth about Rem." },
+        { "kind": "line", "speaker": "raikon", "direction": "A cold, jagged laugh scrapes out from under his straw hat.",
+          "text": "The truth? Oh, you hollow-headed little freak—you don't even remember the sound your own brother made when he was bleeding out on this stone, do you? Ten years ago you both burned my world down. Your father tossed you into the dirt like a broken toy, wiped my men's heads blank, and chained me to this bridge in the rain." },
+        { "kind": "line", "speaker": "kage",
+          "text": "He abandoned you out here and you still kept his gate shut like a beaten hound?" },
+        { "kind": "cue", "cue": "prop", "prop": "raikon", "state": "sparks" },
+        { "kind": "line", "speaker": "raikon", "direction": "He slams the flat of Raiko no Tachi into the stone; red lightning cracks across the puddles.",
+          "text": "SHUT YOUR FILTHY MOUTH! You think I stood here for your father?! I stood here praying—praying every miserable night in this storm—that one of Takashi's cursed sons would crawl back so I could peel the skin off your bones myself!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "You had your disciples burn registries and erase innocent people just to feed your grudge. Tell me what happened to Rem!" },
+        { "kind": "line", "speaker": "raikon",
+          "text": "Your precious little brother? Weak, pathetic, spitting blood and begging in the dark—just like you're about to! Don't worry, Kage. Before I throw your pieces into the gorge, I'll make sure you remember how to scream!" },
+        { "kind": "line", "speaker": "kage", "direction": "Kage's hand snaps to Kagetsu. His voice drops ice-cold with fury.",
+          "text": "Keep his name out of your mouth. I'm cutting straight through you." },
+        { "kind": "cue", "cue": "prop", "prop": "raikon", "state": "wrap" },
+        { "kind": "line", "speaker": "raikon", "direction": "Crimson lightning erupts around his mantle and blade as the sky turns blood-red.",
+          "text": "YES! Show me that ugly little snarl, boy! Come bleed on my bridge!" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.sub1.after", "stage": "act1.sub1", "hook": "after",
+      "id": "act1.boss.phase1",
+      "stage": "act1.boss",
+      "hook": "phase",
+      "phase": 1,
       "steps": [
-        {"kind": "cue", "cue": "kneel", "who": "kuroe"},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "kuroe"]},
-        {"kind": "line", "speaker": "kuroe", "direction": "On one knee, half laughing, out of breath.", "text": "Huh. The ink really won't take you."},
-        {"kind": "line", "speaker": "kage", "text": "Rem. Please. Anything."},
-        {"kind": "line", "speaker": "kuroe", "text": "…I'd tell you if I knew. Honestly. They handed me that story already finished. Whatever really happened, it's behind Raikon's gate, and he's kept it shut for ten years."},
-        {"kind": "line", "speaker": "kage", "text": "Then I'm going through it."},
-        {"kind": "line", "speaker": "kuroe", "text": "Then go by Checkpoint Row. Garan's hiding out there. He ran from Raikon once, so he knows that road better than anyone."},
-        {"kind": "line", "speaker": "kuroe", "direction": "A pause.", "text": "And if he asks… tell him the Censor never painted his name. He'll understand."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "My Lord? I heard all of that over this thing. Garan… I know that name. A soldier who walked away from Raikon and lived to tell it. There aren't many."},
-        {"kind": "line", "speaker": "kage", "text": "Where's Checkpoint Row?"},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Straight up the main road from here, past the old tannery. I'll talk you through it."},
-        {"kind": "cue", "cue": "frame", "speakers": []}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "raikon" ] },
+        { "kind": "line", "speaker": "raikon", "direction": "Raikon wipes a smear of blood from his chin and stares at it—then laughs, low and sickening.",
+          "text": "Heh... not bad for a brain-dead puppet. You swing just like your father taught you—and just like the night your little brother put you face-down in the dirt." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Stop talking and fight!" },
+        { "kind": "line", "speaker": "raikon", "direction": "He lowers the tachi's tip toward the stone, his eyes burning beneath the brim.",
+          "text": "Aw, did I hit a nerve? Good. Hold onto that anger, boy—because I haven't even woken the storm yet. Let's see how fast you beg when the blade starts screaming!" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.sub2.after", "stage": "act1.sub2", "hook": "after",
+      "id": "act1.boss.phase2",
+      "stage": "act1.boss",
+      "hook": "phase",
+      "phase": 2,
       "steps": [
-        {"kind": "cue", "cue": "kneel", "who": "garan"},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "garan"]},
-        {"kind": "line", "speaker": "survivor_radio", "text": "You're still standing. Good. Past the last checkpoint the road runs out to the Burned Registry. Nobody goes there any more. Too many names went up in that fire."},
-        {"kind": "line", "speaker": "kage", "text": "Then that's where I'm going."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "I thought you'd say that, my Lord."},
-        {"kind": "cue", "cue": "frame", "speakers": []}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "raikon" ] },
+        { "kind": "line", "speaker": "raikon", "direction": "His breath hangs cold in the rain. His eyes burn pure crimson beneath the brim.",
+          "text": "Enough playing samurai... Look up at the sky, Kage. Feel your teeth rattling? That isn't weather—that is ten years of rot and hatred waiting to swallow you whole!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "You're just a bitter old butcher hiding behind thunder!" },
+        { "kind": "line", "speaker": "raikon", "direction": "His voice booms across the bridge, drenched in terrifying malice.",
+          "text": "I AM THE LIGHTNING ASCENDANT! Your brother couldn't save you then, your father threw you away, and when I'm done carving you open there won't be enough left for even a Hollow to remember! DIE!" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.sub3.after", "stage": "act1.sub3", "hook": "after",
+      "id": "act1.boss.phase3",
+      "stage": "act1.boss",
+      "hook": "phase",
+      "phase": 3,
       "steps": [
-        {"kind": "cue", "cue": "kneel", "who": "hisame"},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "hisame"]},
-        {"kind": "line", "speaker": "survivor_radio", "text": "The rain's easing off. Past the registry walls is the old military archive, my Lord. People say that's where it all happened, that night."},
-        {"kind": "line", "speaker": "kage", "text": "Then I'll see it for myself."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Careful in there. Nobody's been inside for ten years, and the Order didn't leave it empty."},
-        {"kind": "cue", "cue": "frame", "speakers": []}
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "raikon" ] },
+        { "kind": "line", "speaker": "raikon", "direction": "Armor split and smoking, Raikon drags himself upright, shaking with pure unhinged hatred.",
+          "text": "NO! YOU DON'T GET TO STAND OVER ME! Not Takashi's broken whelp—not after everything I bled for!" },
+        { "kind": "line", "speaker": "kage",
+          "text": "It's over, Raikon! Drop the sword!" },
+        { "kind": "line", "speaker": "raikon", "direction": "He roars, completely unhinged, raising the tachi toward the storm clouds.",
+          "text": "IF I BURN TO ASH ON THIS BRIDGE, I'M DRAGGING YOU AND YOUR PRECIOUS BROTHER'S NAME STRAIGHT TO HELL WITH ME! BURN!" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     },
+
     {
-      "id": "act1.sub4.after", "stage": "act1.sub4", "hook": "after",
+      "id": "act1.boss.after",
+      "stage": "act1.boss",
+      "hook": "after",
       "steps": [
-        {"kind": "cue", "cue": "kneel", "who": "shiden"},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "shiden"]},
-        {"kind": "line", "speaker": "survivor_radio", "text": "That was the last of them, wasn't it? All that's left now is the bridge, and Raikon."},
-        {"kind": "line", "speaker": "kage", "text": "And the gate."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "I'll meet you at the bridge. These legs can manage that far, at least."},
-        {"kind": "cue", "cue": "frame", "speakers": []}
-      ]
-    },
-    {
-      "id": "act1.stretch4.radio_archive", "stage": "act1.stretch4", "hook": "road", "at": 4.0,
-      "steps": [
-        {"kind": "line", "speaker": "survivor_radio", "text": "This is it, my Lord. The old military archive. The Order sealed it up after that night and never came back for what was inside."},
-        {"kind": "line", "speaker": "kage", "text": "Then whatever happened here is still here."},
-        {"kind": "line", "speaker": "survivor_radio", "text": "Maybe. Mind your step. The roof's half gone."}
-      ]
-    },
-    {
-      "id": "act1.boss.before", "stage": "act1.boss", "hook": "before",
-      "steps": [
-        {"kind": "video", "caption": "Kage steps out of the archive onto a wide stone bridge in the pouring rain. Huge iron gates block the path forward. Red lightning strikes the center of the bridge, and Raikon steps forward in heavy armor, gripping his massive sword, Raiko no Tachi.", "seconds": 4.0},
-        {"kind": "cue", "cue": "prop", "prop": "strike", "state": "center"},
-        {"kind": "cue", "cue": "enter", "who": "raikon", "x": 1.25, "face": -1},
-        {"kind": "cue", "cue": "enter", "who": "kage", "x": -1.25, "face": 1},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "raikon"]},
-        {"kind": "line", "speaker": "raikon", "direction": "Voice booming, shaking with rage", "text": "STOP RIGHT THERE! Not another step toward this gate!"},
-        {"kind": "line", "speaker": "kage", "text": "Raikon. Step aside. I have no fight with you."},
-        {"kind": "line", "speaker": "raikon", "text": "NO FIGHT WITH ME?! You have the nerve to walk up these steps and say my name, Kage?! Look at you! Everyone said the eldest son of Lord Takashi was dead and buried! Yet here you stand, breathing my air!"},
-        {"kind": "line", "speaker": "kage", "text": "My father put you here to guard this road, didn't he?"},
-        {"kind": "cue", "cue": "prop", "prop": "raikon", "state": "sparks"},
-        {"kind": "line", "speaker": "raikon", "direction": "Slams his heavy blade into the stone, sending red sparks flying", "text": "I am Lord Takashi's most loyal disciple! I fought in the Silent War for him! I bled for your family! And ten years ago, after you and your traitor brother tore this place apart, your father ordered me to stand at this gate! 'Let no one in, Raikon! Let no one out!' Ten years I have rotted in this rain, guarding a dead road while the Order erased my soldiers' minds!"},
-        {"kind": "line", "speaker": "kage", "text": "If Takashi abandoned you out here, why are you still obeying his orders?! Let me pass! I need to know what happened to Rem!"},
-        {"kind": "line", "speaker": "raikon", "text": "SHUT YOUR MOUTH! Do not speak that traitor's name in front of me! Because of Rem, everything I fought for turned to ash! Because of you two brothers, my life was thrown away! Lord Takashi gave me one command—to crush anyone who comes near this gate—and I will tear you apart with my own hands!"},
-        {"kind": "line", "speaker": "kage", "direction": "Draws Kagetsu and drops into his fighting stance", "text": "If you won't open the gate, I'll cut my way through."},
-        {"kind": "cue", "cue": "prop", "prop": "raikon", "state": "wrap"},
-        {"kind": "line", "speaker": "raikon", "direction": "Roars as red lightning wraps around his armor and blade", "text": "COME ON THEN, LITTLE LORD! Let's see if your sword remembers how to bleed!"},
-        {"kind": "cue", "cue": "frame", "speakers": []}
-      ]
-    },
-    {
-      "id": "act1.boss.after", "stage": "act1.boss", "hook": "after",
-      "steps": [
-        {"kind": "cue", "cue": "kneel", "who": "raikon"},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "raikon"]},
-        {"kind": "line", "speaker": "kage", "direction": "Raikon falls to one knee, his heavy armor cracked and smoking. He tries to lift his sword, but his arm gives out. Kage walks up and points Kagetsu at Raikon's neck.", "text": "It's over, Raikon. The fight is done. Tell me the truth about what happened ten years ago."},
-        {"kind": "line", "speaker": "raikon", "direction": "Breathing heavily, spitting blood onto the wet stone", "text": "Hah... Go ahead. Finish me! You always had your father's cold eyes..."},
-        {"kind": "line", "speaker": "kage", "text": "I'm not going to kill you. Just answer me: did Rem die in the Core?"},
-        {"kind": "line", "speaker": "raikon", "direction": "Laughs bitterly, his anger turning into exhaustion", "text": "Dead? That stubborn brat? No... Rem didn't die ten years ago."},
-        {"kind": "line", "speaker": "kage", "direction": "Lowers his sword slightly", "text": "He's alive?!"},
-        {"kind": "line", "speaker": "raikon", "text": "I saw it with my own eyes before the gates locked. You were lying on the ground unconscious—Rem had just defeated you and wiped your memories clean. He was bleeding, barely able to stand, but he dragged himself straight into the center of the Memory Core alone."},
-        {"kind": "line", "speaker": "kage", "text": "Why? If he beat me, why did he take my memories and go into the Core by himself?"},
-        {"kind": "line", "speaker": "raikon", "text": "How should I know what goes on in your cursed family?! Maybe he betrayed you so he could take the Core's power for himself. Or maybe... he took your memories to save you from whatever your father was planning. Either way, Takashi lied to the whole world."},
-        {"kind": "cue", "cue": "prop", "prop": "token", "state": "thrown"},
-        {"kind": "line", "speaker": "raikon", "direction": "Raikon reaches into his broken armor and throws a cracked, glowing metal badge at Kage's feet.", "text": "Take it. That access token will open the gate to the City of Echoes. An old operative named Akari hides in that city—she knows what your brother was planning. Go find her, and tell Lord Takashi that my watch is finally over!"},
-        {"kind": "cue", "cue": "prop", "prop": "strike", "state": "foe"},
-        {"kind": "cue", "cue": "leave", "who": "raikon"},
-        {"kind": "cue", "cue": "prop", "prop": "token", "state": "taken"},
-        {"kind": "cue", "cue": "prop", "prop": "gate", "state": "open"},
-        {"kind": "cue", "cue": "enter", "who": "kage", "x": 5.6, "face": 1},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage"]},
-        {"kind": "line", "speaker": "kage", "direction": "A sudden bolt of red lightning strikes Raikon. When the flash clears, he has vanished into the storm. Kage picks up the access token and looks toward the open gate.", "text": "You're still alive, Rem. Hold on a little longer. I'm coming for you."},
-        {"kind": "cue", "cue": "enter", "who": "survivor", "x": 4.4, "face": 1},
-        {"kind": "cue", "cue": "frame", "speakers": ["kage", "survivor"]},
-        {"kind": "line", "speaker": "survivor", "direction": "The Survivor comes up the bridge out of the rain, out of breath, and stops beside Kage at the open gate.", "text": "Hah… these old legs nearly didn't make the steps. So that's what's behind the gate."},
-        {"kind": "line", "speaker": "kage", "text": "You heard all that?"},
-        {"kind": "line", "speaker": "survivor", "text": "Every word, on this old thing. He's alive, my Lord. Your brother's alive."},
-        {"kind": "line", "speaker": "kage", "text": "Come with me. You know more of this world than I do."},
-        {"kind": "line", "speaker": "survivor", "text": "Not this time. The City of Echoes is further than these legs can carry me. Further than my memory goes, too. Out there I'd only slow you down."},
-        {"kind": "line", "speaker": "kage", "text": "You got me this far."},
-        {"kind": "line", "speaker": "survivor", "text": "Then let me keep that. Go on. Bring your brother home, my Lord."},
-        {"kind": "line", "speaker": "kage", "text": "…I will. Thank you, old man."},
-        {"kind": "line", "speaker": "survivor", "direction": "He turns and walks back down the bridge into the rain.", "text": "Ha. 'Old man.' That part I'll remember."},
-        {"kind": "cue", "cue": "enter", "who": "survivor", "x": 2.4, "face": -1},
-        {"kind": "cue", "cue": "leave", "who": "survivor"},
-        {"kind": "cue", "cue": "frame", "speakers": []}
+        { "kind": "cue", "cue": "kneel", "who": "raikon" },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage", "raikon" ] },
+        { "kind": "line", "speaker": "kage", "direction": "Raikon crashes to one knee, armor split and steaming in the rain. His sword hand shakes and gives out. Kage steps in and levels Kagetsu at his throat.",
+          "text": "It's done, Raikon. No more lightning, no more games. Tell me what happened ten years ago." },
+        { "kind": "line", "speaker": "raikon", "direction": "He spits blood onto the wet stone, chest heaving, his terrifying grin hollowed out into raw exhaustion.",
+          "text": "Hah... go on, then. Push it through. God, you really do have your father's cold eyes..." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I'm not killing you. Just answer me—did Rem die in the Core?" },
+        { "kind": "line", "speaker": "raikon", "direction": "A harsh, bitter laugh breaks out of him.",
+          "text": "Dead? That stubborn little bastard? No... Rem didn't die ten years ago." },
+        { "kind": "line", "speaker": "kage", "direction": "Kage's blade dips half an inch.",
+          "text": "...He's alive?" },
+        { "kind": "line", "speaker": "raikon",
+          "text": "Saw it with my own two eyes right before the blast doors slammed shut. You were stretched out cold on the floor—Rem had just beaten you and wiped your head clean. He could barely stand, bleeding from three cuts, and he still dragged himself straight into the heart of the Memory Core alone." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Wait—why? If he beat me, why wipe my memories and walk in there by himself?" },
+        { "kind": "line", "speaker": "raikon",
+          "text": "How the hell should I know how your sick family thinks? Maybe he wanted the Core's power all to himself. Or maybe... he erased you so Takashi's dogs wouldn't come hunting you. Either way, your father lied to the entire world." },
+        { "kind": "cue", "cue": "prop", "prop": "token", "state": "thrown" },
+        { "kind": "line", "speaker": "raikon", "direction": "Raikon digs into his cracked breastplate and flings a glowing, scarred metal badge at Kage's boots.",
+          "text": "Take it. That token opens the gate to the City of Echoes. There's an old operative hiding out there named Akari—she knows what your brother was really planning. Go choke on the truth... and tell Lord Takashi my watch is finally over." },
+        { "kind": "cue", "cue": "prop", "prop": "strike", "state": "foe" },
+        { "kind": "cue", "cue": "leave", "who": "raikon" },
+        { "kind": "cue", "cue": "prop", "prop": "token", "state": "taken" },
+        { "kind": "cue", "cue": "prop", "prop": "gate", "state": "open" },
+        { "kind": "cue", "cue": "enter", "who": "kage", "x": 5.6, "face": 1 },
+        { "kind": "cue", "cue": "frame", "speakers": [ "kage" ] },
+        { "kind": "line", "speaker": "kage", "direction": "A blinding crimson bolt hammers the deck where Raikon knelt. When the smoke tears away, he's gone. Kage lifts the token as the massive iron gates groan open.",
+          "text": "You're still alive, Rem... Hang on just a little longer. I'm coming." },
+        { "kind": "line", "speaker": "survivor_radio", "direction": "Static crackles softly in Kage's ear—warm, breathless, almost laughing.",
+          "text": "My Lord...? Gods, I heard those iron gates groan open all the way through this tin can. You did it. And your brother—he's alive." },
+        { "kind": "line", "speaker": "kage",
+          "text": "Yeah. He's alive. You're sure you don't want to leave that fire behind? You know this country better than I do." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Not a chance. The City of Echoes is way past where these old bones—or this radio signal—can reach. Once you step past that gate, all you're gonna hear from me is static." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I wouldn't have made it here without you in my ear." },
+        { "kind": "line", "speaker": "survivor_radio",
+          "text": "Heh... then let an old man keep that much. Go on, my Lord. Bring your brother home." },
+        { "kind": "line", "speaker": "kage",
+          "text": "I will. Take care of yourself, old man." },
+        { "kind": "line", "speaker": "survivor_radio", "direction": "A warm chuckle fades softly into rain and static.",
+          "text": "'Old man.' Hah... that part I'll remember. —click—" },
+        { "kind": "cue", "cue": "frame", "speakers": [] }
       ]
     }
   ],
 
   "fightLines": [
-    {"speaker": "kuroe", "trigger": "start", "text": "Every name ends in ink."},
-    {"speaker": "kuroe", "trigger": "move", "move": "kuroe.censurePunish", "text": "Struck out!"},
-    {"speaker": "kuroe", "trigger": "phase", "phase": 1, "text": "Then I'll write you out in full!"},
-    { "speaker": "raikon", "trigger": "start",
-      "text": "Nobody passes this gate! NOBODY!", "voice": null },
-    { "speaker": "raikon", "trigger": "ability", "ability": "raijinArc", "minGap": 12.0,
-      "text": "Swallow the storm! THUNDER SWING!", "voice": null },
-    { "speaker": "raikon", "trigger": "ability", "ability": "tsubaPress", "minGap": 12.0,
-      "text": "I'll smash you into the dirt!", "voice": null },
-    { "speaker": "raikon", "trigger": "move", "move": "raikon.ironGuardSlash", "minGap": 12.0,
-      "text": "Too slow, boy! I know all of Takashi's moves!", "voice": null },
-    { "speaker": "raikon", "trigger": "phase", "phase": 1,
-      "text": "YOU THINK YOU CAN BEAT ME?! I am the Lightning Ascendant! Dodge this early and you DIE!", "voice": null }
+    { "speaker": "kuroe", "trigger": "start", "text": "Hold still. This won't take a brushstroke." },
+    { "speaker": "kuroe", "trigger": "move", "move": "kuroe.censurePunish", "minGap": 8.0, "text": "Sloppy! Struck from the record!" },
+    { "speaker": "kuroe", "trigger": "ability", "ability": "kuroe.thunderRedaction", "minGap": 12.0, "text": "Master Raikon's mark—BE ERASED!" },
+    { "speaker": "kuroe", "trigger": "phase", "phase": 1, "text": "Stubborn ghost! Then I'll redact you in crimson!" },
+
+    { "speaker": "garan", "trigger": "start", "text": "Come on, little lord—show me if your bones crack!" },
+    { "speaker": "garan", "trigger": "ability", "ability": "stormFist", "minGap": 10.0, "text": "Eat the dirt!" },
+    { "speaker": "garan", "trigger": "ability", "ability": "garan.clinch", "minGap": 10.0, "text": "Hiding behind steel? GOT YOU!" },
+    { "speaker": "garan", "trigger": "ability", "ability": "garan.brokenPalm", "minGap": 12.0, "text": "Feel the scar Master Raikon gave me!" },
+    { "speaker": "garan", "trigger": "phase", "phase": 1, "text": "HAHAHA! Now you've woken the storm—I'LL CRUSH YOU FLAT!" },
+
+    { "speaker": "hisame", "trigger": "start", "text": "Try keeping up with the rain, little lord." },
+    { "speaker": "hisame", "trigger": "ability", "ability": "hisameKocho", "minGap": 10.0, "text": "Wrong way—behind you!" },
+    { "speaker": "hisame", "trigger": "ability", "ability": "hisame.inazumaStep", "minGap": 12.0, "text": "Master Raikon's flash—blink and bleed!" },
+    { "speaker": "hisame", "trigger": "phase", "phase": 1, "text": "Oh, you're actually making me sweat... Let's drown you, then." },
+
+    { "speaker": "shiden", "trigger": "start", "text": "For Master Raikon. Not one step past this hall." },
+    { "speaker": "shiden", "trigger": "ability", "ability": "shidenBrace", "minGap": 10.0, "text": "Step forward and impale yourself." },
+    { "speaker": "shiden", "trigger": "ability", "ability": "shiden.raijinLance", "minGap": 12.0, "text": "Vanguard Raijin—PERISH!" },
+    { "speaker": "shiden", "trigger": "phase", "phase": 1, "text": "Enough! I held this line for ten years—I will NOT yield it to you!" },
+
+    { "speaker": "raikon", "trigger": "start", "text": "Crawl back into the dirt where Takashi left you!", "voice": null },
+    { "speaker": "raikon", "trigger": "ability", "ability": "raijinArc", "minGap": 12.0, "text": "CHOKE ON THE STORM!", "voice": null },
+    { "speaker": "raikon", "trigger": "ability", "ability": "tsubaPress", "minGap": 12.0, "text": "I'll grind your skull into this bridge!", "voice": null },
+    { "speaker": "raikon", "trigger": "move", "move": "raikon.ironGuardSlash", "minGap": 12.0, "text": "Pathetic! Rem swung harder than that while bleeding out!", "voice": null },
+    { "speaker": "raikon", "trigger": "ability", "ability": "blinkFlurry", "minGap": 14.0, "text": "Run, little lord! You can't outrun the sky!", "voice": null },
+    { "speaker": "raikon", "trigger": "ability", "ability": "heavensVerdict", "minGap": 14.0, "text": "KNEEL AND BURN!", "voice": null },
+    { "speaker": "raikon", "trigger": "phase", "phase": 1, "text": "Still breathing?! Good—I'm just getting warmed up!", "voice": null },
+    { "speaker": "raikon", "trigger": "phase", "phase": 2, "text": "LOOK AT THE SKY, BOY! I'LL LEAVE NOTHING LEFT TO REMEMBER!", "voice": null },
+    { "speaker": "raikon", "trigger": "phase", "phase": 3, "text": "BURN WITH ME! YOUR BROTHER'S NAME DIES ON THIS BRIDGE!", "voice": null }
   ]
 }

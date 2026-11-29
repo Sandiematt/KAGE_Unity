@@ -256,7 +256,8 @@ namespace Kage
 
         public bool Showing { get { return gameObject.activeSelf; } }
 
-        public static SplashPanel Create(RectTransform canvasRoot)
+        /// <summary>Builds the splash. <paramref name="sound"/> plays its slash sounds (the player's Sound setting); fixtures leave it off.</summary>
+        public static SplashPanel Create(RectTransform canvasRoot, bool sound = false)
         {
             var go = new GameObject("Splash", typeof(RectTransform));
             go.layer = 5;
@@ -266,8 +267,52 @@ namespace Kage
             rt.offsetMin = rt.offsetMax = Vector2.zero;
             var p = go.AddComponent<SplashPanel>();
             p.canvasRoot = canvasRoot;
+            if (sound) p.BuildSound();
             p.Build(rt);
             return p;
+        }
+
+        // ---------------- sound: one cue per slash and one for the final cut (SplashSfx) ----------------
+
+        AudioSource sfx;
+        AudioClip[] cueClips;
+        float[] cueAt;
+        bool[] cuePlayed;
+
+        void BuildSound()
+        {
+            sfx = gameObject.AddComponent<AudioSource>();
+            sfx.playOnAwake = false;
+            sfx.spatialBlend = 0f;
+            int n = SplashTimeline.Slashes.Length;
+            cueClips = new AudioClip[n + 1];
+            cueAt = new float[n + 1];
+            cuePlayed = new bool[n + 1];
+            for (int i = 0; i < n; i++)
+            {
+                cueClips[i] = SplashSfx.Slash(i);
+                cueAt[i] = SplashTimeline.Slashes[i].T0 - SplashSfx.Lead;
+            }
+            cueClips[n] = SplashSfx.FinalCut();
+            cueAt[n] = SplashTimeline.CutStart - SplashSfx.Lead;
+        }
+
+        /// <summary>Plays each cue as the splash's clock reaches it. A cue more than a quarter second late (a hitch, a finished card) is dropped.</summary>
+        void PlayCues(float t)
+        {
+            if (sfx == null || !UiClock.Animate) return;
+            for (int i = 0; i < cueClips.Length; i++)
+            {
+                if (cuePlayed[i] || t < cueAt[i]) continue;
+                cuePlayed[i] = true;
+                if (t - cueAt[i] < 0.25f) sfx.PlayOneShot(cueClips[i], 0.9f);
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (cueClips == null) return;
+            foreach (var c in cueClips) if (c != null) Destroy(c);
         }
 
         void Build(RectTransform rt)
@@ -419,8 +464,9 @@ namespace Kage
             if (dismissed)
             {
                 float k = (UiClock.Now - dismissedAt) / FadeOut;
-                if (!UiClock.Animate || k >= 1f) { gameObject.SetActive(false); return; }
+                if (!UiClock.Animate || k >= 1f) { if (sfx != null) sfx.Stop(); gameObject.SetActive(false); return; }
                 rootGroup.alpha = 1f - k;
+                if (sfx != null) sfx.volume = 1f - k;        // a skipped splash takes its sound with it
                 return;
             }
             Fit();
@@ -431,6 +477,7 @@ namespace Kage
             float dt = Mathf.Clamp(t - lastT, 0f, 0.05f);
             if (UiClock.Animate) dt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
             lastT = t;
+            PlayCues(t);
             Tick(t, dt);
         }
 

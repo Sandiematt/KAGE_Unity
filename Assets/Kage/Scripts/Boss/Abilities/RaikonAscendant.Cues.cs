@@ -19,6 +19,8 @@ namespace Kage
         public const string PalmReleaseCue = "VFX_Raikon_Palm_Release", WheelCue = "VFX_Raikon_Wheel", FootArcCue = "VFX_Raikon_Foot_Arc";
         public const string BladeIgniteCue = "VFX_Raikon_Blade_Ignite", BladeArcCue = "VFX_Raikon_Blade_Arc", BladeStaticCue = "VFX_Raikon_Blade_Static";
         public const string IaiSliceCue = "VFX_Raikon_Iai_Slice";
+        /// <summary>The storm on his blade through every move (<see cref="ChargeBlades"/>): drawn by phase (<see cref="BladeCharge"/>).</summary>
+        public const string BladeChargeCue = "VFX_Raikon_Blade_Charge";
         // ---- Final Overload ----
         public const string DimCue = "VFX_Raikon_Overload_Dim", InwardCue = "VFX_Raikon_Overload_Pull", ReleaseCue = "VFX_Raikon_Overload_Release";
         public const string FinisherCue = "VFX_Raikon_Overload_Finisher";
@@ -39,7 +41,7 @@ namespace Kage
         public static readonly string[] CueIds = Join(new[]
         {
             SteelCue, SteelHandCue, SteelFootCue, EyeCue, AuraCue, GhostCue, DecoyCue, BootStaticCue, GroundSparkCue, PalmChargeCue, PalmReleaseCue, WheelCue,
-            FootArcCue, BladeIgniteCue, BladeArcCue, BladeStaticCue, IaiSliceCue, DimCue, InwardCue, ReleaseCue, FinisherCue, SparkLineMarkCue,
+            FootArcCue, BladeIgniteCue, BladeArcCue, BladeStaticCue, BladeChargeCue, IaiSliceCue, DimCue, InwardCue, ReleaseCue, FinisherCue, SparkLineMarkCue,
             SparkLineStrikeCue, TrailArcMarkCue, TrailArcStrikeCue, VerticalBoltCue, BoltMarkCue, SkyBoltCue, SlashMarkCue, SlashDetonateCue, PlantShockCue,
             SpiralBurstCue, GatherKindleCue, GatherAscendCue, GatherOverloadCue, SlamCue,
         }, ExpansionCueIds);
@@ -71,6 +73,7 @@ namespace Kage
             EffectCues.Register(BladeIgniteCue, PlayBladeIgnite);
             EffectCues.Register(BladeArcCue, (Vector2 p, in CueArgs a) => BladeArc(a.owner, 1));
             EffectCues.Register(BladeStaticCue, (Vector2 p, in CueArgs a) => BladeStatic(a.owner));
+            EffectCues.Register(BladeChargeCue, (Vector2 p, in CueArgs a) => BladeCharge(a.owner));
             EffectCues.Register(IaiSliceCue, PlayIaiSlice);
             EffectCues.Register(DimCue, (Vector2 p, in CueArgs a) => Vfx.Dim(0.35f, 1.1f));
             EffectCues.Register(InwardCue, (Vector2 p, in CueArgs a) => V?.InwardStreaks(Chest(a, p), 3.4f));
@@ -208,15 +211,35 @@ namespace Kage
             v.Spark(f.rig.World(B.Sword, tip * Random.Range(0.4f, 1f)), new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(0.4f, 1.6f)), Vfx.HotWhite, 0.022f, 0.22f);
         }
 
-        /// <summary>Phase 1's faint static: one tiny white spark off the blade, rarely a hair-thin arc. Never a tell shape.</summary>
+        /// <summary>Phase 1's static: white sparks off the blade, now and then a thin white arc. Never a tell shape, never crimson.</summary>
         public static void BladeStatic(Fighter f)
         {
             var v = V;
             if (v == null || f == null || f.rig == null) return;
             Vector2 tip = f.BladeTipLocal;
-            Vector2 at = f.rig.World(B.Sword, tip * Random.Range(0.3f, 1f));
-            v.Spark(at, new Vector2(Random.Range(-0.5f, 0.5f), Random.Range(0.3f, 1.1f)), Vfx.HotWhite, 0.018f, 0.18f);
-            if (Random.value < 0.25f) v.Arc(at, at + Random.insideUnitCircle * 0.1f, 0.06f, 0.008f);
+            for (int i = 0; i < 2; i++)
+            {
+                Vector2 at = f.rig.World(B.Sword, tip * Random.Range(0.3f, 1f));
+                v.Spark(at, new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(0.3f, 1.3f)), Vfx.HotWhite, 0.022f, 0.22f);
+                if (i == 0 && Random.value < 0.45f) v.Arc(at, at + Random.insideUnitCircle * 0.16f, 0.07f, 0.011f, Vfx.HotWhite);
+            }
+        }
+
+        /// <summary>
+        /// The storm on his blade, by phase: Pure Samurai's white static (<see cref="BladeStatic"/>); Storm Blade's crimson arcs crawling the blade
+        /// (<see cref="BladeArc"/>); from the Lightning Ascendant two arcs and a spark shed off the point. Plays through every move (<see cref="ChargeBlades"/>).
+        /// </summary>
+        public static void BladeCharge(Fighter f)
+        {
+            if (f == null) return;
+            int phase = PhaseOf(f);
+            if (phase <= 0) { BladeStatic(f); return; }
+            BladeArc(f, phase >= 2 ? 2 : 1);
+            if (phase >= 2 && V != null && f.rig != null)
+            {
+                Vector2 tip = f.rig.World(B.Sword, f.BladeTipLocal);
+                V.Spark(tip, new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(0.2f, 1.8f)), Random.value < 0.5f ? Color.white : Vfx.Crimson, 0.026f, 0.26f);
+            }
         }
 
         // ---------------------------------------------------------------------------------------------- body cues

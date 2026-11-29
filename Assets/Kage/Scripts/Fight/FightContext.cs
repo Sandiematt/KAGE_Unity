@@ -40,6 +40,8 @@ namespace Kage
         public CameraRig Camera;
         public Hud Hud;
         public KageAudio Audio;
+        /// <summary>When true, <see cref="FightLoop.Step"/> freezes immediately (mid-fight boss phase dialogues).</summary>
+        public bool FightPaused;
 
         /// <summary>
         /// The physics scene the fight's bodies live in: the fight loop simulates it and every hit query (melee sweeps,

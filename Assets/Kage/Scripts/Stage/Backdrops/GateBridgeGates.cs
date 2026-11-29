@@ -29,8 +29,8 @@ namespace Kage
         Transform _left, _right;
         float _target;
 
-        static readonly Color Iron = KMath.Hex("#1B1A1D"), IronLit = KMath.Hex("#3A3538"), IronEdge = KMath.Hex("#5A4F52"), Rivet = KMath.Hex("#4A4044"),
-            Tower = KMath.Hex("#241E21"), TowerLit = KMath.Hex("#3C3236"), Beyond = KMath.Hex("#2A2436"), BeyondGlow = KMath.Hex("#7A62A8");
+        static readonly Color Iron = KMath.Hex("#371622"), IronLit = KMath.Hex("#652736"), IronEdge = KMath.Hex("#A4525E"), Rivet = KMath.Hex("#9E505D"),
+            Tower = KMath.Hex("#481C2C"), TowerLit = KMath.Hex("#783948"), Beyond = KMath.Hex("#2A2436"), BeyondGlow = KMath.Hex("#7A62A8");
 
         /// <summary>Builds the gates, shut, with their middle at <paramref name="x"/> on the deck, drawn at <paramref name="order"/>.</summary>
         public static GateBridgeGates Build(Transform parent, float x, int order)
@@ -69,7 +69,13 @@ namespace Kage
             stone.Add((Ellipse(new Vector2(0f, Height + 0.45f), 0.34f, 0.34f, 24), IronEdge));
             stone.Add((Ellipse(new Vector2(0f, Height + 0.45f), 0.27f, 0.27f, 24), Iron));
             stone.Add((Rect(-0.3f, Height + 0.42f, 0.3f, Height + 0.48f), IronEdge));
-            MeshKit.MakeRenderer("Towers", transform, MeshKit.PolyMulti(stone, Vector2.zero, "GateTowers"), MeshKit.Alpha, order + 4);
+            for (int course = 0; course < 9; course++)
+            {
+                float y = course * 0.60f, inset = course % 2 == 0 ? 0.30f : 0.74f;
+                foreach (float jamb in new[] { -hw - 1.1f, hw })
+                    stone.Add((Rect(jamb + inset, y + 0.03f, jamb + inset + 0.025f, y + 0.60f), Iron));
+            }
+            MeshKit.MakeRenderer("Towers", transform, MeshKit.PolyMulti(SceneryInk.Draw(stone, 0.025f), Vector2.zero, "GateTowers"), MeshKit.Alpha, order + 4);
         }
 
         Transform Leaf(string name, float hingeX, float dir, int order)
@@ -85,7 +91,7 @@ namespace Kage
             for (float y = 0.56f; y < Height - 0.2f; y += 0.9f)
                 for (float x = 0.15f; x < w - 0.1f; x += 0.3f) parts.Add((Ellipse(new Vector2(x * dir, y + 0.06f), 0.03f, 0.03f, 8), Rivet));
             for (int i = 1; i < 6; i++) parts.Add((Order(Rect(i * w / 6f * dir, 0f, i * w / 6f * dir + 0.025f * dir, Height)), IronLit));    // planks
-            MeshKit.MakeRenderer("Iron", hinge, MeshKit.PolyMulti(parts, Vector2.zero, name), MeshKit.Alpha, order);
+            MeshKit.MakeRenderer("Iron", hinge, MeshKit.PolyMulti(SceneryInk.Draw(parts, 0.018f), Vector2.zero, name), MeshKit.Alpha, order);
             return hinge;
         }
 

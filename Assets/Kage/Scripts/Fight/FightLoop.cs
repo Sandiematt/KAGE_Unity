@@ -59,11 +59,11 @@ namespace Kage
             Step();
         }
 
-        /// <summary>Runs one frame of fight logic. Returns false when the frame was frozen or skipped.</summary>
+        /// <summary>Runs one frame of fight logic. Returns false when the frame was frozen, paused for dialogue, or skipped.</summary>
         public bool Step()
         {
             var ctx = Context;
-            if (ctx == null) return false;
+            if (ctx == null || ctx.FightPaused) return false;
             bool run = ctx.Clock.BeginFrame();
             if (run)
             {

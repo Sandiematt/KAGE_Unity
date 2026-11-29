@@ -78,9 +78,11 @@ namespace Kage
         Vignette _vig;
         Bloom _bloom;
         Transform _shadowP, _shadowE;
-        bool _paused, _koHandled, _controlWas, _tutorialHold, _roadBegun, _afterAsked;
+        bool _paused, _koHandled, _controlWas, _tutorialHold, _roadBegun, _bossBegun, _afterAsked;
         SaveData _save;
         StoryPortraits _portraits;
+        /// <summary>The road's non-fighters (the Survivor, the wounded): gone from the picture whenever a gate closes.</summary>
+        RoadBystanders _bystanders = new();
         readonly HashSet<string> _openedClues = new();
         FightStatsRecorder _stats;
         Fighter _winner;
@@ -129,6 +131,8 @@ namespace Kage
             vfxGo.transform.SetParent(transform, false);
             vfxGo.AddComponent<Vfx>();
             fight.Context.Audio = vfxGo.AddComponent<KageAudio>();
+            _audio = fight.Context.Audio;
+            _audio.AmbienceOn = false;      // silent on the loadout's tableau: the menu theme plays there; Begin turns it on
 
             var arena = new GameObject("Stage");
             arena.transform.SetParent(transform, false);
@@ -175,6 +179,7 @@ namespace Kage
                 _stats = new FightStatsRecorder(Fight.Events, Player, stretch: true);
                 Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: FoeLevel(Kind));
                 Road.Bind(Stretch);
+                Stretch.GateChanged += (i, closed) => _bystanders.OnGate((float)Stretch.Data.Encounters[i].Gate, closed);
                 Cam.SetBounds(Stretch);
                 Cam.lookAhead = 2.0f;
                 Cam.Frame(Fight, Player);
@@ -213,9 +218,12 @@ namespace Kage
             Stager.OnPose = OnStagePose;
             // every visit plays the stage's scenes again (SAN-141 rework), so the Survivor is by his fire at road 1's start each time
             Func<string, bool> done = id => !GameRules.ScenePlays(_save, id);
-            SurvivorStaging.SetUp(StageId, transform, Stager, done);
+            _bystanders = new RoadBystanders();
+            SurvivorStaging.SetUp(StageId, transform, Stager, done, _bystanders);
+            CheckpointNpcStaging.SetUp(StageId, script, transform, Stager, _bystanders);
             Story = new StoryDirector(Fight, script, StageId, done, OnSceneSeen, Stager);
             Story.SceneBegan += OnClueSceneBegan;
+            if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = OnBossPhaseDeferred;
             _portraits = new StoryPortraits(script, id => id == KageCharacter.Id ? Player.Character : null);
             // the foe's fight lines (SAN-140): listening from now, the start line said when play begins (after the before-scene)
             if (Foe != null) Lines = new FightLines(Fight, Foe, script);
@@ -233,14 +241,49 @@ namespace Kage
                 if (StoryScripts.Main.ClueScene(StageId, prop.Clue.Id) == sc) { _openedClues.Add(prop.Clue.Id); prop.SetOpened(true); }
         }
 
-        /// <summary>The prompt over the clue Kage is walking up to: shown on the road when no scene runs and no encounter is on.</summary>
+        /// <summary>
+        /// Called synchronously inside <see cref="PhaseController.Tick"/> the exact frame a boss phase (&gt;= 1) opens: pauses the fight
+        /// immediately and opens the phase dialogue before any phase VFX or forced phase-entry move plays.
+        /// </summary>
+        bool OnBossPhaseDeferred(int phaseIndex)
+        {
+            if (Kind == StageWorldKind.Road || phase != Phase.Fight || _matchDone || Story == null) return false;
+            if (!Story.TryPhaseScene(phaseIndex)) return false;
+            GameFeel.SetStoryPaused(true);
+            SetPhase(Phase.Scene);
+            return true;
+        }
+
+        /// <summary>The optional scene of the checkpoint NPC Kage is next to, while that NPC is still on the road (none once a fight has cleared him off).</summary>
+        StoryScene NearestOptionalScene(bool inEncounter)
+        {
+            var opt = Story.NearestOptionalScene(Player.Pos.x, inEncounter);
+            return opt != null && _bystanders.Present(opt.npc) ? opt : null;
+        }
+
+        /// <summary>The prompt over the clue or optional checkpoint NPC Kage is walking up to: shown on the road when no scene runs and no encounter is on.</summary>
         void UpdateClueHint()
         {
             if (Road == null || Hud == null || Stretch == null) return;
-            StretchClue near = null;
             if (phase == Phase.Fight && !Story.SceneRunning)
-                near = ClueHint.Find(Stretch.Data.Clues, Player.Pos.x, c => _openedClues.Contains(c.Id), Stretch.GateClosed || Stretch.FoesLeft > 0);
-            Hud.SetClueHint(near?.Label, near != null ? new Vector2((float)near.X, 1.5f) : Vector2.zero);
+            {
+                bool inEnc = Stretch.GateClosed || Stretch.FoesLeft > 0;
+                var near = ClueHint.Find(Stretch.Data.Clues, Player.Pos.x, c => _openedClues.Contains(c.Id), inEnc);
+                if (near != null)
+                {
+                    Hud.SetClueHint(near.Label, new Vector2((float)near.X, 1.5f));
+                    return;
+                }
+                var opt = NearestOptionalScene(inEnc);
+                if (opt != null)
+                {
+                    string key = KeyBindings.ShortLabel(GameAction.Interact, _device.Device);
+                    string who = !string.IsNullOrEmpty(opt.prompt) ? opt.prompt : StoryScripts.Main.Speaker(opt.npc)?.name ?? "Talk";
+                    Hud.SetClueHint($"[{key}] Talk — {who}", new Vector2((float)opt.at, 1.55f));
+                    return;
+                }
+            }
+            Hud.SetClueHint(null, Vector2.zero);
         }
 
         /// <summary>A story scene changes a prop. The Hollow meeting's "hollow_ash" gathers: purple ash drifts in from a ring round the Hollow into its body.</summary>
@@ -297,8 +340,11 @@ namespace Kage
             Hud.gameObject.SetActive(true);
             Cam.useOverride = false;
             SetPhase(Phase.Intro);
+            if (_audio != null) _audio.AmbienceOn = true;
             if (Match != null) Match.StartRound();
         }
+
+        KageAudio _audio;
 
         void SetPhase(Phase p) { phase = p; PhaseTime = 0f; }
 
@@ -325,6 +371,7 @@ namespace Kage
 
         void BeginBossPlay()
         {
+            _bossBegun = true;
             _stats.MarkFightStart(Fight.Clock.Frame);
             Hud.Announce("FIGHT!", Palette.TrimBright, 0.9f);
             SetPhase(Phase.Fight);
@@ -397,6 +444,13 @@ namespace Kage
             }
             else
             {
+                if (_bossBegun)
+                {
+                    GameFeel.SetStoryPaused(false);
+                    Foe?.Phases?.PlayDeferredEntry();
+                    SetPhase(Phase.Fight);
+                    return false;
+                }
                 if (_backToMarks)
                 {
                     _backToMarks = false;
@@ -422,7 +476,7 @@ namespace Kage
         /// <summary>Returns true when the stage was completed (the world may be gone).</summary>
         bool UpdateBoss(float dt)
         {
-            if (phase != Phase.Tableau && !_paused) Match.Update(dt, Time.deltaTime);
+            if (phase != Phase.Tableau && phase != Phase.Scene && !_paused) Match.Update(dt, Time.deltaTime);
             if (phase == Phase.Fight) TrackCombo();
             if (phase != Phase.Tableau) Hud.Tick(Player, Foe, 0f, 1, false);
             if (phase == Phase.Scene && !_matchDone) return AfterScene();
@@ -470,6 +524,19 @@ namespace Kage
                     }
                     break;
                 case Phase.Fight:
+                    // optional checkpoint NPCs open only when the player chooses to talk to them outside an encounter
+                    if (!_paused)
+                    {
+                        var kb = UnityEngine.InputSystem.Keyboard.current;
+                        var gp = UnityEngine.InputSystem.Gamepad.current;
+                        _device.Poll();
+                        var opt = NearestOptionalScene(Stretch.GateClosed || Stretch.FoesLeft > 0);
+                        if (opt != null && KeyBindings.Pressed(GameAction.Interact, kb, gp) && Story.TryOptionalScene(opt))
+                        {
+                            SetPhase(Phase.Scene);
+                            break;
+                        }
+                    }
                     // a scene at the road's end (the Prologue's closing line) plays before the stage is cleared
                     if (!_paused && Story.TryStretchScene(Stretch)) SetPhase(Phase.Scene);
                     else if (!_paused && (Stretch.Cleared || Stretch.Failed)) EndRoad(Stretch.Cleared);
@@ -564,11 +631,22 @@ namespace Kage
         {
             if (Cam == null || Player == null) return;
             if (Hud != null) Hud.gameObject.SetActive(false);
-            float mid = Foe != null ? (Player.rig.Bone(B.Hips).position.x + Foe.rig.Bone(B.Hips).position.x) * 0.5f : Player.rig.Bone(B.Hips).position.x + 1.25f;
+            // the fighters (with a body and a blade's width either side) fill the free left side, 0 to ResultsFreePx of the 1600 px
+            // screen, centred in it; the camera only pulls back when they stand too far apart to fit at the usual 2.2
+            float px = Player.rig.Bone(B.Hips).position.x;
+            float lo = px, hi = px;
+            if (Foe != null) { float fx = Foe.rig.Bone(B.Hips).position.x; lo = Mathf.Min(lo, fx); hi = Mathf.Max(hi, fx); }
+            lo -= ResultsBodyHalf; hi += ResultsBodyHalf;
+            float size = Mathf.Max(2.2f, (hi - lo) * 900f / (2f * (ResultsFreePx - 40f)));
+            float perUnit = 900f / (2f * size);
+            float centerX = (lo + hi) * 0.5f + (800f - ResultsFreePx * 0.5f) / perUnit;
             Cam.useOverride = true;
-            Cam.overrideSize = 2.2f;
-            Cam.overrideCenter = new Vector2(mid + 2.1f, 1.45f);
+            Cam.overrideSize = size;
+            Cam.overrideCenter = new Vector2(centerX, size - 0.75f);
         }
+
+        /// <summary>The results screen's free width for the fighters (its column and wash take the rest) and half a fighter's width with his blade, in metres.</summary>
+        const float ResultsFreePx = 880f, ResultsBodyHalf = 0.95f;
 
         // ---------------- camera, post, shadows (the dev arena's, without KageGame) ----------------
 
@@ -689,6 +767,7 @@ namespace Kage
 
         void OnDestroy()
         {
+            if (Foe?.Phases != null) Foe.Phases.OnPhaseDeferred = null;
             Story?.Dispose();
             Lines?.Dispose();
             _portraits?.Dispose();
@@ -697,6 +776,7 @@ namespace Kage
             Road?.Dispose();
             if (_stats != null) _stats.Dispose();
             GameFeel.paused = false;
+            GameFeel.SetStoryPaused(false);
             Time.timeScale = 1f;
             if (Cam != null) { Cam.targets.Clear(); Cam.useOverride = false; Cam.SetBounds(null); Cam.lookAhead = 0f; }
         }

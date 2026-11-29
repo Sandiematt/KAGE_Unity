@@ -18,16 +18,16 @@ namespace Kage
 
         public string Name => "CheckpointRow";
 
-        static readonly Color SkyTop = KMath.Hex("#0F1218"), SkyHigh = KMath.Hex("#181C24"), SkyMid = KMath.Hex("#252A33"),
-            SkyLow = KMath.Hex("#363B44"), Horizon = KMath.Hex("#4A4A4E"),
+        static readonly Color SkyTop = KMath.Hex("#0F1218"), SkyHigh = KMath.Hex("#2A3349"), SkyMid = KMath.Hex("#46506A"),
+            SkyLow = KMath.Hex("#66748A"), Horizon = KMath.Hex("#98909B"),
             CloudC = KMath.Hex("#1A1E25"),
-            WallFar = KMath.Hex("#1C2027"), WallMid = KMath.Hex("#161A20"), Tower = KMath.Hex("#13161B"), TowerLight = KMath.Hex("#D69A52"),
-            Rust = KMath.Hex("#5E3826"), RustDark = KMath.Hex("#3C2519"), RustLit = KMath.Hex("#8A5536"),
+            WallFar = KMath.Hex("#454C60"), WallMid = KMath.Hex("#414859"), Tower = KMath.Hex("#363946"), TowerLight = KMath.Hex("#D69A52"),
+            Rust = KMath.Hex("#8E5C4D"), RustDark = KMath.Hex("#62444A"), RustLit = KMath.Hex("#B88865"),
             PoleRed = KMath.Hex("#7A2A26"), PoleBone = KMath.Hex("#9C9585"),
-            Banner = KMath.Hex("#7E1F24"), BannerDark = KMath.Hex("#56151A"), Crest = KMath.Hex("#1A1C21"), CrestRing = KMath.Hex("#B9B3A6"),
-            Sandbag = KMath.Hex("#4B463B"), SandbagLit = KMath.Hex("#605A4C"), Wood = KMath.Hex("#2A2624"),
+            Banner = KMath.Hex("#963D44"), BannerDark = KMath.Hex("#56151A"), Crest = KMath.Hex("#1A1C21"), CrestRing = KMath.Hex("#B9B3A6"),
+            Sandbag = KMath.Hex("#706658"), SandbagLit = KMath.Hex("#9A896E"), Wood = KMath.Hex("#2A2624"),
             LanternC = KMath.Hex("#E7A452"),
-            Earth = KMath.Hex("#1E1F22"), EarthTop = KMath.Hex("#3C3B3A"), Paving = KMath.Hex("#4A4A4B"), Crack = KMath.Hex("#151618"), Puddle = KMath.Hex("#7C8592"),
+            Earth = KMath.Hex("#1E1F22"), EarthTop = KMath.Hex("#5E5964"), Paving = KMath.Hex("#777486"), Crack = KMath.Hex("#151618"), Puddle = KMath.Hex("#7C8592"),
             Front = KMath.Hex("#0C0E11"), Drizzle = KMath.Hex("#A6B0BD"), Mote = KMath.Hex("#F0B868"),
             Lettering = KMath.Hex("#D8CDB4");
 
@@ -36,6 +36,47 @@ namespace Kage
 
         /// <summary>A line break: the tall banners stack the name a word to a line.</summary>
         const string StackedBreak = "\n";
+
+        static void GuardTower(List<(Vector2[], Color)> tower, float x)
+        {
+            var iron = Color.Lerp(WallMid, RustLit, 0.28f);
+            var siding = Color.Lerp(WallMid, Paving, 0.45f);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                tower.Add((Line(new(x + side * 0.94f, 0f), new(x + side * 0.68f, 2.16f), 0.14f), iron));
+                tower.Add((Line(new(x + side * 0.83f, 0.34f), new(x - side * 0.71f, 1.91f), 0.07f), iron));
+            }
+            tower.Add((Rect(x - 1.06f, 1.94f, x + 1.06f, 2.09f), iron));
+            tower.Add((Rect(x - 0.82f, 2.09f, x + 0.82f, 3.03f), siding));
+            for (int slat = 0; slat < 3; slat++)
+            {
+                float y = 2.14f + slat * 0.11f;
+                tower.Add((Rect(x - 0.82f, y, x + 0.82f, y + 0.022f), iron));
+            }
+            tower.Add((Rect(x - 0.68f, 2.48f, x + 0.67f, 2.86f), Tower));
+            for (int pane = 0; pane < 3; pane++)
+            {
+                float left = x - 0.62f + pane * 0.41f;
+                tower.Add((Rect(left, 2.53f, left + 0.34f, 2.81f),
+                    Color.Lerp(siding, TowerLight, 0.32f - pane * 0.08f)));
+            }
+            tower.Add((new Vector2[] { new(x - 1.12f, 2.97f), new(x - 0.56f, 3.37f), new(x + 0.6f, 3.37f),
+                new(x + 1.1f, 2.97f), new(x + 0.93f, 2.91f), new(x - 0.99f, 2.91f) }, WallFar));
+            tower.Add((Line(new(x - 0.56f, 3.37f), new(x + 0.6f, 3.37f), 0.04f), iron));
+            tower.Add((Rect(x - 1.12f, 2.95f, x + 1.11f, 2.99f), iron));
+            // The stair drops outside the cross-braced legs.
+            var landing = new Vector2(x - 0.98f, 1.98f);
+            var foot = new Vector2(x - 2.52f, 0.04f);
+            tower.Add((Line(landing, foot, 0.09f), iron));
+            var rail = Vector2.up * 0.44f;
+            tower.Add((Line(landing + rail, foot + rail, 0.035f), siding));
+            for (int i = 0; i < 9; i++)
+            {
+                var tread = Vector2.Lerp(landing, foot, i / 9f);
+                tower.Add((Rect(tread.x - 0.16f, tread.y, tread.x + 0.03f, tread.y + 0.04f), siding));
+                if (i % 3 == 0) tower.Add((Line(tread, tread + rail, 0.035f), siding));
+            }
+        }
 
         public void Paint(BackdropCanvas c)
         {
@@ -48,7 +89,7 @@ namespace Kage
             for (int i = 0; i < 14; i++)
             {
                 float cx = Mathf.Lerp(-18f, 18f, c.H(10 + i)), cy = 1.4f + c.H(20 + i) * 3.4f, w = 2.8f + c.H(30 + i) * 3.4f;
-                clouds.Add((Ellipse(new Vector2(cx, cy), w, 0.3f + 0.22f * c.H(40 + i), 26), CloudC.WithA(0.8f)));
+                clouds.Add((CloudBank(new Vector2(cx, cy), w, 0.55f + 0.32f * c.H(40 + i), i + 30), CloudC.WithA(0.8f)));
             }
             c.Multi(FW, "LowCloud", clouds);
             c.Band(FW, "Veil", -30f, 30f, -1f, 3f, SkyLow.WithA(0.35f), SkyLow.WithA(0f), 1);
@@ -69,7 +110,7 @@ namespace Kage
                 wall.Add((new[] { new Vector2(x - 0.38f, h), new Vector2(x + 0.38f, h), new Vector2(x + 0.06f, h + 0.3f), new Vector2(x - 0.06f, h + 0.3f) }, Tower));
                 if (c.H(140 + n) < 0.6f) lights.Add((Rect(x - 0.05f, h - 0.32f, x + 0.05f, h - 0.2f), TowerLight.WithA(0.85f)));
             }
-            c.Multi(F, "Wall", wall);
+            c.Ink(F, "Wall", wall);
             c.Multi(F, "TowerLights", lights, 1);
 
             // ---- mid: a nearer stretch of wall and gatehouses, dark, with rain haze over the foot ----
@@ -83,7 +124,11 @@ namespace Kage
                 mid.Add((new[] { new Vector2(x - 0.2f, h), new Vector2(x + w + 0.2f, h), new Vector2(x + w * 0.5f + 0.15f, h + 0.45f), new Vector2(x + w * 0.5f - 0.15f, h + 0.45f) }, Tower));
                 mid.Add((Rect(x + w * 0.5f - 0.3f, -2f, x + w * 0.5f + 0.3f, h * 0.55f), Color.Lerp(Tower, Color.black, 0.4f)));     // the gate arch
             }
-            c.Multi(M, "Gatehouses", mid);
+            float watchX = c.SpanEnd * (1f - BackdropCanvas.FactorOf(M)) - 1.35f;
+            GuardTower(mid, watchX);
+            mid.Add((Line(new(watchX - 0.42f, 3.27f), new(watchX - 0.42f, 3.99f), 0.042f), RustDark));
+            WindStreamer.Hang(c, M, new(watchX - 0.42f, 3.94f), 1.06f, 0.24f, Banner, 2);
+            c.Ink(M, "Gatehouses", mid);
             c.Band(M, "RainHaze", c.From(M), c.To(M), -0.2f, 0.9f, SkyLow.WithA(0.5f), SkyLow.WithA(0f), 1);
 
             // ---- floor: packed earth, broken paving, puddles catching the lanterns ----
@@ -94,7 +139,12 @@ namespace Kage
             n = 0;
             for (float x = fx0; x < fx1; x += 0.7f + c.H(300 + n) * 1.6f, n++)
             {
-                if (c.H(320 + n) < 0.5f) floor.Add((Rect(x, -0.18f - c.H(340 + n) * 0.5f, x + 0.5f + c.H(360 + n) * 0.6f, -0.1f - c.H(340 + n) * 0.5f), Paving.WithA(0.7f)));
+                if (c.H(320 + n) < 0.5f)
+                {
+                    float y = -0.14f - c.H(340 + n) * 0.5f, w = 0.5f + c.H(360 + n) * 0.6f;
+                    floor.Add((new Vector2[] { new(x, y), new(x + 0.12f, y + 0.045f), new(x + w, y + 0.045f),
+                        new(x + w - 0.07f, y - 0.025f), new(x + w * 0.3f, y - 0.04f) }, Paving.WithA(0.65f)));
+                }
                 if (c.H(380 + n) < 0.3f) floor.Add((Line(new Vector2(x, -0.05f), new Vector2(x + 0.4f, -0.5f), 0.02f), Crack));
                 if (c.H(400 + n) < 0.22f) floor.Add((Ellipse(new Vector2(x, -0.3f - c.H(420 + n) * 0.6f), 0.35f + c.H(440 + n) * 0.4f, 0.03f, 16), Puddle.WithA(0.32f)));
             }
@@ -116,13 +166,14 @@ namespace Kage
                 else { LanternPole(props, x); lanterns.Add(new Vector2(x + 0.32f, 1.9f)); x += 1.6f; }
                 x += 1.2f + c.H(600 + n) * 2.4f;
             }
-            c.Multi(N, "Props", props);
-            c.Multi(N, "Banners", cloth, 1);
+            c.Ink(N, "Props", props);
+            c.Ink(N, "Banners", cloth, 1);
             int wi = 0;
             foreach (var (at, text, h) in words) BackdropText.Write(c.Layer(N), "OrderName" + wi++, text, at, h, Lettering.WithA(0.88f), BackdropCanvas.OrderOf(N) + 2);
             int li = 0;
             foreach (var l in lanterns)
             {
+                c.Glow(FL, "WetLanternReflection" + li, new Vector2(l.x, -0.24f), 0.65f, LanternC.WithA(0.18f), 1.2f, 0.2f, 2);
                 c.Glow(N, "LanternPool" + li, new Vector2(l.x, 0.05f), 0.9f, LanternC.WithA(0.18f), 1.4f, 0.25f, 2);
                 c.Glow(N, "LanternGlow" + li, l, 0.5f, LanternC.WithA(0.38f), 1f, 1f, 2);
                 c.Poly(N, "Lantern" + li++, Ellipse(l, 0.08f, 0.12f, 12), LanternC, 3);

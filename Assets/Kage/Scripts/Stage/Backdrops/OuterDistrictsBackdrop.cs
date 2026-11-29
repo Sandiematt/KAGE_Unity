@@ -23,14 +23,14 @@ namespace Kage
         /// <summary>Where Kuroe's notice board stands in her arena (metres from its middle).</summary>
         public const float KuroeBoardX = -3.6f;
 
-        static readonly Color SkyTop = KMath.Hex("#171B22"), SkyHigh = KMath.Hex("#232933"), SkyMid = KMath.Hex("#353C47"),
-            SkyLow = KMath.Hex("#4D525B"), Horizon = KMath.Hex("#7A6B60"), Warm = KMath.Hex("#C98B5A"),
-            CloudDark = KMath.Hex("#1D222A"), CloudLit = KMath.Hex("#3B414B"),
-            Ridge = KMath.Hex("#262B33"), Fortress = KMath.Hex("#1E2229"), FortressLight = KMath.Hex("#C9A45C"),
-            HouseFar = KMath.Hex("#2A3039"), House = KMath.Hex("#20252D"), RoofTile = KMath.Hex("#171B21"), Window = KMath.Hex("#D9A55E"),
-            Wood = KMath.Hex("#2E2A28"), WoodLit = KMath.Hex("#4B4440"), Paper = KMath.Hex("#BDB5A2"), PaperShade = KMath.Hex("#8E8778"), Ink = KMath.Hex("#9E2A2E"),
-            Shutter = KMath.Hex("#323841"), Awning = KMath.Hex("#3E3A3A"), LanternLit = KMath.Hex("#E0A35A"),
-            Cobble = KMath.Hex("#3A3F47"), CobbleDark = KMath.Hex("#24282E"), CobbleLine = KMath.Hex("#1A1D22"), Edge = KMath.Hex("#5A606A"),
+        static readonly Color SkyTop = KMath.Hex("#171B22"), SkyHigh = KMath.Hex("#41415B"), SkyMid = KMath.Hex("#656279"),
+            SkyLow = KMath.Hex("#8D8191"), Horizon = KMath.Hex("#C59A86"), Warm = KMath.Hex("#C98B5A"),
+            CloudDark = KMath.Hex("#353749"), CloudLit = KMath.Hex("#525365"),
+            Ridge = KMath.Hex("#262B33"), Fortress = KMath.Hex("#444451"), FortressLight = KMath.Hex("#C9A45C"),
+            HouseFar = KMath.Hex("#555366"), House = KMath.Hex("#746677"), RoofTile = KMath.Hex("#484758"), Window = KMath.Hex("#D9A55E"),
+            Wood = KMath.Hex("#554153"), WoodLit = KMath.Hex("#91776F"), Paper = KMath.Hex("#BDB5A2"), PaperShade = KMath.Hex("#8E8778"), Ink = KMath.Hex("#9E2A2E"),
+            Shutter = KMath.Hex("#61596A"), Awning = KMath.Hex("#806575"), LanternLit = KMath.Hex("#E0A35A"),
+            Cobble = KMath.Hex("#595966"), CobbleDark = KMath.Hex("#24282E"), CobbleLine = KMath.Hex("#1A1D22"), Edge = KMath.Hex("#5A606A"),
             Front = KMath.Hex("#101317"), SmokeC = KMath.Hex("#5E6168"), Ember = KMath.Hex("#F2A55A");
 
         public void Paint(BackdropCanvas c)
@@ -47,7 +47,7 @@ namespace Kage
             for (int i = 0; i < 12; i++)
             {
                 float cx = Mathf.Lerp(-18f, 18f, c.H(10 + i)), cy = 1.6f + c.H(20 + i) * 3f, w = 2.5f + c.H(30 + i) * 3.5f;
-                clouds.Add((Ellipse(new Vector2(cx, cy), w, 0.28f + 0.2f * c.H(40 + i), 26), (i % 3 == 0 ? CloudLit : CloudDark).WithA(0.85f)));
+                clouds.Add((CloudBank(new Vector2(cx, cy), w, 0.45f + 0.3f * c.H(40 + i), i + 20), (i % 3 == 0 ? CloudLit : CloudDark).WithA(0.85f)));
             }
             c.Multi(FW, "CloudBanks", clouds, 1);
 
@@ -57,7 +57,7 @@ namespace Kage
             float fx = (c.SpanStart + c.SpanEnd) * 0.5f * (1f - BackdropCanvas.FactorOf(F)) + 2.5f;
             var fort = new List<(Vector2[], Color)>();
             DrawFortress(fort, fx, 1.05f, Fortress);
-            c.Multi(F, "Fortress", fort, 1);
+            c.Ink(F, "Fortress", fort, 1);
             var lights = new List<(Vector2[], Color)>();
             for (int i = 0; i < 6; i++) lights.Add((Rect(fx - 0.5f + c.H(60 + i) * 1f, 1.3f + c.H(70 + i) * 0.9f, fx - 0.48f + c.H(60 + i) * 1f, 1.33f + c.H(70 + i) * 0.9f), FortressLight.WithA(0.8f)));
             c.Multi(F, "FortressLights", lights, 2);
@@ -88,8 +88,8 @@ namespace Kage
                 if (c.H(320 + n) < 0.45f) near.Add((Rect(x + w * 0.7f, h + 0.3f, x + w * 0.7f + 0.14f, h + 0.75f), RoofTile));     // a chimney
                 x += w + 0.08f + c.H(340 + n) * 0.3f;
             }
-            c.Multi(M, "HousesFar", far);
-            c.Multi(M, "Houses", near, 1);
+            c.Ink(M, "HousesFar", far);
+            c.Ink(M, "Houses", near, 1);
             c.Multi(M, "Windows", wins, 2);
             c.Band(M, "Haze", c.From(M), c.To(M), -0.2f, 0.7f, SkyLow.WithA(0.45f), SkyLow.WithA(0f), 3);
 
@@ -97,12 +97,7 @@ namespace Kage
             const BackdropLayer FL = BackdropLayer.Floor;
             float x0 = c.SpanStart - 25f, x1 = c.SpanEnd + 25f;
             c.Band(FL, "Street", x0, x1, -9f, 0f, CobbleDark, Cobble);
-            var cob = new List<(Vector2[], Color)> { (Rect(x0, -0.02f, x1, 0.02f), Edge) };
-            float row = -0.08f, rh = 0.1f;
-            for (int r = 0; r < 7; r++, rh *= 1.18f, row -= rh)
-                for (float x = x0 + (r % 2) * 0.3f; x < x1; x += 0.6f + r * 0.08f)
-                    cob.Add((Line(new Vector2(x, row), new Vector2(x, row - rh * 0.8f), 0.02f), CobbleLine));
-            for (int r = 0; r < 7; r++) cob.Add((Rect(x0, -0.1f - r * 0.16f - r * r * 0.02f, x1, -0.09f - r * 0.16f - r * r * 0.02f), CobbleLine.WithA(0.7f)));
+            var cob = SceneryInk.Pavers(c, x0, x1, 0.52f, Cobble, CobbleLine);
             c.Multi(FL, "Cobbles", cob, 1);
 
             // ---- near: notice boards, lantern posts, shuttered stalls; the Survivor's spot left clear ----
@@ -113,6 +108,11 @@ namespace Kage
             n = 0;
             if (arena)
             {
+                NoticeGallery(props, KuroeBoardX - 1.15f);
+                float plaque = KuroeBoardX + 0.42f;
+                props.Add((Rect(plaque - 0.76f, 2.12f, plaque + 0.76f, 2.36f), Wood));
+                BackdropText.Write(c.Layer(N), "Gallery sign", "DISTRICT REGISTER", new(plaque, 2.24f),
+                    0.12f, PaperShade, BackdropCanvas.OrderOf(N) + 2);
                 NoticeBoard(props, ink, KuroeBoardX, 1.7f, 1.25f, 7, c);
                 NoticeBoardInk.Build(c.Layer(N), KuroeBoardX, 1.7f, 1.25f, BackdropCanvas.OrderOf(N) + 3);      // the notice she strikes out (SAN-142)
             }
@@ -123,10 +123,15 @@ namespace Kage
                 float pick = c.H(400 + n);
                 if (pick < 0.35f) { NoticeBoard(props, ink, x, 1.1f + c.H(420 + n) * 0.3f, 0.8f + c.H(440 + n) * 0.3f, n, c); x += 3.2f; }
                 else if (pick < 0.65f) { LanternPost(props, x, 2.1f); glows.Add(new Vector2(x + 0.28f, 1.86f)); x += 2.6f; }
-                else { Stall(props, x, 1.9f + c.H(460 + n) * 0.6f); x += 3.6f; }
+                else
+                {
+                    Stall(props, x, 1.9f + c.H(460 + n) * 0.6f);
+                    ShopSign(c, props, x + 0.24f);
+                    x += 3.6f;
+                }
                 x += c.H(480 + n) * 2.5f;
             }
-            c.Multi(N, "Props", props);
+            c.Ink(N, "Props", props);
             c.Multi(N, "StruckNames", ink, 1);
             int gi = 0;
             foreach (var g in glows)
@@ -151,13 +156,90 @@ namespace Kage
             WeatherFx.Embers(p, 14, Ember.WithA(0.9f), BackdropCanvas.OrderOf(BackdropLayer.Particles), c.Seed + 5);
         }
 
+        static void ShopSign(BackdropCanvas c, List<(Vector2[], Color)> props, float x)
+        {
+            var pivot = new Vector2(x, 2.04f);
+            props.Add((Line(new(x + 0.34f, 1.57f), new(x + 0.34f, 2.04f), 0.075f), Wood));
+            props.Add((Line(pivot, pivot + Vector2.right * 0.42f, 0.065f), WoodLit));
+            var sign = new List<(Vector2[], Color)> {
+                (Line(pivot, pivot + new Vector2(-0.13f, -0.20f), 0.023f), Wood),
+                (Line(pivot, pivot + new Vector2(0.13f, -0.20f), 0.023f), Wood),
+                (Rect(x - 0.2f, 1.43f, x + 0.2f, 1.85f), WoodLit),
+                (Rect(x - 0.16f, 1.48f, x + 0.16f, 1.81f), PaperShade),
+                (new Vector2[] { new(x - 0.12f, 1.69f), new(x + 0.12f, 1.69f),
+                    new(x + 0.055f, 1.59f), new(x - 0.055f, 1.59f) }, Ink),
+                (Rect(x - 0.07f, 1.56f, x + 0.07f, 1.59f), Ink)
+            };
+            SceneryMotion.Hinge(c.Ink(BackdropLayer.Near, "Tea shop sign", sign, 2).transform, pivot, 9f, 3.7f, x);
+        }
+
         /// <summary>A district house: a block with a gabled tiled roof whose eaves overhang.</summary>
         static void DrawHouse(List<(Vector2[], Color)> into, float x, float y, float w, float h, Color wall, Color roof)
         {
             into.Add((Rect(x, y - 2f, x + w, y + h), wall));
+            if (wall != roof)
+            {
+                // Timber-framed shop front with a recessed lattice window and an eave shadow.
+                var post = Color.Lerp(roof, wall, 0.18f);
+                into.Add((Rect(x + w * 0.72f, y, x + w, y + h), Color.Lerp(wall, roof, 0.56f)));
+                into.Add((Rect(x + 0.10f, y + h * 0.31f, x + w * 0.65f, y + h * 0.78f), post));
+                for (float slat = x + 0.18f; slat < x + w * 0.65f; slat += 0.16f)
+                    into.Add((Rect(slat, y + h * 0.31f, slat + 0.032f, y + h * 0.78f), wall));
+                into.Add((Rect(x + 0.08f, y + h * 0.50f, x + w * 0.68f, y + h * 0.53f), wall));
+                into.Add((new Vector2[] { new(x, y + h), new(x + w, y + h), new(x + w * 0.87f, y + h - 0.15f),
+                    new(x, y + h - 0.09f) }, post));
+            }
             float over = 0.14f, peak = 0.32f + w * 0.12f;
-            into.Add((new[] { new Vector2(x - over, y + h), new Vector2(x + w + over, y + h), new Vector2(x + w * 0.5f + 0.1f, y + h + peak), new Vector2(x + w * 0.5f - 0.1f, y + h + peak) }, roof));
+            into.Add((new Vector2[] { new(x - over, y + h + 0.09f), new(x + w * 0.18f, y + h + 0.16f),
+                new(x + w * 0.46f, y + h + peak), new(x + w * 0.54f, y + h + peak),
+                new(x + w * 0.82f, y + h + 0.16f), new(x + w + over, y + h + 0.09f),
+                new(x + w, y + h - 0.04f), new(x, y + h - 0.04f) }, roof));
             into.Add((Rect(x - over - 0.04f, y + h - 0.04f, x + w + over + 0.04f, y + h + 0.03f), roof));
+            if (wall == roof) return;
+            for (int tile = 0; tile <= 8; tile++)
+            {
+                float u = tile / 8f;
+                var lip = new Vector2(x + Mathf.Lerp(-over, w + over, u), y + h + 0.03f);
+                var shoulder = new Vector2(x + w * (0.34f + u * 0.32f), y + h + peak * 0.64f);
+                into.Add((Line(shoulder, lip, 0.016f), Color.Lerp(roof, wall, 0.56f)));
+            }
+        }
+
+        // A covered posting place. The eaves frame the notice Kuroe crosses out.
+        static void NoticeGallery(List<(Vector2[], Color)> into, float x)
+        {
+            const float w = 3.65f;
+            var clay = Color.Lerp(House, PaperShade, 0.32f);
+            into.Add((Rect(x, 0f, x + w, 2.53f), clay));
+            into.Add((Rect(x, 0f, x + w, 0.6f), Shutter));
+            for (int i = 0; i < 14; i++)
+            {
+                float slat = x + 0.08f + i * 0.26f;
+                into.Add((Rect(slat, 0.07f, slat + 0.022f, 0.57f), Wood));
+            }
+            into.Add((Rect(x, 0.57f, x + w, 0.64f), WoodLit));
+            for (float beam = x; beam <= x + w; beam += w / 3f)
+                into.Add((Rect(beam - 0.055f, 0f, beam + 0.055f, 2.55f), Wood));
+            into.Add((Rect(x - 0.08f, 2.34f, x + w + 0.08f, 2.58f), WoodLit));
+            var roof = new Vector2[] { new(x - 0.42f, 2.68f), new(x + 0.25f, 2.74f), new(x + 0.72f, 3.05f),
+                new(x + w - 0.72f, 3.05f), new(x + w - 0.25f, 2.74f), new(x + w + 0.42f, 2.68f),
+                new(x + w + 0.16f, 2.51f), new(x - 0.16f, 2.51f) };
+            into.Add((roof, RoofTile));
+            into.Add((Rect(x + 0.65f, 3.02f, x + w - 0.65f, 3.09f), WoodLit));
+            into.Add((Rect(x - 0.16f, 2.55f, x + w + 0.16f, 2.58f), Shutter));
+            for (int i = 0; i < 12; i++)
+            {
+                float u = i / 11f;
+                into.Add((Line(new(x + 0.72f + u * (w - 1.44f), 3.02f),
+                    new(x - 0.08f + u * (w + 0.16f), 2.57f), 0.026f), Shutter));
+            }
+            // Two short, faded curtains hang at the end away from the board.
+            for (int i = 0; i < 2; i++)
+            {
+                float left = x + w - 0.72f + i * 0.31f;
+                into.Add((new Vector2[] { new(left, 2.39f), new(left + 0.3f, 2.39f),
+                    new(left + 0.27f, 1.89f + i * 0.07f), new(left + 0.05f, 1.94f) }, Color.Lerp(Awning, Ink, 0.4f)));
+            }
         }
 
         /// <summary>The Order's fortress: tiered keep over a walled base, towers at the corners. Small and far.</summary>

@@ -107,6 +107,26 @@ namespace Kage
 
         static int Cost(GearItem it) { return it.Price + it.Gems * 100; }
 
+        /// <summary>The rank of an item's tier (starter lowest, legendary highest): the first key of every weapon and armour list.</summary>
+        public static int TierRank(GearItem it)
+        {
+            var tier = JsTables.Tier(string.IsNullOrEmpty(it.Tier) ? "common" : it.Tier);
+            return tier != null ? tier.Rank : 0;
+        }
+
+        /// <summary>
+        /// Weapons in the order every weapon list shows them (the Armory and the pre-fight weapon row): the starter first, then from
+        /// the lowest tier to the highest, so the legendary weapons come last; inside a tier by price (a gem counts as 100 coins).
+        /// </summary>
+        public static IEnumerable<GearItem> OrderWeapons(IEnumerable<GearItem> items)
+        {
+            return items
+                .OrderBy(i => i.Id == GameRules.StarterWeaponId ? 0 : 1)
+                .ThenBy(TierRank)
+                .ThenBy(Cost)
+                .ThenBy(i => i.Id, StringComparer.Ordinal);
+        }
+
         /// <summary>
         /// The ids of a tab in the order the Armory lists them: the shop from the cheapest tier to the dearest and, inside a tier,
         /// by price (a gem counts as 100 coins), then the reward gear. Only <see cref="ArmoryClass.Implemented"/> gear is listed
@@ -134,11 +154,7 @@ namespace Kage
                     .Select(i => i.Id)
                     .ToArray();
             }
-            return items
-                .OrderBy(i => JsTables.Tier(string.IsNullOrEmpty(i.Tier) ? "common" : i.Tier).Rank)
-                .ThenBy(Cost)
-                .Select(i => i.Id)
-                .ToArray();
+            return OrderWeapons(items).Select(i => i.Id).ToArray();
         }
 
         /// <summary>The save of the preview Kage: the equipped gear with the selection swapped in. The real save is not touched.</summary>

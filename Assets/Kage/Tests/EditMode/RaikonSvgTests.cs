@@ -193,11 +193,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void ItIsPaintedInTheTracesOwnSevenColours()
+        public void ItIsPaintedInItsCutsOwnColours()
         {
             var rig = Rig();
             var style = RaikonArt.Style;
-            var trace = new[] { "#010000", "#1E1218", "#39222A", "#8A6C73", "#D2B5B7", "#F9EEEF", "#C7181F" }.Select(KMath.Hex).ToList();
+            // the trace's seven, then the re-cut's graphite, oxide, vermilion, copper and copper light (rig.json's paint colours)
+            var trace = new[] { "#010000", "#1E1218", "#39222A", "#8A6C73", "#D2B5B7", "#F9EEEF", "#C7181F",
+                                "#363843", "#751C2B", "#F4534A", "#C17A58", "#F1B994" }.Select(KMath.Hex).ToList();
+            CollectionAssert.IsSubsetOf(Data.tones, style.tones.Keys, "every tone the cut paints with has a colour");
             CollectionAssert.AreEquivalent(trace, style.tones.Values, "the style is the trace's palette, colour for colour");
             var far = trace.Select(style.far).ToList();
             foreach (var p in rig.parts)

@@ -1,197 +1,120 @@
 using System.Collections.Generic;
 using UnityEngine;
 using static Kage.OpponentKit;
+using static Kage.SubBossDrawing;
 using O = Kage.OrderPalette;
 
 namespace Kage
 {
-    /// <summary>
-    /// The Order Footman's look (SAN-69), drawn in code on Kage's skeleton with <see cref="OpponentKit"/>: the Order's cutter,
-    /// a fox-masked soldier in a cloth hood with tall pointed ears, a slate-lacquer dō laced in muted crimson with the Order
-    /// mark, broad box-like sode on both shoulders, a kusazuri skirt of swinging plates, wide hakama over silver shin guards,
-    /// an empty saya at the hip and a straight cutter blade. No scarf, no coat: his outline is blocky and low where Kage's is
-    /// lean and streaming. Based on the JS Order skin (<c>order_footman</c>: fox head, full dō, sode, saya).
-    /// </summary>
+    /// <summary>The Order's rank-and-file cutter, with a white fox menpō, slate armour and a split patrol coat.</summary>
     public sealed class OrderFootmanPartSet : IPartSet
     {
-        public string Id => "order_footman";
+        public string Id => OrderFootman.Id;
+
+        static readonly Tone Cloth = new(O.ClothDeep, O.Cloth, Ink("536476"));
+        static readonly Tone Armour = new(O.Lacquer, O.LacquerLit, Ink("71818E"));
+        static readonly Tone Cord = new(Ink("402129"), O.Lacing, Ink("BE6462"));
+        static readonly Tone Porcelain = new(O.MaskShade, O.Mask, Ink("F6F2E7"));
 
         public RigDef Build(CharacterDef c)
         {
-            var d = Skeleton("ORDER FOOTMAN");
-            d.rimColor = O.Rim;
-            d.bodyColor = O.Cloth;
-            d.scarf = false;
-            d.softCoat = false;
-
-            FarArm(d);
-            FarLeg(d);
-            Pelvis(d);
-            Torso(d);
-            NearLeg(d);
-            Skirt(d);
-            Head(d);
-            NearArm(d);
-            Sword(d);
-            return d;
+            var figure = new SubBossDrawing("ORDER FOOTMAN", 0.96f, O.Rim, O.Lacing, Cloth, Armour);
+            figure.Figure();
+            Coat(figure);
+            ArmourAndSash(figure);
+            FoxMask(figure);
+            Sword(figure.rig);
+            return figure.rig;
         }
 
-        // ---------------------------------------------------------------------------------------------- far (sword) arm
-        static void FarArm(RigDef d)
+        static void Coat(SubBossDrawing a)
         {
-            Add(d, "ArmF_Sleeve", B.ArmFU, Slot.FarArm, O.ClothFar, Tube(862, 272, 822, 385, 60, 54), swordLayer: true);
-            // far sode: a box of lames hanging from the shoulder
-            var sode = V(830, 250, 898, 244, 906, 296, 900, 338, 832, 344, 824, 296);
-            AddMulti(d, "ArmF_Sode", B.ArmFU, Slot.FarArm, new List<(Vector2[], Color)>
-            {
-                Poly(sode, O.LacquerFar),
-                Poly(Band(3f, 826, 284, 904, 280), O.SilverDark),
-                Poly(Band(3f, 825, 316, 903, 312), O.SilverDark),
-                Poly(Band(3.5f, 828, 340, 902, 336), O.SilverMid),
-            }, 1, sode, swordLayer: true);
-            Add(d, "ArmF_Kote", B.ArmFL, Slot.FarArm + 1, Shade(O.SilverDark, 0.75f), Tube(822, 385, 797, 452, 44, 38), 0, PartRole.Metal, swordLayer: true);
-            Add(d, "ArmF_KoteBand", B.ArmFL, Slot.FarArm + 1, O.SilverMid, Band(4f, 785, 424, 822, 432), 1, PartRole.Metal, false, swordLayer: true);
-            Add(d, "HandF", B.HandF, Slot.FarArm + 2, O.Glove, V(780, 450, 810, 452, 814, 478, 802, 494, 780, 490, 772, 470), swordLayer: true);
+            // The back panel fans away from the legs. The nearer panel rolls inward as the knee rises.
+            a.Drape("BackSkirt", B.Hips, Slot.BackPlates, 910, 406, SoftPresets.Haori,
+                Path(870,391).QuadTo(911,393,934,406).CubicTo(948,471,953,526,1026,562)
+                    .QuadTo(989,565,964,546).QuadTo(981,575,1002,587)
+                    .CubicTo(926,574,884,530,870,452).Bind(), Cloth,
+                Mark(Cloth.lit, Path(922,429).CubicTo(940,479,945,524,992,550)
+                    .QuadTo(944,535,922,469).Bind()));
+            a.Drape("SplitCoat", B.Hips, Slot.FrontPlates, 852,411, SoftPresets.Tails,
+                Path(819,393).QuadTo(863,410,920,393).CubicTo(914,462,921,517,947,556)
+                    .QuadTo(912,551,887,522).CubicTo(872,557,846,594,806,609)
+                    .CubicTo(834,550,807,500,814,451).Bind(), Cloth,
+                Mark(Cloth.shade, Path(839,425).QuadTo(856,483,832,561)
+                    .CubicTo(865,515,858,463,839,425).Bind()),
+                Mark(Cloth.lit, Path(892,431).QuadTo(886,481,925,538)
+                    .QuadTo(888,510,882,477).Bind()),
+                Stroke(O.SilverMid, 4, 816,595, 862,563, 886,510));
+            a.Piece("Saya", B.Hips, Slot.BackPlates + 1,
+                Path(899,421).QuadTo(979,489,1061,535).QuadTo(1076,544,1062,549)
+                    .QuadTo(982,516,888,439).Bind(), Armour,
+                Stroke(O.Silver, 5, 1044,530, 1053,536, 1061,537));
         }
 
-        // ---------------------------------------------------------------------------------------------- far leg and pelvis
-        static void FarLeg(RigDef d)
+        static void ArmourAndSash(SubBossDrawing a)
         {
-            Add(d, "LegF_Hakama", B.LegFU, Slot.FarLeg, O.ClothFar, V(860, 536, 954, 536, 998, 612, 1018, 692, 932, 698, 902, 642, 870, 592));
-            Add(d, "LegF_Shin", B.LegFL, Slot.FarLeg + 1, O.ClothFar, Tube(955, 672, 957, 764, 70, 56));
-            Add(d, "LegF_Suneate", B.LegFL, Slot.FarLeg + 1, Shade(O.SilverDark, 0.7f), V(934, 700, 980, 700, 978, 752, 936, 752), 1, PartRole.Metal);
-            Add(d, "LegF_Cord", B.LegFL, Slot.FarLeg + 1, O.SilverDark, Band(5f, 928, 756, 986, 756), 2, PartRole.Trim, false);
-            Add(d, "FootF_Tabi", B.FootF, Slot.FarFoot, O.ClothFar, V(934, 752, 978, 752, 988, 790, 994, 816, 904, 816, 900, 804, 916, 792, 934, 782));
-            Add(d, "FootF_Sandal", B.FootF, Slot.FarFoot, O.LacquerFar, V(900, 808, 996, 808, 996, 818, 904, 818), 1, PartRole.Detail, false);
+            a.Piece("Do", B.Chest, Slot.Torso,
+                Path(842,226).QuadTo(882,214,917,240).QuadTo(948,267,940,304)
+                    .CubicTo(932,339,915,361,923,399).QuadTo(865,428,817,397)
+                    .QuadTo(829,366,813,322).QuadTo(798,270,842,226).Bind(), Armour,
+                Mark(Armour.shade, Path(920,262).QuadTo(923,313,877,349)
+                    .QuadTo(909,339,919,323).QuadTo(908,366,920,391).QuadTo(904,350,931,292).Bind()),
+                Stroke(O.SilverDark, 5, 819,321, 858,349, 914,316),
+                Stroke(O.SilverDark, 5, 825,348, 861,370, 911,340),
+                Stroke(O.Lacing, 5, 829,319, 830,337, 844,348));
+            a.Piece("Cowl", B.Chest, Slot.TorsoTrim,
+                Path(833,216).QuadTo(866,236,889,215).QuadTo(916,221,923,247)
+                    .QuadTo(886,259,851,298).QuadTo(829,278,811,268).QuadTo(816,238,833,216).Bind(), Cloth,
+                Mark(Cloth.lit, Path(819,256).QuadTo(856,273,902,237)
+                    .QuadTo(881,260,850,276).Bind()));
+            a.Piece("Obi", B.Hips, Slot.Belt,
+                Path(816,382).QuadTo(869,403,925,378).LineTo(925,405)
+                    .QuadTo(869,433,815,409).Bind(), Cord,
+                Stroke(Cord.lit, 4, 823,398, 863,414, 915,393));
+            a.Piece("ArmN_Sode", B.ArmNU, Slot.NearArm + 1,
+                Path(873,257).QuadTo(885,226,918,231).CubicTo(953,236,951,275,971,299)
+                    .QuadTo(961,322,926,334).QuadTo(921,311,895,302).QuadTo(866,294,873,257).Bind(), Armour,
+                Stroke(Armour.lit, 4, 879,254, 893,228, 921,241),
+                Stroke(O.SilverMid, 4, 894,292, 925,314, 961,296),
+                Mark(O.Silver, Ellipse(912,270,13,14,-18)),
+                Mark(Armour.mid, Ellipse(912,270,9,10,-18)),
+                Stroke(O.Silver, 4, 900,267, 911,270, 924,273));
         }
 
-        static void Pelvis(RigDef d)
+        static void FoxMask(SubBossDrawing a)
         {
-            Add(d, "Pelvis", B.Hips, Slot.Pelvis, O.Cloth, V(812, 392, 952, 392, 946, 566, 816, 566), 0, PartRole.Body, false);
-            // the saya, empty, through the sash and out behind him: the soldier's silhouette tail
-            Add(d, "Saya", B.Hips, Slot.Pelvis, O.Lacquer, Tube(900, 436, 1070, 556, 26, 20), 1, PartRole.Detail);
-            Add(d, "Saya_Mouth", B.Hips, Slot.Pelvis, O.SilverMid, Band(7f, 908, 428, 912, 450), 2, PartRole.Metal, false);
-            Add(d, "Saya_Tip", B.Hips, Slot.Pelvis, O.SilverMid, Tube(1052, 543, 1080, 563, 22, 16), 2, PartRole.Metal);
-        }
-
-        // ---------------------------------------------------------------------------------------------- torso
-        static void Torso(RigDef d)
-        {
-            Add(d, "Torso", B.Chest, Slot.Torso, O.Cloth, V(834, 226, 870, 214, 908, 220, 932, 240, 946, 268, 950, 310, 951, 355, 953, 425, 880, 428, 808, 425, 807, 360, 812, 322, 818, 290, 824, 260));
-            Add(d, "Gi_Collar", B.Chest, Slot.TorsoTrim, Shade(O.Cloth, 1.45f), V(826, 238, 848, 232, 874, 304, 858, 330, 842, 304), 0, PartRole.Trim, false);
-
-            // the dō: lacquered lames laced in crimson, a lit top edge, the Order mark (a barred circle) on the chest
-            var plate = V(816, 244, 864, 230, 914, 234, 946, 262, 954, 320, 958, 404, 800, 408, 804, 330, 808, 284);
-            var polys = new List<(Vector2[], Color)> { Poly(plate, O.Lacquer) };
-            float[,] rows = { { 256, 294 }, { 300, 336 }, { 342, 380 } };
-            for (int r = 0; r < 3; r++)
-            {
-                float y0 = rows[r, 0], y1 = rows[r, 1];
-                polys.Add(Poly(Band(3f, 802, y1 + 2, 958, y1 + 2), O.SilverDark));
-                for (float x = 824; x < 950; x += 21f)
-                    polys.Add(Poly(Band(3.6f, x, y0 + 5, x, y1 - 3), O.Lacing));
-            }
-            polys.Add(Poly(Band(2.6f, 818, 250, 864, 236, 914, 240, 944, 266), O.LacquerLit));
-            polys.Add(Poly(Ellipse(856, 330, 19, 19), O.SilverMid));
-            polys.Add(Poly(Ellipse(856, 330, 15, 15), O.Lacquer));
-            polys.Add(Poly(Band(4.2f, 840, 330, 872, 330), O.SilverMid));
-            AddMulti(d, "Do", B.Chest, Slot.TorsoTrim, polys, 1, plate);
-
-            Add(d, "Gorget", B.Chest, Slot.TorsoTrim, O.Lacquer, V(822, 232, 888, 224, 898, 252, 814, 260), 2, PartRole.Detail);
-            Add(d, "Gorget_Edge", B.Chest, Slot.TorsoTrim, O.SilverMid, Band(3.2f, 818, 256, 898, 248), 3, PartRole.Metal, false);
-
-            // sash
-            Add(d, "Sash", B.Chest, Slot.Belt, O.ClothDeep, V(802, 384, 956, 388, 957, 410, 802, 406), 0, PartRole.Trim, false);
-            Add(d, "Sash_Knot", B.Chest, Slot.BeltTrim, O.Cloth, Ellipse(822, 400, 17, 13), 0, PartRole.Trim);
-            AddSwinging(d, "Sash_Tail", B.Chest, Slot.BeltTrim, O.Cloth, V(810, 404, 840, 404, 850, 470, 834, 488, 820, 450), 826, 404, 0.8f, 1, PartRole.Trim);
-            Add(d, "Neck", B.Neck, Slot.Neck, O.ClothDeep, V(838, 200, 868, 200, 872, 240, 842, 240), 0, PartRole.Body, false);
-        }
-
-        // ---------------------------------------------------------------------------------------------- near leg
-        static void NearLeg(RigDef d)
-        {
-            Add(d, "LegN_Hakama", B.LegNU, Slot.NearLeg, O.Cloth, V(798, 536, 892, 536, 894, 600, 888, 664, 880, 700, 794, 700, 778, 640, 786, 580));
-            Add(d, "LegN_Shin", B.LegNL, Slot.NearLeg + 1, O.Cloth, Tube(835, 670, 836, 766, 78, 60));
-            Add(d, "LegN_Suneate", B.LegNL, Slot.NearLeg + 1, Shade(O.SilverDark, 1.1f), V(813, 698, 861, 698, 859, 752, 817, 752), 1, PartRole.Metal);
-            Add(d, "LegN_SuneateLit", B.LegNL, Slot.NearLeg + 1, O.SilverMid, Band(3.4f, 819, 704, 818, 748), 2, PartRole.Metal, false);
-            Add(d, "LegN_Cord", B.LegNL, Slot.NearLeg + 1, O.SilverMid, Band(5f, 804, 756, 868, 756), 2, PartRole.Trim, false);
-            Add(d, "FootN_Tabi", B.FootN, Slot.NearFoot, O.ClothDeep, V(814, 752, 858, 752, 862, 790, 865, 816, 774, 816, 770, 804, 788, 792, 812, 782));
-            Add(d, "FootN_Sandal", B.FootN, Slot.NearFoot, O.Lacquer, V(768, 808, 866, 808, 866, 818, 772, 818), 1, PartRole.Detail, false);
-        }
-
-        // ---------------------------------------------------------------------------------------------- kusazuri
-        static void Skirt(RigDef d)
-        {
-            // front: three stacked lames, each hanging from its own point and swinging a little behind the walk
-            void Front(string n, float swing, int sub, float pivX, float pivY, params float[] xy)
-            {
-                AddSwinging(d, n, B.Hips, Slot.FrontPlates, sub % 2 == 0 ? O.Lacquer : Shade(O.Lacquer, 1.35f), V(xy), pivX, pivY, swing, sub);
-            }
-            Front("Kusazuri_F1", 0.25f, 0, 842, 404, 798, 402, 888, 402, 892, 470, 794, 470);
-            Front("Kusazuri_F2", 0.4f, 1, 840, 462, 792, 460, 892, 460, 888, 532, 786, 532);
-            Front("Kusazuri_F3", 0.55f, 2, 838, 524, 786, 522, 886, 522, 878, 590, 782, 590);
-            AddSwinging(d, "Kusazuri_F2_Lace", B.Hips, Slot.FrontPlates, O.Lacing, Band(4f, 840, 468, 838, 526), 840, 462, 0.4f, 3, PartRole.Trim, false);
-            AddSwinging(d, "Kusazuri_F3_Lace", B.Hips, Slot.FrontPlates, O.Lacing, Band(4f, 838, 530, 834, 584), 838, 524, 0.55f, 3, PartRole.Trim, false);
-
-            // back: two plates behind the legs
-            AddSwinging(d, "Kusazuri_B1", B.Hips, Slot.BackPlates, Shade(O.Lacquer, 0.9f), V(936, 402, 984, 406, 1004, 470, 928, 468), 958, 402, 0.3f, 1);
-            AddSwinging(d, "Kusazuri_B2", B.Hips, Slot.BackPlates, Shade(O.Lacquer, 1.3f), V(926, 462, 1004, 466, 1030, 536, 922, 532), 960, 462, 0.5f, 2);
-            AddSwinging(d, "Kusazuri_B2_Lace", B.Hips, Slot.BackPlates, O.Lacing, Band(4f, 962, 470, 974, 528), 960, 462, 0.5f, 3, PartRole.Trim, false);
-            AddSwinging(d, "Kusazuri_B2_Hem", B.Hips, Slot.BackPlates, O.SilverDark, Band(4f, 926, 530, 1028, 534), 960, 462, 0.5f, 3, PartRole.Metal, false);
-        }
-
-        // ---------------------------------------------------------------------------------------------- head
-        static void Head(RigDef d)
-        {
-            // the hood's tail, and two tall pointed fox ears that twitch
-            AddSwinging(d, "Hood_Tail", B.Head, Slot.Neck, O.ClothDeep, V(902, 144, 930, 152, 950, 196, 950, 238, 934, 222, 922, 196, 908, 178), 912, 150, 0.9f, 2);
-            AddSwinging(d, "Ear_Far", B.Head, Slot.Head, O.ClothDeep, V(868, 122, 880, 34, 916, 132), 880, 124, 0.45f, 0);
-            AddSwinging(d, "Ear_Near", B.Head, Slot.Head, O.Cloth, V(834, 130, 824, 28, 882, 118), 850, 124, 0.45f, 1);
-            AddSwinging(d, "Ear_Inner", B.Head, Slot.Head, Shade(O.Cloth, 1.7f), V(842, 120, 833, 58, 866, 116), 850, 124, 0.45f, 2, PartRole.Detail, false);
-
-            Add(d, "Hood", B.Head, Slot.Head, O.Cloth, V(802, 168, 806, 138, 828, 114, 860, 104, 890, 114, 908, 140, 910, 178, 900, 208, 876, 226, 844, 226, 818, 212), 3);
-            Add(d, "Hood_Band", B.Head, Slot.HeadTop, O.SilverDark, Band(7f, 806, 150, 832, 130, 866, 122, 898, 130, 908, 150), 0, PartRole.Metal, false);
-
-            // the fox mask: a long muzzle, a dark slit and a cold eye
-            var mask = V(812, 150, 846, 146, 856, 180, 852, 214, 830, 226, 800, 224, 780, 214, 760, 202, 782, 190, 800, 172);
-            AddMulti(d, "Mask", B.Head, Slot.Face, new List<(Vector2[], Color)>
-            {
-                Poly(mask, O.Mask),
-                Poly(V(800, 214, 830, 224, 852, 214, 856, 196, 826, 206), O.MaskShade),
-                Poly(Ellipse(762, 201, 7, 5.5f), O.Lacquer),
-                Poly(Band(3.2f, 806, 184, 786, 196), O.SilverDark),
-                Poly(Band(2.6f, 826, 206, 800, 214), O.SilverDark),
-            }, 0, mask);
-            Add(d, "Eye_Slit", B.Head, Slot.Face, O.Lacquer, V(808, 168, 836, 158, 852, 166, 836, 177, 814, 180), 1, PartRole.Detail, false);
-            Add(d, "Eye", B.Head, Slot.Face, O.Eye, V(822, 170, 838, 164, 849, 168, 838, 174, 825, 176), 2, PartRole.Eye, false, null, 2.8f);
-        }
-
-        // ---------------------------------------------------------------------------------------------- near arm
-        static void NearArm(RigDef d)
-        {
-            Add(d, "ArmN_Sleeve", B.ArmNU, Slot.NearArm, O.Cloth, Tube(905, 268, 926, 375, 66, 58));
-            // near sode: three lames, silver-edged, hanging off the shoulder: the widest thing on him
-            var sode = V(852, 246, 962, 238, 990, 296, 986, 370, 886, 384, 866, 322);
-            AddMulti(d, "ArmN_Sode", B.ArmNU, Slot.NearArm, new List<(Vector2[], Color)>
-            {
-                Poly(sode, O.Lacquer),
-                Poly(Band(2.6f, 860, 252, 962, 244, 986, 292), O.LacquerLit),
-                Poly(Band(3.2f, 862, 298, 990, 296), O.SilverDark),
-                Poly(Band(3.2f, 866, 334, 988, 332), O.SilverDark),
-                Poly(Band(3.6f, 878, 262, 874, 292), O.Lacing),
-                Poly(Band(3.6f, 976, 258, 982, 290), O.Lacing),
-                Poly(Band(3.6f, 876, 304, 872, 330), O.Lacing),
-                Poly(Band(3.6f, 976, 302, 980, 328), O.Lacing),
-                Poly(Band(3.6f, 884, 340, 884, 372), O.Lacing),
-                Poly(Band(3.6f, 976, 338, 980, 366), O.Lacing),
-                Poly(Ellipse(926, 288, 17, 17), O.SilverMid),
-                Poly(Ellipse(926, 288, 13.5f, 13.5f), O.Lacquer),
-                Poly(Band(4f, 912, 288, 940, 288), O.SilverMid),
-                Poly(Band(4.4f, 888, 378, 986, 366), O.SilverMid),
-            }, 2, sode);
-            Add(d, "ArmN_Kote", B.ArmNL, Slot.NearArm + 1, Shade(O.SilverDark, 1.0f), Tube(926, 375, 914, 444, 48, 42), 0, PartRole.Metal);
-            Add(d, "ArmN_KoteBand", B.ArmNL, Slot.NearArm + 1, O.SilverMid, Band(4f, 888, 408, 944, 408), 1, PartRole.Metal, false);
-            Add(d, "HandN_Fist", B.HandN, Slot.NearHand, O.Glove, V(888, 442, 926, 440, 932, 462, 924, 486, 898, 490, 880, 480, 877, 458));
+            a.Drape("Hood_Tail", B.Head, 0, 889,168, SoftPresets.Strip,
+                Path(880,147).CubicTo(929,139,921,205,958,211).QuadTo(982,217,999,198)
+                    .CubicTo(974,254,931,237,911,203).QuadTo(899,182,878,179).Bind(), Cord,
+                Mark(Cord.lit, Path(903,159).CubicTo(928,171,928,222,964,223)
+                    .QuadTo(933,231,918,193).Bind()));
+            a.Piece("Hood", B.Head, Slot.Head,
+                Path(805,166).CubicTo(805,123,841,104,871,115).QuadTo(908,121,914,160)
+                    .QuadTo(911,203,926,224).QuadTo(907,226,889,210)
+                    .QuadTo(884,229,869,240).QuadTo(856,222,828,219).QuadTo(807,197,805,166).Bind(), Cloth,
+                Mark(Cloth.lit, Path(867,122).QuadTo(901,126,901,168)
+                    .QuadTo(893,147,880,142).Bind()));
+            a.Piece("Ear_Far", B.Head, Slot.HeadTop,
+                Path(849,137).QuadTo(872,105,886,65).QuadTo(899,100,890,143)
+                    .QuadTo(875,150,849,137).Bind(), Armour);
+            a.Piece("Mask", B.Head, Slot.Face,
+                Path(803,151).QuadTo(811,136,817,127).QuadTo(822,98,813,65)
+                    .QuadTo(846,83,855,120).QuadTo(880,125,887,148)
+                    .CubicTo(892,177,869,194,847,201).QuadTo(834,222,815,224)
+                    .QuadTo(789,222,769,204).QuadTo(790,196,797,179).QuadTo(802,169,803,151).Bind(), Porcelain,
+                Mark(Armour.mid, Path(824,82).QuadTo(843,99,848,123).LineTo(830,132)
+                    .QuadTo(833,107,824,82).Bind()),
+                Mark(O.MaskShade, Path(884,151).QuadTo(880,181,841,192)
+                    .QuadTo(823,218,796,213).QuadTo(820,232,841,207).QuadTo(879,194,884,151).Bind()),
+                Mark(Cord.mid, Path(875,141).QuadTo(863,159,846,162)
+                    .QuadTo(864,163,873,156).QuadTo(866,174,846,181).QuadTo(877,177,875,141).Bind()),
+                Mark(O.Lacquer, Path(769,204).QuadTo(777,198,782,200)
+                    .QuadTo(781,208,777,210).Bind()),
+                Mark(O.Lacquer, Path(802,155).QuadTo(821,159,842,145)
+                    .QuadTo(831,170,810,174).QuadTo(805,167,802,155).Bind()));
+            Add(a.rig, "Eye", B.Head, Slot.Face, O.Eye,
+                Path(812,163).QuadTo(822,161,831,156).QuadTo(823,167,814,168).Bind(),
+                2, PartRole.Eye, false, glow: 1.7f);
         }
 
         // ---------------------------------------------------------------------------------------------- the cutter blade

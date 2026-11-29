@@ -21,6 +21,7 @@ namespace Kage
 
         readonly Fighter _f;
         bool _announced;
+        int _deferredEntry = -1;
 
         public BossDef Boss { get; }
 
@@ -29,6 +30,15 @@ namespace Kage
 
         public PhaseDef Current => Boss.phases[Index];
         public int Count => Boss.phases.Count;
+
+        /// <summary>
+        /// Optional hook invoked when a new phase (&gt;= 1) opens. Return true to pause the fight for a phase-transition dialogue first and
+        /// defer the phase's wind, <see cref="PhaseDef.onEnter"/> VFX and <see cref="PhaseDef.enterMove"/> until <see cref="PlayDeferredEntry"/> is called.
+        /// </summary>
+        public System.Func<int, bool> OnPhaseDeferred;
+
+        /// <summary>True while a phase's wind, <see cref="PhaseDef.onEnter"/> VFX and <see cref="PhaseDef.enterMove"/> are waiting on dialogue to finish.</summary>
+        public bool HasDeferredEntry => _deferredEntry >= 0;
 
         public PhaseController(Fighter fighter, BossDef boss)
         {
@@ -56,11 +66,31 @@ namespace Kage
             float fraction = _f.health / _f.maxHealth;
             while (Index + 1 < Count && fraction <= Boss.phases[Index + 1].at)
             {
-                Apply(Index + 1);
+                int next = Index + 1;
+                bool defer = OnPhaseDeferred != null && OnPhaseDeferred(next);
+                Apply(next, triggerVisuals: !defer);
+                if (defer)
+                {
+                    _deferredEntry = next;
+                    Publish();
+                    break;
+                }
                 var enter = Current.enterMove;
                 if (enter != null) _f.QueueForcedMove(enter);         // a later phase's entry replaces an earlier one still waiting
                 Publish();
             }
+        }
+
+        /// <summary>Plays the deferred phase wind, <see cref="PhaseDef.onEnter"/> VFX and <see cref="PhaseDef.enterMove"/> once the phase dialogue ends.</summary>
+        public void PlayDeferredEntry()
+        {
+            if (_deferredEntry < 0 || _deferredEntry >= Count) return;
+            int idx = _deferredEntry;
+            _deferredEntry = -1;
+            var p = Boss.phases[idx];
+            StartWind(p, false);
+            p.onEnter?.Invoke(_f, idx);
+            if (p.enterMove != null) _f.QueueForcedMove(p.enterMove);
         }
 
         // ---- the phase's wind (FighterRig.wind on both rigs), ramped in ----
@@ -113,6 +143,7 @@ namespace Kage
         /// <summary>Back to the first phase (a new round: the boss has its health back).</summary>
         public void Reset()
         {
+            _deferredEntry = -1;
             Apply(0);
             _announced = false;
         }
@@ -120,6 +151,7 @@ namespace Kage
         /// <summary>Applies phase <paramref name="index"/> at once with no entry move (tests, a dev jump to a phase).</summary>
         public void JumpTo(int index)
         {
+            _deferredEntry = -1;
             Apply(UnityEngine.Mathf.Clamp(index, 0, Count - 1));
             Publish();
         }
@@ -130,7 +162,7 @@ namespace Kage
             ctx?.Events.Publish(CombatEvent.BossPhaseChanged(ctx.Clock.Frame, _f, Index, Current.name));
         }
 
-        void Apply(int index)
+        void Apply(int index, bool triggerVisuals = true)
         {
             Index = index;
             var p = Boss.phases[index];
@@ -148,6 +180,7 @@ namespace Kage
                 if (p.aiProfile != null) ai.SetProfile(AiProfiles.Get(p.aiProfile));
                 ai.aggressive = p.aggressive;
             }
+            if (!triggerVisuals) return;
             StartWind(p, index == 0);
             p.onEnter?.Invoke(_f, index);
         }

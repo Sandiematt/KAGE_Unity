@@ -35,6 +35,13 @@ namespace Kage
             ("Pale", "#D2B5B7", "#8A6C73"),
             ("White", "#F9EEEF", "#D2B5B7"),
             ("Crimson", "#C7181F", "#9A1218"),
+            // the re-cut's finer reads (rig.json's paint colours): armour graphite, the deep oxide red of the lacquer, the lit vermilion,
+            // and the hilt's copper; each far side a step down the same palette
+            ("Graphite", "#363843", "#27252C"),
+            ("Oxide", "#751C2B", "#4E1019"),
+            ("Vermilion", "#F4534A", "#C7181F"),
+            ("Copper", "#C17A58", "#8E5440"),
+            ("CopperLight", "#F1B994", "#C17A58"),
         };
 
         static SvgRigStyle Make()

@@ -15,6 +15,27 @@ namespace Kage
             return p;
         }
 
+        /// <summary>A wind-stretched cloud with a level base and an uneven bank of vapour above it.</summary>
+        public static Vector2[] CloudBank(Vector2 center, float halfWidth, float height, int seed)
+        {
+            const int steps = 24;
+            var points = new List<Vector2>(steps * 2);
+            for (int i = 0; i <= steps; i++)
+            {
+                float u = i / (float)steps;
+                float envelope = Mathf.Sin(u * Mathf.PI);
+                float billow = Mathf.PerlinNoise(seed + u * 5f, 0.7f) + 0.45f * Mathf.PerlinNoise(u * 13f, seed);
+                points.Add(center + new Vector2((2f * u - 1f) * halfWidth, height * envelope * (0.15f + billow)));
+            }
+            for (int i = steps - 1; i > 0; i--)
+            {
+                float u = i / (float)steps;
+                float baseDepth = 0.15f + 0.3f * Mathf.PerlinNoise(seed, u * 6f);
+                points.Add(center + new Vector2((2f * u - 1f) * halfWidth, -height * Mathf.Sin(u * Mathf.PI) * baseDepth));
+            }
+            return points.ToArray();
+        }
+
         /// <summary>A bar from a to b, <paramref name="w"/> thick.</summary>
         public static Vector2[] Line(Vector2 a, Vector2 b, float w)
         {
@@ -96,18 +117,39 @@ namespace Kage
                 float collapse = Mathf.Lerp(1f, 0.45f, Mathf.SmoothStep(0f, 1f, u * (0.6f + r1)));
                 wallPts.Add(new Vector2(x + u * w, h * collapse - jag));
             }
+            // The return wall and the exposed rafters give the ruin depth on the flat stage.
+            var depth = new Vector2(-0.48f, 0.21f);
+            var jamb = new Vector2(x, 0f);
+            into.Add((new[] { jamb, jamb + depth, jamb + depth + Vector2.up * (h * 0.91f),
+                jamb + Vector2.up * h }, Color.Lerp(wall, roof, 0.6f)));
             into.Add((wallPts.ToArray(), wall));
+            for (int course = 0; course < 4; course++)
+            {
+                float py = 0.12f + course * h * 0.085f;
+                into.Add((Line(new(x, py), new(x + w * 0.90f, py - 0.035f), 0.018f), beam));
+            }
             // wall planks: thin vertical seams
             for (float px = x + 0.25f; px < x + w - 0.1f; px += 0.32f) into.Add((Rect(px, 0.05f, px + 0.025f, h * 0.42f), Color.Lerp(wall, beam, 0.5f)));
             // a dark window or doorway hole
             float dx = x + w * (0.25f + 0.3f * r0);
             into.Add((Rect(dx, 0f, dx + 0.55f, h * 0.55f), Color.Lerp(wall, Color.black, 0.45f)));
+            float window = x + w * 0.70f;
+            into.Add((Rect(window, h * 0.16f, window + 0.42f, h * 0.42f), roof));
+            for (int k = 0; k < 3; k++)
+                into.Add((Line(new(window + k * 0.15f, h * 0.17f), new(window + k * 0.15f + 0.025f, h * 0.39f), 0.025f), beam));
             // posts: one standing, one snapped
             into.Add((Rect(x - 0.06f, 0f, x + 0.1f, h * 1.05f), beam));
             into.Add((new[] { new Vector2(x + w - 0.1f, 0f), new Vector2(x + w + 0.06f, 0f), new Vector2(x + w + 0.06f, h * 0.55f), new Vector2(x + w - 0.04f, h * 0.68f), new Vector2(x + w - 0.1f, h * 0.6f) }, beam));
             // half the roof, fallen at a slant: ridge high on one post, eave on the ground beyond the house
             Vector2 ridge = new(x + 0.05f, h * 1.05f), eave = new(x + w * (0.75f + 0.25f * r1), 0.02f);
             Vector2 d = (eave - ridge).normalized, nrm = Vector2.Perpendicular(d) * 0.16f;
+            var back = new Vector2(-0.52f, 0.23f);
+            for (int k = 0; k < 9; k++)
+            {
+                Vector2 a = Vector2.Lerp(ridge, eave, k / 9f), b = Vector2.Lerp(ridge, eave, (k + 0.92f) / 9f);
+                if (k == 3 || k == 6) into.Add((Line(a, a + back * 1.22f, 0.065f), beam));
+                else into.Add((new[] { a, a + back, b + back, b }, Color.Lerp(roof, lit, 0.22f + 0.08f * (k % 3))));
+            }
             into.Add((new[] { ridge + nrm * 1.4f, eave + nrm + d * 0.35f, eave - nrm * 0.3f, ridge - nrm * 0.4f }, roof));
             for (int i = 1; i < 6; i++)
             {

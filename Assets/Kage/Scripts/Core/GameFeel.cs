@@ -22,6 +22,8 @@ namespace Kage
         public static bool ImpactVisible => Time.frameCount - _impactFrame < 3 &&
             (Time.frameCount == _impactFrame || Time.unscaledTime < _impactUntil);
         public static bool paused;
+        /// <summary>True while a mid-fight story dialogue (e.g. boss phase transition) pauses combat and physics until the dialogue finishes.</summary>
+        public static bool storyPaused;
         public static float debugTimeScale = 1f;   // verification aid (slow-motion capture)
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -31,7 +33,16 @@ namespace Kage
             kick = Vector2.zero;
             bloomPulse = vignettePulse = _impactUntil = 0f;
             _impactFrame = -10;
-            _hitstopUntil = _slowUntil = 0f; _slowScale = 1f; trauma = punch = flashAmount = aberration = 0f; paused = false; debugTimeScale = 1f;
+            _hitstopUntil = _slowUntil = 0f; _slowScale = 1f; trauma = punch = flashAmount = aberration = 0f; paused = false; storyPaused = false; debugTimeScale = 1f;
+        }
+
+        /// <summary>Immediately freezes or unfreezes scaled game time for a mid-fight story dialogue.</summary>
+        public static void SetStoryPaused(bool value)
+        {
+            storyPaused = value;
+            if (ManualClock != null) return;
+            if (paused || storyPaused) Time.timeScale = 0f;
+            else Time.timeScale = (Time.unscaledTime < _hitstopUntil ? 0f : Time.unscaledTime < _slowUntil ? _slowScale : 1f) * debugTimeScale;
         }
 
         /// <summary>
@@ -91,7 +102,7 @@ namespace Kage
             float ts = 1f;
             if (now < _slowUntil) ts = _slowScale;
             if (now < _hitstopUntil) ts = 0f;
-            if (paused) ts = 0f;
+            if (paused || storyPaused) ts = 0f;
             Time.timeScale = ts * debugTimeScale;
             kick *= Mathf.Exp(-23f * dt);
             bloomPulse = Mathf.MoveTowards(bloomPulse, 0f, 5f * dt);

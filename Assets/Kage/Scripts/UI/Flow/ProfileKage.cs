@@ -12,7 +12,8 @@ namespace Kage
     /// and grain), at the card's own size in screen pixels, so his edges are as clean as on the pre-fight screen. He stands in a studio
     /// far off the stage (nothing else is ever there) in front of the red sun, which is drawn in the studio too: the post-processing
     /// writes no alpha, so the picture is opaque. It lives while the card's root is on show and puts itself away after.
-    /// The campaign map's sub-boss card draws its foe the same way (<see cref="EnsureFoe"/>), in a studio of its own.
+    /// The campaign map's sub-boss card draws its foe the same way (<see cref="EnsureFoe"/>), in a studio of its own, standing in his stage's
+    /// location; the stage card draws the location alone (<see cref="EnsurePlace"/>): the same backdrop the stage is fought in.
     /// </summary>
     public sealed class ProfileKage : MonoBehaviour
     {
@@ -20,6 +21,8 @@ namespace Kage
         public const float StudioX = 5000f;
         /// <summary>The foe studio (<see cref="EnsureFoe"/>): further along, so a foe and Kage never share a frame or a body.</summary>
         public const float FoeStudioX = 5400f;
+        /// <summary>The place studio (<see cref="EnsurePlace"/>): past the story portraits' studio, so its wide sky never reaches another camera.</summary>
+        public const float PlaceStudioX = 7000f;
         /// <summary>Half the framed height, metres, and the framed centre's height: Kage whole, feet near the bottom, blade in frame.</summary>
         public const float HalfHeight = 1.45f, CentreY = 1.1f;
         /// <summary>The layer of the studio's post-processing volume: only this camera reads it, the main camera never does.</summary>
@@ -37,6 +40,10 @@ namespace Kage
         // where this studio stands and what its camera frames (a bigger foe is framed wider)
         float studioX = StudioX, halfHeight = HalfHeight, centreY = CentreY;
         bool framed;
+        // the location painted behind (null: the red sun), and what the painted backdrop was built for
+        Location? place;
+        bool hideForeground;
+        string builtBackdrop;
 
         /// <summary>
         /// The Kage for <paramref name="save"/>, drawn for a box of <paramref name="w"/> x <paramref name="h"/> stage px, kept while
@@ -58,17 +65,41 @@ namespace Kage
         /// for a box of <paramref name="w"/> x <paramref name="h"/> stage px while <paramref name="ownerRoot"/> is on show; null when the
         /// id is not a character. A bigger foe is framed wider, so he stands whole in the box.
         /// </summary>
-        public static ProfileKage EnsureFoe(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, string enemyId, float w, float h)
+        public static ProfileKage EnsureFoe(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, string enemyId, float w, float h, Location? location = null)
         {
             var def = CharacterCatalog.Get(enemyId);
             if (def == null) return null;
             if (existing == null) existing = Create(parent, "FoePortrait", FoeStudioX);
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
+            existing.place = location;
+            existing.hideForeground = true;     // the location's front occluders would cover his feet in a frame this tight
             float s = Mathf.Max(1f, def.bodyScale);
             existing.Frame(HalfHeight * s, CentreY * s);
             existing.Resize();
+            existing.BuildBackdrop();
             existing.Spawn("foe:" + enemyId, def, -1f);
+            return existing;
+        }
+
+        /// <summary>
+        /// <paramref name="location"/> as its stage shows it (<see cref="LocationBackdrop"/>: the same painter, layers and weather), framed like
+        /// the fight camera frames the floor, drawn for a box of <paramref name="w"/> x <paramref name="h"/> stage px while
+        /// <paramref name="ownerRoot"/> is on show. Nobody stands in it.
+        /// </summary>
+        public static ProfileKage EnsurePlace(ref ProfileKage existing, Transform parent, RectTransform ownerRoot, Location location, float w, float h)
+        {
+            if (existing == null) existing = Create(parent, "PlacePortrait", PlaceStudioX);
+            existing.owner = ownerRoot;
+            existing.stageW = w; existing.stageH = h;
+            existing.place = location;
+            existing.hideForeground = false;
+            // the fight camera's framing (CameraRig: centre at 0.64 of the size above the floor), wide enough for about 8 m of the road
+            float aspect = Mathf.Max(0.3f, w / Mathf.Max(1f, h));
+            float size = Mathf.Clamp(4.2f / aspect, 2.4f, 4.2f);
+            existing.Frame(size, size * 0.64f);
+            existing.Resize();
+            existing.BuildBackdrop();
             return existing;
         }
 
@@ -161,10 +192,15 @@ namespace Kage
             BuildBackdrop();
         }
 
-        /// <summary>The red sun behind him and the dark ground under him, in the studio, sized to the frame.</summary>
+        /// <summary>The red sun behind him and the dark ground under him (or the stage's location), in the studio, sized to the frame.</summary>
         void BuildBackdrop()
         {
+            if (Texture == null) return;
+            string sig = (place.HasValue ? place.Value.ToString() : "sun") + "|" + halfHeight + "|" + centreY + "|" + cam.aspect + "|" + hideForeground;
+            if (sig == builtBackdrop && backdrop != null) return;
+            builtBackdrop = sig;
             if (backdrop != null) Destroy(backdrop);
+            if (place.HasValue) { backdrop = BuildPlace(place.Value); return; }
             backdrop = new GameObject("ProfileBackdrop");
             backdrop.transform.SetParent(transform, false);
             backdrop.transform.position = new Vector3(studioX, 0f, 0f);
@@ -177,6 +213,32 @@ namespace Kage
             MeshKit.MakeRenderer("Ground", backdrop.transform, MeshKit.PolyGradient(ground, Ui.Void, Ui.Ground), MeshKit.Alpha, -2980);
             var line = new[] { new Vector2(-hw, -0.006f), new Vector2(hw, -0.006f), new Vector2(hw, 0.006f), new Vector2(-hw, 0.006f) };
             MeshKit.MakeRenderer("Horizon", backdrop.transform, MeshKit.Poly(line, Ui.A(Ui.Gold, 0.22f)), MeshKit.Alpha, -2970);
+        }
+
+        /// <summary>
+        /// The location's backdrop, built as a stage builds it (at the origin, with no camera rig, so every layer sits where a camera at
+        /// the start of the road would see it), then moved into the studio with each layer's parallax for this camera's height applied.
+        /// Its storm is silent: the map never hears the thunder of a stage it is not in.
+        /// </summary>
+        GameObject BuildPlace(Location location)
+        {
+            var holder = new GameObject("PlaceBackdrop");
+            holder.transform.position = Vector3.zero;
+            float half = BackdropCanvas.ViewHalf;
+            var top = LocationBackdrop.Build(holder.transform, null, location, -half, half);
+            foreach (Transform layer in top)
+            {
+                int cut = layer.name.IndexOf('_');
+                if (cut < 0 || !System.Enum.TryParse(layer.name.Substring(cut + 1), out BackdropLayer l)) continue;
+                if (l == BackdropLayer.Foreground && hideForeground) { layer.gameObject.SetActive(false); continue; }
+                var p = layer.localPosition;
+                p.y += (centreY - 1.4f) * BackdropCanvas.YFactorOf(l);
+                layer.localPosition = p;
+            }
+            foreach (var t in holder.GetComponentsInChildren<ThunderFx>(true)) t.Silent = true;
+            holder.transform.SetParent(transform, true);
+            holder.transform.position = new Vector3(studioX, 0f, 0f);
+            return holder;
         }
 
         void Show(SaveData save)

@@ -90,7 +90,9 @@ namespace Kage
             Cam.Snap();
             Hud.SetTraining("");
             // the plain title card opens the stage (SAN-96); a road with prompts keeps Kage still until it has gone
-            Hud.TitleCard((string.IsNullOrEmpty(data.ChapterName) ? "Dev" : data.ChapterName) + " · Stretch", data.Name ?? "Stretch", null, TitleCardSeconds);
+            // under the name, where the road is (the same place the map's card showed): the player always knows where Kage stands
+            string where = Screenplay.TryLocationOf(data.Id, out var location) ? Screenplay.NameOf(location) : null;
+            Hud.TitleCard((string.IsNullOrEmpty(data.ChapterName) ? "Dev" : data.ChapterName) + " · Stretch", data.Name ?? "Stretch", where, TitleCardSeconds);
             if (data.Prompts.Length > 0)
             {
                 Tutorial = new StretchTutorial(Fight, Stretch, player);

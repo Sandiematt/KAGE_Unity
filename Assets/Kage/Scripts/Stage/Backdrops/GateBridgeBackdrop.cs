@@ -14,7 +14,7 @@ namespace Kage
     /// down out of the cloud base behind the ridge or flashes inside the clouds every few seconds, lighting the sky, the clouds' undersides, the
     /// rain and the wet stone, and the thunder rolls after it. The rain pours in three depths, slanting with a gusting wind: fine and slow far
     /// back over the gorge, heavier just behind the fighters, long fast streaks in front of them (thin enough that his hazards read), and it
-    /// splashes on the deck and rings the puddles. Palette: Raikon's red over storm black, the Order's slate in the stone.
+    /// splashes on the deck and rings the puddles. Palette: Raikon's red over storm black, oxblood stone and vermilion reflections.
     /// </summary>
     public sealed class GateBridgeBackdrop : ILocationPainter
     {
@@ -28,18 +28,18 @@ namespace Kage
         /// <summary>How far past the span's right end the gates' middle stands (metres): the arena's wall is just in front of them.</summary>
         public const float GateInset = 0.7f;
 
-        static readonly Color SkyTop = KMath.Hex("#080405"), SkyHigh = KMath.Hex("#12070A"), SkyMid = KMath.Hex("#22090E"),
-            SkyLow = KMath.Hex("#3A1216"), Horizon = KMath.Hex("#52191B"),
-            CloudLow = KMath.Hex("#170A0D"), RedGlow = KMath.Hex("#B3382E"),
-            Ridge = KMath.Hex("#140A0C"), Fortress = KMath.Hex("#0E0709"), FortressLight = KMath.Hex("#D2483C"),
-            Cliff = KMath.Hex("#1C1115"), CliffLit = KMath.Hex("#3A2226"), Mist = KMath.Hex("#4A2A2E"),
-            Archive = KMath.Hex("#120B0E"), ArchiveLight = KMath.Hex("#C9A45C"),
-            Deck = KMath.Hex("#231C1F"), DeckTop = KMath.Hex("#463B40"), Slab = KMath.Hex("#1A1417"), Puddle = KMath.Hex("#5A4A50"), Glint = KMath.Hex("#E0868A"),
-            Parapet = KMath.Hex("#33292D"), ParapetLit = KMath.Hex("#5C4C52"), Post = KMath.Hex("#2A2125"),
-            Front = KMath.Hex("#0A0607"), RainC = KMath.Hex("#C7B9BE"),
-            CloudCeiling = KMath.Hex("#0B0507"), CloudCeilingBack = KMath.Hex("#140A0C"), CloudLit = KMath.Hex("#8A3436"), LowCloudLit = KMath.Hex("#6E2A2E"),
-            SkyFlashLow = KMath.Hex("#C25A5C"), SkyFlashHigh = KMath.Hex("#5C2638"), BoltCore = KMath.Hex("#FFE9E6"), BoltGlow = KMath.Hex("#FF4D45"),
-            Spray = KMath.Hex("#D9CDD1");
+        static readonly Color SkyTop = KMath.Hex("#36091E"), SkyHigh = KMath.Hex("#65102D"), SkyMid = KMath.Hex("#A32240"),
+            SkyLow = KMath.Hex("#CD4650"), Horizon = KMath.Hex("#F48471"), RedGlow = KMath.Hex("#FF5752"),
+            Ridge = KMath.Hex("#451128"), Fortress = KMath.Hex("#35101F"), FortressLight = KMath.Hex("#FF8A71"),
+            Cliff = KMath.Hex("#581B30"), CliffLit = KMath.Hex("#934051"), Mist = KMath.Hex("#AA3044"),
+            Archive = KMath.Hex("#391122"), ArchiveLight = KMath.Hex("#F58268"),
+            Deck = KMath.Hex("#2D0D1A"), DeckTop = KMath.Hex("#803545"), Slab = KMath.Hex("#431724"),
+            Puddle = KMath.Hex("#B04751"), Glint = KMath.Hex("#FFB0A0"),
+            Parapet = KMath.Hex("#692739"), ParapetLit = KMath.Hex("#BF6371"), Post = KMath.Hex("#47182B"),
+            Front = KMath.Hex("#240A17"), RainC = KMath.Hex("#F3A7A9"), Spray = KMath.Hex("#FFC0B5"),
+            CloudInk = KMath.Hex("#480D27"), CloudShade = KMath.Hex("#81122F"), CloudFace = KMath.Hex("#B92740"),
+            CloudLip = KMath.Hex("#F55457"), SkyFlashLow = KMath.Hex("#F9746B"), SkyFlashHigh = KMath.Hex("#BB364F"),
+            BoltCore = KMath.Hex("#FFE5CF"), BoltGlow = KMath.Hex("#FF4148");
 
         /// <summary>The storm clouds' base (far-weather metres): the bolts drop out of it.</summary>
         public const float CloudBaseY = 3.15f;
@@ -49,44 +49,13 @@ namespace Kage
             // ---- sky: storm black over a red horizon ----
             c.Sky(new[] { -6f, -0.2f, 0.8f, 2f, 3.4f, 5.2f, 14f }, new[] { Horizon, Horizon, SkyLow, SkyMid, SkyHigh, SkyTop, SkyTop });
 
-            // ---- far weather: low cloud and a red glow low down, kept under Raikon's storm bank (it draws at -2978 and up) ----
             const BackdropLayer FW = BackdropLayer.FarWeather;
-            var low = new List<(Vector2[], Color)>();
-            for (int i = 0; i < 10; i++)
-                low.Add((Ellipse(new Vector2(Mathf.Lerp(-18f, 18f, c.H(10 + i)), 0.9f + c.H(20 + i) * 1.6f), 3f + c.H(30 + i) * 3f, 0.25f + 0.2f * c.H(40 + i), 24), CloudLow.WithA(0.85f)));
-            c.Multi(FW, "LowCloud", low, -30);
-            var lowLit = new List<(Vector2[], Color)>();
-            foreach (var (pts, _) in low) lowLit.Add((pts, LowCloudLit));
-            var lowCloudLit = c.Multi(FW, "LowCloudLit", lowLit, -29);
-            c.Glow(FW, "RedHorizon", new Vector2(0f, 0.4f), 6f, RedGlow.WithA(0.22f), 3f, 0.35f, -28);
-
-            // ---- the storm's ceiling: a low ragged cloud base across the top of the sky, its underside lit by every strike ----
-            var ceiling = new List<Vector2> { new(-24f, 12f) };
-            var back = new List<Vector2> { new(-24f, 12f) };
-            var lit = new List<CombineInstance>();
-            int k = 0;
-            for (float x = -24f; x <= 24.01f; x += 0.7f, k++)
-            {
-                float y = CloudBaseY + 0.22f * c.H(900 + k) + 0.12f * Mathf.Sin(x * 0.9f + 1.3f);
-                ceiling.Add(new Vector2(x, y));
-                back.Add(new Vector2(x + 0.35f, y - 0.16f - 0.12f * c.H(950 + k)));
-                if (k % 2 == 0) lit.Add(new CombineInstance { mesh = MeshKit.Disc(new Vector2(x, y + 0.12f), 1f, CloudLit, CloudLit.WithA(0f), 24, 1.1f + 0.5f * c.H(980 + k), 0.32f) });
-            }
-            ceiling.Add(new Vector2(24f, 12f));
-            back.Add(new Vector2(24.35f, 12f));
-            c.Poly(FW, "CloudCeilingBack", back.ToArray(), CloudCeilingBack, -37);
-            c.Poly(FW, "CloudCeiling", ceiling.ToArray(), CloudCeiling, -36);
-            // the cloud base lit from below: soft glows along it, not a lit slab
-            var litMesh = new Mesh { name = "CloudCeilingLit" };
-            litMesh.CombineMeshes(lit.ToArray(), true, false);
-            foreach (var ci in lit) { if (Application.isPlaying) Object.Destroy(ci.mesh); else Object.DestroyImmediate(ci.mesh); }
-            var cloudLit = MeshKit.MakeRenderer("CloudCeilingLit", c.Layer(FW), litMesh, MeshKit.Additive, BackdropCanvas.OrderOf(FW) - 35);
-            var skyFlash = c.Band(BackdropLayer.Sky, "SkyFlash", -30f, 30f, -6f, 14f, SkyFlashLow, SkyFlashHigh, 1);
-            // the bolts' feet sit low, so the far ridge, the fortress and the parapet hide them however high the camera frames the fight
+            c.Glow(FW, "Red horizon", new Vector2(0.4f, 1.1f), 4.5f, RedGlow.WithA(0.32f), 3.2f, 0.34f, -38);
             var thunder = ThunderFx.Make(c.Layer(FW), -6f, 6f, CloudBaseY, -0.6f, 0f, BoltCore, BoltGlow, BackdropCanvas.OrderOf(FW) - 32, c.Seed);
-            thunder.Add(skyFlash, 0.3f);
-            thunder.Add(cloudLit, 0.9f);
-            thunder.Add(lowCloudLit, 0.35f);
+            var skyFlash = c.Band(BackdropLayer.Sky, "SkyFlash", -30f, 30f, -6f, 14f, SkyFlashLow, SkyFlashHigh, 1);
+            thunder.Add(skyFlash, 0.36f);
+            DrawStormEye(c, thunder);
+            DrawThunderheads(c, thunder);
 
             // ---- far: a ridge and the Order's fortress on it, lit red from below by the storm ----
             const BackdropLayer F = BackdropLayer.Far;
@@ -99,8 +68,10 @@ namespace Kage
             {
                 fort.Add((Rect(fx - w * 0.6f, ty, fx + w * 0.6f, ty + 0.3f), Fortress));
                 fort.Add((new[] { new Vector2(fx - w, ty + 0.3f), new Vector2(fx + w, ty + 0.3f), new Vector2(fx + w * 0.55f, ty + 0.46f), new Vector2(fx - w * 0.55f, ty + 0.46f) }, Fortress));
+                fort.Add((Line(new(fx - w, ty + 0.32f), new(fx - w * 0.54f, ty + 0.46f), 0.028f), CliffLit));
             }
-            c.Multi(F, "Fortress", fort, 1);
+            fort.Add((Line(new(fx, ty), new(fx, ty + 0.43f), 0.042f), Fortress));
+            c.Ink(F, "Fortress", fort, 1);
             var lights = new List<(Vector2[], Color)>();
             for (int i = 0; i < 5; i++) lights.Add((Rect(fx - 0.6f + c.H(60 + i) * 1.2f, 1.4f + c.H(70 + i) * 1.1f, fx - 0.57f + c.H(60 + i) * 1.2f, 1.44f + c.H(70 + i) * 1.1f), FortressLight.WithA(0.8f)));
             c.Multi(F, "FortressLights", lights, 2);
@@ -112,6 +83,9 @@ namespace Kage
             for (float x = c.From(M); x < c.To(M); x += 1.4f + c.H(100 + (int)(x * 3 + 50)) * 1.2f)
                 edges.Add((Line(new Vector2(x, -1f), new Vector2(x + 0.3f, 0.3f + c.H(120 + (int)(x * 3 + 50)) * 0.4f), 0.03f), CliffLit));
             c.Multi(M, "CliffFaces", edges, 1);
+            var spans = new List<(Vector2[], Color)>();
+            GorgeViaduct(spans);
+            c.Multi(M, "GorgeViaduct", spans, 1);
             float ax = c.SpanStart * (1f - BackdropCanvas.FactorOf(M)) - 4.5f;       // to the left, where Kage came from
             var arch = new List<(Vector2[], Color)>
             {
@@ -120,16 +94,14 @@ namespace Kage
                 (Rect(ax + 0.9f, 1.9f, ax + 1.25f, 2.8f), Archive),
             };
             for (int i = 0; i < 4; i++) arch.Add((Rect(ax - 1.8f + i * 0.9f, 1.1f, ax - 1.72f + i * 0.9f, 1.22f), (i % 2 == 0 ? ArchiveLight.WithA(0.65f) : Archive)));
-            c.Multi(M, "Archive", arch, 2);
+            c.Ink(M, "Archive", arch, 2);
             c.Band(M, "GorgeMist", c.From(M), c.To(M), -0.4f, 0.9f, Mist.WithA(0.55f), Mist.WithA(0f), 3);
 
             // ---- floor: the wet stone deck, its slabs and puddles; the puddles flash with every strike ----
             const BackdropLayer FL = BackdropLayer.Floor;
             float x0 = c.SpanStart - 25f, x1 = c.SpanEnd + 25f;
             c.Band(FL, "Deck", x0, x1, -9f, 0f, Deck, DeckTop);
-            var slabs = new List<(Vector2[], Color)> { (Rect(x0, -0.02f, x1, 0.02f), ParapetLit) };
-            for (float x = x0; x < x1; x += 1.2f) slabs.Add((Line(new Vector2(x, -0.02f), new Vector2(x * 1.03f - 0.3f, -1.4f), 0.02f), Slab));
-            for (int r = 0; r < 4; r++) slabs.Add((Rect(x0, -0.28f - r * 0.32f, x1, -0.26f - r * 0.32f), Slab));
+            var slabs = SceneryInk.Pavers(c, x0, x1, 1.14f, DeckTop, Slab);
             c.Multi(FL, "Slabs", slabs, 1);
             var puddles = new List<(Vector2[], Color)>();
             var glints = new List<(Vector2[], Color)>();
@@ -141,7 +113,17 @@ namespace Kage
                 float prx = 0.45f + c.H(340 + n) * 0.6f;
                 var e = Ellipse(pc, prx, 0.035f + c.H(360 + n) * 0.03f, 18);
                 puddles.Add((e, Puddle.WithA(0.55f)));
-                glints.Add((e, Glint));
+                // Broken ribbons of reflected sky sit inside each pool. Only the thin crests flare.
+                for (int streak = 0; streak < 3; streak++)
+                {
+                    float y = pc.y + (streak - 1) * 0.017f;
+                    float xShift = prx * 0.20f * Mathf.Sin(n + streak * 2f);
+                    float half = prx * (0.67f - streak * 0.13f);
+                    var ripple = new Vector2[] { new(pc.x + xShift - half, y), new(pc.x + xShift, y + 0.012f),
+                        new(pc.x + xShift + half, y + 0.005f), new(pc.x + xShift + half * 0.22f, y - 0.008f) };
+                    puddles.Add((ripple, CloudLip.WithA(0.36f)));
+                    glints.Add((ripple, Glint));
+                }
                 pools.Add((pc, prx));
             }
             c.Multi(FL, "Puddles", puddles, 2);
@@ -154,13 +136,28 @@ namespace Kage
             float gx = c.SpanEnd + GateInset;
             float px0 = c.SpanStart - 14f, px1 = gx - GateBridgeGates.Width * 0.5f - 1f;
             var wall = new List<(Vector2[], Color)> { (Rect(px0, 0f, px1, ParapetY), Parapet) };
+            for (int course = 0; course < 3; course++)
+            {
+                float y = course * 0.24f + 0.06f;
+                for (float x = px0 - (course % 2) * 0.47f; x < px1; x += 0.94f)
+                {
+                    float left = Mathf.Max(px0, x + 0.018f), right = Mathf.Min(px1, x + 0.92f);
+                    if (left >= right) continue;
+                    float tone = c.H(1200 + (int)((x - px0 + 1f) * 3f) + course * 50);
+                    wall.Add((Rect(left, y, right, y + 0.22f), Color.Lerp(Post, ParapetLit, 0.16f + 0.18f * tone)));
+                }
+            }
             for (float x = px0; x < px1; x += 2.1f)
             {
                 wall.Add((Rect(x - 0.14f, 0f, x + 0.14f, ParapetY + 0.3f), Post));
                 wall.Add((Rect(x - 0.18f, ParapetY + 0.28f, x + 0.18f, ParapetY + 0.36f), ParapetLit));
+                if (Mathf.RoundToInt((x - px0) / 2.1f) % 4 == 2)
+                {
+                    wall.Add((Line(new(x, ParapetY + 0.3f), new(x, ParapetY + 1.05f), 0.045f), Post));
+                    WindStreamer.Hang(c, N, new(x, ParapetY + 1f), -0.93f, 0.23f, KMath.Hex("#8F424F"), 3);
+                }
             }
-            for (float x = px0; x < px1; x += 0.7f) wall.Add((Rect(x, 0.1f, x + 0.02f, ParapetY - 0.1f), Slab));       // the stones' joints
-            c.Multi(N, "Parapet", wall);
+            c.Ink(N, "Parapet", wall);
             var lip = c.Poly(N, "ParapetLip", Rect(px0, ParapetY - 0.04f, px1, ParapetY + 0.02f), ParapetLit, 1);
             var lipFlash = c.Poly(N, "ParapetLipFlash", Rect(px0, ParapetY - 0.04f, px1, ParapetY + 0.02f), Glint, 2);
             flashes.Add(lipFlash, 0.8f);
@@ -200,6 +197,155 @@ namespace Kage
             thunder.Lit(mid.Light);
             thunder.Lit(near.Light);
             thunder.Lit(splash.Light);
+        }
+
+        // Spiral bands seen from below. Squashing their common rotation plane keeps the
+        // eye high in the sky while the leading edges roll past each other in perspective.
+        static void DrawStormEye(BackdropCanvas c, ThunderFx thunder)
+        {
+            const BackdropLayer layer = BackdropLayer.FarWeather;
+            var eye = new Vector2(-1.4f, 3.06f);
+            c.Glow(layer, "Light inside the eye", eye, 1.85f, CloudLip.WithA(0.56f), 1.9f, 0.48f, -38);
+            for (int tier = 0; tier < 3; tier++)
+            {
+                var body = new List<(Vector2[], Color)>();
+                var lit = new List<(Vector2[], Color)>();
+                int arms = tier + 2;
+                for (int i = 0; i < arms; i++)
+                {
+                    float start = i * Mathf.PI * 2f / arms + tier * 0.76f;
+                    float sweep = Mathf.PI * 2f / arms * (1.16f + 0.21f * c.H(870 + i));
+                    float r = 0.8f + tier * 1.55f;
+                    const int segments = 36;
+                    Vector2 Edge(int j, float side)
+                    {
+                        float u = j / (float)segments, angle = start + u * sweep;
+                        float belly = Mathf.Sin(u * Mathf.PI);
+                        float lobe = Mathf.PerlinNoise(3.6f * u + i * 7, tier * 4.7f + 0.38f);
+                        float radius = r * (0.76f + 0.72f * u) + belly * (lobe - 0.5f) * (0.5f + tier * 0.32f);
+                        radius += side * belly * (0.18f + tier * 0.36f + lobe * 0.48f);
+                        return new Vector2(Mathf.Cos(angle) * radius - u * 0.34f, Mathf.Sin(angle) * radius);
+                    }
+                    for (int j = 0; j < segments; j++)
+                    {
+                        Vector2[] Strip(float from, float to) => new[] { Edge(j, from), Edge(j + 1, from),
+                            Edge(j + 1, to), Edge(j, to) };
+                        body.Add((Strip(0f, 1f), tier == 0 ? CloudFace : CloudShade));
+                        body.Add((Strip(0.50f, 1f), tier == 0 ? CloudShade : CloudInk));
+                        body.Add((Strip(0f, 0.14f), CloudLip));
+                        if ((j + i * 3) % 19 < 13) lit.Add((Strip(0f, 0.22f), Glint));
+                    }
+                }
+                var disc = new GameObject("Cloud bank " + tier).transform;
+                disc.SetParent(c.Layer(layer), false);
+                disc.localPosition = eye;
+                disc.localRotation = Quaternion.Euler(0f, 0f, -6f);
+                disc.localScale = new Vector3(1.65f, 0.28f, 1f);
+                var ink = c.Multi(layer, "Rolling crimson cloud", body, -37 + tier);
+                ink.transform.SetParent(disc, false);
+                var rim = c.Multi(layer, "Lightning on the cloud rim", lit, -34);
+                rim.transform.SetParent(ink.transform, false);
+                thunder.Add(rim, 0.86f);
+                SceneryMotion.Hinge(ink.transform, Vector2.zero, 9f + tier * 3f, 12f + tier * 3f, tier * 1.8f);
+            }
+        }
+
+        // Overlapping thunderheads cross the near edge of the eye. Each scallop has a
+        // rising windward face and a short bright lip where the lightning shines through.
+        static void DrawThunderheads(BackdropCanvas c, ThunderFx thunder)
+        {
+            const BackdropLayer layer = BackdropLayer.FarWeather;
+            var clouds = new List<(Vector2[], Color)>();
+            var rims = new List<(Vector2[], Color)>();
+            for (int bank = 0; bank < 2; bank++)
+            {
+                clouds.Clear();
+                rims.Clear();
+                float x = -18f;
+                int cell = 0;
+                while (x < 18f)
+                {
+                    int seed = 2300 + bank * 240 + cell * 4;
+                    float width = 0.78f + c.H(seed) * 1.7f;
+                    float bulge = (0.30f + c.H(seed + 1) * 0.49f) * (bank == 0 ? 0.59f : 1f);
+                    float Base(float px) => bank == 0
+                        ? 1.8f + 0.20f * Mathf.Sin(px * 0.85f)
+                        : 3.16f + 1.22f * Mathf.Exp(-Mathf.Pow((px + 1.4f) * 0.42f, 2f)) + 0.27f * Mathf.Sin(px * 1.2f);
+                    const int steps = 14;
+                    var edge = new Vector2[steps + 1];
+                    for (int j = 0; j <= steps; j++)
+                    {
+                        float u = j / (float)steps, px = x + u * width;
+                        float curve = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(u * Mathf.PI)), 0.56f);
+                        edge[j] = new Vector2(px, Base(px) + (bank == 0 ? bulge : -bulge) * curve * (1.22f - 0.46f * u));
+                    }
+                    var mass = new List<Vector2>(edge) { new(x + width, bank == 0 ? 0.35f : 12f), new(x, bank == 0 ? 0.35f : 12f) };
+                    clouds.Add((mass.ToArray(), bank == 0 ? Color.Lerp(CloudFace, CloudShade, 0.43f) : CloudInk));
+                    for (int j = 1; j < steps - 1; j++)
+                    {
+                        float Direction(float u) => (bank == 0 ? -1f : 1f) * bulge * Mathf.Sin(Mathf.PI * u) * (1f - u);
+                        Vector2 a = edge[j], b = edge[j + 1];
+                        Vector2 da = Vector2.up * Direction(j / (float)steps), db = Vector2.up * Direction((j + 1f) / steps);
+                        clouds.Add((new[] { a, b, b + db * 0.9f, a + da * 0.9f }, bank == 0 ? CloudFace : CloudShade));
+                        if (bank == 1 && j < 11)
+                        {
+                            // A second fold inside each overhead billow keeps its volume visible between strikes.
+                            var offset = new Vector2(-0.11f * width, 0.28f + bulge * 0.28f);
+                            var fold = new[] { a + offset, b + offset, b + offset + db * 0.49f, a + offset + da * 0.49f };
+                            clouds.Add((fold, Color.Lerp(CloudInk, CloudShade, 0.61f)));
+                            rims.Add((fold, CloudLip));
+                        }
+                        if (j <= steps / 2)
+                        {
+                            var lip = new[] { a, b, b + db * 0.25f, a + da * 0.25f };
+                            clouds.Add((lip, bank == 0 ? CloudLip : CloudFace));
+                            rims.Add((lip, Glint));
+                        }
+                    }
+                    x += width;
+                    cell++;
+                }
+                // The low horizon bank stays behind the vortex. The ceiling overlaps its outer curls.
+                int order = bank == 0 ? -39 : -28;
+                var silhouette = c.Multi(layer, "Crimson thunderheads", clouds, order);
+                var light = c.Multi(layer, "Storm-lit scallops", rims, order + 1);
+                light.transform.SetParent(silhouette.transform, false);
+                thunder.Add(light, 0.92f);
+                SceneryMotion.Hinge(silhouette.transform, new Vector2(-2f, 2.6f), 1.9f, 14f + bank * 5f, bank * 1.7f);
+            }
+        }
+
+        // The old approach crosses the far side of the gorge. Each arch shrinks as it
+        // recedes towards the keep, with the storm visible through the openings.
+        static void GorgeViaduct(List<(Vector2[], Color)> spans)
+        {
+            float x = -7.8f, scale = 1f;
+            var stone = Color.Lerp(Cliff, CliffLit, 0.38f);
+            var coping = Color.Lerp(CliffLit, ParapetLit, 0.28f);
+            for (int i = 0; i < 8; i++)
+            {
+                float width = 2.16f * scale, nextScale = scale * 0.88f;
+                float top = 0.98f + 1.45f * scale, nextTop = 0.98f + 1.45f * nextScale;
+                float DeckY(float px) => Mathf.Lerp(top, nextTop, (px - x) / width);
+                Vector2 Soffit(int step)
+                {
+                    float angle = Mathf.PI * step / 12f;
+                    return new Vector2(x + width * (0.5f - 0.42f * Mathf.Cos(angle)),
+                        top - scale * (1.19f - 0.85f * Mathf.Sin(angle)));
+                }
+                for (int k = 0; k < 12; k++)
+                {
+                    var a = Soffit(k);
+                    var b = Soffit(k + 1);
+                    spans.Add((new[] { a, b, new Vector2(b.x, DeckY(b.x)), new Vector2(a.x, DeckY(a.x)) }, stone));
+                    spans.Add((Line(a, b, 0.042f * scale), CliffLit));
+                }
+                spans.Add((Rect(x, -0.2f, Soffit(0).x, top), stone));
+                spans.Add((Rect(Soffit(12).x, -0.2f, x + width, nextTop), stone));
+                spans.Add((Line(new(x, top), new(x + width, nextTop), 0.07f * scale), coping));
+                x += width;
+                scale = nextScale;
+            }
         }
     }
 }

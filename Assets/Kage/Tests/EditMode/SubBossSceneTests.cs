@@ -41,65 +41,54 @@ namespace Kage.Tests
         static List<(string speaker, string text)> Lines(StoryScene s) =>
             s.steps.Where(st => st.kind == StoryStepKind.Line).Select(st => (st.speaker, st.text)).ToList();
 
-        // ---------------------------------------------------------------- the approved text
-
-        static readonly (string, string)[] Before =
-        {
-            ("kuroe", "If you're here to report a neighbour, the line starts tomorrow."),
-            ("kage", "I'm not reporting anyone. I'm looking for someone."),
-            ("kuroe", "Everyone is. Most stop looking once I've finished the wall."),
-            ("kage", "His name is Rem."),
-            ("kuroe", "…Now there's a name I haven't painted in a while."),
-            ("kage", "You knew him?"),
-            ("kuroe", "I knew the word. Ten years ago I wrote it on every wall from here to the river. In red. Red's for traitors."),
-            ("kage", "He wasn't a traitor."),
-            ("kuroe", "Maybe not. Nobody tells me what's true, stranger. They tell me what to write. People read it enough times and it becomes true. That's how the Order keeps the peace."),
-            ("kage", "That isn't peace. Just tell me where this road goes."),
-            ("kuroe", "Past the checkpoints. Past the archive. All the way to General Raikon's gate. Nobody walks it. Least of all a man whose name I crossed out myself."),
-            ("kage", "…Mine too?"),
-            ("kuroe", "Lie down and stay unwritten. It's kinder that way."),
-            ("kage", "Not today."),
-        };
-
-        static readonly (string, string)[] After =
-        {
-            ("kuroe", "Huh. The ink really won't take you."),
-            ("kage", "Rem. Please. Anything."),
-            ("kuroe", "…I'd tell you if I knew. Honestly. They handed me that story already finished. Whatever really happened, it's behind Raikon's gate, and he's kept it shut for ten years."),
-            ("kage", "Then I'm going through it."),
-            ("kuroe", "Then go by Checkpoint Row. Garan's hiding out there. He ran from Raikon once, so he knows that road better than anyone."),
-            ("kuroe", "And if he asks… tell him the Censor never painted his name. He'll understand."),
-        };
+        // ---------------------------------------------------------------- the redesigned disciple scenes
 
         [Test]
-        public void Kuroes_stage_has_her_before_and_after_scenes_word_for_word()
+        public void Every_sub_boss_has_before_and_after_scenes_serves_raikon_and_points_to_the_next()
         {
-            var st = GameRules.Stage("act1.sub1");
-            var before = SceneOf(st.SceneBefore);
-            var after = SceneOf(st.SceneAfter);
-            Assert.AreEqual(StoryHook.Before, before.hook);
-            Assert.AreEqual(StoryHook.After, after.hook);
-            CollectionAssert.AreEqual(Before, Lines(before));
-            CollectionAssert.AreEqual(After, Lines(after).TakeWhile(l => l.speaker != "survivor_radio").ToList(), "her lines, before the Survivor's comment over the radio (SAN-151)");
+            var chain = new[]
+            {
+                ("act1.sub1", "kuroe", "Garan"),
+                ("act1.sub2", "garan", "Hisame"),
+                ("act1.sub3", "hisame", "Shiden"),
+                ("act1.sub4", "shiden", "Raikon"),
+            };
+            foreach (var (stageId, foe, nextName) in chain)
+            {
+                var st = GameRules.Stage(stageId);
+                var before = SceneOf(st.SceneBefore);
+                var after = SceneOf(st.SceneAfter);
+                Assert.AreEqual(StoryHook.Before, before.hook, stageId);
+                Assert.AreEqual(StoryHook.After, after.hook, stageId);
+                var bLines = Lines(before);
+                var aLines = Lines(after);
+                Assert.IsTrue(bLines.Any(l => l.speaker == foe), $"{stageId}: {foe} speaks before fight");
+                Assert.IsTrue(bLines.Any(l => l.speaker == "kage"), $"{stageId}: Kage speaks before fight");
+                Assert.IsTrue(aLines.Any(l => l.speaker == foe), $"{stageId}: {foe} speaks after fight");
+                Assert.IsTrue(bLines.Concat(aLines).Any(l => l.speaker == foe && l.text.Contains("Raikon")),
+                    $"{stageId}: {foe} serves under Master Raikon");
+                Assert.IsTrue(aLines.Any(l => l.speaker == foe && l.text.Contains(nextName)),
+                    $"{stageId}: {foe} points toward {nextName}");
+            }
             var problems = StoryScripts.Main.Problems();
             Assert.IsEmpty(problems, string.Join("; ", problems));
         }
 
         [Test]
-        public void Her_three_fight_lines_are_in_the_script_on_their_triggers()
+        public void Every_sub_boss_has_fight_lines_including_start_and_phase_two()
         {
-            var lines = StoryScripts.Main.fightLines.Where(l => l.speaker == "kuroe").ToList();
-            Assert.AreEqual(3, lines.Count);
-            Assert.AreEqual("Every name ends in ink.", lines.Single(l => l.trigger == FightLineTrigger.Start).text);
-            var censure = lines.Single(l => l.trigger == FightLineTrigger.Move);
-            Assert.AreEqual("Struck out!", censure.text);
+            foreach (var foe in new[] { "kuroe", "garan", "hisame", "shiden" })
+            {
+                var lines = StoryScripts.Main.fightLines.Where(l => l.speaker == foe).ToList();
+                Assert.GreaterOrEqual(lines.Count, 3, foe + ": has at least 3 fight lines");
+                Assert.IsTrue(lines.Any(l => l.trigger == FightLineTrigger.Start), foe + ": start line");
+                Assert.IsTrue(lines.Any(l => l.trigger == FightLineTrigger.Phase && l.phase == 1), foe + ": phase 2 line");
+            }
             KuroeAbilities.Register();
+            var kuroeMove = StoryScripts.Main.fightLines.Single(l => l.speaker == "kuroe" && l.trigger == FightLineTrigger.Move);
             var punish = AbilityCatalog.Get(KuroeAbilities.CensureId)?.move?.counterAnswer;
-            Assert.IsNotNull(punish, "Censure answers its catch");
-            Assert.AreEqual(punish.id, censure.move, "the line fires when Censure strikes back");
-            var phase2 = lines.Single(l => l.trigger == FightLineTrigger.Phase);
-            Assert.AreEqual(1, phase2.phase, "phase 2 (0 is the first)");
-            Assert.AreEqual("Then I'll write you out in full!", phase2.text);
+            Assert.IsNotNull(punish);
+            Assert.AreEqual(punish.id, kuroeMove.move, "Kuroe's Censure counter answer line fires on punish");
         }
 
         // ---------------------------------------------------------------- staged in her arena

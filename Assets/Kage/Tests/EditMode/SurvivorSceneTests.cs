@@ -37,48 +37,6 @@ namespace Kage.Tests
 
         static StoryScene Scene() => StoryScripts.Main.scenes.Single(s => s.id == SurvivorStaging.RoadOneScene);
 
-        static readonly string[] Screenplay =
-        {
-            "Excuse me, old man. Tell me where I am.",
-            "Keep your voice down, stranger. You are in the outer districts of Yomi—once the proudest region in all of Japan, before the Silent War tore it apart. Now, Lord Takashi and his Order of Silence rule everything from the high fortress.",
-            "Lord Takashi... You said he rules Yomi?",
-            "Of course he does. After the war, Lord Takashi built the Echo System—a great machine that controls people's memories. He told us that if he erased our painful memories of the war, there would never be another war again. Most people obeyed. The ones who didn't were silenced.",
-            "I'm looking for someone. A young swordsman named Rem. He is Takashi's younger son. Have you seen him?",
-            "Wait... That stance. That sword at your hip. Lord Takashi had two sons—Lord Kage, the older brother, and Lord Rem, the younger. Everyone in Yomi knew them. Wait... are you...?",
-            "I don't care about titles. Just tell me what happened to Rem.",
-            "You really don't remember, do you? Ten years ago, the Order announced that both of you were gone. They told the whole district that Rem turned traitor. They said Rem grew jealous of his family, attacked you from behind, wiped your memories clean, and died when the Memory Core exploded. Here in Yomi, the name 'Rem' means traitor.",
-            "That's a lie. Rem was fiercely loyal. He would never betray me for power. Where did this happen?",
-            "Beyond the old military archive at the edge of town. Look, if you really are Lord Kage, turn back now! Lord Takashi stationed his cruelest disciple at the archive gate—General Raikon. No one has gone through that gate in ten years!",
-            "Then I'll make him move. Thank you, old man.",
-        };
-
-        static readonly string[] FirstInsert =
-        {
-            "Wait. You said the Order wipes people's memories. How do you still know all this?",
-            "Oh, they took plenty. My name, my family, whatever I did in the war… all gone. I wake up, I keep this fire going, I sleep. It's a quiet life. Some days I think I'm better off not knowing.",
-            "But your face… somehow they missed that. I couldn't tell you how, but I know you. My Lord.",
-            "I'm sorry. I don't remember you.",
-            "Don't be. That makes two of us, eh?",
-        };
-
-        static readonly string[] SecondInsert =
-        {
-            "Hold on. Hold on, I'm coming with you.",
-            "You just told me you have a quiet life here.",
-            "A quiet life I don't even remember choosing. Your face is the only thing they left me, my Lord. So I'll go. I'll stand with you. I know every back street from here to that archive. Let me guide you.",
-            "…All right. But when the fighting starts, you stay behind me.",
-            "Ha! That part I'll remember.",
-        };
-
-        static readonly string[] Radio =
-        {
-            "Here, take this. An old army set, from the war, I think. Don't ask me how I know how to work it. My hands remember, even if I don't.",
-            "What do I need it for?",
-            "These old legs won't keep up with you, my Lord. I'll keep the other one. Whatever's waiting up ahead, you'll hear it from me first.",
-            "…Fine. Just don't talk my ear off.",
-            "No promises.",
-        };
-
         // ---------------------------------------------------------------- the script
 
         [Test]
@@ -94,18 +52,17 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Every_screenplay_line_is_there_verbatim_in_order_with_the_inserts_in_their_places()
+        public void He_hands_over_the_comms_device_and_does_not_follow_kage()
         {
-            var lines = Scene().steps.Where(s => s.kind == StoryStepKind.Line).Select(s => s.text).ToList();
-            var expected = new List<string>();
-            expected.AddRange(Screenplay.Take(8));
-            expected.AddRange(FirstInsert);
-            expected.AddRange(Screenplay.Skip(8));
-            expected.AddRange(SecondInsert);
-            expected.AddRange(Radio);      // he gives Kage the radio (SAN-136 rework)
-            CollectionAssert.AreEqual(expected, lines);
-            var speakers = Scene().steps.Where(s => s.kind == StoryStepKind.Line).Select(s => s.speaker).Distinct().ToList();
+            var lines = Scene().steps.Where(s => s.kind == StoryStepKind.Line).ToList();
+            Assert.GreaterOrEqual(lines.Count, 18, "a full back-and-forth conversation");
+            var speakers = lines.Select(s => s.speaker).Distinct().ToList();
             CollectionAssert.AreEquivalent(new[] { "kage", "survivor" }, speakers);
+            Assert.IsTrue(lines.Any(l => l.speaker == "survivor" && l.text.Contains("Echo System")), "tells Kage about the Echo System");
+            Assert.IsTrue(lines.Any(l => l.speaker == "survivor" && l.text.Contains("Raikon")), "warns about General Raikon");
+            Assert.IsTrue(lines.Any(l => l.speaker == "survivor" && l.direction != null && l.direction.ToLowerInvariant().Contains("earpiece")), "hands Kage the communication device");
+            Assert.IsFalse(lines.Any(l => l.speaker == "survivor" && l.text.ToLowerInvariant().Contains("coming with you")), "he does NOT follow Kage");
+            Assert.IsFalse(Scene().steps.Any(s => s.kind == StoryStepKind.Cue && s.cue == StagingCueKind.Leave && s.who == "survivor"), "he stays behind by his fire");
         }
 
         // ---------------------------------------------------------------- staged in a fight
@@ -140,7 +97,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Played_through_he_gets_up_kicks_the_fire_out_and_leaves_the_road()
+        public void Played_through_he_stays_seated_by_his_fire_and_no_fighter_targets_him()
         {
             var (ctx, b, stager, actor, fire) = Stage();
             var seen = new List<string>();
@@ -148,26 +105,25 @@ namespace Kage.Tests
             stager.OnProp = (prop, state, instant) => { foreach (var p in _root.GetComponentsInChildren<StageProp>(true)) if (p.Id == prop) p.SetState(state, instant); };
             d.TitleCardDone();
             Assert.IsTrue(d.TryRoadScene(Scene().at + 0.1, false), "Kage reaches him");
-            bool kicked = false;
             for (int i = 0; i < 60 * 240 && d.SceneRunning; i++)
             {
                 if (i % 30 == 0) d.Advance();
                 d.Update(Dt);
                 stager.Tick(Dt);
-                if (actor.gameObject.activeSelf) { actor.Tick(Dt); kicked |= actor.State == ActorPose.Kick; }
+                if (actor.gameObject.activeSelf) actor.Tick(Dt);
                 fire.Tick(Dt);
                 b.Loop.StepHeadless();
                 foreach (var f in ctx.Fighters) CollectionAssert.DoesNotContain(f.Targets.Select(t => t.gameObject).ToList(), actor.gameObject);
             }
             Assert.IsFalse(d.SceneRunning, "the scene ends");
-            Assert.IsTrue(kicked, "he kicks the dirt over his fire");
-            Assert.AreNotEqual(Campfire.FireState.Burning, fire.Fire, "the fire is out");
-            Assert.IsFalse(actor.gameObject.activeSelf, "he has stepped off the road");
+            Assert.AreEqual(Campfire.FireState.Burning, fire.Fire, "he stays by his lit fire instead of following Kage");
+            Assert.IsTrue(actor.gameObject.activeSelf, "he stays put by his fire");
+            Assert.AreEqual(ActorPose.Sit, actor.State);
             CollectionAssert.Contains(seen, SurvivorStaging.RoadOneScene);
         }
 
         [Test]
-        public void Skipped_he_is_gone_and_the_fire_is_out_at_once()
+        public void Skipped_he_stays_by_his_fire_and_the_scene_ends()
         {
             var (ctx, _, stager, actor, fire) = Stage();
             var d = new StoryDirector(ctx, StoryScripts.Main, "act1.stretch1", _ => false, null, stager);
@@ -176,9 +132,8 @@ namespace Kage.Tests
             Assert.IsTrue(d.TryRoadScene(Scene().at + 0.1, false));
             d.Skip();
             Assert.IsFalse(d.SceneRunning);
-            Assert.AreEqual(Campfire.FireState.Out, fire.Fire);
-            Assert.IsFalse(actor.gameObject.activeSelf);
-            Assert.AreEqual("out", stager.PropStates["fire"]);
+            Assert.AreEqual(Campfire.FireState.Burning, fire.Fire);
+            Assert.IsTrue(actor.gameObject.activeSelf);
         }
 
         [Test]

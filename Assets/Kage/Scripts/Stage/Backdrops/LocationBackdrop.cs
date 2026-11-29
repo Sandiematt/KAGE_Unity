@@ -130,6 +130,9 @@ namespace Kage
         public MeshRenderer Multi(BackdropLayer l, string name, List<(Vector2[] pts, Color col)> polys, int sub = 0) =>
             polys.Count == 0 ? null : MeshKit.MakeRenderer(name, Layer(l), MeshKit.PolyMulti(polys, Vector2.zero, name), MeshKit.Alpha, OrderOf(l) + sub);
 
+        public MeshRenderer Ink(BackdropLayer layer, string name, List<(Vector2[], Color)> faces, int sub = 0) =>
+            Multi(layer, name, SceneryInk.Draw(faces, layer == BackdropLayer.Near ? 0.023f : 0.016f), sub);
+
         /// <summary>A vertical gradient band in a layer, <paramref name="bottom"/> colour at y0 to <paramref name="top"/> at y1.</summary>
         public MeshRenderer Band(BackdropLayer l, string name, float x0, float x1, float y0, float y1, Color bottom, Color top, int sub = 0) =>
             MeshKit.MakeRenderer(name, Layer(l), MeshKit.PolyGradient(new[] { new Vector2(x0, y0), new Vector2(x1, y0), new Vector2(x1, y1), new Vector2(x0, y1) }, bottom, top),

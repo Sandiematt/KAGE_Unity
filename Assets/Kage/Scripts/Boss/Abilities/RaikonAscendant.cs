@@ -51,8 +51,23 @@ namespace Kage
             get { foreach (var s in Phase1) yield return s; foreach (var s in Phase2Adds) yield return s; foreach (var s in Phase3Adds) yield return s; }
         }
 
-        /// <summary>Health fractions that open phase 2, phase 3 and the Final Overload.</summary>
-        public const float Phase2At = 0.65f, Phase3At = 0.30f, OverloadAt = 0.12f;
+        /// <summary>
+        /// Health fractions that open phase 2, phase 3 and the Final Overload. The lightning phases come early (2026-11-29, owner: "I need to see those
+        /// VFX more"): Pure Samurai is the first fifth of his health, the storm kits most of the fight.
+        /// </summary>
+        public const float Phase2At = 0.80f, Phase3At = 0.45f, OverloadAt = 0.15f;
+
+        // ---- how hard each phase is (2026-11-29, owner: "very hard"): above Shiden, the rank-4 sub-boss (SubBossTier.Shiden), from the first phase ----
+        /// <summary>Per phase (Pure Samurai, Storm Blade, Lightning Ascendant, Final Overload): attack speed (<see cref="PhaseDef.moveRateMul"/>).</summary>
+        public static readonly float[] PhaseMoveRate = { 1.1f, 1.14f, 1.2f, 1.2f };
+        /// <summary>Per phase: damage (<see cref="PhaseDef.damageMul"/>).</summary>
+        public static readonly float[] PhaseDamage = { 1.25f, 1.35f, 1.45f, 1.5f };
+        /// <summary>Per phase: ability cooldowns (<see cref="PhaseDef.cooldownMul"/>): his kit, and its VFX, comes round far more often.</summary>
+        public static readonly float[] PhaseCooldown = { 0.65f, 0.55f, 0.45f, 0.4f };
+        /// <summary>Per phase: walk, run and dash speed (<see cref="PhaseDef.speedMul"/>).</summary>
+        public static readonly float[] PhaseSpeed = { 1f, 1.08f, 1.15f, 1.15f };
+        /// <summary>Added to the stage's AI level (<see cref="CharacterDef.aiSkill"/>; Shiden's is 0.2). His parry chance stays the boss profile's, which reads repeats.</summary>
+        public const float AiSkill = 0.3f;
 
         // ---- the phases' wind (FighterRig.wind on both rigs), in Raikon's frame: -x blows into his face, so coat, hair and tassels stream behind him ----
         public static Wind Calm => Wind.Calm;
@@ -151,11 +166,11 @@ namespace Kage
             (MirageSeveranceId, new[] { CrimsonFlashId, BlinkFlurryId }),
         };
 
-        /// <summary>The chance he follows a string, by phase: phase 1 sometimes, phase 3 nearly always.</summary>
-        public static float ChainChance(Fighter f) => PhaseOf(f) switch { 0 => 0.45f, 1 => 0.7f, 2 => 0.85f, _ => 0.92f };
+        /// <summary>The chance he follows a string, by phase: flowing martial-arts strings from the first phase, nearly always in the last.</summary>
+        public static float ChainChance(Fighter f) => PhaseOf(f) switch { 0 => 0.65f, 1 => 0.82f, 2 => 0.93f, _ => 0.97f };
 
-        /// <summary>The beat in frames between the end of one ability and the next of a string, by phase: readable in phase 1, a snap in phase 3.</summary>
-        public static int ChainBeat(Fighter f) => PhaseOf(f) switch { 0 => 14, 1 => 9, 2 => 5, _ => 3 };
+        /// <summary>The beat in frames between the end of one ability and the next of a string, by phase: tight in phase 1, a snap in phase 3.</summary>
+        public static int ChainBeat(Fighter f) => PhaseOf(f) switch { 0 => 10, 1 => 6, 2 => 3, _ => 2 };
 
         static void Chain(string from, string[] next)
         {
@@ -522,6 +537,25 @@ namespace Kage
                 .Fx(48, 48, FxKind.Dust).Fx(48, 48, FxKind.Shockwave).Fx(110, 124, FxKind.TrailBlade).Fx(134, 134, FxKind.Dust)
                 .Impulse(0, new Vector2(0f, 4f)).Impulse(48, new Vector2(3f, -3f)).Impulse(110, new Vector2(-9f, 2f)).Impulse(124, new Vector2(6f, 1f)).Impulse(134, new Vector2(0f, -3f))
                 .Sword().Fixed();
+
+            ChargeBlades();
+        }
+
+        /// <summary>Frames between two <see cref="BladeChargeCue"/>s on every move of his.</summary>
+        public const int BladeChargeStep = 5;
+
+        /// <summary>
+        /// The storm on his blade through every move he plays (2026-11-29): <see cref="BladeChargeCue"/> every <see cref="BladeChargeStep"/> frames from
+        /// the first frame to the last. What it draws grows with his phase (<see cref="BladeCharge"/>): phase 1's white static, then crimson arcs.
+        /// </summary>
+        static void ChargeBlades()
+        {
+            foreach (var fi in typeof(RaikonAscendant).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            {
+                if (fi.FieldType != typeof(MoveDef) || fi.GetValue(null) is not MoveDef m) continue;
+                if (m.cues.Exists(c => c.cue == BladeChargeCue)) continue;
+                for (int f = 1; f < m.total; f += BladeChargeStep) m.Cue(f, BladeChargeCue);
+            }
         }
 
         /// <summary>Final Overload's pull on Kage, m/s: less than his run, so running or dashing away beats it.</summary>
@@ -713,7 +747,7 @@ namespace Kage
             b.phases.Add(new PhaseDef { name = "Pure Samurai", at = 1f, abilities = p1.ToArray(), wind = Calm, onEnter = RaikonStorm.Enter });
             b.phases.Add(new PhaseDef
             {
-                name = "Storm Blade", at = Phase2At, abilities = p2.ToArray(), enterMove = StormKindling,
+                name = "Storm Blade", at = Phase2At, abilities = p2.ToArray(), enterMove = StormKindling, aggressive = true,
                 wind = ModerateGust, windRampFrames = WindRampFrames, onEnter = RaikonStorm.Enter,
             });
             b.phases.Add(new PhaseDef
@@ -726,6 +760,11 @@ namespace Kage
                 name = "Final Overload", at = OverloadAt, abilities = p3.ToArray(), enterMove = FinalOverload, aggressive = true,
                 wind = StormGale, onEnter = RaikonStorm.Enter,
             });
+            for (int i = 0; i < b.phases.Count; i++)
+            {
+                var p = b.phases[i];
+                p.moveRateMul = PhaseMoveRate[i]; p.damageMul = PhaseDamage[i]; p.cooldownMul = PhaseCooldown[i]; p.speedMul = PhaseSpeed[i];
+            }
             b.Validate();
             return b;
         }

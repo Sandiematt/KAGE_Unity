@@ -21,7 +21,7 @@ namespace Kage.Tests
         {
             { "hollow_shade", 1.4f }, { "order_footman", 1.65f }, { "order_runner", 1.35f }, { "order_chainthrower", 1.7f },
             { "order_shieldbearer", 1.1f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
-            { "kuroe", 1.15f }, { "garan", 1.25f }, { "hisame", 1.35f }, { "shiden", 1.31f }, { "raikon", 1.4f },
+            { "kuroe", 1.15f }, { "garan", 1.25f }, { "hisame", 1.35f }, { "shiden", 1.31f }, { "raikon", 1.7f },
         };
 
         static readonly string[] Foes =

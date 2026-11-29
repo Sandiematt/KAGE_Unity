@@ -10,7 +10,7 @@ namespace Kage
     /// A fight action the player can bind (ADR-0004). Directions on a gamepad are the left stick and the d-pad. <see cref="Confirm"/> and
     /// <see cref="SkipScene"/> are the story scene's (SAN-135): Confirm (or an attack) finishes a line or moves to the next, Skip scene ends it.
     /// </summary>
-    public enum GameAction { Left, Right, Up, Down, Jump, Punch, Kick, Weapon, Special, Guard, Dash, Confirm, SkipScene }
+    public enum GameAction { Left, Right, Up, Down, Jump, Punch, Kick, Weapon, Special, Guard, Dash, Confirm, SkipScene, Interact }
 
     /// <summary>Which kind of device a prompt shows the binding for.</summary>
     public enum InputDeviceKind { Keyboard, Gamepad }
@@ -42,6 +42,7 @@ namespace Kage
             [GameAction.Dash] = new[] { Key.LeftShift, Key.RightShift },
             [GameAction.Confirm] = new[] { Key.Enter, Key.Space, Key.NumpadEnter },
             [GameAction.SkipScene] = new[] { Key.Tab, Key.Backspace },
+            [GameAction.Interact] = new[] { Key.E },
         };
 
         static readonly Dictionary<GameAction, GamepadButton[]> Buttons = new()
@@ -59,6 +60,7 @@ namespace Kage
             [GameAction.Dash] = new[] { GamepadButton.LeftShoulder, GamepadButton.LeftTrigger },
             [GameAction.Confirm] = new[] { GamepadButton.South },
             [GameAction.SkipScene] = new[] { GamepadButton.Select },
+            [GameAction.Interact] = new[] { GamepadButton.DpadUp },
         };
 
         /// <summary>The keyboard keys bound to <paramref name="action"/>, first one first.</summary>

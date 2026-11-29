@@ -16,14 +16,14 @@ namespace Kage
 
         public string Name => "ArchiveOutskirts";
 
-        static readonly Color SkyTop = KMath.Hex("#07090D"), SkyHigh = KMath.Hex("#0D1016"), SkyMid = KMath.Hex("#151922"),
-            SkyLow = KMath.Hex("#1F222A"), Horizon = KMath.Hex("#2A2229"),
+        static readonly Color SkyTop = KMath.Hex("#07090D"), SkyHigh = KMath.Hex("#26273F"), SkyMid = KMath.Hex("#414159"),
+            SkyLow = KMath.Hex("#69637A"), Horizon = KMath.Hex("#866677"),
             CloudC = KMath.Hex("#10131A"), FlashRed = KMath.Hex("#E0483C"), FlashHot = KMath.Hex("#FF9A86"),
-            Archive = KMath.Hex("#0C0E12"), ArchiveEdge = KMath.Hex("#2A2D35"), ArchiveWindow = KMath.Hex("#C9A45C"),
-            Ruin = KMath.Hex("#14171D"), RuinLit = KMath.Hex("#262A32"),
-            Char = KMath.Hex("#1E1A18"), CharLit = KMath.Hex("#3A322D"), Cabinet = KMath.Hex("#2C2A2B"), CabinetEdge = KMath.Hex("#4A4647"),
+            Archive = KMath.Hex("#383848"), ArchiveEdge = KMath.Hex("#68647A"), ArchiveWindow = KMath.Hex("#C9A45C"),
+            Ruin = KMath.Hex("#555466"), RuinLit = KMath.Hex("#838092"),
+            Char = KMath.Hex("#463949"), CharLit = KMath.Hex("#716171"), Cabinet = KMath.Hex("#655763"), CabinetEdge = KMath.Hex("#99878E"),
             PaperC = KMath.Hex("#B3AA97"), PaperBurnt = KMath.Hex("#3B2A20"),
-            Stone = KMath.Hex("#1A1D22"), StoneTop = KMath.Hex("#30343C"), StoneEdge = KMath.Hex("#4C525C"), Seam = KMath.Hex("#121418"),
+            Stone = KMath.Hex("#1A1D22"), StoneTop = KMath.Hex("#585969"), StoneEdge = KMath.Hex("#777889"), Seam = KMath.Hex("#121418"),
             Puddle = KMath.Hex("#3B424D"), PuddleRed = KMath.Hex("#C24A40"),
             Front = KMath.Hex("#090A0D"), RainC = KMath.Hex("#9AA5B4");
 
@@ -38,7 +38,7 @@ namespace Kage
             for (int i = 0; i < 14; i++)
             {
                 float cx = Mathf.Lerp(-18f, 18f, c.H(10 + i)), cy = 1.2f + c.H(20 + i) * 3.6f, w = 3f + c.H(30 + i) * 3.5f;
-                clouds.Add((Ellipse(new Vector2(cx, cy), w, 0.32f + 0.25f * c.H(40 + i), 26), CloudC.WithA(0.9f)));
+                clouds.Add((CloudBank(new Vector2(cx, cy), w, 0.6f + 0.38f * c.H(40 + i), i + 40), CloudC.WithA(0.9f)));
             }
             c.Multi(FW, "StormCloud", clouds);
             var flashes = FlashFx.Make(c.Layer(FW), c.Seed, 2.5f, 6f);
@@ -68,7 +68,7 @@ namespace Kage
                 (Rect(ax + 1.2f, 1.6f, ax + 1.6f, 2.5f), Archive),
             };
             for (int i = 0; i < 5; i++) arch.Add((Rect(ax - 2f + i * 0.9f, 0.7f, ax - 1.9f + i * 0.9f, 0.85f), (i % 2 == 0 ? ArchiveWindow.WithA(0.7f) : Archive)));
-            c.Multi(F, "Archive", arch, 1);
+            c.Ink(F, "Archive", arch, 1);
 
             // ---- mid: the burned registry, frames of walls and chimneys standing in the rain ----
             const BackdropLayer M = BackdropLayer.Mid;
@@ -84,16 +84,18 @@ namespace Kage
                 ruins.Add((Rect(x - 0.02f, -2f, x + 0.02f, h - 0.1f), RuinLit));
                 if (c.H(160 + n) < 0.55f) ruins.Add((Rect(x + w * 0.45f, -2f, x + w * 0.45f + 0.22f, h + 0.7f + c.H(180 + n) * 0.5f), Ruin));     // a chimney left standing
             }
-            c.Multi(M, "Registry", ruins);
+            float facadeX = (c.SpanStart + c.SpanEnd) * 0.5f * (1f - BackdropCanvas.FactorOf(M)) - 2.9f;
+            RegistryWindows(ruins, facadeX);
+            // A torn page caught on the split rafter snaps towards the open window.
+            WindStreamer.Hang(c, M, new(facadeX + 2.47f, 2.44f), 0.68f, 0.19f, PaperC, 2);
+            c.Ink(M, "Registry", ruins);
             c.Band(M, "RainHaze", c.From(M), c.To(M), -0.2f, 1.1f, SkyLow.WithA(0.55f), SkyLow.WithA(0f), 1);
 
             // ---- floor: wet stone, seams, puddles that catch the red flashes ----
             const BackdropLayer FL = BackdropLayer.Floor;
             float x0 = c.SpanStart - 25f, x1 = c.SpanEnd + 25f;
             c.Band(FL, "Stone", x0, x1, -9f, 0f, Stone, StoneTop);
-            var seams = new List<(Vector2[], Color)> { (Rect(x0, -0.02f, x1, 0.02f), StoneEdge) };
-            for (float x = x0; x < x1; x += 0.9f) seams.Add((Line(new Vector2(x, -0.02f), new Vector2(x * 1.02f - 0.2f, -1.2f), 0.018f), Seam));
-            for (int r = 0; r < 4; r++) seams.Add((Rect(x0, -0.24f - r * 0.3f, x1, -0.22f - r * 0.3f), Seam));
+            var seams = SceneryInk.Pavers(c, x0, x1, 0.83f, StoneTop, Seam);
             c.Multi(FL, "Seams", seams, 1);
             var puddles = new List<(Vector2[], Color)>();
             var glints = new List<(Vector2[], Color)>();
@@ -125,7 +127,7 @@ namespace Kage
                 }
                 x += 2.2f + c.H(520 + n) * 3.2f;
             }
-            c.Multi(N, "Debris", props);
+            c.Ink(N, "Debris", props);
             c.Multi(N, "Paper", paper, 1);
 
             // ---- foreground: low char and a broken drawer in front ----
@@ -140,6 +142,54 @@ namespace Kage
             var pl = c.Layer(BackdropLayer.Particles);
             WeatherFx.Rain(pl, 190, RainC.WithA(0.32f), 12f, 8f, 0.32f, 0.014f, BackdropCanvas.OrderOf(BackdropLayer.Particles), c.Seed);
             WeatherFx.Paper(pl, 12, PaperC, PaperBurnt, BackdropCanvas.OrderOf(BackdropLayer.Particles) + 1, c.Seed + 7);
+        }
+
+        // Three empty arched windows of the registry. The roof and the last arch have fallen in.
+        static void RegistryWindows(List<(Vector2[], Color)> ruins, float x)
+        {
+            var brick = Color.Lerp(RuinLit, CabinetEdge, 0.28f);
+            var wetEdge = Color.Lerp(brick, StoneEdge, 0.48f);
+            const float bay = 1.24f, spring = 2.05f, radius = 0.51f;
+            for (int i = 0; i < 4; i++)
+            {
+                float pier = x + i * bay;
+                float top = i == 3 ? 1.12f : spring + 0.12f;
+                ruins.Add((Rect(pier - 0.14f, 0f, pier + 0.14f, top), brick));
+                ruins.Add((Rect(pier - 0.15f, top - 0.09f, pier + 0.16f, top), wetEdge));
+                ruins.Add((Rect(pier + 0.07f, 0f, pier + 0.14f, top - 0.09f), RuinLit));
+                if (i == 3) break;
+                var center = new Vector2(pier + bay * 0.5f, spring);
+                int firstStone = i == 2 ? 5 : 0;
+                for (int k = firstStone; k < 9; k++)
+                {
+                    float a = Mathf.PI * k / 9f, b = Mathf.PI * (k + 0.96f) / 9f;
+                    var u = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    var v = new Vector2(Mathf.Cos(b), Mathf.Sin(b));
+                    ruins.Add((new[] { center + u * radius, center + u * 0.71f, center + v * 0.71f, center + v * radius },
+                        k == 4 ? wetEdge : brick));
+                }
+                ruins.Add((Rect(pier, 0f, pier + bay, 0.67f), RuinLit));
+                ruins.Add((Rect(pier, 0.65f, pier + bay, 0.72f), brick));
+                if (i == 2) continue;
+                ruins.Add((Rect(center.x - 0.024f, 0.72f, center.x + 0.024f, spring + radius), RuinLit));
+                ruins.Add((Rect(pier + 0.1f, 1.77f, pier + bay - 0.1f, 1.81f), RuinLit));
+            }
+            ruins.Add((Line(new(x, spring), new(x, 2.78f), 0.14f), brick));
+            ruins.Add((Line(new(x + bay, 2.15f), new(x + bay, 3.08f), 0.085f), RuinLit));
+            ruins.Add((Line(new(x - 0.24f, 2.63f), new(x + 0.88f, 3.27f), 0.11f), brick));
+            ruins.Add((Line(new(x + 0.88f, 3.27f), new(x + 2.72f, 2.31f), 0.1f), RuinLit));
+            // Courses remain at the base; isolated teeth step down into the breach.
+            for (int row = 0; row < 6; row++)
+            {
+                int blocks = row < 3 ? 9 : 6 - row;
+                for (int k = 0; k < blocks; k++)
+                {
+                    float left = x - 0.50f + k * 0.41f - (row % 2) * 0.19f, y = row * 0.19f;
+                    ruins.Add((new Vector2[] { new(left, y + 0.012f), new(left + 0.38f, y),
+                        new(left + 0.39f, y + 0.15f), new(left + 0.33f, y + 0.18f), new(left, y + 0.17f) },
+                        Color.Lerp(brick, wetEdge, (k * 3 + row) % 5 * 0.11f)));
+                }
+            }
         }
 
         /// <summary>A scorched filing cabinet, tipped over at <paramref name="tilt"/> degrees, its drawers lined and one hanging open.</summary>

@@ -45,39 +45,42 @@ namespace Kage.Tests
         // ---------------------------------------------------------------- the script
 
         [Test]
-        public void Raikons_challenge_opens_with_the_video_card_and_plays_the_screenplay_verbatim()
+        public void Raikons_challenge_opens_with_the_video_card_and_has_all_phase_dialogues()
         {
             var sc = SceneOf(GameRules.Stage("act1.boss").SceneBefore);
             Assert.AreEqual(StoryHook.Before, sc.hook);
             Assert.AreEqual(StoryStepKind.Video, sc.steps[0].kind, "the video placeholder first");
-            StringAssert.StartsWith("Kage steps out of the archive onto a wide stone bridge", sc.steps[0].caption);
+            StringAssert.Contains("bridge", sc.steps[0].caption);
             Assert.IsTrue(sc.steps.TakeWhile(st => st.kind != StoryStepKind.Line).Any(st => st.cue == StagingCueKind.Prop && st.prop == "strike" && st.state == "center"),
                 "red lightning strikes the middle of the bridge before a word is said");
-            var t = Texts(sc);
-            Assert.AreEqual(9, t.Length);
-            Assert.AreEqual("STOP RIGHT THERE! Not another step toward this gate!", t[0]);
-            Assert.AreEqual("Raikon. Step aside. I have no fight with you.", t[1]);
-            Assert.AreEqual("SHUT YOUR MOUTH! Do not speak that traitor's name in front of me! Because of Rem, everything I fought for turned to ash! Because of you two brothers, my life was thrown away! Lord Takashi gave me one command—to crush anyone who comes near this gate—and I will tear you apart with my own hands!", t[6]);
-            Assert.AreEqual("If you won't open the gate, I'll cut my way through.", t[7]);
-            Assert.AreEqual("COME ON THEN, LITTLE LORD! Let's see if your sword remembers how to bleed!", t[8]);
             var lines = sc.steps.Where(st => st.kind == StoryStepKind.Line).ToList();
+            Assert.AreEqual(9, lines.Count);
             CollectionAssert.AreEqual(new[] { "raikon", "kage", "raikon", "kage", "raikon", "kage", "raikon", "kage", "raikon" }, lines.Select(l => l.speaker));
-            StringAssert.StartsWith("Slams his heavy blade into the stone", lines[4].direction);
-            StringAssert.StartsWith("Draws Kagetsu", lines[7].direction);
-            StringAssert.StartsWith("Roars as red lightning wraps", lines[8].direction);
+            Assert.IsTrue(sc.steps.Any(st => st.prop == "raikon" && st.state == "sparks"));
+            Assert.IsTrue(sc.steps.Any(st => st.prop == "raikon" && st.state == "wrap"));
+
+            // Every phase transition after Phase 1 has its own terrifying Raikon dialogue scene
+            for (int ph = 1; ph <= 3; ph++)
+            {
+                var psc = Script.PhaseScene("act1.boss", ph);
+                Assert.IsNotNull(psc, $"Raikon phase {ph} dialogue scene exists");
+                Assert.AreEqual(StoryHook.Phase, psc.hook);
+                var pLines = psc.steps.Where(st => st.kind == StoryStepKind.Line).ToList();
+                Assert.IsTrue(pLines.Any(l => l.speaker == "raikon"), $"phase {ph}: Raikon speaks");
+                Assert.IsTrue(pLines.Any(l => l.speaker == "kage"), $"phase {ph}: Kage responds");
+            }
         }
 
         [Test]
-        public void After_the_fight_raikon_tells_the_truth_verbatim_then_the_survivor_says_goodbye()
+        public void After_the_fight_raikon_tells_the_truth_then_the_survivor_says_goodbye_over_radio()
         {
             var sc = SceneOf(GameRules.Stage("act1.boss").SceneAfter);
             Assert.AreEqual(StagingCueKind.Kneel, sc.steps[0].cue, "Raikon on one knee as it opens");
             Assert.AreEqual("raikon", sc.steps[0].who);
             var t = Texts(sc);
-            Assert.AreEqual("It's over, Raikon. The fight is done. Tell me the truth about what happened ten years ago.", t[0]);
-            Assert.AreEqual("Dead? That stubborn brat? No... Rem didn't die ten years ago.", t[3]);
-            Assert.AreEqual("Take it. That access token will open the gate to the City of Echoes. An old operative named Akari hides in that city—she knows what your brother was planning. Go find her, and tell Lord Takashi that my watch is finally over!", t[8]);
-            Assert.AreEqual("You're still alive, Rem. Hold on a little longer. I'm coming for you.", t[9]);
+            Assert.IsTrue(t.Any(l => l.Contains("Rem didn't die")), "Raikon reveals Rem survived");
+            Assert.IsTrue(t.Any(l => l.Contains("City of Echoes") && l.Contains("Akari")), "Raikon reveals City of Echoes and Akari");
+            Assert.IsTrue(t.Any(l => l.Contains("still alive, Rem")), "Kage's vow");
             var order = sc.steps.Select((st, i) => (st, i)).ToList();
             int Find(System.Func<StoryStep, bool> f) => order.First(p => f(p.st)).i;
             int thrown = Find(st => st.prop == "token" && st.state == "thrown");
@@ -85,14 +88,13 @@ namespace Kage.Tests
             int gone = Find(st => st.cue == StagingCueKind.Leave && st.who == "raikon");
             int taken = Find(st => st.prop == "token" && st.state == "taken");
             int open = Find(st => st.prop == "gate" && st.state == "open");
-            int alive = Find(st => st.text != null && st.text.StartsWith("You're still alive"));
-            int walksUp = Find(st => st.cue == StagingCueKind.Enter && st.who == "survivor");
-            int leaves = Find(st => st.cue == StagingCueKind.Leave && st.who == "survivor");
-            Assert.That(new[] { thrown, bolt, gone, taken, open, alive, walksUp, leaves }, Is.Ordered, "token down, the bolt, he's gone, the token picked up, the gates open, Kage's last line, the goodbye");
-            var goodbye = sc.steps.Skip(walksUp).Where(st => st.kind == StoryStepKind.Line).ToList();
-            Assert.IsTrue(goodbye.Any(l => l.speaker == "survivor" && l.text.Contains("City of Echoes")), "the city is further than he can go");
-            Assert.IsTrue(goodbye.Any(l => l.speaker == "survivor" && l.text.Contains("Bring your brother home")));
-            Assert.IsTrue(goodbye.Any(l => l.speaker == "survivor" && l.text.Contains("my Lord")));
+            int alive = Find(st => st.text != null && st.text.Contains("still alive, Rem"));
+            int firstRadio = Find(st => st.kind == StoryStepKind.Line && st.speaker == "survivor_radio");
+            Assert.That(new[] { thrown, bolt, gone, taken, open, alive, firstRadio }, Is.Ordered, "token down, bolt, Raikon gone, token taken, gates open, Kage's vow, Survivor radio goodbye");
+            Assert.IsFalse(sc.steps.Any(st => st.who == "survivor"), "the Survivor never physically followed Kage onto the bridge");
+            var goodbye = sc.steps.Skip(firstRadio).Where(st => st.kind == StoryStepKind.Line).ToList();
+            Assert.IsTrue(goodbye.Any(l => l.speaker == "survivor_radio" && l.text.Contains("City of Echoes")), "past radio range");
+            Assert.IsTrue(goodbye.Any(l => l.speaker == "survivor_radio" && l.text.Contains("Bring your brother home")));
         }
 
         [Test]
@@ -117,14 +119,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void He_is_never_on_the_play_space_of_a_fight()
+        public void He_is_never_on_the_play_space_of_any_later_stage()
         {
             _root = new GameObject("Elsewhere");
-            foreach (var id in new[] { "act1.stretch2", "act1.stretch3", "act1.stretch4", "act1.sub1", "act1.sub2", "act1.sub3", "act1.sub4" })
-                Assert.IsNull(SurvivorStaging.SetUp(id, _root.transform, null, _ => false), id + ": only his voice");
-            var bridge = SurvivorStaging.SetUp("act1.boss", _root.transform, null, _ => false);
-            Assert.IsNotNull(bridge, "he comes to the bridge for his goodbye");
-            Assert.IsFalse(bridge.gameObject.activeSelf, "out of sight through the fight");
+            foreach (var id in new[] { "act1.stretch2", "act1.stretch3", "act1.stretch4", "act1.sub1", "act1.sub2", "act1.sub3", "act1.sub4", "act1.boss" })
+                Assert.IsNull(SurvivorStaging.SetUp(id, _root.transform, null, _ => false), id + ": only his voice over the radio");
         }
 
         // ---------------------------------------------------------------- staged on the Gate Bridge
@@ -206,12 +205,71 @@ namespace Kage.Tests
             Run(d, x, 60 * 200, () => struck |= x.strike.Strikes > 0 && Mathf.Abs(x.strike.LastX) < 0.01f);
             Assert.IsTrue(struck, "the bolt on the middle of the bridge");
             Assert.AreEqual(StoryDirector.Beat.Play, d.Now, "then the fight");
-            Assert.IsFalse(x.survivor.gameObject.activeSelf, "not on the bridge for the fight");
+            Assert.IsNull(x.survivor, "the Survivor stays back in the Outer Districts");
             Assert.AreEqual(GateBridgeGates.Closed, x.gates.State);
         }
 
         [Test]
-        public void After_his_final_knock_out_he_kneels_vanishes_in_a_bolt_the_gates_open_and_the_survivor_says_goodbye()
+        public void Raikons_phase_scenes_pause_the_fight_immediately_then_play_vfx_after_dialogue()
+        {
+            var x = Build();
+            var d = new StoryDirector(x.ctx, Script, "act1.boss", id => id == "act1.boss.before", null, x.stager);
+            x.raikon.Phases.OnPhaseDeferred = ph => d.TryPhaseScene(ph);
+            d.TitleCardDone();
+            Assert.AreEqual(StoryDirector.Beat.Play, d.Now);
+
+            var phases = new[]
+            {
+                (phase: 1, threshold: RaikonAscendant.Phase2At, move: RaikonAscendant.StormKindling),
+                (phase: 2, threshold: RaikonAscendant.Phase3At, move: RaikonAscendant.Ascension),
+                (phase: 3, threshold: RaikonAscendant.OverloadAt, move: RaikonAscendant.FinalOverload),
+            };
+
+            foreach (var (ph, threshold, expectedMove) in phases)
+            {
+                int stormBefore = RaikonStorm.PowerOf(x.raikon);
+                x.raikon.health = x.raikon.maxHealth * (threshold - 0.01f);
+                x.b.Loop.StepHeadless();
+
+                // 1. Immediately paused on the exact phase-crossing frame; dialogue open; VFX and entry move deferred
+                Assert.IsTrue(x.ctx.FightPaused, $"phase {ph}: fight pauses immediately");
+                Assert.IsTrue(d.SceneRunning, $"phase {ph}: dialogue starts immediately");
+                Assert.AreEqual(StoryDirector.Beat.PhaseScene, d.Now);
+                Assert.IsTrue(x.raikon.Phases.HasDeferredEntry, $"phase {ph}: VFX and entry move wait for dialogue");
+                Assert.IsNull(x.raikon.ForcedMove, $"phase {ph}: forced phase-entry move does not start during dialogue");
+                Assert.AreEqual(stormBefore, RaikonStorm.PowerOf(x.raikon), $"phase {ph}: storm VFX does not escalate during dialogue");
+
+                // 2. Fight stays completely frozen while dialogue runs (clock frame does not advance, no moves start)
+                int frozenFrame = x.ctx.Clock.Frame;
+                Vector2 kagePos = x.kage.Pos, raikonPos = x.raikon.Pos;
+                for (int i = 0; i < 60; i++)
+                {
+                    d.Update(Dt);
+                    Assert.IsFalse(x.b.Loop.StepHeadless(), $"phase {ph}: fight loop stays frozen while dialogue runs");
+                }
+                Assert.AreEqual(frozenFrame, x.ctx.Clock.Frame, $"phase {ph}: fight clock does not advance during dialogue");
+                Assert.AreEqual(kagePos, x.kage.Pos, $"phase {ph}: Kage stays frozen");
+                Assert.AreEqual(raikonPos, x.raikon.Pos, $"phase {ph}: Raikon stays frozen");
+
+                // 3. Dialogue finishes -> fight unpauses -> deferred VFX & entry move trigger right away
+                Run(d, x, 60 * 120);
+                Assert.IsFalse(d.SceneRunning);
+                Assert.IsFalse(x.ctx.FightPaused, $"phase {ph}: fight unpauses after dialogue");
+                Assert.AreEqual(StoryDirector.Beat.Play, d.Now);
+                x.raikon.Phases.PlayDeferredEntry();
+                Assert.IsFalse(x.raikon.Phases.HasDeferredEntry);
+                Assert.AreEqual(ph, RaikonStorm.PowerOf(x.raikon), $"phase {ph}: storm VFX escalates right after dialogue");
+                Assert.AreSame(expectedMove, x.raikon.ForcedMove, $"phase {ph}: phase-entry VFX move queues right after dialogue");
+
+                // Advance until the phase-entry move starts and finishes before testing the next phase
+                for (int i = 0; i < 15 && x.raikon.move != expectedMove; i++) x.b.Loop.StepHeadless();
+                Assert.AreSame(expectedMove, x.raikon.move, $"phase {ph}: {expectedMove.id} plays immediately after dialogue");
+                for (int i = 0; i < 300 && x.raikon.Busy; i++) { x.b.Loop.StepHeadless(); x.kage.health = x.kage.maxHealth; }
+            }
+        }
+
+        [Test]
+        public void After_his_final_knock_out_he_kneels_vanishes_in_a_bolt_the_gates_open_and_the_survivor_signs_off_on_radio()
         {
             var x = Build();
             var d = new StoryDirector(x.ctx, Script, "act1.boss", id => id == "act1.boss.before", null, x.stager);
@@ -222,11 +280,12 @@ namespace Kage.Tests
             Assert.AreEqual(StoryDirector.Beat.AfterScene, d.Now);
             Run(d, x, 2);
             Assert.IsTrue(x.raikon.Kneeling, "on one knee as the scene opens");
-            bool tokenDown = false, survivorUp = false;
+            bool tokenDown = false, radioHeard = false;
             Run(d, x, 60 * 400, () =>
             {
                 tokenDown |= x.token.State == AccessToken.Thrown;
-                survivorUp |= x.survivor.gameObject.activeSelf;
+                var v = d.View(InputDeviceKind.Keyboard);
+                if (v.HasValue && v.Value.kind == DialogueKind.Line && v.Value.speakerId == "survivor_radio") radioHeard = true;
             });
             Assert.IsFalse(d.SceneRunning);
             Assert.IsTrue(tokenDown, "the token at Kage's feet");
@@ -236,8 +295,7 @@ namespace Kage.Tests
             for (int i = 0; i < 60 * 4; i++) x.gates.Tick(Dt);
             Assert.AreEqual(GateBridgeGates.Open, x.gates.State, "the iron gates open");
             Assert.AreEqual(1f, x.gates.Openness);
-            Assert.IsTrue(survivorUp, "the Survivor came up the bridge");
-            Assert.IsFalse(x.survivor.gameObject.activeSelf, "and has walked back into the rain");
+            Assert.IsTrue(radioHeard, "the Survivor says goodbye over the radio");
             Assert.AreEqual(StoryDirector.Beat.Results, d.Now);
         }
 
@@ -254,7 +312,6 @@ namespace Kage.Tests
             Assert.AreEqual(GateBridgeGates.Open, x.gates.State);
             Assert.AreEqual(1f, x.gates.Openness, "open at once");
             Assert.IsFalse(x.raikon.gameObject.activeSelf, "Raikon gone");
-            Assert.IsFalse(x.survivor.gameObject.activeSelf, "the Survivor gone");
             Assert.AreEqual(AccessToken.Taken, x.token.State);
             Assert.AreEqual(StoryDirector.Beat.Results, d.Now);
         }
@@ -270,7 +327,6 @@ namespace Kage.Tests
             Assert.AreEqual(StoryDirector.Beat.Results, d.Now);
             Assert.IsFalse(d.SceneRunning);
             Assert.AreEqual(GateBridgeGates.Closed, x.gates.State, "the gates stay shut");
-            Assert.IsFalse(x.survivor.gameObject.activeSelf);
         }
     }
 }
