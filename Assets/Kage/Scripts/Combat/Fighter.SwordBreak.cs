@@ -21,7 +21,7 @@ namespace Kage
             Vector2 mid = rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, def.bladeTipLocal, 0.4f));
             Vfx.I?.BlockBurst(mid, new Vector2(-facing, 0.3f));
             Vfx.I?.Glint(mid, Color.white);
-            KageGame.I?.Audio?.Play(SfxKind.Block, 1f);
+            CombatAudio?.Play("def_sword_break", SfxKind.Block);
             rig.SetSwordVisible(false);
             rig.SetSwordFront(false);
         }

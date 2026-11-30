@@ -110,7 +110,7 @@ namespace Kage
             ArtHud?.CutIn(look.name.ToUpperInvariant(), look.kanji, RageArtCues.FormatCutInCaption(look, WeaponId), look.col, look.hot, t.cutInSeconds, look.legendary, look.deep);
             EffectCues.Play(RageArtCutInCue, Pos, new CueArgs { owner = this, dir = new Vector2(facing, 0f), scale = 1f, seconds = t.cutInSeconds });
             GameFeel.Punch(0.1f);
-            KageGame.I?.Audio?.Play(SfxKind.Ultimate, 1f);
+            CombatAudio?.Play("art_cutin_freeze", SfxKind.Ultimate);
         }
 
         static bool CmLive(Fighter f) => f != null && f.isActiveAndEnabled && f.state != FState.KO && f.health > 0f;
@@ -137,7 +137,7 @@ namespace Kage
             {
                 rb.linearVelocity = new Vector2(-facing * t.stepBackSpeed, rb.linearVelocity.y);
                 GameFeel.SlowMo(t.stepBackSlowScale, t.stepBackSlowSeconds);
-                KageGame.I?.Audio?.Play(SfxKind.Block, 0.5f);
+                CombatAudio?.Play("wpn_shizuka_saya_click", SfxKind.Block);
             }
             if (f == t.finisherFrame) CrimsonFinisher(tgt);
 
@@ -186,7 +186,7 @@ namespace Kage
             }
             GameFeel.Hitstop(t.cutHitstop);
             GameFeel.Shake(t.cutShake);
-            KageGame.I?.Audio?.Play(SfxKind.Slash, 0.8f);
+            CombatAudio?.Play("art_crimson_cut", SfxKind.Slash);
         }
 
         void CrimsonFinisher(Fighter tgt)
@@ -212,7 +212,7 @@ namespace Kage
             GameFeel.SlowMo(t.finisherSlowScale, t.finisherSlowSeconds);
             GameFeel.Shake(t.finisherShake);
             GameFeel.Punch(t.finisherPunch);
-            KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 1f);
+            CombatAudio?.Play("art_crimson_finisher", SfxKind.HitHeavy);
             ReleaseRageArtWorld();          // the freeze ends with the blow: the foe is thrown into a world that runs again
         }
 

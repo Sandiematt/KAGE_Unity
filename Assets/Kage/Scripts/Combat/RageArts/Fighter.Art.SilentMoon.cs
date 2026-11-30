@@ -69,7 +69,7 @@ namespace Kage
                 {
                     Vector2 tip = k.rig.World(B.Sword, k.BladeTipLocal);
                     for (int i = 0; i < 7; i++) Vfx.I?.Embers(tip, new Vector2(k.facing * Random.Range(0.5f, 2.2f), Random.Range(-2.6f, -0.6f)), i % 2 == 0 ? look.col : look.hot, 0.035f, 0.45f);
-                    KageGame.I?.Audio?.Play(SfxKind.SwordWhoosh, 0.5f);
+                    k.ArtSfx("art_silent_stillness", SfxKind.SwordWhoosh);
                 }
                 if (f == Fall) TheFall(look);
                 if (f == Unsheathe) Vfx.I?.Glint(k.rig.World(B.Sword, k.def.bladeTipLocal * 0.5f), look.hot);
@@ -79,7 +79,7 @@ namespace Kage
             {
                 Vfx.I?.Glint(SayaMouth, look.hot);
                 Vfx.I?.Ring(new Vector2(k.Pos.x, 0.03f), 0.1f, 1.1f, 0.04f, look.hot.WithA(0.8f), 0.6f, true, 0.22f, 1.6f);
-                KageGame.I?.Audio?.Play(SfxKind.Block, 0.55f);
+                k.ArtSfx("wpn_shizuka_saya_click", SfxKind.Block);
                 GameFeel.Hitstop(2);
             }
 
@@ -98,8 +98,8 @@ namespace Kage
                 Blow(4, Vector2.zero, stun: 120, hitstop: 4, shake: 0.12f);
                 Bind(120);
                 GameFeel.Flash(look.hot.WithA(0.1f), 0.06f);
-                KageGame.I?.Audio?.Play(SfxKind.SwordWhoosh, 1f);
-                KageGame.I?.Audio?.Play(SfxKind.Whoosh, 0.7f);
+                k.ArtSfx("art_silent_draw", SfxKind.SwordWhoosh);
+                k.ArtSynthOnly("art_silent_draw", SfxKind.Whoosh);
             }
 
             Vector2 LatticePoint(int i) => Chest + new Vector2(Mathf.Cos(i * 2.4f) * 0.14f, Mathf.Sin(i * 1.7f) * 0.26f);
@@ -110,7 +110,7 @@ namespace Kage
                 if (scale <= 1f)
                 {
                     Blow(2, Vector2.zero, stun: 120, hitstop: 0, shake: 0.05f);
-                    KageGame.I?.Audio?.Play(SfxKind.Slash, 0.3f);
+                    k.ArtSfx("art_silent_lattice", SfxKind.Slash);
                 }
             }
 

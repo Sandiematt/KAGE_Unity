@@ -319,7 +319,7 @@ namespace Kage
             Vector2 hand = rig != null ? (Vector2)rig.World(B.HandF, Vector2.zero) : Pos + Vector2.up;
             Vfx.I?.Glint(hand, t.foeParryTint);
             KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.3f, "!", t.foeParryTint, 1.2f);
-            KageGame.I?.Audio?.Play(SfxKind.Block, 0.45f);
+            CombatAudio?.Play("def_answer_tell", SfxKind.Block);
         }
 
         // ---- the cues ----
@@ -362,8 +362,12 @@ namespace Kage
                 Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(-toward) + Random.Range(-45f, 45f)) * Random.Range(2f, 4.5f) + Vector2.up * 1.2f, Color.white, Random.Range(0.02f, 0.04f), Random.Range(0.2f, 0.35f));
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));
-            a.owner?.CombatAudio?.Play(SfxKind.Clang, t.clangVolume);
-            a.owner?.CombatAudio?.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter, perfect ? 0.78f : 0.45f);
+            var audio = a.owner?.CombatAudio;
+            if (audio != null && !audio.PlayKey(perfect ? "def_parry_perfect" : "def_parry_kage"))
+            {
+                audio.Play(SfxKind.Clang);
+                audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
+            }
         }
 
         /// <summary>
@@ -383,7 +387,7 @@ namespace Kage
                 Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(toward) + Random.Range(-60f, 60f)) * Random.Range(3f, 7f), c, Random.Range(0.025f, 0.05f), Random.Range(0.22f, 0.45f));
             }
             GameFeel.Flash(t.foeParryFlashTint, t.flashSeconds);
-            a.owner?.CombatAudio?.Play(SfxKind.FoeParry, t.clangVolume);
+            a.owner?.CombatAudio?.Play("def_parry_foe", SfxKind.FoeParry);
         }
     }
 }

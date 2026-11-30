@@ -95,6 +95,7 @@ namespace Kage
             Audio = new GameObject("Audio").AddComponent<KageAudio>();
             Audio.transform.SetParent(transform, false);
             fight.Context.Audio = Audio;
+            FightSfx.Attach(fight.Context);   // wave, stage-end and boss-phase sounds
 
             var stage = new GameObject("Stage");
             stage.transform.SetParent(transform, false);
@@ -275,7 +276,7 @@ namespace Kage
                 enemy.ResetForRound(1.25f, -1f);
             }
             player.meter = Mathf.Min(player.meter, 100f);
-            Audio.Play(SfxKind.Gong, 0.6f);
+            Audio.Play(SfxKind.Gong);
         }
 
         void OnRoundEnded(RoundOutcome o)

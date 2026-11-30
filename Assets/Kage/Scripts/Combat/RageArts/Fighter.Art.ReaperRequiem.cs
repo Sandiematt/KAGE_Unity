@@ -67,7 +67,7 @@ namespace Kage
                     for (int i = 0; i < _clones.Count; i++) Vfx.I?.ChainLine(new Vector2(_cloneX[i], 1.05f), Chest, look.col, look.hot, (CutAt[i] - Chains) / 60f + 0.05f);
                     Bind(120);
                     Blow(4, Vector2.zero, stun: 120, hitstop: 4, shake: 0.2f);
-                    KageGame.I?.Audio?.Play(SfxKind.Grab, 0.9f);
+                    k.ArtSfx("art_requiem_chains", SfxKind.Grab);
                 }
                 for (int i = 0; i < CutAt.Length; i++) if (f == CutAt[i]) CloneCut(i, look);
                 if (f == Leap)
@@ -75,7 +75,7 @@ namespace Kage
                     foreach (var c in _clones) c?.Ash();
                     float dest = Live ? tgt.Pos.x - SideOfTarget * 0.55f : k.Pos.x;
                     k.rb.linearVelocity = new Vector2((dest - k.Pos.x) / 0.4f, 8.5f);
-                    KageGame.I?.Audio?.Play(SfxKind.Whoosh, 0.8f);
+                    k.ArtSfx("art_requiem_dark", SfxKind.Whoosh);
                 }
                 if (f == Requiem) TheRequiem(look);
                 if (f > Requiem && !_landed && k.Grounded) { _landed = true; Vfx.I?.Dust(k.Pos, 1.2f, 0f); k.rb.linearVelocity = Vector2.zero; }
@@ -101,7 +101,7 @@ namespace Kage
                 Vfx.I?.ShadowClone(k.rig, k.Pos, new Vector2(far, 0.02f), -side != k.facing, look.col, look.deep, 0.05f)?.Ash(0.35f);
                 Vfx.I?.ScytheCrescent(c, side > 0f ? 28f : -28f, 0.8f, -side, look.col, look.hot, look.deep);
                 Blow(5, new Vector2(0.2f, 0.3f), stun: 120, hitstop: 3, shake: 0.22f);
-                KageGame.I?.Audio?.Play(SfxKind.Slash, 0.7f);
+                k.ArtSfx("art_requiem_clone_cut", SfxKind.Slash);
             }
 
             void TheRequiem(RageArtLook look)

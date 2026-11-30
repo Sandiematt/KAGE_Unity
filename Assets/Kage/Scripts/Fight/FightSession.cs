@@ -129,13 +129,14 @@ namespace Kage
             switch (State)
             {
                 case Stage.Intro:
-                    if (!_beatShown && StateTime > IntroBeatTime) { _beatShown = true; IntroBeat?.Invoke(); }
+                    if (!_beatShown && StateTime > IntroBeatTime) { _beatShown = true; _ctx?.Audio?.Play("hud_title_card"); IntroBeat?.Invoke(); }
                     if (StateTime > IntroTime)
                     {
                         _player.BeginFight();
                         foreach (var f in _foes) f.BeginFight();
                         State = Stage.Fight;
                         StateTime = 0f;
+                        _ctx?.Audio?.Play("hud_fight_start");    // the hyoshigi clack and the taiko: fight
                         FightBegan?.Invoke();
                     }
                     break;

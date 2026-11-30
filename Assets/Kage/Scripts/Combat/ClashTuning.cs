@@ -35,7 +35,5 @@ namespace Kage
         public float ringRadius = 0.55f;
         /// <summary>Spark, flare and ring colour (JS gold, #ffe2a8).</summary>
         public Color sparkTint = new(1f, 0.886f, 0.659f, 1f);
-        /// <summary>The steel-on-steel sound's volume.</summary>
-        public float soundVolume = 0.9f;
     }
 }

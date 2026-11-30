@@ -165,8 +165,11 @@ namespace Kage
                 Vfx.I?.SlashLine(info.contact - dir * 0.48f, info.contact + dir * 0.98f, crimson, t.counterTint, 0.22f, 0.092f);
                 GameFeel.ImpactFrame(new Color(0.16f, 0.018f, 0.045f, 0.82f), 2f / 60f);
                 target.rig?.Flash(t.counterTint, 0.7f, 12f);
-                CombatAudio?.Play(SfxKind.Counter, 0.7f);
-                CombatAudio?.Play(SfxKind.Thud, 0.54f);
+                if (CombatAudio == null || !CombatAudio.Has("off_counter_hit"))       // the recorded counter layer plays with the hit (Fighter.Sfx.cs)
+                {
+                    CombatAudio?.Play(SfxKind.Counter);
+                    CombatAudio?.Play(SfxKind.Thud);
+                }
             }
             ctx?.Events.Publish(CombatEvent.CounterHit(ctx.Clock.Frame, this, target, info.moveId, info.window, target.LastDamageTaken, info.contact));
         }

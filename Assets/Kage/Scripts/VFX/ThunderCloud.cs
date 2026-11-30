@@ -79,7 +79,19 @@ namespace Kage
         {
             var c = Near(x);
             if (c == null) c = Gather(x, width, form, power, null, owner, 0.7f);
+            PlayStrikeSfx(owner, power);
             return c != null ? c.Strike(x) : new Vector2(x, groundY + 7.5f);
+        }
+
+        /// <summary>
+        /// The bolt's own thunder (the synthesised <c>boss_raikon_thunder_strike</c>: leader sizzle, crack, boom, rolling tail), louder and a little
+        /// lower with the storm's power. Bolts landing together (the cage's four spears) sound once: the bank plays a key once per few milliseconds.
+        /// </summary>
+        static void PlayStrikeSfx(Fighter owner, int power)
+        {
+            var audio = owner != null && owner.CombatAudio != null ? owner.CombatAudio : KageGame.I != null ? KageGame.I.Audio : null;
+            int p = Mathf.Clamp(power, 0, 3);
+            audio?.Play("boss_raikon_thunder_strike", 0.6f + 0.13f * p, 1.04f - 0.04f * p);
         }
 
         void Init(Vfx v, float x, float width, float form, int power, Transform follow, Fighter owner, float linger)

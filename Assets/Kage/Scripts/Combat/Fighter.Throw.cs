@@ -19,13 +19,17 @@ namespace Kage
                 bool noGrab = inReach && opponent.Has(CharacterFlags.NoGrab);     // every throw fails on a no-grab character, the heavy grapple too (SAN-102)
                 if (!inReach || noGrab)
                 {
-                    if (noGrab) KageGame.I?.Hud?.Float(opponent.Pos + Vector2.up * 2.0f, "NO GRAB", new Color(0.8f, 0.8f, 0.85f), 0.8f);
+                    if (noGrab)
+                    {
+                        KageGame.I?.Hud?.Float(opponent.Pos + Vector2.up * 2.0f, "NO GRAB", new Color(0.8f, 0.8f, 0.85f), 0.8f);
+                        CombatAudio?.Play("throw_nograb");
+                    }
                     move = m.whiff;     // the whiff carries on from the same move time
                     return;
                 }
                 _victim = opponent;
                 opponent.BeginThrown(this);
-                KageGame.I?.Audio?.Play(SfxKind.Grab, 0.8f);
+                CombatAudio?.Play("throw_grab", SfxKind.Grab);
             }
             if (_victim == null) return;
             float f = _moveTime;
@@ -55,7 +59,7 @@ namespace Kage
             {
                 _victim = opponent;
                 opponent.BeginThrown(this);
-                KageGame.I?.Audio?.Play(SfxKind.Grab, 0.8f);
+                CombatAudio?.Play("throw_grab", SfxKind.Grab);
                 _moveTime = m.grabTo;
                 _movePrev = moveFrame = m.grabTo;
                 return true;
@@ -101,7 +105,7 @@ namespace Kage
             GameFeel.Hitstop(8);
             GameFeel.Shake(0.35f);
             Vfx.I?.HitBurst(info.contact, Vector2.down, 1.3f, false, fxMain, fxCore, fxDark);
-            KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 1f);
+            CombatAudio?.Play("throw_slam", SfxKind.HitHeavy);
             PublishHit(v, info, HitResult.Hit);
             onHit?.Invoke(this, v, info, HitResult.Hit);
         }

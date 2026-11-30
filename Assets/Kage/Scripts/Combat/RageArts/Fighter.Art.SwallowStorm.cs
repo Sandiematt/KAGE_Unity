@@ -65,7 +65,7 @@ namespace Kage
                     {
                         Vfx.I?.Glint(k.rig.World(B.Sword, k.BladeTipLocal), look.hot);
                         Vfx.I?.Glint(k.rig.World(B.HandN, k.NearBladeTipLocal), look.hot);
-                        KageGame.I?.Audio?.Play(SfxKind.Crescent, 0.8f);
+                        k.ArtSfx("art_swallow_charge", SfxKind.Crescent);
                     }
                     return;
                 }
@@ -77,7 +77,7 @@ namespace Kage
                     float side = SideOfTarget;
                     k.ArtPlace(AnchorX - side * 1.3f, 0.02f, side);
                     Vfx.I?.SpeedLines(k.Pos + Vector2.up, k.facing, look.hot, 8);
-                    KageGame.I?.Audio?.Play(SfxKind.Whoosh, 0.8f);
+                    k.ArtSfx("wpn_tsubame_dash_cancel", SfxKind.Whoosh);
                 }
                 if (f == Raijin) TheRaijin(look);
             }
@@ -99,7 +99,7 @@ namespace Kage
                 Blow(3, new Vector2(0.3f, 0.5f), stun: 120, hitstop: 2, shake: 0.16f);
                 if (i == 0) Bind(120);
                 Vfx.I?.HitBurst(c, (far - from).normalized, 0.8f, true, look.col, look.hot, look.deep);
-                KageGame.I?.Audio?.Play(SfxKind.SwordWhoosh, 0.6f);
+                k.ArtSfx("art_swallow_bolt", SfxKind.SwordWhoosh);
             }
 
             void TheRaijin(RageArtLook look)
@@ -113,7 +113,7 @@ namespace Kage
                 Finish(c, hitstop: 7, shake: 0.9f);
                 for (int i = 0; i < 30; i++)
                     Vfx.I?.Spark(c, KMath.Dir(Random.Range(0f, 360f)) * Random.Range(3f, 9f) + Vector2.up, i % 3 == 0 ? look.hot : look.col, 0.05f, Random.Range(0.3f, 0.7f));
-                KageGame.I?.Audio?.Play(SfxKind.Crescent, 1f);
+                k.ArtSfx("art_swallow_raijin", SfxKind.Crescent);
                 _ghosts.Clear();
             }
 

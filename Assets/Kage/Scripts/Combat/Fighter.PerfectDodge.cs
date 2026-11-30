@@ -117,7 +117,7 @@ namespace Kage
             f._nextGhost = Time.time + 0.045f;
             if (t.afterimages > 0) Vfx.I.Ghost(f.rig, t.afterimageTint, t.afterimageLife);
             GameFeel.Flash(t.screenTint, t.screenTintSeconds);
-            f.CombatAudio?.Play(SfxKind.TimeSlice, 0.7f);
+            f.CombatAudio?.Play("def_perfect_dodge", SfxKind.TimeSlice);
         }
     }
 }

@@ -239,7 +239,7 @@ namespace Kage
                     Vfx.I?.Dust(Pos, 1.2f, 0f);
                     Vfx.I?.Shockwave(Pos + Vector2.up * 0.03f, 0.8f, new Color(0.6f, 0.55f, 0.5f));
                     GameFeel.Shake(0.15f);
-                    KageGame.I?.Audio?.Play(SfxKind.Thud, 0.8f);
+                    CombatAudio?.Play("body_bounce", SfxKind.Thud);
                     _tumbleVel *= 0.55f;
                     rig.Squash(0.16f);
                     LandSoftParts(impact);
@@ -256,7 +256,7 @@ namespace Kage
                     _otgHits = 0;
                     rb.linearVelocity = new Vector2(rb.linearVelocity.x * 0.3f, 0f);
                     Vfx.I?.Dust(Pos, 1.0f, 0f);
-                    KageGame.I?.Audio?.Play(SfxKind.Thud, 0.5f);
+                    CombatAudio?.Play("body_down", SfxKind.Thud);
                 }
             }
         }
@@ -279,7 +279,7 @@ namespace Kage
                 GameFeel.Punch(0.25f);
                 GameFeel.Kick(impulse, 0.18f);
                 GameFeel.ImpactFrame(new Color(0.07f, 0.015f, 0.035f, 0.92f), 3f / 60f);
-                CombatAudio?.Play(SfxKind.KO, 1f);
+                CombatAudio?.Play("combat_ko", SfxKind.KO);
             }
             ctx?.Events.Publish(CombatEvent.KnockedOut(ctx.Clock.Frame, info.attacker, this, info.moveId, info.contact, impulse));
             onKO?.Invoke(this);

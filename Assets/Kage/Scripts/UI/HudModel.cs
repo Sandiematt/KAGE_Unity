@@ -316,7 +316,9 @@ namespace Kage
             trail.Step(ratio, dt);
             v.Hp = trail.Value;
             v.Chip = trail.Chip;
-            v.Low = ratio < Low;
+            bool low = ratio < Low;
+            if (isPlayer && low && !v.Low && ratio > 0f) KageAudio.PlayUi("hud_low_hp_pulse");     // once, as Kage's health crosses into the red
+            v.Low = low;
             float scale = s.HealthScale > 0f ? s.HealthScale : 1f;
             v.HpValue = Mathf.CeilToInt(Mathf.Max(0f, s.Health) / scale);
             v.Posture = Mathf.Clamp01(s.Posture);
@@ -324,7 +326,7 @@ namespace Kage
             if (!isPlayer) return;
             v.RageFill = Mathf.Clamp01(s.Rage / 100f);
             bool ready = s.CanRageArt && s.Rage >= 100f;
-            if (ready && !_wasReady) { v.RageReadyCount++; v.RageReadyPop = 1f; }
+            if (ready && !_wasReady) { v.RageReadyCount++; v.RageReadyPop = 1f; KageAudio.PlayUi("hud_rage_ready"); }
             _wasReady = ready;
             v.RageReady = ready;
             v.KunaiShown = s.HasKunai;
@@ -366,6 +368,7 @@ namespace Kage
         {
             bool on = count >= 2;
             if (on && count != _lastCombo) Combo.Bump = 1f;
+            if (count > _lastCombo && count >= 5 && count % 5 == 0) KageAudio.PlayUi("hud_combo_milestone");     // 5, 10, 15 ...
             _lastCombo = count;
             Combo.Visible = on;
             if (on) Combo.Count = count;

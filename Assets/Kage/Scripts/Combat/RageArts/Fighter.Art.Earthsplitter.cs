@@ -67,19 +67,19 @@ namespace Kage
                     // the glass gives: the shards fall
                     GameFeel.Shake(0.7f);
                     GameFeel.Punch(0.1f);
-                    KageGame.I?.Audio?.Play(SfxKind.Block, 1f);
-                    KageGame.I?.Audio?.Play(SfxKind.Thud, 0.7f);
+                    k.ArtSynthOnly("hud_screen_shatter", SfxKind.Block);       // the recorded shatter already shivers and falls
+                    k.ArtSynthOnly("hud_screen_shatter", SfxKind.Thud);
                 }
                 if (f < Leap)
                 {
                     k.rb.linearVelocity = new Vector2(k.rb.linearVelocity.x * 0.8f, k.rb.linearVelocity.y);
-                    if (f % 5 == 0) { GameFeel.Shake(0.1f); KageGame.I?.Audio?.Play(SfxKind.Thud, 0.3f); }
+                    if (f % 5 == 0) { GameFeel.Shake(0.1f); k.ArtRumbleSfx("art_earth_rise", f, SfxKind.Thud); }
                     if (f % 2 == 0)
                     {
                         Vector2 h = Head, off = Random.insideUnitCircle.normalized * Random.Range(0.6f, 1.2f);
                         Vfx.I?.Spark(h + off, -off * 3.2f, Random.value < 0.5f ? look.hot : look.col, 0.04f, 0.3f);
                     }
-                    if (f == 28) { Vfx.I?.Glint(Head, look.hot); KageGame.I?.Audio?.Play(SfxKind.Crescent, 0.5f); }
+                    if (f == 28) { Vfx.I?.Glint(Head, look.hot); k.ArtSfx("art_legendary_prism", SfxKind.Crescent); }
                     return;
                 }
                 if (f == Leap)
@@ -88,7 +88,6 @@ namespace Kage
                     dest = Mathf.Clamp(dest, k.StageMin, k.StageMax);
                     k.rb.linearVelocity = new Vector2((dest - k.Pos.x) / 0.32f, 10.5f);
                     Vfx.I?.Dust(k.Pos, 1.8f, 0f);
-                    KageGame.I?.Audio?.Play(SfxKind.Whoosh, 0.9f);
                 }
                 if (_land < 0 && f % 3 == 0) Vfx.I?.Ghost(k.rig, look.col.WithA(0.3f), 0.25f);
                 if (f == Plunge) k.rb.linearVelocity = new Vector2(k.rb.linearVelocity.x * 0.5f, -18f);
@@ -125,8 +124,8 @@ namespace Kage
                 GameFeel.Hitstop(6);
                 GameFeel.Shake(1f);
                 GameFeel.Punch(0.12f);
-                KageGame.I?.Audio?.Play(SfxKind.Thud, 1f);
-                KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 0.9f);
+                k.ArtSfx("art_earth_smash", SfxKind.Thud);
+                k.ArtSfx("hud_screen_crack", SfxKind.HitHeavy);
             }
 
             void Wave(float radius, int dmg, RageArtLook look)
@@ -136,7 +135,7 @@ namespace Kage
                 if (Live && tgt.Grounded) HitAndWatch(() => Blow(dmg, new Vector2(0.3f, 0f), stun: 140, heavy: true, hitstop: 3, shake: 0.4f));
                 BlowAround(_at.x, radius, dmg, new Vector2(0.6f, 3.0f), false, false, 40);
                 GameFeel.Shake(0.55f);
-                KageGame.I?.Audio?.Play(SfxKind.Thud, 0.8f);
+                k.ArtSfx("art_earth_wave", SfxKind.Thud);
             }
 
             void TheFinal(RageArtLook look)
@@ -151,7 +150,7 @@ namespace Kage
                 // the Earthshatter rule: every grounded foe on the stage is stunned
                 BlowAround(_at.x, 99f, 12, new Vector2(1.2f, 0.5f), false, false, 84);
                 Finish(c, hitstop: 8, shake: 1f, punch: 0.15f);
-                KageGame.I?.Audio?.Play(SfxKind.Thud, 1f);
+                k.ArtSfx("art_earth_smash", SfxKind.Thud);
             }
 
             /// <summary>Runs a blow, and when it was the one that killed the foe, the screen shatters a beat later.</summary>
@@ -169,8 +168,8 @@ namespace Kage
                 Vector2 at = tgt != null ? tgt.Pos + Vector2.up * 0.9f : _at + Vector2.up * 0.9f;
                 k.ArtHud?.ShatterScreen(at, look.hot);
                 GameFeel.Shake(0.6f);
-                KageGame.I?.Audio?.Play(SfxKind.Block, 1f);         // the glass gives
-                KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 0.8f);
+                k.ArtSfx("hud_screen_shatter", SfxKind.Block);         // the glass shivers and gives
+                k.ArtSynthOnly("hud_screen_shatter", SfxKind.HitHeavy);
             }
 
             public override void Stop()
