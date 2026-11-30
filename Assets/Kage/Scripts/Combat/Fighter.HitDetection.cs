@@ -518,7 +518,7 @@ namespace Kage
             }
             if (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit))
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, w.sword, fxMain, fxCore, fxDark, strong);
-            CombatAudio?.Play(w.sword ? SfxKind.Slash : strong ? SfxKind.HitHeavy : SfxKind.Hit, 0.8f);
+            PlayHitSfx(info, strong, counter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)
         }
 
         void OnHitResolved(IHittable t, HitInfo info, HitResult res)
@@ -551,7 +551,7 @@ namespace Kage
                     GameFeel.Shake(0.05f);
                     Vector2 dir = ImpactDirection(info, facing);
                     if (Look == null || !Look.Block(this, info.contact, dir, w)) Vfx.I?.BlockBurst(info.contact, -dir);
-                    CombatAudio?.Play(SfxKind.Block, 0.7f);
+                    PlayBlockSfx(info);
                 }
                 if (opponent != null && opponent.AtWall)
                     Knock(new Vector2(KnockVelocity(new Vector2(-facing * 1.6f, 0f)).x, rb.linearVelocity.y));     // recoil off a cornered guard

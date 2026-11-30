@@ -104,6 +104,7 @@ namespace Kage
             {
                 focus.Focused = true;
                 if (focus.onFocus != null) focus.onFocus(true);
+                // no sound on focus or hover: only the click (Submit, below) sounds
                 if (byPlayer && focus != null && focus.onUserFocus != null) focus.onUserFocus();
             }
         }
@@ -117,6 +118,7 @@ namespace Kage
                     if (focus != null && focus.interactable && focus.onSubmit != null)
                     {
                         if (focus.press > 0f) UiFx.Press(focus.Rt, focus.press);
+                        KageAudio.PlayUi("ui_nav_confirm");
                         focus.onSubmit();
                         return true;
                     }

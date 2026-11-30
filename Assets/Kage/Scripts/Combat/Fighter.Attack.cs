@@ -84,7 +84,7 @@ namespace Kage
             rig.SetSwordFront(m.swordFront);
             rig.SnapFacing();
             if (Grounded && !m.airborne) rb.linearVelocity = new Vector2(rb.linearVelocity.x * 0.3f, rb.linearVelocity.y);
-            KageGame.I?.Audio?.Play(m.swordFront ? SfxKind.SwordWhoosh : SfxKind.Whoosh, 0.35f);
+            PlaySwingSfx(m);                                       // silent for attacks; the roll and the backflip slide (Fighter.Sfx.cs)
         }
 
         void AttackUpdate(FrameInput inp, int fwd)
@@ -178,6 +178,7 @@ namespace Kage
                         float whipY = (w.heavy || w.launch || w.knockdown) ? 2.2f : w.sword ? 1.1f : 0.5f;
                         rig?.Impulse(new Vector2(-facing * whipX, whipY), 1.15f);
                     }
+                    if (Passed(w.from)) PlayStrikeOnsetSfx(w);         // Raikon's thunder swing, one per cut (Fighter.Sfx.cs)
                     if (Touches(w.from, w.to)) WindowActive(w);
                 }
             }

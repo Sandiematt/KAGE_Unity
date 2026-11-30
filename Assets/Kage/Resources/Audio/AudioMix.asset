@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9aad0dbee93463cb1db65bb4c967a70, type: 3}
+  m_Name: AudioMix
+  m_EditorClassIdentifier: 
+  categories:
+  - id: 0
+    level: 1
+    priority: 16
+    voices: 6
+    pitchVariance: 0.02
+    volumeJitter: 0
+    cooldown: 0
+    ducked: 0
+    ducks: 1
+  - id: 1
+    level: 0.8
+    priority: 64
+    voices: 12
+    pitchVariance: 0.04
+    volumeJitter: 0.04
+    cooldown: 0
+    ducked: 0
+    ducks: 0
+  - id: 2
+    level: 0.5
+    priority: 110
+    voices: 4
+    pitchVariance: 0.05
+    volumeJitter: 0.03
+    cooldown: 0.05
+    ducked: 0
+    ducks: 0
+  - id: 3
+    level: 0.25
+    priority: 180
+    voices: 4
+    pitchVariance: 0.08
+    volumeJitter: 0.03
+    cooldown: 0.08
+    ducked: 1
+    ducks: 0
+  - id: 4
+    level: 0.8
+    priority: 40
+    voices: 4
+    pitchVariance: 0
+    volumeJitter: 0
+    cooldown: 0
+    ducked: 0
+    ducks: 0
+  - id: 5
+    level: 0.55
+    priority: 40
+    voices: 4
+    pitchVariance: 0.02
+    volumeJitter: 0
+    cooldown: 0
+    ducked: 0
+    ducks: 0
+  - id: 6
+    level: 0.6
+    priority: 200
+    voices: 2
+    pitchVariance: 0.04
+    volumeJitter: 0.03
+    cooldown: 0
+    ducked: 1
+    ducks: 0
+  duckDepth: 0.55
+  duckAttack: 0.012
+  duckHold: 0.15
+  duckRelease: 0.2
+  trims:
+  - key: off_counter_hit
+    trim: 0.85
+  - key: off_crit_accent
+    trim: 0.75
+  - key: boss_raikon_spark
+    trim: 0.6
+  - key: boss_raikon_swing
+    trim: 0.85
+  - key: def_answer_tell
+    trim: 0.75
+  - key: wpn_shizuka_saya_click
+    trim: 0.75
+  - key: art_legendary_prism
+    trim: 0.6
+  - key: art_silent_lattice
+    trim: 0.5
+  - key: art_earth_rise
+    trim: 0.8
+  - key: art_hell_aura
+    trim: 0.8
+  - key: wpn_shizuka_silent_cut_small
+    trim: 0.75
+  - key: art_water_coil_hit
+    trim: 0.7
+  - key: art_hell_pillar
+    trim: 0.85
+  - key: hud_wave_start
+    trim: 0.75
+  - key: hud_wave_clear
+    trim: 0.8
+  - key: hud_combo_milestone
+    trim: 0.75
+  - key: hud_rage_ready
+    trim: 0.9
+  - key: hud_title_card
+    trim: 0.9
+  - key: hud_pause_*
+    trim: 0.65
+  - key: ui_ink_wipe
+    trim: 0.8
+  - key: ui_nav_back
+    trim: 0.8
+  - key: amb_wind_taiko_loop
+    trim: 0.67

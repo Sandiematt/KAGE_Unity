@@ -92,7 +92,12 @@ namespace Kage
             trophies = new TrophiesOverlay(this, Stage);
             profile = new ProfileOverlay(this, Stage);
             toasts = ToastLayer.Create(Stage);
-            Controller.Toasted += (e, t, red) => toasts.Show(e, t, red);
+            Controller.Toasted += (e, t, red) => { toasts.Show(e, t, red); KageAudio.PlayUi(red ? "ui_toast_alert" : "ui_toast_normal"); };
+            // the menus' own sound player (focus, confirm, wipes, pause, toasts); its wind-and-taiko bed stays off: the menu theme plays here
+            var menuAudio = new GameObject("MenuAudio");
+            menuAudio.transform.SetParent(transform, false);
+            KageAudio.Menu = menuAudio.AddComponent<KageAudio>();
+            KageAudio.Menu.AmbienceOn = false;
             music = MenuMusic.Create(transform);
             music.Held = splash != null;
             Sync();
@@ -227,6 +232,7 @@ namespace Kage
             Overlay(profile, info == InfoView.Profile);
             if (World != null && scr == FlowScreen.Stage) World.Paused = c.Paused;
             if (music != null) music.Want(c.Save.settings.music ? MenuMusic.LevelOn(scr) : 0f);
+            KageAudio.SfxOn = c.Save.settings.sound;                    // the Settings screen's Sound toggle: every effect, recorded or synthesised
         }
 
         /// <summary>The menu theme on the title and the act select.</summary>
@@ -253,6 +259,7 @@ namespace Kage
             var group = entering.Root.GetComponent<CanvasGroup>();
             if (group == null) group = entering.Root.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0f;
+            KageAudio.PlayUi("ui_ink_wipe");
             wipe.Begin(() =>
             {
                 if (ghost != null) Destroy(ghost);
@@ -336,11 +343,12 @@ namespace Kage
             {
                 if (Controller.Screen == FlowScreen.Stage && !confirm.Visible && info == InfoView.None)
                 {
+                    KageAudio.PlayUi(Controller.Paused ? "hud_pause_close" : "hud_pause_open");
                     if (Controller.Paused) Controller.Resume(); else Controller.Pause();
                 }
                 return;
             }
-            Active.Handle(cmd);
+            if (Active.Handle(cmd) && cmd == MenuCommand.Back) KageAudio.PlayUi("ui_nav_back");
         }
 
         void Update()

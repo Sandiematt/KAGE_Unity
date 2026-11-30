@@ -96,8 +96,12 @@ namespace Kage
                 GameFeel.Punch(0.15f);
                 GameFeel.Kick(dir, 0.15f);
                 GameFeel.ImpactFrame(new Color(0.13f, 0.017f, 0.025f, 0.84f), 2f / 60f);
-                CombatAudio?.Play(SfxKind.Shatter, 0.92f);
-                CombatAudio?.Play(SfxKind.Thud, 0.67f);
+                // Kage's own guard giving way is an alarm; a foe's is the reward (Fighter.Sfx.cs keys)
+                if (CombatAudio == null || !CombatAudio.PlayKey(isPlayer ? "def_guard_broken_player" : "def_guard_break_foe"))
+                {
+                    CombatAudio?.Play(SfxKind.Shatter);
+                    CombatAudio?.Play(SfxKind.Thud);
+                }
             }
             _breakPending = true;
             _breakBy = source.attacker;

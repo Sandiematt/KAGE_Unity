@@ -159,7 +159,7 @@ namespace Kage
                 if (Application.isPlaying && !Silent)
                 {
                     if (_audio == null) _audio = FindAnyObjectByType<KageAudio>();
-                    if (_audio != null) _audio.Play(SfxKind.Thunder, 0.3f + 0.3f * _amp);
+                    if (_audio != null) _audio.Play("amb_thunder_distant", SfxKind.Thunder, 0.5f + 0.5f * _amp);     // intensity: the storm's amplitude
                 }
             }
             BoltLevel = _active != null ? BoltEnvelope(_age) * _amp : 0f;

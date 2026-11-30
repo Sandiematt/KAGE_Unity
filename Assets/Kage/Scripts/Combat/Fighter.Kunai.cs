@@ -59,7 +59,7 @@ namespace Kage
             if (ctx == null) return;
             var p = new Vector2(Pos.x + facing * 0.26f, 1.15f);     // JS: 30 px ahead, 132 px up
             Projectile.Spawn(ctx, this, KunaiProjectile, p, facing);
-            KageGame.I?.Audio?.Play(SfxKind.Slash, 0.5f);
+            CombatAudio?.Play("proj_kunai_throw", SfxKind.Slash);
         }
 
         /// <summary>Starts a throw if there is one to throw. Spends the kunai when the throw starts, as the JS game does.</summary>

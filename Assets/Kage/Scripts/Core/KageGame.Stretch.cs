@@ -96,11 +96,11 @@ namespace Kage
             if (data.Prompts.Length > 0)
             {
                 Tutorial = new StretchTutorial(Fight, Stretch, player);
-                Tutorial.PromptCleared += _ => Audio.Play(SfxKind.Counter, 0.35f);
+                Tutorial.PromptCleared += _ => Audio.Play("hud_prompt_clear", SfxKind.Counter);
                 player.controlEnabled = false;
                 _tutorialHold = true;
             }
-            Audio.Play(SfxKind.Gong, 0.6f);
+            Audio.Play(SfxKind.Gong);
         }
 
         /// <summary>Update in stretch mode: the prompt slip follows the tutorial and the last device used, and the title card releases Kage.</summary>

@@ -1,0 +1,220 @@
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using UnityEngine;
+
+namespace Kage
+{
+    /// <summary>
+    /// Where a sound sits in the mix, loudest first. Parry and clash cut through everything; attacks and hits sit just under them so a parry
+    /// stands out; dodges and dashes are a clear whoosh under the hits; movement (steps, jumps, landings, skids) stays low and grounded.
+    /// The HUD, the menus and the stage ambience have their own.
+    /// </summary>
+    public enum SfxCategory { Parry, Attack, Dodge, Movement, Hud, Ui, Ambient }
+
+    /// <summary>
+    /// The game's mix, in one place (Resources/Audio/AudioMix.asset, read by <see cref="KageAudio"/> on every sound so a change made in the
+    /// Inspector during Play mode is heard at once). Each <see cref="SfxCategory"/> has its level, its voice priority (lower wins a channel),
+    /// its pitch and volume jitter, a cooldown between two of its sounds, and whether a parry ducks it. A parry or blade clash ducks the
+    /// ducked categories (movement, ambience) by <see cref="duckDepth"/> for <see cref="duckHold"/>, then they come back over
+    /// <see cref="duckRelease"/>. <see cref="trims"/> balance single keys inside their category (an accent layered on a hit, a rapid flurry).
+    /// Which category a key is in is <see cref="CategoryOf"/>, by its name.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Kage/Audio Mix", fileName = "AudioMix")]
+    public class AudioMix : ScriptableObject
+    {
+        [Serializable]
+        public class Category
+        {
+            public SfxCategory id;
+            [Tooltip("This category's volume (1 = the clip at its full baked level).")]
+            [Range(0f, 1f)] public float level = 1f;
+            [Tooltip("AudioSource priority: 0 is the most important, 256 the least. A busy mix drops the least important voices first.")]
+            [Range(0, 256)] public int priority = 128;
+            [Tooltip("How many voices this category can sound at once.")]
+            [Range(1, 32)] public int voices = 4;
+            [Tooltip("Each play's pitch is shifted by up to this much either way (0.05 = ±5 %).")]
+            [Range(0f, 0.2f)] public float pitchVariance = 0.04f;
+            [Tooltip("Each play's volume is shifted by up to this much either way.")]
+            [Range(0f, 0.2f)] public float volumeJitter = 0.03f;
+            [Tooltip("The shortest gap between two sounds of this category, in seconds; one asked for sooner is skipped (0 = none).")]
+            [Range(0f, 0.5f)] public float cooldown;
+            [Tooltip("A parry or blade clash turns this category down for a moment.")]
+            public bool ducked;
+            [Tooltip("This category's sounds duck the ducked categories when they play (the parry and clash).")]
+            public bool ducks;
+        }
+
+        [Serializable]
+        public struct KeyTrim
+        {
+            [Tooltip("A sound key, or a pattern with * (wpn_*_swing*).")]
+            public string key;
+            [Range(0f, 1.5f)] public float trim;
+        }
+
+        [Tooltip("Every category's levels and voice rules.")]
+        public Category[] categories = Defaults();
+
+        [Header("Parry ducking")]
+        [Tooltip("How far a parry turns the ducked categories down (0.55 = to 45 % of their level).")]
+        [Range(0f, 1f)] public float duckDepth = 0.55f;
+        [Tooltip("How quickly the duck comes in, in seconds.")]
+        [Range(0f, 0.1f)] public float duckAttack = 0.012f;
+        [Tooltip("How long the duck holds, in seconds.")]
+        [Range(0f, 1f)] public float duckHold = 0.15f;
+        [Tooltip("How long the ducked sounds take to come back, in seconds.")]
+        [Range(0.01f, 1f)] public float duckRelease = 0.2f;
+
+        [Header("Single keys")]
+        [Tooltip("A key's own trim on top of its category's level (first match wins).")]
+        public KeyTrim[] trims = DefaultTrims();
+
+        // ------------------------------------------------------------------------------------------------ the current mix
+
+        static AudioMix _current;
+
+        /// <summary>The mix in use: Resources/Audio/AudioMix, or these defaults when the asset is missing (a bare test).</summary>
+        public static AudioMix Current
+        {
+            get
+            {
+                if (_current == null)
+                {
+                    _current = Resources.Load<AudioMix>("Audio/AudioMix");
+                    if (_current == null)
+                    {
+                        _current = CreateInstance<AudioMix>();
+                        _current.hideFlags = HideFlags.DontSave;
+                    }
+                }
+                return _current;
+            }
+            set => _current = value;
+        }
+
+        public Category Get(SfxCategory id)
+        {
+            if (categories != null)
+                foreach (var c in categories)
+                    if (c != null && c.id == id) return c;
+            foreach (var c in Defaults())
+                if (c.id == id) return c;
+            return new Category { id = id };
+        }
+
+        readonly Dictionary<string, float> _trimCache = new();
+        Regex[] _trimRx;
+        KeyTrim[] _trimRxOf;
+
+        /// <summary>The key's trim (1 when no entry matches).</summary>
+        public float TrimOf(string key)
+        {
+            if (key == null || trims == null || trims.Length == 0) return 1f;
+            if (_trimRxOf != trims || _trimRx == null || _trimRx.Length != trims.Length)
+            {
+                _trimRx = new Regex[trims.Length];
+                for (int i = 0; i < trims.Length; i++)
+                    _trimRx[i] = new Regex("^" + Regex.Escape(trims[i].key ?? "").Replace("\\*", ".*") + "$", RegexOptions.CultureInvariant);
+                _trimRxOf = trims;
+                _trimCache.Clear();
+            }
+            if (_trimCache.TryGetValue(key, out float t)) return t;
+            t = 1f;
+            for (int i = 0; i < trims.Length; i++)
+                if (_trimRx[i].IsMatch(key)) { t = trims[i].trim; break; }
+            _trimCache[key] = t;
+            return t;
+        }
+
+        void OnValidate()
+        {
+            _trimRx = null;
+            _trimCache.Clear();
+        }
+
+        // ------------------------------------------------------------------------------------------------ which category a key is in
+
+        /// <summary>
+        /// A key's category, by its name (the bank's keys, KageAudio.Bank.cs; <c>kind_</c> keys are the <see cref="SfxKind"/> clips):
+        /// <list type="bullet">
+        /// <item><b>Parry</b>: Kage's parry and perfect parry, a foe's parry, the blade clash and their kinds.</item>
+        /// <item><b>Dodge</b>: the dashes, the backstep and the slide, the perfect dodge, Tsubame's dash cancel.</item>
+        /// <item><b>Movement</b>: jumps, landings, heavy steps, skids, a body settling after a fall.</item>
+        /// <item><b>Hud</b> / <b>Ui</b> / <b>Ambient</b>: <c>hud_</c> (but the rage arts' screen crack and shatter), <c>ui_</c>, <c>amb_</c>,
+        /// and a boss's phase change.</item>
+        /// <item><b>Attack</b>: everything else in the fight: swings, hits, guards, throws, counters, rage arts, Raikon's lightning.</item>
+        /// </list>
+        /// </summary>
+        public static SfxCategory CategoryOf(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return SfxCategory.Attack;
+            switch (key)
+            {
+                case "def_parry_kage": case "def_parry_perfect": case "def_parry_foe":
+                case "kind_clang": case "kind_clashring": case "kind_foeparry": case "kind_perfectchime":
+                    return SfxCategory.Parry;
+                case "move_dash_ground": case "move_dash_air": case "move_backstep": case "move_shadow_slide":
+                case "def_perfect_dodge": case "wpn_tsubame_dash_cancel": case "kind_whoosh": case "kind_timeslice":
+                    return SfxCategory.Dodge;
+                case "move_jump": case "move_air_jump": case "move_land_light": case "move_land_heavy": case "move_heavy_step":
+                case "move_skid": case "body_down": case "kind_land":
+                    return SfxCategory.Movement;
+                case "hud_screen_crack": case "hud_screen_shatter":
+                    return SfxCategory.Attack;
+                case "boss_phase_shift": case "kind_gong":
+                    return SfxCategory.Hud;
+            }
+            if (key.StartsWith("hud_", StringComparison.Ordinal)) return SfxCategory.Hud;
+            if (key.StartsWith("ui_", StringComparison.Ordinal)) return SfxCategory.Ui;
+            if (key.StartsWith("amb_", StringComparison.Ordinal)) return SfxCategory.Ambient;
+            if (key.StartsWith("move_", StringComparison.Ordinal)) return SfxCategory.Movement;
+            return SfxCategory.Attack;
+        }
+
+        // ------------------------------------------------------------------------------------------------ defaults
+
+        /// <summary>The hierarchy: parry 1.0, attacks and hits 0.8, dodges 0.5, movement 0.25.</summary>
+        public static Category[] Defaults() => new[]
+        {
+            new Category { id = SfxCategory.Parry, level = 1f, priority = 16, voices = 6, pitchVariance = 0.02f, volumeJitter = 0f, ducks = true },
+            new Category { id = SfxCategory.Attack, level = 0.8f, priority = 64, voices = 12, pitchVariance = 0.04f, volumeJitter = 0.04f },
+            new Category { id = SfxCategory.Dodge, level = 0.5f, priority = 110, voices = 4, pitchVariance = 0.05f, volumeJitter = 0.03f, cooldown = 0.05f },
+            new Category { id = SfxCategory.Movement, level = 0.25f, priority = 180, voices = 4, pitchVariance = 0.08f, volumeJitter = 0.03f, cooldown = 0.08f, ducked = true },
+            new Category { id = SfxCategory.Hud, level = 0.8f, priority = 40, voices = 4, pitchVariance = 0f, volumeJitter = 0f },
+            new Category { id = SfxCategory.Ui, level = 0.55f, priority = 40, voices = 4, pitchVariance = 0.02f, volumeJitter = 0f },
+            new Category { id = SfxCategory.Ambient, level = 0.6f, priority = 200, voices = 2, pitchVariance = 0.04f, volumeJitter = 0.03f, ducked = true },
+        };
+
+        /// <summary>The keys that sit under their category's level (the old call sites' balance, moved here).</summary>
+        public static KeyTrim[] DefaultTrims() => new[]
+        {
+            // accents and layers that sound with a hit, not instead of it
+            new KeyTrim { key = "off_counter_hit", trim = 0.85f },
+            new KeyTrim { key = "off_crit_accent", trim = 0.75f },
+            new KeyTrim { key = "boss_raikon_spark", trim = 0.6f },
+            new KeyTrim { key = "boss_raikon_swing", trim = 0.85f },         // under the hit it leads into
+            new KeyTrim { key = "def_answer_tell", trim = 0.75f },
+            new KeyTrim { key = "wpn_shizuka_saya_click", trim = 0.75f },
+            new KeyTrim { key = "art_legendary_prism", trim = 0.6f },
+            // a rapid flurry and the rage arts' build-up rumbles
+            new KeyTrim { key = "art_silent_lattice", trim = 0.5f },
+            new KeyTrim { key = "art_earth_rise", trim = 0.8f },
+            new KeyTrim { key = "art_hell_aura", trim = 0.8f },
+            new KeyTrim { key = "wpn_shizuka_silent_cut_small", trim = 0.75f },
+            new KeyTrim { key = "art_water_coil_hit", trim = 0.7f },
+            new KeyTrim { key = "art_hell_pillar", trim = 0.85f },
+            // the HUD's and menus' own balance
+            new KeyTrim { key = "hud_wave_start", trim = 0.75f },
+            new KeyTrim { key = "hud_wave_clear", trim = 0.8f },
+            new KeyTrim { key = "hud_combo_milestone", trim = 0.75f },
+            new KeyTrim { key = "hud_rage_ready", trim = 0.9f },
+            new KeyTrim { key = "hud_title_card", trim = 0.9f },
+            new KeyTrim { key = "hud_pause_*", trim = 0.65f },
+            new KeyTrim { key = "ui_ink_wipe", trim = 0.8f },
+            new KeyTrim { key = "ui_nav_back", trim = 0.8f },
+            // the wind-and-taiko loop under the fight
+            new KeyTrim { key = "amb_wind_taiko_loop", trim = 0.67f },
+        };
+    }
+}

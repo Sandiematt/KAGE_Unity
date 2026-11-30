@@ -118,7 +118,7 @@ namespace Kage
                 Vector2 at = new(Pos.x + facing * q.ahead, 0f);
                 Vfx.I?.QuakeStomp(at, Style.quakeRadius);
                 GameFeel.Shake(0.28f);
-                KageGame.I?.Audio?.Play(SfxKind.Thud, 0.9f);
+                CombatAudio?.Play("wpn_iwakudaki_ground_slam", SfxKind.Thud);
                 if (ctx == null) continue;
                 var list = ctx.Fighters;
                 for (int i = 0; i < list.Count; i++)
@@ -160,7 +160,11 @@ namespace Kage
                     info.kb = new Vector2(info.kb.x * s.tipKnockback, info.kb.y);
                     _styleCall = StyleCall.Tip;
                 }
-                else if (s.innerZone > 0f && u <= s.innerZone) dmg *= s.innerDamage;
+                else if (s.innerZone > 0f && u <= s.innerZone)
+                {
+                    dmg *= s.innerDamage;
+                    _styleCall = StyleCall.Inner;                       // only its sound reads it: the dull knock of the shaft (Fighter.Sfx.cs)
+                }
             }
             if (s.HasHook && t is Fighter tf && tf.Hooked && ReferenceEquals(tf._hookBy, this))
             {
@@ -172,7 +176,7 @@ namespace Kage
             return dmg;
         }
 
-        enum StyleCall { None, Tip, Reap }
+        enum StyleCall { None, Tip, Reap, Inner }
         StyleCall _styleCall;
 
         /// <summary>Where on the weapon's reach <paramref name="contact"/> lies: 0 at the guard (a polearm's line starts behind its lead hand), 1 at the tip.</summary>
@@ -229,6 +233,7 @@ namespace Kage
                 tf.health = Mathf.Max(1f, tf.health - Mathf.Ceil(info.dmg * s.guardCrushChip));
                 tf.Knock(new Vector2(tf.KnockVelocity(new Vector2(info.kb.x * 0.55f * s.guardCrushPush + Mathf.Sign(info.kb.x) * 0.8f, 0f)).x, tf.rb.linearVelocity.y));
                 Vfx.I?.GuardCrush(info.contact, new Vector2(facing, 0f));
+                if (PresentsCombat) CombatAudio?.Play("wpn_onikiri_guard_crush");
                 GameFeel.Shake(0.12f);
             }
         }
@@ -259,7 +264,7 @@ namespace Kage
                 Vfx.I?.Glint(glintAt, Color.white);
                 GameFeel.ImpactFrame(new Color(0.1f, 0.035f, 0.14f, 0.77f), 2f / 60f);
                 GameFeel.Flash(new Color(1f, 1f, 1f, 0.22f), 0.08f);
-                CombatAudio?.Play(SfxKind.Counter, 0.85f);
+                CombatAudio?.Play(RiposteSfxKey, SfxKind.Counter);       // each weapon's own answer (Fighter.Sfx.cs)
             }
             if (isPlayer) (ctx?.Hud ?? KageGame.I?.Hud)?.ShowCallout(CombatCalloutKind.IaiCounter, glintAt);
             return true;
@@ -300,7 +305,7 @@ namespace Kage
                     _echoes.Add(new PendingEcho { target = f, frames = Style.echoDelay, dmg = e.damage, moveId = move.id });
                     Vfx.I?.Glint(f.Pos + Vector2.up * 1.1f, new Color(0.85f, 0.77f, 1f));
                 }
-                KageGame.I?.Audio?.Play(SfxKind.Block, 0.35f);           // the blade clicks home
+                CombatAudio?.Play("wpn_shizuka_saya_click", SfxKind.Block);     // the blade clicks home
             }
         }
 
@@ -340,7 +345,7 @@ namespace Kage
             if (big) KageGame.I?.Hud?.Float(at + Vector2.up * 0.9f, "SILENCE", new Color(0.72f, 0.55f, 1f), 1.1f);
             GameFeel.Hitstop(w.hitstop);
             GameFeel.Shake(w.shake);
-            KageGame.I?.Audio?.Play(SfxKind.Slash, big ? 1f : 0.7f);
+            CombatAudio?.Play(big ? "wpn_shizuka_silent_cut_big" : "wpn_shizuka_silent_cut_small", SfxKind.Slash);
             if (res == HitResult.Hit) { comboCount++; meter = Mathf.Min(100f, meter + (2f + info.dmg * 0.4f) * RageMul); }
             PublishHit(tgt, info, res);
             tgt.FlushGuardBreak();
@@ -367,6 +372,7 @@ namespace Kage
             {
                 Vfx.I?.Dust(Pos + new Vector2(facing * 0.1f, 0f), 0.6f, -facing);
                 GameFeel.Shake(0.025f);
+                CombatAudio?.Play("move_heavy_step");
             }
             _stepPhase = ph;
         }

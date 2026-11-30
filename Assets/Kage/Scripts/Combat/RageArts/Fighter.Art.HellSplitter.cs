@@ -65,7 +65,7 @@ namespace Kage
                             Vfx.I?.Embers(Head + new Vector2(s * 0.14f, 0.2f), new Vector2(s * 0.5f, 3.2f), f % 2 == 0 ? look.col : look.hot, 0.07f, 0.28f);
                     if (f % 10 == 0) Vfx.I?.Ring(new Vector2(k.Pos.x, 0.04f), 0.2f, 1.6f, 0.05f, look.col.WithA(0.7f), 0.45f, false, 0.22f, 1.8f);   // heat rings off the floor
                     if (f == 9) Vfx.I?.GroundCracks(k.Pos.x, 6, 0.5f, 1.05f, look.col, look.hot, 1.4f);
-                    if (f % 6 == 0) { GameFeel.Shake(0.1f); KageGame.I?.Audio?.Play(SfxKind.Thud, 0.35f); }
+                    if (f % 6 == 0) { GameFeel.Shake(0.1f); k.ArtRumbleSfx("art_hell_aura", f, SfxKind.Thud); }
                     return;
                 }
                 if (_land < 0 && f % 3 == 0)
@@ -81,7 +81,6 @@ namespace Kage
                     dest = Mathf.Clamp(dest, k.StageMin, k.StageMax);
                     k.rb.linearVelocity = new Vector2((dest - k.Pos.x) / 0.3f, 9.5f);        // most of the way there by the fall
                     Vfx.I?.Dust(k.Pos, 1.6f, 0f);
-                    KageGame.I?.Audio?.Play(SfxKind.Whoosh, 0.8f);
                 }
                 if (f == Fall) k.rb.linearVelocity = new Vector2(k.rb.linearVelocity.x * 0.5f, -16f);
                 if (_land < 0 && f > Fall && (k.Grounded || f > Fall + 30)) TheSplit(f, look);
@@ -118,7 +117,7 @@ namespace Kage
                 if (Live && Mathf.Abs(tgt.Pos.x - _x) < 2.4f) Blow(22, new Vector2(3.1f, 6.2f), stun: 40, knockdown: true, heavy: true, hitstop: 0, shake: 0.6f, keepMotion: true);
                 BlowAround(_x, 2.4f, 12, new Vector2(2.4f, 5.2f), true, false);
                 Finish(new Vector2(_x, 0.7f), hitstop: 8, shake: 1f, punch: 0.14f);
-                KageGame.I?.Audio?.Play(SfxKind.Thud, 1f);
+                k.ArtSfx("art_hell_impact", SfxKind.Thud);
             }
 
             void Pillar(float x, RageArtLook look)
@@ -130,7 +129,7 @@ namespace Kage
                 Vfx.I?.Ring(new Vector2(x, 0.04f), 0.1f, 0.9f, 0.05f, look.hot, 0.3f, false, 0.2f, 1.8f);
                 BlowAround(x, 0.5f, 5, new Vector2(1.2f, 4.9f), true, true);
                 GameFeel.Shake(0.3f);
-                KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 0.6f);
+                k.ArtSfx("art_hell_pillar", SfxKind.HitHeavy);
             }
         }
     }

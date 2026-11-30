@@ -1,0 +1,352 @@
+using System.Collections.Generic;
+
+namespace KageEditor.SfxSynth
+{
+    /// <summary>
+    /// One layer of a clip: an arena sound (<see cref="arena"/>, an <see cref="ArenaSounds"/> name) or, when that is null, the clip's own
+    /// ElevenLabs take. <see cref="pitch"/> is the arena sound's own pitch option; <see cref="speed"/> varispeeds the layer; <see cref="gain"/>
+    /// scales it on the shared bus (arena layers keep the browser's own levels at 1); <see cref="at"/> starts it later, in seconds.
+    /// </summary>
+    public sealed class Layer
+    {
+        public string arena;
+        public double pitch = 1.0, speed = 1.0, gain = 1.0, at;
+    }
+
+    /// <summary>
+    /// One key of the bank (KageAudio.Bank.cs plays it by that name): its folder under Resources/Audio/SFX, how many variants to write, its
+    /// layers, and for a key with an ElevenLabs layer, the prompt its takes were generated from (Tools/sfx/combat.py reads them from here).
+    /// </summary>
+    public sealed class ClipDef
+    {
+        public string key, folder;
+        public int variants;
+        public Layer[] layers;
+        /// <summary>The ElevenLabs prompt and the length asked for. Null: an arena-only key.</summary>
+        public string prompt;
+        public double seconds;
+        /// <summary>How many takes the clip keeps (its variants cycle through them).</summary>
+        public int takes;
+        /// <summary>True for a blow: the take is cut to start on its transient, not on its first sound (a swing or a swell keeps its lead-in).</summary>
+        public bool hit;
+        /// <summary>The take's level against the arena layers' peak, in dB.</summary>
+        public double takeDb;
+        /// <summary>How far the take's spectrum is pulled onto the arena layers' (0 = left alone, 1 = matched band for band).</summary>
+        public double match = 0.5;
+        /// <summary>Final peak level, dB below -1 dBFS.</summary>
+        public double trimDb;
+        /// <summary>The pitch spread across the variants (the browser jittered its hits by 0.92 to 1.08).</summary>
+        public double jitter = 0.04;
+        /// <summary>A recorded clip the owner supplied (Tools/sfx/combat/recorded): its take plays as it is, no arena layer, no match, no compressor.</summary>
+        public bool recorded;
+        /// <summary>An ElevenLabs key: it has a prompt, and Tools/sfx/combat/combat.py generates and picks its takes.</summary>
+        public bool HasPrompt => prompt != null;
+        /// <summary>A key with a take file in Tools/sfx/combat/takes (an ElevenLabs take or a recorded clip).</summary>
+        public bool HasTake => prompt != null || recorded;
+    }
+
+    /// <summary>
+    /// Every combat sound the campaign plays, rebuilt on the arena game's (E:/PROJECTS/KAGE/KAGE) sound. Keys the arena already had a sound
+    /// for play it exactly (a punch is the arena's <c>punch</c>, Kage's parry its <c>parry</c>, a blade's guard its <c>clang</c>). Keys the
+    /// campaign added (the weapons' own swings and cuts, the rage arts, the defence specials, Raikon) layer an ElevenLabs take, prompted as
+    /// plain foley (isolated sound effect, no voice, no vocals), over the arena sound the browser played on that beat; the take is EQ-matched toward that sound and
+    /// both run through the arena's master compressor together, so the whole set comes out of one mixer.
+    /// </summary>
+    public static class CombatBank
+    {
+        /// <summary>The folders this bake owns: it clears their WAVs and writes every clip in them.</summary>
+        public static readonly string[] Folders = { "Defence", "Unarmed", "Weapons", "RageArts", "Locomotion", "Boss", "Core" };
+
+        /// <summary>The UI clips this bake writes (the folder's other clips are ElevenLabs takes, Tools/sfx/finish.py).</summary>
+        public static readonly string[] UiKeys = { "ui_nav_confirm" };
+
+        static readonly List<ClipDef> Defs = new List<ClipDef>();
+
+        public static IReadOnlyList<ClipDef> All()
+        {
+            if (Defs.Count == 0) Build();
+            return Defs;
+        }
+
+        static Layer A(string name, double pitch = 1.0, double gain = 1.0, double at = 0.0, double speed = 1.0) =>
+            new Layer { arena = name, pitch = pitch, gain = gain, at = at, speed = speed };
+
+        static Layer Take(double at = 0.0) => new Layer { arena = null, at = at };
+
+        /// <summary>An arena-only key.</summary>
+        static ClipDef K(string key, string folder, int variants, params Layer[] layers)
+        {
+            var d = new ClipDef { key = key, folder = folder, variants = variants, layers = layers };
+            Defs.Add(d);
+            return d;
+        }
+
+        /// <summary>A key with an ElevenLabs take over its arena layers.</summary>
+        static ClipDef E(string key, string folder, int variants, double seconds, string prompt, params Layer[] layers)
+        {
+            var all = new List<Layer>(layers) { Take() };
+            var d = new ClipDef { key = key, folder = folder, variants = variants, layers = all.ToArray(), prompt = prompt, seconds = seconds, takes = variants > 1 ? 2 : 1 };
+            Defs.Add(d);
+            return d;
+        }
+
+        /// <summary>A recorded clip, as supplied: its take (Tools/sfx/combat/takes/&lt;key&gt;_01.wav) trimmed, folded to mono and normalised.</summary>
+        static ClipDef R(string key, string folder, int variants)
+        {
+            var d = new ClipDef { key = key, folder = folder, variants = variants, layers = new[] { Take() }, recorded = true, takes = 1, match = 0.0 };
+            Defs.Add(d);
+            return d;
+        }
+
+        static ClipDef Hit(this ClipDef d, double takeDb = -2.0) { d.hit = true; d.takeDb = takeDb; return d; }
+        static ClipDef Over(this ClipDef d, double takeDb) { d.takeDb = takeDb; return d; }
+        static ClipDef Match(this ClipDef d, double m) { d.match = m; return d; }
+        static ClipDef Trim(this ClipDef d, double db) { d.trimDb = db; return d; }
+        static ClipDef Jitter(this ClipDef d, double j) { d.jitter = j; return d; }
+
+        // Said once, at the end of every prompt: plain foley words (naming a character, a move or "anime" drew shouted onomatopoeia
+        // from the model), and the explicit ask for no voice.
+        const string Style = ", foley, close and dry, isolated sound effect, no voice, no vocals";
+
+        static void Build()
+        {
+            Locomotion();
+            Unarmed();
+            Defence();
+            Weapons();
+            RageArts();
+            Boss();
+            Core();
+            Ui();
+        }
+
+        // ============================================================================================ arena only
+
+        static void Locomotion()
+        {
+            const string F = "Locomotion";
+            K("move_dash_ground", F, 3, A("dash"));
+            K("move_dash_air", F, 2, A("dash", speed: 1.2), A("djump", gain: 0.5));
+            K("move_backstep", F, 2, A("dash", speed: 0.85));
+            K("move_shadow_slide", F, 2, A("whoosh"), A("smoke", gain: 0.5));
+            K("move_jump", F, 2, A("jump"));
+            K("move_air_jump", F, 2, A("djump"));
+            K("move_land_light", F, 2, A("land"));
+            K("move_land_heavy", F, 2, A("land", speed: 0.85), A("slam", gain: 0.35));
+            K("move_heavy_step", F, 3, A("land", speed: 0.8), A("stamp", gain: 0.2));
+            K("move_skid", F, 2, A("dash", speed: 0.6), A("smoke", gain: 0.5, speed: 1.5));
+            K("body_bounce", F, 2, A("slam", gain: 0.6), A("land"));
+            K("body_down", F, 2, A("land"), A("smoke", gain: 0.4));
+            K("throw_grab", F, 2, A("grab"));
+            K("throw_slam", F, 1, A("slam"), A("punch", gain: 0.5));
+            K("throw_nograb", F, 1, A("block"), A("grab", gain: 0.5));
+        }
+
+        static void Unarmed()
+        {
+            const string F = "Unarmed";
+            K("unarmed_punch_hit", F, 3, A("punch")).Jitter(0.08);
+            K("unarmed_punch_heavy", F, 2, A("heavy")).Jitter(0.08);
+            K("unarmed_kick_hit", F, 3, A("kick")).Jitter(0.08);
+            K("unarmed_kick_heavy", F, 2, A("heavy", pitch: 0.9), A("kick", gain: 0.5)).Jitter(0.08);
+            K("unarmed_hilt_hit", F, 2, A("punch"), A("block", gain: 0.8)).Jitter(0.08);
+        }
+
+        static void Core()
+        {
+            // The game's generic kinds (KageAudio's SfxKind): KageAudio.Play(SfxKind) plays kind_<name>.
+            const string F = "Core";
+            K("kind_whoosh", F, 3, A("whoosh"));
+            K("kind_swordwhoosh", F, 3, A("swing"));
+            K("kind_hit", F, 3, A("punch")).Jitter(0.08);
+            K("kind_hitheavy", F, 2, A("heavy")).Jitter(0.08);
+            K("kind_slash", F, 3, A("slash")).Jitter(0.08);
+            K("kind_block", F, 2, A("block"));
+            K("kind_thud", F, 2, A("kick", pitch: 0.8));
+            K("kind_land", F, 2, A("land"));
+            K("kind_grab", F, 1, A("grab"));
+            K("kind_ko", F, 1, A("ko"));
+            K("kind_counter", F, 1, A("parry", pitch: 1.2));
+            K("kind_crescent", F, 1, A("heavyswing"));
+            K("kind_ultimate", F, 1, A("teleport", speed: 0.55), A("charge"));
+            K("kind_gong", F, 1, A("round"));
+            K("kind_clang", F, 2, A("parry"));
+            K("kind_foeparry", F, 2, A("clang", pitch: 0.8));
+            K("kind_perfectchime", F, 1, A("parry", pitch: 1.2));
+            K("kind_shatter", F, 2, A("guardbreak"));
+            K("kind_timeslice", F, 1, A("whoosh", speed: 1.4), A("teleport", gain: 0.5));
+            K("kind_clashring", F, 2, A("clang"));
+            K("kind_punishconfirm", F, 1, A("block", speed: 1.6));
+        }
+
+        static void Ui()
+        {
+            // The menus' click (UiNav): the arena's own click, rendered clean at full resolution. No hover sound.
+            K("ui_nav_confirm", "UI", 1, A("ui")).Jitter(0.0).Trim(-4.0);
+        }
+
+        // ============================================================================================ arena + ElevenLabs
+
+        static void Defence()
+        {
+            const string F = "Defence";
+            K("def_block_blade", F, 3, A("clang"));
+            K("def_block_blunt", F, 2, A("block"));
+            K("def_parry_kage", F, 3, A("parry")).Jitter(0.02);
+            K("def_parry_foe", F, 2, A("clang", pitch: 0.78), A("block", gain: 0.7));
+            K("combat_ko", F, 1, A("ko"));
+            K("off_counter_hit", F, 2, A("impact", gain: 0.8));
+            K("proj_kunai_throw", F, 2, A("throw"));
+
+            E("def_parry_perfect", F, 2, 0.8, "Two steel blades colliding, a bright metallic shing with a long crystalline ring and sparkling high chimes" + Style,
+                A("parry")).Hit(-3.0).Jitter(0.0);
+            E("def_answer_tell", F, 1, 0.5, "Single short high glass ting, one bright crystal ping" + Style,
+                A("orb", pitch: 1.9)).Hit(-2.0);
+            E("def_counter_catch", F, 2, 0.6, "Steel blade catching another with a quick metallic clink, then a fast sword swish through air" + Style,
+                A("clang", pitch: 1.3), A("swing", pitch: 1.2, at: 0.06)).Hit(-2.0);
+            E("def_guard_break_foe", F, 2, 0.8, "Heavy steel plate cracking apart, a sharp shattering crack with a deep punchy thud" + Style,
+                A("guardbreak")).Hit(-1.0);
+            E("def_guard_broken_player", F, 1, 1.0, "Thick metal shield cracking, a deep heavy crack followed by a wobbling metallic ringing tone" + Style,
+                A("guardbreak", speed: 0.85), A("impact", gain: 0.4)).Hit(-1.0);
+            E("def_perfect_dodge", F, 2, 0.8, "Quick airy whoosh rushing past, rising into a shimmering high glass ring" + Style,
+                A("teleport"), A("whoosh", gain: 0.6)).Over(-1.0);
+            E("def_rage_countered", F, 1, 1.0, "Large glass pane shattering with a deep low boom underneath" + Style,
+                A("impact"), A("clang", pitch: 0.6, gain: 0.8)).Hit(-1.0);
+            E("def_sword_break", F, 1, 1.0, "Steel katana blade snapping in two, a sharp metallic crack and tinkling steel fragments falling" + Style,
+                A("clang", pitch: 1.6), A("guardbreak", gain: 0.5)).Hit(-1.0);
+            E("off_crit_accent", F, 2, 0.5, "Sharp electric crack, a bright snappy spark discharge" + Style,
+                A("slash", pitch: 1.5, gain: 0.6)).Hit(-2.0);
+            E("off_whiff_punish", F, 2, 0.5, "Short bright metallic tick, a quick steel snap" + Style,
+                A("clang", pitch: 1.6, gain: 0.6), A("block", speed: 1.4)).Hit(-2.0);
+        }
+
+        static void Weapons()
+        {
+            // No swings: attacks start silent (Fighter.Sfx.cs PlaySwingSfx); the hits, guards and specials carry the weapons.
+            const string F = "Weapons";
+            // Mumei: the plain katana.
+            E("wpn_mumei_hit_light", F, 3, 0.5, "Sword blade slicing, a sharp clean cut with a bright metallic edge" + Style, A("slash")).Hit().Jitter(0.06);
+            E("wpn_mumei_hit_heavy", F, 2, 0.6, "Heavy sword slash impact, a deep punchy cut with a short metallic clang" + Style,
+                A("slash", pitch: 0.85), A("heavy", gain: 0.6)).Hit().Jitter(0.06);
+            E("wpn_mumei_mikazuki_cast", F, 1, 1.2, "Sweeping energy whoosh that rises in pitch and flies off into the distance" + Style,
+                A("heavyswing"), A("charge"));
+            E("wpn_katana_crescent_cast", F, 1, 0.8, "Sharp swooshing energy blade launched through air, a bright rising whoosh" + Style, A("heavyswing"));
+
+            // Kagetsu: the hot crimson edge.
+            E("wpn_kagetsu_hit_light", F, 3, 0.5, "Burning blade slicing, a sharp cut with a burst of crackling embers" + Style, A("slash")).Hit().Jitter(0.06);
+            E("wpn_kagetsu_hit_heavy", F, 2, 0.7, "Heavy flaming blade impact, a powerful cut with a fiery burst" + Style,
+                A("slash", pitch: 0.85), A("heavy", gain: 0.5)).Hit().Jitter(0.06);
+            E("wpn_kagetsu_iai_counter", F, 1, 0.8, "Katana drawn fast from a scabbard, a quick metal scrape into a sharp slicing cut" + Style,
+                A("clang", pitch: 1.3), A("slash", at: 0.08));
+
+            // Shizuka: iaijutsu, everything from the scabbard.
+            E("wpn_shizuka_saya_click", F, 2, 0.5, "Katana sliding back into a wooden scabbard, ending in a crisp click" + Style, A("block", speed: 1.6)).Hit(-1.0);
+            E("wpn_shizuka_silent_cut_small", F, 1, 0.6, "Razor sharp blade slice with a crisp high metallic ring" + Style, A("slash", pitch: 1.35)).Hit();
+            E("wpn_shizuka_silent_cut_big", F, 1, 1.0, "Massive sword slash with a deep booming impact" + Style,
+                A("impact"), A("slash", pitch: 1.2)).Hit(-1.0);
+            E("wpn_shizuka_iai_counter", F, 1, 0.8, "Fast sword slash followed by the crisp click of a scabbard" + Style,
+                A("clang", pitch: 1.4), A("slash", at: 0.06));
+
+            // Tsubame: twin daggers, fast and charged.
+            E("wpn_tsubame_hit_light", F, 3, 0.5, "Small electrified blade cutting, a quick sharp slice with an electric zap" + Style, A("slash", pitch: 1.3)).Hit().Jitter(0.06);
+            E("wpn_tsubame_hit_heavy", F, 2, 0.6, "Two quick electrified blade cuts with a crackling lightning zap" + Style,
+                A("slash", pitch: 1.2), A("slash", pitch: 1.4, at: 0.045)).Hit().Jitter(0.06);
+            E("wpn_tsubame_dash_cancel", F, 2, 0.5, "Quick electric zip whoosh, a fast crackling streak" + Style, A("dash", speed: 1.5), A("teleport", gain: 0.6));
+            E("wpn_tsubame_storm_max", F, 1, 1.5, "Crackling electricity surging stronger and stronger, ending in a bright metallic ring" + Style, A("thunder", pitch: 1.4));
+
+            // Mizuchi: the water spear.
+            E("wpn_mizuchi_hit_inner", F, 2, 0.5, "Wooden staff striking hard, a solid wooden thwack" + Style, A("block"), A("punch", gain: 0.7)).Hit().Jitter(0.06);
+            E("wpn_mizuchi_hit_normal", F, 3, 0.5, "Wet blade slicing, a sharp cut with a watery splash" + Style, A("slash", pitch: 0.95)).Hit().Jitter(0.06);
+            E("wpn_mizuchi_hit_tip", F, 2, 0.6, "Spear tip stabbing, a sharp piercing hit with a bright splash" + Style,
+                A("slash", pitch: 1.25), A("clang", pitch: 1.5, gain: 0.4)).Hit().Jitter(0.06);
+            E("wpn_mizuchi_counter_riposte", F, 1, 0.8, "Steel deflect clang turning into a rushing water swing" + Style,
+                A("clang"), A("swing", at: 0.14));
+
+            // Yamigama: the chain-sickle.
+            E("wpn_yamigama_hit_hook", F, 2, 0.5, "Hooked blade cutting, a sharp slice with a metal chain rattle" + Style, A("slash"), A("chain", gain: 0.7)).Hit().Jitter(0.06);
+            E("wpn_yamigama_hit_reap", F, 2, 0.7, "Heavy curved blade slash, a deep tearing cut with a short metallic scrape" + Style,
+                A("slash", pitch: 0.8), A("heavy", gain: 0.4)).Hit().Jitter(0.06);
+
+            // Onikiri: the iron cleaver.
+            E("wpn_onikiri_hit_light", F, 3, 0.5, "Heavy cleaver chopping, a thick meaty impact with a metal clank" + Style,
+                A("heavy", pitch: 1.1), A("slash", pitch: 0.8, gain: 0.6)).Hit().Jitter(0.06);
+            E("wpn_onikiri_hit_heavy", F, 2, 0.8, "Massive iron blade smashing down, a crushing heavy impact with a fiery burst" + Style,
+                A("heavy"), A("impact", gain: 0.5)).Hit().Jitter(0.06);
+            E("wpn_onikiri_guard_crush", F, 2, 0.8, "Giant blade grinding into steel, a metal crunch with sparks" + Style,
+                A("guardbreak"), A("clang", pitch: 0.7)).Hit(-1.0);
+
+            // Iwakudaki: the war hammer.
+            E("wpn_iwakudaki_hit_blunt", F, 3, 0.6, "War hammer striking, a massive punchy thud with cracking stone" + Style,
+                A("heavy"), A("slam", gain: 0.4)).Hit().Jitter(0.06);
+            E("wpn_iwakudaki_ground_slam", F, 2, 1.2, "Hammer slammed into the ground, a huge boom with shattering rock debris" + Style,
+                A("slam"), A("quake", gain: 0.5)).Hit(-1.0);
+            E("wpn_iwakudaki_counter_anvil", F, 1, 1.0, "Deep anvil clang followed by a crushing hammer blow" + Style,
+                A("clang", pitch: 0.6), A("heavy", at: 0.15));
+
+            // The heavy tachi (foes).
+            E("wpn_tachi_hit_heavy", F, 2, 0.6, "Long heavy sword slash impact, a deep powerful cut" + Style,
+                A("slash", pitch: 0.8), A("heavy", gain: 0.6)).Hit().Jitter(0.06);
+        }
+
+        static void RageArts()
+        {
+            const string F = "RageArts";
+            E("hud_screen_crack", F, 1, 0.6, "Glass pane cracking, a sharp crisp fracture" + Style, A("guardbreak", gain: 0.6)).Hit(-1.0);
+            E("hud_screen_shatter", F, 1, 1.5, "Glass pane shattering into pieces, a loud bright crash with falling shards" + Style, A("impact")).Hit(0.0);
+            E("art_cutin_freeze", F, 1, 1.0, "Sharp dramatic air whoosh into a deep heavy impact" + Style,
+                A("teleport", speed: 0.55), A("charge"));
+            E("art_legendary_prism", F, 1, 1.5, "Shimmering crystal glass chord with sparkling high chimes" + Style,
+                A("orb", pitch: 1.5), A("parry", gain: 0.4)).Jitter(0.0);
+
+            // Crimson Moon (Kagetsu)
+            E("art_crimson_cut", F, 3, 0.7, "Powerful sweeping sword whoosh with a fiery sizzle" + Style, A("heavyswing")).Jitter(0.08);
+            E("art_crimson_finisher", F, 1, 1.8, "Massive sword slash into a huge explosive boom" + Style, A("impact"), A("slam")).Hit(0.0);
+
+            // Silent Moon (Shizuka)
+            E("art_silent_stillness", F, 1, 1.2, "Soft high crystal glass ring fading out" + Style, A("parry", pitch: 0.6)).Jitter(0.0);
+            E("art_silent_draw", F, 1, 0.8, "Fast blade drawn from a scabbard, a sharp metal scrape and a razor swish" + Style, A("whoosh"));
+            E("art_silent_lattice", F, 3, 0.5, "Crisp tiny blade slice with a glassy ring" + Style, A("slash", pitch: 1.5)).Hit().Jitter(0.08);
+            E("art_silent_fall", F, 1, 1.8, "Many quick blade slices landing at once, then a deep temple bell strike" + Style,
+                A("clang", pitch: 1.8), A("impact", gain: 0.5)).Hit(0.0).Jitter(0.0);
+
+            // Swallow Storm (Tsubame)
+            E("art_swallow_charge", F, 1, 1.0, "Crackling electricity building up, a rising electric hum" + Style, A("charge"), A("thunder", pitch: 1.4, gain: 0.5));
+            E("art_swallow_bolt", F, 3, 0.5, "Fast electric zap slash, a crackling spark streak" + Style, A("swing", pitch: 1.3)).Hit().Jitter(0.06);
+            E("art_swallow_raijin", F, 1, 2.0, "Massive close lightning strike, a sharp thunder crack and a deep boom" + Style, A("thunder")).Hit(0.0);
+
+            // Hell Splitter (Onikiri)
+            E("art_hell_aura", F, 1, 1.2, "Fire igniting, a roaring flame surge" + Style, A("charge"), A("rumble", pitch: 1.3));
+            E("art_hell_impact", F, 1, 1.8, "Massive explosive blade impact with a fire blast" + Style, A("impact"), A("slam")).Hit(0.0);
+            E("art_hell_pillar", F, 2, 1.0, "Pillar of fire erupting from the ground, a roaring flame burst" + Style, A("slam", speed: 1.2)).Hit(-1.0);
+
+            // Water Dragon (Mizuchi)
+            E("art_water_gather", F, 1, 1.2, "Swirling rushing water building up" + Style, A("charge"));
+            E("art_water_dragon_burst", F, 1, 1.6, "Huge wave of water bursting upward, a roaring water rush" + Style, A("whoosh"), A("boss", gain: 0.5));
+            E("art_water_coil_hit", F, 2, 0.6, "Heavy water splash impact" + Style, A("slash", pitch: 0.9)).Hit();
+            E("art_water_crash", F, 1, 1.8, "Giant wave crashing down, a massive water slam" + Style, A("quake")).Hit(0.0);
+
+            // Reaper Requiem (Yamigama)
+            E("art_requiem_dark", F, 1, 1.2, "Deep low dark whoosh, a hollow swelling wind" + Style, A("teleport", speed: 0.6), A("charge"));
+            E("art_requiem_chains", F, 1, 0.8, "Heavy metal chains rattling, whipping and snapping tight" + Style, A("chain"));
+            E("art_requiem_clone_cut", F, 3, 0.6, "Sharp curved blade slash, a fast dark swish into a crisp cut" + Style, A("slash", pitch: 0.8)).Hit().Jitter(0.06);
+
+            // Earthsplitter (Iwakudaki)
+            E("art_earth_rise", F, 1, 1.5, "Rumbling ground with rocks grinding and lifting" + Style, A("rumble"));
+            E("art_earth_smash", F, 1, 1.8, "Huge ground shattering boom with breaking rock" + Style, A("quake"), A("slam")).Hit(0.0);
+            E("art_earth_wave", F, 2, 1.0, "Rolling rumble of cracking rock moving along the ground" + Style, A("slam", speed: 1.2)).Hit(-1.0);
+
+            // Shadow clones (any art)
+            E("art_shadows_cut", F, 3, 0.5, "Quick dark air swish into a sharp blade cut" + Style, A("slash"), A("teleport", gain: 0.5)).Hit().Jitter(0.06);
+        }
+
+        static void Boss()
+        {
+            const string F = "Boss";
+            K("boss_phase_shift", F, 1, A("boss"));
+            E("boss_raikon_thunder_strike", F, 3, 1.5, "Lightning bolt striking close, a sharp crack and a heavy boom" + Style, A("thunder")).Hit(0.0).Jitter(0.08);
+            // Raikon's swings and attacks (Fighter.Sfx.cs PlayStrikeOnsetSfx): the owner's thunder swing (recorded/thunder_swings.mp3), one per cut.
+            R("boss_raikon_swing", F, 3).Jitter(0.05);
+            E("boss_raikon_spark", F, 3, 0.5, "Short crackling electric spark zap" + Style, A("teleport", speed: 1.5, gain: 0.6)).Hit(-1.0);
+        }
+    }
+}

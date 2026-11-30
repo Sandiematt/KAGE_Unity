@@ -107,7 +107,7 @@ namespace Kage
             {
                 _i++;
                 _t = 0f;
-                if (_i >= Scene.steps.Length) { Finished = true; return; }
+                if (_i >= Scene.steps.Length) { Finished = true; StoryVoice.Stop(); return; }
                 var st = Scene.steps[_i];
                 if (st == null) continue;
                 if (st.kind == StoryStepKind.Cue)
@@ -117,6 +117,9 @@ namespace Kage
                     continue;
                 }
                 if (st.kind == StoryStepKind.Line && st.speaker != StoryScript.Kage) _right = st.speaker;
+                // its recorded voice, when it has one (StoryVoice.cs): a line, or a recording found as a clue (a document its machine speaks)
+                if (st.kind == StoryStepKind.Line || (st.kind == StoryStepKind.Document && st.speaker != null)) StoryVoice.Say(st.speaker, st.text);
+                else StoryVoice.Stop();
                 return;
             }
         }
@@ -191,6 +194,7 @@ namespace Kage
             if (_stager != null) foreach (var cue in Scene.CuesFrom(from)) _stager.Apply(cue, true);
             _i = Scene.steps.Length;
             Finished = Skipped = true;
+            StoryVoice.Stop();
         }
 
         /// <summary>The dialogue box for this moment, with the control keys of <paramref name="device"/>.</summary>

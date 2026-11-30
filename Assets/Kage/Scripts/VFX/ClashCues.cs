@@ -30,7 +30,7 @@ namespace Kage
                     Vector2 dir = KMath.Dir(side > 0 ? ang : ang + 180f);
                     Vfx.I.Spark(pos, dir * Random.Range(t.sparkSpeedMin, t.sparkSpeedMax) + Vector2.up * 1.5f, t.sparkTint, t.sparkSize * Random.Range(0.6f, 1f), t.sparkLife * Random.Range(0.7f, 1.2f));
                 }
-            a.owner?.CombatAudio?.Play(SfxKind.ClashRing, t.soundVolume);
+            a.owner?.CombatAudio?.Play(SfxKind.ClashRing);
         }
     }
 }

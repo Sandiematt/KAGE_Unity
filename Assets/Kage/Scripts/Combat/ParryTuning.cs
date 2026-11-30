@@ -91,8 +91,7 @@ namespace Kage
         /// <summary>A foe's parry: its crimson steel, and the dark red flash of the screen.</summary>
         public Color foeParryTint = new(1f, 0.32f, 0.28f, 1f);
         public Color foeParryFlashTint = new(0.75f, 0.08f, 0.1f, 0.22f);
-        /// <summary>The parry's clang, and Kage's impact punch (the frame the camera jolts and the colours split).</summary>
-        public float clangVolume = 0.85f;
+        /// <summary>Kage's impact punch (the frame the camera jolts and the colours split). The clang's level is the AudioMix's parry category.</summary>
         public float impactPunch = 0.07f;
 
         // ---- the contact-matched parry (ParryContactSolver, DynamicParryController) ----

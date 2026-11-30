@@ -132,6 +132,7 @@ namespace Kage
             vfxGo.AddComponent<Vfx>();
             fight.Context.Audio = vfxGo.AddComponent<KageAudio>();
             _audio = fight.Context.Audio;
+            FightSfx.Attach(fight.Context);   // wave, stage-end and boss-phase sounds
             _audio.AmbienceOn = false;      // silent on the loadout's tableau: the menu theme plays there; Begin turns it on
 
             var arena = new GameObject("Stage");

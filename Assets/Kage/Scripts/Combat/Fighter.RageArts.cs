@@ -71,7 +71,7 @@ namespace Kage
                 ArtHud?.CutIn(look.name.ToUpperInvariant(), look.kanji, RageArtCues.FormatCutInCaption(look, WeaponId), look.col, look.hot, art.cutIn / 60f, look.legendary, look.deep);
             EffectCues.Play(RageArtCutInCue, Pos, new CueArgs { owner = this, dir = new Vector2(facing, 0f), scale = 1f, seconds = art.cutIn / 60f });
             GameFeel.Punch(0.1f);
-            KageGame.I?.Audio?.Play(SfxKind.Ultimate, 1f);
+            CombatAudio?.Play("art_cutin_freeze", SfxKind.Ultimate);
             if (art.Look != null && art.Look.legendary)
             {
                 Vfx.I?.PrismRing(Pos + Vector2.up * 0.9f, 0.3f, 2.2f, 0.12f, 0.7f);
@@ -271,8 +271,8 @@ namespace Kage
                 GameFeel.SlowMo(slow, slowSeconds);
                 GameFeel.Shake(shake);
                 GameFeel.Punch(punch);
-                KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 1f);
-                KageGame.I?.Audio?.Play(SfxKind.Gong, 0.6f);
+                k.ArtSynthOnly("art_cutin_freeze", SfxKind.HitHeavy);      // each art's own finisher has its recorded sound
+                k.ArtSynthOnly("art_cutin_freeze", SfxKind.Gong);
                 k.ReleaseRageArtWorld();
             }
 

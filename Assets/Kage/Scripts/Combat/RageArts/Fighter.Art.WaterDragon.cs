@@ -64,7 +64,7 @@ namespace Kage
                         Vector2 floor = new(k.Pos.x + Random.Range(-1.9f, 1.9f), 0.02f);
                         Vfx.I?.Spark(floor, (Tip - floor) * 1.7f, Random.value < 0.5f ? look.hot : look.col, 0.035f, 0.55f);
                     }
-                    if (f == 25) { Vfx.I?.Glint(Tip, look.hot); KageGame.I?.Audio?.Play(SfxKind.Crescent, 0.6f); }
+                    if (f == 25) { Vfx.I?.Glint(Tip, look.hot); k.ArtSfx("art_water_gather", SfxKind.Crescent); }
                     return;
                 }
                 if (f == Burst)
@@ -73,8 +73,8 @@ namespace Kage
                     Vfx.I?.WaterDragon(_dragon, look.col, look.hot, look.deep, (total - Burst) / 60f + 0.5f);
                     Vfx.I?.Splash(_from, new Vector2(k.facing, 0.2f), look.col, look.hot, 1.2f);
                     Bind(150);
-                    KageGame.I?.Audio?.Play(SfxKind.Whoosh, 1f);
-                    KageGame.I?.Audio?.Play(SfxKind.Gong, 0.4f);
+                    k.ArtSfx("art_water_dragon_burst", SfxKind.Whoosh);
+                    k.ArtSynthOnly("art_water_dragon_burst", SfxKind.Gong);
                 }
                 _anchor = Live ? tgt.Pos + Vector2.up * 1.05f : new Vector2(AnchorX, 1.05f);
                 Vector2 head = HeadAt(f);
@@ -91,7 +91,7 @@ namespace Kage
                         _coilHits = n;
                         Blow(3, Vector2.zero, stun: 150, hitstop: 2, shake: 0.18f);
                         Vfx.I?.Splash(Chest, new Vector2(-_side, 0.4f), look.col, look.hot, 0.7f);
-                        KageGame.I?.Audio?.Play(SfxKind.HitHeavy, 0.45f);
+                        k.ArtSfx("art_water_coil_hit", SfxKind.HitHeavy);
                     }
                     Lift(Mathf.Lerp(0.02f, 0.9f, KMath.Apply(Ease.InOutQuad, u)));
                 }
@@ -156,7 +156,7 @@ namespace Kage
                 Vfx.I?.TidalCrash(new Vector2(x, 0f), look.col, look.hot, look.deep, 1.3f);
                 Blow(16, new Vector2(2.6f, -8f), stun: 40, knockdown: true, heavy: true, hitstop: 0, shake: 0.6f, keepMotion: true);   // slammed into the floor
                 Finish(new Vector2(x, 0.8f), hitstop: 8, shake: 1f);
-                KageGame.I?.Audio?.Play(SfxKind.Thud, 1f);
+                k.ArtSfx("art_water_crash", SfxKind.Thud);
             }
 
             public override void Stop() { _dragon.gone = 1f; }

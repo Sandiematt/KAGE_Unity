@@ -1,0 +1,3087 @@
+[
+ {
+  "variants": 3,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "move_dash_ground",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "move_heavy_step",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "unarmed_punch_whoosh",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "unarmed_kick_whoosh",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "unarmed_punch_hit",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "unarmed_kick_hit",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "wpn_mumei_swing_light",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "wpn_mumei_hit_light",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "wpn_kagetsu_swing_light",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "wpn_kagetsu_hit_light",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "wpn_shizuka_draw_fast",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "wpn_tsubame_swing_light",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "wpn_tsubame_hit_light",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "wpn_mizuchi_swing_thrust",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "wpn_mizuchi_hit_normal",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "wpn_yamigama_swing_close",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "wpn_yamigama_lash_chain",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "wpn_onikiri_swing_light",
+    "folder": "Weapons",
+    "seconds": 0.55
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "wpn_onikiri_hit_light",
+    "folder": "Weapons",
+    "seconds": 0.55
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "wpn_iwakudaki_swing_heavy",
+    "folder": "Weapons",
+    "seconds": 0.65
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "move_dash_ground",
+    "prompt": "Quick sandal scrape on stone and a snappy linen cloth whoosh, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "move_heavy_step",
+    "prompt": "Single heavy armored footstep on stone, deep weighted boot stomp, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "unarmed_punch_whoosh",
+    "prompt": "Fast bare-fist punch through air, tight short whoosh, no impact, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "unarmed_kick_whoosh",
+    "prompt": "Powerful roundhouse kick cutting air, wide low whoosh and trouser cloth snap, no impact, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "unarmed_punch_hit",
+    "prompt": "Punch landing on a torso, tight meaty knuckle slap with a punchy thump, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "unarmed_kick_hit",
+    "prompt": "Shin kick hitting a body, broad meaty slap and hollow body thud, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "wpn_mumei_swing_light",
+    "prompt": "Katana slicing fast through air, crisp thin steel whistle, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "wpn_mumei_hit_light",
+    "prompt": "Katana slicing through cloth and flesh, crisp steel bite and cold scrape, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "wpn_kagetsu_swing_light",
+    "prompt": "Very fast katana cut whistling through air with a faint hot hiss, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "wpn_kagetsu_hit_light",
+    "prompt": "Surgical katana slash impact with a bright warm steel ring, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "wpn_shizuka_draw_fast",
+    "prompt": "Katana quick-drawn from a lacquered wooden scabbard, crisp unsheathe zip into a whisper-thin slice, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "wpn_tsubame_swing_light",
+    "prompt": "Nimble short blade flicked through air, high-pitched crisp short whoosh, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "wpn_tsubame_hit_light",
+    "prompt": "Fast stinging dagger cut impact with a tiny electric static crackle",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "wpn_mizuchi_swing_thrust",
+    "prompt": "Long spear thrusting forward, whistling hardwood shaft and a sharp air cut, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "wpn_mizuchi_hit_normal",
+    "prompt": "Spearhead piercing a body, crisp steel puncture and meaty impact, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "wpn_yamigama_swing_close",
+    "prompt": "Curved sickle slicing air with sharp rattling iron chain links, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "wpn_yamigama_lash_chain",
+    "prompt": "Iron chain whipping out fast through air, whistling links snapping taut, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "wpn_onikiri_swing_light",
+    "prompt": "Massive iron cleaver swung through air, deep low wind tear, heavy weapon foley",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "wpn_onikiri_hit_light",
+    "prompt": "Heavy cleaver hacking into a body, deep bone crunch and coarse iron tear, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "wpn_iwakudaki_swing_heavy",
+    "prompt": "Huge war hammer swung through air, deep throaty low groan of displaced air, no blade",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 3,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "wpn_iwakudaki_hit_blunt",
+    "folder": "Weapons",
+    "seconds": 0.65
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "wpn_tachi_swing",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "def_block_blade",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "def_armour_absorb",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "art_crimson_cut",
+    "folder": "RageArts",
+    "seconds": 0.55
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "art_silent_lattice",
+    "folder": "RageArts",
+    "seconds": 0.5
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "art_swallow_bolt",
+    "folder": "RageArts",
+    "seconds": 0.5
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "art_requiem_clone_cut",
+    "folder": "RageArts",
+    "seconds": 0.55
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "art_shadows_cut",
+    "folder": "RageArts",
+    "seconds": 0.5
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "wpn_iwakudaki_hit_blunt",
+    "prompt": "Iron war hammer hitting a body, thunderous anvil-like crushing thud and bass punch, no blade",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "wpn_tachi_swing",
+    "prompt": "Oversized greatsword sweeping through air, long deep resonant blade whoosh, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "def_block_blade",
+    "prompt": "Sword blocked by steel, short tight muffled metal clack with almost no ring, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "def_armour_absorb",
+    "prompt": "Sword striking heavy iron armor plate without cutting, solid dull clank and blunt thud, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "art_crimson_cut",
+    "prompt": "Huge blade slash tearing through air with a fierce burning steel howl",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "art_silent_lattice",
+    "prompt": "Tiny glass-sharp blade ping, delicate and crisp",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "art_swallow_bolt",
+    "prompt": "Close lightning bolt slash, crisp electric snap merged with a blade cut",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "art_requiem_clone_cut",
+    "prompt": "Eerie fast whoosh into a cruel iron scythe slice",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "art_shadows_cut",
+    "prompt": "Fast dark steel cut from nowhere, sharp whoosh into a slice",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 2,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "move_dash_air",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "move_backstep",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "move_shadow_slide",
+    "folder": "Locomotion",
+    "seconds": 0.55
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "move_jump",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "move_air_jump",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "move_land_light",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "move_land_heavy",
+    "folder": "Locomotion",
+    "seconds": 0.6
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "move_skid",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "move_getup",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "body_bounce",
+    "folder": "Locomotion",
+    "seconds": 0.6
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "body_down",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "throw_grab",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "unarmed_heavy_whoosh",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "unarmed_punch_heavy",
+    "folder": "Unarmed",
+    "seconds": 0.6
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "unarmed_kick_heavy",
+    "folder": "Unarmed",
+    "seconds": 0.6
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "unarmed_hilt_hit",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "wpn_mumei_swing_heavy",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "wpn_mumei_hit_heavy",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "wpn_kagetsu_swing_heavy",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "wpn_kagetsu_hit_heavy",
+    "folder": "Weapons",
+    "seconds": 0.65
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "move_dash_air",
+    "prompt": "Fast body cutting through air, sharp pressurized wind slice, clean transient, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "move_backstep",
+    "prompt": "Quick backward slide step on stone, crisp heel scrape and a short coat rustle, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "move_shadow_slide",
+    "prompt": "Low fast slide along the ground, airy rush with soft cloth and gravel brush, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "move_jump",
+    "prompt": "Agile jump takeoff from stone, crisp foot push and a light fabric flutter, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "move_air_jump",
+    "prompt": "Mid-air double jump, compact puff of air and a sharp cloth snap, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "move_land_light",
+    "prompt": "Light agile landing on stone, soft foot thud and a touch of gravel, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "move_land_heavy",
+    "prompt": "Heavy armored warrior landing hard on stone, deep stomp with iron plate rattle, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "move_skid",
+    "prompt": "Short boot skid braking on dusty stone, crisp gravel scrape, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "move_getup",
+    "prompt": "Fighter pushing up off a stone floor with palms, quick cloth rustle and grit, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "body_bounce",
+    "prompt": "Body slamming hard onto stone ground, deep thud with leather and armor clatter, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "body_down",
+    "prompt": "Body slumping onto stone, dull heavy flop and cloth rustle, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "throw_grab",
+    "prompt": "Forceful grab of a cloth jacket collar, snappy fabric snatch and leather grip, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "unarmed_heavy_whoosh",
+    "prompt": "Heavy haymaker punch swinging through air with a taut sleeve snap, no impact, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "unarmed_punch_heavy",
+    "prompt": "Heavy knockout punch impact, deep concussive chest thump and a crisp bone crack, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "unarmed_kick_heavy",
+    "prompt": "Brutal axe kick slamming down on a body, heavy concussive thump and bone impact, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "unarmed_hilt_hit",
+    "prompt": "Brass sword pommel striking a chest, dense blunt metal-on-flesh knock, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "wpn_mumei_swing_heavy",
+    "prompt": "Two-handed overhead katana cut tearing down through air, deep sharp blade whoosh, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "wpn_mumei_hit_heavy",
+    "prompt": "Heavy katana cleave impact, visceral slicing tear with resonant steel hum, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "wpn_kagetsu_swing_heavy",
+    "prompt": "Sweeping heavy katana arc with a fierce roaring wind trail",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "wpn_kagetsu_hit_heavy",
+    "prompt": "Finishing katana cut, visceral tear with a resonant steel ring and an ember crackle",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 2,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "wpn_shizuka_thrust",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "wpn_shizuka_saya_click",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "wpn_tsubame_swing_double",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "wpn_tsubame_hit_heavy",
+    "folder": "Weapons",
+    "seconds": 0.55
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "wpn_tsubame_dash_cancel",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "wpn_mizuchi_swing_sweep",
+    "folder": "Weapons",
+    "seconds": 0.55
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "wpn_mizuchi_hit_inner",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "wpn_mizuchi_hit_tip",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "wpn_yamigama_hit_hook",
+    "folder": "Weapons",
+    "seconds": 0.55
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "wpn_yamigama_hit_reap",
+    "folder": "Weapons",
+    "seconds": 0.7
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "wpn_onikiri_swing_heavy",
+    "folder": "Weapons",
+    "seconds": 0.7
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "wpn_onikiri_hit_heavy",
+    "folder": "Weapons",
+    "seconds": 0.7
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "wpn_onikiri_guard_crush",
+    "folder": "Weapons",
+    "seconds": 0.65
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "wpn_iwakudaki_windup_charge",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "wpn_iwakudaki_ground_slam",
+    "folder": "Weapons",
+    "seconds": 1.0
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "wpn_tachi_hit_heavy",
+    "folder": "Weapons",
+    "seconds": 0.65
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "def_block_blunt",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "def_guard_strain",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "def_parry_perfect",
+    "folder": "Defence",
+    "seconds": 1.0
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "def_parry_foe",
+    "folder": "Defence",
+    "seconds": 0.7
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "wpn_shizuka_thrust",
+    "prompt": "High-speed sword thrust, piercing needle whistle through air, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "wpn_shizuka_saya_click",
+    "prompt": "Katana sliding smoothly into a wooden scabbard ending in a crisp dry lock click, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "wpn_tsubame_swing_double",
+    "prompt": "Two short blades scissoring through air, two quick overlapping blade zips, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "wpn_tsubame_hit_heavy",
+    "prompt": "Double blade rend with a bright crackling electric snap",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "wpn_tsubame_dash_cancel",
+    "prompt": "Quick wind snap with a crackling electric spark zip",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "wpn_mizuchi_swing_sweep",
+    "prompt": "Wide polearm sweep through air with a rushing water-spray whip tail",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "wpn_mizuchi_hit_inner",
+    "prompt": "Wooden spear shaft knocking against a body, hollow muted wood thud, no blade, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "wpn_mizuchi_hit_tip",
+    "prompt": "Spear tip strike, razor metallic snap with a pressurized water splash burst",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "wpn_yamigama_hit_hook",
+    "prompt": "Curved blade biting flesh then iron chain links clanking and locking shut",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "wpn_yamigama_hit_reap",
+    "prompt": "Taut iron chain yanked hard into a deep ripping blade tear with a dark glassy chime",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "wpn_onikiri_swing_heavy",
+    "prompt": "Huge executioner cleaver overhead swing, heavy metallic whoosh with a fiery roar",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "wpn_onikiri_hit_heavy",
+    "prompt": "Cleaver smashing through flesh, bass crunch with a scorching sizzle",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "wpn_onikiri_guard_crush",
+    "prompt": "Iron cleaver grinding through a sword guard, screeching steel shove and spark shower",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "wpn_iwakudaki_windup_charge",
+    "prompt": "Straining stone creak and a resonant low earth hum building up",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "wpn_iwakudaki_ground_slam",
+    "prompt": "War hammer smashing into stone floor, shattering rock, seismic tremor and tumbling debris",
+    "model_parameters": {
+     "duration_seconds": 1.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "wpn_tachi_hit_heavy",
+    "prompt": "Long heavy blade cleave impact with a deep metallic resonance, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "def_block_blunt",
+    "prompt": "Heavy blow blocked by braced forearms, dense low thud with leather and wood creak, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "def_guard_strain",
+    "prompt": "Steel blade groaning under pressure, short tense metallic stress creak, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "def_parry_perfect",
+    "prompt": "Perfect sword parry, razor steel strike blooming into a bright bell-like metallic ring with a low punch",
+    "model_parameters": {
+     "duration_seconds": 1.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "def_parry_foe",
+    "prompt": "Harsh low iron sword deflection, dissonant raspy steel slam and deadened metallic thud",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 2,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "def_clash",
+    "folder": "Defence",
+    "seconds": 0.9
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "def_perfect_dodge",
+    "folder": "Defence",
+    "seconds": 0.95
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "def_counter_catch",
+    "folder": "Defence",
+    "seconds": 0.7
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "off_counter_hit",
+    "folder": "Defence",
+    "seconds": 0.65
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "off_whiff_punish",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "off_crit_accent",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "def_guard_break_foe",
+    "folder": "Defence",
+    "seconds": 0.9
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "proj_kunai_throw",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "proj_kunai_hit",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "art_hell_pillar",
+    "folder": "RageArts",
+    "seconds": 0.9
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "art_water_coil_hit",
+    "folder": "RageArts",
+    "seconds": 0.5
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "art_earth_wave",
+    "folder": "RageArts",
+    "seconds": 0.8
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "boss_kuroe_ink_slash",
+    "folder": "Boss",
+    "seconds": 0.55
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "boss_garan_stomp",
+    "folder": "Boss",
+    "seconds": 0.75
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "boss_garan_palm_wave",
+    "folder": "Boss",
+    "seconds": 0.6
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "boss_hisame_fan_snap",
+    "folder": "Boss",
+    "seconds": 0.5
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "boss_raikon_thunder_wave",
+    "folder": "Boss",
+    "seconds": 0.9
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "boss_raikon_skyfall_bolt",
+    "folder": "Boss",
+    "seconds": 1.3
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "boss_raikon_blink",
+    "folder": "Boss",
+    "seconds": 0.5
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "amb_thunder_distant",
+    "folder": "Ambience",
+    "seconds": 3.5
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "def_clash",
+    "prompt": "Two katanas slamming together, grinding sparks then recoiling with an intense dual steel ring",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "def_perfect_dodge",
+    "prompt": "Sudden low vacuum inhale, razor wind slice and an icy crystalline shimmer tail",
+    "model_parameters": {
+     "duration_seconds": 0.95,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "def_counter_catch",
+    "prompt": "Sudden steel catch followed by a razor-fast whoosh",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "off_counter_hit",
+    "prompt": "Sharp blade crack layered with a deep punchy low thump, hard hit confirm",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "off_whiff_punish",
+    "prompt": "Crisp surgical snap, sharp glassy blade ping and a tight pop",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "off_crit_accent",
+    "prompt": "Crunchy electric steel snap with a tight punch, short hit accent",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "def_guard_break_foe",
+    "prompt": "Guard shattering, iron armor snapping and ceramic cracking apart with a heavy low thud",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "proj_kunai_throw",
+    "prompt": "Throwing knife flicked through air, short sharp metallic whistle, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "proj_kunai_hit",
+    "prompt": "Small steel throwing knife puncturing cloth and flesh, tight crisp light impact, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "art_hell_pillar",
+    "prompt": "Molten lava pillar bursting up through cracked stone with a blazing fire roar",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "art_water_coil_hit",
+    "prompt": "High-pressure water jet slamming a body, heavy liquid slap and splash",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "art_earth_wave",
+    "prompt": "Seismic shockwave tearing across a stone floor, rolling crumbling rock and a heavy bass pulse",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "boss_kuroe_ink_slash",
+    "prompt": "Wet ink brush whipping violently merged with a sharp sword slash",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "boss_garan_stomp",
+    "prompt": "Massive sumo stomp on a stone floor, earth-shaking impact and deep rumble",
+    "model_parameters": {
+     "duration_seconds": 0.75,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "boss_garan_palm_wave",
+    "prompt": "Thunderous palm strike blasting a shockwave of air with a static spark",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "boss_hisame_fan_snap",
+    "prompt": "Iron war fan snapping open fast and slicing air with a metallic flutter, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "boss_raikon_thunder_wave",
+    "prompt": "Ground-hugging lightning wave surging across stone, intense electric roar and rumble",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "boss_raikon_skyfall_bolt",
+    "prompt": "Ear-splitting close lightning strike into stone, blinding crack and deep thunder",
+    "model_parameters": {
+     "duration_seconds": 1.3,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "boss_raikon_blink",
+    "prompt": "Instant electric teleport snap, sharp static air pop",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "amb_thunder_distant",
+    "prompt": "Distant thunder rolling across rooftops, muted crack melting into deep rumble",
+    "model_parameters": {
+     "duration_seconds": 3.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 2,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "ui_nav_hover",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "ui_dlg_blip_normal",
+    "folder": "UI",
+    "seconds": 0.5
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "ui_nav_hover",
+    "prompt": "Very short subtle dry bamboo tick",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "ui_dlg_blip_normal",
+    "prompt": "Tiny soft brush-pen tap on textured paper",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 1,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "throw_slam",
+    "folder": "Locomotion",
+    "seconds": 0.7
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "throw_nograb",
+    "folder": "Locomotion",
+    "seconds": 0.5
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "fists_quake_slam",
+    "folder": "Unarmed",
+    "seconds": 0.8
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "fists_shadow_palm",
+    "folder": "Unarmed",
+    "seconds": 0.6
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "fists_iron_guard",
+    "folder": "Unarmed",
+    "seconds": 0.5
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "wpn_mumei_mikazuki_cast",
+    "folder": "Weapons",
+    "seconds": 1.1
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "wpn_mumei_mikazuki_hit",
+    "folder": "Weapons",
+    "seconds": 0.8
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "wpn_kagetsu_iai_counter",
+    "folder": "Weapons",
+    "seconds": 0.7
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "wpn_katana_crescent_cast",
+    "folder": "Weapons",
+    "seconds": 0.7
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "wpn_katana_crescent_hit",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "wpn_katana_tame_glint",
+    "folder": "Weapons",
+    "seconds": 0.5
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "wpn_shizuka_silent_cut_small",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "wpn_shizuka_silent_cut_big",
+    "folder": "Weapons",
+    "seconds": 0.9
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "wpn_shizuka_iai_counter",
+    "folder": "Weapons",
+    "seconds": 0.65
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "wpn_tsubame_storm_max",
+    "folder": "Weapons",
+    "seconds": 0.6
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "wpn_mizuchi_counter_riposte",
+    "folder": "Weapons",
+    "seconds": 0.65
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "wpn_iwakudaki_fissure_travel",
+    "folder": "Weapons",
+    "seconds": 0.75
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "wpn_iwakudaki_counter_anvil",
+    "folder": "Weapons",
+    "seconds": 0.65
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "def_answer_tell",
+    "folder": "Defence",
+    "seconds": 0.5
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "def_back_warn",
+    "folder": "Defence",
+    "seconds": 0.5
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "throw_slam",
+    "prompt": "Shoulder throw slamming a body into stone floor, heavy low impact and bone thud, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "throw_nograb",
+    "prompt": "Hands bouncing off heavy iron armor, solid dull metal clunk, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "fists_quake_slam",
+    "prompt": "Fist punching a stone floor, seismic crack and deep earth rumble",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "fists_shadow_palm",
+    "prompt": "Explosive palm strike, sudden concussive air burst boom",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "fists_iron_guard",
+    "prompt": "Forearms braced in a guard, solid tight thud and an iron bracer click, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "wpn_mumei_mikazuki_cast",
+    "prompt": "Huge sweeping blade wave released, dark wind inhale then a roaring rush of air",
+    "model_parameters": {
+     "duration_seconds": 1.1,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "wpn_mumei_mikazuki_hit",
+    "prompt": "Giant energy blade ripping through a target, thunderous razor tear",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "wpn_kagetsu_iai_counter",
+    "prompt": "Lightning-fast sword draw from the scabbard ripping air, sharp shockwave snap",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "wpn_katana_crescent_cast",
+    "prompt": "Spinning blade projectile launched, sharp whirring wind-blade whistle",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "wpn_katana_crescent_hit",
+    "prompt": "Flying wind blade slashing into a target, crisp burning tear",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "wpn_katana_tame_glint",
+    "prompt": "Tense shimmering steel ring of a raised sword, high metallic glint",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "wpn_shizuka_silent_cut_small",
+    "prompt": "Sudden air vacuum then a razor slice snapping open in mid-air",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "wpn_shizuka_silent_cut_big",
+    "prompt": "Dead hush then a devastating steel rend erupting with a deep resonant drop",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "wpn_shizuka_iai_counter",
+    "prompt": "Instant sword draw-slash and immediate metallic re-sheathe, supersonic steel flash",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "wpn_tsubame_storm_max",
+    "prompt": "Rising crackling electric surge with a static shimmer chime",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "wpn_mizuchi_counter_riposte",
+    "prompt": "Steel deflection ring sliding into a fast spear thrust with surging water spray",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "wpn_iwakudaki_fissure_travel",
+    "prompt": "Stone fissure cracking fast along the ground with crumbling rock and low rumble",
+    "model_parameters": {
+     "duration_seconds": 0.75,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "wpn_iwakudaki_counter_anvil",
+    "prompt": "Bright blacksmith anvil ring then a crushing hammer slam",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "def_answer_tell",
+    "prompt": "Urgent sharp blade glint ping, brief high metallic sting",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "def_back_warn",
+    "prompt": "Subtle quick metallic tick alert, short and crisp",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 1,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "def_rage_countered",
+    "folder": "Defence",
+    "seconds": 1.1
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "def_guard_broken_player",
+    "folder": "Defence",
+    "seconds": 0.95
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "def_sword_break",
+    "folder": "Defence",
+    "seconds": 1.0
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "combat_ko",
+    "folder": "Defence",
+    "seconds": 2.0
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "art_cutin_freeze",
+    "folder": "RageArts",
+    "seconds": 0.9
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "art_legendary_prism",
+    "folder": "RageArts",
+    "seconds": 0.9
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "art_crimson_finisher",
+    "folder": "RageArts",
+    "seconds": 1.6
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "art_silent_stillness",
+    "folder": "RageArts",
+    "seconds": 0.8
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "art_silent_draw",
+    "folder": "RageArts",
+    "seconds": 0.8
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "art_silent_fall",
+    "folder": "RageArts",
+    "seconds": 1.6
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "art_swallow_charge",
+    "folder": "RageArts",
+    "seconds": 0.7
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "art_swallow_raijin",
+    "folder": "RageArts",
+    "seconds": 1.6
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "art_hell_aura",
+    "folder": "RageArts",
+    "seconds": 1.0
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "art_hell_impact",
+    "folder": "RageArts",
+    "seconds": 1.5
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "art_water_gather",
+    "folder": "RageArts",
+    "seconds": 1.0
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "art_water_dragon_burst",
+    "folder": "RageArts",
+    "seconds": 1.1
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "art_water_crash",
+    "folder": "RageArts",
+    "seconds": 1.6
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "art_requiem_dark",
+    "folder": "RageArts",
+    "seconds": 1.0
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "art_requiem_chains",
+    "folder": "RageArts",
+    "seconds": 0.8
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "art_requiem_finish",
+    "folder": "RageArts",
+    "seconds": 1.7
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "def_rage_countered",
+    "prompt": "Rising energy surge choked off by a massive dark iron slam, metallic shatter and a heavy low drop",
+    "model_parameters": {
+     "duration_seconds": 1.1,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "def_guard_broken_player",
+    "prompt": "Harsh splintering crack then a heavy stunned bass thud and a hollow ringing dip",
+    "model_parameters": {
+     "duration_seconds": 0.95,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "def_sword_break",
+    "prompt": "Katana blade snapping in half, high-tension steel crack then broken metal clattering on stone",
+    "model_parameters": {
+     "duration_seconds": 1.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "combat_ko",
+    "prompt": "Final blow boom melting into a deep resonant Japanese temple gong with a slow bass swell",
+    "model_parameters": {
+     "duration_seconds": 2.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "art_cutin_freeze",
+    "prompt": "Sharp ink brush slash snapping into a sudden deep sub-bass freeze drop",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "art_legendary_prism",
+    "prompt": "Radiant crystalline harmonic burst shimmering with bright chimes",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "art_crimson_finisher",
+    "prompt": "Giant blade rend exploding into a deep taiko shockwave and dark wind",
+    "model_parameters": {
+     "duration_seconds": 1.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "art_silent_stillness",
+    "prompt": "Sudden hushed wind vacuum with a single faint glass wind-chime",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "art_silent_draw",
+    "prompt": "Supersonic sword flash-draw, razor air rip fading into silence",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "art_silent_fall",
+    "prompt": "Many blade cuts erupting at once into a deep tragic bronze bell resonance",
+    "model_parameters": {
+     "duration_seconds": 1.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "art_swallow_charge",
+    "prompt": "High-voltage electric arcs crackling fiercely, energetic electric build-up",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "art_swallow_raijin",
+    "prompt": "Massive close thunderclap explosion with a crackling electric shockwave",
+    "model_parameters": {
+     "duration_seconds": 1.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "art_hell_aura",
+    "prompt": "Roaring furnace fire erupting with cracking stone and a deep volcanic rumble",
+    "model_parameters": {
+     "duration_seconds": 1.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "art_hell_impact",
+    "prompt": "Flaming blade splitting the earth, fiery explosion and flying rock debris",
+    "model_parameters": {
+     "duration_seconds": 1.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "art_water_gather",
+    "prompt": "Torrential rain and swirling rushing water drawing inward",
+    "model_parameters": {
+     "duration_seconds": 1.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "art_water_dragon_burst",
+    "prompt": "Huge roaring torrent of water surging out, thunderous ocean rush and spray",
+    "model_parameters": {
+     "duration_seconds": 1.1,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "art_water_crash",
+    "prompt": "Giant wave crashing down onto stone, booming water explosion and cascading spray",
+    "model_parameters": {
+     "duration_seconds": 1.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "art_requiem_dark",
+    "prompt": "Eerie ghostly whispers and an ominous dark sub-bass swell",
+    "model_parameters": {
+     "duration_seconds": 1.0,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "art_requiem_chains",
+    "prompt": "Heavy iron chains snapping violently taut, metallic chain slam",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "art_requiem_finish",
+    "prompt": "Two huge scythe blades carving down, devastating dark explosion with a glassy chime",
+    "model_parameters": {
+     "duration_seconds": 1.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 1,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "art_earth_rise",
+    "folder": "RageArts",
+    "seconds": 1.2
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "art_earth_smash",
+    "folder": "RageArts",
+    "seconds": 1.3
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "hud_screen_crack",
+    "folder": "RageArts",
+    "seconds": 0.8
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "hud_screen_shatter",
+    "folder": "RageArts",
+    "seconds": 1.8
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "art_shadows_vanish",
+    "folder": "RageArts",
+    "seconds": 0.7
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "art_shadows_finish",
+    "folder": "RageArts",
+    "seconds": 1.4
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "boss_kuroe_seal_glint",
+    "folder": "Boss",
+    "seconds": 0.5
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "boss_kuroe_redaction_bolt",
+    "folder": "Boss",
+    "seconds": 0.8
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "boss_garan_wall_stagger",
+    "folder": "Boss",
+    "seconds": 0.7
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "boss_hisame_kocho_vault",
+    "folder": "Boss",
+    "seconds": 0.65
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "boss_hisame_smoke_bomb",
+    "folder": "Boss",
+    "seconds": 0.8
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "boss_shiden_brace",
+    "folder": "Boss",
+    "seconds": 0.55
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "boss_shiden_charging_thrust",
+    "folder": "Boss",
+    "seconds": 0.9
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "boss_raikon_blade_charge",
+    "folder": "Boss",
+    "seconds": 0.9
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "boss_raikon_skyfall_lock",
+    "folder": "Boss",
+    "seconds": 0.65
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "boss_raikon_cage",
+    "folder": "Boss",
+    "seconds": 1.2
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "boss_phase_shift",
+    "folder": "Boss",
+    "seconds": 1.5
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "amb_wind_taiko_loop",
+    "folder": "Ambience",
+    "seconds": 10.0
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "hud_rage_ready",
+    "folder": "HUD",
+    "seconds": 0.75
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "hud_rage_cue_open",
+    "folder": "HUD",
+    "seconds": 0.5
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "art_earth_rise",
+    "prompt": "Deep earthquake rumble with heavy boulders grinding and a resonant low hum",
+    "model_parameters": {
+     "duration_seconds": 1.2,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "art_earth_smash",
+    "prompt": "Colossal hammer slam cracking the earth open, seismic boom and exploding rock",
+    "model_parameters": {
+     "duration_seconds": 1.3,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "hud_screen_crack",
+    "prompt": "Heavy plate glass cracking into a spiderweb, sharp brittle fracture snap",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "hud_screen_shatter",
+    "prompt": "Sheet of tempered glass exploding into hundreds of tumbling glass shards",
+    "model_parameters": {
+     "duration_seconds": 1.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "art_shadows_vanish",
+    "prompt": "Sudden dark smoke poof, tight airy burst then a drop",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "art_shadows_finish",
+    "prompt": "Double blade X-slash detonation with a deep booming impact",
+    "model_parameters": {
+     "duration_seconds": 1.4,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "boss_kuroe_seal_glint",
+    "prompt": "Crisp dry paper snap with a mystic chime",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "boss_kuroe_redaction_bolt",
+    "prompt": "Sharp lightning bolt crack with a wet ink splash burst",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "boss_garan_wall_stagger",
+    "prompt": "Big armored body crashing into a stone wall, heavy stone crunch and armor clatter",
+    "model_parameters": {
+     "duration_seconds": 0.7,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "boss_hisame_kocho_vault",
+    "prompt": "Fluttering silk whoosh ending with a sharp steel glint",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "boss_hisame_smoke_bomb",
+    "prompt": "Ceramic smoke bomb popping on stone and a thick hissing cloud of smoke",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "boss_shiden_brace",
+    "prompt": "Spear butt planting hard into stone with a taut steel lock-in ring",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "boss_shiden_charging_thrust",
+    "prompt": "Armored charge across stone with a roaring wind rush and storm crackle",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "boss_raikon_blade_charge",
+    "prompt": "Lightning surging along a steel blade, menacing high-voltage crackle and hum",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "boss_raikon_skyfall_lock",
+    "prompt": "Ominous crackling electric hum rising in tension",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "boss_raikon_cage",
+    "prompt": "Electric bars slamming into the ground and buzzing ominously",
+    "model_parameters": {
+     "duration_seconds": 1.2,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "boss_phase_shift",
+    "prompt": "Deep resonant bronze temple gong with a fierce storm wind shockwave",
+    "model_parameters": {
+     "duration_seconds": 1.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "amb_wind_taiko_loop",
+    "prompt": "Dark night wind across stone rooftops with a very subtle distant slow taiko heartbeat, no melody",
+    "model_parameters": {
+     "duration_seconds": 10.0,
+     "prompt_influence": 0.5,
+     "loop": true
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "hud_rage_ready",
+    "prompt": "Quick hot ember whoosh into a crisp warm bronze bell ring",
+    "model_parameters": {
+     "duration_seconds": 0.75,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "hud_rage_cue_open",
+    "prompt": "Single crisp brass chime glint tick, very short",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 1,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "hud_low_hp_pulse",
+    "folder": "HUD",
+    "seconds": 0.6
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "hud_combo_milestone",
+    "folder": "HUD",
+    "seconds": 0.5
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "hud_boss_phase",
+    "folder": "HUD",
+    "seconds": 1.3
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "hud_title_card",
+    "folder": "HUD",
+    "seconds": 1.2
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "hud_fight_start",
+    "folder": "HUD",
+    "seconds": 0.9
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "hud_gate_close",
+    "folder": "HUD",
+    "seconds": 0.8
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "hud_gate_open",
+    "folder": "HUD",
+    "seconds": 0.9
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "hud_wave_start",
+    "folder": "HUD",
+    "seconds": 0.65
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "hud_wave_clear",
+    "folder": "HUD",
+    "seconds": 0.75
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "hud_stage_clear",
+    "folder": "HUD",
+    "seconds": 1.8
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "hud_stage_fail",
+    "folder": "HUD",
+    "seconds": 1.8
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "hud_prompt_show",
+    "folder": "HUD",
+    "seconds": 0.5
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "hud_prompt_clear",
+    "folder": "HUD",
+    "seconds": 0.55
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "hud_error",
+    "folder": "HUD",
+    "seconds": 0.5
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "hud_pause_open",
+    "folder": "HUD",
+    "seconds": 0.5
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "hud_pause_close",
+    "folder": "HUD",
+    "seconds": 0.5
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "ui_nav_confirm",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "v7r9UZGD7GWVqDA47TiJ",
+    "key": "ui_nav_back",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "LvVQcD4TePx9OhOg725O",
+    "key": "ui_ink_wipe",
+    "folder": "UI",
+    "seconds": 0.6
+   },
+   {
+    "node": "uGPC1l0GtddxGPaKUkuA",
+    "key": "ui_splash_reveal",
+    "folder": "UI",
+    "seconds": 1.8
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "hud_low_hp_pulse",
+    "prompt": "Single low muffled heartbeat taiko drum thump",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "hud_combo_milestone",
+    "prompt": "Single crisp Japanese hyoshigi wooden clapper strike, dry",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "hud_boss_phase",
+    "prompt": "Sharp static tear burst into a deep ominous bronze temple bell swell",
+    "model_parameters": {
+     "duration_seconds": 1.3,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "hud_title_card",
+    "prompt": "Ink brush sweeping across paper layered with a soft distant bronze gong",
+    "model_parameters": {
+     "duration_seconds": 1.2,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "hud_fight_start",
+    "prompt": "Kabuki hyoshigi wooden clappers striking sharply then a tight punchy taiko hit",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "hud_gate_close",
+    "prompt": "Heavy wooden and iron gate slamming shut with a lock thud, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "hud_gate_open",
+    "prompt": "Heavy wooden gate sliding open with a light brass wind-chime",
+    "model_parameters": {
+     "duration_seconds": 0.9,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "hud_wave_start",
+    "prompt": "Short tense taiko drum roll",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "hud_wave_clear",
+    "prompt": "Short relieving pentatonic bronze chime flourish",
+    "model_parameters": {
+     "duration_seconds": 0.75,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "hud_stage_clear",
+    "prompt": "Powerful taiko hit with a bright noble bronze bell resonance, victory stinger",
+    "model_parameters": {
+     "duration_seconds": 1.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "hud_stage_fail",
+    "prompt": "Heavy hollow low iron gong toll fading into dark wind, defeat stinger",
+    "model_parameters": {
+     "duration_seconds": 1.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "hud_prompt_show",
+    "prompt": "Crisp folded paper slip snapping open, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "hud_prompt_clear",
+    "prompt": "Ink brush stroke with a warm small brass confirm chime",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "hud_error",
+    "prompt": "Short muted hollow wooden knock, dull",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "hud_pause_open",
+    "prompt": "Soft lacquered wooden box closing with a muffled breath whoosh",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "hud_pause_close",
+    "prompt": "Soft lacquered wooden box lid lifting open, crisp",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "ui_nav_confirm",
+    "prompt": "Lacquered wood stamp click with a tiny warm metallic shimmer",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "v7r9UZGD7GWVqDA47TiJ",
+    "label": "ui_nav_back",
+    "prompt": "Quick soft reverse brush swoosh",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "LvVQcD4TePx9OhOg725O",
+    "label": "ui_ink_wipe",
+    "prompt": "Wide wet ink brush sweeping across paper, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uGPC1l0GtddxGPaKUkuA",
+    "label": "ui_splash_reveal",
+    "prompt": "Crisp katana unsheathe ending in a deep resonant stamp boom",
+    "model_parameters": {
+     "duration_seconds": 1.8,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ },
+ {
+  "variants": 1,
+  "rows": [
+   {
+    "node": "8kiEbbo2RgevVC6jDRNt",
+    "key": "ui_map_chapter",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "8M3qhEHjgFr8l3xBfV35",
+    "key": "ui_map_card_open",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "h0mFLw5je5Nyzogjig7C",
+    "key": "ui_armory_equip_weapon",
+    "folder": "UI",
+    "seconds": 0.6
+   },
+   {
+    "node": "38ccy0tilmBPz4oOGFsh",
+    "key": "ui_armory_equip_armor",
+    "folder": "UI",
+    "seconds": 0.55
+   },
+   {
+    "node": "eYkfzVVeteHCLI4ejObI",
+    "key": "ui_armory_buy",
+    "folder": "UI",
+    "seconds": 0.65
+   },
+   {
+    "node": "uLbGCQDxk903jbBw9UMM",
+    "key": "ui_armory_upgrade",
+    "folder": "UI",
+    "seconds": 0.85
+   },
+   {
+    "node": "xqjEpI5EgWZ2cCabNkPq",
+    "key": "ui_toast_normal",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "uN5V9iVrGh4ugQ49cQOJ",
+    "key": "ui_toast_alert",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "ZHumVUFqoTDr8krLLODm",
+    "key": "ui_results_tick",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "TJVt2ogxyq8GeIf7ceHu",
+    "key": "ui_results_stamp",
+    "folder": "UI",
+    "seconds": 0.75
+   },
+   {
+    "node": "CkoJaRYLnlZzlZMyrUGW",
+    "key": "ui_dlg_blip_whisper",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "KAvBs7B65Xp3ghzkQFV5",
+    "key": "ui_dlg_blip_radio",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "GagHoyrLJ4JM4c9WqK6M",
+    "key": "ui_dlg_blip_tape",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "4KTd0B7tf4g4q4pCBV2F",
+    "key": "ui_dlg_advance",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "kuW3NW3whmGgXI6zHhmi",
+    "key": "ui_clue_hint",
+    "folder": "UI",
+    "seconds": 0.5
+   },
+   {
+    "node": "6flGmLhlqxdjmXnu0Nua",
+    "key": "ui_doc_open",
+    "folder": "UI",
+    "seconds": 0.55
+   },
+   {
+    "node": "qdbGpBbvaeaLRxdussxw",
+    "key": "ui_doc_close",
+    "folder": "UI",
+    "seconds": 0.5
+   }
+  ],
+  "updates": [
+   {
+    "node_id": "8kiEbbo2RgevVC6jDRNt",
+    "label": "ui_map_chapter",
+    "prompt": "Old paper scroll unrolling smoothly, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "8M3qhEHjgFr8l3xBfV35",
+    "label": "ui_map_card_open",
+    "prompt": "Heavy paper card snapping open onto a wooden table, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "h0mFLw5je5Nyzogjig7C",
+    "label": "ui_armory_equip_weapon",
+    "prompt": "Katana unsheathed and locked into the hand, crisp steel, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.6,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "38ccy0tilmBPz4oOGFsh",
+    "label": "ui_armory_equip_armor",
+    "prompt": "Lacquered armor plates settling with a taut silk cord pull, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "eYkfzVVeteHCLI4ejObI",
+    "label": "ui_armory_buy",
+    "prompt": "Heavy gold coins clinking into a wooden tray, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.65,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uLbGCQDxk903jbBw9UMM",
+    "label": "ui_armory_upgrade",
+    "prompt": "Smith hammer striking hot steel on an anvil with a bright ringing spark",
+    "model_parameters": {
+     "duration_seconds": 0.85,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "xqjEpI5EgWZ2cCabNkPq",
+    "label": "ui_toast_normal",
+    "prompt": "Clean small brass chime notification",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "uN5V9iVrGh4ugQ49cQOJ",
+    "label": "ui_toast_alert",
+    "prompt": "Low taut woodblock knock with a deep thump",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "ZHumVUFqoTDr8krLLODm",
+    "label": "ui_results_tick",
+    "prompt": "Single tiny crisp wooden abacus bead click",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "TJVt2ogxyq8GeIf7ceHu",
+    "label": "ui_results_stamp",
+    "prompt": "Heavy seal stamped firmly onto paper with a subtle deep taiko accent",
+    "model_parameters": {
+     "duration_seconds": 0.75,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "CkoJaRYLnlZzlZMyrUGW",
+    "label": "ui_dlg_blip_whisper",
+    "prompt": "Very soft breathy whisper tick",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "KAvBs7B65Xp3ghzkQFV5",
+    "label": "ui_dlg_blip_radio",
+    "prompt": "Brief crisp vintage radio static click",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "GagHoyrLJ4JM4c9WqK6M",
+    "label": "ui_dlg_blip_tape",
+    "prompt": "Tiny mechanical cassette reel click with faint hiss",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "4KTd0B7tf4g4q4pCBV2F",
+    "label": "ui_dlg_advance",
+    "prompt": "Light paper page corner flick with a tiny wooden click",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "kuW3NW3whmGgXI6zHhmi",
+    "label": "ui_clue_hint",
+    "prompt": "Delicate glass wind-chime shimmer",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "6flGmLhlqxdjmXnu0Nua",
+    "label": "ui_doc_open",
+    "prompt": "Folded paper letter unfolding, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.55,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   },
+   {
+    "node_id": "qdbGpBbvaeaLRxdussxw",
+    "label": "ui_doc_close",
+    "prompt": "Paper letter folding shut, dry close-mic foley, isolated",
+    "model_parameters": {
+     "duration_seconds": 0.5,
+     "prompt_influence": 0.5,
+     "loop": false
+    }
+   }
+  ]
+ }
+]

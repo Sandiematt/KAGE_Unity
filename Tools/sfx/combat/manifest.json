@@ -1,0 +1,538 @@
+[
+  {
+    "key": "def_parry_perfect",
+    "folder": "Defence",
+    "takes": 2,
+    "seconds": 0.8,
+    "hit": true,
+    "prompt": "Two steel blades colliding, a bright metallic shing with a long crystalline ring and sparkling high chimes, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_answer_tell",
+    "folder": "Defence",
+    "takes": 1,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Single short high glass ting, one bright crystal ping, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_counter_catch",
+    "folder": "Defence",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Steel blade catching another with a quick metallic clink, then a fast sword swish through air, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_guard_break_foe",
+    "folder": "Defence",
+    "takes": 2,
+    "seconds": 0.8,
+    "hit": true,
+    "prompt": "Heavy steel plate cracking apart, a sharp shattering crack with a deep punchy thud, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_guard_broken_player",
+    "folder": "Defence",
+    "takes": 1,
+    "seconds": 1,
+    "hit": true,
+    "prompt": "Thick metal shield cracking, a deep heavy crack followed by a wobbling metallic ringing tone, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_perfect_dodge",
+    "folder": "Defence",
+    "takes": 2,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Quick airy whoosh rushing past, rising into a shimmering high glass ring, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_rage_countered",
+    "folder": "Defence",
+    "takes": 1,
+    "seconds": 1,
+    "hit": true,
+    "prompt": "Large glass pane shattering with a deep low boom underneath, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "def_sword_break",
+    "folder": "Defence",
+    "takes": 1,
+    "seconds": 1,
+    "hit": true,
+    "prompt": "Steel katana blade snapping in two, a sharp metallic crack and tinkling steel fragments falling, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "off_crit_accent",
+    "folder": "Defence",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Sharp electric crack, a bright snappy spark discharge, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "off_whiff_punish",
+    "folder": "Defence",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Short bright metallic tick, a quick steel snap, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mumei_hit_light",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Sword blade slicing, a sharp clean cut with a bright metallic edge, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mumei_hit_heavy",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Heavy sword slash impact, a deep punchy cut with a short metallic clang, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mumei_mikazuki_cast",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 1.2,
+    "hit": false,
+    "prompt": "Sweeping energy whoosh that rises in pitch and flies off into the distance, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_katana_crescent_cast",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Sharp swooshing energy blade launched through air, a bright rising whoosh, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_kagetsu_hit_light",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Burning blade slicing, a sharp cut with a burst of crackling embers, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_kagetsu_hit_heavy",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.7,
+    "hit": true,
+    "prompt": "Heavy flaming blade impact, a powerful cut with a fiery burst, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_kagetsu_iai_counter",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Katana drawn fast from a scabbard, a quick metal scrape into a sharp slicing cut, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_shizuka_saya_click",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Katana sliding back into a wooden scabbard, ending in a crisp click, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_shizuka_silent_cut_small",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Razor sharp blade slice with a crisp high metallic ring, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_shizuka_silent_cut_big",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 1,
+    "hit": true,
+    "prompt": "Massive sword slash with a deep booming impact, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_shizuka_iai_counter",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Fast sword slash followed by the crisp click of a scabbard, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_tsubame_hit_light",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Small electrified blade cutting, a quick sharp slice with an electric zap, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_tsubame_hit_heavy",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Two quick electrified blade cuts with a crackling lightning zap, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_tsubame_dash_cancel",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": false,
+    "prompt": "Quick electric zip whoosh, a fast crackling streak, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_tsubame_storm_max",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 1.5,
+    "hit": false,
+    "prompt": "Crackling electricity surging stronger and stronger, ending in a bright metallic ring, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mizuchi_hit_inner",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Wooden staff striking hard, a solid wooden thwack, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mizuchi_hit_normal",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Wet blade slicing, a sharp cut with a watery splash, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mizuchi_hit_tip",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Spear tip stabbing, a sharp piercing hit with a bright splash, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_mizuchi_counter_riposte",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Steel deflect clang turning into a rushing water swing, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_yamigama_hit_hook",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Hooked blade cutting, a sharp slice with a metal chain rattle, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_yamigama_hit_reap",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.7,
+    "hit": true,
+    "prompt": "Heavy curved blade slash, a deep tearing cut with a short metallic scrape, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_onikiri_hit_light",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Heavy cleaver chopping, a thick meaty impact with a metal clank, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_onikiri_hit_heavy",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.8,
+    "hit": true,
+    "prompt": "Massive iron blade smashing down, a crushing heavy impact with a fiery burst, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_onikiri_guard_crush",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.8,
+    "hit": true,
+    "prompt": "Giant blade grinding into steel, a metal crunch with sparks, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_iwakudaki_hit_blunt",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "War hammer striking, a massive punchy thud with cracking stone, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_iwakudaki_ground_slam",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 1.2,
+    "hit": true,
+    "prompt": "Hammer slammed into the ground, a huge boom with shattering rock debris, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_iwakudaki_counter_anvil",
+    "folder": "Weapons",
+    "takes": 1,
+    "seconds": 1,
+    "hit": false,
+    "prompt": "Deep anvil clang followed by a crushing hammer blow, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "wpn_tachi_hit_heavy",
+    "folder": "Weapons",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Long heavy sword slash impact, a deep powerful cut, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "hud_screen_crack",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Glass pane cracking, a sharp crisp fracture, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "hud_screen_shatter",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.5,
+    "hit": true,
+    "prompt": "Glass pane shattering into pieces, a loud bright crash with falling shards, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_cutin_freeze",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1,
+    "hit": false,
+    "prompt": "Sharp dramatic air whoosh into a deep heavy impact, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_legendary_prism",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.5,
+    "hit": false,
+    "prompt": "Shimmering crystal glass chord with sparkling high chimes, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_crimson_cut",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 0.7,
+    "hit": false,
+    "prompt": "Powerful sweeping sword whoosh with a fiery sizzle, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_crimson_finisher",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.8,
+    "hit": true,
+    "prompt": "Massive sword slash into a huge explosive boom, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_silent_stillness",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.2,
+    "hit": false,
+    "prompt": "Soft high crystal glass ring fading out, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_silent_draw",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Fast blade drawn from a scabbard, a sharp metal scrape and a razor swish, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_silent_lattice",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Crisp tiny blade slice with a glassy ring, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_silent_fall",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.8,
+    "hit": true,
+    "prompt": "Many quick blade slices landing at once, then a deep temple bell strike, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_swallow_charge",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1,
+    "hit": false,
+    "prompt": "Crackling electricity building up, a rising electric hum, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_swallow_bolt",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Fast electric zap slash, a crackling spark streak, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_swallow_raijin",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 2,
+    "hit": true,
+    "prompt": "Massive close lightning strike, a sharp thunder crack and a deep boom, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_hell_aura",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.2,
+    "hit": false,
+    "prompt": "Fire igniting, a roaring flame surge, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_hell_impact",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.8,
+    "hit": true,
+    "prompt": "Massive explosive blade impact with a fire blast, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_hell_pillar",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 1,
+    "hit": true,
+    "prompt": "Pillar of fire erupting from the ground, a roaring flame burst, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_water_gather",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.2,
+    "hit": false,
+    "prompt": "Swirling rushing water building up, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_water_dragon_burst",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.6,
+    "hit": false,
+    "prompt": "Huge wave of water bursting upward, a roaring water rush, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_water_coil_hit",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Heavy water splash impact, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_water_crash",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.8,
+    "hit": true,
+    "prompt": "Giant wave crashing down, a massive water slam, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_requiem_dark",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.2,
+    "hit": false,
+    "prompt": "Deep low dark whoosh, a hollow swelling wind, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_requiem_chains",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 0.8,
+    "hit": false,
+    "prompt": "Heavy metal chains rattling, whipping and snapping tight, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_requiem_clone_cut",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 0.6,
+    "hit": true,
+    "prompt": "Sharp curved blade slash, a fast dark swish into a crisp cut, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_earth_rise",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.5,
+    "hit": false,
+    "prompt": "Rumbling ground with rocks grinding and lifting, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_earth_smash",
+    "folder": "RageArts",
+    "takes": 1,
+    "seconds": 1.8,
+    "hit": true,
+    "prompt": "Huge ground shattering boom with breaking rock, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_earth_wave",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 1,
+    "hit": true,
+    "prompt": "Rolling rumble of cracking rock moving along the ground, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "art_shadows_cut",
+    "folder": "RageArts",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Quick dark air swish into a sharp blade cut, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "boss_raikon_thunder_strike",
+    "folder": "Boss",
+    "takes": 2,
+    "seconds": 1.5,
+    "hit": true,
+    "prompt": "Lightning bolt striking close, a sharp crack and a heavy boom, foley, close and dry, isolated sound effect, no voice, no vocals"
+  },
+  {
+    "key": "boss_raikon_spark",
+    "folder": "Boss",
+    "takes": 2,
+    "seconds": 0.5,
+    "hit": true,
+    "prompt": "Short crackling electric spark zap, foley, close and dry, isolated sound effect, no voice, no vocals"
+  }
+]

@@ -51,46 +51,56 @@ namespace Kage
             EffectCues.Register(DrawArcCue, (Vector2 p, in CueArgs a) => PlayDrawArc(a, false));
             EffectCues.Register(DrawArcReverseCue, (Vector2 p, in CueArgs a) => PlayDrawArc(a, true));
             EffectCues.Register(AirConeCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AirCone(Bone(a, B.HandF, p) + Vector2.right * a.owner.facing * 0.1f, a.owner.facing); });
-            EffectCues.Register(RingSparkCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.RingSpark(Bone(a, B.HandF, p), a.owner.facing); Sfx(SfxKind.Clang, 0.45f); });
+            EffectCues.Register(RingSparkCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.RingSpark(Bone(a, B.HandF, p), a.owner.facing); Sfx(SfxKind.Clang); });
             EffectCues.Register(WindSplitCue, PlayWindSplit);
             EffectCues.Register(FeintSmearCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(Chest(a, p) + Vector2.up * 0.15f, a.owner.facing); });
             EffectCues.Register(SkidCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.Skid(a.owner.Pos, a.owner.facing); });
-            EffectCues.Register(NeedleCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(Tip(a, p, 0.9f), a.owner.facing); Sfx(SfxKind.Slash, 0.4f); });
+            EffectCues.Register(NeedleCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(Tip(a, p, 0.9f), a.owner.facing); Sfx(SfxKind.Slash); });
             // phase 2
             EffectCues.Register(StaticCrossMarkCue, (Vector2 p, in CueArgs a) => V?.StaticCrossMark(p + Vector2.up * StaticCrossHeight, a.seconds));
-            EffectCues.Register(StaticCrossSnapCue, (Vector2 p, in CueArgs a) => { V?.StaticCrossSnap(p + Vector2.up * StaticCrossHeight); Sfx(SfxKind.Slash, 0.35f); });
+            EffectCues.Register(StaticCrossSnapCue, (Vector2 p, in CueArgs a) => { V?.StaticCrossSnap(p + Vector2.up * StaticCrossHeight); Sfx(SfxKind.Slash); });
             EffectCues.Register(VeeMarkCue, (Vector2 p, in CueArgs a) => { float f = Face(a); V?.VeeMark(p - Vector2.right * f * a.size.x * 0.5f, f, a.size.x, a.seconds); });
             EffectCues.Register(VeeStrikeCue, (Vector2 p, in CueArgs a) => { float f = Face(a); V?.VeeStrike(p - Vector2.right * f * a.size.x * 0.5f, f, a.size.x); });
             EffectCues.Register(RoosterCue, PlayRooster);
             EffectCues.Register(NeedleFanCue, (Vector2 p, in CueArgs a) => V?.NeedleFan(Tip(a, p, 1f), Face(a)));
             EffectCues.Register(GougeMarkCue, (Vector2 p, in CueArgs a) => V?.SparkLineMark(p - Vector2.right * 0.45f, p + Vector2.right * 0.45f, a.seconds));
-            EffectCues.Register(GougePillarCue, (Vector2 p, in CueArgs a) => { V?.GougePillar(p); Sfx(SfxKind.HitHeavy, 0.3f); });
+            EffectCues.Register(GougePillarCue, (Vector2 p, in CueArgs a) => { V?.GougePillar(p); Sfx(SfxKind.HitHeavy); });
             EffectCues.Register(AnchorFlightCue, PlayAnchorFlight);
             EffectCues.Register(AnchorLandCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AnchorLand(p, a.owner.Pos.y, Face(a)); });
             EffectCues.Register(AnchorArriveCue, PlayAnchorArrive);
             EffectCues.Register(AnchorRecallCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AnchorRecall(StateOf(a.owner).anchorAt, Bone(a, B.HandF, p)); });
-            EffectCues.Register(RadialSlashCue, (Vector2 p, in CueArgs a) => { V?.RadialSlash(p); Sfx(SfxKind.Slash, 0.5f); });
+            EffectCues.Register(RadialSlashCue, (Vector2 p, in CueArgs a) => { V?.RadialSlash(p); Sfx(SfxKind.Slash); });
             EffectCues.Register(VacuumBladeCue, (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Vacuum, true));
             EffectCues.Register(LowCrescentCue, (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Low, false));
             EffectCues.Register(XCrescentCue, (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.X, true));
             EffectCues.Register(CrescentEndCue, (Vector2 p, in CueArgs a) => V?.CrescentEnd(p));
             EffectCues.Register(ResidueCue, PlayResidue);
             // phase 3
-            EffectCues.Register(HiltSlamCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.HiltSlam(new Vector2(Tip(a, p, 1f).x, a.owner.Pos.y)); Sfx(SfxKind.Thud, 0.5f); });
+            EffectCues.Register(HiltSlamCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.HiltSlam(new Vector2(Tip(a, p, 1f).x, a.owner.Pos.y)); Sfx(SfxKind.Thud); });
             EffectCues.Register(CageCloudsCue, PlayCageClouds);
             EffectCues.Register(CageCue, PlayCage);
             EffectCues.Register(CageSliceCue, PlayCageSlice);
-            EffectCues.Register(CageShatterCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.CageShatter(CageFeet(a.owner)); Sfx(SfxKind.Clang, 0.4f); });
-            EffectCues.Register(ZenithColumnCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.ZenithColumn(a.owner.rig, a.owner.Pos, a.owner); Sfx(SfxKind.Whoosh, 0.45f); });
+            EffectCues.Register(CageShatterCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.CageShatter(CageFeet(a.owner)); Sfx(SfxKind.Clang); });
+            EffectCues.Register(ZenithColumnCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.ZenithColumn(a.owner.rig, a.owner.Pos, a.owner); Sfx(SfxKind.Whoosh); });
             EffectCues.Register(ZenithRingCue, (Vector2 p, in CueArgs a) => RaikonZenithRing.Play(a.owner, ZenithRingSeconds));
             EffectCues.Register(MeteorCue, PlayMeteor);
-            EffectCues.Register(DischargeCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.Discharge(a.owner.Pos); Sfx(SfxKind.HitHeavy, 0.45f); });
+            EffectCues.Register(DischargeCue, (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.Discharge(a.owner.Pos); Sfx(SfxKind.HitHeavy); });
             EffectCues.Register(MirageSplitCue, PlayMirageSplit);
             EffectCues.Register(MirageMarkCue, (Vector2 p, in CueArgs a) => { float f = Face(a); V?.MirageMark(p + new Vector2(-f * 0.6f, 0.35f), p + new Vector2(f * 0.6f, 1.5f), a.seconds); });
-            EffectCues.Register(MirageBurstCue, (Vector2 p, in CueArgs a) => { V?.MirageBurst(p); Sfx(SfxKind.Slash, 0.35f); });
+            EffectCues.Register(MirageBurstCue, (Vector2 p, in CueArgs a) => { V?.MirageBurst(p); Sfx(SfxKind.Slash); });
         }
 
-        static void Sfx(SfxKind k, float vol) => KageGame.I?.Audio?.Play(k, vol);
+        /// <summary>How hard his cue layers sound, inside the attack category: under his attacks and Kage's hits, never a parry's duck.</summary>
+        const float CueAccent = 0.55f;
+
+        /// <summary>A cue's sound, with the live crackle of his lightning (<c>boss_raikon_spark</c>, trimmed in the AudioMix) layered under it.</summary>
+        static void Sfx(SfxKind k)
+        {
+            var audio = KageGame.I != null ? KageGame.I.Audio : null;
+            if (audio == null) return;
+            audio.Play(k, SfxCategory.Attack, CueAccent);
+            audio.Play("boss_raikon_spark", CueAccent);
+        }
 
         static float Face(in CueArgs a) => a.owner != null ? a.owner.facing : a.dir.x < 0f ? -1f : 1f;
 
@@ -109,7 +119,7 @@ namespace Kage
             Vector2 from = reverse ? feet + new Vector2(f * 2.0f, 0.6f) : feet + new Vector2(f * -0.15f, 0.55f);
             Vector2 to = reverse ? feet + new Vector2(f * -0.1f, 1.6f) : feet + new Vector2(f * 2.0f, 1.45f);
             v.DrawArc(from, 2f * x - (from + to) * 0.5f, to);        // a quadratic through x at its middle
-            Sfx(SfxKind.SwordWhoosh, 0.4f);
+            Sfx(SfxKind.SwordWhoosh);
         }
 
         /// <summary>The cleave's wind-split, on the line the blade comes down, a metre in front of him.</summary>
@@ -135,7 +145,7 @@ namespace Kage
             if (Rooster.Count > 8) Rooster.Clear();
             v.RoosterTail(tip, a.owner.Pos.y, face, r.x, r.n % 3 == 2);
             Rooster[a.owner] = (tip.x, Time.time, r.n + 1);
-            if (r.n == 0) Sfx(SfxKind.SwordWhoosh, 0.35f);
+            if (r.n == 0) Sfx(SfxKind.SwordWhoosh);
         }
 
         /// <summary>The thrown tachi and its tether: they last while he is still in the throw (to the blink) or the recall's first frames.</summary>
@@ -146,7 +156,7 @@ namespace Kage
             var owner = a.owner;
             v.AnchorBlade(owner, a.follow, p, Face(a), owner.Pos.y, () =>
                 owner.state == FState.Attack && ((owner.move == ArcAnchor && owner.moveFrame < AnchorBlinkFrame) || (owner.move == ArcAnchorRecall && owner.moveFrame < 10)));
-            Sfx(SfxKind.Crescent, 0.45f);
+            Sfx(SfxKind.Crescent);
         }
 
         /// <summary>He arrived at the hilt: ghosts strung back along the tether to where he stood.</summary>
@@ -155,7 +165,7 @@ namespace Kage
             var v = V;
             if (v == null || a.owner == null || a.owner.move != ArcAnchor) return;
             v.TetherGhosts(a.owner.rig, StateOf(a.owner).blinkFrom, a.owner.Pos);
-            Sfx(SfxKind.Whoosh, 0.45f);
+            Sfx(SfxKind.Whoosh);
         }
 
         /// <summary>A wind crescent in flight; the wide swings also blow faint streaks across the screen's edges.</summary>
@@ -166,7 +176,7 @@ namespace Kage
             float face = Face(a), floor = a.owner != null ? a.owner.Pos.y : p.y - 1f;
             v.WindCrescent(a.follow, p, face, floor, kind);
             if (screenWind) v.ScreenWind(face, a.owner);
-            Sfx(SfxKind.Crescent, 0.4f);
+            Sfx(SfxKind.Crescent);
         }
 
         /// <summary>The X-crescent's residue along the floor, igniting from the near end as the crescent passes, for the residue's whole life.</summary>
@@ -213,7 +223,7 @@ namespace Kage
             v.CageSpears(feet, new Vector2(StateOf(a.owner).cageCentre, a.owner.Pos.y), (64 - 30) / 60f);
             v.BackdropFlash(0.12f, 0.35f);
             GameFeel.Shake(0.4f);
-            Sfx(SfxKind.HitHeavy, 0.5f);
+            Sfx(SfxKind.HitHeavy);
         }
 
         /// <summary>A chord's slice across the ring: the first rises, the second falls, so the two cross.</summary>
@@ -223,7 +233,7 @@ namespace Kage
             if (v == null || a.owner == null) return;
             var c = new Vector2(StateOf(a.owner).cageCentre, a.owner.Pos.y + 1.0f);
             v.CageSlice(c, CageChordAt + 0.25f, a.owner.moveFrame <= 52 ? 0.18f : -0.18f);
-            Sfx(SfxKind.Slash, 0.45f);
+            Sfx(SfxKind.Slash);
         }
 
         /// <summary>Seconds the zenith's ring lives: from the vanish (f14) to the crash (f38).</summary>
@@ -250,7 +260,7 @@ namespace Kage
             var ground = new Vector2(s.zenithX, s.zenithGround);
             Vector2 top = ThunderCloud.StrikeOver(s.zenithX, s.zenithGround, RaikonStorm.PowerOf(a.owner), a.owner, 2.2f);
             v.Meteor(top, ground);
-            Sfx(SfxKind.Whoosh, 0.5f);
+            Sfx(SfxKind.Whoosh);
         }
 
         /// <summary>The split and the decoy: the decoy holds to f26, dashes in to Kage's near side in 10 frames (no damage), and breaks into ash.</summary>
@@ -264,7 +274,7 @@ namespace Kage
             float by = to - a.owner.Pos.x;
             if (Mathf.Sign(by) != face || Mathf.Abs(by) < 1f) by = face * 1f;
             v.MirageDecoy(a.owner.rig, 10 / 60f, new Vector2(by, 0f), 10 / 60f);
-            Sfx(SfxKind.Whoosh, 0.4f);
+            Sfx(SfxKind.Whoosh);
         }
     }
 

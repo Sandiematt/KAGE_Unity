@@ -37,7 +37,7 @@ namespace Kage
             var look = RageArtLook.Moon;
             ArtHud?.CutIn(look.name.ToUpperInvariant(), look.kanji, RageArtCues.FormatCutInCaption(look, WeaponId), look.col, look.hot, 0.6f, look.legendary, look.deep);
             GameFeel.Punch(0.1f);
-            KageGame.I?.Audio?.Play(SfxKind.Ultimate, 1f);
+            CombatAudio?.Play("wpn_mumei_mikazuki_cast", SfxKind.Ultimate);
             return true;
         }
     }

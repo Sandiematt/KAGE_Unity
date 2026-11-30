@@ -23,7 +23,7 @@ namespace Kage
             SetFacing(Mathf.Sign(attacker.Pos.x - x), true);
             attacker.Stagger(24);
             StartMove(moves.counterSlash);
-            KageGame.I?.Audio?.Play(SfxKind.Counter, 1f);
+            CombatAudio?.Play("def_counter_catch", SfxKind.Counter);
         }
 
         /// <summary>A counter stance's catch (<see cref="MoveDef.counterFrontOnly"/>): a melee blow from an attacker in front of this fighter.</summary>
@@ -47,7 +47,7 @@ namespace Kage
             GameFeel.Shake(0.2f);
             rig.Flash(fxMain, 0.4f, 10f);
             StartMove(answer);
-            KageGame.I?.Audio?.Play(SfxKind.Counter, 0.9f);
+            CombatAudio?.Play("def_counter_catch", SfxKind.Counter);
         }
 
         /// <summary>The Crimson Crescent as data for the generic projectile (SAN-75): the numbers it always had.</summary>
@@ -70,7 +70,7 @@ namespace Kage
             p.y = Mathf.Max(p.y, 1.0f);
             Projectile.Spawn(ctx, this, CrescentProjectile, new Vector2(p.x, 1.05f), facing);
             GameFeel.Shake(0.1f);
-            KageGame.I?.Audio?.Play(SfxKind.Crescent, 0.9f);
+            CombatAudio?.Play("wpn_katana_crescent_cast", SfxKind.Crescent);
         }
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace Kage
             ctx?.Events.Publish(CombatEvent.RageArt(ctx.Clock.Frame, this, art));
             var look = RageArtLook.ForHud(art);
             ArtHud?.CutIn(look.name.ToUpperInvariant(), look.kanji, RageArtCues.FormatCutInCaption(look, WeaponId), look.col, look.hot, 0.72f, look.legendary, look.deep);
-            KageGame.I?.Audio?.Play(SfxKind.Ultimate, 1f);
+            CombatAudio?.Play("art_cutin_freeze", SfxKind.Ultimate);
         }
 
         void UltimateUpdate()
@@ -161,7 +161,7 @@ namespace Kage
                 opponent.Stagger(60);
                 GameFeel.Shake(0.18f);
                 GameFeel.Hitstop(3);
-                KageGame.I?.Audio?.Play(SfxKind.Slash, 0.8f);
+                CombatAudio?.Play("art_shadows_cut", SfxKind.Slash);
                 comboCount++;
             }
             if (f == 66)

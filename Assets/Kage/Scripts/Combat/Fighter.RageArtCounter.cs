@@ -109,7 +109,7 @@ namespace Kage
                 rig.Flash(fxMain, 0.4f, 10f);
             }
             StartMove(answer);
-            CombatAudio?.Play(SfxKind.Counter, 0.9f);
+            CombatAudio?.Play("def_rage_countered", SfxKind.Counter);       // the rage art choked off: never the reward chime
         }
 
         /// <summary>
