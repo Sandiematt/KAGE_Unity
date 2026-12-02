@@ -7,6 +7,8 @@ namespace Kage
     public struct CueArgs
     {
         public Fighter owner;
+        /// <summary>Later visual pulses of a charge share the first pulse's sound.</summary>
+        public bool muteSound;
         /// <summary>Facing or travel direction (x is the flip; a zero vector means right).</summary>
         public Vector2 dir;
         public float scale;
@@ -17,6 +19,8 @@ namespace Kage
         public float seconds;
         /// <summary>The floor box of a hazard cue, in metres.</summary>
         public Vector2 size;
+        /// <summary>The hit window a strike cue rides (Raikon's close-quarters set follows its blade or limb while the window runs).</summary>
+        public HitWindow window;
     }
 
     public delegate void CuePlayer(Vector2 pos, in CueArgs args);
@@ -39,6 +43,20 @@ namespace Kage
         public static event CueObserver Played;
 
         public static void Register(string cueId, CuePlayer player) => Players[cueId] = player;
+        /// <summary>Attach a bank key to a visual cue, using the fighter's combat audio context.</summary>
+        public static void Register(string cueId, string soundKey, CuePlayer player)
+        {
+            Register(cueId, (Vector2 pos, in CueArgs args) =>
+            {
+                if (!args.muteSound)
+                {
+                    var audio = args.owner != null ? args.owner.CombatAudio : KageGame.I?.Audio;
+                    audio?.Play(soundKey);
+                }
+                player(pos, args);
+            });
+        }
+
         public static void Unregister(string cueId) { Players.Remove(cueId); Warned.Remove(cueId); }
         public static bool IsRegistered(string cueId) => cueId != null && Players.ContainsKey(cueId);
 

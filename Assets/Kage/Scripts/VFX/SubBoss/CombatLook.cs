@@ -33,6 +33,12 @@ namespace Kage
         /// <summary>A blow of <paramref name="attacker"/>'s was guarded at <paramref name="p"/>. False: play the generic guard spark.</summary>
         public virtual bool Block(Fighter attacker, Vector2 p, Vector2 dir, HitWindow w) => false;
 
+        /// <summary>
+        /// A blow of <paramref name="attacker"/>'s opened its active frames: called on window <paramref name="w"/>'s first frame with the rig posed on it,
+        /// whether or not the blow lands, so a look can draw the strike itself (Raikon's close-quarters set). Nothing by default.
+        /// </summary>
+        public virtual void Strike(Fighter attacker, HitWindow w) { }
+
         static Dictionary<string, CombatLook> _looks;
 
         static void Ensure()

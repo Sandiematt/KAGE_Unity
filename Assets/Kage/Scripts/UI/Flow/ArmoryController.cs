@@ -47,7 +47,7 @@ namespace Kage
         /// <summary>Q / E and the shoulder buttons: the next or previous tab, stopping at the ends.</summary>
         public void StepTab(int dir)
         {
-            int t = Math.Max(0, Math.Min(2, (int)Tab + dir));
+            int t = Math.Max(0, Math.Min((int)ArmoryTab.Helmets, (int)Tab + dir));
             if ((ArmoryTab)t != Tab) SelectTab((ArmoryTab)t);
         }
 
@@ -60,7 +60,7 @@ namespace Kage
             var v = View;
             if (id == null || v.Tiles.All(t => t.Id != id)) return;
             selected = id;
-            if (Tab == ArmoryTab.Hairstyles && save.equipped.hairstyle != id)
+            if (v.Kind == GearKind.Hairstyles && save.equipped.hairstyle != id)
             {
                 GameRules.EquipItem(save, GearKind.Hairstyles, id);
                 persist(save);

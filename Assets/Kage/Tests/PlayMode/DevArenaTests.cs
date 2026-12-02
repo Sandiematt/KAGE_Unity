@@ -91,6 +91,7 @@ namespace Kage.Tests
             _game = new GameObject("KAGE");
             var game = _game.AddComponent<KageGame>();
             yield return null;
+            for (int i = 0; i < 10; i++) yield return null;       // past the build's long frames: the hold is timed on the frame clock
             var victim = game.enemy;
             var hurt = victim.GetComponentInChildren<Hurtbox>();
             var paint = System.Linq.Enumerable.First(victim.rig.Renderers, r => r.enabled && !r.name.EndsWith("_Rim")).transform;
@@ -103,13 +104,14 @@ namespace Kage.Tests
 
             // Move the fighter during the hold. Its painting stays at contact for the first rendered frame.
             victim.rb.interpolation = RigidbodyInterpolation2D.None;
-            victim.rb.position += Vector2.left;
+            victim.transform.position += Vector3.left;      // the transform, not the body: a body's move shows only after the next physics step
             Physics2D.SyncTransforms();
             yield return null;
             Assert.That(hurt.transform.position.x, Is.LessThan(hurtX - 0.7f));
             Assert.That(Vector2.Distance(paint.position, paintedAt), Is.LessThan(0.15f));
 
-            yield return new WaitForSecondsRealtime(0.2f);
+            float over = Time.unscaledTime + 0.2f;      // the frame clock the hold reads, not the wall clock
+            while (Time.unscaledTime < over) yield return null;
             yield return null;
             Assert.That(Vector2.Distance(paint.localPosition, rest), Is.LessThan(0.001f), "the artwork rejoins the skeleton");
         }

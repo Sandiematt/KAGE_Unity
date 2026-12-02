@@ -49,6 +49,7 @@ namespace Kage.Tests
             float end = Time.realtimeSinceStartup + seconds;
             while (!cond())
             {
+                StoryScenes.Skip(flow);
                 if (Time.realtimeSinceStartup > end) Assert.Fail("timed out waiting for " + what);
                 yield return null;
             }
@@ -95,13 +96,16 @@ namespace Kage.Tests
             flow.Send(MenuCommand.Submit);          // clicking the tile opens its card
             Assert.IsTrue(nav.Items.Single(i => i.key == "fight").interactable, "the Prologue is open on a fresh save");
 
-            nav.SetFocus("node:act1.stretch1");
+            // the map shows one chapter: Act I's with only its first road open (the Prologue is cleared)
+            flow.Controller.Save.cleared["prologue.1"] = true;
+            flow.Controller.SelectStage("act1.stretch1");
+            nav.SetFocus("node:act1.sub1");
             flow.Send(MenuCommand.Submit);
-            Assert.IsFalse(nav.Items.Single(i => i.key == "fight").interactable, "Act I waits for the Prologue");
-            nav.SetFocus("node:act1.stretch1");
+            Assert.IsFalse(nav.Items.Single(i => i.key == "fight").interactable, "Kuroe waits for the road before her");
+            nav.SetFocus("node:act1.sub1");
             flow.Send(MenuCommand.Submit);          // the locked stage's card is open: Enter must not open its loadout
             Assert.AreEqual(FlowScreen.Campaign, flow.Controller.Screen, "a locked stage can't be started");
-            Assert.AreEqual("act1.stretch1", flow.Controller.SelectedStage);
+            Assert.AreEqual("act1.sub1", flow.Controller.SelectedStage);
         }
 
         [UnityTest]
@@ -111,6 +115,7 @@ namespace Kage.Tests
             yield return null;
             flow.Controller.OpenCampaign();
             var nav = flow.Panel(FlowScreen.Campaign).Nav;
+            flow.Send(MenuCommand.Next);            // the map shows one chapter: on to Act I
             nav.SetFocus("node:act1.boss");
             flow.Send(MenuCommand.Submit);
             Assert.IsTrue(nav.Items.Single(i => i.key == "fight").interactable);
@@ -290,6 +295,8 @@ namespace Kage.Tests
 
             flow.Send(MenuCommand.Pause);
             flow.Send(MenuCommand.Down);
+            flow.Send(MenuCommand.Down);
+            Assert.AreEqual("controls", Focus);
             flow.Send(MenuCommand.Down);
             Assert.AreEqual("quit", Focus);
             flow.Send(MenuCommand.Submit);

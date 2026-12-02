@@ -276,12 +276,17 @@ namespace Kage
         {
             string style = Hairstyles.Resolve(id);
             rig.hairCentre = KageModel.P(862, 150);
-            rig.parts.Add(new PartDef
+            if (Hairstyles.HelmetTier(style) != null)
+                AddHelmet(rig, style);
+            else
             {
-                name = "Hair_" + style, bone = B.Head, order = 84, role = PartRole.Hair, soft = SoftKind.Hair,
-                hairTrailLength = style == "long_flowing" ? 0.82f : 0f,
-                polys = new List<(Vector2[], Color)>(Styles[style]), rim = false,
-            });
+                rig.parts.Add(new PartDef
+                {
+                    name = "Hair_" + style, bone = B.Head, order = 84, role = PartRole.Hair, soft = SoftKind.Hair,
+                    hairTrailLength = style == "long_flowing" ? 0.82f : 0f,
+                    polys = new List<(Vector2[], Color)>(Styles[style]), rim = false,
+                });
+            }
             // The original eye stays rigid while the locks move in the rig's wind field.
             foreach (var plane in KageSvg.Hair)
             {
@@ -291,6 +296,22 @@ namespace Kage
                 rig.parts.Add(new PartDef { name = "Eye", bone = B.Head, order = 96, role = PartRole.Eye,
                     pts = eye, color = Palette.Eye, rim = false, glow = 3.6f });
             }
+        }
+
+        static void AddHelmet(RigDef rig, string id)
+        {
+            var region = SvgRigData.Load("Art/HelmetProfiles").regions[id];
+            var planes = new List<(Vector2[], Color)>(region.polys.Count);
+            foreach (var (tone, outline) in region.polys)
+            {
+                var points = System.Array.ConvertAll(outline, pt => KageModel.P(pt.x, pt.y));
+                planes.Add((points, KMath.Hex(tone)));
+            }
+            rig.parts.Add(new PartDef
+            {
+                name = "Helmet_" + id, bone = B.Head, order = 84, role = PartRole.Metal,
+                polys = planes, rim = false,
+            });
         }
     }
 }

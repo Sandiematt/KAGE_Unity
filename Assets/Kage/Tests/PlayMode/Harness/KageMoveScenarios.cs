@@ -40,8 +40,8 @@ namespace Kage.Tests
         public static readonly string[] AllKageMoves =
         {
             "jab", "cross", "uppercut", "crouchPunch", "lunge", "kick1", "kick2", "axe", "sweep", "push",
-            "throwWhiff", "throw", "airKick", "airPunch", "airSlash", "roll", "backflip", "groundPound", "getUp", "getUpFront",
-            "iai", "risingMoon", "cleave", "airCleave", "shadowStep", "lowReap", "counterStance", "counterSlash", "crescent", Fighter.CrimsonMoon,
+            "throwWhiff", "throw", "airKick", "airPunch", "airSlash", "roll", "backflip", "groundPound", "getUp",
+            "iai", "risingMoon", "cleave", "airCleave", "shadowStep", "crownWheel", "tameCut", "counterStance", "counterSlash", "crescent", Fighter.CrimsonMoon,
         };
 
         static readonly (string name, float x, int frames, Action<ScriptedInput> script)[] Moves =
@@ -58,13 +58,14 @@ namespace Kage.Tests
             ("push", 0f, 100, s => s.Add(1, fwd: 1, buttons: "K")),
             ("airKick", 0f, 120, s => s.Add(10, fwd: 1, dy: 1).Add(1, buttons: "K")),
             ("airPunch", 0f, 120, s => s.Add(10, fwd: 1, dy: 1).Add(1, buttons: "P")),
-            ("airSlash", 0f, 120, s => s.Add(10, fwd: 1, dy: 1).Add(1, buttons: "S")),
+            ("airSlash", -1.1f, 120, s => s.Add(10, fwd: 1, dy: 1).Add(1, buttons: "S")),
             ("airCleave", 0f, 120, s => s.Add(10, fwd: 1, dy: 1).Add(1, dy: -1, buttons: "S")),
             ("roll", -0.4f, 90, s => s.Add(1, tapFwd: true)),
             ("backflip", 0f, 100, s => s.Add(1, tapBack: true)),
             ("iai_risingMoon_cleave", 0f, 160, s => s.Add(1, buttons: "S").Add(10).Add(1, buttons: "S").Add(10).Add(1, buttons: "S")),
             ("shadowStep", -0.6f, 110, s => s.Add(1, fwd: 1, buttons: "S")),
-            ("lowReap", 0f, 100, s => s.Add(1, dy: -1, buttons: "S")),
+            ("crownWheel", 0f, 100, s => s.Add(1, dy: -1, buttons: "S")),
+            ("tameCut", 0f, 110, s => s.Add(1, fwd: -1, buttons: "P")),
             ("counterStance", 0f, 90, s => s.Add(1, fwd: -1, buttons: "S")),
             ("crescent", -1.2f, 150, s => s.Add(1, buttons: "X")),
             ("crimsonMoon", 0f, 160, s => s.Add(1, dy: -1, buttons: "X")),
@@ -74,16 +75,19 @@ namespace Kage.Tests
         const float BagKageX = 0.95f, AiKageX = -0.37f, AiRoninX = 0.37f;
         const int BagWait = 4;
 
+        /// <summary>A full bar, but not for the Crescent: a full bar spends itself on the rage art on a plain Special press (Fighter.Attack.cs).</summary>
+        static float MeterFor(string name) => name == "crescent" ? 90f : 100f;
+
         public static IEnumerable<MoveScenario> All()
         {
             foreach (var (name, x, frames, script) in Moves)
                 yield return new MoveScenario
                 {
-                    name = name + "_vs_bag", foe = Foe.Bag, kageX = BagKageX + x, frames = frames, meter = 100f,
+                    name = name + "_vs_bag", foe = Foe.Bag, kageX = BagKageX + x, frames = frames, meter = MeterFor(name),
                     kage = s => script(s.Add(BagWait)),
                 };
             foreach (var (name, x, frames, script) in Moves)
-                yield return new MoveScenario { name = name + "_vs_ai", foe = Foe.Ai, kageX = AiKageX + x, roninX = AiRoninX, frames = frames, kage = script, meter = 100f };
+                yield return new MoveScenario { name = name + "_vs_ai", foe = Foe.Ai, kageX = AiKageX + x, roninX = AiRoninX, frames = frames, kage = script, meter = MeterFor(name) };
 
             // moves that need the Ronin to be (or do) something first
             yield return new MoveScenario
@@ -109,7 +113,7 @@ namespace Kage.Tests
             };
             yield return new MoveScenario
             {
-                name = "getUpFront_after_throw_vs_ai", foe = Foe.Scripted, kageX = -0.38f, roninX = 0.38f, frames = 220,
+                name = "getUp_after_throw_vs_ai", foe = Foe.Scripted, kageX = -0.38f, roninX = 0.38f, frames = 220,
                 ronin = s => s.Add(4).Add(1, fwd: 1, buttons: "P").Add(120),
             };
             yield return new MoveScenario

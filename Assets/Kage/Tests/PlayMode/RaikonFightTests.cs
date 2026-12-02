@@ -37,9 +37,29 @@ namespace Kage.Tests
 
         void OnCue(string id, Vector2 pos, in CueArgs a) { if (_current != null && a.owner == _current.Ronin) _cues.Add((_current.Ctx.Clock.Frame, id)); }
 
+        const string ClassicBoss = "raikon.san107";
+
+        /// <summary>
+        /// The boss data this kit was made for: the JS phases at 66 and 33 % (<see cref="BossDef.FromJs"/>). In the game no phase enables these four
+        /// abilities any more (the Lightning Ascendant's kit replaced them, docs/raikon-ascendant-vfx.md), but they stay registered in their slots.
+        /// </summary>
+        static CharacterDef Classic()
+        {
+            var b = BossDef.FromJs(Raikon.Id);
+            b.id = ClassicBoss;
+            BossCatalog.Register(b);
+            var d = CharacterCatalog.Get(Raikon.Id);
+            d.bossId = ClassicBoss;
+            d.aiSkill = 0f; d.groundSpeedMul = 1f; d.runInBeyond = 0f;      // the Ascendant's footwork and brain
+            return d;
+        }
+
+        [OneTimeTearDown]
+        public void RemoveClassic() => BossCatalog.Unregister(ClassicBoss);
+
         static HeadlessFight New(float kageX, float raikonX, Foe foe = Foe.Scripted)
         {
-            var f = new HeadlessFight(Seed, foe, kageX, raikonX, foeDef: CharacterCatalog.Get(Raikon.Id));
+            var f = new HeadlessFight(Seed, foe, kageX, raikonX, foeDef: Classic());
             f.Kage.maxHealth = f.Kage.health = 1e6f;
             return f;
         }

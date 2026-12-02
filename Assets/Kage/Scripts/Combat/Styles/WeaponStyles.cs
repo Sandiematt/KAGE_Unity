@@ -154,7 +154,7 @@ namespace Kage
             .Move(1, 5, 6.4f)
             .Hit(3, 7, new[] { HitPoint.Blade }, 13, HitLevel.Mid, new Vector2(2.4f, 1.4f), stun: 28, hitstop: 9, shake: 0.32f, heavy: true, radius: 0.1f)
             .Crit()
-            .Invuln(0, 4).NoPush(1, 8)
+            .Invuln(0, 4).NoPush(4, 8)      // the bodies still push apart up to the cut (frame 3): a counter drawn right after a close block went through the foe and missed
             .Fx(1, 9, FxKind.TrailBlade).Fx(1, 6, FxKind.AfterImage).Fx(4, 4, FxKind.SlashLine).Sword();
     }
 }

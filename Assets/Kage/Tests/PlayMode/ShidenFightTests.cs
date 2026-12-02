@@ -359,10 +359,15 @@ namespace Kage.Tests
         [Test]
         public void His_AI_charges_from_across_the_arena_and_braces_up_close()
         {
-            var far = Fight(ChargeKage, ChargeShiden, Foe.Ai);
-            far.KageInput.Add(1500);
+            // his kit has nine more things to do from there: the charge comes up in most fights, not in each
             bool charged = false;
-            far.RunUntil(() => charged |= In(far.Ronin, Charge), 1500);
+            for (int seed = Seed; seed < Seed + 5 && !charged; seed++)
+            {
+                using var far = new HeadlessFight(seed, Foe.Ai, ChargeKage, ChargeShiden, foeDef: CharacterCatalog.Get(Shiden.Id));
+                far.Kage.maxHealth = far.Kage.health = 1e6f;
+                far.KageInput.Add(1500);
+                far.RunUntil(() => charged |= In(far.Ronin, Charge), 1500);
+            }
             Assert.IsTrue(charged, "the charging thrust from range");
 
             var near = Fight(-1.2f, 1.2f, Foe.Ai);

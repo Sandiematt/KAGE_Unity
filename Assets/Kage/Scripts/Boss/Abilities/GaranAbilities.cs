@@ -23,7 +23,10 @@ namespace Kage
         public const string GedanComboId = "garan.gedanCombo", ShikoStompId = "garan.shikoStomp", BrokenPalmId = "garan.brokenPalm";
         public const string ShockId = "garan.stormFist.shock", ShikoSparkId = "garan.shikoStomp.spark";
 
-        public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId };
+        public const string HammerDropId = "garan.hammerDrop", FaultStepsId = "garan.faultSteps";
+        static MoveDef HammerDropMove, FaultStepsMove;
+
+        public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId };
 
         // ---- effect cues ----
         public const string ShockCue = "VFX_Anime_Ground_Crack";
@@ -36,10 +39,13 @@ namespace Kage
         public const string GedanKickCue = "VFX_Kage_GaranGedanKick";
         public const string ShikoLineMarkCue = "VFX_Kage_GaranShikoLineMark";
         public const string ShikoLineStrikeCue = "VFX_Kage_GaranShikoLineStrike";
+        public const string ChargeRushCue = "VFX_Kage_GaranChargeRush";
+        public const string ClinchSlamCue = "VFX_Kage_GaranClinchSlam";
 
         public static readonly string[] CueIds =
         {
             ShockCue, ScarChargeCue, PalmWaveCue, HeavyPalmWaveCue, ShikoChargeCue, ShikoStompCue, SeikenCue, GedanKickCue, ShikoLineMarkCue, ShikoLineStrikeCue,
+            ChargeRushCue, ClinchSlamCue,
         };
 
         // ---- constants of the JS ability code ----
@@ -108,6 +114,8 @@ namespace Kage
             Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.22f, whenOpen);
             Reg(ShikoStompId, ShikoStompMove, 10.0f, 0.65f, 2.5f, 0.20f, whenOpen);
             Reg(BrokenPalmId, BrokenPalmMove, 9.5f, 0f, 1.75f, 0.22f, whenOpen);
+            Reg(HammerDropId, HammerDropMove, 8.0f, 0f, 1.45f, 0.24f, whenOpen);
+            Reg(FaultStepsId, FaultStepsMove, 9.8f, 1.55f, 3.85f, 0.28f, whenOpen);
             Patterns();
         }
 
@@ -119,10 +127,12 @@ namespace Kage
         static void Patterns()
         {
             var t = SubBossTier.Garan;
-            t.Chain(GedanComboId, ShikoStompId, TsuppariId);
+            t.Chain(GedanComboId, HammerDropId, ShikoStompId, TsuppariId);
+            t.Chain(HammerDropId, ClinchId, GedanComboId);
             t.Chain(TsuppariId, ClinchId, StormFistId);
             t.Chain(ShikoStompId, BrokenPalmId, StormFistId);
-            t.Chain(StormFistId, ChargeId, GedanComboId);
+            t.Chain(StormFistId, FaultStepsId, ChargeId, GedanComboId);
+            t.Chain(FaultStepsId, ChargeId, HammerDropId);
             t.Chain(BrokenPalmId, ChargeId, TsuppariId);
         }
 
@@ -142,13 +152,39 @@ namespace Kage
             ShikoSparkLine = new HazardDef
             {
                 id = ShikoSparkId,
-                telegraphFrames = 13,
+                telegraphFrames = 13, withMove = true,
                 strikeFrames = 4,
                 size = new Vector2(1.55f, 0.5f),
                 hit = new HitWindow { dmg = Dmg(4), level = HitLevel.Mid, kb = new Vector2(1.6f, 2.4f), stun = 18, hitstop = 6, shake = 0.2f, postureMul = 0.5f },
                 telegraphCue = ShikoLineMarkCue,
                 strikeCue = ShikoLineStrikeCue,
             };
+
+            // A low shin check, then a conspicuous two-handed lift before the overhead.
+            var raised = P().Hip(-0.05f, -0.12f, 8f).Chest(16f).Feet(0.36f, -0.32f).HandN(0.16f, 1.95f).HandF(0.05f, 1.91f);
+            var hammer = P().Hip(0.14f, -0.34f, -12f).Chest(-32f).Feet(0.46f, -0.32f).HandN(0.76f, 0.85f).HandF(0.67f, 0.87f);
+            HammerDropMove = new MoveDef(HammerDropId, "Heel Check · Hammer Drop", 68)
+                .Key(8, Guard().LegN(76f, -96f, 12f))
+                .Key(16, Guard().Hip(0.08f, -0.2f, 12f).LegN(62f, -12f, 20f), Ease.OutExpo)
+                .Key(31, raised, Ease.OutQuad).Key(38, raised)
+                .Key(44, hammer, Ease.InCubic).Key(68, Guard(), Ease.InOutQuad)
+                .Move(12, 17, 2.2f).Move(39, 45, 3.0f)
+                .Hit(15, 19, LowShin, Dmg(4), HitLevel.Low, new Vector2(0.8f, 0f), radius: 0.17f)
+                .Hit(42, 46, BothFists, Dmg(9), HitLevel.Overhead, new Vector2(3.0f, 1.5f), stun: 24, hitstop: 8, heavy: true, radius: 0.19f)
+                .Cue(16, GedanKickCue).Cue(31, ScarChargeCue).Cue(44, HeavyPalmWaveCue)
+                .Fx(14, 20, FxKind.TrailFootN).Fx(41, 47, FxKind.TrailFist).Impulse(44, new Vector2(2f, -2.5f));
+
+            // Two planted steps mark consecutive strips of floor, leaving the inside open after the first rupture.
+            var kneeUp = Guard().Hip(-0.06f, -0.1f, 12f).LegN(120f, -75f, 10f).FootF(-0.22f, 0.14f);
+            var planted = Guard().Hip(0.08f, -0.34f, -6f).Chest(-18f).Feet(0.5f, -0.32f);
+            FaultStepsMove = new MoveDef(FaultStepsId, "Fault Steps", 78)
+                .Key(9, kneeUp).Key(22, planted, Ease.InCubic)
+                .Key(35, kneeUp, Ease.OutQuad).Key(49, planted, Ease.InCubic)
+                .Key(78, Guard(), Ease.InOutQuad)
+                .Hazard(9, ShikoSparkLine, 1.55f).HazardAlso(36, ShikoSparkLine, 3.12f)
+                .Cue(5, ShikoChargeCue).Cue(22, ShikoStompCue).Cue(32, ShikoChargeCue).Cue(49, ShikoStompCue)
+                .Fx(22, 22, FxKind.Dust).Fx(49, 49, FxKind.Dust)
+                .Impulse(22, new Vector2(0.6f, -2f)).Impulse(49, new Vector2(1f, -2.6f));
 
             // Kyokushin + Sumō Inside-Outside Blaster: Seiken body punch -> Harite guard slap -> Gedan Mawashi Geri low shin kick
             GedanComboMove = new MoveDef(GedanComboId, "Seiken · Gedan Mawashi", 72)
@@ -178,7 +214,7 @@ namespace Kage
                 .Move(21, 25, 1.5f)
                 .Hit(24, 28, LowShin, Dmg(8), HitLevel.Mid, new Vector2(2.8f, 1.8f), stun: 22, hitstop: 9, shake: 0.35f, heavy: true, radius: 0.2f, postureMul: 0.6f)
                 .Hazard(11, ShikoSparkLine, 1.55f)
-                .Cue(6, ShikoChargeCue).Cue(13, ShikoChargeCue).Cue(19, ShikoChargeCue).Cue(25, ShikoStompCue)
+                .Cue(6, ShikoChargeCue).Cue(13, ShikoChargeCue, sound: false).Cue(19, ShikoChargeCue, sound: false).Cue(25, ShikoStompCue)
                 .Fx(23, 28, FxKind.TrailFootN).Fx(25, 25, FxKind.Dust)
                 .Impulse(25, new Vector2(2.0f, -3.2f));
 
@@ -193,7 +229,7 @@ namespace Kage
                 .Move(23, 28, 4.0f)
                 .Hit(26, 30, Fist, Dmg(10), HitLevel.Mid, new Vector2(4.8f, 1.6f), stun: 26, hitstop: 10, shake: 0.42f, knockdown: true, heavy: true, radius: 0.18f,
                     postureMul: 0.85f)
-                .Cue(4, ScarChargeCue).Cue(10, ScarChargeCue).Cue(16, ScarChargeCue).Cue(22, ScarChargeCue).Cue(26, HeavyPalmWaveCue)
+                .Cue(4, ScarChargeCue).Cue(10, ScarChargeCue, sound: false).Cue(16, ScarChargeCue, sound: false).Cue(22, ScarChargeCue, sound: false).Cue(26, HeavyPalmWaveCue)
                 .Fx(25, 31, FxKind.TrailFist).Fx(26, 26, FxKind.Dust)
                 .Impulse(26, new Vector2(3.2f, 0.8f));
         }
@@ -212,7 +248,7 @@ namespace Kage
             var hazard = new HazardDef
             {
                 id = ShockId,
-                telegraphFrames = slam - 1,
+                telegraphFrames = slam - 1, withMove = true,
                 strikeFrames = Frames(shock.Life * js.ShockLife),
                 size = new Vector2(Metres(runPx + 2 * shock.R), Metres(2 * shock.R)),
                 hit = new HitWindow
@@ -235,7 +271,7 @@ namespace Kage
                 .Fx(2, land - 3, FxKind.ChargeDark).Fx(land - 8, land - 8, FxKind.Glint)
                 .Fx(land, land, FxKind.Dust).Fx(land, land, FxKind.Shockwave).Fx(slam - 2, land + 1, FxKind.TrailFist)
                 .Impulse(land, new Vector2(2.8f, -2.6f));
-            for (int f = 6; f < land - 4; f += 6) m.Cue(f, ScarChargeCue);
+            for (int f = 6; f < land - 4; f += 6) m.Cue(f, ScarChargeCue, sound: f == 6);
             return m;
         }
 
@@ -248,7 +284,8 @@ namespace Kage
             var crouch = P().Hip(0f, -0.44f, 2f).Chest(-30f).Head(22f).Feet(0.52f, -0.34f).HandN(0.44f, 0.46f, -80f).HandF(0.36f, 0.44f, -80f);
             var m = new MoveDef("garan.tsuppari", "Tsuppari", total)
                 .Key(tell - 6, crouch, Ease.OutQuad)
-                .Key(tell - 1, P().Hip(0f, -0.46f, 2f).Chest(-32f).Head(24f).Feet(0.52f, -0.34f).HandN(0.46f, 0.44f, -80f).HandF(0.38f, 0.42f, -80f));
+                .Key(tell - 1, P().Hip(0f, -0.46f, 2f).Chest(-32f).Head(24f).Feet(0.52f, -0.34f).HandN(0.46f, 0.44f, -80f).HandF(0.38f, 0.42f, -80f))
+                .Cue(6, ScarChargeCue);
             double jsSmall = PalmDmg, jsLast = LastPalmDmg;
             for (int i = 0; i < Palms; i++)
             {
@@ -285,7 +322,7 @@ namespace Kage
                 .Hit(tell, total, Body, Dmg(ChargeDmg), HitLevel.Mid, new Vector2(5.0f, 3.0f), stun: 34, hitstop: 14, shake: 0.6f,
                     knockdown: true, heavy: true, radius: 0.2f, postureMul: PostureMul(ChargeGb, ChargeDmg))
                 .Armour(0, total)
-                .Cue(12, ScarChargeCue).Cue(24, ScarChargeCue)
+                .Cue(12, ScarChargeCue).Cue(24, ScarChargeCue, sound: false).Cue(tell, ChargeRushCue)
                 .Fx(tell, total, FxKind.AfterImage).Fx(tell, tell, FxKind.Dust);
             m.onContact = new MoveDef("garan.chargeStop", "Charge", Frames(ChargeStop))
                 .Key(10, P().Hip(-0.04f, -0.24f, 8f).Chest(10f).Head(-4f).Feet(0.46f, -0.3f).HandN(0.5f, 1.1f, 10f).HandF(0.4f, 1.02f, 10f), Ease.OutQuad)
@@ -318,6 +355,7 @@ namespace Kage
                 .Key(release + recovery, Guard(), Ease.InOutQuad)
                 .Move(1, to, 1.6f)
                 .Armour(0, release)
+                .Cue(release, ClinchSlamCue)
                 .Fx(release, release, FxKind.Dust).Fx(release, release, FxKind.Shockwave);
             m.isThrow = true;
             m.grabFrame = from;
@@ -338,16 +376,18 @@ namespace Kage
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(ShockCue, PlayShock);
-            EffectCues.Register(ScarChargeCue, PlayScarCharge);
-            EffectCues.Register(PalmWaveCue, (Vector2 p, in CueArgs a) => PlayPalmWave(p, a, false));
-            EffectCues.Register(HeavyPalmWaveCue, (Vector2 p, in CueArgs a) => PlayPalmWave(p, a, true));
-            EffectCues.Register(ShikoChargeCue, PlayShikoCharge);
-            EffectCues.Register(ShikoStompCue, PlayShikoStomp);
-            EffectCues.Register(SeikenCue, PlaySeiken);
-            EffectCues.Register(GedanKickCue, PlayGedanKick);
+            EffectCues.Register(ShockCue, "boss_garan_palm_shock", PlayShock);
+            EffectCues.Register(ScarChargeCue, "boss_garan_charge_earth", PlayScarCharge);
+            EffectCues.Register(PalmWaveCue, "boss_garan_palm_wave", (Vector2 p, in CueArgs a) => PlayPalmWave(p, a, false));
+            EffectCues.Register(HeavyPalmWaveCue, "boss_garan_palm_shock", (Vector2 p, in CueArgs a) => PlayPalmWave(p, a, true));
+            EffectCues.Register(ShikoChargeCue, "boss_garan_charge_earth", PlayShikoCharge);
+            EffectCues.Register(ShikoStompCue, "boss_garan_shiko_stomp", PlayShikoStomp);
+            EffectCues.Register(SeikenCue, "boss_garan_seiken", PlaySeiken);
+            EffectCues.Register(GedanKickCue, "boss_garan_gedan", PlayGedanKick);
             EffectCues.Register(ShikoLineMarkCue, (Vector2 p, in CueArgs a) => Vfx.I?.GaranFissureMark(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f, a.seconds));
-            EffectCues.Register(ShikoLineStrikeCue, (Vector2 p, in CueArgs a) => Vfx.I?.GaranFissureStrike(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f));
+            EffectCues.Register(ShikoLineStrikeCue, "boss_garan_fissure", (Vector2 p, in CueArgs a) => Vfx.I?.GaranFissureStrike(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f));
+            EffectCues.Register(ChargeRushCue, "boss_garan_charge_rush", PlayChargeRush);
+            EffectCues.Register(ClinchSlamCue, "boss_garan_clinch_slam", PlayClinchSlam);
         }
 
         static float Facing(in CueArgs a) => a.owner != null ? a.owner.facing : (a.dir.x >= 0f ? 1f : -1f);
@@ -355,7 +395,7 @@ namespace Kage
         static Vector2 Hand(in CueArgs a, B hand, Vector2 fallback) => a.owner != null && a.owner.rig != null ? a.owner.rig.World(hand, Vector2.zero) : fallback;
 
         /// <summary>The Storm Fist shock: a fissure races from his fists along the floor across the hazard, rock spouting at its head.</summary>
-        static void PlayShock(Vector2 pos, in CueArgs a)
+        internal static void PlayShock(Vector2 pos, in CueArgs a)
         {
             var v = Vfx.I;
             if (v == null) return;
@@ -401,6 +441,24 @@ namespace Kage
             float face = Facing(a);
             Vector2 ground = a.owner != null ? a.owner.Pos + Vector2.right * (face * 0.55f) : pos;
             Vfx.I?.GaranLowKick(ground, face);
+        }
+
+        static void PlayChargeRush(Vector2 pos, in CueArgs a)
+        {
+            float face = Facing(a);
+            Vector2 origin = a.owner != null ? a.owner.Pos : pos;
+            Vfx.I?.GaranChargeRush(origin, face, Stormbroken(a));
+            GameFeel.Shake(0.22f);
+        }
+
+        static void PlayClinchSlam(Vector2 pos, in CueArgs a)
+        {
+            var v = Vfx.I;
+            if (v == null) return;
+            float face = Facing(a);
+            Vector2 at = a.owner != null ? a.owner.Pos + new Vector2(-face * 0.65f, 0f) : pos;
+            v.GaranGroundSlam(at, 0.55f, Stormbroken(a));
+            GameFeel.Shake(0.32f);
         }
     }
 }

@@ -17,8 +17,8 @@ namespace Kage.Tests
     /// <list type="bullet">
     /// <item><b>Starter Kage</b>, every stage on its own, three seeds each: the loadout of a fresh save. This is the honest table: it logs
     /// how often each stage's bot clears it and how long it takes, and asserts only that nothing softlocks.</item>
-    /// <item><b>The campaign in order through the flow</b> (<see cref="FlowController.FinishStage"/> into a save on disk): the Prologue and the
-    /// sub-bosses with the starter Kage, the stretches with the boosted Kage the road tests use (<see cref="StretchFight.StrongKage"/>:
+    /// <item><b>The campaign in order through the flow</b> (<see cref="FlowController.FinishStage"/> into a save on disk): the Prologue with the starter
+    /// Kage, the bosses with the gear owned by then and 20 times the health (their harder tiers beat these bots), the stretches with the boosted Kage the road tests use (<see cref="StretchFight.StrongKage"/>:
     /// damage x4, health x20), because the stretch bot is the AI playing Kage and a group of regular foes beats the starter Kage (see the
     /// first table). It shows that stages open in order, every stage's world is playable to its end and the rewards land.</item>
     /// </list>
@@ -173,7 +173,7 @@ namespace Kage.Tests
                     Run run = null;
                     for (int attempt = 1; attempt <= Attempts; attempt++)
                     {
-                        run = Play(id, 108 + attempt, boostRoads: true, bossKage: IsFight(id) ? PacingKit.LoadoutOf(id).Kage.Clone() : null);   // SAN-110: the gear a player owns by then (PacingKit), not the starter loadout
+                        run = Play(id, 108 + attempt, boostRoads: true, bossKage: IsFight(id) ? PacingKit.Helped(PacingKit.LoadoutOf(id).Kage) : null);   // SAN-110: the gear a player owns by then (PacingKit), not the starter loadout
                         attempts[id] = attempt;
                         Debug.Log($"SAN-109 bot run (attempt {attempt}): " + run.Line);
                         AssertNoSoftlock(run);
@@ -188,7 +188,7 @@ namespace Kage.Tests
                     flow.ContinueFromResults();
                 }
 
-                var sb = new StringBuilder("SAN-109 campaign bot run in order, a lost stage retried up to " + Attempts + " times (Prologue and sub-bosses: starter Kage; stretches: boosted Kage):\n");
+                var sb = new StringBuilder("SAN-109 campaign bot run in order, a lost stage retried up to " + Attempts + " times (Prologue: starter Kage; bosses: the gear owned by then and x20 health; stretches: boosted Kage):\n");
                 foreach (var r in runs) sb.AppendLine($"  {r.Line}  [attempts: {attempts[r.Stage]}]");
                 sb.AppendLine($"  stages cleared in order: {runs.Count(r => r.Won)}/{Order.Length}");
                 Debug.Log(sb.ToString());

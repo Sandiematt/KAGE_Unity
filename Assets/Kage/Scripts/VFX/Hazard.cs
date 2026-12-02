@@ -11,6 +11,11 @@ namespace Kage
         /// <summary>Frames the ground mark shows with no hit.</summary>
         public int telegraphFrames;
         /// <summary>
+        /// The strike belongs to a frame of the move that lays it (Storm Fist's shock with the slam): the telegraph is counted in the move's frames, so a
+        /// boss that plays its moves faster (<see cref="PhaseDef.moveRateMul"/>) still strikes with the blow. Off: telegraphFrames is fight frames.
+        /// </summary>
+        public bool withMove;
+        /// <summary>
         /// For this many of the first frames the hazard follows its owner's current target along the floor (SAN-107: Skyfall's mark follows Kage while the
         /// storm gathers, then locks). 0 = it stays where it was laid.
         /// </summary>
@@ -42,6 +47,8 @@ namespace Kage
         public HazardPhase Phase { get; private set; }
         public bool Alive => Phase != HazardPhase.Done;
         public int Age { get; private set; }
+        /// <summary>Fight frames this one warns for: the def's, or fewer when the move that laid it plays faster (<see cref="HazardDef.withMove"/>).</summary>
+        public int TelegraphFrames { get; private set; }
         /// <summary>The floor box in world space.</summary>
         public Vector2 Centre { get; private set; }
 
@@ -50,7 +57,10 @@ namespace Kage
         static readonly List<IHittable> TargetTmp = new();
 
         /// <summary>Creates a hazard standing on <paramref name="groundPoint"/>; the telegraph starts at once.</summary>
-        public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint)
+        public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint) => Spawn(ctx, owner, def, groundPoint, def.telegraphFrames);
+
+        /// <summary>The same with its own telegraph, in fight frames (<see cref="HazardDef.withMove"/>).</summary>
+        public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint, int telegraph)
         {
             var go = new GameObject("Hazard_" + def.id) { layer = PhysicsLayers.Hazard };
             go.transform.SetParent(owner.transform.parent, false);    // the fight root
@@ -60,19 +70,20 @@ namespace Kage
             col.size = def.size;
             col.offset = new Vector2(0f, def.size.y * 0.5f);
             var h = go.AddComponent<Hazard>();
-            h.Init(ctx, owner, def, groundPoint);
+            h.Init(ctx, owner, def, groundPoint, telegraph);
             return h;
         }
 
-        void Init(FightContext ctx, Fighter owner, HazardDef def, Vector2 ground)
+        void Init(FightContext ctx, Fighter owner, HazardDef def, Vector2 ground, int telegraph)
         {
+            TelegraphFrames = telegraph;
             Ctx = ctx; Owner = owner; Def = def;
             Centre = ground + new Vector2(0f, def.size.y * 0.5f);
-            Phase = def.telegraphFrames > 0 ? HazardPhase.Telegraph : HazardPhase.Strike;
+            Phase = telegraph > 0 ? HazardPhase.Telegraph : HazardPhase.Strike;
             ctx.Hazards.Add(this);
             EffectCues.Play(def.telegraphCue, ground, new CueArgs
             {
-                owner = owner, scale = 1f, follow = transform, size = def.size, seconds = def.telegraphFrames / 60f,
+                owner = owner, scale = 1f, follow = transform, size = def.size, seconds = telegraph / 60f,
             });
         }
 
@@ -88,7 +99,7 @@ namespace Kage
             if (!Ctx.Clock.Advances(Owner)) return;
             Age++;
             if (Age <= Def.followFrames && Owner.TryHazardFollowX(out float fx)) MoveTo(fx);
-            int telegraph = Def.telegraphFrames;
+            int telegraph = TelegraphFrames;
             if (Age <= telegraph) return;
             if (Age == telegraph + 1)
             {

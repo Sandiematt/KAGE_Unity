@@ -495,13 +495,17 @@ namespace Kage.Tests
             var go = Stood(out var rig);
             try
             {
-                var at = Bones.Select(b => b.part).ToDictionary(n => n, n => go.GetComponentsInChildren<MeshFilter>().First(m => m.name == n).sharedMesh.vertices);
-                for (int i = 0; i < 20; i++) { rig.Apply(PoseLib.Stance()); rig.Secondary(1f / 60f, Vector2.zero); }
-                float Moved(string n)
+                var meshes = Bones.Select(b => b.part).ToDictionary(n => n, n => go.GetComponentsInChildren<MeshFilter>().First(m => m.name == n).sharedMesh);
+                var at = meshes.ToDictionary(kv => kv.Key, kv => kv.Value.vertices);
+                var most = meshes.Keys.ToDictionary(n => n, n => 0f);
+                // one whole wave (2 pi / 1.2 = 5.2 s): a shorter look can catch a piece as it turns back, nearly still
+                for (int i = 0; i < 320; i++)
                 {
-                    var now = go.GetComponentsInChildren<MeshFilter>().First(m => m.name == n).sharedMesh.vertices;
-                    return now.Select((v, k) => (v - at[n][k]).magnitude).Max();
+                    rig.Apply(PoseLib.Stance()); rig.Secondary(1f / 60f, Vector2.zero);
+                    if (i % 8 != 7) continue;
+                    foreach (var n in at.Keys) most[n] = Mathf.Max(most[n], meshes[n].vertices.Select((v, k) => (v - at[n][k]).magnitude).Max());
                 }
+                float Moved(string n) => most[n];
                 foreach (var (name, _) in Soft) Assert.Greater(Moved(name), 0.002f, name + " sways while he stands still");
                 Assert.Greater(Moved("Cape"), Moved("Skirt"), "the light cape waves more than the heavy haidate");
                 foreach (var r in new[] { "Hat", "Torso", "SodeN", "Tachi_Blade", "BootN" }) Assert.AreEqual(0f, Moved(r), 1e-6f, r + " is rigid");

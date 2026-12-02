@@ -265,6 +265,7 @@ namespace Kage
                 return;
             }
             if (TryAbility(self, dist)) return;
+            if (MakeRoomForKit(self, dist, wallBehind)) return;          // a whole-kit phase spaces itself for the ability it has still to show
 
             if (p.ranged)
             {
@@ -418,34 +419,77 @@ namespace Kage
         {
             var ids = self.AbilityIds;
             if (ids.Count == 0 || self.Busy) return false;
+            bool kit = ShowsWholeKit(self);
             _abilityPick.Clear();
             for (int i = 0; i < ids.Count; i++)
             {
                 var a = AbilityCatalog.Get(ids[i]);
-                if (a == null || a.reactive || a.escapeAfterHits > 0 || !self.AbilityReady(i + 1) || dist < a.range.x || dist > a.range.y) continue;
-                if (a.when != null && !a.when(self, self.opponent)) continue;
+                if (a == null || !self.AbilityReady(i + 1) || dist < KitNear(self, a) || dist > a.range.y) continue;
+                if (a.reactive || a.escapeAfterHits > 0)
+                {
+                    // a reaction or an escape answers its own situation (ReactiveAbility, Fighter.TryEscapeAbility); a whole-kit phase also throws one
+                    // that has not come up, once the phase has given it time to (AiTuning.kitGraceFrames)
+                    if (!kit || self.AbilitySeen(a.id) || self.FramesWithAbilities < T.kitGraceFrames) continue;
+                }
+                else if (a.when != null && !a.when(self, self.opponent)) continue;
                 _abilityPick.Add(i + 1);
             }
             if (_abilityPick.Count == 0) return false;
-            int slot = PickWeighted(ids);
+            int slot = PickWeighted(self, ids, kit);
             var d = AbilityCatalog.Get(ids[slot - 1]);
-            if (R() >= d.chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return false;
+            bool unseen = kit && !self.AbilitySeen(d.id);
+            if (!unseen && R() >= d.chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return false;      // one the phase has not shown is never passed over
             _plan.Clear(); _curLeft = 0;
             Enqueue(1, 0, 0, Btn.None, ability: slot);
             _comboLeft = 0;
             return true;
         }
 
+        /// <summary>The fighter's boss phase shows its whole kit (<see cref="PhaseDef.showWholeKit"/>).</summary>
+        static bool ShowsWholeKit(Fighter self) => self.Phases != null && self.Phases.Current != null && self.Phases.Current.showWholeKit;
+
         /// <summary>
-        /// One of <see cref="_abilityPick"/>'s slots: uniformly (one draw, as before) when every candidate weighs 1, else by <see cref="AbilityDef.weight"/>.
+        /// The near end of <paramref name="a"/>'s band: its own, or, in a whole-kit phase that has run its grace and has not played it yet,
+        /// <see cref="AiTuning.kitNearFloor"/> when that is nearer.
         /// </summary>
-        int PickWeighted(IReadOnlyList<string> ids)
+        float KitNear(Fighter self, AbilityDef a)
         {
+            if (!ShowsWholeKit(self) || self.AbilitySeen(a.id) || self.FramesWithAbilities < T.kitGraceFrames) return a.range.x;
+            return Mathf.Min(a.range.x, T.kitNearFloor);
+        }
+
+        /// <summary>A whole-kit phase still has an ability to show that could start now (enabled and ready; a reaction or escape only after the grace).</summary>
+        bool KitLeft(Fighter self)
+        {
+            if (!ShowsWholeKit(self)) return false;
+            var ids = self.AbilityIds;
+            for (int i = 0; i < ids.Count; i++)
+            {
+                var a = AbilityCatalog.Get(ids[i]);
+                if (a == null || self.AbilitySeen(a.id) || !self.AbilityReady(i + 1)) continue;
+                if ((a.reactive || a.escapeAfterHits > 0) && self.FramesWithAbilities < T.kitGraceFrames) continue;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// One of <see cref="_abilityPick"/>'s slots: uniformly (one draw, as before) when every candidate weighs 1, else by <see cref="AbilityDef.weight"/>,
+        /// times <see cref="AiTuning.kitUnseenWeight"/> for one a whole-kit phase has not played yet.
+        /// </summary>
+        int PickWeighted(Fighter self, IReadOnlyList<string> ids, bool kit)
+        {
+            float Weight(int s)
+            {
+                var a = AbilityCatalog.Get(ids[s - 1]);
+                float w = Mathf.Max(0f, a.weight);
+                return kit && !self.AbilitySeen(a.id) ? w * T.kitUnseenWeight : w;
+            }
             float total = 0f;
             bool weighted = false;
             foreach (var s in _abilityPick)
             {
-                float w = Mathf.Max(0f, AbilityCatalog.Get(ids[s - 1]).weight);
+                float w = Weight(s);
                 total += w;
                 if (!Mathf.Approximately(w, 1f)) weighted = true;
             }
@@ -453,10 +497,43 @@ namespace Kage
             float r = R() * total;
             foreach (var s in _abilityPick)
             {
-                r -= Mathf.Max(0f, AbilityCatalog.Get(ids[s - 1]).weight);
+                r -= Weight(s);
                 if (r < 0f) return s;
             }
             return _abilityPick[_abilityPick.Count - 1];
+        }
+
+        /// <summary>
+        /// A whole-kit phase (<see cref="PhaseDef.showWholeKit"/>) with an ability still to show that is ready but out of its distance band: step back to
+        /// make room for a ranged one (never into a wall), or close in for a close one. True when it planned the step. Nothing when one is in its band
+        /// (<see cref="TryAbility"/> takes that one) or none is ready.
+        /// </summary>
+        bool MakeRoomForKit(Fighter self, float dist, bool wallBehind)
+        {
+            if (!ShowsWholeKit(self)) return false;
+            var ids = self.AbilityIds;
+            bool needRoom = false, needClose = false;
+            for (int i = 0; i < ids.Count; i++)
+            {
+                var a = AbilityCatalog.Get(ids[i]);
+                if (a == null || self.AbilitySeen(a.id) || !self.AbilityReady(i + 1)) continue;
+                if ((a.reactive || a.escapeAfterHits > 0) && self.FramesWithAbilities < T.kitGraceFrames) continue;
+                float near = KitNear(self, a);
+                if (dist >= near && dist <= a.range.y) return false;
+                if (dist < near) needRoom = true; else needClose = true;
+            }
+            if (needRoom && !wallBehind)
+            {
+                if (R() < 0.5f) Backflip(false);
+                else Enqueue(16 + N(10), -1, 0, Btn.None);
+                return true;
+            }
+            if (needClose)
+            {
+                Enqueue(8 + N(6), 1, 0, Btn.None);
+                return true;
+            }
+            return false;
         }
 
         // ---------------------------------------------------------------- boss strings
@@ -504,6 +581,8 @@ namespace Kage
             if (from.chainIf != null && !from.chainIf(_chainLast)) return false;
             if (R() >= (from.chainChance != null ? from.chainChance(self) : 0.6f)) return false;
             var ids = self.AbilityIds;
+            bool kitLeft = KitLeft(self);
+            int pick = 0;
             foreach (var id in from.chain)
             {
                 int s = IndexOf(ids, id) + 1;
@@ -511,12 +590,15 @@ namespace Kage
                 if (s <= 0 || a == null || !self.AbilityReady(s)) continue;
                 if (dist < a.range.x - ChainRangeSlack || dist > a.range.y + ChainRangeSlack) continue;
                 if (a.when != null && !a.when(self, opp)) continue;
-                _chainSlot = s;
-                _chainWait = Mathf.Max(1, from.chainBeat != null ? from.chainBeat(self) : 8);
-                _plan.Clear(); _curLeft = 0;
-                return true;
+                if (!kitLeft || !self.AbilitySeen(a.id)) { pick = s; break; }       // a whole-kit phase takes a follow-up it has not shown first
+                if (pick == 0) pick = s;
             }
-            return false;
+            // with abilities still to show and none of them on this string, the string waits: the decision picks one (or makes room for it)
+            if (pick == 0 || (kitLeft && self.AbilitySeen(ids[pick - 1]))) return false;
+            _chainSlot = pick;
+            _chainWait = Mathf.Max(1, from.chainBeat != null ? from.chainBeat(self) : 8);
+            _plan.Clear(); _curLeft = 0;
+            return true;
         }
 
         /// <summary>How far outside a follow-up's distance band a string still takes it, metres.</summary>

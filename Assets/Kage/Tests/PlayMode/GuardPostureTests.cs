@@ -209,7 +209,7 @@ namespace Kage.Tests
             f.Kage.ReceiveHit(Incoming(f.Ronin, HitLevel.Mid, dmg: 6));
             Assert.AreEqual(6f * T.blockPostureFactor, f.Kage.Posture, 1e-4f);
             Assert.AreEqual(6f * T.blockPostureFactor, f.Kage.LastPostureTaken, 1e-4f);
-            f.Run(20);
+            f.Run(60);      // past the guard-pressure string (docs/combat-flow.md), so the second blow fills no extra
             float before = f.Kage.Posture;
             f.Kage.ReceiveHit(Incoming(f.Ronin, HitLevel.Mid, dmg: 4, postureMul: 2f));
             Assert.AreEqual(before + 4f * T.blockPostureFactor * 2f, f.Kage.Posture, 1e-4f, "HitWindow.postureMul multiplies it");

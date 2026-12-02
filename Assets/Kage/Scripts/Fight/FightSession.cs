@@ -64,7 +64,7 @@ namespace Kage
         readonly Fighter _player;
         readonly IReadOnlyList<Fighter> _foes;
         readonly string _stageId;
-        bool _koHandled, _beatShown;
+        bool _koHandled, _beatShown, _beatSilent;
 
         public FightFormat Format { get; }
         public Stage State { get; private set; } = Stage.Intro;
@@ -107,11 +107,16 @@ namespace Kage
             StartRound();
         }
 
-        /// <summary>Begins the intro of the current round (<see cref="Round"/> is not changed).</summary>
-        public void StartRound()
+        /// <summary>
+        /// Begins the intro of the current round (<see cref="Round"/> is not changed). <paramref name="titleCardSound"/> false keeps this
+        /// intro's beat silent: a fight entered through the loading screen has had its sound in the loading bar's brush stroke, and the
+        /// title card's gong would land right on top of it as the stroke lifts.
+        /// </summary>
+        public void StartRound(bool titleCardSound = true)
         {
             _koHandled = false;
             _beatShown = false;
+            _beatSilent = !titleCardSound;
             RoundWinner = null;
             State = Stage.Intro;
             StateTime = 0f;
@@ -129,7 +134,7 @@ namespace Kage
             switch (State)
             {
                 case Stage.Intro:
-                    if (!_beatShown && StateTime > IntroBeatTime) { _beatShown = true; _ctx?.Audio?.Play("hud_title_card"); IntroBeat?.Invoke(); }
+                    if (!_beatShown && StateTime > IntroBeatTime) { _beatShown = true; if (!_beatSilent) _ctx?.Audio?.Play("hud_title_card"); IntroBeat?.Invoke(); }
                     if (StateTime > IntroTime)
                     {
                         _player.BeginFight();

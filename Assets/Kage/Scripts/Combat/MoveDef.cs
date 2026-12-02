@@ -160,7 +160,7 @@ namespace Kage
         public ProjectileDef projectile;
         public Vector2 projectileFrom;
         /// <summary>Effect cues (ADR-0007) the move plays on a frame where the fighter stands (Kocho's glint).</summary>
-        public readonly List<(int frame, string cue)> cues = new();
+        public readonly List<(int frame, string cue, bool sound)> cues = new();
 
         // ---- the brace (SAN-106, Shiden; Fighter.MoveHooks.cs). Off by default. ----
         /// <summary>
@@ -386,7 +386,7 @@ namespace Kage
         /// <summary>Throws <paramref name="def"/> on <paramref name="frame"/> from <paramref name="from"/> (metres ahead, up) (SAN-105).</summary>
         public MoveDef Throw(int frame, ProjectileDef def, Vector2 from) { projectileFrame = frame; projectile = def; projectileFrom = from; return this; }
         /// <summary>Plays effect cue <paramref name="id"/> on <paramref name="frame"/> (SAN-105).</summary>
-        public MoveDef Cue(int frame, string id) { cues.Add((frame, id)); return this; }
+        public MoveDef Cue(int frame, string id, bool sound = true) { cues.Add((frame, id, sound)); return this; }
         /// <summary>A brace from <paramref name="from"/> to <paramref name="to"/> (SAN-106; see <see cref="braceFrom"/>).</summary>
         public MoveDef Brace(int from, int to, float trigger, MoveDef answer, System.Func<Fighter, Fighter, bool> when)
         {

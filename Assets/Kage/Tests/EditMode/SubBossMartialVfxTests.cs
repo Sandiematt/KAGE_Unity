@@ -87,7 +87,7 @@ namespace Kage.Tests
                 .Concat(HisameAbilities.ExtraIds)
                 .Concat(ShidenAbilities.ExtraIds)
                 .ToArray();
-            Assert.AreEqual(13, allExtra.Length);
+            Assert.AreEqual(21, allExtra.Length);
             foreach (var id in allExtra)
             {
                 var a = AbilityCatalog.Get(id);
@@ -103,6 +103,31 @@ namespace Kage.Tests
                 .Concat(ShidenAbilities.CueIds);
             foreach (var cue in cueIds)
                 Assert.IsTrue(EffectCues.IsRegistered(cue), cue + " is registered in EffectCues");
+        }
+
+        [TestCase(Kuroe.Id, KuroeAbilities.QuillReversalId, 0, 1.25f)]
+        [TestCase(Kuroe.Id, KuroeAbilities.CrossedSealId, 1, 3.8f)]
+        [TestCase(Garan.Id, GaranAbilities.HammerDropId, 0, 0.9f)]
+        [TestCase(Garan.Id, GaranAbilities.FaultStepsId, 1, 3.2f)]
+        [TestCase(Hisame.Id, HisameAbilities.PartingFanId, 0, 0.95f)]
+        [TestCase(Hisame.Id, HisameAbilities.RainScissorsId, 1, 1.1f)]
+        [TestCase(Shiden.Id, ShidenAbilities.YieldingPointId, 0, 1.6f)]
+        [TestCase(Shiden.Id, ShidenAbilities.StormFurrowId, 1, 3.4f)]
+        public void New_patterns_start_through_their_phase_slot_and_hit_at_combat_distance(string id, string ability, int phase, float distance)
+        {
+            var (loop, _, kage, boss) = SpawnBoss(id, -distance / 2, distance / 2);
+            int slot = boss.Character.abilities.IndexOf(ability) + 1;
+            Assert.Greater(slot, 0);
+            Assert.AreEqual(phase == 0, boss.AbilityReady(slot));
+            if (phase == 1) boss.Phases.JumpTo(1);
+            Assert.IsTrue(boss.AbilityReady(slot));
+            boss.input = new ScriptedInput().Add(1, ability: slot);
+            Run(loop, 2);
+            Assert.AreEqual(ability, boss.move?.id);
+            float health = kage.health;
+            Run(loop, 150);
+            Assert.Less(kage.health, health, ability + " connected");
+            Assert.IsFalse(boss.IsAttacking, ability + " recovered");
         }
 
         [TestCase("kuroe", SubBossAura.Kind.Kuroe)]

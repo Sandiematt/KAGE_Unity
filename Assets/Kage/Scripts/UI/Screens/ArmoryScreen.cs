@@ -60,7 +60,7 @@ namespace Kage
             var v = a.View;
             var save = C.Save;
             bool armor = v.Tab == ArmoryTab.Armor;
-            bool hairstyles = v.Tab == ArmoryTab.Hairstyles;
+            bool headwear = v.Kind == GearKind.Hairstyles;
             var world = flow.ArmoryWorld;
             RectTransform back = world != null ? world.BackRoot : null;
             if (back != null)
@@ -71,18 +71,18 @@ namespace Kage
                     Object.Destroy(back.GetChild(i).gameObject);
                 }
                 if (armor) ArmorBackdrop(back);
-                else if (hairstyles) HairBackdrop(back);
+                else if (headwear) HairBackdrop(back);
                 else Backdrop(back);
             }
 
             enterTiles = Fresh || builtTab != v.Tab;
             enterDetail = enterTiles || builtSelection != v.SelectedId;
             builtTab = v.Tab; builtSelection = v.SelectedId;
-            if (!hairstyles)
+            if (!headwear)
                 Ui.Label(Root, v.Kanji, UiFont.Brush, armor ? 46 : 64, Ui.A(Ui.Bone, 0.2f), armor ? 44 : 64, armor ? 98 : 150, 400, armor ? 60 : 80, TextAnchor.UpperLeft);
             if (v.Preview == ArmoryPreview.Illustration) Preview(v);
             if (armor) ArmorBody(v, save, back);
-            else if (hairstyles) HairstyleGallery(v);
+            else if (headwear) HeadwearGallery(v);
             else
             {
                 Detail(v);
@@ -106,9 +106,10 @@ namespace Kage
                 world.ShowNone();
                 return;
             }
-            if (v.Tab == ArmoryTab.Hairstyles)
+            if (v.Kind == GearKind.Hairstyles)
             {
-                world.ShowHairstyle(save, StudioWinds[windIndex]);
+                var preview = v.Equipped ? save : ArmoryView.PreviewSave(save, v.Tab, v.SelectedId);
+                world.ShowHairstyle(preview, StudioWinds[windIndex]);
                 return;
             }
             var saves = new List<SaveData>();
@@ -150,22 +151,22 @@ namespace Kage
             UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
             var title = Ui.Label(Root, "ARMORY", UiFont.Title, 36, Ui.Bone, 118, 0, 300, 96, TextAnchor.MiddleLeft, 0f);
             float titleW = UiParts.Width(title);
-            string[] names = { "Weapons", "Hairstyle", "Armor" };
-            var widths = new float[3];
+            string[] names = { "Weapons", "Hairstyles", "Armor", "Helmets" };
+            var widths = new float[names.Length];
             float total = 0f;
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < names.Length; i++)
             {
                 var probe = Ui.Label(Root, names[i].ToUpperInvariant(), UiFont.Title, 20, Color.white, 0, 0, 300, 48, TextAnchor.MiddleLeft, 2.4f);
                 widths[i] = UiParts.Width(probe, 2.4f) + 2.4f + 44f;
                 Object.Destroy(probe.gameObject);
                 total += widths[i];
             }
-            total += 2 * 32f;
+            total += (names.Length - 1) * 32f;
             float grpW = 58f + 20f + titleW;
             float pillsW = 376f;
             float free = 1520f - grpW - total - pillsW;
             float x = 40f + grpW + free / 2f;
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < names.Length; i++)
             {
                 int idx = i;
                 bool on = (int)v.Tab == i;
@@ -648,23 +649,44 @@ namespace Kage
                 535,591, 673,562, 745,583, 884,534, 884,804, 0,804), Ui.Hex("#203235"), null, null, false);
         }
 
-        void HairstyleGallery(ArmoryView v)
+        void HeadwearGallery(ArmoryView v)
         {
             // Foreground caption overlaps the lower coat while leaving the head and trailing locks clear.
             Ui.Grad(Root, 0, 550, 884, 223, Color.clear, Ui.Hex("#101614"), false);
             Ui.Box(Root, 0, 773, 884, 127, Ui.Hex("#101614"));
-            Ui.Box(Root, 54, 716, 38, 3, Ui.Hot);
-            Ui.Label(Root, "EQUIPPED", UiFont.Title, 14, Ui.Gold, 54, 734, 300, 24, TextAnchor.MiddleLeft, 2.4f);
-            Ui.Label(Root, v.Name, UiFont.Mincho, 58, Ui.Bone, 52, 764, 804, 77, TextAnchor.MiddleLeft);
+            bool helmet = v.Tab == ArmoryTab.Helmets;
+            float captionY = helmet ? 646 : 716;
+            Ui.Box(Root, 54, captionY, 38, 3, Ui.Hot);
+            string caption = v.Equipped ? "EQUIPPED" : "PREVIEW";
+            if (v.TierId != null) caption += $"   /   {v.TierId.ToUpperInvariant()}   /   {v.TierLine.ToUpperInvariant()}";
+            Ui.Label(Root, caption, UiFont.Title, 14, v.TierId == null ? Ui.Gold : TierColor(v.TierId), 54, captionY + 18, 790, 24, TextAnchor.MiddleLeft, 2.4f);
+            Ui.Label(Root, v.Name, UiFont.Mincho, 58, Ui.Bone, 52, captionY + 48, 804, 77, TextAnchor.MiddleLeft);
+            if (helmet)
+            {
+                var benefits = Hairstyles.Benefits(v.SelectedId);
+                Ui.Label(Root, benefits.StatLine(), UiFont.Cond, 25, Ui.Bone, 54, 769, 790, 38, TextAnchor.MiddleLeft);
+                if (benefits.RegenPerSecond > 0f)
+                {
+                    string regen = $"Recover {benefits.RegenPerSecond:0.#}% of your max HP each second in combat.";
+                    string decay = $"On a crit or parry, the enemy loses {benefits.DecayPerSecond:0.#}% of max HP/s for {HelmetBenefits.DecaySeconds}s. Repeat to refresh.";
+                    Ui.Label(Root, regen, UiFont.Cond, 22, Ui.Gold, 54, 809, 790, 34, TextAnchor.MiddleLeft);
+                    Ui.Label(Root, decay, UiFont.Cond, 22, Ui.Gold, 54, 845, 790, 34, TextAnchor.MiddleLeft);
+                }
+            }
 
             var panel = Ui.Node(Root, "StyleSelection", 884, 96, 716, 804);
             Ui.Box(panel, 0, 0, 716, 804, Ui.Hex("#171819"));
             Ui.Box(panel, 0, 0, 2, 804, Ui.Hex("#73654F"));
-            Ui.Label(panel, "Hairstyles", UiFont.Mincho, 45, Ui.Bone, 44, 27, 600, 67, TextAnchor.MiddleLeft);
+            if (v.Tab == ArmoryTab.Helmets)
+            {
+                HelmetGallery(panel, v);
+                return;
+            }
+            Ui.Label(panel, "Hairstyles", UiFont.Mincho, 40, Ui.Bone, 44, 20, 600, 60, TextAnchor.MiddleLeft);
             for (int i = 0; i < v.Tiles.Length; i++)
-                StyleCard(panel, v.Tiles[i], 44 + i % 2 * 320f, 107 + i / 2 * 166f);
+                StyleCard(panel, v.Tiles[i], 44 + i % 2 * 318, 97 + i / 2 * 172, 303, 152);
 
-            Ui.Box(panel, 44, 636, 624, 1, Ui.Hex("#49423C"));
+            Ui.Box(panel, 44, 650, 624, 1, Ui.Hex("#49423C"));
             Ui.Label(panel, "Preview wind", UiFont.Mincho, 23, Ui.Bone, 44, 659, 300, 38, TextAnchor.MiddleLeft);
             for (int i = 0; i < StudioWinds.Length; i++)
             {
@@ -684,16 +706,40 @@ namespace Kage
             }
         }
 
-        void StyleCard(Transform panel, ArmoryTile style, float x, float y)
+        void HelmetGallery(Transform panel, ArmoryView view)
         {
-            const float w = 304, h = 151;
+            Ui.Label(panel, "Helmets", UiFont.Mincho, 40, Ui.Bone, 40, 6, 600, 57, TextAnchor.MiddleLeft);
+            string tier = null;
+            float top = 62f;
+            int column = 0;
+            foreach (var tile in view.Tiles)
+            {
+                if (tile.TierId != tier)
+                {
+                    if (tier != null) top += 146f;
+                    tier = tile.TierId;
+                    column = 0;
+                    var ink = TierColor(tier);
+                    Ui.Label(panel, tier.ToUpperInvariant(), UiFont.Title, 15, ink, 40, top, 150, 23, TextAnchor.MiddleLeft, 1.8f);
+                    Ui.Box(panel, 171, top + 12, 503, 1, Ui.A(ink, .35f));
+                }
+                StyleCard(panel, tile, 40 + column * 161, top + 26, 151, 108);
+                column++;
+            }
+        }
+
+        void StyleCard(Transform panel, ArmoryTile style, float x, float y, float w, float h)
+        {
             var card = Ui.Node(panel, "Style_" + style.Id, x, y, w, h);
             Color edge = style.Equipped ? Ui.Hex("#AF7D51") : Ui.Hex("#47433D");
             Ui.Grad(card, 0, 0, w, h, style.Equipped ? Ui.Hex("#4C3830") : Ui.Hex("#302F2C"),
                 style.Equipped ? Ui.Hex("#2E2322") : Ui.Hex("#242526"), true);
             Ui.Frame(card, 0, 0, w, h, 1, edge);
-            Ui.Pic(card, style.Art.Key, (w - 121) / 2, 8, 121, 97).raycastTarget = false;
-            Ui.Label(card, style.Name, UiFont.Mincho, 22, Ui.Bone, 6, 104, w - 12, 38, TextAnchor.MiddleCenter);
+            bool helmet = style.TierId != null;
+            float artH = helmet ? 81 : 111;
+            float artW = artH * (helmet ? 480f / 464f : 1.25f);
+            Ui.Pic(card, style.Art.Key, (w - artW) / 2, 3, artW, artH);
+            Ui.Label(card, style.Name, UiFont.Mincho, helmet ? 17 : 21, Ui.Bone, 4, artH + 1, w - 8, h - artH - 2, TextAnchor.MiddleCenter);
             if (style.Equipped)
             {
                 Ui.Box(card, 0, 0, 4, h, Ui.Hot);

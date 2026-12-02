@@ -94,7 +94,7 @@ sets multipliers above the rank-4 sub-boss Shiden (`RaikonAscendant.Phase*` arra
 | 3b — Final Overload | ×1.2 | ×1.5 | ×0.4 | ×1.15 | yes |
 
 He also gets AI skill +0.3, ground speed ×1.35 and a run-in beyond 2.4 m (`Raikon.Def`). His strings
-chain at 65 / 82 / 93 / 97 % on a 10 / 6 / 3 / 2 frame beat. His health multiplier in `Tuning/health.json` is 1.7 (was 1.4).
+chain at 65 / 82 / 93 / 97 % on a 10 / 6 / 3 / 2 frame beat. His health multiplier in `Tuning/health.json` is 2.0 (1.4, then 1.7; raised 2026-12-02 to bring the fight back to 2 to 3 minutes).
 
 **Combat look (2026-11-29).** Before this, only his abilities had his effects: every ordinary blow played the generic
 spark. Now three things put his storm on screen through the whole fight:
@@ -347,8 +347,117 @@ ridges (−2606), and the backdrop flash over the wash (−2540). The fight's ow
 The expansion's floor marks (gouges, residue, the skid) sit with the scorches (`Vfx.Order` −30 to −10); its spears,
 tethers and crescents with the bolts.
 
+## Close-quarters set (2026-12-01)
+
+The owner: "while in close range the raikon's VFX are not being properly shown … create new VFX for close range attacks
+which should show in all phases … make sure they are frequently used." Same route as the rest: the effekseer-vfx craft
+rules in the procedural `Vfx` (`Vfx.CloseQuarters.cs`), cues in `RaikonAscendant.CloseQuarters.cs`.
+
+**Why they were missing.** Up close he mostly throws the tachi family's strings (P, K and S: pommel, front kick, broad
+cut and so on) and his short abilities (Pommel Check, Tsuba Press, Static Palm, Ascendant Rush). The tachi strings carry
+none of his cues. What they drew was the 0.16 s blade trail, `RaikonStorm`'s hair-thin arcs (0.009–0.016 m wide) and a
+contact spark when a blow landed, and those thin lines get lost against two overlapping bodies. In phase 1 the close
+abilities' only cues are the steel glints.
+
+**What plays now.** `CombatLook.Strike` is a new hook, called on every hit window's first frame with the rig posed on
+it, whether or not the blow lands. `RaikonLook.Strike` sends it to `RaikonAscendant.CloseStrike`. When Kage stands
+within `CloseRange` (2.0 m, feet to feet), the blow plays one of three cues, chosen by its striking part. The same shape
+plays in every phase; only the material grows. A blow that starts farther off (Crimson Flash's dash, a blink) keeps its
+own effects only.
+
+| Effect | Purpose | Earliest readable | Body takes over | Last residue | Avoid |
+|---|---|---|---|---|---|
+| `VFX_Raikon_Close_Cut` (blade windows) | frequent directional slash, every close cut | f0: the crescent is already open along the swing that led in (the last 6 frames of the blade's path), with a white-hot leading edge | while the window runs it rides the real blade (45 % → 112 % of its length), thick at the head like a comet, dense crimson at the rim and feathered toward the hand; at the window's end it holds 4 frames and its head draws to a point | f4–14 it erodes from the tail and cools to dark crimson; the blood-black underlay lasts 6 frames longer; embers drift | a sticker crescent in front of the camera; covering Kage; a white blob |
+| `VFX_Raikon_Close_Kick` (foot, shin, knee windows) | frequent kick | f0: a thin white edge on the toe's track, the lead-in swing already drawn | a pale air crescent (≤ 70 % alpha) follows the shin's sweep (a straight push kick draws a streak along its path instead); the toe throws a squashed pressure front at the end; a low kick kicks up ash dust | dust settles; the band erodes like the cut's | the cut's crimson body (the kick must read as air) |
+| `VFX_Raikon_Close_Ram` (hilt, fist, palm, elbow) | frequent blunt strike | f0: a 4-frame six-point white flash on the striking point | a squashed crimson pressure front opens ahead of the blow, with a faster white one inside it and a blood-black backing behind it; five blunt wedges punch out in a ±22° cone; sparks fan along the blow | a blood-black puff drifts back; embers | a four-point star (the steel tell's); a full ring |
+
+Phase ramp (`RaikonAscendant.PhaseOf`; Final Overload draws as phase 3):
+
+| | Phase 1 | Phase 2 | Phase 3 |
+|---|---|---|---|
+| Cut | crimson crescent, white edge, pale cut-air ticks, warm metal embers, a thin white static tick on the rim every other step | plus a crimson arc running the rim every step and a jagged rim line re-struck every 3 frames; an arc snaps on past the point | plus a thicker rim line, a forked bolt on along the swing, a shock ring at the point and an arc into the floor |
+| Kick | pale air crescent, toe pressure front, dust | plus boot static crawling the shin | plus an arc into the floor under a low kick |
+| Ram | pressure fronts, wedges, warm metal sparks | plus two arcs forking ahead, crimson sparks | plus a bolt along the blow and a shock ring |
+
+Palette roles: core is white / hot pink-white (the leading edge and the contact flash, 2–5 frames). Body is storm crimson
+(the cut, the ram's front) or pale shear at no more than 70 % (the kick's air). Dark is blood black, alpha-blended (the
+underlay, the backing, the residue puff). Matter is warm metal sparks and embers (phase 1) and ash dust (the kick). Nothing
+uses the steel colour, a four-point star, a horizontal lens streak or crackle round his body, so the three tells stay
+unmixed.
+
+Geometry: each sample's band runs across the tip's own track, not along the blade. On a swing that runs from the rim in toward the
+hand; on a thrust it is a streak centred on the track. A fast swing is filled in 8° polar steps round the hand, so the rim
+stays an arc. The 6 frames of swing before the window come from the move's posed path (`Fighter.TryPastStrikeSegment`),
+walking back until the part stops or turns back: an eased blow such as Kesa-Giri's has done about 80 % of its arc before
+its first active frame, and a push kick nearly all of its travel.
+
+Layers: the cut and kick are one live `CloseCrescentFx` each. It has four ribbons: an Alpha blood-black underlay (Order +16),
+an AddHDR 2.2 body (2.0 for the kick, +22), an AddHDR 3.2 edge (+24) and an AddHDR 2.8 rim line (+26). It samples
+`Fighter.TryLiveStrikeSegment` each frame while its window runs; it stops after 0.4 s, 2.6 m of path or 96 samples.
+The ram is `PressureArc` ×3 (one Alpha backing, two AddHDR fronts) plus `Shards`, sparks, embers and a puff. It runs on
+fight time, so it freezes with the fighters in hit-stop, like the trail. It adds no sound: the strike-onset swing
+(`boss_raikon_swing`) already plays on the same frame.
+
+**Frequency.** Every blow he throws in close carries one, so they come up as often as he fights up close: the tachi strings,
+every close ability, Iron Guard's answer, and each link of Ascendant Rush. His close abilities (`CloseQuartersIds`: Pommel
+Check, Tsuba Press, Static Palm, Ascendant Rush) are also featured. They are weighted ×1.5 on top of their phase's and the
+expansion's weights. Their cooldowns are ×0.75, so Pommel Check goes from 4.0 s to 3.0 s (1.95 s in phase 1),
+Tsuba Press from 4.5 s to 3.4 s, Static Palm from 5.0 s to 3.75 s and Ascendant Rush from 7.0 s to 5.25 s, before the phase
+multipliers. Their chance is at least 75 % when the AI rolls them. The knobs are `CloseQuartersWeight`,
+`CloseQuartersCooldown`, `CloseQuartersChance` and `CloseRange`.
+
+## Every effect, every fight (2026-12-01)
+
+The owner: "some of the VFX is being missed, make sure it comes all time, all VFX in this boss." There were two kinds of
+miss.
+
+**Effects that never played, every time.** A move's first update never passed frame 0 (`Fighter.Passed` is "after the
+previous frame", and the previous frame started at 0). So every cue, hazard and impulse authored on a move's first frame
+was skipped, every time. In his kit that was eleven triggers:
+- Afterimage Feint's decoy: both its cue and its hazard, so the decoy never stood and its pop never stunned.
+- Final Overload's dim, its storm cloud, its first inward streak and the cloth kick at its start.
+- The eye flash on Blink Flurry's second and third links.
+- Iron Guard's answer glint, Overhead Cleave's ring spark and Arc Anchor's recall tether.
+
+The first update now passes frame 0 too (`Fighter.Attack.cs`). This also fixes the same skip for every other fighter's
+frame-0 dust, such as Shiden's and Garan's charges. `RaikonVfxCoverageTests` plays every move of his kit and checks that
+every authored cue played as often as it is authored, up to the last frame the move reached.
+
+**Moves that never came up.** Some of his kit only appears in narrow situations:
+- Iron Guard answers light-attack spam, Sky-Splitter answers a jump, and Afterimage Feint answers a four-blow combo.
+- The long-range moves (Crimson Flash, Arc Anchor, Heavens' Verdict, Blink Flurry, Zenith Guillotine) need distance,
+  while he runs the gap down and his strings chain close moves back to back.
+
+So in many fights part of his kit, and its effects, never showed. Every phase of his now sets `PhaseDef.showWholeKit`,
+and the boss AI (`AIInputSource.Profile.cs`) then plays every ability the phase enables at least once:
+- **Picks:** an ability not yet played this phase is picked ×6 (`AiTuning.kitUnseenWeight`) and is never passed over on
+  the chance roll.
+- **Strings:** a string takes a follow-up the phase has not shown first. A string offering only played ones waits, so
+  the AI can pick an unplayed ability instead.
+- **Spacing:** with a ranged one still to show, he backs off or backflips for room (never into a wall). With a close one
+  still to show, he closes in.
+- **After 6 s in the phase** (`kitGraceFrames`, time for things to come up the usual way): an unplayed reaction or escape
+  is also thrown on its own, and an unplayed ranged ability is thrown from as near as 0.6 m (`kitNearFloor`).
+
+Against a Kage who never attacks, guards or jumps, the worst case, the test fight plays phase 1's 8 abilities in 11 s,
+phase 2's 16 in 31 s and phase 3's 23 in 56 s. A phase with `showWholeKit` off behaves as before: the reactions stay
+reactions.
+
 ## Not verified
 
+- The close-quarters set (2026-12-01) was rendered in edit mode, not independently reviewed. `RaikonCloseQuartersReviewRender`
+  (an explicit EditMode fixture) plays Kesa-Giri, Pommel Check → Front Kick and Tsuba Press → Overhead Cleave against a
+  guarding Kage 1 m off, in each phase. It writes one row per blow and one column per frame (+0, 2, 4, 7, 10, 14, 19, 25) to
+  `Screenshots/review/raikon-close/`, on a dark stage and, for phase 1, a bright one. It shows the new set alone: his trail,
+  `RaikonStorm`'s arcs and the aura need Play mode. Four rounds:
+  1. A NaN vertex at the crescent's head (`sin(π)` is a hair below 0, and `Pow` of it is NaN) made the renderer drop the whole
+     mesh the frame each blow ended. A radial band also had no width on a thrust, so the push kick drew nothing.
+  2. The band now runs across the tip's track, and fast swings are filled in polar steps.
+  3. The lead-in swing is drawn, because eased cuts and the push kick had done most of their travel before their window.
+  4. The cut's body is narrower, with a two-stop falloff, after it read as a filled moon over Kage.
+  EditMode tests (`RaikonCloseQuartersTests`) check the cue dispatch for his abilities and his tachi strings in all three
+  phases, that a blow from 5 m plays none, the featured close abilities, and that the effects (a swing, a kick and a
+  thrust) build over their whole life in every phase with no NaN vertex.
 - No independent `vfx review` filmstrip: the Godot renderer is not installed (`vfx doctor`: `render: false`). The
   effects are judged by the craft rules only, until the owner plays the fight. The thunder pass's own render check is
   `RaikonThunderScreenshots` (PlayMode, graphics on) into `Screenshots/review/raikon-thunder/`. The expansion's effects

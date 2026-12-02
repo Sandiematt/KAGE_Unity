@@ -55,7 +55,7 @@ namespace Kage.Tests
             Assert.AreEqual(2, bar.PhaseCount);
             CollectionAssert.AreEqual(new[] { 0.5f }, bar.Marks.ToArray());
 
-            Assert.IsNotNull(Find(game.transform, "Backdrop_districts"), "her arena placeholder");
+            Assert.IsNotNull(Find(game.transform, "Backdrop_ArchiveOutskirts"), "her stage's location");
             Assert.IsNull(Find(game.transform, "Pagoda"), "not the shrine");
             Assert.IsNotNull(Find(game.transform, "Ground"), "with the arena's floor");
         }

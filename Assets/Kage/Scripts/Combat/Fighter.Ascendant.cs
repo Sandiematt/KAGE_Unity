@@ -115,12 +115,12 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------- hazards, throws, the pull
-        void SpawnMoveHazard(HazardDef def, float ahead, bool onTarget)
+        void SpawnMoveHazard(HazardDef def, int laid, float ahead, bool onTarget)
         {
             if (ctx == null || def == null) return;
             float x = Mathf.Clamp(Pos.x + facing * ahead, StageMin, StageMax);
             if (onTarget && opponent != null) x = Mathf.Clamp(opponent.Pos.x, StageMin, StageMax);
-            Hazard.Spawn(ctx, this, def, new Vector2(x, Pos.y));
+            Hazard.Spawn(ctx, this, def, new Vector2(x, Pos.y), TelegraphNow(def, laid));
         }
 
         void SpawnMoveProjectile(ProjectileDef d, Vector2 from, bool back)
@@ -186,6 +186,7 @@ namespace Kage
                 if (a.cooldownFrames > 0 && ctx != null) _abilityReady[a.id] = ctx.Clock.Frame + Mathf.RoundToInt(a.cooldownFrames * AbilityCooldownMul);
                 _forced = m;
                 HitsTakenInARow = 0;
+                MarkAbilitySeen(a.id);
                 return;
             }
         }

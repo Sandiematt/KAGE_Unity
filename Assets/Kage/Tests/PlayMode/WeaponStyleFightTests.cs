@@ -21,9 +21,9 @@ namespace Kage.Tests
             GameFeel.trauma = GameFeel.punch = 0f;
         }
 
-        HeadlessFight Close(string weapon, Foe foe = Foe.Scripted)
+        HeadlessFight Close(string weapon, Foe foe = Foe.Scripted, float x = 0.35f)
         {
-            var f = new HeadlessFight(KageMoveScenarios.Seed, foe, -0.35f, 0.35f, kageDef: SpearFamilyFightTests.KageWith(weapon));
+            var f = new HeadlessFight(KageMoveScenarios.Seed, foe, -x, x, kageDef: SpearFamilyFightTests.KageWith(weapon));
             _fights.Add(f);
             return f;
         }
@@ -61,7 +61,7 @@ namespace Kage.Tests
         {
             var f = Close(weapon);
             f.RoninInput.Add(20).Add(1, buttons: "P").Add(400);
-            f.KageInput.Add(24, buttons: "G").Add(1, buttons: "S").Add(400);
+            f.KageInput.Add(28, buttons: "G").Add(1, buttons: "S").Add(400);      // the jab lands on frame 26
             f.Run(120);
             Assert.IsTrue(f.Events(CombatEventType.Blocked).Any(e => e.TargetId == "kage"), "precondition: Kage guards the jab");
             CollectionAssert.Contains(KageMoves(f), counter, "a Weapon press in the window plays the Iai Counter, out of the guard");
@@ -99,9 +99,9 @@ namespace Kage.Tests
         [Test]
         public void The_cleavers_swing_holds_through_a_light_blow()
         {
-            var f = Close("onikiri");
+            var f = Close("onikiri", x: 0.3f);
             f.KageInput.Add(1, buttons: "S").Add(200);           // the Overhead Chop: its blow lands on frame 27
-            f.RoninInput.Add(4).Add(1, buttons: "P").Add(400);   // a jab into the wind-up
+            f.RoninInput.Add(4).Add(1, dy: -1, buttons: "P").Add(400);   // a low jab into the wind-up (a high one goes over the leaning-back chest)
             bool hitDuringSwing = false, kept = true;
             for (int i = 0; i < 40; i++)
             {

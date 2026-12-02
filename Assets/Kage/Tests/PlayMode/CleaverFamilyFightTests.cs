@@ -194,8 +194,12 @@ namespace Kage.Tests
                         }
             var queue = new Queue<MoveDef>(reachable);
             while (queue.Count > 0)
-                foreach (var next in queue.Dequeue().chain.Values)
+            {
+                var at = queue.Dequeue();
+                foreach (var next in at.chain.Values)
                     if (reachable.Add(next)) queue.Enqueue(next);
+                if (at.counterAnswer != null && reachable.Add(at.counterAnswer)) queue.Enqueue(at.counterAnswer);      // a stance's answer
+            }
             var body = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwWhiff };      // started by the fighter
             // the Hew needs a downed foe (below) and the throw a close one that can be thrown
             var missing = set.All.Except(reachable).Except(body).Except(new[] { set.hew, set.throwGrab }).ToList();
@@ -207,7 +211,7 @@ namespace Kage.Tests
         {
             var f = Duel();
             f.Run(20);
-            f.KageInput.Add(1, fwd: -1, buttons: "S");     // the sweep puts the Ronin on the floor
+            f.Kage.StartMove(((CleaverMoves)f.Kage.moves).sweep);     // the sweep puts the Ronin on the floor
             f.RunUntil(() => f.Ronin.state == FState.Down, 160);
             Assert.AreEqual(FState.Down, f.Ronin.state);
             f.RunUntil(() => f.Kage.state != FState.Attack, 100);
@@ -459,7 +463,7 @@ namespace Kage.Tests
             var f = Alone();
             var set = (CleaverMoves)f.Kage.moves;
             var all = set.All.Distinct().ToList();
-            var notHits = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff };   // no hit window (the throw needs a fighter)
+            var notHits = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff, set.counterGuard };   // no hit window (the throw needs a fighter)
             var report = new List<string>();
             var failed = new List<string>();
             foreach (var m in all.Except(notHits))

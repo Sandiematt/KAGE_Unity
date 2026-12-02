@@ -183,8 +183,11 @@ namespace Kage.Tests
             a.StepTab(1);
             Assert.AreEqual(ArmoryTab.Hairstyles, a.Tab);
             a.StepTab(1);
-            a.StepTab(1);
             Assert.AreEqual(ArmoryTab.Armor, a.Tab);
+            a.StepTab(1);
+            Assert.AreEqual(ArmoryTab.Helmets, a.Tab);
+            a.StepTab(1);
+            Assert.AreEqual(ArmoryTab.Helmets, a.Tab);
         }
 
         [Test]

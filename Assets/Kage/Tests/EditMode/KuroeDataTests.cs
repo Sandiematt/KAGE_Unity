@@ -64,11 +64,11 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("The Black Line", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.QuillReversalId }, b.phases[0].abilities);
             Assert.IsFalse(b.phases[0].aggressive);
             Assert.AreEqual("Redacted", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId }, b.phases[1].abilities);
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId }, b.phases[1].abilities);
             Assert.IsTrue(b.phases[1].aggressive, "phase two: the JS aggressive flag");
             Assert.IsNull(b.phases[1].aiProfile, "she stays on the defensive profile");
         }

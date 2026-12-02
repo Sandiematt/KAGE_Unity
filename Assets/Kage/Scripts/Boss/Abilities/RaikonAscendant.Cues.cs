@@ -44,7 +44,7 @@ namespace Kage
             FootArcCue, BladeIgniteCue, BladeArcCue, BladeStaticCue, BladeChargeCue, IaiSliceCue, DimCue, InwardCue, ReleaseCue, FinisherCue, SparkLineMarkCue,
             SparkLineStrikeCue, TrailArcMarkCue, TrailArcStrikeCue, VerticalBoltCue, BoltMarkCue, SkyBoltCue, SlashMarkCue, SlashDetonateCue, PlantShockCue,
             SpiralBurstCue, GatherKindleCue, GatherAscendCue, GatherOverloadCue, SlamCue,
-        }, ExpansionCueIds);
+        }, Join(ExpansionCueIds, CloseCueIds));
 
         static string[] Join(string[] a, string[] b)
         {
@@ -57,44 +57,45 @@ namespace Kage
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(SteelCue, (Vector2 p, in CueArgs a) => V?.SteelGlint(Tip(a, p, 0.9f)));
-            EffectCues.Register(SteelHandCue, (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.HandF, p), 0.32f));
-            EffectCues.Register(SteelFootCue, (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.FootN, p), 0.32f));
-            EffectCues.Register(EyeCue, (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p)));
-            EffectCues.Register(AuraCue, (Vector2 p, in CueArgs a) => { V?.AuraPulse(Chest(a, p)); RaikonAura.Flare(a.owner); });
-            EffectCues.Register(GhostCue, (Vector2 p, in CueArgs a) => V?.BlinkGhost(a.owner != null ? a.owner.rig : null));
-            EffectCues.Register(DecoyCue, (Vector2 p, in CueArgs a) => V?.Decoy(a.owner != null ? a.owner.rig : null, DecoyPop.telegraphFrames / 60f, Chest(a, p)));
-            EffectCues.Register(BootStaticCue, PlayBootStatic);
-            EffectCues.Register(GroundSparkCue, PlayGroundSpark);
-            EffectCues.Register(PalmChargeCue, PlayPalmCharge);
-            EffectCues.Register(PalmReleaseCue, PlayPalmRelease);
-            EffectCues.Register(WheelCue, (Vector2 p, in CueArgs a) => V?.WheelArcs(Chest(a, p), 1.0f));
-            EffectCues.Register(FootArcCue, PlayFootArc);
+            EffectCues.Register(SteelCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Tip(a, p, 0.9f)));
+            EffectCues.Register(SteelHandCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.HandF, p), 0.32f));
+            EffectCues.Register(SteelFootCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.FootN, p), 0.32f));
+            EffectCues.Register(EyeCue, "boss_raikon_tell_eye", (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p)));
+            EffectCues.Register(AuraCue, "boss_raikon_tell_aura", (Vector2 p, in CueArgs a) => { V?.AuraPulse(Chest(a, p)); RaikonAura.Flare(a.owner); });
+            EffectCues.Register(GhostCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.BlinkGhost(a.owner != null ? a.owner.rig : null));
+            EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.Decoy(a.owner != null ? a.owner.rig : null, DecoyPop.telegraphFrames / 60f, Chest(a, p)));
+            EffectCues.Register(BootStaticCue, "boss_raikon_charge_blade", PlayBootStatic);
+            EffectCues.Register(GroundSparkCue, "boss_raikon_spark", PlayGroundSpark);
+            EffectCues.Register(PalmChargeCue, "boss_raikon_charge_palm", PlayPalmCharge);
+            EffectCues.Register(PalmReleaseCue, "boss_raikon_palm_release", PlayPalmRelease);
+            EffectCues.Register(WheelCue, "boss_raikon_arc_wheel", (Vector2 p, in CueArgs a) => V?.WheelArcs(Chest(a, p), 1.0f));
+            EffectCues.Register(FootArcCue, "boss_raikon_arc_wheel", PlayFootArc);
             EffectCues.Register(BladeIgniteCue, PlayBladeIgnite);
-            EffectCues.Register(BladeArcCue, (Vector2 p, in CueArgs a) => BladeArc(a.owner, 1));
-            EffectCues.Register(BladeStaticCue, (Vector2 p, in CueArgs a) => BladeStatic(a.owner));
-            EffectCues.Register(BladeChargeCue, (Vector2 p, in CueArgs a) => BladeCharge(a.owner));
-            EffectCues.Register(IaiSliceCue, PlayIaiSlice);
-            EffectCues.Register(DimCue, (Vector2 p, in CueArgs a) => Vfx.Dim(0.35f, 1.1f));
-            EffectCues.Register(InwardCue, (Vector2 p, in CueArgs a) => V?.InwardStreaks(Chest(a, p), 3.4f));
+            EffectCues.Register(BladeArcCue, "boss_raikon_charge_blade", (Vector2 p, in CueArgs a) => BladeArc(a.owner, 1));
+            EffectCues.Register(BladeStaticCue, "boss_raikon_charge_blade", (Vector2 p, in CueArgs a) => BladeStatic(a.owner));
+            EffectCues.Register(BladeChargeCue, "boss_raikon_charge_blade", PlayBladeCharge);
+            EffectCues.Register(IaiSliceCue, "boss_raikon_arc_slice", PlayIaiSlice);
+            EffectCues.Register(DimCue, "boss_raikon_overload_pull", (Vector2 p, in CueArgs a) => Vfx.Dim(0.35f, 1.1f));
+            EffectCues.Register(InwardCue, "boss_raikon_overload_pull", (Vector2 p, in CueArgs a) => V?.InwardStreaks(Chest(a, p), 3.4f));
             EffectCues.Register(ReleaseCue, PlayRelease);
-            EffectCues.Register(FinisherCue, PlayFinisher);
-            EffectCues.Register(SparkLineMarkCue, (Vector2 p, in CueArgs a) => V?.SparkLineMark(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f, a.seconds));
-            EffectCues.Register(SparkLineStrikeCue, (Vector2 p, in CueArgs a) => V?.SparkLineStrike(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f));
-            EffectCues.Register(TrailArcMarkCue, (Vector2 p, in CueArgs a) => V?.SparkLineMark(p + new Vector2(-a.size.x * 0.5f, 0.9f), p + new Vector2(a.size.x * 0.5f, 0.9f), a.seconds));
-            EffectCues.Register(TrailArcStrikeCue, PlayTrailArc);
+            EffectCues.Register(FinisherCue, "boss_raikon_finisher", PlayFinisher);
+            EffectCues.Register(SparkLineMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.SparkLineMark(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f, a.seconds));
+            EffectCues.Register(SparkLineStrikeCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => V?.SparkLineStrike(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f));
+            EffectCues.Register(TrailArcMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.SparkLineMark(p + new Vector2(-a.size.x * 0.5f, 0.9f), p + new Vector2(a.size.x * 0.5f, 0.9f), a.seconds));
+            EffectCues.Register(TrailArcStrikeCue, "boss_raikon_arc_detonate", PlayTrailArc);
             EffectCues.Register(VerticalBoltCue, PlayVerticalBolt);
-            EffectCues.Register(BoltMarkCue, RaikonBoltMark.Play);
+            EffectCues.Register(BoltMarkCue, "boss_raikon_cloud_gather", RaikonBoltMark.Play);
             EffectCues.Register(SkyBoltCue, PlaySkyBolt);
-            EffectCues.Register(SlashMarkCue, (Vector2 p, in CueArgs a) => V?.SparkLineMark(p + new Vector2(-0.6f, 0.35f), p + new Vector2(0.6f, 1.5f), a.seconds));
-            EffectCues.Register(SlashDetonateCue, PlaySlashDetonate);
-            EffectCues.Register(PlantShockCue, PlayPlantShock);
+            EffectCues.Register(SlashMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.SparkLineMark(p + new Vector2(-0.6f, 0.35f), p + new Vector2(0.6f, 1.5f), a.seconds));
+            EffectCues.Register(SlashDetonateCue, "boss_raikon_arc_detonate", PlaySlashDetonate);
+            EffectCues.Register(PlantShockCue, "boss_raikon_slam_fissure", PlayPlantShock);
             EffectCues.Register(SpiralBurstCue, PlaySpiralBurst);
-            EffectCues.Register(GatherKindleCue, (Vector2 p, in CueArgs a) => GatherOver(a, 2.6f, KindleGather, 0.45f));
-            EffectCues.Register(GatherAscendCue, (Vector2 p, in CueArgs a) => GatherOver(a, 3.6f, AscendGather, 0f));
-            EffectCues.Register(GatherOverloadCue, (Vector2 p, in CueArgs a) => GatherOver(a, 5f, OverloadGather, 0f, 3));
-            EffectCues.Register(SlamCue, PlaySlam);
+            EffectCues.Register(GatherKindleCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 2.6f, KindleGather, 0.45f));
+            EffectCues.Register(GatherAscendCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 3.6f, AscendGather, 0f));
+            EffectCues.Register(GatherOverloadCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 5f, OverloadGather, 0f, 3));
+            EffectCues.Register(SlamCue, "boss_raikon_slam_fissure", PlaySlam);
             RegisterExpansionCues();
+            RegisterCloseQuartersCues();
         }
 
         /// <summary>
@@ -133,6 +134,7 @@ namespace Kage
         {
             var v = V;
             if (v == null) return;
+            ThunderCloud.PlayStrikeSfx(a.owner, 2);
             v.SpiralBurst(p + Vector2.up * 1.1f, 2.6f);
             float x = a.owner != null ? a.owner.Pos.x : p.x, y = a.owner != null ? a.owner.Pos.y : p.y;
             var cloud = ThunderCloud.Near(x, 2.5f);
@@ -153,6 +155,7 @@ namespace Kage
             if (v == null) return;
             float x = owner != null ? owner.Pos.x : c.x, y = owner != null ? owner.Pos.y : 0f;
             var cloud = ThunderCloud.Near(x, 3f);
+            ThunderCloud.PlayStrikeSfx(owner, 3);
             float[] at = { -3.2f, -1.6f, 0.9f, 2.0f, 3.4f };
             for (int i = 0; i < at.Length; i++)
             {
@@ -229,6 +232,16 @@ namespace Kage
         /// The storm on his blade, by phase: Pure Samurai's white static (<see cref="BladeStatic"/>); Storm Blade's crimson arcs crawling the blade
         /// (<see cref="BladeArc"/>); from the Lightning Ascendant two arcs and a spark shed off the point. Plays through every move (<see cref="ChargeBlades"/>).
         /// </summary>
+        /// <summary>
+        /// The <see cref="BladeChargeCue"/> player shared by both Raikon kits (the cue id is the same in <see cref="RaikonAbilities"/>): the phase look
+        /// (<see cref="BladeCharge"/>) once his <see cref="RaikonStorm"/> is attached, the classic red sparks (<see cref="RaikonAbilities.PlayLegacyCharge"/>) otherwise.
+        /// </summary>
+        public static void PlayBladeCharge(Vector2 pos, in CueArgs a)
+        {
+            if (a.owner != null && a.owner.GetComponent<RaikonStorm>() != null) BladeCharge(a.owner);
+            else RaikonAbilities.PlayLegacyCharge(pos, a);
+        }
+
         public static void BladeCharge(Fighter f)
         {
             if (f == null) return;

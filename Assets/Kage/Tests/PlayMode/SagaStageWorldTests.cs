@@ -48,6 +48,7 @@ namespace Kage.Tests
             float end = Time.realtimeSinceStartup + seconds;
             while (!cond())
             {
+                StoryScenes.Skip(flow);
                 if (Time.realtimeSinceStartup > end) Assert.Fail("timed out waiting for " + what);
                 yield return null;
             }

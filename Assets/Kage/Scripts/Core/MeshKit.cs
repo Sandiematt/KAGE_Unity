@@ -89,6 +89,64 @@ namespace Kage
             return !(neg && pos);
         }
 
+        /// <summary>
+        /// An outline's points bucketed in a uniform grid (about two a cell), for <see cref="Triangulate"/>'s "is any vertex still in
+        /// the ring inside this ear" question. Cells are found by the same floor for points and for the ear's box, so every point in
+        /// the box is in a cell the query visits.
+        /// </summary>
+        readonly struct PointGrid
+        {
+            readonly float minX, minY, inv;
+            readonly int w, h;
+            readonly int[] start, items;
+
+            public PointGrid(IList<Vector2> pts)
+            {
+                int n = pts.Count;
+                float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+                for (int i = 0; i < n; i++)
+                {
+                    var p = pts[i];
+                    if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x;
+                    if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y;
+                }
+                float span = Mathf.Max(x1 - x0, y1 - y0, 1e-6f);
+                int side = Mathf.Clamp(Mathf.CeilToInt(Mathf.Sqrt(n * 0.5f)), 1, 256);
+                minX = x0; minY = y0; inv = side / span;
+                w = Mathf.Min(side, Mathf.FloorToInt((x1 - x0) * inv) + 1);
+                h = Mathf.Min(side, Mathf.FloorToInt((y1 - y0) * inv) + 1);
+                start = new int[w * h + 1];
+                items = new int[n];
+                var cellOf = new int[n];
+                for (int i = 0; i < n; i++) { cellOf[i] = Cell(pts[i].x, minX, inv, w) + Cell(pts[i].y, minY, inv, h) * w; start[cellOf[i] + 1]++; }
+                for (int c = 0; c < w * h; c++) start[c + 1] += start[c];
+                var fill = (int[])start.Clone();
+                for (int i = 0; i < n; i++) items[fill[cellOf[i]]++] = i;
+            }
+
+            static int Cell(float v, float min, float inv, int count) => Mathf.Clamp((int)Mathf.Floor((v - min) * inv), 0, count - 1);
+
+            /// <summary>The first point found in triangle a-b-c (edges included) that is still in the ring and not a corner; -1 for none.</summary>
+            public int FirstInside(IList<Vector2> pts, bool[] gone, int ia, int ib, int ic)
+            {
+                Vector2 a = pts[ia], b = pts[ib], c = pts[ic];
+                int cx0 = Cell(Mathf.Min(a.x, Mathf.Min(b.x, c.x)), minX, inv, w), cx1 = Cell(Mathf.Max(a.x, Mathf.Max(b.x, c.x)), minX, inv, w);
+                int cy0 = Cell(Mathf.Min(a.y, Mathf.Min(b.y, c.y)), minY, inv, h), cy1 = Cell(Mathf.Max(a.y, Mathf.Max(b.y, c.y)), minY, inv, h);
+                for (int cy = cy0; cy <= cy1; cy++)
+                    for (int cx = cx0; cx <= cx1; cx++)
+                    {
+                        int cell = cx + cy * w;
+                        for (int k = start[cell]; k < start[cell + 1]; k++)
+                        {
+                            int p = items[k];
+                            if (gone[p] || p == ia || p == ib || p == ic) continue;
+                            if (InTri(pts[p], a, b, c)) return p;
+                        }
+                    }
+                return -1;
+            }
+        }
+
         /// <summary>Ear-clipping triangulation for simple (possibly concave) polygons.</summary>
         public static List<int> Triangulate(IList<Vector2> pts)
         {
@@ -98,25 +156,37 @@ namespace Kage
             var idx = new List<int>(n);
             bool ccw = SignedArea(pts) > 0f;
             for (int i = 0; i < n; i++) idx.Add(ccw ? i : n - 1 - i);
+            // Each pass clips the first ear from the start of the ring, as it always has. Why a vertex is not an ear is remembered:
+            // its corner is not convex (holds until a neighbour is clipped), or a vertex of the ring lies in its triangle (holds
+            // while that vertex is in the ring, since the triangle is unchanged until a neighbour goes). So a pass only tests the
+            // clipped vertex's two neighbours and the vertices it was blocking, not every vertex again: the same triangles as the
+            // plain search, in O(n^2) instead of O(n^3). Raikon's traced rig (about 100k outline points) took 2.7 s the plain way.
+            // Whether a vertex lies in an ear is asked of a grid of the outline's points, so only the cells under the ear's box are
+            // looked at; the answer (some vertex left in the ring is in the triangle) is the plain scan's, so the triangles are too.
+            const int Unknown = -2, NotConvex = -1;
+            var grid = new PointGrid(pts);
+            var why = new int[n];
+            var gone = new bool[n];
+            for (int i = 0; i < n; i++) why[i] = Unknown;
             int guard = 0;
             while (idx.Count > 3 && guard++ < 4000)
             {
                 bool clipped = false;
-                for (int i = 0; i < idx.Count; i++)
+                int count = idx.Count;
+                for (int i = 0; i < count; i++)
                 {
-                    int ia = idx[(i + idx.Count - 1) % idx.Count], ib = idx[i], ic = idx[(i + 1) % idx.Count];
+                    int ib = idx[i];
+                    int w = why[ib];
+                    if (w == NotConvex || (w >= 0 && !gone[w])) continue;
+                    int ia = idx[(i + count - 1) % count], ic = idx[(i + 1) % count];
                     Vector2 a = pts[ia], b = pts[ib], c = pts[ic];
-                    if (Cross(b - a, c - b) <= 1e-9f) continue;
-                    bool inside = false;
-                    for (int j = 0; j < idx.Count; j++)
-                    {
-                        int p = idx[j];
-                        if (p == ia || p == ib || p == ic) continue;
-                        if (InTri(pts[p], a, b, c)) { inside = true; break; }
-                    }
-                    if (inside) continue;
+                    if (Cross(b - a, c - b) <= 1e-9f) { why[ib] = NotConvex; continue; }
+                    int blocker = grid.FirstInside(pts, gone, ia, ib, ic);
+                    if (blocker >= 0) { why[ib] = blocker; continue; }
                     tris.Add(ia); tris.Add(ib); tris.Add(ic);
                     idx.RemoveAt(i);
+                    gone[ib] = true;
+                    why[ia] = why[ic] = Unknown;        // their corners are new triangles
                     clipped = true;
                     break;
                 }

@@ -32,6 +32,12 @@ namespace Kage
         public CharacterFlags addFlags, removeFlags;
         /// <summary>JS flag: the AI is bolder (<see cref="AIInputSource.aggressive"/>, SAN-95).</summary>
         public bool aggressive;
+        /// <summary>
+        /// The phase shows its whole kit (2026-12-01, Raikon): the AI plays every ability the phase enables at least once. It prefers the ones not yet
+        /// played, makes room for a ranged one or closes in for a close one, and once the phase has run <see cref="AiTuning.kitGraceFrames"/> it also
+        /// throws an unplayed reaction or escape on its own (AIInputSource.Profile.cs).
+        /// </summary>
+        public bool showWholeKit;
         /// <summary>JS flag: abilities cool down faster (<see cref="PhaseController.BerserkCooldownMul"/>).</summary>
         public bool berserk;
         /// <summary>JS <c>secondWave</c>: the delay in seconds of Thunder Swing's second wave; 0 = none. Read from <see cref="Fighter.SecondWaveDelay"/>.</summary>

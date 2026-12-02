@@ -356,6 +356,24 @@ namespace Kage
             GaranArc(g + new Vector2(facing * 0.1f, -0.03f), g + new Vector2(facing * 0.65f, 0f), 0.12f, 0.014f);
         }
 
+        /// <summary>The Bull Charge launch: compressed-air rings behind his iron shoulder, storm arcs crackling off his sode, and stone chips kicked back from his planted boot.</summary>
+        public void GaranChargeRush(Vector2 origin, float facing, bool crimson)
+        {
+            Vector2 d = new(facing, 0f);
+            Vector2 shoulder = origin + new Vector2(facing * 0.28f, 1.05f);
+            OrientedRing(shoulder, d, 0.08f, 0.55f, 0.06f, Color.white, 0.16f, 0.28f, -0.25f, 2.2f);
+            OrientedRing(shoulder - d * 0.18f, d, 0.1f, 0.78f, 0.05f, GaranVolt, 0.22f, 0.3f, -0.45f, 1.9f);
+            GaranCrackle(shoulder, 0.34f, 0.42f, 3, crimson);
+            for (int i = 0; i < 6; i++)
+                Chip(origin + new Vector2(-facing * Random.Range(0.05f, 0.35f), 0.04f),
+                    new Vector2(-facing * Random.Range(1.2f, 3.2f), Random.Range(1.4f, 3.2f)),
+                    Color.Lerp(GaranStone, GaranStoneDark, Random.value), Random.Range(0.04f, 0.09f), Random.Range(0.45f, 0.75f));
+            for (int i = 0; i < 6; i++)
+                Emit(_dust, origin + new Vector2(-facing * Random.Range(0f, 0.3f), 0.08f),
+                    new Vector2(-facing * Random.Range(1.8f, 4.2f), Random.Range(0.1f, 0.5f)),
+                    Random.Range(0.24f, 0.38f), Random.Range(0.45f, 0.7f), GaranDust.WithA(0.5f));
+        }
+
         /// <summary>The storm gathering in him: a slow blue-white glow on the chest, sparks drawn into the striking hand, arcs from the chest to the hand, the hand glowing.</summary>
         public void GaranScarCharge(Vector2 chest, Vector2 hand, bool crimson)
         {

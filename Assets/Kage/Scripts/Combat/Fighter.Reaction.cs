@@ -117,6 +117,11 @@ namespace Kage
             LastHitDamage = info.dmg;
             LastHitCounter = res == HitResult.Hit && _hitCounter;
             LastHitPunish = res == HitResult.Hit && _hitPunish;
+            if (info.attacker != null && info.origin != HitOrigin.Hazard)
+            {
+                if (LastHitCrit && LastDamageTaken > 0f) ApplyHelmetDecayFrom(info.attacker);
+                else if (res == HitResult.Parried) info.attacker.ApplyHelmetDecayFrom(this);
+            }
             return res;
         }
 

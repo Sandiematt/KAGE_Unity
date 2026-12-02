@@ -19,6 +19,9 @@ namespace Kage
         {
             this.flow = flow;
             Root = Ui.Fill(stage, name);
+            // each screen and overlay batches on its own canvas: a redraw or an animation on one (a focus tween, the title's petals, a
+            // pulse) no longer makes the whole flow canvas, every other screen and overlay with it, rebuild its batches
+            Root.gameObject.AddComponent<Canvas>();
             Nav = new NavGroup(stage);
             Root.gameObject.SetActive(false);
         }

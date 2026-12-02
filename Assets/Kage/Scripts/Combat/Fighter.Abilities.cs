@@ -27,11 +27,25 @@ namespace Kage
         /// <summary>The character's abilities in slot order (slot n is index n - 1); empty for a fighter with none.</summary>
         public IReadOnlyList<string> AbilityIds => (IReadOnlyList<string>)Character?.abilities ?? System.Array.Empty<string>();
 
-        /// <summary>Which abilities a boss phase allows (ADR-0008): only these ids can start. Null allows every ability of the character.</summary>
+        readonly HashSet<string> _abilitiesSeen = new();          // the abilities started since the enabled set last changed (this phase)
+        int _abilitiesSince;                                      // the clock frame the enabled set last changed
+
+        /// <summary>Which abilities a boss phase allows (ADR-0008): only these ids can start. Null allows every ability of the character. A new set starts a new kit record (<see cref="AbilitySeen"/>).</summary>
         public void SetEnabledAbilities(IEnumerable<string> ids)
         {
             _abilitiesEnabled = ids == null ? null : new HashSet<string>(ids);
+            _abilitiesSeen.Clear();
+            _abilitiesSince = ctx != null ? ctx.Clock.Frame : 0;
         }
+
+        /// <summary>True once ability <paramref name="id"/> has started since the enabled set last changed: in a boss fight, in the current phase.</summary>
+        public bool AbilitySeen(string id) => id != null && _abilitiesSeen.Contains(id);
+
+        /// <summary>Records that ability <paramref name="id"/> started (an escape queued as a forced move starts outside <see cref="TryAbility"/>).</summary>
+        void MarkAbilitySeen(string id) { if (id != null) _abilitiesSeen.Add(id); }
+
+        /// <summary>Clock frames since the enabled set last changed (how long the current boss phase has run).</summary>
+        public int FramesWithAbilities => ctx != null ? System.Math.Max(0, ctx.Clock.Frame - _abilitiesSince) : 0;
 
         public bool AbilityEnabled(string id) => _abilitiesEnabled == null || _abilitiesEnabled.Contains(id);
 
@@ -81,6 +95,7 @@ namespace Kage
             if (a != null && a.cooldownFrames > 0 && ctx != null) _abilityReady[id] = ctx.Clock.Frame + Mathf.RoundToInt(a.cooldownFrames * AbilityCooldownMul);
             if (!m.airborne) FaceTargetForAttack();               // the target is behind: turn before the wind-up (Fighter.Facing.cs)
             StartMove(m);
+            _abilitiesSeen.Add(id);
             return true;
         }
     }

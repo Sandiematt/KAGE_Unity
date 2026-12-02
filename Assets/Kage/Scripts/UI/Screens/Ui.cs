@@ -403,10 +403,13 @@ namespace Kage
         [SerializeField] Vector2[] pts = new Vector2[0];
         [SerializeField] Color c0, c1, c2;
         [SerializeField] bool horizontal;
+        // the ear-clipped triangles of pts: worked out once per outline, not on every redraw (a colour tween redraws every frame)
+        [System.NonSerialized] int[] tris;
 
         public void Set(Vector2[] points, Color a, Color b, Color c, bool horiz)
         {
             pts = points; c0 = a; c1 = b; c2 = c; horizontal = horiz;
+            tris = null;
             SetVerticesDirty();
         }
 
@@ -425,12 +428,16 @@ namespace Kage
                 Color c = t < 0.5f ? Color.Lerp(c0, c1, t * 2f) : Color.Lerp(c1, c2, t * 2f - 1f);
                 vh.AddVert(new Vector3(pts[i].x, -pts[i].y, 0f), c * color, Vector2.zero);
             }
-            foreach (var tri in EarClip(pts)) vh.AddTriangle(tri.Item1, tri.Item2, tri.Item3);
+            if (tris == null) tris = EarClip(pts);
+            for (int i = 0; i + 2 < tris.Length; i += 3) vh.AddTriangle(tris[i], tris[i + 1], tris[i + 2]);
         }
 
-        static List<(int, int, int)> EarClip(Vector2[] p)
+        /// <summary>The polygon's triangles as index triples (for tests: what a redraw draws).</summary>
+        public static int[] Triangulate(Vector2[] p) { return p == null || p.Length < 3 ? new int[0] : EarClip(p); }
+
+        static int[] EarClip(Vector2[] p)
         {
-            var res = new List<(int, int, int)>();
+            var res = new List<int>();
             int n = p.Length;
             var idx = new List<int>();
             float area = 0f;
@@ -452,15 +459,15 @@ namespace Kage
                         if (PointInTri(p[k], a, b, c)) { inside = true; break; }
                     }
                     if (inside) continue;
-                    res.Add((ia, ib, ic));
+                    res.Add(ia); res.Add(ib); res.Add(ic);
                     idx.RemoveAt(i);
                     clipped = true;
                     break;
                 }
                 if (!clipped) break;
             }
-            if (idx.Count == 3) res.Add((idx[0], idx[1], idx[2]));
-            return res;
+            if (idx.Count == 3) { res.Add(idx[0]); res.Add(idx[1]); res.Add(idx[2]); }
+            return res.ToArray();
         }
 
         static bool PointInTri(Vector2 q, Vector2 a, Vector2 b, Vector2 c)

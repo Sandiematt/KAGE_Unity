@@ -149,6 +149,64 @@ namespace Kage.Tests
 
         // ---- perks ----
 
+        [TestCase("cinder_fox", 2f, 1.5f)]
+        [TestCase("ash_dragon", 1f, 2f)]
+        public void LegendaryHelmetRegeneratesAndItsCriticalJabDrainsTheOpponent(string helmet, float regen, float decay)
+        {
+            var save = SaveWith(armor: "mugen_yoroi", armorLevel: 5);
+            save.equipped.hairstyle = helmet;
+            var f = Duel(save);
+            f.RoninInput.Add(1200);
+            f.KageInput.Add(61).Add(1, buttons: "P").Add(1200);
+            f.Kage.health = f.Kage.maxHealth * .5f;
+            f.Run(60);
+            Assert.AreEqual(f.Kage.maxHealth * (.5f + regen / 100f), f.Kage.health, .002f);
+            f.Ronin.AddPosture(f.Ronin.PostureMax, f.Kage);
+            f.RunUntil(() => f.Log.Count(CombatEventType.Hit) > 0, 45);
+            var hit = First(f, "kage", "jab");
+            Assert.IsTrue(hit.Crit);
+            f.Run(330);
+            Assert.AreEqual(f.Ronin.maxHealth * (1f - 4f * decay / 100f) - hit.Damage, f.Ronin.health, .002f);
+            float expired = f.Ronin.health;
+            f.Kage.health = f.Kage.maxHealth - .001f;
+            f.Run(60);
+            Assert.AreEqual(expired, f.Ronin.health);
+            Assert.AreEqual(f.Kage.maxHealth, f.Kage.health);
+        }
+
+        [Test]
+        public void HelmetDecayRefreshesWithoutStackingAndCreditsItsKnockout()
+        {
+            var save = SaveWith();
+            save.equipped.hairstyle = "ash_dragon";
+            var f = Duel(save);
+            f.KageInput.Add(1200);
+            f.RoninInput.Add(1200);
+            var hit = new HitInfo { attacker = f.Kage, w = new HitWindow { stun = 1 }, dmg = 1 };
+            f.Ronin.ReceiveHit(hit);
+            f.Run(60);
+            Assert.AreEqual(f.Ronin.maxHealth - 1, f.Ronin.health, .001f, "an ordinary hit never starts decay");
+            hit.crit = true;
+            f.Ronin.ReceiveHit(hit);
+            f.Run(120);
+            f.Ronin.ReceiveHit(hit);
+            float renewed = f.Ronin.health;
+            f.Run(300);
+            Assert.AreEqual(renewed - f.Ronin.maxHealth * .08f, f.Ronin.health, .002f);
+            f.Ronin.ReceiveHit(hit);
+            f.Ronin.ResetForRound(.3f, -1);
+            f.Ronin.BeginFight();
+            f.Run(60);
+            Assert.AreEqual(f.Ronin.maxHealth, f.Ronin.health);
+            f.Ronin.health = 1.01f;
+            f.Ronin.ReceiveHit(hit);
+            f.Run(3);
+            Assert.AreEqual(FState.KO, f.Ronin.state);
+            var ko = f.Events(CombatEventType.KnockedOut).Single();
+            Assert.AreSame(f.Kage, ko.Source);
+            Assert.AreEqual("helmet_decay", ko.MoveId);
+        }
+
         [Test]
         public void TheDamagePerkAndPlayerLevelRaiseDamageDealt()
         {

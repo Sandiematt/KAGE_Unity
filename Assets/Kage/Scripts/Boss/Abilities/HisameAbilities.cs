@@ -22,7 +22,10 @@ namespace Kage
         public const string KasumiMaiId = "hisame.kasumiMai", RainGustId = "hisame.rainGust", InazumaStepId = "hisame.inazumaStep";
         public const string SmokeProjectileId = "hisame.smokeBomb", RainGustProjectileId = "hisame.rainGust.blade";
 
-        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId };
+        public const string PartingFanId = "hisame.partingFan", RainScissorsId = "hisame.rainScissors";
+        static MoveDef PartingFanMove, RainScissorsMove;
+
+        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId };
 
         // ---- effect cues ----
         public const string KochoGlintCue = "VFX_Kage_HisameGlint";
@@ -111,6 +114,8 @@ namespace Kage
             Reg(KasumiMaiId, KasumiMaiMove, 5.2f, 0.4f, 2.0f, 0.45f);
             Reg(RainGustId, RainGustMove, 6.0f, 2.0f, 5.8f, 0.45f);
             Reg(InazumaStepId, InazumaStepMove, 7.0f, 1.1f, 4.2f, 0.45f);
+            Reg(PartingFanId, PartingFanMove, 5.6f, 0.3f, 1.55f, 0.4f);
+            Reg(RainScissorsId, RainScissorsMove, 6.8f, 0.4f, 1.8f, 0.42f);
             Patterns();
         }
 
@@ -126,8 +131,10 @@ namespace Kage
             t.Chain(LightningCutId, KasumiMaiId, SmokeBombId);
             t.Chain(KasumiMaiId, RainGustId, InazumaStepId);
             t.Chain(SmokeBombId, LightningCutId, InazumaStepId);
-            t.Chain(InazumaStepId, KasumiMaiId, RainGustId);
-            t.Chain(KochoId, KasumiMaiId, LightningCutId);
+            t.Chain(InazumaStepId, RainScissorsId, KasumiMaiId, RainGustId);
+            t.Chain(RainScissorsId, PartingFanId, KasumiMaiId);
+            t.Chain(KochoId, PartingFanId, KasumiMaiId, LightningCutId);
+            t.Chain(PartingFanId, RainGustId, LightningCutId);
         }
 
         static void Reg(string id, MoveDef m, float cd, float near, float far, float chance)
@@ -168,6 +175,33 @@ namespace Kage
                 strikeCue = InazumaDetonateCue,
             };
 
+            // Clip the lead leg, retreat behind the other fan, then release a gust back down the lane.
+            var lowFan = Rest().Hip(0.08f, -0.34f, -8f).Chest(-24f).HandN(0.64f, 0.65f).BladeN(-20f);
+            var folded = Rest().Hip(-0.08f, -0.22f, 6f).HandF(0.12f, 1.34f).Blade(120f);
+            var cast = Rest().Chest(-16f).HandF(0.62f, 1.12f).Blade(2f);
+            PartingFanMove = new MoveDef(PartingFanId, "Parting Fan", 54)
+                .Key(7, Rest().HandN(0.18f, 0.94f).BladeN(118f))
+                .Key(14, lowFan, Ease.OutExpo).Key(27, folded, Ease.OutQuad)
+                .Key(33, cast, Ease.OutExpo).Key(54, Rest(), Ease.InOutQuad)
+                .Move(10, 15, 2.4f).Move(19, 29, -4.2f)
+                .Hit(13, 17, NearFan, Dmg(4), HitLevel.Low, new Vector2(1.3f, 0f), radius: 0.14f)
+                .Throw(33, RainGustBlade, new Vector2(0.58f, 1.05f))
+                .Cue(6, KochoGlintCue).Cue(14, FanSlashCue).Cue(33, FanSlashCue)
+                .Fx(12, 18, FxKind.TrailBladeN).Fx(31, 35, FxKind.TrailBlade)
+                .Impulse(33, new Vector2(-1.6f, 0.7f)).Sword();
+
+            // The high fan falls first. The second stays tucked at the hip until the delayed low cut.
+            RainScissorsMove = new MoveDef(RainScissorsId, "Rain Scissors", 59)
+                .Key(10, Rest().HandF(0.02f, 1.8f).Blade(104f).HandN(0.12f, 0.82f).BladeN(148f))
+                .Key(18, Rest().Chest(-22f).HandF(0.68f, 1.12f).Blade(-38f), Ease.InCubic)
+                .Key(30, Rest().HandF(0.12f, 1.34f).Blade(120f).HandN(0.12f, 0.72f).BladeN(164f), Ease.InOutQuad)
+                .Key(38, lowFan, Ease.OutExpo).Key(59, Rest(), Ease.InOutQuad)
+                .Move(14, 19, 3.2f).Move(34, 39, 3.4f)
+                .Hit(16, 20, FarFan, Dmg(6), HitLevel.Overhead, new Vector2(1.1f, 0f), radius: 0.14f)
+                .Hit(36, 40, NearFan, Dmg(7), HitLevel.Low, new Vector2(2.7f, 0.6f), stun: 22, radius: 0.15f)
+                .Cue(7, KochoGlintCue).Cue(18, StormFanSlashCue).Cue(38, FanSlashCue)
+                .Fx(15, 21, FxKind.TrailBlade).Fx(35, 41, FxKind.TrailBladeN).Impulse(38, new Vector2(2.1f, -0.6f)).Sword();
+
             // Tessenjutsu Kasumi Fan Dance: closed-fan atemi -> open-fan Kasumi temple slash -> both fans gathered high, then swept
             // forward together through Kage on a step-in (a grounded cross-sweep: no whole-body spin)
             KasumiMaiMove = new MoveDef(KasumiMaiId, "Kasumi Fan Dance", 68)
@@ -184,7 +218,7 @@ namespace Kage
                 .Hit(14, 17, FarFan, Dmg(4), HitLevel.Mid, new Vector2(0.9f, 0f), stun: 18, hitstop: 4, shake: 0.1f, radius: 0.09f)
                 .Hit(26, 30, NearFan, Dmg(5), HitLevel.Mid, new Vector2(1.2f, 0.3f), stun: 20, hitstop: 5, shake: 0.14f, radius: 0.1f)
                 .Hit(40, 48, Fans, Dmg(7), HitLevel.Mid, new Vector2(3.2f, 1.1f), stun: 24, hitstop: 8, shake: 0.24f, heavy: true, radius: 0.24f)
-                .Cue(15, AtemiCue).Cue(27, FanSlashCue).Cue(41, FanWheelCue).Cue(46, FanWheelCue)
+                .Cue(15, AtemiCue).Cue(27, FanSlashCue).Cue(41, FanWheelCue).Cue(46, FanWheelCue, sound: false)
                 .Fx(13, 18, FxKind.TrailBlade).Fx(25, 31, FxKind.TrailBladeN).Fx(39, 49, FxKind.TrailBlade).Fx(39, 49, FxKind.TrailBladeN)
                 .Impulse(39, new Vector2(-3.0f, 1.6f)).Sword();
 
@@ -211,8 +245,8 @@ namespace Kage
                 .NoPush(23, 35)
                 .Hit(25, 32, Fans, Dmg(6), HitLevel.Mid, new Vector2(2.2f, 0.8f), stun: 22, hitstop: 7, shake: 0.2f, radius: 0.22f)
                 .HazardOnTarget(25, InazumaDelayedSlash)
-                .Cue(6, CrackleCue).Cue(12, CrackleCue).Cue(16, CutGlintCue)
-                .Cue(24, RainGhostCue).Cue(27, RainGhostCue).Cue(30, RainGhostCue).Cue(28, StormFanSlashCue)
+                .Cue(6, CrackleCue).Cue(12, CrackleCue, sound: false).Cue(16, CutGlintCue)
+                .Cue(24, RainGhostCue).Cue(27, RainGhostCue, sound: false).Cue(30, RainGhostCue, sound: false).Cue(28, StormFanSlashCue)
                 .Fx(24, 34, FxKind.TrailBlade).Fx(24, 34, FxKind.TrailBladeN).Fx(24, 24, FxKind.Dust)
                 .Impulse(24, new Vector2(-5.5f, 1.4f)).Sword();
         }
@@ -248,7 +282,7 @@ namespace Kage
                 .Fx(cut - 1, cut + 4, FxKind.TrailBladeN).Fx(cut, cut, FxKind.SlashLine).Fx(tell + dash, tell + dash, FxKind.Dust)
                 .Cue(tell - Frames(GlintLead), CutGlintCue).Cue(cut, StormFanSlashCue)
                 .Impulse(tell, new Vector2(-4.8f, 1.2f)).Sword();
-            for (int f = 3; f < tell; f += 3) m.Cue(f, CrackleCue);
+            for (int f = 3; f < tell; f += 3) m.Cue(f, CrackleCue, sound: f == 3);
             return m;
         }
 
@@ -285,7 +319,7 @@ namespace Kage
                 .NoPush(wind, land + 2)
                 .Hit(cut, cut + active - 1, NearFan, Dmg(tw1.Dmg), HitLevel.Mid, new Vector2(0.78f, 0f), stun: 16, hitstop: 4, shake: 0.06f, radius: 0.08f)
                 .Fx(wind, land, FxKind.AfterImage).Fx(wind, wind, FxKind.Dust).Fx(cut - 1, cut + active + 1, FxKind.TrailBladeN)
-                .Cue(land, KochoSmokeCue).Cue(land, KochoGlintCue).Cue(cut, FanSlashCue)
+                .Cue(wind, RainGhostCue).Cue(land, KochoSmokeCue).Cue(land, KochoGlintCue).Cue(cut, FanSlashCue)
                 .Impulse(wind, new Vector2(-2.2f, 2.5f)).Sword();
         }
 
@@ -323,21 +357,21 @@ namespace Kage
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(KochoGlintCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameGlint(p + Vector2.up * 0.12f, HisamePalette.Accent, 0.85f));
-            EffectCues.Register(CrackleCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameCrackle(p));
-            EffectCues.Register(CutGlintCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameGlint(p, GlintRed, 1.1f));
-            EffectCues.Register(SmokeBombCue, SmokeBombLook.Play);
-            EffectCues.Register(SmokeBurstCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameMistScreen(p, 1.05f, Downpour(a)));
-            EffectCues.Register(KochoSmokeCue, (Vector2 p, in CueArgs a) => { if (a.owner != null) Vfx.I?.HisameLanding(a.owner.Pos, a.owner.facing); });
-            EffectCues.Register(FanSlashCue, (Vector2 p, in CueArgs a) => PlayGust(p, a, false));
-            EffectCues.Register(StormFanSlashCue, (Vector2 p, in CueArgs a) => PlayGust(p, a, true));
-            EffectCues.Register(FanWheelCue, PlayFanWheel);
-            EffectCues.Register(RainGhostCue, PlayRainGhost);
-            EffectCues.Register(RainGustFlightCue, RainGustLook.Play);
-            EffectCues.Register(RainGustHitCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameRainCut(p, a.dir.sqrMagnitude > 0f ? a.dir : Vector2.right, 1.1f, false));
-            EffectCues.Register(InazumaMarkCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameSuspendedRain(p + new Vector2(-0.55f, 0.35f), p + new Vector2(0.55f, 1.4f), a.seconds));
-            EffectCues.Register(InazumaDetonateCue, (Vector2 p, in CueArgs a) => Vfx.I?.HisameRainCleave(p + new Vector2(-0.55f, 0.35f), p + new Vector2(0.55f, 1.4f)));
-            EffectCues.Register(AtemiCue, PlayAtemi);
+            EffectCues.Register(KochoGlintCue, "boss_hisame_tell_fan", (Vector2 p, in CueArgs a) => Vfx.I?.HisameGlint(p + Vector2.up * 0.12f, HisamePalette.Accent, 0.85f));
+            EffectCues.Register(CrackleCue, "boss_hisame_mist_static", (Vector2 p, in CueArgs a) => Vfx.I?.HisameCrackle(p));
+            EffectCues.Register(CutGlintCue, "boss_hisame_tell_fan", (Vector2 p, in CueArgs a) => Vfx.I?.HisameGlint(p, GlintRed, 1.1f));
+            EffectCues.Register(SmokeBombCue, "boss_hisame_smoke_lob", SmokeBombLook.Play);
+            EffectCues.Register(SmokeBurstCue, "boss_hisame_mist", (Vector2 p, in CueArgs a) => Vfx.I?.HisameMistScreen(p, 1.05f, Downpour(a)));
+            EffectCues.Register(KochoSmokeCue, "boss_hisame_mist", (Vector2 p, in CueArgs a) => { if (a.owner != null) Vfx.I?.HisameLanding(a.owner.Pos, a.owner.facing); });
+            EffectCues.Register(FanSlashCue, "boss_hisame_fan_cut", (Vector2 p, in CueArgs a) => PlayGust(p, a, false));
+            EffectCues.Register(StormFanSlashCue, "boss_hisame_storm_fan", (Vector2 p, in CueArgs a) => PlayGust(p, a, true));
+            EffectCues.Register(FanWheelCue, "boss_hisame_fan_wheel", PlayFanWheel);
+            EffectCues.Register(RainGhostCue, "boss_hisame_blink_mist", PlayRainGhost);
+            EffectCues.Register(RainGustFlightCue, "boss_hisame_rain_gust", RainGustLook.Play);
+            EffectCues.Register(RainGustHitCue, "boss_hisame_rain_cut", (Vector2 p, in CueArgs a) => Vfx.I?.HisameRainCut(p, a.dir.sqrMagnitude > 0f ? a.dir : Vector2.right, 1.1f, false));
+            EffectCues.Register(InazumaMarkCue, "boss_hisame_tell_fan", (Vector2 p, in CueArgs a) => Vfx.I?.HisameSuspendedRain(p + new Vector2(-0.55f, 0.35f), p + new Vector2(0.55f, 1.4f), a.seconds));
+            EffectCues.Register(InazumaDetonateCue, "boss_hisame_rain_cleave", (Vector2 p, in CueArgs a) => Vfx.I?.HisameRainCleave(p + new Vector2(-0.55f, 0.35f), p + new Vector2(0.55f, 1.4f)));
+            EffectCues.Register(AtemiCue, "boss_hisame_atemi", PlayAtemi);
         }
 
         static readonly Color GlintRed = KMath.Hex("#FF4A3C");

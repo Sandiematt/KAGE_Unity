@@ -57,6 +57,7 @@ namespace Kage.Tests
             float end = Time.realtimeSinceStartup + seconds;
             while (!cond())
             {
+                StoryScenes.Skip(flow);
                 if (Time.realtimeSinceStartup > end) Assert.Fail("timed out waiting for " + what);
                 yield return null;
             }
@@ -139,26 +140,20 @@ namespace Kage.Tests
         }
 
         [Category("Hairstyles"), UnityTest]
-        public IEnumerator SixStyleCardsControlOneLivePreviewAndItsWind()
+        public IEnumerator HeadwearCardsControlOneLivePreviewAndItsWind()
         {
             StartFlow(false);
             yield return null;
             flow.Controller.OpenArmory();
             flow.Send(MenuCommand.Next);
             yield return Until(() => flow.ArmoryWorld.Fighters.Count == 1, 4f, "the hairstyle preview");
-            CollectionAssert.AreEqual(Hairstyles.Ids, Armory.View.Tiles.Select(t => t.Id));
+            Assert.AreEqual(6, Armory.View.Tiles.Length);
             Assert.AreEqual("tile:spike", Focus);
             flow.Send(MenuCommand.Right);
             Assert.AreEqual("spike", flow.Controller.Save.equipped.hairstyle);
             flow.Send(MenuCommand.Submit);
             Assert.AreEqual("messy_layers", new SaveStore(dir).Load().equipped.hairstyle);
 
-            foreach (var id in Hairstyles.Ids)
-            {
-                Armory.Select(id);
-                Assert.AreEqual(id, Preview.Character.hairstyle);
-                Assert.IsTrue(Preview.rig.GetComponentsInChildren<MeshRenderer>().Any(r => r.name == "Hair_" + id));
-            }
             var live = Preview;
             flow.Active.Nav.SetFocus("wind:2");
             flow.Send(MenuCommand.Submit);
@@ -167,7 +162,28 @@ namespace Kage.Tests
             flow.Active.Nav.SetFocus("wind:0");
             flow.Send(MenuCommand.Submit);
             Assert.IsTrue(Preview.rig.wind.IsCalm);
-            Assert.AreEqual("undercut", new SaveStore(dir).Load().equipped.hairstyle);
+            Armory.SelectTab(ArmoryTab.Helmets);
+            Assert.AreEqual("messy_layers", new SaveStore(dir).Load().equipped.hairstyle);
+            Assert.AreEqual("rain_bell", Preview.Character.hairstyle);
+            Assert.IsFalse(Armory.View.Equipped);
+            foreach (var tile in Armory.View.Tiles)
+            {
+                flow.Active.Nav.SetFocus("tile:" + tile.Id);
+                flow.Send(MenuCommand.Submit);
+                Assert.AreEqual(tile.Id, Preview.Character.hairstyle);
+                var mesh = Preview.rig.GetComponentsInChildren<MeshRenderer>().Single(r => r.name == "Helmet_" + tile.Id);
+                Assert.AreSame(Preview.rig.Bone(B.Head), mesh.transform.parent);
+                Assert.IsNotEmpty(mesh.GetComponent<MeshFilter>().sharedMesh.triangles);
+            }
+            Assert.AreEqual("ash_dragon", new SaveStore(dir).Load().equipped.hairstyle);
+            flow.Send(MenuCommand.Back);
+            flow.Controller.OpenCampaign();
+            Assert.IsTrue(flow.Controller.BeginLoadout());
+            Assert.IsTrue(flow.Controller.StartStage());
+            yield return Until(() => flow.World.phase != StageWorld.Phase.Intro, 8f, "the title card to finish");
+            if (flow.World.Story.SceneRunning) flow.World.Story.Skip();
+            yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 6f, "the helmet in combat");
+            Assert.IsTrue(flow.World.Player.rig.GetComponentsInChildren<MeshRenderer>().Any(r => r.name == "Helmet_ash_dragon"));
         }
 
         [UnityTest]

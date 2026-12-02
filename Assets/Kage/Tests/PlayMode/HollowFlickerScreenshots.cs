@@ -19,7 +19,8 @@ namespace Kage.Tests
         const string Id = "hollow_flicker", Ticket = "SAN-101";
         static readonly string[] LineUp = { "order_footman", "order_runner", "order_chainthrower", "hollow_shade", "hollow_tutorial", "hollow_flicker" };
 
-        static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Screenshots", "review", Ticket));
+        static string Dir => Path.Combine(System.Environment.GetEnvironmentVariable("KAGE_REVIEW_DIR")
+            ?? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Screenshots", "review")), Ticket);
 
         [Test]
         public void RenderTheReviewSheet()

@@ -48,9 +48,14 @@ namespace Kage
         /// <summary>The lightning wave racing along the floor (rides the projectile).</summary>
         public const string ThunderWaveCue = "VFX_Raikon_Thunder_Wave";
         /// <summary>The bolt that strikes Skyfall's mark.</summary>
+        public const string StormBreakCue = "VFX_Raikon_Storm_Break";
+        public const string SkyLockCue = "VFX_Raikon_Sky_Lock";
         public const string SkyStrikeCue = "VFX_Raikon_Sky_Strike";
-        /// <summary>The crescent of red lightning in front of him while the Redline stance stands.</summary>
+        /// <summary>The crescent of red lightning in front of him while the Redline stance stands, its settle lock, its spent self-break, and its punish.</summary>
         public const string RedlineGuardCue = "VFX_Raikon_Redline_Guard";
+        public const string RedlineSettleCue = "VFX_Raikon_Redline_Settle";
+        public const string RedlineSpentCue = "VFX_Raikon_Redline_Spent";
+        public const string RedlinePunishCue = "VFX_Raikon_Redline_Punish";
         /// <summary>The storm round him: played as he calls Skyfall.</summary>
         public const string StormMantleCue = "VFX_Raikon_Storm_Mantle";
 
@@ -187,14 +192,14 @@ namespace Kage
                     .Key(release + 2, SwingThrough(), Ease.OutExpo)
                     .Key(release + 9, SwingEnd());
                 AddCut(m, release, wave, from);
-                for (int f = back + 2; f < release; f += 3) m.Cue(f, BladeChargeCue);
+                for (int f = back + 2; f < release; f += 3) m.Cue(f, BladeChargeCue, sound: f == back + 2);
                 m.Cue(release - Frames(GlintLead), GlintCue);
             }
             m.Key(total, Ready(), Ease.InOutQuad)
                 .Armour(0, w - 1)                                       // the JS super armour, off at the release (and not back on for the second)
                 .Cue(w - Frames(GlintLead), GlintCue)
                 .Fx(w - 2, w + 8, FxKind.TrailBlade).Sword();
-            for (int f = 3; f < w; f += 3) m.Cue(f, BladeChargeCue);
+            for (int f = 3; f < w; f += 3) m.Cue(f, BladeChargeCue, sound: f == 3);
             return m;
         }
 
@@ -223,7 +228,7 @@ namespace Kage
             var hazard = new HazardDef
             {
                 id = ShockId,
-                telegraphFrames = slam - 1,                              // laid down on frame 1, it strikes with the slam
+                telegraphFrames = slam - 1, withMove = true,             // laid down on frame 1, it strikes with the slam
                 strikeFrames = Frames(shock.Life * BreakShockLife),
                 size = new Vector2(Metres(runPx + 2 * shock.R), Metres(2 * shock.R)),
                 hit = new HitWindow
@@ -231,7 +236,7 @@ namespace Kage
                     dmg = Dmg(shock.Dmg * BreakShock), level = shock.Unb ? HitLevel.Unblockable : HitLevel.Mid,
                     kb = new Vector2(Metres(shock.Kb), Metres(-shock.Up)), stun = Frames(shock.Hs), hitstop = 8, shake = 0.3f, knockdown = shock.Kd, heavy = true,
                 },
-                strikeCue = GaranAbilities.ShockCue,
+                strikeCue = StormBreakCue,
             };
             var m = new MoveDef(MoveBreak, "Storm Break", total)
                 .Key(8, Overhead(), Ease.OutQuad)
@@ -246,7 +251,7 @@ namespace Kage
                 .Cue(land - Frames(BreakGlintLead), GlintCue)
                 .Fx(land, land, FxKind.Dust).Fx(land, land, FxKind.Shockwave).Fx(slam - 2, land + 1, FxKind.TrailBlade).Sword();
             m.hits[0].fixedDamage = true;
-            for (int f = 3; f < land; f += 3) m.Cue(f, BladeChargeCue);
+            for (int f = 3; f < land; f += 3) m.Cue(f, BladeChargeCue, sound: f == 3);
             return m;
         }
 
@@ -283,8 +288,9 @@ namespace Kage
                 .HazardOnTarget(1, hazard)
                 .Armour(0, strike)
                 .Cue(2, StormMantleCue)
+                .Cue(charge, SkyLockCue)
                 .Sword();
-            for (int f = 3; f < strike; f += 3) m.Cue(f, BladeChargeCue);
+            for (int f = 3; f < strike; f += 3) m.Cue(f, BladeChargeCue, sound: f == 3);
             return m;
         }
 
@@ -308,9 +314,11 @@ namespace Kage
                 .Key(stance + 4, Spent(), Ease.OutQuad)
                 .Key(total, Ready(), Ease.InOutQuad)
                 .Cue(1, RedlineGuardCue)
+                .Cue(settle, RedlineSettleCue)
+                .Cue(stance, RedlineSpentCue)
                 .SelfPosture(stance, (float)(r.SpentPosture / 100.0))      // the stance is spent: a large share of his posture goes
                 .Sword();
-            for (int f = 4; f < stance; f += 4) m.Cue(f, BladeChargeCue);
+            for (int f = 4; f < stance; f += 4) m.Cue(f, BladeChargeCue, sound: f == 4);
             m.counterFrom = settle;                                          // the stance settles before it counters: an earlier blow lands as a plain hit
             m.counterTo = counterTo;
             m.counterFrontOnly = true;
@@ -339,6 +347,8 @@ namespace Kage
                 .Move(delay, delay + 5, 8f)
                 .Hit(delay, delay + live, new[] { HitPoint.Blade }, Dmg(r.Dmg), HitLevel.Unblockable, new Vector2(Metres(PunishKbPx), Metres(PunishUpPx)),
                     stun: Frames(PunishStun), hitstop: 12, shake: 0.4f, knockdown: true, heavy: true, radius: SwingRadius(_scale))
+                .Cue(1, RaikonAscendant.AuraCue)
+                .Cue(delay, RedlinePunishCue)
                 .Fx(delay - 1, delay + live, FxKind.TrailBlade).Fx(delay, delay + 6, FxKind.AfterImage).Fx(delay, delay, FxKind.Dust).Sword();
             _punish.hits[0].fixedDamage = true;
             _punish.hits[0].critical = true;                                    // FIGHT_STYLES.raikon.crit: the Redline punish
@@ -348,15 +358,34 @@ namespace Kage
         // ---------------------------------------------------------------------------------------------- cues
         static readonly Color StormRed = KMath.Hex("#FF3B2F");
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void RegisterCues()
+        public static readonly string[] CueIds =
         {
-            EffectCues.Register(BladeChargeCue, PlayCharge);
+            BladeChargeCue, GlintCue, ThunderWaveCue, StormBreakCue, SkyLockCue, SkyStrikeCue,
+            RedlineGuardCue, RedlineSettleCue, RedlineSpentCue, RedlinePunishCue, StormMantleCue,
+        };
+
+        static KageAudio Audio(in CueArgs a) =>
+            a.owner != null && a.owner.CombatAudio != null ? a.owner.CombatAudio : KageGame.I != null ? KageGame.I.Audio : null;
+
+        static void Sfx(in CueArgs a, string key, float intensity = 1f, float pitch = 1f)
+        {
+            if (!a.muteSound) Audio(a)?.Play(key, intensity, pitch);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        public static void RegisterCues()
+        {
+            EffectCues.Register(BladeChargeCue, "boss_raikon_charge_blade", RaikonAscendant.PlayBladeCharge);
             EffectCues.Register(GlintCue, PlayGlint);
             EffectCues.Register(ThunderWaveCue, ThunderWaveLook.Play);
+            EffectCues.Register(StormBreakCue, "boss_raikon_slam_fissure", GaranAbilities.PlayShock);
+            EffectCues.Register(SkyLockCue, PlaySkyLock);
             EffectCues.Register(SkyStrikeCue, PlaySkyStrike);
-            EffectCues.Register(RedlineGuardCue, PlayRedlineGuard);
-            EffectCues.Register(StormMantleCue, PlayMantle);
+            EffectCues.Register(RedlineGuardCue, "boss_raikon_redline_guard", PlayRedlineGuard);
+            EffectCues.Register(RedlineSettleCue, PlayRedlineSettle);
+            EffectCues.Register(RedlineSpentCue, PlayRedlineSpent);
+            EffectCues.Register(RedlinePunishCue, PlayRedlinePunish);
+            EffectCues.Register(StormMantleCue, "boss_raikon_mantle", PlayMantle);
         }
 
         static Vector2 Tip(in CueArgs a, Vector2 fallback, float k)
@@ -365,8 +394,8 @@ namespace Kage
             return fallback;
         }
 
-        /// <summary>Red sparks gathering on the blade (the JS raikonCrackle).</summary>
-        static void PlayCharge(Vector2 pos, in CueArgs a)
+        /// <summary>Red sparks gathering on the blade (the JS raikonCrackle), used when <see cref="RaikonStorm"/> is not attached.</summary>
+        internal static void PlayLegacyCharge(Vector2 pos, in CueArgs a)
         {
             var vfx = Vfx.I;
             if (vfx == null) return;
@@ -376,19 +405,33 @@ namespace Kage
                     i == 0 ? Color.white : StormRed, 0.05f, 0.24f);
         }
 
-        /// <summary>A red glint and a star on the point (the JS raikonGlint).</summary>
+        /// <summary>A red glint and a star on the point (the JS raikonGlint); pitched higher on the late second-wave recoil.</summary>
         static void PlayGlint(Vector2 pos, in CueArgs a)
         {
+            bool secondWave = a.owner != null && a.owner.move != null && a.owner.move.id == MoveSwing2 && a.owner.moveFrame > 45;
+            Sfx(a, "boss_raikon_tell_steel", secondWave ? 1f : 0.92f, secondWave ? 1.12f : 1f);
             var vfx = Vfx.I;
             if (vfx == null) return;
             Vector2 at = Tip(a, pos, 0.95f);
             vfx.Glint(at, StormRed);
-            vfx.Star(at, 0.5f, Color.white, StormRed);
+            vfx.Star(at, secondWave ? 0.6f : 0.5f, Color.white, StormRed);
+        }
+
+        /// <summary>Skyfall's tracking mark locks onto the floor half a second before the bolt strikes.</summary>
+        static void PlaySkyLock(Vector2 pos, in CueArgs a)
+        {
+            Sfx(a, "boss_raikon_mark_static", 0.95f, 1.18f);
+            var vfx = Vfx.I;
+            if (vfx == null) return;
+            Vector2 at = a.owner != null && a.owner.opponent != null ? a.owner.opponent.Pos : pos;
+            vfx.Ring(at + Vector2.up * 0.03f, 0.85f, 0.45f, 0.05f, StormRed, 0.22f, false, 0.22f, 1.8f);
+            vfx.Star(at + Vector2.up * 0.08f, 0.35f, Color.white, StormRed);
         }
 
         /// <summary>The bolt that falls on Skyfall's mark: a white-cored red line from the sky, a flash, a shockwave and sparks.</summary>
         static void PlaySkyStrike(Vector2 pos, in CueArgs a)
         {
+            if (!a.muteSound) ThunderCloud.PlayStrikeSfx(a.owner, RaikonStorm.PowerOf(a.owner));
             var vfx = Vfx.I;
             if (vfx == null) return;
             var top = pos + new Vector2(0.25f, 6.5f);
@@ -415,6 +458,44 @@ namespace Kage
                     i % 2 == 0 ? Color.white : StormRed, 0.05f, 0.3f);
         }
 
+        /// <summary>Redline settles at 0.24 s: the guard locks in and can now catch melee blows.</summary>
+        static void PlayRedlineSettle(Vector2 pos, in CueArgs a)
+        {
+            Sfx(a, "boss_raikon_tell_steel", 0.72f, 0.86f);
+            var vfx = Vfx.I;
+            if (vfx == null || a.owner == null) return;
+            Vector2 guard = Tip(a, pos, 0.35f);
+            vfx.Glint(guard, StormRed);
+        }
+
+        /// <summary>Redline waited out: his guard drops, a share of his posture shatters, and he stands wide open.</summary>
+        static void PlayRedlineSpent(Vector2 pos, in CueArgs a)
+        {
+            if (!a.muteSound)
+            {
+                var audio = Audio(a);
+                audio?.Play("boss_raikon_blade_static", 0.85f, 0.76f);
+                audio?.Play("boss_raikon_ground_scrape", 0.72f, 0.90f);
+            }
+            var vfx = Vfx.I;
+            if (vfx == null || a.owner == null) return;
+            Vector2 c = a.owner.Pos + new Vector2(a.owner.facing * 0.35f, 0.9f);
+            vfx.Puff(c, new Vector2(0f, 0.35f), new Color(0.2f, 0.04f, 0.05f, 0.55f), 0.28f, 0.45f);
+            for (int i = 0; i < 5; i++)
+                vfx.Spark(c + Random.insideUnitCircle * 0.18f, new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(-0.8f, 0.4f)), StormRed, 0.04f, 0.25f);
+        }
+
+        /// <summary>Redline's unblockable critical answer slash.</summary>
+        static void PlayRedlinePunish(Vector2 pos, in CueArgs a)
+        {
+            Sfx(a, "boss_raikon_arc_slice", 1f, 0.92f);
+            var vfx = Vfx.I;
+            if (vfx == null || a.owner == null) return;
+            float face = a.owner.facing;
+            Vector2 c = a.owner.Pos + new Vector2(face * 0.45f, 1.05f);
+            vfx.SlashLine(c - new Vector2(face * 0.7f, -0.45f), c + new Vector2(face * 0.85f, -0.35f), StormRed, Color.white, 0.26f, 0.06f);
+        }
+
         /// <summary>The storm gathering round his body: arcs and embers.</summary>
         static void PlayMantle(Vector2 pos, in CueArgs a)
         {
@@ -439,6 +520,12 @@ namespace Kage
 
         public static void Play(Vector2 pos, in CueArgs a)
         {
+            if (!a.muteSound)
+            {
+                var audio = a.owner != null && a.owner.CombatAudio != null ? a.owner.CombatAudio : KageGame.I != null ? KageGame.I.Audio : null;
+                int pw = RaikonStorm.PowerOf(a.owner);
+                audio?.Play("boss_raikon_ground_wave", 0.82f + 0.06f * pw, 1.03f - 0.03f * pw);
+            }
             if (a.follow == null || Vfx.I == null) return;
             var go = new GameObject("ThunderWaveLook");
             go.transform.SetParent(a.follow, false);

@@ -1,20 +1,15 @@
-using System.Collections.Generic;
 using UnityEngine;
 using static Kage.OpponentKit;
+using static Kage.SubBossDrawing;
 
 namespace Kage
 {
-    /// <summary>
-    /// Procedural vector part set for an optional checkpoint NPC (<see cref="CheckpointNpcSpec"/>), drawn on Kage's 20-bone skeleton with
-    /// distinct headgear (straw kasa, shawl, bandage-bandana, hood, topknot, bare) and weathered civilian clothing, cut and bloodied by the
-    /// Order's footmen (<see cref="BuildWounds"/>).
-    /// </summary>
+    /// <summary>Roadside civilians in wrapped work coats. The lap, sleeve and leggings overlap their
+    /// neighbouring bones so the cloth reads continuously in both wounded poses and in dialogue portraits.</summary>
     public sealed class CheckpointNpcPartSet : IPartSet
     {
         readonly CheckpointNpcSpec _s;
-
         public string Id => _s.Id;
-
         public CheckpointNpcPartSet(CheckpointNpcSpec spec) => _s = spec;
 
         public RigDef Build(CharacterDef c)
@@ -22,134 +17,172 @@ namespace Kage
             var d = Skeleton(_s.Id.ToUpperInvariant());
             d.rimColor = _s.Rim;
             d.bodyColor = _s.Coat;
-            d.scarf = false;
-            d.softCoat = false;
+            d.scarf = d.softCoat = false;
 
-            Color coatFar = Shade(_s.Coat, 0.72f);
-            Color skinShade = Shade(_s.Skin, 0.78f);
-            Color trousersFar = Shade(_s.Trousers, 0.72f);
-            Color wrap = Color.Lerp(_s.Under, _s.CoatDeep, 0.28f);
-
-            // far arm
-            Add(d, "ArmF_Sleeve", B.ArmFU, Slot.FarArm, coatFar, Tube(862, 272, 826, 380, 68, 60));
-            Add(d, "ArmF_Fore", B.ArmFL, Slot.FarArm + 1, skinShade, Tube(824, 382, 798, 450, 32, 28));
-            Add(d, "HandF", B.HandF, Slot.FarArm + 2, skinShade, V(780, 448, 810, 450, 814, 474, 802, 490, 782, 486, 774, 468));
-
-            // far leg & pelvis
-            Add(d, "LegF_Trouser", B.LegFU, Slot.FarLeg, trousersFar, V(860, 536, 952, 536, 994, 612, 1006, 690, 930, 696, 902, 642, 870, 592));
-            Add(d, "LegF_Wrap", B.LegFL, Slot.FarLeg + 1, Shade(wrap, 0.75f), Tube(955, 672, 957, 760, 58, 48));
-            Add(d, "FootF", B.FootF, Slot.FarFoot, skinShade, V(934, 752, 978, 752, 986, 788, 990, 808, 906, 808, 902, 798, 916, 788, 934, 780));
-            Add(d, "FootF_Sandal", B.FootF, Slot.FarFoot, Shade(_s.Trim, 0.55f), V(900, 804, 994, 804, 994, 818, 904, 818), 1, PartRole.Detail, false);
-            Add(d, "Pelvis", B.Hips, Slot.Pelvis, _s.Trousers, V(812, 392, 952, 392, 946, 566, 816, 566), 0, PartRole.Body, false);
-
-            // torso
-            var coat = V(832, 226, 872, 214, 910, 220, 934, 240, 948, 268, 952, 310, 954, 355, 956, 428, 880, 432, 806, 428, 806, 360, 810, 322, 818, 290, 824, 260);
-            var torsoPolys = new List<(Vector2[], Color)>
-            {
-                Poly(coat, _s.Coat),
-                Poly(V(826, 236, 852, 230, 876, 300, 860, 330, 842, 300), _s.Under),
-                Poly(Band(9f, 850, 232, 880, 310, 872, 420), _s.CoatDeep),
-                Poly(V(904, 286, 942, 282, 946, 322, 908, 326), Shade(_s.Coat, 1.18f)),
-            };
-            if (_s.Headgear == NpcHeadgear.Shawl)
-                torsoPolys.Add(Poly(V(816, 224, 874, 210, 944, 238, 954, 296, 898, 318, 836, 300, 808, 268), _s.Trim));
-            AddMulti(d, "Coat", B.Chest, Slot.Torso, torsoPolys, 0, coat);
-            Add(d, "Belt", B.Chest, Slot.Belt, _s.Trim, Band(10f, 802, 398, 958, 404), 0, PartRole.Trim, false);
-            Add(d, "Neck", B.Neck, Slot.Neck, skinShade, V(838, 196, 868, 196, 872, 240, 842, 240), 0, PartRole.Body, false);
-
-            // near leg & coat tails
-            Add(d, "LegN_Trouser", B.LegNU, Slot.NearLeg, _s.Trousers, V(798, 536, 892, 536, 896, 600, 890, 664, 880, 700, 794, 700, 778, 640, 786, 580));
-            Add(d, "LegN_Wrap", B.LegNL, Slot.NearLeg + 1, wrap, Tube(835, 670, 836, 762, 62, 50));
-            Add(d, "FootN", B.FootN, Slot.NearFoot, _s.Skin, V(814, 752, 858, 752, 862, 788, 866, 808, 776, 808, 770, 798, 788, 788, 812, 780));
-            Add(d, "FootN_Sandal", B.FootN, Slot.NearFoot, _s.Trim, V(766, 804, 868, 804, 868, 818, 770, 818), 1, PartRole.Detail, false);
-            AddSwinging(d, "Coat_Front", B.LegNU, Slot.FrontPlates, _s.Coat, V(800, 404, 884, 404, 886, 515, 878, 606, 848, 616, 822, 604, 796, 612, 790, 515), 842, 404, 0.3f, 0);
-            AddSwinging(d, "Coat_Back", B.Hips, Slot.BackPlates, _s.CoatDeep, V(886, 404, 960, 404, 984, 495, 994, 582, 956, 592, 916, 584, 892, 495), 924, 404, 0.45f, 0);
-
-            // head & distinct headgear
-            Add(d, "Head", B.Head, Slot.Head, _s.Skin, V(804, 150, 818, 122, 850, 110, 884, 118, 904, 142, 908, 176, 898, 206, 874, 222, 840, 222, 816, 208, 802, 186, 796, 176), 0);
-            Add(d, "Nose", B.Head, Slot.Face, _s.Skin, V(806, 158, 794, 176, 802, 184, 812, 180), 0, PartRole.Detail, false);
-            Add(d, "Brow", B.Head, Slot.Face, _s.Hair, Band(4.5f, 810, 160, 826, 156, 840, 160), 1, PartRole.Hair, false);
-            Add(d, "Eye", B.Head, Slot.Face, KMath.Hex("#1A1716"), V(814, 168, 832, 165, 836, 170, 818, 172), 1, PartRole.Eye, false);
-            BuildHeadgear(d);
-
-            // near arm
-            Add(d, "ArmN_Sleeve", B.ArmNU, Slot.NearArm, _s.Coat, Tube(905, 268, 928, 378, 74, 66));
-            Add(d, "ArmN_Fore", B.ArmNL, Slot.NearArm + 1, _s.Headgear == NpcHeadgear.Bandana ? _s.Under : _s.Skin, Tube(928, 380, 914, 446, 34, 30));
-            Add(d, "HandN", B.HandN, Slot.NearHand, _s.Skin, V(888, 442, 926, 440, 932, 462, 924, 486, 898, 490, 880, 480, 877, 458));
-
-            BuildWounds(d);
+            Limbs(d, false);
+            Limbs(d, true);
+            Coat(d);
+            Face(d);
+            Headgear(d);
             return d;
         }
 
-        /// <summary>Blood (#8E1B1B) and its dried edge (#4E0C0C).</summary>
-        static readonly Color Blood = KMath.Hex("#8E1B1B"), BloodDry = KMath.Hex("#4E0C0C"), Cut = KMath.Hex("#C23A2E");
-
-        /// <summary>
-        /// The Order's footmen got to every one of them before Kage did: a blade cut across the chest with the coat soaked round it, a gash at
-        /// the brow running down the cheek, blood on the near hand that held the wound and a stain on the thigh. Where each sits varies a
-        /// little from one survivor to the next (by headgear), so a road of them doesn't read as copies.
-        /// </summary>
-        void BuildWounds(RigDef d)
+        void Limbs(RigDef d, bool near)
         {
-            int v = (int)_s.Headgear;
-            float dx = (v % 3 - 1) * 10f, dy = (v % 2) * 14f;
+            string side = near ? "N" : "F";
+            int arm = near ? Slot.NearArm : Slot.FarArm, leg = near ? Slot.NearLeg : Slot.FarLeg;
+            float hip = near ? 848 : 905, knee = near ? 835 : 955;
+            float shoulder = near ? 905 : 862, elbow = near ? 926 : 822, wrist = near ? 914 : 797;
+            float shoulderY = near ? 268 : 272, elbowY = near ? 375 : 385, wristY = near ? 442 : 455;
+            Color cloth = near ? _s.Coat : Color.Lerp(_s.Coat, _s.CoatDeep, .62f);
+            Color skin = near ? _s.Skin : Shade(_s.Skin, .80f);
+            Color trousers = near ? _s.Trousers : Shade(_s.Trousers, .80f);
 
-            // chest: the soaked patch round a diagonal slash, with drips running down to the belt
-            AddMulti(d, "Wound_Chest", B.Chest, Slot.Torso, new List<(Vector2[], Color)>
+            Add(d, "Trouser" + side, near ? B.LegNU : B.LegFU, leg, trousers,
+                Capsule(hip, 544, knee, 680, 35, 23, 9), rim: false);
+            Add(d, "Legging" + side, near ? B.LegNL : B.LegFL, leg + 1, trousers,
+                Capsule(knee, 678, knee, 765, 23, 14, 3), rim: false);
+            var foot = new Frame(new Vector2(knee, 763), Vector2.right, Vector2.up);
+            AddMulti(d, "Sandal" + side, near ? B.FootN : B.FootF, near ? Slot.NearFoot : Slot.FarFoot, new()
             {
-                Poly(V(862 + dx, 300 + dy, 900 + dx, 290 + dy, 936 + dx, 312 + dy, 944 + dx, 356 + dy, 930 + dx, 394 + dy, 916 + dx, 378 + dy,
-                       906 + dx, 410 + dy, 892 + dx, 382 + dy, 874 + dx, 396 + dy, 868 + dx, 360 + dy, 852 + dx, 334 + dy), BloodDry),
-                Poly(V(870 + dx, 306 + dy, 902 + dx, 298 + dy, 930 + dx, 318 + dy, 936 + dx, 352 + dy, 922 + dx, 372 + dy, 900 + dx, 366 + dy,
-                       880 + dx, 376 + dy, 874 + dx, 350 + dy, 862 + dx, 332 + dy), Blood),
-                Poly(Band(5f, 848 + dx, 352 + dy, 900 + dx, 328 + dy, 950 + dx, 300 + dy), Cut),
-                Poly(Band(4f, 912 + dx, 372 + dy, 914 + dx, 404 + dy, 910 + dx, 424), Blood),
-            }, 2, null, PartRole.Detail);
+                Mark(trousers, new Outline(foot).MoveTo(-14, -8).QuadTo(0, -17, 14, -6)
+                    .QuadTo(22, 18, 15, 45).QuadTo(-7, 52, -55, 48).QuadTo(-66, 43, -57, 36)
+                    .CubicTo(-40, 28, -20, 27, -14, -8).Bind()),
+                Mark(Shade(_s.Trim, .70f), new Outline(foot).MoveTo(-55, 41).QuadTo(-20, 45, 16, 38)
+                    .QuadTo(20, 45, 13, 48).QuadTo(-26, 54, -57, 47).Bind())
+            });
 
-            // the brow: a gash under the hair line, blood down the cheek to the jaw
-            AddMulti(d, "Wound_Head", B.Head, Slot.Face, new List<(Vector2[], Color)>
+            var sleeve = Frame.Along(shoulder, shoulderY, elbow, elbowY, 1);
+            AddMulti(d, "Sleeve" + side, near ? B.ArmNU : B.ArmFU, arm, new()
             {
-                Poly(Band(5f, 818, 150, 840, 142, 864, 150), Cut),
-                Poly(V(842, 150, 852, 152, 850, 180, 846, 204, 840, 214, 836, 196, 840, 172), Blood),
-            }, 3, null, PartRole.Detail);
-
-            // the near hand pressed to the wound, and a stain on the near thigh
-            Add(d, "Wound_Hand", B.HandN, Slot.NearHand, Blood, V(884, 452, 922, 448, 928, 470, 914, 486, 892, 482, 882, 468), 1, PartRole.Detail, false);
-            Add(d, "Wound_Thigh", B.LegNU, Slot.NearLeg, BloodDry, V(812 - dx, 566, 852 - dx, 560, 872 - dx, 590, 866 - dx, 632, 846 - dx, 622,
-                836 - dx, 650, 822 - dx, 620, 806 - dx, 600), 2, PartRole.Detail, false);
+                Mark(cloth, new Outline(sleeve).MoveTo(-.20f, 8).QuadTo(-.26f, 32, .12f, 33)
+                    .CubicTo(.52f, 28, .77f, 32, 1.08f, 27).QuadTo(1.21f, 6, 1.08f, -20)
+                    .QuadTo(.75f, -34, .26f, -33).QuadTo(-.20f, -36, -.20f, 8).Bind()),
+                Mark(Color.Lerp(cloth, _s.CoatDeep, .58f), new Outline(sleeve).MoveTo(.27f, -25)
+                    .QuadTo(.77f, -25, 1.05f, -13).QuadTo(.66f, -15, .27f, -25).Bind())
+            });
+            Add(d, "Forearm" + side, near ? B.ArmNL : B.ArmFL, arm + 1, skin,
+                Capsule(elbow, elbowY, wrist, wristY, 17, 11, 2), rim: false);
+            var hand = new Frame(new Vector2(wrist, wristY), Vector2.right, Vector2.up);
+            Add(d, "Hand" + side, near ? B.HandN : B.HandF, near ? Slot.NearHand : Slot.FarArm + 2, skin,
+                new Outline(hand).MoveTo(-10, -5).QuadTo(-20, 5, -25, 20).QuadTo(-28, 28, -21, 28)
+                    .LineTo(-13, 17).QuadTo(-15, 34, -24, 42).QuadTo(-18, 48, -6, 37)
+                    .QuadTo(6, 27, 11, 10).QuadTo(15, -9, -10, -5).Bind(), rim: false);
         }
 
-        void BuildHeadgear(RigDef d)
+        void Coat(RigDef d)
         {
-            var hair = V(804, 148, 814, 118, 846, 104, 886, 108, 910, 134, 914, 176, 898, 198, 886, 172, 874, 146, 842, 138, 814, 150);
+            AddMulti(d, "Coat", B.Chest, Slot.Torso, new()
+            {
+                Mark(_s.Coat, Path(832, 231).QuadTo(864, 208, 896, 222)
+                    .CubicTo(948, 239, 954, 277, 938, 323).QuadTo(924, 362, 938, 423)
+                    .QuadTo(873, 459, 814, 424).QuadTo(826, 368, 811, 320)
+                    .QuadTo(795, 265, 832, 231).Bind()),
+                Mark(_s.Under, Path(833, 230).QuadTo(852, 240, 872, 230).LineTo(848, 282).Bind()),
+                Mark(_s.CoatDeep, Path(893, 227).QuadTo(866, 266, 821, 310)
+                    .QuadTo(854, 266, 874, 231).Bind())
+            });
+            // A single wrap from the waist down over both thighs; the fold turns towards the hem.
+            AddMulti(d, "Coat_Lap", B.Hips, Slot.FrontPlates, new()
+            {
+                Mark(_s.Coat, Path(819, 385).QuadTo(867, 401, 931, 382)
+                    .CubicTo(930, 460, 956, 545, 970, 609).QuadTo(938, 610, 915, 594)
+                    .CubicTo(884, 618, 841, 646, 801, 650).QuadTo(818, 578, 810, 508)
+                    .QuadTo(803, 447, 819, 385).Bind()),
+                Mark(_s.CoatDeep, Path(918, 440).CubicTo(915, 515, 868, 596, 814, 633)
+                    .QuadTo(856, 616, 903, 573).QuadTo(932, 523, 918, 440).Bind()),
+                Mark(Color.Lerp(_s.Coat, _s.Trim, .35f), Path(827, 470).QuadTo(833, 547, 814, 610)
+                    .QuadTo(844, 538, 827, 470).Bind()),
+                Mark(Color.Lerp(_s.CoatDeep, _s.Trim, .40f), Path(817, 389).QuadTo(876, 405, 930, 383)
+                    .LineTo(931, 398).QuadTo(874, 420, 815, 403).Bind())
+            });
+            if (_s.Headgear == NpcHeadgear.Shawl)
+            {
+                bool archivist = _s.Id == CheckpointNpc.Archivist;
+                Add(d, "ShoulderShawl", B.Chest, Slot.TorsoTrim, _s.Trim,
+                    Path(837, 225).QuadTo(871, 214, 899, 223).QuadTo(931, 237, 944, 280)
+                        .QuadTo(911, 278, 871, archivist ? 336 : 303)
+                        .QuadTo(843, 289, 808, 272).QuadTo(816, 242, 837, 225).Bind(), rim: false);
+            }
+            // A single muted stain and a tapering cut keep the wound legible below the folded arm.
+            AddMulti(d, "Wound_Chest", B.Chest, Slot.TorsoTrim, new()
+            {
+                Mark(Color.Lerp(_s.CoatDeep, Ink("742F38"), .72f), Path(862, 332).QuadTo(877, 311, 913, 296)
+                    .QuadTo(902, 316, 906, 334).QuadTo(885, 337, 868, 357)
+                    .QuadTo(872, 341, 855, 346).Bind()),
+                Mark(Ink("903D40"), Path(854, 341).QuadTo(883, 315, 917, 299)
+                    .QuadTo(890, 320, 854, 341).Bind())
+            }, 2, role: PartRole.Detail);
+        }
+
+        void Face(RigDef d)
+        {
+            var shade = Shade(_s.Skin, .78f);
+            Add(d, "Neck", B.Neck, Slot.Neck, shade, Capsule(850, 202, 856, 235, 16, 22), rim: false);
+            AddMulti(d, "Head", B.Head, Slot.Head, new()
+            {
+                Mark(_s.Skin, Path(809, 156).CubicTo(809, 120, 855, 107, 882, 131)
+                    .QuadTo(910, 161, 885, 194).QuadTo(874, 203, 855, 212)
+                    .QuadTo(839, 225, 825, 220).QuadTo(819, 216, 819, 207)
+                    .QuadTo(807, 204, 812, 194).QuadTo(795, 192, 798, 187)
+                    .QuadTo(811, 173, 809, 156).Bind()),
+                Mark(shade, Path(883, 156).QuadTo(890, 196, 849, 211)
+                    .QuadTo(866, 193, 866, 167).Bind()),
+                Mark(_s.Hair, Path(809, 161).QuadTo(817, 156, 834, 158)
+                    .QuadTo(824, 159, 810, 165).Bind()),
+                Mark(_s.CoatDeep, Path(811, 169).QuadTo(824, 174, 833, 165)
+                    .QuadTo(825, 178, 811, 172).Bind())
+            });
+            Add(d, "Wound_Head", B.Head, Slot.Face, Ink("88423E"),
+                Path(837, 151).QuadTo(842, 165, 835, 181).QuadTo(837, 168, 832, 156).Bind(),
+                role: PartRole.Detail, rim: false);
+        }
+
+        void Headgear(RigDef d)
+        {
+            void Wear(string name, Color color, Outline shape, int sub = 1) =>
+                Add(d, name, B.Head, Slot.HeadTop, color, shape.Bind(), sub, PartRole.Trim, false);
+
+            Wear("Hair", _s.Hair, Path(801, 156).QuadTo(806, 112, 850, 107)
+                .CubicTo(894, 103, 919, 139, 905, 178).QuadTo(901, 196, 878, 208)
+                .QuadTo(886, 193, 874, 180).QuadTo(867, 164, 861, 151)
+                .QuadTo(845, 138, 821, 152).LineTo(827, 143).QuadTo(814, 146, 801, 156), 0);
             switch (_s.Headgear)
             {
                 case NpcHeadgear.Kasa:
-                    Add(d, "Hair", B.Head, Slot.HeadTop, _s.Hair, hair, 0, PartRole.Hair);
-                    Add(d, "Kasa_Brim", B.Head, Slot.HeadTop, _s.Trim, V(730, 150, 856, 78, 982, 148, 962, 160, 856, 130, 750, 160), 2, PartRole.Trim);
-                    Add(d, "Kasa_Band", B.Head, Slot.HeadTop, _s.CoatDeep, Band(5f, 770, 142, 856, 118, 942, 142), 3, PartRole.Trim, false);
+                    Wear("Kasa", _s.Trim, Path(738, 155).QuadTo(790, 126, 846, 85)
+                        .QuadTo(854, 79, 864, 87).QuadTo(920, 128, 974, 150)
+                        .QuadTo(923, 157, 858, 141).QuadTo(794, 141, 738, 155));
+                    Wear("Kasa_Shadow", _s.CoatDeep, Path(745, 153).QuadTo(853, 122, 967, 150)
+                        .QuadTo(906, 149, 855, 140).QuadTo(796, 143, 745, 153), 2);
                     break;
                 case NpcHeadgear.Shawl:
-                    Add(d, "Hair", B.Head, Slot.HeadTop, _s.Hair, hair, 0, PartRole.Hair);
-                    Add(d, "HeadScarf", B.Head, Slot.HeadTop, _s.Trim, V(798, 146, 812, 112, 854, 98, 902, 112, 922, 154, 916, 212, 896, 192, 884, 148, 844, 136, 812, 148), 1, PartRole.Trim);
+                    Wear("HeadScarf", _s.Trim, Path(797, 157).QuadTo(807, 108, 852, 100)
+                        .CubicTo(903, 98, 919, 144, 910, 189).QuadTo(906, 214, 923, 233)
+                        .QuadTo(882, 220, 873, 181).QuadTo(858, 126, 820, 146)
+                        .QuadTo(809, 150, 797, 157));
                     break;
                 case NpcHeadgear.Bandana:
-                    Add(d, "Hair", B.Head, Slot.HeadTop, _s.Hair, hair, 0, PartRole.Hair);
-                    Add(d, "Bandana", B.Head, Slot.HeadTop, _s.Under, Band(12f, 800, 142, 848, 132, 906, 146), 2, PartRole.Trim, false);
-                    AddSwinging(d, "Bandana_Tail", B.Head, Slot.Neck, _s.Under, V(900, 144, 926, 158, 942, 206, 926, 210, 908, 174), 904, 146, 0.7f, 2);
+                    Wear("Bandana_Tail", _s.Trim, Path(888, 140).QuadTo(920, 145, 925, 181)
+                        .QuadTo(930, 204, 948, 212).QuadTo(918, 213, 908, 181).QuadTo(899, 157, 888, 155));
+                    Wear("Bandana", _s.Under, Path(802, 144).QuadTo(846, 116, 901, 139)
+                        .LineTo(899, 154).QuadTo(846, 134, 801, 157), 2);
                     break;
                 case NpcHeadgear.Hood:
-                    Add(d, "Hood", B.Head, Slot.HeadTop, _s.Coat, V(792, 148, 808, 102, 858, 88, 914, 106, 934, 158, 926, 224, 890, 218, 882, 156, 842, 140, 806, 154), 1);
-                    Add(d, "Hood_Rim", B.Head, Slot.HeadTop, _s.CoatDeep, Band(5f, 796, 150, 814, 112, 858, 96), 2, PartRole.Trim, false);
-                    Add(d, "DustMask", B.Head, Slot.Face, _s.Trim, V(794, 180, 836, 178, 846, 218, 812, 222, 796, 204), 2, PartRole.Trim, false);
+                    Wear("Hood", _s.Coat, Path(789, 153).QuadTo(805, 99, 853, 92)
+                        .QuadTo(929, 94, 920, 172).QuadTo(913, 212, 934, 240)
+                        .QuadTo(887, 231, 875, 185).QuadTo(865, 124, 821, 143).LineTo(789, 153));
+                    Wear("DustMask", _s.Trim, Path(795, 185).QuadTo(823, 190, 855, 170)
+                        .LineTo(868, 198).QuadTo(849, 226, 825, 227).QuadTo(799, 216, 795, 185), 2);
                     break;
                 case NpcHeadgear.Topknot:
-                    Add(d, "Hair", B.Head, Slot.HeadTop, _s.Hair, hair, 0, PartRole.Hair);
-                    Add(d, "Bun", B.Head, Slot.HeadTop, _s.Hair, Ellipse(906, 120, 22, 18), 1, PartRole.Hair);
-                    Add(d, "Pin", B.Head, Slot.HeadTop, _s.Trim, Band(3.5f, 888, 114, 926, 128), 2, PartRole.Trim, false);
+                    Add(d, "Bun", B.Head, Slot.HeadTop, _s.Hair, Oval(892, 120, 23, 18, -25), rim: false);
+                    Wear("Pin", _s.Trim, Path(872, 122).QuadTo(891, 113, 916, 106)
+                        .QuadTo(923, 104, 918, 111).LineTo(874, 127), 2);
                     break;
                 default:
-                    Add(d, "Hair", B.Head, Slot.HeadTop, _s.Hair, hair, 0, PartRole.Hair);
-                    Add(d, "Stubble", B.Head, Slot.Face, Shade(_s.Hair, 0.9f), V(798, 194, 836, 200, 844, 218, 816, 222, 800, 208), 2, PartRole.Hair, false);
+                    Wear("Stubble", _s.Hair, Path(813, 200).QuadTo(833, 215, 858, 198)
+                        .QuadTo(844, 222, 829, 224).QuadTo(816, 220, 813, 200));
                     break;
             }
         }

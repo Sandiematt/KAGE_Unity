@@ -19,9 +19,9 @@ namespace Kage.Tests
         /// <summary>The per-foe health multipliers the pacing report (PacingReportTests) tuned. Every other character stays at 1.</summary>
         static readonly Dictionary<string, float> Multipliers = new Dictionary<string, float>
         {
-            { "hollow_shade", 1.4f }, { "order_footman", 1.65f }, { "order_runner", 1.35f }, { "order_chainthrower", 1.7f },
-            { "order_shieldbearer", 1.1f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
-            { "kuroe", 1.15f }, { "garan", 1.25f }, { "hisame", 1.35f }, { "shiden", 1.31f }, { "raikon", 1.7f },
+            { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.5f }, { "order_chainthrower", 1.7f },
+            { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
+            { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
         };
 
         static readonly string[] Foes =
@@ -117,7 +117,10 @@ namespace Kage.Tests
         // The Back + Weapon counters for the spear, chain sickle and cleaver (2026-11-27) and Mumei's Mikazuki rage art add seven moves' lines only
         // (spear.counterGuard/counterThrust 2-7:12, chain.counterGuard/counterReap 2-7:11, cleaver.counterGuard/counterHack 3-8:14, katana mikazuki);
         // the signature without them still hashes to the old 2979bded56742b6a.
-        const string DamageHash = "95d206569737fb23";
+        // The sub-bosses' second martial moves (2026-12-01) add eight moves' lines only: garan.hammerDrop 15-19:3,42-46:7 and faultSteps (no blow of its own),
+        // hisame.partingFan 13-17:3 and rainScissors 16-20:5,36-40:6, kuroe.quillReversal 16-19:3,33-37:5 and crossedSeal (none), shiden.stormFurrow 16-21:4
+        // and yieldingPoint 27-33:6; the signature without them still hashes to the old 95d206569737fb23.
+        const string DamageHash = "a00470c31e91ea8c";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

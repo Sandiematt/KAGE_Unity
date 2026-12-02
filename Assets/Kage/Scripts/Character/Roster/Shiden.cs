@@ -44,6 +44,7 @@ namespace Kage
             {
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId,
+                ShidenAbilities.YieldingPointId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterShiden;
@@ -52,6 +53,7 @@ namespace Kage
             {
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.VanguardGuardId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId,
+                ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId,
             };
             b.phases[1].wind = LieutenantGust;
             b.phases[1].windRampFrames = WindRampFrames;

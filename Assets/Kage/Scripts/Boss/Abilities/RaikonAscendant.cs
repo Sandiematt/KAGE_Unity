@@ -120,6 +120,7 @@ namespace Kage
             foreach (var id in Phase2Adds) AbilityCatalog.Get(id).weight = Phase2Weight;
             foreach (var id in Phase3Adds) AbilityCatalog.Get(id).weight = Phase3Weight;
             foreach (var id in ExpansionIds) AbilityCatalog.Get(id).weight *= ExpansionWeight;       // the expansion's moves show in a playtest
+            FeatureCloseQuarters();                                                                  // his close abilities come round often (RaikonAscendant.CloseQuarters.cs)
             foreach (var (from, next) in Strings) Chain(from, next);
         }
 
@@ -236,7 +237,7 @@ namespace Kage
         /// <summary>Cue <paramref name="cue"/> on every <paramref name="step"/>-th frame from <paramref name="from"/> to <paramref name="to"/>.</summary>
         static MoveDef Every(this MoveDef m, string cue, int from, int to, int step)
         {
-            for (int f = from; f <= to; f += step) m.Cue(f, cue);
+            for (int f = from; f <= to; f += step) m.Cue(f, cue, sound: f == from);
             return m;
         }
 
@@ -412,7 +413,7 @@ namespace Kage
                 .Hit(24, 28, FootTip, Dmg(6), HitLevel.Mid, new Vector2(1.2f, 0.3f), stun: 22, hitstop: 6, shake: 0.15f, radius: 0.13f)
                 .Hit(34, 38, FootTip, Dmg(6), HitLevel.Mid, new Vector2(1.2f, 0.3f), stun: 22, hitstop: 6, shake: 0.15f, radius: 0.13f)
                 .Hit(46, 58, Blade, Dmg(10), HitLevel.Mid, new Vector2(4.5f, 1.2f), stun: 26, hitstop: 9, shake: 0.32f, radius: 0.4f)
-                .Cue(10, SteelCue).Cue(38, SteelCue).Cue(44, WheelCue).Cue(50, WheelCue).Cue(56, WheelCue)
+                .Cue(10, SteelCue).Cue(38, SteelCue).Cue(44, WheelCue).Cue(50, WheelCue, sound: false).Cue(56, WheelCue, sound: false)
                 .Fx(23, 28, FxKind.TrailFootN).Fx(33, 38, FxKind.TrailFootN).Fx(44, 59, FxKind.TrailBlade)
                 .Impulse(44, new Vector2(-4f, 2f)).Impulse(52, new Vector2(4f, 2f))
                 .Sword().Fixed();
@@ -461,7 +462,7 @@ namespace Kage
                 .Hit(39, 43, FootTip, Dmg(6), HitLevel.Mid, new Vector2(0.8f, 5.2f), stun: 28, hitstop: 7, shake: 0.2f, launch: true, radius: 0.13f)
                 .Hit(48, 56, Blade, Dmg(6), HitLevel.Mid, new Vector2(1f, 1.5f), stun: 26, hitstop: 6, shake: 0.18f, radius: 0.32f)
                 .Hit(62, 67, Blade, Dmg(11), HitLevel.Overhead, new Vector2(4f, 2.5f), stun: 30, hitstop: 12, shake: 0.5f, knockdown: true, heavy: true, radius: BladeRadius)
-                .Cue(6, SteelCue).Cue(33, SteelFootCue).Cue(40, FootArcCue).Cue(48, WheelCue).Cue(54, WheelCue).Cue(64, SlamCue)
+                .Cue(6, SteelCue).Cue(33, SteelFootCue).Cue(40, FootArcCue).Cue(48, WheelCue).Cue(54, WheelCue, sound: false).Cue(64, SlamCue)
                 .Fx(29, 33, FxKind.TrailFootN).Fx(38, 43, FxKind.TrailFootN).Fx(46, 57, FxKind.TrailBlade).Fx(61, 67, FxKind.TrailBlade)
                 .Fx(64, 64, FxKind.Dust).Fx(64, 64, FxKind.Shockwave)
                 .Impulse(44, new Vector2(0f, -4f)).Impulse(64, new Vector2(3f, -3f))
@@ -532,8 +533,8 @@ namespace Kage
                 .HazardOnTarget(50, SkyBolt).HazardOnTargetAlso(66, SkyBolt)
                 .Move(110, 123, 54f).NoPush(109, 125)
                 .Hit(111, 124, Blade, Dmg(18), HitLevel.Unblockable, new Vector2(7f, 2f), stun: 34, hitstop: 14, shake: 0.7f, knockdown: true, heavy: true, radius: 0.34f)
-                .Cue(0, DimCue).Cue(0, GatherOverloadCue).Every(InwardCue, 0, 44, 6).Every(AuraCue, 2, 46, 4).Cue(48, ReleaseCue).Cue(48, SlamCue)
-                .Every(AuraCue, 84, 106, 4).Cue(100, EyeCue).Every(GhostCue, 110, 124, 2).Cue(124, IaiSliceCue).Cue(124, FinisherCue)
+                .Cue(0, DimCue).Cue(0, GatherOverloadCue).Every(InwardCue, 0, 44, 6).Every(AuraCue, 2, 46, 4).Cue(48, ReleaseCue).Cue(48, SlamCue, sound: false)
+                .Every(AuraCue, 84, 106, 4).Cue(100, EyeCue).Every(GhostCue, 110, 124, 2).Cue(124, IaiSliceCue, sound: false).Cue(124, FinisherCue)
                 .Fx(48, 48, FxKind.Dust).Fx(48, 48, FxKind.Shockwave).Fx(110, 124, FxKind.TrailBlade).Fx(134, 134, FxKind.Dust)
                 .Impulse(0, new Vector2(0f, 4f)).Impulse(48, new Vector2(3f, -3f)).Impulse(110, new Vector2(-9f, 2f)).Impulse(124, new Vector2(6f, 1f)).Impulse(134, new Vector2(0f, -3f))
                 .Sword().Fixed();
@@ -554,7 +555,7 @@ namespace Kage
             {
                 if (fi.FieldType != typeof(MoveDef) || fi.GetValue(null) is not MoveDef m) continue;
                 if (m.cues.Exists(c => c.cue == BladeChargeCue)) continue;
-                for (int f = 1; f < m.total; f += BladeChargeStep) m.Cue(f, BladeChargeCue);
+                for (int f = 1; f < m.total; f += BladeChargeStep) m.Cue(f, BladeChargeCue, sound: f == 1);
             }
         }
 
@@ -764,6 +765,7 @@ namespace Kage
             {
                 var p = b.phases[i];
                 p.moveRateMul = PhaseMoveRate[i]; p.damageMul = PhaseDamage[i]; p.cooldownMul = PhaseCooldown[i]; p.speedMul = PhaseSpeed[i];
+                p.showWholeKit = true;          // every phase plays every ability it enables, so every effect of his shows each fight (2026-12-01)
             }
             b.Validate();
             return b;

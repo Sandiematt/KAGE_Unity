@@ -79,9 +79,17 @@ namespace Kage.Tests
             NewVfx();
             using var fight = new HeadlessFight(KageMoveScenarios.Seed, Foe.None);
             var def = new ProjectileDef { id = "t", hit = new HitWindow(), speed = 1f, radius = 0.2f, lifeFrames = 10, flightCue = "VFX_Kage_Crescent" };
-            var p = Projectile.Spawn(fight.Ctx, fight.Kage, def, new Vector2(0f, 1f), 1f);
-            Assert.IsNotNull(p.GetComponentInChildren<CrescentLook>(), "the crescent look is a child of the projectile");
+            CueArgs played = default;
+            void Rec(string id, Vector2 pos, in CueArgs a) { if (id == "VFX_Kage_Crescent") played = a; }
+            EffectCues.Played += Rec;
+            Projectile p;
+            try { p = Projectile.Spawn(fight.Ctx, fight.Kage, def, new Vector2(0f, 1f), 1f); }
+            finally { EffectCues.Played -= Rec; }
             _objects.Add(p.gameObject);
+            Assert.AreSame(p.transform, played.follow, "the flight cue rides the projectile");
+            // a manual-clock fight draws nothing (Fighter.PresentsCombat), so the look is played here directly
+            CrescentLook.Play(p.transform.position, played);
+            Assert.IsNotNull(p.GetComponentInChildren<CrescentLook>(), "the crescent look is a child of the projectile");
         }
     }
 }

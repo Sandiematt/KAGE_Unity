@@ -110,9 +110,9 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void A_rage_art_stays_the_katana_families_even_if_the_family_data_names_the_other()
+        public void A_weapon_keeps_its_own_art_even_if_the_family_data_names_another()
         {
-            // the trigger reads the family's rageArt, so a family that names Thousand Shadows gets it whatever the weapon
+            // the weapon's style names its art (docs/weapon-styles.md); the family's is only for a weapon with no style
             var f = Duel();
             var katana = f.Kage.Family;
             var saved = katana.rageArt;
@@ -121,7 +121,7 @@ namespace Kage.Tests
                 katana.rageArt = Fighter.ThousandShadows;
                 Cast(f);
                 f.Run(3);
-                Assert.AreEqual(Fighter.ThousandShadows, f.Events(CombatEventType.RageArt).Single().MoveId);
+                Assert.AreEqual(Fighter.CrimsonMoon, f.Events(CombatEventType.RageArt).Single().MoveId);
             }
             finally { katana.rageArt = saved; }
         }
@@ -142,12 +142,13 @@ namespace Kage.Tests
         // ---- the Crescent is untouched ----
 
         [Test]
-        public void The_Crescent_is_still_a_normal_Rage_move_even_with_a_full_meter()
+        public void The_Crescent_is_still_a_normal_Rage_move_below_a_full_meter()
         {
-            var f = Duel(meter: 100f);
+            // (a full bar spends itself on the rage art on a plain Special press too: Fighter.Attack.cs)
+            var f = Duel(meter: 90f);
             f.KageInput.Add(1, buttons: "X").Add(2400);
             f.Run(3);
-            Assert.AreEqual(65f, f.Kage.meter, 0.01f, "35 Rage spent, the rest kept");
+            Assert.AreEqual(55f, f.Kage.meter, 0.01f, "35 Rage spent, the rest kept");
             f.Run(37);
             Assert.AreEqual(0, f.Events(CombatEventType.RageArt).Count(), "no Down, no rage art");
             Assert.AreEqual("crescent", f.Events(CombatEventType.MoveStarted).Single(e => e.SourceId == "kage").MoveId);

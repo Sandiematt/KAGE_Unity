@@ -79,7 +79,7 @@ namespace Kage.Tests
             Assert.Greater(f.Kage.rig.FamilyPartCount, 0, "the sickle's parts");
             Assert.IsTrue(f.Kage.rig.BaseSwordHidden, "Kage's katana is hidden");
             Assert.IsNotNull(ChainVisual.LineOf(f.Kage.rig), "the chain is a drawn part of its own");
-            f.Kage.EquipWeapon("kagetsu");
+            f.Kage.EquipWeapon("mumei");      // the plain katana (Kagetsu and Shizuka draw their own)
             Assert.AreEqual(0, f.Kage.rig.FamilyPartCount);
             Assert.IsFalse(f.Kage.rig.BaseSwordHidden);
             Assert.IsNull(ChainVisual.LineOf(f.Kage.rig), "no chain on a katana");
@@ -229,11 +229,15 @@ namespace Kage.Tests
             if (Started(f).Contains(set.dashHook.id)) reachable.Add(set.dashHook);
             var queue = new Queue<MoveDef>(reachable);
             while (queue.Count > 0)
-                foreach (var next in queue.Dequeue().chain.Values)
+            {
+                var at = queue.Dequeue();
+                foreach (var next in at.chain.Values)
                     if (reachable.Add(next)) queue.Enqueue(next);
+                if (at.counterAnswer != null && reachable.Add(at.counterAnswer)) queue.Enqueue(at.counterAnswer);      // a stance's answer
+            }
             var body = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwWhiff };
             // the ground hook needs a downed foe and the throw a close one that can be thrown
-            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.groundHook, set.throwGrab }).ToList();
+            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.groundHook, set.throwGrab, set.cyclone }).ToList();      // the Cyclone is the legacy AI's Back + S
             CollectionAssert.IsEmpty(missing.Select(m => m.id));
         }
 
@@ -452,7 +456,7 @@ namespace Kage.Tests
         {
             var f = Alone();
             var set = (ChainMoves)f.Kage.moves;
-            var notHits = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff };
+            var notHits = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff, set.counterGuard };
             var report = new List<string>();
             var failed = new List<string>();
             foreach (var m in set.All.Distinct().Except(notHits))

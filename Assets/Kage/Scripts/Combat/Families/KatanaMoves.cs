@@ -237,7 +237,7 @@ namespace Kage
                 .Key(24, P().Hip(0.05f, -0.38f, 0f).Chest(-35f).Head(18f).FootN(0.26f, 0.13f).FootF(-0.24f, 0.15f, -25f).HandN(0.45f, 0.25f, -40f).HandF(0f, 0.6f).Blade(-120f))
                 .Key(32, Stance(), Ease.InOutQuad)
                 .Move(4, 4, 1.5f, 4.0f, true)
-                .Hit(16, 24, Fist, 6, HitLevel.Mid, new Vector2(0.5f, 1.0f), stun: 18, hitstop: 8, shake: 0.25f, otg: true, radius: 0.12f)
+                .Hit(16, 24, Fist, 6, HitLevel.Mid, new Vector2(0.5f, 1.0f), stun: 18, hitstop: 8, shake: 0.25f, otg: true, radius: 0.27f)      // the fist stops at 0.5 m and a lying body is 0.33 m high: a smaller circle passes over it
                 .Fx(24, 24, FxKind.Dust).Fx(24, 24, FxKind.Shockwave);
 
             // The get-ups (docs/combat-flow.md): a person standing up off the floor, not a kip-up. The hands plant on the floor (the wrist

@@ -13,7 +13,7 @@ namespace Kage.Tests
     ///
     /// <para><b>Expected gear</b> (<see cref="Loadouts"/>). A new save plays the ten stages in order, every one a B-rated first clear (what the
     /// campaign rules test uses), through the real rules (<see cref="GameRules.CompleteStage"/>). Before each stage the player spends every
-    /// coin on Kagetsu upgrades (the only weapon he can afford early, and the lever that raises damage), and wears the best armor
+    /// coin on upgrades of the weapon he starts with (Mumei; the lever that raises damage), and wears the best armor
     /// he owns (most defence, then most health), which is how the sub-bosses' drops get on. Gems are not spent. Coins therefore run 250, 365,
     /// 480, 735, 850, 1105, 1220, 1475, 1590, 1845 at the ten stages and the player level follows the XP of the clears.</para>
     ///
@@ -65,7 +65,7 @@ namespace Kage.Tests
             var list = new List<Loadout>();
             foreach (var id in Order)
             {
-                while (GameRules.UpgradeItem(save, GearKind.Weapons, "kagetsu")) { }
+                while (GameRules.UpgradeItem(save, GearKind.Weapons, save.equipped.weapon)) { }
                 GameRules.EquipItem(save, GearKind.Armors, BestWorn(save, GearKind.Armors));
                 var e = save.equipped;
                 list.Add(new Loadout

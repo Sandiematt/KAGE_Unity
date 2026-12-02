@@ -7,8 +7,7 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The sound bank (Resources/Audio/SFX, KageAudio.Bank.cs): every key the game asks for has at least one clip, clip names group into keys
-    /// as the bank reads them, every synthesised kind has its baked clip, and the clips are short mono files (the fight's baked by
-    /// Assets/Kage/Editor/SfxSynth, the HUD's and menus' written by Tools/sfx/finish.py).
+    /// as the bank reads them, every synthesised kind has its baked clip, and the clips are short mono files.
     /// </summary>
     public class SfxBankTests
     {
@@ -20,6 +19,64 @@ namespace Kage.Tests
             "art_hell_impact", "art_hell_pillar", "art_legendary_prism", "art_requiem_chains", "art_requiem_clone_cut", "art_requiem_dark",
             "art_shadows_cut", "art_silent_draw", "art_silent_lattice", "art_silent_stillness", "art_swallow_bolt", "art_swallow_charge",
             "art_swallow_raijin", "art_water_coil_hit", "art_water_crash", "art_water_dragon_burst", "art_water_gather",
+            "boss_raikon_tell_steel",
+            "boss_raikon_tell_eye",
+            "boss_raikon_tell_aura",
+            "boss_raikon_charge_blade",
+            "boss_raikon_cloud_gather",
+            "boss_raikon_ground_wave",
+            "boss_raikon_slam_fissure",
+            "boss_raikon_arc_detonate",
+            "boss_raikon_palm_release",
+            "boss_raikon_overload_pull",
+            "boss_raikon_finisher",
+            "boss_raikon_blink",
+            "boss_raikon_mantle",
+            "boss_raikon_redline_guard",
+            "boss_raikon_charge_palm",
+            "boss_raikon_arc_slice",
+            "boss_raikon_arc_wheel",
+            "boss_raikon_mark_static",
+            "boss_raikon_anchor",
+            "boss_raikon_tether",
+            "boss_raikon_air_shear",
+            "boss_raikon_ground_scrape",
+            "boss_kuroe_tell_seal",
+            "boss_kuroe_brush_down",
+            "boss_kuroe_brush_up",
+            "boss_kuroe_ink_cut",
+            "boss_kuroe_ink_slam",
+            "boss_kuroe_charge_ink",
+            "boss_kuroe_ink_wave",
+            "boss_kuroe_ink_splat",
+            "boss_kuroe_redaction_bolt",
+            "boss_garan_palm_shock",
+            "boss_garan_charge_earth",
+            "boss_garan_palm_wave",
+            "boss_garan_shiko_stomp",
+            "boss_garan_seiken",
+            "boss_garan_gedan",
+            "boss_garan_fissure",
+            "boss_hisame_tell_fan",
+            "boss_hisame_mist_static",
+            "boss_hisame_mist",
+            "boss_hisame_fan_cut",
+            "boss_hisame_storm_fan",
+            "boss_hisame_fan_wheel",
+            "boss_hisame_blink_mist",
+            "boss_hisame_rain_gust",
+            "boss_hisame_rain_cut",
+            "boss_hisame_rain_cleave",
+            "boss_hisame_atemi",
+            "boss_shiden_tell_tip",
+            "boss_shiden_charge_tip",
+            "boss_shiden_spear_shock",
+            "boss_shiden_pierce",
+            "boss_shiden_storm_pierce",
+            "boss_shiden_rising_fang",
+            "boss_shiden_vanguard_wave",
+            "boss_shiden_spear_bind",
+            "boss_shiden_low_sweep",
             "body_bounce", "body_down", "boss_phase_shift", "boss_raikon_spark", "boss_raikon_swing", "boss_raikon_thunder_strike", "combat_ko",
             "def_answer_tell", "def_block_blade", "def_block_blunt", "def_counter_catch", "def_guard_break_foe", "def_guard_broken_player",
             "def_parry_foe", "def_parry_kage", "def_parry_perfect", "def_perfect_dodge", "def_rage_countered", "def_sword_break",
@@ -63,33 +120,39 @@ namespace Kage.Tests
             Assert.AreEqual("art_silent_lattice", KageAudio.KeyOf("art_silent_lattice_03"));
         }
 
-        /// <summary>The combat keys: everything the combat bake writes (CombatBank.cs) but the menus' click.</summary>
-        static HashSet<string> CombatKeys() => new HashSet<string>(KageEditor.SfxSynth.CombatBank.All().Where(d => d.folder != "UI").Select(d => d.key));
-
-        /// <summary>Every sound the game plays outside combat (the HUD, the menus, the stage ambience) has its clip.</summary>
+        /// <summary>Every sound the game plays has its clip.</summary>
         [Test]
         public void EveryKeyTheGamePlaysHasAClip()
         {
             var bank = Bank();
-            var combat = CombatKeys();
-            var missing = UsedKeys.Where(k => !combat.Contains(k) && !bank.ContainsKey(k)).ToList();
-            Assert.IsEmpty(missing, "no recorded clip for: " + string.Join(", ", missing));
+            var missing = UsedKeys.Where(k => !bank.ContainsKey(k)).ToList();
+            Assert.IsEmpty(missing, "no clip for: " + string.Join(", ", missing));
         }
 
-        /// <summary>
-        /// The fight is silent but for the HUD (the owner removed every combat sound, 2026-11-30, to redesign them): no combat clip and no
-        /// <c>kind_</c> clip is in the bank. The recipes and takes stay (Assets/Kage/Editor/SfxSynth, Tools/sfx/combat); Kage ▸ Audio ▸ Bake
-        /// Combat Sounds would bring them all back, and this test would then say so.
-        /// </summary>
+        /// <summary>The procedural bank ships each gameplay key with the variant names the loader groups together.</summary>
         [Test]
-        public void TheFightIsSilentButTheHud()
+        public void CombatVariantsLoadByKey()
         {
             var bank = Bank();
-            var combat = CombatKeys();
-            var present = bank.Keys.Where(k => combat.Contains(k) || k.StartsWith("kind_")).OrderBy(k => k).ToList();
-            Assert.IsEmpty(present, "combat sounds are back: " + string.Join(", ", present));
-            foreach (var hud in new[] { "hud_fight_start", "hud_rage_ready", "hud_combo_milestone", "hud_low_hp_pulse", "hud_stage_clear" })
-                Assert.IsTrue(bank.ContainsKey(hud), hud + " is missing");
+            foreach (var def in KageEditor.SfxSynth.CombatBank.All().Where(d => d.folder != "UI"))
+            {
+                Assert.IsTrue(bank.TryGetValue(def.key, out var clips), def.key);
+                var expected = Enumerable.Range(1, def.variants)
+                    .Select(i => def.variants == 1 ? def.key : $"{def.key}_{i:00}");
+                CollectionAssert.AreEquivalent(expected, clips.Select(c => c.name), def.key);
+            }
+        }
+
+        [TestCase("Defence/def_parry_kage_01", -0.5f)]
+        [TestCase("Locomotion/body_bounce_01", -7.5f)]
+        public void ImportedClipsPreserveBakedPeaks(string path, float targetDb)
+        {
+            var clip = Resources.Load<AudioClip>("Audio/SFX/" + path);
+            Assert.IsNotNull(clip, path);
+            var pcm = new float[clip.samples * clip.channels];
+            Assert.IsTrue(clip.GetData(pcm, 0), path);
+            float peak = pcm.Max(x => Mathf.Abs(x));
+            Assert.AreEqual(targetDb, 20 * Mathf.Log10(peak), 0.01f, path);
         }
 
         /// <summary>Attacks start silent: no weapon or fist has a swing sound in the bank (the hit, clash and guard carry the blow).</summary>

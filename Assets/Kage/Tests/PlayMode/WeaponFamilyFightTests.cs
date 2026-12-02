@@ -131,7 +131,7 @@ namespace Kage.Tests
             f.Kage.EquipWeapon("fists");
             Assert.IsInstanceOf<FistsMoves>(f.Kage.moves);
             Assert.IsFalse(f.Kage.rig.SwordVisible);
-            f.Kage.EquipWeapon("shizuka", 3);
+            f.Kage.EquipWeapon("kagetsu", 3);
             Assert.AreEqual("katana", f.Kage.Family.id);
             Assert.AreEqual(3, f.Kage.WeaponLevel);
             Assert.IsTrue(f.Kage.rig.SwordVisible);
@@ -262,13 +262,16 @@ namespace Kage.Tests
             _game = new GameObject("KAGE");
             var game = _game.AddComponent<KageGame>();
             yield return null;
-            Assert.AreEqual("kagetsu", game.player.WeaponId);
+            var list = WeaponFamilies.PlayableWeapons();
+            string first = game.player.WeaponId;
+            Assert.AreEqual(Kage.Rules.GameRules.StarterWeaponId, first, "the dev arena's Kage holds the save's weapon");
+            string second = list[(System.Array.IndexOf(list, first) + 1) % list.Length];
             Press(kb.f8Key);
             yield return null;
             Release(kb.f8Key);
             yield return null;
-            Assert.AreEqual("onikiri", game.player.WeaponId, "the next registered player weapon: the cleaver family's Onikiri");
-            Assert.AreEqual("cleaver", game.player.Family.id);
+            Assert.AreEqual(second, game.player.WeaponId, "the next registered player weapon");
+            Assert.AreEqual(WeaponFamilies.FamilyIdOf(second), game.player.Family.id);
             Press(kb.leftShiftKey);
             yield return null;
             Press(kb.f8Key);
@@ -280,8 +283,8 @@ namespace Kage.Tests
             int cycled = 0;
             while (game.player.WeaponId != "fists" && cycled++ < 20) game.CycleWeapon();
             Assert.AreEqual("fists", game.player.WeaponId, "the cycle wraps to bare hands");
-            var list = WeaponFamilies.PlayableWeapons();
-            Assert.AreEqual(list.Length - System.Array.IndexOf(list, "onikiri"), cycled, "from the second weapon on through the rest of the list");
+            int from = System.Array.IndexOf(list, second), to = System.Array.IndexOf(list, "fists");
+            Assert.AreEqual((to - from + list.Length) % list.Length, cycled, "from the second weapon on through the rest of the list");
             Assert.AreEqual("fists", game.player.Family.id);
         }
     }

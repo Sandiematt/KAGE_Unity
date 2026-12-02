@@ -1,107 +1,68 @@
-using System.Collections.Generic;
-using UnityEngine;
 using static Kage.OpponentKit;
+using static Kage.SubBossDrawing;
 using H = Kage.HollowPalette;
 
 namespace Kage
 {
-    /// <summary>
-    /// The Hollow Flicker's look (SAN-101), drawn in code on Kage's skeleton with <see cref="OpponentKit"/>: the dagger Hollow of the
-    /// JS Hollow skin (<c>hollow_flicker</c>). Slim and hunched, a hood peaked forward like a beak with two long torn tails, a thin
-    /// cracked visor over the eyes, a torso bound in bandage wraps instead of a robe, and one long split tatter behind where the
-    /// Shade has a skirt of panels. Same violet-black cloth, wraps and violet glow as every Hollow (<see cref="HollowPalette"/>,
-    /// <see cref="HollowBody"/>), but no shard crown, no haori and no saya. The daggers are the twin family's
-    /// (<c>shadow_daggers</c>), drawn by <see cref="TwinVisual"/>.
-    /// </summary>
+    /// <summary>A twin-dagger echo in a beaked hood. The luminous fracture crosses its visor and reappears in the torn hem.</summary>
     public sealed class HollowFlickerPartSet : IPartSet
     {
-        public string Id => "hollow_flicker";
+        public string Id => HollowFlicker.Id;
+
+        static readonly Tone Silk = new(H.ClothFar, H.Cloth, H.ClothLit);
+        static readonly Tone Binding = new(H.WrapDark, H.Wrap, H.Mask);
+        static readonly Tone Visor = new(H.MaskDark, H.Mask, H.MaskLit);
 
         public RigDef Build(CharacterDef c)
         {
-            var d = Skeleton("HOLLOW FLICKER");
-            d.rimColor = H.Rim;
-            d.bodyColor = H.Cloth;
-            d.scarf = false;
-            d.softCoat = false;
+            var a = new SubBossDrawing("HOLLOW FLICKER", 0.79f, H.Rim, H.VioletDeep, Silk, Binding);
+            a.Figure();
+            a.Piece("Chest_Wraps", B.Chest, Slot.Torso,
+                Path(819, 233).QuadTo(856, 212, 897, 230).CubicTo(938, 249, 946, 283, 931, 321)
+                    .QuadTo(915, 362, 928, 408).QuadTo(870, 432, 819, 404)
+                    .QuadTo(832, 354, 811, 319).QuadTo(784, 267, 819, 233).Bind(), Binding,
+                Mark(Silk.mid, Path(803, 265).QuadTo(850, 289, 924, 259).QuadTo(895, 289, 827, 302).Bind()),
+                Mark(Silk.mid, Path(815, 314).QuadTo(876, 336, 924, 309).QuadTo(886, 345, 825, 352).Bind()),
+                Stroke(H.Mask, 4, 833, 373, 875, 367, 914, 339));
+            a.Drape("Tatter_Long", B.Hips, Slot.BackPlates, 916, 407, SoftPresets.Haori,
+                Path(861, 389).QuadTo(913, 398, 934, 381).CubicTo(932, 492, 972, 614, 1074, 678)
+                    .QuadTo(1025, 669, 984, 632).QuadTo(1019, 686, 1022, 718)
+                    .CubicTo(936, 653, 900, 541, 875, 474).Bind(), Silk,
+                Mark(H.Violet, Path(944, 566).QuadTo(962, 595, 982, 617).LineTo(968, 610)
+                    .QuadTo(984, 641, 996, 656).QuadTo(965, 632, 944, 566).Bind()));
+            a.Piece("Sash", B.Hips, Slot.FrontPlates,
+                Path(816, 381).QuadTo(868, 405, 925, 380).QuadTo(924, 451, 883, 477)
+                    .QuadTo(842, 503, 809, 548).QuadTo(828, 477, 816, 381).Bind(), Silk,
+                Mark(Silk.lit, Path(821, 400).QuadTo(869, 424, 913, 396)
+                    .QuadTo(879, 434, 824, 414).Bind()));
 
-            HollowBody.FarArm(d);
-            HollowBody.FarLeg(d);
-            Pelvis(d);
-            Torso(d);
-            HollowBody.NearLeg(d);
-            Tatter(d);
-            Head(d);
-            HollowBody.NearArm(d);
-            return d;
-        }
-
-        static void Pelvis(RigDef d)
-        {
-            Add(d, "Pelvis", B.Hips, Slot.Pelvis, H.Cloth, V(812, 392, 952, 392, 946, 566, 816, 566), 0, PartRole.Body, false);
-            Add(d, "Neck", B.Neck, Slot.Neck, H.ClothDeep, V(838, 200, 868, 200, 872, 240, 842, 240), 0, PartRole.Body, false);
-        }
-
-        static void Torso(RigDef d)
-        {
-            // a hunched, narrow chest: the shoulders pitched forward over the hips
-            Add(d, "Torso", B.Chest, Slot.Torso, H.Cloth, V(812, 232, 848, 220, 890, 226, 922, 246, 940, 276, 948, 316, 951, 355, 953, 425, 880, 428, 808, 425, 807, 360, 806, 322, 800, 286, 802, 256));
-            // bandage wraps bound in crossing turns round the chest and belly, one end trailing
-            var polys = new List<(Vector2[], Color)>();
-            var wrap = V(806, 262, 850, 250, 896, 258, 930, 280, 946, 320, 950, 392, 806, 396, 802, 330);
-            polys.Add(Poly(wrap, H.WrapDark));
-            for (int i = 0; i < 6; i++)
-            {
-                float y = 268 + i * 24;
-                polys.Add(Poly(Band(7f, 802, y + 14, 878, y - 4, 952, y + 16), i % 2 == 0 ? H.Wrap : Shade(H.Wrap, 0.7f)));
-            }
-            polys.Add(Poly(Band(3f, 818, 276, 934, 392), H.Violet));          // a violet crack showing through the binding
-            polys.Add(Poly(Band(2f, 904, 300, 918, 336, 906, 360), H.Violet));
-            AddMulti(d, "Chest_Wraps", B.Chest, Slot.TorsoTrim, polys, 1, wrap);
-            AddSwinging(d, "Wrap_End", B.Chest, Slot.TorsoTrim, H.Wrap, V(920, 270, 960, 280, 1010, 340, 1040, 400, 1000, 380, 966, 330, 930, 296), 924, 276, 1.3f, 3, PartRole.Trim);
-            Add(d, "Sash", B.Chest, Slot.Belt, H.ClothDeep, V(802, 384, 956, 388, 957, 408, 802, 404), 0, PartRole.Trim, false);
-        }
-
-        /// <summary>One long split tatter hanging behind the hips, and a short torn flap in front: a ragged streak, not a skirt.</summary>
-        static void Tatter(RigDef d)
-        {
-            AddSwinging(d, "Tatter_Long", B.Hips, Slot.BackPlates, H.ClothDeep, V(900, 402, 972, 404, 1000, 520, 1022, 640, 1050, 740, 1000, 700, 986, 590, 962, 690, 934, 600, 920, 500), 940, 404, 1.4f, 1);
-            AddSwinging(d, "Tatter_Split", B.Hips, Slot.BackPlates, H.ClothFar, V(920, 404, 960, 406, 962, 480, 942, 560, 920, 500), 938, 404, 1.6f, 0);
-            AddSwinging(d, "Tatter_Glow", B.Hips, Slot.BackPlates, H.Violet, V(982, 560, 1000, 540, 1016, 640, 1004, 650), 940, 404, 1.4f, 2, PartRole.Trim, false);
-            AddSwinging(d, "Flap_Front", B.Hips, Slot.FrontPlates, H.Cloth, HollowBody.Torn(806, 872, 402, 500, 4, 20, 5), 840, 404, 0.8f, 0);
-        }
-
-        static void Head(RigDef d)
-        {
-            // two long torn hood tails, streaming back with a violet edge
-            var t1 = AddSwinging(d, "Tail_Far", B.Head, Slot.Neck, H.ClothFar, V(896, 124, 940, 118, 1020, 150, 1110, 196, 1070, 206, 1040, 186, 990, 176, 940, 168, 902, 166), 906, 140, 1.6f, 1);
-            t1.rimColor = H.Violet;
-            var t2 = AddSwinging(d, "Tail_Near", B.Head, Slot.Neck, H.ClothDeep, V(896, 152, 940, 152, 1004, 190, 1066, 250, 1040, 252, 1020, 236, 976, 220, 940, 206, 902, 192), 906, 164, 1.3f, 2);
-            t2.rimColor = H.Violet;
-
-            // the gaunt face: a long hooked nose, a small chin, the mouth a little open
-            var face = V(822, 148, 850, 144, 856, 178, 852, 214, 838, 232, 812, 234, 802, 222, 792, 214, 762, 212, 786, 198, 796, 176, 806, 156);
-            AddMulti(d, "Face", B.Head, Slot.Face, new List<(Vector2[], Color)>
-            {
-                Poly(face, H.Face),
-                Poly(V(800, 214, 814, 224, 838, 230, 852, 214, 826, 214), H.FaceDark),
-                Poly(Band(2f, 800, 214, 818, 216), H.FaceDark),
-            }, 0, face);
-
-            // the beak: a hood pulled forward into a long point over the brow
-            Add(d, "Hood", B.Head, Slot.Head, H.Cloth, V(808, 182, 806, 146, 780, 128, 742, 118, 786, 106, 830, 98, 868, 100, 896, 116, 912, 146, 912, 184, 900, 214, 876, 228, 856, 208, 852, 176, 826, 164), 3);
-            Add(d, "Hood_Edge", B.Head, Slot.HeadTop, H.Violet, Band(2.2f, 744, 118, 786, 110, 830, 102, 868, 104, 896, 120), 0, PartRole.Trim, false, null, 1.4f);
-            Add(d, "Beak_Shade", B.Head, Slot.HeadTop, H.ClothDeep, V(744, 118, 786, 108, 800, 130, 774, 130), 1, PartRole.Detail, false);
-
-            // a thin cracked visor across the eyes
-            var visor = V(798, 160, 842, 154, 856, 164, 852, 174, 806, 178, 792, 170);
-            AddMulti(d, "Visor", B.Head, Slot.Face, new List<(Vector2[], Color)>
-            {
-                Poly(visor, H.Mask),
-                Poly(Band(2f, 820, 156, 824, 176), H.Violet),
-                Poly(Band(1.8f, 836, 156, 830, 172), H.Violet),
-            }, 1, visor);
-            Add(d, "Eye", B.Head, Slot.Face, H.Eye, V(822, 164, 838, 161, 849, 165, 838, 170, 825, 170), 3, PartRole.Eye, false, null, 3.2f);
+            a.Drape("Tail_Far", B.Head, 0, 888, 150, SoftPresets.Strip,
+                Path(876, 140).CubicTo(939, 125, 965, 185, 1038, 180)
+                    .QuadTo(1006, 207, 970, 193).CubicTo(928, 180, 914, 158, 879, 164).Bind(), Binding);
+            a.Drape("Tail_Near", B.Head, Slot.Neck, 890, 146, SoftPresets.Strip,
+                Path(874, 132).CubicTo(942, 103, 989, 163, 1088, 134)
+                    .QuadTo(1046, 176, 998, 171).CubicTo(947, 169, 926, 144, 881, 161).Bind(), Silk);
+            a.Piece("Hood", B.Head, Slot.Head,
+                Path(748, 149).CubicTo(778, 131, 809, 91, 862, 101)
+                    .CubicTo(925, 110, 922, 181, 897, 211).QuadTo(878, 227, 874, 248)
+                    .QuadTo(860, 219, 833, 214).QuadTo(858, 176, 839, 152)
+                    .QuadTo(818, 134, 784, 149).QuadTo(765, 154, 748, 149).Bind(), Silk,
+                Mark(Silk.lit, Path(759, 147).CubicTo(790, 133, 826, 98, 858, 111)
+                    .QuadTo(831, 107, 802, 130).QuadTo(781, 146, 759, 147).Bind()));
+            a.Piece("Face", B.Head, Slot.HeadTop,
+                Path(807, 145).QuadTo(840, 134, 858, 160).QuadTo(872, 195, 847, 217)
+                    .QuadTo(831, 236, 814, 225).QuadTo(811, 211, 800, 208)
+                    .QuadTo(793, 204, 783, 203).QuadTo(800, 187, 800, 167).Bind(),
+                new Tone(H.FaceDark, H.Face, H.MaskDark));
+            a.Piece("Visor", B.Head, Slot.Face,
+                Path(796, 163).QuadTo(826, 152, 857, 146).QuadTo(865, 164, 851, 178)
+                    .QuadTo(820, 178, 795, 187).QuadTo(789, 174, 796, 163).Bind(), Visor,
+                Mark(H.Violet, Path(844, 151).LineTo(838, 162).LineTo(844, 166)
+                    .LineTo(832, 177).LineTo(837, 167).LineTo(832, 163).Bind()));
+            Add(a.rig, "Eye", B.Head, Slot.Face, H.Eye,
+                Path(798, 173).QuadTo(812, 168, 829, 165).QuadTo(816, 177, 799, 178).Bind(),
+                2, PartRole.Eye, false, glow: 2.6f);
+            return a.rig;
         }
     }
 }

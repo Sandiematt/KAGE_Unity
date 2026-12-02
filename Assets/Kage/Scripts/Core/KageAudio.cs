@@ -8,8 +8,7 @@ namespace Kage
 
     /// <summary>
     /// The game's sound effects: clips under Resources/Audio/SFX, played by key (<see cref="Play(string, SfxKind, float)"/>, KageAudio.Bank.cs).
-    /// The fight's are the arena game's sounds, with ElevenLabs takes layered on the campaign's own moves, baked by Assets/Kage/Editor/SfxSynth
-    /// (Kage ▸ Audio ▸ Bake Combat Sounds); the HUD's and menus' are recorded, the menus' click baked with the fight's. A <see cref="SfxKind"/>
+    /// The combat clips are baked by Tools/sfx/combat/generate_all.py. A <see cref="SfxKind"/>
     /// plays its baked <c>kind_</c> clip. Only the stage's far thunder and the wind-and-taiko ambience are still made here at runtime.
     /// Every sound plays in its <see cref="SfxCategory"/>, at the levels, priorities and jitter of the <see cref="AudioMix"/> (KageAudio.Mix.cs).
     /// </summary>
@@ -80,7 +79,7 @@ namespace Kage
         }
 
         /// <summary>
-        /// Plays a kind: its baked clip (<c>kind_clang</c>, <c>kind_clashring</c> ... under Resources/Audio/SFX/Core, Assets/Kage/Editor/SfxSynth),
+        /// Plays a kind: its baked clip (<c>kind_clang</c>, <c>kind_clashring</c> ... under Resources/Audio/SFX/Core),
         /// in its key's category (<see cref="AudioMix.CategoryOf"/>). Silent when the bank has none. Thunder keeps its own runtime roll, in the
         /// ambience (the stage's recorded storm stands in for it). <paramref name="intensity"/> (0..1) is how hard, within the category's level.
         /// </summary>

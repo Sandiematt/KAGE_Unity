@@ -64,7 +64,7 @@ katana.getUp total=30 cancel=999 jumpCancel=-1 invuln=0..30 noPush=-1..-1 armour
 katana.getUpFront total=26 cancel=999 jumpCancel=-1 invuln=0..26 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 14..14 Dust
 katana.groundPound total=32 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 16..24 pts=Fist r=0.12 dmg=6 lvl=Mid kb=0.5,1 stun=18 kd=False launch=False otg=True heavy=False sword=False breaks=False stop=8 shake=0.25 posture=1 crit=False fixed=False
+  hit 16..24 pts=Fist r=0.27 dmg=6 lvl=Mid kb=0.5,1 stun=18 kd=False launch=False otg=True heavy=False sword=False breaks=False stop=8 shake=0.25 posture=1 crit=False fixed=False
   move 4..4 v=1.5,4 setY=True
   fx 24..24 Dust
   fx 24..24 Shockwave
@@ -196,7 +196,7 @@ fists.getUp total=30 cancel=999 jumpCancel=-1 invuln=0..30 noPush=-1..-1 armour=
 fists.getUpFront total=26 cancel=999 jumpCancel=-1 invuln=0..26 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 14..14 Dust
 fists.groundPound total=32 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 16..24 pts=Fist r=0.12 dmg=6 lvl=Mid kb=0.5,1 stun=18 kd=False launch=False otg=True heavy=False sword=False breaks=False stop=8 shake=0.25 posture=1 crit=False fixed=False
+  hit 16..24 pts=Fist r=0.27 dmg=6 lvl=Mid kb=0.5,1 stun=18 kd=False launch=False otg=True heavy=False sword=False breaks=False stop=8 shake=0.25 posture=1 crit=False fixed=False
   move 4..4 v=1.5,4 setY=True
   fx 24..24 Dust
   fx 24..24 Shockwave

@@ -1,0 +1,114 @@
+# KAGE baseline replay: crownWheel_vs_ai
+# seed 61. Frame lines: frame, then per fighter: id x y state move:moveFrame hp; then the bag: x y rotation.
+[events]
+0 FightStarted ->- -#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=61 n=-
+0 MoveStarted kage>- crownWheel#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+10 Blocked kage>ronin crownWheel#0 dmg=1 pos=9 crit=0 lvl=Low zone=Legs i=0 n=-
+29 Blocked kage>ronin crownWheel#1 dmg=2 pos=19.406 crit=0 lvl=Mid zone=Body i=0 n=-
+55 MoveStarted ronin>- jab#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+61 Hit ronin>kage jab#0 dmg=4 pos=1.2 crit=0 lvl=High zone=Body i=0 n=-
+68 MoveStarted ronin>- kick1#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+77 Hit ronin>kage kick1#0 dmg=6 pos=1.8 crit=0 lvl=High zone=Head i=0 n=-
+87 MoveStarted ronin>- kick2#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+96 Hit ronin>kage kick2#0 dmg=9 pos=2.7 crit=1 lvl=Mid zone=Body i=0 n=-
+[frames]
+0 kage -0.37000 0.02000 Attack crownWheel:0 hp=100 ronin 0.37000 0.02000 Idle - hp=100
+1 kage -0.37000 0.02000 Attack crownWheel:1 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+2 kage -0.37000 0.02000 Attack crownWheel:2 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+3 kage -0.37000 0.02000 Attack crownWheel:3 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+4 kage -0.37000 0.02000 Attack crownWheel:4 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+5 kage -0.37000 0.02000 Attack crownWheel:5 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+6 kage -0.37000 0.02000 Attack crownWheel:6 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+7 kage -0.37000 0.02000 Attack crownWheel:7 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+8 kage -0.37000 0.02000 Attack crownWheel:8 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+9 kage -0.37000 0.02000 Attack crownWheel:9 hp=100 ronin 0.37000 0.02000 Crouch - hp=100
+10 kage -0.37000 0.02000 Attack crownWheel:10 hp=100 ronin 0.38633 0.02000 Blockstun - hp=99
+11 kage -0.37000 0.02000 Attack crownWheel:10 hp=100 ronin 0.38633 0.02000 Blockstun - hp=99
+12 kage -0.37000 0.02000 Attack crownWheel:10 hp=100 ronin 0.38633 0.02000 Blockstun - hp=99
+13 kage -0.37000 0.02000 Attack crownWheel:10 hp=100 ronin 0.38633 0.02000 Blockstun - hp=99
+14 kage -0.37000 0.02000 Attack crownWheel:11 hp=100 ronin 0.40017 0.02000 Blockstun - hp=99
+15 kage -0.37000 0.02000 Attack crownWheel:12 hp=100 ronin 0.41150 0.02000 Blockstun - hp=99
+16 kage -0.37000 0.02000 Attack crownWheel:13 hp=100 ronin 0.42033 0.02000 Blockstun - hp=99
+17 kage -0.37000 0.02000 Attack crownWheel:14 hp=100 ronin 0.42667 0.02000 Blockstun - hp=99
+18 kage -0.37000 0.02000 Attack crownWheel:15 hp=100 ronin 0.43050 0.02000 Blockstun - hp=99
+19 kage -0.37000 0.02000 Attack crownWheel:16 hp=100 ronin 0.43183 0.02000 Blockstun - hp=99
+20 kage -0.37000 0.02000 Attack crownWheel:17 hp=100 ronin 0.43183 0.02000 Blockstun - hp=99
+21 kage -0.37000 0.02000 Attack crownWheel:18 hp=100 ronin 0.43183 0.02000 Blockstun - hp=99
+22 kage -0.37000 0.02000 Attack crownWheel:19 hp=100 ronin 0.43183 0.02000 Blockstun - hp=99
+23 kage -0.37000 0.02000 Attack crownWheel:20 hp=100 ronin 0.43183 0.02000 Blockstun - hp=99
+24 kage -0.37000 0.02000 Attack crownWheel:21 hp=100 ronin 0.43183 0.02000 Blockstun - hp=99
+25 kage -0.31333 0.02000 Attack crownWheel:22 hp=100 ronin 0.43183 0.02000 Idle - hp=99
+26 kage -0.25667 0.02000 Attack crownWheel:23 hp=100 ronin 0.43183 0.02000 Idle - hp=99
+27 kage -0.21575 0.02000 Attack crownWheel:24 hp=100 ronin 0.44758 0.02000 Idle - hp=99
+28 kage -0.18742 0.02000 Attack crownWheel:25 hp=100 ronin 0.47592 0.02000 Idle - hp=99
+29 kage -0.15908 0.02000 Attack crownWheel:26 hp=100 ronin 0.53525 0.02000 Blockstun - hp=97
+30 kage -0.15908 0.02000 Attack crownWheel:26 hp=100 ronin 0.53525 0.02000 Blockstun - hp=97
+31 kage -0.15908 0.02000 Attack crownWheel:26 hp=100 ronin 0.53525 0.02000 Blockstun - hp=97
+32 kage -0.15908 0.02000 Attack crownWheel:26 hp=100 ronin 0.53525 0.02000 Blockstun - hp=97
+33 kage -0.11525 0.02000 Attack crownWheel:27 hp=100 ronin 0.57658 0.02000 Blockstun - hp=97
+34 kage -0.07267 0.02000 Attack crownWheel:28 hp=100 ronin 0.61667 0.02000 Blockstun - hp=97
+35 kage -0.03578 0.02000 Attack crownWheel:29 hp=100 ronin 0.65550 0.02000 Blockstun - hp=97
+36 kage -0.00236 0.02000 Attack crownWheel:30 hp=100 ronin 0.69086 0.02000 Blockstun - hp=97
+37 kage 0.02758 0.02000 Attack crownWheel:31 hp=100 ronin 0.72275 0.02000 Blockstun - hp=97
+38 kage 0.05406 0.02000 Attack crownWheel:32 hp=100 ronin 0.75117 0.02000 Blockstun - hp=97
+39 kage 0.07706 0.02000 Attack crownWheel:33 hp=100 ronin 0.77611 0.02000 Blockstun - hp=97
+40 kage 0.09658 0.02000 Attack crownWheel:34 hp=100 ronin 0.79758 0.02000 Blockstun - hp=97
+41 kage 0.11264 0.02000 Attack crownWheel:35 hp=100 ronin 0.81558 0.02000 Blockstun - hp=97
+42 kage 0.12522 0.02000 Attack crownWheel:36 hp=100 ronin 0.83011 0.02000 Blockstun - hp=97
+43 kage 0.13433 0.02000 Attack crownWheel:37 hp=100 ronin 0.84117 0.02000 Blockstun - hp=97
+44 kage 0.13997 0.02000 Attack crownWheel:38 hp=100 ronin 0.84875 0.02000 Blockstun - hp=97
+45 kage 0.14214 0.02000 Attack crownWheel:39 hp=100 ronin 0.85436 0.02000 Idle - hp=97
+46 kage 0.14158 0.02000 Attack crownWheel:40 hp=100 ronin 0.85825 0.02000 Idle - hp=97
+47 kage 0.13992 0.02000 Attack crownWheel:41 hp=100 ronin 0.85992 0.02000 Idle - hp=97
+48 kage 0.13992 0.02000 Attack crownWheel:42 hp=100 ronin 0.85992 0.02000 Idle - hp=97
+49 kage 0.13992 0.02000 Attack crownWheel:43 hp=100 ronin 0.85992 0.02000 Idle - hp=97
+50 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Idle - hp=97
+51 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Idle - hp=97
+52 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Idle - hp=97
+53 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Idle - hp=97
+54 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Idle - hp=97
+55 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Attack jab:0 hp=97
+56 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Attack jab:1 hp=97
+57 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Attack jab:2 hp=97
+58 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Attack jab:3 hp=97
+59 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Attack jab:4 hp=97
+60 kage 0.13992 0.02000 Idle - hp=100 ronin 0.85992 0.02000 Attack jab:5 hp=97
+61 kage 0.12325 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:6 hp=97
+62 kage 0.12325 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:6 hp=97
+63 kage 0.12325 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:6 hp=97
+64 kage 0.12325 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:6 hp=97
+65 kage 0.12325 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:6 hp=97
+66 kage 0.10964 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:7 hp=97
+67 kage 0.09908 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack jab:8 hp=97
+68 kage 0.09158 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:0 hp=97
+69 kage 0.08714 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:1 hp=97
+70 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:2 hp=97
+71 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:3 hp=97
+72 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:4 hp=97
+73 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:5 hp=97
+74 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:6 hp=97
+75 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:7 hp=97
+76 kage 0.08575 0.02000 Hitstun - hp=96 ronin 0.85992 0.02000 Attack kick1:8 hp=97
+77 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+78 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+79 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+80 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+81 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+82 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+83 kage 0.05908 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:9 hp=97
+84 kage 0.03547 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:10 hp=97
+85 kage 0.01492 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:11 hp=97
+86 kage -0.00258 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick1:12 hp=97
+87 kage -0.01703 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:0 hp=97
+88 kage -0.02842 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:1 hp=97
+89 kage -0.03675 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:2 hp=97
+90 kage -0.04203 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:3 hp=97
+91 kage -0.04425 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:4 hp=97
+92 kage -0.04425 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:5 hp=97
+93 kage -0.04425 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:6 hp=97
+94 kage -0.04425 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:7 hp=97
+95 kage -0.04425 0.02000 Hitstun - hp=90 ronin 0.85992 0.02000 Attack kick2:8 hp=97
+96 kage -0.08092 0.02000 Hitstun - hp=81 ronin 0.85992 0.02000 Attack kick2:9 hp=97
+97 kage -0.08092 0.02000 Hitstun - hp=81 ronin 0.85992 0.02000 Attack kick2:9 hp=97
+98 kage -0.08092 0.02000 Hitstun - hp=81 ronin 0.85992 0.02000 Attack kick2:9 hp=97
+99 kage -0.08092 0.02000 Hitstun - hp=81 ronin 0.85992 0.02000 Attack kick2:9 hp=97

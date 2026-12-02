@@ -25,7 +25,10 @@ namespace Kage
         public const string MakiOtoshiId = "shiden.makiOtoshi", SojutsuSweepId = "shiden.sojutsuSweep", RaijinLanceId = "shiden.raijinLance";
         public const string ShockId = "shiden.vanguardBreak.shock", RaijinWaveId = "shiden.raijinWave";
 
-        public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId };
+        public const string YieldingPointId = "shiden.yieldingPoint", StormFurrowId = "shiden.stormFurrow";
+        static MoveDef YieldingPointMove, StormFurrowMove;
+
+        public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId };
 
         // ---- effect cues ----
         public const string ChargeGlintCue = "VFX_Kage_ShidenGlint";
@@ -95,6 +98,8 @@ namespace Kage
             Reg(MakiOtoshiId, MakiOtoshiMove, 5.5f, 0.7f, 2.5f, 0.45f);
             Reg(SojutsuSweepId, SojutsuSweepMove, 6.0f, 0.8f, 2.4f, 0.42f);
             Reg(RaijinLanceId, RaijinLanceMove, 6.8f, 2.2f, 6.8f, 0.45f);
+            Reg(YieldingPointId, YieldingPointMove, 5.4f, 0.5f, 2.25f, 0.42f);
+            Reg(StormFurrowId, StormFurrowMove, 7.4f, 1.2f, 4.5f, 0.42f);
             Patterns();
         }
 
@@ -107,10 +112,12 @@ namespace Kage
         {
             var t = SubBossTier.Shiden;
             t.Chain(MakiOtoshiId, SojutsuSweepId, VanguardBreakId);
-            t.Chain(SojutsuSweepId, RaijinLanceId, ChargeId, MakiOtoshiId);
+            t.Chain(SojutsuSweepId, StormFurrowId, RaijinLanceId, ChargeId, MakiOtoshiId);
+            t.Chain(StormFurrowId, YieldingPointId, ChargeId);
             t.Chain(VanguardBreakId, MakiOtoshiId, RaijinLanceId);
             t.Chain(RaijinLanceId, ChargeId, MakiOtoshiId);
-            t.Chain(ChargeId, SojutsuSweepId, MakiOtoshiId);
+            t.Chain(ChargeId, YieldingPointId, SojutsuSweepId, MakiOtoshiId);
+            t.Chain(YieldingPointId, MakiOtoshiId, ChargeId);
         }
 
         static void Reg(string id, MoveDef m, float cd, float near, float far, float chance)
@@ -159,6 +166,30 @@ namespace Kage
                 flightCue = RaijinWaveFlightCue,
             };
 
+            // Give ground with the point withdrawn, then take it back in a single committed lunge.
+            var coil = Hold(GuardBody().Hip(-0.14f, -0.2f, 8f), 0.04f, 1.02f, 10f);
+            var extended = Hold(P().Hip(0.18f, -0.24f, -14f).Chest(-26f).Feet(0.52f, -0.34f), 0.86f, 1.02f, 2f);
+            YieldingPointMove = new MoveDef(YieldingPointId, "Yielding Point", 58)
+                .Key(10, coil).Key(21, coil).Key(30, extended, Ease.OutExpo)
+                .Key(37, extended).Key(58, Ready(), Ease.InOutQuad)
+                .Move(4, 13, -3.2f).Move(23, 31, 6.6f)
+                .Hit(27, 33, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.3f, 0.5f), stun: 23, radius: 0.13f)
+                .Cue(16, ChargeGlintCue).Cue(30, SpearPierceCue)
+                .Fx(26, 34, FxKind.TrailBlade).Fx(23, 23, FxKind.Dust).Impulse(30, new Vector2(3.2f, 0.4f)).Sword();
+
+            // Drag the tip through the ankles, pause with it planted, then rip a wave from the floor.
+            var drag = Hold(GuardBody().Hip(0.1f, -0.32f, -8f).Chest(-28f), 0.6f, 0.66f, -18f);
+            var lift = Hold(GuardBody().Chest(8f), 0.54f, 1.52f, 52f);
+            StormFurrowMove = new MoveDef(StormFurrowId, "Storm Furrow", 68)
+                .Key(9, Hold(GuardBody(), 0.14f, 0.91f, 156f))
+                .Key(18, drag, Ease.InCubic).Key(34, drag)
+                .Key(41, lift, Ease.OutExpo).Key(68, Ready(), Ease.InOutQuad)
+                .Move(13, 19, 3.4f)
+                .Hit(16, 21, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Low, new Vector2(2.2f, 0.3f), radius: 0.16f)
+                .Throw(41, RaijinWave, new Vector2(0.95f, RaijinWave.radius))
+                .Cue(7, ChargeGlintCue).Cue(18, LowSweepCue).Cue(29, CrackleCue).Cue(41, RisingFangCue)
+                .Fx(15, 22, FxKind.TrailBlade).Fx(38, 43, FxKind.TrailBlade).Impulse(41, new Vector2(1.4f, 2.2f)).Sword();
+
             // Hōzōin-ryū Maki-Otoshi · Ren-Tsuki: circular winding beat -> snapping probe thrust -> body-weighted piston Ō-Tsuki
             MakiOtoshiMove = new MoveDef(MakiOtoshiId, "Maki-Otoshi · Ren-Tsuki", 72)
                 .Key(9, Hold(P().Hip(-0.04f, -0.1f, 4f).Chest(10f).Head(-6f).Feet(0.28f, -0.32f), 0.14f, 1.54f, 52f), Ease.OutQuad)
@@ -203,7 +234,7 @@ namespace Kage
                 .Armour(0, 26)
                 .Hit(28, 32, new[] { HitPoint.Blade }, Dmg(9), HitLevel.Mid, new Vector2(2.8f, 1.4f), stun: 24, hitstop: 9, shake: 0.34f, heavy: true, radius: 0.14f)
                 .Throw(29, RaijinWave, new Vector2(0.95f, RaijinWave.radius))
-                .Cue(6, CrackleCue).Cue(12, CrackleCue).Cue(18, CrackleCue).Cue(22, ChargeGlintCue).Cue(29, StormPierceCue)
+                .Cue(6, CrackleCue).Cue(12, CrackleCue, sound: false).Cue(18, CrackleCue, sound: false).Cue(22, ChargeGlintCue).Cue(29, StormPierceCue)
                 .Fx(27, 33, FxKind.TrailBlade).Fx(29, 29, FxKind.Dust).Fx(29, 29, FxKind.Shockwave)
                 .Impulse(29, new Vector2(2.8f, -2.2f)).Sword();
         }
@@ -223,7 +254,7 @@ namespace Kage
             var hazard = new HazardDef
             {
                 id = ShockId,
-                telegraphFrames = slam - 1,
+                telegraphFrames = slam - 1, withMove = true,
                 strikeFrames = Frames(shock.Life * js.ShockLife),
                 size = new Vector2(Metres(runPx + 2 * shock.R), Metres(2 * shock.R)),
                 hit = new HitWindow
@@ -246,7 +277,7 @@ namespace Kage
                 .Fx(land - 8, land - 8, FxKind.Glint)
                 .Fx(land, land, FxKind.Dust).Fx(land, land, FxKind.Shockwave).Fx(slam - 2, land + 1, FxKind.TrailBlade)
                 .Impulse(land, new Vector2(2.6f, -2.5f)).Sword();
-            for (int f = 4; f < land; f += 4) m.Cue(f, CrackleCue);
+            for (int f = 4; f < land; f += 4) m.Cue(f, CrackleCue, sound: f == 4);
             return m;
         }
 
@@ -366,15 +397,15 @@ namespace Kage
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(ChargeGlintCue, (Vector2 p, in CueArgs a) => Vfx.I?.ShidenGlint(Tip(a, p, 0.95f)));
-            EffectCues.Register(CrackleCue, (Vector2 p, in CueArgs a) => Vfx.I?.ShidenCrackle(Tip(a, p, 0.9f), HoldTheLine(a)));
-            EffectCues.Register(ShockCue, PlayShock);
-            EffectCues.Register(SpearPierceCue, (Vector2 p, in CueArgs a) => PlayPierce(p, a, false));
-            EffectCues.Register(StormPierceCue, (Vector2 p, in CueArgs a) => PlayPierce(p, a, true));
-            EffectCues.Register(RisingFangCue, PlayRisingFang);
-            EffectCues.Register(RaijinWaveFlightCue, VanguardWaveLook.Play);
-            EffectCues.Register(MakiBeatCue, (Vector2 p, in CueArgs a) => Vfx.I?.ShidenBindCross(Tip(a, p, 0.85f), Facing(a)));
-            EffectCues.Register(LowSweepCue, (Vector2 p, in CueArgs a) => Vfx.I?.ShidenLowSweep(a.owner != null ? a.owner.Pos : p, Facing(a)));
+            EffectCues.Register(ChargeGlintCue, "boss_shiden_tell_tip", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenGlint(Tip(a, p, 0.95f)));
+            EffectCues.Register(CrackleCue, "boss_shiden_charge_tip", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenCrackle(Tip(a, p, 0.9f), HoldTheLine(a)));
+            EffectCues.Register(ShockCue, "boss_shiden_spear_shock", PlayShock);
+            EffectCues.Register(SpearPierceCue, "boss_shiden_pierce", (Vector2 p, in CueArgs a) => PlayPierce(p, a, false));
+            EffectCues.Register(StormPierceCue, "boss_shiden_storm_pierce", (Vector2 p, in CueArgs a) => PlayPierce(p, a, true));
+            EffectCues.Register(RisingFangCue, "boss_shiden_rising_fang", PlayRisingFang);
+            EffectCues.Register(RaijinWaveFlightCue, "boss_shiden_vanguard_wave", VanguardWaveLook.Play);
+            EffectCues.Register(MakiBeatCue, "boss_shiden_spear_bind", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenBindCross(Tip(a, p, 0.85f), Facing(a)));
+            EffectCues.Register(LowSweepCue, "boss_shiden_low_sweep", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenLowSweep(a.owner != null ? a.owner.Pos : p, Facing(a)));
         }
 
         static Vector2 Tip(in CueArgs a, Vector2 fallback, float k)

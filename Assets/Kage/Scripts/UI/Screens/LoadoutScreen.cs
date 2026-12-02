@@ -18,6 +18,7 @@ namespace Kage
 
         float scroll;
         RectTransform content;
+        RectTransform weaponTrack, weaponFill;
         int cellIndex;
 
         static readonly Dictionary<string, string> WeaponKanji = new Dictionary<string, string>
@@ -73,7 +74,7 @@ namespace Kage
             var armor = JsTables.Armor(save.equipped.armor);
             float cx = 64;
             cellIndex = 0;
-            cx += Cell(cx, 182, "Hairstyle", hair) + 10;
+            cx += Cell(cx, 182, "Headwear", hair) + 10;
             cx += Cell(cx, 182, "Armor", armor != null ? armor.Name : "-") + 10;
             cx += Cell(cx, 182, "Mode", "Normal") + 10;
             ChangeGear(cx, 182);
@@ -237,7 +238,7 @@ namespace Kage
             if (selected)
             {
                 Ui.Grad(rt, 0, 0, CardW, 70, Ui.A(Ui.Acc, 0.26f), Ui.PanelA(0.94f), false);
-                Ui.Box(rt, 0, 0, CardW, 2.5f, Ui.Gold);
+                Ui.Diamond(rt, CardW - 11f, 11f, 7f, Ui.Gold, Ui.Gold, 0f);
                 Ui.Frame(rt, 0, 0, CardW, 70, 1.5f, Ui.Gold);
             }
             else Ui.Frame(rt, 0, 0, CardW, 70, 1, Ui.A(Ui.GoldDim, 0.8f));
@@ -246,8 +247,8 @@ namespace Kage
             string tex = GearArt.For(GearKind.Weapons, w.Id).Key;
             if (Ui.Tex(tex) != null)
             {
-                var pic = Ui.Pic(rt, tex, 30, 4, 76, 40);
-                Fit(pic, 76, 40);
+                var pic = Ui.Pic(rt, tex, 24, 3, CardW - 48, 38);
+                Fit(pic, CardW - 48, 38);
             }
             else
             {
@@ -255,6 +256,7 @@ namespace Kage
                 if (!WeaponKanji.TryGetValue(w.Id, out k)) k = w.Name.Length > 0 ? w.Name.Substring(0, 1) : "?";
                 Ui.Label(rt, k, k.Length > 0 && k[0] > 0x2E80 ? UiFont.Mincho : UiFont.Title, 26, Ui.Gold, 0, 2, CardW, 44, TextAnchor.MiddleCenter);
             }
+            Ui.Box(rt, 10, 45, CardW - 20, 1, selected ? Ui.GoldDim : Ui.Hair);
             Ui.Label(rt, Clean(w.Name).ToUpperInvariant(), UiFont.Title, 13, selected ? Ui.Gold : Ui.Bone, 4, 48, CardW - 8, 18, TextAnchor.MiddleCenter, 0.78f);
             string id = w.Id;
             float cardX = x;
@@ -268,6 +270,34 @@ namespace Kage
                 lift.Set(f);
                 if (f) KeepVisible(cardX, maxScroll);
             });
+        }
+
+        internal void BeginWeaponLoad(string id)
+        {
+            string key = "weapon:" + id;
+            Nav.SetFocus(key); // Also scroll a partially visible weapon fully into view.
+            if (Nav.Focus == null || Nav.Focus.key != key) return;
+            float width = CardW - 20f;
+            weaponTrack = Ui.Box(Nav.Focus.Rt, 10, 42, width, 4, Ui.GoldDim, "WeaponProgress").rectTransform;
+            weaponFill = Ui.Grad(weaponTrack, 0, 0, width, 4, Ui.Hot, Ui.Gold, true).rectTransform;
+            weaponFill.name = "Fill";
+            SetWeaponProgress(0f);
+        }
+
+        internal void SetWeaponProgress(float completion)
+        {
+            if (weaponFill != null)
+                weaponFill.localScale = new Vector3(Mathf.Lerp(0.15f, 1f, completion), 1f, 1f);
+        }
+
+        internal void EndWeaponLoad()
+        {
+            if (weaponTrack != null)
+            {
+                weaponTrack.gameObject.SetActive(false);
+                Object.Destroy(weaponTrack.gameObject);
+            }
+            weaponTrack = weaponFill = null;
         }
 
         // the row scrolls so the focused card is always inside the window

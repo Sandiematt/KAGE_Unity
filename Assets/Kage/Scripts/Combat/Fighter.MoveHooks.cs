@@ -25,7 +25,14 @@ namespace Kage
             if (ctx == null) return;
             float x = Pos.x + facing * m.hazardAhead;
             if (m.hazardOnTarget && opponent != null) x = Mathf.Clamp(opponent.Pos.x, StageMin, StageMax);       // Skyfall's mark opens under Kage (SAN-107)
-            Hazard.Spawn(ctx, this, m.hazard, new Vector2(x, Pos.y));
+            Hazard.Spawn(ctx, this, m.hazard, new Vector2(x, Pos.y), TelegraphNow(m.hazard, m.hazardFrame));
+        }
+
+        /// <summary>The fight frames from now to the move frame <paramref name="def"/> strikes on, laid on <paramref name="laid"/> (<see cref="HazardDef.withMove"/>); else its own telegraph.</summary>
+        int TelegraphNow(HazardDef def, int laid)
+        {
+            if (!def.withMove || _moveRateNow <= 0f) return def.telegraphFrames;
+            return Mathf.Max(0, Mathf.CeilToInt((laid + def.telegraphFrames - _moveTime) / _moveRateNow - 1e-3f));
         }
 
         /// <summary>The x a hazard of this fighter follows to: the current target's, inside the stage (SAN-107). False when there is no target.</summary>
@@ -121,10 +128,10 @@ namespace Kage
         }
 
         /// <summary>Plays a move cue at the far hand (the fan, the blade), the fighter as its owner.</summary>
-        void PlayMoveCue(string id)
+        void PlayMoveCue(string id, bool sound)
         {
             Vector2 at = rig != null ? rig.World(B.HandF, Vector2.zero) : Pos + Vector2.up;
-            EffectCues.Play(id, at, new CueArgs { owner = this, dir = new Vector2(facing, 0f), scale = 1f });
+            EffectCues.Play(id, at, new CueArgs { owner = this, muteSound = !sound, dir = new Vector2(facing, 0f), scale = 1f });
         }
 
         // ---- SAN-106 (Shiden): the brace ----

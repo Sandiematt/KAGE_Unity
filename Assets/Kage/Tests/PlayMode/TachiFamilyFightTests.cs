@@ -89,7 +89,7 @@ namespace Kage.Tests
             int parts = f.Kage.rig.FamilyPartCount;
             f.Kage.EquipWeapon(Tachi);
             Assert.AreEqual(parts, f.Kage.rig.FamilyPartCount, "attaching again never doubles the parts");
-            f.Kage.EquipWeapon("kagetsu");
+            f.Kage.EquipWeapon("mumei");      // the plain katana (Kagetsu and Shizuka draw their own)
             Assert.AreEqual(0, f.Kage.rig.FamilyPartCount);
             Assert.IsFalse(f.Kage.rig.BaseSwordHidden);
             f.Kage.EquipWeapon("raikon_tachi");

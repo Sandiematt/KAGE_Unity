@@ -35,7 +35,7 @@ namespace Kage.Tests
             Assert.AreEqual("Garan", d.displayName);
             Assert.AreEqual("the Stormbroken", d.title);
             Assert.AreEqual(395f, d.jsHealth, "41-styles/garan.js lowers 10-data.js's 420 to 395");
-            Assert.AreEqual(395f * 1.25f * 100f / 232f, d.MaxHealth(), 1e-3, "through the shared health scale");
+            Assert.AreEqual(395f * 1.15f * 100f / 232f, d.MaxHealth(), 1e-3, "through the shared health scale");
             Assert.AreEqual(0.1f, d.defense, 1e-6);
             Assert.AreEqual(1.1f, d.damageMul, 1e-6);
             Assert.AreEqual(0.92f, d.speedMul, 1e-6);
@@ -79,10 +79,10 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("Thunderstruck", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "stormFist", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "stormFist", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.HammerDropId }, b.phases[0].abilities);
             Assert.AreEqual("Stormbroken", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at, "the JS threshold");
-            CollectionAssert.AreEquivalent(new[] { "stormFist", "charge", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId }, b.phases[1].abilities, "phase two adds the charge and Broken Static Palm");
+            CollectionAssert.AreEquivalent(new[] { "stormFist", "charge", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId, GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId }, b.phases[1].abilities, "phase two adds the charge and Broken Static Palm");
             Assert.IsNull(b.phases[1].aiProfile, "he stays on the heavy profile");
             Assert.IsFalse(b.phases[0].aggressive || b.phases[1].aggressive);
         }

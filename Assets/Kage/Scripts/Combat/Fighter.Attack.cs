@@ -19,7 +19,7 @@ namespace Kage
         /// <summary>The move's time in (fractional) frames.</summary>
         public float MoveTime => _moveTime;
 
-        /// <summary>A one-frame trigger at <paramref name="frame"/> fires on the frame that passes it: once, never skipped.</summary>
+        /// <summary>A one-frame trigger at <paramref name="frame"/> fires on the frame that passes it: once, never skipped (frame 0 on the move's first update).</summary>
         bool Passed(int frame) => frame > _movePrev && frame <= moveFrame;
 
         /// <summary>True when a whole frame touched this frame lies in <paramref name="from"/>..<paramref name="to"/>.</summary>
@@ -94,7 +94,9 @@ namespace Kage
             if (ContactFollowUp(m)) return;                       // a blow of a move with onContact landed: its follow-up plays (SAN-104)
             float rate = PlaybackRate * StyleRate(m);           // the twin blades' momentum (Fighter.Style.cs); 1 for every other weapon
             _moveRateNow = rate;
-            _movePrev = moveFrame;
+            // the first update passes frame 0 as well (Passed is "after _movePrev"): a cue, hazard, impulse or dust authored on a move's first
+            // frame fires once, like any other frame's (2026-12-01: Raikon's decoy, the Overload's dim and cloud and the blink links' eye flash never played)
+            _movePrev = _moveTicks == 0 ? -1 : moveFrame;
             _moveTicks++;
             _moveTime += rate;
             moveFrame = Mathf.FloorToInt(_moveTime + 1e-4f);
@@ -159,7 +161,7 @@ namespace Kage
                 s.act(this);
                 if (move != m || state != FState.Attack) return;      // the action started another move (a recall) or ended this one
             }
-            foreach (var c in m.cues) if (Passed(c.frame)) PlayMoveCue(c.cue);
+            foreach (var c in m.cues) if (Passed(c.frame)) PlayMoveCue(c.cue, c.sound);
 
             // hit windows: pose the rig at this exact logic frame before testing
             bool active = false;
@@ -179,6 +181,7 @@ namespace Kage
                         rig?.Impulse(new Vector2(-facing * whipX, whipY), 1.15f);
                     }
                     if (Passed(w.from)) PlayStrikeOnsetSfx(w);         // Raikon's thunder swing, one per cut (Fighter.Sfx.cs)
+                    if (Passed(w.from)) Look?.Strike(this, w);         // the look draws the strike itself (Raikon's close-quarters set)
                     if (Touches(w.from, w.to)) WindowActive(w);
                 }
             }
@@ -191,7 +194,7 @@ namespace Kage
             }
             foreach (var t in m.extraThrows) if (Passed(t.frame)) SpawnMoveProjectile(t.def, t.from, t.back);      // a second wave (SAN-107), a wave behind
             if (m.hazard != null && Passed(m.hazardFrame)) SpawnMoveHazard(m);
-            foreach (var h in m.extraHazards) if (Passed(h.frame)) SpawnMoveHazard(h.def, h.ahead, h.onTarget);   // more bolts and slashes (Raikon)
+            foreach (var h in m.extraHazards) if (Passed(h.frame)) SpawnMoveHazard(h.def, h.frame, h.ahead, h.onTarget);   // more bolts and slashes (Raikon)
             foreach (var k in m.impulses) if (Passed(k.frame)) rig?.Impulse(new Vector2(k.impulse.x * facing, k.impulse.y));
             foreach (var g in m.gusts) if (Passed(g.frame)) rig?.SwingGust(new Vector2(g.gust.x * facing, g.gust.y), g.duration);
             if (m.pullTo >= m.pullFrom && m.pullFrom >= 0 && Touches(m.pullFrom, m.pullTo)) PullTarget(m.pullSpeed);

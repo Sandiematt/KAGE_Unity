@@ -22,6 +22,9 @@ namespace Kage
         public override WeaponTrail Trail(Fighter f, TrailSlot slot, Transform parent, int order) =>
             slot == TrailSlot.Blade ? new RaikonBladeTrail(parent, order, f) : null;
 
+        /// <summary>Every blow he throws with Kage in close: its close-quarters effect, in every phase (<see cref="RaikonAscendant.CloseStrike"/>).</summary>
+        public override void Strike(Fighter a, HitWindow w) => RaikonAscendant.CloseStrike(a, w);
+
         public override bool Hit(Fighter a, Vector2 p, Vector2 dir, HitWindow w, bool crit)
         {
             var v = Vfx.I;

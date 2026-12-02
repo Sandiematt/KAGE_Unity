@@ -4,12 +4,11 @@
 0 FightStarted ->- -#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=61 n=-
 4 MoveStarted kage>- throw#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
 34 Hit kage>ronin throw#-1 dmg=12 pos=0 crit=0 lvl=Unblockable zone=Body i=0 n=-
-71 MoveStarted ronin>- getUpFront#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
-99 MoveStarted ronin>- iai#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
-107 Hit ronin>kage iai#0 dmg=9 pos=2.7 crit=0 lvl=Mid zone=Body i=0 n=-
-117 MoveStarted ronin>- risingMoon#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
-122 Hit ronin>kage risingMoon#0 dmg=8 pos=2.4 crit=0 lvl=Mid zone=Legs i=0 n=-
-136 MoveStarted ronin>- cleave#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+71 MoveStarted ronin>- getUp#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+103 MoveStarted ronin>- iai#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+111 Hit ronin>kage iai#0 dmg=9 pos=2.7 crit=0 lvl=Mid zone=Body i=0 n=-
+121 MoveStarted ronin>- risingMoon#-1 dmg=0 pos=0 crit=0 lvl=Mid zone=Body i=0 n=-
+127 Hit ronin>kage risingMoon#0 dmg=8 pos=2.4 crit=0 lvl=Mid zone=Body i=0 n=-
 [frames]
 0 kage -0.38000 0.02000 Idle - hp=100 ronin 0.38000 0.02000 Idle - hp=100
 1 kage -0.38000 0.02000 Idle - hp=100 ronin 0.38000 0.02000 Idle - hp=100
@@ -82,72 +81,72 @@
 68 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Down - hp=88
 69 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Down - hp=88
 70 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Down - hp=88
-71 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:0 hp=88
-72 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:1 hp=88
-73 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:2 hp=88
-74 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:3 hp=88
-75 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:4 hp=88
-76 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:5 hp=88
-77 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:6 hp=88
-78 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:7 hp=88
-79 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:8 hp=88
-80 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:9 hp=88
-81 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:10 hp=88
-82 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:11 hp=88
-83 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:12 hp=88
-84 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:13 hp=88
-85 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:14 hp=88
-86 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:15 hp=88
-87 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:16 hp=88
-88 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:17 hp=88
-89 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:18 hp=88
-90 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:19 hp=88
-91 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:20 hp=88
-92 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:21 hp=88
-93 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:22 hp=88
-94 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:23 hp=88
-95 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:24 hp=88
-96 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUpFront:25 hp=88
-97 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Idle - hp=88
-98 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Idle - hp=88
-99 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:0 hp=88
-100 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:1 hp=88
-101 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:2 hp=88
-102 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:3 hp=88
-103 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:4 hp=88
-104 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:5 hp=88
-105 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:6 hp=88
-106 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:7 hp=88
-107 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
-108 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
-109 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
-110 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
+71 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:0 hp=88
+72 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:1 hp=88
+73 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:2 hp=88
+74 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:3 hp=88
+75 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:4 hp=88
+76 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:5 hp=88
+77 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:6 hp=88
+78 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:7 hp=88
+79 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:8 hp=88
+80 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:9 hp=88
+81 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:10 hp=88
+82 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:11 hp=88
+83 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:12 hp=88
+84 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:13 hp=88
+85 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:14 hp=88
+86 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:15 hp=88
+87 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:16 hp=88
+88 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:17 hp=88
+89 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:18 hp=88
+90 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:19 hp=88
+91 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:20 hp=88
+92 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:21 hp=88
+93 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:22 hp=88
+94 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:23 hp=88
+95 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:24 hp=88
+96 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:25 hp=88
+97 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:26 hp=88
+98 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:27 hp=88
+99 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:28 hp=88
+100 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack getUp:29 hp=88
+101 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Idle - hp=88
+102 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Idle - hp=88
+103 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:0 hp=88
+104 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:1 hp=88
+105 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:2 hp=88
+106 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:3 hp=88
+107 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:4 hp=88
+108 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:5 hp=88
+109 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:6 hp=88
+110 kage -0.38000 0.02000 Idle - hp=100 ronin -1.42325 0.01877 Attack iai:7 hp=88
 111 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
 112 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
 113 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
-114 kage -0.32306 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:9 hp=88
-115 kage -0.29917 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:10 hp=88
-116 kage -0.27833 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:11 hp=88
-117 kage -0.26056 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack risingMoon:0 hp=88
-118 kage -0.24583 0.02000 Hitstun - hp=91 ronin -1.38325 0.01877 Attack risingMoon:1 hp=88
-119 kage -0.23417 0.02000 Hitstun - hp=91 ronin -1.34325 0.01877 Attack risingMoon:2 hp=88
-120 kage -0.22556 0.02000 Hitstun - hp=91 ronin -1.30325 0.01877 Attack risingMoon:3 hp=88
-121 kage -0.22000 0.02000 Hitstun - hp=91 ronin -1.26325 0.01877 Attack risingMoon:4 hp=88
-122 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-123 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-124 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-125 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-126 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-127 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-128 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-129 kage -0.21333 0.13128 Launched - hp=83 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
-130 kage -0.20667 0.23384 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
-131 kage -0.20000 0.32768 Launched - hp=83 ronin -1.14325 0.01877 Attack risingMoon:7 hp=88
-132 kage -0.19333 0.41280 Launched - hp=83 ronin -1.10769 0.01877 Attack risingMoon:8 hp=88
-133 kage -0.18667 0.48920 Launched - hp=83 ronin -1.07658 0.01877 Attack risingMoon:9 hp=88
-134 kage -0.18000 0.55688 Launched - hp=83 ronin -1.04992 0.01877 Attack risingMoon:10 hp=88
-135 kage -0.17333 0.61584 Launched - hp=83 ronin -1.02769 0.01877 Attack risingMoon:11 hp=88
-136 kage -0.16667 0.66608 Launched - hp=83 ronin -1.02103 0.01877 Attack cleave:0 hp=88
-137 kage -0.16000 0.70760 Launched - hp=83 ronin -1.01881 0.01877 Attack cleave:1 hp=88
-138 kage -0.15333 0.74040 Launched - hp=83 ronin -1.01881 0.01877 Attack cleave:2 hp=88
-139 kage -0.14667 0.76448 Launched - hp=83 ronin -1.01881 0.01877 Attack cleave:3 hp=88
+114 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
+115 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
+116 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
+117 kage -0.35000 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:8 hp=88
+118 kage -0.32306 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:9 hp=88
+119 kage -0.29917 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:10 hp=88
+120 kage -0.27833 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack iai:11 hp=88
+121 kage -0.26056 0.02000 Hitstun - hp=91 ronin -1.42325 0.01877 Attack risingMoon:0 hp=88
+122 kage -0.24583 0.02000 Hitstun - hp=91 ronin -1.38325 0.01877 Attack risingMoon:1 hp=88
+123 kage -0.23417 0.02000 Hitstun - hp=91 ronin -1.34325 0.01877 Attack risingMoon:2 hp=88
+124 kage -0.22556 0.02000 Hitstun - hp=91 ronin -1.30325 0.01877 Attack risingMoon:3 hp=88
+125 kage -0.22000 0.02000 Hitstun - hp=91 ronin -1.26325 0.01877 Attack risingMoon:4 hp=88
+126 kage -0.21750 0.02000 Hitstun - hp=91 ronin -1.22325 0.01877 Attack risingMoon:5 hp=88
+127 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+128 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+129 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+130 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+131 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+132 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+133 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+134 kage -0.21083 0.13128 Launched - hp=83 ronin -1.18325 0.01877 Attack risingMoon:6 hp=88
+135 kage -0.20417 0.23384 Launched - hp=83 ronin -1.14325 0.01877 Attack risingMoon:7 hp=88
+136 kage -0.19750 0.32768 Launched - hp=83 ronin -1.10769 0.01877 Attack risingMoon:8 hp=88
+137 kage -0.19083 0.41280 Launched - hp=83 ronin -1.07658 0.01877 Attack risingMoon:9 hp=88
+138 kage -0.18417 0.48920 Launched - hp=83 ronin -1.04992 0.01877 Attack risingMoon:10 hp=88
+139 kage -0.17750 0.55688 Launched - hp=83 ronin -1.02769 0.01877 Attack risingMoon:11 hp=88

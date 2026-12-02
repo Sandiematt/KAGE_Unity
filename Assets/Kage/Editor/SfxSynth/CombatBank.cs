@@ -347,6 +347,74 @@ namespace KageEditor.SfxSynth
             // Raikon's swings and attacks (Fighter.Sfx.cs PlayStrikeOnsetSfx): the owner's thunder swing (recorded/thunder_swings.mp3), one per cut.
             R("boss_raikon_swing", F, 3).Jitter(0.05);
             E("boss_raikon_spark", F, 3, 0.5, "Short crackling electric spark zap" + Style, A("teleport", speed: 1.5, gain: 0.6)).Hit(-1.0);
+
+            // Raikon. The legacy baker uses its closest arena layers.
+            K("boss_raikon_tell_steel", F, 2, A("clang"));
+            K("boss_raikon_tell_eye", F, 1, A("orb"));
+            K("boss_raikon_tell_aura", F, 1, A("charge"));
+            K("boss_raikon_charge_blade", F, 2, A("charge"));
+            K("boss_raikon_cloud_gather", F, 2, A("rumble"));
+            K("boss_raikon_ground_wave", F, 2, A("quake"));
+            K("boss_raikon_slam_fissure", F, 2, A("slam"));
+            K("boss_raikon_arc_detonate", F, 2, A("impact"));
+            K("boss_raikon_palm_release", F, 1, A("heavy"));
+            K("boss_raikon_overload_pull", F, 1, A("charge"));
+            K("boss_raikon_finisher", F, 1, A("thunder"));
+            K("boss_raikon_blink", F, 2, A("teleport"));
+            K("boss_raikon_mantle", F, 1, A("charge"));
+            K("boss_raikon_redline_guard", F, 1, A("block"));
+            K("boss_raikon_charge_palm", F, 1, A("charge"));
+            K("boss_raikon_arc_slice", F, 2, A("slash"));
+            K("boss_raikon_arc_wheel", F, 1, A("swing"));
+            K("boss_raikon_mark_static", F, 1, A("orb"));
+            K("boss_raikon_anchor", F, 1, A("impact"));
+            K("boss_raikon_tether", F, 1, A("chain"));
+            K("boss_raikon_air_shear", F, 2, A("whoosh"));
+            K("boss_raikon_ground_scrape", F, 1, A("land"));
+
+            // Kuroe. The legacy baker uses its closest arena layers.
+            K("boss_kuroe_tell_seal", F, 2, A("orb"));
+            K("boss_kuroe_brush_down", F, 2, A("slash"));
+            K("boss_kuroe_brush_up", F, 1, A("slash"));
+            K("boss_kuroe_ink_cut", F, 2, A("slash"));
+            K("boss_kuroe_ink_slam", F, 2, A("slam"));
+            K("boss_kuroe_charge_ink", F, 1, A("charge"));
+            K("boss_kuroe_ink_wave", F, 1, A("whoosh"));
+            K("boss_kuroe_ink_splat", F, 2, A("impact"));
+            K("boss_kuroe_redaction_bolt", F, 1, A("impact"));
+
+            // Garan. The legacy baker uses its closest arena layers.
+            K("boss_garan_palm_shock", F, 2, A("heavy"));
+            K("boss_garan_charge_earth", F, 2, A("rumble"));
+            K("boss_garan_palm_wave", F, 2, A("punch"));
+            K("boss_garan_shiko_stomp", F, 2, A("stamp"));
+            K("boss_garan_seiken", F, 1, A("punch"));
+            K("boss_garan_gedan", F, 1, A("kick"));
+            K("boss_garan_fissure", F, 2, A("quake"));
+
+            // Hisame. The legacy baker uses its closest arena layers.
+            K("boss_hisame_tell_fan", F, 2, A("clang"));
+            K("boss_hisame_mist_static", F, 1, A("smoke"));
+            K("boss_hisame_mist", F, 2, A("smoke"));
+            K("boss_hisame_fan_cut", F, 2, A("slash"));
+            K("boss_hisame_storm_fan", F, 2, A("slash"));
+            K("boss_hisame_fan_wheel", F, 1, A("swing"));
+            K("boss_hisame_blink_mist", F, 1, A("teleport"));
+            K("boss_hisame_rain_gust", F, 1, A("whoosh"));
+            K("boss_hisame_rain_cut", F, 2, A("slash"));
+            K("boss_hisame_rain_cleave", F, 1, A("thunder"));
+            K("boss_hisame_atemi", F, 1, A("block"));
+
+            // Shiden. The legacy baker uses its closest arena layers.
+            K("boss_shiden_tell_tip", F, 2, A("clang"));
+            K("boss_shiden_charge_tip", F, 2, A("charge"));
+            K("boss_shiden_spear_shock", F, 2, A("thunder"));
+            K("boss_shiden_pierce", F, 2, A("slash"));
+            K("boss_shiden_storm_pierce", F, 2, A("slash"));
+            K("boss_shiden_rising_fang", F, 1, A("slash"));
+            K("boss_shiden_vanguard_wave", F, 1, A("orb"));
+            K("boss_shiden_spear_bind", F, 1, A("block"));
+            K("boss_shiden_low_sweep", F, 1, A("swing"));
         }
     }
 }

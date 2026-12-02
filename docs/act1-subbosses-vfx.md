@@ -146,12 +146,12 @@ Sub-boss I is the gentlest and sub-boss IV the hardest, and every rung is harder
 |---|---|---|---|---|
 | Walk/run speed (× JS speed) | 1.25 (→ 1.25) | 1.36 (→ 1.25) | 1.3 (→ 1.51) | 1.55 (→ 1.55) |
 | Runs in beyond | 3.3 m | 3.0 m | 2.6 m | 2.3 m |
-| AI skill (added to the stage level) | −0.08 | 0 | +0.1 | +0.2 |
+| AI skill (added to the stage level) | −0.08 | 0 | +0.04 | +0.2 |
 | Attack speed P1 / P2 | 1.0 / 1.03 | 1.03 / 1.07 | 1.07 / 1.11 | 1.1 / 1.15 |
 | Damage P1 / P2 (× JS dmg) | 0.9 / 0.95 (→ 1.04) | 1.0 / 1.06 (→ 1.1) | 1.2 / 1.26 (→ 1.14) | 1.3 / 1.38 (→ 1.21) |
 | Ability cooldowns P1 / P2 | ×1.15 / ×1.0 | ×1.0 / ×0.9 | ×0.9 / ×0.8 | ×0.8 / ×0.7 |
 | Phase 2 speed-up | ×1.05 | ×1.08 | ×1.1 | ×1.12 |
-| Health (JS hp × pacing mul) | 360 × 1.15 = 414 | 395 × 1.25 = 494 | 375 × 1.35 = 506 | 400 × 1.31 = 524 |
+| Health (JS hp × pacing mul) | 360 × 1.15 = 414 | 395 × 1.15 = 454 | 375 × 1.22 = 458 | 400 × 1.31 = 524 |
 | String chance P1 / P2 | 0.3 / 0.5 | 0.45 / 0.62 | 0.6 / 0.76 | 0.72 / 0.88 |
 | Beat between links P1 / P2 | 16 / 13 f | 13 / 11 f | 10 / 8 f | 8 / 6 f |
 

@@ -64,6 +64,23 @@ namespace Kage.Tests
             return f.Events(CombatEventType.Hit).Single().Frame;
         }
 
+        [TestCase("ash_dragon", 8f)]
+        [TestCase("cinder_fox", 6f)]
+        [TestCase("rain_bell", 0f)]
+        public void HelmetDecayOnAParryHitsTheAttackerButAnOrdinaryBlockDoesNot(string id, float totalPercent)
+        {
+            var save = Kage.Rules.GameRules.DefaultSave(false);
+            save.equipped.hairstyle = id;
+            int lands = KickLands();
+            var def = KageCharacter.Def(save);
+            var parried = Kicked(lands - 3, 380, def);
+            Assert.AreEqual(1, parried.Log.Count(CombatEventType.Parried));
+            Assert.AreEqual(parried.Ronin.maxHealth * (1f - totalPercent / 100f), parried.Ronin.health, .002f);
+            var blocked = Kicked(0, 380, def);
+            Assert.AreEqual(1, blocked.Log.Count(CombatEventType.Blocked));
+            Assert.AreEqual(blocked.Ronin.maxHealth, blocked.Ronin.health);
+        }
+
         static HitInfo Incoming(Fighter attacker, HitLevel level = HitLevel.Mid, HitOrigin origin = HitOrigin.Melee) => new()
         {
             attacker = attacker,

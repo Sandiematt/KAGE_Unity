@@ -211,18 +211,21 @@ namespace Kage.Tests
         [Test]
         public void No_more_than_two_foes_attack_on_any_frame_of_a_wave_and_only_engaged_foes_do()
         {
-            var f = Fight();
             int max = 0;
-            f.RunUntil(() => f.Session.Cleared || f.Session.Failed, RunLimit, () =>
+            for (int seed = Seed; seed < Seed + 3; seed++)          // two attacks meet on a frame in most runs, not in each
             {
-                int n = f.Attacking();
-                Assert.LessOrEqual(n, Cap.maxAttackers, $"frame {f.Ctx.Clock.Frame}: foes in an attack move");
-                Assert.LessOrEqual(f.Ctx.Engagement.Engaged.Count, Cap.maxAttackers);
-                foreach (var foe in f.Session.Foes)
-                    if (foe.InAttackMove) Assert.IsTrue(f.Ctx.Engagement.IsEngaged(foe), $"{foe.FighterId} attacks without being engaged");
-                max = Mathf.Max(max, n);
-            });
-            Assert.IsTrue(f.Session.Cleared);
+                using var f = new StretchFight(seed, StretchData.DevFootmen());
+                f.RunUntil(() => f.Session.Cleared || f.Session.Failed, RunLimit, () =>
+                {
+                    int n = f.Attacking();
+                    Assert.LessOrEqual(n, Cap.maxAttackers, $"frame {f.Ctx.Clock.Frame}: foes in an attack move");
+                    Assert.LessOrEqual(f.Ctx.Engagement.Engaged.Count, Cap.maxAttackers);
+                    foreach (var foe in f.Session.Foes)
+                        if (foe.InAttackMove) Assert.IsTrue(f.Ctx.Engagement.IsEngaged(foe), $"{foe.FighterId} attacks without being engaged");
+                    max = Mathf.Max(max, n);
+                });
+                Assert.IsTrue(f.Session.Cleared);
+            }
             Assert.AreEqual(2, max, "two attacked together at some point: the limit was reached, not just never approached");
         }
 

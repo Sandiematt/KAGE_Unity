@@ -40,7 +40,7 @@ namespace Kage.Tests
         }
 
         [UnityTest]
-        public IEnumerator Raikon_is_a_boss_fight_with_a_boss_bar_of_three_phases_in_his_arena()
+        public IEnumerator Raikon_is_a_boss_fight_with_a_boss_bar_of_four_phases_in_his_arena()
         {
             var game = Start(Raikon.Id);
             yield return null;
@@ -53,8 +53,8 @@ namespace Kage.Tests
             Assert.AreEqual("RAIKON", bar.Name);
             Assert.AreEqual("the Lightning Ascendant", bar.Title);
             Assert.AreEqual("boss_raikon", bar.ArtId, "the JS boss card");
-            Assert.AreEqual(3, bar.PhaseCount);
-            CollectionAssert.AreEqual(new[] { 0.66f, 0.33f }, bar.Marks.ToArray(), "a mark where each later phase opens");
+            Assert.AreEqual(4, bar.PhaseCount, "three phases and the Final Overload");
+            CollectionAssert.AreEqual(new[] { RaikonAscendant.Phase2At, RaikonAscendant.Phase3At, RaikonAscendant.OverloadAt }, bar.Marks.ToArray(), "a mark where each later phase opens");
 
             Assert.IsNotNull(Find(game.transform, "Backdrop_GateBridge"), "his arena: the Gate Bridge (SAN-148)");
             Assert.IsNull(Find(game.transform, "Pagoda"), "not the shrine");

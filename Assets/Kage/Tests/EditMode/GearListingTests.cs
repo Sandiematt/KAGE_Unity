@@ -67,10 +67,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HairstylesFollowTheSixReferenceProfiles()
+        public void HairstylesAndHelmetsHaveTheirOwnGalleries()
         {
             CollectionAssert.AreEqual(new[] { "spike", "messy_layers", "low_ponytail", "topknot", "long_flowing", "undercut" },
                 ArmoryView.Items(ArmoryTab.Hairstyles, Fresh()));
+            var helmets = ArmoryView.Items(ArmoryTab.Helmets, Fresh());
+            CollectionAssert.AreEqual(new[] { "rain_bell", "reed_warden", "eclipse_guard", "tidefin", "frost_heron", "rain_drum",
+                "crow_wing", "iris_fold", "night_moth", "shrine_stag", "sun_fan", "torii_warden", "cinder_fox", "ash_dragon" }, helmets);
+            CollectionAssert.AreEqual(new[] { 2, 4, 3, 3, 2 }, helmets.GroupBy(Hairstyles.HelmetTier).Select(group => group.Count()));
         }
 
         // ---- armour: no Trophies section ----
@@ -152,9 +156,9 @@ namespace Kage.Tests
         [Test]
         public void Every_listed_item_is_drawn_on_Kage_and_the_player_can_get_it_in_Act_I()
         {
-            foreach (var kind in new[] { GearKind.Weapons, GearKind.Hairstyles, GearKind.Armors })
+            foreach (ArmoryTab tab in System.Enum.GetValues(typeof(ArmoryTab)))
             {
-                var tab = kind == GearKind.Weapons ? ArmoryTab.Weapons : kind == GearKind.Hairstyles ? ArmoryTab.Hairstyles : ArmoryTab.Armor;
+                var kind = ArmoryView.KindOf(tab);
                 foreach (var id in ArmoryView.Items(tab, Dev()))
                 {
                     var it = GameRules.Item(kind, id);
@@ -177,9 +181,9 @@ namespace Kage.Tests
                     all++;
                     if (ArmoryListing.Listed(kind, it.Id)) listed++;
                 }
-            // 12 weapons, six hairstyles and 18 armors. Act I exposes eight weapons and ten armors.
-            Assert.AreEqual(36, all);
-            Assert.AreEqual(24, listed);
+            // 12 weapons, 20 head cosmetics and 18 armors. Act I exposes eight weapons and ten armors.
+            Assert.AreEqual(50, all);
+            Assert.AreEqual(38, listed);
         }
     }
 }

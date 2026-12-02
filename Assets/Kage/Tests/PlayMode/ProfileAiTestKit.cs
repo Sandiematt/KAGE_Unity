@@ -74,7 +74,8 @@ namespace Kage.Tests
         public static ProbeResult Probe(AiProfile profile, int seed, int attacks, float parryOverride = -1f)
         {
             RegisterSlow();
-            Tuning.Override(new AiTuning { holdGuardChance = 0f });        // a guard held for its own sake would inflate the count
+            // a guard held for its own sake, and the read of an attack thrown over and over (docs/combat-flow.md), would inflate the count
+            Tuning.Override(new AiTuning { holdGuardChance = 0f, readPerRepeat = 0f, stanceParry = 0f });
             var foe = Footman(attackRate: 0f);
             var kage = CharacterCatalog.Get("kage");
             kage.abilities = new List<string> { SlowId };

@@ -10,6 +10,47 @@ namespace Kage
     /// </summary>
     public partial class Fighter
     {
+        const int CombatFramesPerSecond = 60;
+        Rules.HelmetBenefits _helmet;
+        Fighter _decaySource;
+        int _decayFrames;
+
+        bool InHelmetCombat => isActiveAndEnabled && controlEnabled && health > 0f
+            && state != FState.Intro && state != FState.Victory && state != FState.KO;
+
+        void ApplyHelmetDecayFrom(Fighter wearer)
+        {
+            if (wearer._helmet.DecayPerSecond <= 0f || team == wearer.team || !InHelmetCombat || !wearer.InHelmetCombat) return;
+            if (_decayFrames == 0 && PresentsCombat)
+                (ctx?.Hud ?? KageGame.I?.Hud)?.Float(Pos + Vector2.up * 1.75f, "DECAY", new Color(1f, 0.49f, 0.26f), 0.85f);
+            _decaySource = wearer;
+            _decayFrames = Rules.HelmetBenefits.DecaySeconds * CombatFramesPerSecond;
+        }
+
+        void TickHelmet()
+        {
+            if ((_decayFrames == 0 && _helmet.RegenPerSecond == 0f) || !InHelmetCombat) return;
+            const float percentPerFrame = 1f / (100 * CombatFramesPerSecond);
+            if (_helmet.RegenPerSecond > 0f && health < maxHealth && opponent != null && opponent.InHelmetCombat)
+                health = Mathf.Min(maxHealth, health + maxHealth * _helmet.RegenPerSecond * percentPerFrame);
+
+            if (_decayFrames == 0) return;
+            var source = _decaySource;
+            if (source == null || !source.InHelmetCombat)
+            {
+                _decaySource = null;
+                _decayFrames = 0;
+                return;
+            }
+            if (--_decayFrames == 0) _decaySource = null;
+            health = Mathf.Max(0f, health - maxHealth * source._helmet.DecayPerSecond * percentPerFrame);
+            if (health > 0f) return;
+            if (_victim != null) ReleaseVictim(false);
+            if (_thrower != null) _thrower.ReleaseVictim(false);
+            KnockOut(new HitInfo { attacker = source, moveId = "helmet_decay", window = -1,
+                contact = Pos + Vector2.up, kb = new Vector2(Mathf.Sign(Pos.x - source.Pos.x), 0f) });
+        }
+
         /// <summary>Hit-stun resist (JS <c>stunRes</c>, a fraction): <see cref="ScaleStun"/>.</summary>
         public float StunRes { get; private set; }
         /// <summary>Dash bonus (JS <c>dash</c>, a fraction): longer dash invulnerability, shorter dash cool-down.</summary>

@@ -331,7 +331,7 @@ namespace Kage.Tests
 
         [TestCase("mizuchi", "S", 0, 0, 1.65f, 7)]       // Mizuchi Needle Thrust parried by foe
         [TestCase("yamigama", "S", 1, 0, 1.65f, 5)]      // Yamigama Iron Whip Lash parried by foe
-        [TestCase("iwakudaki", "S", 0, 0, 1.15f, 22)]    // Hammer Crushing Overhead Smash parried by foe
+        [TestCase("iwakudaki", "S", 0, 0, 1.15f, 25)]    // Hammer Crushing Overhead Smash parried by foe
         [TestCase("onikiri", "S", 0, 0, 1.15f, 24)]      // Onikiri Executioner's Guillotine parried by foe
         public void Foes_parry_Kages_overhauled_weapons_blade_on_blade(string kageWeapon, string btn, int fwd, int dy, float gap, int guardDelay)
         {

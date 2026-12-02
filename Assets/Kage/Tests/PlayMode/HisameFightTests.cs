@@ -217,7 +217,7 @@ namespace Kage.Tests
             var hit = From(f, CombatEventType.Hit, Kocho).ToList();
             Assert.AreEqual(1, hit.Count, "the cut lands on a Kage who stands");
             Assert.AreSame(f.Kage, hit[0].Target);
-            Assert.AreEqual(12, hit[0].Frame - glint[0].frame, "0.2 s from the glint to the cut (JS tw1 held to 0.2 s)");
+            Assert.AreEqual(12f / SubBossTier.Hisame.moveRate1, hit[0].Frame - glint[0].frame, 1f, "0.2 s of the move from the glint to the cut (JS tw1), at her tier's attack speed");
             int land = _cues.Single(c => c.cue == HisameAbilities.KochoSmokeCue && c.owner == f.Ronin).frame;
             Assert.AreEqual(glint[0].frame, land, "the glint as she lands");
         }
@@ -326,7 +326,7 @@ namespace Kage.Tests
             Assert.AreEqual(0, f.Ronin.Phases.Index);
             Assert.IsTrue(f.Ronin.AbilityEnabled("lightningCut") && f.Ronin.AbilityEnabled("hisameKocho"));
             Assert.IsFalse(f.Ronin.AbilityEnabled("smokeBomb"), "phase one has no Smoke Bomb");
-            Assert.AreEqual(1f, f.Ronin.AbilityCooldownMul);
+            Assert.AreEqual(SubBossTier.Hisame.cooldown1, f.Ronin.AbilityCooldownMul, 1e-6, "her tier's cooldowns");
 
             f.Ronin.health = f.Ronin.maxHealth * 0.51f;
             f.Run(2);
@@ -336,7 +336,7 @@ namespace Kage.Tests
             Assert.AreEqual(1, f.Ronin.Phases.Index, "the JS threshold: half health");
             Assert.IsTrue(f.Ronin.AbilityEnabled("smokeBomb"), "Smoke Bomb is added");
             Assert.IsTrue(f.Ronin.AbilityEnabled("lightningCut") && f.Ronin.AbilityEnabled("hisameKocho"));
-            Assert.AreEqual(0.7f, f.Ronin.AbilityCooldownMul, 1e-6, "berserk (SAN-102): cooldowns x 0.7");
+            Assert.AreEqual(0.7f * SubBossTier.Hisame.cooldown2, f.Ronin.AbilityCooldownMul, 1e-6, "berserk (SAN-102): cooldowns x 0.7, on her tier's");
             Assert.AreEqual(AiProfiles.Get("agile").id, f.Ai.profile.id, "still the agile profile");
             CollectionAssert.AreEqual(new[] { "Rainfall", "Downpour" }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Name).ToArray());
         }
@@ -354,8 +354,8 @@ namespace Kage.Tests
                 return f.Ronin.AbilityCooldownLeft("lightningCut");
             }
             int calm = Left(false), wild = Left(true);
-            Assert.AreEqual(300, calm, 2, "5 s");
-            Assert.AreEqual(210, wild, 2, "5 s x 0.7");
+            Assert.AreEqual(300 * SubBossTier.Hisame.cooldown1, calm, 2, "5 s at her tier's cooldowns");
+            Assert.AreEqual(300 * 0.7f * SubBossTier.Hisame.cooldown2, wild, 2, "5 s x 0.7 at her tier's phase two cooldowns");
         }
 
         [Test]

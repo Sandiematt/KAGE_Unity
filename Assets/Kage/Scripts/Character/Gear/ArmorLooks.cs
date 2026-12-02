@@ -96,18 +96,18 @@ namespace Kage
             Color rimFrom = d.rimColor;
             // the coat cloth, as KageModel.BuildCoat paints it
             bool pale = t.coat.grayscale > 0.5f;
-            KageModel.Recolour(d, Color.Lerp(Palette.TrimDeep, Palette.Trim, 0.55f), Color.Lerp(t.redLo, t.red, 0.55f));     // the cloud motif on the coat
-            KageModel.Recolour(d, rimFrom.Mul(0.75f), t.rim.Mul(0.75f));
-            KageModel.Recolour(d, rimFrom, t.rim);
-            KageModel.Recolour(d, Palette.TrimBright, t.scarfHi);
-            KageModel.Recolour(d, trim, t.red);
-            KageModel.Recolour(d, trimDeep, t.redLo);
-            KageModel.Recolour(d, C("#B8323A"), t.belt);
-            KageModel.Recolour(d, C("#1A161B"), t.coat);
-            KageModel.Recolour(d, C("#151116"), Color.Lerp(t.coat, t.coatLo, 0.4f));
-            KageModel.Recolour(d, C("#120A0C"), t.coatLo);
-            KageModel.Recolour(d, C("#2B242A"), pale ? Color.Lerp(t.coat, t.coatLo, 0.45f) : Color.Lerp(t.coat, Color.white, 0.12f));
-            KageModel.Recolour(d, C("#0C090B"), t.coatLo.Mul(0.7f));
+            KageModel.Recolour(d, Color.Lerp(Palette.TrimDeep, Palette.Trim, 0.55f), Color.Lerp(t.redLo, t.red, 0.55f), keepHair: true);     // the cloud motif on the coat
+            KageModel.Recolour(d, rimFrom.Mul(0.75f), t.rim.Mul(0.75f), keepHair: true);
+            KageModel.Recolour(d, rimFrom, t.rim, keepHair: true);
+            KageModel.Recolour(d, Palette.TrimBright, t.scarfHi, keepHair: true);
+            KageModel.Recolour(d, trim, t.red, keepHair: true);
+            KageModel.Recolour(d, trimDeep, t.redLo, keepHair: true);
+            KageModel.Recolour(d, C("#B8323A"), t.belt, keepHair: true);
+            KageModel.Recolour(d, C("#1A161B"), t.coat, keepHair: true);
+            KageModel.Recolour(d, C("#151116"), Color.Lerp(t.coat, t.coatLo, 0.4f), keepHair: true);
+            KageModel.Recolour(d, C("#120A0C"), t.coatLo, keepHair: true);
+            KageModel.Recolour(d, C("#2B242A"), pale ? Color.Lerp(t.coat, t.coatLo, 0.45f) : Color.Lerp(t.coat, Color.white, 0.12f), keepHair: true);
+            KageModel.Recolour(d, C("#0C090B"), t.coatLo.Mul(0.7f), keepHair: true);
 
             // the scarf: its wrap, fold and knot and the two tails
             foreach (var p in d.parts)

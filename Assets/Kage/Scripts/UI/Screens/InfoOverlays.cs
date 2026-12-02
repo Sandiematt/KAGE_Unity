@@ -207,7 +207,7 @@ namespace Kage
             float cx = Pad + PortW + ColGap, cw = W - Pad - cx;
             string[] ids = { s.equipped.weapon, s.equipped.hairstyle, s.equipped.armor };
             GearKind[] kinds = { GearKind.Weapons, GearKind.Hairstyles, GearKind.Armors };
-            string[] kindNames = { "Weapon", "Hairstyle", "Armor" };
+            string[] kindNames = { "Weapon", "Headwear", "Armor" };
             for (int i = 0; i < 3; i++)
             {
                 var item = GameRules.Item(kinds[i], ids[i]);

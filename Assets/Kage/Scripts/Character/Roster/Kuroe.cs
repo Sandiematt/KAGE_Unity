@@ -43,6 +43,7 @@ namespace Kage
             b.phases[0].abilities = new[]
             {
                 KuroeAbilities.CensureId, KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId,
+                KuroeAbilities.QuillReversalId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterKuroe;
@@ -51,6 +52,7 @@ namespace Kage
             {
                 KuroeAbilities.CensureId, KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId,
                 KuroeAbilities.ThunderRedactionId,
+                KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId,
             };
             b.phases[1].wind = InkBreeze;
             b.phases[1].windRampFrames = WindRampFrames;

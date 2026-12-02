@@ -5,9 +5,7 @@ namespace Kage
 {
     /// <summary>
     /// The sound-effect clips: every clip under Resources/Audio/SFX, banked by key. The fight's (Defence, Unarmed, Weapons, RageArts, Locomotion,
-    /// Boss, Core) and the menus' click are baked by Assets/Kage/Editor/SfxSynth: the arena game's sounds, with ElevenLabs takes
-    /// (Tools/sfx/combat) layered on the campaign's own moves. The HUD's, the other menu sounds and the stage ambience are recorded (ElevenLabs,
-    /// Tools/sfx/manifest.py). A clip named
+    /// Boss, Core) are synthesised by Tools/sfx/combat/generate_all.py. A clip named
     /// <c>key_01</c>, <c>key_02</c> ... is one variant of <c>key</c>; a clip named <c>key</c> is its only one. A key plays its variants as a
     /// shuffle that never repeats the last one, with a little pitch and level jitter. A key with no clip plays its <see cref="SfxKind"/>
     /// fallback's baked <c>kind_</c> clip.

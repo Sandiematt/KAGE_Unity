@@ -43,10 +43,12 @@ namespace Kage
 
         public bool Focused { get; internal set; }
 
+        // one buffer for every item's corners (the menus run on the main thread): a focus move measures every item on the screen
+        static readonly Vector3[] corners = new Vector3[4];
+
         /// <summary>The item's centre in the stage's own px (the canvas space, y up).</summary>
         public Vector2 Centre(RectTransform stage)
         {
-            var corners = new Vector3[4];
             Rt.GetWorldCorners(corners);
             Vector3 c = (corners[0] + corners[2]) * 0.5f;
             return stage.InverseTransformPoint(c);
@@ -54,7 +56,6 @@ namespace Kage
 
         public UnityEngine.Rect BoundsIn(RectTransform stage)
         {
-            var corners = new Vector3[4];
             Rt.GetWorldCorners(corners);
             Vector2 a = stage.InverseTransformPoint(corners[0]), b = stage.InverseTransformPoint(corners[2]);
             return UnityEngine.Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));

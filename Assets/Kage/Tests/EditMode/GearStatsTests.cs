@@ -11,6 +11,44 @@ namespace Kage.Tests
     {
         static SaveData Fresh() { return GameRules.DefaultSave(false); }
 
+        [Test]
+        public void HelmetStatsCombineWithUpgradedArmorAndLeaveWithTheHelmet()
+        {
+            var save = Fresh();
+            save.equipped.armor = "mugen_yoroi";
+            save.owned.armors["mugen_yoroi"] = 5;
+            var armored = GameRules.PlayerCombatStats(save);
+            save.equipped.hairstyle = "ash_dragon";
+            var dragon = GameRules.PlayerCombatStats(save);
+            Assert.AreEqual(361, dragon.Hp, "301 HP from level and armor, then +20%");
+            Assert.AreEqual(armored.Defense, dragon.Defense);
+            Assert.AreEqual(armored.DamageMul + .16, dragon.DamageMul, .00001);
+            Assert.AreEqual(armored.Perks["rage"], dragon.Perks["rage"]);
+            save.equipped.hairstyle = "night_moth";
+            Assert.AreEqual(armored.Perks["rage"] + .12, GameRules.PlayerCombatStats(save).Perks["rage"], .00001);
+            foreach (var style in Hairstyles.Ids.Where(id => Hairstyles.HelmetTier(id) == null).Concat(new string[] { null, "unknown" }))
+            {
+                save.equipped.hairstyle = style;
+                var stats = GameRules.PlayerCombatStats(save);
+                Assert.AreEqual(armored.Hp, stats.Hp);
+                CollectionAssert.AreEquivalent(armored.Perks, stats.Perks);
+            }
+        }
+
+        [Test]
+        public void EveryHelmetHasADistinctBuildAndOnlyLegendariesHaveRegenerationAndDecay()
+        {
+            var ids = Hairstyles.Ids.Where(id => Hairstyles.HelmetTier(id) != null).ToArray();
+            Assert.AreEqual(14, ids.Select(id => Hairstyles.Benefits(id).StatLine()).Where(line => line.Length > 0).Distinct().Count());
+            foreach (var id in ids)
+            {
+                var b = Hairstyles.Benefits(id);
+                bool legendary = Hairstyles.HelmetTier(id) == "legendary";
+                Assert.AreEqual(legendary, b.RegenPerSecond > 0, id);
+                Assert.AreEqual(legendary, b.DecayPerSecond > 0, id);
+            }
+        }
+
         static void AssertStats(string id, int level, int damage, int speed, int reach)
         {
             var s = GameRules.WeaponStats(id, level);

@@ -185,6 +185,7 @@ namespace Kage
             PostureMax = c.postureMax;
             KnockbackTaken = c.knockbackTaken;
             ApplyGear(c.perks);
+            _helmet = c.id == KageCharacter.Id ? Rules.Hairstyles.Benefits(c.hairstyle) : default;
             maxHealth = health = c.MaxHealth();
         }
 
@@ -250,6 +251,8 @@ namespace Kage
             _runBlend = 0f; _walkHeld = 0f; _dashCool = 0; _jumpBuf = _dashBuf = 99; _prevDy = 0;
             _airJumpUsed = _airDashUsed = false;
             health = maxHealth;
+            _decaySource = null;
+            _decayFrames = 0;
             ResetAscendantHooks();              // a phase entry or escape queued last round is dropped (Fighter.Ascendant.cs)
             Phases?.Reset();                    // a boss starts again from its first phase (SAN-102)
             SetFacing(face, true);
@@ -337,6 +340,8 @@ namespace Kage
         public void Tick()
         {
             if (!Ready) return;
+            if (state == FState.KO) return;
+            TickHelmet();
             if (state == FState.KO) return;
             var inp = _inp;
             _inp = default;

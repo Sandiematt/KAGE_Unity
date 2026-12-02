@@ -72,6 +72,21 @@ namespace Kage
         public float lowHealthFraction = 0.35f, lowHealthRashness = 0.15f, lowHealthBoldness = 0.1f;
         /// <summary>A boss phase's <c>aggressive</c> flag adds this to aggression (JS 0.2) and multiplies ability chances by <see cref="aggressiveAbilityMul"/> (JS 1.3). SAN-102 sets <see cref="AIInputSource.aggressive"/>.</summary>
         public float aggressiveBonus = 0.2f, aggressiveAbilityMul = 1.3f;
+        /// <summary>
+        /// A phase that shows its whole kit (<see cref="PhaseDef.showWholeKit"/>, Raikon): an ability not yet played this phase is picked this many
+        /// times as often as one already played, and is never passed over on the chance roll.
+        /// </summary>
+        public float kitUnseenWeight = 6f;
+        /// <summary>
+        /// Frames a whole-kit phase runs before an unplayed reaction (Iron Guard, Sky-Splitter) or escape (Afterimage Feint) is also thrown on its
+        /// own, without the spam, jump or combo it normally answers: 6 s, time enough for the reaction to come up the usual way.
+        /// </summary>
+        public int kitGraceFrames = 360;
+        /// <summary>
+        /// After <see cref="kitGraceFrames"/>, a whole-kit phase throws an ability it has not played from as near as this (metres), whatever the near end
+        /// of its band: a foe who stays in close still sees the iaijutsu, the thrown anchor and the sky bolts.
+        /// </summary>
+        public float kitNearFloor = 0.6f;
         /// <summary>A heavy profile's decision gaps are this much longer (JS 1.3).</summary>
         public float heavyThinkMul = 1.3f;
         /// <summary>The chance that an unanswered attack (no parry, guard or dodge rolled) is traded with a quick punch, times aggression (JS 0.4).</summary>

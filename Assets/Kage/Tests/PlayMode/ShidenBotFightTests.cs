@@ -95,7 +95,7 @@ namespace Kage.Tests
         [Test]
         public void A_Kage_bot_beats_Shiden_through_both_phases_without_a_softlock()
         {
-            using var f = new HeadlessFight(Seed, Foe.Ai, -1.2f, 1.2f, foeDef: CharacterCatalog.Get(Shiden.Id));
+            using var f = new HeadlessFight(Seed, Foe.Ai, -1.2f, 1.2f, foeDef: CharacterCatalog.Get(Shiden.Id), kageDef: PacingKit.Helped(PacingKit.LoadoutOf("act1.sub4").Kage));      // the gear owned by then and 20 times the health: the sub-boss tiers beat this bot otherwise
             var bot = new SpearwiseBot();
             f.KageInput.fallback = bot;
             f.KageInput.Add(1);

@@ -52,12 +52,13 @@ namespace Kage
         /// A text that is the same for two saves exactly when <see cref="Def"/> builds the same Kage from them (weapon, hairstyle and armour
         /// with their levels, and the player level). A screen that already built a fight compares it to know when to build it again.
         /// </summary>
-        public static string LoadoutKey(SaveData save)
+        public static string LoadoutKey(SaveData save, string weaponOverride = null)
         {
             save ??= GameRules.DefaultSave(false);
             int Lv(System.Collections.Generic.Dictionary<string, int> owned, string id) => id != null && owned != null && owned.TryGetValue(id, out var l) && l > 0 ? l : 1;
             var e = save.equipped;
-            return $"{e?.weapon}:{Lv(save.owned?.weapons, e?.weapon)}|{Hairstyles.Resolve(e?.hairstyle)}|{e?.armor}:{Lv(save.owned?.armors, e?.armor)}|{save.level}";
+            string weapon = weaponOverride ?? e?.weapon;
+            return $"{weapon}:{Lv(save.owned?.weapons, weapon)}|{Hairstyles.Resolve(e?.hairstyle)}|{e?.armor}:{Lv(save.owned?.armors, e?.armor)}|{save.level}";
         }
     }
 }

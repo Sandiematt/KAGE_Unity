@@ -115,16 +115,27 @@ namespace Kage
 
         /// <summary>
         /// Where a hanging piece is tied on when nothing names it: the middle of its top edge (SVG px, y down), the points of its outline
-        /// within the top 6% of its height.
+        /// within the top 6% of its height. An outline that stops short of the drawing (a tassel's cord is too thin for it) gives way to the drawing.
         /// </summary>
         public static Vector2 TieOf(SvgRigData.Region region)
         {
             var pts = new List<Vector2>();
-            if (region.outline != null) pts.AddRange(region.outline);
-            else foreach (var (_, q) in region.polys) pts.AddRange(q);
-            if (pts.Count == 0) throw new ArgumentException(region.name + ": an empty region has no tie point");
+            foreach (var (_, q) in region.polys) pts.AddRange(q);
+            if (pts.Count == 0 && region.outline == null) throw new ArgumentException(region.name + ": an empty region has no tie point");
             float top = float.MaxValue, bottom = float.MinValue;
-            foreach (var q in pts) { top = Mathf.Min(top, q.y); bottom = Mathf.Max(bottom, q.y); }
+            void Measure(IEnumerable<Vector2> of)
+            {
+                top = float.MaxValue; bottom = float.MinValue;
+                foreach (var q in of) { top = Mathf.Min(top, q.y); bottom = Mathf.Max(bottom, q.y); }
+            }
+            Measure(pts);
+            if (region.outline != null && region.outline.Length > 0)
+            {
+                float drawnTop = top, height = bottom - top;
+                Measure(region.outline);
+                if (pts.Count > 0 && top - drawnTop > height * 0.06f) Measure(pts);
+                else { pts.Clear(); pts.AddRange(region.outline); }
+            }
             float band = top + (bottom - top) * 0.06f, sx = 0f;
             int n = 0;
             foreach (var q in pts) if (q.y <= band) { sx += q.x; n++; }

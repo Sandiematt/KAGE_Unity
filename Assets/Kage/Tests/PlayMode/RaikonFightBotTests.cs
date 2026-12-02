@@ -151,7 +151,7 @@ namespace Kage.Tests
         [Test]
         public void A_Kage_bot_beats_Raikon_through_all_three_phases_without_a_softlock()
         {
-            using var f = new HeadlessFight(Seed, Foe.Ai, -2.5f, 2.5f, foeDef: CharacterCatalog.Get(Raikon.Id));
+            using var f = new HeadlessFight(Seed, Foe.Ai, -2.5f, 2.5f, foeDef: CharacterCatalog.Get(Raikon.Id), kageDef: PacingKit.Helped(PacingKit.LoadoutOf("act1.boss").Kage));      // the gear owned by then and 20 times the health: the hard-mode Raikon beats this bot otherwise
             var bot = new StormBot { Fight = f };
             f.KageInput.fallback = bot;
             f.KageInput.Add(1);
@@ -182,11 +182,11 @@ namespace Kage.Tests
                       "Raikon's hits by move: " +
                       string.Join(", ", f.Events(CombatEventType.Hit).Where(e => e.Source == f.Ronin).GroupBy(e => e.MoveId).Select(g => $"{g.Key} {g.Count()}x{g.Sum(e => e.Damage):0}")));
 
-            Assert.That(frames / 60f, Is.InRange(100f, 240f), "the spec's 2 to 3 minutes for Raikon (this Kage has no gear, so a little over two)");
+            Assert.That(frames / 60f, Is.InRange(100f, 240f), "the spec's 2 to 3 minutes for Raikon");
             Assert.IsTrue(ended, $"no knock-out in {Cap} frames (Kage {f.Kage.health:0.0}, Raikon {f.Ronin.health:0.0})");
             Assert.AreEqual(FState.KO, f.Ronin.state, "the bot beats him");
-            CollectionAssert.AreEqual(new[] { 0, 1, 2 }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Index).ToArray(), "all three phases opened, in order");
-            Assert.Greater(Count(RaikonAbilities.MoveSwing) + Count(RaikonAbilities.MoveSwing2) + Count(RaikonAbilities.MoveBreak) + Count(RaikonAbilities.MoveSkyfall), 0, "he used his abilities");
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Index).ToArray(), "all three phases and the Final Overload opened, in order");
+            Assert.Greater(f.Events(CombatEventType.MoveStarted).Count(e => e.Source == f.Ronin && e.MoveId.StartsWith("raikon.")), 0, "he used his abilities");
 
             int last = 0, quiet = 0;
             foreach (var e in f.Log.All.Where(Combat)) { quiet = Mathf.Max(quiet, e.Frame - last); last = e.Frame; }

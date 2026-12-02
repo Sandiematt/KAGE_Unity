@@ -180,13 +180,15 @@ namespace Kage
         /// <summary>
         /// Recolours a built rig: every part, painted polygon, rim and scarf colour equal to <paramref name="from"/>
         /// becomes <paramref name="to"/> (a part set's trim in the character's colours). Nothing changes when they're equal.
+        /// <paramref name="keepHair"/> leaves the hair as it is: an armour's dye matches cloth by colour, and a hair tone can be the same colour.
         /// </summary>
-        public static void Recolour(RigDef d, Color from, Color to)
+        public static void Recolour(RigDef d, Color from, Color to, bool keepHair = false)
         {
             if (from == to) return;
             Color Swap(Color c) => c == from ? new Color(to.r, to.g, to.b, c.a) : c;
             foreach (var p in d.parts)
             {
+                if (keepHair && p.role == PartRole.Hair) continue;
                 p.color = Swap(p.color);
                 if (p.rimColor.HasValue) p.rimColor = Swap(p.rimColor.Value);
                 if (p.polys == null) continue;

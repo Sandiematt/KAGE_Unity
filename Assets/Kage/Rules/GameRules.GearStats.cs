@@ -28,7 +28,7 @@ namespace Kage.Rules
         /// (JS <c>makePlayer</c>: <c>(1 + 0.012 × (level − 1)) × (1 + perks.dmg)</c>). It does not include the weapon (<see cref="WeaponDmg"/>).
         /// </summary>
         public double DamageMul;
-        /// <summary>The summed armour perks (dash, speed, ammo, stunRes, rage, kunai, dmg, blockRage).</summary>
+        /// <summary>The summed armour and helmet perks.</summary>
         public Dictionary<string, double> Perks = new Dictionary<string, double>();
     }
 
@@ -152,12 +152,13 @@ namespace Kage.Rules
             return OwnedOf(save, kind).TryGetValue(id, out level) && level > 0 ? level : 1;
         }
 
-        /// <summary>Kage's maximum health in JS units: 224, +4 per player level, plus the equipped armour.</summary>
+        /// <summary>The helmet's percentage applies after level and armour health.</summary>
         public static int PlayerMaxHp(SaveData save)
         {
             string a = save.equipped.armor;
-            return JsRound(PlayerBaseHealth + (save.level - 1) * PlayerHealthPerLevel
-                + GearHp(GearKind.Armors, a, LevelOf(save, GearKind.Armors, a)));
+            int hp = PlayerBaseHealth + (save.level - 1) * PlayerHealthPerLevel
+                + GearHp(GearKind.Armors, a, LevelOf(save, GearKind.Armors, a));
+            return JsRound(hp * (1 + Hairstyles.Benefits(save.equipped.hairstyle).Health / 100.0));
         }
 
         /// <summary>
@@ -175,6 +176,7 @@ namespace Kage.Rules
                 WeaponDmg = WeaponMul(w, LevelOf(save, GearKind.Weapons, w)).Dmg,
             };
             AddPerks(stats.Perks, Item(GearKind.Armors, a));
+            Hairstyles.Benefits(save.equipped.hairstyle).AddTo(stats.Perks);
             double dmgPerk;
             stats.Perks.TryGetValue("dmg", out dmgPerk);
             stats.DamageMul = (1 + PlayerDamagePerLevel * (save.level - 1)) * (1 + dmgPerk);

@@ -60,6 +60,19 @@ namespace Kage.Tests
         // ================================================================ data
 
         [Test]
+        public void ChargePulsesPlayAudioOnTheFirstFrameOfEachRun()
+        {
+            var move = RaikonAscendant.FinalOverload;
+            var blade = move.cues.Where(c => c.cue == RaikonAscendant.BladeChargeCue).OrderBy(c => c.frame).ToArray();
+            Assert.Greater(blade.Length, 1);
+            Assert.IsTrue(blade[0].sound);
+            Assert.IsFalse(blade.Skip(1).Any(c => c.sound));
+            CollectionAssert.AreEqual(new[] { 2, 84 }, move.cues
+                .Where(c => c.cue == RaikonAscendant.AuraCue && c.sound).Select(c => c.frame));
+            Assert.IsTrue(move.cues.Single(c => c.cue == RaikonAscendant.FinisherCue).sound);
+        }
+
+        [Test]
         public void Every_string_links_his_own_abilities_and_never_an_escape_or_itself()
         {
             var def = CharacterCatalog.Get(Raikon.Id);
@@ -123,7 +136,9 @@ namespace Kage.Tests
         [Test]
         public void A_phase_weights_its_own_new_abilities_up()
         {
-            float Featured(string id) => System.Array.IndexOf(RaikonAscendant.ExpansionIds, id) >= 0 ? RaikonAscendant.ExpansionWeight : 1f;
+            // the expansion's moves are featured in their phase, and so are his close abilities (RaikonAscendant.CloseQuarters.cs)
+            float Featured(string id) => (System.Array.IndexOf(RaikonAscendant.ExpansionIds, id) >= 0 ? RaikonAscendant.ExpansionWeight : 1f)
+                * (System.Array.IndexOf(RaikonAscendant.CloseQuartersIds, id) >= 0 ? RaikonAscendant.CloseQuartersWeight : 1f);
             foreach (var id in RaikonAscendant.Phase1) Assert.AreEqual(Featured(id), AbilityCatalog.Get(id).weight, id);
             foreach (var id in RaikonAscendant.Phase2Adds) Assert.AreEqual(RaikonAscendant.Phase2Weight * Featured(id), AbilityCatalog.Get(id).weight, 1e-5f, id);
             foreach (var id in RaikonAscendant.Phase3Adds) Assert.AreEqual(RaikonAscendant.Phase3Weight * Featured(id), AbilityCatalog.Get(id).weight, 1e-5f, id);

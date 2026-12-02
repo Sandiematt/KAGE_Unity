@@ -54,14 +54,14 @@ namespace Kage
         /// pressed to the cut in his chest, the far arm flung out, both legs out straight, the head lifted off the ground to talk.
         /// </summary>
         public static Pose LieDown() => new Pose().Hip(0.25f, -0.54f, 90f).Chest(-8f).Neck(-14f).Head(-10f)
-            .ArmN(40f, 105f, 10f).ArmF(-34f, 18f).LegN(-8f, 0f).LegF(10f, 0f);
+            .ArmN(23f, 108f, 10f).ArmF(-34f, 18f).LegN(-8f, 0f, -32f).LegF(10f, -8f, -18f);
 
         /// <summary>
-        /// Face down where he fell running (the fighters' <see cref="PoseLib.LieFront"/>): the near arm reaching on along the ground, the far
-        /// one limp along his side, the head turned up off the dirt, both legs out straight.
+        /// Face down where he fell running. The far hand reaches past the face along the ground,
+        /// the near hand rests against the coat and the trailing feet relax behind him.
         /// </summary>
-        public static Pose Prone() => new Pose().Hip(-0.2f, -0.56f, -90f).Chest(4f).Neck(4f).Head(18f)
-            .ArmN(160f, 6f).ArmF(-14f, 6f).LegN(-2f, 0f).LegF(16f, 0f);
+        public static Pose Prone() => new Pose().Hip(-0.2f, -0.56f, -90f).Chest(4f).Neck(8f).Head(28f)
+            .ArmN(4f, 15f).ArmF(141f, 10f).LegN(1f, 0f, -38f).LegF(31f, -2f, -61f);
 
         /// <summary>
         /// Parses a scene pose name into an <see cref="ActorPose"/>: "lie" (on his back, wounded) or "prone" (face down), plus "sit" and

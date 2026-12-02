@@ -230,7 +230,7 @@ namespace Kage.Tests
         public void Switching_back_to_the_katana_removes_the_twin_blades_and_shows_the_katana()
         {
             var f = Alone();
-            f.Kage.EquipWeapon("kagetsu");
+            f.Kage.EquipWeapon("mumei");      // the plain katana (Kagetsu and Shizuka draw their own)
             Assert.IsEmpty(Named(f.Kage, "Twin_").Where(r => r != null && r.enabled));
             Assert.IsTrue(f.Kage.rig.Renderers.Where(r => r.name == "Blade").All(r => r.enabled));
             f.Kage.EquipWeapon("tsubame");

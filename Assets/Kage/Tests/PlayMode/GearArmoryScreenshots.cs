@@ -129,6 +129,21 @@ namespace Kage.Tests
             yield return Shot("hairstyle-gallery");
         }
 
+        [UnityTest]
+        public IEnumerator CaptureHelmetGallery()
+        {
+            Assume.That(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null, "requires a graphics device");
+            shotDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Screenshots", "review", "helmets"));
+            Directory.CreateDirectory(shotDir);
+            Start(GameRules.DefaultSave(false));
+            yield return null;
+            flow.Controller.OpenArmory();
+            yield return Show(ArmoryTab.Helmets, "cinder_fox");
+            yield return Shot("equipped-cinder-fox");
+            yield return Show(ArmoryTab.Helmets, "tidefin");
+            yield return Shot("helmet-gallery");
+        }
+
         // SAN-108: pointing at a tile only highlights it; the preview and the details change when it is clicked or confirmed.
         [UnityTest]
         public IEnumerator Capture_hover_does_not_apply_and_click_does()

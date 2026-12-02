@@ -69,7 +69,7 @@ namespace Kage.Tests
         [Test]
         public void Two_katana_cuts_that_cross_clash_and_neither_hits()
         {
-            var f = Clashed(Duel(1.8f, S, S));
+            var f = Clashed(Duel(2.1f, S, S));
             f.Run(60);
             Assert.AreEqual(1, f.Log.Count(CombatEventType.Clashed));
             Assert.AreEqual(0, f.Log.Count(CombatEventType.Hit), "no hit");
@@ -81,7 +81,7 @@ namespace Kage.Tests
         [Test]
         public void The_clash_event_names_both_fighters_both_moves_and_where_the_blades_met()
         {
-            var f = Clashed(Duel(1.8f, S, S));
+            var f = Clashed(Duel(2.1f, S, S));
             var e = TheClash(f);
             Assert.AreSame(f.Kage, e.Source, "the earlier fighter in fight order is the source");
             Assert.AreSame(f.Ronin, e.Target);
@@ -98,7 +98,7 @@ namespace Kage.Tests
         [Test]
         public void Both_fighters_recoil_apart_in_hitstun_for_the_set_frames()
         {
-            var f = Duel(1.8f, S, S);
+            var f = Duel(2.1f, S, S);
             f.RunUntil(() => f.Log.Count(CombatEventType.Clashed) > 0, 90);
             Assert.AreEqual(FState.Hitstun, f.Kage.state);
             Assert.AreEqual(FState.Hitstun, f.Ronin.state);
@@ -119,7 +119,7 @@ namespace Kage.Tests
         [Test]
         public void Both_fighters_lose_the_set_posture()
         {
-            var f = Clashed(Duel(1.8f, S, S));
+            var f = Clashed(Duel(2.1f, S, S));
             Assert.AreEqual(T.posture, f.Kage.Posture, 1e-4f);
             Assert.AreEqual(T.posture, f.Ronin.Posture, 1e-4f);
         }
@@ -127,7 +127,7 @@ namespace Kage.Tests
         [Test]
         public void The_clash_freezes_the_fight_for_the_set_hitstop()
         {
-            var f = Duel(1.8f, S, S);
+            var f = Duel(2.1f, S, S);
             f.RunUntil(() => f.Log.Count(CombatEventType.Clashed) > 0, 90);
             Assert.IsTrue(f.Ctx.Clock.InHitstop);
             int frozen = 0;
@@ -142,7 +142,7 @@ namespace Kage.Tests
             void Rec(string id, Vector2 pos, in CueArgs a) => seen.Add((id, pos));
             EffectCues.Played += Rec;
             HeadlessFight f;
-            try { f = Clashed(Duel(1.8f, S, S)); }
+            try { f = Clashed(Duel(2.1f, S, S)); }
             finally { EffectCues.Played -= Rec; }
             Assert.IsTrue(EffectCues.IsRegistered(ClashCues.Clash), "VFX_Kage_Clash is registered");
             Assert.AreEqual("VFX_Kage_Clash", seen.Single(c => c.id.StartsWith("VFX_Kage_Clash")).id);
@@ -160,7 +160,7 @@ namespace Kage.Tests
         [Test]
         public void A_full_posture_bar_breaks_the_guard_and_that_is_published_after_the_clash()
         {
-            var f = Duel(1.8f, S, S);
+            var f = Duel(2.1f, S, S);
             f.Kage.AddPosture(f.Kage.PostureMax - 1f, f.Ronin);
             f.RunUntil(() => f.Log.Count(CombatEventType.Clashed) > 0, 90);
             f.Run(1);
@@ -237,7 +237,7 @@ namespace Kage.Tests
         [Test]
         public void Fighters_on_the_same_team_never_clash()
         {
-            var f = Duel(1.8f, S, S);
+            var f = Duel(2.1f, S, S);
             f.Ronin.team = f.Kage.team;
             f.Run(60);
             Assert.AreEqual(0, f.Log.Count(CombatEventType.Clashed));
@@ -249,7 +249,7 @@ namespace Kage.Tests
         [Test]
         public void A_spear_thrust_against_a_spear_thrust_clashes()
         {
-            var f = Clashed(Duel(1.6f, P, P, kageWeapon: "mizuchi", foeWeapon: "mizuchi"));
+            var f = Clashed(Duel(2.6f, P, P, kageWeapon: "mizuchi", foeWeapon: "mizuchi"));
             Assert.AreEqual("spear.jab", TheClash(f).MoveId);
             Assert.AreEqual(0, f.Log.Count(CombatEventType.Hit));
         }
@@ -257,8 +257,8 @@ namespace Kage.Tests
         [Test]
         public void The_chain_lash_clashes_beyond_the_reach_of_the_blade()
         {
-            // at 2 m only the lash (the blade line run out along the chain) meets the foe's blade
-            var f = Duel(2.0f, SFwd, S, kageWeapon: "yamigama", delay: 1);
+            // at 2.8 m only the lash (the blade line run out along the chain) meets the foe's blade
+            var f = Duel(2.8f, SFwd, S, kageWeapon: "yamigama", delay: 1);
             Fighter kage = f.Kage;
             var lashTips = new List<float>();
             for (int i = 0; i < 90 && f.Log.Count(CombatEventType.Clashed) == 0; i++)
@@ -276,9 +276,9 @@ namespace Kage.Tests
         [Test]
         public void The_near_blade_of_a_twin_pair_clashes_when_the_far_blade_does_not()
         {
-            // twin.fang1 cuts with the near blade (BladeN) level across the front; the far blade is held up behind. The spear's
-            // thrust crosses only the near one, so a clash here means BladeN samples count as blade samples (ADR-0006, SAN-77).
-            var f = Duel(1.6f, S, S, kageWeapon: "tsubame", foeWeapon: "mizuchi", delay: 4);
+            // twin.fang1 cuts with the near blade (BladeN) level across the front; the far blade is held up behind. The cleaver's
+            // hack crosses only the near one, so a clash here means BladeN samples count as blade samples (ADR-0006, SAN-77).
+            var f = Duel(2.0f, S, P, kageWeapon: "tsubame", foeWeapon: "onikiri", delay: 6);
             var runs = new List<ClashGeometry.BladeRun>();
             bool nearCrossed = false, farCrossed = false;
             for (int i = 0; i < 90 && f.Log.Count(CombatEventType.Clashed) == 0; i++)
@@ -294,7 +294,7 @@ namespace Kage.Tests
                         }
             }
             Assert.AreEqual(1, f.Log.Count(CombatEventType.Clashed));
-            Assert.IsTrue(nearCrossed, "the near blade crossed the spear");
+            Assert.IsTrue(nearCrossed, "the near blade crossed the cleaver");
             Assert.IsFalse(farCrossed, "the far blade didn't");
             Assert.AreEqual("twin.fang1", TheClash(f).MoveId);
             Assert.AreEqual(0, f.Log.Count(CombatEventType.Hit));
@@ -307,7 +307,7 @@ namespace Kage.Tests
         {
             string[] Play()
             {
-                using var f = new HeadlessFight(KageMoveScenarios.Seed, global::Kage.Tests.Foe.Scripted, -0.9f, 0.9f, 0f, foeDef: Foe("kagetsu"));
+                using var f = new HeadlessFight(KageMoveScenarios.Seed, global::Kage.Tests.Foe.Scripted, -1.05f, 1.05f, 0f, foeDef: Foe("kagetsu"));
                 f.KageInput.Add(1); S(f.KageInput); f.KageInput.Add(600);
                 f.RoninInput.Add(1); S(f.RoninInput); f.RoninInput.Add(600);
                 f.Run(120);

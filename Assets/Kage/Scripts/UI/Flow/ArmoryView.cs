@@ -5,12 +5,13 @@ using Kage.Rules;
 
 namespace Kage
 {
-    /// <summary>The three tabs of the Armory (JS armTab: weapons, hairstyles, armors).</summary>
+    /// <summary>The galleries in Armory navigation order.</summary>
     public enum ArmoryTab
     {
         Weapons,
         Hairstyles,
         Armor,
+        Helmets,
     }
 
     /// <summary>What the main button of the detail panel does.</summary>
@@ -95,7 +96,7 @@ namespace Kage
 
         public static GearKind KindOf(ArmoryTab tab)
         {
-            return tab == ArmoryTab.Weapons ? GearKind.Weapons : tab == ArmoryTab.Hairstyles ? GearKind.Hairstyles : GearKind.Armors;
+            return tab == ArmoryTab.Weapons ? GearKind.Weapons : tab == ArmoryTab.Armor ? GearKind.Armors : GearKind.Hairstyles;
         }
 
         static int Round(double x) { return (int)Math.Floor(x + 0.5); }
@@ -142,7 +143,8 @@ namespace Kage
         public static string[] Items(ArmoryTab tab, SaveData save)
         {
             var kind = KindOf(tab);
-            if (kind == GearKind.Hairstyles) return Hairstyles.Ids.ToArray();
+            if (kind == GearKind.Hairstyles)
+                return Hairstyles.Ids.Where(id => (Hairstyles.HelmetTier(id) != null) == (tab == ArmoryTab.Helmets)).ToArray();
             var items = ArmoryListing.Candidates(kind).Where(i => !i.Enemy && ArmoryListing.Listed(kind, i.Id));
             if (kind == GearKind.Armors)
             {
@@ -171,6 +173,7 @@ namespace Kage
             {
                 case ArmoryTab.Weapons: preview.equipped.weapon = id; break;
                 case ArmoryTab.Hairstyles:
+                case ArmoryTab.Helmets:
                     preview.equipped.hairstyle = id;
                     break;
                 default:
@@ -191,16 +194,17 @@ namespace Kage
             if (id == null || !ids.Contains(id)) id = worn;
             if (!ids.Contains(id) && ids.Length > 0) id = ids[0];
 
-            if (tab == ArmoryTab.Hairstyles)
+            if (kind == GearKind.Hairstyles)
                 return new ArmoryView
                 {
                     Tab = tab, Kind = kind, SelectedId = id, Name = Hairstyles.Name(id),
+                    TierId = Hairstyles.HelmetTier(id), TierLine = Hairstyles.Theme(id),
                     Preview = ArmoryPreview.LiveKage, Owned = true, Equipped = id == worn,
                     Stats = Array.Empty<ArmoryStat>(), Boxes = Array.Empty<ArmoryBox>(),
                     Tiles = ids.Select(style => new ArmoryTile
                     {
                         Id = style, Name = Hairstyles.Name(style), Selected = style == id, Equipped = style == worn,
-                        Owned = true, Art = GearArt.For(kind, style),
+                        Owned = true, Art = GearArt.For(kind, style), TierId = Hairstyles.HelmetTier(style),
                     }).ToArray(),
                 };
 

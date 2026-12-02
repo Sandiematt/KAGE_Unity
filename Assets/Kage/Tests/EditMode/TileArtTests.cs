@@ -38,11 +38,12 @@ namespace Kage.Tests
             }
         }
 
-        [Test]
-        public void EveryHairstyleTileHasItsInkEmblem()
+        [TestCase(ArmoryTab.Hairstyles, 6)]
+        [TestCase(ArmoryTab.Helmets, 14)]
+        public void EveryHeadwearTileHasItsPortrait(ArmoryTab tab, int count)
         {
-            var v = ArmoryView.Build(Save(), ArmoryTab.Hairstyles);
-            Assert.AreEqual(6, v.Tiles.Length);
+            var v = ArmoryView.Build(Save(), tab);
+            Assert.AreEqual(count, v.Tiles.Length);
             foreach (var t in v.Tiles)
             {
                 Assert.AreEqual(ArtSource.HairstylePortrait, t.Art.Source, t.Id);

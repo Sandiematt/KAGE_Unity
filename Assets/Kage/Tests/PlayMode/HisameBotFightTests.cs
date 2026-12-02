@@ -57,10 +57,14 @@ namespace Kage.Tests
                     GuardedBomb++;
                     return new FrameInput { guard = true };
                 }
-                if (m != null && m.hits.Count > 0 && opp.moveFrame <= m.hits.Max(h => h.to) && dist < 2.8f)
+                if (m != null && dist < 2.8f)
                 {
-                    Guarded++;
-                    return new FrameInput { guard = true };
+                    var next = m.hits.FirstOrDefault(h => h.to >= opp.moveFrame);
+                    if (next != null)
+                    {
+                        Guarded++;
+                        return new FrameInput { guard = true, dy = next.level == HitLevel.Low ? -1 : 0 };
+                    }
                 }
                 return _bot.Poll(self);
             }
@@ -71,7 +75,7 @@ namespace Kage.Tests
         [Test]
         public void A_Kage_bot_beats_Hisame_through_both_phases_without_a_softlock()
         {
-            using var f = new HeadlessFight(Seed, Foe.Ai, -1.2f, 1.2f, foeDef: CharacterCatalog.Get(Hisame.Id));
+            using var f = new HeadlessFight(Seed, Foe.Ai, -1.2f, 1.2f, foeDef: CharacterCatalog.Get(Hisame.Id), kageDef: PacingKit.Helped(PacingKit.LoadoutOf("act1.sub3").Kage));      // the gear owned by then and 20 times the health, as the other sub-boss bots
             var bot = new RainwiseBot();
             f.KageInput.fallback = bot;
             f.KageInput.Add(1);

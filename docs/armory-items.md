@@ -1,6 +1,6 @@
 # What the Armory lists (SAN-85, SAN-108)
 
-The Armory has weapon, hairstyle and armor tabs. The gear lists come from `ArmoryListing` and `ArmoryView.Items`.
+The Armory has Weapons, Hairstyles, Armor and Helmets tabs. The gear lists come from `ArmoryListing` and `ArmoryView.Items`.
 
 ## The classes
 
@@ -35,6 +35,12 @@ The Armor tab shows one list: the starter and the seven shop armours, then the A
 
 Spike, Messy Layers, Low Ponytail, Topknot (Samurai), Long Flowing and Undercut are available from the start. Selecting an ink silhouette saves the style and shows it on the live preview. Calm, Breeze and Gust adjust the preview wind. Every armor can be worn with every style. Hairstyles use the head rig in the gallery, profile and combat. Existing saves default to Spike.
 
+## Helmets
+
+The Helmets tab groups fourteen helmets by tier and shows the combat bonuses for each one. Common uses charcoal, Rare uses tidal blue, Epic uses amethyst, Trophy uses antique gold, and Legendary uses ember orange. Selecting a helmet equips it in the same saved head slot as a hairstyle. Opening either gallery previews its first item when the equipped headwear belongs to the other gallery.
+
+Helmet health scales the total from Kage's level and armor. Damage, movement speed and Rage bonuses add to the corresponding armor perks. Both Legendary helmets regenerate health in combat. Landing a critical hit or parrying an enemy makes that enemy lose a percentage of its own max HP for four seconds. Each trigger refreshes the duration. Cinder Fox restores 2% per second and drains 1.5% per second. Ash Dragon restores 1% per second and drains 2% per second.
+
 ## Armour
 
 | Item | Where from | Drawing | Class | Armory |
@@ -55,7 +61,7 @@ Spike, Messy Layers, Low Ponytail, Topknot (Samurai), Long Flowing and Undercut 
 
 ## Counts
 
-The current campaign offers eight weapons, six hairstyles and ten armors, including two reward armors.
+The current campaign offers eight weapons, six hairstyles, fourteen helmets and ten armors, including two reward armors.
 
 ## Withheld weapons
 

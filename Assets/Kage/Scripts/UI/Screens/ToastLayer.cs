@@ -31,6 +31,7 @@ namespace Kage
             rt.SetParent(stage, false);
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
             rt.offsetMin = rt.offsetMax = Vector2.zero;
+            go.AddComponent<Canvas>();      // toasts slide and fade on their own canvas, apart from the screen under them
             var t = go.AddComponent<ToastLayer>();
             t.stage = rt;
             return t;

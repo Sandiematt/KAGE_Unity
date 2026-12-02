@@ -194,7 +194,7 @@ namespace Kage
                 .Hit(58, 64, Blade, Dmg(12), HitLevel.Unblockable, new Vector2(4.5f, 2.5f), stun: 32, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, radius: 0.34f)
                 .Step(15, LockCage).Step(30, DropSpears).Step(40, f => EnterChord(f, true)).Step(54, f => EnterChord(f, false))
                 .Cue(14, AuraCue).Cue(16, HiltSlamCue).Cue(16, CageCloudsCue).Cue(30, CageCue).Cue(42, AuraCue)
-                .Every(GhostCue, 44, 50, 2).Every(GhostCue, 58, 64, 2).Cue(50, CageSliceCue).Cue(64, CageSliceCue).Cue(64, CageShatterCue)
+                .Every(GhostCue, 44, 50, 2).Every(GhostCue, 58, 64, 2).Cue(50, CageSliceCue).Cue(64, CageSliceCue, sound: false).Cue(64, CageShatterCue)
                 .Fx(43, 51, FxKind.TrailBlade).Fx(57, 65, FxKind.TrailBlade)
                 .Impulse(16, new Vector2(2f, -3f)).Impulse(40, new Vector2(-6f, 2f)).Impulse(44, new Vector2(-8f, 1.5f)).Impulse(54, new Vector2(-5f, 2f)).Impulse(58, new Vector2(-8f, 1.5f))
                 .Sword().Fixed();

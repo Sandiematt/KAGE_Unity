@@ -29,7 +29,8 @@ namespace Kage.Tests
 
                 var actors = new List<StoryActor>();
                 const float gap = 2.9f;
-                float x = -9.4f;
+                const float firstX = -9.4f;
+                float x = firstX;
                 foreach (var stageId in new[] { "act1.stretch1", "act1.stretch2", "act1.stretch3", "act1.stretch4" })
                 {
                     foreach (var sc in StoryScripts.Main.OptionalScenes(stageId))
@@ -60,12 +61,12 @@ namespace Kage.Tests
                 camGo.transform.SetParent(root.transform, false);
                 var cam = camGo.AddComponent<Camera>();
                 cam.orthographic = true;
-                cam.orthographicSize = 1.85f;
-                cam.transform.position = new Vector3(0.2f, 1.2f, -10f);
+                const int w = 3600, h = 520;
+                cam.aspect = w / (float)h;
+                cam.orthographicSize = ((x - firstX) * 0.5f + 1.65f) / cam.aspect;
+                cam.transform.position = new Vector3((firstX + x) * 0.5f, 0.95f, -10f);
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = Color.black;
-                const int w = 3200, h = 560;
-                cam.aspect = w / (float)h;
                 var rt = new RenderTexture(w, h, 24);
                 cam.targetTexture = rt;
                 cam.Render();

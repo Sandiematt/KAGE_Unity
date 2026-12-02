@@ -38,9 +38,9 @@ namespace Kage.Tests
         }
 
         /// <summary>Kage and an idle Ronin at the baseline replay's distance.</summary>
-        HeadlessFight Duel(string weapon = "mizuchi", int level = 1)
+        HeadlessFight Duel(string weapon = "mizuchi", int level = 1, float gap = 0.74f)
         {
-            var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.Scripted, -0.37f, 0.37f, 0f, kageDef: KageWith(weapon, level));
+            var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.Scripted, -gap / 2f, gap / 2f, 0f, kageDef: KageWith(weapon, level));
             f.RoninInput.Add(1200);
             _fights.Add(f);
             return f;
@@ -84,7 +84,7 @@ namespace Kage.Tests
             Assert.Greater(f.Kage.rig.FamilyPartCount, 0, "the polearm's parts");
             Assert.IsTrue(f.Kage.rig.BaseSwordHidden, "Kage's katana is hidden");
             Assert.IsTrue(f.Kage.rig.SwordVisible);
-            f.Kage.EquipWeapon("kagetsu");
+            f.Kage.EquipWeapon("mumei");      // the plain katana (Kagetsu and Shizuka draw their own)
             Assert.AreEqual(0, f.Kage.rig.FamilyPartCount);
             Assert.IsFalse(f.Kage.rig.BaseSwordHidden);
             Assert.IsTrue(f.Kage.rig.SwordVisible);
@@ -194,11 +194,15 @@ namespace Kage.Tests
             if (Started(f).Contains(set.dashSkewer.id)) reachable.Add(set.dashSkewer);
             var queue = new Queue<MoveDef>(reachable);
             while (queue.Count > 0)
-                foreach (var next in queue.Dequeue().chain.Values)
+            {
+                var at = queue.Dequeue();
+                foreach (var next in at.chain.Values)
                     if (reachable.Add(next)) queue.Enqueue(next);
+                if (at.counterAnswer != null && reachable.Add(at.counterAnswer)) queue.Enqueue(at.counterAnswer);      // a stance's answer
+            }
             var body = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwWhiff };      // body moves, started by the fighter
             // Skewer needs a downed foe (below) and the throw a close one that can be thrown
-            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.skewer, set.throwGrab }).ToList();
+            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.skewer, set.throwGrab, set.guardRaise }).ToList();      // the Raised Guard is the legacy AI's Back + S
             CollectionAssert.IsEmpty(missing.Select(m => m.id));
         }
 
@@ -433,7 +437,7 @@ namespace Kage.Tests
             var f = Alone();
             var set = (SpearMoves)f.Kage.moves;
             var all = set.All.Distinct().ToList();
-            var notHits = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff, set.guardRaise };   // no hit window (the throw needs a fighter)
+            var notHits = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwGrab, set.throwWhiff, set.guardRaise, set.counterGuard };   // no hit window (the throw needs a fighter)
             var report = new List<string>();
             var failed = new List<string>();
             foreach (var m in all.Except(notHits))
@@ -473,7 +477,7 @@ namespace Kage.Tests
 
         CombatEvent ThrustHit(int level)
         {
-            var f = Duel("mizuchi", level);
+            var f = Duel("mizuchi", level, 1.6f);      // past the shaft: inside it a thrust takes less, and it misses a foe against his chest (Segment)
             f.KageInput.Add(1, buttons: "S");
             f.Run(60);
             var hit = FirstHit(f, "spear.thrust");
@@ -526,7 +530,7 @@ namespace Kage.Tests
         /// <summary>The farthest the thrust lands on the training bag (metres between Kage's start and the bag).</summary>
         static float FarthestThrustHit(int level)
         {
-            for (float dist = 3.0f; dist > 1.0f; dist -= 0.04f)
+            for (float dist = 3.8f; dist > 1.0f; dist -= 0.02f)
             {
                 using var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.Bag, 1.6f - dist, kageDef: KageWith("mizuchi", level));
                 f.KageInput.Add(4).Add(1, buttons: "S");

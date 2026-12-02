@@ -276,6 +276,18 @@ namespace Kage
             return true;
         }
 
+        /// <summary>
+        /// The striking part's world segment as it was <paramref name="framesBack"/> move frames ago (the move's pose then, through <see cref="PoseFK"/> on
+        /// this fighter's rig frame now): the swing that led into a window (Raikon's close-quarters crescent draws it). False outside a move or before its start.
+        /// </summary>
+        internal bool TryPastStrikeSegment(HitPoint kind, HitWindow w, float framesBack, out Vector2 a, out Vector2 b)
+        {
+            a = b = default;
+            if (move == null || state != FState.Attack) return false;
+            float at = _moveTime - framesBack * Mathf.Max(0.05f, PlaybackRate);
+            return at >= 0f && PosedStrike(kind, w, at, out a, out b);
+        }
+
         /// <summary>The world segment of a hit point's striking part on the posed rig, hilt/elbow/knee end to tip.</summary>
         void StrikeSegment(HitPoint kind, HitWindow w, out Vector2 a, out Vector2 b)
         {
