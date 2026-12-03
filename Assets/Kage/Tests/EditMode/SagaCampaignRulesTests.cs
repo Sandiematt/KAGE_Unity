@@ -13,11 +13,14 @@ namespace Kage.Tests
     /// </summary>
     public class SagaCampaignRulesTests
     {
-        static readonly string[] Order =
+        static readonly string[] PlayableOrder =
         {
             "prologue.1", "act1.stretch1", "act1.sub1", "act1.stretch2", "act1.sub2", "act1.stretch3", "act1.sub3", "act1.stretch4", "act1.sub4", "act1.boss",
             "interlude.spar",       // SAN-158
+            "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4",       // SAN-161
         };
+
+        static readonly string[] Order = PlayableOrder.Concat(new[] { "act2.boss" }).ToArray();
 
         string dir;
 
@@ -43,6 +46,10 @@ namespace Kage.Tests
         [TestCase("act1.sub4", StageWorldKind.SubBoss)]
         [TestCase("act1.boss", StageWorldKind.Boss)]
         [TestCase("interlude.spar", StageWorldKind.Spar)]
+        [TestCase("act2.stretch1", StageWorldKind.Road)]
+        [TestCase("act2.stretch2", StageWorldKind.Road)]
+        [TestCase("act2.stretch3", StageWorldKind.Road)]
+        [TestCase("act2.stretch4", StageWorldKind.Road)]
         public void A_stage_is_played_in_the_world_its_kind_says(string stage, StageWorldKind kind)
         {
             Assert.AreEqual(kind, GameRules.WorldKindOf(stage));
@@ -77,6 +84,10 @@ namespace Kage.Tests
         [TestCase("act1.sub4", "shiden")]
         [TestCase("act1.boss", "raikon")]
         [TestCase("interlude.spar", "young_rem")]
+        [TestCase("act2.stretch1", "hollow_shade", "hollow_flicker", "order_runner")]
+        [TestCase("act2.stretch2", "hollow_shade", "hollow_mimic", "hollow_flicker", "hollow_ward")]
+        [TestCase("act2.stretch3", "hollow_flicker", "hollow_shade", "hollow_mimic", "hollow_ward", "order_runner", "hollow_husk")]
+        [TestCase("act2.stretch4", "hollow_shade", "hollow_mimic", "hollow_flicker", "hollow_ward", "hollow_husk")]
         public void A_stage_plays_the_squad_the_JS_data_names(string stage, params string[] foes)
         {
             CollectionAssert.AreEquivalent(foes, GameRules.StageFoeIds(stage).ToArray());
@@ -106,13 +117,14 @@ namespace Kage.Tests
         public void On_a_fresh_save_only_the_Prologue_is_open_and_each_clear_opens_the_next()
         {
             var save = GameRules.DefaultSave(false);
-            for (int i = 0; i < Order.Length; i++)
+            for (int i = 0; i < PlayableOrder.Length; i++)
             {
-                for (int j = 0; j < Order.Length; j++)
-                    Assert.AreEqual(j <= i, GameRules.IsStageUnlocked(save, Order[j]), $"before clearing {Order[i]}: {Order[j]}");
-                var o = GameRules.CompleteStage(save, Order[i], Win());
-                Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, Order[i]);
-                Assert.AreEqual(i + 1 < Order.Length ? Order[i + 1] : null, o.Next, "the frontier after " + Order[i]);
+                for (int j = 0; j < PlayableOrder.Length; j++)
+                    Assert.AreEqual(j <= i, GameRules.IsStageUnlocked(save, PlayableOrder[j]), $"before clearing {PlayableOrder[i]}: {PlayableOrder[j]}");
+                Assert.IsFalse(GameRules.IsStageUnlocked(save, "act2.boss"), "Akari stays locked");
+                var o = GameRules.CompleteStage(save, PlayableOrder[i], Win());
+                Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, PlayableOrder[i]);
+                Assert.AreEqual(i + 1 < PlayableOrder.Length ? PlayableOrder[i + 1] : null, o.Next, "the frontier after " + PlayableOrder[i]);
             }
         }
 
@@ -127,10 +139,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void With_dev_mode_on_every_stage_is_open()
+        public void With_dev_mode_on_every_playable_stage_is_open()
         {
             var save = GameRules.SetDevMode(GameRules.DefaultSave(false), true);
-            foreach (var id in Order) Assert.IsTrue(GameRules.IsStageUnlocked(save, id), id);
+            foreach (var id in PlayableOrder) Assert.IsTrue(GameRules.IsStageUnlocked(save, id), id);
+            Assert.IsFalse(GameRules.IsStageUnlocked(save, "act2.boss"), "Akari is Coming soon even in dev mode");
         }
 
         // ---------------- rewards, through the flow, saved ----------------
@@ -143,7 +156,7 @@ namespace Kage.Tests
             var store = new SaveStore(dir);
             var flow = new FlowController(GameRules.DefaultSave(false), s => store.Save(s));
             flow.OpenCampaign();
-            foreach (var id in Order)
+            foreach (var id in PlayableOrder)
             {
                 Assert.AreEqual(id, flow.SelectedStage, "the map lands on the stage that just opened");
                 Assert.IsTrue(flow.BeginLoadout(), id + " opens its loadout");
@@ -162,13 +175,14 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.Owns(saved, GearKind.Armors, "shiden_yoroi"), "Shiden");
             Assert.IsFalse(GameRules.Owns(saved, GearKind.Weapons, "raiko_no_tachi"), "Raikon's blade is withheld for now");
 
-            // coins and gems of ten B-rated first clears at chapter tier 1: 115 per stretch (five), 255 per sub-boss (four), 395 for the boss;
-            // the Interlude spar pays nothing (SAN-158)
-            Assert.AreEqual(250 + 5 * 115 + 4 * 255 + 395, saved.coins, "coins");
+            // coins and gems of B-rated first clears: chapter tier 1 (115 per stretch x 5, 255 per sub-boss x 4, 395 for Raikon),
+            // the Interlude spar pays nothing (SAN-158), and chapter tier 2 (165 per Act II stretch x 4; SAN-161)
+            Assert.AreEqual(250 + 5 * 115 + 4 * 255 + 395 + 4 * 165, saved.coins, "coins");
             Assert.AreEqual(5 + 4 * 2 + 5, saved.gems, "gems: 2 per sub-boss, 5 for the boss, on the 5 to start");
-            Assert.AreEqual(11, saved.cleared.Count(kv => kv.Value), "ten Prologue and Act I stages and the spar");
+            Assert.AreEqual(15, saved.cleared.Count(kv => kv.Value), "ten Prologue and Act I stages, the spar, and four Act II stretches");
             Assert.AreEqual(1, saved.defeated["act1.boss"]);
             Assert.IsFalse(saved.defeated.ContainsKey("interlude.spar"), "the spar has no winner");
+            Assert.IsFalse(saved.cleared.ContainsKey("act2.boss"), "Akari is Coming soon");
         }
     }
 }

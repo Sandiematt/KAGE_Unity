@@ -141,7 +141,7 @@ namespace Kage.Tests
             Assert.AreEqual(losses, s.stats.losses, "no loss");
             Assert.AreEqual(0, o.Coins); Assert.AreEqual(0, o.Gems); Assert.AreEqual(0, o.Xp);
             Assert.AreEqual(coins, s.coins); Assert.AreEqual(gems, s.gems); Assert.AreEqual(xp, s.xp);
-            Assert.IsNull(o.Next, "nothing after the Interlude yet");
+            Assert.AreEqual("act2.stretch1", o.Next, "SAN-161: Act II opens after the Interlude");
         }
 
         [Test]

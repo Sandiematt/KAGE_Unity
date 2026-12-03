@@ -43,7 +43,7 @@ namespace Kage.Tests
             var painter = LocationLooks.For(Location.CityOfEchoes);
             Assert.AreSame(CityOfEchoesBackdrop.Instance, painter);
             Assert.AreEqual("CityOfEchoes", painter.Name);
-            Assert.IsNull(GameRules.Chapter("act2"), "SAN-156 does not add Act II stages to the stage table");
+            Assert.IsNotNull(GameRules.Chapter("act2"), "SAN-161 adds Act II's stretches in the City of Echoes");
         }
 
         [Test]
