@@ -101,3 +101,5 @@ public sealed class KasaneStyle : FoeStyle
 ## Tsugumi's reactions during footwork (SAN-163)
 
 `FoeStyle.ReactDuringFootwork` lets a style's every-frame rules replace a standalone walking or waiting response. Tsugumi opts in so she can answer a jump, dash or held guard as soon as she sees it while making room to throw. Committed attacks and queued strings keep their existing gates. A timed step scheduled by the Act II reader takes its own frame before the next rule can act.
+
+A string's button step that chains waits for the move the previous button started (`AIInputSource.StepGateOpen`). Before SAN-163 the third press of a three-button string opened in the first move's chain window, was spent on the same link and the string lost its last cut.

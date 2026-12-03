@@ -46,7 +46,6 @@ namespace Kage
             AbilityCatalog.Register(new AbilityDef
             {
                 id = FanId, move = Fan(), cooldownFrames = 360, range = Range(220, 560), chance = 0.55f,
-                chain = new[] { DashCutId, LungeId }, chainChance = _ => 1f, chainBeat = _ => 1,
             });
             AbilityCatalog.Register(new AbilityDef
             {
@@ -62,6 +61,8 @@ namespace Kage
             {
                 id = LungeId, move = Lunge(), cooldownFrames = 210, range = Range(180, 520), chance = 0.7f,
             });
+            // her string (rung one of the Act II ladder): the fan is followed in with the dash cut, or the lunge while the cut cools
+            ActTwoSubBossLadder.Tsugumi.Chain(FanId, DashCutId, LungeId);
             _registered = true;
         }
 
@@ -108,11 +109,13 @@ namespace Kage
         static Mesh KunaiMesh()
         {
             if (_kunai != null) return _kunai;
+            // a slim leaf blade (0.34 m tip to pommel), its lower half in shadow, on a violet-wrapped grip with a dark ring pommel
             _kunai = MeshKit.PolyMulti(new[]
             {
-                (new Vector2[] { new(-0.23f, -0.029f), new(-0.065f, -0.025f), new(-0.065f, 0.025f), new(-0.23f, 0.029f) }, TsugumiPalette.Accent),
-                (new Vector2[] { new(-0.08f, -0.046f), new(0f, -0.062f), new(0.18f, 0f), new(0f, 0.063f), new(-0.08f, 0.042f) }, TsugumiPalette.SteelHi),
-                (new Vector2[] { new(-0.08f, -0.046f), new(0f, -0.062f), new(0.18f, 0f), new(-0.08f, -0.006f) }, TsugumiPalette.SteelDark),
+                (new Vector2[] { new(-0.19f, 0f), new(-0.17f, -0.022f), new(-0.15f, 0f), new(-0.17f, 0.022f) }, TsugumiPalette.SteelDark),
+                (new Vector2[] { new(-0.16f, -0.014f), new(-0.05f, -0.016f), new(-0.05f, 0.016f), new(-0.16f, 0.014f) }, TsugumiPalette.Accent),
+                (new Vector2[] { new(-0.055f, -0.03f), new(0f, -0.038f), new(0.15f, 0f), new(0f, 0.038f), new(-0.055f, 0.03f) }, TsugumiPalette.SteelHi),
+                (new Vector2[] { new(-0.055f, -0.03f), new(0f, -0.038f), new(0.15f, 0f), new(-0.055f, -0.004f) }, TsugumiPalette.SteelDark),
             }, Vector2.zero, "Courier Kunai");
             return _kunai;
         }

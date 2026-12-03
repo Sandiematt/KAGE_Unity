@@ -63,5 +63,31 @@ namespace Kage.Tests
             Assert.IsTrue(EffectCues.IsRegistered(fan.projectile.flightCue));
             Assert.IsTrue(EffectCues.IsRegistered(fan.projectile.hitCue));
         }
+
+        /// <summary>Rung one of the Act II ladder, applied the way the Act I sub-bosses apply theirs (SubBossLadderTests).</summary>
+        [Test]
+        public void She_carries_rung_one_of_the_Act_II_ladder()
+        {
+            var t = ActTwoSubBossLadder.Tsugumi;
+            var d = CharacterCatalog.Get(Tsugumi.Id);
+            Assert.AreEqual(t.groundSpeed, d.groundSpeedMul, 1e-6, "walk/run");
+            Assert.AreEqual(t.runInBeyond, d.runInBeyond, 1e-6, "run-in");
+            Assert.AreEqual(t.skill, d.aiSkill, 1e-6, "AI skill");
+
+            var p = BossCatalog.Get(Tsugumi.Id).phases;
+            Assert.AreEqual(t.moveRate1, p[0].moveRateMul, 1e-6);
+            Assert.AreEqual(t.damage1, p[0].damageMul, 1e-6);
+            Assert.AreEqual(t.cooldown1, p[0].cooldownMul, 1e-6);
+            Assert.AreEqual(t.moveRate2, p[1].moveRateMul, 1e-6);
+            Assert.AreEqual(t.damage2, p[1].damageMul, 1e-6);
+            Assert.AreEqual(t.cooldown2, p[1].cooldownMul, 1e-6);
+            Assert.AreEqual(t.phase2Speed, p[1].speedMul, 1e-6);
+
+            var fan = AbilityCatalog.Get(TsugumiAbilities.FanId);
+            CollectionAssert.AreEqual(new[] { TsugumiAbilities.DashCutId, TsugumiAbilities.LungeId }, fan.chain, "the fan is followed in");
+            foreach (var next in fan.chain) CollectionAssert.Contains(d.abilities, next);
+            Assert.AreEqual(t.chain1, fan.chainChance(null), 1e-6, "Phase 1 chance");
+            Assert.AreEqual(t.beat1, fan.chainBeat(null), "Phase 1 beat");
+        }
     }
 }

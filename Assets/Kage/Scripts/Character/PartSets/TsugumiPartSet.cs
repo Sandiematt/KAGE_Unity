@@ -69,7 +69,7 @@ namespace Kage
                 Band(2.5f, QuadXy(Frame.Ref, 866, 153, 866, 214, 828, 218)), cord);
 
             var glass = Paint("2E2445", "615384", "C9B4FF");
-            var vialPositions = new[] { 746f, 790f, 934f };
+            var vialPositions = new[] { 742f, 772f, 934f };      // the front two clear of her eye under the brim
             for (int i = 0; i < vialPositions.Length; i++)
             {
                 float x = vialPositions[i], y = 155f + i * 2f;

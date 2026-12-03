@@ -18,11 +18,14 @@ namespace Kage
             d.colors = new FighterColors(TsugumiPalette.Accent, TsugumiPalette.Eye, TsugumiPalette.Ash);
             d.abilities.AddRange(TsugumiAbilities.ExtraIds);
             TsugumiAbilities.Register();
-            // SAN-163 follow-up: apply Tsugumi's Act II ladder rung to the character and phases.
+            ActTwoSubBossLadder.Tsugumi.Apply(d);       // sub-boss rank on the Act II ladder: walk speed, run-in, AI skill
             return d;
         }
 
-        /// <summary>Delivery and Return to Sender keep the JS threshold and berserk flag. Return to Sender opens with a lunge.</summary>
+        /// <summary>
+        /// Delivery and Return to Sender keep the JS threshold and berserk flag. Return to Sender opens with a lunge. Rung one of the Act II
+        /// ladder (<see cref="ActTwoSubBossLadder.Tsugumi"/>) sets each phase's attack speed, damage and cooldowns, as the Act I rungs do.
+        /// </summary>
         public static BossDef Boss()
         {
             TsugumiAbilities.Register();
@@ -30,6 +33,7 @@ namespace Kage
             foreach (var p in b.phases)
                 p.abilities = p.abilities.Concat(TsugumiAbilities.ExtraIds).ToArray();
             b.phases[1].enterMove = AbilityCatalog.Get(TsugumiAbilities.LungeId).move;
+            ActTwoSubBossLadder.Tsugumi.Apply(b);       // attack speed, damage, cooldowns per phase, Phase 2 speed-up
             b.Validate();
             return b;
         }

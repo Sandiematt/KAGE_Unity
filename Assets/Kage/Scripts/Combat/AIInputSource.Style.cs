@@ -32,6 +32,10 @@ namespace Kage
         FightRandom _styleRng;
         readonly StyleView _view = new();
         int _gateWaited;
+        // the move running when the string's latest button was pressed (null: pressed from neutral) and its frame then: a later button
+        // waits for the move that press started, so two presses never land in one chain window and the string loses a link
+        MoveDef _stylePressMove;
+        int _stylePressFrame;
 
         /// <summary>Puts <paramref name="style"/> on this AI (null: none), with a fresh reader.</summary>
         public void UseStyle(FoeStyle style)
@@ -118,7 +122,7 @@ namespace Kage
         /// <summary>A style response becomes the plan: its steps in order, each after the first waiting for the fighter to be able to take it.</summary>
         void PlayStyle(Fighter self, StyleResponse response)
         {
-            _plan.Clear(); _curLeft = 0; _comboLeft = 0; _gateWaited = 0;
+            _plan.Clear(); _curLeft = 0; _comboLeft = 0; _gateWaited = 0; _stylePressMove = null;
             var steps = response.Steps;
             for (int i = 0; i < steps.Count; i++)
             {
@@ -148,17 +152,26 @@ namespace Kage
 
         /// <summary>
         /// The next step of the plan may start: always, unless it is a gated step of a style string, which waits until the fighter is out of its
-        /// move (or, for a button the running move chains into, in its chain window). A string that waits too long is dropped.
+        /// move (or, for a button the running move chains into, in its chain window). A button waits for the move the string's previous button
+        /// started: pressed in the same chain window, it would be spent on the same link. A string that waits too long is dropped.
         /// </summary>
         bool StepGateOpen(Fighter self)
         {
             var s = _plan.Peek();
-            if (!s.gate) return true;
-            var m = self.move;
-            bool ready = !self.Busy || (s.btn != Btn.None && self.IsAttacking && m.chain.ContainsKey(s.btn) && self.moveFrame >= m.cancelFrom - 3);
-            if (ready) { _gateWaited = 0; return true; }
-            if (++_gateWaited > StyleStepMaxWait) { _plan.Clear(); _gateWaited = 0; }
-            return false;
+            if (s.gate)
+            {
+                var m = self.move;
+                bool newMove = m != _stylePressMove || self.moveFrame < _stylePressFrame;
+                bool ready = !self.Busy || (s.btn != Btn.None && self.IsAttacking && newMove && m.chain.ContainsKey(s.btn) && self.moveFrame >= m.cancelFrom - 3);
+                if (!ready)
+                {
+                    if (++_gateWaited > StyleStepMaxWait) { _plan.Clear(); _gateWaited = 0; }
+                    return false;
+                }
+                _gateWaited = 0;
+            }
+            if (s.style && s.btn != Btn.None) { _stylePressMove = self.IsAttacking ? self.move : null; _stylePressFrame = self.moveFrame; }
+            return true;
         }
 
         /// <summary>A style's guard step starts: the guard held for the step's frames as a stance (the shared AI's stance parry may turn a blow aside).</summary>

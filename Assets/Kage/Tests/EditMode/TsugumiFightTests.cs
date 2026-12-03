@@ -119,6 +119,11 @@ namespace Kage.Tests
             Assert.AreEqual(_kage.maxHealth, _kage.health);
         }
 
+        /// <summary>
+        /// A dash forward into the first knife perfect-dodges it and carries Kage through the fan while her world is slowed: he cuts her
+        /// out of it before the middle knife leaves her hand. A dodge is spent on one hit (ADR-0004), so standing in front of her
+        /// afterwards would still take the middle and low knives point-blank.
+        /// </summary>
         [Test]
         public void A_well_timed_forward_dash_perfect_dodges_the_fan()
         {
@@ -133,7 +138,25 @@ namespace Kage.Tests
             Run(20, () => Resolved(High, CombatEventType.PerfectDodged));
             Assert.IsTrue(Resolved(High, CombatEventType.PerfectDodged));
             Assert.Less(_ctx.Clock.ScaleFor(_courier), 1f);
-            Run(150);
+
+            // through the fan: Forward + Weapon (Shadow Step) out of the dash while she is slowed
+            var thrown = new HashSet<string>();
+            void Watch(int frames, Func<bool> done = null)
+            {
+                for (int i = 0; i < frames && !(done?.Invoke() ?? false); i++)
+                {
+                    _loop.StepHeadless();
+                    foreach (var p in _ctx.Projectiles) thrown.Add(p.Def.id);
+                }
+            }
+            _player.next = new FrameInput { dx = 1, s = true };
+            Watch(1);
+            _player.next = default;
+            Watch(40, () => _events.Any(e => e.Source == _kage && e.Target == _courier && e.Type == CombatEventType.Hit));
+            Assert.IsTrue(_events.Any(e => e.Source == _kage && e.Target == _courier && e.Type == CombatEventType.Hit), "Kage cuts her out of the fan");
+            Watch(150);
+            CollectionAssert.DoesNotContain(thrown, Mid, "the middle knife never leaves her hand");
+            CollectionAssert.DoesNotContain(thrown, Low, "nor the low one");
             Assert.AreEqual(_kage.maxHealth, _kage.health);
         }
 
@@ -183,11 +206,14 @@ namespace Kage.Tests
                 && e.Target == _courier && e.Index == 1 && e.Name == "Return to Sender"));
             Assert.IsTrue(_courier.AbilityReady(AIInputSource.SlotOf(_courier, Lunge)));
             Assert.IsTrue(Started(LungeMove), "the phase opens with a lunge on the next fighter frame");
-            Assert.AreEqual(0.7f, _courier.AbilityCooldownMul, 1e-6);
+            // berserk's 0.7 on top of her rung's Phase 2 cooldowns (ActTwoSubBossLadder.Tsugumi)
+            float mul = PhaseController.BerserkCooldownMul * ActTwoSubBossLadder.Tsugumi.cooldown2;
+            Assert.AreEqual(mul, _courier.AbilityCooldownMul, 1e-6);
             Run(100, () => !_courier.Busy);
             Play(Fan);
             int elapsed = _ctx.Clock.Frame - _events.Last(e => e.Type == CombatEventType.MoveStarted && e.MoveId == Fan).Frame;
-            Assert.AreEqual(252, _courier.AbilityCooldownLeft(Fan) + elapsed, "the fan's 360-frame cooldown is reduced to 70%");
+            Assert.AreEqual(Mathf.RoundToInt(360 * mul), _courier.AbilityCooldownLeft(Fan) + elapsed,
+                "the fan's 360-frame cooldown is cut by berserk and the rung");
         }
 
         [Test]
@@ -248,6 +274,7 @@ namespace Kage.Tests
         public void She_steps_aside_on_the_beat_then_parries_the_seen_cut()
         {
             Fight(-0.45f, 0.45f, useAi: true);
+            Run(1);     // Kage is grounded from his first tick on: a cut started before it reads as a jump attack
             var cut = _kage.moves.Select(Btn.S, 0, 0, false, _kage);
             _kage.StartMove(cut);
             Run(22, () => _courier.move == _courier.moves.backflip);
