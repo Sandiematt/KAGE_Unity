@@ -90,6 +90,8 @@ namespace Kage.Rules
 
         public static bool IsStageComplete(SaveData save, string id)
         {
+            var st = Stage(id);
+            if (st != null && st.ComingSoon) return false;
             bool done;
             return save.cleared.TryGetValue(id, out done) && done;
         }
@@ -98,7 +100,7 @@ namespace Kage.Rules
         {
             var stages = Stages;
             int i = Array.FindIndex(stages, s => s.Id == id);
-            if (i < 0) return false;
+            if (i < 0 || stages[i].ComingSoon) return false;
             return save.devMode || i == 0 || IsStageComplete(save, id) || IsStageComplete(save, stages[i - 1].Id);
         }
 
@@ -124,10 +126,10 @@ namespace Kage.Rules
             };
         }
 
-        /// <summary>The story frontier: the id of the first uncleared stage, or null when the scope is finished.</summary>
+        /// <summary>The story frontier: the id of the first playable uncleared stage, or null when every playable stage is cleared.</summary>
         public static string NextStage(SaveData save)
         {
-            foreach (var st in Stages) if (!IsStageComplete(save, st.Id)) return st.Id;
+            foreach (var st in Stages) if (!st.ComingSoon && !IsStageComplete(save, st.Id)) return st.Id;
             return null;
         }
 
@@ -145,7 +147,7 @@ namespace Kage.Rules
         public static StageClear MarkStageCleared(SaveData save, string id)
         {
             var st = Stage(id);
-            if (st == null || !IsStageUnlocked(save, id)) return null;
+            if (st == null || st.ComingSoon || !IsStageUnlocked(save, id)) return null;
             bool firstClear = !IsStageComplete(save, id);
             var clear = new StageClear { Stage = id, FirstClear = firstClear };
             save.cleared[id] = true;

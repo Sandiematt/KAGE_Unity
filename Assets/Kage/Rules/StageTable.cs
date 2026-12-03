@@ -67,6 +67,17 @@ namespace Kage.Rules
         public string Tint;
     }
 
+    /// <summary>A road prop placed on a stretch road (JS pixels; SAN-161). Pure data: the road builder turns it into scene props.</summary>
+    public sealed class RoadProp
+    {
+        public string Type;
+        /// <summary>Road position (px).</summary>
+        public double X;
+        public bool Alt;
+        public bool Unfinished;
+        public string Text;
+    }
+
     /// <summary>The road of a stretch stage. Positions are JS pixels.</summary>
     public sealed class StageRoad
     {
@@ -74,6 +85,7 @@ namespace Kage.Rules
         public RoadEncounter[] Encounters = new RoadEncounter[0];
         public RoadPrompt[] Prompts = new RoadPrompt[0];
         public RoadClue[] Clues = new RoadClue[0];
+        public RoadProp[] Props = new RoadProp[0];
     }
 
     /// <summary>One stage of the campaign map.</summary>
@@ -87,19 +99,25 @@ namespace Kage.Rules
         public string Enemy;
         /// <summary>A boss stage's foe name and title (null on a road).</summary>
         public string Foe, FoeTitle;
+        /// <summary>The foe's kanji for her/his record on the campaign card (e.g. "霧" for Akari), or null.</summary>
+        public string Kanji;
         public StageReward Reward;
         /// <summary>The story scene ids that open and close the stage (scenes of the story script, <c>&lt;stage&gt;.before</c> and <c>&lt;stage&gt;.after</c>); null when it has none.</summary>
         public string SceneBefore, SceneAfter;
         /// <summary>The road of a stretch stage; null on a boss stage.</summary>
         public StageRoad Road;
+        /// <summary>True when the stage sits on the map as a preview only ("Coming soon"): never playable, reachable or clearable (SAN-161).</summary>
+        public bool ComingSoon;
     }
 
-    /// <summary>A chapter: the Prologue or Act I.</summary>
+    /// <summary>A chapter of the campaign (Prologue, Act I, Interlude, Act II).</summary>
     public sealed class CampaignChapter
     {
         public string Id, Name, Title, Place;
         /// <summary>Chapter difficulty tier: scales coins and XP.</summary>
         public int Diff;
+        /// <summary>The act boss's art key ("raikon", "akari") for the campaign card, or null when the chapter has no act boss.</summary>
+        public string BossArt;
         public CampaignStage[] Stages = new CampaignStage[0];
     }
 
@@ -108,6 +126,18 @@ namespace Kage.Rules
         const string Tutorial = "hollow_tutorial";
 
         static string[] W(params string[] foes) => foes;
+
+        static RoadProp[] RepeatBlock(double from, double period, int count, params (string type, double dx, bool alt, bool unfinished, string text)[] block)
+        {
+            var list = new List<RoadProp>(count * block.Length);
+            for (int i = 0; i < count; i++)
+            {
+                double x0 = from + i * period;
+                foreach (var b in block)
+                    list.Add(new RoadProp { Type = b.type, X = x0 + b.dx, Alt = b.alt, Unfinished = b.unfinished, Text = b.text });
+            }
+            return list.ToArray();
+        }
 
         /// <summary>The chapters in story order, each with its stages in play order.</summary>
         public static readonly CampaignChapter[] Chapters =
@@ -151,7 +181,7 @@ namespace Kage.Rules
             },
             new CampaignChapter
             {
-                Id = "act1", Name = "Act I", Title = "The Missing Brother", Place = "Order territory", Diff = 1,
+                Id = "act1", Name = "Act I", Title = "The Missing Brother", Place = "Order territory", Diff = 1, BossArt = "raikon",
                 Stages = new[]
                 {
                     new CampaignStage
@@ -251,7 +281,7 @@ namespace Kage.Rules
                     new CampaignStage
                     {
                         Id = "act1.boss", Kind = StageKind.Boss, Name = "Raikon — The Gate Bridge", Location = Location.GateBridge,
-                        Enemy = "raikon", Foe = "Raikon", FoeTitle = "the Lightning Ascendant",
+                        Enemy = "raikon", Foe = "Raikon", FoeTitle = "the Lightning Ascendant", Kanji = "雷",
                         Reward = new StageReward { Weapons = new[] { "raiko_no_tachi" }, Helmets = new[] { "raijin_kabuto" } },
                         SceneBefore = "act1.boss.before", SceneAfter = "act1.boss.after",
                     },
@@ -268,6 +298,105 @@ namespace Kage.Rules
                     {
                         Id = "interlude.spar", Kind = StageKind.Spar, Name = "The Spar", Location = Location.TrainingYard,
                         Enemy = "young_rem", Foe = "Rem", FoeTitle = "Young Rem",
+                    },
+                },
+            },
+            // Act II (SAN-161): four stretches in the City of Echoes matching JS 10-data.js (lengths, encounter positions, gates, waves and
+            // prop layouts without the looping-street seam glitch or the teacups clue), followed by Akari's "Coming soon" slot. Each sub-boss
+            // ticket inserts its own stage (act2.sub1..act2.sub4) between the stretches later, keeping JS order.
+            new CampaignChapter
+            {
+                Id = "act2", Name = "Act II", Title = "The City of Echoes", Place = "Where the Hollows gather", Diff = 2, BossArt = "akari",
+                Stages = new[]
+                {
+                    new CampaignStage
+                    {
+                        Id = "act2.stretch1", Kind = StageKind.Stretch, Name = "The Repeating Street", Location = Location.CityOfEchoes, Enemy = "hollow_shade",
+                        Road = new StageRoad
+                        {
+                            Length = 5200, Start = 160,
+                            Encounters = new[]
+                            {
+                                new RoadEncounter { X = 1100, Gate = 1750, Waves = new[] { W("hollow_shade", "hollow_shade"), W("hollow_shade", "hollow_flicker") } },
+                                new RoadEncounter { X = 3000, Gate = 3700, Waves = new[] { W("hollow_flicker", "hollow_shade"), W("hollow_shade", "hollow_flicker", "hollow_shade", "order_runner") } },
+                            },
+                            Props = RepeatBlock(400, 1600, 3,
+                                ("echo_house", 0, false, false, null),
+                                ("sign", 300, false, false, "TACHIBANA TEA HOUSE"),
+                                ("lantern_post", 620, false, false, null),
+                                ("echo_house", 1000, true, false, null),
+                                ("lantern_post", 1300, false, false, null)),
+                        },
+                    },
+                    // act2.sub1 (Tsugumi) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.stretch2", Kind = StageKind.Stretch, Name = "Lantern Row", Location = Location.CityOfEchoes, Enemy = "hollow_mimic",
+                        Road = new StageRoad
+                        {
+                            Length = 5400, Start = 160,
+                            Encounters = new[]
+                            {
+                                new RoadEncounter { X = 1000, Gate = 1650, Waves = new[] { W("hollow_shade", "hollow_mimic"), W("hollow_flicker", "hollow_shade") } },
+                                new RoadEncounter { X = 2400, Gate = 3050, Waves = new[] { W("hollow_ward", "hollow_shade"), W("hollow_mimic", "hollow_flicker") } },
+                                new RoadEncounter { X = 3800, Gate = 4500, Waves = new[] { W("hollow_shade", "hollow_ward", "hollow_flicker", "hollow_mimic") } },
+                            },
+                            Props = RepeatBlock(350, 1600, 3,
+                                ("lantern_post", 0, false, false, null),
+                                ("echo_house", 260, true, false, null),
+                                ("sign", 560, false, false, "LANTERNS \u00b7 REPAIRED"),
+                                ("lantern_post", 800, false, false, null),
+                                ("echo_house", 1150, false, false, null)),
+                        },
+                    },
+                    // act2.sub2 (Sayo) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.stretch3", Kind = StageKind.Stretch, Name = "The Two-Ended Bridge", Location = Location.CityOfEchoes, Enemy = "hollow_flicker",
+                        Road = new StageRoad
+                        {
+                            Length = 5700, Start = 160,
+                            Encounters = new[]
+                            {
+                                new RoadEncounter { X = 1100, Gate = 1750, Waves = new[] { W("hollow_flicker", "hollow_flicker"), W("hollow_shade", "hollow_mimic", "hollow_shade") } },
+                                new RoadEncounter { X = 2600, Gate = 3250, Waves = new[] { W("hollow_ward", "hollow_mimic"), W("hollow_shade", "hollow_flicker", "order_runner") } },
+                                new RoadEncounter { X = 4100, Gate = 4800, Waves = new[] { W("hollow_husk"), W("hollow_shade", "hollow_ward", "hollow_mimic", "hollow_flicker") } },
+                            },
+                            Props = RepeatBlock(400, 1700, 3,
+                                ("echo_house", 0, true, false, null),
+                                ("lantern_post", 330, false, false, null),
+                                ("sign", 640, false, false, "HASHI BRIDGE \u2192 HOSHIMURA"),
+                                ("shrine", 980, false, false, null),
+                                ("echo_house", 1300, false, false, null)),
+                        },
+                    },
+                    // act2.sub3 (Utsushi) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.stretch4", Kind = StageKind.Stretch, Name = "The Unfinished Ward", Location = Location.CityOfEchoes, Enemy = "hollow_ward",
+                        Road = new StageRoad
+                        {
+                            Length = 6000, Start = 160,
+                            Encounters = new[]
+                            {
+                                new RoadEncounter { X = 1000, Gate = 1650, Waves = new[] { W("hollow_shade", "hollow_mimic", "hollow_flicker"), W("hollow_ward", "hollow_shade") } },
+                                new RoadEncounter { X = 2600, Gate = 3300, Waves = new[] { W("hollow_husk", "hollow_shade"), W("hollow_mimic", "hollow_flicker", "hollow_ward") } },
+                                new RoadEncounter { X = 4200, Gate = 5000, Waves = new[] { W("hollow_husk", "hollow_ward", "hollow_shade"), W("hollow_mimic", "hollow_flicker", "hollow_shade", "hollow_husk") } },
+                            },
+                            Props = RepeatBlock(300, 1800, 3,
+                                ("echo_house", 0, false, false, null),
+                                ("lantern_post", 380, false, false, null),
+                                ("echo_house", 700, true, true, null),
+                                ("sign", 1050, false, false, "WARD 9 \u00b7 RESIDENTS ONLY"),
+                                ("lantern_post", 1400, false, false, null)),
+                        },
+                    },
+                    // act2.sub4 (Kasane) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.boss", Kind = StageKind.Boss, Name = "Akari", Location = Location.CityOfEchoes,
+                        Enemy = "akari", Foe = "Akari", FoeTitle = "the Memory Blade", Kanji = "霧",
+                        ComingSoon = true,
                     },
                 },
             },

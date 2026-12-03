@@ -122,12 +122,20 @@ namespace Kage.Rules
             if (!Owns(s, GearKind.Weapons, s.equipped.weapon ?? "")) s.equipped.weapon = StarterWeapon;
             s.equipped.hairstyle = Hairstyles.Resolve(s.equipped.hairstyle);
             if (!Owns(s, GearKind.Armors, s.equipped.armor ?? "")) s.equipped.armor = StarterArmor;
-            // clears and defeats are keyed by stage id; keys the map doesn't know (old saves, removed stages) are dropped
+            // clears and defeats are keyed by stage id; keys the map doesn't know (old saves, removed stages, Coming soon slots) are dropped
             var cleared = new Dictionary<string, bool>();
-            foreach (var kv in s.cleared) if (kv.Value && Stage(kv.Key) != null) cleared[kv.Key] = true;
+            foreach (var kv in s.cleared)
+            {
+                var st = Stage(kv.Key);
+                if (kv.Value && st != null && !st.ComingSoon) cleared[kv.Key] = true;
+            }
             s.cleared = cleared;
             var defeated = new Dictionary<string, int>();
-            foreach (var kv in s.defeated) if (kv.Value > 0 && Stage(kv.Key) != null) defeated[kv.Key] = kv.Value;
+            foreach (var kv in s.defeated)
+            {
+                var st = Stage(kv.Key);
+                if (kv.Value > 0 && st != null && !st.ComingSoon) defeated[kv.Key] = kv.Value;
+            }
             s.defeated = defeated;
 
             return s;

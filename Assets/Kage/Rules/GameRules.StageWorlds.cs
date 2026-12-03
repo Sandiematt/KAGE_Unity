@@ -26,6 +26,7 @@ namespace Kage.Rules
         {
             var st = Stage(stageId);
             if (st == null) throw new ArgumentException("unknown stage: " + stageId, "stageId");
+            if (st.ComingSoon) throw new ArgumentException("stage " + stageId + " is coming soon and cannot be played", "stageId");
             switch (st.Kind)
             {
                 case "stretch": return StageWorldKind.Road;
@@ -49,6 +50,8 @@ namespace Kage.Rules
         public static IReadOnlyList<string> StageFoeIds(string stageId)
         {
             var ids = new List<string>();
+            var st = Stage(stageId);
+            if (st != null && st.ComingSoon) return ids;
             void Add(string id) { if (!string.IsNullOrEmpty(id) && !ids.Contains(id)) ids.Add(id); }
             switch (WorldKindOf(stageId))
             {
