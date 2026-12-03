@@ -106,8 +106,14 @@ namespace Kage
         readonly Dictionary<Fighter, Transform> _foeShadows = new();
         readonly InputDeviceTracker _device = new();
 
-        /// <summary>How hard a stage's foes fight (the AI level): a placeholder ladder the tuning ticket (SAN-110) replaces.</summary>
-        public static float FoeLevel(StageWorldKind kind) => kind == StageWorldKind.Boss ? 0.85f : kind == StageWorldKind.SubBoss ? 0.7f : 0.5f;
+        /// <summary>The stage's base AI level. Act II roads rise in the same proportion as its sub-bosses, rounded to 0.57 (SAN-162).</summary>
+        public static float FoeLevel(StageWorldKind kind, string chapterId = null) => kind switch
+        {
+            StageWorldKind.Boss => 0.85f,
+            StageWorldKind.SubBoss => chapterId == "act2" ? 0.8f : 0.7f,
+            StageWorldKind.Road => chapterId == "act2" ? 0.57f : 0.5f,
+            _ => 0.5f,
+        };
 
         /// <summary>Builds the world of a stage, in the tableau phase: Kage (and the boss) stand and wait. Kage is built from <paramref name="save"/>'s loadout (null = a fresh save).</summary>
         public static StageWorld Create(Transform parent, string stageId, SaveData save = null)
@@ -156,6 +162,7 @@ namespace Kage
             LoadoutKey = KageCharacter.LoadoutKey(save);
             var stage = GameRules.Stage(stageId);
             Kind = GameRules.WorldKindOf(stageId);        // a stage the campaign doesn't have is an error here, not a placeholder foe
+            float foeLevel = FoeLevel(Kind, stage.Chapter);
             bool road = Kind == StageWorldKind.Road;
             var roadData = road ? StretchData.FromId(stageId) : null;
             CharacterDef foeDef = null;
@@ -207,7 +214,7 @@ namespace Kage
             if (stepped) yield return StepShares[3];
             if (!road)
             {
-                Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = FoeLevel(Kind) });
+                Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel });
                 Player.onKO += OnKO;
                 Foe.onKO += OnKO;
             }
@@ -231,7 +238,7 @@ namespace Kage
             if (road)
             {
                 _stats = new FightStatsRecorder(Fight.Events, Player, stretch: true);
-                Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: FoeLevel(Kind));
+                Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: foeLevel);
                 Road.Bind(Stretch);
                 Stretch.GateChanged += (i, closed) => _bystanders.OnGate((float)Stretch.Data.Encounters[i].Gate, closed);
                 Cam.SetBounds(Stretch);
