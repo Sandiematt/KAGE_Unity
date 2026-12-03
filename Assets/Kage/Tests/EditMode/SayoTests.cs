@@ -23,7 +23,7 @@ namespace Kage.Tests
             GameFeel.ManualClock = null;
         }
 
-        void Duel(IInputSource player, IInputSource foe)
+        void Duel(IInputSource player, IInputSource foe, float separation = 1f)
         {
             root = new GameObject("Quiet Hand");
             var b = new FightBuilder(root.transform, 164, manualClock: true);
@@ -31,8 +31,8 @@ namespace Kage.Tests
             kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, player);
             sayo = b.Spawn(CharacterCatalog.Get(Sayo.Id), 1, foe);
             b.Build().Begin();
-            kage.ResetForRound(-0.5f, 1); kage.BeginFight();
-            sayo.ResetForRound(0.5f, -1); sayo.BeginFight();
+            kage.ResetForRound(-separation / 2f, 1); kage.BeginFight();
+            sayo.ResetForRound(separation / 2f, -1); sayo.BeginFight();
             loop = b.Loop;
             // Ground contact and the player's held input are observed on the next AI poll.
             if (foe is AIInputSource ai)
@@ -139,6 +139,39 @@ namespace Kage.Tests
             for (int i = 0; i < 90 && sayo.move?.id != SayoAbilities.Answer; i++) loop.StepHeadless();
             Assert.AreEqual(SayoAbilities.Answer, sayo.move?.id);
             Assert.IsTrue(sayo.move.hits[0].critical);
+        }
+
+        [Test]
+        public void Held_guard_inside_clinch_range_draws_the_throw()
+        {
+            var ai = new AIInputSource();
+            Duel(new ScriptedInput().Add(90, buttons: "G"), ai, separation: 0.78f);
+            for (int i = 0; i < 40 && kage.state != FState.Thrown; i++) loop.StepHeadless();
+            Assert.AreEqual("clinch", ai.LastStyleRule);
+            Assert.AreEqual(FState.Thrown, kage.state);
+        }
+
+        [Test]
+        public void Sayo_steps_out_when_her_own_posture_fails()
+        {
+            var ai = new AIInputSource();
+            Duel(new ScriptedInput(), ai);
+            sayo.AddPosture(0.75f * sayo.PostureMax, kage);
+            float start = sayo.Pos.x;
+            for (int i = 0; i < 20 && sayo.Pos.x < start + 0.1f; i++) loop.StepHeadless();
+            Assert.AreEqual("give ground", ai.LastStyleRule);
+            Assert.Greater(sayo.Pos.x, start + 0.09f);
+        }
+
+        [Test]
+        public void Sayo_presses_with_Pocket_Cuts_when_Kages_posture_fails()
+        {
+            var ai = new AIInputSource();
+            Duel(new ScriptedInput(), ai);
+            kage.AddPosture(0.75f * kage.PostureMax, sayo);
+            for (int i = 0; i < 40 && sayo.move?.id != SayoAbilities.Pocket; i++) loop.StepHeadless();
+            Assert.AreEqual("press the posture", ai.LastStyleRule);
+            Assert.AreEqual(SayoAbilities.Pocket, sayo.move?.id);
         }
 
         [Test]

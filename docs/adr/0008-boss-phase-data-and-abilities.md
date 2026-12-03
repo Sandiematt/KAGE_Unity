@@ -274,6 +274,6 @@ Two conversions exist: Garan's `postureMul = gb / (JS damage x 1.3)` and Hisame'
 
 ### Sayo, the Quiet Hand (SAN-164)
 
-The second Act II sub-boss carries a short Quiet Kodachi on the katana family. Quiet Hand uses Half Fang's exported wind-up, rush speed and damage pair. Slow Hand holds the blade low until frame 38. Contact with flesh or guard starts the overhead. Its overhead hit window carries `unguardable`, so a fresh parry still catches it. Pocket Cuts checks the guard button after the second cut before committing to the low return. Dash Cut closes distance and Rising Cut catches a jump.
+Sayo carries a short Quiet Kodachi on the katana family. Clearing her City of Echoes stage (`act2.sub2`) opens The Two-Ended Bridge (`act2.stretch3`). The stage has no gear reward. Quiet Hand uses Half Fang's exported wind-up, rush speed and damage pair. Slow Hand holds the blade low until frame 38. Contact with flesh or guard starts the overhead. Its overhead hit window carries `unguardable`, so a fresh parry still catches it. Pocket Cuts checks the guard button after the second cut before committing to the low return. Dash Cut closes distance and Rising Cut catches a jump.
 
 At half health Second Hand enables Counter Stance and the aggressive phase flag. Both phases use the Sayo rung for attack rate, damage, cooldown and ability strings. Her timed parries answer through the style hook in ADR-0012. Counter Stance uses its own front-only counter window. Both answers draw the same critical Kaeshi cut.

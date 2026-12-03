@@ -349,7 +349,11 @@ namespace Kage.Rules
                                 ("echo_house", 1150, false, false, null)),
                         },
                     },
-                    // act2.sub2 (Sayo) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.sub2", Kind = StageKind.SubBoss, Name = "Sayo, the Quiet Hand", Location = Location.CityOfEchoes,
+                        Enemy = "sayo", Foe = "Sayo", FoeTitle = "the Quiet Hand",
+                    },
                     new CampaignStage
                     {
                         Id = "act2.stretch3", Kind = StageKind.Stretch, Name = "The Two-Ended Bridge", Location = Location.CityOfEchoes, Enemy = "hollow_flicker",

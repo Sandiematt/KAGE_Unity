@@ -223,4 +223,4 @@ The words the tickets, code, tests and docs use. Use these terms. Don't drift to
 - **Toast** (`ToastLayer`): the small card at the top centre that announces a purchase, an unlock or a level-up.
 - **Tile art** (`GearArt`, `TileArt`): the drawn picture of an item on an Armory tile, a results chip or the profile: the sword, hairstyle portrait or armor. **Weapon illustration**: the big JS drawing of the blade on the Weapons tab's preview.
 
-**Sayo, the Quiet Hand** ? Act II's second sub-boss, an intelligence corps operative trained by Akari. Her short katana is the Quiet Kodachi. Quiet Hand teaches the late parry through Slow Hand and its unguardable overhead. At half health Second Hand adds Counter Stance. Half Fang is her reduced Twin Fang.
+**Sayo, the Quiet Hand** is an intelligence corps operative trained by Akari. Kage fights her after Lantern Row as the second sub-boss in the City of Echoes. Her short katana is the Quiet Kodachi. Quiet Hand teaches the late parry through Slow Hand and its unguardable overhead. At half health Second Hand adds Counter Stance. Half Fang is her reduced Twin Fang.
