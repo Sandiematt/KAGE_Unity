@@ -72,7 +72,7 @@ namespace Kage.Tests
         [Test]
         public void Every_stage_fights_an_enemy_that_exists_of_the_right_weight_class()
         {
-            var type = new System.Collections.Generic.Dictionary<string, string> { { "stretch", "regular" }, { "subboss", "sub" }, { "boss", "boss" } };
+            var type = new System.Collections.Generic.Dictionary<string, string> { { "stretch", "regular" }, { "subboss", "sub" }, { "boss", "boss" }, { "spar", "sub" } };   // Young Rem is a sub-weight foe in the JS data (SAN-158)
             foreach (var st in GameRules.Stages)
             {
                 var e = JsTables.Enemy(st.Enemy);

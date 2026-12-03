@@ -149,7 +149,8 @@ namespace Kage.Rules
             bool firstClear = !IsStageComplete(save, id);
             var clear = new StageClear { Stage = id, FirstClear = firstClear };
             save.cleared[id] = true;
-            save.defeated[id] = DefeatedCount(save, id) + 1;
+            // the spar has no winner (Takashi interrupts it), so Young Rem is never recorded as beaten (JS completeStage)
+            if (st.Kind != StageKind.Spar) save.defeated[id] = DefeatedCount(save, id) + 1;
             clear.Next = NextStage(save);
             if (firstClear)
             {

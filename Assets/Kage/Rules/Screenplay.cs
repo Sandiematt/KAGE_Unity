@@ -20,6 +20,8 @@ namespace Kage.Rules
         MilitaryArchive,
         /// <summary>Raikon: the stone bridge in the rain before the iron gates.</summary>
         GateBridge,
+        /// <summary>The Interlude spar (SAN-158): Takashi's training yard as the brothers remember it, drawn as a memory.</summary>
+        TrainingYard,
     }
 
     /// <summary>
@@ -37,6 +39,7 @@ namespace Kage.Rules
             Location.ArchiveOutskirts => "The Archive Outskirts",
             Location.MilitaryArchive => "The Ruined Military Archive",
             Location.GateBridge => "The Gate Bridge",
+            Location.TrainingYard => "The Training Yard",
             _ => l.ToString(),
         };
 

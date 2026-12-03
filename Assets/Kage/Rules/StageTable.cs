@@ -7,10 +7,10 @@ namespace Kage.Rules
     // and clue positions. Road positions are JS pixels, as the JS game authored them; StretchData turns them into metres (JsUnits, ADR-0010).
     // Edit the values here. Readers go through GameRules (Chapters, Stages, Stage, Chapter) and StretchData.FromStage, never this class.
 
-    /// <summary>The kinds of stage in this scope.</summary>
+    /// <summary>The kinds of stage in this scope. <see cref="Spar"/> is the Interlude's (SAN-158): one round on a clock that nobody wins.</summary>
     public static class StageKind
     {
-        public const string Stretch = "stretch", SubBoss = "subboss", Boss = "boss";
+        public const string Stretch = "stretch", SubBoss = "subboss", Boss = "boss", Spar = "spar";
     }
 
     /// <summary>What a clue's document is drawn as (SAN-133: one kind of document per clue type).</summary>
@@ -254,6 +254,20 @@ namespace Kage.Rules
                         Enemy = "raikon", Foe = "Raikon", FoeTitle = "the Lightning Ascendant",
                         Reward = new StageReward { Weapons = new[] { "raiko_no_tachi" }, Helmets = new[] { "raijin_kabuto" } },
                         SceneBefore = "act1.boss.before", SceneAfter = "act1.boss.after",
+                    },
+                },
+            },
+            // the Interlude (SAN-158): a memory of the brothers' spar in Takashi's yard (JS 10-data.js, the interlude chapter). Its JS
+            // scenes (interlude.spar.before / .after) are out of this scope, and it gives no reward.
+            new CampaignChapter
+            {
+                Id = "interlude", Name = "Interlude", Title = "Brothers", Place = "A memory of the training yard", Diff = 1,
+                Stages = new[]
+                {
+                    new CampaignStage
+                    {
+                        Id = "interlude.spar", Kind = StageKind.Spar, Name = "The Spar", Location = Location.TrainingYard,
+                        Enemy = "young_rem", Foe = "Rem", FoeTitle = "Young Rem",
                     },
                 },
             },

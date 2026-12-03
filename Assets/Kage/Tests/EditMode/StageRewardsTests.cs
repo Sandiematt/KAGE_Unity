@@ -162,7 +162,9 @@ namespace Kage.Tests
             Assert.AreEqual(5, o.Gems);
             Assert.AreEqual(300, o.Xp);
             Assert.AreEqual(1, s.stats.bosses);
-            Assert.IsEmpty(o.Unlocks);
+            // Raikon is no longer last (SAN-158): his first clear opens the Interlude and its spar, nothing else
+            Assert.AreEqual(new[] { "chapter:interlude" }, o.Unlocks.Select(u => u.Kind + ":" + u.Id).ToArray());
+            Assert.AreEqual("interlude.spar", o.Next);
 
             var again = GameRules.CompleteStage(s, "act1.boss", Dominant());
             Assert.AreEqual(0, again.Unlocks.Count);
