@@ -328,7 +328,11 @@ namespace Kage.Rules
                                 ("lantern_post", 1300, false, false, null)),
                         },
                     },
-                    // act2.sub1 (Tsugumi) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.sub1", Kind = StageKind.SubBoss, Name = "Tsugumi, the Memory Courier", Location = Location.CityOfEchoes,
+                        Enemy = "tsugumi", Foe = "Tsugumi", FoeTitle = "the Memory Courier",
+                    },
                     new CampaignStage
                     {
                         Id = "act2.stretch2", Kind = StageKind.Stretch, Name = "Lantern Row", Location = Location.CityOfEchoes, Enemy = "hollow_mimic",
