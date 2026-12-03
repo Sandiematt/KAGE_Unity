@@ -200,7 +200,12 @@ namespace Kage.Tests
             // Seed 170's first style roll lies between the fresh-cut and familiar-cut parry chances.
             var ai = new AIInputSource { passive = true };
             Fight(6f, ai, seed: 170);
-            if (weight) kage.EquipWeapon("yamigama");
+            if (weight)
+            {
+                UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;     // Object.Destroy complains in edit mode as the old blade goes
+                kage.EquipWeapon("yamigama");
+                UnityEngine.TestTools.LogAssert.ignoreFailingMessages = false;
+            }
             var blow = kage.moves.Select(Btn.S, weight ? 1 : 0, 0, false, kage);
             if (repeat)
             {

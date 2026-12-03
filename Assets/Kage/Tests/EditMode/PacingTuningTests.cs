@@ -127,8 +127,9 @@ namespace Kage.Tests
         // SAN-164 adds eight ability lines only: halfFang, counterStance, sayoSlowHand, sayo.overhead, sayo.dashCut, sayo.risingCut, sayo.pocketCuts and
         // sayo.kaeshi; the signature without them still hashes to the old a00470c31e91ea8c.
         // Together (act2-migration): without Tsugumi's five lines the hash is Sayo's 1433289be37cd956, without Sayo's eight it is Tsugumi's 5c6db372ca51223e.
-        // SAN-166 adds kasaneChain, ledgerFang, ledgerStep, kasane.weightFlick and kasane.overheadHook.
-        const string DamageHash = "ad958ac5ea5f655a";
+        // SAN-166 (Kasane) adds five ability lines only: kasaneChain, ledgerFang, ledgerStep, kasane.weightFlick and kasane.overheadHook (the reaps ride
+        // on the chain moves' onContact); the signature without them still hashes to the Tsugumi + Sayo ad958ac5ea5f655a.
+        const string DamageHash = "dc27c1b283c4d8fd";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

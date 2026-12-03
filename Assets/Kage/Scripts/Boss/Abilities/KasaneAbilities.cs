@@ -59,12 +59,13 @@ namespace Kage
             var reap = new MoveDef(full ? Reap : "kasane.flickReap", "Sickle Reap", 42)
                 .Key(4, Reach().HandF(0.1f, 0.84f).Blade(-120f))
                 .Key(17, Ready().HandF(0.18f, 0.82f).Blade(-112f))
-                .Key(21, Cut(28f), Ease.OutExpo)
-                .Key(26, Cut(46f))
+                .Key(21, Cut(-20f), Ease.OutExpo)
+                .Key(26, Cut(0f))
                 .Key(42, Ready(), Ease.InOutQuad)
                 .Chain(0, 2.8f, -2f)
                 .Chain(17, 0f, -18f, bow: -0.10f, e: Ease.Linear)
                 .Pull(0, 18, 14f)
+                .Move(15, 21, 4f)                // the pull stops at 0.9 m: he steps into the reap so the sickle reaches the caught fighter
                 .Hit(20, 25, Blade, full ? 8 : 5, HitLevel.Mid, new Vector2(1.5f, 0.3f), radius: 0.13f)
                 .Vector(StrikeVector.Upward).Sword();
             if (full)
