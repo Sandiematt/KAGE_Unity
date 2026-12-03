@@ -54,7 +54,8 @@ namespace Kage
         /// <summary>Called for every resolved blow of this fighter: a hit or a block by a move with an onContact follow-up marks it.</summary>
         void NoteContact(HitResult res)
         {
-            if (move != null && move.onContact != null && state == FState.Attack && res is HitResult.Hit or HitResult.Blocked) _contactOf = move;
+            if (move != null && move.onContact != null && state == FState.Attack &&
+                (res == HitResult.Hit || (res == HitResult.Blocked && !move.contactRequiresHit))) _contactOf = move;
         }
 
         /// <summary>At the start of a move frame: the follow-up of a move whose blow made contact. True when it started.</summary>

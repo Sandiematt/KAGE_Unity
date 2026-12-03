@@ -180,7 +180,7 @@ namespace Kage
     {
         static readonly Dictionary<string, System.Func<FoeStyle>> Makers = new()
         {
-            // one line per style: [Sayo.Id] = () => new SayoStyle(),
+            [Kasane.Id] = () => new KasaneStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;

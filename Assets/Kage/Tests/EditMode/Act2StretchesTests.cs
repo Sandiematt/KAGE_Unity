@@ -57,13 +57,13 @@ namespace Kage.Tests
             Assert.AreEqual("akari", ch.BossArt);
 
             CollectionAssert.AreEqual(
-                new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.boss" },
+                new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" },
                 ch.Stages.Select(s => s.Id).ToArray());
             CollectionAssert.AreEqual(
-                new[] { "The Repeating Street", "Lantern Row", "The Two-Ended Bridge", "The Unfinished Ward", "Akari" },
+                new[] { "The Repeating Street", "Lantern Row", "The Two-Ended Bridge", "The Unfinished Ward", "Kasane, the Ledger Warden", "Akari" },
                 ch.Stages.Select(s => s.Name).ToArray());
             CollectionAssert.AreEqual(
-                new[] { StageKind.Stretch, StageKind.Stretch, StageKind.Stretch, StageKind.Stretch, StageKind.Boss },
+                new[] { StageKind.Stretch, StageKind.Stretch, StageKind.Stretch, StageKind.Stretch, StageKind.SubBoss, StageKind.Boss },
                 ch.Stages.Select(s => s.Kind).ToArray());
 
             foreach (var st in ch.Stages)
@@ -240,16 +240,16 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.IsStageUnlocked(s, "act2.stretch1"));
             Assert.IsFalse(GameRules.IsStageUnlocked(s, "act2.stretch2"));
 
-            string[] stretches = { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4" };
-            for (int i = 0; i < stretches.Length; i++)
+            string[] stages = { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.sub4" };
+            for (int i = 0; i < stages.Length; i++)
             {
-                for (int j = 0; j < stretches.Length; j++)
-                    Assert.AreEqual(j <= i, GameRules.IsStageUnlocked(s, stretches[j]), $"before {stretches[i]}: {stretches[j]}");
+                for (int j = 0; j < stages.Length; j++)
+                    Assert.AreEqual(j <= i, GameRules.IsStageUnlocked(s, stages[j]), $"before {stages[i]}: {stages[j]}");
 
-                var o = GameRules.CompleteStage(s, stretches[i], Win());
-                Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, stretches[i]);
-                string expectedNext = i + 1 < stretches.Length ? stretches[i + 1] : null;
-                Assert.AreEqual(expectedNext, o.Next, "frontier after " + stretches[i]);
+                var o = GameRules.CompleteStage(s, stages[i], Win());
+                Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, stages[i]);
+                string expectedNext = i + 1 < stages.Length ? stages[i + 1] : null;
+                Assert.AreEqual(expectedNext, o.Next, "frontier after " + stages[i]);
             }
             Assert.IsNull(GameRules.NextStage(s), "Akari is never the next playable stage");
         }
@@ -306,9 +306,9 @@ namespace Kage.Tests
             Assert.AreEqual("The City of Echoes", v.Chapter.Title);
             Assert.AreEqual("Where the Hollows gather", v.Chapter.Place);
             Assert.AreEqual(ChapterState.Open, v.Chapter.State);
-            Assert.AreEqual(5, v.Stages.Length);
+            Assert.AreEqual(6, v.Stages.Length);
 
-            var slot = v.Stages[4];
+            var slot = v.Stages[5];
             Assert.AreEqual("act2.boss", slot.Id);
             Assert.AreEqual(StageKind.Boss, slot.Kind);
             Assert.AreEqual(StageState.ComingSoon, slot.State);

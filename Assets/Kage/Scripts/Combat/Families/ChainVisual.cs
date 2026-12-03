@@ -39,6 +39,7 @@ namespace Kage
                 for (int i = 0; i < r.Length; i++) r[i] = At(uv[i * 2], uv[i * 2 + 1]);
                 return r;
             }
+            bool ledger = weaponId == Kasane.WeaponId;
             bool legendary = weaponId == "yamigama";
             var names = new List<string>();
             void Add(string name, int sub, Color c, PartRole role, Vector2[] pts, bool rim = false, float glow = 1f)
@@ -48,11 +49,11 @@ namespace Kage
             }
 
             // the handle: a bone grip with ribs, a flange where the blade starts, a ring at the pommel
-            Add("Handle", 0, legendary ? KMath.Hex("#372435") : Bone, PartRole.Body, Poly(-0.12f, -0.018f, 0.34f, -0.016f, 0.34f, 0.016f, -0.12f, 0.018f), true);
+            Add("Handle", 0, legendary ? KMath.Hex("#372435") : ledger ? KasanePartSet.InkCloth : Bone, PartRole.Body, Poly(-0.12f, -0.018f, 0.34f, -0.016f, 0.34f, 0.016f, -0.12f, 0.018f), true);
             for (int i = 0; i < 4; i++)
             {
                 float u = -0.08f + i * 0.07f;
-                Add("Rib", 1, Rib, PartRole.TrimDeep, Poly(u - 0.009f, -0.019f, u + 0.009f, -0.019f, u + 0.009f, 0.019f, u - 0.009f, 0.019f));
+                Add("Rib", 1, ledger ? KasanePartSet.Accent : Rib, PartRole.TrimDeep, Poly(u - 0.009f, -0.019f, u + 0.009f, -0.019f, u + 0.009f, 0.019f, u - 0.009f, 0.019f));
             }
             Add("Flange", 2, Flange, PartRole.Metal, Poly(0.3f, -0.04f, 0.36f, -0.03f, 0.36f, 0.03f, 0.3f, 0.04f), true);
             Add("Ring", 1, Ring, PartRole.Metal, Poly(-0.19f, 0f, -0.165f, -0.032f, -0.12f, -0.032f, -0.1f, 0f, -0.12f, 0.032f, -0.165f, 0.032f), true);
@@ -82,7 +83,7 @@ namespace Kage
             var stripe = new List<Vector2>();
             for (int i = 1; i < inner.Count - 1; i++) stripe.Add(At(Vector2.Lerp(inner[i], edge[i], 0.15f).x, Vector2.Lerp(inner[i], edge[i], 0.15f).y));
             for (int i = inner.Count - 2; i >= 1; i--) stripe.Add(At(edge[i].x, edge[i].y));
-            Add("Edge", 1, Violet, PartRole.Trim, stripe.ToArray(), false, 1.6f);
+            Add("Edge", 1, ledger ? KasanePartSet.Eye : Violet, PartRole.Trim, stripe.ToArray(), false, 1.6f);
             Add("Spur", 0, Palette.SteelDark, PartRole.Metal, Poly(0.27f, -0.02f, 0.36f, -0.026f, 0.31f, -0.09f), true);
 
             if (legendary)
@@ -146,7 +147,7 @@ namespace Kage
 
             var go = new GameObject("Chain_Line");
             go.transform.SetParent(rig.transform.parent != null ? rig.transform.parent : rig.transform, false);
-            go.AddComponent<ChainLine>().Init(rig, rig.GetComponentInParent<Fighter>(), anchor, probe, legendary);
+            go.AddComponent<ChainLine>().Init(rig, rig.GetComponentInParent<Fighter>(), anchor, probe, legendary, ledger);
         }
 
         public void Detach(FighterRig rig)
@@ -207,7 +208,7 @@ namespace Kage
 
         readonly Vector2[] _nodePos = new Vector2[PendulumNodes];
         readonly Vector2[] _nodePrev = new Vector2[PendulumNodes];
-        bool _pendulumInit, _legendary;
+        bool _pendulumInit, _legendary, _ledger;
         Vector2 _prevNearHand;
 
         public MeshRenderer Renderer => _renderer;
@@ -220,13 +221,14 @@ namespace Kage
         /// <summary>Perpendicular spline bow deviation (metres) of the whip chain midpoint from its chord; >0 during curved windup/twirl, ~0 when taut.</summary>
         public float CurveDeviation { get; private set; }
 
-        public void Init(FighterRig rig, Fighter fighter, Transform anchor, MeshRenderer probe, bool legendary = false)
+        public void Init(FighterRig rig, Fighter fighter, Transform anchor, MeshRenderer probe, bool legendary = false, bool ledger = false)
         {
             _rig = rig;
             _fighter = fighter;
             _anchor = anchor;
             _probe = probe;
             _legendary = legendary;
+            _ledger = ledger;
             _mesh = new Mesh { name = "ChainLine" };
             _mesh.MarkDynamic();
             _renderer = MeshKit.MakeRenderer("Chain_Line", transform, _mesh, MeshKit.Alpha, 0);
@@ -470,7 +472,7 @@ namespace Kage
             Link(centre, tan, KMath.Hex("#a8aebd"),
                 (-0.030f, 0.004f), (-0.010f, 0.031f), (0.022f, 0.027f), (0.046f, 0.002f));
             // Violet glowing rune core
-            Link(centre, tan, KMath.Hex("#b36bff"),
+            Link(centre, tan, _ledger ? KasanePartSet.Eye : KMath.Hex("#b36bff"),
                 (-0.014f, 0f), (0.004f, -0.014f), (0.022f, 0f), (0.004f, 0.014f));
         }
 
