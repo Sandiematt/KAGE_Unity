@@ -21,10 +21,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Chapters_run_Prologue_then_Act_I()
+        public void Chapters_run_Prologue_then_Act_I_then_the_Interlude()
         {
-            CollectionAssert.AreEqual(new[] { "prologue", "act1" }, GameRules.Chapters.Select(c => c.Id).ToArray());
-            CollectionAssert.AreEqual(new[] { "Prologue", "Act I" }, GameRules.Chapters.Select(c => c.Name).ToArray());
+            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude" }, GameRules.Chapters.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { "Prologue", "Act I", "Interlude" }, GameRules.Chapters.Select(c => c.Name).ToArray());
         }
 
         [Test]
@@ -54,14 +54,15 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Stage_list_has_the_ten_stages_in_play_order_with_unique_ids()
+        public void Stage_list_has_the_eleven_stages_in_play_order_with_unique_ids()
         {
             var ids = GameRules.Stages.Select(s => s.Id).ToArray();
-            Assert.AreEqual(10, ids.Length);
-            Assert.AreEqual(10, ids.Distinct().Count());
+            Assert.AreEqual(11, ids.Length);
+            Assert.AreEqual(11, ids.Distinct().Count());
             Assert.AreEqual("prologue.1", ids[0]);
             Assert.AreEqual("act1.stretch1", ids[1]);
             Assert.AreEqual("act1.boss", ids[9]);
+            Assert.AreEqual("interlude.spar", ids[10], "SAN-158");
         }
 
         [Test]
@@ -148,14 +149,18 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Beating_Raikon_leaves_nothing_left_to_play_in_this_scope()
+        public void Beating_Raikon_opens_the_Interlude_spar_and_the_spar_leaves_nothing_left_to_play_in_this_scope()
         {
             var s = Fresh();
             ClearUpTo(s, "act1.boss");
             var clear = GameRules.MarkStageCleared(s, "act1.boss");
-            Assert.IsNull(clear.Next);
-            Assert.IsNull(GameRules.NextStage(s));
+            Assert.AreEqual("interlude.spar", clear.Next, "SAN-158: the Interlude follows Raikon");
+            Assert.AreEqual("interlude.spar", GameRules.NextStage(s));
             Assert.IsTrue(GameRules.IsChapterComplete(s, "act1"));
+            var spar = GameRules.MarkStageCleared(s, "interlude.spar");
+            Assert.IsNull(spar.Next);
+            Assert.IsNull(GameRules.NextStage(s));
+            Assert.IsTrue(GameRules.IsChapterComplete(s, "interlude"));
         }
     }
 }

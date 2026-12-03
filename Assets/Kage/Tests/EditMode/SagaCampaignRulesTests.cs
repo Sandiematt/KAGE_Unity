@@ -16,6 +16,7 @@ namespace Kage.Tests
         static readonly string[] Order =
         {
             "prologue.1", "act1.stretch1", "act1.sub1", "act1.stretch2", "act1.sub2", "act1.stretch3", "act1.sub3", "act1.stretch4", "act1.sub4", "act1.boss",
+            "interlude.spar",       // SAN-158
         };
 
         string dir;
@@ -41,6 +42,7 @@ namespace Kage.Tests
         [TestCase("act1.sub3", StageWorldKind.SubBoss)]
         [TestCase("act1.sub4", StageWorldKind.SubBoss)]
         [TestCase("act1.boss", StageWorldKind.Boss)]
+        [TestCase("interlude.spar", StageWorldKind.Spar)]
         public void A_stage_is_played_in_the_world_its_kind_says(string stage, StageWorldKind kind)
         {
             Assert.AreEqual(kind, GameRules.WorldKindOf(stage));
@@ -74,6 +76,7 @@ namespace Kage.Tests
         [TestCase("act1.sub3", "hisame")]
         [TestCase("act1.sub4", "shiden")]
         [TestCase("act1.boss", "raikon")]
+        [TestCase("interlude.spar", "young_rem")]
         public void A_stage_plays_the_squad_the_JS_data_names(string stage, params string[] foes)
         {
             CollectionAssert.AreEquivalent(foes, GameRules.StageFoeIds(stage).ToArray());
@@ -159,11 +162,13 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.Owns(saved, GearKind.Armors, "shiden_yoroi"), "Shiden");
             Assert.IsFalse(GameRules.Owns(saved, GearKind.Weapons, "raiko_no_tachi"), "Raikon's blade is withheld for now");
 
-            // coins and gems of ten B-rated first clears at chapter tier 1: 115 per stretch (five), 255 per sub-boss (four), 395 for the boss
+            // coins and gems of ten B-rated first clears at chapter tier 1: 115 per stretch (five), 255 per sub-boss (four), 395 for the boss;
+            // the Interlude spar pays nothing (SAN-158)
             Assert.AreEqual(250 + 5 * 115 + 4 * 255 + 395, saved.coins, "coins");
             Assert.AreEqual(5 + 4 * 2 + 5, saved.gems, "gems: 2 per sub-boss, 5 for the boss, on the 5 to start");
-            Assert.AreEqual(10, saved.cleared.Count(kv => kv.Value));
+            Assert.AreEqual(11, saved.cleared.Count(kv => kv.Value), "ten Prologue and Act I stages and the spar");
             Assert.AreEqual(1, saved.defeated["act1.boss"]);
+            Assert.IsFalse(saved.defeated.ContainsKey("interlude.spar"), "the spar has no winner");
         }
     }
 }

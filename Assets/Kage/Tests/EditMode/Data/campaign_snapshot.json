@@ -1,5 +1,5 @@
 {
-  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate.",
+  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate. SAN-158 appended the Interlude chapter and its spar by hand from the JS data (10-data.js, the interlude chapter), as the campaign grew past Act I.",
   "chapters": [
     {
       "id": "prologue",
@@ -29,6 +29,17 @@
         "act1.stretch4",
         "act1.sub4",
         "act1.boss"
+      ]
+    },
+    {
+      "id": "interlude",
+      "name": "Interlude",
+      "title": "Brothers",
+      "jsTitle": "Brothers",
+      "place": "A memory of the training yard",
+      "diff": 1,
+      "stages": [
+        "interlude.spar"
       ]
     }
   ],
@@ -549,6 +560,23 @@
         "before": "act1.raikon.before",
         "after": null,
         "defeat": "act1.raikon.defeat"
+      }
+    },
+    {
+      "id": "interlude.spar",
+      "kind": "spar",
+      "chapter": "interlude",
+      "name": "The Spar",
+      "jsName": "The Spar",
+      "location": "TrainingYard",
+      "enemy": "young_rem",
+      "foe": "Rem",
+      "foeTitle": "Young Rem",
+      "reward": null,
+      "jsScenes": {
+        "before": "interlude.spar.before",
+        "after": "interlude.spar.after",
+        "defeat": null
       }
     }
   ]

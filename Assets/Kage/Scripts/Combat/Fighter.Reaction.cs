@@ -156,7 +156,7 @@ namespace Kage
             {
                 // ground hit: damage and a jolt, but no re-launch (prevents infinite down-loops)
                 _otgHits++;
-                health = Mathf.Max(0f, health - info.dmg);
+                health = Mathf.Max(healthFloor, health - info.dmg);
                 CleanHitPosture(info);
                 rig.Flash(Color.white, 0.8f, 14f);
                 JoltSoftParts(info, 0.5f);
@@ -166,7 +166,7 @@ namespace Kage
                 return HitResult.Hit;
             }
 
-            health = Mathf.Max(0f, health - info.dmg);
+            health = Mathf.Max(healthFloor, health - info.dmg);
             meter = Mathf.Min(100f, meter + (3f + info.dmg * 0.3f) * RageMul);
             CleanHitPosture(info, _hitCounter ? ParryT.counterPostureMul : 1f);
             rig.Flash(Color.white, 0.95f, 14f);
@@ -286,6 +286,7 @@ namespace Kage
                 GameFeel.ImpactFrame(new Color(0.07f, 0.015f, 0.035f, 0.92f), 3f / 60f);
                 CombatAudio?.Play("combat_ko", SfxKind.KO);
             }
+            if (Has(CharacterFlags.AshDissolve)) AshDissolve.Begin(this);         // a Hollow goes to violet ash (SAN-159): the rig fades, motes lift off it
             ctx?.Events.Publish(CombatEvent.KnockedOut(ctx.Clock.Frame, info.attacker, this, info.moveId, info.contact, impulse));
             onKO?.Invoke(this);
         }

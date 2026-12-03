@@ -230,7 +230,7 @@ namespace Kage
             else if (res == HitResult.Blocked && tf != null && info.w.sword && s.guardCrushChip > 0f)
             {
                 // the cleaver crushes through the guard: more chip, a harder shove, sparks of the guard giving way
-                tf.health = Mathf.Max(1f, tf.health - Mathf.Ceil(info.dmg * s.guardCrushChip));
+                tf.health = Mathf.Max(Mathf.Max(1f, tf.healthFloor), tf.health - Mathf.Ceil(info.dmg * s.guardCrushChip));
                 tf.Knock(new Vector2(tf.KnockVelocity(new Vector2(info.kb.x * 0.55f * s.guardCrushPush + Mathf.Sign(info.kb.x) * 0.8f, 0f)).x, tf.rb.linearVelocity.y));
                 Vfx.I?.GuardCrush(info.contact, new Vector2(facing, 0f));
                 if (PresentsCombat) CombatAudio?.Play("wpn_onikiri_guard_crush");

@@ -16,21 +16,31 @@ namespace Kage
         /// <summary>Seconds a round lasts; 0 = no clock.</summary>
         public readonly float Timer;
 
-        public FightFormat(string name, int roundsToWin, float timer) { Name = name; RoundsToWin = roundsToWin; Timer = timer; }
+        /// <summary>
+        /// The spar's threshold (SAN-158): a health fraction nobody falls below (no knock-out) and at which the round is interrupted with no
+        /// winner. 0 = an ordinary fight.
+        /// </summary>
+        public readonly float InterruptAt;
+
+        public FightFormat(string name, int roundsToWin, float timer, float interruptAt = 0f) { Name = name; RoundsToWin = roundsToWin; Timer = timer; InterruptAt = interruptAt; }
 
         public bool HasClock => Timer > 0f;
         public bool HasRounds => RoundsToWin > 1;
+        /// <summary>The spar format: nobody is knocked out, and the round ends interrupted (JS fightFormat 'spar', <c>preventKO</c>).</summary>
+        public bool Interrupts => InterruptAt > 0f;
 
         public static readonly FightFormat Duel = new("duel", 2, 60f);
         public static readonly FightFormat Boss = new("boss", 1, 0f);
         public static readonly FightFormat Stretch = new("stretch", 1, 0f);
+        /// <summary>The Interlude spar (SAN-158): one round on the JS 45 s clock, no knock-out, interrupted at 30% health for either side or at the clock.</summary>
+        public static readonly FightFormat Spar = new("spar", 1, (float)Rules.GameRules.SparTimer, (float)Rules.GameRules.SparInterruptAt);
 
         /// <summary>The format a fight against this foe uses: boss when the character has phases (<see cref="CharacterDef.bossId"/>), else the duel.</summary>
         public static FightFormat For(CharacterDef foe) => foe != null && foe.bossId != null ? Boss : Duel;
     }
 
-    /// <summary>Why a round ended.</summary>
-    public enum RoundEnd { KnockOut, TimeUp, Draw }
+    /// <summary>Why a round ended. <see cref="Interrupted"/>: the spar was stopped (SAN-158), with no winner.</summary>
+    public enum RoundEnd { KnockOut, TimeUp, Draw, Interrupted }
 
     /// <summary>How a round ended: <see cref="Winner"/> is null for a draw.</summary>
     public readonly struct RoundOutcome
@@ -79,6 +89,10 @@ namespace Kage
         /// <summary>The match's winner, once <see cref="State"/> is <see cref="Stage.MatchOver"/>.</summary>
         public Fighter MatchWinner { get; private set; }
         public bool Over => State == Stage.MatchOver;
+        /// <summary>The spar was stopped (SAN-158): the round ended <see cref="RoundEnd.Interrupted"/> and the match has no winner.</summary>
+        public bool Interrupted { get; private set; }
+        /// <summary>Seconds of fight on the round's clock so far (0 for a format with no clock).</summary>
+        public float Elapsed => Format.HasClock ? Format.Timer - TimeLeft : 0f;
         public bool Group => _foes.Count > 1;
         Fighter Lead => _foes[0];
 
@@ -118,9 +132,16 @@ namespace Kage
             _beatShown = false;
             _beatSilent = !titleCardSound;
             RoundWinner = null;
+            Interrupted = false;
             State = Stage.Intro;
             StateTime = 0f;
             TimeLeft = Format.Timer;
+            // the spar: nobody's health falls below the interrupt threshold, so nobody is ever knocked out (JS preventKO)
+            if (Format.Interrupts)
+            {
+                _player.healthFloor = _player.maxHealth * Format.InterruptAt;
+                foreach (var f in _foes) f.healthFloor = f.maxHealth * Format.InterruptAt;
+            }
             RoundStarting?.Invoke();
         }
 
@@ -146,18 +167,19 @@ namespace Kage
                     }
                     break;
                 case Stage.Fight:
-                    if (Format.HasClock)
+                    if (Format.HasClock) TimeLeft = Mathf.Max(0f, TimeLeft - scaledDt);
+                    if (Format.Interrupts)
                     {
-                        TimeLeft -= scaledDt;
-                        if (TimeLeft <= 0f) TimeUp();
+                        if (SparOver()) Interrupt();
                     }
+                    else if (Format.HasClock && TimeLeft <= 0f) TimeUp();
                     break;
                 case Stage.RoundOver:
                     var w = RoundWinner;
                     if (StateTime > BowTime && w != null && w.state != FState.Victory && w.Grounded && !w.Busy) w.Win();
                     if (StateTime > RoundOverTime)
                     {
-                        if (_player.roundsWon >= Format.RoundsToWin || Lead.roundsWon >= Format.RoundsToWin) EndMatch();
+                        if (Interrupted || _player.roundsWon >= Format.RoundsToWin || Lead.roundsWon >= Format.RoundsToWin) EndMatch();
                         else { Round++; StartRound(); }
                     }
                     break;
@@ -179,6 +201,24 @@ namespace Kage
             foreach (var f in _foes) f.controlEnabled = false;
             if (Group && loser == _player) foreach (var f in _foes) if (f.state != FState.KO) { winner = f; break; }   // a foe still standing takes the bow
             EndRound(new RoundOutcome(RoundEnd.KnockOut, winner));
+        }
+
+        /// <summary>Takashi's call (<see cref="Rules.GameRules.SparInterrupted"/>): either side at the threshold, or the clock run out.</summary>
+        bool SparOver()
+        {
+            float Frac(Fighter f) => f.health / Mathf.Max(1e-3f, f.maxHealth);
+            float foes = 1f;
+            foreach (var f in _foes) foes = Mathf.Min(foes, Frac(f));
+            return Rules.GameRules.SparInterrupted(Frac(_player), foes, Elapsed);
+        }
+
+        /// <summary>The spar is stopped: everyone is held, the round ends with no winner, and the match after it (SAN-158).</summary>
+        void Interrupt()
+        {
+            Interrupted = true;
+            _player.controlEnabled = false;
+            foreach (var f in _foes) f.controlEnabled = false;
+            EndRound(new RoundOutcome(RoundEnd.Interrupted, null));
         }
 
         void TimeUp()
@@ -215,11 +255,12 @@ namespace Kage
         {
             State = Stage.MatchOver;
             StateTime = 0f;
-            MatchWinner = _player.roundsWon >= Format.RoundsToWin ? _player : (Fighter)Lead;
+            MatchWinner = Interrupted ? null : _player.roundsWon >= Format.RoundsToWin ? _player : (Fighter)Lead;
             if (_stageId != null)
             {
                 int frame = _ctx.Clock.Frame;
-                _ctx.Events.Publish(MatchWinner == _player ? CombatEvent.StageCleared(frame, _stageId) : CombatEvent.StageFailed(frame, _stageId));
+                // an interrupted spar has no winner but clears its stage (SAN-158)
+                _ctx.Events.Publish(Interrupted || MatchWinner == _player ? CombatEvent.StageCleared(frame, _stageId) : CombatEvent.StageFailed(frame, _stageId));
             }
             MatchEnded?.Invoke(MatchWinner);
         }

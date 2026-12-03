@@ -22,6 +22,8 @@ namespace Kage.Rules
         GateBridge,
         /// <summary>Act II: the district rebuilt from stored memories — violet-sepia skyline, ghost buildings and memory tiles.</summary>
         CityOfEchoes,
+        /// <summary>The Interlude spar (SAN-158): Takashi's training yard as the brothers remember it, drawn as a memory.</summary>
+        TrainingYard,
     }
 
     /// <summary>
@@ -40,6 +42,7 @@ namespace Kage.Rules
             Location.MilitaryArchive => "The Ruined Military Archive",
             Location.GateBridge => "The Gate Bridge",
             Location.CityOfEchoes => "The City of Echoes",
+            Location.TrainingYard => "The Training Yard",
             _ => l.ToString(),
         };
 

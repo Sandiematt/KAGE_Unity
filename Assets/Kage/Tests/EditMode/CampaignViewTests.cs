@@ -14,12 +14,75 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_map_covers_the_prologue_and_act_one_in_story_order()
+        public void The_map_covers_the_prologue_act_one_and_the_interlude_in_story_order()
         {
             var v = View(GameRules.DefaultSave(false));
-            CollectionAssert.AreEqual(new[] { "prologue", "act1" }, v.Chapters.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude" }, v.Chapters.Select(c => c.Id).ToArray());
             Assert.AreEqual("The Man With No Past", v.Chapters[0].Title, "the screenplay's title (SAN-134)");
             Assert.AreEqual("The Missing Brother", v.Chapters[1].Title);
+            Assert.AreEqual("Brothers", v.Chapters[2].Title, "SAN-158");
+        }
+
+        // ---------------------------------------------------------------- the Interlude (SAN-158)
+
+        static SaveData ActOneCleared()
+        {
+            var save = GameRules.DefaultSave(false);
+            foreach (var st in GameRules.Stages) { GameRules.MarkStageCleared(save, st.Id); if (st.Id == "act1.boss") break; }
+            return save;
+        }
+
+        [Test]
+        public void The_interlude_is_one_large_slot_marked_with_the_younger_brother_glyph()
+        {
+            var v = View(ActOneCleared(), "interlude");
+            Assert.AreEqual(1, v.Stages.Length);
+            var slot = v.Stages[0];
+            Assert.AreEqual("interlude.spar", slot.Id);
+            Assert.AreEqual("spar", slot.Kind);
+            Assert.AreEqual("弟", slot.Glyph);
+            Assert.IsTrue(slot.Big, "drawn large, like a stretch (JS: stretch, spar and scene nodes are big)");
+            Assert.AreEqual("The Spar", slot.Label);
+            Assert.AreEqual(StageState.Open, slot.State);
+            Assert.IsTrue(slot.IsNext);
+            Assert.AreEqual("Memory spar · Next", slot.TypeLine);
+        }
+
+        [Test]
+        public void The_interlude_slot_is_locked_until_raikon_falls()
+        {
+            var v = View(GameRules.DefaultSave(false), "interlude");
+            Assert.AreEqual(StageState.Locked, v.Stages[0].State);
+            Assert.AreEqual(ChapterState.Locked, v.Chapters[2].State);
+            Assert.AreEqual(ChapterState.Open, View(ActOneCleared(), "interlude").Chapters[2].State);
+        }
+
+        [Test]
+        public void The_spar_card_names_young_rem_and_pays_nothing()
+        {
+            var card = View(ActOneCleared(), "interlude").Card;
+            Assert.AreEqual("interlude.spar", card.StageId);
+            Assert.AreEqual("The Spar", card.Title);
+            Assert.AreEqual("Interlude · Memory spar", card.KindLine);
+            StringAssert.StartsWith("Rem, Young Rem.", card.Description);
+            Assert.AreEqual("Fight", card.Action);
+            Assert.IsTrue(card.CanStart);
+            Assert.AreEqual(0, card.Coins);
+            Assert.AreEqual(0, card.Gems);
+            Assert.IsEmpty(card.Spoils);
+            Assert.IsNull(card.BossArt);
+        }
+
+        [Test]
+        public void Every_other_slot_keeps_its_glyph()
+        {
+            var v = View(GameRules.DefaultSave(true), "act1");
+            Assert.AreEqual("I", v.Stages[0].Glyph, "a stretch shows its numeral");
+            Assert.AreEqual("鬼", v.Stages[1].Glyph, "a sub-boss its oni");
+            Assert.AreEqual("戦", v.Stages[8].Glyph, "the boss its crossed swords");
+            Assert.IsTrue(v.Stages[0].Big);
+            Assert.IsFalse(v.Stages[1].Big);
+            Assert.IsFalse(v.Stages[8].Big);
         }
 
         [Test]
@@ -81,6 +144,8 @@ namespace Kage.Tests
             Assert.AreEqual(2, v.Chapters[1].Done);
             Assert.AreEqual(9, v.Chapters[1].Total);
             Assert.AreEqual(1, v.Chapters[0].Done);
+            Assert.AreEqual(1, v.Chapters[2].Total, "the Interlude is its one spar (SAN-158)");
+            Assert.AreEqual(0, v.Chapters[2].Done);
         }
 
         [Test]

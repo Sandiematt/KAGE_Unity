@@ -86,7 +86,7 @@ namespace Kage
             int dl = (int)Mathf.Clamp(ch.Diff + (foe != null && foe.Type == "boss" ? 1 : 0), 0, 4);
             int lit = Mathf.Clamp(dl, 1, 3);
             string[] labels = { "Calm", "Tense", "Fierce", "Brutal", "Mythic" };
-            string kind = stretch ? "Stretch" : stage.Kind == "boss" ? "Boss" : "Sub-boss";
+            string kind = stretch ? "Stretch" : stage.Kind == "boss" ? "Boss" : stage.Kind == StageKind.Spar ? "Memory spar" : "Sub-boss";
             string eyeText = (ch.Name + " · " + kind + " · " + labels[dl]).ToUpperInvariant();
             var eye = Ui.Label(Root, eyeText, UiFont.Title, 15, Ui.Hot, 956, 108, 580, 24, TextAnchor.MiddleRight, 3.6f);
             Soften(eye);

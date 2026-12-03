@@ -28,6 +28,10 @@ namespace Kage
         public string Label;
         /// <summary>The small line under the label ("Stretch", "Main boss", "Stretch · Next"), or empty.</summary>
         public string TypeLine;
+        /// <summary>What the slot's diamond shows (JS renderCampaign): a stretch its numeral, a sub-boss 鬼, the boss 戦, the spar 弟 (SAN-158).</summary>
+        public string Glyph;
+        /// <summary>Drawn large and never with a lock (JS: stretch and spar nodes are big).</summary>
+        public bool Big;
     }
 
     /// <summary>The stage card on the right of the map: what the selected stage is, what it pays and whether it can be started.</summary>
@@ -82,6 +86,7 @@ namespace Kage
                 case "stretch": return "Stretch";
                 case "subboss": return "Sub-boss";
                 case "boss": return "Main boss";
+                case "spar": return "Memory spar";
                 default: return kind;
             }
         }
@@ -132,13 +137,16 @@ namespace Kage
                 var state = GameRules.IsStageComplete(save, st.Id) ? StageState.Cleared
                     : GameRules.IsStageUnlocked(save, st.Id) ? StageState.Open : StageState.Locked;
                 bool isNext = st.Id == next;
-                string typeLine = isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : st.Kind == "stretch" ? "Stretch" : "";
+                bool big = st.Kind == StageKind.Stretch || st.Kind == StageKind.Spar;
+                string typeLine = isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : big ? KindName(st.Kind) : "";
                 v.Stages[i] = new StageView
                 {
                     Id = st.Id, Name = st.Name, Kind = st.Kind, Number = n, State = state, IsNext = isNext,
                     Selected = st.Id == selected.Id,
                     Label = st.Name,      // the screenplay's name (SAN-134): never "Sub-boss I"
                     TypeLine = typeLine,
+                    Big = big,
+                    Glyph = st.Kind == StageKind.Boss ? "戦" : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
                 };
             }
 
