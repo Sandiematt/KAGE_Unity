@@ -97,3 +97,8 @@ public sealed class KasaneStyle : FoeStyle
 - The four sub-boss styles share one reader, so "mashing", "a cut he keeps using" and "the parry on the beat" mean the same in every fight and are tested once.
 - A style can only do what the input interface can: no teleports, no state writes. A JS move a style needs that Unity lacks becomes an ability (ADR-0008), not a style trick.
 - `AIInputSource.StyleRulesFired`, `LastStyleRule`, `StyleDecisionsAsked` and `Reader` are public for tests; nothing in play reads them.
+
+## Young Rem's style (SAN-160)
+
+`YoungRemStyle` (Roster/YoungRemStyle.cs, registered for `young_rem`) is the first style built on the layer and needed no new hook. Four rules, asked in this order: Kage airborne within 2.2 m (Iai Draw, the rising cut, 0.8); the family form from 1.4 to 3.2 m (dash, Iai Draw, Rising Moon, a jump, the air cut; 0.6, 150-frame cooldown); two light cuts within 1.5 m (jab into cross, 0.5); a skip back 18 frames (0.2). He is no sub-boss: no rule asks the reader about Kage and `ReadBlow` stays `Pass`, so the shared AI answers Kage's blows as it does for any foe. A style string's ordered steps are gated on the fighter being free, so a `Press` after a dash is pressed at once and replaces the first press in the buffer: put a `Wait` between a dash-started cut and its chain press.
+
