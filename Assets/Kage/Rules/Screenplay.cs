@@ -20,6 +20,8 @@ namespace Kage.Rules
         MilitaryArchive,
         /// <summary>Raikon: the stone bridge in the rain before the iron gates.</summary>
         GateBridge,
+        /// <summary>Act II: the district rebuilt from stored memories — violet-sepia skyline, ghost buildings and memory tiles.</summary>
+        CityOfEchoes,
     }
 
     /// <summary>
@@ -37,6 +39,7 @@ namespace Kage.Rules
             Location.ArchiveOutskirts => "The Archive Outskirts",
             Location.MilitaryArchive => "The Ruined Military Archive",
             Location.GateBridge => "The Gate Bridge",
+            Location.CityOfEchoes => "The City of Echoes",
             _ => l.ToString(),
         };
 
