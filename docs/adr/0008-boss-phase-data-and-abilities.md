@@ -272,6 +272,29 @@ Raikon follows the sub-bosses' recipe, with three phases and no sub-boss's reduc
 
 Two conversions exist: Garan's `postureMul = gb / (JS damage x 1.3)` and Hisame's (shared by Shiden): a `gb` takes the same share of Kage's posture as of the JS guard (out of 100). Hisame's is the rule to keep, because a guard that holds in the JS holds here. They agree for blows that break a guard (Storm Fist, Vanguard Break) and differ for Garan's Tsuppari palms, which are about 1.6 times heavier than the shared rule gives (3.08 against 1.92). `postureMul` is written into each ability's hit windows and no per-character multiplier covers posture, so SAN-110 did not change it (its scope is the health scale and per-character multipliers). Moving Garan to `HisameAbilities.PostureMul` is a three-line change in `GaranAbilities`, left to the owner.
 
+## Notes from the implementation (SAN-163, Tsugumi)
+
+Tsugumi keeps the generated agile profile, weapon and stats. Her posture is a sub-boss bar of 80 divided by her JS poise of 1.2. Her ash haori, satchel and vial-hung Hakobi-gasa come from the JS character art. The twin family draws her paired Courier Kunai.
+
+| Phase | Opens at | Abilities |
+|---|---|---|
+| Delivery | Full health | Courier Step, Courier's Fan, Dash Cut and Rising Knife |
+| Return to Sender | Half health | Adds the lunge, plays it on entry and applies the berserk cooldown multiplier of 0.7 |
+
+She carries rung one of the Act II ladder (`ActTwoSubBossLadder.Tsugumi`, SAN-162) the way the Act I sub-bosses carry theirs: `Apply` on her character (walk and run speed, run-in distance, AI skill) and on her two phases (attack speed, damage, cooldowns, the Phase 2 speed-up), and the rung's chain chance and beat on her one string, the fan followed in with the dash cut or the lunge. Phase 2's cooldowns are the rung's 0.68 times berserk's 0.7. Her stage slot and bot time-to-kill tuning are not done yet.
+
+Courier Step and the lunge keep their JS ability slots. Courier Step uses the exported reduced Smoke Step cooldown, range, chance, damage conversion and 30-frame tell. Its dash passes through Kage and covers a retreat. The second phase queues its lunge through the existing phase entry move.
+
+Courier's Fan throws at frames 24, 34 and 51. The high and middle knife take a standing guard or a well-timed dodge. A perfect dodge is spent on one knife (ADR-0004), so the forward dash through the first knife is answered by cutting her out of the fan in the slowed world before the middle knife leaves her hand; standing in front of her after the dash takes the other two point-blank. The low knife follows after time to jump out of the preceding blockstun. Three ordinary projectiles carry their own hit levels and share a visible knife mesh. The ability cues have empty handlers.
+
+The foe style uses ADR-0012's reader and existing rules. It backs out to throwing range and follows the fan with a dash cut, or a phase-two lunge when the cut is cooling. It starts the rising knife on a nearby jump, answers a dash on sight, grabs under a held guard and uses the three-cut twin string when posture is failing. It steps aside on the hit beat of an unfamiliar cut and parries a read flurry or repeat.
+
+### Sayo, the Quiet Hand (SAN-164)
+
+Sayo carries a short Quiet Kodachi on the katana family. Clearing her City of Echoes stage (`act2.sub2`) opens The Two-Ended Bridge (`act2.stretch3`). The stage has no gear reward. Quiet Hand uses Half Fang's exported wind-up, rush speed and damage pair. Slow Hand holds the blade low until frame 38. Contact with flesh or guard starts the overhead. Its overhead hit window carries `unguardable`, so a fresh parry still catches it. Pocket Cuts checks the guard button after the second cut before committing to the low return. Dash Cut closes distance and Rising Cut catches a jump.
+
+At half health Second Hand enables Counter Stance and the aggressive phase flag. Both phases use the Sayo rung for attack rate, damage, cooldown and ability strings. Her timed parries answer through the style hook in ADR-0012. Counter Stance uses its own front-only counter window. Both answers draw the same critical Kaeshi cut.
+
 ## Kasane, the Ledger Warden (SAN-166)
 
 Kasane guards the last playable street in the City of Echoes (`act2.sub4`). His boss profile, throw immunity and two phases come from the JS enemy row. Rung four of the Act II ladder applies to his footwork, both phases and their ability strings. In **The Ledger** he holds the end of the chain, answers a held guard with the overhead sickle hook and throws the short weight into a flurry. At half health **Balanced Accounts** adds Ledger Step, his crossing cut, and turns the boss profile aggressive.

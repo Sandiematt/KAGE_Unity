@@ -19,6 +19,8 @@ namespace Kage
         {
             switch (characterId)
             {
+                case Sayo.Id:
+                    return Legs(-22f, 14f).HandF(0.32f, 0.53f).Blade(-155f).HandN(0.30f, 0.51f, -12f);
                 case Kuroe.Id:
                     // the brush-staff planted upright beside her near knee, her hand high on it; the other hand on her knee
                     return Legs(-26f, 18f).HandF(0.34f, 0.74f).Blade(92f).HandN(0.32f, 0.5f, -20f);
@@ -33,6 +35,9 @@ namespace Kage
                 case Shiden.Id:
                     // his blade planted point down beside his knee, both hands on the hilt, leaning on it to stay up
                     return Legs(-22f, 14f).HandF(0.42f, 0.92f).Blade(-90f).Grip();
+                case Tsugumi.Id:
+                    // One knife by her planted knee, the other lowered beside the satchel.
+                    return Legs(-28f, 17f).Dual().HandF(0.35f, 0.47f).Blade(-48f).HandN(0.06f, 0.39f).BladeN(-78f);
                 case Raikon.Id:
                     // his own kneel from the Ascendant's fall: the sword planted ahead, leaning on it
                     return Legs(-40f, 30f).HandF(0.5f, 0.45f).Blade(-70f).Grip();

@@ -118,6 +118,7 @@ namespace Kage
             if (_defs != null) return;
             _defs = new Dictionary<string, BossDef>();
             // ---- one line per tuned boss ----
+            Register(Sayo.Boss());
             Register(FootmanBoss.Boss());          // the test boss (SAN-102)
             Register(Kuroe.Boss());                // Kuroe: Bōjutsu calligraphy ink kit + Raikon's Thunder Redaction
             Register(Garan.Boss());                // Garan: Karate · Sumō kit + broken vanguard lightning (SAN-104)
@@ -125,6 +126,7 @@ namespace Kage
             Register(Shiden.Boss());               // Shiden: Hōzōin-ryū sōjutsu kit + Vanguard Raijin Arc (SAN-106)
             Register(Kasane.Boss());
             Register(Raikon.Boss());               // Raikon: the Lightning Ascendant's three phases and the Final Overload
+            Register(Tsugumi.Boss());              // Tsugumi: Delivery and Return to Sender (SAN-163)
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

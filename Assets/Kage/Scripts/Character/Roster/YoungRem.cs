@@ -7,7 +7,7 @@ namespace Kage
     /// damage 0.9, speed 1.12, the agile archetype, the bokken, build scale 0.84). He fights with Kage's own katana moves (the katana family,
     /// as the JS "family form" runs them) at his faster move rate: the JS form's <c>rem</c> tempo, 0.72 of each cut's start-up and recovery,
     /// so a playback rate of 1 / 0.72. His posture is a regular foe's 60 filled 1.5 times as fast (JS poise 1.5: "a boy: his posture goes
-    /// quickly"). Look: <see cref="YoungPartSet"/> with his violet sash and band over lower, swept hair. No fighting style yet (A2-04).
+    /// quickly"). Look: <see cref="YoungPartSet"/> with his violet sash and band over lower, swept hair. His fighting style is <see cref="YoungRemStyle"/> (SAN-160).
     /// </summary>
     public static class YoungRem
     {

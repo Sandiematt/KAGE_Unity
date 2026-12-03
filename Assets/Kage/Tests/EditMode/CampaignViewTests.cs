@@ -206,6 +206,32 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Tsugumis_campaign_card_names_her_and_has_no_gear_spoils()
+        {
+            var save = GameRules.SetDevMode(GameRules.DefaultSave(false), true);
+            var card = View(save, "act2", "act2.sub1").Card;
+            Assert.AreEqual("Tsugumi, the Memory Courier", card.Title);
+            Assert.AreEqual("Tsugumi", card.FoeName);
+            Assert.AreEqual("the Memory Courier", card.FoeTitle);
+            Assert.AreEqual(Tsugumi.Id, card.PortraitFoe);
+            Assert.IsTrue(card.CanStart);
+            Assert.IsEmpty(card.Spoils);
+        }
+
+        [Test]
+        public void Sayos_campaign_card_names_her_and_has_no_gear_spoils()
+        {
+            var save = GameRules.SetDevMode(GameRules.DefaultSave(false), true);
+            var card = View(save, "act2", "act2.sub2").Card;
+            Assert.AreEqual("Sayo, the Quiet Hand", card.Title);
+            Assert.AreEqual("Sayo", card.FoeName);
+            Assert.AreEqual("the Quiet Hand", card.FoeTitle);
+            Assert.AreEqual(Sayo.Id, card.PortraitFoe);
+            Assert.IsTrue(card.CanStart);
+            Assert.IsEmpty(card.Spoils);
+        }
+
+        [Test]
         public void A_sub_boss_card_names_the_foe_and_its_title()
         {
             var save = GameRules.SetDevMode(GameRules.DefaultSave(false), true);

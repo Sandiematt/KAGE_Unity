@@ -57,13 +57,13 @@ namespace Kage.Tests
             Assert.AreEqual("akari", ch.BossArt);
 
             CollectionAssert.AreEqual(
-                new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" },
+                new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" },
                 ch.Stages.Select(s => s.Id).ToArray());
             CollectionAssert.AreEqual(
-                new[] { "The Repeating Street", "Lantern Row", "The Two-Ended Bridge", "The Unfinished Ward", "Kasane, the Ledger Warden", "Akari" },
+                new[] { "The Repeating Street", "Tsugumi, the Memory Courier", "Lantern Row", "Sayo, the Quiet Hand", "The Two-Ended Bridge", "The Unfinished Ward", "Kasane, the Ledger Warden", "Akari" },
                 ch.Stages.Select(s => s.Name).ToArray());
             CollectionAssert.AreEqual(
-                new[] { StageKind.Stretch, StageKind.Stretch, StageKind.Stretch, StageKind.Stretch, StageKind.SubBoss, StageKind.Boss },
+                new[] { StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.Stretch, StageKind.SubBoss, StageKind.Boss },
                 ch.Stages.Select(s => s.Kind).ToArray());
 
             foreach (var st in ch.Stages)
@@ -72,7 +72,7 @@ namespace Kage.Tests
                 Assert.IsNull(st.Reward, st.Id + ": no gear rewards in SAN-161");
             }
             Assert.IsTrue(GameRules.Stage("act2.boss").ComingSoon);
-            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
                 Assert.IsFalse(GameRules.Stage(id).ComingSoon, id);
         }
 
@@ -240,16 +240,16 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.IsStageUnlocked(s, "act2.stretch1"));
             Assert.IsFalse(GameRules.IsStageUnlocked(s, "act2.stretch2"));
 
-            string[] stages = { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.sub4" };
-            for (int i = 0; i < stages.Length; i++)
+            string[] playable = { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" };
+            for (int i = 0; i < playable.Length; i++)
             {
-                for (int j = 0; j < stages.Length; j++)
-                    Assert.AreEqual(j <= i, GameRules.IsStageUnlocked(s, stages[j]), $"before {stages[i]}: {stages[j]}");
+                for (int j = 0; j < playable.Length; j++)
+                    Assert.AreEqual(j <= i, GameRules.IsStageUnlocked(s, playable[j]), $"before {playable[i]}: {playable[j]}");
 
-                var o = GameRules.CompleteStage(s, stages[i], Win());
-                Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, stages[i]);
-                string expectedNext = i + 1 < stages.Length ? stages[i + 1] : null;
-                Assert.AreEqual(expectedNext, o.Next, "frontier after " + stages[i]);
+                var o = GameRules.CompleteStage(s, playable[i], Win());
+                Assert.IsTrue(o.Win && o.FirstClear && !o.Rejected, playable[i]);
+                string expectedNext = i + 1 < playable.Length ? playable[i + 1] : null;
+                Assert.AreEqual(expectedNext, o.Next, "frontier after " + playable[i]);
             }
             Assert.IsNull(GameRules.NextStage(s), "Akari is never the next playable stage");
         }
@@ -258,7 +258,7 @@ namespace Kage.Tests
         public void Clearing_Kasane_exhausts_the_playable_stages_and_keeps_Akari_locked_even_in_dev_mode()
         {
             var s = InterludeCleared();
-            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
                 GameRules.MarkStageCleared(s, id);
 
             Assert.AreEqual(Kasane.Id, GameRules.Stage("act2.sub4").Enemy);
@@ -314,9 +314,9 @@ namespace Kage.Tests
             Assert.AreEqual("The City of Echoes", v.Chapter.Title);
             Assert.AreEqual("Where the Hollows gather", v.Chapter.Place);
             Assert.AreEqual(ChapterState.Open, v.Chapter.State);
-            Assert.AreEqual(6, v.Stages.Length);
+            Assert.AreEqual(8, v.Stages.Length);
 
-            var slot = v.Stages[5];
+            var slot = v.Stages.Last();
             Assert.AreEqual("act2.boss", slot.Id);
             Assert.AreEqual(StageKind.Boss, slot.Kind);
             Assert.AreEqual(StageState.ComingSoon, slot.State);
@@ -357,14 +357,14 @@ namespace Kage.Tests
         public void Save_round_trip_keeps_the_roads_and_Kasane_and_rejects_Akari_clears()
         {
             var s = InterludeCleared();
-            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
                 GameRules.CompleteStage(s, id, Win());
             // Tampered clear/defeat on Akari must never survive normalisation.
             s.cleared["act2.boss"] = true;
             s.defeated["act2.boss"] = 1;
 
             var back = GameRules.NormalizeSave(GameRules.OpenSave(SaveSerializer.Serialize(s)).Save);
-            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
             {
                 Assert.IsTrue(GameRules.IsStageComplete(back, id), id + " cleared kept");
                 Assert.AreEqual(1, GameRules.DefeatedCount(back, id), id + " defeated kept");

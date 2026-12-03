@@ -210,9 +210,15 @@ namespace Kage
             if (self.ParriesMade < _parriesSeen) _parriesSeen = 0;          // a new round
             if (self.ParriesMade == _parriesSeen) return false;
             _parriesSeen = self.ParriesMade;
-            if (R() >= T.answerChance) return false;
+            var answer = Style?.AfterParry(View(self, self.opponent, dist));
+            if (answer == null && R() >= T.answerChance) return false;
             _plan.Clear(); _curLeft = 0; _think = 0;
             _guardFrames = 0; _parryTry = false; ParryAttempt = false; _parryWait = 0; _stance = false; _stanceRepress = 0;
+            if (answer != null)
+            {
+                PlayStyle(self, answer);
+                return true;
+            }
             Enqueue(Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)), 0, 0, Btn.None);
             if (!QuickAttack(dist)) Attack(self, dist);
             return true;

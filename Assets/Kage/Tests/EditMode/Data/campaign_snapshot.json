@@ -1,5 +1,5 @@
 {
-  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate. SAN-158 appended the Interlude chapter and its spar by hand from the JS data (10-data.js, the interlude chapter), as the campaign grew past Act I. SAN-161 appended Act II's four stretches and Akari's Coming soon slot by hand from the JS data (10-data.js, act2). SAN-166 inserted Kasane after the fourth stretch.",
+  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate. SAN-158 appended the Interlude chapter and its spar by hand from the JS data (10-data.js, the interlude chapter), as the campaign grew past Act I. SAN-161 appended Act II's four stretches and Akari's Coming soon slot by hand from the JS data (10-data.js, act2). SAN-164 inserted Sayo after Lantern Row; SAN-163 inserted Tsugumi after The Repeating Street; SAN-166 inserted Kasane after the fourth stretch.",
   "chapters": [
     {
       "id": "prologue",
@@ -51,7 +51,9 @@
       "diff": 2,
       "stages": [
         "act2.stretch1",
+        "act2.sub1",
         "act2.stretch2",
+        "act2.sub2",
         "act2.stretch3",
         "act2.stretch4",
         "act2.sub4",
@@ -654,6 +656,23 @@
       }
     },
     {
+      "id": "act2.sub1",
+      "kind": "subboss",
+      "chapter": "act2",
+      "name": "Tsugumi, the Memory Courier",
+      "jsName": "Sub-boss I",
+      "location": "CityOfEchoes",
+      "enemy": "tsugumi",
+      "foe": "Tsugumi",
+      "foeTitle": "the Memory Courier",
+      "reward": null,
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
       "id": "act2.stretch2",
       "kind": "stretch",
       "chapter": "act2",
@@ -719,6 +738,23 @@
         "prompts": [],
         "jsClues": [],
         "totalWaves": 5
+      }
+    },
+    {
+      "id": "act2.sub2",
+      "kind": "subboss",
+      "chapter": "act2",
+      "name": "Sayo, the Quiet Hand",
+      "jsName": "Sub-boss II",
+      "location": "CityOfEchoes",
+      "enemy": "sayo",
+      "foe": "Sayo",
+      "foeTitle": "the Quiet Hand",
+      "reward": null,
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
       }
     },
     {

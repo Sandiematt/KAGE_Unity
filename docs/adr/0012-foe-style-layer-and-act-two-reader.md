@@ -97,3 +97,17 @@ public sealed class KasaneStyle : FoeStyle
 - The four sub-boss styles share one reader, so "mashing", "a cut he keeps using" and "the parry on the beat" mean the same in every fight and are tested once.
 - A style can only do what the input interface can: no teleports, no state writes. A JS move a style needs that Unity lacks becomes an ability (ADR-0008), not a style trick.
 - `AIInputSource.StyleRulesFired`, `LastStyleRule`, `StyleDecisionsAsked` and `Reader` are public for tests; nothing in play reads them.
+
+## Young Rem's style (SAN-160)
+
+`YoungRemStyle` (Roster/YoungRemStyle.cs, registered for `young_rem`) is the first style built on the layer and needed no new hook. Four rules, asked in this order: Kage airborne within 2.2 m (Iai Draw, the rising cut, 0.8); the family form from 1.4 to 3.2 m (dash, Iai Draw, Rising Moon, a jump, the air cut; 0.6, 150-frame cooldown); two light cuts within 1.5 m (jab into cross, 0.5); a skip back 18 frames (0.2). He is no sub-boss: no rule asks the reader about Kage and `ReadBlow` stays `Pass`, so the shared AI answers Kage's blows as it does for any foe. A style string's ordered steps are gated on the fighter being free, so a `Press` after a dash is pressed at once and replaces the first press in the buffer: put a `Wait` between a dash-started cut and its chain press.
+
+## Sayo's deflection answer (SAN-164)
+
+`FoeStyle.AfterParry(StyleView)` returns an optional input sequence when the shared AI observes a successful parry. The default delegates to the existing tier delay and attack roll. Sayo rolls her wait on the style stream, remembers the last beat per fighter and queues the critical Kaeshi ability. Her defensive read uses the reader's two most recent preceding cuts and four-second mash count.
+
+## Tsugumi's reactions during footwork (SAN-163)
+
+`FoeStyle.ReactDuringFootwork` lets a style's every-frame rules replace a standalone walking or waiting response. Tsugumi opts in so she can answer a jump, dash or held guard as soon as she sees it while making room to throw. Committed attacks and queued strings keep their existing gates. A timed step scheduled by the Act II reader takes its own frame before the next rule can act.
+
+A string's button step that chains waits for the move the previous button started (`AIInputSource.StepGateOpen`). Before SAN-163 the third press of a three-button string opened in the first move's chain window, was spent on the same link and the string lost its last cut.
