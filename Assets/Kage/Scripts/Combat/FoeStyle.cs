@@ -50,6 +50,9 @@ namespace Kage
             return r;
         }
 
+        /// <summary>The input sequence after a successful parry. Null keeps the shared AI's answer.</summary>
+        public virtual StyleResponse AfterParry(StyleView v) => null;
+
         /// <summary>
         /// The defensive read: asked once for each attack Kage starts, on the frame the foe first sees it. <see cref="BlowRead.Pass"/> (the default)
         /// leaves the blow to the shared AI; anything else is carried out by the Act II reader's timed answer (<see cref="ActTwoReader"/>), whatever
@@ -180,7 +183,7 @@ namespace Kage
     {
         static readonly Dictionary<string, System.Func<FoeStyle>> Makers = new()
         {
-            // one line per style: [Sayo.Id] = () => new SayoStyle(),
+            [Sayo.Id] = () => new SayoStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;

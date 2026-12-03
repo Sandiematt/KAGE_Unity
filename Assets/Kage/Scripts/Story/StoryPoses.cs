@@ -19,6 +19,8 @@ namespace Kage
         {
             switch (characterId)
             {
+                case Sayo.Id:
+                    return Legs(-22f, 14f).HandF(0.32f, 0.53f).Blade(-155f).HandN(0.30f, 0.51f, -12f);
                 case Kuroe.Id:
                     // the brush-staff planted upright beside her near knee, her hand high on it; the other hand on her knee
                     return Legs(-26f, 18f).HandF(0.34f, 0.74f).Blade(92f).HandN(0.32f, 0.5f, -20f);

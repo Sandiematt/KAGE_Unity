@@ -29,7 +29,7 @@ namespace Kage.Tests
         static readonly string[] Foes =
         {
             "hollow_tutorial", "hollow_shade", "order_footman", "order_runner", "order_chainthrower", "order_shieldbearer", "hollow_flicker",
-            "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon",
+            "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon", "sayo",
         };
 
         [Test]
@@ -122,6 +122,7 @@ namespace Kage.Tests
         // The sub-bosses' second martial moves (2026-12-01) add eight moves' lines only: garan.hammerDrop 15-19:3,42-46:7 and faultSteps (no blow of its own),
         // hisame.partingFan 13-17:3 and rainScissors 16-20:5,36-40:6, kuroe.quillReversal 16-19:3,33-37:5 and crossedSeal (none), shiden.stormFurrow 16-21:4
         // and yieldingPoint 27-33:6; the signature without them still hashes to the old 95d206569737fb23.
+        // SAN-164 adds halfFang, counterStance, sayoSlowHand, sayo.overhead, sayo.dashCut, sayo.risingCut, sayo.pocketCuts and sayo.kaeshi.
         const string DamageHash = "a00470c31e91ea8c";
 
         [Test]

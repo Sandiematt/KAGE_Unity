@@ -1,0 +1,38 @@
+namespace Kage
+{
+    /// <summary>Sayo watches the last two cuts, gives ground as her posture fills, and clinches a held guard.</summary>
+    public sealed class SayoStyle : FoeStyle
+    {
+        int previousBeat;
+
+        public SayoStyle()
+        {
+            Rule("give ground", StyleResponse.StepOut(24)).Within(0f, 1.55f).OwnPostureAtLeast(0.65f).Chance(0.5f);
+            Rule("clinch", StyleResponse.Move(Btn.P, fwd: 1)).Within(0f, 0.84f).KageGuarding()
+                .When(v => v.Kage.CanBeThrown).Chance(0.6f);
+            Rule("overhead", StyleResponse.Ability(SayoAbilities.Overhead)).Within(0f, 1.6f).KageGuarding();
+            Rule("press the posture", StyleResponse.Ability(SayoAbilities.Pocket)).Within(0f, 1.6f)
+                .KagePostureAtLeast(0.60f).Chance(0.55f);
+            Rule("rise under the jump", StyleResponse.Ability(SayoAbilities.Rising)).Within(0f, 1.7f).KageAirborne().EveryFrame();
+            Rule("wait for the approach", StyleResponse.String(StyleStep.Wait(19))).Within(1.65f, 99f)
+                .When(v => v.Phase == 0).Chance(0.83f);
+        }
+
+        public override BlowRead ReadBlow(StyleView v, MoveDef blow)
+        {
+            if (blow.isThrow || blow.projectileFrame > 0 || blow.hits.Count == 0 ||
+                blow.hits[0].level == HitLevel.Unblockable) return BlowRead.Pass;
+            bool familiar = v.Reader.Repeats(blow.id, 2) > 0 || v.Mash >= ActTwoReader.NormalPlay;
+            return v.Chance(familiar ? 0.92f : 0.50f) ? BlowRead.Parry : BlowRead.Pass;
+        }
+
+        public override StyleResponse AfterParry(StyleView v)
+        {
+            int beat = v.Chance(0.55f) ? 10 : 18;
+            if (v.Chance(0.5f)) beat += 4;
+            if (beat == previousBeat) beat++;
+            previousBeat = beat;
+            return StyleResponse.String(StyleStep.Wait(beat), StyleStep.Ability(SayoAbilities.Answer));
+        }
+    }
+}

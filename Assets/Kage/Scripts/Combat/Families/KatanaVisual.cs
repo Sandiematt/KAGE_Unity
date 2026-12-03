@@ -21,6 +21,12 @@ namespace Kage
         {
             rig.ClearFamilyParts();                  // idempotent: never add the parts twice
             rig.SetSwordVisible(true);
+            if (weaponId == "quiet_kodachi")
+            {
+                rig.SetBaseSwordHidden(true);
+                QuietKodachi(Pen(rig));
+                return;
+            }
             if (!rig.HasOwnPart("Kashira")) return;
             switch (weaponId)
             {
@@ -28,6 +34,20 @@ namespace Kage
                 case "shizuka": rig.SetBaseSwordHidden(true); Shizuka(Pen(rig)); Saya(rig); break;
                 case "bokken": rig.SetBaseSwordHidden(true); Bokken(Pen(rig)); break;
             }
+        }
+
+        // The JS kodachi is 66 units from guard to point. Keep the contact segment on its short edge.
+        public const float KodachiLength = 66f * M;
+
+        static void QuietKodachi(BladePen p)
+        {
+            p.Grip("Tsuka", 0, -18, -1, 2, SayoPalette.Hood, SayoPalette.Mist, 5);
+            p.Ellipse("Guard", 2, SayoPalette.Mist, PartRole.Metal, 0, 0, 1.5f, 4, true);
+            p.Fill("Kodachi", 0, SayoPalette.Silver, PartRole.Metal, new[] {
+                V(0,-2), V(27,-2), V(50,-2.8f), V(66,-4), V(58,0), V(45,1.3f), V(0,2)
+            }, true);
+            p.Stroke("Ridge", 1, SayoPalette.Mist, PartRole.Metal,
+                new[] { V(1,-0.8f), V(36,-0.9f), V(58,-2.3f) }, 0.7f);
         }
 
         // The Interlude's wooden practice sword (SAN-158, JS bokken: 80 units, trail #c9a878): one piece of pale oak with a gentle

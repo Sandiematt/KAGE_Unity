@@ -218,6 +218,10 @@ namespace Kage
         {
             switch (CharacterId)
             {
+                case Sayo.Id:
+                    p.Hip(-0.04f, -0.13f, 2f).Chest(-4f).Head(3f).Feet(0.28f, -0.28f)
+                        .HandF(0.24f, 0.79f).Blade(-148f);
+                    break;
                 case Kuroe.Id:
                     p.Hip(0.04f,-0.11f,-5f).Chest(-17f).Head(13f).Feet(0.34f,-0.32f)
                         .HandF(0.30f,0.86f).Blade(24f);

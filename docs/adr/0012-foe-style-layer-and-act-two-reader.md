@@ -97,3 +97,7 @@ public sealed class KasaneStyle : FoeStyle
 - The four sub-boss styles share one reader, so "mashing", "a cut he keeps using" and "the parry on the beat" mean the same in every fight and are tested once.
 - A style can only do what the input interface can: no teleports, no state writes. A JS move a style needs that Unity lacks becomes an ability (ADR-0008), not a style trick.
 - `AIInputSource.StyleRulesFired`, `LastStyleRule`, `StyleDecisionsAsked` and `Reader` are public for tests; nothing in play reads them.
+
+### Sayo's deflection answer (SAN-164)
+
+`FoeStyle.AfterParry(StyleView)` returns an optional input sequence when the shared AI observes a successful parry. The default delegates to the existing tier delay and attack roll. Sayo rolls her wait on the style stream, remembers the last beat per fighter and queues the critical Kaeshi ability. Her defensive read uses the reader's two most recent preceding cuts and four-second mash count.
