@@ -15,6 +15,7 @@ namespace Kage
         CanRageArt = 8,      // Special + Down with full Rage (Kage)
         CanThrowKunai = 16,  // Special + Down kunai (Kage) — SAN-88
         NonFighter = 32,     // a speaker, never a fighter: a fight refuses to spawn it (the Survivor) — SAN-136
+        AshDissolve = 64,    // the Hollow family's end: a knocked-out body dissolves into violet ash (Hollow Ward, Hollow Mimic) — SAN-159
     }
 
     /// <summary>A character's effect colours: trails, hit bursts, dash ghosts, shadow glow. Its part set also uses them as its trim.</summary>
