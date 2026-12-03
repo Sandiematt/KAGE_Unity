@@ -78,6 +78,7 @@ namespace Kage
             if (!opp.IsAttacking || opp.move == null) { _decidedFor = null; _lastOppFrame = -1; return; }
             if (opp.moveFrame < _lastOppFrame) _decidedFor = null;      // a new attack began
             _lastOppFrame = opp.moveFrame;
+            if (StyleOwnsBlow) return;                                  // the foe style answers this attack itself (AIInputSource.Style.cs)
             if (_decidedFor == opp.move || self.IsAttacking || !self.Grounded) return;
             if (_guardFrames > 0) { StanceParry(self, opp, dist); return; }     // a guard already up: the stance may turn the blow aside
 
