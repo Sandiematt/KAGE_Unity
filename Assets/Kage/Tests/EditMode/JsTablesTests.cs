@@ -45,7 +45,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Exports_the_thirteen_Act_I_foes_and_the_Hollow_Husk()
+        public void Exports_the_Act_I_foes_the_Hollow_Husk_and_the_seven_Interlude_and_Act_II_foes()
         {
             var ids = JsTables.Enemies.Select(e => e.Id).OrderBy(i => i).ToArray();
             CollectionAssert.AreEquivalent(new[]
@@ -53,6 +53,7 @@ namespace Kage.Tests
                 "hollow_tutorial", "hollow_shade", "hollow_flicker", "hollow_husk",
                 "order_footman", "order_runner", "order_shieldbearer", "order_chainthrower", "order_ironclad",
                 "kuroe", "garan", "hisame", "shiden", "raikon",
+                "young_rem", "tsugumi", "sayo", "utsushi", "kasane", "hollow_ward", "hollow_mimic",
             }, ids);
         }
 

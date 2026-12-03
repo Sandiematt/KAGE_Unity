@@ -89,7 +89,7 @@ namespace Kage.Rules
             return Find(armorById, id);
         }
 
-        /// <summary>The foe with this id (the Prologue and Act I foes only), or null.</summary>
+        /// <summary>The foe with this id (the Prologue, Act I, Interlude and Act II foes; not Akari), or null.</summary>
         public static JsEnemy Enemy(string id)
         {
             if (enemyById == null) enemyById = Index(Enemies, e => e.Id);
