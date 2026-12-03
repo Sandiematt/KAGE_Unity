@@ -31,12 +31,15 @@ const JS_DIR = path.resolve(opt('--js') || process.env.KAGE_JS_DIR || 'E:\\PROJE
 const OUT = path.resolve(opt('--out') || path.join(REPO_ROOT, 'Assets', 'Kage', 'Rules', 'Generated', 'JsTables.g.cs'));
 const CHECK = args.includes('--check');
 
-// The JS chapters this scope ports (the Prologue and Act I). Every foe their stages fight is exported (the stage table itself is Unity's).
-const CHAPTERS = ['prologue', 'act1'];
+// The JS chapters this scope ports (the Prologue, Act I, the Interlude and Act II). Every foe their stages fight is exported (the stage table itself is Unity's).
+const CHAPTERS = ['prologue', 'act1', 'interlude', 'act2'];
+// Foes a ported chapter fights that are not exported yet: Akari, Act II's boss, is designed by hand later (SAN-153), so her row, her ~20 boss
+// abilities and her fighting style stay out of the tables. Her stage is Unity's own data (ADR-0011).
+const SKIP_ENEMIES = ['akari'];
 
 const { loadSim } = require(path.join(JS_DIR, 'tests', 'helpers', 'load-sim.js'));
 const js = loadSim({ seed: 1, exports: ['HELMETS', 'ARMORS', 'GEAR_MAX', 'GEAR_TIERS', 'CAMPAIGN', 'AI_PROFILES', 'TUTORIAL_STEPS', 'DEV', 'RAIKON_VARIANTS',
-  'PROJ', 'BUDO', 'DIFFICULTIES', 'FIGHT_STYLES', 'SHIDEN_BRACE', 'RAIKON_SKYFALL', 'RAIKON_STYLE'] });
+  'PROJ', 'BUDO', 'DIFFICULTIES', 'FIGHT_STYLES', 'SHIDEN_BRACE', 'RAIKON_SKYFALL', 'RAIKON_STYLE', 'AKARI_VARIANTS', 'SPAR'] });
 // The basic moves the sub-boss abilities are measured against or built from (SAN-104): the jab (the damage scale) and the grab (the clinch);
 // and the twin blades' first cut (SAN-105: Hisame's Kocho ends in it).
 const MOVE_IDS = ['p1', 'grab', 'tw1'];
@@ -119,15 +122,25 @@ function aiRow(id, a, level) {
   ], level);
 }
 // A boss ability (BOSS_ABILITIES in 40-ai.js: cd, range, chance) and, for the Act I sub-bosses' reduced Raikon moves, the variant's
-// own numbers (RAIKON_VARIANTS in 10-data.js: base, label, stance, punish, dmg, unb, windup, shock, shockLife, reach, dash, wave).
+// own numbers (RAIKON_VARIANTS in 10-data.js: base, label, stance, punish, dmg, unb, windup, shock, shockLife, reach, dash, wave) or, for
+// the Act II sub-bosses' reduced Akari moves (AKARI_VARIANTS: base, label, windup, dmg as a number or a [low, high] pair, dash, dist, smoke).
 function bossAbilityRow(id, a, v, level) {
   v = v || {};
   const flag = (x) => (x === undefined || x === null ? undefined : x ? 'true' : 'false');
+  const dmgPair = Array.isArray(v.dmg);
   return obj('JsBossAbility', [
     ['Id', str(id)], ['Cd', scalar(a.cd)], ['Range', a.range ? numArray(a.range, 'double') : undefined], ['Chance', scalar(a.chance)],
-    ...pick(v, ['base', 'label', 'stance', 'punish', 'dmg', 'windup', 'shock', 'shockLife', 'reach', 'dash']),
+    ...pick(v, ['base', 'label', 'stance', 'punish']),
+    ['Dmg', dmgPair ? undefined : scalar(v.dmg)], ['DmgRange', dmgPair ? numArray(v.dmg, 'double') : undefined],
+    ...pick(v, ['windup', 'shock', 'shockLife', 'reach', 'dash', 'dist']),
+    ['SmokeLife', v.smoke ? scalar(v.smoke.life) : undefined], ['SmokeRadius', v.smoke ? scalar(v.smoke.radius) : undefined],
     ['Unb', flag(v.unb)], ['Wave', flag(v.wave)],
   ], level);
+}
+// The spar (SPAR in 10-data.js): the clock, the interrupt threshold and young Kage's fixed character.
+function sparObj(sp, level) {
+  return obj('JsSpar', [...pick(sp, ['timer', 'interruptAt']),
+    ['Kage', obj('JsSparKage', [...pick(sp.kage, ['hp', 'weapon', 'helmet', 'armor']), ['Build', obj('JsBuild', pick(sp.kage.build, ['scale', 'w', 'legs', 'head', 'arms']), level + 2)]], level + 1)]], level);
 }
 // A basic move (MOVES): its timing [wind-up, active, recovery] in seconds, damage and hit box [x, y, w, h] in pixels (SAN-104).
 function moveRow(id, m, level) {
@@ -154,7 +167,7 @@ const chapters = CHAPTERS.map((id) => {
   return ch;
 });
 const enemyIds = [];
-const addEnemy = (id) => { if (id && !enemyIds.includes(id)) enemyIds.push(id); };
+const addEnemy = (id) => { if (id && !SKIP_ENEMIES.includes(id) && !enemyIds.includes(id)) enemyIds.push(id); };
 for (const ch of chapters) for (const st of ch.stages) {
   addEnemy(st.enemy);
   if (st.stretch) for (const e of st.stretch.encounters) for (const wave of e.waves) wave.forEach(addEnemy);
@@ -167,6 +180,8 @@ for (const id of enemyIds) {
   for (const a of (e.abilities || []).concat(...(e.phases || []).map((p) => p.abilities || []))) if (!abilityIds.includes(a)) abilityIds.push(a);
 }
 for (const id of abilityIds) if (!js.BOSS_ABILITIES[id]) throw new Error('a foe names a missing boss ability: ' + id);
+// every reduced Akari move must reach the tables through some exported foe (SAN-154); a new one the foes do not use is a gap to look at
+for (const id of Object.keys(js.AKARI_VARIANTS)) if (!abilityIds.includes(id)) throw new Error('AKARI_VARIANTS entry no exported foe uses: ' + id);
 
 function gitInfo() {
   const run = (...a) => cp.execFileSync('git', ['-C', JS_DIR, ...a], { encoding: 'utf8' }).trim();
@@ -206,7 +221,7 @@ member('JsWeapon', 'Weapons', Object.entries(js.WEAPONS).map(([id, w]) => weapon
 member('JsGear', 'Helmets', Object.entries(js.HELMETS).map(([id, g]) => gearRow(id, g, L + 1)));
 member('JsGear', 'Armors', Object.entries(js.ARMORS).map(([id, g]) => gearRow(id, g, L + 1)));
 member('JsEnemy', 'Enemies', enemyIds.map((id) => enemyRow(id, js.ENEMIES[id], L + 1)));
-member('JsBossAbility', 'BossAbilities', abilityIds.map((id) => bossAbilityRow(id, js.BOSS_ABILITIES[id], js.RAIKON_VARIANTS[id], L + 1)));
+member('JsBossAbility', 'BossAbilities', abilityIds.map((id) => bossAbilityRow(id, js.BOSS_ABILITIES[id], js.RAIKON_VARIANTS[id] || js.AKARI_VARIANTS[id], L + 1)));
 member('JsMove', 'Moves', MOVE_IDS.map((id) => moveRow(id, js.MOVES[id], L + 1)));
 member('JsProjectile', 'Projectiles', Object.entries(js.PROJ).map(([id, p]) => projRow(id, p, L + 1)));
 member('JsAiRole', 'AiRoles', Object.entries(js.BUDO.roles).map(([id, r]) => obj('JsAiRole', [['Id', str(id)], ...pick(r, ['hp', 'dmg', 'aggr', 'guard', 'parry', 'react', 'punish', 'idle', 'windup', 'recovery'])], L + 1)));
@@ -214,6 +229,9 @@ member('JsDifficulty', 'Difficulties', Object.entries(js.DIFFICULTIES).map(([id,
 member('JsFightStyle', 'FightStyles', enemyIds.filter((id) => js.FIGHT_STYLES[id]).map((id) => styleRow(id, js.FIGHT_STYLES[id], L + 1)));
 // Shiden's Braced Spear (SAN-106): its numbers are a const of 41-styles/shiden.js, not a BOSS_ABILITIES field.
 out.push(`        public static readonly JsBrace ShidenBrace = ${obj('JsBrace', pick(js.SHIDEN_BRACE, ['hold', 'reach', 'trigger', 'dmg', 'open']), L)};
+`);
+// The Interlude spar (SAN-154): SPAR in 10-data.js (the clock, the interrupt threshold, young Kage's fixed stats and look).
+out.push(`        public static readonly JsSpar Spar = ${sparObj(js.SPAR, L)};
 `);
 // Raikon's Skyfall (SAN-107): RAIKON_SKYFALL in 10-data.js (charge, fall, width, damage, zap, and the call's cooldown, range and chance), and his
 // Redline Counter's martial stance, RAIKON_STYLE.redline in 41-styles/raikon.js (the stance length per phase, the settle, the punish).

@@ -1697,6 +1697,265 @@ namespace Kage.Rules
                         SecondWave = 0.7
                     }
                 }
+            },
+            new JsEnemy
+            {
+                Id = "young_rem",
+                Name = "Rem",
+                Title = "Young Rem",
+                Type = "sub",
+                Outfit = "gi",
+                Ai = "agile",
+                Weapon = "bokken",
+                Helmet = "headband",
+                Armor = "training",
+                Hp = 300,
+                Dmg = 0.9,
+                Speed = 1.12,
+                Eye = "#e6dcff",
+                Accent = "#a970ff",
+                Taunt = "Ready, big brother? Try to keep up this time.",
+                Tip = "Rem runs the family form faster than you. Block the rising cut, then punish his landing.",
+                DefeatLine = "Hey! That one doesn\u2019t count!",
+                Win = "Again! Again!",
+                Build = new JsBuild
+                {
+                    Scale = 0.84,
+                    W = 8.6,
+                    Legs = 0.92,
+                    Head = 1.12
+                }
+            },
+            new JsEnemy
+            {
+                Id = "tsugumi",
+                Name = "Tsugumi",
+                Title = "the Memory Courier",
+                Type = "sub",
+                Ai = "agile",
+                Weapon = "courier_kunai",
+                Helmet = "hakobi_gasa",
+                Armor = "hai_haori",
+                Hp = 380,
+                Def = 0.05,
+                Dmg = 1.06,
+                Speed = 1.14,
+                Eye = "#d8ccff",
+                Accent = "#a98ad8",
+                Defeat = "finisher",
+                Taunt = "Every memory on this street passed through my hands. Yours too. Shall I take it back?",
+                Tip = "Courier Step: smoke curls at her feet before she vanishes and steps out close by to cut. Watch for the second puff and block toward it.",
+                Lore = "A courier who carries stored memories, sealed in glass, from the Echo System into the City of Echoes so its streets can be rebuilt. She has delivered ten thousand lives and kept none of her own.",
+                DefeatLine = "Undelivered... after all this way...",
+                Win = "Delivered.",
+                Build = new JsBuild
+                {
+                    Scale = 0.94,
+                    W = 8.6,
+                    Legs = 1.08,
+                    Head = 0.98
+                },
+                Phases = new JsPhase[]
+                {
+                    new JsPhase
+                    {
+                        Name = "Delivery",
+                        At = 1,
+                        Abilities = new string[] { "courierStep" }
+                    },
+                    new JsPhase
+                    {
+                        Name = "Return to Sender",
+                        At = 0.5,
+                        Abilities = new string[] { "courierStep", "lunge" },
+                        Berserk = true
+                    }
+                }
+            },
+            new JsEnemy
+            {
+                Id = "hollow_mimic",
+                Name = "Hollow Mimic",
+                Title = "Memory echo",
+                Type = "regular",
+                Family = "hollow",
+                Unit = "ranged",
+                Ai = "ranged",
+                Weapon = "hollow_crescents",
+                Helmet = "hollow_shard",
+                Armor = "hollow_rags",
+                Hp = 140,
+                Def = 0.02,
+                Dmg = 0.85,
+                Eye = "#ece6ff",
+                Accent = "#b9a8ff",
+                Taunt = "\u2026throw\u2026 like you threw\u2026 then\u2026",
+                Tip = "It throws your own kunai back at you. Close the gap fast.",
+                Build = new JsBuild
+                {
+                    Scale = 0.96,
+                    W = 9
+                }
+            },
+            new JsEnemy
+            {
+                Id = "hollow_ward",
+                Name = "Hollow Ward",
+                Title = "Memory echo",
+                Type = "regular",
+                Family = "hollow",
+                Unit = "defensive",
+                Ai = "defensive",
+                Weapon = "temple_staff",
+                Helmet = "hollow_shard",
+                Armor = "hollow_rags",
+                Hp = 210,
+                Def = 0.08,
+                Dmg = 0.95,
+                Eye = "#ece6ff",
+                Accent = "#b9a8ff",
+                Taunt = "\u2026this door stays shut\u2026 it always stayed shut\u2026",
+                Tip = "It remembers how to guard. Throw it, or break the guard with a charged kick.",
+                Build = new JsBuild
+                {
+                    Scale = 1.04,
+                    W = 11
+                }
+            },
+            new JsEnemy
+            {
+                Id = "sayo",
+                Name = "Sayo",
+                Title = "the Quiet Hand",
+                Type = "sub",
+                Ai = "defensive",
+                Weapon = "quiet_kodachi",
+                Helmet = "kasumi_men",
+                Armor = "shirabe_do",
+                Hp = 425,
+                Def = 0.08,
+                Dmg = 1.1,
+                Eye = "#e6dcff",
+                Accent = "#9b8cc9",
+                Defeat = "finisher",
+                Taunt = "You move like someone who was taught properly once. Then you forgot the lesson.",
+                Tip = "Half Fang: she draws her kodachi low and glints before two quick cuts. Block the pair, then punish the pause after.",
+                Lore = "An operative of the old intelligence corps, trained under Akari. The City rebuilt her from her teacher's memory of her, so she runs Akari's drills at half the speed and with none of her patience.",
+                DefeatLine = "She said... I would never be quick enough...",
+                Win = "Quiet, now.",
+                Build = new JsBuild
+                {
+                    Scale = 1,
+                    W = 9.2,
+                    Legs = 1.04
+                },
+                Phases = new JsPhase[]
+                {
+                    new JsPhase
+                    {
+                        Name = "Quiet Hand",
+                        At = 1,
+                        Abilities = new string[] { "halfFang" }
+                    },
+                    new JsPhase
+                    {
+                        Name = "Second Hand",
+                        At = 0.5,
+                        Abilities = new string[] { "halfFang", "counterStance" },
+                        Aggressive = true
+                    }
+                }
+            },
+            new JsEnemy
+            {
+                Id = "utsushi",
+                Name = "Utsushi",
+                Title = "the Borrowed Face",
+                Type = "sub",
+                Family = "hollow",
+                Ai = "agile",
+                Weapon = "echo_crescents",
+                Helmet = "utsushi_men",
+                Armor = "hollow_rags",
+                Hp = 400,
+                Def = 0.05,
+                Dmg = 1.3,
+                Speed = 1.1,
+                Eye = "#ffffff",
+                Accent = "#c9bdff",
+                Defeat = "finisher",
+                Taunt = "...I remember you... no... she remembers you... which of us is talking...",
+                Tip = "Stolen Blink: a violet mark flares on the floor where it will land. Turn to the mark and strike as it arrives.",
+                Lore = "A Hollow that copied an intelligence operative out of a stored memory and never gave the shape back. It has her stance, her mask and her blink, and none of her name.",
+                DefeatLine = "...give it back... the face... was mine...",
+                Win = "...now I am you...",
+                Build = new JsBuild
+                {
+                    Scale = 1.02,
+                    W = 9.4,
+                    Legs = 1.04
+                },
+                Phases = new JsPhase[]
+                {
+                    new JsPhase
+                    {
+                        Name = "Borrowed Face",
+                        At = 1,
+                        Abilities = new string[] { "stolenBlink" }
+                    },
+                    new JsPhase
+                    {
+                        Name = "Borrowed Blade",
+                        At = 0.5,
+                        Abilities = new string[] { "stolenBlink", "stolenFang" },
+                        Berserk = true
+                    }
+                }
+            },
+            new JsEnemy
+            {
+                Id = "kasane",
+                Name = "Kasane",
+                Title = "the Ledger Warden",
+                Type = "sub",
+                Ai = "boss",
+                Weapon = "ledger_kusari",
+                Helmet = "hachigane",
+                Armor = "kasane_haori",
+                Hp = 470,
+                Def = 0.12,
+                Dmg = 1.03,
+                Eye = "#e0ccff",
+                Accent = "#b48ae6",
+                Defeat = "finisher",
+                Taunt = "Every life in this city is entered in my ledger. Yours has two entries, and they disagree.",
+                Tip = "Ledger Fang: his sickle glints twice before two quick cuts. From his second phase he Ledger Steps through smoke; turn as he reappears.",
+                Lore = "Akari's field partner in the intelligence corps, who kept the ledger of every memory stored in the City of Echoes. His echo still balances the books, and guards the last street before the one where she waits.",
+                DefeatLine = "Strike the entry... she will know what it means...",
+                Win = "Balanced.",
+                FlashEyes = 1,
+                Build = new JsBuild
+                {
+                    Scale = 1.1,
+                    W = 11
+                },
+                NoGrab = true,
+                Phases = new JsPhase[]
+                {
+                    new JsPhase
+                    {
+                        Name = "The Ledger",
+                        At = 1,
+                        Abilities = new string[] { "ledgerFang" }
+                    },
+                    new JsPhase
+                    {
+                        Name = "Balanced Accounts",
+                        At = 0.5,
+                        Abilities = new string[] { "ledgerFang", "ledgerStep" },
+                        Aggressive = true
+                    }
+                }
             }
         };
 
@@ -1830,6 +2089,95 @@ namespace Kage.Rules
                 Cd = 6.5,
                 Range = new double[] { 60, 300 },
                 Chance = 0.3
+            },
+            new JsBossAbility
+            {
+                Id = "courierStep",
+                Cd = 6.5,
+                Range = new double[] { 140, 600 },
+                Chance = 0.5,
+                Base = "smokeStep",
+                Label = "COURIER STEP",
+                Dmg = 7,
+                Windup = 0.5,
+                Dist = 120,
+                SmokeLife = 0.4,
+                SmokeRadius = 38
+            },
+            new JsBossAbility
+            {
+                Id = "lunge",
+                Cd = 3.5,
+                Range = new double[] { 180, 520 },
+                Chance = 0.7
+            },
+            new JsBossAbility
+            {
+                Id = "halfFang",
+                Cd = 4,
+                Range = new double[] { 0, 260 },
+                Chance = 0.6,
+                Base = "twinFang",
+                Label = "HALF FANG",
+                DmgRange = new double[] { 5, 8 },
+                Windup = 0.58,
+                Dash = 400
+            },
+            new JsBossAbility
+            {
+                Id = "counterStance",
+                Cd = 4.5,
+                Range = new double[] { 60, 260 },
+                Chance = 0.55
+            },
+            new JsBossAbility
+            {
+                Id = "stolenBlink",
+                Cd = 5.5,
+                Range = new double[] { 120, 700 },
+                Chance = 0.5,
+                Base = "blink",
+                Label = "STOLEN BLINK",
+                Windup = 0.46,
+                Dist = 170
+            },
+            new JsBossAbility
+            {
+                Id = "stolenFang",
+                Cd = 4.6,
+                Range = new double[] { 0, 260 },
+                Chance = 0.55,
+                Base = "twinFang",
+                Label = "STOLEN FANG",
+                DmgRange = new double[] { 5, 9 },
+                Windup = 0.52,
+                Dash = 440
+            },
+            new JsBossAbility
+            {
+                Id = "ledgerFang",
+                Cd = 3.8,
+                Range = new double[] { 0, 280 },
+                Chance = 0.6,
+                Base = "twinFang",
+                Label = "LEDGER FANG",
+                DmgRange = new double[] { 6, 10 },
+                Windup = 0.5,
+                Dash = 460
+            },
+            new JsBossAbility
+            {
+                Id = "ledgerStep",
+                Cd = 6,
+                Range = new double[] { 140, 640 },
+                Chance = 0.5,
+                Base = "smokeStep",
+                Label = "LEDGER STEP",
+                Dmg = 8,
+                Windup = 0.44,
+                Dist = 140,
+                SmokeLife = 0.45,
+                SmokeRadius = 42
             }
         };
 
@@ -2414,6 +2762,333 @@ namespace Kage.Rules
                         When = true
                     }
                 }
+            },
+            new JsFightStyle
+            {
+                Id = "young_rem",
+                Art = "Itt\u014d-ry\u016b \u00b7 the family form",
+                Poise = 1.5,
+                Strings = new JsStyleString[]
+                {
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon" },
+                        Range = new double[] { 0, 180 },
+                        W = 3
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "move:k2" },
+                        Range = new double[] { 90, 260 },
+                        W = 3,
+                        Tell = 0.45
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:fwd" },
+                        Range = new double[] { 150, 290 },
+                        W = 1.2,
+                        Tell = 0.4
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:up" },
+                        Range = new double[] { 0, 190 },
+                        W = 4,
+                        When = true
+                    }
+                }
+            },
+            new JsFightStyle
+            {
+                Id = "tsugumi",
+                Art = "Shurikenjutsu",
+                Poise = 1.2,
+                Strings = new JsStyleString[]
+                {
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "move:kunai", "wait:0.26", "move:kunai" },
+                        Range = new double[] { 220, 620 },
+                        W = 3,
+                        Tell = 0.1
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "move:kunai", "dash", "weapon", "weapon", "back" },
+                        Range = new double[] { 190, 440 },
+                        W = 2.6,
+                        Tell = 0.12
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "ab:tsugumiFan" },
+                        Range = new double[] { 240, 560 },
+                        W = 2
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "dash", "weapon" },
+                        Range = new double[] { 260, 480 },
+                        W = 1.6,
+                        Tell = 0.26
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon", "weapon", "back" },
+                        Range = new double[] { 0, 160 },
+                        W = 3
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon", "back", "move:kunai" },
+                        Range = new double[] { 0, 160 },
+                        W = 2
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:diagDown", "w:diagUp", "back" },
+                        Range = new double[] { 0, 175 },
+                        W = 1.5
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon", "grab" },
+                        Range = new double[] { 0, 105 },
+                        W = 4,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:down" },
+                        Range = new double[] { 0, 190 },
+                        W = 2,
+                        Tell = 0.18,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "move:kunai" },
+                        Range = new double[] { 170, 600 },
+                        W = 7,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:up" },
+                        Range = new double[] { 0, 190 },
+                        W = 7,
+                        When = true
+                    }
+                }
+            },
+            new JsFightStyle
+            {
+                Id = "sayo",
+                Art = "Kodachijutsu",
+                Poise = 0.9,
+                Strings = new JsStyleString[]
+                {
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon" },
+                        Range = new double[] { 0, 150 },
+                        W = 3
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon", "weapon" },
+                        Range = new double[] { 0, 150 },
+                        W = 1.8,
+                        Tell = 0.2
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:diagDown", "w:diagUp" },
+                        Range = new double[] { 0, 165 },
+                        W = 1.8
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "ab:sayoSlowHand" },
+                        Range = new double[] { 40, 190 },
+                        W = 2.5
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "dash", "weapon" },
+                        Range = new double[] { 210, 400 },
+                        W = 1.2,
+                        Tell = 0.28
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "grab" },
+                        Range = new double[] { 0, 100 },
+                        W = 4,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:down" },
+                        Range = new double[] { 0, 185 },
+                        W = 3,
+                        Tell = 0.2,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:up" },
+                        Range = new double[] { 0, 200 },
+                        W = 6,
+                        When = true
+                    }
+                }
+            },
+            new JsFightStyle
+            {
+                Id = "utsushi",
+                Art = "Utsushi \u00b7 the borrowed forms",
+                Poise = 1,
+                Strings = new JsStyleString[]
+                {
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "ab:stolenBlink" },
+                        Range = new double[] { 190, 700 },
+                        W = 3
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "ab:utsushiMoon" },
+                        Range = new double[] { 260, 720 },
+                        W = 3
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "ab:stolenFang" },
+                        Range = new double[] { 0, 250 },
+                        W = 3
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon", "weapon", "back" },
+                        Range = new double[] { 0, 160 },
+                        W = 2.5
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:diagDown", "w:diagUp", "back" },
+                        Range = new double[] { 0, 175 },
+                        W = 1.6
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "dash", "weapon" },
+                        Range = new double[] { 250, 440 },
+                        W = 1.4,
+                        Tell = 0.26
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "grab" },
+                        Range = new double[] { 0, 100 },
+                        W = 4,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:down" },
+                        Range = new double[] { 0, 190 },
+                        W = 3,
+                        Tell = 0.2,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:up" },
+                        Range = new double[] { 0, 200 },
+                        W = 6,
+                        When = true
+                    }
+                }
+            },
+            new JsFightStyle
+            {
+                Id = "kasane",
+                Art = "Kusarigamajutsu",
+                Poise = 0.9,
+                Strings = new JsStyleString[]
+                {
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "ab:kasaneChain" },
+                        Range = new double[] { 170, 350 },
+                        W = 4
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "move:h2", "weapon" },
+                        Range = new double[] { 150, 340 },
+                        W = 2,
+                        Tell = 0.26
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "weapon", "weapon" },
+                        Range = new double[] { 105, 205 },
+                        W = 3,
+                        Tell = 0.12
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:diagDown", "w:up", "back" },
+                        Range = new double[] { 0, 125 },
+                        W = 2.5
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "weapon", "w:diagUp" },
+                        Range = new double[] { 0, 135 },
+                        W = 2
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "back", "wait:0.16", "ab:kasaneChain" },
+                        Range = new double[] { 0, 150 },
+                        W = 2.5
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:down" },
+                        Range = new double[] { 0, 200 },
+                        W = 3,
+                        Tell = 0.2,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "move:h2", "weapon" },
+                        Range = new double[] { 120, 340 },
+                        W = 4,
+                        Tell = 0.2,
+                        When = true
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "dash", "weapon" },
+                        Range = new double[] { 340, 520 },
+                        W = 1.4,
+                        Tell = 0.24
+                    },
+                    new JsStyleString
+                    {
+                        Seq = new string[] { "w:up" },
+                        Range = new double[] { 0, 230 },
+                        W = 6,
+                        When = true
+                    }
+                }
             }
         };
 
@@ -2424,6 +3099,26 @@ namespace Kage.Rules
             Trigger = 215,
             Dmg = 15,
             Open = 0.55
+        };
+
+        public static readonly JsSpar Spar = new JsSpar
+        {
+            Timer = 45,
+            InterruptAt = 0.3,
+            Kage = new JsSparKage
+            {
+                Hp = 260,
+                Weapon = "bokken",
+                Helmet = "headband",
+                Armor = "training",
+                Build = new JsBuild
+                {
+                    Scale = 0.86,
+                    W = 8.8,
+                    Legs = 0.9,
+                    Head = 1.12
+                }
+            }
         };
 
         public static readonly JsSkyfall RaikonSkyfall = new JsSkyfall
