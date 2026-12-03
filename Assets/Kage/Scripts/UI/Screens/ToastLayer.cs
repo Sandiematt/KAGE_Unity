@@ -47,7 +47,8 @@ namespace Kage
             float h = 17f + 20f + 3f + 36f + 17f;
             var rt = Ui.Node(stage, "Toast", 800f - w / 2f, Top, w, h);
             Ui.Box(rt, -3, 3, w + 6, h + 3, new Color(0f, 0f, 0f, 0.45f), "Shadow").transform.SetAsFirstSibling();
-            Ui.Box(rt, 0, 0, w, h, Ui.Charcoal);
+            Ui.Box(rt, 0, 0, w, h, Ui.PanelA(0.97f));
+            Ui.Grad(rt, 0, 0, w, h, Ui.A(Ui.Acc, red ? 0.30f : 0.16f), Ui.A(Ui.Acc, 0f), true);
             Ui.Box(rt, 0, 0, w, 2.5f, red ? Ui.Hot : Ui.Gold);
             Ui.Frame(rt, 0, 0, w, h, 1, Ui.A(red ? Ui.Hot : Ui.GoldDim, 0.72f));
             title_.transform.SetParent(rt, false);

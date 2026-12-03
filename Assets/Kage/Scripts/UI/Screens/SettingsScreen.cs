@@ -1,70 +1,60 @@
 using UnityEngine;
-using UnityEngine.UI;
-using Kage.Rules;
 
 namespace Kage
 {
     /// <summary>
     /// The settings screen, in the home screen's look: the home sky (the crimson gradient, the sun low on the right, the hills and the
-    /// petals), the settings in a home panel on the left as name-and-toggle rows, and on the right a Continue-style card that opens the
-    /// controls guide with a small card under it about the save. The challenge row (difficulty) is replaced by the dev-mode switch,
-    /// because the Unity game is fixed to Normal. Turning dev mode off asks first (the flow's confirm overlay) because it replaces the
-    /// save with a fresh one.
+    /// petals), the settings in a home panel on the left (Audio, Comfort, then Development at the foot), and on the right a Continue-style
+    /// card that opens the controls guide, a small card about the menus and the save, and Restore defaults. The challenge row (difficulty)
+    /// is replaced by the dev-mode switch, because the Unity game is fixed to Normal. Turning dev mode off asks first (the flow's confirm
+    /// overlay) because it replaces the save with a fresh one, so that switch alone is pressed, never changed by left and right.
     /// </summary>
     public sealed class SettingsScreen : FlowPanel
     {
         public SettingsScreen(GameFlow flow, RectTransform stage) : base(flow, stage, "Settings") { }
 
-        protected override string DefaultFocus { get { return "devmode:" + (C.Save.devMode ? 0 : 1); } }
+        protected override string DefaultFocus { get { return SettingsRows.FirstKey; } }
 
-        const float PanelX = 40f, PanelY = 112f, PanelW = 920f, Pad = 44f, RowH = 84f, SideX = 996f, SideW = 564f;
+        const float PanelX = 40f, PanelY = 112f, PanelW = 920f, Pad = 44f, RowH = 74f, SideX = 996f, SideW = 564f;
+        const float Top = 28f, HeadH = 32f, Gap = 22f, Foot = 18f, SideGap = 22f, GuideH = 214f;
+
+        /// <summary>As tall as its three sections; the cards on the right end level with it.</summary>
+        const float PanelH = Top + HeadH * 3 + Gap * 2 + RowH * (SettingsRows.AudioCount + SettingsRows.ComfortCount + 1) + Foot;
 
         protected override void Build()
         {
             var s = C.Save;
             HomeKit.Ambience(Root, Fresh, 1290f, 690f);
 
-            // top bar, as on the Armory: the back diamond, the name with its kanji, the purse
+            // top bar, as on the Armory: the back diamond and the name with its kanji (no purse: nothing here is bought)
             UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
             var title = Ui.Label(Root, "SETTINGS", UiFont.Title, 36, Ui.Bone, 118, 24, 400, 48, TextAnchor.MiddleLeft);
             Ui.Label(Root, "設定", UiFont.Mincho, 22, Ui.Gold, 118 + UiParts.Width(title) + 18, 24, 100, 48, TextAnchor.MiddleLeft);
-            UiParts.Pills(Root, s, 1560f);
 
-            // the settings panel rises as one (JS .sg-panel: wRise .5 s); it is as tall as its two sections
-            const int rows = 5;
-            float ph = 30 + 26 + RowH + 26 + 26 + (rows - 1) * RowH + 22;
+            // the settings panel rises as one (JS .sg-panel: wRise .5 s)
             var layer = Ui.Node(Root, "PanelLayer", 0, 0, 1600, 900);
             Enter(layer, UiAnims.WRise(.5f));
-            var panel = HomeKit.Panel(layer, PanelX, PanelY, PanelW, ph, false, true, "Settings", moon: false);
-            float w = PanelW - Pad * 2, y = 30;
+            var panel = HomeKit.Panel(layer, PanelX, PanelY, PanelW, PanelH, false, true, "Settings", moon: false, petals: false);
+            float w = PanelW - Pad * 2, y = Top;
+            HomeKit.Section(panel, Pad, y, w, "Audio");
+            y = SettingsRows.Audio(panel, Nav, C, Pad, y + HeadH, w, RowH, false) + Gap;
+            HomeKit.Section(panel, Pad, y, w, "Comfort");
+            y = SettingsRows.Comfort(panel, Nav, C, Pad, y + HeadH, w, RowH, false) + Gap;
             HomeKit.Section(panel, Pad, y, w, "Development");
-            y += 26;
-            HomeKit.SettingRow(panel, Nav, Pad, y, w, RowH, "Dev Mode", "On unlocks every stage and item and grants coins. Off starts the real economy afresh.",
-                "devmode", new[] { "On", "Off" }, s.devMode ? 0 : 1, i => C.SetDevMode(i == 0), false);
-            y += RowH + 26;
-            HomeKit.Section(panel, Pad, y, w, "Feel & Sound");
-            y += 26;
-            HomeKit.SettingRow(panel, Nav, Pad, y, w, RowH, "Screen Shake", "Camera shake on heavy impacts", "shake", new[] { "Full", "Half", "Off" },
-                IndexOf(new[] { "full", "half", "off" }, s.settings.shake), i => C.UpdateSettings(x => x.shake = new[] { "full", "half", "off" }[i]), true);
-            y += RowH;
-            HomeKit.SettingRow(panel, Nav, Pad, y, w, RowH, "Reduced Flashing", "Replaces inverted impact frames with a soft dim", "flash", new[] { "Off", "On" },
-                s.settings.reduceFlash ? 1 : 0, i => C.UpdateSettings(x => x.reduceFlash = i == 1), true);
-            y += RowH;
-            HomeKit.SettingRow(panel, Nav, Pad, y, w, RowH, "Sound Effects", "", "sound", new[] { "On", "Off" },
-                s.settings.sound ? 0 : 1, i => C.UpdateSettings(x => x.sound = i == 0), true);
-            y += RowH;
-            HomeKit.SettingRow(panel, Nav, Pad, y, w, RowH, "Music", "", "music", new[] { "On", "Off" },
-                s.settings.music ? 0 : 1, i => C.UpdateSettings(x => x.music = i == 0), false);
+            HomeKit.SettingRow(panel, Nav, Pad, y + HeadH, w, RowH, "Dev Mode", "On unlocks every stage and item and grants coins. Off starts a fresh save.",
+                "devmode", new[] { "On", "Off" }, s.devMode ? 0 : 1, i => C.SetDevMode(i == 0), false, instant: false);
 
             GuideCard();
-            SaveCard();
-            UiParts.Keys(Root, 40, 820, new[] { "ENTER", "Select" }, new[] { "ESC", "Back" }, new[] { "← / →", "Change" });
+            float rest = (PanelH - GuideH - SideGap * 2) / 2f;
+            HelpCard(PanelY + GuideH + SideGap, rest);
+            DefaultsCard(PanelY + GuideH + SideGap + rest + SideGap, rest);
+            UiParts.Keys(Root, 40, 820, new[] { "↑ / ↓", "Move" }, new[] { "← / →", "Change" }, new[] { "ENTER", "Select" }, new[] { "ESC", "Back" });
         }
 
         /// <summary>The controls guide as the home's Continue card: the moon, the hills, the petals, "Codex › Controls", the title and the play disc.</summary>
         void GuideCard()
         {
-            const float h = 214f;
+            const float h = GuideH;
             var rt = HomeKit.Panel(Root, SideX, PanelY, SideW, h, false, true, "Guide");
             Enter(rt, UiAnims.WRise(.6f, .12f));
             HomeKit.Header(rt, 36, 26, "Codex", "Controls", "Controls Guide", 36, SideW - 140);
@@ -82,21 +72,24 @@ namespace Kage
             UiParts.Make(rt, Nav, "guide", () => flow.OpenControls(), f => lift.Set(f));
         }
 
-        /// <summary>A small home tile under the guide card: how the menus are driven and where progress is kept.</summary>
-        void SaveCard()
+        /// <summary>A small home tile: how the menus are driven and how progress is kept.</summary>
+        void HelpCard(float y, float h)
         {
-            const float h = 150f;
-            var rt = HomeKit.Tile(Root, SideX, PanelY + 214 + 22, SideW, h, false, "Data");
+            var rt = HomeKit.Tile(Root, SideX, y, SideW, h, false, "Data");
             Enter(rt, UiAnims.WRise(.6f, .2f));
-            HomeKit.Section(rt, 28, 22, SideW - 56, "Help & Data");
-            Ui.Label(rt, "Keyboard, gamepad and mouse all work in the menus: arrows or d-pad to move, Enter or A to choose, Esc or B to go back.", UiFont.Body, 14, Ui.A(Ui.Bone, 0.82f), 28, 56, SideW - 56, 44, TextAnchor.UpperLeft, 0, true, 1.35f);
-            Ui.Label(rt, "Progress saves automatically to " + SaveStore.FileName + ".", UiFont.Body, 14, Ui.Muted, 28, 110, SideW - 56, 22, TextAnchor.UpperLeft);
+            HomeKit.Section(rt, 28, 24, SideW - 56, "Help & Data");
+            Ui.Label(rt, "Keyboard, gamepad and mouse all work in the menus: arrows or d-pad to move, Enter or A to choose, Esc or B to go back.", UiFont.Body, 15, Ui.A(Ui.Bone, 0.86f), 28, 62, SideW - 56, 48, TextAnchor.UpperLeft, 0, true, 1.3f);
+            Ui.Label(rt, "Progress and settings save by themselves after every change.", UiFont.Body, 15, Ui.Muted, 28, 122, SideW - 56, 24, TextAnchor.UpperLeft);
         }
 
-        static int IndexOf(string[] values, string v)
+        /// <summary>The way back to the settings of a fresh game.</summary>
+        void DefaultsCard(float y, float h)
         {
-            int i = System.Array.IndexOf(values, v);
-            return i < 0 ? 0 : i;
+            var rt = HomeKit.Tile(Root, SideX, y, SideW, h, false, "Defaults");
+            Enter(rt, UiAnims.WRise(.6f, .26f));
+            HomeKit.Section(rt, 28, 24, SideW - 56, "Defaults");
+            Ui.Label(rt, "Puts Audio and Comfort back as they were. Your progress is not touched.", UiFont.Body, 15, Ui.A(Ui.Bone, 0.86f), 28, 62, SideW - 56, 24, TextAnchor.UpperLeft);
+            HomeKit.Row(rt, Nav, "reset", 22, h - 24 - 52, HomeKit.CompactWidth(rt, "Restore defaults") + 40f, "定", "Restore defaults", () => C.ResetSettings(), compact: true);
         }
     }
 }

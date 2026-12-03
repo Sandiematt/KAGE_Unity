@@ -21,7 +21,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | Ink wipe between screens (brush stroke in .225 s, swap at 235 ms, out .225 s) | `70-ui.js` `UIManager.go`, `styles.css` `#wipe` | `ScreenWipe`, `UiWipe`, `GameFlow.Sync` | ported now |
 | Toasts (drop in with a pop, stay 2.6 s, slip away) | `70-ui.js` `UIManager.toast`, `#toasts` | `ToastLayer`, `FlowController.Toasted` | ported now |
 | Overlay card pop (`cardIn2`) | `styles.css` `.ov-card` | `OverlayKit.Card` | ported now |
-| Back diamond, coin and jade pills, key hints, chips, pips, section titles | `70-ui.js` `wBack`, `wPills`, `wKeys`; `wonder.css` `.w-*` | `UiParts` | ported |
+| Back diamond, coin and jade pills, key hints, chips, pips, section titles | `70-ui.js` `wBack`, `wPills`, `wKeys`; `wonder.css` `.w-*` | `UiParts` | ported. Changed after the port (2026-12-02): the pills have no plus sign (there is nothing to press) and are as wide as their number needs |
 | Red brush button (Fight): hover glow, sheen sweep, press dip | `wonder.css` `.w-brush` | `UiParts.Brush`, `ButtonSheen` | ported now (hover tween, sheen, press) |
 | Gold and ghost buttons (overlays): hover, sheen, press dip | `styles.css` `.btn-primary`, `.btn-ghost` | `UiParts.Plate`, `ButtonSheen` | ported now (hover tween, sheen, press) |
 | Segmented control | `wonder.css` `.w-seg` | `UiParts.Seg` | ported |
@@ -44,12 +44,12 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | Seal, name, level, experience bar | `renderTitle` (`.hm-top`) | `TitleScreen` | ported |
 | Coin and jade pills | `wPills` | `UiParts.Pills` | ported |
 | Codex button (controls guide) | `renderTitle` (`data-a="help"`) | `TitleScreen.CodexButton` | ported now |
-| Menu rows Home, Campaign, Armory, Settings: wedge grows on hover, label slides, rows rise in turn | `renderTitle` (`.hm-row`) | `TitleScreen.Row` | ported; hover tween and the staggered rise: ported now (the rows carry kanji in place of the JS SVG icons) |
+| Menu rows Home, Campaign, Armory, Settings: wedge grows on hover, label slides, rows rise in turn | `renderTitle` (`.hm-row`) | `TitleScreen.Row` | ported; hover tween and the staggered rise: ported now (the rows carry kanji in place of the JS SVG icons). Changed after the port (2026-12-02): Home reads Play, and only the focused row is lit |
 | Menu rows Echo Trials and Boss Rush | `renderTitle` | none | not ported: Echo Trials and Boss Rush are out of scope in the Act I spec (they need the echoes of later bosses) |
 | Continue card: scene, hills, petals, text, play button | `renderTitle` (`.hm-cont`) | `TitleScreen.ContinueCard` | ported; hills slide, moon and play button breathe, petals blow past, hover lift, rise: ported now |
 | Mode tile Armory | `renderTitle` (`.hm-tile`) | `TitleScreen.ArmoryTile` | ported; rise and hover lift: ported now |
 | Mode tiles Echo Trials and Boss Rush | `renderTitle` | none | not ported: out of scope, as the rows |
-| Utility diamonds: Records, Trophies, Profile, sound toggle | `renderTitle` (`.hm-util`) | `TitleScreen.Utilities` | ported now |
+| Utility diamonds: Records, Trophies, Profile, sound toggle | `renderTitle` (`.hm-util`) | `TitleScreen.Utilities` | ported now. Added after the port (2026-12-02): the focused diamond turns crimson and shows its name over it; the speaker mutes effects, music and voices together |
 | DEV badge | `renderTitle` | `TitleScreen` | ported |
 
 ## Campaign map
@@ -127,22 +127,22 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | JS element | JS file and function | Unity class | Status |
 | --- | --- | --- | --- |
 | Backdrop: sunset over the torii, swaying leaves | `renderSettings` (`.w-bd`) | `SettingsScreen` | ported; leaves added: ported now |
-| Panel with the Feel & Sound rows (shake, flashing, sound, music) | `renderSettings` (`.sg-panel`) | `SettingsScreen` | ported; the panel rises (.5 s): ported now |
+| Panel with the Feel & Sound rows (shake, flashing, sound, music) | `renderSettings` (`.sg-panel`) | `SettingsScreen` | ported; the panel rises (.5 s): ported now. Reworked after the port (2026-12-02): Audio (effects, music and voices as volume sliders), Comfort (shake, flashing) and Development, built by `SettingsRows`, which the pause menu shares; left and right change the focused row; every setting is applied by `GameFlow.ApplySettings` |
 | Challenge row (difficulty) and the new-game mode picker | `settingsRows`, `openModePicker` | none (a Dev Mode row stands in) | not ported: difficulties other than Normal are out of scope; the JS row is replaced by the dev-mode switch (ADR-0009) |
 | Touch controls and touch stick rows | `renderSettings` | none | not ported: touch is out of scope |
 | New Game+ card | `renderSettings` (`.sg-ng`) | none | not ported: New Game+ is out of scope |
 | Help card: controls guide | `renderSettings` (`.sg-help`) | `SettingsScreen` | ported; rises after .16 s: ported now |
-| Erase all progress | `renderSettings` (`data-a="reset"`) | none | not ported: Unity's fresh start is turning dev mode off (ADR-0009) |
+| Erase all progress | `renderSettings` (`data-a="reset"`) | none | not ported: Unity's fresh start is turning dev mode off (ADR-0009). Restore defaults (2026-12-02) resets the Audio and Comfort settings only |
 | Key hints | `renderSettings` (`.sg-hints`) | `UiParts.Keys` | ported |
 
 ## Overlays
 
 | JS element | JS file and function | Unity class | Status |
 | --- | --- | --- | --- |
-| Pause: Resume, Restart, Controls, Quit, settings rows | `openPause` | `PauseOverlay` | ported; card pop: ported now; Controls button: ported now |
+| Pause: Resume, Restart, Controls, Quit, settings rows | `openPause` | `PauseOverlay` | ported; card pop: ported now; Controls button: ported now. Changed after the port (2026-12-02): the rows are `SettingsRows`; Start and P resume the fight |
 | Controls guide | `openHelp` | `ControlsOverlay` | ported; reachable from the title's Codex button, the settings and the pause menu: ported now |
 | Confirm question | `confirm` | `ConfirmOverlay` | ported |
-| Records (duels won, defeats, bosses broken, flawless wins, cycle, experience) | `openProfile` | `RecordsOverlay` | ported now |
+| Records (duels won, defeats, bosses broken, flawless wins, cycle, experience) | `openProfile` | `RecordsOverlay` | ported now. Changed after the port (2026-12-02): Stages cleared and Weapons owned stand in for Echo Trials and the New Game+ cycle, which this game does not have |
 | Trophies (fallen foes) | `openTrophies` | `TrophiesOverlay` | ported now |
 | Profile (level, experience, gear, health, Open Armory) | `openLoadout` | `ProfileOverlay` | ported now (the gear drawn in a row; the JS draws Kage himself in a canvas) |
 | Mode picker (new game difficulty) | `openModePicker` | none | not ported: difficulties other than Normal are out of scope |

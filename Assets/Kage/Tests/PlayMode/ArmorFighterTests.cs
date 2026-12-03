@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace Kage.Tests
 {
@@ -162,6 +164,40 @@ namespace Kage.Tests
             {
                 using var fight = new HeadlessFight(KageMoveScenarios.Seed, Foe.None, kageDef: KageWearing(id));
                 Assert.IsNull(fight.Kage.GetComponent<ArmorAura>(), $"{id} should not carry Legendary ArmorAura");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator LegendaryAurasAnimateBehindTheFighterAndHideOnUnequip()
+        {
+            Assume.That(SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null);
+            foreach (string id in new[] { "yurei_yoroi", "mugen_yoroi" })
+            {
+                using var fight = new HeadlessFight(KageMoveScenarios.Seed, Foe.None, kageDef: KageWearing(id));
+                var fighter = fight.Kage;
+                fight.Run(3);
+                yield return null;
+                var back = fighter.transform.Find("ArmorAura_Back").GetComponent<MeshRenderer>();
+                var cloth = fighter.transform.Find("ArmorAura_Cloth").GetComponent<MeshRenderer>();
+                Assert.Less(back.sortingOrder, Named(fighter, "Torso").sortingOrder);
+                Assert.Less(cloth.sortingOrder, Named(fighter, "Eye").sortingOrder);
+                var mesh = back.GetComponent<MeshFilter>().sharedMesh;
+                var colors = mesh.colors;
+                Assert.IsNotEmpty(colors);
+                yield return null;
+                CollectionAssert.AreNotEqual(colors, mesh.colors, id + " idle halo should animate");
+                fighter.rig.SetVisible(false);
+                yield return null;
+                Assert.IsFalse(back.enabled || cloth.enabled);
+                fighter.rig.SetVisible(true);
+                fighter.SetFacing(-fighter.facing);
+                fight.KageInput.Add(1, buttons: "S");
+                fight.Run(5);
+                yield return null;
+                Assert.IsTrue(back.enabled && cloth.enabled);
+                AssertAllFinite(fighter, id + " attacking after a turn");
+                ArmorAura.AttachIfLegendary(fighter, "ronin_yoroi");
+                Assert.IsFalse(back.enabled || cloth.enabled, id + " should clear in the equip call");
             }
         }
 

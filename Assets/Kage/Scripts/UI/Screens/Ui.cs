@@ -210,6 +210,8 @@ namespace Kage
             ri.color = tint ?? Color.white;
             ri.raycastTarget = false;
             if (ri.texture == null) ri.color = new Color(0, 0, 0, 0);
+            if (tex == "hair_cinder_fox" || tex == "hair_ash_dragon")
+                LegendaryHelmetFire.BindPortrait(ri, tex.Substring(5));
             return ri;
         }
 
@@ -337,14 +339,26 @@ namespace Kage
     {
         public float px;
 
+        static readonly List<int> places = new List<int>();
+
         public override void ModifyMesh(VertexHelper vh)
         {
             if (!IsActive() || Mathf.Abs(px) < 0.01f) return;
             int count = vh.currentVertCount;
-            int chars = count / 4;
-            if (chars < 2) return;
+            int quads = count / 4;
+            if (quads < 2) return;
             var text = graphic as Text;
             float shift = 0f;
+            // Text draws no quad for a space, so a quad's place in the line is its character's place in the string, spaces counted: without
+            // them every space lost its letter spacing and the words of a tracked label ran together
+            int chars = quads;
+            places.Clear();
+            if (text != null && text.text != null && text.text.Length > quads)
+            {
+                string s = text.text;
+                for (int i = 0; i < s.Length; i++) if (!char.IsWhiteSpace(s[i])) places.Add(i);
+                if (places.Count == quads) chars = s.TrimEnd().Length; else places.Clear();
+            }
             if (text != null)
             {
                 var a = text.alignment;
@@ -357,7 +371,8 @@ namespace Kage
             for (int i = 0; i < count; i++)
             {
                 vh.PopulateUIVertex(ref v, i);
-                v.position.x += px * (i / 4) + shift;
+                int q = i / 4;
+                v.position.x += px * (places.Count > 0 ? places[q] : q) + shift;
                 vh.SetUIVertex(v, i);
             }
         }

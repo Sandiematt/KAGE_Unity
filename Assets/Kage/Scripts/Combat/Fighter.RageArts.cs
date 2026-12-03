@@ -74,8 +74,8 @@ namespace Kage
             CombatAudio?.Play("art_cutin_freeze", SfxKind.Ultimate);
             if (art.Look != null && art.Look.legendary)
             {
-                Vfx.I?.PrismRing(Pos + Vector2.up * 0.9f, 0.3f, 2.2f, 0.12f, 0.7f);
-                Vfx.I?.PrismSparks(Pos + Vector2.up * 1f, 22, 1.2f);
+                Vfx.I?.PrismRing(Pos + Vector2.up * 0.9f, 0.18f, 0.94f, 0.044f, 0.38f);
+                Vfx.I?.PrismSparks(Pos + Vector2.up * 1f, 9, 0.8f);
             }
             art.Start();
         }
@@ -264,9 +264,16 @@ namespace Kage
                 var look = Look;
                 k.ArtHud?.ArtStamp(look.stamp, look.kanji, RageArtCues.FormatStampCaption(look, k.WeaponId), look.col, look.hot, 1.25f, look.legendary, look.deep);
                 GameFeel.Flash(look.hot.WithA(0.22f), 0.14f);
-                if (look.legendary) { Vfx.I?.PrismRing(at, 0.2f, 1.9f, 0.1f, 0.55f); Vfx.I?.PrismSparks(at, 18, 1.4f); }
-                Vfx.I?.Ring(at, 0.2f, 1.5f, 0.12f, look.col, 0.42f, true, 1f, 2.2f);
-                Vfx.I?.Ring(at, 0.1f, 0.9f, 0.07f, look.hot, 0.3f, true, 1f, 1.8f);
+                if (look.legendary)
+                {
+                    Vfx.I?.PrismRing(at, 0.12f, 1.16f, 0.048f, 0.36f);
+                    Vfx.I?.PrismSparks(at, 10, 1f);
+                }
+                else
+                {
+                    Vfx.I?.Ring(at, 0.2f, 1.5f, 0.12f, look.col, 0.42f, true, 1f, 2.2f);
+                    Vfx.I?.Ring(at, 0.1f, 0.9f, 0.07f, look.hot, 0.3f, true, 1f, 1.8f);
+                }
                 GameFeel.Hitstop(hitstop);
                 GameFeel.SlowMo(slow, slowSeconds);
                 GameFeel.Shake(shake);

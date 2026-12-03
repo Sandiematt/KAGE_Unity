@@ -129,6 +129,19 @@ namespace Kage
             for (float x = -0.4f / M; x < -0.14f / M; x += 0.025f * L)
                 p.Stroke("Wrap", 2, KMath.Hex("#2a1e14"), PartRole.TrimDeep, new[] { V(x, -2.9f), V(x + 0.02f * L, 2.9f) }, 0.8f);
 
+            // The stepped bronze ferrule carries the shaft into the stone. Recessed facets
+            // alternate with bright bands so that the haft and striking head read as one forging.
+            Color copper = KMath.Hex("#99582e"), brass = KMath.Hex("#ebc883");
+            p.Fill("HaftSpine", 1, KMath.Hex("#86705b"), PartRole.Metal,
+                new[] {V(5,-2.6f),V(102,-2.6f),V(99,-1.1f),V(8,-0.7f)});
+            p.Fill("Ferrule", 2, copper, PartRole.Metal, new[]{
+                V(91,-3.4f), V(100,-6), V(108,-5), V(116,-9.5f), V(123,-6),
+                V(123,6), V(116,9.5f), V(108,5), V(100,6), V(91,3.4f)}, true);
+            p.Fill("FerruleFacet", 3, brass, PartRole.Metal, new[]{
+                V(92,-2.6f),V(100,-5.3f),V(107,-4.5f),V(116,-8.2f),V(119,-5.5f),V(106,-1.2f)});
+            p.Stroke("FerruleSeam", 3, glow, PartRole.Trim,
+                new[]{V(97,1),V(104,-1),V(111,1),V(119,-2)},1f,1.3f);
+
             // the head: wide at the two striking faces (+-H), pinched at the waist
             // Sin(PI) in float is a hair below zero, and a negative to the power 1.6 is NaN: that NaN corner broke the head's mesh (the
             // owner's "gap in the weapon": a wedge of the head next to the shaft was not drawn). Clamp at 0.
@@ -139,18 +152,42 @@ namespace Kage
             for (int i = 12; i >= 0; i--) { float t = i / 12f; head.Add(V(cx + Half(t), Mathf.Lerp(-H, H, t))); }
             for (int i = 0; i <= 12; i++) { float t = i / 12f; far.Add(V(cx + Half(t), Mathf.Lerp(-H, H, t))); }
             far.Add(V(cx, H));
-            p.Fill("Head", 0, KMath.Hex("#7a6a52"), PartRole.Metal, head, true);
-            p.Fill("HeadShadow", 1, KMath.Hex("#5d4f3c"), PartRole.Metal, far);              // the far half in shadow
+            p.Fill("Head", 0, KMath.Hex("#5b5760"), PartRole.Metal, head, true);
+            p.Fill("HeadShadow", 1, KMath.Hex("#2d2930"), PartRole.Metal, far);              // the far half in shadow
             float rim = 3.4f, inner = Half(rim / (2f * H));
             p.Fill("RimTop", 2, gold, PartRole.Metal, new[] { V(cx - hw, -H), V(cx + hw, -H), V(cx + inner, -H + rim), V(cx - inner, -H + rim) });
             p.Fill("RimBottom", 2, gold, PartRole.Metal, new[] { V(cx - inner, H - rim), V(cx + inner, H - rim), V(cx + hw, H), V(cx - hw, H) });
-            p.Fill("Crown", 3, gold, PartRole.Metal, new[] { V(cx + ww + 0.45f, -4f), V(cx + ww + 10f, 0f), V(cx + ww + 0.45f, 4f) });   // crown spike, on the hit line
+            p.Fill("Crown", 3, gold, PartRole.Metal, new[] { V(cx + ww - 1.2f, -4f), V(cx + ww + 10f, 0f), V(cx + ww - 1.2f, 4f) });   // crown spike, on the hit line
 
-            // rune lines down the waist, lit gold
-            p.Glow("RuneTop", new[] { V(cx - ww * 0.4f, -H * 0.62f), V(cx, -H * 0.42f), V(cx + ww * 0.4f, -H * 0.62f) }, 0.55f, glow, hot, 2, 3);
-            p.Glow("Rune", new[] { V(cx, -H * 0.3f), V(cx, H * 0.3f) }, 0.55f, glow, hot, 2, 3);
-            p.Glow("RuneBottom", new[] { V(cx - ww * 0.4f, H * 0.62f), V(cx, H * 0.42f), V(cx + ww * 0.4f, H * 0.62f) }, 0.55f, glow, hot, 2, 3);
-            p.Ellipse("RuneEye", 3, hot, PartRole.Trim, cx, 0f, 1.5f, 1.5f, false, 1.8f, 10);
+            // Split basalt cheeks, chisel teeth and a trapped sunstone. The striking faces stay flat.
+            Color basalt = KMath.Hex("#343039"), bronze = KMath.Hex("#ab7141");
+            foreach (int side in new[] { -1, 1 })
+            {
+                Vector2 Face(float x, float y) => V(cx + x, side * y);
+                p.Fill("Bevel", 2, KMath.Hex("#8b7b75"), PartRole.Metal, new[] {
+                    Face(-hw, H-1), Face(-ww+1, 5), Face(-ww+5, 10), Face(-hw+7, H-4) });
+                for (int i = 0; i < 3; i++)
+                {
+                    float x = -hw + 3 + 13*i;
+                    p.Fill("Chisel", 2, bronze, PartRole.Metal, new[] {
+                        Face(x,H-2), Face(x+9,H-2), Face(x+8,H+3), Face(x+2,H+3) }, true);
+                    p.Stroke("ChiselLip", 3, hot, PartRole.Metal, new[]{Face(x+2,H+2), Face(x+7,H+2)}, 0.9f);
+                }
+                var crack = new[] { Face(0,4), Face(-5,10), Face(3,14), Face(-2,20), Face(4,H-2) };
+                p.Stroke("Fault", 3, glow, PartRole.Trim, crack, 2.3f, 1.45f);
+                p.Stroke("Vein", 4, hot, PartRole.Trim, crack, 0.7f, 1.5f);
+                p.Stroke("Branch", 3, bronze, PartRole.Metal,
+                    new[] { Face(3,14), Face(9,12), Face(13,17) }, 1.3f);
+            }
+            p.Fill("SunstoneSeat", 3, bronze, PartRole.Metal, new[] {
+                V(cx-16,0), V(cx-3,-9), V(cx+13,0), V(cx-3,9) }, true);
+            p.Fill("Sunstone", 4, basalt, PartRole.Metal, new[] {
+                V(cx-12,0), V(cx-3,-6), V(cx+8,0), V(cx-3,6) });
+            p.Fill("MoltenFacet", 5, glow, PartRole.Trim, new[] {
+                V(cx-10,0), V(cx-3,-4.5f), V(cx+5,0), V(cx-3,4.5f) }, false, 1.6f);
+            p.Stroke("HaftInlay", 2, bronze, PartRole.Metal,
+                new[] {V(32,1.6f), V(43,-1.6f), V(54,1.6f), V(66,-1.6f), V(79,1.6f), V(94,-1.6f)}, 1f);
+            LegendaryWeaponLights.Attach(rig, true, Vector2.right);
         }
 
         public void Detach(FighterRig rig)

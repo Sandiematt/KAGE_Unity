@@ -64,6 +64,9 @@ namespace Kage
         public void StartMove(MoveDef m)
         {
             if (m == null) return;
+            _legendaryChainEnd = LegendaryArmed && state == FState.Attack &&
+                ((moves is ChainMoves chain && move == chain.lash && m == chain.pull) ||
+                 (moves is HammerMoves hammer && move == hammer.rise && m == hammer.haymaker));
             meter = Mathf.Max(0f, meter - m.meterCost);
             _fromJump = false;
             _walkHeld = 0f;
@@ -181,6 +184,7 @@ namespace Kage
                         rig?.Impulse(new Vector2(-facing * whipX, whipY), 1.15f);
                     }
                     if (Passed(w.from)) PlayStrikeOnsetSfx(w);         // Raikon's thunder swing, one per cut (Fighter.Sfx.cs)
+                    if (Passed(w.from)) LegendarySwing(w);
                     if (Passed(w.from)) Look?.Strike(this, w);         // the look draws the strike itself (Raikon's close-quarters set)
                     if (Touches(w.from, w.to)) WindowActive(w);
                 }

@@ -306,6 +306,16 @@ namespace Kage
             Raise();
         }
 
+        /// <summary>The Settings screen's Restore defaults: the sound, shake and flashing settings of a fresh save. Progress is not touched.</summary>
+        public void ResetSettings()
+        {
+            var old = Save.settings;
+            Save.settings = new SaveSettings { touch = old.touch, stick = old.stick };
+            Persist();
+            Raise();
+            Toast("Settings", "Defaults restored");
+        }
+
         /// <summary>
         /// Switches dev mode. On is immediate (everything unlocks and is granted). Off asks first, because it replaces the
         /// save with a fresh one (ADR-0009): nothing changes until <see cref="ConfirmDevOff"/>.
@@ -331,7 +341,9 @@ namespace Kage
         {
             if (!DevOffPending) return;
             DevOffPending = false;
+            var settings = Save.settings;                  // the progress starts afresh; how the player likes the game to look and sound stays
             Save = GameRules.SetDevMode(Save, false);
+            Save.settings = settings;
             SelectedStage = FrontierOrLast();
             StageId = null;
             Persist();

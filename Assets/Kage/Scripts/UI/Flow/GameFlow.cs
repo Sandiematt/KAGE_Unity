@@ -88,6 +88,7 @@ namespace Kage
             Store = string.IsNullOrEmpty(saveDirectory) ? SaveStore.AtPersistentDataPath() : new SaveStore(saveDirectory);
             Controller = new FlowController(Store.Load(), s => Store.Save(s));
             Controller.Changed += Sync;
+            ApplySettings();
             BuildCanvas();
             panels[FlowScreen.Title] = new TitleScreen(this, Stage);
             panels[FlowScreen.Campaign] = new CampaignScreen(this, Stage);
@@ -136,7 +137,7 @@ namespace Kage
             canvasRoot = (RectTransform)go.transform;
             // over the stage: the ink wipe between screens and, on a real start, the opening splash
             wipe = ScreenWipe.Create(canvasRoot);
-            if (showSplash) splash = SplashPanel.Create(canvasRoot, Controller.Save.settings.sound);
+            if (showSplash) splash = SplashPanel.Create(canvasRoot, KageAudio.SfxOn);
         }
 
         /// <summary>The opening splash while it is up (null when the flow opened on the title).</summary>
@@ -363,9 +364,30 @@ namespace Kage
             Overlay(trophies, info == InfoView.Trophies);
             Overlay(profile, info == InfoView.Profile);
             if (World != null && scr == FlowScreen.Stage) World.Paused = c.Paused;
-            if (music != null) music.Want(c.Save.settings.music ? MenuMusic.LevelOn(scr) : 0f);
-            KageAudio.SfxOn = c.Save.settings.sound;                    // the Settings screen's Sound toggle: every effect, recorded or synthesised
+            if (music != null) music.Want(MenuMusic.LevelOn(scr) * Loudness(c.Save.settings.MusicLevel()));
+            ApplySettings();
         }
+
+        /// <summary>Hands the player's settings to what they change: the effects' and voices' loudness, the camera's shake and the screen flashes.</summary>
+        void ApplySettings()
+        {
+            var s = Controller.Save.settings;
+            KageAudio.SfxOn = s.SoundLevel() > 0;                       // every effect, recorded or synthesised
+            KageAudio.SfxVolume = Loudness(s.SoundLevel());
+            StoryVoice.Volume = Loudness(s.VoiceLevel());
+            GameFeel.shakeScale = ShakeScale(s.shake);
+            GameFeel.reduceFlash = s.reduceFlash;
+        }
+
+        /// <summary>A volume setting (0 to 100) as a source volume: squared, so the steps sound even.</summary>
+        public static float Loudness(int level)
+        {
+            float v = Mathf.Clamp01(level / 100f);
+            return v * v;
+        }
+
+        /// <summary>How much of the camera's shake a Screen Shake setting leaves.</summary>
+        public static float ShakeScale(string shake) { return shake == "off" ? 0f : shake == "half" ? 0.5f : 1f; }
 
         /// <summary>The menu theme on the title and the act select.</summary>
         public MenuMusic Music { get { return music; } }
@@ -539,7 +561,7 @@ namespace Kage
             // under the held stroke the screens wait for the load; a press made then is dropped, not queued
             if (loading) { lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : lastMouse; return; }
             commands.Clear();
-            input.Poll(commands, InFight);
+            input.Poll(commands, InFight, Controller.Screen == FlowScreen.Stage && Controller.Paused);
             foreach (var cmd in commands) Send(cmd);
             Pointer();
             stageHud.Tick();
@@ -552,7 +574,7 @@ namespace Kage
             if (mouse == null) return;
             var nav = Active.Nav;
             Vector2 pos = mouse.position.ReadValue();
-            if ((pos - lastMouse).sqrMagnitude > 0.5f)
+            if ((pos - lastMouse).sqrMagnitude > 0.5f && dragging == null)
             {
                 var hover = nav.ItemAt(pos, null);
                 if (hover != null && hover.interactable) nav.FocusOn(hover, true);
@@ -564,9 +586,22 @@ namespace Kage
                 if (hit != null && hit.interactable)
                 {
                     nav.FocusOn(hit, true);
-                    Send(MenuCommand.Submit);
+                    dragging = hit.onDrag != null ? hit.key : null;
+                    if (dragging != null) KageAudio.PlayUi("ui_nav_confirm");
+                    else Send(MenuCommand.Submit);
                 }
             }
+            if (!mouse.leftButton.isPressed) dragging = null;
+            // a slider follows the mouse while the button is held; the screen is built again at each step, so it is found by its key
+            if (dragging != null && nav.Focus != null && nav.Focus.key == dragging && nav.Focus.onDrag != null)
+            {
+                var rt = nav.Focus.Rt;
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, pos, null, out var local))
+                    nav.Focus.onDrag(Mathf.Clamp01((local.x - rt.rect.xMin) / Mathf.Max(1f, rt.rect.width)));
+            }
         }
+
+        /// <summary>The key of the slider the mouse is holding; null when it holds none.</summary>
+        string dragging;
     }
 }

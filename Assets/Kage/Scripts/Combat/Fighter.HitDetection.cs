@@ -528,7 +528,8 @@ namespace Kage
                     else _trailBlade?.Flare();
                 }
             }
-            if (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit))
+            if (LegendaryArmed && w.sword && info.origin == HitOrigin.Melee) LegendaryImpact(info, dir);
+            else if (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit))
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, w.sword, fxMain, fxCore, fxDark, strong);
             PlayHitSfx(info, strong, counter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)
         }
@@ -552,7 +553,7 @@ namespace Kage
                 moveHit = true;
                 meter = Mathf.Min(100f, meter + (5f + info.dmg * 0.6f) * RageMul);
                 comboCount++;
-                GameFeel.Hitstop(w.hitstop + (info.crit ? 3 : 0));
+                GameFeel.Hitstop(w.hitstop + (info.crit ? 3 : 0) + LegendaryHold(w, info.crit));
                 if (PresentsCombat) PresentHit(t, info, counterOn != null);
             }
             else if (res == HitResult.Blocked)

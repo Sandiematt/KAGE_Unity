@@ -76,16 +76,16 @@ namespace Kage
 
         public static readonly ArmorTheme Yurei = new()
         {
-            rim = C("#e4dcff"), red = C("#4f86d8"), redLo = C("#2c4a86"), scarf = C("#d4daf0"), scarfLo = C("#8e98bc"), scarfHi = C("#ffffff"),
-            belt = C("#5a6284"), coat = C("#d6daee"), coatLo = C("#9aa2c4"), acc = C("#8fc2ff"), tooth = C("#d6daee"),
-            hem = HemKind.Tatters, teeth = 6, motif = MotifKind.Spirit, strands = 4, strandW = 3.4f, chest = ChestKind.Mantle, sode = SodeKind.Mantle,
+            rim = C("#e4dcff"), red = C("#deb06c"), redLo = C("#847687"), scarf = C("#e8e3eb"), scarfLo = C("#9591a6"), scarfHi = C("#ffffff"),
+            belt = C("#444255"), coat = C("#e6e1e6"), coatLo = C("#9290a5"), acc = C("#e5a54c"), tooth = C("#e6e1e6"),
+            hem = HemKind.Tatters, teeth = 6, motif = MotifKind.Spirit, strands = 1, strandW = 1.8f, chest = ChestKind.Mantle, sode = SodeKind.Mantle,
         };
 
         public static readonly ArmorTheme Mugen = new()
         {
-            rim = C("#d474ff"), red = C("#c04bff"), redLo = C("#4a1470"), scarf = C("#7428b4"), scarfLo = C("#43166c"), scarfHi = C("#e2a4ff"),
-            belt = C("#f060ff"), coat = C("#100a16"), coatLo = C("#08060c"), acc = C("#d474ff"), tooth = C("#c04bff"), fringe = false,
-            hem = HemKind.Flames, teeth = 6, motif = MotifKind.VioletFire, strands = 4, strandW = 3.6f, chest = ChestKind.Emblem, sode = SodeKind.Plate, halo = true,
+            rim = C("#d474ff"), red = C("#c04bff"), redLo = C("#4a1470"), scarf = C("#733482"), scarfLo = C("#391642"), scarfHi = C("#d893df"),
+            belt = C("#f060ff"), coat = C("#24182d"), coatLo = C("#1c122a"), acc = C("#d474ff"), tooth = C("#c04bff"), fringe = false,
+            hem = HemKind.Flames, teeth = 6, motif = MotifKind.VioletFire, strands = 1, strandW = 1.8f, chest = ChestKind.Emblem, sode = SodeKind.Plate, halo = true,
         };
 
         // ---------------------------------------------------------------- recolouring

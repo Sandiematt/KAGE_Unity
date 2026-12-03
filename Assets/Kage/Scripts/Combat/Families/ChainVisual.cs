@@ -39,6 +39,7 @@ namespace Kage
                 for (int i = 0; i < r.Length; i++) r[i] = At(uv[i * 2], uv[i * 2 + 1]);
                 return r;
             }
+            bool legendary = weaponId == "yamigama";
             var names = new List<string>();
             void Add(string name, int sub, Color c, PartRole role, Vector2[] pts, bool rim = false, float glow = 1f)
             {
@@ -47,7 +48,7 @@ namespace Kage
             }
 
             // the handle: a bone grip with ribs, a flange where the blade starts, a ring at the pommel
-            Add("Handle", 0, Bone, PartRole.Body, Poly(-0.12f, -0.018f, 0.34f, -0.016f, 0.34f, 0.016f, -0.12f, 0.018f), true);
+            Add("Handle", 0, legendary ? KMath.Hex("#372435") : Bone, PartRole.Body, Poly(-0.12f, -0.018f, 0.34f, -0.016f, 0.34f, 0.016f, -0.12f, 0.018f), true);
             for (int i = 0; i < 4; i++)
             {
                 float u = -0.08f + i * 0.07f;
@@ -68,20 +69,65 @@ namespace Kage
                 Vector2 t = (b - a).normalized, n = new Vector2(-t.y, t.x);
                 float k = i / (float)(spine.Length - 1);
                 float w = Mathf.Lerp(0.04f, 0.004f, Mathf.Pow(k, 0.8f));
-                outer.Add(spine[i] - n * w);
+                float belly = legendary ? 0.034f * Mathf.Sin(Mathf.PI * k) : 0f;
+                outer.Add(spine[i] - n * (w + belly));
                 inner.Add(spine[i] + n * w);
                 edge.Add(spine[i] + n * (w * 0.55f));
             }
             var poly = new List<Vector2>();
             foreach (var p in outer) poly.Add(At(p.x, p.y));
             for (int i = inner.Count - 2; i >= 0; i--) poly.Add(At(inner[i].x, inner[i].y));
-            Add("Blade", 0, Palette.Steel, PartRole.Metal, poly.ToArray(), true);
+            Add("Blade", 0, legendary ? KMath.Hex("#54466e") : Palette.Steel, PartRole.Metal, poly.ToArray(), true);
 
             var stripe = new List<Vector2>();
             for (int i = 1; i < inner.Count - 1; i++) stripe.Add(At(Vector2.Lerp(inner[i], edge[i], 0.15f).x, Vector2.Lerp(inner[i], edge[i], 0.15f).y));
             for (int i = inner.Count - 2; i >= 1; i--) stripe.Add(At(edge[i].x, edge[i].y));
             Add("Edge", 1, Violet, PartRole.Trim, stripe.ToArray(), false, 1.6f);
             Add("Spur", 0, Palette.SteelDark, PartRole.Metal, Poly(0.27f, -0.02f, 0.36f, -0.026f, 0.31f, -0.09f), true);
+
+            if (legendary)
+            {
+                // Ivory lacing and orchid stitches break up the grip even when seen edge-on.
+                for (int i = 0; i < 6; i++)
+                {
+                    float x = -0.105f + i * 0.063f;
+                    Add("Lacing" + i, 2, Bone, PartRole.Metal,
+                        Poly(x,-0.019f, x+0.018f,-0.021f, x+0.046f,0.018f, x+0.028f,0.021f));
+                }
+                Add("Tang", 2, KMath.Hex("#cab18e"), PartRole.Metal,
+                    Poly(0.205f,-0.024f, 0.267f,-0.037f, 0.314f,-0.05f, 0.268f,0.036f, 0.205f,0.024f));
+                var bevel = new List<Vector2>();
+                for (int i = 0; i < outer.Count; i++) bevel.Add(At(outer[i].x, outer[i].y));
+                for (int i = outer.Count - 2; i >= 0; i--)
+                {
+                    Vector2 v = Vector2.Lerp(outer[i], spine[i], 0.58f);
+                    bevel.Add(At(v.x,v.y));
+                }
+                Add("BackFang", 0, KMath.Hex("#9e93ad"), PartRole.Metal,
+                    Poly(0.57f,-0.003f, 0.647f,0.026f, 0.704f,0.086f, 0.631f,0.064f), true);
+                Add("BoneBevel", 1, KMath.Hex("#cebfd5"), PartRole.Metal, bevel.ToArray());
+                // A second, broken moon on the back of the blade leaves a sliver of negative space.
+                Add("MoonHorn", 1, KMath.Hex("#a49bbd"), PartRole.Metal,
+                    Poly(0.33f,-0.026f, 0.43f,-0.106f, 0.55f,-0.094f, 0.65f,-0.018f,
+                         0.54f,-0.061f, 0.46f,-0.062f, 0.4f,-0.018f), true);
+                Add("MoonBevel", 2, Bone, PartRole.Metal,
+                    Poly(0.43f,-0.106f, 0.55f,-0.094f, 0.65f,-0.018f, 0.54f,-0.079f));
+                Add("Socket", 2, KMath.Hex("#21192e"), PartRole.Metal,
+                    Poly(0.248f,0f, 0.33f,-0.057f, 0.405f,-0.01f, 0.33f,0.054f), true);
+                Add("Iris", 3, Violet, PartRole.Trim,
+                    Poly(0.27f,0f, 0.33f,-0.029f, 0.39f,-0.008f, 0.329f,0.027f), false, 1.35f);
+                Add("Pupil", 4, KMath.Hex("#160e25"), PartRole.TrimDeep,
+                    Poly(0.32f,0f, 0.33f,-0.023f, 0.34f,0f, 0.33f,0.023f));
+                for (int i = 1; i < 5; i++)
+                {
+                    Vector2 v = spine[i], t = (spine[i+1] - spine[i-1]).normalized;
+                    Vector2 n = new(-t.y, t.x);
+                    Vector2 a = v - t * 0.025f, b = v + n * 0.013f, c = v + t * 0.019f;
+                    Add("BurialInlay" + i, 3, KMath.Hex("#e8ccff"), PartRole.Trim,
+                        new[] { At(a.x,a.y), At(b.x,b.y), At(c.x,c.y), At(v.x,v.y) }, false, 1.4f);
+                }
+                LegendaryWeaponLights.Attach(rig, false, dir);
+            }
 
             // sickle stays anchored cleanly in HandF (B.Sword); never detaches like a stick
             var anchor = new GameObject(AnchorName).transform;
@@ -100,7 +146,7 @@ namespace Kage
 
             var go = new GameObject("Chain_Line");
             go.transform.SetParent(rig.transform.parent != null ? rig.transform.parent : rig.transform, false);
-            go.AddComponent<ChainLine>().Init(rig, rig.GetComponentInParent<Fighter>(), anchor, probe);
+            go.AddComponent<ChainLine>().Init(rig, rig.GetComponentInParent<Fighter>(), anchor, probe, legendary);
         }
 
         public void Detach(FighterRig rig)
@@ -142,6 +188,7 @@ namespace Kage
     [DefaultExecutionOrder(100)]
     public sealed class ChainLine : MonoBehaviour
     {
+        static readonly Color VioletLink = KMath.Hex("#dc9dff");
         const float LinkLength = 0.042f;
         const float PommelU = -0.19f;
         const int MaxLinks = 72;
@@ -160,7 +207,7 @@ namespace Kage
 
         readonly Vector2[] _nodePos = new Vector2[PendulumNodes];
         readonly Vector2[] _nodePrev = new Vector2[PendulumNodes];
-        bool _pendulumInit;
+        bool _pendulumInit, _legendary;
         Vector2 _prevNearHand;
 
         public MeshRenderer Renderer => _renderer;
@@ -173,12 +220,13 @@ namespace Kage
         /// <summary>Perpendicular spline bow deviation (metres) of the whip chain midpoint from its chord; >0 during curved windup/twirl, ~0 when taut.</summary>
         public float CurveDeviation { get; private set; }
 
-        public void Init(FighterRig rig, Fighter fighter, Transform anchor, MeshRenderer probe)
+        public void Init(FighterRig rig, Fighter fighter, Transform anchor, MeshRenderer probe, bool legendary = false)
         {
             _rig = rig;
             _fighter = fighter;
             _anchor = anchor;
             _probe = probe;
+            _legendary = legendary;
             _mesh = new Mesh { name = "ChainLine" };
             _mesh.MarkDynamic();
             _renderer = MeshKit.MakeRenderer("Chain_Line", transform, _mesh, MeshKit.Alpha, 0);
@@ -398,6 +446,11 @@ namespace Kage
             float a = Mathf.Min(len * 0.68f, LinkLength * 0.85f) + (pass == 0 ? 0.005f : 0f);
             float b = (face ? 0.017f : 0.008f) + (pass == 0 ? 0.005f : 0f);
             Color col = pass == 0 ? KMath.Hex("#07050a") : (face ? KMath.Hex("#a3a8b5") : KMath.Hex("#5d616d"));
+            if (_legendary && pass == 1)
+            {
+                float pulse = Mathf.Clamp01(Mathf.Cos(Time.time * 4f - index * 0.64f));
+                col = Color.Lerp(col, VioletLink, pulse * pulse);
+            }
             if (face) Link(pm, tan, col, (-a, 0f), (-a * 0.5f, b), (a * 0.5f, b), (a, 0f), (a * 0.5f, -b), (-a * 0.5f, -b));
             else Link(pm, tan, col, (-a, -b), (a, -b), (a, b), (-a, b));
         }

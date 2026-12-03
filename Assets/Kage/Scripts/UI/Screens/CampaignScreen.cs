@@ -12,12 +12,18 @@ namespace Kage
     /// </summary>
     public sealed class CampaignScreen : FlowPanel
     {
-        // the JS node positions on the map (panel px), used in stage order
+        /// <summary>The height of the upper nodes of the map's two zigzags.</summary>
+        const float UpperY = 245f, LowerY = 535f;
+
+        // the node positions on the map (panel px), used in stage order
         static readonly Vector2[] Slots =
         {
-            new Vector2(80, 250), new Vector2(200, 330), new Vector2(320, 250), new Vector2(440, 330), new Vector2(560, 250),
-            new Vector2(440, 490), new Vector2(320, 570), new Vector2(200, 490), new Vector2(100, 600),
+            new Vector2(80, UpperY), new Vector2(200, 318), new Vector2(320, UpperY), new Vector2(440, 318), new Vector2(560, UpperY),
+            new Vector2(440, LowerY), new Vector2(320, 612), new Vector2(200, LowerY), new Vector2(92, 612),
         };
+
+        /// <summary>The upper nodes of each zigzag carry their name above them: the road leaves them downward, and a name under them had it running through.</summary>
+        static bool NameAbove(Vector2 slot) { return Mathf.Approximately(slot.y, UpperY) || Mathf.Approximately(slot.y, LowerY); }
 
         const float MapX = 410, MapY = 124;
 
@@ -109,7 +115,7 @@ namespace Kage
 
             // ---- chapter rail ----
             for (int i = 0; i < view.Chapters.Length; i++) ChapterRow(view.Chapters[i], 40, 124 + i * 88);
-            UiParts.Keys(Root, 40, 812, new[] { "ENTER", cardShown ? "Fight" : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
+            UiParts.Keys(Root, 40, 812, new[] { "ENTER", cardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
 
             // ---- the map ----
             MapPanel(view, save);
@@ -158,7 +164,7 @@ namespace Kage
             Ui.Label(rt, c.Name.ToUpperInvariant(), UiFont.Title, 12, Ui.A(Ui.Gold, a), 20, 16, 240, 16, TextAnchor.MiddleLeft, 3.6f);
             Ui.Label(rt, c.Title, UiFont.Mincho, 20, Ui.A(Ui.Bone, a), 20, 36, 250, 30, TextAnchor.MiddleLeft);
             if (locked) LockIcon(rt, 316, 40, Ui.Muted);
-            else if (c.State == ChapterState.Cleared) Ui.Label(rt, "CLEARED", UiFont.Title, 12, Ui.Hot, 200, 0, 120, 80, TextAnchor.MiddleRight, 2.4f);
+            else if (c.State == ChapterState.Cleared) Ui.Label(rt, "CLEARED", UiFont.Title, 12, Ui.Hot, 200, 16, 120, 16, TextAnchor.MiddleRight, 2.4f);      // level with the act's name: the title may be as long as the row
             else Ui.Label(rt, c.Done + " / " + c.Total, UiFont.Title, 16, c.Selected ? Ui.Bone : Ui.Muted, 200, 0, 120, 80, TextAnchor.MiddleRight);
             var ring = Ui.Box(rt, 0, 0, 340, 80, Color.clear);
             string id = c.Id;
@@ -200,7 +206,7 @@ namespace Kage
             pts.Add(new Vector2(680, 736)); pts.Add(new Vector2(0, 736));
             Ui.Shape(map, 0, 0, 680, 736, pts.ToArray(), Ui.Mix(Ui.Ground, Ui.Panel, 0.85f), Ui.Mix(Ui.Ground, Ui.Panel, 0.85f), null, false, "Skyline");
             var lamps = Ui.Node(map, "Lamps", 0, 0, 680, 736);
-            foreach (var w in new[] { new Vector2(60, 452), new Vector2(170, 440), new Vector2(410, 420), new Vector2(540, 452) })
+            foreach (var w in new[] { new Vector2(60, 452), new Vector2(410, 440), new Vector2(540, 452) })
             {
                 Ui.Disc(lamps, w.x, w.y, 14, Ui.A(Ui.Hot, 0.12f));
                 Ui.Disc(lamps, w.x, w.y, 4, Ui.Hot);
@@ -231,7 +237,7 @@ namespace Kage
                 var a = pos[i]; var b = pos[i + 1];
                 bool ok = view.Stages[i].State == StageState.Cleared && (view.Stages[i + 1].State == StageState.Cleared || view.Stages[i + 1].IsNext);
                 var path = new List<Vector2> { a };
-                if (Mathf.Approximately(a.x, 560) && b.y > 400) path.Add(new Vector2(560, 410));
+                if (Mathf.Approximately(a.x, 560) && b.y > 400) path.Add(new Vector2(560, b.y));      // straight down, then across: clear of the name over the next node
                 path.Add(b);
                 var line = Ui.Line(map, path.ToArray(), ok ? 3f : 2f, ok ? Ui.Acc : Ui.A(Ui.Muted, 0.5f), ok ? 0f : 8f, 8f);
                 line.rectTransform.sizeDelta = new Vector2(680, 736);
@@ -240,19 +246,31 @@ namespace Kage
             for (int i = 0; i < n; i++) Node(map, view.Stages[i], pos[i], i);
         }
 
+        const float NameW = 138f;
+
         void Node(Transform map, StageView st, Vector2 p, int index)
         {
             bool big = st.Kind == "stretch";
             float box = st.IsNext ? 92f : st.Kind == "boss" ? 88f : st.Kind == "subboss" ? 56f : 68f;
             float ds = st.IsNext ? 56f : st.Kind == "boss" ? 56f : st.Kind == "subboss" ? 36f : 44f;
             bool locked = st.State == StageState.Locked, done = st.State == StageState.Cleared;
-            var rt = Ui.Node(map, "Node_" + st.Id, p.x - 70, p.y - box / 2, 140, box + 60);
-            Color fill = Ui.PanelA(0.9f), edge = Ui.Hair;
+            // the name's real height first (how many lines it wraps to), then the node around the name and the diamond
+            int nameSize = st.Kind == "boss" ? 16 : st.IsNext ? 15 : 14;
+            var probe = Ui.Label(map, st.Label, UiFont.Title, nameSize, Color.clear, 0, 0, NameW, 36, TextAnchor.UpperCenter, 0, true, 0.9f);
+            float nh = Mathf.Ceil(probe.preferredHeight);
+            HomeKit.Kill(probe.gameObject);
+            bool typed = !string.IsNullOrEmpty(st.TypeLine);
+            float block = nh + (typed ? 20f : 0f), space = st.IsNext ? 14f : 8f;
+            bool above = NameAbove(p);
+            float head = above ? block + space : 0f;
+            var rt = Ui.Node(map, "Node_" + st.Id, p.x - 70, p.y - box / 2 - head, 140, box + block + space);
+            // opaque, so the road stops at the diamond's edge
+            Color fill = Ui.Hex("#140b0a"), edge = Ui.Hair;
             float bw = 1.5f;
             if (done) { fill = Ui.Acc; edge = Ui.Hot; }
-            if (st.Kind == "boss" && !locked) { fill = Ui.Acc; edge = Ui.Bone; bw = 2f; Ui.Glow(rt, 70, box / 2, 42, Ui.A(Ui.Acc, 0.28f), 1.8f); }
-            if (st.IsNext) { fill = Ui.InkOnGold; edge = Ui.Gold; bw = 2f; Ui.Glow(rt, 70, box / 2, 40, Ui.A(Ui.Gold, 0.25f), 1.8f); }
-            float cx = 70, cy = box / 2;
+            if (st.Kind == "boss" && !locked) { fill = Ui.Acc; edge = Ui.Bone; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 42, Ui.A(Ui.Acc, 0.28f), 1.8f); }
+            if (st.IsNext) { fill = Ui.InkOnGold; edge = Ui.Gold; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 40, Ui.A(Ui.Gold, 0.25f), 1.8f); }
+            float cx = 70, cy = head + box / 2;
             // the current node's ring breathes (cpHalo: 2.4 s, scale 1.3 to 1.45, opacity 1 to .45)
             if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 56f, Color.clear, Ui.GoldHair, 1f, true).transform, UiAnims.CpHalo());
             var dia = Ui.Diamond(rt, cx, cy, ds, fill, edge, bw, true);
@@ -269,21 +287,16 @@ namespace Kage
                 Ui.Label(rt, CampaignView.RomanOf(st.Number), UiFont.Title, st.IsNext ? 24 : 20, nc, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
             }
 
-            // name and type under the diamond (with tight dark shadow so map paths never muddy the text)
+            // name and type under (or over) the diamond (with tight dark shadow so map paths never muddy the text)
             Color nameC = selected || st.IsNext ? Ui.Gold : locked ? Ui.Muted : Ui.Bone;
-            int nameSize = st.Kind == "boss" ? 16 : st.IsNext ? 15 : 14;
-            var nm = Ui.Label(rt, st.Label, UiFont.Title, nameSize, nameC, 5, box + 6, 130, 36, TextAnchor.UpperCenter, 0, true, 0.9f);
+            float nameY = above ? 0f : box + space;
+            var nm = Ui.Label(rt, st.Label, UiFont.Title, nameSize, nameC, (140 - NameW) / 2f, nameY, NameW, nh, TextAnchor.UpperCenter, 0, true, 0.9f);
             var nmSh = nm.gameObject.AddComponent<Shadow>();
             nmSh.effectColor = new Color(0f, 0f, 0f, 0.92f);
             nmSh.effectDistance = new Vector2(0f, -1.5f);
-            nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-            float oneLine = nm.preferredWidth;
-            nm.horizontalOverflow = HorizontalWrapMode.Wrap;
-            int lines = Mathf.Clamp(Mathf.CeilToInt(oneLine / 116f), 1, 3);
-            float nh = lines * nameSize * 1.21f;
-            if (!string.IsNullOrEmpty(st.TypeLine))
+            if (typed)
             {
-                var tp = Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 12, st.Kind == "boss" ? Ui.Hot : Ui.Muted, -10, box + 6 + nh + 4, 160, 16, TextAnchor.UpperCenter, 2.88f);
+                var tp = Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 12, st.Kind == "boss" ? Ui.Hot : Ui.Muted, -10, nameY + nh + 3, 160, 16, TextAnchor.UpperCenter, 2.88f);
                 var tpSh = tp.gameObject.AddComponent<Shadow>();
                 tpSh.effectColor = new Color(0f, 0f, 0f, 0.92f);
                 tpSh.effectDistance = new Vector2(0f, -1.5f);
@@ -291,7 +304,6 @@ namespace Kage
 
             string id = st.Id;
             // the whole node is the target
-            rt.sizeDelta = new Vector2(140, box + 14 + nh + 18);
             // JS: a node pops in from 60% (cpPop, .45 s, 40 ms apart), and hovering one grows its diamond 10% in .2 s
             if (enterMap) UiFx.In(rt, UiAnims.NodePop(index * 0.04f));
             var grow = UiFocusTween.On(rt, .2f, v => dia.rectTransform.localScale = Vector3.one * (1f + 0.1f * v));
@@ -315,7 +327,7 @@ namespace Kage
             float cardH = withBoss ? 425f : 736f;
             var rt = Ui.Node(Root, "StageCard", x, y, w, cardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
-            Ui.Box(rt, 0, 0, w, cardH, Ui.PanelA(0.88f));
+            Ui.Box(rt, 0, 0, w, cardH, Ui.PanelA(0.985f));      // nearly solid: the backdrop's sun showed through behind the text
 
             // texts first, to know the height of the body
             var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, 28, 0, 390, 20, TextAnchor.MiddleLeft, 4.2f);
@@ -388,7 +400,7 @@ namespace Kage
             var card = view.Card;
             var rt = Ui.Node(Root, "StageCard", CardX, CardY, CardW, CardH);
             if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
-            Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.92f));
+            Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.985f));
             Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(Ui.Acc, 0.10f), Ui.A(Ui.Acc, 0f));
 
             // the body's texts first: the screen takes the room they leave
@@ -450,7 +462,7 @@ namespace Kage
             pic.color = k == null ? Color.clear : c.Locked ? new Color(0.2f, 0.13f, 0.12f, 1f) : Color.white;
 
             // the kanji of the sub-boss, faint behind the plate
-            Ui.Label(port, "鬼", UiFont.Mincho, 64, Ui.A(Ui.Bone, c.Locked ? 0.08f : 0.14f), 14, 6, 90, 90, TextAnchor.UpperLeft);
+            Ui.Label(port, "鬼", UiFont.Mincho, 64, Ui.A(Ui.Bone, c.Locked ? 0.08f : 0.14f), 16, 38, 90, 90, TextAnchor.UpperLeft);      // under the place's tag, not behind it
 
             // the nameplate: a dark fade, a red tick, his name and title
             Ui.Grad(port, 0, h - 128, w, 128, Ui.PanelA(0f), Ui.PanelA(0.94f));

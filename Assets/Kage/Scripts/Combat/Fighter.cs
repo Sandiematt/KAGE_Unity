@@ -320,6 +320,7 @@ namespace Kage
         bool Headless => ctx != null && ctx.Clock.Manual;
         bool Ready => def != null && moves != null && rig != null && rig.def != null;   // false mid hot-reload: KageGame rebuilds the scene
         FrameInput _inp;
+        internal bool DashInputActive { get; private set; }
 
         void Update()
         {
@@ -331,8 +332,10 @@ namespace Kage
         public void PollInput()
         {
             _inp = default;
+            DashInputActive = false;
             if (!Ready || state == FState.KO) return;
             if (controlEnabled && input != null) _inp = input.Poll(this);
+            DashInputActive = _inp.dashHeld || _inp.dash;
             HoldBackIfWaiting(ref _inp);     // only engaged foes attack (SAN-83, Fighter.Targets.cs)
         }
 

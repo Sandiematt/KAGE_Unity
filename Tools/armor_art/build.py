@@ -3,7 +3,7 @@
   python Tools/armor_art/build.py check                     verify every outline & detail polygon triangulates cleanly
   python Tools/armor_art/build.py preview <out dir> [ids]   render full-body & torso closeup preview sheets
   python Tools/armor_art/build.py export                    write Assets/Kage/Scripts/Character/Gear/ArmorDesigns.g.cs
-  python Tools/armor_art/build.py icons                     write icon_a_<id>.png portraits to Resources/UI/Img
+  python Tools/armor_art/build.py icons [ids]               write icon_a_<id>.png portraits to Resources/UI/Img
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -46,7 +46,9 @@ def main():
     if cmd == 'icons':
         icons_dir = os.path.join(kit.ROOT, 'Assets', 'Kage', 'Resources', 'UI', 'Img')
         os.makedirs(icons_dir, exist_ok=True)
-        for a in armors.ALL:
+        ids = sys.argv[2:]
+        chosen = [a for a in armors.ALL if not ids or a.id in ids]
+        for a in chosen:
             # Keep the whole silhouette inside the card, including Mugen's halo and the boots.
             points = [pt for _, _, polygon, _ in kit.draw_list(a) for pt in polygon]
             xs, ys = zip(*points)
@@ -54,7 +56,7 @@ def main():
             half = max(max(xs) - min(xs), max(ys) - min(ys)) * 0.53
             img = kit.render(a, cx=cx, cy=cy, half=half, size=256, ss=2, bg=(0, 0, 0, 0))
             img.save(os.path.join(icons_dir, f'icon_a_{a.id}.png'))
-        print('wrote', len(armors.ALL), 'armor icons to', icons_dir)
+        print('wrote', len(chosen), 'armor icons to', icons_dir)
         return
 
     from PIL import Image, ImageDraw, ImageFont

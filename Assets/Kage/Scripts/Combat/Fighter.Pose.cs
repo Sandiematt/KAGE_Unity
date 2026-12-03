@@ -98,7 +98,7 @@ namespace Kage
                 case FState.Idle:
                     if (_guardPose) { BlendTo(Unarmed(_block), sf, 5f); break; }     // the guard: the blade held straight up
                     _target.CopyFrom(Unarmed(_stance));
-                    WeaponStance(_target);
+                    WeaponStance(_target, time);
                     SubBossStance(_target);
                     float br = Mathf.Sin(time * 2.4f + (isPlayer ? 0f : 1.3f));
                     _target.hip.y += br * 0.007f;
@@ -176,14 +176,15 @@ namespace Kage
         /// Weapon-authentic idle guards for the four overhauled weapons (Mizuchi, Yamigama, Hammer, Onikiri).
         /// Katana, Fists, Twin and Tachi keep their baseline stance unchanged; SubBossStance overrides after this.
         /// </summary>
-        void WeaponStance(Pose p)
+        void WeaponStance(Pose p, float time)
         {
             if (BareHanded || Family == null) return;
             if (WeaponId == "iwakudaki")
             {
                 // Hammer: counterbalanced two-handed maul guard resting angled back over trailing shoulder
-                p.Hip(-0.04f, -0.11f, 6f).Chest(10f).Head(-6f).Feet(0.34f, -0.34f)
-                    .HandF(0.14f, 1.18f).Blade(124f).Grip();
+                float heave = Mathf.Sin(time * 1.9f);
+                p.Hip(-0.04f, -0.11f + 0.01f*heave, 6f).Chest(10f+heave).Head(-6f).Feet(0.34f, -0.34f)
+                    .HandF(0.14f, 1.18f+0.012f*heave).Blade(124f+1.9f*heave).Grip();
                 return;
             }
             switch (Family.id)
@@ -197,6 +198,11 @@ namespace Kage
                     // Yamigama: nimble asymmetric assassin stance, kama forward in lead hand, fundo coiled in off-hand
                     p.Hip(0.03f, -0.11f, -5f).Chest(-14f).Head(10f).Feet(0.33f, -0.30f)
                         .HandF(0.34f, 0.98f).Blade(32f).HandN(0.02f, 0.94f, -10f);
+                    if (WeaponId == "yamigama")
+                    {
+                        float coil = Mathf.Sin(time * 2.1f), wrist = Mathf.Cos(time * 2.1f);
+                        p.HandN(0.02f+0.027f*coil, 0.94f+0.022f*wrist, -10f+3f*coil).Blade(32f+2.5f*wrist);
+                    }
                     break;
                 case WeaponFamilies.Cleaver:
                     // Onikiri: heavy forward-leaning aggressive executioner guard

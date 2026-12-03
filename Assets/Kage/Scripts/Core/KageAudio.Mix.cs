@@ -86,7 +86,7 @@ namespace Kage
                 for (int c = 0; c < _voices.Length; c++)
                 {
                     var cat = Mix.Get((SfxCategory)c);
-                    float vol = cat.ducked ? _duck : 1f;
+                    float vol = (cat.ducked ? _duck : 1f) * SfxVolume;
                     foreach (var s in _voices[c].sources)
                     {
                         s.volume = vol;
@@ -96,7 +96,7 @@ namespace Kage
             if (_ambience != null)
             {
                 _ambience.mute = !SfxOn;                                             // the Sound toggle takes the wind and the taiko too
-                _ambience.volume = AmbienceVolume(Mix.Get(SfxCategory.Ambient).ducked ? _duck : 1f);
+                _ambience.volume = AmbienceVolume(Mix.Get(SfxCategory.Ambient).ducked ? _duck : 1f) * SfxVolume;
                 _ambience.priority = Mix.Get(SfxCategory.Ambient).priority;
             }
         }

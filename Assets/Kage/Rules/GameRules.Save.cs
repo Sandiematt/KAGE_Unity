@@ -81,6 +81,9 @@ namespace Kage.Rules
             if (s.equipped == null) s.equipped = new Equipped();
             var defaults = new SaveSettings();
             if (s.settings.shake == null) s.settings.shake = defaults.shake;
+            s.settings.soundVol = SaveSettings.Percent(s.settings.soundVol);
+            s.settings.musicVol = SaveSettings.Percent(s.settings.musicVol);
+            s.settings.voiceVol = SaveSettings.Percent(s.settings.voiceVol);
             if (s.settings.touch == null) s.settings.touch = defaults.touch;
             if (s.settings.stick == null) s.settings.stick = defaults.stick;
             if (string.IsNullOrEmpty(s.difficulty)) s.difficulty = "normal";

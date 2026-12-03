@@ -6,8 +6,8 @@ using Kage.Rules;
 namespace Kage
 {
     /// <summary>
-    /// What the title's Records diamond shows (JS openProfile): Kage's level, duels won and lost, bosses broken, best Echo Trials wave, flawless
-    /// wins and the current New Game+ cycle, and the experience bar.
+    /// What the title's Records diamond shows (JS openProfile): Kage's level, duels won and lost, bosses broken, stages cleared, flawless
+    /// wins and weapons owned, and the experience bar.
     /// </summary>
     public sealed class RecordsOverlay : FlowPanel
     {
@@ -21,17 +21,21 @@ namespace Kage
             return base.Handle(cmd);
         }
 
-        /// <summary>The cells of the grid, label and value, in the JS order.</summary>
+        /// <summary>The cells of the grid, value and label. The JS counts of Echo Trials and New Game+ are left out: this game has neither.</summary>
         public static string[][] Cells(SaveData s)
         {
-            int total = 0, broken = 0;
+            int total = 0, broken = 0, cleared = 0, weapons = 0;
+            foreach (var w in JsTables.AllWeapons) if (!w.Enemy && !GameRules.IsWithheld(GearKind.Weapons, w.Id) && GameRules.Item(GearKind.Weapons, w.Id) != null) weapons++;
             foreach (var st in GameRules.Stages)
+            {
+                if (GameRules.IsStageComplete(s, st.Id)) cleared++;
                 if (st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo") { total++; if (GameRules.DefeatedCount(s, st.Id) > 0) broken++; }
+            }
             return new[]
             {
                 new[] { s.stats.wins.ToString(), "Duels won" }, new[] { s.stats.losses.ToString(), "Defeats" },
-                new[] { broken + " / " + total, "Bosses broken" }, new[] { s.trialsBest.ToString(), "Best Echo Trials wave" },
-                new[] { s.stats.perfects.ToString(), "Flawless wins" }, new[] { s.ng > 0 ? "NG+" + s.ng : "—", "Current cycle" },
+                new[] { broken + " / " + total, "Bosses broken" }, new[] { cleared + " / " + GameRules.Stages.Length, "Stages cleared" },
+                new[] { s.stats.perfects.ToString(), "Flawless wins" }, new[] { LoadoutScreen.OwnedWeapons(s).Count + " / " + weapons, "Weapons owned" },
             };
         }
 

@@ -534,6 +534,15 @@ def draw_list(armor, *, hair=True, eye=True):
         if rim is not None:
             add((order - order % 4) * 3, [(x + RIM_SHIFT_REF[0], y + RIM_SHIFT_REF[1]) for (x, y) in grow(pts, RIM_GROW)], rim_col)
         add(order * 3 + 2, pts, c)
+        if trimmed_coat and name in trimmed_coat:
+            def across(left, right, u):
+                return tuple(a + (b-a)*u for a, b in zip(pts[left], pts[right]))
+            tuck, hip = across(0, 1, .57), across(8, 2, .58)
+            calf, crease = across(7, 3, .49), across(6, 4, .39)
+            shade = tuple(round(channel*.74) for channel in c[:3]) + (255,)
+            light = tuple(round(a + (b-a)*.23) for a, b in zip(c, scarf_col))
+            add(order * 3 + 2, [tuck, hip, calf, crease, across(7, 3, .26)], shade)
+            add(order * 3 + 2, [hip, across(7, 3, .62), crease, calf], light)
 
     hair_polys, eye_shape = kage_svg_hair()
     if hair:
@@ -551,6 +560,8 @@ def draw_list(armor, *, hair=True, eye=True):
             if p.kind == 'flat':
                 c = pal[p.tone][p.which]
                 add(o * 3 + 2, ref, hexc(c, p.alpha))
+                for pg, dt, which, alpha in p.detail:
+                    add(o * 3 + 2, pg, hexc(pal[dt][which], alpha))
                 continue
             if p.kind == 'cel' and p.rim:
                 # Pauldron cel tiers merge into a single ordered mesh with per-tier rims right under each tier

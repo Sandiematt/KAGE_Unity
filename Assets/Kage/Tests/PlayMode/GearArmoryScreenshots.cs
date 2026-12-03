@@ -138,8 +138,24 @@ namespace Kage.Tests
             Start(GameRules.DefaultSave(false));
             yield return null;
             flow.Controller.OpenArmory();
-            yield return Show(ArmoryTab.Helmets, "cinder_fox");
-            yield return Shot("equipped-cinder-fox");
+            foreach (var id in new[] { "cinder_fox", "ash_dragon" })
+            {
+                yield return Show(ArmoryTab.Helmets, id);
+                var head = flow.ArmoryWorld.Fighters[0].rig.Bone(B.Head);
+                var fire = head.Find("HelmetFire_" + id);
+                Assert.IsNotNull(fire, id);
+                var mesh = fire.GetComponent<MeshFilter>().sharedMesh;
+                var fireRenderer = fire.GetComponent<MeshRenderer>();
+                var metal = head.Find("Helmet_" + id).GetComponent<MeshRenderer>();
+                Assert.Greater(fireRenderer.sortingOrder, metal.sortingOrder, "Fire must be visible on the helmet surface");
+                var atlas = fireRenderer.sharedMaterial.mainTexture;
+                Assert.AreEqual("Fire_" + id, atlas.name);
+                var start = mesh.uv[0];
+                float deadline = Time.realtimeSinceStartup + 2;
+                while (mesh.uv[0] == start && Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.AreNotEqual(start, mesh.uv[0], "Fire should advance on an idle helmet");
+                yield return Shot("equipped-" + id.Replace('_', '-'));
+            }
             yield return Show(ArmoryTab.Helmets, "tidefin");
             yield return Shot("helmet-gallery");
         }

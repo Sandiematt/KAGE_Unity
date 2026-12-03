@@ -79,6 +79,7 @@ namespace Kage
                 .Key(11, Hold(P().Hip(-0.08f, -0.05f, 8f).Chest(22f).Head(-12f).FootN(0.28f, 0.20f, -14f).FootF(-0.30f, 0.13f), -0.12f, 1.78f, 146f), Ease.OutQuad)
                 .Key(23, Hold(P().Hip(-0.10f, -0.02f, 11f).Chest(26f).Head(-14f).FootN(0.26f, 0.24f, -18f).FootF(-0.31f, 0.13f), -0.16f, 1.84f, 152f), Ease.InOutQuad)
                 .Key(SmashImpact, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.48f, 0.78f, -36f), Ease.InCubic)
+                .Key(35, Hold(P().Hip(0.17f, -0.30f, -14f).Chest(-40f).Head(13f).FootN(0.42f, 0.13f).FootF(-0.26f, 0.18f, -28f), 0.47f, 0.72f, -41f), Ease.OutQuad)
                 .Key(42, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.48f, 0.76f, -36f))
                 .Key(62, Guard(), Ease.InOutQuad)
                 .Move(24, 29, 2.0f)

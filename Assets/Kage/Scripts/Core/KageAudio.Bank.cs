@@ -15,6 +15,9 @@ namespace Kage
         /// <summary>Sound effects on (the Settings screen's Sound toggle, <c>SaveData.settings.sound</c>). Off silences every effect, recorded or synthesised.</summary>
         public static bool SfxOn = true;
 
+        /// <summary>How loud the effects are, 0 to 1 (the Settings screen's Sound Effects volume), over the mix.</summary>
+        public static float SfxVolume = 1f;
+
         readonly Dictionary<string, AudioClip[]> _bank = new();
         readonly Dictionary<string, int> _lastVariant = new();
         readonly Dictionary<string, float> _lastPlayed = new();

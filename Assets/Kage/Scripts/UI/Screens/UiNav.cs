@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace Kage
 {
@@ -36,6 +37,10 @@ namespace Kage
         public Action onUserFocus;
         /// <summary>Left / Right pressed on this item; return true if it was used (a slider), false to move focus instead.</summary>
         public Func<int, bool> onSide;
+        /// <summary>Where the focus lands when it is moved here from outside this item's group (a choice's chosen option); null: here.</summary>
+        public NavItem entry;
+        /// <summary>The mouse pressed or dragged on this item, at a share 0..1 of its width (a slider). When set, a click does not submit.</summary>
+        public Action<float> onDrag;
         /// <summary>The scale this item dips to when pressed (the JS <c>:active</c> .96 / .97), 0 for none.</summary>
         public float press;
 
@@ -155,6 +160,7 @@ namespace Kage
                 if (score < bestScore) { bestScore = score; best = i; }
             }
             if (best == null) return false;
+            if (best.entry != null && best.entry.interactable && best.entry != focus.entry) best = best.entry;
             FocusOn(best, true);
             return true;
         }
@@ -166,9 +172,20 @@ namespace Kage
             foreach (var i in items)
             {
                 if (i == null || !i.gameObject.activeInHierarchy) continue;
-                if (RectTransformUtility.RectangleContainsScreenPoint(i.Rt, screenPoint, cam)) hit = i;
+                if (RectTransformUtility.RectangleContainsScreenPoint(i.Rt, screenPoint, cam) && !Clipped(i, screenPoint, cam)) hit = i;
             }
             return hit;
+        }
+
+        /// <summary>True when a mask hides the item at this point: a card scrolled out of its row must not take the press of what is drawn there.</summary>
+        static bool Clipped(NavItem item, Vector2 screenPoint, Camera cam)
+        {
+            for (var t = item.transform.parent; t != null; t = t.parent)
+            {
+                var mask = t.GetComponent<RectMask2D>();
+                if (mask != null && mask.enabled && !RectTransformUtility.RectangleContainsScreenPoint((RectTransform)t, screenPoint, cam)) return true;
+            }
+            return false;
         }
     }
 
@@ -183,7 +200,8 @@ namespace Kage
         MenuCommand? held;
         float nextRepeat;
 
-        public void Poll(List<MenuCommand> into, bool inFight)
+        /// <summary><paramref name="paused"/>: the pause menu is up, where Start and P mean "back to the fight", not "press what is focused".</summary>
+        public void Poll(List<MenuCommand> into, bool inFight, bool paused = false)
         {
             var kb = Keyboard.current;
             var gp = Gamepad.current;
@@ -198,12 +216,14 @@ namespace Kage
             {
                 if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.jKey.wasPressedThisFrame) into.Add(MenuCommand.Submit);
                 if (kb.escapeKey.wasPressedThisFrame || kb.backspaceKey.wasPressedThisFrame || kb.kKey.wasPressedThisFrame) into.Add(MenuCommand.Back);
+                if (paused && kb.pKey.wasPressedThisFrame) into.Add(MenuCommand.Pause);
                 if (kb.qKey.wasPressedThisFrame) into.Add(MenuCommand.Prev);
                 if (kb.eKey.wasPressedThisFrame) into.Add(MenuCommand.Next);
             }
             if (gp != null)
             {
-                if (gp.buttonSouth.wasPressedThisFrame || gp.startButton.wasPressedThisFrame) into.Add(MenuCommand.Submit);
+                if (gp.startButton.wasPressedThisFrame) into.Add(paused ? MenuCommand.Pause : MenuCommand.Submit);
+                if (gp.buttonSouth.wasPressedThisFrame) into.Add(MenuCommand.Submit);
                 if (gp.buttonEast.wasPressedThisFrame) into.Add(MenuCommand.Back);
                 if (gp.leftShoulder.wasPressedThisFrame) into.Add(MenuCommand.Prev);
                 if (gp.rightShoulder.wasPressedThisFrame) into.Add(MenuCommand.Next);

@@ -320,7 +320,7 @@ namespace Kage
 
         public static void Play(ArmorTier tier)
         {
-            if (Application.isBatchMode || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
+            if (!KageAudio.SfxOn || Application.isBatchMode || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
             try
             {
                 if (source == null)
@@ -336,7 +336,7 @@ namespace Kage
                     clip = Synthesize(tier);
                     clips[tier] = clip;
                 }
-                source.PlayOneShot(clip, tier == ArmorTier.Legendary ? 0.24f : 0.17f);
+                source.PlayOneShot(clip, (tier == ArmorTier.Legendary ? 0.24f : 0.17f) * KageAudio.SfxVolume);
             }
             catch
             {

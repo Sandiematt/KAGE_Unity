@@ -284,6 +284,7 @@ namespace Kage
             sfx = gameObject.AddComponent<AudioSource>();
             sfx.playOnAwake = false;
             sfx.spatialBlend = 0f;
+            sfx.volume = KageAudio.SfxVolume;
             int n = SplashTimeline.Slashes.Length;
             cueClips = new AudioClip[n + 1];
             cueAt = new float[n + 1];

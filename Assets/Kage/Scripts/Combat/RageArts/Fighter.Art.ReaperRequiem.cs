@@ -36,6 +36,9 @@ namespace Kage
                 Play(0, _m.lash, 0, lash - 3, Chains);                          // the sickle drawn back, the chain gathered
                 Play(Chains, _m.lash, lash - 3, lash + 4, 8);                   // the chain thrown
                 Play(Chains + 8, _m.pull, _m.pull.hits[0].from, _m.pull.hits[0].from + 2, Leap - Chains - 8);   // held taut
+                // Each clone cut pulls Kage's off-hand into a shorter, tighter recoil.
+                for (int i = 0; i < CutAt.Length; i++)
+                    Play(CutAt[i], _m.pull, 16, 23, 7);
                 Play(Leap, _m.airReap, 0, reap - 1, Requiem - Leap);
                 Play(Requiem, _m.airReap, reap - 1, _m.airReap.total, 26);
             }
@@ -46,6 +49,14 @@ namespace Kage
                 for (int i = 0; i < CloneDx.Length; i++) _cloneX[i] = Mathf.Clamp(AnchorX + CloneDx[i] * face, k.StageMin + 0.3f, k.StageMax - 0.3f);
             }
 
+            public override float CamSize(int f)
+            {
+                if (f < Chains) return Mathf.SmoothStep(2.25f, 1.62f, f / (float)Chains);
+                if (f < Leap) return Mathf.SmoothStep(1.62f, 2.45f, (f-Chains)/10f);
+                if (f < Requiem) return Mathf.SmoothStep(2.45f, 1.91f, (f-Leap)/16f);
+                return Mathf.SmoothStep(1.91f, 2.75f, (f-Requiem)/12f);
+            }
+
             Vector2 Hand => k.rig.World(B.HandN, k.def.fistLocal);
 
             public override void Tick(int f)
@@ -54,7 +65,17 @@ namespace Kage
                 trail = (f >= Chains && f < Chains + 8) || (f >= Requiem && f < Requiem + 6);
                 if (f < Leap) k.rb.linearVelocity = new Vector2(k.rb.linearVelocity.x * 0.8f, k.rb.linearVelocity.y);
 
-                if (f % 5 == 0 && f < Requiem) Vfx.I?.Eyes(new Vector2(CamX(f), CamY(f)) + new Vector2(Random.Range(-1f, 1f) * CamSize(f) * 1.6f, Random.Range(0.1f, 0.85f) * CamSize(f)), look.col, look.hot);
+                if (f == 1)
+                {
+                    Vfx.I?.RequiemMoon(new Vector2(AnchorX, 2.18f), 0.57f, k.facing, Requiem / 60f);
+                    k.ArtSfx("art_requiem_dark", SfxKind.Whoosh);
+                }
+                if (f == Leap + 8)
+                {
+                    Vfx.I?.EclipseSeal(Chest, 1.3f, -k.facing, 0.36f);
+                    Vfx.I?.Ghost(k.rig, look.col.WithA(0.38f), 0.26f);
+                }
+                if (f % 12 == 0 && f < Leap) Vfx.I?.Eyes(new Vector2(CamX(f), CamY(f)) + new Vector2(Random.Range(-1f, 1f) * CamSize(f) * 1.6f, Random.Range(0.1f, 0.85f) * CamSize(f)), look.col, look.hot);
                 for (int i = 0; i < CloneAt.Length; i++) if (f == CloneAt[i]) RiseClone(i, look);
                 if (f < Chains)
                 {
@@ -100,6 +121,7 @@ namespace Kage
                 float far = Mathf.Clamp(AnchorX - side * 1.0f, k.StageMin + 0.3f, k.StageMax - 0.3f);
                 Vfx.I?.ShadowClone(k.rig, k.Pos, new Vector2(far, 0.02f), -side != k.facing, look.col, look.deep, 0.05f)?.Ash(0.35f);
                 Vfx.I?.ScytheCrescent(c, side > 0f ? 28f : -28f, 0.8f, -side, look.col, look.hot, look.deep);
+                Vfx.I?.ArtLine(new Vector2(x, 0.92f + i*0.14f), c, look.col, look.hot, 0.24f, 0.024f);
                 Blow(5, new Vector2(0.2f, 0.3f), stun: 120, hitstop: 3, shake: 0.22f);
                 k.ArtSfx("art_requiem_clone_cut", SfxKind.Slash);
             }
@@ -111,7 +133,10 @@ namespace Kage
                 Vfx.I?.ScytheCrescent(c + Vector2.up * 0.25f, -20f, 2.2f, k.facing, look.col, look.hot, look.deep);
                 Vfx.I?.ScytheCrescent(c - Vector2.up * 0.18f, 17f, 1.9f, -k.facing, look.col, look.hot, look.deep);
                 Blow(16, new Vector2(3.6f, -11f), stun: 40, knockdown: true, heavy: true, hitstop: 0, shake: 0.6f, keepMotion: true);
-                Finish(c, hitstop: 7, shake: 0.9f);
+                GameFeel.ImpactFrame(look.deep.WithA(0.76f), 2f/60f);
+                Vfx.I?.EclipseSeal(c, 1.65f, k.facing, 0.56f);
+                Finish(c, hitstop: 7, slow: 0.22f, slowSeconds: 0.36f, shake: 0.56f);
+                k.ArtSfx("art_requiem_finisher", SfxKind.Slash);
                 for (int i = 0; i < 20; i++)
                     Vfx.I?.Spark(c, KMath.Dir(Random.Range(0f, 360f)) * Random.Range(2f, 7f), i % 3 == 0 ? look.hot : look.col, 0.045f, Random.Range(0.3f, 0.7f));
             }

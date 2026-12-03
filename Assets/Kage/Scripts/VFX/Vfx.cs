@@ -487,7 +487,15 @@ namespace Kage
     /// </summary>
     public class MotionTrail : SampledTrail
     {
-        readonly Color _main, _core;
+        Color _main, _core;
+        RageArtLook _weaponLook;
+
+        public void SetWeaponLook(RageArtLook look, Color main, Color core)
+        {
+            _weaponLook = look;
+            _main = look?.col ?? main;
+            _core = look?.hot ?? core;
+        }
         readonly bool _blade;
         float _nextEmber;
         public bool shedEmbers;
@@ -516,12 +524,28 @@ namespace Kage
                 if (_blade)
                 {
                     Vector2 rim = (s.b - s.a) * 0.065f;
-                    Color ink = new Color(0.055f, 0.012f, 0.035f, 0.54f * k);
+                    Color ink = (_weaponLook?.deep ?? new Color(0.055f, 0.012f, 0.035f)).WithA(0.54f * k);
                     ribs[0].Add(s.a - rim, s.b + rim, ink.WithA(ink.a * 0.18f), ink);
                 }
                 Color inner = _main.WithA((_blade ? 0.12f : 0.2f) * k);
                 Color outer = Color.Lerp(_main, _core, k * k * k * k).WithA((_blade ? 0.85f : 0.6f) * Mathf.Sqrt(k));
-                hot.Add(s.a, s.b, inner, outer);
+                float innerEdge = _weaponLook == RageArtLook.Earth ? 0.48f : _weaponLook == RageArtLook.Reaper ? 0.58f : 0f;
+                hot.Add(Vector2.Lerp(s.a, s.b, innerEdge), s.b, inner, outer);
+            }
+            if (_weaponLook == null) return;
+            // Light trails break into detached hairlines behind the kama, squared facets behind the maul.
+            int rails = _weaponLook == RageArtLook.Reaper ? 2 : 1;
+            for (int rail = 0; rail < rails; rail++)
+            {
+                hot.Break();
+                foreach (var s in sections)
+                {
+                    float k = 1f - s.age;
+                    bool maul = _weaponLook == RageArtLook.Earth;
+                    float along = maul ? 0.34f + 0.06f*Mathf.Floor(s.along*5f) : 0.22f + 0.18f*rail;
+                    Color line = (maul ? _main : _core).WithA(k * 0.64f);
+                    hot.Add(Vector2.Lerp(s.a,s.b,along), Vector2.Lerp(s.a,s.b,along + (maul ? 0.035f : 0.018f)), line, line);
+                }
             }
         }
 

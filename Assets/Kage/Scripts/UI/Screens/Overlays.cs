@@ -49,11 +49,10 @@ namespace Kage
             return base.Handle(cmd);
         }
 
-        const float CardX = 964f, CardW = 592f, CardPad = 36f, RowH = 74f;
+        const float CardX = 964f, CardW = 592f, CardPad = 36f, RowH = 68f;
 
         protected override void Build()
         {
-            var s = C.Save;
             var stage = GameRules.Stage(C.StageId);
             bool foe = stage != null && (stage.Kind == "boss" || stage.Kind == "subboss") && !string.IsNullOrEmpty(stage.Foe);
             string name = stage == null ? "Paused" : foe ? stage.Foe : stage.Name;
@@ -65,10 +64,7 @@ namespace Kage
             // the left: where the fight stands, then the menu (the home's rows, 82 px apart)
             var head = Ui.Node(Root, "Head", 64, 150, 560, 150);
             Enter(head, UiAnims.WRise(.5f));
-            var paused = Ui.Label(head, "PAUSED", UiFont.Title, 16, Ui.Gold, 0, 0, 200, 24, TextAnchor.MiddleLeft, 1.92f);
-            float pw = UiParts.Width(paused, 1.92f);
-            Ui.Label(head, "›", UiFont.Title, 16, Ui.Gold, pw + 14, 0, 20, 24, TextAnchor.MiddleLeft);
-            Ui.Label(head, place.ToUpperInvariant(), UiFont.Title, 16, Ui.Gold, pw + 48, 0, 480, 24, TextAnchor.MiddleLeft, 1.92f);
+            HomeKit.Crumb(head, 0, 0, 560, "Paused", place);
             var nm = Ui.Label(head, name, UiFont.Mincho, 60, Ui.Bone, -2, 26, 600, 80, TextAnchor.MiddleLeft);
             var sh = nm.gameObject.AddComponent<UnityEngine.UI.Shadow>();
             sh.effectColor = new Color(0f, 0f, 0f, 0.85f);
@@ -84,29 +80,13 @@ namespace Kage
             UiParts.Keys(Root, 64, 806, new[] { "ENTER", "Select" }, new[] { "ESC", "Resume" }, new[] { "← / →", "Change" });
 
             // the right: the settings in a home panel, where the home has its Continue card
-            const int Rows = 4;
-            float top = 136f;
-            float h = top + Rows * RowH + 28f;
-            var card = HomeKit.Panel(Root, CardX, 450f - h / 2f + 20f, CardW, h, Fresh);
-            HomeKit.Header(card, CardPad, 30, "Settings", "In battle", "Feel & Sound", 34, CardW - CardPad * 2);
-            float w = CardW - CardPad * 2, y = top;
-            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Screen Shake", "Camera shake on heavy impacts", "shake", new[] { "Full", "Half", "Off" },
-                Idx(new[] { "full", "half", "off" }, s.settings.shake), i => C.UpdateSettings(v => v.shake = new[] { "full", "half", "off" }[i]), true);
-            y += RowH;
-            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Reduced Flashing", "A soft dim, not inverted frames", "flash", new[] { "Off", "On" },
-                s.settings.reduceFlash ? 1 : 0, i => C.UpdateSettings(v => v.reduceFlash = i == 1), true);
-            y += RowH;
-            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Sound Effects", "", "sound", new[] { "On", "Off" },
-                s.settings.sound ? 0 : 1, i => C.UpdateSettings(v => v.sound = i == 0), true);
-            y += RowH;
-            HomeKit.SettingRow(card, Nav, CardPad, y, w, RowH, "Music", "", "music", new[] { "On", "Off" },
-                s.settings.music ? 0 : 1, i => C.UpdateSettings(v => v.music = i == 0), false);
-        }
-
-        static int Idx(string[] values, string v)
-        {
-            int i = System.Array.IndexOf(values, v);
-            return i < 0 ? 0 : i;
+            const float top = 132f;
+            const float h = top + (SettingsRows.AudioCount + SettingsRows.ComfortCount) * RowH + 26f;
+            var card = HomeKit.Panel(Root, CardX, 450f - h / 2f + 20f, CardW, h, Fresh, petals: false);
+            HomeKit.Header(card, CardPad, 30, "Settings", "In battle", "Sound & Comfort", 34, CardW - CardPad * 2);
+            const float w = CardW - CardPad * 2;
+            float y = SettingsRows.Audio(card, Nav, C, CardPad, top, w, RowH, true, lastRule: true);
+            SettingsRows.Comfort(card, Nav, C, CardPad, y, w, RowH, true);
         }
     }
 
@@ -125,11 +105,11 @@ namespace Kage
 
         protected override void Build()
         {
-            const float w = 700, h = 352, pad = 44;
+            const float w = 700, h = 336, pad = 44;
             var card = OverlayKit.Centered(Root, w, h, Fresh);
             float y = HomeKit.Header(card, pad, 34, "Confirm", "Dev mode", "Turn dev mode off?", 36, w - pad * 2);
-            Ui.Box(card, pad, y + 14, 3, 60, Ui.Acc);
-            Ui.Label(card, "The real economy starts from a fresh save: the dev save's progress, coins and unlocked items are lost.", UiFont.Body, 17, Ui.Bone, pad + 18, y + 12, w - pad * 2 - 30, 70, TextAnchor.UpperLeft, 0, true, 1.35f);
+            Ui.Box(card, pad, y + 22, 3, 54, Ui.Acc);
+            Ui.Label(card, "The real economy starts from a fresh save: the dev save's progress, coins and unlocked items are lost. Your settings stay.", UiFont.Body, 17, Ui.Bone, pad + 18, y + 20, w - pad * 2 - 30, 70, TextAnchor.UpperLeft, 0, true, 1.35f);
             float by = h - 40 - 52;
             HomeKit.Row(card, Nav, "yes", pad - 6, by, HomeKit.CompactWidth(card, "Yes, start fresh") + 40f, "設", "Yes, start fresh", () => C.ConfirmDevOff(), compact: true);
             HomeKit.Row(card, Nav, "cancel", w / 2f + 20, by, HomeKit.CompactWidth(card, "Cancel") + 60f, "後", "Cancel", () => C.CancelDevOff(), compact: true);

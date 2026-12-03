@@ -168,7 +168,7 @@ namespace Kage
             if (info.origin == HitOrigin.Melee) LastParryPosture = attacker.GetParried(this, info, sol);
             rig?.Impulse(new Vector2(-facing * 7.6f, 2.5f), 1.1f);
             attacker.rig?.Impulse(new Vector2(-attacker.facing * 5.2f, 1.9f), 1.1f);
-            GameFeel.Hitstop(isPlayer ? t.playerHitstopFrames : t.foeHitstopFrames);
+            GameFeel.Hitstop((isPlayer ? t.playerHitstopFrames : t.foeHitstopFrames) + (LegendaryArmed && LastParryPerfect ? (ReaperBlade ? 1 : 2) : 0));
             NoteDefended();                                                // a parry opens the weapon's riposte (Fighter.Style.cs)
             if (PresentsCombat) GameFeel.Shake(t.shake);
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
@@ -176,6 +176,7 @@ namespace Kage
             Vector2 dir = sol.valid && sol.clashNormalWorld.sqrMagnitude > 0.5f ? sol.clashNormalWorld : new Vector2(facing, 0f);
             if (PresentsCombat)
             {
+                if (LegendaryArmed) LegendaryParry(at, dir);
                 rig.HitShake(-dir, 0.017f, 0.11f);
                 attacker.rig?.HitShake(dir, 0.021f, 0.11f);
             }

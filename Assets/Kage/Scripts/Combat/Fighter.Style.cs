@@ -202,7 +202,7 @@ namespace Kage
             var tf = t as Fighter;
             if (res == HitResult.Hit)
             {
-                if (s.legendary) Vfx.I?.PrismSparks(info.contact, 7, 0.8f);
+                if (s.legendary && !info.w.sword) Vfx.I?.PrismSparks(info.contact, 7, 0.8f);
                 if (s.HasMomentum)
                 {
                     _tempo = Mathf.Min(s.tempoMax, _tempo + s.tempoPerHit);

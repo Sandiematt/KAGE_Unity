@@ -1,6 +1,6 @@
 """Silk cuts and clan marks, in Kage's bind-pose reference pixels."""
 import math
-from kit import band, diamond, disc, ellipse, poly, ring, sample, star
+from kit import band, curve, diamond, disc, ellipse, poly, ring, sample, star, tine
 
 
 def crest(piece, mark, cx, cy, size, silk, metal):
@@ -76,22 +76,62 @@ def crest(piece, mark, cx, cy, size, silk, metal):
 
 
 def front_panel(armor, mark, field, lining, metal, length, width, sweep, hem):
-    """Pattern cut on the bias. The seam, embroidery and spring share a centreline."""
+    """Folded tabard, cut from the front hip; the eased side seam opens below the tassets."""
     def at(u, v):
-        return (850 + sweep * v + u * width * (.58 + .42 * v), 398 + length * v)
+        flare = .55 + .45 * v
+        # Follow the near thigh toward the knee. The bias at the hem is specific to each cut.
+        axis = 850 - 14 * v + sweep * v * v
+        return (axis + u * width * flare, 395 + length * v)
 
-    perimeter = [(-1, 0), (1, 0), (1, .54), *hem, (-1, .48)]
+    perimeter = [(-.91, 0), (.92, 0), (.86, .33), (1, .61), *hem, (-.89, .46)]
     cloth = armor.cloth('HaoriTailFront', 'Hips', 65, [at(u, v) for u, v in perimeter], field,
                         [sample([at(0, 0), at(0, 1)], 5)], 'Haori', sd=4, hd=1.8, rim=False)
-    cloth.add([at(u, v) for u, v in [(-1, .04), (-.64, .08), (-.8, .52), (-.69, .8), (-1, .83)]], lining, 0)
-    cloth.add(band([at(u * .90, v - .034) for u, v in hem], 4.5), metal, 1)
-    x, y = at(.04, .64)
-    crest(cloth, mark, x, y, width * .57, lining, metal)
+    # A broad shadow under the turned edge and a narrow lit face describe the pleat at card scale.
+    cloth.add([at(u, v) for u, v in [(-.78, .04), (-.52, .15), (-.36, .63),
+                                     (-.44, .88), (-.84, .78)]], lining, 0)
+    cloth.add([at(u, v) for u, v in [(-.49, .15), (-.27, .46), (-.28, .72),
+                                     (-.42, .88), (-.37, .62)]], field, 2)
+    # Face the complete hem with lining, following the points of the individual pattern.
+    face = [at(u * .94, v - .02) for u, v in hem]
+    seam = [at(u * .87, v - .125) for u, v in hem]
+    cloth.add(face + list(reversed(seam)), lining, 1)
+    cloth.add(band(seam, 3.2), metal, 1)
+    x, y = at(.20, .64)
+    crest(cloth, mark, x, y, width * .54, lining, metal)
     if armor.tier == 'legendary':
         for u, v, r in [(-.38, .47, 4), (.38, .78, 4), (.36, .53, 2.7)]:
             x, y = at(u, v)
             cloth.add(star(x, y, r, r*.36), metal, 2)
+    else:
+        near = next((p for p in armor.pieces if p.name == 'HaoriTailNear'), None)
+        if near:
+            # Work on the sprung side panel itself. Anchor the fold at the belt and leave
+            # room below the woven badge for the bound hem to turn toward the viewer.
+            root, tip = near.chains[0][0], near.chains[0][-1]
+            dx, dy = tip[0] - root[0], tip[1] - root[1]
+            pleat = curve(root[0]-8, root[1]+4, root[0]+dx*.18-9, root[1]+dy*.55,
+                          tip[0]-17, tip[1]-8)
+            near.add(tine(pleat, 2, 0, w_mid=21), near.tone, 0)
+            near.add(tine([(x+6,y) for x,y in pleat], 1, 0, w_mid=4), near.tone, 2)
+            bx, by = root[0] + dx*.78 + 3, root[1] + dy*.77
+            near.add(diamond(bx, by, 18, 25), lining, 0)
+            crest(near, mark, bx, by, 13, field, metal)
     return cloth
+
+
+def fit_cuirass(armor):
+    """Cut the leading edge back to Kage's sloping chest, easing to zero at the belt and armhole."""
+    def fit(points):
+        def grade(x, y):
+            front = max(0, min(1, (871 - x) / 65))
+            upper = max(0, min(1, (365 - y) / 109))
+            return (x + 16 * front * upper, y)
+        return [grade(x, y) for x, y in points]
+
+    for piece in armor.pieces:
+        if piece.bone == 'Chest' and 51 <= piece.order <= 62 and piece.kind != 'cloth':
+            piece.outline = fit(piece.outline)
+            piece.detail = [(fit(points), tone, value, alpha) for points, tone, value, alpha in piece.detail]
 
 
 # Hems listed from the back edge to the front edge.
@@ -123,14 +163,11 @@ def tailor_act_one(armors):
         ('kagehira', 'flame', 'lacquer', 'cloth', 'gold', 234, 42, -7, SPLIT, .93, .90),
         ('half_do', 'fault', 'iron_dark', 'lace', 'glow', 189, 48, 9, SLANT, .92, .93),
         ('vanguard_plate', 'fork', 'steel', 'violet', 'silver', 217, 42, -4, POINT, .91, .94),
-        ('yurei', 'crane', 'indigo', 'enamel', 'gold', 272, 51, -15, SPLIT, .94, .94),
-        ('mugen', 'eclipse', 'obsidian', 'violet', 'gold', 290, 52, 6, POINT, .97, .93),
     ]
     designs = {a.look: a for a in armors}
     for look, mark, field, lining, metal, length, width, sweep, hem, sx, sy in cuts:
         a = designs[look]
-        cap_name = {'ronin': 'Sode', 'yami': 'SodeUpper', 'yurei': 'SodeTier2',
-                    'mugen': 'SodeTier2'}.get(look, 'SodeTier1')
+        cap_name = {'ronin': 'Sode', 'yami': 'SodeUpper'}.get(look, 'SodeTier1')
         cap = next(p for p in a.pieces if p.name == cap_name)
         # Reserve a clean field on the crown; the articulated lames retain their edge binding.
         cap.detail.clear()
@@ -151,17 +188,5 @@ def tailor_act_one(armors):
         else:
             cap.add(poly(884, 259, 911, 246, 943, 243, 952, 255, 922, 284, 894, 282), field, 0)
             crest(cap, mark, 921, 264, 15, lining, metal)
-        if look == 'yurei':
-            cape = next(p for p in a.pieces if p.name == 'CapeOuter')
-            # Flight feathers follow the cape's existing spring field and fold with its hem.
-            for x, y, span in [(966, 343, 74), (972, 402, 83), (980, 467, 88)]:
-                cape.add(poly(x, y, x+15, y+20, x+span, y+123, x+span-25, y+107,
-                              x+span-36, y+105, x+16, y+53), 'cloth', 0)
-                cape.add(poly(x+6, y+12, x+span-8, y+116, x+span-33, y+91), 'gold', 2)
-        elif look == 'mugen':
-            cape = next(p for p in a.pieces if p.name == 'CapeOuter')
-            for cy, r in [(534, 39), (546, 26)]:
-                cape.add(ring(1020, cy, r, r-4, 12, 261, 21), 'violet', 2)
-            cape.add(star(1021, 530, 25, 6), 'gold', 1)
         fit_shoulder(a, sx, sy)
         front_panel(a, mark, field, lining, metal, length, width, sweep, hem)

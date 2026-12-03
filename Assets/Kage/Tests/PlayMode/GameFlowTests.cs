@@ -329,7 +329,8 @@ namespace Kage.Tests
             StartFlow(devMode: true);
             yield return null;
             flow.Controller.OpenSettings();
-            Assert.AreEqual("devmode:0", Focus, "dev mode is on, so the On option has the focus");
+            Assert.AreEqual("sound", Focus, "the first setting has the focus, not the switch that replaces the save");
+            flow.Active.Nav.SetFocus("devmode:0");
             flow.Send(MenuCommand.Right);
             Assert.AreEqual("devmode:1", Focus);
             flow.Send(MenuCommand.Submit);          // Off

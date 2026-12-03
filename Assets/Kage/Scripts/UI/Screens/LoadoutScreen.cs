@@ -43,8 +43,11 @@ namespace Kage
             // atmosphere over the live tableau
             Ui.Grad(Root, 0, 0, 1600, 320, Ui.A(Ui.Sky3, 0.86f), Ui.A(Ui.Sky3, 0f));
             // Subtle top-right scrim behind the foe title block so text stays crisp even over the bright moon
-            Ui.Grad(Root, 920, 88, 680, 212, Color.clear, Ui.PanelA(0.68f), true);
-            Ui.Grad(Root, 799, 120, 1.5f, 640, Color.clear, Color.clear, false, Ui.A(Ui.Bone, 0.30f));
+            // (a glow: a box of shade left a hard edge across the stage)
+            Ui.Glow(Root, 1430, 190, 430, Ui.PanelA(0.85f), 1.1f);
+            // the dividing line stops at the versus mark
+            Ui.Grad(Root, 799, 120, 1.5f, 290, Color.clear, Ui.A(Ui.Bone, 0.30f));
+            Ui.Grad(Root, 799, 550, 1.5f, 210, Ui.A(Ui.Bone, 0.30f), Color.clear);
             // the versus mark (grounded 3D contact shadows already anchor both fighters in StageWorld; no wireframe ripple crossing legs)
             var vs = Ui.Node(Root, "Vs", 720, 400, 160, 160);
             Enter(vs, UiAnims.VsPop(.7f, .15f, 2f, -12f));
@@ -198,16 +201,21 @@ namespace Kage
             float contentW = owned.Count * (CardW + CardGap) - CardGap + 4;
             float maxScroll = Mathf.Max(0f, contentW - RowW);
             scroll = Mathf.Clamp(scroll, 0f, maxScroll);
-            var left = Arrow(56, rowY, false, scroll > 2f);
-            var viewport = Ui.Node(Root, "Weapons", RowX, rowY - 6, RowW, 82);
+            // arrows only when there is something to scroll to
+            bool scrolls = maxScroll > 0f;
+            var left = scrolls ? Arrow(56, rowY, false, scroll > 2f) : null;
+            var viewport = Ui.Node(Root, "Weapons", scrolls ? RowX : 54f, rowY - 6, RowW, 82);
             viewport.gameObject.AddComponent<RectMask2D>();
             content = Ui.Node(viewport, "Content", 0, 0, owned.Count * (CardW + CardGap), 82);
-            var right = Arrow(RowX + RowW + 8, rowY, true, scroll < maxScroll - 2f);
+            var right = scrolls ? Arrow(RowX + RowW + 8, rowY, true, scroll < maxScroll - 2f) : null;
             content.anchoredPosition = new Vector2(-scroll, 0);
             for (int i = 0; i < owned.Count; i++) Card(content, owned[i], 2 + i * (CardW + CardGap), 6, save.equipped.weapon == owned[i].Id, maxScroll);
 
-            left.onSubmit = () => ScrollBy(-RowW * 0.7f, maxScroll);
-            right.onSubmit = () => ScrollBy(RowW * 0.7f, maxScroll);
+            if (scrolls)
+            {
+                left.onSubmit = () => ScrollBy(-RowW * 0.7f, maxScroll);
+                right.onSubmit = () => ScrollBy(RowW * 0.7f, maxScroll);
+            }
 
             UiParts.Brush(Root, Nav, "fight", 1204, 801, 340, 78, "戦", "FIGHT", 30, 34, 10.2f, false, () => C.StartStage());
         }
@@ -247,8 +255,8 @@ namespace Kage
             string tex = GearArt.For(GearKind.Weapons, w.Id).Key;
             if (Ui.Tex(tex) != null)
             {
-                var pic = Ui.Pic(rt, tex, 24, 3, CardW - 48, 38);
-                Fit(pic, CardW - 48, 38);
+                var pic = Ui.Pic(rt, tex, 24, 7, CardW - 48, 33);
+                Fit(pic, CardW - 48, 33);
             }
             else
             {

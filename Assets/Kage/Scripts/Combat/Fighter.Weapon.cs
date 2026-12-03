@@ -197,6 +197,11 @@ namespace Kage
             moves = (ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets()).Get(fam.id, Style);
             SetBlade();
             fam.visual?.Attach(rig, weaponId);
+            if (_trailBlade is MotionTrail bladeTrail)
+            {
+                RageArtLook look = Style?.legendary == true ? RageArtLook.Of(Style.rageArt) : null;
+                bladeTrail.SetWeaponLook(look, fxMain, fxCore);
+            }
             if (SwordBroken) rig.SetSwordVisible(false);
         }
 

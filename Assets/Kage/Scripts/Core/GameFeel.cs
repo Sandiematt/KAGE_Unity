@@ -21,6 +21,11 @@ namespace Kage
         static int _impactFrame = -10;
         public static bool ImpactVisible => Time.frameCount - _impactFrame < 3 &&
             (Time.frameCount == _impactFrame || Time.unscaledTime < _impactUntil);
+        /// <summary>The player's Screen Shake setting: the share of the shake and kick the camera shows (1 full, 0.5 half, 0 off).</summary>
+        public static float shakeScale = 1f;
+        /// <summary>The player's Reduced Flashing setting: full-screen flashes and impact frames become a soft dim.</summary>
+        public static bool reduceFlash;
+        static readonly Color SoftDim = new Color(0.02f, 0.01f, 0.01f, 0.22f);
         public static bool paused;
         /// <summary>True while a mid-fight story dialogue (e.g. boss phase transition) pauses combat and physics until the dialogue finishes.</summary>
         public static bool storyPaused;
@@ -30,6 +35,7 @@ namespace Kage
         static void ResetStatics()
         {
             ManualClock = null;
+            shakeScale = 1f; reduceFlash = false;
             kick = Vector2.zero;
             bloomPulse = vignettePulse = _impactUntil = 0f;
             _impactFrame = -10;
@@ -70,6 +76,7 @@ namespace Kage
 
         public static void ImpactFrame(Color tint, float duration)
         {
+            if (reduceFlash) { Flash(SoftDim, 0.14f); return; }
             impactTint = tint;
             _impactFrame = Time.frameCount;
             _impactUntil = Time.unscaledTime + Mathf.Clamp(duration, 1f / 60f, 3f / 60f);
@@ -80,7 +87,7 @@ namespace Kage
         internal static void ApplyPost(Bloom bloom, Vignette vignette, ChromaticAberration ca, Fighter player)
         {
             bool dodge = player != null && player.InDodgeAfterglow;
-            if (bloom != null) bloom.intensity.Override(1.15f + bloomPulse);
+            if (bloom != null) bloom.intensity.Override(1.15f + bloomPulse * (reduceFlash ? 0.3f : 1f));
             if (ca != null) ca.intensity.Override(Mathf.Clamp01(aberration + (dodge ? 0.16f : 0f)));
             if (vignette == null) return;
             vignette.color.Override(dodge ? new Color(0.055f, 0.13f, 0.29f) : Color.black);
@@ -93,7 +100,18 @@ namespace Kage
             if (ManualClock != null) { ManualClock.SlowMo(scale, Mathf.RoundToInt(duration * 60f)); return; }
             _slowScale = scale; _slowUntil = Time.unscaledTime + duration;
         }
-        public static void Flash(Color c, float duration) { flashColor = c; flashAmount = c.a; flashDecay = c.a / Mathf.Max(0.02f, duration); }
+        public static void Flash(Color c, float duration)
+        {
+            // a bright flash becomes a dim no stronger than it; a dark one (a screen dim) is soft already
+            if (reduceFlash && c.maxColorComponent > 0.2f)
+            {
+                c = new Color(SoftDim.r, SoftDim.g, SoftDim.b, Mathf.Min(SoftDim.a, c.a));
+                duration = Mathf.Max(duration, 0.14f);
+            }
+            flashColor = c;
+            flashAmount = c.a;
+            flashDecay = c.a / Mathf.Max(0.02f, duration);
+        }
         public static bool InHitstop => ManualClock != null ? ManualClock.InHitstop : Time.unscaledTime < _hitstopUntil;
 
         public static void Tick()

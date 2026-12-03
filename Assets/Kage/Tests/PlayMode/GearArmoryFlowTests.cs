@@ -197,10 +197,9 @@ namespace Kage.Tests
             flow.Send(MenuCommand.Next);
             Assert.AreEqual(ArmoryTab.Armor, Armory.Tab);
             var ids = Armory.View.Tiles.Select(t => t.Id).ToArray();
-            // dev mode owns the eight shop armours and the two Act I rewards (SAN-108: one list, no Trophies row)
             Assert.AreEqual(10, ids.Length);
-            yield return Until(() => flow.ArmoryWorld.Fighters.Count == 10, 4f, "the ten armour cards");
-            for (int i = 0; i < 10; i++)
+            yield return Until(() => flow.ArmoryWorld.Fighters.Count == ids.Length, 4f, "the full armour row");
+            for (int i = 0; i < ids.Length; i++)
             {
                 Assert.AreEqual(ids[i], flow.ArmoryWorld.Fighters[i].Character.armor, "card " + i);
                 Assert.AreEqual("spike", flow.ArmoryWorld.Fighters[i].Character.hairstyle);
@@ -215,10 +214,20 @@ namespace Kage.Tests
             // five-tier rarity progression: Trophy rewards precede the two Legendary armours, which carry ArmorAura
             Assert.AreEqual("ikazuchi_do", flow.ArmoryWorld.Fighters[6].Character.armor);
             Assert.AreEqual("shiden_yoroi", flow.ArmoryWorld.Fighters[7].Character.armor);
-            Assert.AreEqual("yurei_yoroi", flow.ArmoryWorld.Fighters[8].Character.armor);
-            Assert.AreEqual("mugen_yoroi", flow.ArmoryWorld.Fighters[9].Character.armor);
-            Assert.IsNotNull(flow.ArmoryWorld.Fighters[8].GetComponent<ArmorAura>());
-            Assert.IsNotNull(flow.ArmoryWorld.Fighters[9].GetComponent<ArmorAura>());
+            CollectionAssert.AreEqual(new[] { "yurei_yoroi", "mugen_yoroi" }, ids.Skip(ids.Length - 2));
+
+            Armory.Select("mugen_yoroi");
+            for (int tick = 0; tick < 6; tick++) yield return new WaitForFixedUpdate();
+            yield return null;
+            for (int index = ids.Length - 2; index < ids.Length; index++)
+            {
+                Assert.IsNotNull(flow.ArmoryWorld.Fighters[index].GetComponent<ArmorAura>());
+                var card = flow.Active.Nav.Items.Single(item => item.key == "tile:" + ids[index]).Rt;
+                var feet = Camera.main.WorldToScreenPoint(flow.ArmoryWorld.Fighters[index].Pos);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(card, feet, null, out var local);
+                Assert.That(local.x, Is.EqualTo(card.rect.center.x).Within(card.rect.width * 0.10f),
+                    $"{ids[index]} drifted from the center of its card after scrolling");
+            }
         }
 
         // ---- buying, upgrading, equipping ----

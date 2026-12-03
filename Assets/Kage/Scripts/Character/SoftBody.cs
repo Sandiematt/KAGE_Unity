@@ -663,6 +663,15 @@ namespace Kage
             Reset();
         }
 
+        // World-space positions on the simulated seam, shared with effects sewn to the cloth.
+        internal Vector2 SeamPoint(int chain, float fraction)
+        {
+            var points = _c[chain].p;
+            float f = Mathf.Clamp01(fraction) * (points.Length - 1);
+            int i = Mathf.Min((int)f, points.Length - 2);
+            return At(points, i, f - i);
+        }
+
         static Vector2 At(Vector2[] pts, int i, float t) => Vector2.LerpUnclamped(pts[i], pts[i + 1], t);
 
         static void Closest(Vector2[] pts, Vector2 q, out int seg, out float t, out float dist)

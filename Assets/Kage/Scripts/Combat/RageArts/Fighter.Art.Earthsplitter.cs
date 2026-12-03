@@ -50,10 +50,21 @@ namespace Kage
                 _rocks = Vfx.I?.FloatingRocks(new Vector2(mid, 0f), 3.4f, 13, 4f);
                 Vfx.I?.GroundRays(new Vector2(mid, 0f), 3.6f, look.col, 2.2f);
                 Vfx.I?.QuakeStomp(new Vector2(k.Pos.x, 0f), 1.6f);
-                GameFeel.Shake(0.35f);
+                k.ArtSfx("art_earth_rise", SfxKind.Thud);
+                GameFeel.Shake(0.16f);
             }
 
-            Vector2 Head => k.rig.World(B.Sword, new Vector2(0.84f, 0f));
+            Vector2 Head => k.rig.World(B.Sword, KMath.Rot(new Vector2(0.84f, 0f), k.def.bladeBindAngle));
+
+            public override float CamSize(int f)
+            {
+                if (f < Leap) return Mathf.SmoothStep(2.28f, 1.75f, f / (float)Leap);
+                if (_land < 0) return Mathf.SmoothStep(1.75f, 2.95f, (f-Leap)/14f);
+                int beat = f-_land;
+                if (beat < Wave2) return Mathf.SmoothStep(2.95f, 2.52f, beat/18f);
+                if (beat < Final) return Mathf.SmoothStep(2.52f, 1.98f, (beat-Wave2)/14f);
+                return Mathf.SmoothStep(1.98f, 3.2f, (beat-Final)/10f);
+            }
 
             public override float CamY(int f) => f >= Leap && _land < 0 ? CamSize(f) * 0.78f : base.CamY(f);
 
@@ -73,7 +84,7 @@ namespace Kage
                 if (f < Leap)
                 {
                     k.rb.linearVelocity = new Vector2(k.rb.linearVelocity.x * 0.8f, k.rb.linearVelocity.y);
-                    if (f % 5 == 0) { GameFeel.Shake(0.1f); k.ArtRumbleSfx("art_earth_rise", f, SfxKind.Thud); }
+                    if (f == 18 || f == 31) GameFeel.Shake(0.09f);
                     if (f % 2 == 0)
                     {
                         Vector2 h = Head, off = Random.insideUnitCircle.normalized * Random.Range(0.6f, 1.2f);
@@ -105,7 +116,8 @@ namespace Kage
                 _at = new Vector2(k.Pos.x + k.facing * 0.85f, 0f);
                 if (_m != null)
                 {
-                    Play(f, _m.smash, HammerMoves.SmashImpact, 42, 18);
+                    Play(f, _m.smash, HammerMoves.SmashImpact, 42, 9);
+                    Play(f + 10, _m.rise, 0, 16, 13);                        // knees take the weight, then lever the head free
                     Play(f + 24, _m.smash, 16, 24, Final - 24 - 6);              // raised again for the second smash
                     Play(f + Final - 6, _m.smash, 24, HammerMoves.SmashImpact, 6);
                     Play(f + Final, _m.smash, HammerMoves.SmashImpact, _m.smash.total, 40);
@@ -114,6 +126,7 @@ namespace Kage
                 Vfx.I?.GroundCracks(_at.x, 18, 1.6f, 4.8f, look.col, look.hot, 2.6f);
                 Vfx.I?.QuakeWave(_at, 3.4f);
                 Vfx.I?.Star(_at + Vector2.up * 0.5f, 1.5f, Color.white, look.col);
+                Vfx.I?.BasaltFracture(_at, Vector2.up, 1.45f, 9, 0.58f);
                 _rocks?.Fling(_at);
                 Vfx.I?.Dust(_at, 2.6f, 0f);
                 HitAndWatch(() => Blow(18, new Vector2(0.4f, 0f), stun: 140, heavy: true, hitstop: 6, shake: 0.8f));
@@ -122,7 +135,7 @@ namespace Kage
                 k.ArtHud?.CrackScreen(_at + Vector2.up * 0.6f, look.col);
                 GameFeel.Flash(look.hot.WithA(0.2f), 0.1f);
                 GameFeel.Hitstop(6);
-                GameFeel.Shake(1f);
+                GameFeel.Shake(0.58f);
                 GameFeel.Punch(0.12f);
                 k.ArtSfx("art_earth_smash", SfxKind.Thud);
                 k.ArtSfx("hud_screen_crack", SfxKind.HitHeavy);
@@ -134,7 +147,7 @@ namespace Kage
                 Vfx.I?.GroundCracks(_at.x, 8, radius * 0.4f, radius * 0.9f, look.col, look.hot, 1.4f);
                 if (Live && tgt.Grounded) HitAndWatch(() => Blow(dmg, new Vector2(0.3f, 0f), stun: 140, heavy: true, hitstop: 3, shake: 0.4f));
                 BlowAround(_at.x, radius, dmg, new Vector2(0.6f, 3.0f), false, false, 40);
-                GameFeel.Shake(0.55f);
+                GameFeel.Shake(0.22f);
                 k.ArtSfx("art_earth_wave", SfxKind.Thud);
             }
 
@@ -144,12 +157,13 @@ namespace Kage
                 Vfx.I?.QuakeStomp(_at, 3.6f);
                 Vfx.I?.QuakeWave(_at, 9f, 0.9f);
                 Vfx.I?.GroundCracks(_at.x, 22, 2.5f, 7f, look.col, look.hot, 2.2f);
-                Vfx.I?.GroundRays(_at, 4.5f, look.hot, 0.9f, 9);
-                Vfx.I?.PrismSparks(c, 24, 1.6f);
+                Vfx.I?.FaultPalisade(_at, 3.5f, 2.3f, 1.12f);
+                GameFeel.ImpactFrame(look.deep.WithA(0.72f), 2f/60f);
+                Vfx.I?.BasaltFracture(c, Vector2.up, 1.28f, 7, 0.47f);
                 HitAndWatch(() => Blow(14, new Vector2(2.6f, 6.4f), stun: 40, knockdown: true, heavy: true, hitstop: 0, shake: 0.7f, keepMotion: true));
                 // the Earthshatter rule: every grounded foe on the stage is stunned
                 BlowAround(_at.x, 99f, 12, new Vector2(1.2f, 0.5f), false, false, 84);
-                Finish(c, hitstop: 8, shake: 1f, punch: 0.15f);
+                Finish(c, hitstop: 9, slow: 0.34f, slowSeconds: 0.5f, shake: 0.66f, punch: 0.13f);
                 k.ArtSfx("art_earth_smash", SfxKind.Thud);
             }
 

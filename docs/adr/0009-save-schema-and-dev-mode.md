@@ -87,3 +87,8 @@ A finished stage hands `GameRules.CompleteStage(save, stageId, FightResult resul
 - **Rewards** of ten first clears at a B rating (80 % health, 40 s, combo 4) from a fresh save: 115 coins per stretch, 255 per sub-boss, 395 for Raikon, 2 gems per sub-boss and 5 for Raikon (250 coins and 5 gems to start, so 2240 coins and 18 gems at the end), with the helmet Sumi Eboshi (Kuroe), the armour Ikazuchi Dō (Garan), the helmet Hisame Zukin (Hisame), the armour Shiden Yoroi (Shiden), and Raikō no Tachi with the Raijin Kabuto (Raikon). Each is on disk the moment the results show.
 - The save the flow writes is the same file the Armory writes, and the next stage's world is built from it (`LoadoutKey`), so a helmet won from a sub-boss is on Kage the next time he is equipped.
 - The bot run of the campaign logs a fresh-save, in-order run through the flow into a save on disk (`SagaBotCampaignTests`); see the SAN-109 note in ADR-0002 for its numbers.
+
+## Notes from the implementation (2026-12-02: volumes)
+
+- `SaveSettings` gained optional fields: `voice` (the voices' own switch) and `soundVol`, `musicVol`, `voiceVol` (1 to 100). `sound`, `music` and `voice` are still the on/off switches: a volume of 0 turns the switch off and keeps the last volume. A save without the fields gets full volumes; `v` stays 2.
+- Turning dev mode off still replaces the save with a fresh one, but the player's settings carry over: they are not progress.

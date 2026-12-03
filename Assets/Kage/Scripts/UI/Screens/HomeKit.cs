@@ -71,7 +71,7 @@ namespace Kage
         /// foot, petals on the wind, a dark veil over the left two thirds so text reads, and the warm gold edge. With
         /// <paramref name="art"/> false the moon, hills and petals are left out (a plain dark crimson card for small parts).
         /// </summary>
-        public static RectTransform Panel(Transform parent, float x, float y, float w, float h, bool enter, bool art = true, string name = "Panel", bool moon = true)
+        public static RectTransform Panel(Transform parent, float x, float y, float w, float h, bool enter, bool art = true, string name = "Panel", bool moon = true, bool petals = true)
         {
             var card = Ui.Node(parent, name, x, y, w, h);
             if (enter) UiFx.In(card, UiAnims.CardIn(.45f));
@@ -92,7 +92,7 @@ namespace Kage
                 Ui.Ground2(paint, Hills(w, h - foot * 0.62f, foot * 0.28f, 5), h, Ui.A(Ui.Mix(Ui.Acc, Ui.Sky1, 0.42f), 0.5f));
                 Ui.Ground2(paint, Hills(w, h - foot * 0.38f, foot * 0.2f, 9), h, Ui.Mix(Ui.Acc, Ui.Ground, 0.3f));
                 Ui.Ground2(paint, Hills(w, h - foot * 0.14f, foot * 0.12f, 17), h, Ui.Mix(Ui.Ground, Color.black, 0.62f));
-                UiPetalView.Build(paint, "Petals", 0, 0, w, h, new PetalField(Mathf.Clamp(Mathf.RoundToInt(w / 80f), 5, 14), w, h, PetalField.Direction.Wind), 16f, 12f, Ui.Hot, Ui.Hex("#d9302a"));
+                if (petals) UiPetalView.Build(paint, "Petals", 0, 0, w, h, new PetalField(Mathf.Clamp(Mathf.RoundToInt(w / 80f), 5, 14), w, h, PetalField.Direction.Wind), 16f, 12f, Ui.Hot, Ui.Hex("#d9302a"));
             }
             // the veil: the Continue card's left-to-right darkening, kept over most of the panel because a panel holds more text
             Ui.Grad(paint, 0, 0, w, h, Ui.PanelA(0.9f), Ui.PanelA(art ? 0.22f : 0.6f), true, Ui.PanelA(0.78f));
@@ -105,19 +105,25 @@ namespace Kage
         /// <summary>The Continue card's heading: "EYEBROW › SUB" in gold Cinzel, then the title in Mincho with its drop shadow. Returns the y under the title.</summary>
         public static float Header(Transform card, float x, float y, string eyebrow, string sub, string title, int titleSize = 40, float width = 700f)
         {
-            var eye = Ui.Label(card, eyebrow.ToUpperInvariant(), UiFont.Title, 16, Ui.Gold, x, y, width, 24, TextAnchor.MiddleLeft, 1.92f);
-            if (!string.IsNullOrEmpty(sub))
-            {
-                float ew = UiParts.Width(eye, 1.92f);
-                Ui.Label(card, "›", UiFont.Title, 16, Ui.Gold, x + ew + 14, y, 20, 24, TextAnchor.MiddleLeft);
-                Ui.Label(card, sub.ToUpperInvariant(), UiFont.Title, 16, Ui.Gold, x + ew + 14 + 20 + 14, y, width - ew - 48, 24, TextAnchor.MiddleLeft, 1.92f);
-            }
+            Crumb(card, x, y, width, eyebrow, sub);
             float th = titleSize * 1.3f;
             var t = Ui.Label(card, title, UiFont.Mincho, titleSize, Ui.Bone, x, y + 28, width, th, TextAnchor.MiddleLeft);
             var sh = t.gameObject.AddComponent<Shadow>();
             sh.effectColor = new Color(0f, 0f, 0f, 0.8f);
             sh.effectDistance = new Vector2(0f, -2f);
             return y + 28 + th;
+        }
+
+        /// <summary>The eyebrow line "A › B" in gold tracked Cinzel, the chevron the same distance from both sides.</summary>
+        public static void Crumb(Transform p, float x, float y, float w, string a, string b, int size = 16, float tracking = 1.92f, float h = 24f)
+        {
+            const float gap = 12f;
+            var first = Ui.Label(p, a.ToUpperInvariant(), UiFont.Title, size, Ui.Gold, x, y, w, h, TextAnchor.MiddleLeft, tracking);
+            if (string.IsNullOrEmpty(b)) return;
+            float cx = x + UiParts.Width(first, tracking) + gap;
+            var chevron = Ui.Label(p, "›", UiFont.Title, size, Ui.Gold, cx, y, 20, h, TextAnchor.MiddleLeft);
+            cx += UiParts.Width(chevron) + gap;
+            Ui.Label(p, b.ToUpperInvariant(), UiFont.Title, size, Ui.Gold, cx, y, x + w - cx, h, TextAnchor.MiddleLeft, tracking);
         }
 
         /// <summary>A section title inside a panel: the red diamond and gold tracked Cinzel (the home's eyebrow, smaller), with a hairline running on to <paramref name="w"/>.</summary>
@@ -170,6 +176,7 @@ namespace Kage
             var wedge = Ui.Shape(rt, wedgeX, (h - wedgeH) / 2f, ww, wedgeH, Ui.Poly(ww, wedgeH, 0, 0, 90, 0, 100, 50, 90, 100, 0, 100),
                 Ui.A(Ui.Acc, 0.92f), Ui.A(Ui.Deep, 0.65f), Ui.A(Ui.Deep, 0f), true, "Wedge");
             wedge.rectTransform.localScale = new Vector3(0.001f, 1f, 1f);
+            wedge.enabled = false;
             var accent = Ui.Box(rt, wedgeX, (h - wedgeH) / 2f, 3, wedgeH, Color.clear, "Accent");
             var dia = Ui.Diamond(rt, diaX, cy, ds, Ui.PanelA(0.88f), Ui.GoldDim, 1.5f, true);
             Ui.Label(rt, glyph, UiFont.Mincho, glyphSize, Ui.Bone, diaX - 29, 0, 58, h, TextAnchor.MiddleCenter);
@@ -177,6 +184,7 @@ namespace Kage
             var tween = UiFocusTween.On(rt, .28f, v =>
             {
                 float e = UiEase.Ease.Evaluate(v);
+                wedge.enabled = e > 0.01f;                  // a pennant of no width still drew a red sliver
                 wedge.rectTransform.localScale = new Vector3(Mathf.Max(0.001f, e), 1f, 1f);
                 accent.color = Ui.A(Ui.Gold, 0.9f * e);
                 lb.rectTransform.anchoredPosition = new Vector2(labelX + 4f * e, 0f);
@@ -203,7 +211,10 @@ namespace Kage
         /// crimson pennant and underlined in gold, the others are muted; focus lights a cell and rings it in gold. Right-aligned to
         /// <paramref name="rightEdge"/>; 40 px tall. Returns the items in order.
         /// </summary>
-        public static NavItem[] Toggle(Transform p, NavGroup nav, string keyPrefix, float rightEdge, float y, string[] labels, int active, Action<int> onPick)
+        /// <remarks>With <paramref name="instant"/> left and right pick the next option at once (at either end they move the focus on); without it they only
+        /// move between the options and the pick waits for Enter. Focus that comes from another row lands on the chosen option.</remarks>
+        public static NavItem[] Toggle(Transform p, NavGroup nav, string keyPrefix, float rightEdge, float y, string[] labels, int active, Action<int> onPick,
+            bool instant = true, Action<bool> onRow = null)
         {
             const float H = 40f, PadX = 22f;
             var widths = new float[labels.Length];
@@ -239,26 +250,119 @@ namespace Kage
                     hover.color = f && !on ? Ui.A(Ui.Acc, 0.28f) : Color.clear;
                     if (!on) txt.color = f ? Ui.Bone : Ui.Muted;
                     ring.color = f ? Ui.Gold : Color.clear;
+                    if (onRow != null) onRow(f);
                 });
+                if (instant) items[i].onSide = dir =>
+                {
+                    int j = idx + dir;
+                    if (j < 0 || j >= items.Length) return false;
+                    nav.FocusOn(items[j]);              // the screen is built again on the pick and keeps the focus by key
+                    KageAudio.PlayUi("ui_nav_confirm");
+                    onPick(j);
+                    return true;
+                };
                 cx += widths[i];
             }
+            foreach (var it in items) it.entry = items[Mathf.Clamp(active, 0, items.Length - 1)];
             return items;
+        }
+
+        /// <summary>The light under the row that has the focus: a crimson wash from the left and a gold bar at its root.</summary>
+        static UiFocusTween RowLight(Transform p, float x, float y, float w, float h)
+        {
+            const float reach = 16f;
+            var rt = Ui.Node(p, "RowLight", x - reach, y + 5, w + reach * 2, h - 10);
+            var wash = Ui.Grad(rt, 0, 0, w + reach * 2, h - 10, Ui.A(Ui.Acc, 0.30f), Ui.A(Ui.Acc, 0.06f), true);
+            var bar = Ui.Box(rt, 0, 0, 3, h - 10, Ui.Gold);
+            return UiFocusTween.On(rt, .16f, v =>
+            {
+                wash.color = Ui.A(Color.white, v);
+                bar.color = Ui.A(Ui.Gold, v);
+            });
+        }
+
+        // ---------------- sliders ----------------
+
+        /// <summary>How many steps a volume has: each is one press of left or right and one bar of the slider.</summary>
+        public const int SliderSteps = 10;
+
+        /// <summary>
+        /// One volume line: the name and its hint on the left; on the right ten slanted bars, the lit ones in the menu's crimson with a gold foot,
+        /// and the value in percent ("Off" at 0). Left and right step it, the mouse sets it where it is pressed or dragged, Enter switches it off and on.
+        /// </summary>
+        public static void SliderRow(Transform p, NavGroup nav, float x, float y, float w, float h, string label, string hint, string key,
+            int percent, Action<int> onChange, Action onMute, bool compact, bool rule)
+        {
+            var light = RowLight(p, x, y, w, h);
+            float mid = y + h * 0.5f;
+            RowText(p, x, mid, w, label, hint);
+
+            float segW = compact ? 15f : 24f, gap = compact ? 4f : 5f;
+            const float segH = 22f, slant = 6f, valueW = 62f, pad = 8f;
+            float track = SliderSteps * segW + (SliderSteps - 1) * gap;
+            float nodeW = track + pad * 2;
+            var rt = Ui.Node(p, "Slider_" + key, x + w - valueW - nodeW, mid - 20, nodeW, 40);
+            var ring = Ui.Frame2(rt, nodeW, 40);
+            int lit = percent <= 0 ? 0 : Mathf.Clamp(Mathf.RoundToInt(percent * SliderSteps / 100f), 1, SliderSteps);
+            for (int i = 0; i < SliderSteps; i++)
+            {
+                float sx = pad + i * (segW + gap);
+                var pts = new[] { new Vector2(slant, 0), new Vector2(segW, 0), new Vector2(segW - slant, segH), new Vector2(0, segH) };
+                bool on = i < lit;
+                if (on)
+                {
+                    float k = i / (float)(SliderSteps - 1);
+                    Ui.Shape(rt, sx, 9, segW, segH, pts, Ui.Mix(Ui.Hot, Ui.Acc, 0.35f + 0.4f * k), Ui.Mix(Ui.Acc, Ui.Deep, 0.4f), null, false, "Lit");
+                    Ui.Shape(rt, sx, 9 + segH - 2, segW, 2, new[] { new Vector2(0.5f, 0), new Vector2(segW - slant + 0.5f, 0), new Vector2(segW - slant, 2), new Vector2(0, 2) }, Ui.Gold, null, null, false, "Foot");
+                }
+                else Ui.Shape(rt, sx, 9, segW, segH, pts, Ui.A(Ui.Bone, 0.10f), null, null, false, "Dark");
+            }
+            Ui.Label(p, percent <= 0 ? "OFF" : percent + "%", UiFont.Title, 15, percent <= 0 ? Ui.Muted : Ui.Bone, x + w - valueW, mid - 20, valueW, 40, TextAnchor.MiddleRight);
+
+            var item = UiParts.Make(rt, nav, key, onMute, f =>
+            {
+                ring.color = f ? Ui.Gold : Color.clear;
+                light.Set(f);
+            });
+            void To(int step)
+            {
+                step = Mathf.Clamp(step, 0, SliderSteps);
+                if (step != lit) onChange(step * 100 / SliderSteps);
+            }
+            item.onSide = dir =>
+            {
+                if (lit + dir >= 0 && lit + dir <= SliderSteps) KageAudio.PlayUi("ui_nav_confirm");
+                To(lit + dir);
+                return true;
+            };
+            item.onDrag = u =>
+            {
+                float at = (u * nodeW - pad) / track;
+                To(at <= 0f ? 0 : Mathf.CeilToInt(at * SliderSteps));
+            };
+            if (rule) Ui.Grad(p, x, y + h - 1, w, 1, Ui.A(Ui.GoldDim, 0.5f), Ui.A(Ui.GoldDim, 0.05f), true);
+        }
+
+        static void RowText(Transform p, float x, float mid, float w, string label, string hint)
+        {
+            bool hinted = !string.IsNullOrEmpty(hint);
+            Ui.Label(p, label, UiFont.Title, 18, Ui.Bone, x, hinted ? mid - 24 : mid - 13, w * 0.6f, 26, TextAnchor.MiddleLeft);
+            if (hinted) Ui.Label(p, hint, UiFont.Body, 14, Ui.A(Ui.Bone, 0.62f), x, mid + 3, w * 0.6f, 20, TextAnchor.UpperLeft);
         }
 
         /// <summary>One setting line: the name in Cinzel and its hint under it on the left, the toggle on the right, both on one centre line.</summary>
         public static void SettingRow(Transform p, NavGroup nav, float x, float y, float w, float h, string label, string hint, string key,
-            string[] opts, int active, Action<int> onPick, bool rule)
+            string[] opts, int active, Action<int> onPick, bool rule, bool instant = true)
         {
-            bool hinted = !string.IsNullOrEmpty(hint);
+            var light = RowLight(p, x, y, w, h);
             float mid = y + h * 0.5f;
-            Ui.Label(p, label, UiFont.Title, 18, Ui.Bone, x, hinted ? mid - 23 : mid - 13, w * 0.6f, 26, TextAnchor.MiddleLeft);
-            if (hinted) Ui.Label(p, hint, UiFont.Body, 13, Ui.Muted, x, mid + 3, w * 0.6f, 20, TextAnchor.UpperLeft);
-            Toggle(p, nav, key, x + w, mid - 20, opts, active, onPick);
+            RowText(p, x, mid, w, label, hint);
+            Toggle(p, nav, key, x + w, mid - 20, opts, active, onPick, instant, f => light.Set(f));
             if (rule) Ui.Grad(p, x, y + h - 1, w, 1, Ui.A(Ui.GoldDim, 0.5f), Ui.A(Ui.GoldDim, 0.05f), true);
         }
 
         /// <summary>Removes a measuring label at once (Destroy waits for the frame's end, and in edit mode does not run at all).</summary>
-        static void Kill(GameObject go)
+        public static void Kill(GameObject go)
         {
             go.SetActive(false);
             if (Application.isPlaying) UnityEngine.Object.Destroy(go); else UnityEngine.Object.DestroyImmediate(go);

@@ -85,6 +85,13 @@ namespace Kage
                 default: key = BladeHitKey(strong); break;
             }
             float pitch = 1f;
+            if (LegendaryArmed && w.sword)
+            {
+                bool final = FinishingWindow(w);
+                if (final || info.crit)
+                    key = ReaperBlade ? "art_requiem_clone_cut" : "wpn_iwakudaki_ground_slam";
+                pitch = final ? (ReaperBlade ? 0.86f : 0.82f) : w.heavy ? 0.92f : 1f;
+            }
             if (SoundWeapon == "tsubame" && Style != null && Style.HasMomentum && Style.tempoMax > 0f)
                 pitch = 1f + 0.12f * Mathf.Clamp01(Momentum / Style.tempoMax);         // the storm builds: each cut a little higher
             audio.Play(key, fallback, 1f, pitch);

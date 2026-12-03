@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Kage.Rules;
@@ -14,14 +13,6 @@ namespace Kage
     /// </summary>
     public sealed class TitleScreen : FlowPanel
     {
-        sealed class MenuRow
-        {
-            public UiFocusTween tween;
-            public bool focused, home;
-        }
-
-        readonly List<MenuRow> rows = new List<MenuRow>();
-
         public TitleScreen(GameFlow flow, RectTransform stage) : base(flow, stage, "Title") { }
 
         protected override string DefaultFocus { get { return "continue"; } }
@@ -29,7 +20,6 @@ namespace Kage
         protected override void Build()
         {
             var save = C.Save;
-            rows.Clear();
             Backdrop(Root, Fresh);
 
             // top left: seal, name, level, xp
@@ -61,10 +51,10 @@ namespace Kage
             Enter(tagline.transform, UiAnims.WRise(.8f));
 
             // menu (the JS rows' stagger by their place in the six-row menu: Echo Trials and Boss Rush are not built)
-            Row(0, 0f, "play", "影", "Home", true, () => C.Continue());
-            Row(1, .05f, "campaign", "戦", "Campaign", false, () => C.OpenCampaign());
-            Row(2, .1f, "armory", "鎧", "Armory", false, () => C.OpenArmory());
-            Row(3, .25f, "settings", "設", "Settings", false, () => C.OpenSettings());
+            Row(0, 0f, "play", "影", "Play", () => Continue(save));
+            Row(1, .05f, "campaign", "戦", "Campaign", () => C.OpenCampaign());
+            Row(2, .1f, "armory", "鎧", "Armory", () => C.OpenArmory());
+            Row(3, .25f, "settings", "設", "Settings", () => C.OpenSettings());
 
             ContinueCard(save);
             ArmoryTile();
@@ -138,7 +128,7 @@ namespace Kage
 
         // ---------------- menu rows ----------------
 
-        void Row(int index, float delay, string key, string glyph, string label, bool on, System.Action onSubmit)
+        void Row(int index, float delay, string key, string glyph, string label, System.Action onSubmit)
         {
             var rt = Ui.Node(Root, "Row_" + key, 40, 300 + index * 82, 380, 64);
             Enter(rt, UiAnims.WRise(.6f, delay));
@@ -149,31 +139,24 @@ namespace Kage
             var dia = Ui.Diamond(rt, 47, 32, 40, Ui.PanelA(0.88f), Ui.GoldDim, 1.5f, true);
             Ui.Label(rt, glyph, UiFont.Mincho, 22, Ui.Bone, 18, 0, 58, 64, TextAnchor.MiddleCenter);
             var lb = Ui.Label(rt, label.ToUpperInvariant(), UiFont.Title, 22, Ui.Bone, 106, 0, 260, 64, TextAnchor.MiddleLeft, 0.88f);
-            var row = new MenuRow { home = on };
             // JS: the wedge grows from the left in .28 s, the label slides 4 px in .2 s, the diamond lights
-            row.tween = UiFocusTween.On(rt, .28f, v =>
+            var tween = UiFocusTween.On(rt, .28f, v =>
             {
                 float e = UiEase.Ease.Evaluate(v);
+                wedge.enabled = e > 0.01f;
                 wedge.rectTransform.localScale = new Vector3(Mathf.Max(0.001f, e), 1f, 1f);
                 accent.color = Ui.A(Ui.Gold, 0.9f * e);
                 lb.rectTransform.anchoredPosition = new Vector2(106f + 4f * e, 0f);
                 dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Acc, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
             });
-            rows.Add(row);
-            UiParts.Make(rt, Nav, key, onSubmit, f =>
-            {
-                row.focused = f;
-                RefreshRows();
-            });
-            RefreshRows();
+            // only the focused row is lit: a first row lit as well looked like a second cursor
+            UiParts.Make(rt, Nav, key, onSubmit, f => tween.Set(f)).press = 0.97f;
         }
 
-        // Home is lit while no other row is: the JS hover rule that gives the wedge to the row under the pointer
-        void RefreshRows()
+        /// <summary>Play and the Continue card: the next stage's loadout, or the map once every stage is cleared (there is no next stage, only replays).</summary>
+        void Continue(SaveData save)
         {
-            bool other = false;
-            foreach (var r in rows) if (!r.home && r.focused) other = true;
-            foreach (var r in rows) r.tween.Set(r.focused || (r.home && !other));
+            if (GameRules.NextStage(save) != null) C.Continue(); else C.OpenCampaign();
         }
 
         // ---------------- continue card ----------------
@@ -209,10 +192,7 @@ namespace Kage
             // petals blowing from the right (the wind variant)
             UiPetalView.Build(rt, "Petals", 0, 0, 556, 214, new PetalField(16, 556f, 214f, PetalField.Direction.Wind), 18f, 13f, Ui.Hot, Ui.Hex("#d9302a"));
             Ui.Grad(rt, 0, 0, 420, 214, Ui.PanelA(0.92f), Ui.PanelA(0f), true, Ui.PanelA(0.62f));
-            var eye = Ui.Label(rt, "CONTINUE", UiFont.Title, 16, Ui.Gold, 36, 24, 200, 24, TextAnchor.MiddleLeft, 1.92f);
-            float ew = UiParts.Width(eye, 1.92f);
-            Ui.Label(rt, "›", UiFont.Title, 16, Ui.Gold, 36 + ew + 14, 24, 20, 24, TextAnchor.MiddleLeft);
-            Ui.Label(rt, eyebrow, UiFont.Title, 16, Ui.Gold, 36 + ew + 14 + 20 + 14, 24, 300, 24, TextAnchor.MiddleLeft, 1.92f);
+            HomeKit.Crumb(rt, 36, 24, 420, "Continue", eyebrow);
             var ttl = Ui.Label(rt, title, UiFont.Mincho, 38, Ui.Bone, 36, 54, 380, 100, TextAnchor.UpperLeft, 0, true, 0.95f);
             var ttlSh = ttl.gameObject.AddComponent<Shadow>();
             ttlSh.effectColor = new Color(0f, 0f, 0f, 0.8f);
@@ -225,9 +205,16 @@ namespace Kage
             Color edge = Ui.Mix(Ui.Hot, Ui.Gold, 0.55f);
             Ui.Frame(rt, 0, 0, 556, 214, 1.5f, edge);
             Ui.Frame(rt, 4, 4, 548, 206, 1f, Ui.A(Ui.Gold, 0.2f));
+            // the focus ring, inside the card's edge (the card clips what is outside it)
+            var ring = Ui.Frame2(rt, 552, 210);
+            ring.rectTransform.anchoredPosition = Vector2.zero;
             // hover: the card lifts 3 px in .2 s
-            var lift = UiFocusTween.On(rt, .2f, v => UiOffsets.Of(rt).SetFocus(new Vector2(0f, 3f * v)));
-            UiParts.Make(rt, Nav, "continue", () => C.Continue(), f => lift.Set(f));
+            var lift = UiFocusTween.On(rt, .2f, v =>
+            {
+                UiOffsets.Of(rt).SetFocus(new Vector2(0f, 3f * v));
+                ring.color = Ui.A(Ui.Hex("#f7e0a8"), 0.95f * v);
+            });
+            UiParts.Make(rt, Nav, "continue", () => Continue(save), f => lift.Set(f));
         }
 
         void ArmoryTile()
@@ -296,6 +283,7 @@ namespace Kage
         {
             // JS .hm-util: four diamonds 78 px apart by 22, right-aligned to 1556 on the bottom row
             string[] keys = { "records", "trophies", "profile", "sound" };
+            string[] names = { "Records", "Trophies", "Profile", Audible(save.settings) ? "Sound on" : "Sound off" };
             for (int i = 0; i < 4; i++)
             {
                 float cx = 1217 + i * 100f, cy = 856f;
@@ -310,7 +298,7 @@ namespace Kage
                     case 0: Bars(rt, ink); break;
                     case 1: Cup(rt, ink); break;
                     case 2: Person(rt, ink); break;
-                    default: Speaker(rt, ink, save.settings.sound); break;
+                    default: Speaker(rt, ink, Audible(save.settings)); break;
                 }
                 if (i == 1)
                 {
@@ -318,25 +306,34 @@ namespace Kage
                     foreach (var st in GameRules.Stages) if ((st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo") && GameRules.DefeatedCount(save, st.Id) > 0) broken++;
                     if (broken > 0)
                     {
-                        var b = Ui.Node(rt, "Badge", 78 - 2 - 22, 4, 22, 18);
-                        Ui.Box(b, 0, 0, 22, 18, Ui.Acc);
-                        Ui.Frame(b, 0, 0, 22, 18, 2, Ui.Bone);
-                        Ui.Label(b, broken.ToString(), UiFont.Cond, 11, Ui.Bone, 0, 0, 22, 18, TextAnchor.MiddleCenter);
+                        var b = Ui.Node(rt, "Badge", 78 - 26, 2, 26, 22);
+                        Ui.Box(b, 0, 0, 26, 22, Ui.Acc);
+                        Ui.Frame(b, 0, 0, 26, 22, 1.5f, Ui.Gold);
+                        Ui.Label(b, broken.ToString(), UiFont.Cond, 15, Ui.Bone, 0, 0, 26, 22, TextAnchor.MiddleCenter);
                     }
                 }
+                // what the icon stands for, over it while it has the focus
+                var tip = Ui.Label(rt, names[i].ToUpperInvariant(), UiFont.Title, 13, Ui.Gold, -41, -24, 160, 20, TextAnchor.MiddleCenter, 1.8f);
+                var tipSh = tip.gameObject.AddComponent<Shadow>();
+                tipSh.effectColor = new Color(0f, 0f, 0f, 0.9f);
+                tipSh.effectDistance = new Vector2(0f, -1.5f);
                 var tween = UiFocusTween.On(rt, .2f, v =>
                 {
-                    dia.SetColors(Ui.PanelA(0.82f), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
+                    dia.SetColors(Color.Lerp(Ui.PanelA(0.88f), Ui.Acc, v), Color.Lerp(Ui.GoldDim, Ui.Gold, v));
+                    tip.color = Ui.A(Ui.Gold, v);
                     rt.localScale = Vector3.one * (1f + 0.08f * v);
                 });
                 System.Action act = null;
                 if (i == 0) act = () => flow.OpenInfo(InfoView.Records);
                 else if (i == 1) act = () => flow.OpenInfo(InfoView.Trophies);
                 else if (i == 2) act = () => flow.OpenInfo(InfoView.Profile);
-                else act = () => C.UpdateSettings(s => { s.sound = !s.sound; s.music = s.sound; });
+                else act = () => C.UpdateSettings(s => { bool on = !Audible(s); s.sound = s.music = s.voice = on; });
                 UiParts.Make(rt, Nav, key, act, f => tween.Set(f));
             }
         }
+
+        /// <summary>Whether anything is heard: the speaker mutes the effects, the music and the voices together, and brings them back together.</summary>
+        static bool Audible(SaveSettings s) { return s.sound || s.music || s.voice; }
 
         static void Bars(Transform p, Color c)
         {

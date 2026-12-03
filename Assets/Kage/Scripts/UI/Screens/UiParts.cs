@@ -51,14 +51,18 @@ namespace Kage
         /// <summary>JS wPills: the coin and jade counts at the top right.</summary>
         public static void Pills(Transform p, Rules.SaveData s, float rightEdge = 1560f, float y = 22f)
         {
-            float gemW = 168f, coinW = 192f;
-            float gemX = rightEdge - gemW, coinX = gemX - 16f - coinW;
-            Pill(p, coinX, y, coinW, true, UiParts.Num(s.coins));
-            Pill(p, gemX, y, gemW, false, UiParts.Num(s.gems));
+            float gemX = Pill(p, rightEdge, y, 116f, false, UiParts.Num(s.gems));
+            Pill(p, gemX - 16f, y, 150f, true, UiParts.Num(s.coins));
         }
 
-        static void Pill(Transform p, float x, float y, float w, bool coin, string value)
+        /// <summary>The width both pills take with everyday amounts, gap included (a very large purse takes a little more).</summary>
+        public const float PillsWidth = 150f + 16f + 116f;
+
+        /// <summary>One pill ending at <paramref name="right"/>, at least <paramref name="minW"/> wide and as wide as its number needs. Returns its left edge.</summary>
+        static float Pill(Transform p, float right, float y, float minW, bool coin, string value)
         {
+            var num = Ui.Label(p, value, UiFont.Title, 20, Ui.Bone, 48, 6, 200, 32, TextAnchor.MiddleLeft);
+            float w = Mathf.Max(minW, 48f + Width(num) + 22f), x = right - w;
             var rt = Ui.Node(p, coin ? "Coins" : "Gems", x, y, w, 44);
             Ui.Box(rt, 0, 0, w, 44, Ui.PanelA(0.88f));
             Ui.Box(rt, 0, 0, w, 1.5f, Ui.A(Ui.Gold, 0.32f));
@@ -70,11 +74,10 @@ namespace Kage
                 Ui.Disc(rt, 24, 22, 3.2f, Ui.Gold);
             }
             else Ui.Diamond(rt, 24, 22, 14, Ui.Ruby, Ui.Ruby, 0);
-            Ui.Label(rt, value, UiFont.Title, 20, Ui.Bone, 48, 6, w - 88, 32, TextAnchor.MiddleLeft);
-            float px = w - 34f;
-            Ui.Box(rt, px - 4, 10, 1, 24, Ui.Hair);
-            Ui.Box(rt, px + 6, 21, 14, 2, Ui.Gold);
-            Ui.Box(rt, px + 12, 15, 2, 14, Ui.Gold);
+            // no plus sign: there is nothing to press here
+            num.transform.SetParent(rt, false);
+            num.transform.SetAsLastSibling();
+            return x;
         }
 
         /// <summary>JS wKeys: key cap and label pairs.</summary>
@@ -91,7 +94,7 @@ namespace Kage
                 Ui.Box(rt, cx, 35, kw, 2, Ui.A(Ui.GoldDim, 0.65f));
                 Ui.Frame(rt, cx, 11, kw, 26, 1, Ui.A(Ui.GoldDim, 0.85f));
                 var lb = Ui.Label(rt, k[1], UiFont.Title, 14, Ui.Muted, cx + kw + 9f, 11, 200, 26, TextAnchor.MiddleLeft);
-                cx += kw + 9f + Width(lb) + 22f;
+                cx += kw + 9f + Width(lb) + 18f;
             }
         }
 
@@ -225,7 +228,7 @@ namespace Kage
             {
                 var probe = Ui.Label(p, labels[i].ToUpperInvariant(), UiFont.Title, 14, Ui.Muted, 0, 0, 300, 42, TextAnchor.MiddleLeft, 1.96f);
                 widths[i] = Width(probe, 1.96f) + 40f;
-                UnityEngine.Object.Destroy(probe.gameObject);
+                HomeKit.Kill(probe.gameObject);
                 total += widths[i];
             }
             float x = rightEdge - total;

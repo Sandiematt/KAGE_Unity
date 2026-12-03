@@ -127,12 +127,38 @@ namespace Kage
             // Preserve the retoned base coat fill color (index 1 in KageModel.BuildCoat) and hem accent (last poly)
             Color fillCol = part.polys[1].col;
             Color accentCol = part.polys[part.polys.Count - 1].col;
-            var poly = ArmorArt.Dense(Pts(outlinePx));
+            var cut = Pts(outlinePx);
+            // Pin the simulation to the new waist and hem. Side and back share one cloth
+            // patch, with the side supplying its leading edge and the back its trailing edge.
+            if (partName == "Coat")
+            {
+                rig.coatF0 = cut[0]; rig.coatF1 = cut[6];
+                rig.coatB0 = cut[1]; rig.coatB1 = cut[4];
+            }
+            else if (partName == "Coat_Side")
+            {
+                rig.tailF0 = cut[0]; rig.tailF1 = cut[6];
+            }
+            else if (partName == "Coat_Back")
+            {
+                rig.tailB0 = cut[1]; rig.tailB1 = cut[4];
+            }
+            var poly = ArmorArt.Dense(cut);
             var rimPts = Shift(MeshKit.Grow(poly, 0.0042f), new Vector2(-0.0055f, 0.0055f));
+            // Each nine-point cut has paired waist, hip and calf edges and a three-point hem.
+            // Keep the broad pleat in the cloth mesh so it bends with the leg in stance.
+            var tuck = Vector2.Lerp(cut[0], cut[1], .57f);
+            var hip = Vector2.Lerp(cut[8], cut[2], .58f);
+            var calf = Vector2.Lerp(cut[7], cut[3], .49f);
+            var crease = Vector2.Lerp(cut[6], cut[4], .39f);
             part.polys = new List<(Vector2[] pts, Color col)>
             {
                 (rimPts, rimCol),
                 (poly, fillCol),
+                (ArmorArt.Dense(new[] { tuck, hip, calf, crease, Vector2.Lerp(cut[7], cut[3], .26f) }),
+                    Color.Lerp(fillCol, Color.black, .26f)),
+                (ArmorArt.Dense(new[] { hip, Vector2.Lerp(cut[7], cut[3], .62f), crease, calf }),
+                    Color.Lerp(fillCol, accentCol, .23f)),
             };
             // Subtle lower hem trim band matching the armor palette so the trimmed under-tunic looks intentional
             int n = outlinePx.Length / 2;
@@ -271,6 +297,7 @@ namespace Kage
             {
                 case PieceKind.Flat:
                     part.polys = new List<(Vector2[] pts, Color col)> { (shape, WithAlpha(pal.Colour(p.tone, p.which), p.alpha)) };
+                    part.polys.AddRange(Details(p, pal));
                     break;
                 case PieceKind.Cel:
                     part.polys = new List<(Vector2[] pts, Color col)>();

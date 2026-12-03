@@ -300,6 +300,7 @@ namespace Kage
 
         static void AddHelmet(RigDef rig, string id)
         {
+            if (Hairstyles.HelmetTier(id) == "legendary") LegendaryHelmetFire.AddPart(rig, id);
             var region = SvgRigData.Load("Art/HelmetProfiles").regions[id];
             var planes = new List<(Vector2[], Color)>(region.polys.Count);
             foreach (var (tone, outline) in region.polys)

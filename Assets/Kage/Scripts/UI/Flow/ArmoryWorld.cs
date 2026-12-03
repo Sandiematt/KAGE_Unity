@@ -36,7 +36,9 @@ namespace Kage
         GameObject studio;
         readonly List<Fighter> fighters = new List<Fighter>();
         readonly List<Transform> shadows = new List<Transform>();
-        Frame frame, target;
+        // a whole framing from the start: a load draws a frame before the screen picks its own, and a camera of size 0 has no view
+        // (Unity then logs "Screen position out of view frustum" for the mouse)
+        Frame frame = BodyFrame, target = BodyFrame;
         float aspectOverride;
         bool snap = true;
         // which of the row's fighters stand inside the cards' window (null: all of them); the others are hidden
@@ -134,6 +136,7 @@ namespace Kage
             var frameRow = RowFrame;
             frameRow.cx += panPx * K(frameRow);
             SetFrame(frameRow);
+            snap = true;
             if (sig == Signature) return;
             var list = new List<SaveData>(saves);
             var xs = new List<float>();
@@ -160,10 +163,26 @@ namespace Kage
             studio = new GameObject("Studio");
             studio.transform.SetParent(transform, false);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
-            fight.AddGround();
+            // Cards can extend well past the combat arena. Give the mannequins a continuous
+            // studio floor and matching movement limits across the entire scrollable row.
+            float left = 0f, right = 0f;
+            foreach (float x in xs)
+            {
+                left = Mathf.Min(left, x);
+                right = Mathf.Max(right, x);
+            }
+            left -= 1f;
+            right += 1f;
+            fight.Context.Bounds.Set(left, right);
+            var floor = new GameObject("StudioFloor") { layer = KageGame.LayerGround };
+            floor.transform.SetParent(studio.transform, false);
+            var collider = floor.AddComponent<BoxCollider2D>();
+            collider.size = new Vector2(right - left, 2f);
+            collider.offset = new Vector2((left + right) * 0.5f, -1f);
             for (int i = 0; i < saves.Count; i++)
             {
                 var f = fight.Spawn(KageCharacter.Def(saves[i]), 0, new ScriptedInput());
+                if (f.TryGetComponent<ArmorAura>(out var aura)) aura.PreviewInput = true;
                 fighters.Add(f);
             }
             var ctx = fight.Build();
@@ -211,9 +230,9 @@ namespace Kage
 
         // weapons: Kage whole, his feet low on the sun's left (JS: the ghost warrior at 0.42 of the 1000 px preview)
         static readonly Frame BodyFrame = new Frame { size = 1.55f, cx = 1.343f, cy = 0.964f };
-        // armour cards: a row of whole unarmed figures, feet cleanly above the card footer and head clear of top badges
         static readonly Frame HairFrame = new Frame { size = .91f, cx = .70f, cy = 1.38f };
-        static readonly Frame RowFrame = new Frame { size = 3.06f, cx = 0f, cy = 0.09f };
+        // Leave room for both the head halo and the animated footlight above the rarity label.
+        static readonly Frame RowFrame = new Frame { size = 3.20f, cx = 0f, cy = 0.04f };
 
 
         float K(Frame f) { return 2f * f.size / 900f; }

@@ -48,7 +48,10 @@ namespace Kage
 
         protected override string FocusAfterBuild(string key)
         {
-            return focusTile && A != null ? "tile:" + A.SelectedId : key;
+            // Restoring the previous tile after a new selection can pan the selected armor offscreen.
+            bool armorSelection = builtTab == ArmoryTab.Armor && enterDetail &&
+                                  (key == null || key.StartsWith("tile:"));
+            return (focusTile || armorSelection) && A != null ? "tile:" + A.SelectedId : key;
         }
 
         // ---------------- build ----------------
@@ -119,7 +122,7 @@ namespace Kage
             {
                 saves.Add(ArmoryView.PreviewSave(save, ArmoryTab.Armor, v.Tiles[i].Id));
                 // Armor cards display unarmed Kage centered symmetrically inside each card with zero weapon overlap
-                xs.Add(CardX(i) + CardW * 0.50f);
+                xs.Add(cardBounds[i].center.x + (v.Tiles[i].TierId == "legendary" ? 10f : 0f));
                 shown.Add(CardInWindow(i));
             }
             string key = "armor|" + KageCharacter.LoadoutKey(save) + "|" + string.Join(",", System.Array.ConvertAll(v.Tiles, tile => tile.Id));
@@ -158,12 +161,12 @@ namespace Kage
             {
                 var probe = Ui.Label(Root, names[i].ToUpperInvariant(), UiFont.Title, 20, Color.white, 0, 0, 300, 48, TextAnchor.MiddleLeft, 2.4f);
                 widths[i] = UiParts.Width(probe, 2.4f) + 2.4f + 44f;
-                Object.Destroy(probe.gameObject);
+                HomeKit.Kill(probe.gameObject);
                 total += widths[i];
             }
             total += (names.Length - 1) * 32f;
             float grpW = 58f + 20f + titleW;
-            float pillsW = 376f;
+            float pillsW = UiParts.PillsWidth;
             float free = 1520f - grpW - total - pillsW;
             float x = 40f + grpW + free / 2f;
             for (int i = 0; i < names.Length; i++)
@@ -180,8 +183,10 @@ namespace Kage
                 }
                 var hoverBar = Ui.Box(rt, 14f, 42f, widths[i] - 28f, 2f, Color.clear, "TabHover");
                 var t = Ui.Label(rt, names[i].ToUpperInvariant(), UiFont.Title, 20, on ? Ui.Bone : Ui.Muted, 0, 0, widths[i], 48, TextAnchor.MiddleCenter, 2.4f);
+                var tabRing = Ui.Ring(rt, widths[i], 48, tabPlate, 2f, 1.5f);
                 var tabTween = UiFocusTween.On(rt, .16f, k =>
                 {
+                    tabRing.color = Ui.A(Ui.Gold, 0.85f * k);
                     t.color = on ? Ui.Bone : Color.Lerp(Ui.Muted, Ui.Bone, k);
                     if (!on) hoverBar.color = Ui.A(Ui.Gold, 0.65f * k);
                 });
@@ -753,15 +758,14 @@ namespace Kage
 
         // ---------------- the Armor tab ----------------
 
-        // JS .al-row: cards 177 wide, 14 apart, from x = 42; the row (x 40 to 1560) scrolls when there are more than eight
-        const float CardW = 177f, CardPitch = 191f, RowX = 40f, RowW = 1520f;
-
-        static float CardX(int i) { return 42f + i * CardPitch; }
+        const float RowX = 40f, RowW = 1520f;
+        // The front frames, preview camera and focus scrolling share these stage-space bounds.
+        readonly List<Rect> cardBounds = new();
 
         /// <summary>True when armour card i lies inside the row's clipped window at the current scroll.</summary>
         bool CardInWindow(int i)
         {
-            float left = CardX(i) - cardScroll, right = left + CardW;
+            float left = cardBounds[i].xMin - cardScroll, right = cardBounds[i].xMax - cardScroll;
             return left >= RowX - 2f && right <= RowX + RowW + 2f;
         }
 
@@ -769,7 +773,7 @@ namespace Kage
         bool KeepCardVisible(int i)
         {
             float before = cardScroll;
-            float lo = CardX(i) - RowX - 4f, hi = CardX(i) - RowX + CardW + 4f;
+            float lo = cardBounds[i].xMin - RowX - 4f, hi = cardBounds[i].xMax - RowX + 4f;
             if (lo < cardScroll) cardScroll = Mathf.Clamp(lo, 0f, cardMax);
             else if (hi > cardScroll + RowW) cardScroll = Mathf.Clamp(hi - RowW, 0f, cardMax);
             return Mathf.Abs(cardScroll - before) > 0.01f;
@@ -782,7 +786,15 @@ namespace Kage
         {
             // the cards, in a row that is clipped to its window and scrolls
             int n = v.Tiles.Length;
-            cardMax = Mathf.Max(0f, CardX(n - 1) + CardW + 4f - RowX - RowW);
+            cardBounds.Clear();
+            float left = RowX + 2f;
+            foreach (var tile in v.Tiles)
+            {
+                float width = tile.TierId == "legendary" ? 306f : 177f;
+                cardBounds.Add(new Rect(left, 154f, width, 420f));
+                left += width + 14f;
+            }
+            cardMax = Mathf.Max(0f, left - 14f + 4f - RowX - RowW);
             cardScroll = Mathf.Clamp(cardScroll, 0f, cardMax);
             // the row follows the selection when it changes; a redraw for the focus scrolling the row must not pull it back to the selected card
             if (enterDetail)
@@ -798,7 +810,8 @@ namespace Kage
                 cardsBack = Ui.Node(back, "Cards", RowX - MaskPad, 0, RowW + MaskPad * 2f, 900);
                 cardsBack.gameObject.AddComponent<RectMask2D>();
             }
-            for (int i = 0; i < n; i++) Card(v, v.Tiles[i], i, CardX(i) - (RowX - MaskPad) - cardScroll, CardW);
+            for (int i = 0; i < n; i++)
+                Card(v, v.Tiles[i], i, cardBounds[i].xMin - (RowX - MaskPad) - cardScroll, cardBounds[i].width);
             if (cardMax > 2f)
             {
                 if (cardScroll > 2f) ScrollIndicator(Root, RowX - 24f, 348f, false);
@@ -848,7 +861,8 @@ namespace Kage
                 else
                 {
                     float ga = leg ? 0.30f : style.Tier == ArmorTier.Trophy ? 0.24f : style.Tier == ArmorTier.Epic ? 0.22f : 0.16f;
-                    var glow = Ui.Glow(bg, 0, 0, gr, Ui.A(style.GlowColor, ga), 1.6f);
+                    var glowColor = t.Id == "mugen_yoroi" ? Violet : style.GlowColor;
+                    var glow = Ui.Glow(bg, 0, 0, gr, Ui.A(glowColor, ga), 1.6f);
                     glow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
                     glow.rectTransform.anchoredPosition = new Vector2(w * 0.50f, -H * 0.42f);
                     glow.rectTransform.localScale = new Vector3(1f, 0.40f * H / gr, 1f);

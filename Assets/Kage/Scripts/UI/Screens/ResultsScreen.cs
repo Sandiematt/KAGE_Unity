@@ -75,7 +75,7 @@ namespace Kage
                 // seals and rating: each seal pops in 120 ms after the one before (cardIn2, .5 s), the rating drops in large and turned (.6 s after .6 s)
                 for (int i = 0; i < 3; i++)
                 {
-                    float cx = ColX + 29 + i * 128;
+                    float cx = ColX + 36 + i * 128;
                     bool on = v.Seals[i];
                     var sealNode = Ui.Node(Root, "Seal" + i, cx - 60, y, 120, 100);
                     Enter(sealNode, UiAnims.CardIn(.5f, .25f + i * .12f));
@@ -86,7 +86,7 @@ namespace Kage
                 var ratingNode = Ui.Node(Root, "Rating", ColX + ColW - 110, y + 2, 110, 90);
                 Enter(ratingNode, UiAnims.VsPop(.6f, .6f, 2.4f, -8f));
                 Ui.Label(ratingNode, v.Rating, UiFont.Mincho, 56, Ui.Gold, 0, 0, 110, 66, TextAnchor.MiddleCenter);
-                Ui.Label(ratingNode, "RATING", UiFont.Title, 12, Ui.Gold, 0, 68, 110, 18, TextAnchor.MiddleCenter, 1.8f);
+                Ui.Label(ratingNode, "RATING", UiFont.Title, 12, Ui.Gold, 0, 72, 110, 18, TextAnchor.MiddleCenter, 1.8f);
                 y += 100 + 28;
 
                 // rewards: the coins, the gems and each item pop in (cardIn2, .45 s; the first two after .5 and .62 s)
@@ -166,12 +166,15 @@ namespace Kage
             y += 6 + 32;
 
             // the way on: home menu rows (a kanji diamond, the label, the crimson pennant on focus) side by side
-            float bx = ColX - 6f;
+            float bx = ColX - 6f, need = -8f;
+            foreach (var b in v.Buttons) need += HomeKit.CompactWidth(Root, b.Label) + 8f;
+            // what is left of the column goes to the pennants, at most 30 px each; three long names give a little up instead of running out of it
+            float spare = Mathf.Min(30f, (ColW + 6f - need) / v.Buttons.Length);
             for (int i = 0; i < v.Buttons.Length; i++)
             {
                 var b = v.Buttons[i];
                 string key = b.Key;
-                float bw = HomeKit.CompactWidth(Root, b.Label) + (v.Buttons.Length > 2 ? 4f : 30f);
+                float bw = HomeKit.CompactWidth(Root, b.Label) + spare;
                 HomeKit.Row(Root, Nav, key, bx, y, bw, GlyphFor(b.Label), b.Label, () =>
                 {
                     if (key == "continue") C.ContinueFromResults();
@@ -214,11 +217,7 @@ namespace Kage
         {
             int cut = text.IndexOf(" · ", System.StringComparison.Ordinal);
             string a = cut >= 0 ? text.Substring(0, cut) : text, b = cut >= 0 ? text.Substring(cut + 3) : null;
-            var ea = Ui.Label(p, a.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, x, y, w, 22, TextAnchor.MiddleLeft, 1.8f);
-            if (b == null) return;
-            float aw = UiParts.Width(ea, 1.8f);
-            Ui.Label(p, "›", UiFont.Title, 14, Ui.Gold, x + aw + 12, y, 16, 22, TextAnchor.MiddleLeft);
-            Ui.Label(p, b.ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, x + aw + 40, y, w - aw - 40, 22, TextAnchor.MiddleLeft, 1.8f);
+            HomeKit.Crumb(p, x, y, w, a, b, 14, 1.8f, 22f);
         }
 
         /// <summary>A rule across the column that fades out to the right, in the home's dim gold.</summary>

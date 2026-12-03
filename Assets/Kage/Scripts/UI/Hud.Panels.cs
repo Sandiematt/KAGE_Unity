@@ -270,7 +270,7 @@ namespace Kage
             p.readyGlow.rectTransform.localScale = new Vector3(2.8f, 0.9f, 1f);
             p.readyShape = Ui.Shape(pill, 0, 0, 100f, 18.4f, Slant(100f, 18.4f, 4.8f, true, 0f), Hex("#f3d48f"), Hex("#ffeec8"), null, true, "Pill");
             // Optical center inside the right-slanted Teko pill (+1.2px vertical baseline balance, -1.5px for right slant)
-            p.rageReady = Lbl(pill, "RAGE READY", UiFont.Teko, 15, Hex("#1a0907"), -1.5f, 1.2f, 100f, 18.4f, TextAnchor.MiddleCenter, 2.7f, false);
+            p.rageReady = Lbl(pill, "RAGE READY", UiFont.Teko, 15, Hex("#1a0907"), -1.5f, 1.2f, 100f, 18.4f, TextAnchor.MiddleCenter, 2.3f, false);
             // kunai: icon and count at the row's right end
             var k = Ui.Node(row, "Kunai", BodyW * 0.82f - 28f, 0, 28f, 18.4f);
             p.kunaiRoot = k;

@@ -35,6 +35,7 @@ namespace Kage
         readonly List<MeshRenderer> _all = new();
         MaterialPropertyBlock _mpb;
         Vector3[] _bindLocal;
+        internal SoftChains ArmorCape { get; private set; }
         public ScarfRibbon scarf;
         public readonly Pose current = new();
 
@@ -188,7 +189,12 @@ namespace Kage
                     _parts.Add(rt);
                     if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength));
                     else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi);
-                    else if (p.soft == SoftKind.Chain) _chains.Add(new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel));
+                    else if (p.soft == SoftKind.Chain)
+                    {
+                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel);
+                        _chains.Add(chains);
+                        if (p.name.EndsWith("_CapeOuter", System.StringComparison.Ordinal)) ArmorCape = chains;
+                    }
                     else if (p.soft == SoftKind.Flow) _flows.Add(new FlowField(multi, parent, transform, p.flowRoot - pivot, p.chainFeel, _flows.Count * 1.37f));
                     if (p.glow > 1.01f) Glow(rt.main, p.glow);
                     if (p.rimPts != null)   // a cel part (OpponentKit.AddCel): the world-fixed back-light rim round its outline
@@ -206,6 +212,7 @@ namespace Kage
                 Color c = p.color;
                 var mesh = MeshKit.Poly(local, c, p.name);
                 rt.main = MeshKit.MakeRenderer(p.name, parent, mesh, MeshKit.Alpha, 0);
+                if (p.helmetFire != null) LegendaryHelmetFire.Bind(rt.main, mesh, p.helmetFire);
                 if (p.rim)
                 {
                     var rimMesh = MeshKit.Poly(MeshKit.Grow(local, p.rimGrow), p.rimColor ?? d.rimColor, p.name + "_Rim");
@@ -588,8 +595,12 @@ namespace Kage
             }
         }
 
+        internal float VisibleAlpha => _visible ? _alpha : 0f;
+        bool _visible = true;
+
         public void SetVisible(bool v)
         {
+            _visible = v;
             foreach (var r in _all) r.enabled = v;
             if (scarf != null) scarf.SetVisible(v);
             if (v) SetSwordVisible(SwordVisible);      // re-apply what the weapon's parts show
@@ -667,7 +678,7 @@ namespace Kage
         /// With <paramref name="bone"/> = <see cref="B.HandN"/> (the second blade of the twin family) the points are
         /// HandN-local metres with no turn (the near hand's own axis is the blade's) and the part is drawn just above the near fist.
         /// </summary>
-        public void AddFamilyPart(string name, Vector2[] axisPts, Color color, PartRole role, int sub = 0, bool rim = false, float glow = 1f, B bone = B.Sword, SheathPart sheath = SheathPart.None)
+        public MeshRenderer AddFamilyPart(string name, Vector2[] axisPts, Color color, PartRole role, int sub = 0, bool rim = false, float glow = 1f, B bone = B.Sword, SheathPart sheath = SheathPart.None)
         {
             var local = new Vector2[axisPts.Length];
             bool onSword = bone == B.Sword;
@@ -693,6 +704,7 @@ namespace Kage
             ApplyOrders();
             ApplyTint();
             SetSwordVisible(SwordVisible);         // the new part follows the blade's (or the scabbard's) rule at once
+            return rt.main;
         }
 
         /// <summary>Removes every part added with <see cref="AddFamilyPart"/> and shows the character's own weapon again.</summary>
@@ -732,13 +744,14 @@ namespace Kage
                 if (!p.main.enabled) continue;
                 var mf = p.main.GetComponent<MeshFilter>();
                 Mesh gm = mf.sharedMesh;
-                if (p.def.soft != SoftKind.None)
+                if (p.def.soft != SoftKind.None || p.def.helmetFire != null)
                 {
                     gm = Instantiate(gm);        // soft meshes keep deforming: freeze a copy
                     if (owner == null) owner = root.AddComponent<MeshOwner>();
                     owner.meshes.Add(gm);
                 }
-                var mr = MeshKit.MakeRenderer(p.def.name, root.transform, gm, MeshKit.Alpha, order + (p.main.sortingOrder - baseOrder));
+                var material = p.def.helmetFire != null ? p.main.sharedMaterial : MeshKit.Alpha;
+                var mr = MeshKit.MakeRenderer(p.def.name, root.transform, gm, material, order + (p.main.sortingOrder - baseOrder));
                 var t = mr.transform;
                 t.SetPositionAndRotation(p.main.transform.position, p.main.transform.rotation);
                 t.localScale = p.main.transform.lossyScale;

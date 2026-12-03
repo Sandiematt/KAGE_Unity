@@ -224,11 +224,12 @@ def add_split_coat_tails(a, coat_tone, lining_tone, trim_tone, length='mid', not
 def add_arm_sleeve(a, sleeve_tone, trim_tone, elbow_fin=False):
     """Armored upper-arm sleeve & elbow cop (hijigane) on B.ArmNU (order 107) bridging sode to kote cleanly."""
     sleeve = rounded(
-        (896, 336, 1), (952, 334, 1), (956, 386, 1), (928, 392), (900, 388, 1)
+        (895, 336, 1), (948, 333, 1), (952, 365), (947, 379, 1),
+        (927, 385), (905, 383, 1), (901, 364)
     )
     p = a.cel('ArmSleeveN', 'ArmNU', 107, sleeve, sleeve_tone, sd=4.0, hd=1.8, rim=False, seam=1.6)
-    p.add(band([(902, 381), (928, 386), (953, 380)], 3.2), trim_tone, 2)
-    p.add(band([(900, 362), (928, 365), (953, 360)], 2.2), trim_tone, 1)
+    p.add(poly(899,342, 915,345, 919,360, 911,374, 904,371), sleeve_tone, 0)
+    p.add(band([(906, 378), (926, 381), (946, 375)], 3.2), trim_tone, 1)
     if elbow_fin:
         fin = rounded(
             (948, 348, 1), (972, 364, 1), (956, 386, 1), (944, 372, 1)
@@ -256,10 +257,18 @@ def add_kote(a, tone, trim_tone, strap_tone, with_tekko=False, ornate=False, bla
             (942, 416), (934, 448, 1), (916, 450), (898, 446, 1), (898, 414)
         )
     p = a.cel('KoteN', 'ArmNL', 110, bracer, tone, sd=4.2, hd=2.0, rim=True, seam=1.7)
-    p.add(band([(900, 388), (923, 383), (944, 389)], 3.2), trim_tone, 2)
-    p.add(band([(898, 441), (917, 444), (935, 442)], 3.4), trim_tone, 2)
-    p.add(band([(899, 408), (921, 410), (941, 407)], 2.6), strap_tone, 1)
-    p.add(band([(899, 426), (919, 428), (937, 425)], 2.6), strap_tone, 1)
+    # Overlapping wraps turn around the ulna. The centre ridge runs from elbow toward wrist.
+    if a.look in ('ronin', 'operative_vest', 'ledger_coat', 'mei_en'):
+        for x, y, width in [(902,390,39), (901,405,37), (901,420,33)]:
+            p.add(poly(x,y, x+width,y+7, x+width-2,y+15, x,y+6), strap_tone, 1)
+            p.add(band([(x+2,y+1), (x+width-3,y+8)], 2.0), strap_tone, 2)
+    else:
+        p.add(poly(906,391, 922,383, 938,390, 934,410, 923,437, 914,443, 905,432), tone, 0)
+        p.add(poly(907,391, 922,385, 920,408, 914,437, 907,430), tone, 2)
+        p.add(poly(922,385, 936,391, 930,414, 915,437, 920,408), tone, 1)
+        p.add(band([(927,400),(935,397),(941,395)], 3.8), strap_tone, 1)
+    p.add(band([(901, 390), (923, 383), (943, 389)], 2.8), trim_tone, 1)
+    p.add(band([(901, 440), (916, 446), (933, 441)], 3.2), trim_tone, 2)
     if ornate:
         p.add(band([(918, 388), (916, 440)], 3.2), trim_tone, 2)
         p.add(diamond(917, 414, 4.5, 7.0), trim_tone, 2)
@@ -295,14 +304,17 @@ def add_kote(a, tone, trim_tone, strap_tone, with_tekko=False, ornate=False, bla
 def add_suneate(a, tone, trim_tone, strap_tone, ornate=False, glow_tone=None, glow=1.0):
     """Sculpted knee guards (tateage) and shin greaves (suneate) on near & far legs."""
     shin = rounded(
-        (809, 658, 1), (834, 651), (863, 660, 1),
-        (862, 696), (859, 756, 1), (836, 762), (813, 756, 1), (810, 696)
+        (812, 670, 1), (832, 655, 1), (850, 658), (863, 670, 1),
+        (858, 714), (854, 754, 1), (837, 762, 1), (817, 754, 1), (812, 704)
     )
     p = a.cel('SuneateN', 'LegNL', 59, shin, tone, sd=4.5, hd=2.2, rim=True, seam=1.7)
-    p.add(band([(811, 665), (835, 659), (860, 667)], 3.2), trim_tone, 2)
-    p.add(band([(812, 690), (836, 694), (860, 690)], 2.8), strap_tone, 1)
-    p.add(band([(814, 742), (836, 745), (858, 742)], 2.8), strap_tone, 1)
-    p.add(band([(830, 696), (829, 754)], 2.6), trim_tone, 2)
+    p.add(poly(814,672, 833,659, 849,663, 860,671, 850,680, 834,687, 816,680), tone, 1)
+    p.add(band([(815,673),(833,660),(848,663)], 3.0), trim_tone, 2)
+    p.add(poly(817,685, 834,691, 831,749, 822,742), tone, 2)
+    p.add(poly(834,691, 851,685, 842,744, 831,753), tone, 0)
+    for x, y, w in [(815,700,42), (818,735,36)]:
+        p.add(band([(x,y), (835,y+5), (x+w,y-2)], 5.0), strap_tone, 1)
+        p.add(poly(x+2,y-2, x+7,y, x+7,y+5, x+2,y+3), trim_tone, 1)
     if ornate:
         p.add(diamond(833, 676, 6.0, 7.5), trim_tone, 2)
     if glow_tone and glow > 1.0:
@@ -313,7 +325,9 @@ def add_suneate(a, tone, trim_tone, strap_tone, ornate=False, glow_tone=None, gl
         (983, 704), (980, 758, 1), (958, 763), (936, 758, 1), (933, 702)
     )
     fp = a.cel('SuneateF', 'LegFL', 26, fshin, tone, sd=4.0, hd=1.8, rim=False, seam=1.5)
-    fp.add(band([(932, 666), (956, 661), (981, 668)], 2.8), trim_tone, 1)
+    fp.add(poly(937,676, 955,663, 972,671, 956,684), tone, 1)
+    fp.add(poly(941,683, 953,688, 950,748, 943,739), tone, 2)
+    fp.add(band([(933, 669), (955, 659), (980, 667)], 2.8), trim_tone, 1)
     fp.add(band([(934, 692), (958, 695), (981, 692)], 2.5), strap_tone, 1)
     fp.add(band([(936, 742), (958, 745), (979, 742)], 2.5), strap_tone, 1)
 
@@ -418,3 +432,4 @@ def add_obi(a, sash_tone, trim_tone, buckle_tone, style='rect', glow_tone=None, 
         b = a.cel('ObiBuckle', 'Chest', 80, bk, buckle_tone, sd=2.8, hd=1.6, rim=False, seam=1.6)
         b.add(box(814, 370, 834, 392), sash_tone, 0)
         b.add(band([(812, 381), (836, 381)], 2.8), buckle_tone, 2)
+    return p
