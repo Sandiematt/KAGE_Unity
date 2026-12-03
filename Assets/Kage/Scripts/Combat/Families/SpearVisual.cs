@@ -20,8 +20,11 @@ namespace Kage
             public Color shaft, band, glow, fitting, tassel;
         }
 
-        static Look LookOf(string weaponId)
+        static Look LookOf(string weaponId, string wielder = null)
         {
+            // the Hollow Ward's staff is the same JS weapon as Kuroe's (temple_staff) but a Hollow's: a bare ash-dark staff banded violet, no brush
+            if (weaponId == "temple_staff" && wielder == "HOLLOW WARD")
+                return new Look { head = Head.None, shaft = HollowPalette.ClothDeep, band = HollowPalette.VioletDeep, glow = HollowPalette.Glow, fitting = HollowPalette.SteelDark, tassel = HollowPalette.Violet };
             switch (weaponId)
             {
                 case "sentinel_spear":
@@ -52,7 +55,7 @@ namespace Kage
                 SubBossBlades.LieutenantKatana(rig);
                 return;
             }
-            var look = LookOf(weaponId);
+            var look = LookOf(weaponId, rig.def.name);
             float tip = 0.08f + SpearMoves.BladeLength;
             bool staff = look.head == Head.None;
             bool brush = look.head == Head.InkBrush;
