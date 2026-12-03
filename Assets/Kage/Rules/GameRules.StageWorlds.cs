@@ -12,6 +12,8 @@ namespace Kage.Rules
         SubBoss,
         /// <summary>The Act I boss stage (Raikon): the same, in the boss's own arena.</summary>
         Boss,
+        /// <summary>The Interlude spar (SAN-158): one round on a clock with no knock-out and no boss bar, young Kage against Young Rem.</summary>
+        Spar,
     }
 
     public static partial class GameRules
@@ -29,6 +31,7 @@ namespace Kage.Rules
                 case "stretch": return StageWorldKind.Road;
                 case "subboss": return StageWorldKind.SubBoss;
                 case "boss": return StageWorldKind.Boss;
+                case "spar": return StageWorldKind.Spar;
                 default: throw new ArgumentException("stage " + stageId + " is a '" + st.Kind + "' stage, which this scope doesn't play", "stageId");
             }
         }

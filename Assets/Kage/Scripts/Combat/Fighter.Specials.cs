@@ -149,7 +149,7 @@ namespace Kage
                 Vfx.I?.HitBurst(opponent.Pos + Vector2.up * 1.0f, (q - p).normalized, 1.0f, true, fxMain, fxCore, fxDark);
                 float before = opponent.health;
                 int cut = DamageCalc.For(this, opponent, UltCut.dmg, false, true);
-                opponent.health = Mathf.Max(1f, opponent.health - cut);
+                opponent.health = Mathf.Max(Mathf.Max(1f, opponent.healthFloor), opponent.health - cut);
                 opponent.LastDamageTaken = before - opponent.health;
                 // a cut publishes a Hit like any window; the onHit callback never saw cuts, so it still doesn't
                 PublishHit(opponent, new HitInfo

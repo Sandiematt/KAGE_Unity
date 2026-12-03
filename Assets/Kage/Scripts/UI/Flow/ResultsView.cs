@@ -71,6 +71,14 @@ namespace Kage
             }
             else v.Line = foeName + " still stands. Rise again.";
 
+            // the Interlude spar has no winner (SAN-158; JS showResult 'interrupted'): Takashi called the boys in
+            if (o.Interrupted)
+            {
+                v.Title = "Interrupted";
+                v.Line = "Takashi called you in before anyone won. Nobody ever settled it.";
+                v.SealNames = new[] { "Remembered", "Under 60s", "Flawless" };
+            }
+
             // experience: the save already holds the gain
             v.Level = save.level;
             v.Xp = save.xp;

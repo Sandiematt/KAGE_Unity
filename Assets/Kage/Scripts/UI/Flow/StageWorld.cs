@@ -57,7 +57,8 @@ namespace Kage
         public string LoadoutKey { get; private set; }
 
         internal bool CanSwapWeapon(string stageId, SaveData save) =>
-            Built && phase == Phase.Tableau && StageId == stageId && Player.WeaponId != save.equipped.weapon
+            Built && phase == Phase.Tableau && Kind != StageWorldKind.Spar      // young Kage's bokken is fixed (SAN-158)
+            && StageId == stageId && Player.WeaponId != save.equipped.weapon
             && LoadoutKey == KageCharacter.LoadoutKey(save, Player.WeaponId);
 
         internal void SwapWeapon(SaveData save)
@@ -171,6 +172,7 @@ namespace Kage
 
             BuildCamera();
             BuildVolume();
+            if (Kind == StageWorldKind.Spar) MemoryTint(_volume.sharedProfile);     // the spar is a memory (SAN-158)
 
             var vfxGo = new GameObject("VFX");
             vfxGo.transform.SetParent(transform, false);
@@ -200,7 +202,8 @@ namespace Kage
             Hud.gameObject.SetActive(false);
             if (stepped) yield return StepShares[2];
 
-            Player = fight.Spawn(KageCharacter.Def(save), 0, new PlayerInputSource());     // the save's equipped weapon, hairstyle and armour (SAN-84)
+            // the save's equipped weapon, hairstyle and armour (SAN-84); in the spar, young Kage, who ignores them all (SAN-158)
+            Player = fight.Spawn(Kind == StageWorldKind.Spar ? YoungKage.Def() : KageCharacter.Def(save), 0, new PlayerInputSource());
             if (stepped) yield return StepShares[3];
             if (!road)
             {
@@ -242,11 +245,14 @@ namespace Kage
             else
             {
                 _stats = new FightStatsRecorder(Fight.Events, Player);
-                Match = new FightSession(Fight, FightFormat.Boss, Player, new[] { Foe }, stageId);
+                // the campaign's single fight: one round, no clock; the spar's one round on its clock, with no knock-out (SAN-158)
+                var format = Kind == StageWorldKind.Spar ? FightFormat.Spar : FightFormat.Boss;
+                Match = new FightSession(Fight, format, Player, new[] { Foe }, stageId);
                 Match.RoundStarting += PlaceFighters;
                 Match.FightBegan += OnMatchFightBegan;
+                Match.RoundEnded += OnRoundEnded;
                 Match.MatchEnded += _ => OnMatchEnded();
-                Hud.SetFormat(FightFormat.Boss);        // one round, no clock: the campaign's single fight
+                Hud.SetFormat(format);
                 if (foeDef.bossId != null) Hud.BindBoss(Foe, BossCatalog.Get(foeDef.bossId), Fight.Events);
                 PlaceFighters();
                 Cam.targets.Add(Player.rig.Bone(B.Hips));
@@ -433,6 +439,17 @@ namespace Kage
 
         /// <summary>The fight's match is decided (the K.O. has played out): the stage is over.</summary>
         void OnMatchEnded() { _matchDone = true; }
+
+        /// <summary>
+        /// The spar was stopped (SAN-158): a plain banner where the JS plays Takashi's call from the veranda (his scenes are a later ticket);
+        /// nobody won, and the stage is over once the round's end has played out.
+        /// </summary>
+        void OnRoundEnded(RoundOutcome o)
+        {
+            if (o.Reason != RoundEnd.Interrupted) return;
+            Hud.ShowInkBanner("Enough!", "Takashi calls the brothers in", Ui.Gold);
+            SetPhase(Phase.Over);
+        }
         bool _matchDone;
 
         /// <summary>The fight is stopped and Kage's keys are ignored (the pause menu is up).</summary>
@@ -532,9 +549,11 @@ namespace Kage
         {
             if (phase != Phase.Tableau && phase != Phase.Scene && !_paused) Match.Update(dt, Time.deltaTime);
             if (phase == Phase.Fight) TrackCombo();
-            if (phase != Phase.Tableau) Hud.Tick(Player, Foe, 0f, 1, false);
+            // the spar's clock counts on the HUD while it is fought (SAN-158); the boss format has none
+            bool clock = Match.Format.HasClock;
+            if (phase != Phase.Tableau) Hud.Tick(Player, Foe, clock ? Match.TimeLeft : 0f, 1, clock);
             if (phase == Phase.Scene && !_matchDone) return AfterScene();
-            if (_matchDone) return phase == Phase.Scene ? AfterScene() : PlayOver(Match.MatchWinner == Player);
+            if (_matchDone) return phase == Phase.Scene ? AfterScene() : PlayOver(Match.Interrupted || Match.MatchWinner == Player);
             return false;
         }
 
@@ -663,7 +682,10 @@ namespace Kage
             handler(r);
         }
 
-        /// <summary>Test and tooling hook: ends the stage at once, as a finishing blow (a boss's knock-out, or Kage's) or the road's end would.</summary>
+        /// <summary>
+        /// Test and tooling hook: ends the stage at once, as a finishing blow (a boss's knock-out, or Kage's) or the road's end would. In the
+        /// spar the loser drops to the interrupt threshold instead, and the spar is interrupted.
+        /// </summary>
         public void ForceKnockOut(bool foeLoses)
         {
             if (phase != Phase.Fight) return;
@@ -675,6 +697,11 @@ namespace Kage
                 return;
             }
             var loser = foeLoses ? Foe : Player;
+            if (Kind == StageWorldKind.Spar)
+            {
+                loser.health = loser.healthFloor;   // nobody is knocked out of the spar: the session interrupts it on its next update (SAN-158)
+                return;
+            }
             loser.health = 0f;
             Fight.Events.Publish(CombatEvent.KnockedOut(Fight.Clock.Frame, foeLoses ? Player : Foe, loser, "force", Vector2.zero, Vector2.zero));
             OnKO(loser);
@@ -770,6 +797,18 @@ namespace Kage
             grain.type.Override(FilmGrainLookup.Thin1);
             grain.intensity.Override(0.22f);
             _volume.sharedProfile = p;
+        }
+
+        /// <summary>
+        /// The memory tint (SAN-158, the JS memory filter): the whole picture, fighters included, drained toward a warm sepia. Colour
+        /// adjustments only: the vignette is the fight's own (<see cref="GameFeel.ApplyPost"/> drives it every frame).
+        /// </summary>
+        public static void MemoryTint(VolumeProfile p)
+        {
+            if (p == null || !p.TryGet<ColorAdjustments>(out var ca)) return;
+            ca.saturation.Override(-55f);
+            ca.colorFilter.Override(new Color(1f, 0.9f, 0.76f));
+            ca.postExposure.Override(-0.1f);
         }
 
         Transform MakeShadow(string name, Color glowColour)

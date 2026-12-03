@@ -250,7 +250,7 @@ namespace Kage
 
         void Node(Transform map, StageView st, Vector2 p, int index)
         {
-            bool big = st.Kind == "stretch";
+            bool big = st.Big;
             float box = st.IsNext ? 92f : st.Kind == "boss" ? 88f : st.Kind == "subboss" ? 56f : 68f;
             float ds = st.IsNext ? 56f : st.Kind == "boss" ? 56f : st.Kind == "subboss" ? 36f : 44f;
             bool locked = st.State == StageState.Locked, done = st.State == StageState.Cleared;
@@ -281,6 +281,8 @@ namespace Kage
             if (locked && !big && st.Kind != "boss") LockIcon(rt, cx, cy - 2, Ui.Muted);
             else if (st.Kind == "boss") Ui.Label(rt, "戦", UiFont.Mincho, 26, Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
             else if (st.Kind == "subboss") Ui.Label(rt, "鬼", UiFont.Mincho, 20, locked ? Ui.Muted : (done ? Ui.Bone : Ui.Bone), cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+            else if (st.Kind == StageKind.Spar)       // the younger brother (SAN-158)
+                Ui.Label(rt, st.Glyph, UiFont.Mincho, st.IsNext ? 26 : 22, st.IsNext ? Ui.Gold : locked ? Ui.Muted : Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
             else
             {
                 Color nc = st.IsNext ? Ui.Gold : done ? Ui.Bone : Ui.Muted;

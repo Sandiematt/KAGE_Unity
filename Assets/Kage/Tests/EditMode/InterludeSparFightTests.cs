@@ -1,0 +1,221 @@
+using System.Collections.Generic;
+using Kage.Rules;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// The Interlude spar as fought (SAN-158): young Kage against Young Rem in a <see cref="FightFormat.Spar"/> session, headless on a manual
+    /// clock (<see cref="FightBuilder"/>, as <see cref="CombatFlowTests"/>). Nobody is knocked out: blows stop at the interrupt threshold,
+    /// and the round is interrupted with no winner when either side reaches it, or when the 45 s clock runs out. The stage is cleared all
+    /// the same. Young Kage ignores the save's loadout; Young Rem cuts with Kage's katana moves at his faster rate.
+    /// </summary>
+    public class InterludeSparFightTests
+    {
+        const float Dt = 1f / 60f;
+        const string StageId = "interlude.spar";
+
+        sealed class StandStill : IInputSource
+        {
+            public void Sample() { }
+            public FrameInput Poll(Fighter self) => default;
+        }
+
+        sealed class Spar
+        {
+            public FightLoop loop;
+            public FightContext ctx;
+            public Fighter kage, rem;
+            public FightSession session;
+            public readonly List<CombatEvent> events = new();
+        }
+
+        GameObject _root;
+        SimulationMode2D _simMode;
+
+        [SetUp]
+        public void SetUp() { _simMode = Physics2D.simulationMode; }
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = null;
+            GameFeel.ManualClock = null;
+            Physics2D.simulationMode = _simMode;
+            Tuning.ClearOverrides();
+        }
+
+        /// <summary>The spar set up and stepped through its intro: both fighters have control.</summary>
+        Spar Begin()
+        {
+            _root = new GameObject("InterludeSpar");
+            var b = new FightBuilder(_root.transform, 158, manualClock: true);
+            b.AddGround();
+            var kage = b.Spawn(YoungKage.Def(), 0, new ScriptedInput());
+            var rem = b.Spawn(CharacterCatalog.Get(YoungRem.Id), 1, new StandStill());
+            var ctx = b.Build();
+            ctx.Begin();
+            var s = new Spar { loop = b.Loop, ctx = ctx, kage = kage, rem = rem };
+            ctx.Events.Published += e => s.events.Add(e);
+            s.session = new FightSession(ctx, FightFormat.Spar, kage, new[] { rem }, StageId);
+            s.session.RoundStarting += () => { kage.ResetForRound(-1.5f, 1f); rem.ResetForRound(1.5f, -1f); };
+            s.session.Restart();
+            Step(s, () => s.session.State == FightSession.Stage.Fight, 200);
+            Assert.AreEqual(FightSession.Stage.Fight, s.session.State, "the intro is over");
+            return s;
+        }
+
+        /// <summary>One frame of fight and session, up to <paramref name="max"/> frames until <paramref name="done"/>.</summary>
+        static void Step(Spar s, System.Func<bool> done, int max)
+        {
+            for (int i = 0; i < max && !done(); i++)
+            {
+                s.loop.StepHeadless();
+                s.session.Update(Dt, Dt);
+            }
+        }
+
+        static HitInfo Blow(Fighter attacker, Fighter victim, int dmg)
+        {
+            var w = new HitWindow { dmg = dmg, level = HitLevel.Mid, stun = 12, kb = new Vector2(0.3f, 0f) };
+            return new HitInfo { attacker = attacker, w = w, dmg = dmg, kb = new Vector2(0.3f * Mathf.Sign(victim.Pos.x - attacker.Pos.x), 0f), contact = victim.Pos + Vector2.up, moveId = "test", window = -1 };
+        }
+
+        static int Count(Spar s, CombatEventType t) { int n = 0; foreach (var e in s.events) if (e.Type == t) n++; return n; }
+
+        void AssertInterruptedAndCleared(Spar s)
+        {
+            Assert.IsTrue(s.session.Interrupted, "the spar was interrupted");
+            Step(s, () => s.session.Over, 600);
+            Assert.IsTrue(s.session.Over, "the match is over after the round's end");
+            Assert.IsNull(s.session.MatchWinner, "an interrupted spar has no winner");
+            Assert.AreEqual(1, Count(s, CombatEventType.StageCleared), "the spar clears its stage all the same");
+            Assert.AreEqual(0, Count(s, CombatEventType.StageFailed));
+            Assert.AreEqual(0, Count(s, CombatEventType.KnockedOut), "nobody is knocked out");
+            Assert.AreNotEqual(FState.KO, s.kage.state);
+            Assert.AreNotEqual(FState.KO, s.rem.state);
+        }
+
+        [Test]
+        public void The_spar_is_one_round_on_a_45_second_clock_interrupted_at_30_percent()
+        {
+            Assert.AreEqual(1, FightFormat.Spar.RoundsToWin);
+            Assert.IsTrue(FightFormat.Spar.HasClock);
+            Assert.AreEqual(45f, FightFormat.Spar.Timer, 1e-4f);
+            Assert.AreEqual(0.3f, FightFormat.Spar.InterruptAt, 1e-6f);
+            Assert.IsTrue(FightFormat.Spar.Interrupts);
+            Assert.IsFalse(FightFormat.Boss.Interrupts, "every other fight can still be won by a knock-out");
+            Assert.IsFalse(FightFormat.Duel.Interrupts);
+        }
+
+        [Test]
+        public void A_blow_that_would_knock_Rem_out_stops_him_at_the_threshold_and_interrupts_the_spar()
+        {
+            var s = Begin();
+            Assert.AreEqual(s.rem.maxHealth * 0.3f, s.rem.healthFloor, 1e-4f, "Rem's floor is 30% of his health");
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, 9999));
+            Assert.AreEqual(s.rem.healthFloor, s.rem.health, 1e-4f, "the blow takes him down to the floor and no further");
+            Assert.Greater(s.rem.health, 0f);
+            Step(s, () => s.session.State != FightSession.Stage.Fight, 2);
+            Assert.AreEqual(FightSession.Stage.RoundOver, s.session.State, "the round ends on the next update");
+            Assert.Less(s.session.Elapsed, 2f, "well before the clock");
+            AssertInterruptedAndCleared(s);
+        }
+
+        [Test]
+        public void A_blow_that_would_knock_young_Kage_out_also_stops_at_the_threshold_and_interrupts_the_spar()
+        {
+            var s = Begin();
+            Assert.AreEqual(s.kage.maxHealth * 0.3f, s.kage.healthFloor, 1e-4f);
+            s.kage.ReceiveHit(Blow(s.rem, s.kage, 9999));
+            Assert.AreEqual(s.kage.healthFloor, s.kage.health, 1e-4f);
+            Step(s, () => s.session.State != FightSession.Stage.Fight, 2);
+            AssertInterruptedAndCleared(s);
+        }
+
+        [Test]
+        public void Blows_above_the_threshold_leave_the_spar_going()
+        {
+            var s = Begin();
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, Mathf.RoundToInt(s.rem.maxHealth * 0.5f)));
+            Assert.Greater(s.rem.health / s.rem.maxHealth, 0.3f + 1e-3f);
+            Step(s, () => false, 30);
+            Assert.AreEqual(FightSession.Stage.Fight, s.session.State, "at half health the brothers fight on");
+            Assert.IsFalse(s.session.Interrupted);
+        }
+
+        [Test]
+        public void The_clock_running_out_interrupts_the_spar_at_full_health()
+        {
+            var s = Begin();
+            Step(s, () => s.session.State != FightSession.Stage.Fight, 46 * 60);
+            Assert.AreEqual(FightSession.Stage.RoundOver, s.session.State, "the round ended");
+            Assert.AreEqual(0f, s.session.TimeLeft, 1e-4f, "on the clock");
+            Assert.AreEqual(45f, s.session.Elapsed, 0.05f);
+            Assert.AreEqual(s.kage.maxHealth, s.kage.health, 1e-4f, "with nobody hurt");
+            Assert.AreEqual(s.rem.maxHealth, s.rem.health, 1e-4f);
+            AssertInterruptedAndCleared(s);
+        }
+
+        [Test]
+        public void An_ordinary_fight_has_no_floor()
+        {
+            _root = new GameObject("Duel");
+            var b = new FightBuilder(_root.transform, 158, manualClock: true);
+            b.AddGround();
+            var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
+            var foe = b.Spawn(CharacterCatalog.Get("order_footman"), 1, new StandStill());
+            var ctx = b.Build();
+            ctx.Begin();
+            var session = new FightSession(ctx, FightFormat.Boss, kage, new[] { foe }, "act1.1");
+            session.Restart();
+            Assert.AreEqual(0f, kage.healthFloor);
+            Assert.AreEqual(0f, foe.healthFloor);
+        }
+
+        [Test]
+        public void Young_Kage_ignores_the_saves_loadout_level_and_perks()
+        {
+            var save = GameRules.DefaultSave(false);
+            save.level = 12;
+            save.owned.weapons["kagetsu"] = 6;
+            save.owned.armors["shiden_yoroi"] = 5;
+            save.equipped.weapon = "kagetsu";
+            save.equipped.armor = "shiden_yoroi";
+            var geared = KageCharacter.Def(save);
+            Assert.AreNotEqual(260f, geared.jsHealth, "the geared Kage differs (so the comparison below means something)");
+
+            var young = YoungKage.Def();
+            Assert.AreEqual("young_kage", young.id);
+            Assert.AreEqual(260f, young.jsHealth, "JS SPAR.kage.hp");
+            Assert.AreEqual("bokken", young.weaponId);
+            Assert.AreEqual(1, young.weaponLevel);
+            Assert.AreEqual(WeaponFamilies.Katana, young.family, "the bokken is a katana-family weapon");
+            Assert.AreEqual(0f, young.defense);
+            Assert.AreEqual(1f, young.damageMul);
+            Assert.AreEqual(1f, young.speedMul);
+            Assert.IsTrue(young.perks.IsNone);
+            Assert.AreEqual("training", young.armor);
+            Assert.AreEqual(0.86f, young.bodyScale, 1e-4f, "a smaller build");
+            Assert.AreEqual(young.id, young.partSet, "his own part set: gi and headband");
+        }
+
+        [Test]
+        public void Young_Rem_cuts_with_Kages_katana_moves_at_his_faster_rate()
+        {
+            var s = Begin();
+            Assert.AreEqual(WeaponFamilies.Katana, s.rem.Character.family);
+            Assert.AreEqual("bokken", s.rem.WeaponId, "he spars with the bokken too");
+            Assert.AreEqual(1f / 0.72f, s.rem.MoveRate, 1e-4f, "the JS form's rem tempo, 0.72 of each cut");
+            Assert.Greater(s.rem.PlaybackRate, s.kage.PlaybackRate, "his cuts play faster than young Kage's");
+            Assert.Less(s.rem.Character.bodyScale, 1f, "a smaller build");
+            Assert.AreEqual(YoungRem.Id, s.rem.Character.partSet);
+            var jab = s.rem.moves.Select(Btn.P, 0, 0, false, s.rem);
+            var kageJab = s.kage.moves.Select(Btn.P, 0, 0, false, s.kage);
+            Assert.IsNotNull(jab);
+            Assert.AreEqual(kageJab.id, jab.id, "the same katana move set as young Kage");
+        }
+    }
+}

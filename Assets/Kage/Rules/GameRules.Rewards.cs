@@ -42,6 +42,8 @@ namespace Kage.Rules
     {
         public string Stage;
         public bool Win;
+        /// <summary>The Interlude spar's outcome (SAN-158): Takashi stopped it, nobody won. <see cref="Win"/> is true too, as the stage is cleared.</summary>
+        public bool Interrupted;
         public Rating Rating;
         public int Coins, Gems, Xp;
         public bool FirstClear;
@@ -99,7 +101,7 @@ namespace Kage.Rules
 
         public static RewardPreview StageRewardPreview(SaveData save, string stageId)
         {
-            if (Stage(stageId) == null) return new RewardPreview();
+            if (Stage(stageId) == null || IsSpar(stageId)) return new RewardPreview();     // the spar pays nothing (SAN-158)
             bool cleared = IsStageComplete(save, stageId);
             return new RewardPreview
             {
@@ -121,6 +123,22 @@ namespace Kage.Rules
             int diff = ChapterOf(stageId).Diff;
             double baseCoins = StageBaseCoins(stageId);
             var o = new StageOutcome { Stage = stageId, Win = r.win, Rating = RateFight(r) };
+
+            // the spar can't be lost and has no winner: whatever the health bars said, Takashi interrupted it (JS applyFightResult). It
+            // clears the stage, records no win or loss and pays nothing (SAN-158: no rewards)
+            if (st.Kind == StageKind.Spar)
+            {
+                o.Win = o.Interrupted = true;
+                o.Rating = RateFight(new FightResult { win = true, hpLeft = r.hpLeft, time = r.time, maxCombo = r.maxCombo, parries = r.parries, flawless = r.flawless });
+                o.LevelBefore = save.level;
+                o.XpBefore = save.xp;
+                var spar = MarkStageCleared(save, stageId);
+                if (spar == null) { o.Rejected = true; return o; }
+                o.FirstClear = spar.FirstClear;
+                o.Unlocks.AddRange(spar.Unlocks);
+                o.Next = spar.Next;
+                return o;
+            }
 
             if (r.win)
             {
