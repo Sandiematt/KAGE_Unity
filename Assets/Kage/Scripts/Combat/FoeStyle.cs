@@ -189,6 +189,7 @@ namespace Kage
             [YoungRem.Id] = () => new YoungRemStyle(),
             [Sayo.Id] = () => new SayoStyle(),
             [Tsugumi.Id] = () => new TsugumiStyle(),
+            [Kasane.Id] = () => new KasaneStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;

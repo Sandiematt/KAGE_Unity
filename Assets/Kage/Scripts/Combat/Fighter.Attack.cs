@@ -78,6 +78,7 @@ namespace Kage
             _moveTicks = 0;
             moveHit = false;
             _moveContact = false;
+            _contactOf = null;
             _hitLog.Clear();
             _sweepPrev.Clear();
             ctx?.Events.Publish(CombatEvent.MoveStarted(ctx.Clock.Frame, this, m.id));

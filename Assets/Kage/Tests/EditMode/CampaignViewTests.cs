@@ -144,6 +144,7 @@ namespace Kage.Tests
             var v = View(save, "act1");
             Assert.AreEqual(2, v.Chapters[1].Done);
             Assert.AreEqual(9, v.Chapters[1].Total);
+            Assert.AreEqual(8, v.Chapters[3].Total, "the four roads, Tsugumi, Sayo, Kasane and Akari");
             Assert.AreEqual(1, v.Chapters[0].Done);
             Assert.AreEqual(1, v.Chapters[2].Total, "the Interlude is its one spar (SAN-158)");
             Assert.AreEqual(0, v.Chapters[2].Done);

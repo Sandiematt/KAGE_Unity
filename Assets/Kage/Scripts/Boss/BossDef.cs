@@ -124,6 +124,7 @@ namespace Kage
             Register(Garan.Boss());                // Garan: Karate · Sumō kit + broken vanguard lightning (SAN-104)
             Register(Hisame.Boss());               // Hisame: Tessenjutsu rain-mist kit + Raikon's Inazuma Step (SAN-105)
             Register(Shiden.Boss());               // Shiden: Hōzōin-ryū sōjutsu kit + Vanguard Raijin Arc (SAN-106)
+            Register(Kasane.Boss());
             Register(Raikon.Boss());               // Raikon: the Lightning Ascendant's three phases and the Final Overload
             Register(Tsugumi.Boss());              // Tsugumi: Delivery and Return to Sender (SAN-163)
         }

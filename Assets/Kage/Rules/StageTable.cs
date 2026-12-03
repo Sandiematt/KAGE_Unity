@@ -399,7 +399,11 @@ namespace Kage.Rules
                                 ("lantern_post", 1400, false, false, null)),
                         },
                     },
-                    // act2.sub4 (Kasane) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.sub4", Kind = StageKind.SubBoss, Name = "Kasane, the Ledger Warden", Location = Location.CityOfEchoes,
+                        Enemy = "kasane", Foe = "Kasane", FoeTitle = "the Ledger Warden",
+                    },
                     new CampaignStage
                     {
                         Id = "act2.boss", Kind = StageKind.Boss, Name = "Akari", Location = Location.CityOfEchoes,

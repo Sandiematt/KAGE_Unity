@@ -48,6 +48,7 @@ namespace Kage
             Add(Shiden.Def());             // the fourth Act I sub-boss (SAN-106)
             Add(Tsugumi.Def());            // the first Act II sub-boss (SAN-163)
             Add(Sayo.Def());
+            Add(Kasane.Def());
             Add(FootmanBoss.Def());        // dev only: the two-phase test boss (SAN-102)
             Add(YoungKage.Def());          // the Interlude spar's player: fixed, ignores the loadout (SAN-158)
             Add(YoungRem.Def());           // the Interlude spar's foe (SAN-158)
@@ -73,6 +74,7 @@ namespace Kage
             Add(new ShidenPartSet());
             Add(new TsugumiPartSet());
             Add(new SayoPartSet());
+            Add(new KasanePartSet());
             Add(new YoungPartSet(YoungKage.Id, YoungPartSet.KageTones));   // SAN-158
             Add(new YoungPartSet(YoungRem.Id, YoungPartSet.RemTones));     // SAN-158
             Add(new SurvivorPartSet());    // a speaker's look: no character entry here, he never fights (SAN-136)

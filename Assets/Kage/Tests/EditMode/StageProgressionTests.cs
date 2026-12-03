@@ -54,17 +54,18 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Stage_list_has_the_eighteen_stages_in_play_order_with_unique_ids()
+        public void Stage_list_has_the_nineteen_stages_in_play_order_with_unique_ids()
         {
             var ids = GameRules.Stages.Select(s => s.Id).ToArray();
-            Assert.AreEqual(18, ids.Length);
-            Assert.AreEqual(18, ids.Distinct().Count());
+            Assert.AreEqual(19, ids.Length);
+            Assert.AreEqual(19, ids.Distinct().Count());
             Assert.AreEqual("prologue.1", ids[0]);
             Assert.AreEqual("act1.stretch1", ids[1]);
             Assert.AreEqual("act1.boss", ids[9]);
             Assert.AreEqual("interlude.spar", ids[10], "SAN-158");
             Assert.AreEqual("act2.stretch1", ids[11], "SAN-161");
-            Assert.AreEqual("act2.boss", ids[17], "SAN-161: Akari Coming soon slot");
+            Assert.AreEqual("act2.sub4", ids[17]);
+            Assert.AreEqual("act2.boss", ids[18], "SAN-161: Akari Coming soon slot");
         }
 
         [Test]
@@ -175,7 +176,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Beating_Raikon_opens_the_Interlude_spar_and_the_spar_opens_Act_II_up_to_stretch_four()
+        public void Beating_Raikon_opens_the_Interlude_spar_and_the_spar_opens_Act_II_up_to_Kasane()
         {
             var s = Fresh();
             ClearUpTo(s, "act1.boss");
@@ -189,6 +190,8 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.IsChapterComplete(s, "interlude"));
             foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
                 GameRules.MarkStageCleared(s, id);
+            Assert.AreEqual("act2.sub4", GameRules.NextStage(s));
+            Assert.IsNull(GameRules.MarkStageCleared(s, "act2.sub4").Next);
             Assert.IsNull(GameRules.NextStage(s), "Akari is Coming soon and never reachable");
             Assert.IsFalse(GameRules.IsChapterComplete(s, "act2"));
         }
