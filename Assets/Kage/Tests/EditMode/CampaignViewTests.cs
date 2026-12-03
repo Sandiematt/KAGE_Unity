@@ -14,13 +14,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_map_covers_the_prologue_act_one_and_the_interlude_in_story_order()
+        public void The_map_covers_the_prologue_act_one_the_interlude_and_act_two_in_story_order()
         {
             var v = View(GameRules.DefaultSave(false));
-            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude" }, v.Chapters.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude", "act2" }, v.Chapters.Select(c => c.Id).ToArray());
             Assert.AreEqual("The Man With No Past", v.Chapters[0].Title, "the screenplay's title (SAN-134)");
             Assert.AreEqual("The Missing Brother", v.Chapters[1].Title);
             Assert.AreEqual("Brothers", v.Chapters[2].Title, "SAN-158");
+            Assert.AreEqual("The City of Echoes", v.Chapters[3].Title, "SAN-161");
         }
 
         // ---------------------------------------------------------------- the Interlude (SAN-158)

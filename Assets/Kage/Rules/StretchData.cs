@@ -49,6 +49,17 @@ namespace Kage.Rules
         public string Tint;
     }
 
+    /// <summary>A road prop placed along a stretch, in metres (SAN-161).</summary>
+    public sealed class StretchProp
+    {
+        public string Type;
+        /// <summary>Road position in metres.</summary>
+        public double X;
+        public bool Alt;
+        public bool Unfinished;
+        public string Text;
+    }
+
     /// <summary>
     /// The road of a stretch stage in metres (ADR-0010: JS pixels / 115), and the JS rules for it (Logic.encounterAt, stretchLimit,
     /// isStretchComplete). Read from the stage table (<see cref="StageTable"/>, SAN-137) with <see cref="FromStage"/>; <see cref="FromId"/>
@@ -77,6 +88,8 @@ namespace Kage.Rules
         public StretchPrompt[] Prompts = new StretchPrompt[0];
         /// <summary>Clues in road order.</summary>
         public StretchClue[] Clues = new StretchClue[0];
+        /// <summary>Road props in road order (metres; SAN-161).</summary>
+        public StretchProp[] Props = new StretchProp[0];
 
         /// <summary>The road of a stretch stage of the campaign, or null when the stage doesn't exist or isn't a stretch.</summary>
         public static StretchData FromStage(string stageId)
@@ -97,6 +110,7 @@ namespace Kage.Rules
                 Encounters = new StretchEncounter[r.Encounters.Length],
                 Prompts = new StretchPrompt[r.Prompts.Length],
                 Clues = new StretchClue[r.Clues.Length],
+                Props = new StretchProp[r.Props.Length],
             };
             for (int i = 0; i < r.Encounters.Length; i++)
             {
@@ -114,6 +128,11 @@ namespace Kage.Rules
             {
                 var c = r.Clues[i];
                 d.Clues[i] = new StretchClue { Id = c.Id, Label = c.Label, Kind = c.Kind, X = JsUnits.PxToMetres(c.X), Tint = c.Tint };
+            }
+            for (int i = 0; i < r.Props.Length; i++)
+            {
+                var p = r.Props[i];
+                d.Props[i] = new StretchProp { Type = p.Type, X = JsUnits.PxToMetres(p.X), Alt = p.Alt, Unfinished = p.Unfinished, Text = p.Text };
             }
             return d;
         }

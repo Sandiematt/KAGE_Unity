@@ -101,7 +101,8 @@ namespace Kage.Rules
 
         public static RewardPreview StageRewardPreview(SaveData save, string stageId)
         {
-            if (Stage(stageId) == null || IsSpar(stageId)) return new RewardPreview();     // the spar pays nothing (SAN-158)
+            var st = Stage(stageId);
+            if (st == null || st.ComingSoon || IsSpar(stageId)) return new RewardPreview();     // Coming soon and the spar pay nothing (SAN-158, SAN-161)
             bool cleared = IsStageComplete(save, stageId);
             return new RewardPreview
             {
@@ -119,6 +120,7 @@ namespace Kage.Rules
         {
             var st = Stage(stageId);
             if (st == null) throw new ArgumentException("unknown stage: " + stageId, "stageId");
+            if (st.ComingSoon) return new StageOutcome { Stage = stageId, Rejected = true, LevelBefore = save.level, XpBefore = save.xp };
             var type = StageRewardType(stageId);
             int diff = ChapterOf(stageId).Diff;
             double baseCoins = StageBaseCoins(stageId);

@@ -121,12 +121,14 @@ namespace Kage
             MapPanel(view, save);
 
             // ---- the card column ----
-            // a sub-boss's card shows the foe himself, live; any other card puts his studio away
+            // a sub-boss's card shows the foe himself, live; a Coming soon boss shows her painted record; any other card puts the foe studio away
             bool subCard = cardShown && view.Card.PortraitFoe != null && CharacterCatalog.Get(view.Card.PortraitFoe) != null;
             if (!subCard && foe != null) { Object.Destroy(foe.gameObject); foe = null; }
-            bool placeCard = cardShown && !subCard && Screenplay.TryLocationOf(view.Card.StageId, out _);
+            bool comingSoonCard = cardShown && view.Card.ComingSoon;
+            bool placeCard = cardShown && !subCard && !comingSoonCard && Screenplay.TryLocationOf(view.Card.StageId, out _);
             if (!placeCard && place != null) { Object.Destroy(place.gameObject); place = null; }
             if (subCard) SubBossCardPanel(view);
+            else if (comingSoonCard) ComingSoonBossCardPanel(view);
             else if (cardShown)
             {
                 bool withBoss = view.Card.BossArt != null && Ui.Tex("reveal_" + view.Card.BossArt) != null;
@@ -253,8 +255,9 @@ namespace Kage
             bool big = st.Big;
             float box = st.IsNext ? 92f : st.Kind == "boss" ? 88f : st.Kind == "subboss" ? 56f : 68f;
             float ds = st.IsNext ? 56f : st.Kind == "boss" ? 56f : st.Kind == "subboss" ? 36f : 44f;
-            bool locked = st.State == StageState.Locked, done = st.State == StageState.Cleared;
-            // the name's real height first (how many lines it wraps to), then the node around the name and the diamond
+            bool locked = st.State == StageState.Locked || st.State == StageState.ComingSoon, done = st.State == StageState.Cleared;
+            bool paintedSlot = st.ComingSoon && !string.IsNullOrEmpty(st.CardArt) && Ui.Tex(st.CardArt) != null;
+            // the name's real height first (how many lines it wraps to), then the node around the name and the diamond (or painted boss card)
             int nameSize = st.Kind == "boss" ? 16 : st.IsNext ? 15 : 14;
             var probe = Ui.Label(map, st.Label, UiFont.Title, nameSize, Color.clear, 0, 0, NameW, 36, TextAnchor.UpperCenter, 0, true, 0.9f);
             float nh = Mathf.Ceil(probe.preferredHeight);
@@ -264,33 +267,55 @@ namespace Kage
             bool above = NameAbove(p);
             float head = above ? block + space : 0f;
             var rt = Ui.Node(map, "Node_" + st.Id, p.x - 70, p.y - box / 2 - head, 140, box + block + space);
-            // opaque, so the road stops at the diamond's edge
-            Color fill = Ui.Hex("#140b0a"), edge = Ui.Hair;
-            float bw = 1.5f;
-            if (done) { fill = Ui.Acc; edge = Ui.Hot; }
-            if (st.Kind == "boss" && !locked) { fill = Ui.Acc; edge = Ui.Bone; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 42, Ui.A(Ui.Acc, 0.28f), 1.8f); }
-            if (st.IsNext) { fill = Ui.InkOnGold; edge = Ui.Gold; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 40, Ui.A(Ui.Gold, 0.25f), 1.8f); }
             float cx = 70, cy = head + box / 2;
-            // the current node's ring breathes (cpHalo: 2.4 s, scale 1.3 to 1.45, opacity 1 to .45)
-            if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 56f, Color.clear, Ui.GoldHair, 1f, true).transform, UiAnims.CpHalo());
-            var dia = Ui.Diamond(rt, cx, cy, ds, fill, edge, bw, true);
             bool selected = st.Selected && CardShown;
-            if (selected && !st.IsNext) Ui.Diamond(rt, cx, cy, ds * 1.32f, Color.clear, Ui.Gold, 1.5f, true);
-
-            // the glyph
-            if (locked && !big && st.Kind != "boss") LockIcon(rt, cx, cy - 2, Ui.Muted);
-            else if (st.Kind == "boss") Ui.Label(rt, "戦", UiFont.Mincho, 26, Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
-            else if (st.Kind == "subboss") Ui.Label(rt, "鬼", UiFont.Mincho, 20, locked ? Ui.Muted : (done ? Ui.Bone : Ui.Bone), cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
-            else if (st.Kind == StageKind.Spar)       // the younger brother (SAN-158)
-                Ui.Label(rt, st.Glyph, UiFont.Mincho, st.IsNext ? 26 : 22, st.IsNext ? Ui.Gold : locked ? Ui.Muted : Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+            RectTransform scaleTarget;
+            if (paintedSlot)
+            {
+                // Akari's painted boss card on the map (SAN-161): a framed portrait where the boss diamond sits
+                const float cw = 68f, ch = 86f;
+                Ui.Glow(rt, cx, cy, 52, Ui.A(Ui.Acc, 0.24f), 1.6f);
+                var cardNode = Ui.Node(rt, "BossCard", cx - cw * 0.5f, cy - ch * 0.5f, cw, ch);
+                cardNode.pivot = new Vector2(0.5f, 0.5f);
+                cardNode.anchoredPosition = new Vector2(cx, -cy);
+                var clip = Ui.Node(cardNode, "Clip", 0, 0, cw, ch);
+                clip.gameObject.AddComponent<RectMask2D>();
+                Ui.Box(clip, 0, 0, cw, ch, Ui.Hex("#140b0a"));
+                var pic = Ui.Pic(clip, st.CardArt, 0, 0, cw, ch);
+                Ui.CoverUv(pic, cw, ch, 0.5f, 1f);
+                Ui.Grad(clip, 0, ch - 26f, cw, 26f, Ui.PanelA(0f), Ui.PanelA(0.75f));
+                Ui.Frame(cardNode, 0, 0, cw, ch, selected ? 2f : 1.5f, selected ? Ui.Gold : Ui.GoldDim);
+                scaleTarget = cardNode;
+            }
             else
             {
-                Color nc = st.IsNext ? Ui.Gold : done ? Ui.Bone : Ui.Muted;
-                Ui.Label(rt, CampaignView.RomanOf(st.Number), UiFont.Title, st.IsNext ? 24 : 20, nc, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                // opaque, so the road stops at the diamond's edge
+                Color fill = Ui.Hex("#140b0a"), edge = Ui.Hair;
+                float bw = 1.5f;
+                if (done) { fill = Ui.Acc; edge = Ui.Hot; }
+                if (st.Kind == "boss" && !locked) { fill = Ui.Acc; edge = Ui.Bone; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 42, Ui.A(Ui.Acc, 0.28f), 1.8f); }
+                if (st.IsNext) { fill = Ui.InkOnGold; edge = Ui.Gold; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 40, Ui.A(Ui.Gold, 0.25f), 1.8f); }
+                // the current node's ring breathes (cpHalo: 2.4 s, scale 1.3 to 1.45, opacity 1 to .45)
+                if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 56f, Color.clear, Ui.GoldHair, 1f, true).transform, UiAnims.CpHalo());
+                var dia = Ui.Diamond(rt, cx, cy, ds, fill, edge, bw, true);
+                if (selected && !st.IsNext) Ui.Diamond(rt, cx, cy, ds * 1.32f, Color.clear, Ui.Gold, 1.5f, true);
+
+                // the glyph
+                if (locked && !big && st.Kind != "boss") LockIcon(rt, cx, cy - 2, Ui.Muted);
+                else if (st.Kind == "boss") Ui.Label(rt, "戦", UiFont.Mincho, 26, Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                else if (st.Kind == "subboss") Ui.Label(rt, "鬼", UiFont.Mincho, 20, locked ? Ui.Muted : (done ? Ui.Bone : Ui.Bone), cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                else if (st.Kind == StageKind.Spar)       // the younger brother (SAN-158)
+                    Ui.Label(rt, st.Glyph, UiFont.Mincho, st.IsNext ? 26 : 22, st.IsNext ? Ui.Gold : locked ? Ui.Muted : Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                else
+                {
+                    Color nc = st.IsNext ? Ui.Gold : done ? Ui.Bone : Ui.Muted;
+                    Ui.Label(rt, CampaignView.RomanOf(st.Number), UiFont.Title, st.IsNext ? 24 : 20, nc, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                }
+                scaleTarget = dia.rectTransform;
             }
 
             // name and type under (or over) the diamond (with tight dark shadow so map paths never muddy the text)
-            Color nameC = selected || st.IsNext ? Ui.Gold : locked ? Ui.Muted : Ui.Bone;
+            Color nameC = selected || st.IsNext ? Ui.Gold : paintedSlot ? Ui.Bone : locked ? Ui.Muted : Ui.Bone;
             float nameY = above ? 0f : box + space;
             var nm = Ui.Label(rt, st.Label, UiFont.Title, nameSize, nameC, (140 - NameW) / 2f, nameY, NameW, nh, TextAnchor.UpperCenter, 0, true, 0.9f);
             var nmSh = nm.gameObject.AddComponent<Shadow>();
@@ -298,7 +323,7 @@ namespace Kage
             nmSh.effectDistance = new Vector2(0f, -1.5f);
             if (typed)
             {
-                var tp = Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 12, st.Kind == "boss" ? Ui.Hot : Ui.Muted, -10, nameY + nh + 3, 160, 16, TextAnchor.UpperCenter, 2.88f);
+                var tp = Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 12, st.ComingSoon ? Ui.Gold : st.Kind == "boss" ? Ui.Hot : Ui.Muted, -10, nameY + nh + 3, 160, 16, TextAnchor.UpperCenter, 2.88f);
                 var tpSh = tp.gameObject.AddComponent<Shadow>();
                 tpSh.effectColor = new Color(0f, 0f, 0f, 0.92f);
                 tpSh.effectDistance = new Vector2(0f, -1.5f);
@@ -308,7 +333,7 @@ namespace Kage
             // the whole node is the target
             // JS: a node pops in from 60% (cpPop, .45 s, 40 ms apart), and hovering one grows its diamond 10% in .2 s
             if (enterMap) UiFx.In(rt, UiAnims.NodePop(index * 0.04f));
-            var grow = UiFocusTween.On(rt, .2f, v => dia.rectTransform.localScale = Vector3.one * (1f + 0.1f * v));
+            var grow = UiFocusTween.On(rt, .2f, v => scaleTarget.localScale = Vector3.one * (1f + 0.1f * v));
             // clicking (or Enter on) a node opens its card; the Fight button on the card starts the stage. Hovering does nothing.
             UiParts.Make(rt, Nav, "node:" + id, () =>
             {
@@ -386,6 +411,68 @@ namespace Kage
                 Ui.Frame(reveal, 0, 0, 440, 293, 1.5f, Ui.Gold);
                 if (enterCard) { UiRevealUp.On(reveal, 293); sheen.PlayAfter(1.2f, 1.4f); }
             }
+        }
+
+        // ---------------- coming soon boss record (SAN-161) ----------------
+
+        /// <summary>
+        /// An Act boss preview slot ("Coming soon", e.g. Akari in Act II): her painted art framed like a scroll record with her kanji,
+        /// name and title, followed by a disabled "Coming soon" plate where the Fight button would be.
+        /// </summary>
+        void ComingSoonBossCardPanel(CampaignView view)
+        {
+            var card = view.Card;
+            var rt = Ui.Node(Root, "StageCard", CardX, CardY, CardW, CardH);
+            if (enterCard) UiFx.In(rt, UiAnims.WRise(.45f));
+            Ui.Box(rt, 0, 0, CardW, CardH, Ui.PanelA(0.985f));
+            Ui.Grad(rt, 0, 0, CardW, CardH, Ui.A(Ui.Acc, 0.10f), Ui.A(Ui.Acc, 0f));
+
+            const float tx = 28, tw = CardW - 56;
+            var eye = Ui.Label(rt, card.KindLine.ToUpperInvariant(), UiFont.Title, 13, Ui.Gold, tx, 0, tw, 18, TextAnchor.MiddleLeft, 4.2f);
+            var desc = Ui.Label(rt, card.Description, UiFont.Mincho, 18, Ui.A(Ui.Bone, 0.86f), tx, 0, tw, 48, TextAnchor.UpperLeft, 0, true, 1.25f);
+            float descH = desc.preferredHeight;
+            float bodyH = 20 + 18 + 10 + descH + 18 + 28 + 20 + 66 + 26;
+            float ph = Mathf.Max(320f, CardH - PortPad - bodyH);
+            float pw = CardW - PortPad * 2;
+
+            var port = Ui.Node(rt, "BossPortrait", PortPad, PortPad, pw, ph);
+            Ui.Box(port, 0, 0, pw, ph, Ui.Sky3);
+            if (!string.IsNullOrEmpty(card.BossCardArt) && Ui.Tex(card.BossCardArt) != null)
+            {
+                var pic = Ui.Pic(port, card.BossCardArt, 0, 0, pw, ph);
+                Ui.CoverUv(pic, pw, ph, 0.5f, 1f);
+            }
+            if (!string.IsNullOrEmpty(card.Kanji))
+                Ui.Label(port, card.Kanji, UiFont.Kanji, 64, Ui.A(Ui.Bone, 0.24f), 16, 42, 96, 96, TextAnchor.UpperLeft);
+
+            Ui.Grad(port, 0, ph - 128, pw, 128, Ui.PanelA(0f), Ui.PanelA(0.94f));
+            Ui.Box(port, 20, ph - 82, 3, 58, Ui.Acc);
+            Ui.Label(port, card.FoeName != "" ? card.FoeName : card.Title, UiFont.Mincho, 40, Ui.Bone, 34, ph - 88, pw - 60, 48, TextAnchor.MiddleLeft);
+            if (card.FoeTitle != "")
+                Ui.Label(port, card.FoeTitle.ToUpperInvariant(), UiFont.Title, 12, Ui.Gold, 35, ph - 40, pw - 60, 16, TextAnchor.MiddleLeft, 3.6f);
+
+            if (Screenplay.TryLocationOf(card.StageId, out var location)) PlaceTag(port, location, 20, 18, pw - 40);
+            Corners(port, pw, ph, 18f, Ui.Gold);
+            Ui.Frame(port, 0, 0, pw, ph, 1f, Ui.A(Ui.GoldDim, 0.8f));
+            if (enterCard)
+            {
+                var sheen = ButtonSheen.Add(port, pw, ph);
+                UiRevealUp.On(port, ph);
+                sheen.PlayAfter(1.1f, 1.4f);
+            }
+            else port.gameObject.AddComponent<RectMask2D>();
+
+            float cy = PortPad + ph + 20;
+            eye.rectTransform.anchoredPosition = new Vector2(tx, -cy); cy += 18 + 10;
+            desc.rectTransform.anchoredPosition = new Vector2(tx, -cy); desc.rectTransform.sizeDelta = new Vector2(tw, descH); cy += descH + 18;
+            Ui.Box(rt, tx, cy - 9, tw, 1, Ui.Hair);
+            UiParts.Pips(rt, tx, cy + 12, card.Threat, 10f);
+            Ui.Label(rt, card.ThreatLabel.ToUpperInvariant(), UiFont.Title, 14, Ui.Bone, tx + 3 * 22 + 2 * 10 + 14, cy, 140, 28, TextAnchor.MiddleLeft, 2.8f);
+            cy += 28 + 20;
+
+            Ui.Box(rt, 0, 0, CardW, 2, Ui.Gold);
+            Ui.Frame(rt, 0, 0, CardW, CardH, 1.5f, Ui.Gold);
+            UiParts.Brush(rt, Nav, "fight", tx, cy, tw, 66, "", card.Action.ToUpperInvariant(), 20, 20, 5.2f, true, null);
         }
 
         // ---------------- sub-boss card ----------------

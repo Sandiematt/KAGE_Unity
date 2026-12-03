@@ -83,7 +83,12 @@ namespace Kage
 
         string FrontierOrLast()
         {
-            return GameRules.NextStage(Save) ?? GameRules.Stages[GameRules.Stages.Length - 1].Id;
+            string next = GameRules.NextStage(Save);
+            if (next != null) return next;
+            var stages = GameRules.Stages;
+            for (int i = stages.Length - 1; i >= 0; i--)
+                if (!stages[i].ComingSoon) return stages[i].Id;
+            return stages[stages.Length - 1].Id;
         }
 
         // ---------------- title, map, settings ----------------
@@ -130,7 +135,8 @@ namespace Kage
 
         bool BeginLoadoutFor(string id)
         {
-            if (GameRules.Stage(id) == null || !GameRules.IsStageUnlocked(Save, id)) return false;
+            var st = GameRules.Stage(id);
+            if (st == null || st.ComingSoon || !GameRules.IsStageUnlocked(Save, id)) return false;
             StageId = id;
             Screen = FlowScreen.Loadout;
             Raise();

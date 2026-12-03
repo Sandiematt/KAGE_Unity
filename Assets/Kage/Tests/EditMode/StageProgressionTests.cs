@@ -21,10 +21,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Chapters_run_Prologue_then_Act_I_then_the_Interlude()
+        public void Chapters_run_Prologue_then_Act_I_then_the_Interlude_then_Act_II()
         {
-            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude" }, GameRules.Chapters.Select(c => c.Id).ToArray());
-            CollectionAssert.AreEqual(new[] { "Prologue", "Act I", "Interlude" }, GameRules.Chapters.Select(c => c.Name).ToArray());
+            CollectionAssert.AreEqual(new[] { "prologue", "act1", "interlude", "act2" }, GameRules.Chapters.Select(c => c.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { "Prologue", "Act I", "Interlude", "Act II" }, GameRules.Chapters.Select(c => c.Name).ToArray());
         }
 
         [Test]
@@ -54,15 +54,17 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Stage_list_has_the_eleven_stages_in_play_order_with_unique_ids()
+        public void Stage_list_has_the_sixteen_stages_in_play_order_with_unique_ids()
         {
             var ids = GameRules.Stages.Select(s => s.Id).ToArray();
-            Assert.AreEqual(11, ids.Length);
-            Assert.AreEqual(11, ids.Distinct().Count());
+            Assert.AreEqual(16, ids.Length);
+            Assert.AreEqual(16, ids.Distinct().Count());
             Assert.AreEqual("prologue.1", ids[0]);
             Assert.AreEqual("act1.stretch1", ids[1]);
             Assert.AreEqual("act1.boss", ids[9]);
             Assert.AreEqual("interlude.spar", ids[10], "SAN-158");
+            Assert.AreEqual("act2.stretch1", ids[11], "SAN-161");
+            Assert.AreEqual("act2.boss", ids[15], "SAN-161: Akari Coming soon slot");
         }
 
         [Test]
@@ -149,7 +151,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Beating_Raikon_opens_the_Interlude_spar_and_the_spar_leaves_nothing_left_to_play_in_this_scope()
+        public void Beating_Raikon_opens_the_Interlude_spar_and_the_spar_opens_Act_II_up_to_stretch_four()
         {
             var s = Fresh();
             ClearUpTo(s, "act1.boss");
@@ -158,9 +160,13 @@ namespace Kage.Tests
             Assert.AreEqual("interlude.spar", GameRules.NextStage(s));
             Assert.IsTrue(GameRules.IsChapterComplete(s, "act1"));
             var spar = GameRules.MarkStageCleared(s, "interlude.spar");
-            Assert.IsNull(spar.Next);
-            Assert.IsNull(GameRules.NextStage(s));
+            Assert.AreEqual("act2.stretch1", spar.Next, "SAN-161: Act II follows the Interlude");
+            Assert.AreEqual("act2.stretch1", GameRules.NextStage(s));
             Assert.IsTrue(GameRules.IsChapterComplete(s, "interlude"));
+            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4" })
+                GameRules.MarkStageCleared(s, id);
+            Assert.IsNull(GameRules.NextStage(s), "Akari is Coming soon and never reachable");
+            Assert.IsFalse(GameRules.IsChapterComplete(s, "act2"));
         }
     }
 }

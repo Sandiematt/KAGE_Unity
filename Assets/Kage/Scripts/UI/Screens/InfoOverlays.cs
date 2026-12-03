@@ -24,17 +24,19 @@ namespace Kage
         /// <summary>The cells of the grid, value and label. The JS counts of Echo Trials and New Game+ are left out: this game has neither.</summary>
         public static string[][] Cells(SaveData s)
         {
-            int total = 0, broken = 0, cleared = 0, weapons = 0;
+            int total = 0, broken = 0, cleared = 0, playable = 0, weapons = 0;
             foreach (var w in JsTables.AllWeapons) if (!w.Enemy && !GameRules.IsWithheld(GearKind.Weapons, w.Id) && GameRules.Item(GearKind.Weapons, w.Id) != null) weapons++;
             foreach (var st in GameRules.Stages)
             {
+                if (st.ComingSoon) continue;
+                playable++;
                 if (GameRules.IsStageComplete(s, st.Id)) cleared++;
                 if (st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo") { total++; if (GameRules.DefeatedCount(s, st.Id) > 0) broken++; }
             }
             return new[]
             {
                 new[] { s.stats.wins.ToString(), "Duels won" }, new[] { s.stats.losses.ToString(), "Defeats" },
-                new[] { broken + " / " + total, "Bosses broken" }, new[] { cleared + " / " + GameRules.Stages.Length, "Stages cleared" },
+                new[] { broken + " / " + total, "Bosses broken" }, new[] { cleared + " / " + playable, "Stages cleared" },
                 new[] { s.stats.perfects.ToString(), "Flawless wins" }, new[] { LoadoutScreen.OwnedWeapons(s).Count + " / " + weapons, "Weapons owned" },
             };
         }
@@ -120,7 +122,7 @@ namespace Kage
         {
             var s = C.Save;
             var rows = new System.Collections.Generic.List<CampaignStage>();
-            foreach (var st in GameRules.Stages) if (st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo") rows.Add(st);
+            foreach (var st in GameRules.Stages) if (!st.ComingSoon && (st.Kind == "boss" || st.Kind == "subboss" || st.Kind == "echo")) rows.Add(st);
             const float w = W;
             int lines = Mathf.Max(1, (rows.Count + 2) / 3);
             float gridBottom = TopY + lines * TileH + (lines - 1) * Gap;
