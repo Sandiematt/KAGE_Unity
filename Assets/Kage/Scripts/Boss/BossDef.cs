@@ -118,6 +118,7 @@ namespace Kage
             if (_defs != null) return;
             _defs = new Dictionary<string, BossDef>();
             // ---- one line per tuned boss ----
+            Register(Sayo.Boss());
             Register(FootmanBoss.Boss());          // the test boss (SAN-102)
             Register(Kuroe.Boss());                // Kuroe: Bōjutsu calligraphy ink kit + Raikon's Thunder Redaction
             Register(Garan.Boss());                // Garan: Karate · Sumō kit + broken vanguard lightning (SAN-104)

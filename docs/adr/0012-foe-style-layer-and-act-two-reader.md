@@ -102,3 +102,6 @@ public sealed class KasaneStyle : FoeStyle
 
 `YoungRemStyle` (Roster/YoungRemStyle.cs, registered for `young_rem`) is the first style built on the layer and needed no new hook. Four rules, asked in this order: Kage airborne within 2.2 m (Iai Draw, the rising cut, 0.8); the family form from 1.4 to 3.2 m (dash, Iai Draw, Rising Moon, a jump, the air cut; 0.6, 150-frame cooldown); two light cuts within 1.5 m (jab into cross, 0.5); a skip back 18 frames (0.2). He is no sub-boss: no rule asks the reader about Kage and `ReadBlow` stays `Pass`, so the shared AI answers Kage's blows as it does for any foe. A style string's ordered steps are gated on the fighter being free, so a `Press` after a dash is pressed at once and replaces the first press in the buffer: put a `Wait` between a dash-started cut and its chain press.
 
+### Sayo's deflection answer (SAN-164)
+
+`FoeStyle.AfterParry(StyleView)` returns an optional input sequence when the shared AI observes a successful parry. The default delegates to the existing tier delay and attack roll. Sayo rolls her wait on the style stream, remembers the last beat per fighter and queues the critical Kaeshi ability. Her defensive read uses the reader's two most recent preceding cuts and four-second mash count.

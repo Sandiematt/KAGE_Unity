@@ -54,17 +54,17 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Stage_list_has_the_sixteen_stages_in_play_order_with_unique_ids()
+        public void Stage_list_has_the_seventeen_stages_in_play_order_with_unique_ids()
         {
             var ids = GameRules.Stages.Select(s => s.Id).ToArray();
-            Assert.AreEqual(16, ids.Length);
-            Assert.AreEqual(16, ids.Distinct().Count());
+            Assert.AreEqual(17, ids.Length);
+            Assert.AreEqual(17, ids.Distinct().Count());
             Assert.AreEqual("prologue.1", ids[0]);
             Assert.AreEqual("act1.stretch1", ids[1]);
             Assert.AreEqual("act1.boss", ids[9]);
             Assert.AreEqual("interlude.spar", ids[10], "SAN-158");
             Assert.AreEqual("act2.stretch1", ids[11], "SAN-161");
-            Assert.AreEqual("act2.boss", ids[15], "SAN-161: Akari Coming soon slot");
+            Assert.AreEqual("act2.boss", ids[16], "SAN-161: Akari Coming soon slot");
         }
 
         [Test]
@@ -151,6 +151,18 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Clearing_Sayo_unlocks_the_Two_Ended_Bridge()
+        {
+            var save = Fresh();
+            ClearUpTo(save, "act2.sub2");
+            Assert.IsTrue(GameRules.IsStageUnlocked(save, "act2.sub2"));
+            Assert.IsFalse(GameRules.IsStageUnlocked(save, "act2.stretch3"));
+            var clear = GameRules.MarkStageCleared(save, "act2.sub2");
+            Assert.AreEqual("act2.stretch3", clear.Next);
+            Assert.IsTrue(GameRules.IsStageUnlocked(save, "act2.stretch3"));
+        }
+
+        [Test]
         public void Beating_Raikon_opens_the_Interlude_spar_and_the_spar_opens_Act_II_up_to_stretch_four()
         {
             var s = Fresh();
@@ -163,7 +175,7 @@ namespace Kage.Tests
             Assert.AreEqual("act2.stretch1", spar.Next, "SAN-161: Act II follows the Interlude");
             Assert.AreEqual("act2.stretch1", GameRules.NextStage(s));
             Assert.IsTrue(GameRules.IsChapterComplete(s, "interlude"));
-            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
                 GameRules.MarkStageCleared(s, id);
             Assert.IsNull(GameRules.NextStage(s), "Akari is Coming soon and never reachable");
             Assert.IsFalse(GameRules.IsChapterComplete(s, "act2"));

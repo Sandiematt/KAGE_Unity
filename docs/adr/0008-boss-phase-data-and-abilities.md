@@ -271,3 +271,9 @@ Raikon follows the sub-bosses' recipe, with three phases and no sub-boss's reduc
 ## Notes from the implementation (SAN-110: guard-break conversion)
 
 Two conversions exist: Garan's `postureMul = gb / (JS damage x 1.3)` and Hisame's (shared by Shiden): a `gb` takes the same share of Kage's posture as of the JS guard (out of 100). Hisame's is the rule to keep, because a guard that holds in the JS holds here. They agree for blows that break a guard (Storm Fist, Vanguard Break) and differ for Garan's Tsuppari palms, which are about 1.6 times heavier than the shared rule gives (3.08 against 1.92). `postureMul` is written into each ability's hit windows and no per-character multiplier covers posture, so SAN-110 did not change it (its scope is the health scale and per-character multipliers). Moving Garan to `HisameAbilities.PostureMul` is a three-line change in `GaranAbilities`, left to the owner.
+
+### Sayo, the Quiet Hand (SAN-164)
+
+Sayo carries a short Quiet Kodachi on the katana family. Clearing her City of Echoes stage (`act2.sub2`) opens The Two-Ended Bridge (`act2.stretch3`). The stage has no gear reward. Quiet Hand uses Half Fang's exported wind-up, rush speed and damage pair. Slow Hand holds the blade low until frame 38. Contact with flesh or guard starts the overhead. Its overhead hit window carries `unguardable`, so a fresh parry still catches it. Pocket Cuts checks the guard button after the second cut before committing to the low return. Dash Cut closes distance and Rising Cut catches a jump.
+
+At half health Second Hand enables Counter Stance and the aggressive phase flag. Both phases use the Sayo rung for attack rate, damage, cooldown and ability strings. Her timed parries answer through the style hook in ADR-0012. Counter Stance uses its own front-only counter window. Both answers draw the same critical Kaeshi cut.
