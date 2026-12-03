@@ -238,6 +238,9 @@ namespace Kage
                     p.Hip(0,-0.11f,1f).Chest(-3f).Head(2f).Feet(0.27f,-0.28f)
                         .HandF(0.23f,1.06f).Blade(40f);
                     break;
+                case Tsugumi.Id:
+                    TsugumiAbilities.Stance(p);
+                    break;
             }
         }
 

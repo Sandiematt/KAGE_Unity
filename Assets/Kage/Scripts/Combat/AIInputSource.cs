@@ -138,8 +138,8 @@ namespace Kage
             // a boss string: straight from one ability into the next on the string's beat (AbilityDef.chain; Raikon's)
             if (Profiled && ChainStep(self, opp, dist, ref o)) return o;
 
-            // a foe style's reactions, asked on every free frame (never into a response it is already playing)
-            if (Style != null && !self.Busy && !StyleRunning) StyleRules(self, opp, dist, everyFrame: true);
+            // a foe style's reactions, asked on every free frame (some styles can break off their own footwork)
+            if (Style != null && !self.Busy && StyleCanReact) StyleRules(self, opp, dist, everyFrame: true);
 
             // chase a launch: jump-cancel the launcher and follow with an air attack
             if (self.IsAttacking && self.moveHit && self.move.jumpCancelFrom >= 0 && self.moveFrame >= self.move.jumpCancelFrom - 2 && _plan.Count == 0)
@@ -260,7 +260,8 @@ namespace Kage
         public static bool Cornered(Fighter self, Fighter opp) => WallBehind(self, opp);
 
         /// <summary>The back-step dodge, a flat slide (a double tap back); cornered, the forward slide out of the corner (a double tap forward) instead.</summary>
-        void Backflip(bool cornered) => Enqueue(1, 0, 0, Btn.None, tap: true, tapDir: cornered ? 1 : -1);
+        void Backflip(bool cornered, bool style = false) =>
+            Enqueue(1, 0, 0, Btn.None, tap: true, tapDir: cornered ? 1 : -1, style: style);
 
         /// <summary>A walk back for <paramref name="frames"/>; cornered, a plain high guard held as long instead (no parry), since a step back walks into the wall.</summary>
         void StepBack(int frames, bool cornered)

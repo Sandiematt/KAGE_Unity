@@ -12,12 +12,13 @@ namespace Kage
     /// </summary>
     public sealed class TwinVisual : IWeaponVisual
     {
-        enum Look { Blades, Daggers, Fans, Tsubame }
+        enum Look { Blades, Daggers, Fans, Tsubame, CourierKunai }
 
         static Look LookOf(string weaponId) => weaponId switch
         {
             "tsubame" => Look.Tsubame,
-            "shadow_daggers" or "courier_kunai" or "quiet_kodachi" or "hollow_crescents" => Look.Daggers,
+            "courier_kunai" => Look.CourierKunai,
+            "shadow_daggers" or "quiet_kodachi" or "hollow_crescents" => Look.Daggers,
             "mist_fans" => Look.Fans,
             _ => Look.Blades,
         };
@@ -96,9 +97,11 @@ namespace Kage
                 => rig.AddFamilyPart($"Twin_{side}Blade_{name}", pts, c, role, sub, rim, glow, bone);
 
             float L = TwinMoves.BladeLength;
-            Color steel = look == Look.Daggers ? KMath.Hex("#8F8C99") : look == Look.Fans ? KMath.Hex("#B9C4C9") : Palette.Steel;
-            Color dark = look == Look.Daggers ? KMath.Hex("#3A3B44") : Palette.SteelDark;
-            Color metal = look == Look.Daggers ? KMath.Hex("#5A5B66") : KMath.Hex("#B89A5A");
+            bool courier = look == Look.CourierKunai;
+            Color steel = courier ? TsugumiPalette.Steel
+                : look == Look.Daggers ? KMath.Hex("#8F8C99") : look == Look.Fans ? KMath.Hex("#B9C4C9") : Palette.Steel;
+            Color dark = courier ? TsugumiPalette.SteelDark : look == Look.Daggers ? KMath.Hex("#3A3B44") : Palette.SteelDark;
+            Color metal = courier ? TsugumiPalette.SteelDark : look == Look.Daggers ? KMath.Hex("#5A5B66") : KMath.Hex("#B89A5A");
 
             if (look == Look.Fans)
             {
@@ -136,7 +139,7 @@ namespace Kage
                 // a short, straight-backed blade with a swept point
                 Add("Steel", 0, steel, PartRole.Metal, Poly(
                     0f, 0.018f, 0.55f * L, 0.0185f, 0.9f * L, 0.013f, L, 0.001f, 0.88f * L, -0.011f, 0.5f * L, -0.016f, 0f, -0.017f), true);
-                Add("Glint", 1, Color.white, PartRole.Metal, Poly(
+                Add("Glint", 1, courier ? TsugumiPalette.SteelHi : Color.white, PartRole.Metal, Poly(
                     0.05f * L, 0.011f, 0.8f * L, 0.011f, 0.85f * L, 0.0075f, 0.05f * L, 0.0075f), false, 1.8f);
                 Add("Fuller", 1, dark, PartRole.Metal, Poly(0.05f * L, 0.0f, 0.75f * L, 0.0f, 0.75f * L, -0.0045f, 0.05f * L, -0.0045f));
             }
