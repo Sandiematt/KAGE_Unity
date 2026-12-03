@@ -178,7 +178,7 @@ namespace Kage.Tests
             Assert.IsFalse(GameRules.Owns(saved, GearKind.Weapons, "raiko_no_tachi"), "Raikon's blade is withheld for now");
 
             // coins and gems of B-rated first clears: chapter tier 1 (115 per stretch x 5, 255 per sub-boss x 4, 395 for Raikon),
-            // the Interlude spar pays nothing (SAN-158), and chapter tier 2 (165 per Act II stretch x 4; SAN-161)
+            // the Interlude spar pays nothing, then Act II pays 165 per stretch and 365 for Kasane.
             Assert.AreEqual(250 + 5 * 115 + 4 * 255 + 395 + 4 * 165 + 365, saved.coins, "coins");
             Assert.AreEqual(5 + 5 * 2 + 5, saved.gems, "gems: 2 per sub-boss, 5 for the boss, on the 5 to start");
             Assert.AreEqual(16, saved.cleared.Count(kv => kv.Value), "ten Prologue and Act I stages, the spar, four Act II stretches and Kasane");

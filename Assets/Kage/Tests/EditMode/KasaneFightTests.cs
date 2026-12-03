@@ -29,12 +29,12 @@ namespace Kage.Tests
             events.Clear();
         }
 
-        void Fight(float distance = 2.15f, AIInputSource ai = null)
+        void Fight(float distance = 2.15f, AIInputSource ai = null, int seed = 166)
         {
             kageInput = new ScriptedInput();
             foeInput = new ScriptedInput();
             root = new GameObject("Ledger exchange");
-            var builder = new FightBuilder(root.transform, 166, manualClock: true);
+            var builder = new FightBuilder(root.transform, seed, manualClock: true);
             builder.AddGround();
             kage = builder.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, kageInput);
             kasane = builder.Spawn(CharacterCatalog.Get(Kasane.Id), 1, (IInputSource)ai ?? foeInput);
@@ -122,6 +122,17 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void A_missed_weight_leaves_Kage_in_place_and_never_starts_the_reap()
+        {
+            Fight(5f);
+            float start = kage.Pos.x;
+            Cast();
+            Until(() => kasane.state != FState.Attack);
+            Assert.AreEqual(start, kage.Pos.x, 0.01f);
+            Assert.IsFalse(Saw(CombatEventType.MoveStarted, KasaneAbilities.Reap));
+        }
+
+        [Test]
         public void Half_health_opens_Balanced_Accounts_and_enables_Ledger_Step()
         {
             var ai = new AIInputSource { passive = true };
@@ -136,6 +147,11 @@ namespace Kage.Tests
             Assert.AreEqual("Balanced Accounts", kasane.Phases.Current.name);
             Assert.IsTrue(kasane.AbilityReady(slot));
             Assert.IsTrue(ai.aggressive);
+            kasane.input = foeInput;
+            foeInput.Add(1, ability: slot);
+            Until(() => Saw(CombatEventType.Hit, KasaneAbilities.Step));
+            Assert.Less(kasane.Pos.x, kage.Pos.x, "the step crossed Kage before the cut");
+            Assert.Greater(kasane.facing, 0f, "the sickle turned back towards him");
         }
 
         [Test]
@@ -173,6 +189,55 @@ namespace Kage.Tests
             ai.passive = false;
             Until(() => ai.LastStyleRule == "Give ground");
             Until(() => kasane.Pos.x > start + 0.25f);
+        }
+
+        [TestCase(false, false, BlowRead.Guard)]
+        [TestCase(true, false, BlowRead.Parry)]
+        [TestCase(true, true, BlowRead.Guard)]
+        public void The_timed_read_parries_a_repeated_cut_but_guards_the_weight(bool repeat, bool weight, BlowRead expected)
+        {
+            // At six metres the reader sees each start, but keeps its answer armed until the blow is in reach.
+            // Seed 170's first style roll lies between the fresh-cut and familiar-cut parry chances.
+            var ai = new AIInputSource { passive = true };
+            Fight(6f, ai, seed: 170);
+            if (weight) kage.EquipWeapon("yamigama");
+            var blow = kage.moves.Select(Btn.S, weight ? 1 : 0, 0, false, kage);
+            if (repeat)
+            {
+                kage.StartMove(blow);
+                Until(() => ai.Reader.TimesSeen(blow.id) == 1);
+                Until(() => !kage.InAttackMove);
+                loop.StepHeadless();
+            }
+            ai.passive = false;
+            kage.StartMove(blow);
+            loop.StepHeadless();
+            Assert.AreEqual(repeat ? 2 : 1, ai.Reader.TimesSeen(blow.id));
+            int lead = ActTwoReader.LeadFrames(expected);
+            Assert.AreEqual(BlowRead.Pass, ai.Reader.TakeDue(lead + 1));
+            Assert.AreEqual(expected, ai.Reader.TakeDue(lead));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Failing_posture_selects_retreat_or_the_full_cast(bool ownGuard)
+        {
+            var ai = new AIInputSource { passive = true };
+            Fight(2f, ai);
+            var pressed = ownGuard ? kasane : kage;
+            pressed.AddPosture(pressed.PostureMax * 0.7f, ownGuard ? kage : kasane);
+            ai.passive = false;
+            if (ownGuard)
+            {
+                float start = kasane.Pos.x;
+                Until(() => ai.LastStyleRule == "Rest the chain arm");
+                Until(() => kasane.Pos.x > start + 0.25f);
+            }
+            else
+            {
+                Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Chain));
+                Assert.AreEqual("Catch the failing guard", ai.LastStyleRule);
+            }
         }
 
         [Test]

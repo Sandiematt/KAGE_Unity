@@ -51,11 +51,13 @@ namespace Kage
                 if (Passed(p.frame)) AddPosture(PostureMax * p.fraction, null, m.id);
         }
 
-        /// <summary>Called for every resolved blow of this fighter: a hit or a block by a move with an onContact follow-up marks it.</summary>
-        void NoteContact(HitResult res)
+        /// <summary>Queue a contact follow-up. A hit-only capture requires this move's own blow to land on its target.</summary>
+        void NoteContact(IHittable target, in HitInfo info, HitResult res)
         {
-            if (move != null && move.onContact != null && state == FState.Attack &&
-                (res == HitResult.Hit || (res == HitResult.Blocked && !move.contactRequiresHit))) _contactOf = move;
+            if (state != FState.Attack || move?.onContact == null) return;
+            if (move.contactRequiresHit && (res != HitResult.Hit || !ReferenceEquals(target, opponent) ||
+                info.origin != HitOrigin.Melee || info.moveId != move.id)) return;
+            if (res is HitResult.Hit or HitResult.Blocked) _contactOf = move;
         }
 
         /// <summary>At the start of a move frame: the follow-up of a move whose blow made contact. True when it started.</summary>

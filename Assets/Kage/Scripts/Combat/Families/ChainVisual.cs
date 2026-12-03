@@ -245,7 +245,8 @@ namespace Kage
 
         void OnDestroy()
         {
-            if (_mesh != null) Destroy(_mesh);
+            if (_mesh == null) return;
+            if (Application.isPlaying) Destroy(_mesh); else DestroyImmediate(_mesh);
         }
 
         /// <summary>Rebuilds the multi-segment tether chain, dynamic whip/pendulum chain, and faceted iron <c>fundo</c>.</summary>

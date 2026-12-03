@@ -54,7 +54,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Stage_list_has_the_sixteen_stages_in_play_order_with_unique_ids()
+        public void Stage_list_has_seventeen_unique_ids_in_play_order()
         {
             var ids = GameRules.Stages.Select(s => s.Id).ToArray();
             Assert.AreEqual(17, ids.Length);

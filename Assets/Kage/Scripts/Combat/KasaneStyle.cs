@@ -15,7 +15,8 @@ namespace Kage
             Rule("Wrap the guard", StyleResponse.Ability(KasaneAbilities.Chain)).KageGuarding().Within(1.3f, 3.04f);
             Rule("Catch the jump", StyleResponse.Move(Btn.S, dy: 1)).KageAirborne().Within(0f, 1.7f).EveryFrame();
             Rule("Give ground", StyleResponse.StepOut(18)).Within(0f, 0.83f).Cooldown(36);
-            Rule("Cut inside the chain", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S, dy: 1),
+            // Let the sickle cut recover. A buffered S in its cancel window would link into the long lash.
+            Rule("Cut inside the chain", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Wait(1), StyleStep.Press(Btn.S, dy: 1),
                 StyleStep.Walk(-1, 12))).Within(0f, 1.05f).Chance(0.35f);
             Rule("Sickle, chain, reap", fullString).Within(0.92f, 1.7f).Chance(0.32f);
             Rule("Hold the chain end", StyleResponse.Guard(20)).Within(1.7f, 2.7f).Chance(0.46f).Cooldown(44);

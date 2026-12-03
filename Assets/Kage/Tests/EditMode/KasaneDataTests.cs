@@ -10,6 +10,7 @@ namespace Kage.Tests
         [Test]
         public void The_warden_resolves_with_his_JS_stats_chain_and_fourth_rung()
         {
+            RaikonAscendant.RegisterCues(); // EditMode does not run the shared eye cue's before-scene initializer.
             var d = CharacterCatalog.Get("kasane");
             Assert.AreEqual(470, d.jsHealth);
             Assert.AreEqual(470 * 1.55 * 100 / 232, d.MaxHealth(), 0.001);
@@ -37,6 +38,10 @@ namespace Kage.Tests
             CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook" }, boss.phases[0].abilities);
             CollectionAssert.AreEquivalent(boss.phases[0].abilities.Append("ledgerStep"), boss.phases[1].abilities);
             CollectionAssert.AreEquivalent(boss.phases[1].abilities, d.abilities);
+            var cast = AbilityCatalog.Get(KasaneAbilities.Chain).move;
+            Assert.IsTrue(cast.contactRequiresHit);
+            Assert.IsTrue(cast.onContact.hits.Single().critical);
+            Assert.IsTrue(cast.cues.Any(c => c.cue == RaikonAscendant.EyeCue && !c.sound));
             foreach (var id in d.abilities)
             {
                 var a = AbilityCatalog.Get(id);

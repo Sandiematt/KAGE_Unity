@@ -41,6 +41,7 @@ namespace Kage
         static MoveDef Cast(bool full)
         {
             int release = full ? 30 : 16;
+            float turn = full ? 360f : 0f;
             var m = new MoveDef(full ? Chain : Flick, full ? "Ledger Chain" : "Weight Flick", release + 28)
                 .Key(6, Ready().HandN(-0.08f, full ? 1.6f : 1.28f), Ease.OutQuad)
                 .Key(release - 3, Ready().HandN(0.08f, full ? 1.64f : 1.30f))
@@ -48,10 +49,10 @@ namespace Kage
                 .Key(release + 5, Reach())
                 .Key(release + 28, Ready(), Ease.InOutQuad)
                 .Chain(5, 0.56f, 100f, bow: 0.15f)
-                .Chain(release - 3, 0.62f, 100f, bow: 0.18f, spinDeg: full ? 360f : 0f, e: Ease.Linear)
-                .Chain(release, 2.8f, 0f, e: Ease.OutExpo)
-                .Chain(release + 4, 2.8f, -4f)
-                .Chain(release + 14, 0f, -30f)
+                .Chain(release - 3, 0.62f, 100f, bow: 0.18f, spinDeg: turn, e: Ease.Linear)
+                .Chain(release, 2.8f, 0f, spinDeg: turn, e: Ease.OutExpo)
+                .Chain(release + 4, 2.8f, -4f, spinDeg: turn)
+                .Chain(release + 14, 0f, -30f, spinDeg: turn)
                 .Hit(release, release + 4, Blade, full ? Damage(8) : 4, HitLevel.Mid, Vector2.zero,
                     stun: full ? 42 : 30, radius: 0.13f, postureMul: full ? 1.9f : 1f)
                 .ChainWhip(0.36f).Vector(StrikeVector.Thrust).Sword();
@@ -61,6 +62,8 @@ namespace Kage
                 .Key(21, Cut(28f), Ease.OutExpo)
                 .Key(26, Cut(46f))
                 .Key(42, Ready(), Ease.InOutQuad)
+                .Chain(0, 2.8f, -2f)
+                .Chain(17, 0f, -18f, bow: -0.10f, e: Ease.Linear)
                 .Pull(0, 18, 14f)
                 .Hit(20, 25, Blade, full ? 8 : 5, HitLevel.Mid, new Vector2(1.5f, 0.3f), radius: 0.13f)
                 .Vector(StrikeVector.Upward).Sword();
