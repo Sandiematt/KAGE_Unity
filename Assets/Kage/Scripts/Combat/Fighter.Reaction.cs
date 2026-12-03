@@ -286,6 +286,7 @@ namespace Kage
                 GameFeel.ImpactFrame(new Color(0.07f, 0.015f, 0.035f, 0.92f), 3f / 60f);
                 CombatAudio?.Play("combat_ko", SfxKind.KO);
             }
+            if (Has(CharacterFlags.AshDissolve)) AshDissolve.Begin(this);         // a Hollow goes to violet ash (SAN-159): the rig fades, motes lift off it
             ctx?.Events.Publish(CombatEvent.KnockedOut(ctx.Clock.Frame, info.attacker, this, info.moveId, info.contact, impulse));
             onKO?.Invoke(this);
         }

@@ -1,0 +1,202 @@
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// How the Act II road Hollows fight (SAN-159), in headless fights on a manual clock (<see cref="FightBuilder"/>, stepped with
+    /// <see cref="FightLoop.StepHeadless"/>). Under the same scripted pressure from Kage the Hollow Ward (defensive profile, staff) guards
+    /// measurably more of the blows that reach it than a Hollow Shade (regular profile, katana). The Hollow Mimic (ranged profile, kunai)
+    /// backs away to its preferred range and throws kunai from there; a Shade facing the same Kage never does either.
+    /// </summary>
+    public class HollowWardMimicFightTests
+    {
+        sealed class StandStill : IInputSource
+        {
+            public void Sample() { }
+            public FrameInput Poll(Fighter self) => default;
+        }
+
+        GameObject _root;
+        SimulationMode2D _simMode;
+
+        [SetUp]
+        public void SetUp() { _simMode = Physics2D.simulationMode; }
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = null;
+            GameFeel.ManualClock = null;
+            Physics2D.simulationMode = _simMode;
+        }
+
+        sealed class Duel
+        {
+            public FightLoop loop;
+            public Fighter kage, foe;
+            public CombatEventLog log;
+        }
+
+        Duel Fight(string foeId, IInputSource kageIn, int seed, float kageX = -1.5f, float foeX = 1.5f)
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = new GameObject("WardMimicFight");
+            var b = new FightBuilder(_root.transform, seed, manualClock: true);
+            b.AddGround();
+            var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, kageIn);
+            var ai = new AIInputSource();
+            var foe = b.Spawn(CharacterCatalog.Get(foeId), 1, ai);
+            var ctx = b.Build();
+            var log = new CombatEventLog(ctx.Events);
+            ctx.Begin();
+            float toFoe = Mathf.Sign(foeX - kageX);
+            kage.ResetForRound(kageX, toFoe); kage.BeginFight();
+            foe.ResetForRound(foeX, -toFoe); foe.BeginFight();
+            Assert.IsNotNull(ai.profile, foeId + " decides with its AI profile");
+            return new Duel { loop = b.Loop, kage = kage, foe = foe, log = log };
+        }
+
+        /// <summary>Kage walks in, jabs, waits, kicks and starts again: the same pressure however the foe answers.</summary>
+        static ScriptedInput Pressure()
+        {
+            var s = new ScriptedInput();
+            for (int i = 0; i < 80; i++)
+                s.Add(14, fwd: 1).Add(2, buttons: "S").Add(40).Add(2, buttons: "S").Add(40).Add(2, fwd: 1, buttons: "K").Add(18);
+            return s;
+        }
+
+        const int PressureFrames = 1800;
+
+        /// <summary>Blows that reached the foe: how many it guarded and how many landed. Both sides are kept at full health so nobody is knocked out.</summary>
+        (int blocked, int hit, int guardFrames) UnderPressure(string foeId, int seed)
+        {
+            var d = Fight(foeId, Pressure(), seed);
+            int guardFrames = 0;
+            for (int i = 0; i < PressureFrames; i++)
+            {
+                d.loop.StepHeadless();
+                d.kage.health = d.kage.maxHealth;
+                d.foe.health = d.foe.maxHealth;
+                if (d.foe.IsGuarding) guardFrames++;
+            }
+            int blocked = d.log.All.Count(e => e.Type == CombatEventType.Blocked && e.Target == d.foe);
+            int hit = d.log.All.Count(e => e.Type == CombatEventType.Hit && e.Target == d.foe);
+            d.log.Dispose();
+            return (blocked, hit, guardFrames);
+        }
+
+        [Test]
+        public void TheWardGuardsMeasurablyMoreThanAShadeUnderTheSamePressure()
+        {
+            int wardBlocked = 0, wardHit = 0, shadeBlocked = 0, shadeHit = 0, wardGuard = 0, shadeGuard = 0;
+            foreach (int seed in new[] { 159, 160, 161, 162 })
+            {
+                var (wb, wh, wg) = UnderPressure("hollow_ward", seed);
+                var (sb, sh, sg) = UnderPressure("hollow_shade", seed);
+                wardBlocked += wb; wardHit += wh; shadeBlocked += sb; shadeHit += sh; wardGuard += wg; shadeGuard += sg;
+            }
+            float wardShare = wardBlocked / (float)System.Math.Max(1, wardBlocked + wardHit);
+            float shadeShare = shadeBlocked / (float)System.Math.Max(1, shadeBlocked + shadeHit);
+            Debug.Log($"[ward/shade] guard held {wardGuard} vs {shadeGuard} frames; ward guarded {wardBlocked} of {wardBlocked + wardHit} blows ({wardShare:P0}); shade guarded {shadeBlocked} of {shadeBlocked + shadeHit} ({shadeShare:P0})");
+            Assert.Greater(wardBlocked + wardHit, 20, "Kage's pressure reached the Ward often enough to measure");
+            Assert.Greater(shadeBlocked + shadeHit, 20, "and the Shade");
+            Assert.Greater(wardBlocked, shadeBlocked, "the Ward guards more blows");
+            Assert.GreaterOrEqual(wardShare, shadeShare + 0.15f, "and a clearly larger share of the blows that reach it");
+        }
+
+        const int RangeFrames = 900;
+
+        (float distance, int kunai, int landed, float closest) Keeping(string foeId, int seed)
+        {
+            var d = Fight(foeId, new StandStill(), seed, kageX: -1.5f, foeX: -0.2f);
+            float closest = 99f;
+            var trace = new System.Text.StringBuilder();
+            for (int i = 0; i < RangeFrames; i++)
+            {
+                d.loop.StepHeadless();
+                d.foe.health = d.foe.maxHealth;
+                if (i >= 120 && d.foe.KunaiCount > 0) closest = Mathf.Min(closest, Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x));
+                if (i % 45 == 0) trace.Append($" {i}:{Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x):0.0}/{d.foe.state}/{d.kage.state}/{d.foe.KunaiCount}");
+            }
+            Debug.Log($"[trace {foeId} {seed}]{trace} kageHp={d.kage.health:0.0} events={string.Join(",", d.log.All.Where(e => e.Source == d.foe && e.Type == CombatEventType.MoveStarted).Select(e => e.MoveId).Distinct())}");
+            int kunai = d.log.All.Count(e => e.Type == CombatEventType.MoveStarted && e.Source == d.foe && e.MoveId == "kunai");
+            int landed = d.log.All.Count(e => e.Type == CombatEventType.Hit && e.Source == d.foe && e.Target == d.kage);
+            float dist = Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x);
+            d.log.Dispose();
+            return (dist, kunai, landed, closest);
+        }
+
+        [Test]
+        public void TheMimicHoldsItsRangeAndThrowsKunaiWhereAShadeClosesAndNeverDoes()
+        {
+            int mimicKunai = 0, shadeKunai = 0, landed = 0;
+            float mimicFar = 99f, shadeFar = 0f;
+            foreach (int seed in new[] { 159, 160, 161 })
+            {
+                var m = Keeping("hollow_mimic", seed);
+                var s = Keeping("hollow_shade", seed);
+                Debug.Log($"[mimic/shade] seed {seed}: mimic stands {m.distance:0.00} m off (closest {m.closest:0.00}), threw {m.kunai} kunai, {m.landed} landed; shade stands {s.distance:0.00} m off, threw {s.kunai}");
+                mimicKunai += m.kunai; shadeKunai += s.kunai; landed += m.landed;
+                mimicFar = Mathf.Min(mimicFar, m.closest);
+                shadeFar = Mathf.Max(shadeFar, s.closest);
+            }
+            Assert.Greater(mimicKunai, 0, "the Mimic throws kunai");
+            Assert.AreEqual(0, shadeKunai, "a Shade never does");
+            Assert.Greater(landed, 0, "a thrown kunai reaches Kage");
+            Assert.GreaterOrEqual(mimicFar, 2.3f, "after its opening steps, while it has kunai left, the Mimic never stands closer than its range (the ranged profile's 3.7 m less its back-off); with none left it fights like any ranged foe");
+            Assert.Less(shadeFar, 2.3f, "a Shade closes in on the same Kage");
+        }
+
+        [Test]
+        public void AKunaiThrowSpendsTheMimicsCountAndAFoeWithoutTheKunaiFlagNeverThrowsOne()
+        {
+            var d = Fight("hollow_mimic", new StandStill(), 159, kageX: -1.5f, foeX: -0.2f);
+            Assert.AreEqual(d.foe.KunaiMax, d.foe.KunaiCount, "a full count to start");
+            for (int i = 0; i < RangeFrames; i++) { d.loop.StepHeadless(); d.foe.health = d.foe.maxHealth; }
+            Assert.Less(d.foe.KunaiCount, d.foe.KunaiMax, "throws spent kunai");
+            d.log.Dispose();
+
+            // the Order's Chainthrower has the ranged profile too, but no kunai
+            var c = Fight("order_chainthrower", new StandStill(), 159, kageX: -1.5f, foeX: -0.2f);
+            for (int i = 0; i < RangeFrames; i++) { c.loop.StepHeadless(); c.foe.health = c.foe.maxHealth; }
+            Assert.AreEqual(0, c.log.All.Count(e => e.Type == CombatEventType.MoveStarted && e.MoveId == "kunai"), "no kunai from a foe without the flag");
+            c.log.Dispose();
+        }
+
+        static void KnockOut(Fighter attacker, Fighter victim)
+        {
+            victim.health = 1f;
+            var w = new HitWindow { dmg = 30, level = HitLevel.Mid, stun = 12, kb = new Vector2(0.3f, 0f) };
+            victim.ReceiveHit(new HitInfo { attacker = attacker, w = w, dmg = w.dmg, kb = new Vector2(w.kb.x * Mathf.Sign(victim.Pos.x - attacker.Pos.x), w.kb.y), contact = victim.Pos + Vector2.up, moveId = "test", window = -1 });
+        }
+
+        [TestCase("hollow_ward")]
+        [TestCase("hollow_mimic")]
+        public void ABeatenWardOrMimicDissolvesIntoAshWhereAShadeLiesWhole(string id)
+        {
+            var d = Fight(id, new StandStill(), 159);
+            KnockOut(d.kage, d.foe);
+            Assert.AreEqual(FState.KO, d.foe.state);
+            var ash = d.foe.GetComponent<AshDissolve>();
+            Assert.IsNotNull(ash, "the knockout starts the dissolve");
+            Assert.AreEqual(0f, ash.Progress, "whole at first");
+            ash.Tick(AshDissolve.Delay);
+            Assert.AreEqual(0f, ash.Progress, "it lies whole for a beat");
+            ash.Tick(AshDissolve.Life * 0.5f);
+            Assert.That(ash.Progress, Is.EqualTo(0.5f).Within(0.01f), "half way");
+            ash.Tick(AshDissolve.Life);
+            Assert.AreEqual(1f, ash.Progress, "gone");
+            Assert.IsFalse(ash.enabled, "and done");
+            d.log.Dispose();
+
+            var s = Fight("hollow_shade", new StandStill(), 159);
+            KnockOut(s.kage, s.foe);
+            Assert.AreEqual(FState.KO, s.foe.state);
+            Assert.IsNull(s.foe.GetComponent<AshDissolve>(), "a Shade is not given the Act II Hollows' ash");
+            s.log.Dispose();
+        }
+    }
+}

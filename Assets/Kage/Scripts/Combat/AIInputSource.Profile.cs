@@ -276,7 +276,7 @@ namespace Kage
                     else Enqueue(14 + N(10), -1, 0, Btn.None);
                     return;
                 }
-                if (dist > t.shotRange && R() < p.kunaiRate && ShotReady(self)) { Enqueue(2, 0, 0, Btn.X); return; }
+                if (dist > t.shotRange && R() < p.kunaiRate && AnyShotReady(self)) { Shoot(self); return; }
             }
 
             if (dist > t.meleeReach + t.attackRangeMargin)
@@ -293,7 +293,7 @@ namespace Kage
                     Enqueue(1, 1, 1, Btn.None); Enqueue(12, 1, 0, Btn.None); Enqueue(2, 0, 0, R() < 0.5f ? Btn.K : Btn.S);
                     Combo(); return;
                 }
-                if (dist > t.specialFar && p.kunaiRate > 0f && R() < p.kunaiRate * 0.6f && ShotReady(self)) { Enqueue(2, 0, 0, Btn.X); return; }
+                if (dist > t.specialFar && p.kunaiRate > 0f && R() < p.kunaiRate * 0.6f && AnyShotReady(self)) { Shoot(self); return; }
                 if (dist < t.lungeRange && R() < aggr * t.lungeShare) { Enqueue(2, 1, 0, Btn.S); Combo(); return; }      // the shadow step
                 if (runInBeyond > 0f && dist > runInBeyond)
                 {
@@ -384,6 +384,18 @@ namespace Kage
 
         /// <summary>The ranged Special (a projectile move on the X button) is there to throw and the Shadow it costs is in the bar.</summary>
         bool ShotReady(Fighter self) => self.meter >= T.specialMeter && self.moves.Select(Btn.X, 0, 0, false, self)?.projectileFrame >= 0;
+
+        /// <summary>A fighter with the kunai flag (the Hollow Mimic) and a knife left throws it as Special + Down, which costs no Shadow meter (SAN-159).</summary>
+        static bool KunaiReady(Fighter self) => self.Has(CharacterFlags.CanThrowKunai) && self.KunaiCount > 0;
+
+        bool AnyShotReady(Fighter self) => ShotReady(self) || KunaiReady(self);
+
+        /// <summary>The ranged Special: the family's own (a crescent, Special) when it is ready, else a kunai (Special + Down).</summary>
+        void Shoot(Fighter self)
+        {
+            if (ShotReady(self)) Enqueue(2, 0, 0, Btn.X);
+            else Enqueue(2, 0, -1, Btn.X);
+        }
 
         // ---------------------------------------------------------------- ability slots
 

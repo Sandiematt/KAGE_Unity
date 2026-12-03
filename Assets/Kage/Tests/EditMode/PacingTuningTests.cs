@@ -21,13 +21,14 @@ namespace Kage.Tests
         {
             { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.5f }, { "order_chainthrower", 1.7f },
             { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
+            { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
         };
 
         static readonly string[] Foes =
         {
             "hollow_tutorial", "hollow_shade", "order_footman", "order_runner", "order_chainthrower", "order_shieldbearer", "hollow_flicker",
-            "order_ironclad", "hollow_husk", "kuroe", "garan", "hisame", "shiden", "raikon",
+            "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon",
         };
 
         [Test]
