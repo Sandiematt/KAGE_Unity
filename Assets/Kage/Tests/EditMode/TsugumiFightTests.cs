@@ -1,0 +1,288 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Kage.Tests
+{
+    /// <summary>Tsugumi's answers, phase change and style through the deterministic fight loop (SAN-163).</summary>
+    public class TsugumiFightTests
+    {
+        const string Fan = "tsugumiFan", CourierStep = "courierStep", DashCut = "tsugumi.dashCut";
+        const string RisingKnife = "tsugumi.risingKnife", Lunge = "lunge", LungeMove = "tsugumi.lunge";
+        const string High = "tsugumi.fan.high", Mid = "tsugumi.fan.mid", Low = "tsugumi.fan.low";
+
+        sealed class Input : IInputSource
+        {
+            public FrameInput next;
+            public void Sample() { }
+            public FrameInput Poll(Fighter self) => next;
+        }
+
+        GameObject _root;
+        FightLoop _loop;
+        FightContext _ctx;
+        Fighter _kage, _courier;
+        Input _player, _script;
+        AIInputSource _ai;
+        SimulationMode2D _savedSimulation;
+        readonly List<CombatEvent> _events = new();
+
+        [SetUp]
+        public void SetUp() => _savedSimulation = Physics2D.simulationMode;
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            GameFeel.ManualClock = null;
+            Physics2D.simulationMode = _savedSimulation;
+            _events.Clear();
+        }
+
+        void Fight(float kageX, float courierX, bool useAi = false, bool useStyle = true)
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = new GameObject("Tsugumi fight");
+            _events.Clear();
+            var b = new FightBuilder(_root.transform, 163, manualClock: true);
+            b.AddGround();
+            _player = new Input();
+            _script = new Input();
+            _ai = useAi ? new AIInputSource { level = 0.6f } : null;
+            _kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, _player);
+            _courier = b.Spawn(CharacterCatalog.Get("tsugumi"), 1, (IInputSource)_ai ?? _script);
+            if (useAi && !useStyle) _ai.UseStyle(null);
+            _loop = b.Loop;
+            _ctx = b.Build();
+            _ctx.Events.Published += _events.Add;
+            _ctx.Begin();
+            float face = Mathf.Sign(courierX - kageX);
+            _kage.ResetForRound(kageX, face); _kage.BeginFight();
+            _courier.ResetForRound(courierX, -face); _courier.BeginFight();
+        }
+
+        void Run(int frames, Func<bool> done = null)
+        {
+            for (int i = 0; i < frames && !(done?.Invoke() ?? false); i++) _loop.StepHeadless();
+        }
+
+        void Play(string id)
+        {
+            _script.next.ability = AIInputSource.SlotOf(_courier, id);
+            Assert.Greater(_script.next.ability, 0, id);
+            Run(1);
+            _script.next = default;
+            Assert.IsTrue(Started(id), id);
+        }
+
+        bool Resolved(string id, CombatEventType type) =>
+            _events.Any(e => e.Source == _courier && e.Target == _kage && e.MoveId == id && e.Type == type);
+
+        bool Started(string id) =>
+            _events.Any(e => e.Source == _courier && e.MoveId == id && e.Type == CombatEventType.MoveStarted);
+
+        [Test]
+        public void Standing_guard_blocks_the_high_and_middle_kunai_and_the_low_hits_it()
+        {
+            Fight(-1.5f, 1.5f);
+            _player.next.guard = true;
+            Play(Fan);
+            Run(120);
+
+            var contacts = _events.Where(e => e.Source == _courier && e.Target == _kage
+                && e.Type is CombatEventType.Blocked or CombatEventType.Hit).ToArray();
+            CollectionAssert.AreEqual(new[] { High, Mid, Low }, contacts.Select(e => e.MoveId));
+            CollectionAssert.AreEqual(new[] { HitLevel.High, HitLevel.Mid, HitLevel.Low }, contacts.Select(e => e.Level));
+            CollectionAssert.AreEqual(new[] { CombatEventType.Blocked, CombatEventType.Blocked, CombatEventType.Hit },
+                contacts.Select(e => e.Type));
+        }
+
+        [Test]
+        public void Jumping_after_the_middle_kunai_clears_the_low_one()
+        {
+            Fight(-1.5f, 1.5f);
+            _player.next.guard = true;
+            Play(Fan);
+            Run(90, () => Resolved(Mid, CombatEventType.Blocked));
+            Assert.IsTrue(Resolved(Mid, CombatEventType.Blocked));
+            _player.next = new FrameInput { dy = 1 };
+            Run(18, () => !_kage.Grounded);
+            Assert.IsFalse(_kage.Grounded);
+            Run(25, () => _ctx.Projectiles.Any(p => p.Def.id == Low));
+            Assert.IsTrue(_ctx.Projectiles.Any(p => p.Def.id == Low));
+            Run(120);
+
+            Assert.IsFalse(Resolved(Low, CombatEventType.Hit));
+            Assert.AreEqual(_kage.maxHealth, _kage.health);
+        }
+
+        [Test]
+        public void A_well_timed_forward_dash_perfect_dodges_the_fan()
+        {
+            Fight(-1.15f, 1.15f);
+            Play(Fan);
+            bool HighIsNear() => _ctx.Projectiles.Any(p => p.Def.id == High && p.Position.x - _kage.Pos.x < 0.9f);
+            Run(65, HighIsNear);
+            Assert.IsTrue(HighIsNear(), "the first knife is about to reach Kage");
+            _player.next = new FrameInput { dx = 1, dash = true };
+            Run(1);
+            _player.next.dash = false;
+            Run(20, () => Resolved(High, CombatEventType.PerfectDodged));
+            Assert.IsTrue(Resolved(High, CombatEventType.PerfectDodged));
+            Assert.Less(_ctx.Clock.ScaleFor(_courier), 1f);
+            Run(150);
+            Assert.AreEqual(_kage.maxHealth, _kage.health);
+        }
+
+        [Test]
+        public void Courier_Step_catches_a_retreating_Kage_and_crosses_him()
+        {
+            Fight(-1.2f, 1.2f);
+            _player.next.dx = -1;
+            Run(12);
+            float before = _kage.Pos.x;
+            Play(CourierStep);
+            _player.next.dash = true;
+            Run(1);
+            Assert.AreEqual(FState.Dash, _kage.state);
+            _player.next.dash = false;
+            Run(80, () => _courier.Pos.x < _kage.Pos.x);
+
+            Assert.Less(_kage.Pos.x, before - 0.2f);
+            Assert.IsTrue(Resolved(CourierStep, CombatEventType.Hit));
+            Assert.Less(_courier.Pos.x, _kage.Pos.x);
+        }
+
+        [Test]
+        public void The_dash_cut_can_be_parried()
+        {
+            Fight(-0.95f, 0.95f);
+            Play(DashCut);
+            Run(38, () => _courier.moveFrame >= 19);
+            _player.next.guard = true;
+            Run(45);
+            Assert.IsTrue(Resolved(DashCut, CombatEventType.Parried));
+            Assert.AreEqual(_kage.maxHealth, _kage.health);
+        }
+
+        [Test]
+        public void At_half_health_Return_to_Sender_opens_with_the_lunge_and_berserk_cooldowns()
+        {
+            Fight(-1.5f, 1.5f);
+            Assert.IsFalse(_courier.AbilityReady(AIInputSource.SlotOf(_courier, Lunge)));
+            _courier.health = _courier.maxHealth * 0.501f;
+            Run(2);
+            Assert.AreEqual(0, _courier.Phases.Index);
+            _courier.health = _courier.maxHealth * 0.5f;
+            Run(2);
+            Assert.AreEqual(1, _courier.Phases.Index);
+            Assert.IsTrue(_events.Any(e => e.Type == CombatEventType.BossPhaseChanged
+                && e.Target == _courier && e.Index == 1 && e.Name == "Return to Sender"));
+            Assert.IsTrue(_courier.AbilityReady(AIInputSource.SlotOf(_courier, Lunge)));
+            Assert.IsTrue(Started(LungeMove), "the phase opens with a lunge on the next fighter frame");
+            Assert.AreEqual(0.7f, _courier.AbilityCooldownMul, 1e-6);
+            Run(100, () => !_courier.Busy);
+            Play(Fan);
+            int elapsed = _ctx.Clock.Frame - _events.Last(e => e.Type == CombatEventType.MoveStarted && e.MoveId == Fan).Frame;
+            Assert.AreEqual(252, _courier.AbilityCooldownLeft(Fan) + elapsed, "the fan's 360-frame cooldown is reduced to 70%");
+        }
+
+        [Test]
+        public void She_answers_a_jump_as_soon_as_she_sees_it()
+        {
+            Fight(-0.6f, 0.6f, useAi: true);
+            _player.next.dy = 1;
+            Run(4);
+            Assert.IsFalse(_kage.Grounded);
+            Assert.IsTrue(Started(RisingKnife));
+            Run(40);
+            Assert.IsTrue(_events.Any(e => e.Type == CombatEventType.Hit && e.MoveId == RisingKnife && e.Crit));
+        }
+
+        [Test]
+        public void She_answers_a_dash_on_sight()
+        {
+            Fight(-1.75f, 1.75f, useAi: true);
+            _courier.SetEnabledAbilities(new[] { DashCut });
+            _player.next = new FrameInput { dx = 1, dash = true };
+            Run(1);
+            Assert.AreEqual(FState.Dash, _kage.state);
+            _player.next.dash = false;
+            Run(2);
+            Assert.IsTrue(Started(DashCut));
+        }
+
+        [Test]
+        public void She_grabs_a_held_guard()
+        {
+            Fight(-0.36f, 0.36f, useAi: true);
+            _player.next.guard = true;
+            Run(28, () => _kage.state == FState.Thrown);
+            Assert.AreEqual(FState.Thrown, _kage.state);
+        }
+
+        [Test]
+        public void She_uses_Courier_Step_when_cornered()
+        {
+            Fight(6.25f, 7.58f, useAi: true);
+            Run(12, () => Started(CourierStep));
+            Assert.IsTrue(Started(CourierStep));
+        }
+
+        [Test]
+        public void She_plays_the_full_knife_string_when_Kages_posture_is_failing()
+        {
+            Fight(-0.48f, 0.48f, useAi: true);
+            _kage.AddPosture(_kage.PostureMax * 0.85f, _courier);
+            var twin = (TwinMoves)_courier.moves;
+            Run(105, () => Started(twin.fang3.id));
+            Assert.IsTrue(Started(twin.fang1.id));
+            Assert.IsTrue(Started(twin.fang2.id));
+            Assert.IsTrue(Started(twin.fang3.id));
+        }
+
+        [Test]
+        public void She_steps_aside_on_the_beat_then_parries_the_seen_cut()
+        {
+            Fight(-0.45f, 0.45f, useAi: true);
+            var cut = _kage.moves.Select(Btn.S, 0, 0, false, _kage);
+            _kage.StartMove(cut);
+            Run(22, () => _courier.move == _courier.moves.backflip);
+            Assert.AreSame(_courier.moves.backflip, _courier.move);
+            Assert.That(cut.hits[0].from - _kage.moveFrame, Is.InRange(-1, ActTwoReader.DodgeLead));
+            Run(70, () => !_courier.Busy);
+            Assert.AreEqual(_courier.maxHealth, _courier.health);
+
+            // Keep the read, then put Kage back within reach and send the same cut again.
+            _kage.ResetForRound(-0.45f, 1f); _kage.BeginFight();
+            _courier.ResetForRound(0.45f, -1f); _courier.BeginFight();
+            _kage.StartMove(cut);
+            Run(45, () => _courier.ParriesMade > 0);
+            Assert.AreEqual(1, _courier.ParriesMade);
+        }
+
+        [Test]
+        public void At_long_range_the_shared_AI_walks_in_when_no_style_rule_fires()
+        {
+            string[] Trace(bool style)
+            {
+                Fight(-6f, 6f, useAi: true, useStyle: style);
+                var frames = new List<string>();
+                for (int i = 0; i < 60; i++)
+                {
+                    Run(1);
+                    frames.Add($"{_courier.Pos.x:R}, {_courier.state}, {_courier.move?.id}");
+                }
+                if (style) Assert.Greater(_ai.StyleDecisionsAsked, 0);
+                Assert.AreEqual(0, _ai.StyleRulesFired);
+                Assert.Less(_courier.Pos.x, 5.5f);
+                return frames.ToArray();
+            }
+
+            CollectionAssert.AreEqual(Trace(false), Trace(true));
+        }
+    }
+}

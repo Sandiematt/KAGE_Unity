@@ -97,3 +97,7 @@ public sealed class KasaneStyle : FoeStyle
 - The four sub-boss styles share one reader, so "mashing", "a cut he keeps using" and "the parry on the beat" mean the same in every fight and are tested once.
 - A style can only do what the input interface can: no teleports, no state writes. A JS move a style needs that Unity lacks becomes an ability (ADR-0008), not a style trick.
 - `AIInputSource.StyleRulesFired`, `LastStyleRule`, `StyleDecisionsAsked` and `Reader` are public for tests; nothing in play reads them.
+
+## Tsugumi's reactions during footwork (SAN-163)
+
+`FoeStyle.ReactDuringFootwork` lets a style's every-frame rules replace a standalone walking or waiting response. Tsugumi opts in so she can answer a jump, dash or held guard as soon as she sees it while making room to throw. Committed attacks and queued strings keep their existing gates. A timed step scheduled by the Act II reader takes its own frame before the next rule can act.

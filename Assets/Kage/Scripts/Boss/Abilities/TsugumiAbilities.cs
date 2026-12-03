@@ -1,0 +1,168 @@
+using Kage.Rules;
+using UnityEngine;
+
+namespace Kage
+{
+    /// <summary>Tsugumi's five ability slots (SAN-163). All tells and attacks play on the ordinary move timeline.</summary>
+    public static class TsugumiAbilities
+    {
+        public const string StepId = "courierStep", LungeId = "lunge", FanId = "tsugumiFan";
+        public const string DashCutId = "tsugumi.dashCut", RisingKnifeId = "tsugumi.risingKnife";
+
+        public const string FanTellCue = "VFX_Kage_CourierFanTell", FanCastCue = "VFX_Kage_CourierFanCast";
+        public const string FanContactCue = "VFX_Kage_CourierFanContact";
+        public const string StepTellCue = "VFX_Kage_CourierStepTell", StepCutCue = "VFX_Kage_CourierStepCut";
+        public const string DashTellCue = "VFX_Kage_CourierDashTell", DashCutCue = "VFX_Kage_CourierDashCut";
+        public const string RiseTellCue = "VFX_Kage_CourierRiseTell", RiseCutCue = "VFX_Kage_CourierRiseCut";
+        public const string LungeTellCue = "VFX_Kage_CourierLungeTell", LungeCutCue = "VFX_Kage_CourierLungeCut";
+
+        public static readonly string[] ExtraIds = { FanId, DashCutId, RisingKnifeId };
+
+        static readonly string[] CueIds =
+        {
+            FanTellCue, FanCastCue, FanContactCue, StepTellCue, StepCutCue, DashTellCue, DashCutCue,
+            RiseTellCue, RiseCutCue, LungeTellCue, LungeCutCue,
+        };
+
+        static readonly HitPoint[] Far = { HitPoint.Blade };
+        static readonly HitPoint[] Both = { HitPoint.Blade, HitPoint.BladeN };
+        static Mesh _kunai;
+        static bool _registered;
+
+        /// <summary>Registers the courier's moves and their silent cue handlers. The JS slots stay first in the roster.</summary>
+        public static void Register()
+        {
+            if (_registered) return;
+            foreach (var id in CueIds) EffectCues.Register(id, EmptyCue);
+
+            var step = JsTables.BossAbility(StepId);
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = StepId, move = Step(Mathf.RoundToInt((float)step.Windup * 60f), Damage(step.Dmg)),
+                cooldownFrames = Mathf.RoundToInt((float)step.Cd * 60f),
+                range = Range(step.Range[0], step.Range[1]), chance = (float)step.Chance,
+                when = (self, target) => TsugumiStyle.Withdrawing(self, target),
+            });
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = FanId, move = Fan(), cooldownFrames = 360, range = Range(220, 560), chance = 0.55f,
+                chain = new[] { DashCutId, LungeId }, chainChance = _ => 1f, chainBeat = _ => 1,
+            });
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = DashCutId, move = DashCut(), cooldownFrames = 150, range = new Vector2(1.35f, 3.65f), chance = 0.4f,
+                when = (self, target) => self.AbilitySeen(FanId) || target.state == FState.Dash,
+            });
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = RisingKnifeId, move = RisingKnife(), cooldownFrames = 90, range = new Vector2(0f, 1.55f), chance = 1f,
+                when = (_, target) => !target.Grounded,
+            });
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = LungeId, move = Lunge(), cooldownFrames = 210, range = Range(180, 520), chance = 0.7f,
+            });
+            _registered = true;
+        }
+
+        static void EmptyCue(Vector2 pos, in CueArgs args) { }
+
+        static int Damage(double js) => Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage);
+        static Vector2 Range(double near, double far) => new((float)JsUnits.PxToMetres(near), (float)JsUnits.PxToMetres(far));
+
+        internal static Pose Stance(Pose p) => p.Dual().Hip(-0.035f, -0.14f, 4f).Chest(-11f).Head(8f).Feet(0.31f, -0.32f)
+            .HandF(0.37f, 1.13f).Blade(21f).HandN(0.17f, 0.89f).BladeN(-26f);
+
+        static Pose Ready() => Stance(new Pose());
+
+        static Pose Pocket() => Ready().Hip(-0.10f, -0.19f, 7f).Chest(8f).Head(-6f)
+            .HandF(0.12f, 0.80f).Blade(103f).HandN(0.14f, 0.9f).BladeN(-55f);
+
+        static MoveDef Fan() => new MoveDef(FanId, "Courier's Fan", 58)
+            .Key(9, Pocket())
+            .Key(20, Pocket().HandN(-0.05f, 1.42f).BladeN(109f))
+            .Key(24, Ready().Chest(-19f).HandN(0.75f, 1.47f).BladeN(10f), Ease.OutExpo)
+            .Key(29, Pocket())
+            .Key(34, Ready().Chest(-24f).HandN(0.48f, 1.09f).BladeN(0f), Ease.OutExpo)
+            .Key(43, Pocket().Hip(-0.06f, -0.32f, 5f).HandN(0.17f, 0.6f).BladeN(-114f))
+            .Key(51, Ready().Hip(0.06f, -0.43f, -15f).Chest(-25f).HandN(0.45f, 0.39f).BladeN(-13f), Ease.OutExpo)
+            .Key(58, Ready(), Ease.InOutQuad)
+            .Cue(9, FanTellCue, sound: false)
+            .Throw(24, Kunai("tsugumi.fan.high", HitLevel.High, StrikeVector.Mid), new Vector2(0.72f, 1.47f))
+            .ThrowAlso(34, Kunai("tsugumi.fan.mid", HitLevel.Mid, StrikeVector.Mid), new Vector2(0.40f, 1.06f))
+            .ThrowAlso(51, Kunai("tsugumi.fan.low", HitLevel.Low, StrikeVector.Low), new Vector2(0.40f, 0.29f));
+
+        static ProjectileDef Kunai(string id, HitLevel level, StrikeVector vector) => new()
+        {
+            id = id, speed = 11f, radius = 0.12f, lifeFrames = 55,
+            hit = new HitWindow
+            {
+                dmg = Damage(5), level = level, strikeVector = vector, kb = new Vector2(0.45f, 0f),
+                stun = 10, hitstop = 3, postureMul = 0.5f,
+            },
+            bodyMesh = KunaiMesh,
+            flightCue = FanCastCue, hitCue = FanContactCue,
+        };
+
+        // The knife is the projectile's body. Its cue handlers can stay empty and all three flight lanes remain visible.
+        static Mesh KunaiMesh()
+        {
+            if (_kunai != null) return _kunai;
+            _kunai = MeshKit.PolyMulti(new[]
+            {
+                (new Vector2[] { new(-0.23f, -0.029f), new(-0.065f, -0.025f), new(-0.065f, 0.025f), new(-0.23f, 0.029f) }, TsugumiPalette.Accent),
+                (new Vector2[] { new(-0.08f, -0.046f), new(0f, -0.062f), new(0.18f, 0f), new(0f, 0.063f), new(-0.08f, 0.042f) }, TsugumiPalette.SteelHi),
+                (new Vector2[] { new(-0.08f, -0.046f), new(0f, -0.062f), new(0.18f, 0f), new(-0.08f, -0.006f) }, TsugumiPalette.SteelDark),
+            }, Vector2.zero, "Courier Kunai");
+            return _kunai;
+        }
+
+        static Pose Coil() => Ready().Hip(-0.12f, -0.29f, 8f).Chest(-30f).Head(18f).Feet(0.40f, -0.44f)
+            .HandF(-0.10f, 0.75f).Blade(155f).HandN(0.09f, 0.58f).BladeN(-148f);
+
+        static Pose Cut() => Ready().Hip(0.12f, -0.20f, -14f).Chest(-24f).Head(14f).Feet(0.44f, -0.38f)
+            .HandF(0.71f, 1.10f).Blade(3f).HandN(0.48f, 0.88f).BladeN(-17f);
+
+        static MoveDef Step(int tell, int damage) => new MoveDef(StepId, "Courier Step", tell + 43)
+            .Key(12, Coil())
+            .Key(tell, Coil().Hip(-0.15f, -0.41f, 9f))
+            .Key(tell + 5, Cut(), Ease.OutExpo)
+            .Key(tell + 24, Cut().HandF(0.62f, 0.95f).Blade(-19f))
+            .Key(tell + 43, Ready(), Ease.InOutQuad)
+            .Move(tell + 1, tell + 24, 17f).NoPush(tell + 1, tell + 28).Invuln(tell + 1, tell + 8)
+            .Hit(tell + 4, tell + 23, Both, damage, HitLevel.Mid, new Vector2(0.9f, 0f), stun: 16, radius: 0.15f)
+            .Vector(StrikeVector.Mid)
+            .Cue(12, StepTellCue, sound: false).Cue(tell + 4, StepCutCue, sound: false).Sword();
+
+        static MoveDef DashCut() => new MoveDef(DashCutId, "Dash Cut", 43)
+            .Key(12, Coil().HandF(0.06f, 1.16f).Blade(128f))
+            .Key(18, Coil().HandF(0.06f, 1.16f).Blade(128f))
+            .Key(23, Cut(), Ease.OutExpo)
+            .Key(43, Ready(), Ease.InOutQuad)
+            .Move(16, 29, 10.8f)
+            .Hit(21, 31, Far, 6, HitLevel.Mid, new Vector2(2.4f, 0.3f), radius: 0.16f)
+            .Vector(StrikeVector.Mid)
+            .Cue(12, DashTellCue, sound: false).Cue(21, DashCutCue, sound: false).Sword();
+
+        static MoveDef RisingKnife() => new MoveDef(RisingKnifeId, "Rising Knife", 32)
+            .Key(4, Ready().Hip(-0.06f, -0.30f, 8f).HandF(0.16f, 0.65f).Blade(-60f))
+            .Key(9, Ready().Hip(0.06f, -0.01f, -10f).Chest(-17f).HandF(0.64f, 1.57f).Blade(55f), Ease.OutExpo)
+            .Key(15, Ready().HandF(0.56f, 1.68f).Blade(81f))
+            .Key(32, Ready(), Ease.InOutQuad)
+            .Move(4, 12, 3.8f)
+            .Hit(8, 15, Far, 6, HitLevel.High, new Vector2(1.1f, 3.8f), stun: 22, launch: true, radius: 0.19f)
+            .Vector(StrikeVector.Upward).Crit()
+            .Cue(4, RiseTellCue, sound: false).Cue(8, RiseCutCue, sound: false).Sword();
+
+        static MoveDef Lunge() => new MoveDef("tsugumi.lunge", "Return to Sender", 59)
+            .Key(10, Ready().Hip(-0.13f, -0.20f, 10f).HandF(0.08f, 1.40f).Blade(158f))
+            .Key(21, Coil().HandF(0.05f, 1.31f).Blade(170f))
+            .Key(26, Cut().HandF(0.80f, 1.23f).Blade(0f), Ease.OutExpo)
+            .Key(37, Cut().Hip(0.17f, -0.31f, -16f).HandF(0.68f, 0.96f).Blade(-14f))
+            .Key(59, Ready(), Ease.InOutQuad)
+            .Armour(19, 24).Move(22, 38, 13.8f)
+            .Hit(25, 39, Both, Damage(15), HitLevel.Mid, new Vector2(3.6f, 0.8f), stun: 22, heavy: true, radius: 0.18f)
+            .Vector(StrikeVector.Thrust)
+            .Cue(10, LungeTellCue, sound: false).Cue(25, LungeCutCue, sound: false).Sword();
+    }
+}

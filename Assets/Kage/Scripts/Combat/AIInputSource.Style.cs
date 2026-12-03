@@ -80,7 +80,7 @@ namespace Kage
             if (due == BlowRead.Dodge)
             {
                 _guardFrames = 0; _parryTry = false; ParryAttempt = false; _stance = false; _stanceRepress = 0;
-                Backflip(Cornered(self, opp));
+                Backflip(Cornered(self, opp), style: true);
                 return;
             }
             if (lvl == HitLevel.Unblockable || opp.move.isThrow) return;      // no guard stops it
@@ -138,6 +138,13 @@ namespace Kage
 
         /// <summary>A step of the style's own is playing or waiting to play.</summary>
         bool StyleRunning => (_curLeft > 0 && _cur.style) || (_plan.Count > 0 && _plan.Peek().style);
+
+        /// <summary>A style may replace a standalone walk or wait with an immediate reaction. A committed string keeps its steps.</summary>
+        bool StyleCanReact => !StyleRunning || (Style.ReactDuringFootwork &&
+            (_curLeft > 0 ? _plan.Count == 0 && IsStyleFootwork(_cur) : _plan.Count == 1 && IsStyleFootwork(_plan.Peek())));
+
+        static bool IsStyleFootwork(Step step) =>
+            step.style && step.btn == Btn.None && step.ability == 0 && !step.guard && !step.dash && !step.tap;
 
         /// <summary>
         /// The next step of the plan may start: always, unless it is a gated step of a style string, which waits until the fighter is out of its

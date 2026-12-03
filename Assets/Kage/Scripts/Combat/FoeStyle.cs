@@ -56,6 +56,9 @@ namespace Kage
         /// the AI's own reaction delay. Rolls go through <see cref="StyleView.Chance"/>.
         /// </summary>
         public virtual BlowRead ReadBlow(StyleView v, MoveDef blow) => BlowRead.Pass;
+
+        /// <summary>Whether an every-frame rule can interrupt a standalone walk or wait in this style.</summary>
+        public virtual bool ReactDuringFootwork => false;
     }
 
     /// <summary>
@@ -86,7 +89,7 @@ namespace Kage
         public int cooldownFrames;
         /// <summary>
         /// Asked on every frame the foe is free to act, not only at its decision points (a reaction: a jump punished the moment it is seen).
-        /// It never cuts into a response the style is already playing.
+        /// A style can let it interrupt a standalone walk or wait with <see cref="FoeStyle.ReactDuringFootwork"/>.
         /// </summary>
         public bool everyFrame;
 
@@ -180,7 +183,7 @@ namespace Kage
     {
         static readonly Dictionary<string, System.Func<FoeStyle>> Makers = new()
         {
-            // one line per style: [Sayo.Id] = () => new SayoStyle(),
+            [Tsugumi.Id] = () => new TsugumiStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;
