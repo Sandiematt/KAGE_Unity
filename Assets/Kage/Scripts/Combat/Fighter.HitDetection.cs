@@ -569,7 +569,7 @@ namespace Kage
                 if (opponent != null && opponent.AtWall)
                     Knock(new Vector2(KnockVelocity(new Vector2(-facing * 1.6f, 0f)).x, rb.linearVelocity.y));     // recoil off a cornered guard
             }
-            NoteContact(res);
+            NoteContact(t, info, res);
             NoteMoveContact(res);                                     // a connected move may cancel its recovery (Fighter.Flow.cs)
             StyleAfterHit(t, info, res);                              // momentum, hook marks, guard crush (Fighter.Style.cs)
             PublishHit(t, info, res);

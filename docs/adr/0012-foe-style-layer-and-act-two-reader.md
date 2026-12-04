@@ -1,0 +1,113 @@
+# ADR-0012: The foe style layer and the Act II reader
+
+- Status: Accepted (2026-12-03, SAN-155)
+- Affects: SAN-153 (Act II spec), the Act II sub-boss tickets (Tsugumi, Sayo, Utsushi, Kasane) and the Interlude's Young Rem, each of which adds one style
+
+## Context
+
+In the JS game each Act II sub-boss (and Young Rem) has a fighting-style file, `41-styles/<name>.js`. A style wraps the foe's AI: its `decide` is asked before the shared AI's decision (Kage mashing, his posture failing, its own posture failing, a guard held, Kage in the air, a corner), its `strings` are weighted sequences with situations of their own, its per-tick `update` reads Kage's blows (parry the cut it has seen, dash on the beat a blow would land), and two helpers in `kasane.js` are shared by all four: `act2Mash` (the attacks Kage started in the last 4 s) and `act2Guard` (a guard raised so it lands inside the parry window, timed by the blow and not by the AI's reaction).
+
+Unity has one AI for every foe (`AIInputSource`, ADR-0005, SAN-95): the utility AI with a profile per JS archetype, ability slots and boss strings (ADR-0008), and its own read of repeated attacks (docs/combat-flow.md). Every one of its choices rolls on the fight's `ai/<FighterId>` stream (ADR-0002), so Act I's fights replay frame for frame and their tests depend on it. The JS style code cannot be ported: it drives the JS fighter's state directly. The spec (SAN-153) asks for a layer over the shared AI that overrides it only when one of its rules fires, a shared reader, one class per style, and no change at all for a foe without a style.
+
+## Decision
+
+### Shape
+
+```csharp
+public abstract class FoeStyle                       // Combat/FoeStyle.cs
+{
+    protected StyleRule Rule(string name, StyleResponse response);   // appended; asked in order
+    public IReadOnlyList<StyleRule> Rules { get; }
+    public virtual BlowRead ReadBlow(StyleView v, MoveDef blow);    // default: Pass
+}
+
+public sealed class StyleRule                        // situation -> response
+{
+    Vector2 range;                                   // distance band to Kage, metres
+    bool? kageGuarding, kageAirborne, kageCornered, ownCornered;     // null = either
+    float kagePostureAtLeast, ownPostureAtLeast;     // posture bar fill 0..1 ("failing" = nearly full); 0 = any
+    int kageMashAtLeast;                             // reader's mash count; 0 = any
+    Func<StyleView, bool> when;                      // anything else (a phase, a move Kage keeps using)
+    float chance; int cooldownFrames; bool everyFrame;
+}
+
+public sealed class StyleResponse                    // Combat/StyleResponse.cs: a sequence of StyleSteps
+{
+    static Move(Btn, fwd, dy); Ability(id); String(params StyleStep[]); StepIn(frames); StepOut(frames); DashIn(); DashOut(); Guard(frames);
+}
+
+public enum BlowRead { Pass, Parry, Guard, Dodge }
+public static class FoeStyles { For(characterId); Register(id, make); Unregister(id); }   // the registry
+public sealed class ActTwoReader { Mash; IsMashing; TimesSeen(id); Repeats(id, lookback); Recent; Arm(read); TakeDue(framesToBlow); }
+```
+
+- **A style belongs to one character** and is looked up by character id. `AIInputSource.Configure(def)` asks `FoeStyles.For(def.id)`; a new instance is made per fighter (a rule's cooldown is that fighter's). The registry has one line per style, as `BossCatalog.Ensure` has one per boss. A character with no entry gets no style and no reader.
+- **Rules are ordered.** At each of the AI's decision points (where it would run `DecideProfiled` or the legacy `Decide`) the style's rules are asked first, in order. The first rule whose situation holds, whose response can start (`StyleResponse.CanStart`: no retreat into a wall behind, an ability that is enabled and off cooldown), that is off its cooldown and whose chance rolls plays its response, and the shared AI's decision (and its `Restrain`) is skipped for that point. A rule marked `everyFrame` is asked on every frame the foe is free instead (a reaction: Tsugumi punishing a jump the moment she sees it), but never cuts into a response the style is already playing.
+- **Situations** are what the spec names: the distance band, Kage guarding (`IsGuarding`), Kage airborne (`!Grounded`), either side's back to a wall (`AIInputSource.WallBehind`, the fight's bounds, SAN-116), Kage's posture and the foe's own (`PostureFill`; Unity's bar fills toward a guard-break, so the JS "guard < 40" is a fill of 0.6 or more), and Kage mashing (the reader's count). `when` covers the rest; `StyleView.Phase` gives the boss phase for a JS string marked `phase: 1`.
+- **Responses** go through the same `FrameInput` as everything else: a move is a button with a direction, an ability is its slot, a string is a list of steps (`Press`, `Ability`, `Walk`, `Dash`, `Wait`, `Guard`). The steps become the AI's ordinary plan; each step after the first waits until the fighter can take it (out of its move, or in the running move's chain window for a button the move chains into) and the string is dropped after `AIInputSource.StyleStepMaxWait` (60) frames or when the foe is hit. A `Guard` step is held as a stance, so the shared AI's stance parry still applies.
+- **Defensive reads.** On the frame the reader sees a new attack of Kage's, the style's `ReadBlow` says what to do about it: `Pass` (the default) leaves it to the shared AI's profile rolls, as today; `Parry`, `Guard` or `Dodge` arm the reader's timed answer, and the shared AI's own parry, guard and dodge rolls leave that attack alone.
+
+### The shared Act II reader
+
+One `ActTwoReader` per foe with a style, fed Kage every poll on the fight clock:
+
+- **Mash count**: the attacks Kage started (`Fighter.InAttackMove` moves: a blow, a throw, a projectile or a counter window; each chain link counts) in the last `WindowFrames` = 240 (4 s). `NormalPlay` = 6 (the JS styles' "a flurry" threshold) and `Mashing` = 9 (9 to 12 is a masher).
+- **Seen moves**: `TimesSeen(id)` over the fight, the last `RecentKept` (8) starts in order, and `Repeats(id, lookback)`: how many of the `lookback` starts before his latest were this move (Sayo's "a cut seen in the last two", Utsushi's "seen twice in the last four"). The JS `world.predictability` is not ported; a style that wants it reads `TimesSeen` against `AttacksSeen`.
+- **The timed answer**: the armed read is handed to the AI once the blow is its lead away, measured from the blow's own frames (`firstHit - moveFrame`), never from the AI's reaction delay. A parry presses Guard half a parry window ahead (`ParryTuning.windowFrames / 2`, the JS `win` of 0.075 s), as a parry attempt (`AIInputSource.ParryAttempt`), so the blow lands in the middle of the window; a guard already up drops for one frame first so the press opens a window. `Guard` raises a plain guard 10 frames ahead; `Dodge` starts the back step 6 frames ahead (its invulnerability runs frames 2 to 16), or the forward slide out of a corner. Nothing is answered while the foe is attacking, in the air or reeling; an unblockable blow or a throw gets no guard.
+
+### Determinism
+
+- The style rolls on its own stream, `style/<FighterId>` (`StyleView.Chance`), never on `ai/<FighterId>`. A style whose rules never fire leaves the fight frame for frame as it is with no style (`FoeStyleTests` compares the two for a footman, a Hollow Shade and Kuroe). A rule that fires changes the AI's later draws, as any decision would.
+- With no style the layer costs a null check: no reader, no rolls, no gated steps. Act I's foes have none, so their fights and tests are unchanged.
+
+### Adding a style (the Act II tickets)
+
+```csharp
+public sealed class KasaneStyle : FoeStyle
+{
+    public KasaneStyle()
+    {
+        Rule("a flurry: the weight into it from range", StyleResponse.String(StyleStep.Ability("kasaneChain"), StyleStep.Press(Btn.S)))
+            .Within(1.5f, 3.0f).KageMashing().Chance(0.7f);
+        Rule("his posture failing: give ground", StyleResponse.StepOut(24)).Within(0f, 2.1f).OwnPostureAtLeast(0.65f).Chance(0.55f);
+        Rule("too close for the chain", StyleResponse.String(StyleStep.Walk(-1, 14), StyleStep.Wait(8), StyleStep.Ability("kasaneChain")))
+            .Within(0f, 0.85f).Chance(0.4f);
+    }
+
+    public override BlowRead ReadBlow(StyleView v, MoveDef blow)
+    {
+        bool read = v.Mash >= ActTwoReader.NormalPlay || v.Reader.TimesSeen(blow.id) >= 3;
+        return v.Chance(read ? 0.8f : 0.22f) ? BlowRead.Parry : BlowRead.Pass;
+    }
+}
+// FoeStyles: [Kasane.Id] = () => new KasaneStyle(),
+```
+
+## Considered options
+
+- **Port the JS style hooks** (`decide`, `strings`, `update`, `on.*`): rejected. They write the JS fighter's state directly (`f.setState('block')`, `f.ctrl.dashP`), which Unity's fighter only takes through input (ADR-0004).
+- **A second AI class per sub-boss**: rejected. Everything the shared AI already does well (profiles, abilities, boss strings, the read and the stance parry, wall checks, engagement) would be copied, and Act I's sub-bosses showed one AI with data is enough.
+- **Rolling the style's chances on the AI's stream**: rejected. Any style, even one that never acts, would shift every later AI draw and make "no rule fired" impossible to tell apart from "the shared AI changed".
+- **Rules asked on every frame by default**: rejected. A rule with a 0.55 chance would fire almost at once; the JS `decide` runs on the decision clock. Reactions opt in with `everyFrame`.
+- **Event hooks on parry, block, land and hurt** (the JS `on.*`): not built. The Unity AI already answers its own parry (`AnswerParry`) and punishes a guarded blow. A style ticket that needs one adds a virtual method to `FoeStyle` called from the AI's existing spot; this ADR is the place to note it.
+
+## Consequences
+
+- An Act II style is one class and one registry line, and touches no other fighter.
+- The four sub-boss styles share one reader, so "mashing", "a cut he keeps using" and "the parry on the beat" mean the same in every fight and are tested once.
+- A style can only do what the input interface can: no teleports, no state writes. A JS move a style needs that Unity lacks becomes an ability (ADR-0008), not a style trick.
+- `AIInputSource.StyleRulesFired`, `LastStyleRule`, `StyleDecisionsAsked` and `Reader` are public for tests; nothing in play reads them.
+
+## Young Rem's style (SAN-160)
+
+`YoungRemStyle` (Roster/YoungRemStyle.cs, registered for `young_rem`) is the first style built on the layer and needed no new hook. Four rules, asked in this order: Kage airborne within 2.2 m (Iai Draw, the rising cut, 0.8); the family form from 1.4 to 3.2 m (dash, Iai Draw, Rising Moon, a jump, the air cut; 0.6, 150-frame cooldown); two light cuts within 1.5 m (jab into cross, 0.5); a skip back 18 frames (0.2). He is no sub-boss: no rule asks the reader about Kage and `ReadBlow` stays `Pass`, so the shared AI answers Kage's blows as it does for any foe. A style string's ordered steps are gated on the fighter being free, so a `Press` after a dash is pressed at once and replaces the first press in the buffer: put a `Wait` between a dash-started cut and its chain press.
+
+## Sayo's deflection answer (SAN-164)
+
+`FoeStyle.AfterParry(StyleView)` returns an optional input sequence when the shared AI observes a successful parry. The default delegates to the existing tier delay and attack roll. Sayo rolls her wait on the style stream, remembers the last beat per fighter and queues the critical Kaeshi ability. Her defensive read uses the reader's two most recent preceding cuts and four-second mash count.
+
+## Tsugumi's reactions during footwork (SAN-163)
+
+`FoeStyle.ReactDuringFootwork` lets a style's every-frame rules replace a standalone walking or waiting response. Tsugumi opts in so she can answer a jump, dash or held guard as soon as she sees it while making room to throw. Committed attacks and queued strings keep their existing gates. A timed step scheduled by the Act II reader takes its own frame before the next rule can act.
+
+A string's button step that chains waits for the move the previous button started (`AIInputSource.StepGateOpen`). Before SAN-163 the third press of a three-button string opened in the first move's chain window, was spent on the same link and the string lost its last cut.

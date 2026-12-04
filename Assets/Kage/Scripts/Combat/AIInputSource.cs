@@ -41,6 +41,7 @@ namespace Kage
             skill = def.aiSkill;
             runInBeyond = def.runInBeyond;
             parryRate = def.parryRate > 0f ? def.parryRate : (profile != null ? profile.parryRate : 0f);
+            UseStyle(FoeStyles.For(def.id));          // the character's foe style, if it has one (ADR-0012)
         }
 
         /// <summary>
@@ -53,7 +54,8 @@ namespace Kage
         bool _parryTry;
         int _parryWait;
 
-        struct Step { public int frames; public int fwd, dy; public Btn btn; public bool tap; public int tapDir; public int ability; public bool dash; public bool pursue; }
+        /// <summary>One step of the plan. <c>style</c>: a foe style's response; <c>gate</c>: it waits until the fighter can take it; <c>guard</c>: a held guard (AIInputSource.Style.cs).</summary>
+        struct Step { public int frames; public int fwd, dy; public Btn btn; public bool tap; public int tapDir; public int ability; public bool dash; public bool pursue; public bool style, gate, guard; }
         readonly Queue<Step> _plan = new();
         Step _cur;
         int _curLeft, _think, _guardFrames;
@@ -76,6 +78,7 @@ namespace Kage
             float face = self.facing;
             float dist = Mathf.Abs(opp.Pos.x - self.Pos.x);
             bool waiting = self.ctx != null && !self.ctx.Engagement.MayAttack(self);   // not engaged: no attacks (SAN-83)
+            StyleWatch(self, opp, dist, waiting);    // a foe style's reader watches Kage and reads each new attack (AIInputSource.Style.cs)
 
             // knocked down: mash for a quick kip-up (a waiting foe gets up in its own time: a mashed button would attack)
             if (self.state == FState.Down) { if (!waiting && R() < 0.08f * Level) o.p = true; return o; }
@@ -83,6 +86,9 @@ namespace Kage
 
             // it just parried: hold for its tier's beat, then answer (the wind-up shows a tell; AIInputSource.Profile.cs)
             if (!passive && !waiting) AnswerParry(self, dist);
+
+            // the style's timed answer to a blow it read: the parry press, a guard or the back step, on the blow's own timing
+            if (!passive && !waiting) StyleDefend(self, opp, dist);
 
             // a reaction ability (Raikon's Iron Guard vs spam, Sky-Splitter vs a jump) answers the moment its situation holds
             if (!passive && !waiting && !self.Busy && _guardFrames <= 0)
@@ -93,7 +99,7 @@ namespace Kage
 
             // react to the opponent's technique: guard high/low (a profile answers once per attack on its own rates, AIInputSource.Profile.cs)
             if (Profiled) { if (!passive) ReactProfiled(self, opp, dist); }
-            else if (!passive && _guardFrames <= 0 && opp.IsAttacking && opp.move != null && !self.IsAttacking && self.Grounded)
+            else if (!passive && _guardFrames <= 0 && opp.IsAttacking && opp.move != null && !self.IsAttacking && self.Grounded && !StyleOwnsBlow)
             {
                 var m = opp.move;
                 int firstHit = 999; HitLevel lvl = HitLevel.Mid;
@@ -132,8 +138,12 @@ namespace Kage
             // a boss string: straight from one ability into the next on the string's beat (AbilityDef.chain; Raikon's)
             if (Profiled && ChainStep(self, opp, dist, ref o)) return o;
 
+            // a foe style's reactions, asked on every free frame (some styles can break off their own footwork)
+            if (Style != null && !self.Busy && StyleCanReact) StyleRules(self, opp, dist, everyFrame: true);
+
             // chase a launch: jump-cancel the launcher and follow with an air attack
-            if (self.IsAttacking && self.moveHit && self.move.jumpCancelFrom >= 0 && self.moveFrame >= self.move.jumpCancelFrom - 2 && _plan.Count == 0)
+            bool followUps = Style == null || Style.SharedFollowUps;
+            if (followUps && self.IsAttacking && self.moveHit && self.move.jumpCancelFrom >= 0 && self.moveFrame >= self.move.jumpCancelFrom - 2 && _plan.Count == 0)
             {
                 if (R() < Mathf.Lerp(0.3f, 0.9f, Level))
                 {
@@ -146,7 +156,7 @@ namespace Kage
             }
 
             // continue combos on confirmed hits
-            if (self.IsAttacking && self.moveHit && self.move.chain.Count > 0 && self.moveFrame >= self.move.cancelFrom - 3 && ChainRoll())
+            if (followUps && self.IsAttacking && self.moveHit && self.move.chain.Count > 0 && self.moveFrame >= self.move.cancelFrom - 3 && ChainRoll())
             {
                 var keys = new List<Btn>(self.move.chain.Keys);
                 if (!Profiled) keys.RemoveAll(k => self.move.chain[k] != null && self.move.chain[k].profiledOnly);     // the legacy AI's chains stay as they were
@@ -161,12 +171,19 @@ namespace Kage
 
             if (_curLeft <= 0)
             {
-                if (_plan.Count > 0) { _cur = _plan.Dequeue(); _curLeft = _cur.frames; }
+                if (_plan.Count > 0)
+                {
+                    if (StepGateOpen(self)) { _cur = _plan.Dequeue(); _curLeft = _cur.frames; if (_cur.guard) StartStyleGuard(); }
+                }
                 else if (Profiled && !self.Busy && PunishOpening(self, opp, dist)) { }
                 else if (--_think <= 0 && !self.Busy)
                 {
-                    if (Profiled) DecideProfiled(self, opp, dist); else Decide(self, opp, dist);
-                    Restrain(dist);
+                    // the foe style's rules first (ADR-0012); when none fires, the shared AI decides as it always has
+                    if (!StyleRules(self, opp, dist, everyFrame: false))
+                    {
+                        if (Profiled) DecideProfiled(self, opp, dist); else Decide(self, opp, dist);
+                        Restrain(dist);
+                    }
                     _think = Mathf.RoundToInt(Mathf.Lerp(16f, 5f, Level) * ThinkMul) + N(6);
                 }
             }
@@ -244,7 +261,8 @@ namespace Kage
         public static bool Cornered(Fighter self, Fighter opp) => WallBehind(self, opp);
 
         /// <summary>The back-step dodge, a flat slide (a double tap back); cornered, the forward slide out of the corner (a double tap forward) instead.</summary>
-        void Backflip(bool cornered) => Enqueue(1, 0, 0, Btn.None, tap: true, tapDir: cornered ? 1 : -1);
+        void Backflip(bool cornered, bool style = false) =>
+            Enqueue(1, 0, 0, Btn.None, tap: true, tapDir: cornered ? 1 : -1, style: style);
 
         /// <summary>A walk back for <paramref name="frames"/>; cornered, a plain high guard held as long instead (no parry), since a step back walks into the wall.</summary>
         void StepBack(int frames, bool cornered)
@@ -260,9 +278,11 @@ namespace Kage
             switch (b) { case Btn.P: o.p = true; break; case Btn.K: o.k = true; break; case Btn.S: o.s = true; break; case Btn.X: o.x = true; break; }
         }
 
-        void Enqueue(int frames, int fwd, int dy, Btn b, bool tap = false, int tapDir = 0, int ability = 0, bool dash = false, bool pursue = false)
+        void Enqueue(int frames, int fwd, int dy, Btn b, bool tap = false, int tapDir = 0, int ability = 0, bool dash = false, bool pursue = false,
+                     bool style = false, bool gate = false, bool guard = false)
         {
-            _plan.Enqueue(new Step { frames = frames, fwd = fwd, dy = dy, btn = b, tap = tap, tapDir = tapDir, ability = ability, dash = dash, pursue = pursue });
+            _plan.Enqueue(new Step { frames = frames, fwd = fwd, dy = dy, btn = b, tap = tap, tapDir = tapDir, ability = ability, dash = dash, pursue = pursue,
+                                     style = style, gate = gate, guard = guard });
         }
 
         /// <summary>

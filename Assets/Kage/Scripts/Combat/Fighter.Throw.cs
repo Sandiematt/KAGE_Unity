@@ -94,7 +94,7 @@ namespace Kage
             };
             v.state = FState.Idle;
             float before = v.health;
-            v.health = Mathf.Max(0f, v.health - info.dmg);
+            v.health = Mathf.Max(v.healthFloor, v.health - info.dmg);
             v.LastDamageTaken = before - v.health;
             v.rig.Flash(Color.white, 0.9f);
             v.JoltSoftParts(info, 1.3f);

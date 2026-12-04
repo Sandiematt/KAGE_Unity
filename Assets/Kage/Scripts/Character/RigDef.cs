@@ -60,6 +60,7 @@ namespace Kage
         public int clothLayer;         // coat: 0 = front flap cloth, 1 = tail cloth (side + back panels)
         public List<Vector2[]> chains; // SoftKind.Chain: spring chains (bind space, root first) the mesh is bound to
         public ChainFeel chainFeel;
+        public AngleSpring[] angleSprings;
         public Vector2 flowRoot;       // SoftKind.Flow: bind-space point the piece is tied on at (FlowField), as Kage's hairCentre
     }
 
@@ -79,9 +80,19 @@ namespace Kage
 
     public enum HitZone { Head, Body, Legs }
 
+    /// <summary>A drawing-only set of mounts driven from the shared gameplay pose.</summary>
+    public interface IPaintedPose
+    {
+        Transform Mount(PartDef part, out Vector2 paintedPivot);
+        bool Tick(float dt, Vector2 velocity);
+        int Order(PartDef part);
+        Vector2 ThighTurns { get; }
+    }
+
     /// <summary>Complete description of a fighter's look and skeleton, in bind (reference) pose.</summary>
     public class RigDef
     {
+        public System.Func<FighterRig, IPaintedPose> createPainting;
         public string name;
         public readonly Vector2[] pivot = new Vector2[(int)B.COUNT];
         public readonly B[] parent = new B[(int)B.COUNT];

@@ -100,7 +100,7 @@ namespace Kage.Tests
         public void Dev_mode_opens_every_stage_in_any_order()
         {
             var s = GameRules.DefaultSave(true);
-            foreach (var st in GameRules.Stages) Assert.IsTrue(GameRules.IsStageUnlocked(s, st.Id), st.Id);
+            foreach (var st in GameRules.Stages) Assert.AreEqual(!st.ComingSoon, GameRules.IsStageUnlocked(s, st.Id), st.Id);
             foreach (var ch in GameRules.Chapters) Assert.IsTrue(GameRules.IsChapterUnlocked(s, ch.Id), ch.Id);
             Assert.IsNotNull(GameRules.MarkStageCleared(s, "act1.boss"), "Raikon can be cleared straight away");
             Assert.IsTrue(s.cleared["act1.boss"]);

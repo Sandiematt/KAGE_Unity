@@ -105,7 +105,7 @@ namespace Kage
             SetState(FState.Blockstun);
             _stun = Mathf.Max(t.minBlockstun, Mathf.RoundToInt(w.stun * t.blockstunFactor));
             Knock(new Vector2(KnockVelocity(new Vector2(info.kb.x * 0.55f + Mathf.Sign(info.kb.x) * 0.8f, 0f)).x, rb.linearVelocity.y));
-            health = Mathf.Max(1f, health - (w.sword ? Mathf.Ceil(info.dmg * t.chipFactor) : 0f));
+            health = Mathf.Max(Mathf.Max(1f, healthFloor), health - (w.sword ? Mathf.Ceil(info.dmg * t.chipFactor) : 0f));
             rig.Flash(new Color(0.85f, 0.9f, 1f), 0.35f);
             rig.Impulse(new Vector2(-facing * (w.heavy ? 4.8f : 2.6f), 1.0f), 1.15f);
             if (w.breaksWeapon) BreakSword();

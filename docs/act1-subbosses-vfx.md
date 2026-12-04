@@ -159,6 +159,34 @@ Sub-boss I is the gentlest and sub-boss IV the hardest, and every rung is harder
 - **Running in:** the AI used to approach in 8–16 frame steps, which never reached the 0.42 s run threshold. Beyond `runInBeyond` it now holds forward until it breaks into a run, and stops the moment it is back in its fighting range (`AIInputSource`, `pursue` steps).
 - **AI skill:** `AIInputSource.Level` = stage level + skill. It drives reaction time, guard, parry and punish rates, aggression and think rate.
 
+### Act II difficulty (SAN-162)
+
+`StageWorld` reads the chapter id from the stage table for both roads and arena fights.
+
+| Chapter | Road | Sub-boss | Boss |
+|---|---|---|---|
+| Prologue and Act I | 0.50 | 0.70 | 0.85 |
+| Act II (`act2`) | 0.57 | 0.80 | 0.85 |
+
+The Act II road level rounds `0.50 × (0.80 / 0.70)` to two decimal places. The Interlude spar uses 0.50.
+
+`ActTwoSubBossLadder` starts above Shiden. Its AI skill offsets leave room for each rung to climb under the 1.0 cap after adding the Act II sub-boss stage level. Effective walk/run speed, damage and health also climb after applying the JS base stats.
+
+| Knob | Tsugumi (I) | Sayo (II) | Utsushi (III) | Kasane (IV) |
+|---|---|---|---|---|
+| Walk/run speed (× JS speed) | 1.56 (→ 1.78) | 1.80 (→ 1.80) | 1.82 (→ 2.00) | 2.02 (→ 2.02) |
+| Runs in beyond | 2.2 m | 2.1 m | 2.0 m | 1.9 m |
+| AI skill (→ effective level) | +0.12 (→ 0.92) | +0.14 (→ 0.94) | +0.16 (→ 0.96) | +0.18 (→ 0.98) |
+| Attack speed P1 / P2 | 1.12 / 1.17 | 1.14 / 1.19 | 1.16 / 1.21 | 1.18 / 1.23 |
+| Damage P1 / P2 (× JS dmg) | 1.31 / 1.40 | 1.34 / 1.43 | 1.37 / 1.46 | 1.75 / 1.85 |
+| Ability cooldowns P1 / P2 | ×0.78 / ×0.68 | ×0.75 / ×0.65 | ×0.72 / ×0.62 | ×0.69 / ×0.59 |
+| Phase 2 speed-up | ×1.14 | ×1.16 | ×1.18 | ×1.20 |
+| Health (JS hp × pacing mul) | 380 × 1.40 = 532 | 425 × 1.42 = 603.5 | 400 × 1.53 = 612 | 470 × 1.55 = 728.5 |
+| String chance P1 / P2 | 0.76 / 0.90 | 0.80 / 0.92 | 0.84 / 0.94 | 0.88 / 0.96 |
+| Beat between links P1 / P2 | 7 / 5 f | 6 / 4 f | 5 / 3 f | 4 / 2 f |
+
+Each sub-boss ticket applies its named rung to the character, both phases and the ability strings through `SubBossTier`. `CharacterDef.FromJs` reads the health multipliers from `Tuning/health.json`.
+
 ## 6. Attack patterns (boss strings)
 
 Each kit's abilities string into follow-ups through `AbilityDef.chain`. The AI takes the first follow-up that is enabled in the current phase, off cooldown and in range, at its rung's chance and beat (§5). Phase 2 moves sit first in each list, so the strings change character when the phase turns.

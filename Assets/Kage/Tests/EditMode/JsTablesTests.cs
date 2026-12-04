@@ -45,7 +45,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Exports_the_thirteen_Act_I_foes_and_the_Hollow_Husk()
+        public void Exports_the_Act_I_foes_the_Hollow_Husk_and_the_seven_Interlude_and_Act_II_foes()
         {
             var ids = JsTables.Enemies.Select(e => e.Id).OrderBy(i => i).ToArray();
             CollectionAssert.AreEquivalent(new[]
@@ -53,6 +53,7 @@ namespace Kage.Tests
                 "hollow_tutorial", "hollow_shade", "hollow_flicker", "hollow_husk",
                 "order_footman", "order_runner", "order_shieldbearer", "order_chainthrower", "order_ironclad",
                 "kuroe", "garan", "hisame", "shiden", "raikon",
+                "young_rem", "tsugumi", "sayo", "utsushi", "kasane", "hollow_ward", "hollow_mimic",
             }, ids);
         }
 
@@ -71,9 +72,11 @@ namespace Kage.Tests
         [Test]
         public void Every_stage_fights_an_enemy_that_exists_of_the_right_weight_class()
         {
-            var type = new System.Collections.Generic.Dictionary<string, string> { { "stretch", "regular" }, { "subboss", "sub" }, { "boss", "boss" } };
-            foreach (var st in GameRules.Stages)
+            var type = new System.Collections.Generic.Dictionary<string, string> { { "stretch", "regular" }, { "subboss", "sub" }, { "boss", "boss" }, { "spar", "sub" } };   // Young Rem is a sub-weight foe in the JS data (SAN-158)
+            foreach (var st in GameRules.Stages.Where(s => !s.ComingSoon))
             {
+                // Akari's JS row (10-data.js, type 'boss') was left out of the SAN-154 export; her def carries its numbers by hand
+                if (st.Enemy == Akari.Id) { Assert.AreEqual("boss", st.Kind, st.Id); Assert.IsNotNull(CharacterCatalog.Get(Akari.Id)); continue; }
                 var e = JsTables.Enemy(st.Enemy);
                 Assert.IsNotNull(e, st.Id + " -> " + st.Enemy);
                 Assert.AreEqual(type[st.Kind], e.Type, st.Id);

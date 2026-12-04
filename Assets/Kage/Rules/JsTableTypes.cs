@@ -52,7 +52,7 @@ namespace Kage.Rules
         public double SecondWave;
     }
 
-    /// <summary>A foe (JS ENEMIES): the Prologue and Act I regular foes, the four sub-bosses, Raikon and the Hollow Husk.</summary>
+    /// <summary>A foe (JS ENEMIES): the Prologue and Act I regular foes, the four sub-bosses, Raikon and the Hollow Husk, then (SAN-154) Young Rem, the four Act II sub-bosses and the Hollow Ward and Mimic. Stats are the values after the JS style files' overrides.</summary>
     public sealed class JsEnemy
     {
         public string Id, Name, Title, Type, Family, Unit, Outfit, Ai, Weapon, Helmet, Armor, Eye, Accent, LongScarf;
@@ -69,7 +69,10 @@ namespace Kage.Rules
     /// A boss ability the exported foes use (JS BOSS_ABILITIES: cooldown in seconds, distance band in pixels, pick chance) and, for an
     /// Act I sub-boss's reduced Raikon move (JS RAIKON_VARIANTS), the variant's numbers: the base move, its call-out, how long a counter
     /// stance is held, the punish delay, the damage multiplier, whether the punish breaks guards (null = the base move's), the wind-up
-    /// fraction, the shockwave, the reach and dash, and whether a Thunder Swing sends its wave. Seconds and pixels as in the JS (ADR-0010).
+    /// fraction, the shockwave, the reach and dash, and whether a Thunder Swing sends its wave. For an Act II sub-boss's reduced Akari move (JS
+    /// AKARI_VARIANTS; SAN-154) the same row carries the variant's damage (<see cref="Dmg"/> for one number, <see cref="DmgRange"/> for the
+    /// [low, high] pair of a Twin Fang), the step length (<see cref="Dist"/>) and the smoke puff (<see cref="SmokeLife"/> s, <see cref="SmokeRadius"/> px).
+    /// Seconds and pixels as in the JS (ADR-0010).
     /// </summary>
     public sealed class JsBossAbility
     {
@@ -77,6 +80,8 @@ namespace Kage.Rules
         public double Cd, Chance;
         public double[] Range;
         public double Stance, Punish, Dmg, Windup, Shock, ShockLife, Reach, Dash;
+        public double[] DmgRange;
+        public double Dist, SmokeLife, SmokeRadius;
         public bool? Unb, Wave;
     }
 
@@ -129,6 +134,24 @@ namespace Kage.Rules
     {
         public double Cd, Settle, Punish, Dmg, Spent, SpentPosture, HurtPosture;
         public double[] Stance;
+    }
+
+    /// <summary>
+    /// The Interlude spar's settings (JS <c>SPAR</c>, 10-data.js; SAN-154): the round's clock (s), the health fraction either brother falls to
+    /// before Takashi stops it, and young Kage's fixed character.
+    /// </summary>
+    public sealed class JsSpar
+    {
+        public double Timer, InterruptAt;
+        public JsSparKage Kage = new JsSparKage();
+    }
+
+    /// <summary>Young Kage in the spar (JS <c>SPAR.kage</c>): fixed health, weapon, helmet, armour and build, whatever the player owns.</summary>
+    public sealed class JsSparKage
+    {
+        public int Hp;
+        public string Weapon, Helmet, Armor;
+        public JsBuild Build = new JsBuild();
     }
 
     /// <summary>A foe role's multipliers on its AI tuning (JS BUDO.roles: regular, sub, boss), e.g. the wind-up of its tells (SAN-104).</summary>

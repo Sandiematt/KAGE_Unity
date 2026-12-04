@@ -116,6 +116,11 @@ namespace Kage
 
         // ---- stats ----
         public float maxHealth = 100f, health = 100f, meter;
+        /// <summary>
+        /// Health no blow takes this fighter below (SAN-158): the spar's interrupt threshold (<see cref="FightFormat.InterruptAt"/> × max), so
+        /// nobody is knocked out; 0 in every other fight. Set by <see cref="FightSession"/>.
+        /// </summary>
+        public float healthFloor;
         public int roundsWon;
 
         // ---- state ----

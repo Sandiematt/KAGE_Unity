@@ -60,7 +60,7 @@ namespace Kage.Tests
         {
             var s = DevSave();
             foreach (var st in GameRules.Stages)
-                Assert.IsTrue(GameRules.IsStageUnlocked(s, st.Id), st.Id);
+                Assert.AreEqual(!st.ComingSoon, GameRules.IsStageUnlocked(s, st.Id), st.Id);
         }
 
         [Test]

@@ -120,6 +120,27 @@ namespace Kage
         }
 
         /// <summary>
+        /// Memory flecks drifting upward (the City of Echoes, SAN-156): <paramref name="count"/> pale violet square flecks rising slowly with a
+        /// gentle horizontal sway, fading at the top and bottom of their camera box.
+        /// </summary>
+        public static WeatherFx Flecks(Transform layer, int count, Color a, Color b, int order, int seed)
+        {
+            var fx = Make(layer, "Flecks", sway: 0.28f);
+            fx._fade = true;
+            var meshA = MeshKit.Poly(new[] { new Vector2(-0.016f, -0.016f), new Vector2(0.016f, -0.016f), new Vector2(0.016f, 0.016f), new Vector2(-0.016f, 0.016f) }, a, "FleckA");
+            var meshB = MeshKit.Poly(new[] { new Vector2(-0.012f, -0.012f), new Vector2(0.012f, -0.012f), new Vector2(0.012f, 0.012f), new Vector2(-0.012f, 0.012f) }, b, "FleckB");
+            var box = Rect.MinMaxRect(-HalfWidth, Bottom, HalfWidth, Top);
+            fx.Init(count, seed, i =>
+            {
+                float h = KMath.Hash(seed * 29 + i * 11);
+                float vy = 0.14f + 0.24f * KMath.Hash(seed * 13 + i * 7);
+                float vx = (KMath.Hash(seed * 19 + i * 5) - 0.5f) * 0.06f;
+                return (i % 3 == 0 ? meshB : meshA, new Vector2(vx, vy), 0.7f + 0.75f * h, false, box);
+            }, order, MeshKit.Additive);
+            return fx;
+        }
+
+        /// <summary>
         /// Rain (Checkpoint Row's drizzle, the archive's downpour): <paramref name="count"/> thin streaks of <paramref name="c"/>,
         /// <paramref name="length"/> metres long, falling at <paramref name="speed"/> m/s slanted <paramref name="slantDeg"/> degrees from
         /// straight down. With <paramref name="columns"/>, each drop falls only inside one of them (layer-local): rain through holes in a roof.

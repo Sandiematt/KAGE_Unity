@@ -43,7 +43,7 @@ namespace Kage
                 return;
             }
             if (--_decayFrames == 0) _decaySource = null;
-            health = Mathf.Max(0f, health - maxHealth * source._helmet.DecayPerSecond * percentPerFrame);
+            health = Mathf.Max(healthFloor, health - maxHealth * source._helmet.DecayPerSecond * percentPerFrame);
             if (health > 0f) return;
             if (_victim != null) ReleaseVictim(false);
             if (_thrower != null) _thrower.ReleaseVictim(false);

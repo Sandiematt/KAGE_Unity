@@ -35,6 +35,8 @@ namespace Kage
         /// Each point is cast; null or empty is the projectile's centre.
         /// </summary>
         public Vector2[] samples;
+        /// <summary>Optional shared mesh for the projectile's body, pointed along +x. The cue ids describe its effects separately.</summary>
+        public System.Func<Mesh> bodyMesh;
         /// <summary>Cue ids (<see cref="EffectCues"/>). Flight plays at spawn and rides the projectile; hit at the contact; end where it ends.</summary>
         public string flightCue, hitCue, endCue;
         /// <summary>
@@ -106,6 +108,11 @@ namespace Kage
             _pos = pos;
             _vel = new Vector2(dir * speed, def.launchVy);
             ctx.Projectiles.Add(this);
+            if (def.bodyMesh != null)
+            {
+                var body = MeshKit.MakeRenderer("Body", transform, def.bodyMesh(), MeshKit.Alpha, Vfx.Order + 30);
+                body.transform.localScale = new Vector3(dir, 1f, 1f);
+            }
             EffectCues.Play(def.flightCue, pos, new CueArgs
             {
                 owner = owner, dir = new Vector2(dir, 0f), scale = 1f, follow = transform, seconds = def.lifeFrames / 60f,

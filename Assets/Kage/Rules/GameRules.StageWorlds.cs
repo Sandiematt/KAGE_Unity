@@ -12,6 +12,8 @@ namespace Kage.Rules
         SubBoss,
         /// <summary>The Act I boss stage (Raikon): the same, in the boss's own arena.</summary>
         Boss,
+        /// <summary>The Interlude spar (SAN-158): one round on a clock with no knock-out and no boss bar, young Kage against Young Rem.</summary>
+        Spar,
     }
 
     public static partial class GameRules
@@ -24,11 +26,13 @@ namespace Kage.Rules
         {
             var st = Stage(stageId);
             if (st == null) throw new ArgumentException("unknown stage: " + stageId, "stageId");
+            if (st.ComingSoon) throw new ArgumentException("stage " + stageId + " is coming soon and cannot be played", "stageId");
             switch (st.Kind)
             {
                 case "stretch": return StageWorldKind.Road;
                 case "subboss": return StageWorldKind.SubBoss;
                 case "boss": return StageWorldKind.Boss;
+                case "spar": return StageWorldKind.Spar;
                 default: throw new ArgumentException("stage " + stageId + " is a '" + st.Kind + "' stage, which this scope doesn't play", "stageId");
             }
         }
@@ -46,6 +50,8 @@ namespace Kage.Rules
         public static IReadOnlyList<string> StageFoeIds(string stageId)
         {
             var ids = new List<string>();
+            var st = Stage(stageId);
+            if (st != null && st.ComingSoon) return ids;
             void Add(string id) { if (!string.IsNullOrEmpty(id) && !ids.Contains(id)) ids.Add(id); }
             switch (WorldKindOf(stageId))
             {

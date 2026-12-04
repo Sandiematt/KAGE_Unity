@@ -21,12 +21,64 @@ namespace Kage
         {
             rig.ClearFamilyParts();                  // idempotent: never add the parts twice
             rig.SetSwordVisible(true);
+            if (weaponId == "quiet_kodachi")
+            {
+                rig.SetBaseSwordHidden(true);
+                QuietKodachi(Pen(rig));
+                return;
+            }
             if (!rig.HasOwnPart("Kashira")) return;
             switch (weaponId)
             {
                 case "kagetsu": rig.SetBaseSwordHidden(true); Kagetsu(Pen(rig)); break;
                 case "shizuka": rig.SetBaseSwordHidden(true); Shizuka(Pen(rig)); Saya(rig); break;
+                case "bokken": rig.SetBaseSwordHidden(true); Bokken(Pen(rig)); break;
             }
+        }
+
+        // The JS kodachi is 66 units from guard to point. Keep the contact segment on its short edge.
+        public const float KodachiLength = 66f * M;
+
+        static void QuietKodachi(BladePen p)
+        {
+            p.Grip("Tsuka", 0, -18, -1, 2, SayoPalette.Hood, SayoPalette.Mist, 5);
+            p.Ellipse("Guard", 2, SayoPalette.Mist, PartRole.Metal, 0, 0, 1.5f, 4, true);
+            p.Fill("Kodachi", 0, SayoPalette.Silver, PartRole.Metal, new[] {
+                V(0,-2), V(27,-2), V(50,-2.8f), V(66,-4), V(58,0), V(45,1.3f), V(0,2)
+            }, true);
+            p.Stroke("Ridge", 1, SayoPalette.Mist, PartRole.Metal,
+                new[] { V(1,-0.8f), V(36,-0.9f), V(58,-2.3f) }, 0.7f);
+        }
+
+        // The Interlude's wooden practice sword (SAN-158, JS bokken: 80 units, trail #c9a878): one piece of pale oak with a gentle
+        // curve, a darker grain line along it, a plain dark guard ring and a cord-wrapped grip. No metal, no edge light.
+        static void Bokken(BladePen p)
+        {
+            const float L = 80f, hl = 0.3f;
+            Color wood = KMath.Hex("#c9a878"), woodLo = KMath.Hex("#8e6c45"), grain = KMath.Hex("#a7845a"), guard = KMath.Hex("#2a211b");
+
+            p.Grip("Tsuka", 0, -L * hl, -1.2f, 2.0f, KMath.Hex("#3b2c22"), KMath.Hex("#6b5038"), 5);
+            p.Ellipse("Kashira", 1, wood, PartRole.Detail, -L * hl, 0f, 2.2f, 2.2f, true);
+            p.Ellipse("Tsuba", 2, guard, PartRole.Detail, -0.6f, 0f, 1.6f, 4.6f, true);
+
+            float Cy(float u) => -0.04f * u * u * L;
+            float W(float u) => Mathf.Lerp(2.3f, 1.6f, u);
+            var spine = new List<Vector2>();
+            var edge = new List<Vector2>();
+            for (int i = 0; i <= 8; i++)
+            {
+                float u = 0.015f + 0.925f * i / 8f;
+                spine.Add(V(u, Cy(u) - W(u)));
+                edge.Add(V(u, Cy(u) + W(u)));
+            }
+            spine.Add(V(0.985f, Cy(0.985f) - W(0.985f) * 0.55f));
+            spine.Add(V(1f, Cy(1f)));
+            var blade = BladePen.Outline(L, spine, edge);
+            p.Fill("Blade", 0, wood, PartRole.Detail, blade, true);
+            p.Fill("Shade", 1, woodLo, PartRole.Detail, BladePen.ClipBelowY(blade, -0.6f));       // the back of the blade in shadow
+            var line = new List<Vector2>();
+            for (int i = 0; i <= 10; i++) { float u = 0.06f + 0.86f * i / 10f; line.Add(V(u * L, Cy(u) + W(u) * 0.25f)); }
+            p.Stroke("Grain", 2, grain, PartRole.Detail, line, 0.45f);
         }
 
         // ---- Shizuka's saya (docs/weapon-styles.md): worn at the left hip, the mouth at the front of the sash, edge up ----

@@ -5,7 +5,7 @@ namespace Kage
 {
     public enum ChapterState { Locked, Open, Cleared }
 
-    public enum StageState { Locked, Open, Cleared }
+    public enum StageState { Locked, Open, Cleared, ComingSoon }
 
     public sealed class ChapterView
     {
@@ -28,22 +28,38 @@ namespace Kage
         public string Label;
         /// <summary>The small line under the label ("Stretch", "Main boss", "Stretch · Next"), or empty.</summary>
         public string TypeLine;
+        /// <summary>What the slot's diamond shows (JS renderCampaign): a stretch its numeral, a sub-boss 鬼, the boss 戦, the spar 弟 (SAN-158).</summary>
+        public string Glyph;
+        /// <summary>Drawn large and never with a lock (JS: stretch and spar nodes are big).</summary>
+        public bool Big;
+        /// <summary>True when the stage is a "Coming soon" preview slot (Akari in Act II, SAN-161): never playable, reachable or clearable.</summary>
+        public bool ComingSoon;
+        /// <summary>Painted boss card texture key drawn on the map for a Coming soon boss slot ("boss_akari"), or null.</summary>
+        public string CardArt;
+        /// <summary>The boss's kanji for her/his record ("霧" for Akari), or empty.</summary>
+        public string Kanji;
+        /// <summary>The foe's name and title on a boss/sub-boss/spar slot, or empty.</summary>
+        public string FoeName, FoeTitle;
     }
 
     /// <summary>The stage card on the right of the map: what the selected stage is, what it pays and whether it can be started.</summary>
     public sealed class StageCard
     {
         public string StageId, Title, KindLine, Description, Action;
-        public bool CanStart, Cleared, Locked;
+        public bool CanStart, Cleared, Locked, ComingSoon;
         public int Coins, Gems;
         /// <summary>1 to 3 lit threat pips, and the word beside them.</summary>
         public int Threat;
         public string ThreatLabel;
-        /// <summary>The act boss whose art card shows under the stage card ("raikon"), or null.</summary>
+        /// <summary>The act boss whose art card shows under the stage card ("raikon", "akari"), or null.</summary>
         public string BossArt;
+        /// <summary>The painted boss card texture key ("boss_akari", "boss_raikon") when available, or null.</summary>
+        public string BossCardArt;
+        /// <summary>The boss's kanji for her/his record ("霧" for Akari), or empty.</summary>
+        public string Kanji;
         /// <summary>A sub-boss stage's foe (its character id, "kuroe"), drawn live in the card's portrait; null for other stages.</summary>
         public string PortraitFoe;
-        /// <summary>The sub-boss's name, title and taunt for the portrait's nameplate and the card's quote (empty when it has none).</summary>
+        /// <summary>The foe's name, title and taunt for the portrait's nameplate and the card's quote (empty when it has none).</summary>
         public string FoeName, FoeTitle, Taunt;
         /// <summary>The gear the stage gives on its first clear, in the order the rules grant it.</summary>
         public StageSpoil[] Spoils = new StageSpoil[0];
@@ -71,7 +87,6 @@ namespace Kage
 
         static readonly string[] Roman = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
         static readonly string[] ThreatLabels = { "Calm", "Tense", "Fierce", "Brutal", "Mythic" };
-        static readonly string[] ActBoss = { "act1", "raikon" };
 
         public static string RomanOf(int n) { return n >= 1 && n <= Roman.Length ? Roman[n - 1] : n.ToString(); }
 
@@ -82,6 +97,7 @@ namespace Kage
                 case "stretch": return "Stretch";
                 case "subboss": return "Sub-boss";
                 case "boss": return "Main boss";
+                case "spar": return "Memory spar";
                 default: return kind;
             }
         }
@@ -129,16 +145,26 @@ namespace Kage
                 int n;
                 counts.TryGetValue(st.Kind, out n);
                 counts[st.Kind] = ++n;
-                var state = GameRules.IsStageComplete(save, st.Id) ? StageState.Cleared
+                var state = st.ComingSoon ? StageState.ComingSoon
+                    : GameRules.IsStageComplete(save, st.Id) ? StageState.Cleared
                     : GameRules.IsStageUnlocked(save, st.Id) ? StageState.Open : StageState.Locked;
-                bool isNext = st.Id == next;
-                string typeLine = isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : st.Kind == "stretch" ? "Stretch" : "";
+                bool isNext = !st.ComingSoon && st.Id == next;
+                bool big = st.Kind == StageKind.Stretch || st.Kind == StageKind.Spar;
+                string typeLine = st.ComingSoon ? "Coming soon" : isNext ? KindName(st.Kind) + " · Next" : st.Kind == "boss" ? "Main boss" : big ? KindName(st.Kind) : "";
+                string cardArt = st.ComingSoon && st.Kind == StageKind.Boss && !string.IsNullOrEmpty(open.BossArt) ? "boss_" + open.BossArt : null;
                 v.Stages[i] = new StageView
                 {
                     Id = st.Id, Name = st.Name, Kind = st.Kind, Number = n, State = state, IsNext = isNext,
                     Selected = st.Id == selected.Id,
                     Label = st.Name,      // the screenplay's name (SAN-134): never "Sub-boss I"
                     TypeLine = typeLine,
+                    Big = big,
+                    ComingSoon = st.ComingSoon,
+                    CardArt = cardArt,
+                    Kanji = st.Kanji ?? "",
+                    FoeName = st.Foe ?? "",
+                    FoeTitle = st.FoeTitle ?? "",
+                    Glyph = st.Kind == StageKind.Boss ? "戦" : st.Kind == StageKind.SubBoss ? "鬼" : st.Kind == StageKind.Spar ? "弟" : RomanOf(n),
                 };
             }
 
@@ -168,28 +194,34 @@ namespace Kage
                 if (foe != null && !string.IsNullOrEmpty(foe.Taunt)) desc += " “" + foe.Taunt + "”";
             }
 
-            bool sub = sel.Kind == "subboss";
-            double lit = ch.Diff + (foe != null && foe.Type == "boss" ? 1 : foe != null && foe.Type == "sub" ? 0.5 : 0);
+            bool sub = sel.Kind == StageKind.SubBoss;
+            bool boss = sel.Kind == StageKind.Boss;
+            bool comingSoon = sel.ComingSoon;
+            double lit = ch.Diff + (boss || (foe != null && foe.Type == "boss") ? 1 : foe != null && foe.Type == "sub" ? 0.5 : 0);
             int dl = (int)Math.Max(0, Math.Min(4, lit));
             var reward = GameRules.StageRewardPreview(save, sel.Id);
+            string bossArt = boss && !string.IsNullOrEmpty(ch.BossArt) ? ch.BossArt : null;
             return new StageCard
             {
                 StageId = sel.Id,
                 Title = sel.Name,
                 KindLine = ch.Name + " · " + KindName(sel.Kind) + (numbered ? " " + RomanOf(number) : ""),
                 Description = desc,
-                Action = !unlocked ? "Locked" : done ? "Replay" : "Fight",
-                CanStart = unlocked,
-                Locked = !unlocked,
+                Action = comingSoon ? "Coming soon" : !unlocked ? "Locked" : done ? "Replay" : "Fight",
+                CanStart = !comingSoon && unlocked,
+                Locked = comingSoon || !unlocked,
                 Cleared = done,
+                ComingSoon = comingSoon,
                 Coins = reward.Coins,
                 Gems = reward.Gems,
                 Threat = Math.Min(3, Math.Max(1, dl)),
                 ThreatLabel = ThreatLabels[dl],
-                BossArt = sel.Kind == "boss" && ch.Id == ActBoss[0] ? ActBoss[1] : null,
+                BossArt = bossArt,
+                BossCardArt = bossArt != null ? "boss_" + bossArt : null,
+                Kanji = sel.Kanji ?? "",
                 PortraitFoe = sub ? sel.Enemy : null,
-                FoeName = sub ? (sel.Foe ?? (foe != null ? foe.Name : sel.Name)) : "",
-                FoeTitle = sub ? (sel.FoeTitle ?? (foe != null ? foe.Title : null)) ?? "" : "",
+                FoeName = sub || boss ? (sel.Foe ?? (foe != null ? foe.Name : sel.Name)) : "",
+                FoeTitle = sub || boss ? (sel.FoeTitle ?? (foe != null ? foe.Title : null)) ?? "" : "",
                 Taunt = sub && foe != null && !string.IsNullOrEmpty(foe.Taunt) ? foe.Taunt : "",
                 Spoils = SpoilsOf(save, sel),
             };

@@ -78,6 +78,7 @@ namespace Kage
             if (!opp.IsAttacking || opp.move == null) { _decidedFor = null; _lastOppFrame = -1; return; }
             if (opp.moveFrame < _lastOppFrame) _decidedFor = null;      // a new attack began
             _lastOppFrame = opp.moveFrame;
+            if (StyleOwnsBlow) return;                                  // the foe style answers this attack itself (AIInputSource.Style.cs)
             if (_decidedFor == opp.move || self.IsAttacking || !self.Grounded) return;
             if (_guardFrames > 0) { StanceParry(self, opp, dist); return; }     // a guard already up: the stance may turn the blow aside
 
@@ -209,9 +210,15 @@ namespace Kage
             if (self.ParriesMade < _parriesSeen) _parriesSeen = 0;          // a new round
             if (self.ParriesMade == _parriesSeen) return false;
             _parriesSeen = self.ParriesMade;
-            if (R() >= T.answerChance) return false;
+            var answer = Style?.AfterParry(View(self, self.opponent, dist));
+            if (answer == null && R() >= T.answerChance) return false;
             _plan.Clear(); _curLeft = 0; _think = 0;
             _guardFrames = 0; _parryTry = false; ParryAttempt = false; _parryWait = 0; _stance = false; _stanceRepress = 0;
+            if (answer != null)
+            {
+                PlayStyle(self, answer);
+                return true;
+            }
             Enqueue(Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)), 0, 0, Btn.None);
             if (!QuickAttack(dist)) Attack(self, dist);
             return true;
@@ -275,7 +282,7 @@ namespace Kage
                     else Enqueue(14 + N(10), -1, 0, Btn.None);
                     return;
                 }
-                if (dist > t.shotRange && R() < p.kunaiRate && ShotReady(self)) { Enqueue(2, 0, 0, Btn.X); return; }
+                if (dist > t.shotRange && R() < p.kunaiRate && AnyShotReady(self)) { Shoot(self); return; }
             }
 
             if (dist > t.meleeReach + t.attackRangeMargin)
@@ -292,7 +299,7 @@ namespace Kage
                     Enqueue(1, 1, 1, Btn.None); Enqueue(12, 1, 0, Btn.None); Enqueue(2, 0, 0, R() < 0.5f ? Btn.K : Btn.S);
                     Combo(); return;
                 }
-                if (dist > t.specialFar && p.kunaiRate > 0f && R() < p.kunaiRate * 0.6f && ShotReady(self)) { Enqueue(2, 0, 0, Btn.X); return; }
+                if (dist > t.specialFar && p.kunaiRate > 0f && R() < p.kunaiRate * 0.6f && AnyShotReady(self)) { Shoot(self); return; }
                 if (dist < t.lungeRange && R() < aggr * t.lungeShare) { Enqueue(2, 1, 0, Btn.S); Combo(); return; }      // the shadow step
                 if (runInBeyond > 0f && dist > runInBeyond)
                 {
@@ -383,6 +390,18 @@ namespace Kage
 
         /// <summary>The ranged Special (a projectile move on the X button) is there to throw and the Shadow it costs is in the bar.</summary>
         bool ShotReady(Fighter self) => self.meter >= T.specialMeter && self.moves.Select(Btn.X, 0, 0, false, self)?.projectileFrame >= 0;
+
+        /// <summary>A fighter with the kunai flag (the Hollow Mimic) and a knife left throws it as Special + Down, which costs no Shadow meter (SAN-159).</summary>
+        static bool KunaiReady(Fighter self) => self.Has(CharacterFlags.CanThrowKunai) && self.KunaiCount > 0;
+
+        bool AnyShotReady(Fighter self) => ShotReady(self) || KunaiReady(self);
+
+        /// <summary>The ranged Special: the family's own (a crescent, Special) when it is ready, else a kunai (Special + Down).</summary>
+        void Shoot(Fighter self)
+        {
+            if (ShotReady(self)) Enqueue(2, 0, 0, Btn.X);
+            else Enqueue(2, 0, -1, Btn.X);
+        }
 
         // ---------------------------------------------------------------- ability slots
 

@@ -21,13 +21,16 @@ namespace Kage.Tests
         {
             { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.5f }, { "order_chainthrower", 1.7f },
             { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
+            { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
+            { "tsugumi", 1.40f }, { "sayo", 1.42f }, { "utsushi", 1.53f }, { "kasane", 1.55f },      // the Act II ladder's health rungs (SAN-162)
+            { "akari", 1.6f },      // her small fight: a rung above Kasane (not in JsTables, so not in Foes; AkariFightTests and Act2StretchesTests check her)
         };
 
         static readonly string[] Foes =
         {
             "hollow_tutorial", "hollow_shade", "order_footman", "order_runner", "order_chainthrower", "order_shieldbearer", "hollow_flicker",
-            "order_ironclad", "hollow_husk", "kuroe", "garan", "hisame", "shiden", "raikon",
+            "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon", "tsugumi", "sayo", "kasane",
         };
 
         [Test]
@@ -120,7 +123,14 @@ namespace Kage.Tests
         // The sub-bosses' second martial moves (2026-12-01) add eight moves' lines only: garan.hammerDrop 15-19:3,42-46:7 and faultSteps (no blow of its own),
         // hisame.partingFan 13-17:3 and rainScissors 16-20:5,36-40:6, kuroe.quillReversal 16-19:3,33-37:5 and crossedSeal (none), shiden.stormFurrow 16-21:4
         // and yieldingPoint 27-33:6; the signature without them still hashes to the old 95d206569737fb23.
-        const string DamageHash = "a00470c31e91ea8c";
+        // Tsugumi, the first Act II sub-boss (SAN-163), adds five abilities' lines only (courierStep, lunge, tsugumi.dashCut, tsugumi.risingKnife,
+        // tsugumiFan); the signature without them still hashes to the old a00470c31e91ea8c.
+        // SAN-164 adds eight ability lines only: halfFang, counterStance, sayoSlowHand, sayo.overhead, sayo.dashCut, sayo.risingCut, sayo.pocketCuts and
+        // sayo.kaeshi; the signature without them still hashes to the old a00470c31e91ea8c.
+        // Together (act2-migration): without Tsugumi's five lines the hash is Sayo's 1433289be37cd956, without Sayo's eight it is Tsugumi's 5c6db372ca51223e.
+        // SAN-166 (Kasane) adds five ability lines only: kasaneChain, ledgerFang, ledgerStep, kasane.weightFlick and kasane.overheadHook (the reaps ride
+        // on the chain moves' onContact); the signature without them still hashes to the Tsugumi + Sayo ad958ac5ea5f655a.
+        const string DamageHash = "dc27c1b283c4d8fd";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

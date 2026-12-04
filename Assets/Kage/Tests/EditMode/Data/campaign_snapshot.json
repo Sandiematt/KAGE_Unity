@@ -1,5 +1,5 @@
 {
-  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate.",
+  "source": "SAN-137: one-time snapshot of the campaign Unity played before the stage table moved (main 9e7feaf). GameRules.Chapters/Stages = the generated JsTables.Chapters (JS git c3ad46f, export --check clean) with the SAN-134 names; road = StretchData.FromId (metres; the Prologue with PrologueAdditions). Never regenerate. SAN-158 appended the Interlude chapter and its spar by hand from the JS data (10-data.js, the interlude chapter), as the campaign grew past Act I. SAN-161 appended Act II's four stretches and Akari's Coming soon slot by hand from the JS data (10-data.js, act2). SAN-164 inserted Sayo after Lantern Row; SAN-163 inserted Tsugumi after The Repeating Street; SAN-166 inserted Kasane after the fourth stretch.",
   "chapters": [
     {
       "id": "prologue",
@@ -29,6 +29,35 @@
         "act1.stretch4",
         "act1.sub4",
         "act1.boss"
+      ]
+    },
+    {
+      "id": "interlude",
+      "name": "Interlude",
+      "title": "Brothers",
+      "jsTitle": "Brothers",
+      "place": "A memory of the training yard",
+      "diff": 1,
+      "stages": [
+        "interlude.spar"
+      ]
+    },
+    {
+      "id": "act2",
+      "name": "Act II",
+      "title": "The City of Echoes",
+      "jsTitle": "The City of Echoes",
+      "place": "Where the Hollows gather",
+      "diff": 2,
+      "stages": [
+        "act2.stretch1",
+        "act2.sub1",
+        "act2.stretch2",
+        "act2.sub2",
+        "act2.stretch3",
+        "act2.stretch4",
+        "act2.sub4",
+        "act2.boss"
       ]
     }
   ],
@@ -549,6 +578,365 @@
         "before": "act1.raikon.before",
         "after": null,
         "defeat": "act1.raikon.defeat"
+      }
+    },
+    {
+      "id": "interlude.spar",
+      "kind": "spar",
+      "chapter": "interlude",
+      "name": "The Spar",
+      "jsName": "The Spar",
+      "location": "TrainingYard",
+      "enemy": "young_rem",
+      "foe": "Rem",
+      "foeTitle": "Young Rem",
+      "reward": null,
+      "jsScenes": {
+        "before": "interlude.spar.before",
+        "after": "interlude.spar.after",
+        "defeat": null
+      }
+    },
+    {
+      "id": "act2.stretch1",
+      "kind": "stretch",
+      "chapter": "act2",
+      "name": "The Repeating Street",
+      "jsName": "The Repeating Street",
+      "location": "CityOfEchoes",
+      "enemy": "hollow_shade",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act2.stretch1.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "The Repeating Street",
+        "chapterName": "Act II",
+        "length": 45.217391304347828,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 9.565217391304348,
+            "gate": 15.217391304347826,
+            "waves": [
+              [
+                "hollow_shade",
+                "hollow_shade"
+              ],
+              [
+                "hollow_shade",
+                "hollow_flicker"
+              ]
+            ]
+          },
+          {
+            "x": 26.086956521739129,
+            "gate": 32.173913043478258,
+            "waves": [
+              [
+                "hollow_flicker",
+                "hollow_shade"
+              ],
+              [
+                "hollow_shade",
+                "hollow_flicker",
+                "hollow_shade",
+                "order_runner"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [],
+        "totalWaves": 4
+      }
+    },
+    {
+      "id": "act2.sub1",
+      "kind": "subboss",
+      "chapter": "act2",
+      "name": "Tsugumi, the Memory Courier",
+      "jsName": "Sub-boss I",
+      "location": "CityOfEchoes",
+      "enemy": "tsugumi",
+      "foe": "Tsugumi",
+      "foeTitle": "the Memory Courier",
+      "reward": null,
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act2.stretch2",
+      "kind": "stretch",
+      "chapter": "act2",
+      "name": "Lantern Row",
+      "jsName": "Lantern Row",
+      "location": "CityOfEchoes",
+      "enemy": "hollow_mimic",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act2.stretch2.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "Lantern Row",
+        "chapterName": "Act II",
+        "length": 46.956521739130437,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 8.695652173913043,
+            "gate": 14.347826086956522,
+            "waves": [
+              [
+                "hollow_shade",
+                "hollow_mimic"
+              ],
+              [
+                "hollow_flicker",
+                "hollow_shade"
+              ]
+            ]
+          },
+          {
+            "x": 20.869565217391305,
+            "gate": 26.521739130434781,
+            "waves": [
+              [
+                "hollow_ward",
+                "hollow_shade"
+              ],
+              [
+                "hollow_mimic",
+                "hollow_flicker"
+              ]
+            ]
+          },
+          {
+            "x": 33.043478260869563,
+            "gate": 39.130434782608695,
+            "waves": [
+              [
+                "hollow_shade",
+                "hollow_ward",
+                "hollow_flicker",
+                "hollow_mimic"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [],
+        "totalWaves": 5
+      }
+    },
+    {
+      "id": "act2.sub2",
+      "kind": "subboss",
+      "chapter": "act2",
+      "name": "Sayo, the Quiet Hand",
+      "jsName": "Sub-boss II",
+      "location": "CityOfEchoes",
+      "enemy": "sayo",
+      "foe": "Sayo",
+      "foeTitle": "the Quiet Hand",
+      "reward": null,
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act2.stretch3",
+      "kind": "stretch",
+      "chapter": "act2",
+      "name": "The Two-Ended Bridge",
+      "jsName": "The Two-Ended Bridge",
+      "location": "CityOfEchoes",
+      "enemy": "hollow_flicker",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act2.stretch3.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "The Two-Ended Bridge",
+        "chapterName": "Act II",
+        "length": 49.565217391304351,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 9.565217391304348,
+            "gate": 15.217391304347826,
+            "waves": [
+              [
+                "hollow_flicker",
+                "hollow_flicker"
+              ],
+              [
+                "hollow_shade",
+                "hollow_mimic",
+                "hollow_shade"
+              ]
+            ]
+          },
+          {
+            "x": 22.608695652173914,
+            "gate": 28.260869565217391,
+            "waves": [
+              [
+                "hollow_ward",
+                "hollow_mimic"
+              ],
+              [
+                "hollow_shade",
+                "hollow_flicker",
+                "order_runner"
+              ]
+            ]
+          },
+          {
+            "x": 35.652173913043477,
+            "gate": 41.739130434782609,
+            "waves": [
+              [
+                "hollow_husk"
+              ],
+              [
+                "hollow_shade",
+                "hollow_ward",
+                "hollow_mimic",
+                "hollow_flicker"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [],
+        "totalWaves": 6
+      }
+    },
+    {
+      "id": "act2.stretch4",
+      "kind": "stretch",
+      "chapter": "act2",
+      "name": "The Unfinished Ward",
+      "jsName": "The Unfinished Ward",
+      "location": "CityOfEchoes",
+      "enemy": "hollow_ward",
+      "foe": null,
+      "foeTitle": null,
+      "reward": null,
+      "jsScenes": {
+        "before": "act2.stretch4.before",
+        "after": null,
+        "defeat": null
+      },
+      "road": {
+        "name": "The Unfinished Ward",
+        "chapterName": "Act II",
+        "length": 52.173913043478258,
+        "start": 1.391304347826087,
+        "encounters": [
+          {
+            "x": 8.695652173913043,
+            "gate": 14.347826086956522,
+            "waves": [
+              [
+                "hollow_shade",
+                "hollow_mimic",
+                "hollow_flicker"
+              ],
+              [
+                "hollow_ward",
+                "hollow_shade"
+              ]
+            ]
+          },
+          {
+            "x": 22.608695652173914,
+            "gate": 28.695652173913043,
+            "waves": [
+              [
+                "hollow_husk",
+                "hollow_shade"
+              ],
+              [
+                "hollow_mimic",
+                "hollow_flicker",
+                "hollow_ward"
+              ]
+            ]
+          },
+          {
+            "x": 36.521739130434781,
+            "gate": 43.478260869565219,
+            "waves": [
+              [
+                "hollow_husk",
+                "hollow_ward",
+                "hollow_shade"
+              ],
+              [
+                "hollow_mimic",
+                "hollow_flicker",
+                "hollow_shade",
+                "hollow_husk"
+              ]
+            ]
+          }
+        ],
+        "prompts": [],
+        "jsClues": [],
+        "totalWaves": 6
+      }
+    },
+    {
+      "id": "act2.sub4",
+      "kind": "subboss",
+      "chapter": "act2",
+      "name": "Kasane, the Ledger Warden",
+      "jsName": "Sub-boss IV",
+      "location": "CityOfEchoes",
+      "enemy": "kasane",
+      "foe": "Kasane",
+      "foeTitle": "the Ledger Warden",
+      "reward": null,
+      "jsScenes": {
+        "before": null,
+        "after": null,
+        "defeat": null
+      }
+    },
+    {
+      "id": "act2.boss",
+      "kind": "boss",
+      "chapter": "act2",
+      "name": "Akari",
+      "jsName": "Akari",
+      "location": "CityOfEchoes",
+      "enemy": "akari",
+      "foe": "Akari",
+      "foeTitle": "the Memory Blade",
+      "reward": null,
+      "jsScenes": {
+        "before": "act2.akari.before",
+        "after": null,
+        "defeat": "act2.akari.defeat"
       }
     }
   ]

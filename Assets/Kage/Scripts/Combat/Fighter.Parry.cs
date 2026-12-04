@@ -261,7 +261,7 @@ namespace Kage
         {
             var t = ParryT;
             var tier = Tier;
-            int frames = t.StaggerFor(tier);
+            int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0);
             float share = t.PostureShareFor(tier);
             if (_victim != null) ReleaseVictim(false);
             SetState(FState.Hitstun);

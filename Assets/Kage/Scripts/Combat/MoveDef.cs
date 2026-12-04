@@ -34,6 +34,8 @@ namespace Kage
         public float postureMul = 1f;
         /// <summary>Every hit of this window is a critical, no roll (SAN-106: Shiden's braced thrust, the JS counter-hit critical).</summary>
         public bool critical;
+        /// <summary>Minimum reel on the attacker when this melee window is parried, before stun resistance.</summary>
+        public int parriedStun;
         /// <summary>
         /// The weapon's damage multiplier does not count for this window (SAN-107): a boss ability whose damage is the JS number, not the number times the weapon
         /// (Raikon's tachi is ×0.78 on his ordinary cuts; his Thunder Swing, Storm Break and Redline hit for the JS damage). Everything else leaves it off.
@@ -144,6 +146,8 @@ namespace Kage
         public float hazardAhead;
         /// <summary>What plays in place of this move once one of its hit windows lands or is blocked (the charge skids to a stop).</summary>
         public MoveDef onContact;
+        /// <summary>Only a landed blow starts this contact follow-up (the weight pulling its catch into a reap).</summary>
+        public bool contactRequiresHit;
         /// <summary>Frames of stagger when the move's root motion runs the fighter into the wall it faces (the charge); 0 = none.</summary>
         public int wallStagger;
 
