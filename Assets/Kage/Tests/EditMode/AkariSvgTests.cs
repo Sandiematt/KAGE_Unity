@@ -32,6 +32,102 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void StandingBootsPlantAtThePaintingsHeadToHeelProportion()
+        {
+            var root = new GameObject("Akari stance");
+            try
+            {
+                var rig = root.AddComponent<FighterRig>();
+                rig.Build(Definition(), 0);
+                rig.Apply(PoseLib.Stance());
+                for (int i = 0; i < 30; i++) rig.Secondary(1f / 60f, Vector2.zero);
+                var body = rig.Renderers.ToDictionary(r => r.name);
+                float[] Heights(string name)
+                {
+                    var r = body[name];
+                    return r.GetComponent<MeshFilter>().sharedMesh.vertices
+                        .Select(v => r.transform.TransformPoint(v).y).ToArray();
+                }
+                var cut = SvgRigData.Load(AkariPartSet.Resource);
+                float[] SourceY(string name) => cut.regions[name].polys
+                    .SelectMany(poly => poly.pts).Select(v => v.y).ToArray();
+                float drawnHeight = (SourceY("boot_back").Max() - SourceY("head").Min())
+                    * cut.fitK / KageModel.RefScale;
+                float nearSole = Heights("boot_front").Min();
+                float farSole = Heights("boot_back").Min();
+                Assert.That(nearSole, Is.EqualTo(0f).Within(.006f));
+                Assert.That(farSole, Is.EqualTo(0f).Within(.006f));
+                Assert.That(Heights("head").Max() - Mathf.Min(nearSole, farSole),
+                    Is.EqualTo(drawnHeight).Within(.022f * drawnHeight));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [TestCase(0f)]
+        [TestCase(180f)]
+        public void GravityAndTakeoffPullLinksDownInWorldSpace(float tilt)
+        {
+            var root = new GameObject("Rotated seam");
+            var mesh = new Mesh();
+            try
+            {
+                root.transform.rotation = Quaternion.Euler(0, 0, tilt);
+                var seam = new[] { Vector2.zero, Vector2.right * .12f, Vector2.right * .24f };
+                mesh.vertices = seam.Select(p => (Vector3)p).ToArray();
+                var feel = new AngleSpring(78, 32, .32f, 0, 0, 0, 0, .6f, .8f, 0, 1.2f, .36f);
+                var chain = new SoftChains(mesh, root.transform, new[] { seam }, default, new[] { feel });
+                for (int i = 0; i < 240; i++) chain.Tick(1f / 60f, 1f);
+                float restingY = root.transform.TransformPoint(mesh.vertices[2]).y;
+                Assert.Less(restingY, -.01f);
+                for (int i = 0; i < 6; i++) chain.Tick(1f / 60f, 1f, Vector2.up * 8.4f);
+                Assert.Less(root.transform.TransformPoint(mesh.vertices[2]).y, restingY - .005f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(mesh);
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [TestCase(StrikeVector.Thrust)]
+        [TestCase(StrikeVector.Mid)]
+        [TestCase(StrikeVector.Upward)]
+        [TestCase(StrikeVector.HighOverhead)]
+        public void BothHandsHoldTheShaftAcrossTheWholeClip(StrikeVector cut)
+        {
+            var root = new GameObject("Akari grip");
+            try
+            {
+                var fighter = root.AddComponent<Fighter>();
+                var visual = new GameObject("Visual");
+                visual.transform.SetParent(root.transform, false);
+                var rig = visual.AddComponent<FighterRig>();
+                rig.Build(Definition(), 0);
+                var renderers = rig.Renderers.ToDictionary(r => r.name);
+                fighter.move = new MoveDef("review", "review", 44);
+                fighter.move.hits.Add(new HitWindow { from = 13, to = 17, strikeVector = cut });
+                fighter.state = FState.Attack;
+                bool coiledBehindFace = false;
+                for (int i = 0; i < 65; i++)
+                {
+                    if (i == 44) fighter.state = FState.Idle;
+                    fighter.moveFrame = i;
+                    rig.Apply(PoseLib.Stance());
+                    rig.Secondary(1f / 60f, Vector2.zero);
+                    var staff = renderers["weapon"].transform;
+                    Assert.Less(Vector2.Distance(renderers["fist"].transform.position, staff.position), .001f);
+                    Vector2 rear = staff.InverseTransformPoint(renderers["fist_far"].transform.position);
+                    Vector2 shaft = new Vector2(158,207).normalized;
+                    Assert.Less(Mathf.Abs(rear.x * shaft.y - rear.y * shaft.x), .001f, $"rear grip at {i}");
+                    Assert.Less(Vector2.Dot(rear,shaft), -.12f, "rear hand grips below the lead hand");
+                    coiledBehindFace |= renderers["weapon"].sortingOrder < renderers["head"].sortingOrder;
+                }
+                if (cut == StrikeVector.Mid) Assert.True(coiledBehindFace, "wind-up cleared the face");
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
         public void EverySeamSwaysAndStaysAttachedThroughAFlipAndAnImpulse()
         {
             var go = new GameObject("Akari motion");

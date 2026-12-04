@@ -296,7 +296,7 @@ namespace Kage
         {
             foreach (var p in _parts)
             {
-                int o = p.def.order + (p.def.swordLayer && (swordFront || _frontAlways) ? 30 * 4 : 0);
+                int o = (_painting?.Order(p.def) ?? p.def.order) + (p.def.swordLayer && (swordFront || _frontAlways) ? 30 * 4 : 0);
                 if (_slung && p.family && p.def.bone == B.Sword) o = p.def.order % 4 - 8;
                 p.main.sortingOrder = baseOrder + o * 3 + 2 + Mathf.Clamp(p.def.underSlot, -2, 0);
                 if (p.rim != null) p.rim.sortingOrder = baseOrder + (o - o % 4) * 3;
@@ -449,7 +449,7 @@ namespace Kage
                 ApplyScale();
             }
 
-            _painting?.Tick(dt);
+            if (_painting != null && _painting.Tick(dt, bodyVelocity)) ApplyOrders();
             Vector2 hipsNow = Bone(B.Hips).position;
             Vector2 hv = Vector2.ClampMagnitude((hipsNow - _prevHips) / dt, 18f);
             _prevHips = hipsNow;
@@ -515,7 +515,7 @@ namespace Kage
             {
                 c.groundY = groundY;
                 c.wind = effWind;
-                c.Tick(dt, facing, hv, _painting?.ThighTurns ?? default);
+                c.Tick(dt, facing, _painting == null ? hv : bodyVelocity, _painting?.ThighTurns ?? default);
             }
             // --- flow fields (Raikon's ponytail, ribbons, tassels, fur, cape, apron, skirt and hem): Kage's hair motion ---
             foreach (var f in _flows)

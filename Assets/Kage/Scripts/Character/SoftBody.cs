@@ -642,11 +642,21 @@ namespace Kage
 
             _base = mesh.vertices;
             _out = new Vector3[_base.Length];
-            int n = _base.Length;
-            _ca = new int[n]; _cb = new int[n]; _ia = new int[n]; _ib = new int[n];
-            _ta = new float[n]; _tb = new float[n]; _w = new float[n];
-            _oa = new Vector2[n]; _ob = new Vector2[n];
+            if (springs != null) BindAngularSurface();
+            else
+            {
+                int n = _base.Length;
+                _ca = new int[n]; _cb = new int[n]; _ia = new int[n]; _ib = new int[n];
+                _ta = new float[n]; _tb = new float[n]; _w = new float[n];
+                _oa = new Vector2[n]; _ob = new Vector2[n];
+                BindNearestPair();
+            }
+            Reset();
+        }
 
+        void BindNearestPair()
+        {
+            int n = _base.Length;
             for (int v = 0; v < n; v++)
             {
                 Vector2 q = _base[v];
@@ -664,7 +674,6 @@ namespace Kage
                 float wa = 1f / (d1 * d1 + 1e-5f), wb = 1f / (d2 * d2 + 1e-5f);
                 _w[v] = best == second ? 1f : wa / (wa + wb);
             }
-            Reset();
         }
 
         // World-space positions on the simulated seam, shared with effects sewn to the cloth.
@@ -709,6 +718,8 @@ namespace Kage
             _impulseRelax = 0f;
             _wavePhase = 0f;
             _anglesReady = false;
+            _turnLeft = 0f;
+            _previousFacing = 0f;
             Deform();
         }
 
@@ -718,6 +729,7 @@ namespace Kage
             {
                 TickAngles(dt, facing, bodyVel, thighTurns);
                 Deform();
+                _turnLeft = Mathf.Max(0f, _turnLeft - dt);
                 return;
             }
             if (dt > 0f)
@@ -924,14 +936,20 @@ namespace Kage
                     if (i == 0) c.jointAng[i] *= _springs == null ? 0.5f : 0f;
                 }
             }
+            if (_springs != null) SkinAngularSurface();
+            else SkinNearestPair();
+            _mesh.vertices = _out;
+            _mesh.RecalculateBounds();
+        }
+
+        void SkinNearestPair()
+        {
             for (int v = 0; v < _base.Length; v++)
             {
                 Vector2 qa = Place(_c[_ca[v]], _ia[v], _ta[v], _oa[v]);
                 Vector2 q = _ca[v] == _cb[v] ? qa : Vector2.LerpUnclamped(Place(_c[_cb[v]], _ib[v], _tb[v], _ob[v]), qa, _w[v]);
                 _out[v] = new Vector3(q.x, q.y, 0f);
             }
-            _mesh.vertices = _out;
-            _mesh.RecalculateBounds();
         }
 
         static Vector2 Place(Chain c, int i, float t, Vector2 offset)

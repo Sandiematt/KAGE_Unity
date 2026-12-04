@@ -84,7 +84,8 @@ namespace Kage
     public interface IPaintedPose
     {
         Transform Mount(PartDef part, out Vector2 paintedPivot);
-        void Tick(float dt);
+        bool Tick(float dt, Vector2 velocity);
+        int Order(PartDef part);
         Vector2 ThighTurns { get; }
     }
 

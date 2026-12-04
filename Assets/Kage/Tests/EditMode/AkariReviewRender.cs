@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
@@ -66,7 +66,7 @@ namespace Kage.Tests
                 void Save(string name,Texture2D tex) => File.WriteAllBytes(Path.Combine(dir,name+".png"),tex.EncodeToPNG());
                 void Strip(string name,int[] offsets,Action<int> before = null)
                 {
-                    const int w=480,h=440;
+                    const int w=600,h=440;
                     var sheet = new Texture2D(w*offsets.Length,h,TextureFormat.RGB24,false); images.Add(sheet);
                     int col=0;
                     for (int frame=0; frame<=offsets[^1]; frame++)
@@ -74,8 +74,11 @@ namespace Kage.Tests
                         before?.Invoke(frame);
                         if (frame==offsets[col])
                         {
-                            var centre = new Vector2(akari.Pos.x,1.48f + .72f * akari.Pos.y);
-                            var tex = Capture(w,h,centre,1.82f);
+                            // Keep the ground fixed across the jump, and leave room below the grip for the
+                            // follow-through. Frame the whole blade even when the cut passes below the floor.
+                            float y = name == "jump" ? 1.95f : name == "attack" ? 1.18f : 1.46f;
+                            float halfHeight = name == "jump" ? 2.25f : name == "attack" ? 2.18f : 1.85f;
+                            var tex = Capture(w,h,new Vector2(akari.Pos.x,y),halfHeight);
                             sheet.SetPixels32(col*w,0,w,h,tex.GetPixels32());
                             if (++col==offsets.Length) break;
                         }
@@ -89,7 +92,7 @@ namespace Kage.Tests
                 var face = akari.rig.Renderers;
                 foreach (var r in face) if (r.name=="head")
                     Save("portrait",Capture(1024,1024,(Vector2)r.bounds.center+new Vector2(-.06f,-.18f),.58f));
-                // Equal height panels, each framing the whole figure plus her scythe.
+                // Match the original pixel scale and sole line so stance height can be compared directly.
                 var original = new Texture2D(2,2); images.Add(original);
                 string reference = Path.Combine(Application.dataPath,"../Tools/akari_art/original/game_reassembled.png");
                 Assert.True(original.LoadImage(File.ReadAllBytes(reference)));
@@ -97,8 +100,12 @@ namespace Kage.Tests
                 bool first=true;
                 foreach (var r in akari.rig.Renderers)
                     if (r.enabled) { if (first) { bounds=r.bounds; first=false; } else bounds.Encapsulate(r.bounds); }
-                var posed = Capture(original.width,original.height,bounds.center,
-                    Mathf.Max(bounds.extents.y,bounds.extents.x*original.height/original.width)*1.04f);
+                float metresPerPixel = SvgRigData.Load(AkariPartSet.Resource).fitK
+                    * Mathf.Abs(akari.rig.transform.lossyScale.y) / KageModel.RefScale;
+                float comparisonHalfHeight = original.height * .5f * metresPerPixel;
+                // Sole of the back boot in the reassembled 1198 x 1313 reference.
+                float centreY = akari.Pos.y + 1272f * metresPerPixel - comparisonHalfHeight;
+                var posed = Capture(original.width, original.height, new Vector2(bounds.center.x, centreY), comparisonHalfHeight);
                 var pair = new Texture2D(original.width*2,original.height,TextureFormat.RGB24,false); images.Add(pair);
                 pair.SetPixels32(0,0,original.width,original.height,original.GetPixels32());
                 pair.SetPixels32(original.width,0,original.width,original.height,posed.GetPixels32());
