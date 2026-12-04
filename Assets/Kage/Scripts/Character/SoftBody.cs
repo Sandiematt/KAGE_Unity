@@ -577,12 +577,13 @@ namespace Kage
     /// bound smoothly to mesh vertices by its two nearest chains. Refined with hit impulses, knockdown gravity drape,
     /// framerate-independent viscoelastic shape matching, floor friction, and 180-deg-safe joint rotation.
     /// </summary>
-    public class SoftChains
+    public partial class SoftChains
     {
         sealed class Chain
         {
             public Vector2[] rest;
             public float[] restAng;
+            public float[] angle, spin;     // optional angular solver, radians in facing space
             public float[] segLen;      // cached per-tick world segment lengths
             public Vector2[] p, prev;
             public Vector2[] local;
@@ -611,12 +612,13 @@ namespace Kage
         /// <summary>When true, tilting the parent bone (knockdown/flip) softens shape matching so chains drape with gravity.</summary>
         public bool relaxOnTilt = true;
 
-        public SoftChains(Mesh mesh, Transform bone, IList<Vector2[]> chains, ChainFeel feel)
+        public SoftChains(Mesh mesh, Transform bone, IList<Vector2[]> chains, ChainFeel feel, AngleSpring[] springs = null)
         {
             _mesh = mesh;
             _mesh.MarkDynamic();
             _bone = bone;
             _feel = feel;
+            _springs = springs;
             _c = new Chain[chains.Count];
             for (int k = 0; k < _c.Length; k++)
             {
@@ -624,6 +626,8 @@ namespace Kage
                 var c = new Chain
                 {
                     rest = r,
+                    angle = springs == null ? null : new float[r.Length - 1],
+                    spin = springs == null ? null : new float[r.Length - 1],
                     restAng = new float[r.Length - 1],
                     segLen = new float[r.Length - 1],
                     p = new Vector2[r.Length],
@@ -704,11 +708,18 @@ namespace Kage
             _pendingImpulse = Vector2.zero;
             _impulseRelax = 0f;
             _wavePhase = 0f;
+            _anglesReady = false;
             Deform();
         }
 
-        public void Tick(float dt, float facing, Vector2 bodyVel = default)
+        public void Tick(float dt, float facing, Vector2 bodyVel = default, Vector2 thighTurns = default)
         {
+            if (_springs != null)
+            {
+                TickAngles(dt, facing, bodyVel, thighTurns);
+                Deform();
+                return;
+            }
             if (dt > 0f)
             {
                 _time += dt;
@@ -910,7 +921,7 @@ namespace Kage
                     float a1 = i < n - 1 ? Mathf.DeltaAngle(c.restAng[i], KMath.Ang(c.local[i + 1] - c.local[i])) : float.NaN;
                     // Shortest-arc angle average prevents 180-deg flip glitches on tumbles/knockdowns
                     c.jointAng[i] = float.IsNaN(a0) ? a1 : float.IsNaN(a1) ? a0 : a0 + Mathf.DeltaAngle(a0, a1) * 0.5f;
-                    if (i == 0) c.jointAng[i] *= 0.5f;
+                    if (i == 0) c.jointAng[i] *= _springs == null ? 0.5f : 0f;
                 }
             }
             for (int v = 0; v < _base.Length; v++)

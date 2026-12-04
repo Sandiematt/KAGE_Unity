@@ -35,6 +35,7 @@ namespace Kage
         readonly List<MeshRenderer> _all = new();
         MaterialPropertyBlock _mpb;
         Vector3[] _bindLocal;
+        IPaintedPose _painting;
         internal SoftChains ArmorCape { get; private set; }
         public ScarfRibbon scarf;
         public readonly Pose current = new();
@@ -167,11 +168,13 @@ namespace Kage
             }
 
             _baseScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, 1f);
+            _painting = d.createPainting?.Invoke(this);
             foreach (var p in d.parts)
             {
                 var rt = new PartRT { def = p };
                 Transform parent = bones[(int)p.bone];
                 Vector2 pivot = d.pivot[(int)p.bone];
+                if (_painting != null) parent = _painting.Mount(p, out pivot);
                 if (p.jigglePivot.HasValue)   // a hanging piece: its own pivot with spring motion (flat parts, and cel parts since SAN-98)
                 {
                     var j = new GameObject(p.name + "_Pivot").transform;
@@ -191,7 +194,7 @@ namespace Kage
                     else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi);
                     else if (p.soft == SoftKind.Chain)
                     {
-                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel);
+                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel, p.angleSprings);
                         _chains.Add(chains);
                         if (p.name.EndsWith("_CapeOuter", System.StringComparison.Ordinal)) ArmorCape = chains;
                     }
@@ -446,6 +449,7 @@ namespace Kage
                 ApplyScale();
             }
 
+            _painting?.Tick(dt);
             Vector2 hipsNow = Bone(B.Hips).position;
             Vector2 hv = Vector2.ClampMagnitude((hipsNow - _prevHips) / dt, 18f);
             _prevHips = hipsNow;
@@ -511,7 +515,7 @@ namespace Kage
             {
                 c.groundY = groundY;
                 c.wind = effWind;
-                c.Tick(dt, facing, hv);
+                c.Tick(dt, facing, hv, _painting?.ThighTurns ?? default);
             }
             // --- flow fields (Raikon's ponytail, ribbons, tassels, fur, cape, apron, skirt and hem): Kage's hair motion ---
             foreach (var f in _flows)
