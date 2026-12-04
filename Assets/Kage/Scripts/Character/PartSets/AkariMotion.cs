@@ -33,6 +33,7 @@ namespace Kage
         readonly float armUnit;
         const int ToeDown = -48, HeelDown = 38;
         readonly float[][] ankleHeight = new float[2][];
+        readonly float[] bladeDepth = new float[360];
         float flowerTime, lunge, time, pace;
         bool coiled;
         readonly int headOrder, firstWeaponOrder, fistOrder;
@@ -67,6 +68,13 @@ namespace Kage
             // The same painted contours are used on both sides. Offset the far shoulder only in the pose.
             Bone(B.ArmFU,688,612); Bone(B.ArmFL,603,690); Bone(B.HandF,642,572);
             staff = Bone(B.Sword,642,572);
+            var edge = rig.def.parts.Find(p => p.name == "blade").rimPts;
+            for (int degree = 0; degree < bladeDepth.Length; degree++)
+            {
+                Vector2 down = KMath.Dir(-90f - degree + KMath.Ang(staffSocket - grip));
+                foreach (var point in edge)
+                    bladeDepth[degree] = Mathf.Max(bladeDepth[degree], Vector2.Dot(point - grip, down));
+            }
             foreach (var f in Flowers)
             {
                 var bloom = Point(f.name, Art(f.x,f.y));
@@ -126,7 +134,7 @@ namespace Kage
 
         public bool Tick(float dt, Vector2 velocity)
         {
-            var key = clips.Tick(fighter, dt);
+            var key = clips.Tick(fighter, dt, velocity.x);
             float want = clips.Attacking ? .32f * Mathf.Cos(key.x * Mathf.Deg2Rad - .8f) : 0f;
             lunge = Mathf.Lerp(lunge, want * Mathf.Rad2Deg, 1f - Mathf.Exp(-40f * dt));
             // Footfalls, breathing, jump tuck and landing compression already reach the shared pose.
@@ -141,20 +149,74 @@ namespace Kage
             // The twice-per-cycle compression already in the gameplay gait drives the bob.
             displacement.y += .030f + .0033f * breath + pace * .45f * (pose.hip.y + .12f);
             hips.Set(hips.bind + displacement, roll - lunge * .25f);
+            var nearFoot = FootGoal(B.FootN, Limb.LegN, .24f);
+            var farFoot = FootGoal(B.FootF, Limb.LegF, -.26f);
+            float drop = Mathf.Max(ContactDrop(B.LegNU,B.LegNL,B.FootN,nearFoot),
+                ContactDrop(B.LegFU,B.LegFL,B.FootF,farFoot));
+            if (drop > 0f) hips.Set(hips.position - Vector2.up * drop, hips.turn);
             chest.Set(hips.Carry(chest.bind), roll + pose.a[(int)B.Chest] - lunge - 5.7f * pace + .69f * breath);
             head.Set(chest.Carry(head.bind), chest.turn + .8f * (pose.a[(int)B.Neck] + pose.a[(int)B.Head]) + .5f*lunge);
 
-            float near = Leg(B.LegNU,B.LegNL,B.FootN,Limb.LegN,.24f);
-            float far = Leg(B.LegFU,B.LegFL,B.FootF,Limb.LegF,-.26f);
+            float near = Leg(B.LegNU,B.LegNL,B.FootN,nearFoot);
+            float far = Leg(B.LegFU,B.LegFL,B.FootF,farFoot);
             ThighTurns = new Vector2(near,far) * Mathf.Deg2Rad;
 
-            float angle = key.x - 90f + roll;
-            Vector2 axis = KMath.Dir(angle);
-            float turn = angle - KMath.Ang(staffSocket - grip);
             Vector2 sh = chest.Carry(shoulder);
-            Vector2 centre = sh + KMath.Rot(new Vector2(key.y,-key.z) * armUnit, roll);
-            // The front fist is the scythe origin. Solve the far arm to a second point on that same shaft.
             Vector2 farShoulder = chest.Carry(Art(702,616));
+            float angle = key.x - 90f + (clips.Dragging ? 0f : roll);
+            Vector2 centre = sh + KMath.Rot(new Vector2(key.y,-key.z) * armUnit, clips.Dragging ? 0f : roll);
+            if (clips.Dragging)
+            {
+                // The long painted blade and its grip are offset from the JS weapon axis.
+                // Lower the two-hand pivot as it trails behind the running shoulder.
+                centre.y -= .20f * Mathf.Clamp01((key.x - 180f) / 90f);
+            }
+            Vector2 axis = KMath.Dir(angle);
+            Vector2 goal = GripGoal(sh, farShoulder, centre, axis);
+            // The web floor is a background. Flatten a low cut about the reachable grip
+            // until the painted cutting edge clears the arena, before solving either elbow.
+            float floor = rig.transform.InverseTransformPoint(new Vector2(rig.transform.position.x, rig.groundY)).y;
+            if (EdgeY(goal, angle) < floor)
+            {
+                float safe = angle + Mathf.DeltaAngle(angle, clips.Dragging ? 155f : 32f);
+                float low = angle;
+                for (int i = 0; i < 10; i++)
+                {
+                    float mid = (low + safe) * .5f;
+                    Vector2 candidate = GripGoal(sh, farShoulder, centre, KMath.Dir(mid));
+                    if (EdgeY(candidate, mid) < floor) low = mid;
+                    else safe = mid;
+                }
+                angle = safe;
+                axis = KMath.Dir(angle);
+                goal = GripGoal(sh, farShoulder, centre, axis);
+            }
+            float turn = angle - KMath.Ang(staffSocket - grip);
+            Vector2 hand = Arm(B.ArmNU,B.ArmNL,B.HandN,sh,goal,turn);
+            staff.Set(hand, turn);
+            Arm(B.ArmFU,B.ArmFL,B.HandF,farShoulder,hand - axis * (35f * armUnit),turn);
+
+            flowerTime += dt * (1f + Mathf.Min(4f, clips.AngularSpeed * .002f) + (clips.Attacking ? .8f : 0f));
+            foreach (var f in Flowers)
+            {
+                var flower = blossoms[f.name];
+                flower.Set(staff.Carry(flower.bind), staff.turn + f.start + Mathf.Repeat(f.speed * flowerTime,360f));
+            }
+            bool behind = (clips.Attacking || clips.Dragging) && Vector2.Dot(axis,KMath.Dir(roll)) < -.12f;
+            bool changed = behind != coiled;
+            coiled = behind;
+            return changed;
+        }
+
+        float EdgeY(Vector2 hand, float angle)
+        {
+            int i = Mathf.FloorToInt(Mathf.Repeat(angle,360f));
+            // The neighbouring degree supports enclose the outline and its narrow rim.
+            return hand.y - Mathf.Max(bladeDepth[i], bladeDepth[(i+1)%360]) - .008f;
+        }
+
+        Vector2 GripGoal(Vector2 sh, Vector2 farShoulder, Vector2 centre, Vector2 axis)
+        {
             Vector2 spacing = axis * (35f * armUnit);
             float upperLength = (elbow - shoulder).magnitude, lowerLength = (grip - elbow).magnitude;
             float reach = upperLength + lowerLength - .001f;
@@ -169,26 +231,11 @@ namespace Kage
             // These small inner discs lie wholly inside the other arm's outer reach.
             goal = OutsideElbowFold(goal, sh, minimum, axis);
             goal = OutsideElbowFold(goal, farCentre, minimum, -axis);
-            Vector2 hand = Arm(B.ArmNU,B.ArmNL,B.HandN,sh,goal,turn);
-            staff.Set(hand, turn);
-            Arm(B.ArmFU,B.ArmFL,B.HandF,farShoulder,hand - spacing,turn);
-
-            flowerTime += dt * (1f + Mathf.Min(4f, clips.AngularSpeed * .002f) + (clips.Attacking ? .8f : 0f));
-            foreach (var f in Flowers)
-            {
-                var flower = blossoms[f.name];
-                flower.Set(staff.Carry(flower.bind), staff.turn + f.start + Mathf.Repeat(f.speed * flowerTime,360f));
-            }
-            bool behind = clips.Attacking && Vector2.Dot(axis,KMath.Dir(roll)) < -.12f;
-            bool changed = behind != coiled;
-            coiled = behind;
-            return changed;
+            return goal;
         }
 
-        float Leg(B upper, B lower, B foot, Limb limb, float neutralX)
+        (Vector2 goal, float roll, bool plant) FootGoal(B foot, Limb limb, float neutralX)
         {
-            var thigh = mounts[upper]; var shin = mounts[lower];
-            Vector2 h = hips.Carry(thigh.bind);
             var shoe = mounts[foot];
             Vector2 paintedAnkle = shoe.bind;
             // Read the gait's pre-IK ankle goal. Kage's shorter shins may have already
@@ -204,12 +251,45 @@ namespace Kage
             float index = roll - ToeDown;
             int lo = Mathf.FloorToInt(index);
             float support = Mathf.Lerp(ankleHeight[side][lo], ankleHeight[side][Mathf.Min(lo + 1, HeelDown - ToeDown)], index - lo);
-            Vector2 goal = new(paintedAnkle.x + shift.x, support + Mathf.Max(0f, shift.y));
+            // A blended air-to-land pose can still contain the old aerial ankle height.
+            // On ground contact the painted shoe already carries its own toe/heel roll.
+            bool landing = fighter != null && fighter.state == FState.Land;
+            float ground = fighter != null && (landing || fighter.Grounded)
+                ? rig.transform.InverseTransformPoint(new Vector2(rig.transform.position.x, rig.groundY)).y : 0f;
+            float lift = landing ? 0f : Mathf.Max(0f, shift.y);
+            Vector2 goal = new(paintedAnkle.x + shift.x, ground + support + lift);
+            return (goal, roll, lift <= .001f);
+        }
+
+        float ContactDrop(B upper, B lower, B foot, (Vector2 goal, float roll, bool plant) plan)
+        {
+            if (!plan.plant) return 0f;
+            // On the first landing tick the shared pose can still have raised hips.
+            // Lower the whole painting just enough for both finite length legs to reach.
+            float legLength = Vector2.Distance(mounts[upper].bind, mounts[lower].bind)
+                + Vector2.Distance(mounts[lower].bind, mounts[foot].bind);
+            return hips.Carry(mounts[upper].bind).y - plan.goal.y - legLength + .0002f;
+        }
+
+        float Leg(B upper, B lower, B foot, (Vector2 goal, float roll, bool plant) plan)
+        {
+            var thigh = mounts[upper]; var shin = mounts[lower]; var shoe = mounts[foot];
+            Vector2 paintedAnkle = shoe.bind;
+            Vector2 h = hips.Carry(thigh.bind);
+            Vector2 goal = plan.goal;
+            if (plan.plant)
+            {
+                // Slide the ankle horizontally within reach instead of lifting a planted sole.
+                float reach = (shin.bind-thigh.bind).magnitude + (paintedAnkle-shin.bind).magnitude - .00015f;
+                float dy = h.y - goal.y;
+                float span = Mathf.Sqrt(Mathf.Max(0f, reach * reach - dy * dy));
+                goal.x = Mathf.Clamp(goal.x, h.x - span, h.x + span);
+            }
             Solve(h,goal,(shin.bind-thigh.bind).magnitude,(paintedAnkle-shin.bind).magnitude,
                 false,out var knee,out var ankle);
             thigh.Set(h,KMath.Ang(knee-h) - KMath.Ang(shin.bind-thigh.bind));
             shin.Set(knee,KMath.Ang(ankle-knee) - KMath.Ang(paintedAnkle-shin.bind));
-            shoe.Set(ankle, roll);
+            shoe.Set(ankle, plan.roll);
             return Mathf.DeltaAngle(hips.turn,thigh.turn);
         }
 

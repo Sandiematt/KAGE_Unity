@@ -28,12 +28,17 @@ namespace Kage.Tests
                 var input = new ScriptedInput();
                 var akari = fight.Spawn(CharacterCatalog.Get(Akari.Id),1,input);
                 var kage = fight.Spawn(CharacterCatalog.Get(KageCharacter.Id),0,new ScriptedInput());
+                // Moving the opponent across the camera to trigger facing also brought
+                // the tip of Kage's sword into the right edge. Isolate the subject at capture.
+                const int subjectLayer = 30;
+                foreach (var renderer in akari.rig.Renderers) renderer.gameObject.layer = subjectLayer;
                 var context = fight.Build(); context.Begin();
                 akari.ResetForRound(4,-1); akari.BeginFight();
                 kage.ResetForRound(-7,1); kage.BeginFight();
                 var cameraObject = new GameObject("Review camera");
                 cameraObject.transform.SetParent(root.transform,false);
                 var camera = cameraObject.AddComponent<Camera>();
+                camera.cullingMask = 1 << subjectLayer;
                 camera.orthographic = true;
                 camera.clearFlags = CameraClearFlags.SolidColor;
                 camera.backgroundColor = new Color32(70,104,70,255);
@@ -74,10 +79,10 @@ namespace Kage.Tests
                         before?.Invoke(frame);
                         if (frame==offsets[col])
                         {
-                            // Keep the ground fixed across the jump, and leave room below the grip for the
-                            // follow-through. Frame the whole blade even when the cut passes below the floor.
-                            float y = name == "jump" ? 1.95f : name == "attack" ? 1.18f : 1.46f;
-                            float halfHeight = name == "jump" ? 2.25f : name == "attack" ? 2.18f : 1.85f;
+                            // Fix the ground line across each strip. Leave headroom as
+                            // the trailing scythe returns to its upright carry after a dash.
+                            float y = name == "jump" ? 1.95f : name == "dash" ? 1.65f : 1.46f;
+                            float halfHeight = name == "jump" ? 2.25f : 1.85f;
                             var tex = Capture(w,h,new Vector2(akari.Pos.x,y),halfHeight);
                             sheet.SetPixels32(col*w,0,w,h,tex.GetPixels32());
                             if (++col==offsets.Length) break;

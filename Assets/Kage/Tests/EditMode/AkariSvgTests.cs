@@ -9,6 +9,11 @@ namespace Kage.Tests
     {
         static RigDef Definition() => CharacterCatalog.PartSet(Akari.Id).Build(CharacterCatalog.Get(Akari.Id));
 
+        // Renderer.bounds is the rotated bind AABB. Its empty corners can cross the
+        // floor while every painted pixel stays above it.
+        static float Bottom(MeshRenderer r) => r.GetComponent<MeshFilter>().sharedMesh.vertices
+            .Min(v => r.transform.TransformPoint(v).y);
+
         [Test]
         public void CutMatchesTheOwnersTraceAndTheGameRig()
         {
@@ -115,6 +120,7 @@ namespace Kage.Tests
                     rig.Apply(PoseLib.Stance());
                     rig.Secondary(1f / 60f, Vector2.zero);
                     var staff = renderers["weapon"].transform;
+                    Assert.That(Bottom(renderers["blade"]), Is.GreaterThanOrEqualTo(rig.groundY - .003f), $"blade below floor at {i}");
                     Assert.Less(Vector2.Distance(renderers["fist"].transform.position, staff.position), .001f);
                     Vector2 rear = staff.InverseTransformPoint(renderers["fist_far"].transform.position);
                     Vector2 shaft = new Vector2(158,207).normalized;
@@ -123,6 +129,99 @@ namespace Kage.Tests
                     coiledBehindFace |= renderers["weapon"].sortingOrder < renderers["head"].sortingOrder;
                 }
                 if (cut == StrikeVector.Mid) Assert.True(coiledBehindFace, "wind-up cleared the face");
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void RunContactsAndTheFirstLandingFramePlantThePaintedSole()
+        {
+            var root = new GameObject("Akari foot contacts");
+            try
+            {
+                var f = root.AddComponent<Fighter>();
+                var rig = root.AddComponent<FighterRig>();
+                rig.Build(Definition(), 0);
+                var rs = rig.Renderers.ToDictionary(r => r.name);
+                var gait = new Pose();
+                f.state = FState.Run;
+                int near = 0, far = 0;
+                for (int frame = 0; frame < 60; frame++)
+                {
+                    PoseLib.RunCycle(frame / 60f, gait);
+                    rig.Apply(gait);
+                    rig.Secondary(1f / 60f, Vector2.right*4.6f);
+                    if (gait.target[(int)Limb.LegN].y <= .1301f) { AssertPlant("boot_front"); near++; }
+                    if (gait.target[(int)Limb.LegF].y <= .1301f) { AssertPlant("boot_back"); far++; }
+                }
+                Assert.That(Mathf.Min(near, far), Is.Positive);
+                rig.Apply(PoseLib.PreLand());
+                f.state = FState.Land;
+                rig.Secondary(1f / 60f, Vector2.zero);
+                AssertPlant("boot_front");
+                AssertPlant("boot_back");
+
+                void AssertPlant(string n) => Assert.That(Bottom(rs[n]),
+                    Is.EqualTo(rig.groundY).Within(.003f), n);
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void DashTrailsTheShaftBelowTheShoulder()
+        {
+            var root = new GameObject("Akari dash carry");
+            try
+            {
+                var f = root.AddComponent<Fighter>();
+                var rig = root.AddComponent<FighterRig>();
+                rig.Build(Definition(), 0);
+                var rs = rig.Renderers.ToDictionary(r => r.name);
+                f.state = FState.Dash;
+                for (int i = 0; i < 13; i++)
+                {
+                    rig.Apply(PoseLib.DashFwd());
+                    rig.Secondary(1f / 60f, Vector2.right*9f);
+                }
+                var staff = rs["weapon"].transform;
+                Vector2 axis = staff.TransformVector(new Vector2(158,207).normalized);
+                Assert.Less(axis.x, -.65f);
+                Assert.Less(axis.y, -.25f);
+                Assert.Less(staff.position.y, rs["arm_up"].transform.parent.position.y);
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void EveryRendererStaysWithinThePaintedReachThroughATurn()
+        {
+            var root = new GameObject("Akari turn");
+            try
+            {
+                var rig = root.AddComponent<FighterRig>();
+                var d = Definition();
+                rig.Build(d, 0);
+                var names = d.parts.Select(p => p.name).ToHashSet();
+                var torso = rig.Renderers.First(r => r.name == "torso");
+                for (int i = 0; i < 48; i++)
+                {
+                    if (i == 18) rig.SetFacing(-1f, true);
+                    rig.Apply(PoseLib.Stance());
+                    rig.Secondary(1f / 60f, Vector2.zero);
+                    Vector2 centre = torso.transform.parent.position;
+                    foreach (var r in root.GetComponentsInChildren<MeshRenderer>())
+                    {
+                        if (!r.enabled) continue;
+                        string n = r.name.Replace("_Rim", "");
+                        Assert.That(names, Does.Contain(n), "only Akari's own painting draws");
+                        Assert.True(r.transform.IsChildOf(rig.transform));
+                        var b = r.bounds;
+                        float reach = d.parts.Find(p => p.name == n).bone == B.Sword ? 2.25f : 1.65f;
+                        Vector2 far = new(Mathf.Abs(b.center.x-centre.x) + b.extents.x,
+                            Mathf.Abs(b.center.y-centre.y) + b.extents.y);
+                        Assert.Less(far.magnitude, reach, $"{r.name} frame {i}");
+                    }
+                }
             }
             finally { Object.DestroyImmediate(root); }
         }

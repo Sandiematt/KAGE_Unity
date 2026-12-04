@@ -35,18 +35,24 @@ namespace Kage
 
         Key[] clip = Idle;
         Vector3 pose = Idle[0].pose, from = Idle[0].pose;
-        float time, fade = 1f;
+        float time, clipTime, fade = 1f;
+        public bool Dragging => clip == Drag;
         public bool Attacking { get; private set; }
         public float AngularSpeed { get; private set; }
 
-        public Vector3 Tick(Fighter f, float dt)
+        public Vector3 Tick(Fighter f, float dt, float horizontalSpeed)
         {
             time += dt;
             float t = time % 2.4f;
             Key[] next = Idle;
             Attacking = f != null && f.IsAttacking && f.move.hits.Count > 0;
             bool swing = false;
-            if (Attacking)
+            if (f != null && (f.state is FState.Hitstun or FState.Launched or FState.Thrown || f.IsGuarding || f.state == FState.Blockstun))
+            {
+                next = f.state is FState.Hitstun or FState.Launched or FState.Thrown ? Hurt : Block;
+                Attacking = false;
+            }
+            else if (Attacking)
             {
                 var hit = f.move.hits[0];
                 foreach (var h in f.move.hits) if (h.from <= f.moveFrame + 2 && h.from > hit.from) hit = h;
@@ -63,13 +69,13 @@ namespace Kage
             }
             else if (f != null)
             {
-                if (f.state == FState.Dash || (f.IsAttacking && f.move.hits.Count == 0 && f.move.noPushFrom >= 0)) next = Drag;
-                else if (f.state is FState.Hitstun or FState.Launched or FState.Thrown) next = Hurt;
-                else if (f.IsGuarding || f.state == FState.Blockstun) next = Block;
-                if (next != Idle) t = f.stateFrame / 60f;
+                if (f.state == FState.Dash || Mathf.Abs(horizontalSpeed) > (float)Rules.JsUnits.PxToMetres(700) ||
+                    (f.IsAttacking && f.move.hits.Count == 0 && f.move.noPushFrom >= 0)) next = Drag;
             }
 
-            if (next != clip) { from = pose; fade = 0f; clip = next; }
+            if (next != clip) { from = pose; fade = 0f; clipTime = 0f; clip = next; }
+            if (next == Drag || next == Hurt || next == Block) t = clipTime;
+            clipTime += dt;
             fade = Mathf.Min(1f,fade + dt / (swing ? .035f : next == Idle ? .26f : .10f));
             Vector3 target = Sample(next,t);
             if (!swing) target.x = from.x + Mathf.DeltaAngle(from.x,target.x);
