@@ -9,10 +9,10 @@ using Object = UnityEngine.Object;
 namespace Kage.Tests
 {
     /// <summary>
-    /// Act II stretches on the campaign with Akari's "Coming soon" slot (SAN-161): chapter metadata, the four City of Echoes stretches
-    /// matching JS 10-data.js (lengths, start, encounter x/gate, waves in metres, and road prop layouts without the teacups clue or looping
-    /// street), wave foe resolution, unlock order from the Interlude, Akari's unplayable/unreachable/unclearable Coming soon rules,
-    /// CampaignView model (including per-chapter boss art and Akari's card/record/kanji), and save round-trip normalisation.
+    /// Act II on the campaign (SAN-161): chapter metadata, the four City of Echoes stretches matching JS 10-data.js (lengths, start,
+    /// encounter x/gate, waves in metres, and road prop layouts without the teacups clue or looping street), wave foe resolution, unlock
+    /// order from the Interlude to Akari, Akari as a boss fight (her painted look and a small scythe pattern), the CampaignView model
+    /// (per-chapter boss art and Akari's card), and save round-trip normalisation.
     /// </summary>
     public class Act2StretchesTests
     {
@@ -71,9 +71,7 @@ namespace Kage.Tests
                 Assert.AreEqual(Location.CityOfEchoes, st.Location, st.Id);
                 Assert.IsNull(st.Reward, st.Id + ": no gear rewards in SAN-161");
             }
-            Assert.IsTrue(GameRules.Stage("act2.boss").ComingSoon);
-            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
-                Assert.IsFalse(GameRules.Stage(id).ComingSoon, id);
+            foreach (var st in ch.Stages) Assert.IsFalse(st.ComingSoon, st.Id + ": Akari is a fight now, no slot is Coming soon");
         }
 
         // ---------------------------------------------------------------- stretch road data (JS 10-data.js / 115)
@@ -240,7 +238,7 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.IsStageUnlocked(s, "act2.stretch1"));
             Assert.IsFalse(GameRules.IsStageUnlocked(s, "act2.stretch2"));
 
-            string[] playable = { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" };
+            string[] playable = { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" };
             for (int i = 0; i < playable.Length; i++)
             {
                 for (int j = 0; j < playable.Length; j++)
@@ -251,127 +249,109 @@ namespace Kage.Tests
                 string expectedNext = i + 1 < playable.Length ? playable[i + 1] : null;
                 Assert.AreEqual(expectedNext, o.Next, "frontier after " + playable[i]);
             }
-            Assert.IsNull(GameRules.NextStage(s), "Akari is never the next playable stage");
+            Assert.IsNull(GameRules.NextStage(s), "Akari is the last stage of Act II");
         }
 
         [Test]
-        public void Clearing_Kasane_exhausts_the_playable_stages_and_keeps_Akari_locked_even_in_dev_mode()
+        public void Clearing_Kasane_opens_Akari_as_a_boss_fight()
         {
             var s = InterludeCleared();
             foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
                 GameRules.MarkStageCleared(s, id);
 
             Assert.AreEqual(Kasane.Id, GameRules.Stage("act2.sub4").Enemy);
-            Assert.AreEqual("act2.sub4", GameRules.NextStage(s));
+            Assert.IsFalse(GameRules.IsStageUnlocked(s, "act2.boss"), "locked until Kasane falls");
             var clear = GameRules.CompleteStage(s, "act2.sub4", Win());
             Assert.IsTrue(clear.Win && clear.FirstClear);
-            Assert.IsEmpty(clear.Unlocks);
-            Assert.IsNull(clear.Next);
+            Assert.AreEqual("act2.boss", clear.Next);
+            Assert.IsTrue(GameRules.IsStageUnlocked(s, "act2.boss"));
+            Assert.AreEqual("act2.boss", GameRules.NextStage(s));
+            Assert.AreEqual(StageWorldKind.Boss, GameRules.WorldKindOf("act2.boss"));
+            CollectionAssert.AreEqual(new[] { Akari.Id }, GameRules.StageFoeIds("act2.boss").ToArray());
+
+            var lost = GameRules.CompleteStage(s, "act2.boss", Loss());
+            Assert.IsFalse(lost.Rejected || lost.Win);
+            Assert.IsFalse(GameRules.IsStageComplete(s, "act2.boss"));
+            var won = GameRules.CompleteStage(s, "act2.boss", Win());
+            Assert.IsTrue(won.Win && won.FirstClear && !won.Rejected);
+            Assert.IsTrue(GameRules.IsStageComplete(s, "act2.boss"));
+            Assert.IsTrue(GameRules.IsChapterComplete(s, "act2"), "Act II is complete once Akari falls");
             Assert.IsNull(GameRules.NextStage(s));
-            Assert.IsTrue(GameRules.IsStageComplete(s, "act2.sub4"));
-            Assert.IsFalse(GameRules.IsStageUnlocked(s, "act2.boss"), "locked after Kasane");
-            Assert.IsFalse(GameRules.IsStageComplete(s, "act2.boss"));
-            Assert.IsFalse(GameRules.IsChapterComplete(s, "act2"), "Act II is not complete while Akari waits");
-            Assert.IsNull(GameRules.MarkStageCleared(s, "act2.boss"));
-            Assert.AreNotEqual("act2.boss", GameRules.NextStage(s));
-
-            int coinsBefore = s.coins;
-            var winOutcome = GameRules.CompleteStage(s, "act2.boss", Win());
-            Assert.IsTrue(winOutcome.Rejected);
-            Assert.AreEqual(coinsBefore, s.coins);
-            Assert.IsFalse(GameRules.IsStageComplete(s, "act2.boss"));
-
-            var lossOutcome = GameRules.CompleteStage(s, "act2.boss", Loss());
-            Assert.IsTrue(lossOutcome.Rejected);
-            Assert.AreEqual(coinsBefore, s.coins);
 
             var dev = GameRules.SetDevMode(Fresh(), true);
-            Assert.IsTrue(GameRules.IsStageUnlocked(dev, "act2.stretch1"));
-            Assert.IsTrue(GameRules.IsStageUnlocked(dev, "act2.stretch4"));
-            Assert.IsFalse(GameRules.IsStageUnlocked(dev, "act2.boss"), "Coming soon stays locked even in dev mode");
-            Assert.IsNull(GameRules.MarkStageCleared(dev, "act2.boss"));
-            Assert.IsTrue(GameRules.CompleteStage(dev, "act2.boss", Win()).Rejected);
-
-            Assert.Throws<ArgumentException>(() => GameRules.WorldKindOf("act2.boss"), "no playable world for Coming soon");
-
+            Assert.IsTrue(GameRules.IsStageUnlocked(dev, "act2.boss"), "dev mode opens her stage like any other");
             var flow = new FlowController(dev, _ => { });
             flow.OpenCampaign();
-            Assert.IsTrue(flow.SelectStage("act2.boss"), "player can inspect Akari's slot on the map");
-            Assert.IsFalse(flow.BeginLoadout(), "player can never enter loadout for Akari");
-            Assert.AreEqual(FlowScreen.Campaign, flow.Screen);
+            Assert.IsTrue(flow.SelectStage("act2.boss"));
+            Assert.IsTrue(flow.BeginLoadout(), "her stage opens its loadout");
+        }
+
+        [Test]
+        public void Akari_fights_as_a_foe_with_her_painted_look()
+        {
+            var d = CharacterCatalog.Get(Akari.Id);
+            Assert.IsFalse(d.IsPlayer, "an AI foe");
+            Assert.AreEqual("heavy", d.aiProfile, "short strings, no throws and no thrown kunai");
+            Assert.AreEqual(WeaponFamilies.Katana, d.family);
+            Assert.IsNull(d.bossId, "no boss phases until her full fight is built");
+            CollectionAssert.IsEmpty(d.abilities);
+            Assert.AreEqual(Akari.Id, d.partSet);
+            Assert.Greater(d.MaxHealth(), CharacterCatalog.Get(Kasane.Id).MaxHealth(), "she outlasts the sub-boss before her");
         }
 
         // ---------------------------------------------------------------- CampaignView model
 
         [Test]
-        public void Campaign_view_shows_Act_II_slots_and_Akaris_card_record_and_coming_soon_state()
+        public void Campaign_view_shows_Act_II_slots_and_Akaris_card_with_a_Fight_action()
         {
             var s = InterludeCleared();
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
+                GameRules.CompleteStage(s, id, Win());
             var v = CampaignView.Build(s, "act2", "act2.boss");
 
             Assert.AreEqual("act2", v.Chapter.Id);
             Assert.AreEqual("Act II", v.Chapter.Name);
             Assert.AreEqual("The City of Echoes", v.Chapter.Title);
             Assert.AreEqual("Where the Hollows gather", v.Chapter.Place);
-            Assert.AreEqual(ChapterState.Open, v.Chapter.State);
             Assert.AreEqual(8, v.Stages.Length);
 
             var slot = v.Stages.Last();
             Assert.AreEqual("act2.boss", slot.Id);
             Assert.AreEqual(StageKind.Boss, slot.Kind);
-            Assert.AreEqual(StageState.ComingSoon, slot.State);
-            Assert.IsTrue(slot.ComingSoon);
-            Assert.IsFalse(slot.IsNext);
+            Assert.AreEqual(StageState.Open, slot.State);
+            Assert.IsFalse(slot.ComingSoon);
+            Assert.IsTrue(slot.IsNext);
             Assert.AreEqual("Akari", slot.Label);
-            Assert.AreEqual("Coming soon", slot.TypeLine);
-            Assert.AreEqual("boss_akari", slot.CardArt);
+            Assert.AreNotEqual("Coming soon", slot.TypeLine);
             Assert.AreEqual("霧", slot.Kanji);
 
             var card = v.Card;
             Assert.AreEqual("act2.boss", card.StageId);
-            Assert.AreEqual("Akari", card.Title);
             Assert.AreEqual("Akari", card.FoeName);
             Assert.AreEqual("the Memory Blade", card.FoeTitle);
             Assert.AreEqual("Act II · Main boss", card.KindLine);
             Assert.AreEqual("akari", card.BossArt, "per-chapter boss art data names Akari");
-            Assert.AreEqual("boss_akari", card.BossCardArt);
-            Assert.IsNotNull(Ui.Tex(card.BossCardArt), "boss_akari painted texture exists in Resources");
-            Assert.AreEqual("霧", card.Kanji);
-            Assert.IsTrue(card.ComingSoon);
-            Assert.IsFalse(card.CanStart, "no Fight action");
-            Assert.AreEqual("Coming soon", card.Action);
-            Assert.AreEqual(0, card.Coins);
-            Assert.AreEqual(0, card.Gems);
-            Assert.IsEmpty(card.Spoils);
-
-            // Even in dev mode, Akari's card remains Coming soon and cannot be started.
-            var devCard = CampaignView.Build(GameRules.SetDevMode(Fresh(), true), "act2", "act2.boss").Card;
-            Assert.IsTrue(devCard.ComingSoon);
-            Assert.IsFalse(devCard.CanStart);
-            Assert.AreEqual("Coming soon", devCard.Action);
+            Assert.IsFalse(card.ComingSoon);
+            Assert.IsTrue(card.CanStart);
+            Assert.AreEqual("Fight", card.Action);
+            Assert.Greater(card.Coins, 0, "her first clear pays");
         }
 
         // ---------------------------------------------------------------- save round-trip & normalisation
 
         [Test]
-        public void Save_round_trip_keeps_the_roads_and_Kasane_and_rejects_Akari_clears()
+        public void Save_round_trip_keeps_Act_II_clears_including_Akari()
         {
             var s = InterludeCleared();
-            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
-                GameRules.CompleteStage(s, id, Win());
-            // Tampered clear/defeat on Akari must never survive normalisation.
-            s.cleared["act2.boss"] = true;
-            s.defeated["act2.boss"] = 1;
+            var ids = new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" };
+            foreach (var id in ids) GameRules.CompleteStage(s, id, Win());
 
             var back = GameRules.NormalizeSave(GameRules.OpenSave(SaveSerializer.Serialize(s)).Save);
-            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
+            foreach (var id in ids)
             {
                 Assert.IsTrue(GameRules.IsStageComplete(back, id), id + " cleared kept");
                 Assert.AreEqual(1, GameRules.DefeatedCount(back, id), id + " defeated kept");
             }
-            Assert.IsFalse(back.cleared.ContainsKey("act2.boss"), "Akari can never be cleared via save");
-            Assert.IsFalse(back.defeated.ContainsKey("act2.boss"), "Akari can never be defeated via save");
-            Assert.IsFalse(GameRules.IsStageComplete(back, "act2.boss"));
         }
     }
 }

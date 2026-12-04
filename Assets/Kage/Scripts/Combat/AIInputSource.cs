@@ -142,7 +142,8 @@ namespace Kage
             if (Style != null && !self.Busy && StyleCanReact) StyleRules(self, opp, dist, everyFrame: true);
 
             // chase a launch: jump-cancel the launcher and follow with an air attack
-            if (self.IsAttacking && self.moveHit && self.move.jumpCancelFrom >= 0 && self.moveFrame >= self.move.jumpCancelFrom - 2 && _plan.Count == 0)
+            bool followUps = Style == null || Style.SharedFollowUps;
+            if (followUps && self.IsAttacking && self.moveHit && self.move.jumpCancelFrom >= 0 && self.moveFrame >= self.move.jumpCancelFrom - 2 && _plan.Count == 0)
             {
                 if (R() < Mathf.Lerp(0.3f, 0.9f, Level))
                 {
@@ -155,7 +156,7 @@ namespace Kage
             }
 
             // continue combos on confirmed hits
-            if (self.IsAttacking && self.moveHit && self.move.chain.Count > 0 && self.moveFrame >= self.move.cancelFrom - 3 && ChainRoll())
+            if (followUps && self.IsAttacking && self.moveHit && self.move.chain.Count > 0 && self.moveFrame >= self.move.cancelFrom - 3 && ChainRoll())
             {
                 var keys = new List<Btn>(self.move.chain.Keys);
                 if (!Profiled) keys.RemoveAll(k => self.move.chain[k] != null && self.move.chain[k].profiledOnly);     // the legacy AI's chains stay as they were

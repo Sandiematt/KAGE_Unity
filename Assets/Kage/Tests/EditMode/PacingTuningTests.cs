@@ -24,6 +24,7 @@ namespace Kage.Tests
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
             { "tsugumi", 1.40f }, { "sayo", 1.42f }, { "utsushi", 1.53f }, { "kasane", 1.55f },      // the Act II ladder's health rungs (SAN-162)
+            { "akari", 1.6f },      // her small fight: a rung above Kasane (not in JsTables, so not in Foes; AkariFightTests and Act2StretchesTests check her)
         };
 
         static readonly string[] Foes =

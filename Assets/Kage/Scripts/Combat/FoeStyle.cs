@@ -62,6 +62,12 @@ namespace Kage
 
         /// <summary>Whether an every-frame rule can interrupt a standalone walk or wait in this style.</summary>
         public virtual bool ReactDuringFootwork => false;
+
+        /// <summary>
+        /// Whether the shared AI's own follow-ups after a hit run for this style: the jump after a launcher into an air attack, and the next link of
+        /// a chain pressed on a confirmed hit. False keeps a style's strings to exactly the presses its rules make.
+        /// </summary>
+        public virtual bool SharedFollowUps => true;
     }
 
     /// <summary>
@@ -190,6 +196,7 @@ namespace Kage
             [Sayo.Id] = () => new SayoStyle(),
             [Tsugumi.Id] = () => new TsugumiStyle(),
             [Kasane.Id] = () => new KasaneStyle(),
+            [Akari.Id] = () => new AkariStyle(),
         };
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;

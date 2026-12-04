@@ -302,8 +302,8 @@ namespace Kage.Rules
                 },
             },
             // Act II (SAN-161): four stretches in the City of Echoes matching JS 10-data.js (lengths, encounter positions, gates, waves and
-            // prop layouts without the looping-street seam glitch or the teacups clue), followed by Akari's "Coming soon" slot. Each sub-boss
-            // ticket inserts its own stage (act2.sub1..act2.sub4) between the stretches later, keeping JS order.
+            // prop layouts without the looping-street seam glitch or the teacups clue), the sub-bosses between them in JS order, and Akari,
+            // the Act II boss, once a "Coming soon" slot and now a small fight (Akari.Def: her painted look and a short scythe pattern).
             new CampaignChapter
             {
                 Id = "act2", Name = "Act II", Title = "The City of Echoes", Place = "Where the Hollows gather", Diff = 2, BossArt = "akari",
@@ -408,7 +408,6 @@ namespace Kage.Rules
                     {
                         Id = "act2.boss", Kind = StageKind.Boss, Name = "Akari", Location = Location.CityOfEchoes,
                         Enemy = "akari", Foe = "Akari", FoeTitle = "the Memory Blade", Kanji = "霧",
-                        ComingSoon = true,
                     },
                 },
             },

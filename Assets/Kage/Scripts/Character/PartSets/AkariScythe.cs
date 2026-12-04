@@ -58,7 +58,16 @@ namespace Kage
                 foreach (var h in f.move.hits) if (h.from <= f.moveFrame + 2 && h.from > hit.from) hit = h;
                 t = (f.moveFrame - hit.from) / 60f + .045f;
                 swing = t >= 0f;
-                next = hit.strikeVector switch
+                // a blow with no strike vector of its own (the katana set's) is drawn by the cut it is: Rising Moon rises, Kage Cleave
+                // chops, Poised Fang thrusts, the rest sweep
+                var vector = hit.strikeVector != StrikeVector.Auto ? hit.strikeVector : f.move.id switch
+                {
+                    "risingMoon" => StrikeVector.Upward,
+                    "cleave" => StrikeVector.HighOverhead,
+                    "tameCut" => StrikeVector.Thrust,
+                    _ => StrikeVector.Mid
+                };
+                next = vector switch
                 {
                     StrikeVector.Thrust => swing ? Thrust : Low,
                     StrikeVector.HighOverhead => swing ? Chop : Raise,
