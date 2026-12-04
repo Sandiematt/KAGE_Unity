@@ -6,15 +6,23 @@ namespace Kage
     public readonly struct AngleSpring
     {
         public readonly float root, tip, damping, wave, tipGain, hz, drag, dragLimit, bendLimit, phase, gravity, inertia;
+        /// <summary>
+        /// Ties a seam to the other seams of the same piece (Akari's two hair chains): <c>couple</c> springs each link's turn off its
+        /// painted direction toward the seams' mean, and <c>spread</c> (radians) caps how far it may stray from that mean, so the
+        /// piece fans but never splits. Zero leaves the seam free.
+        /// </summary>
+        public readonly float couple, spread;
         public readonly Vector2 thighWeights;
 
         public AngleSpring(float root, float tip, float damping, float wave, float tipGain, float hz,
-            float drag, float dragLimit, float bendLimit, float phase, float gravity, float inertia, float near = 0f, float far = 0f)
+            float drag, float dragLimit, float bendLimit, float phase, float gravity, float inertia, float near = 0f, float far = 0f,
+            float couple = 0f, float spread = 0f)
         {
             this.root = root; this.tip = tip; this.damping = damping;
             this.wave = wave; this.tipGain = tipGain; this.hz = hz; this.phase = phase;
             this.drag = drag; this.dragLimit = dragLimit; this.bendLimit = bendLimit;
             this.gravity = gravity; this.inertia = inertia;
+            this.couple = couple; this.spread = spread;
             thighWeights = new Vector2(near, far);
         }
     }
@@ -76,6 +84,7 @@ namespace Kage
                         // Change the resting side without giving a stationary link a
                         // half-revolution of spring energy. Spin stays in world axes.
                         chain.angle[j] = Mathf.PI - chain.angle[j];
+                        chain.dev[j] = -chain.dev[j];
                     }
                 _turnLeft = TurnTime;
             }
@@ -118,6 +127,22 @@ namespace Kage
             }
         }
 
+        // The mean turn of link j across the piece's other seams (their latest values), for coupled seams.
+        bool Shared(int self, int j, out float mean)
+        {
+            mean = 0f;
+            int n = 0;
+            for (int o = 0; o < _c.Length; o++)
+            {
+                if (o == self || _c[o].dev == null || j >= _c[o].dev.Length) continue;
+                mean += _c[o].dev[j];
+                n++;
+            }
+            if (n == 0) return false;
+            mean = (mean + _c[self].dev[j]) / (n + 1);
+            return true;
+        }
+
         static float Difference(float a, float b) => Mathf.DeltaAngle(a * Mathf.Rad2Deg, b * Mathf.Rad2Deg) * Mathf.Deg2Rad;
         static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
 
@@ -149,6 +174,7 @@ namespace Kage
                 for (int sub = 0; sub < steps; sub++)
                 {
                     float parentBend = facing * Mathf.Clamp(Vector2.Dot(thighs, feel.thighWeights), -.8f, .8f);
+                    float follow = parentBend;   // the leg-follow share: coupled seams compare their turns without it
                     for (int j = 0; j < links; j++)
                     {
                         float u = j / (float)Mathf.Max(1, links - 1);
@@ -161,7 +187,7 @@ namespace Kage
                         float wave = facing * feel.wave * Mathf.Lerp(1f, feel.tipGain, u) * gust *
                             Mathf.Sin(2f * Mathf.PI * feel.hz * _time - .7f * j + feel.phase);
                         float target = rest + wave + drag;
-                        if (!_anglesReady && sub == 0) { c.angle[j] = rest; c.spin[j] = 0f; }
+                        if (!_anglesReady && sub == 0) { c.angle[j] = rest; c.spin[j] = 0f; c.dev[j] = parentBend - follow; }
                         if (sub == 0)
                             c.spin[j] += Cross(axis, impulse) * Mathf.Lerp(.25f, 1f, Mathf.Pow(u, _pendingTipBias));
                         // Angular acceleration of the free link. Both vectors and its current
@@ -170,10 +196,20 @@ namespace Kage
                         Vector2 force = Vector2.down * (9.81f * feel.gravity) - acceleration * feel.inertia;
                         float torque = Cross(lever, force) * Mathf.Lerp(.45f, 1f, u);
                         float stiffness = Mathf.Lerp(feel.root, feel.tip, u);
+                        float mean = 0f;
+                        bool tied = feel.couple > 0f && Shared(k, j, out mean);
+                        if (tied) torque += feel.couple * stiffness * (mean - c.dev[j]);
                         c.spin[j] += (torque + stiffness * Difference(c.angle[j], target)
                             - 2f * feel.damping * Mathf.Sqrt(stiffness) * c.spin[j]) * h;
                         float offset = Difference(rest, c.angle[j] + c.spin[j] * h);
                         float bend = Mathf.Clamp(offset, -feel.bendLimit, feel.bendLimit);
+                        if (tied && feel.spread > 0f)
+                        {
+                            // the link's whole turn off its painted direction stays within `spread` of the piece's mean
+                            float own = parentBend - follow;
+                            float whole = Mathf.Clamp(own + bend, mean - feel.spread, mean + feel.spread) - own;
+                            if (whole != bend) { bend = whole; c.spin[j] *= .5f; }
+                        }
                         if (offset != bend) c.spin[j] *= .5f;
                         float angle = rest + bend;
                         var next = c.p[j] + length * new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
@@ -188,6 +224,7 @@ namespace Kage
                         c.p[j+1] = next;
                         c.angle[j] = angle;
                         parentBend = Difference(bind, angle);
+                        c.dev[j] = parentBend - follow;
                     }
                 }
             }

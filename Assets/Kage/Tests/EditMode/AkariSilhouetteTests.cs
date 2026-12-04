@@ -87,7 +87,10 @@ namespace Kage.Tests
                             {
                                 Vector2 point = new(x + .5f, y + .5f);
                                 float t = Mathf.Clamp01(Vector2.Dot(point - from, ray) / Mathf.Max(.00001f, ray.sqrMagnitude));
-                                if ((point - from - ray*t).sqrMagnitude > width*width) continue;
+                                // as in CheckFill, the outermost half pixel of the span is left to the
+                                // rasteriser: a panel's silhouette edge passing the rim is not a crack
+                                float inner = Mathf.Max(.5f, width - .5f);
+                                if ((point - from - ray*t).sqrMagnitude > inner*inner) continue;
                                 int i = y*Size + x;
                                 if (Background(pixels[i]))
                                     Assert.Fail($"{pose}: {a}/{b} {(exterior[i] ? "open seam" : "enclosed background")} at {x},{y}");
@@ -113,11 +116,11 @@ namespace Kage.Tests
                     }
                 }
 
-                void Step(Pose pose, Vector2 v, int frames)
+                void Step(Pose pose, Vector2 v, int frames, int firstFrame = 0)
                 {
                     for (int i = 0; i < frames; i++)
                     {
-                        fighter.moveFrame = i;
+                        fighter.moveFrame = firstFrame + i;
                         rig.Apply(pose);
                         rig.Secondary(1f / 60f, v);
                     }
@@ -131,9 +134,15 @@ namespace Kage.Tests
                 Step(PoseLib.JumpApex(), Vector2.zero, 6); Inspect("apex");
                 fighter.state = FState.Attack;
                 Step(PoseLib.Crouch(), Vector2.zero, 15); Inspect("sweep");
-                fighter.state = FState.Idle;
+                // Facing is locked through a move's blows and may flip in its recovery
+                // (Fighter.FacingLocked): play the sweep past its last blow, turn while still
+                // crouched, then rise into the stance.
+                Step(PoseLib.Crouch(), Vector2.zero, 4, 15);
                 rig.SetFacing(-1f, true);
-                Step(PoseLib.Stance(), Vector2.zero, 3); Inspect("turn");
+                Step(PoseLib.Crouch(), Vector2.zero, 3, 19); Inspect("turn");
+                fighter.state = FState.Idle;
+                // a second after the turn the hair and coat have swung through their widest arc
+                Step(PoseLib.Stance(), Vector2.zero, 60); Inspect("turn settled");
                 cam.targetTexture = null;
             }
             finally
@@ -170,7 +179,20 @@ namespace Kage.Tests
                             inside = !inside;
                         a = b;
                     }
-                    if (inside) Assert.Fail($"{pose}: enclosed background inside {part} at {x},{y}");
+                    if (!inside) continue;
+                    // A pixel centre within half a pixel of the painted edge is decided by the
+                    // rasteriser's tie and sub-pixel snapping rules (a hair-thin spike of an
+                    // outline), not by a seam; a real gap is wider than that.
+                    float edge = float.MaxValue;
+                    a = vertices[first+count-1];
+                    for (int i = first; i < first+count; i++)
+                    {
+                        Vector2 b = vertices[i], ab = b - a, p = new(px, py);
+                        float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-8f, ab.sqrMagnitude));
+                        edge = Mathf.Min(edge, (p - a - ab*t).sqrMagnitude);
+                        a = b;
+                    }
+                    if (edge > .25f) Assert.Fail($"{pose}: enclosed background inside {part} at {x},{y}");
                 }
         }
 

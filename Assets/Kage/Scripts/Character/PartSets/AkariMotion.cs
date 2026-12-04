@@ -46,6 +46,11 @@ namespace Kage
             ("blade_big",426,260,28,0,1)
         };
 
+        // Her idle lean in the game, taken out so the painting's own upright stance reads as her neutral
+        // (art.js AK_ART_LEAN0; the JS idle spine is upright, the shared Unity stance leans the hips and chest forward).
+        static readonly Pose Neutral = PoseLib.Stance();
+        static float Lean(Pose p, B b) => p.a[(int)b] - Neutral.a[(int)b];
+
         Vector2 Art(int x, int y) => map(new Vector2(x,y));
         Vector2 Joint(B b) => rig.transform.InverseTransformPoint(rig.Bone(b).position);
 
@@ -143,7 +148,7 @@ namespace Kage
             float targetPace = fighter != null && fighter.state == FState.Run ? Mathf.Clamp01(Mathf.Abs(velocity.x) / 4.6f) : 0f;
             pace = Mathf.Lerp(pace, targetPace, 1f - Mathf.Exp(-12f * dt));
             float breath = Mathf.Sin(time * 1.7f) * (1f - pace);
-            float roll = pose.a[(int)B.Hips] - 2f * pace;
+            float roll = Lean(pose, B.Hips) - 2f * pace;
             var displacement = Joint(B.Hips) - rig.def.pivot[(int)B.Hips];
             // Offset the shared crouched guard to the painting's straight-legged neutral.
             // The twice-per-cycle compression already in the gameplay gait drives the bob.
@@ -154,8 +159,8 @@ namespace Kage
             float drop = Mathf.Max(ContactDrop(B.LegNU,B.LegNL,B.FootN,nearFoot),
                 ContactDrop(B.LegFU,B.LegFL,B.FootF,farFoot));
             if (drop > 0f) hips.Set(hips.position - Vector2.up * drop, hips.turn);
-            chest.Set(hips.Carry(chest.bind), roll + pose.a[(int)B.Chest] - lunge - 5.7f * pace + .69f * breath);
-            head.Set(chest.Carry(head.bind), chest.turn + .8f * (pose.a[(int)B.Neck] + pose.a[(int)B.Head]) + .5f*lunge);
+            chest.Set(hips.Carry(chest.bind), roll + Lean(pose, B.Chest) - lunge - 5.7f * pace + .69f * breath);
+            head.Set(chest.Carry(head.bind), chest.turn + .8f * (Lean(pose, B.Neck) + Lean(pose, B.Head)) + .5f*lunge);
 
             float near = Leg(B.LegNU,B.LegNL,B.FootN,nearFoot);
             float far = Leg(B.LegFU,B.LegFL,B.FootF,farFoot);

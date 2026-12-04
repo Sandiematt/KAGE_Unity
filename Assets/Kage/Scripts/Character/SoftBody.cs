@@ -583,7 +583,7 @@ namespace Kage
         {
             public Vector2[] rest;
             public float[] restAng;
-            public float[] angle, spin;     // optional angular solver, radians in facing space
+            public float[] angle, spin, dev; // optional angular solver: world angle, spin, and the link's turn off its painted direction
             public float[] segLen;      // cached per-tick world segment lengths
             public Vector2[] p, prev;
             public Vector2[] local;
@@ -628,6 +628,7 @@ namespace Kage
                     rest = r,
                     angle = springs == null ? null : new float[r.Length - 1],
                     spin = springs == null ? null : new float[r.Length - 1],
+                    dev = springs == null ? null : new float[r.Length - 1],
                     restAng = new float[r.Length - 1],
                     segLen = new float[r.Length - 1],
                     p = new Vector2[r.Length],
