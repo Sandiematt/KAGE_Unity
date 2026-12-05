@@ -4,19 +4,39 @@ using static Kage.SubBossDrawing;
 
 namespace Kage
 {
-    /// <summary>A light courier's silhouette in bind space: ash haori, satchel, bob and the flat Hakobi-gasa hung with memory vials.</summary>
+    /// <summary>A sweeping pale travelling coat, violet sash, dark bob and lacquer Hakobi-gasa with two memory vials.</summary>
     public sealed class TsugumiPartSet : IPartSet
     {
         public string Id => Tsugumi.Id;
 
         public RigDef Build(CharacterDef c)
         {
-            var ash = new Tone(TsugumiPalette.AshDeep, TsugumiPalette.Ash, TsugumiPalette.AshLit);
+            var ash = Paint("413848", "AB9FAF", "E7DCE7");
             var wraps = Paint("17141D", "2D2834", "594D65");
             var leather = Paint("100D12", "241D28", "503D50");
             var accent = TsugumiPalette.Accent;
             var a = new SubBossDrawing("TSUGUMI", 0.86f, TsugumiPalette.Rim, accent, ash, wraps);
             a.Figure();
+            var lining = Paint("24192F", "50335F", "9470AB");
+            a.Drape("CourierCoatBack", B.Chest, Slot.Pelvis - 1, 916, 246, SoftPresets.Cape,
+                Path(884,229).QuadTo(929,217,944,271).CubicTo(946,373,957,473,1037,569)
+                    .QuadTo(1003,581,968,563).QuadTo(939,538,923,499).QuadTo(930,550,955,593)
+                    .CubicTo(865,573,884,418,871,309).QuadTo(867,260,884,229).Bind(), ash,
+                Mark(lining.mid, Path(925,358).CubicTo(931,459,958,526,1007,559).QuadTo(959,538,933,475).Bind()),
+                Stroke(ash.lit,4,931,310,925,453,987,548));
+            a.Drape("CourierSash", B.Chest, 0, 888,234, SoftPresets.Strip,
+                Path(874,221).CubicTo(932,201,976,252,1023,240).QuadTo(1068,230,1092,205)
+                    .CubicTo(1071,264,1014,282,974,264).QuadTo(923,241,884,246).Bind(), lining,
+                Stroke(lining.lit,3,920,229,997,281,1075,227));
+            a.Drape("CourierFrontHem", B.Hips, Slot.FrontPlates, 851,409, SoftPresets.Tails,
+                Path(818,394).QuadTo(863,410,891,399).QuadTo(880,466,885,527)
+                    .QuadTo(862,565,811,597).QuadTo(836,526,814,467).QuadTo(804,427,818,394).Bind(), ash,
+                Mark(lining.mid, Path(822,470).QuadTo(843,533,822,577).QuadTo(850,549,858,526).Bind()),
+                Stroke(ash.lit,4,828,423,850,482,833,546));
+            a.Piece("CourierSleeve", B.ArmNU, Slot.NearArm + 1,
+                Path(888,247).QuadTo(916,231,937,261).QuadTo(943,307,955,333)
+                    .QuadTo(939,351,910,348).QuadTo(886,316,880,282).QuadTo(877,261,888,247).Bind(), ash,
+                Stroke(lining.lit,6,909,339,934,345,951,332));
             a.rig.scarfBack = accent;
             a.Face(TsugumiPalette.Eye, 844, 175, 46, new HollowAnimeBody.Profile
             {
@@ -32,14 +52,11 @@ namespace Kage
                     .QuadTo(907, 352, 920, 401).QuadTo(872, 422, 817, 397)
                     .QuadTo(832, 363, 810, 309).QuadTo(796, 258, 835, 220).Bind(), ash,
                 Mark(wraps.shade, Curve(834, 228, 870, 246, 860, 300, 835, 365, 818, 386, 818, 290)),
-                Stroke(ash.lit, 8, 844, 225, 876, 256, 824, 390),
+                Stroke(ash.lit, 4, 844, 225, 876, 256, 824, 390),
                 Stroke(wraps.lit, 3, 849, 234, 869, 266, 833, 378),
                 Stroke(accent, 3, 850, 292, 841, 305, 829, 300),
                 Stroke(accent, 2, 843, 302, 845, 310, 839, 319),
-                Mark(accent, Oval(843, 302, 4, 3)),
-                Mark(wraps.lit, Oval(883, 289, 2, 1.5f)),
-                Mark(wraps.lit, Oval(892, 322, 2, 1.5f)),
-                Mark(wraps.lit, Oval(868, 362, 2, 1.5f)));
+                Mark(accent, Oval(843, 302, 4, 3)));
             a.Piece("SatchelStrap", B.Chest, Slot.TorsoTrim,
                 Path(887, 223).LineTo(901, 229).QuadTo(879, 321, 833, 399)
                     .LineTo(822, 395).QuadTo(867, 312, 887, 223).Bind(), leather,
@@ -52,7 +69,7 @@ namespace Kage
 
             a.Piece("CourierBob", B.Head, Slot.HeadTop - 1,
                 Path(824, 140).QuadTo(856, 124, 881, 153).QuadTo(902, 184, 886, 226)
-                    .LineTo(876, 217).LineTo(869, 230).LineTo(853, 209).QuadTo(850, 172, 824, 156).Bind(), ash,
+                    .LineTo(876, 217).LineTo(869, 230).LineTo(853, 209).QuadTo(850, 172, 824, 156).Bind(), leather,
                 Stroke(wraps.lit, 4, 855, 144, 894, 166, 878, 211));
             var brim = Paint("0C0B0E", "19171D", "302C38");
             a.Piece("HakobiGasa", B.Head, Slot.HeadTop,
@@ -69,7 +86,7 @@ namespace Kage
                 Band(2.5f, QuadXy(Frame.Ref, 866, 153, 866, 214, 828, 218)), cord);
 
             var glass = Paint("2E2445", "615384", "C9B4FF");
-            var vialPositions = new[] { 742f, 772f, 934f };      // the front two clear of her eye under the brim
+            var vialPositions = new[] { 742f, 934f }; // Two large accents; keep the face and hat silhouette clear.
             for (int i = 0; i < vialPositions.Length; i++)
             {
                 float x = vialPositions[i], y = 155f + i * 2f;

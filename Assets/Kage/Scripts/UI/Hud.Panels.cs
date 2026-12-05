@@ -188,8 +188,8 @@ namespace Kage
             float bodyH = right ? HudLayoutRects.FoeBodyH : HudLayoutRects.KageBodyH, by = (Medal - bodyH) / 2f;
             var body = Ui.Node(root, "Body", bodyX, by, BodyW, bodyH);
             var al = right ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
-            p.name = Lbl(body, "", UiFont.Teko, 25, NameCream, right ? 0f : 0f, 0f, BodyW, 24.8f, al, 3.5f);
-            p.sub = Lbl(body, "", UiFont.Teko, 15, Gold, 0f, 0f, 200f, 24.8f, al, 2.7f);
+            p.name = Lbl(body, "", UiFont.Title, 21, NameCream, 0f, 0f, BodyW, 24.8f, al);
+            p.sub = Lbl(body, "", UiFont.Body, 17, Gold, 0f, 0f, 200f, 24.8f, al);
 
             // health: value beside a slanted track with its bone-coloured trail
             float trackX = right ? ValW + ValGap : 0f, valX = right ? 0f : TrackW + ValGap;
@@ -347,10 +347,9 @@ namespace Kage
             {
                 p.shownName = v.Name; p.shownSub = sub;
                 p.name.text = (v.Name ?? "").ToUpperInvariant();
-                p.sub.text = (sub ?? "").ToUpperInvariant();
-                float nameW = p.name.preferredWidth + 3.5f * (p.name.text.Length) + 2f;
-                float subW = p.sub.preferredWidth + 2.7f * p.sub.text.Length + 2f;
-                var nr = p.name.rectTransform;
+                p.sub.text = sub ?? "";
+                float nameW = p.name.preferredWidth + 2f;
+                float subW = p.sub.preferredWidth + 2f;
                 var sr = p.sub.rectTransform;
                 // baseline alignment: the small word sits a touch lower than the name's centre
                 if (p.right)

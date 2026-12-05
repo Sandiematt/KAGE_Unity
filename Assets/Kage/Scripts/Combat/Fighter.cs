@@ -177,7 +177,7 @@ namespace Kage
         {
             Character = c;
             // Contact radii are world metres. Bone transforms already scale their centres and reach.
-            _contactScale = SubBossTier.For(c.id) != null ? c.bodyScale : 1f;
+            _contactScale = c.scaleContactRadii ? c.bodyScale : 1f;
             Setup(c.displayName, d, sortBase, c.colors.main, c.colors.core, c.colors.dark);
             Mass = c.mass;
             isPlayer = c.IsPlayer;
@@ -259,6 +259,7 @@ namespace Kage
             _decaySource = null;
             _decayFrames = 0;
             ResetAscendantHooks();              // a phase entry or escape queued last round is dropped (Fighter.Ascendant.cs)
+            ResetStatus();                      // no poison or lotus bind carries into a new round (Fighter.Status.cs)
             Phases?.Reset();                    // a boss starts again from its first phase (SAN-102)
             SetFacing(face, true);
             move = null;
@@ -353,6 +354,8 @@ namespace Kage
             if (state == FState.KO) return;
             var inp = _inp;
             _inp = default;
+            StatusTick(ref inp);     // poison, and a lotus bind that holds the fighter and eats its input (Fighter.Status.cs)
+            if (state == FState.KO) return;
             stateFrame++;
             _bufferAge++;
             TurnTick();

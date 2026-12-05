@@ -37,6 +37,14 @@ namespace Kage
         public static Material SoftAdditive => _softAdd != null ? _softAdd : (_softAdd = MakeMat(BlendMode.SrcAlpha, BlendMode.One, "Kage Soft Additive", SoftDot));
         public static Material SoftAlpha => _softAlpha != null ? _softAlpha : (_softAlpha = MakeMat(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Soft Alpha", SoftDot));
 
+        static readonly Dictionary<Texture, Material> _textured = new();
+        /// <summary>The alpha-blended material for parts painted on <paramref name="tex"/> (one per texture: Akari's PSB atlas).</summary>
+        public static Material Textured(Texture tex)
+        {
+            if (_textured.TryGetValue(tex, out var m) && m != null) return m;
+            return _textured[tex] = MakeMat(BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha, "Kage Painted " + tex.name, tex);
+        }
+
         public static Material MakeMat(BlendMode src, BlendMode dst, string name, Texture tex)
         {
             var m = new Material(Shader) { name = name, renderQueue = 3000 };
@@ -261,6 +269,8 @@ namespace Kage
             var m = new Mesh { name = name, indexFormat = src.indexFormat };
             m.SetVertices(v);
             m.SetColors(src.colors);
+            var uv = src.uv;
+            if (uv.Length == v.Length) m.SetUVs(0, uv);   // a painted (textured) part keeps its UVs
             m.SetTriangles(src.triangles, 0);
             m.RecalculateBounds();
             return m;

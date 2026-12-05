@@ -6,11 +6,13 @@ namespace Kage
     public static class Kasane
     {
         public const string Id = "kasane";
+        public const float BodyScale = 1.36f;
         public const string WeaponId = "ledger_kusari";
 
         public static CharacterDef Def()
         {
             var d = CharacterDef.FromJs(Id);
+            d.bodyScale = BodyScale;
             d.partSet = Id;
             d.family = WeaponFamilies.Chain;
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;

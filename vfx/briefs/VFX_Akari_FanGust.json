@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_FanGust",
+  "role": "Petal and tornado release",
+  "style": "Stylized ink and crimson blossom",
+  "dominant_shape": "Two broken wind strokes peel apart and scatter flecks from the fan.",
+  "palette": {
+    "core": [
+      255,
+      225,
+      239
+    ],
+    "body": [
+      241,
+      52,
+      129
+    ],
+    "dark": [
+      88,
+      21,
+      55
+    ],
+    "matter": [
+      163,
+      75,
+      111
+    ]
+  },
+  "delivery": {
+    "kind": "self"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "snap",
+      "expect": "A small pink glint catches the fan edge."
+    },
+    {
+      "frame": 9,
+      "name": "gust",
+      "expect": "Two swept strokes separate around an open centre."
+    },
+    {
+      "frame": 24,
+      "name": "drift",
+      "expect": "Loose plum flakes coast past the edge."
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Fan pivot",
+      "role": "release",
+      "primitive": "flash",
+      "exit": "Gone by frame 6"
+    },
+    {
+      "name": "1:Leading brush",
+      "role": "body",
+      "primitive": "wisps",
+      "exit": "Gone by frame 20"
+    },
+    {
+      "name": "2:Crosswind",
+      "role": "counterstroke",
+      "primitive": "wisps",
+      "exit": "Gone by frame 24"
+    },
+    {
+      "name": "3:Loose flakes",
+      "role": "residue",
+      "primitive": "debris",
+      "exit": "Gone by frame 32"
+    },
+    {
+      "name": "4:Unfurling edge",
+      "role": "silhouette at combat distance",
+      "primitive": "swept painted crescent",
+      "exit": "Gone by frame 18"
+    }
+  ],
+  "acceptance": [
+    "A small pink glint catches the fan edge.",
+    "Two swept strokes separate around an open centre.",
+    "Loose plum flakes coast past the edge."
+  ],
+  "avoid": [
+    "Filling the gaps between attacks with persistent light"
+  ]
+}

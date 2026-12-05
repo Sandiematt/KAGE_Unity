@@ -118,7 +118,7 @@ namespace Kage
                 if (wait > 0) Enqueue(wait, 0, 0, Btn.None);
                 Backflip(cornered);                                     // the back step (a flat invulnerable slide back); cornered, the slide forward out of the corner
             }
-            else if (dist < t.closeReach + 0.1f && R() < Aggression(self) * t.tradeChance * attackRate)
+            else if (SharedPresses && dist < t.closeReach + 0.1f && R() < Aggression(self) * t.tradeChance * attackRate)
             {
                 _plan.Clear(); _curLeft = 0;
                 Enqueue(2, 0, 0, Btn.P);                                // trade with a quick punch
@@ -211,7 +211,7 @@ namespace Kage
             if (self.ParriesMade == _parriesSeen) return false;
             _parriesSeen = self.ParriesMade;
             var answer = Style?.AfterParry(View(self, self.opponent, dist));
-            if (answer == null && R() >= T.answerChance) return false;
+            if (answer == null && (!SharedPresses || R() >= T.answerChance)) return false;
             _plan.Clear(); _curLeft = 0; _think = 0;
             _guardFrames = 0; _parryTry = false; ParryAttempt = false; _parryWait = 0; _stance = false; _stanceRepress = 0;
             if (answer != null)
@@ -248,6 +248,7 @@ namespace Kage
         /// <summary>A punch up close, the weapon from the middle; false when out of reach.</summary>
         bool QuickAttack(float dist)
         {
+            if (!SharedPresses) return false;
             if (dist < 0.85f) Enqueue(2, 0, 0, Btn.P);
             else if (dist < 1.3f) Enqueue(2, 0, 0, Btn.S);
             else return false;

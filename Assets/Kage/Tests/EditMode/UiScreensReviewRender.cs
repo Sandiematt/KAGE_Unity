@@ -115,7 +115,7 @@ namespace Kage.Tests
         static readonly string[] Names =
         {
             "title", "title_dev", "title_done", "settings", "settings_dev", "confirm", "controls", "records", "records_fresh", "trophies", "profile",
-            "pause_stretch", "pause_boss", "campaign", "campaign_sub", "campaign_boss", "campaign_card", "campaign_locked", "loadout", "loadout_dev", "loadout_boss",
+            "pause_stretch", "pause_boss", "campaign", "campaign_sub", "campaign_boss", "campaign_card", "campaign_locked", "campaign_act2", "campaign_act2_card", "loadout", "loadout_dev", "loadout_boss",
             "results_win", "results_levelup", "results_loss", "stage_card", "toasts", "armory",
         };
 
@@ -172,6 +172,8 @@ namespace Kage.Tests
                 case "campaign_boss": CampaignCard(name, "act1.boss"); break;
                 case "campaign_card": CampaignCard(name, "act1.stretch2"); break;
                 case "campaign_locked": CampaignCard(name, "act1.sub2"); break;
+                case "campaign_act2": c = Open(Dev()); c.OpenCampaign(); c.SelectStage("act2.stretch1"); Shot(name, new CampaignScreen(flow, flow.Stage)); break;
+                case "campaign_act2_card": c = Open(Dev()); c.OpenCampaign(); c.SelectStage("act2.stretch2"); { var p = new CampaignScreen(flow, flow.Stage); p.Root.gameObject.SetActive(true); typeof(CampaignScreen).GetField("openCard", Any).SetValue(p, "act2.stretch2"); p.Rebuild("fight"); } Capture(name); break;
                 case "loadout": Loadout(name, MidGame(), "act1.sub1"); break;
                 case "loadout_dev": Loadout(name, Dev(), "act1.stretch3"); break;
                 case "loadout_boss": Loadout(name, Dev(), "act1.boss"); break;

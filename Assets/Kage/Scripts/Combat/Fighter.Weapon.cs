@@ -215,11 +215,14 @@ namespace Kage
             float drawn = (t - b).magnitude;
             float want = Character != null && Character.bladeLength > 0f ? Character.bladeLength : Family.bladeLength * Weapon.reach;     // a character's own blade, Raikon's painted tachi (SAN-107)
             bool polearm = Family.grip == GripPose.Polearm;
-            _bladeSet = Family.HasBlade && drawn > 0f && (polearm || Mathf.Abs(want - drawn) > 1e-3f);
+            bool ledgerSickle = WeaponId == Kasane.WeaponId;
+            _bladeSet = Family.HasBlade && drawn > 0f && (polearm || ledgerSickle || Mathf.Abs(want - drawn) > 1e-3f);
             // a polearm's line is its straight shaft (the katana's blade is drawn with a slight curve)
             Vector2 dir = polearm ? KMath.Dir(def.bladeBindAngle) : (t - b) / drawn;
             _bladeTip = _bladeSet ? b + dir * want : t;
             _bladeBase = polearm ? b - dir * 0.38f : b;
+            // Kasane's close cut can cross the defender with the grip after a vault.
+            if (ledgerSickle) _bladeBase = dir * ChainVisual.PommelEnd;
         }
 
         /// <summary>

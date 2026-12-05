@@ -611,6 +611,14 @@ namespace Kage
         public const float WindPush = 6f;
         /// <summary>When true, tilting the parent bone (knockdown/flip) softens shape matching so chains drape with gravity.</summary>
         public bool relaxOnTilt = true;
+        /// <summary>
+        /// When true the seams are driven by their own root's measured world velocity instead of the body's (a fan's hangings swing with
+        /// the hand's cut, not the hips'). A facing flip or a jump of the root (a reset, a respawn) is not a swing: that tick uses the body's.
+        /// </summary>
+        public bool followRoot;
+        Vector2 _rootAt;
+        float _rootFacing;
+        bool _rootKnown;
 
         public SoftChains(Mesh mesh, Transform bone, IList<Vector2[]> chains, ChainFeel feel, AngleSpring[] springs = null)
         {
@@ -677,6 +685,18 @@ namespace Kage
             }
         }
 
+        Vector2 RootVelocity(float dt, float facing, Vector2 body)
+        {
+            Vector2 at = _bone.TransformPoint(_c[0].rest[0]);
+            Vector2 v = body;
+            if (_rootKnown && dt > 1e-5f && facing == _rootFacing && (at - _rootAt).sqrMagnitude < .25f)
+                v = Vector2.ClampMagnitude((at - _rootAt) / dt, 12f);
+            _rootAt = at;
+            _rootFacing = facing;
+            _rootKnown = true;
+            return v;
+        }
+
         // World-space positions on the simulated seam, shared with effects sewn to the cloth.
         internal Vector2 SeamPoint(int chain, float fraction)
         {
@@ -718,6 +738,7 @@ namespace Kage
             _pendingImpulse = Vector2.zero;
             _impulseRelax = 0f;
             _wavePhase = 0f;
+            _rootKnown = false;
             _anglesReady = false;
             _turnLeft = 0f;
             _previousFacing = 0f;
@@ -726,6 +747,7 @@ namespace Kage
 
         public void Tick(float dt, float facing, Vector2 bodyVel = default, Vector2 thighTurns = default)
         {
+            if (followRoot) bodyVel = RootVelocity(dt, facing, bodyVel);
             if (_springs != null)
             {
                 TickAngles(dt, facing, bodyVel, thighTurns);

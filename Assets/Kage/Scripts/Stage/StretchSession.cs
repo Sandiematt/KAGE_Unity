@@ -64,14 +64,15 @@ namespace Kage
         /// <summary>Raised when a gate closes (true) or opens (false); the argument is the encounter's index. For the road's drawing only.</summary>
         public event Action<int, bool> GateChanged;
 
-        /// <param name="foeInput">The input source of each foe (default: an AI at <paramref name="foeLevel"/>); tests pass their own.</param>
+        /// <param name="foeInput">The input source of each foe (default: an AI at <paramref name="foeLevel"/> that knows the road's chapter, so an
+        /// Act II road's foes fight in their Act II styles, <see cref="ActTwoRoadStyles"/>); tests pass their own.</param>
         public StretchSession(FightContext ctx, FightBuilder builder, StretchData data, Fighter kage, Func<CharacterDef, IInputSource> foeInput = null, float foeLevel = 0.5f)
         {
             _ctx = ctx;
             _builder = builder;
             Data = data;
             _kage = kage;
-            _foeInput = foeInput ?? (_ => new AIInputSource { level = foeLevel });
+            _foeInput = foeInput ?? (_ => new AIInputSource { level = foeLevel, chapter = data.Chapter });
             kage.turnToWalk = true;
             ctx.LateTicks.Add(this);
             ApplyBounds();

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_FaultBloom",
+  "role": "Requiem spike eruption",
+  "style": "Stylized ink and crimson blossom",
+  "dominant_shape": "A fork of rose crystal erupts through a glowing fracture.",
+  "palette": {
+    "core": [
+      255,
+      225,
+      239
+    ],
+    "body": [
+      241,
+      52,
+      129
+    ],
+    "dark": [
+      88,
+      21,
+      55
+    ],
+    "matter": [
+      163,
+      75,
+      111
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "fracture",
+      "expect": "A narrow floor seam lights beneath the marked lane."
+    },
+    {
+      "frame": 8,
+      "name": "eruption",
+      "expect": "Unequal pointed splinters break upward in succession."
+    },
+    {
+      "frame": 28,
+      "name": "settling",
+      "expect": "Chips fall through the fading seam."
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Split seam",
+      "role": "floor fracture",
+      "primitive": "decal",
+      "exit": "Gone by frame 32"
+    },
+    {
+      "name": "1:Needle flash",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "Gone by frame 7"
+    },
+    {
+      "name": "2:Inner thorn",
+      "role": "body",
+      "primitive": "crystal",
+      "exit": "Gone by frame 24"
+    },
+    {
+      "name": "3:Broken spur",
+      "role": "secondary silhouette",
+      "primitive": "crystal",
+      "exit": "Gone by frame 22"
+    },
+    {
+      "name": "4:Ejected chips",
+      "role": "residue",
+      "primitive": "debris",
+      "exit": "Gone by frame 32"
+    }
+  ],
+  "acceptance": [
+    "A narrow floor seam lights beneath the marked lane.",
+    "Unequal pointed splinters break upward in succession.",
+    "Chips fall through the fading seam."
+  ],
+  "avoid": [
+    "Filling the gaps between attacks with persistent light"
+  ]
+}

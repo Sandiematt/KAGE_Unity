@@ -127,6 +127,7 @@ namespace Kage
             Register(Kasane.Boss());
             Register(Raikon.Boss());               // Raikon: the Lightning Ascendant's three phases and the Final Overload
             Register(Tsugumi.Boss());              // Tsugumi: Delivery and Return to Sender (SAN-163)
+            Register(Akari.Boss());                // Akari: the Crimson Blossom fans, three phases and the Thousand Petal Requiem
         }
 
         /// <summary>Adds or replaces a boss (validated).</summary>

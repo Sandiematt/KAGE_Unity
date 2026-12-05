@@ -63,6 +63,14 @@ namespace Kage
         public float knockbackTaken = 1f;
         /// <summary>Uniform scale of the whole fighter (Ronin 1.04, Raikon about 1.24).</summary>
         public float bodyScale = 1f;
+        /// <summary>Scale world-space hurt and strike radii with the posed skeleton.</summary>
+        public bool scaleContactRadii;
+        /// <summary>
+        /// Her blade blows (<see cref="HitPoint.Blade"/>, <see cref="HitPoint.BladeN"/>) also strike with the forearm that carries each blade, elbow to
+        /// wrist: for a long-armed fighter whose blades reach past a foe pressed against her (Akari, whose fans sit 1.2 m out), so a blow thrown
+        /// point-blank lands where her arm passes through him. The blade's own samples come first, so a touch of both still reads as the blade's.
+        /// </summary>
+        public bool armStrikes;
 
         // ---- look ----
         /// <summary>Id of the part set that draws this character (<see cref="CharacterCatalog.PartSet"/>).</summary>

@@ -51,6 +51,7 @@ namespace Kage
                 [Hisame.Id] = new HisameLook(),
                 [Shiden.Id] = new ShidenLook(),
                 [Raikon.Id] = new RaikonLook(),         // the Act I boss: crimson lightning on every blade path and contact, grown by phase
+                [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }
 

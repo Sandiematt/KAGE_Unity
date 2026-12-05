@@ -68,6 +68,20 @@ namespace Kage.Tests
 
         // ------------------------------------------------------------------------------------------------ the ladder
 
+        [TestCase(Tsugumi.Id, 1.26f)]
+        [TestCase(Sayo.Id, 1.29f)]
+        [TestCase(Kasane.Id, 1.36f)]
+        [TestCase(Akari.Id, 1.40f)]
+        public void Act_II_bosses_spawn_with_hurt_circles_at_their_body_scale(string id, float scale)
+        {
+            var (_, kage, boss) = Spawn(id, new StandStill(), -3f, 3f);
+            Assert.That(boss.transform.lossyScale.y / kage.transform.lossyScale.y, Is.EqualTo(scale).Within(.0001f));
+            var boxes = boss.GetComponentsInChildren<Hurtbox>();
+            Assert.That(boxes.Length, Is.EqualTo(boss.def.hurt.Count).And.Positive);
+            foreach (var box in boxes)
+                Assert.That(box.Radius, Is.EqualTo(boss.def.hurt[box.Index].radius * scale).Within(.0001f), box.name);
+        }
+
         [Test]
         public void The_ladder_is_the_four_sub_bosses_in_Act_I_order()
         {

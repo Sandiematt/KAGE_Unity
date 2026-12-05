@@ -1,31 +1,91 @@
 ﻿namespace Kage
 {
     /// <summary>
-    /// Akari, the Memory Blade (id "akari"), the Act II boss: the owner's painting cut into a rig (<see cref="AkariPartSet"/>) and a
-    /// small fight. Her numbers are the JS row (10-data.js <c>akari</c>: health 600, defence 0.1, damage ×1.05, speed ×1.12, build 1.16,
-    /// no grab), typed here because the SAN-154 export left her out of the generated tables. She plays the katana family's strikes,
-    /// which her painted scythe draws as its sweep, chop, rising cut and thrust (<see cref="AkariScythe"/>), under the heavy profile:
-    /// strings of one or two cuts at scythe range, no throws and no thrown kunai. Her full fight (docs/akari.md: three phases, chain
-    /// binds, poison, storms, petal clones and the finale) is not built, so she has no boss phases and no abilities.
+    /// Akari, the Memory Blade (id "akari"), the Act II boss: the owner's painting cut into a rig (<see cref="AkariPartSet"/>) with her two
+    /// Crimson Blossom war fans, one in each hand (<see cref="AkariFans"/>). Her numbers are the JS row (10-data.js <c>akari</c>: health 600,
+    /// defence 0.1, damage ×1.05, speed ×1.12, build 1.16, no grab), typed here because the SAN-154 export left her out of the generated tables.
+    /// Her fight is docs/akari-fans-combat.md (the revised spec): fan normals and strings, nineteen signatures, six style moves, three phases and the
+    /// Thousand Petal Requiem at 15 % (<see cref="AkariFight"/>), pressed by her style (<see cref="AkariStyle"/>). Her moves still ride the twin
+    /// family's two-handed rig; her painted fans draw them (<see cref="AkariMotion"/>).
     /// </summary>
     public static class Akari
     {
         public const string Id = "akari";
+        public const float BodyScale = 1.40f;
 
-        public static CharacterDef Def() => new()
+        public static CharacterDef Def()
         {
-            id = Id, partSet = Id, displayName = "Akari", title = "the Memory Blade",
-            bodyScale = 1.16f,
-            jsHealth = 600,
-            healthMul = HealthTuning.MulOf(Id),     // Tuning/health.json, as every foe's (SAN-110)
-            defense = .1f,
-            damageMul = 1.05f,
-            speedMul = 1.12f,
-            flags = CharacterFlags.NoGrab,
-            family = WeaponFamilies.Katana, // the katana family's visual draws nothing on her: her scythe is painted
-            bladeLength = 1.2f,             // her hit line reaches along the scythe, past a katana's 0.72 m
-            aiProfile = "heavy",
-            colors = new FighterColors(KMath.Hex("#FF66B2"), KMath.Hex("#FFB3D9"), KMath.Hex("#1D1A22")),
-        };
+            AkariFight.Register();
+            var d = new CharacterDef
+            {
+                id = Id, partSet = Id, displayName = "Akari", title = "the Memory Blade",
+                bodyScale = BodyScale,
+                scaleContactRadii = true,
+                armStrikes = true,              // her fans sit 1.2 m out: a Kage pressed against her is struck by the arm that carries the fan
+                jsHealth = 600,
+                healthMul = HealthTuning.MulOf(Id),     // Tuning/health.json, as every foe's (SAN-110)
+                defense = .1f,
+                damageMul = 1.05f,
+                speedMul = 1.12f,
+                // the spec's guard: 100 with incoming posture loss ×1.45, i.e. a bar of 100 / 1.45 at the shared fill rate
+                postureMax = 100f / 1.45f,
+                flags = CharacterFlags.NoGrab,
+                family = WeaponFamilies.Twin,   // the twin family's two-handed strikes; its blades are not drawn on her: her fans are painted
+                bladeLength = .46f,             // her hit lines reach the fans' glowing edges
+                aiProfile = "heavy",
+                colors = new FighterColors(KMath.Hex("#FF66B2"), KMath.Hex("#FFB3D9"), KMath.Hex("#1D1A22")),
+                bossId = Id,
+            };
+            foreach (var id in AkariFight.AllAbilityIds) if (!d.abilities.Contains(id)) d.abilities.Add(id);
+            return d;
+        }
+
+        /// <summary>
+        /// Her three phases and the Requiem (spec §2): I at full health, II at 66 % (Crimson Petal: the shift, then the dance signatures), III at 33 %
+        /// (Demon of Petals: the shift, then the demon's), the Requiem once at 15 %. Pools are cumulative; Lotus Prison is enabled from II (the style's
+        /// guard read throws it) and joins the style's random pool in III. Tempo (speed, cooldown, damage) per phase; her wind-ups are never
+        /// compressed (move rate 1). Each phase's opening clears what she left out and sets its palette.
+        /// </summary>
+        public static BossDef Boss()
+        {
+            AkariFight.Register();
+            var js = BossDef.FromJs(Id);
+            var b = new BossDef { id = Id, name = js?.name ?? "Akari", title = js?.title ?? "the Memory Blade", artCard = js?.artCard };
+            var p1 = new System.Collections.Generic.List<string>(AkariFight.NormalIds);
+            p1.AddRange(AkariFight.StyleIds);
+            p1.AddRange(AkariFight.PhaseISignatures);
+            var p2 = new System.Collections.Generic.List<string>(p1);
+            p2.AddRange(AkariFight.PhaseIISignatures);
+            p2.Add(AkariFight.LotusBindId);
+            var p3 = new System.Collections.Generic.List<string>(p2);
+            foreach (var id in AkariFight.PhaseIIISignatures) if (!p3.Contains(id)) p3.Add(id);
+
+            b.phases.Add(new PhaseDef { name = AkariFight.PhaseNames[0], at = 1f, abilities = p1.ToArray(), onEnter = AkariFight.EnterPhase });
+            b.phases.Add(new PhaseDef
+            {
+                name = AkariFight.PhaseNames[1], at = AkariFight.Phase2At, abilities = p2.ToArray(), enterMove = AkariFight.ShiftII, aggressive = true,
+                onEnter = AkariFight.EnterPhase,
+            });
+            b.phases.Add(new PhaseDef
+            {
+                name = AkariFight.PhaseNames[2], at = AkariFight.Phase3At, abilities = p3.ToArray(), enterMove = AkariFight.ShiftIII, aggressive = true,
+                onEnter = AkariFight.EnterPhase,
+            });
+            b.phases.Add(new PhaseDef
+            {
+                name = AkariFight.PhaseNames[3], at = AkariFight.RequiemAt, abilities = p3.ToArray(), enterMove = AkariFight.Requiem, aggressive = true,
+                onEnter = AkariFight.EnterPhase,
+            });
+            for (int i = 0; i < b.phases.Count; i++)
+            {
+                var p = b.phases[i];
+                p.speedMul = AkariFight.PhaseSpeed[i];
+                p.cooldownMul = AkariFight.PhaseCooldown[i];
+                p.damageMul = AkariFight.PhaseDamage[i];
+                p.moveRateMul = 1f;
+            }
+            b.Validate();
+            return b;
+        }
     }
 }

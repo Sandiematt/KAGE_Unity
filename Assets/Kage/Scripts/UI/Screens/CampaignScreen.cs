@@ -93,7 +93,9 @@ namespace Kage
             builtChapter = chId; builtStage = shownStage;
             chapterIndex = 0;
 
-            Backdrop(Root);
+            bool sakura = IsSakura(chId);
+            if (sakura) SakuraBackdrop(Root);
+            else Backdrop(Root);
 
             // ---- top bar ----
             UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
@@ -118,7 +120,7 @@ namespace Kage
             UiParts.Keys(Root, 40, 812, new[] { "ENTER", cardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
 
             // ---- the map ----
-            MapPanel(view, save);
+            MapPanel(view, save, sakura);
 
             // ---- the card column ----
             // a sub-boss's card shows the foe himself, live; a Coming soon boss shows her painted record; any other card puts the foe studio away
@@ -134,6 +136,9 @@ namespace Kage
                 bool withBoss = view.Card.BossArt != null && Ui.Tex("reveal_" + view.Card.BossArt) != null;
                 StageCardPanel(view, withBoss);
             }
+
+            // Act II: a few petals drift over the panels too, faint, and never take a click
+            if (sakura) SakuraFront(Root);
         }
 
         // ---------------- backdrop ----------------
@@ -143,7 +148,44 @@ namespace Kage
             Ui.Grad(p, 0, 0, 1600, 900, Ui.Sky1, Ui.Sky3, false, Ui.Sky2);
             Ui.Glow(p, 1320, 180, 420, Ui.A(Ui.Acc, 0.35f), 1.2f);
             Ui.Disc(p, 1320, 180, 130, Ui.A(Ui.Deep, 0.55f));
-            Ui.Ground2(p, new float[] { 0, 720, 140, 660, 280, 690, 420, 620, 560, 670, 720, 630, 880, 680, 1040, 620, 1200, 670, 1360, 630, 1600, 660 }, 900, Ui.Ground);
+            Ui.Ground2(p, BackdropGround, 900, Ui.Ground);
+        }
+
+        static readonly float[] BackdropGround = { 0, 720, 140, 660, 280, 690, 420, 620, 560, 670, 720, 630, 880, 680, 1040, 620, 1200, 670, 1360, 630, 1600, 660 };
+
+        // ---------------- Act II: the sakura backdrop ----------------
+
+        /// <summary>The chapter whose map wears the pink sky and falling cherry blossoms.</summary>
+        public static bool IsSakura(string chapterId) { return chapterId == "act2"; }
+
+        // a dusk-rose sky, a pale spring moon, plum ground and blossom petals
+        public static readonly Color SakuraSky1 = Ui.Hex("#a8466a"), SakuraSky2 = Ui.Hex("#d98aa5"), SakuraSky3 = Ui.Hex("#f2bccd");
+        public static readonly Color SakuraMoon = Ui.Hex("#ffe6ee"), SakuraGround = Ui.Hex("#4a1a2c");
+        public static readonly Color PetalLight = Ui.Hex("#ffd9e3"), PetalDeep = Ui.Hex("#ef8aa9");
+
+        /// <summary>
+        /// The Act II backdrop: the same layout as <see cref="Backdrop"/> (sky, moon over the right, the hill line), in cherry-blossom pink,
+        /// with petals falling behind the panels and a soft shade under the top bar so its gold and bone text still reads.
+        /// </summary>
+        static void SakuraBackdrop(Transform p)
+        {
+            Ui.Grad(p, 0, 0, 1600, 900, SakuraSky1, SakuraSky3, false, SakuraSky2);
+            UiFx.Loop(Ui.Glow(p, 1320, 180, 420, Ui.A(SakuraMoon, 0.45f), 1.2f).transform, UiAnims.WGlow(5f));
+            Ui.Disc(p, 1320, 180, 130, Ui.A(SakuraMoon, 0.55f));
+            Ui.Ground2(p, HomeKit.Hills(1600, 600, 60, 7), 900, Ui.A(Ui.Mix(SakuraGround, SakuraSky2, 0.45f), 0.55f));
+            Ui.Ground2(p, BackdropGround, 900, SakuraGround);
+            UiPetalView.Build(p, "Petals", 0, 0, 1600, 900, new PetalField(30, 1600f, 900f, PetalField.Direction.Fall), 14f, 10f, PetalLight, PetalDeep);
+            Ui.Grad(p, 0, 0, 1600, 110, Ui.PanelA(0.6f), Ui.PanelA(0f));
+        }
+
+        /// <summary>A sparse layer of larger petals over everything, faint enough to read through and with no raycasts.</summary>
+        static void SakuraFront(Transform p)
+        {
+            var v = UiPetalView.Build(p, "PetalsFront", 0, 0, 1600, 900, new PetalField(9, 1600f, 900f, PetalField.Direction.Fall), 18f, 13f, PetalLight, PetalDeep);
+            var g = v.gameObject.AddComponent<CanvasGroup>();
+            g.alpha = 0.7f;
+            g.blocksRaycasts = false;
+            g.interactable = false;
         }
 
         // ---------------- chapter rail ----------------
@@ -192,13 +234,15 @@ namespace Kage
 
         // ---------------- map ----------------
 
-        void MapPanel(CampaignView view, SaveData save)
+        void MapPanel(CampaignView view, SaveData save, bool sakura)
         {
             var map = Ui.Node(Root, "Map", MapX, MapY, 680, 736);
             if (enterMap) UiFx.In(map, UiAnims.WFade(.5f));
-            Ui.Grad(map, 0, 0, 680, 736, Ui.Mix(Ui.Acc, Ui.Sky1, 0.14f), Ui.Panel);
-            Ui.Glow(map, 520, 150, 220, Ui.A(Ui.Hot, 0.35f), 1.2f);
-            Ui.Disc(map, 520, 150, 64, Ui.A(Ui.Mix(Ui.Hot, Ui.Panel, 0.55f), 0.45f));
+            // Act II keeps the dark map panel but its dusk and moon take the pink of the sky behind
+            Color dusk = sakura ? SakuraSky1 : Ui.Acc, moon = sakura ? SakuraSky2 : Ui.Hot;
+            Ui.Grad(map, 0, 0, 680, 736, Ui.Mix(dusk, Ui.Sky1, sakura ? 0.3f : 0.14f), Ui.Panel);
+            Ui.Glow(map, 520, 150, 220, Ui.A(moon, 0.35f), 1.2f);
+            Ui.Disc(map, 520, 150, 64, Ui.A(Ui.Mix(moon, Ui.Panel, 0.55f), 0.45f));
             // the village skyline: roofs with glowing windows
             var sky = new float[] { 0, 470, 40, 470, 40, 430, 20, 430, 60, 404, 100, 430, 80, 430, 80, 470, 140, 470, 140, 410, 120, 410, 170, 376, 220, 410, 200, 410, 200, 470,
                 260, 470, 260, 440, 240, 440, 280, 414, 320, 440, 300, 440, 300, 470, 380, 470, 380, 390, 356, 390, 410, 350, 464, 390, 440, 390, 440, 470, 520, 470, 520, 432, 500, 432,

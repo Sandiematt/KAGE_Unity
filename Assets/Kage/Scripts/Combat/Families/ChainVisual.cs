@@ -13,6 +13,7 @@ namespace Kage
     public sealed class ChainVisual : IWeaponVisual
     {
         const string AnchorName = "Chain_Sickle";
+        internal const float PommelEnd = -0.19f; // Sword-bone metres along the sickle's axis
 
         /// <summary>The chain line drawn for this rig, or null when it isn't carrying a chain sickle.</summary>
         public static ChainLine LineOf(FighterRig rig) =>
@@ -56,7 +57,7 @@ namespace Kage
                 Add("Rib", 1, ledger ? KasanePartSet.Accent : Rib, PartRole.TrimDeep, Poly(u - 0.009f, -0.019f, u + 0.009f, -0.019f, u + 0.009f, 0.019f, u - 0.009f, 0.019f));
             }
             Add("Flange", 2, Flange, PartRole.Metal, Poly(0.3f, -0.04f, 0.36f, -0.03f, 0.36f, 0.03f, 0.3f, 0.04f), true);
-            Add("Ring", 1, Ring, PartRole.Metal, Poly(-0.19f, 0f, -0.165f, -0.032f, -0.12f, -0.032f, -0.1f, 0f, -0.12f, 0.032f, -0.165f, 0.032f), true);
+            Add("Ring", 1, Ring, PartRole.Metal, Poly(PommelEnd, 0f, -0.165f, -0.032f, -0.12f, -0.032f, -0.1f, 0f, -0.12f, 0.032f, -0.165f, 0.032f), true);
             Add("RingHole", 2, KMath.Hex("#0d0a10"), PartRole.Body, Poly(-0.165f, 0f, -0.152f, -0.014f, -0.13f, -0.014f, -0.12f, 0f, -0.13f, 0.014f, -0.152f, 0.014f));
 
             // the crescent: a hooked sickle blade with violet-blood inner cutting edge and back spur

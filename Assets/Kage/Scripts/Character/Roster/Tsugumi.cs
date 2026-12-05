@@ -7,10 +7,12 @@ namespace Kage
     public static class Tsugumi
     {
         public const string Id = "tsugumi";
+        public const float BodyScale = 1.26f;
 
         public static CharacterDef Def()
         {
             var d = CharacterDef.FromJs(Id);
+            d.bodyScale = BodyScale;
             d.partSet = Id;
             d.family = WeaponFamilies.Twin;
             d.mass = 0.82f;
