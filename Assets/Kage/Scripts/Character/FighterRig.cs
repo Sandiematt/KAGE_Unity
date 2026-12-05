@@ -36,6 +36,8 @@ namespace Kage
         MaterialPropertyBlock _mpb;
         Vector3[] _bindLocal;
         IPaintedPose _painting;
+        /// <summary>The painted rig's own drawing pose (an SVG painting cut into a rig, as Akari's), or null for a rig drawn on its bones.</summary>
+        public IPaintedPose Painting => _painting;
         internal SoftChains ArmorCape { get; private set; }
         public ScarfRibbon scarf;
         public readonly Pose current = new();
@@ -187,14 +189,15 @@ namespace Kage
                 if (p.polys != null || p.mesh != null)
                 {
                     var multi = p.polys != null ? MeshKit.PolyMulti(p.polys, pivot, p.name) : MeshKit.Shifted(p.mesh, -pivot, p.name);
-                    rt.main = MeshKit.MakeRenderer(p.name, parent, multi, MeshKit.Alpha, 0);
+                    rt.main = MeshKit.MakeRenderer(p.name, parent, multi, p.texture != null ? MeshKit.Textured(p.texture) : MeshKit.Alpha, 0);
                     _all.Add(rt.main);
                     _parts.Add(rt);
+                    _painting?.Bound(p, rt.main);
                     if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength));
                     else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi);
                     else if (p.soft == SoftKind.Chain)
                     {
-                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel, p.angleSprings);
+                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel, p.angleSprings) { followRoot = p.chainFollowsRoot };
                         _chains.Add(chains);
                         if (p.name.EndsWith("_CapeOuter", System.StringComparison.Ordinal)) ArmorCape = chains;
                     }
@@ -338,6 +341,7 @@ namespace Kage
             scarf?.AddImpulse(world, tipBias);
             var local = new Vector2(world.x * facing, world.y);
             foreach (var h in _hair) h.AddImpulse(local);
+            _painting?.Impulse(world, tipBias);
         }
 
         /// <summary>
@@ -359,7 +363,7 @@ namespace Kage
         {
             get
             {
-                int n = _chains.Count + _flows.Count + _hair.Count;
+                int n = _chains.Count + _flows.Count + _hair.Count + (_painting?.SoftParts ?? 0);
                 foreach (var c in _cloths) if (c != null) n++;
                 return n;
             }
@@ -392,6 +396,7 @@ namespace Kage
             foreach (var h in _hair) h.Reset();
             foreach (var c in _chains) c.Reset();
             foreach (var f in _flows) f.Reset();
+            _painting?.ResetSoft();
             _prevHips = Bone(B.Hips).position;
             _prevBodyVel = Vector2.zero;
             _prevFacing = facing;
@@ -524,6 +529,8 @@ namespace Kage
                 f.wind = effWind;
                 f.Tick(dt, facing, hv);
             }
+            // --- the painting's own bone chains (Akari's PSB hair, coat, skirt, scarf and sleeves), skinned into its meshes ---
+            _painting?.Soft(dt, facing, bodyVelocity, effWind, groundY);
 
             // --- rim light: keep the outline offset fixed towards the back-top in world space ---
             Vector3 lw = new Vector3(lightDir.x * facing, lightDir.y, 0f);
@@ -748,13 +755,13 @@ namespace Kage
                 if (!p.main.enabled) continue;
                 var mf = p.main.GetComponent<MeshFilter>();
                 Mesh gm = mf.sharedMesh;
-                if (p.def.soft != SoftKind.None || p.def.helmetFire != null)
+                if (p.def.soft != SoftKind.None || p.def.helmetFire != null || p.def.skinned)
                 {
                     gm = Instantiate(gm);        // soft meshes keep deforming: freeze a copy
                     if (owner == null) owner = root.AddComponent<MeshOwner>();
                     owner.meshes.Add(gm);
                 }
-                var material = p.def.helmetFire != null ? p.main.sharedMaterial : MeshKit.Alpha;
+                var material = p.def.helmetFire != null || p.def.texture != null ? p.main.sharedMaterial : MeshKit.Alpha;
                 var mr = MeshKit.MakeRenderer(p.def.name, root.transform, gm, material, order + (p.main.sortingOrder - baseOrder));
                 var t = mr.transform;
                 t.SetPositionAndRotation(p.main.transform.position, p.main.transform.rotation);

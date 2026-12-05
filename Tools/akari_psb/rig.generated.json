@@ -1,0 +1,821 @@
+{
+ "source": "Tools/akari_psb/layers.json",
+ "canvas": [
+  1000,
+  1138
+ ],
+ "ppu": 477.0,
+ "ground": [
+  500,
+  1098
+ ],
+ "layers": [
+  {
+   "name": "Hair_Back",
+   "order": 0,
+   "box": [
+    241,
+    320,
+    454,
+    670
+   ]
+  },
+  {
+   "name": "Arm_Far_Upper",
+   "order": 1,
+   "box": [
+    431,
+    490,
+    489,
+    639
+   ]
+  },
+  {
+   "name": "Arm_Far_Fore",
+   "order": 2,
+   "box": [
+    440,
+    613,
+    485,
+    722
+   ]
+  },
+  {
+   "name": "Hand_Far_Grip",
+   "order": 3,
+   "box": [
+    438,
+    704,
+    492,
+    773
+   ]
+  },
+  {
+   "name": "Hand_Far_Open",
+   "order": 4,
+   "box": [
+    443,
+    694,
+    515,
+    825
+   ]
+  },
+  {
+   "name": "Leg_Far_Upper",
+   "order": 5,
+   "box": [
+    457,
+    641,
+    518,
+    877
+   ]
+  },
+  {
+   "name": "Leg_Far_Lower",
+   "order": 6,
+   "box": [
+    466,
+    848,
+    509,
+    1037
+   ]
+  },
+  {
+   "name": "Boot_Far",
+   "order": 7,
+   "box": [
+    464,
+    1002,
+    543,
+    1102
+   ]
+  },
+  {
+   "name": "Coat_Back",
+   "order": 8,
+   "box": [
+    312,
+    625,
+    541,
+    961
+   ]
+  },
+  {
+   "name": "Leg_Near_Upper",
+   "order": 9,
+   "box": [
+    477,
+    630,
+    540,
+    896
+   ]
+  },
+  {
+   "name": "Leg_Near_Lower",
+   "order": 10,
+   "box": [
+    482,
+    847,
+    534,
+    1057
+   ]
+  },
+  {
+   "name": "Boot_Near",
+   "order": 11,
+   "box": [
+    488,
+    1001,
+    569,
+    1104
+   ]
+  },
+  {
+   "name": "Dress_Skirt",
+   "order": 12,
+   "box": [
+    400,
+    625,
+    587,
+    949
+   ]
+  },
+  {
+   "name": "Scarf",
+   "order": 13,
+   "box": [
+    365,
+    472,
+    487,
+    693
+   ]
+  },
+  {
+   "name": "Torso_Full",
+   "order": 14,
+   "box": [
+    434,
+    450,
+    562,
+    671
+   ]
+  },
+  {
+   "name": "Head",
+   "order": 15,
+   "box": [
+    356,
+    297,
+    559,
+    488
+   ]
+  },
+  {
+   "name": "Eye",
+   "order": 16,
+   "box": [
+    512,
+    395,
+    529,
+    406
+   ]
+  },
+  {
+   "name": "Arm_Near_Upper",
+   "order": 17,
+   "box": [
+    458,
+    485,
+    506,
+    634
+   ]
+  },
+  {
+   "name": "Pauldron_Capelet",
+   "order": 18,
+   "box": [
+    429,
+    476,
+    573,
+    614
+   ]
+  },
+  {
+   "name": "Arm_Near_Fore",
+   "order": 19,
+   "box": [
+    455,
+    605,
+    508,
+    738
+   ]
+  },
+  {
+   "name": "Hand_Near_Grip",
+   "order": 20,
+   "box": [
+    454,
+    711,
+    508,
+    780
+   ]
+  },
+  {
+   "name": "Hand_Near_Open",
+   "order": 21,
+   "box": [
+    459,
+    701,
+    531,
+    832
+   ]
+  }
+ ],
+ "face": [
+  520,
+  400
+ ],
+ "faceRadius": 34,
+ "bones": [
+  {
+   "name": "Root",
+   "parent": "",
+   "head": [
+    500,
+    1098
+   ],
+   "tail": [
+    500,
+    1068
+   ]
+  },
+  {
+   "name": "Hips",
+   "parent": "Root",
+   "head": [
+    498,
+    660
+   ],
+   "tail": [
+    498,
+    630
+   ]
+  },
+  {
+   "name": "Chest",
+   "parent": "Hips",
+   "head": [
+    498,
+    650
+   ],
+   "tail": [
+    487,
+    470
+   ]
+  },
+  {
+   "name": "Head",
+   "parent": "Chest",
+   "head": [
+    484,
+    455
+   ],
+   "tail": [
+    488,
+    315
+   ]
+  },
+  {
+   "name": "Pauldron",
+   "parent": "Chest",
+   "head": [
+    482,
+    503
+   ],
+   "tail": [
+    495,
+    600
+   ]
+  },
+  {
+   "name": "ArmNU",
+   "parent": "Chest",
+   "head": [
+    482,
+    507
+   ],
+   "tail": [
+    479,
+    617
+   ]
+  },
+  {
+   "name": "ArmNL",
+   "parent": "ArmNU",
+   "head": [
+    479,
+    617
+   ],
+   "tail": [
+    481,
+    717
+   ]
+  },
+  {
+   "name": "HandN",
+   "parent": "ArmNL",
+   "head": [
+    481,
+    717
+   ],
+   "tail": [
+    479,
+    752
+   ]
+  },
+  {
+   "name": "ArmFU",
+   "parent": "Chest",
+   "head": [
+    462,
+    512
+   ],
+   "tail": [
+    470,
+    622
+   ]
+  },
+  {
+   "name": "ArmFL",
+   "parent": "ArmFU",
+   "head": [
+    470,
+    622
+   ],
+   "tail": [
+    465,
+    710
+   ]
+  },
+  {
+   "name": "HandF",
+   "parent": "ArmFL",
+   "head": [
+    465,
+    710
+   ],
+   "tail": [
+    463,
+    745
+   ]
+  },
+  {
+   "name": "LegNU",
+   "parent": "Hips",
+   "head": [
+    508,
+    675
+   ],
+   "tail": [
+    511,
+    863
+   ]
+  },
+  {
+   "name": "LegNL",
+   "parent": "LegNU",
+   "head": [
+    511,
+    863
+   ],
+   "tail": [
+    509,
+    1025
+   ]
+  },
+  {
+   "name": "FootN",
+   "parent": "LegNL",
+   "head": [
+    509,
+    1025
+   ],
+   "tail": [
+    560,
+    1093
+   ]
+  },
+  {
+   "name": "LegFU",
+   "parent": "Hips",
+   "head": [
+    488,
+    672
+   ],
+   "tail": [
+    488,
+    860
+   ]
+  },
+  {
+   "name": "LegFL",
+   "parent": "LegFU",
+   "head": [
+    488,
+    860
+   ],
+   "tail": [
+    490,
+    1024
+   ]
+  },
+  {
+   "name": "FootF",
+   "parent": "LegFL",
+   "head": [
+    490,
+    1024
+   ],
+   "tail": [
+    538,
+    1090
+   ]
+  }
+ ],
+ "chains": [
+  {
+   "name": "HairA",
+   "parent": "Head",
+   "points": [
+    434,
+    352,
+    429,
+    430,
+    408,
+    510,
+    372,
+    580,
+    318,
+    650
+   ]
+  },
+  {
+   "name": "HairB",
+   "parent": "Head",
+   "points": [
+    428,
+    354,
+    382,
+    410,
+    328,
+    462,
+    276,
+    520,
+    255,
+    585
+   ]
+  },
+  {
+   "name": "CoatA",
+   "parent": "Hips",
+   "points": [
+    498,
+    628,
+    506,
+    710,
+    516,
+    800,
+    524,
+    890,
+    528,
+    950
+   ]
+  },
+  {
+   "name": "CoatB",
+   "parent": "Hips",
+   "points": [
+    456,
+    628,
+    422,
+    710,
+    382,
+    790,
+    344,
+    860,
+    312,
+    890
+   ]
+  },
+  {
+   "name": "SkirtA",
+   "parent": "Hips",
+   "points": [
+    530,
+    646,
+    545,
+    726,
+    560,
+    806,
+    570,
+    876,
+    575,
+    906
+   ]
+  },
+  {
+   "name": "SkirtB",
+   "parent": "Hips",
+   "points": [
+    495,
+    646,
+    494,
+    736,
+    490,
+    826,
+    484,
+    906,
+    480,
+    941
+   ]
+  },
+  {
+   "name": "SkirtC",
+   "parent": "Hips",
+   "points": [
+    460,
+    646,
+    438,
+    736,
+    418,
+    821,
+    404,
+    891,
+    400,
+    921
+   ]
+  },
+  {
+   "name": "Scarf",
+   "parent": "Chest",
+   "points": [
+    479,
+    476,
+    462,
+    528,
+    427,
+    568,
+    385,
+    608,
+    377,
+    648
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "bone": "HandN",
+   "grip": [
+    482,
+    745
+   ],
+   "fanPivot": [
+    484,
+    742
+   ],
+   "fanTip": [
+    552,
+    786
+   ]
+  },
+  {
+   "bone": "HandF",
+   "grip": [
+    466,
+    738
+   ],
+   "fanPivot": [
+    468,
+    735
+   ],
+   "fanTip": [
+    536,
+    779
+   ]
+  }
+ ],
+ "sockets": [
+  {
+   "name": "FarFanSocket",
+   "after": "Arm_Far_Fore",
+   "bone": "HandF"
+  },
+  {
+   "name": "NearFanSocket",
+   "after": "Arm_Near_Fore",
+   "bone": "HandN"
+  }
+ ],
+ "swaps": [
+  {
+   "category": "Hand_Near",
+   "labels": [
+    "Grip",
+    "Open"
+   ],
+   "layers": [
+    "Hand_Near_Grip",
+    "Hand_Near_Open"
+   ]
+  },
+  {
+   "category": "Hand_Far",
+   "labels": [
+    "Grip",
+    "Open"
+   ],
+   "layers": [
+    "Hand_Far_Grip",
+    "Hand_Far_Open"
+   ]
+  }
+ ],
+ "skin": [
+  {
+   "layer": "Head",
+   "bones": [
+    "Head"
+   ],
+   "chains": [],
+   "blendBone": "Chest",
+   "blendBelow": 455,
+   "blendFull": 470,
+   "blendMax": 0.7
+  },
+  {
+   "layer": "Torso_Full",
+   "bones": [
+    "Chest"
+   ],
+   "chains": [],
+   "blendBone": "Hips",
+   "blendBelow": 640,
+   "blendFull": 665,
+   "blendMax": 0.6
+  },
+  {
+   "layer": "Pauldron_Capelet",
+   "bones": [],
+   "chains": [],
+   "capelet": true,
+   "collar": "Chest",
+   "helper": "Pauldron",
+   "arm": "ArmNU",
+   "top": [
+    486,
+    478
+   ],
+   "hem": 610,
+   "chest": 0.78,
+   "helperShare": 0.16,
+   "armShare": 0.06
+  },
+  {
+   "layer": "Eye",
+   "bones": [
+    "Head"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Arm_Near_Upper",
+   "bones": [
+    "ArmNU"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Arm_Near_Fore",
+   "bones": [
+    "ArmNL"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Hand_Near_Grip",
+   "bones": [
+    "HandN"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Hand_Near_Open",
+   "bones": [
+    "HandN"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Arm_Far_Upper",
+   "bones": [
+    "ArmFU"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Arm_Far_Fore",
+   "bones": [
+    "ArmFL"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Hand_Far_Grip",
+   "bones": [
+    "HandF"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Hand_Far_Open",
+   "bones": [
+    "HandF"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Leg_Near_Upper",
+   "bones": [
+    "LegNU"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Leg_Near_Lower",
+   "bones": [
+    "LegNL"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Boot_Near",
+   "bones": [
+    "FootN"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Leg_Far_Upper",
+   "bones": [
+    "LegFU"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Leg_Far_Lower",
+   "bones": [
+    "LegFL"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Boot_Far",
+   "bones": [
+    "FootF"
+   ],
+   "chains": []
+  },
+  {
+   "layer": "Hair_Back",
+   "bones": [],
+   "chains": [
+    "HairA",
+    "HairB"
+   ]
+  },
+  {
+   "layer": "Coat_Back",
+   "bones": [],
+   "chains": [
+    "CoatA",
+    "CoatB"
+   ]
+  },
+  {
+   "layer": "Dress_Skirt",
+   "bones": [],
+   "chains": [
+    "SkirtA",
+    "SkirtB",
+    "SkirtC"
+   ]
+  },
+  {
+   "layer": "Scarf",
+   "bones": [],
+   "chains": [
+    "Scarf"
+   ]
+  }
+ ]
+}

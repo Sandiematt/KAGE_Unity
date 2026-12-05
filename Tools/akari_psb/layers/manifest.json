@@ -1,0 +1,163 @@
+{
+ "sheet": "akari_parts_sheet.png",
+ "layers": {
+  "Head": {
+   "x": 45,
+   "y": 31,
+   "w": 209,
+   "h": 197
+  },
+  "Hair_Back": {
+   "x": 259,
+   "y": 39,
+   "w": 219,
+   "h": 356
+  },
+  "Torso_Full": {
+   "x": 498,
+   "y": 46,
+   "w": 134,
+   "h": 227
+  },
+  "Pauldron_Capelet": {
+   "x": 651,
+   "y": 55,
+   "w": 150,
+   "h": 144
+  },
+  "Dress_Skirt": {
+   "x": 804,
+   "y": 57,
+   "w": 193,
+   "h": 338
+  },
+  "Coat_Back": {
+   "x": 1011,
+   "y": 57,
+   "w": 235,
+   "h": 342
+  },
+  "Scarf": {
+   "x": 1207,
+   "y": 49,
+   "w": 128,
+   "h": 227
+  },
+  "Arm_Near_Upper": {
+   "x": 67,
+   "y": 417,
+   "w": 54,
+   "h": 155
+  },
+  "Arm_Near_Fore": {
+   "x": 140,
+   "y": 534,
+   "w": 59,
+   "h": 139
+  },
+  "SleeveDrape_Near": {
+   "x": 221,
+   "y": 417,
+   "w": 99,
+   "h": 297
+  },
+  "Hand_Near_Grip": {
+   "x": 351,
+   "y": 516,
+   "w": 60,
+   "h": 77
+  },
+  "Hand_Near_Open": {
+   "x": 432,
+   "y": 498,
+   "w": 78,
+   "h": 137
+  },
+  "Arm_Far_Upper": {
+   "x": 550,
+   "y": 418,
+   "w": 64,
+   "h": 155
+  },
+  "Arm_Far_Fore": {
+   "x": 627,
+   "y": 551,
+   "w": 53,
+   "h": 115,
+   "keep": "below",
+   "row": 97
+  },
+  "Hand_Far_Grip": {
+   "x": 351,
+   "y": 516,
+   "w": 60,
+   "h": 77,
+   "derived": "Hand_Near_Grip"
+  },
+  "Leg_Near_Upper": {
+   "x": 783,
+   "y": 414,
+   "w": 69,
+   "h": 172
+  },
+  "Leg_Near_Lower": {
+   "x": 869,
+   "y": 553,
+   "w": 67,
+   "h": 150,
+   "keep": "below",
+   "row": 156
+  },
+  "Boot_Near": {
+   "x": 933,
+   "y": 636,
+   "w": 87,
+   "h": 110,
+   "keep": "below",
+   "row": 97
+  },
+  "Leg_Far_Upper": {
+   "x": 1105,
+   "y": 414,
+   "w": 67,
+   "h": 153,
+   "keep": "above",
+   "row": 133
+  },
+  "Leg_Far_Lower": {
+   "x": 1183,
+   "y": 566,
+   "w": 67,
+   "h": 137,
+   "keep": "below",
+   "row": 169
+  },
+  "Boot_Far": {
+   "x": 1231,
+   "y": 640,
+   "w": 85,
+   "h": 106
+  },
+  "SleeveDrape_Far": {
+   "x": 221,
+   "y": 417,
+   "w": 99,
+   "h": 297,
+   "derived": "SleeveDrape_Near"
+  },
+  "Hand_Far_Open": {
+   "x": 432,
+   "y": 498,
+   "w": 78,
+   "h": 137,
+   "derived": "Hand_Near_Open"
+  },
+  "Eye": {
+   "x": 45,
+   "y": 31,
+   "w": 209,
+   "h": 197,
+   "derived": "Head"
+  }
+ }
+}

@@ -24,7 +24,7 @@ namespace Kage.Tests
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
             { "tsugumi", 1.40f }, { "sayo", 1.42f }, { "utsushi", 1.53f }, { "kasane", 1.55f },      // the Act II ladder's health rungs (SAN-162)
-            { "akari", 1.6f },      // her small fight: a rung above Kasane (not in JsTables, so not in Foes; AkariFightTests and Act2StretchesTests check her)
+            { "akari", 2.5f },      // Act II boss, checked against Raikon in Act2StretchesTests
         };
 
         static readonly string[] Foes =
@@ -130,7 +130,13 @@ namespace Kage.Tests
         // Together (act2-migration): without Tsugumi's five lines the hash is Sayo's 1433289be37cd956, without Sayo's eight it is Tsugumi's 5c6db372ca51223e.
         // SAN-166 (Kasane) adds five ability lines only: kasaneChain, ledgerFang, ledgerStep, kasane.weightFlick and kasane.overheadHook (the reaps ride
         // on the chain moves' onContact); the signature without them still hashes to the Tsugumi + Sayo ad958ac5ea5f655a.
-        const string DamageHash = "dc27c1b283c4d8fd";
+        // Akari's war fans (2026-12-04) add one ability line only: akari.petalWaltz 16-20:3,26-30:3,36-40:3,47-51:6 (her fan cuts are the twin
+        // family's own); the signature without it still hashes to the old dc27c1b283c4d8fd.
+        // Akari's boss fight (2026-12-05, docs/akari-fans-combat.md) adds 37 ability lines only (akari.fan1..fan4 and their directional cuts, fanAir,
+        // fanCounter, tell/tellShort, and every signature: twinFang, smokeStep, blink, poisonKunai, shadowFlip, blossomArc, returningBloom, falseOpening,
+        // petalStorm, kunaiFan, aerialDive, poisonTrap, petalBurst, lotusBind, petalCross, phantomDash, thousandCuts, petalTornado, mirrorClones,
+        // akariSweep, akariCross(Evade), akariKawarimi, akariSkyKunai, risingFang); the signature without them still hashes to the old e3b471afcc6dd3d2.
+        const string DamageHash = "2a584aebe1302153";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

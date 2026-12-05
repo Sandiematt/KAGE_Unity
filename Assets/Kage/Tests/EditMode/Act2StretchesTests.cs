@@ -11,7 +11,7 @@ namespace Kage.Tests
     /// <summary>
     /// Act II on the campaign (SAN-161): chapter metadata, the four City of Echoes stretches matching JS 10-data.js (lengths, start,
     /// encounter x/gate, waves in metres, and road prop layouts without the teacups clue or looping street), wave foe resolution, unlock
-    /// order from the Interlude to Akari, Akari as a boss fight (her painted look and a small scythe pattern), the CampaignView model
+    /// order from the Interlude to Akari, Akari as a boss fight (her painted look and a small war-fan pattern), the CampaignView model
     /// (per-chapter boss art and Akari's card), and save round-trip normalisation.
     /// </summary>
     public class Act2StretchesTests
@@ -292,10 +292,12 @@ namespace Kage.Tests
             var d = CharacterCatalog.Get(Akari.Id);
             Assert.IsFalse(d.IsPlayer, "an AI foe");
             Assert.AreEqual("heavy", d.aiProfile, "short strings, no throws and no thrown kunai");
-            Assert.AreEqual(WeaponFamilies.Katana, d.family);
-            Assert.IsNull(d.bossId, "no boss phases until her full fight is built");
-            CollectionAssert.IsEmpty(d.abilities);
+            Assert.AreEqual(WeaponFamilies.Twin, d.family, "a war fan in each hand: the twin family's two-handed strikes");
+            Assert.AreEqual(Akari.Id, d.bossId, "her full fight is built: three phases and the Requiem (AkariBossTests)");
+            CollectionAssert.Contains(d.abilities, AkariAbilities.PetalWaltzId, "the Petal Waltz stays hers");
+            CollectionAssert.IsSubsetOf(AkariFight.AllAbilityIds, d.abilities, "with her whole fan kit");
             Assert.AreEqual(Akari.Id, d.partSet);
+            Assert.Greater(d.MaxHealth(), CharacterCatalog.Get(Raikon.Id).MaxHealth(), "Akari outlasts the Act I boss");
             Assert.Greater(d.MaxHealth(), CharacterCatalog.Get(Kasane.Id).MaxHealth(), "she outlasts the sub-boss before her");
         }
 

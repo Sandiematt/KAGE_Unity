@@ -61,7 +61,10 @@ namespace Kage
         public List<Vector2[]> chains; // SoftKind.Chain: spring chains (bind space, root first) the mesh is bound to
         public ChainFeel chainFeel;
         public AngleSpring[] angleSprings;
+        public bool chainFollowsRoot;  // SoftKind.Chain: driven by its own root's world velocity, not the body's (a fan's hangings ride the hand)
         public Vector2 flowRoot;       // SoftKind.Flow: bind-space point the piece is tied on at (FlowField), as Kage's hairCentre
+        public Texture texture;        // a painted part (a PSB layer): drawn with this texture through its mesh's UVs, not in flat vertex colour
+        public bool skinned;           // its mesh is rewritten by the painting each tick (a skinned PSB layer, a swapped hand): a ghost freezes a copy
     }
 
     /// <summary>An extra scarf tail (armour visuals, SAN-85): a short strip on the scarf's knot that streams like the two main tails.</summary>
@@ -87,6 +90,19 @@ namespace Kage
         bool Tick(float dt, Vector2 velocity);
         int Order(PartDef part);
         Vector2 ThighTurns { get; }
+        /// <summary>The rig made <paramref name="renderer"/> for <paramref name="part"/>: a painting that skins or swaps its meshes keeps it.</summary>
+        void Bound(PartDef part, MeshRenderer renderer) { }
+        /// <summary>
+        /// Moves the painting's own soft parts (bone chains skinned into its meshes, Akari's PSB cloth) after the rig's chains, on the
+        /// unturned painting: <paramref name="wind"/> already carries the swing gust, <paramref name="groundY"/> is the world floor.
+        /// </summary>
+        void Soft(float dt, float facing, Vector2 bodyVelocity, Wind wind, float groundY) { }
+        /// <summary>A jolt to the painting's soft parts (world m/s), held through hit-stop and spent on their next tick.</summary>
+        void Impulse(Vector2 world, float tipBias) { }
+        /// <summary>Puts the painting's soft parts back at rest (a respawn, a reset).</summary>
+        void ResetSoft() { }
+        /// <summary>How many soft parts the painting moves itself.</summary>
+        int SoftParts => 0;
     }
 
     /// <summary>Complete description of a fighter's look and skeleton, in bind (reference) pose.</summary>

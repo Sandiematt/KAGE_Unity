@@ -41,8 +41,14 @@ namespace Kage
             skill = def.aiSkill;
             runInBeyond = def.runInBeyond;
             parryRate = def.parryRate > 0f ? def.parryRate : (profile != null ? profile.parryRate : 0f);
-            UseStyle(FoeStyles.For(def.id));          // the character's foe style, if it has one (ADR-0012)
+            UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
         }
+
+        /// <summary>
+        /// The campaign chapter of the fight (a stretch's <c>Chapter</c>), set before the fighter is spawned; null outside the campaign. On an
+        /// Act II road it gives the road foes their Act II style (<see cref="ActTwoRoadStyles"/>); elsewhere it changes nothing.
+        /// </summary>
+        public string chapter;
 
         /// <summary>
         /// The share of the attacks this AI guards that it tries to parry (<see cref="CharacterDef.parryRate"/>, SAN-91): 0 never, 1 every one it guards.
@@ -175,7 +181,7 @@ namespace Kage
                 {
                     if (StepGateOpen(self)) { _cur = _plan.Dequeue(); _curLeft = _cur.frames; if (_cur.guard) StartStyleGuard(); }
                 }
-                else if (Profiled && !self.Busy && PunishOpening(self, opp, dist)) { }
+                else if (Profiled && !self.Busy && SharedPresses && PunishOpening(self, opp, dist)) { }
                 else if (--_think <= 0 && !self.Busy)
                 {
                     // the foe style's rules first (ADR-0012); when none fires, the shared AI decides as it always has

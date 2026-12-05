@@ -85,6 +85,7 @@ namespace Kage
         public void Apply(CharacterDef d)
         {
             if (d == null) return;
+            d.scaleContactRadii = true;
             d.groundSpeedMul = groundSpeed;
             d.runInBeyond = runInBeyond;
             d.aiSkill = skill;

@@ -6,11 +6,11 @@ using Object = UnityEngine.Object;
 
 namespace Kage.Tests
 {
-    /// <summary>Akari's small fight: her AI plays only her two scythe cuts, walks in to scythe range, and her cuts land.</summary>
+    /// <summary>Akari's small fight: her AI plays only her war-fan cuts and her Petal Waltz, walks in to fan range, and her cuts land.</summary>
     public class AkariFightTests
     {
         [Test]
-        public void She_fights_with_her_two_scythe_cuts_only_and_they_land()
+        public void She_fights_with_her_war_fans_only_and_they_land()
         {
             var sim = Physics2D.simulationMode;
             var root = new GameObject("Akari fight");
@@ -43,7 +43,7 @@ namespace Kage.Tests
                 Assert.IsInstanceOf<AkariStyle>(ai.Style, "her pattern is her own style");
                 Assert.GreaterOrEqual(played.Count, 4, "she walks in and cuts, again and again: " + string.Join(", ", played));
                 CollectionAssert.IsSubsetOf(played.Distinct().ToArray(), AkariStyle.Moves,
-                    "only the reaping sweep and the rising cut, never a kick, a punch, a throw or a ninja step: " + string.Join(", ", played));
+                    "only her fan cuts and her waltz, never a kick, a punch, a throw or a ninja step: " + string.Join(", ", played));
                 Assert.Less(kage.health, kageStart, "her cuts land on a fighter who only stands");
             }
             finally

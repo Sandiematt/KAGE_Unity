@@ -34,6 +34,13 @@ namespace Kage
         {
             if (rb.bodyType != RigidbodyType2D.Dynamic || !rb.simulated) return;
             Vector2 v = rb.linearVelocity;
+            if (state == FState.Attack && move != null && move.Hanging(moveFrame))
+            {
+                // an authored hang (MoveDef.Hang): no pull, the rise or fall eased out; released with the range or the move
+                rb.gravityScale = 0f;
+                rb.linearVelocity = new Vector2(v.x, Mathf.MoveTowards(v.y, 0f, 45f * Time.fixedDeltaTime));
+                return;
+            }
             float g = Gravity;
             bool jumpArc = state == FState.Air || (state == FState.Attack && move != null && move.endsOnLanding && _fromJump);
             if (state == FState.Dash && _dashAir) g = _dashFrame < _dashTotal - 4 ? 0f : Gravity * 0.6f;

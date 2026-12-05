@@ -11,6 +11,9 @@ namespace Kage
         // =====================================================================================
         readonly List<Vector2> _pts = new();
 
+        // ChainLine draws the free links and weight at a fixed width in world space.
+        float StrikeRadius(HitWindow window) => window.chainWhip ? window.radius : window.radius * _contactScale;
+
         void HitPoints(HitPoint hp, HitWindow w, List<Vector2> into)
         {
             switch (hp)
@@ -50,12 +53,21 @@ namespace Kage
                     {
                         for (int i = 0; i < count; i++) into.Add(rig.World(B.Sword, Vector2.Lerp(b0, b1, i / (float)(count - 1))));
                     }
+                    if (Character != null && Character.armStrikes) ArmLine(B.ArmFL, B.HandF, into);
                 }
                     break;
                 case HitPoint.BladeN:
                     for (int i = 1; i <= 5; i++) into.Add(rig.World(B.HandN, Vector2.Lerp(NearBladeBaseLocal, NearBladeTipLocal, i / 5f)));
+                    if (Character != null && Character.armStrikes) ArmLine(B.ArmNL, B.HandN, into);
                     break;
             }
+        }
+
+        /// <summary>The forearm that carries a blade, elbow to wrist (<see cref="CharacterDef.armStrikes"/>): three samples, after the blade's own.</summary>
+        void ArmLine(B lower, B hand, List<Vector2> into)
+        {
+            Vector2 elbow = rig.World(lower, Vector2.zero), wrist = rig.World(hand, Vector2.zero);
+            for (int i = 0; i < 3; i++) into.Add(Vector2.Lerp(elbow, wrist, i / 2f));
         }
 
         // =====================================================================================
@@ -91,7 +103,7 @@ namespace Kage
                 ctx.Sweeps.Add(new HitSweep
                 {
                     owner = this, move = move, window = w, point = _ptKinds[k], sample = k,
-                    from = continues ? prev.pts[k] : _pts[k], to = _pts[k], radius = w.radius * _contactScale,
+                    from = continues ? prev.pts[k] : _pts[k], to = _pts[k], radius = StrikeRadius(w),
                 });
             prev.frame = _moveTicks;
             prev.pts.Clear();
@@ -447,7 +459,7 @@ namespace Kage
             for (int pi = 0; pi < _pts.Count; pi++)
             {
                 var p = _pts[pi];
-                if (!t.Overlap(p, w.radius * _contactScale, w, out var zone, out var contact)) continue;
+                if (!t.Overlap(p, StrikeRadius(w), w, out var zone, out var contact)) continue;
                 _hitLog.Add((w, t));
                 bool crit = w.critical || RollCrit();
                 int dmg = DamageCalc.For(this, t, w.dmg, crit, !w.fixedDamage);

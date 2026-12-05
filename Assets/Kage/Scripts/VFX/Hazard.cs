@@ -28,6 +28,29 @@ namespace Kage
         public HitWindow hit = new() { level = HitLevel.Unblockable };
         public string telegraphCue = "VFX_Kage_HazardTelegraph";
         public string strikeCue = "VFX_Kage_HazardStrike";
+
+        // ---- Akari's petal fields (docs/akari-fans-combat.md, ADR-0013). Each is off by default, so every other hazard strikes as before. ----
+        /// <summary>During the strike a target can be hit again every this many frames (a storm column's 0.25 s ticks). 0: once per target.</summary>
+        public int tickFrames;
+        /// <summary>Metres per second the box travels from its first frame; x along the direction it was laid with (a petal tornado). Zero: it stays.</summary>
+        public Vector2 drift;
+        /// <summary>A drifting box ends once its centre is this many metres past a wall (the tornado's 60 px). Negative: never.</summary>
+        public float wallSlack = -1f;
+        /// <summary>
+        /// A trap (Withered Bloom): after the telegraph (its arming) it waits up to <see cref="waitFrames"/> for a target whose centre comes within this
+        /// many metres of its own, then strikes; left untouched it withers away. 0: strikes as soon as the telegraph is over.
+        /// </summary>
+        public float triggerHalfWidth;
+        public int waitFrames;
+        /// <summary>The box delivers no hit: <see cref="touch"/> runs for each fighter inside on every strike frame instead (poison mist).</summary>
+        public bool noHit;
+        public System.Action<Hazard, Fighter> touch;
+        /// <summary>Gameplay told a hit landed or was guarded (poison on an unguarded blow): the hazard, the target and what the hit did.</summary>
+        public System.Action<Hazard, IHittable, HitResult> onHit;
+        /// <summary>Called once when the hazard runs out on its own (a storm leaving mist); not when it is cleared away (<see cref="Hazard.Kill"/>).</summary>
+        public System.Action<Hazard> onEnd;
+        /// <summary>The strike cue rides the hazard (<see cref="CueArgs.follow"/>) and is told the strike's length (<see cref="CueArgs.seconds"/>): a look that lasts.</summary>
+        public bool strikeFollows;
     }
 
     public enum HazardPhase { Telegraph, Strike, Done }
@@ -51,8 +74,16 @@ namespace Kage
         public int TelegraphFrames { get; private set; }
         /// <summary>The floor box in world space.</summary>
         public Vector2 Centre { get; private set; }
+        /// <summary>+1 or -1: the way a drifting hazard travels (the direction it was laid with).</summary>
+        public float Dir { get; private set; } = 1f;
+        /// <summary>Anything the hazard's maker keeps on it (which trap set, which storm field).</summary>
+        [System.NonSerialized] public object Tag;
+        /// <summary>True once its strike has started (a trap that went off, against one that withered unstepped-on).</summary>
+        public bool Struck => _strikeAt >= 0;
 
         readonly List<IHittable> _log = new();
+        readonly Dictionary<IHittable, int> _lastHit = new();
+        int _strikeAt = -1;
         static readonly List<Hurtbox> BoxTmp = new();
         static readonly List<IHittable> TargetTmp = new();
 
@@ -60,7 +91,10 @@ namespace Kage
         public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint) => Spawn(ctx, owner, def, groundPoint, def.telegraphFrames);
 
         /// <summary>The same with its own telegraph, in fight frames (<see cref="HazardDef.withMove"/>).</summary>
-        public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint, int telegraph)
+        public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint, int telegraph) => Spawn(ctx, owner, def, groundPoint, telegraph, 1f);
+
+        /// <summary>The same, travelling along <paramref name="dir"/> (+1 right, -1 left) when the def drifts (<see cref="HazardDef.drift"/>).</summary>
+        public static Hazard Spawn(FightContext ctx, Fighter owner, HazardDef def, Vector2 groundPoint, int telegraph, float dir)
         {
             var go = new GameObject("Hazard_" + def.id) { layer = PhysicsLayers.Hazard };
             go.transform.SetParent(owner.transform.parent, false);    // the fight root
@@ -70,6 +104,7 @@ namespace Kage
             col.size = def.size;
             col.offset = new Vector2(0f, def.size.y * 0.5f);
             var h = go.AddComponent<Hazard>();
+            h.Dir = dir >= 0f ? 1f : -1f;
             h.Init(ctx, owner, def, groundPoint, telegraph);
             return h;
         }
@@ -98,22 +133,69 @@ namespace Kage
             if (Phase == HazardPhase.Done) return;
             if (!Ctx.Clock.Advances(Owner)) return;
             Age++;
-            if (Age <= Def.followFrames && Owner.TryHazardFollowX(out float fx)) MoveTo(fx);
-            int telegraph = TelegraphFrames;
-            if (Age <= telegraph) return;
-            if (Age == telegraph + 1)
+            if (Age <= Def.followFrames && Owner != null && Owner.TryHazardFollowX(out float fx)) MoveTo(fx);
+            if (Def.drift != Vector2.zero && Drift()) return;
+            if (_strikeAt < 0)
             {
+                int telegraph = TelegraphFrames;
+                if (Age <= telegraph) return;
+                if (Def.triggerHalfWidth > 0f && !TargetNear())
+                {
+                    if (Age > telegraph + Def.waitFrames) Finish(true);     // a trap nobody stepped on withers away
+                    return;
+                }
+                _strikeAt = Age;
                 Phase = HazardPhase.Strike;
-                EffectCues.Play(Def.strikeCue, transform.position, new CueArgs { owner = Owner, scale = 1f, size = Def.size });
+                var args = new CueArgs { owner = Owner, scale = 1f, size = Def.size, dir = new Vector2(Dir, 0f) };
+                if (Def.strikeFollows) { args.follow = transform; args.seconds = Def.strikeFrames / 60f; }
+                EffectCues.Play(Def.strikeCue, transform.position, args);
             }
             Strike();
-            if (Age >= telegraph + Def.strikeFrames) Finish();
+            if (Age >= _strikeAt + Def.strikeFrames - 1) Finish(true);
+        }
+
+        /// <summary>Clears the hazard away at once (its owner fell, a phase changed, the fight ended): no <see cref="HazardDef.onEnd"/>.</summary>
+        public void Kill()
+        {
+            if (Phase != HazardPhase.Done) Finish(false);
+        }
+
+        /// <summary>A drifting hazard's step along the floor; true when it went past a wall's slack and ended.</summary>
+        bool Drift()
+        {
+            float dt = Time.fixedDeltaTime * Mathf.Max(0f, Ctx.Clock.ScaleFor(Owner));
+            Vector2 at = (Vector2)transform.position + new Vector2(Def.drift.x * Dir, Def.drift.y) * dt;
+            transform.position = new Vector3(at.x, at.y, transform.position.z);
+            Centre = at + new Vector2(0f, Def.size.y * 0.5f);
+            if (Def.wallSlack < 0f) return false;
+            var b = Ctx.Bounds;
+            if (at.x <= b.Right + Def.wallSlack && at.x >= b.Left - Def.wallSlack) return false;
+            Finish(true);
+            return true;
+        }
+
+        /// <summary>A trap's trigger: an enemy fighter's centre within <see cref="HazardDef.triggerHalfWidth"/> of the trap, on the floor.</summary>
+        bool TargetNear()
+        {
+            foreach (var f in Ctx.Fighters)
+            {
+                if (f == null || !ExternalHit.CanTarget(Owner, f) || f.state == FState.KO) continue;
+                if (Mathf.Abs(f.Pos.x - Centre.x) <= Def.triggerHalfWidth && f.Pos.y < Def.size.y) return true;
+            }
+            return false;
         }
 
         void MoveTo(float x)
         {
             transform.position = new Vector3(x, transform.position.y, transform.position.z);
             Centre = new Vector2(x, Centre.y);
+        }
+
+        /// <summary>Whether <paramref name="t"/> can be struck on this frame: once per strike, or again after <see cref="HazardDef.tickFrames"/>.</summary>
+        bool Ready(IHittable t)
+        {
+            if (Def.tickFrames <= 0) return !_log.Contains(t);
+            return !_lastHit.TryGetValue(t, out int at) || Age - at >= Def.tickFrames;
         }
 
         void Strike()
@@ -125,7 +207,13 @@ namespace Kage
             var inside = new List<Hurtbox>(BoxTmp);
             foreach (var t in targets)
             {
-                if (!ExternalHit.CanTarget(Owner, t) || _log.Contains(t)) continue;
+                if (!ExternalHit.CanTarget(Owner, t)) continue;
+                if (Def.noHit)
+                {
+                    if (t is Fighter tf) Def.touch?.Invoke(this, tf);
+                    continue;
+                }
+                if (!Ready(t)) continue;
                 Hurtbox best = null;
                 foreach (var b in inside) if (ReferenceEquals(b.Owner, t) && (best == null || b.Index < best.Index)) best = b;
                 if (best == null) continue;
@@ -138,15 +226,19 @@ namespace Kage
                     kb = new Vector2(w.kb.x * away, w.kb.y), zone = best.Zone, contact = pos,
                     moveId = Def.id, window = -1, origin = HitOrigin.Hazard,
                 };
-                var outcome = ExternalHit.Deliver(Owner, t, info, out _);
-                if (outcome != ExternalHit.Outcome.Missed) _log.Add(t);
+                var outcome = ExternalHit.Deliver(Owner, t, info, out var result);
+                if (outcome == ExternalHit.Outcome.Missed) continue;
+                _log.Add(t);
+                _lastHit[t] = Age;
+                Def.onHit?.Invoke(this, t, result);
             }
         }
 
-        void Finish()
+        void Finish(bool ranOut)
         {
             Phase = HazardPhase.Done;
             Ctx.Hazards.Remove(this);
+            if (ranOut) Def.onEnd?.Invoke(this);
             if (Application.isPlaying) Destroy(gameObject);
             else DestroyImmediate(gameObject);      // an EditMode test ticking it outside play mode (as Projectile)
         }

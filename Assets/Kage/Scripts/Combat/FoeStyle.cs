@@ -68,6 +68,14 @@ namespace Kage
         /// a chain pressed on a confirmed hit. False keeps a style's strings to exactly the presses its rules make.
         /// </summary>
         public virtual bool SharedFollowUps => true;
+
+        /// <summary>
+        /// Whether the shared AI's quick presses run for this style: the punish of an opening (the moment Kage's blow is spent, before the style is
+        /// asked), the punish out of blockstun, the trade punch against a blow up close, and the button answer to its own parry when
+        /// <see cref="AfterParry"/> gives none. False leaves all of them to the style's own rules, so a foe whose every blow is an ability never
+        /// presses its family's buttons. The check comes before each of those rolls, so a style that keeps them rolls exactly as before.
+        /// </summary>
+        public virtual bool SharedPunish => true;
     }
 
     /// <summary>
@@ -206,5 +214,16 @@ namespace Kage
         /// <summary>A new instance of the character's style, or null when it has none.</summary>
         public static FoeStyle For(string characterId) =>
             characterId != null && Makers.TryGetValue(characterId, out var make) ? make() : null;
+
+        /// <summary>
+        /// The character's style in campaign chapter <paramref name="chapterId"/>: on an Act II road a road foe fights in its Act II style
+        /// (<see cref="ActTwoRoadStyles"/>); anywhere else, or for a character with no chapter style, its own (<see cref="For(string)"/>).
+        /// </summary>
+        public static FoeStyle For(string characterId, string chapterId)
+        {
+            if (characterId != null && chapterId == ActTwoRoadStyles.Chapter && ActTwoRoadStyles.Makers.TryGetValue(characterId, out var make))
+                return make();
+            return For(characterId);
+        }
     }
 }

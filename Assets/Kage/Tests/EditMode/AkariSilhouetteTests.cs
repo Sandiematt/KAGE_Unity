@@ -24,8 +24,9 @@ namespace Kage.Tests
                 var visual = new GameObject("Visual");
                 visual.transform.SetParent(root.transform, false);
                 var rig = visual.AddComponent<FighterRig>();
-                rig.Build(CharacterCatalog.PartSet(Akari.Id).Build(CharacterCatalog.Get(Akari.Id)), 0);
+                rig.Build(AkariPartSet.BuildSvg(), 0);   // the SVG cut's seams (her PSB look: AkariPsbRigTests)
                 var definition = rig.def;
+                float pixelScale = SvgRigData.Load(AkariPartSet.Resource).fitK / KageModel.RefScale;
                 var rs = rig.Renderers.ToDictionary(r => r.name);
                 foreach (var r in rs.Values) r.gameObject.layer = SubjectLayer;
                 var cameraObject = new GameObject("Silhouette camera");
@@ -53,7 +54,7 @@ namespace Kage.Tests
                     Vector2 Point(string part, float x, float y)
                     {
                         var mount = rs[part].transform.parent;
-                        return Screen(mount.TransformPoint(new Vector2(-x, -y) * (.82f / KageModel.RefScale)));
+                        return Screen(mount.TransformPoint(new Vector2(-x, -y) * pixelScale));
                     }
 
                     // Compare every enclosed clear pixel to the complete posed figure. Use
@@ -79,7 +80,7 @@ namespace Kage.Tests
                     {
                         Vector2 from = Point(a, start.x, start.y), to = Point(b, end.x, end.y);
                         Vector2 ray = to - from;
-                        float width = radius * (.82f / KageModel.RefScale) * Size / (2f * cam.orthographicSize);
+                        float width = radius * pixelScale * Size / (2f * cam.orthographicSize);
                         Vector2 lo = Vector2.Min(from, to) - Vector2.one * width;
                         Vector2 hi = Vector2.Max(from, to) + Vector2.one * width;
                         for (int y = Mathf.Max(0, Mathf.FloorToInt(lo.y)); y < Size && y <= hi.y; y++)
@@ -96,20 +97,21 @@ namespace Kage.Tests
                                     Assert.Fail($"{pose}: {a}/{b} {(exterior[i] ? "open seam" : "enclosed background")} at {x},{y}");
                             }
                     }
-                    // Offsets in source pixels relative to each piece's painted pivot.
+                    // Offsets in source pixels relative to each piece's painted pivot (the arms turn at the shoulder under the
+                    // pauldron, art 714,598, and the fist at the wrist, art 617,599).
                     Seam("head", new(-28,-40), "torso", new(20,-216), 5);
                     Seam("torso", new(13,-152), "torso", new(-28,-31), 11);
                     Seam("torso", new(-32,-43), "dress", new(-10,-125), 12);
                     Seam("torso", new(9,-27), "coat", new(43,-127), 8);
                     Seam("dress", new(-38,-127), "dress", new(-30,-73), 5);
-                    Seam("pauldron", new(-29,-150), "arm_up", new(2,3), 5);
+                    Seam("pauldron", new(-29,-150), "arm_up", new(-24,17), 5);
                     foreach (bool far in new[] { false, true })
                     {
                         string upper = far ? "arm_up_far" : "arm_up";
                         string fore = far ? "fore_far" : "fore";
                         string fist = far ? "fist_far" : "fist";
-                        Seam(upper, new(-79,69), fore, new(1,-3), 5);
-                        Seam(fore, new(24,-94), fist, new(-10,12), 4);
+                        Seam(upper, new(-105,83), fore, new(1,-3), 5);
+                        Seam(fore, new(24,-94), fist, new(15,-15), 4);
                         string leg = far ? "leg_back_" : "leg_front_";
                         Seam(leg+"up", new(0,0), leg+"low", new(0,0), 3);
                         Seam(leg+"low", new(0,0), far ? "boot_back" : "boot_front", new(0,0), 3);

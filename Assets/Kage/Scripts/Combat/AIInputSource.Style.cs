@@ -18,6 +18,8 @@ namespace Kage
     {
         /// <summary>The character's style, or null (the shared AI alone).</summary>
         public FoeStyle Style { get; private set; }
+        /// <summary>Whether the shared AI's quick presses run for this foe (<see cref="FoeStyle.SharedPunish"/>; always with no style).</summary>
+        bool SharedPresses => Style == null || Style.SharedPunish;
         /// <summary>The Act II reader watching Kage for this foe; null without a style.</summary>
         public ActTwoReader Reader { get; private set; }
         /// <summary>How many times one of the style's rules fired, and the name of the last one.</summary>

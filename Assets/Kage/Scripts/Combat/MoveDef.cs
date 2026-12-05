@@ -324,6 +324,12 @@ namespace Kage
         }
 
         public MoveDef Invuln(int from, int to) { invulnFrom = from; invulnTo = to; return this; }
+        /// <summary>
+        /// A named, time-limited hang (Akari's Petal Rain and Falling Petal): from <paramref name="from"/> to <paramref name="to"/> gravity is off and the
+        /// fall is eased to a stop; it lets go the moment the move leaves that range or ends, whatever ended it (Fighter.Locomotion.cs).
+        /// </summary>
+        public MoveDef Hang(int from, int to) { gravityOffFrom = from; gravityOffTo = to; return this; }
+        public bool Hanging(int f) => gravityOffFrom >= 0 && f >= gravityOffFrom && f <= gravityOffTo;
         public MoveDef NoPush(int from, int to) { noPushFrom = from; noPushTo = to; return this; }
         /// <summary>Armour frames: light hits don't flinch the fighter from <paramref name="from"/> to <paramref name="to"/> (SAN-80 applies it).</summary>
         public MoveDef Armour(int from, int to) { armorFrom = from; armorTo = to; return this; }

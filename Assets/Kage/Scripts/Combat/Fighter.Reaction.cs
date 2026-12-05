@@ -10,6 +10,7 @@ namespace Kage
         public bool HittableBy(HitWindow w)
         {
             if (_hidden) return false;
+            if (IsBound) return false;          // a lotus bind shelters its captive from every other blow (Fighter.Status.cs)
             switch (state)
             {
                 case FState.KO: case FState.Thrown: case FState.Intro: case FState.Victory: case FState.Ultimate: return false;

@@ -44,6 +44,19 @@ namespace Kage
         /// the point it ended at. Null: nothing. <see cref="Projectile.Deflected"/> is set before it is called.
         /// </summary>
         public System.Action<Projectile, Vector2> onEnd;
+
+        // ---- Akari's magical fans and petals (docs/akari-fans-combat.md, ADR-0013). Each is off by default, so every other projectile flies as before. ----
+        /// <summary>
+        /// Called each frame before the projectile moves (a returning wind blade, orbiting petal blades, a homing seal): it may change
+        /// <see cref="Projectile.Velocity"/>, make it <see cref="Projectile.Harmless"/> or <see cref="Projectile.Kill"/> it. Null: it flies on its own.
+        /// </summary>
+        public System.Action<Projectile> steer;
+        /// <summary>Asked before a contact is delivered (a shared hit lockout across a volley); false skips that target this frame. Null: any.</summary>
+        public System.Func<Projectile, IHittable, bool> canHit;
+        /// <summary>Gameplay told a hit was delivered (poison on an unguarded dart, a seal's bind): the projectile, the target and the result.</summary>
+        public System.Action<Projectile, IHittable, HitResult> onHit;
+        /// <summary>It is not spent by the arena edge (a petal blade circling past a wall on its lap). Its life still ends it.</summary>
+        public bool ignoreBounds;
     }
 
     /// <summary>
@@ -73,6 +86,12 @@ namespace Kage
         public bool Deflected { get; private set; }
         public Vector2 Position => _pos;
         public bool Alive => !_done;
+        /// <summary>Metres per second, world (a <see cref="ProjectileDef.steer"/> may set it).</summary>
+        public Vector2 Velocity { get => _vel; set => _vel = value; }
+        /// <summary>While true it casts nothing (a recalled blade flying home).</summary>
+        public bool Harmless { get; set; }
+        /// <summary>Anything the projectile's maker keeps on it (an orbit slot, a recall flag).</summary>
+        [System.NonSerialized] public object Tag;
 
         Vector2 _pos, _vel;
         bool _done;
@@ -100,6 +119,25 @@ namespace Kage
             var p = go.AddComponent<Projectile>();
             p.Init(ctx, owner, def, pos, dir >= 0f ? 1f : -1f, speed >= 0f ? speed : def.speed);
             return p;
+        }
+
+        /// <summary>Creates a projectile at <paramref name="pos"/> flying at <paramref name="velocity"/> (an aimed dart, a dart spread): its direction is the sign of x.</summary>
+        public static Projectile SpawnAimed(FightContext ctx, Fighter owner, ProjectileDef def, Vector2 pos, Vector2 velocity)
+        {
+            float dir = velocity.x > 0f ? 1f : velocity.x < 0f ? -1f : (owner != null ? owner.facing : 1f);
+            var p = Spawn(ctx, owner, def, pos, dir, Mathf.Abs(velocity.x));
+            p._vel = velocity;
+            return p;
+        }
+
+        /// <summary>Ends it at once where it is (its owner fell, a phase changed): no end cue, no <see cref="ProjectileDef.onEnd"/>.</summary>
+        public void Kill()
+        {
+            if (_done) return;
+            _done = true;
+            Ctx.Projectiles.Remove(this);
+            if (Application.isPlaying) Destroy(gameObject);
+            else DestroyImmediate(gameObject);
         }
 
         void Init(FightContext ctx, Fighter owner, ProjectileDef def, Vector2 pos, float dir, float speed)
@@ -134,6 +172,11 @@ namespace Kage
             if (s <= 0f) return;                       // a frozen world holds it in the air
             if (clock.Advances(Owner)) Age++;
             float dt = Time.fixedDeltaTime * s;
+            if (Def.steer != null)
+            {
+                Def.steer(this);
+                if (_done) return;
+            }
             Vector2 from = _pos;
             bool falls = Def.gravityScale != 0f && !Def.groundWave;
             if (falls) _vel.y += Physics2D.gravity.y * Def.gravityScale * dt;
@@ -144,11 +187,14 @@ namespace Kage
             _pos = to;
             transform.position = to;
 
-            Hurtbox.SyncAll();
-            CastSamples(from, to);
-            if (_done) return;
+            if (!Harmless)
+            {
+                Hurtbox.SyncAll();
+                CastSamples(from, to);
+                if (_done) return;
+            }
 
-            if (Age >= Def.lifeFrames || OutOfBounds(_pos.x)) End(_pos);
+            if (Age >= Def.lifeFrames || (!Def.ignoreBounds && OutOfBounds(_pos.x))) End(_pos);
         }
 
         /// <summary>True past the fight's bounds by more than <see cref="BoundsMargin"/>, on either side.</summary>
@@ -196,6 +242,7 @@ namespace Kage
             foreach (var t in targets)
             {
                 if (!ExternalHit.CanTarget(Owner, t) || _log.Contains(t)) continue;
+                if (Def.canHit != null && !Def.canHit(this, t)) continue;
                 if (!ExternalHit.FindContact(physics, t, _samples, Def.radius, out var zone, out var contact)) continue;
                 if (Deliver(t, zone, contact)) return;
             }
@@ -217,6 +264,8 @@ namespace Kage
             if (outcome == ExternalHit.Outcome.Dodged) return false;      // it flew through a perfect dodge
             HitsLanded++;
             EffectCues.Play(Def.hitCue, contact, new CueArgs { owner = Owner, dir = new Vector2(Dir, 0f), scale = 1f });
+            Def.onHit?.Invoke(this, t, result);
+            if (_done) return true;
             // a countered or parried projectile is destroyed; otherwise it is spent after its last target
             if (result == HitResult.Countered || result == HitResult.Parried) Deflected = true;
             if (Deflected || HitsLanded >= Def.maxHits) { End(_pos); return true; }

@@ -73,9 +73,9 @@ namespace Kage
             _bossChip.SetColors(Bone, Bone);
             _bossFill = MakeBar(track, BossW, BossTrackH, Hex(BossW, BossTrackH, 2f), false);
             _bossFill.SetColors(HpRed, HpRed);
-            _bossName = Lbl(_barRoot, "", UiFont.TitleHeavy, 34, Cream, 0f, 20f, BossW, 36f, TextAnchor.MiddleCenter, 4.7f);
-            _bossTitle = Lbl(_barRoot, "", UiFont.Teko, 15, Gold, 0f, 0f, 300f, 18f, TextAnchor.MiddleLeft, 3.9f);
-            _bossPhase = Lbl(_barRoot, "", UiFont.Teko, 15, Hex("#ff8a7a"), 0f, 0f, 120f, 18f, TextAnchor.MiddleLeft, 3f);
+            _bossName = Lbl(_barRoot, "", UiFont.Title, 32, Cream, 0f, 23f, BossW, 34f, TextAnchor.MiddleCenter, 1f);
+            _bossTitle = Lbl(_barRoot, "", UiFont.Body, 18, Cream, 0f, 0f, 300f, 23f, TextAnchor.MiddleLeft);
+            _bossPhase = Lbl(_barRoot, "", UiFont.Body, 18, Gold, 0f, 0f, 120f, 23f, TextAnchor.MiddleLeft);
 
             // the art card, left of the bar (inner clip keeps portrait & aura strictly inside the frame with zero blur bleed)
             _cardRoot = Ui.Node(_barRoot, "Art", -(14.4f + CardW), BossH + 8f - CardH, CardW, CardH);
@@ -145,7 +145,7 @@ namespace Kage
                 _bossMarks.Add(gold.gameObject); _bossMarks.Add(ink.gameObject);
             }
             _bossName.text = (info.Name ?? "").ToUpperInvariant();
-            _bossTitle.text = (info.Title ?? "").ToUpperInvariant();
+            _bossTitle.text = info.Title ?? "";
             _cardAccent = info.Accent;
             var tex = !string.IsNullOrEmpty(info.ArtId) ? Ui.Tex(info.ArtId) : null;
             _cardRoot.gameObject.SetActive(tex != null);
@@ -181,11 +181,11 @@ namespace Kage
                 _bossPhase.text = v.PhaseLabel;
                 int n = v.Dots.Length;
                 while (_bossDots.Count < n) _bossDots.Add(Ui.Diamond(_barRoot, 0, 0, 9.6f, Color.clear, Crimson, 1f));
-                float phaseW = _bossPhase.preferredWidth + 3f * _bossPhase.text.Length + 2f;
-                float titleW = _bossTitle.preferredWidth + 3.9f * _bossTitle.text.Length + 2f;
+                float phaseW = _bossPhase.preferredWidth + 2f;
+                float titleW = _bossTitle.preferredWidth + 2f;
                 float groupW = n * 9.6f + n * 7.2f + 3.2f + phaseW + 6.4f;
                 float total = groupW + (titleW > 4f ? 12.8f + titleW : 0f);
-                float x = (BossW - total) / 2f, cy = 9f;
+                float x = (BossW - total) / 2f, cy = 11.5f;
                 for (int i = 0; i < _bossDots.Count; i++)
                 {
                     bool use = i < n;
@@ -196,9 +196,9 @@ namespace Kage
                     _bossDots[i].rectTransform.anchoredPosition = new Vector2(cx - half, -(cy - half));
                 }
                 float px = x + n * (9.6f + 7.2f) + 3.2f;
-                _bossPhase.rectTransform.sizeDelta = new Vector2(phaseW, 18f);
+                _bossPhase.rectTransform.sizeDelta = new Vector2(phaseW, 23f);
                 _bossPhase.rectTransform.anchoredPosition = new Vector2(px, 0f);
-                _bossTitle.rectTransform.sizeDelta = new Vector2(titleW, 18f);
+                _bossTitle.rectTransform.sizeDelta = new Vector2(titleW, 23f);
                 _bossTitle.rectTransform.anchoredPosition = new Vector2(x + groupW + 12.8f, 0f);
             }
             for (int i = 0; i < v.Dots.Length && i < _bossDots.Count; i++)
