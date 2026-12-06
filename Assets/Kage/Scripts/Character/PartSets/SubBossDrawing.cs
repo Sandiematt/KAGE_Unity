@@ -11,6 +11,7 @@ namespace Kage
         public readonly RigDef rig;
         public readonly Tone cloth, metal;
         static readonly Color Silhouette = Ink("050507");
+        static readonly Color FaceInk = Ink("080808"), FaceRelief = Ink("181818");
         public readonly Color accent;
         readonly float bulk;
 
@@ -78,9 +79,86 @@ namespace Kage
             Leg(true);
             Arm(false);
             Arm(true);
+            UndercoatAndNeck();
+        }
+
+        // Act II uses unoutlined overlaps at the moving joints. The cloth colour continues
+        // through the elbow/knee; the long folds end before the pivot so they can bend apart.
+        public void FlowingFigure()
+        {
+            ClothedLimbs(false);
+            ClothedLimbs(true);
+            UndercoatAndNeck();
+        }
+
+        void UndercoatAndNeck()
+        {
             Piece("Undercoat", B.Hips, Slot.Pelvis,
                 Curve(832,373, 907,372, 927+bulk*16,412, 923+bulk*12,499, 946,554, 905,580, 852,570, 819,585, 802,549, 822,470), cloth);
             Add(rig, "Neck", B.Neck, Slot.Neck, Silhouette, Curve(830,188,868,190,884,245,866,257,832,239), rim: false);
+        }
+
+        void ClothedLimbs(bool near)
+        {
+            var fabric = near ? cloth : Recede(cloth);
+            var leather = near ? metal : Recede(metal);
+            string side = near ? "Near" : "Far";
+            int leg = near ? Slot.NearLeg : Slot.FarLeg, arm = near ? Slot.NearArm : Slot.FarArm;
+            float hip = near ? 848 : 905, knee = near ? 835 : 955;
+            var thigh = Frame.Along(hip, 545, knee, 680, bulk);
+            var calf = Frame.Along(knee, 680, knee, 763, bulk);
+            var foot = new Frame(new Vector2(knee, 763), Vector2.right * bulk, Vector2.up);
+            float sx = near ? 905 : 862, sy = near ? 268 : 272;
+            float ex = near ? 926 : 822, ey = near ? 375 : 385;
+            float wx = near ? 914 : 797, wy = near ? 442 : 455;
+            var sleeve = Frame.Along(sx, sy, ex, ey, bulk);
+            var forearm = Frame.Along(ex, ey, wx, wy, bulk);
+            var palm = new Frame(new Vector2(wx, wy), Vector2.right * bulk, Vector2.up * bulk);
+
+            void Surface(string name, B bone, int slot, Vector2[] contour, params (Vector2[], Color)[] folds)
+            {
+                var paint = new List<(Vector2[], Color)> { Mark(fabric.mid, contour) };
+                paint.AddRange(folds);
+                AddMulti(rig, side + name, bone, slot, paint, swordLayer: bone == B.ArmFL || bone == B.HandF);
+            }
+
+            Surface("Hakama", near ? B.LegNU : B.LegFU, leg,
+                new Outline(thigh).MoveTo(-.18f, 0).CubicTo(-.2f, 53, .33f, 56, .68f, 39)
+                    .CubicTo(.89f, 28, 1.18f, 31, 1.18f, 0).CubicTo(1.18f, -30, .87f, -23, .67f, -28)
+                    .CubicTo(.32f, -37, -.18f, -60, -.18f, 0).Bind(),
+                Mark(fabric.lit, new Outline(thigh).MoveTo(.03f, 34).CubicTo(.35f, 39, .58f, 18, .86f, 15)
+                    .CubicTo(.61f, 15, .35f, 51, .03f, 34).Bind()));
+            Surface("Calf", near ? B.LegNL : B.LegFL, leg + 1,
+                new Outline(calf).MoveTo(-.23f, 0).CubicTo(-.23f, 32, .25f, 26, .55f, 21)
+                    .CubicTo(.83f, 17, 1.19f, 21, 1.19f, 0).CubicTo(1.19f, -20, .91f, -15, .68f, -20)
+                    .CubicTo(.35f, -32, -.23f, -32, -.23f, 0).Bind(),
+                Mark(fabric.shade, new Outline(calf).MoveTo(.22f, -23).QuadTo(.55f, -17, .97f, -8)
+                    .QuadTo(.63f, -11, .33f, -17).QuadTo(.27f, -20, .22f, -23).Bind()),
+                Mark(fabric.lit, new Outline(calf).MoveTo(.25f, 21).QuadTo(.55f, 12, .88f, 14)
+                    .QuadTo(.52f, 15, .25f, 23).Bind()));
+            Surface("Tabi", near ? B.FootN : B.FootF, near ? Slot.NearFoot : Slot.FarFoot,
+                new Outline(foot).MoveTo(-17, 0).CubicTo(-15, -18, 17, -20, 19, 1)
+                    .CubicTo(18, 16, 30, 41, 18, 48).CubicTo(9, 53, -20, 45, -48, 51)
+                    .CubicTo(-73, 55, -73, 40, -52, 33).CubicTo(-30, 25, -22, 17, -17, 0).Bind(),
+                Mark(leather.lit, new Outline(foot).MoveTo(-60, 42).QuadTo(-38, 35, -26, 21)
+                    .QuadTo(-36, 41, -60, 44).Bind()));
+            Surface("Sleeve", near ? B.ArmNU : B.ArmFU, arm,
+                new Outline(sleeve).MoveTo(-.22f, 0).CubicTo(-.22f, 42, .38f, 38, .71f, 25)
+                    .CubicTo(.98f, 19, 1.18f, 25, 1.18f, 0).CubicTo(1.18f, -27, .9f, -20, .58f, -26)
+                    .CubicTo(.12f, -38, -.22f, -40, -.22f, 0).Bind());
+            Surface("Forearm", near ? B.ArmNL : B.ArmFL, arm + 1,
+                new Outline(forearm).MoveTo(-.26f, 0).CubicTo(-.26f, 31, .19f, 28, .5f, 22)
+                    .CubicTo(.88f, 15, 1.18f, 20, 1.18f, 0).CubicTo(1.18f, -18, .88f, -14, .59f, -19)
+                    .CubicTo(.22f, -27, -.26f, -30, -.26f, 0).Bind(),
+                Mark(leather.lit, new Outline(forearm).MoveTo(.19f, 20).QuadTo(.51f, 9, .94f, 10)
+                    .QuadTo(.63f, 12, .28f, 23).Bind()));
+            Surface("Glove", near ? B.HandN : B.HandF, near ? Slot.NearHand : 5,
+                new Outline(palm).MoveTo(-14, -6).QuadTo(3, -18, 15, -2).CubicTo(22, 6, 21, 23, 14, 31)
+                    .CubicTo(6, 42, -15, 39, -23, 29).CubicTo(-30, 20, -25, 8, -14, -6).Bind(),
+                Mark(leather.lit, new Outline(palm).MoveTo(-22, 15).QuadTo(-14, 1, -3, 6)
+                    .QuadTo(4, 10, 8, 21).QuadTo(-2, 12, -9, 16).QuadTo(-16, 21, -22, 15).Bind()),
+                Mark(fabric.shade, Band(2.4f, QuadXy(palm, -16, 25, -12, 28, -9, 32))),
+                Mark(fabric.shade, Band(2.4f, QuadXy(palm, -7, 24, -2, 29, 0, 33))));
         }
 
         void Leg(bool near)
@@ -147,6 +225,23 @@ namespace Kage
             for(int i=0;i<3;i++) fingers.Add(Mark(guard.shade,Band(2.7f,hand.Xy(-17+i*8,22,-12+i*8,29))));
             Piece((near ? "HandN" : "HandF")+"_Tekko",near ? B.HandN : B.HandF,
                 near ? Slot.NearHand : 5,palm,guard,fingers.ToArray());
+        }
+
+        // Act II faces carry their anatomy in the perimeter and a few low charcoal planes.
+        // Keep the emissive white separate so an eye tell can still find its renderer.
+        public void ShadowFace(string name, int slot, Vector2[] contour, params Vector2[][] relief)
+        {
+            var paint = new List<(Vector2[], Color)> { Mark(FaceInk, contour) };
+            foreach (var shape in relief) paint.Add(Mark(FaceRelief, shape));
+            AddMulti(rig, name, B.Head, slot, paint);
+        }
+
+        public void WhiteEyes(params Vector2[][] shapes)
+        {
+            var paint = new List<(Vector2[], Color)>();
+            foreach (var shape in shapes) paint.Add(Mark(Color.white, shape));
+            var eye = AddMulti(rig, "Eye", B.Head, Slot.Face, paint, sub: 2, role: PartRole.Eye);
+            eye.glow = 1.8f;
         }
 
         public void Face(Color eye, float x, float y, float radius, HollowAnimeBody.Profile profile, float eyeGlow = 1.8f)

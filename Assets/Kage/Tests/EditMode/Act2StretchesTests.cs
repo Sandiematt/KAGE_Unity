@@ -57,19 +57,20 @@ namespace Kage.Tests
             Assert.AreEqual("akari", ch.BossArt);
 
             CollectionAssert.AreEqual(
-                new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" },
+                new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4", "act2.sub4", "act2.boss" },
                 ch.Stages.Select(s => s.Id).ToArray());
             CollectionAssert.AreEqual(
-                new[] { "The Repeating Street", "Tsugumi, the Memory Courier", "Lantern Row", "Sayo, the Quiet Hand", "The Two-Ended Bridge", "The Unfinished Ward", "Kasane, the Ledger Warden", "Akari" },
+                new[] { "The Repeating Street", "Tsugumi, the Memory Courier", "Lantern Row", "Sayo, the Quiet Hand", "The Two-Ended Bridge", "Utsushi, the Borrowed Face", "The Unfinished Ward", "Kasane, the Ledger Warden", "Akari" },
                 ch.Stages.Select(s => s.Name).ToArray());
             CollectionAssert.AreEqual(
-                new[] { StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.Stretch, StageKind.SubBoss, StageKind.Boss },
+                new[] { StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.SubBoss, StageKind.Stretch, StageKind.SubBoss, StageKind.Boss },
                 ch.Stages.Select(s => s.Kind).ToArray());
 
             foreach (var st in ch.Stages)
             {
                 Assert.AreEqual(Location.CityOfEchoes, st.Location, st.Id);
-                Assert.IsNull(st.Reward, st.Id + ": no gear rewards in SAN-161");
+                if (st.Enemy == Utsushi.Id) CollectionAssert.AreEqual(new[] { "utsushi_men" }, st.Reward.Helmets);
+                else Assert.IsNull(st.Reward, st.Id);
             }
             foreach (var st in ch.Stages) Assert.IsFalse(st.ComingSoon, st.Id + ": Akari is a fight now, no slot is Coming soon");
         }
@@ -238,7 +239,7 @@ namespace Kage.Tests
             Assert.IsTrue(GameRules.IsStageUnlocked(s, "act2.stretch1"));
             Assert.IsFalse(GameRules.IsStageUnlocked(s, "act2.stretch2"));
 
-            string[] playable = { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" };
+            string[] playable = { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4", "act2.sub4", "act2.boss" };
             for (int i = 0; i < playable.Length; i++)
             {
                 for (int j = 0; j < playable.Length; j++)
@@ -256,7 +257,7 @@ namespace Kage.Tests
         public void Clearing_Kasane_opens_Akari_as_a_boss_fight()
         {
             var s = InterludeCleared();
-            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4" })
                 GameRules.MarkStageCleared(s, id);
 
             Assert.AreEqual(Kasane.Id, GameRules.Stage("act2.sub4").Enemy);
@@ -307,7 +308,7 @@ namespace Kage.Tests
         public void Campaign_view_shows_Act_II_slots_and_Akaris_card_with_a_Fight_action()
         {
             var s = InterludeCleared();
-            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4" })
+            foreach (var id in new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4", "act2.sub4" })
                 GameRules.CompleteStage(s, id, Win());
             var v = CampaignView.Build(s, "act2", "act2.boss");
 
@@ -315,7 +316,7 @@ namespace Kage.Tests
             Assert.AreEqual("Act II", v.Chapter.Name);
             Assert.AreEqual("The City of Echoes", v.Chapter.Title);
             Assert.AreEqual("Where the Hollows gather", v.Chapter.Place);
-            Assert.AreEqual(8, v.Stages.Length);
+            Assert.AreEqual(9, v.Stages.Length);
 
             var slot = v.Stages.Last();
             Assert.AreEqual("act2.boss", slot.Id);
@@ -345,7 +346,7 @@ namespace Kage.Tests
         public void Save_round_trip_keeps_Act_II_clears_including_Akari()
         {
             var s = InterludeCleared();
-            var ids = new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4", "act2.boss" };
+            var ids = new[] { "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4", "act2.sub4", "act2.boss" };
             foreach (var id in ids) GameRules.CompleteStage(s, id, Win());
 
             var back = GameRules.NormalizeSave(GameRules.OpenSave(SaveSerializer.Serialize(s)).Save);

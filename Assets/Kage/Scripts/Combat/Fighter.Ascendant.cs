@@ -67,6 +67,9 @@ namespace Kage
         public float StageLeft => StageMin;
         public float StageRight => StageMax;
 
+        // The floor mark belongs to this caster and stays fixed if the target moves during the tell.
+        internal float MarkedBlinkX { get; set; }
+
         /// <summary>True while the move holds the fighter out of sight (<see cref="MoveDef.vanishFrom"/>): the eye trail and the aura go with it.</summary>
         public bool Vanished => rig != null && _vanished;
         bool _vanished;

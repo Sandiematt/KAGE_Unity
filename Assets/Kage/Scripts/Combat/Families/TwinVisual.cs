@@ -16,7 +16,7 @@ namespace Kage
 
         static Look LookOf(string weaponId) => weaponId switch
         {
-            "tsubame" => Look.Tsubame,
+            "tsubame" or "echo_crescents" => Look.Tsubame,
             "courier_kunai" => Look.CourierKunai,
             "shadow_daggers" or "quiet_kodachi" or "hollow_crescents" => Look.Daggers,
             "mist_fans" => Look.Fans,

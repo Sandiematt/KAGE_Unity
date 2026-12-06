@@ -24,7 +24,7 @@ namespace Kage.Tests
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
             { "tsugumi", 1.40f }, { "sayo", 1.42f }, { "utsushi", 1.53f }, { "kasane", 1.55f },      // the Act II ladder's health rungs (SAN-162)
-            { "akari", 2.5f },      // Act II boss, checked against Raikon in Act2StretchesTests
+            { "akari", 3.2f },      // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
         };
 
         static readonly string[] Foes =
@@ -144,7 +144,14 @@ namespace Kage.Tests
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
         {
-            var sig = DamageSignature();
+            var lines = DamageSignature().Split('\n');
+            var utsushi = lines.Where(line => line.StartsWith("ability:stolenBlink|") || line.StartsWith("ability:stolenFang|")).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:stolenBlink|stolenBlink|47-50:4",
+                "ability:stolenFang|stolenFang|31-34:4,43-46:7",
+            }, utsushi);
+            var sig = string.Join("\n", lines.Except(utsushi));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

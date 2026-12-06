@@ -54,7 +54,7 @@ namespace Kage
             Reg(PoisonKunaiId, PoisonKunai[0], 4.2f, 220, 900, 0.6f).move.variantFor = f => ByTier(PoisonKunai, f);
             Reg(ShadowFlipId, ShadowFlip, 4.5f, 0, 170, 0.55f);
             Reg(BlossomArcId, BlossomArc, 3.4f, 0, 260, 0.7f);
-            Reg(ReturningBloomId, ReturningBloom, 4.6f, 280, 980, 0.6f);
+            Reg(ReturningBloomId, ReturningBloom, 4.6f, 220, 980, 0.6f);     // the spec's 280 px: a Kage who chases her never saw it (2026-12-06)
             // phase II: dance of petals
             Reg(FalseOpeningId, FalseOpening[1], 9f, 100, 520, 0.6f).move.variantFor = f => ByTier(FalseOpening, f);
             Reg(PetalStormId, PetalStorm[1], 6f, 0, 900, 0.65f).move.variantFor = f => ByTier(PetalStorm, f);
@@ -68,7 +68,7 @@ namespace Kage
             Reg(ThousandCutsId, ThousandCuts, 5.5f, 0, 220, 0.65f);
             Reg(PetalTornadoId, PetalTornado, 8f, 125, 1200, 0.6f);
             Reg(MirrorClonesId, MirrorClones, 14f, 150, 800, 0.6f);
-            Reg(LotusBindId, LotusBind, 11f, 200, 880, 0.6f);
+            Reg(LotusBindId, LotusBind, 11f, 120, 880, 0.6f);      // the spec's 200 px near edge let a Kage who chases her never see it (2026-12-06)
             // style moves
             Reg(UtsusemiId, Utsusemi[0], 2.4f, 0, 380).move.variantFor = f => ByTier(Utsusemi, f);
             Reg(UtsusemiEvadeId, UtsusemiEvade[0], 2.4f, 0, 380).move.variantFor = f => ByTier(UtsusemiEvade, f);

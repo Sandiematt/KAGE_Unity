@@ -2,8 +2,9 @@
 {
     /// <summary>
     /// Akari, the Memory Blade (id "akari"), the Act II boss: the owner's painting cut into a rig (<see cref="AkariPartSet"/>) with her two
-    /// Crimson Blossom war fans, one in each hand (<see cref="AkariFans"/>). Her numbers are the JS row (10-data.js <c>akari</c>: health 600,
-    /// defence 0.1, damage ×1.05, speed ×1.12, build 1.16, no grab), typed here because the SAN-154 export left her out of the generated tables.
+    /// Crimson Blossom war fans, one in each hand (<see cref="AkariFans"/>). Her numbers start from the JS row (10-data.js <c>akari</c>: health 600,
+    /// defence 0.1, damage ×1.05, speed ×1.12, build 1.16, no grab), typed here because the SAN-154 export left her out of the generated tables;
+    /// defence, damage, guard and brain are raised above Raikon's (2026-12-06), so the Act II boss is the harder fight.
     /// Her fight is docs/akari-fans-combat.md (the revised spec): fan normals and strings, nineteen signatures, six style moves, three phases and the
     /// Thousand Petal Requiem at 15 % (<see cref="AkariFight"/>), pressed by her style (<see cref="AkariStyle"/>). Her moves still ride the twin
     /// family's two-handed rig; her painted fans draw them (<see cref="AkariMotion"/>).
@@ -12,6 +13,8 @@
     {
         public const string Id = "akari";
         public const float BodyScale = 1.40f;
+        /// <summary>Added to the stage's AI level (<see cref="CharacterDef.aiSkill"/>): above Raikon's <see cref="RaikonAscendant.AiSkill"/>.</summary>
+        public const float AiSkill = 0.35f;
 
         public static CharacterDef Def()
         {
@@ -23,12 +26,16 @@
                 scaleContactRadii = true,
                 armStrikes = true,              // her fans sit 1.2 m out: a Kage pressed against her is struck by the arm that carries the fan
                 jsHealth = 600,
-                healthMul = HealthTuning.MulOf(Id),     // Tuning/health.json, as every foe's (SAN-110)
-                defense = .1f,
-                damageMul = 1.05f,
+                healthMul = HealthTuning.MulOf(Id),     // Tuning/health.json, as every foe's (SAN-110): 3.2, half again Raikon's health
+                // the Act II boss fights above Raikon (2026-12-06, owner: "make her harder than raikon"): more defence than his .16, more damage
+                // than his ×1.1, a sharper brain than his +0.3, and a guard bar that breaks less easily than the spec's 100 / 1.45 (his phase
+                // tempo is matched and passed in AkariFight's phase tables)
+                defense = .2f,
+                damageMul = 1.2f,
                 speedMul = 1.12f,
-                // the spec's guard: 100 with incoming posture loss ×1.45, i.e. a bar of 100 / 1.45 at the shared fill rate
-                postureMax = 100f / 1.45f,
+                postureMax = 110f,
+                aiSkill = AiSkill,
+                groundSpeedMul = 1.25f,
                 flags = CharacterFlags.NoGrab,
                 family = WeaponFamilies.Twin,   // the twin family's two-handed strikes; its blades are not drawn on her: her fans are painted
                 bladeLength = .46f,             // her hit lines reach the fans' glowing edges

@@ -5,9 +5,8 @@ using static Kage.SubBossDrawing;
 namespace Kage
 {
     /// <summary>
-    /// Tsugumi, the Memory Courier: an eerie, faceless porcelain-and-lacquer funerary courier of Akari's Crimson Blossom court.
-    /// Wide sharp black-lacquer Hakobi-gasa draped in tattered wine-silk mourning veils and glowing HDR sakura-crimson glass memory vials
-    /// containing drifting soul-petals, over an obsidian-and-wine funerary haori with pale bone collar folds and rose-gold filigree.
+    /// Tsugumi, the Memory Courier, has an aquiline shadow profile beneath her vial-hung
+    /// Hakobi-gasa. An ivory wing mantle folds over the dark travelling coat.
     /// </summary>
     public sealed class TsugumiPartSet : IPartSet
     {
@@ -25,13 +24,13 @@ namespace Kage
             var hot = TsugumiPalette.Hot;
 
             var a = new SubBossDrawing("TSUGUMI", 0.86f, TsugumiPalette.Rim, crimson, obsidian, lacquer);
-            a.Figure();
+            a.FlowingFigure();
 
             // Tattered obsidian funerary cloak lined in deep wine lacquer with rose-gold filigree trim
             a.Drape("CourierCoatBack", B.Chest, Slot.Pelvis - 1, 916, 246, SoftPresets.Cape,
                 Path(882, 226).QuadTo(932, 214, 952, 274).CubicTo(956, 378, 976, 480, 1062, 578)
-                    .LineTo(1022, 576).LineTo(1042, 608).LineTo(990, 582).LineTo(996, 616)
-                    .QuadTo(948, 586, 926, 514).LineTo(942, 598)
+                    .CubicTo(1045, 602, 985, 604, 956, 573).QuadTo(947, 564, 939, 551)
+                    .QuadTo(941, 583, 942, 598)
                     .CubicTo(862, 576, 882, 418, 868, 306).QuadTo(864, 258, 882, 226).Bind(), obsidian,
                 Mark(wine.mid, Path(924, 344).CubicTo(934, 456, 970, 534, 1034, 576).QuadTo(976, 558, 932, 476).Bind()),
                 Stroke(gold.mid, 3.5f, 934, 302, 936, 452, 1018, 566),
@@ -40,7 +39,7 @@ namespace Kage
             // Secondary pale-bone burial shroud fluttering beneath the cloak
             a.DrapeSub("AshHaoriHem", B.Chest, Slot.Pelvis - 1, 1, 908, 267, SoftPresets.Cape,
                 Path(886, 245).QuadTo(927, 235, 938, 282).CubicTo(952, 356, 938, 438, 984, 506)
-                    .LineTo(958, 508).LineTo(968, 534).QuadTo(928, 526, 908, 532)
+                    .QuadTo(976, 538, 944, 534).QuadTo(927, 532, 908, 532)
                     .QuadTo(890, 488, 894, 426).QuadTo(908, 340, 886, 245).Bind(), wine,
                 Mark(bone.mid, Path(916, 444).QuadTo(934, 488, 962, 510).QuadTo(930, 514, 910, 482).Bind()),
                 Stroke(gold.lit, 3f, 924, 322, 914, 445, 960, 504));
@@ -48,7 +47,7 @@ namespace Kage
             // Streaming wine-silk funerary sash with rose-gold brocade spine
             a.Drape("CourierSash", B.Chest, 0, 888, 234, SoftPresets.Strip,
                 Path(874, 220).CubicTo(934, 198, 982, 254, 1036, 236).QuadTo(1088, 222, 1126, 192)
-                    .LineTo(1106, 226).LineTo(1134, 232)
+                    .QuadTo(1120, 218, 1100, 234)
                     .CubicTo(1084, 272, 1022, 290, 974, 266).QuadTo(922, 240, 882, 246).Bind(), wine,
                 Stroke(gold.lit, 3f, 916, 226, 1004, 282, 1106, 218),
                 Stroke(crimson, 2f, 924, 234, 1010, 274, 1094, 224));
@@ -56,39 +55,45 @@ namespace Kage
             // Tattered split funerary apron in front
             a.Drape("CourierFrontHem", B.Hips, Slot.FrontPlates, 851, 409, SoftPresets.Tails,
                 Path(814, 392).QuadTo(862, 412, 894, 398).QuadTo(884, 468, 892, 536)
-                    .LineTo(874, 548).LineTo(878, 578).LineTo(852, 558).QuadTo(836, 586, 804, 610)
+                    .CubicTo(890, 568, 837, 602, 804, 610)
                     .QuadTo(834, 530, 812, 468).QuadTo(800, 426, 814, 392).Bind(), obsidian,
                 Mark(wine.mid, Path(820, 466).QuadTo(844, 532, 818, 586).QuadTo(852, 554, 864, 528).Bind()),
                 Stroke(gold.mid, 3.5f, 826, 424, 848, 486, 826, 566),
                 Mark(crimson, Oval(846, 524, 4.5f, 5.5f)),
                 Mark(gold.lit, Oval(846, 524, 2f, 2.5f)));
 
-            // Sharp funerary sleeve with wine lining and rose-gold cuff
+            // The folded crane wing makes a pale bell over the courier's travelling coat.
+            a.Drape("CourierWing", B.Chest, Slot.BackPlates, 912, 240, SoftPresets.Cape,
+                Path(866, 220).QuadTo(934, 198, 966, 263).CubicTo(988, 308, 1006, 354, 1056, 398)
+                    .CubicTo(1046, 412, 1025, 418, 999, 414).QuadTo(976, 411, 956, 398)
+                    .QuadTo(932, 411, 902, 380).QuadTo(872, 324, 866, 220).Bind(), bone,
+                Mark(bone.shade, Path(908, 248).QuadTo(958, 286, 981, 356).QuadTo(952, 330, 944, 323)
+                    .QuadTo(955, 363, 974, 396).QuadTo(925, 354, 908, 248).Bind()),
+                Stroke(gold.mid, 4, 926, 240, 955, 304, 1018, 379),
+                Stroke(lacquer.lit, 3, 948, 328, 962, 367, 992, 397));
             a.Piece("CourierSleeve", B.ArmNU, Slot.NearArm + 1,
-                Path(886, 244).QuadTo(918, 228, 940, 260).QuadTo(946, 308, 962, 342)
-                    .LineTo(936, 346).LineTo(924, 360).QuadTo(896, 346, 882, 306)
-                    .QuadTo(874, 266, 886, 244).Bind(), obsidian,
-                Mark(wine.mid, Path(904, 326).QuadTo(930, 344, 954, 336).QuadTo(934, 356, 906, 344).Bind()),
-                Stroke(gold.lit, 4f, 904, 336, 932, 345, 954, 334),
-                Stroke(crimson, 2f, 898, 268, 922, 264, 938, 274));
+                Path(877, 245).QuadTo(922, 211, 950, 257).QuadTo(960, 295, 978, 330)
+                    .CubicTo(965, 354, 927, 357, 903, 333).QuadTo(884, 315, 877, 287).QuadTo(873, 261, 877, 245).Bind(), bone,
+                Mark(wine.mid, Path(881, 254).QuadTo(906, 228, 936, 249).LineTo(944, 274)
+                    .QuadTo(916, 253, 882, 274).Bind()),
+                Mark(gold.mid, Oval(901, 255, 8, 8)), Mark(lacquer.mid, Oval(901, 255, 4, 4)),
+                Stroke(bone.shade, 4, 897, 278, 903, 305, 920, 327),
+                Stroke(bone.shade, 4, 912, 276, 922, 307, 943, 326));
 
             a.rig.scarfBack = crimson;
 
-            // Shadow head + piercing HDR sakura-magenta eye peering beneath the wide hat brim
-            a.Face(sakura, 844, 175, 46, new HollowAnimeBody.Profile
-            {
-                nose = 0.68f, up = 0.09f, lip = 1.3f, chin = 0.74f, jaw = 0.84f, brow = 0.2f,
-            }, eyeGlow: 2.6f);
-
-            // Eerie faceless pale-bone porcelain funerary mask (smooth mouthless cheek/jaw, leaving eye slit crisp above)
-            a.PieceSub("PorcelainVisage", B.Head, Slot.Face, 1,
-                Path(799, 180).QuadTo(818, 184, 839, 180).QuadTo(855, 185, 859, 202)
-                    .QuadTo(848, 223, 824, 225).QuadTo(804, 219, 798, 200)
-                    .QuadTo(796, 190, 799, 180).Bind(), bone,
-                Mark(bone.shade, Path(832, 186).QuadTo(850, 195, 848, 215).QuadTo(836, 221, 824, 221).QuadTo(842, 208, 832, 186).Bind()),
-                Stroke(wine.mid, 2.2f, 809, 189, 824, 201, 836, 218),
-                Stroke(crimson, 1.6f, 810, 190, 823, 201, 834, 216),
-                Stroke(gold.mid, 2f, 800, 182, 826, 185, 852, 184));
+            // A long convex bridge turns under into a small tip. The round socket sits
+            // high above the hollow cheek, clear of the hat brim in the crouched stance.
+            a.ShadowFace("Face", Slot.Head,
+                Path(796, 149).CubicTo(822, 129, 868, 131, 880, 158)
+                    .CubicTo(894, 190, 871, 213, 848, 223).QuadTo(822, 237, 808, 227)
+                    .QuadTo(800, 221, 804, 215).QuadTo(794, 214, 797, 207)
+                    .QuadTo(802, 200, 795, 199).CubicTo(785, 200, 779, 211, 769, 210)
+                    .CubicTo(770, 196, 787, 185, 790, 173).QuadTo(787, 158, 796, 149).Bind(),
+                Path(772, 206).QuadTo(781, 190, 796, 182).QuadTo(793, 194, 772, 206).Bind(),
+                Path(817, 201).CubicTo(833, 196, 850, 180, 859, 172)
+                    .QuadTo(850, 198, 817, 204).Bind());
+            a.WhiteEyes(Oval(806, 176, 8.2f, 9.3f, 14));
 
             // Obsidian-and-wine funerary haori with pale bone burial collar and chest blossom seal
             a.Piece("AshHaori", B.Chest, Slot.Torso,
@@ -130,14 +135,13 @@ namespace Kage
             // Tattered wine-silk mourning veils draped from the back and front brim of the wide Hakobi-gasa
             a.DrapeSub("HatVeilBack", B.Head, Slot.HeadTop - 1, 1, 948, 158, SoftPresets.Strip,
                 Path(916, 154).LineTo(978, 156).CubicTo(988, 204, 1006, 250, 1022, 298)
-                    .LineTo(996, 282).LineTo(998, 314).LineTo(972, 286).LineTo(966, 308)
-                    .LineTo(944, 272).QuadTo(932, 214, 916, 154).Bind(), wine,
+                    .CubicTo(1004, 310, 983, 296, 969, 279).QuadTo(961, 289, 944, 272).QuadTo(932, 214, 916, 154).Bind(), wine,
                 Stroke(gold.mid, 2.5f, 974, 164, 988, 222, 1012, 286),
                 Stroke(crimson, 2f, 932, 164, 948, 226, 964, 294));
 
             a.DrapeSub("HatVeilFront", B.Head, Slot.Face + 1, 0, 718, 154, SoftPresets.Strip,
                 Path(700, 152).LineTo(738, 154).QuadTo(732, 200, 742, 244)
-                    .LineTo(724, 232).LineTo(718, 260).LineTo(706, 228).LineTo(694, 246)
+                    .QuadTo(727, 254, 714, 240).QuadTo(703, 231, 694, 246)
                     .QuadTo(698, 196, 700, 152).Bind(), wine,
                 Stroke(gold.mid, 2f, 704, 158, 704, 198, 700, 236));
 

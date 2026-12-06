@@ -6,8 +6,8 @@ namespace Kage
 {
     /// <summary>
     /// Kasane, the Ledger Warden: a dread-heavy dark-shrine executioner guarding Akari's final street.
-    /// Broad obsidian-and-bone ceremonial mantle covered in blood-red ledger seals and hanging calligraphy talismans,
-    /// horned blossom-crested iron hachigane over blazing crimson eyes, and wine-lacquered shrine robes.
+    /// A heavy brow, blunt nose and broad underbite sit beneath the horned crest.
+    /// Broad lacquered shoulder and skirt plates frame the warden's paper ledger stole.
     /// </summary>
     public sealed class KasanePartSet : IPartSet
     {
@@ -20,17 +20,18 @@ namespace Kage
             var obsidian = Paint("08050A", "17101B", "342336");
             var wine = Paint("21050D", "3B0B18", "7C1D3A");
             var iron = Paint("121018", "28222F", "5B5166");
+            var agedIron = Paint("292331", "504553", "91848C");
             var bone = Paint("7F6E6A", "D6C6B9", "F2E6DA");
             var gold = Paint("6E4A3C", "CE9A7F", "F0CEBA");
             var hair = Paint("0A060B", "1B121D", "3D283D");
 
             var a = new SubBossDrawing("KASANE", 1.12f, Ink("F08AB0"), Accent, obsidian, iron);
-            a.Figure();
+            a.FlowingFigure();
 
             // Broad tattered obsidian-and-bone ceremonial mantle stamped with blood-red ledger seals
             a.Drape("WardenMantle", B.Chest, Slot.Pelvis - 1, 925, 243, SoftPresets.Cape,
                 Path(864, 212).CubicTo(918, 192, 982, 226, 992, 290).QuadTo(982, 408, 1064, 540)
-                    .LineTo(1026, 554).LineTo(1038, 586).LineTo(990, 574).LineTo(982, 606)
+                    .CubicTo(1053, 575, 1011, 601, 982, 606)
                     .QuadTo(942, 580, 924, 520).CubicTo(908, 474, 916, 434, 896, 396)
                     .QuadTo(866, 314, 864, 212).Bind(), obsidian,
                 Mark(wine.mid, Path(956, 318).QuadTo(966, 436, 1034, 536).QuadTo(996, 560, 962, 562)
@@ -52,28 +53,44 @@ namespace Kage
                 Mark(SealRed, Oval(972, 504, 6.5f, 7.5f)),
                 Mark(Accent, Oval(972, 504, 3f, 3.5f)));
 
-            // Heavy ceremonial iron-and-bone shoulder pauldron stamped with a square blood-red ledger hanko seal
+            // Overlapping sode lames flare out from a single massive shoulder cap.
             a.Piece("MantleShoulder", B.ArmNU, Slot.NearArm + 1,
-                Path(880, 242).QuadTo(928, 208, 960, 252).QuadTo(974, 288, 974, 332)
-                    .LineTo(950, 336).QuadTo(924, 348, 896, 324).QuadTo(874, 284, 880, 242).Bind(), bone,
-                Mark(iron.mid, Path(886, 254).QuadTo(926, 232, 954, 266).QuadTo(958, 294, 948, 314)
-                    .QuadTo(918, 310, 892, 292).Bind()),
-                Stroke(gold.lit, 4.5f, 896, 246, 938, 234, 958, 282),
-                Stroke(iron.lit, 3.5f, 902, 318, 932, 334, 966, 320),
-                Mark(SealRed, V(916, 265, 936, 265, 936, 287, 916, 287)),
-                Mark(iron.mid, V(919, 268, 933, 268, 933, 284, 919, 284)),
-                Stroke(Accent, 2.4f, 926, 268, 926, 276, 926, 284),
-                Stroke(Accent, 2.2f, 920, 276, 926, 276, 932, 276));
+                Path(867, 248).QuadTo(894, 202, 943, 207).QuadTo(973, 211, 991, 241)
+                    .CubicTo(1011, 269, 1018, 291, 1018, 304).QuadTo(1014, 320, 993, 325)
+                    .CubicTo(956, 340, 915, 339, 899, 323).QuadTo(878, 303, 867, 268)
+                    .QuadTo(863, 256, 867, 248).Bind(), iron,
+                Mark(bone.mid, Path(873, 247).QuadTo(900, 210, 941, 213).QuadTo(966, 218, 981, 242)
+                    .QuadTo(931, 233, 884, 260).Bind()),
+                Mark(wine.lit, Path(887, 272).QuadTo(935, 249, 993, 256).LineTo(1002, 263)
+                    .QuadTo(937, 258, 890, 281).Bind()),
+                Mark(wine.lit, Path(893, 292).QuadTo(949, 272, 1002, 280).LineTo(1008, 286)
+                    .QuadTo(950, 282, 897, 300).Bind()),
+                Stroke(gold.mid, 4, 904, 319, 946, 304, 1009, 308),
+                Mark(gold.mid, V(913, 227, 929, 225, 932, 241, 916, 245)),
+                Mark(SealRed, V(917, 230, 926, 229, 928, 239, 919, 241)));
+            a.Piece("FarShoulder", B.ArmFU, Slot.FarArm + 1,
+                Path(880, 228).QuadTo(823, 211, 793, 255).CubicTo(779, 271, 768, 298, 765, 317).QuadTo(763, 323, 768, 326)
+                    .QuadTo(813, 332, 859, 310).QuadTo(884, 275, 880, 228).Bind(), iron,
+                Mark(bone.shade, Path(870, 229).QuadTo(815, 226, 787, 267)
+                    .QuadTo(828, 248, 868, 248).Bind()),
+                Stroke(wine.lit, 5, 777, 299, 813, 278, 855, 278),
+                Stroke(gold.mid, 3, 775, 318, 814, 301, 850, 299));
 
-            // Blazing HDR crimson eyes in the gaunt executioner shadow
-            a.Face(Accent, 844, 175, 50, HollowAnimeBody.Profile.Gaunt, eyeGlow: 2.8f);
-
-            // Grim dark-shrine iron lower jaw guard (executioner menpo)
-            a.PieceSub("IronMenpo", B.Head, Slot.Face, 1,
-                Path(790, 190).QuadTo(814, 186, 836, 198).QuadTo(856, 196, 874, 178)
-                    .LineTo(882, 196).QuadTo(866, 224, 834, 234).QuadTo(802, 226, 790, 206).Bind(), iron,
-                Stroke(gold.mid, 2.8f, 800, 206, 828, 222, 858, 200),
-                Stroke(wine.lit, 2.2f, 806, 214, 832, 228, 854, 212));
+            // The brow projects over the nose. A heavy underbite carries the lower outline
+            // forwards, then rolls under the chin and up to the ear in one broad curve.
+            a.ShadowFace("Face", Slot.Head,
+                Path(783, 146).CubicTo(810, 125, 864, 127, 884, 149)
+                    .CubicTo(909, 181, 882, 218, 853, 231).CubicTo(832, 243, 805, 248, 786, 243)
+                    .CubicTo(773, 240, 766, 227, 770, 218).QuadTo(773, 212, 783, 212)
+                    .QuadTo(791, 211, 789, 207).QuadTo(784, 204, 783, 201)
+                    .CubicTo(773, 203, 765, 200, 769, 192).QuadTo(773, 186, 781, 182)
+                    .QuadTo(788, 176, 780, 174).CubicTo(767, 174, 772, 154, 783, 146).Bind(),
+                Path(783, 166).QuadTo(811, 165, 840, 152).QuadTo(820, 168, 789, 172).Bind(),
+                Path(773, 220).QuadTo(789, 216, 810, 214).QuadTo(797, 221, 775, 224).Bind(),
+                Path(786, 236).CubicTo(817, 243, 852, 220, 871, 196)
+                    .QuadTo(850, 233, 812, 239).QuadTo(797, 242, 786, 236).Bind());
+            a.WhiteEyes(Path(782, 178).QuadTo(801, 178, 825, 167)
+                .CubicTo(815, 180, 796, 188, 786, 185).QuadTo(782, 184, 782, 178).Bind());
 
             // Wild obsidian hair & tattered wine-obsidian shrine head ribbons
             a.Piece("TiedHair", B.Head, Slot.HeadTop - 1,
@@ -83,8 +100,7 @@ namespace Kage
                 Stroke(wine.lit, 3.5f, 813, 134, 858, 110, 892, 150));
 
             a.DrapeSub("HeadTie", B.Head, Slot.HeadTop - 1, 1, 904, 154, SoftPresets.Strip,
-                Path(896, 148).CubicTo(946, 142, 982, 176, 1028, 166).LineTo(1010, 184)
-                    .LineTo(1030, 196).CubicTo(984, 204, 944, 178, 894, 168).Bind(), wine,
+                Path(896, 148).CubicTo(946, 142, 982, 176, 1028, 166).QuadTo(1020, 181, 996, 184).QuadTo(1010, 197, 1030, 196).CubicTo(984, 204, 944, 178, 894, 168).Bind(), wine,
                 Stroke(gold.mid, 2.5f, 912, 156, 964, 176, 1012, 174));
 
             // Heavy riveted dark-shrine iron hachigane brow plate
@@ -116,7 +132,7 @@ namespace Kage
             // Deep wine-lacquer & obsidian executioner haori
             a.Piece("LedgerHaori", B.Chest, Slot.Torso,
                 Path(826, 224).QuadTo(870, 208, 930, 236).QuadTo(956, 278, 936, 354)
-                    .LineTo(952, 420).QuadTo(886, 442, 800, 418).QuadTo(830, 356, 798, 298)
+                    .QuadTo(940, 395, 952, 420).QuadTo(886, 442, 800, 418).QuadTo(830, 356, 798, 298)
                     .QuadTo(786, 256, 826, 224).Bind(), wine,
                 Mark(obsidian.mid, Path(878, 222).QuadTo(928, 240, 944, 286).QuadTo(926, 354, 940, 414)
                     .QuadTo(892, 428, 868, 416).QuadTo(896, 344, 878, 222).Bind()),
@@ -141,15 +157,22 @@ namespace Kage
                 Mark(Hot, Oval(870, 268, 2.1f, 2.1f)),
                 Mark(Accent.WithA(0.85f), Oval(822, 282, 4.2f, 5.2f)));
 
-            // Heavy tattered obsidian-and-wine split executioner skirt
-            a.Drape("CoatHem", B.Hips, Slot.FrontPlates, 881, 407, SoftPresets.Cape,
-                Path(808, 392).QuadTo(866, 414, 934, 384).CubicTo(936, 468, 964, 532, 998, 602)
-                    .LineTo(960, 594).LineTo(946, 616).QuadTo(914, 598, 898, 568)
-                    .QuadTo(884, 536, 875, 482).QuadTo(870, 558, 804, 628)
-                    .QuadTo(824, 548, 804, 476).QuadTo(794, 426, 808, 392).Bind(), obsidian,
-                Mark(wine.mid, Path(904, 424).QuadTo(906, 532, 976, 590).QuadTo(932, 574, 912, 538).Bind()),
-                Stroke(gold.lit, 3.2f, 812, 608, 850, 554, 866, 490),
-                Stroke(Accent, 2.5f, 922, 552, 948, 576, 974, 588));
+            // Broad lacquered armour skirts repeat the horizontal courses of the shoulder guard.
+            a.Drape("CoatHem", B.Hips, Slot.FrontPlates, 881, 407, SoftPresets.Tails,
+                Path(797, 395).QuadTo(861, 420, 940, 385).CubicTo(950, 450, 984, 506, 1012, 547)
+                    .QuadTo(975, 577, 924, 575).QuadTo(887, 525, 874, 472)
+                    .QuadTo(857, 537, 828, 585).QuadTo(782, 586, 754, 560)
+                    .QuadTo(790, 478, 797, 395).Bind(), iron,
+                Mark(wine.mid, Path(801, 419).QuadTo(834, 429, 861, 422).LineTo(851, 463)
+                    .QuadTo(818, 466, 792, 455).Bind()),
+                Mark(wine.mid, Path(890, 419).QuadTo(922, 416, 942, 404).LineTo(956, 449)
+                    .QuadTo(930, 463, 905, 461).Bind()),
+                Stroke(gold.mid, 5, 790, 471, 817, 482, 849, 477),
+                Stroke(gold.mid, 5, 782, 503, 805, 516, 839, 510),
+                Stroke(gold.mid, 5, 769, 540, 793, 554, 825, 551),
+                Stroke(gold.mid, 5, 908, 475, 940, 475, 965, 461),
+                Stroke(gold.mid, 5, 920, 509, 952, 509, 982, 492),
+                Stroke(gold.mid, 5, 936, 548, 970, 543, 1000, 525));
 
             // Flowing bone-paper ceremonial ledger stole inscribed with sumi calligraphy & blood-red hanko seals
             a.Drape("LedgerStole", B.Chest, Slot.FrontPlates + 1, 835, 232, SoftPresets.Tails,
@@ -168,6 +191,16 @@ namespace Kage
                 Stroke(Accent, 2.0f, 839, 368, 843, 368, 847, 368),
                 Mark(SealRed, V(805, 531, 819, 531, 819, 545, 805, 545)),
                 Mark(Accent, V(808, 534, 816, 534, 816, 542, 808, 542)));
+
+            a.Piece("WardenSuneate", B.LegNL, Slot.NearLeg + 2,
+                Path(802, 670).QuadTo(826, 643, 855, 659).LineTo(866, 677)
+                    .QuadTo(853, 712, 857, 753).LineTo(827, 767).LineTo(813, 749)
+                    .QuadTo(817, 711, 802, 670).Bind(), agedIron,
+                Mark(bone.mid, Path(806, 670).QuadTo(826, 651, 851, 662).LineTo(858, 676)
+                    .QuadTo(832, 668, 815, 686).Bind()),
+                Mark(iron.mid, V(822, 696, 837, 681, 832, 746, 824, 755)),
+                Stroke(gold.mid, 4, 819, 702, 838, 693, 857, 695),
+                Stroke(wine.lit, 5, 820, 730, 836, 721, 853, 723));
 
             // Secondary hanging calligraphy ofuda at the front waist
             a.DrapeSub("OfudaFront", B.Hips, Slot.FrontPlates + 1, 1, 898, 404, SoftPresets.Strip,

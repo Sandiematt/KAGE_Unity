@@ -84,8 +84,8 @@ namespace Kage.Tests
             Assert.AreEqual(boss.rig.wind.steady, kage.rig.wind.steady, "wind applies to Kage's rig as well");
         }
 
-        [TestCase(Tsugumi.Id, "PorcelainVisage", "MemoryVialGlow0", "HatVeilBack")]
-        [TestCase(Sayo.Id, "PorcelainMask", "MaskCrackGlow", "MemoryRibbon")]
+        [TestCase(Tsugumi.Id, "CourierWing", "MemoryVialGlow0", "HatVeilBack")]
+        [TestCase(Sayo.Id, "SilverForelock", "ChestSakuraGlow", "MemoryRibbon")]
         [TestCase(Kasane.Id, "IronHorns", "BlossomCrest", "OfudaBack")]
         public void Redesigned_part_sets_preserve_gameplay_skeleton_and_add_HDR_glow_and_flow_parts(
             string id, string partA, string partB, string partC)
@@ -105,6 +105,31 @@ namespace Kage.Tests
             Assert.IsTrue(names.Contains(partC), $"{id} has {partC}");
             Assert.GreaterOrEqual(def.parts.Count(p => p.glow > 1.5f), 3, $"{id} has HDR emissive parts for URP Bloom");
             Assert.GreaterOrEqual(boss.rig.SoftPartCount, 3, $"{id} has flowing cloth/ribbon soft parts");
+        }
+
+        [TestCase(Tsugumi.Id)]
+        [TestCase(Sayo.Id)]
+        [TestCase("utsushi")]
+        [TestCase(Kasane.Id)]
+        public void Act_two_sub_bosses_have_black_faces_and_white_eyes(string id)
+        {
+            var character = CharacterCatalog.Get(id) ?? new CharacterDef { partSet = id };
+            var rig = CharacterCatalog.PartSet(id).Build(character);
+            var eye = rig.parts.Single(p => p.name == "Eye");
+            Assert.AreEqual(PartRole.Eye, eye.role);
+            Assert.IsTrue(eye.polys.All(p => p.col == Color.white));
+            var faces = id == "utsushi" ? new[] { "Face", "MourningMask" } : new[] { "Face" };
+            foreach (var name in faces)
+            {
+                var face = rig.parts.Single(p => p.name == name);
+                Assert.Less(face.order, eye.order);
+                foreach (var (_, color) in face.polys)
+                {
+                    Assert.AreEqual(color.r, color.g);
+                    Assert.AreEqual(color.r, color.b);
+                    Assert.LessOrEqual(color.r, 0.10f);
+                }
+            }
         }
 
         // ============================================================== the motifs (docs/act2-subbosses-vfx.md): one each, under Akari

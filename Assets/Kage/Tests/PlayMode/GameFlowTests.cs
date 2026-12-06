@@ -157,6 +157,44 @@ namespace Kage.Tests
         }
 
         [UnityTest]
+        public IEnumerator Utsushi_opens_from_the_Act_II_map_and_fights_in_both_phases()
+        {
+            var save = GameRules.DefaultSave(false);
+            foreach (var stage in GameRules.Stages)
+            {
+                if (stage.Id == "act2.sub3") break;
+                GameRules.MarkStageCleared(save, stage.Id);
+            }
+            new SaveStore(dir).Save(save);
+            flow = GameFlow.Create(dir);
+            yield return null;
+            flow.Controller.OpenCampaign();
+            Assert.AreEqual("node:act2.sub3", Focus);
+            flow.Send(MenuCommand.Submit);
+            Assert.AreEqual("fight", Focus);
+            flow.Send(MenuCommand.Submit);
+            yield return Until(() => flow.World != null && flow.World.Built && !flow.Loading, 20f, "Utsushi's loadout");
+            Assert.AreEqual(FlowScreen.Loadout, flow.Controller.Screen);
+            Assert.AreEqual(Utsushi.Id, flow.World.Foe.Character.id);
+            flow.Send(MenuCommand.Submit);
+            yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 12f, "Utsushi's fight");
+
+            var foe = flow.World.Foe;
+            Assert.AreEqual("Borrowed Face", foe.Phases.Current.name);
+            Assert.IsTrue(foe.AbilityEnabled(UtsushiAbilities.Blink));
+            Assert.IsFalse(foe.AbilityEnabled(UtsushiAbilities.Fang));
+            foe.health = foe.maxHealth * 0.5f;
+            yield return Until(() => foe.Phases.Index == 1, 5f, "Utsushi's second phase");
+            Assert.AreEqual("Borrowed Blade", foe.Phases.Current.name);
+            Assert.IsTrue(foe.AbilityEnabled(UtsushiAbilities.Fang));
+
+            flow.World.ForceKnockOut(foeLoses: true);
+            yield return Until(() => flow.Controller.Screen == FlowScreen.Results, 12f, "Utsushi's results");
+            Assert.IsTrue(GameRules.IsStageComplete(new SaveStore(dir).Load(), "act2.sub3"));
+            Assert.AreEqual("act2.stretch4", flow.Controller.LastOutcome.Next);
+        }
+
+        [UnityTest]
         public IEnumerator A_lost_fight_goes_to_the_results_and_can_be_retried()
         {
             StartFlow(devMode: false);

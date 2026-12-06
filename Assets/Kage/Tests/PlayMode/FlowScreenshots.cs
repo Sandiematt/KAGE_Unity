@@ -56,6 +56,22 @@ namespace Kage.Tests
             for (int i = 0; i < frames; i++) yield return null;
         }
 
+        [UnityTest, Explicit("Render the Act II campaign map with Utsushi selected")]
+        public IEnumerator Capture_Utsushi_campaign_card()
+        {
+            Assume.That(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null);
+            shotDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Screenshots", "act2-redesign"));
+            Directory.CreateDirectory(shotDir);
+            Start(true);
+            yield return Settle();
+            flow.Controller.OpenCampaign();
+            flow.Controller.SelectStage("act2.sub3");
+            flow.Active.Nav.SetFocus("node:act2.sub3");
+            flow.Send(MenuCommand.Submit);
+            yield return Settle(20);
+            yield return Shot("act2-campaign-map");
+        }
+
         [UnityTest]
         public IEnumerator Capture_every_screen()
         {

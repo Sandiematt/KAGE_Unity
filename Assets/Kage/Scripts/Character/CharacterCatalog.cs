@@ -48,6 +48,7 @@ namespace Kage
             Add(Shiden.Def());             // the fourth Act I sub-boss (SAN-106)
             Add(Tsugumi.Def());            // the first Act II sub-boss (SAN-163)
             Add(Sayo.Def());
+            Add(Utsushi.Def());
             Add(Kasane.Def());
             Add(Akari.Def());
             Add(FootmanBoss.Def());        // dev only: the two-phase test boss (SAN-102)
@@ -75,6 +76,7 @@ namespace Kage
             Add(new ShidenPartSet());
             Add(new TsugumiPartSet());
             Add(new SayoPartSet());
+            Add(new UtsushiPartSet());
             Add(new KasanePartSet());
             Add(new AkariPartSet());
             Add(new YoungPartSet(YoungKage.Id, YoungPartSet.KageTones));   // SAN-158

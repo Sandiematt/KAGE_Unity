@@ -7,15 +7,17 @@ namespace Kage
     /// Akari's fight (ADR-0012 foe style; spec §4 strings, §7 rhythm and reads): only her fans, her petals and her ninjutsu. Every move she plays is one
     /// of her abilities pressed by a rule here (the shared AI never picks one: their <c>when</c> is false); the shared AI keeps her guard and parry.
     /// <list type="bullet">
-    /// <item><b>Press and rest</b> (by phase): she presses for 2.6–3.8 s (strings and signatures), then rests .9–2.1 s, opening the gap to 280 px and
-    /// trying a ranged ability on a .5 roll. Two hits on her within 1.2 s while pressing cut the press short (.8–1.3 s rest).</item>
+    /// <item><b>Press and rest</b> (by phase): she presses for 3.0–4.2 s (signatures and strings), then rests .6–1.5 s, opening the gap to 280 px and
+    /// trying a ranged ability on a .9 roll. Two hits on her within 1.2 s while pressing cut the press short (.8–1.3 s rest).</item>
     /// <item><b>Reads</b> (every frame): a guard held .5 s within 560 px → .7 roll: Lotus Prison (phase II on, past 90 px), Ashibari, Utsusemi; Kage in
     /// the air within 460 px → Rising Bloom close, Sky Petals further (.7); the same blow of his three times → Kawarimi (.85); after her evade, the
     /// Utsusemi cross behind him on the phase's roll.</item>
-    /// <item><b>Evade</b> (<see cref="ReadBlow"/>): a blow of his within 230 px → the back step on the phase's evade roll and cooldown; else a .12 parry.</item>
+    /// <item><b>Evade</b> (<see cref="ReadBlow"/>): a blow of his within 230 px → the back step on the phase's evade roll and cooldown; else a .18 parry.</item>
     /// <item><b>Strings</b> (§4's table, weighted, by phase): a gem tell, two to four fan cuts with their authored waits, then a back dash.</item>
-    /// <item><b>Signatures</b>: the chance to try one rises each phase. She favours unplayed moves and gives Mirror of Petals extra weight
-    /// in the Requiem. Range and cooldown still apply.</item>
+    /// <item><b>Signatures</b>: tried first on most decisions (.8 rising to .95 by phase). A signature not yet shown this phase weighs ten times
+    /// a shown one, and when one is ready but out of its band she walks into the band, so every phase plays every signature it enables (her
+    /// effects carry the fight; 2026-12-06, owner: her designed effects were rarely seen). Mirror of Petals weighs extra in the Requiem. Range and
+    /// cooldown still apply.</item>
     /// <item>A catch-all spacing rule keeps her at about 200 px, so a decision always ends in a rule of hers.</item>
     /// </list>
     /// </summary>
@@ -24,12 +26,17 @@ namespace Kage
         static float M(double px) => AkariFight.M(px);
         static int F(double s) => AkariFight.F(s);
 
-        // ---- the phase table (spec §7): press, rest, string roll, evade roll and cooldown, the cross after an evade
-        static readonly float[] PressMin = { 2.6f, 2.8f, 3.0f }, PressMax = { 3.4f, 3.6f, 3.8f };
-        static readonly float[] RestMin = { 1.5f, 1.2f, 0.9f }, RestMax = { 2.1f, 1.7f, 1.3f };
-        static readonly float[] StringRoll = { 0.55f, 0.6f, 0.65f };
-        static readonly float[] SignatureRoll = { 0.50f, 0.62f, 0.73f, 0.83f };
-        static readonly float[] EvadeRoll = { 0.42f, 0.5f, 0.58f }, EvadeCd = { 1.7f, 1.4f, 1.15f }, CrossAfterEvade = { 0.55f, 0.65f, 0.75f };
+        // ---- the phase table (spec §7, retuned 2026-12-06 so her kit carries the fight and she outclasses Raikon): press, rest, string roll,
+        // signature roll, evade roll and cooldown, the cross after an evade
+        static readonly float[] PressMin = { 3.0f, 3.2f, 3.4f }, PressMax = { 3.8f, 4.0f, 4.2f };
+        static readonly float[] RestMin = { 1.0f, 0.8f, 0.6f }, RestMax = { 1.5f, 1.2f, 0.9f };
+        static readonly float[] StringRoll = { 0.5f, 0.55f, 0.6f };
+        static readonly float[] SignatureRoll = { 0.8f, 0.85f, 0.9f, 0.95f };
+        static readonly float[] EvadeRoll = { 0.5f, 0.58f, 0.66f }, EvadeCd = { 1.4f, 1.15f, 0.95f }, CrossAfterEvade = { 0.6f, 0.7f, 0.8f };
+        /// <summary>A signature not yet shown this phase weighs this many times a shown one, and she walks into its band to play it.</summary>
+        const float UnshownWeight = 10f;
+        /// <summary>The rest's one ranged try from distance.</summary>
+        const float RestRangedChance = 0.9f;
 
         public const string BoundRule = "Kage bound in her lotus: she waits for it to close";
         public const string GuardLotusRule = "a held guard: Lotus Prison";
@@ -46,6 +53,8 @@ namespace Kage
         public const string WaltzRule = "fan range: the Petal Waltz";
         public const string ApproachRule = "press: closes to fan range";
         public const string SpacingRule = "spacing: about 200 px";
+        public const string UnshownInRule = "press: closes into an unshown signature's band";
+        public const string UnshownOutRule = "press: opens out to an unshown signature's band";
 
         /// <summary>
         /// The moves she may play: every move of her fight (normals, signatures, style moves, shifts, the Requiem and their parts) and the shared
@@ -125,8 +134,7 @@ namespace Kage
         bool _rangedTried;
         int _frame = -1;
         string _sigPick, _restPick;
-        int _strPick = -1;
-        readonly HashSet<string> _played = new();
+        int _strPick = -1, _unshown = 2;
 
         public AkariStyle()
         {
@@ -180,6 +188,11 @@ namespace Kage
                 string sid = id;
                 Rule("press: " + sid, StyleResponse.Ability(sid)).When(v => Update(v) && _pressing && SigPick(v) == sid);
             }
+            // a signature not shown this phase is ready but out of its band: she walks into the band to play it
+            Rule(UnshownInRule, StyleResponse.StepIn(14)).When(v => Update(v) && _pressing && Unshown(v) > 0).Chance(0.75f);
+            // a Kage who chases her down never lets a walk open the gap for her long throws: she dashes out
+            Rule(UnshownOutRule, StyleResponse.DashOut()).When(v => Update(v) && _pressing && Unshown(v) < 0).Chance(0.75f).Cooldown(30);
+            Rule(UnshownOutRule + " (walk)", StyleResponse.StepOut(14)).When(v => Update(v) && _pressing && Unshown(v) < 0).Chance(0.75f);
             for (int i = 0; i < Strings.Length; i++)
             {
                 int si = i;
@@ -208,7 +221,7 @@ namespace Kage
                 _evadedAt = now;
                 return BlowRead.Dodge;
             }
-            return v.Chance(0.12f) ? BlowRead.Parry : BlowRead.Pass;
+            return v.Chance(0.18f) ? BlowRead.Parry : BlowRead.Pass;
         }
 
         /// <summary>A parried blow is answered at once: the counter cut.</summary>
@@ -234,7 +247,7 @@ namespace Kage
             return k.moveFrame > last + 2;
         }
 
-        /// <summary>Advances press/rest, the hit count, the guard timer and the played set; always true (so it can lead a rule's test).</summary>
+        /// <summary>Advances press/rest, the hit count and the guard timer; always true (so it can lead a rule's test).</summary>
         bool Update(StyleView v)
         {
             int now = Now(v);
@@ -243,11 +256,10 @@ namespace Kage
             _sigPick = null;
             _restPick = null;
             _strPick = -1;
+            _unshown = 2;
             _guardRead = false;
             var self = v.Self;
             int t = Tier(v);
-
-            if (self.IsAttacking && self.move != null) _played.Add(self.move.id);
 
             // two hits within 1.2 s while pressing: a short rest
             if (_lastHealth >= 0f && self.health < _lastHealth - 0.01f)
@@ -310,17 +322,22 @@ namespace Kage
             return v.Distance >= def.range.x && v.Distance <= def.range.y;
         }
 
-        /// <summary>The phase's signature roll, then a weighted pick among the ready moves in range.</summary>
-        float SignatureWeight(int phase, string id, AbilityDef def)
+        /// <summary>A signature's weight in a pick: its roll, ten times over while it is unshown this phase, and the phase's favourites.</summary>
+        static float SignatureWeight(StyleView v, string id, AbilityDef def)
         {
-            float weight = Mathf.Max(0.05f, def.chance) * (_played.Contains(id) ? 1f : 4f);
+            int phase = v.Phase;
+            float weight = Mathf.Max(0.05f, def.chance) * (v.Self.AbilitySeen(id) ? 1f : UnshownWeight);
             if (phase == 1 && id is AkariFight.PetalTornadoId or AkariFight.PetalBurstId or AkariFight.PetalStormId)
                 return weight * 4f;
-            if (phase >= 2 && id == AkariFight.PetalStormId) return weight * (phase == 3 ? 9f : 5f);
+            if (phase >= 2 && id == AkariFight.PetalStormId) return weight * (phase == 3 ? 9f : 3f);
             if (phase == 3 && id == AkariFight.MirrorClonesId) return weight * 3f;
             return weight;
         }
 
+        /// <summary>A signature of the phase's pool (Lotus Prison too, from phase II).</summary>
+        static bool InPool(StyleView v, string id) => v.Self.AbilityEnabled(id) && (id != AkariFight.LotusBindId || v.Phase >= 1);
+
+        /// <summary>The phase's signature roll, then a weighted pick among the ready moves in range.</summary>
         string SigPick(StyleView v)
         {
             if (_sigPick != null) return _sigPick.Length == 0 ? null : _sigPick;
@@ -330,10 +347,9 @@ namespace Kage
             var weights = new List<float>();
             foreach (var id in Signatures)
             {
-                if (id == AkariFight.LotusBindId && v.Phase < 2) continue;      // phase II throws it from the guard read only
-                if (!Ready(v, id, out var def)) continue;
+                if (!InPool(v, id) || !Ready(v, id, out var def)) continue;
                 ids.Add(id);
-                weights.Add(SignatureWeight(v.Phase, id, def));
+                weights.Add(SignatureWeight(v, id, def));
             }
             int k = Weighted(v, weights);
             if (k >= 0) _sigPick = ids[k];
@@ -368,19 +384,43 @@ namespace Kage
             _restPick = "";
             if (_rangedTried || v.Distance < M(280)) return null;
             _rangedTried = true;
-            if (!v.Chance(0.5f)) return null;
+            if (!v.Chance(RestRangedChance)) return null;
             var ids = new List<string>();
             var weights = new List<float>();
             foreach (var id in Signatures)
             {
-                if (!Ranged.Contains(id) || (id == AkariFight.LotusBindId && v.Phase < 2)) continue;
+                if (!Ranged.Contains(id) || !InPool(v, id)) continue;
                 if (!Ready(v, id, out var def)) continue;
                 ids.Add(id);
-                weights.Add(SignatureWeight(v.Phase, id, def));
+                weights.Add(SignatureWeight(v, id, def));
             }
             int k = Weighted(v, weights);
             if (k >= 0) _restPick = ids[k];
             return k >= 0 ? ids[k] : null;
+        }
+
+        /// <summary>
+        /// A signature of the phase's pool not yet shown this phase is off cooldown but out of its band: +1 when she must close in, -1 when she
+        /// must open out, 0 when there is none (or one is already in its band: the signature pick plays it).
+        /// </summary>
+        int Unshown(StyleView v)
+        {
+            if (_unshown != 2) return _unshown;
+            _unshown = 0;
+            float best = float.MaxValue;
+            foreach (var id in Signatures)
+            {
+                if (!InPool(v, id) || v.Self.AbilitySeen(id)) continue;
+                var def = AkariFight.Ability(id);
+                int slot = AIInputSource.SlotOf(v.Self, id);
+                if (def == null || slot <= 0 || !v.Self.AbilityReady(slot)) continue;
+                if (v.Distance >= def.range.x && v.Distance <= def.range.y) { _unshown = 0; return 0; }
+                float gap = v.Distance < def.range.x ? def.range.x - v.Distance : v.Distance - def.range.y;
+                if (gap >= best) continue;
+                best = gap;
+                _unshown = v.Distance < def.range.x ? -1 : 1;
+            }
+            return _unshown;
         }
 
         /// <summary>A weighted pick by successive rolls (item i with w_i / the weight left): -1 when there is nothing to pick.</summary>
