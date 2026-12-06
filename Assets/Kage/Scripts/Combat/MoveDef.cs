@@ -34,6 +34,11 @@ namespace Kage
         public float postureMul = 1f;
         /// <summary>Every hit of this window is a critical, no roll (SAN-106: Shiden's braced thrust, the JS counter-hit critical).</summary>
         public bool critical;
+        /// <summary>
+        /// Every hit of this window on an airborne fighter is a critical, no roll (Akari's Rising Bloom, the spec's anti-air critical). A grounded
+        /// target rolls as usual. Off for every other window.
+        /// </summary>
+        public bool criticalAirborne;
         /// <summary>Minimum reel on the attacker when this melee window is parried, before stun resistance.</summary>
         public int parriedStun;
         /// <summary>

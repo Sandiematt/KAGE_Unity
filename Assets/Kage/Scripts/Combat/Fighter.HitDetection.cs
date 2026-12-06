@@ -427,7 +427,7 @@ namespace Kage
             }
             if (!t.HittableBy(w)) return;
             _hitLog.Add((w, t));
-            if (w.critical || RollCrit())
+            if (CritFor(w, t))
             {
                 info.crit = true;
                 info.dmg = StyleScale(DamageCalc.For(this, t, w.dmg, true, !w.fixedDamage), styleDmg);
@@ -461,7 +461,7 @@ namespace Kage
                 var p = _pts[pi];
                 if (!t.Overlap(p, StrikeRadius(w), w, out var zone, out var contact)) continue;
                 _hitLog.Add((w, t));
-                bool crit = w.critical || RollCrit();
+                bool crit = CritFor(w, t);
                 int dmg = DamageCalc.For(this, t, w.dmg, crit, !w.fixedDamage);
                 var info = new HitInfo
                 {
@@ -475,6 +475,13 @@ namespace Kage
                 return;
             }
         }
+
+        /// <summary>
+        /// Whether this hit is a critical: always for a <see cref="HitWindow.critical"/> window, always on an airborne fighter for a
+        /// <see cref="HitWindow.criticalAirborne"/> one, else the roll. The roll is only taken when neither rule decides, so every other window draws
+        /// from the "crit" stream exactly as before.
+        /// </summary>
+        bool CritFor(HitWindow w, IHittable t) => w.critical || (w.criticalAirborne && t is Fighter tf && !tf.Grounded) || RollCrit();
 
         /// <summary>Crits come from the fight's "crit" stream (ADR-0002).</summary>
         bool RollCrit() => ctx != null ? ctx.Random.Stream("crit").Chance(0.1f) : Random.value < 0.1f;

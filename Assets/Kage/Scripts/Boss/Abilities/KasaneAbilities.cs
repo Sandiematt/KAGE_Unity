@@ -22,13 +22,13 @@ namespace Kage
         static float Metres(double px) => (float)JsUnits.PxToMetres(px);
         static int Damage(double js) => Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage);
 
-        // Named contact cues are reserved for the effects pass. The shared eye tell already has a renderer.
-        static void Silent(Vector2 pos, in CueArgs args) { }
+        // Contact is the combat look's (KasaneLook); the named contact cues stay registered and draw nothing.
+        static void Quiet(Vector2 pos, in CueArgs args) { }
 
         static void RegisterMove(MoveDef move, int contact, double cd, double near, double far, double chance)
         {
             string cue = move.id + ".contact";
-            EffectCues.Register(cue, Silent);
+            EffectCues.Register(cue, Quiet);
             move.Cue(contact, cue, sound: false);
             AbilityCatalog.Register(new AbilityDef
             {
@@ -74,8 +74,15 @@ namespace Kage
                 m.hits[0].parriedStun = 44;
                 m.Cue(5, RaikonAscendant.EyeCue, sound: false);
             }
+            // the Ledger Chain motif (docs/act2-subbosses-vfx.md): the weight's accent from the windup, the stamp and the sickle from the catch
+            string windup = m.id + ".windup";
+            EffectCues.Register(windup, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneWeightAccent(args.owner));
+            m.Cue(1, windup, sound: false);
+            string caught = reap.id + ".catch";
+            EffectCues.Register(caught, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneCatch(args.owner, pos));
+            reap.Cue(0, caught, sound: false);
             string cue = reap.id + ".contact";
-            EffectCues.Register(cue, Silent);
+            EffectCues.Register(cue, Quiet);
             reap.Cue(20, cue, sound: false);
             m.onContact = reap;
             m.contactRequiresHit = true;

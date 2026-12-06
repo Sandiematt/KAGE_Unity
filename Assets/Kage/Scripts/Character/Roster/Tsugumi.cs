@@ -1,5 +1,6 @@
 using System.Linq;
 using Kage.Rules;
+using UnityEngine;
 
 namespace Kage
 {
@@ -8,6 +9,8 @@ namespace Kage
     {
         public const string Id = "tsugumi";
         public const float BodyScale = 1.26f;
+        public static Wind BlossomBreeze => Wind.Blowing(new Vector2(-1.8f, 0.22f), 2.0f, 51, 0.65f);
+        public const int WindRampFrames = 55;
 
         public static CharacterDef Def()
         {
@@ -33,7 +36,13 @@ namespace Kage
             TsugumiAbilities.Register();
             var b = BossDef.FromJs(Id);
             foreach (var p in b.phases)
+            {
                 p.abilities = p.abilities.Concat(TsugumiAbilities.ExtraIds).ToArray();
+                p.onEnter = SubBossAura.EnterTsugumi;
+            }
+            b.phases[0].wind = Wind.Calm;
+            b.phases[1].wind = BlossomBreeze;
+            b.phases[1].windRampFrames = WindRampFrames;
             b.phases[1].enterMove = AbilityCatalog.Get(TsugumiAbilities.LungeId).move;
             ActTwoSubBossLadder.Tsugumi.Apply(b);       // attack speed, damage, cooldowns per phase, Phase 2 speed-up
             b.Validate();

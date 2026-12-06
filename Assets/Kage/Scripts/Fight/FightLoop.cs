@@ -102,6 +102,10 @@ namespace Kage
                 foreach (var f in fs) if (Live(f)) f.Phases?.Tick();      // boss phases, after this frame's hits and hazards (SAN-102, ADR-0008)
                 for (int i = 0; i < ctx.LateTicks.Count; i++) ctx.LateTicks[i].LateTick();
                 foreach (var f in fs) if (Live(f)) f.SyncPush();
+                if (!ctx.LegacyHits)
+                    for (int i = 0; i < fs.Count; i++)
+                        for (int j = i + 1; j < fs.Count; j++)
+                            if (Live(fs[i]) && Live(fs[j])) Fighter.KeepOffWall(fs[i], fs[j]);      // the old push's wall rule (Fighter.Push.cs)
                 foreach (var f in fs) if (Live(f)) f.ScaleWorldTime(clock.ScaleFor(f));
             }
             ctx.Clock.EndFrame();

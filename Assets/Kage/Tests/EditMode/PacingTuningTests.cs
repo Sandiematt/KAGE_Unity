@@ -136,7 +136,10 @@ namespace Kage.Tests
         // fanCounter, tell/tellShort, and every signature: twinFang, smokeStep, blink, poisonKunai, shadowFlip, blossomArc, returningBloom, falseOpening,
         // petalStorm, kunaiFan, aerialDive, poisonTrap, petalBurst, lotusBind, petalCross, phantomDash, thousandCuts, petalTornado, mirrorClones,
         // akariSweep, akariCross(Evade), akariKawarimi, akariSkyKunai, risingFang); the signature without them still hashes to the old e3b471afcc6dd3d2.
-        const string DamageHash = "2a584aebe1302153";
+        // Akari's war-fan patterns (2026-12-06) add five ability lines only: akari.tessenThrust 13-16:5,25-29:8, akari.whirlingLotus 58-63:13, and
+        // akari.swallowVault, akari.ironBlossom, akari.crimsonGale (no blow of their own: darts, a counter answer, a gust); the Petal Waltz's line is
+        // unchanged (its damage is now fixed, which this signature does not show). Without the five the signature still hashes to the old 2a584aebe1302153.
+        const string DamageHash = "3db5e1165aef4300";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

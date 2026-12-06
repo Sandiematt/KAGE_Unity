@@ -249,6 +249,51 @@ namespace Kage
             }
             Disc(ink, c, R * 0.09f * o, R * 0.09f * o, body, body, 16);
         }
+
+        static readonly Color SakuraRose = KMath.Hex("#F1419E"), SakuraShell = KMath.Hex("#FFBADF"), SakuraWine = KMath.Hex("#AD1C68");
+
+        /// <summary>
+        /// A five-petal sakura blossom of radius <paramref name="R"/>, each petal notched at its tip, filled rose at the heart to shell at the rim,
+        /// with a ring of short stamens. <paramref name="squash"/> scales its height (1 face-on, small for one lying on the floor);
+        /// <paramref name="light"/> sets its strength. <paramref name="tmp"/> is a scratch buffer.
+        /// </summary>
+        public static void SakuraBlossom(List<Vector2> tmp, Ribbon rib, Vector2 c, float R, float squash, float spinDeg, float light)
+        {
+            if (R <= 0f || light <= 0.003f) return;
+            float a = Mathf.Min(1f, light);
+            const int petals = 5, perPetal = 14;
+            float sp = spinDeg * Mathf.Deg2Rad, cs = Mathf.Cos(sp), sn = Mathf.Sin(sp);
+            Vector2 Place(Vector2 v) => c + new Vector2(v.x * cs - v.y * sn, (v.x * sn + v.y * cs) * squash);
+
+            // the rim: one lobe per petal, rounded, pinched where petals meet and notched at the tip
+            tmp.Clear();
+            int n = petals * perPetal;
+            for (int i = 0; i < n; i++)
+            {
+                float phi = i * Mathf.PI * 2f / n + Mathf.PI * 0.5f;
+                float u = Mathf.Repeat(i / (float)perPetal, 1f) * 2f - 1f;
+                float body = Mathf.Pow(Mathf.Max(0f, 1f - u * u), 0.45f);
+                float notch = 0.2f * Mathf.Exp(-(u * u) / 0.012f);
+                float r = R * (0.3f + 0.7f * body - notch);
+                tmp.Add(Place(new Vector2(Mathf.Cos(phi), Mathf.Sin(phi)) * r));
+            }
+            Color heart = SakuraRose.WithA(0.85f * a), rim = SakuraShell.WithA(0.65f * a);
+            for (int i = 0; i < n; i++)
+                rib.AddTriangle(c, tmp[i], tmp[(i + 1) % n], heart, rim, rim);
+
+            // stamens: short pale strokes between the petals, each tipped with a dot
+            Color stamen = SakuraShell.WithA(0.9f * a);
+            float sw = R * 0.03f;
+            for (int k = 0; k < petals * 2; k++)
+            {
+                float phi = (k + 0.5f) * Mathf.PI * 2f / (petals * 2) + Mathf.PI * 0.5f;
+                Vector2 d = new(Mathf.Cos(phi), Mathf.Sin(phi));
+                Vector2 tip = Place(d * R * (k % 2 == 0 ? 0.38f : 0.3f));
+                Segment(rib, Place(d * R * 0.08f), tip, sw * 0.5f, SakuraWine.WithA(0.6f * a), stamen);
+                Disc(rib, tip, sw * 1.4f, sw * 1.4f * Mathf.Max(0.2f, squash), stamen, stamen, 8);
+            }
+            Disc(rib, c, R * 0.1f, R * 0.1f * squash, SakuraWine.WithA(0.8f * a), SakuraRose.WithA(0.6f * a), 14);
+        }
     }
 
     public partial class Vfx

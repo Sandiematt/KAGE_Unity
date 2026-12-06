@@ -42,14 +42,21 @@ The shared AI never picks one of her abilities (their `when` is false). Every mo
   - Two hits on her within 1.2 s while pressing switch her to a 0.8–1.3 s rest.
 - **Reads (every frame):**
   - **Held guard:** a guard held 0.5 s within 560 px triggers a 0.7 roll. In priority order she answers with Lotus Prison (phase II on, beyond 90 px), Ashibari (within 190 px) or Utsusemi (within 360 px).
-  - **Anti-air:** against an airborne, non-juggled Kage she uses Rising Bloom within 215 px, and Sky Petals at 140–460 px (0.7 roll).
+  - **Juggle:** a Kage launched by one of her launchers (fan4 diagonal, fan3 up, Blossom Arc, Ashibari, Rising Bloom) is followed up: Falling Blossom (`fanAir`) within 200 px, Sky Petals at 200–460 px. Strings that end on a launcher hold a 0.4 s beat this rule cuts into.
+  - **Anti-air:** against an airborne, non-juggled Kage she uses Rising Bloom within 215 px, and Sky Petals at 140–460 px (0.7 roll). Rising Bloom is a critical on an airborne Kage (no roll).
+  - **Counter stance (phase II on):** a light blow of his starting in front of her within 230 px, with at least 3 frames before it strikes, throws Iron Blossom (0.2 roll a frame, 1 s cooldown; a heavy blow only a quarter as often).
   - **Repeated blow:** the same blow three times triggers Kawarimi (0.85 roll).
   - **After an evade:** within 30 frames she plays the Utsusemi cross (the phase's roll).
 - **Evade (`ReadBlow`):** against a blow within 230 px she back-steps on the phase's evade roll and cooldown; otherwise she parries on a 0.12 roll.
+- **Corners (pressing or resting):** with her back to the wall she takes the Swallow Vault over him or Utsusemi past him (0.6 roll each, 1 s cooldown). With his back to the wall, from phase II, she lays Withered Bloom round him (if no set is out) or a Petal Storm on him (0.5 roll, 5 s cooldown).
 - Akari opens each round with both fans extended on opposing diagonals. In combat, horizontal cuts recover to middle guard, descending cuts settle low, and launchers finish high. She chambers the free fan during alternating strikes.
 - Petal Waltz advances through a lead horizontal cut, a rear-hand backhand, a rising scoop and a twin descending finish. Akari leans toward her opponent in a three-quarter stance. The rear arm stays behind the torso as it reaches, and the lead fan lifts clear of the backhand.
-- The AI chooses seven strings by phase, weight and distance. The later strings link a low cut to a launcher or a sweep to a reverse cut and rising escape.
-- On a press decision, the chance to try a signature rises from 50% to 62%, 73%, and 83% across the four phases. She picks from moves in range and off cooldown. Unplayed signatures have four times their usual weight. Phase II gives Petal Burst, Petal Storm and Petal Tornado four times their usual weight. Petal Storm gets five times its usual weight in III and nine times in Requiem. Mirror of Petals keeps its triple weight in Requiem.
+- The AI chooses strings by phase, weight and distance. The later strings link a low cut to a launcher or a sweep to a reverse cut and a rising scoop.
+- **Mix-ups (phase II on):** the probe (Tell, fan1, fan2) and the advancing crosscut no longer end in the back step. Each ends in a guess: Ashibari under his guard (36%), the falling overhead fan2_diagDown (36%) or the evade cross behind him (28%). A standing guard tilts it toward the low, a crouching guard toward the overhead, and a held guard a little toward the cross. A guess on cooldown is not picked.
+- **Petal Waltz:** fan5's damage is the JS number (4, 4, 4, then 8) fixed on every window, with the gem tell, rim cuts and the heavy sweep cue. Its cooldown is 3.5 s. From phase II a second rule presses it at fan range before the strings (0.35 roll, 200-frame cooldown).
+- **Swallow Vault at mid range:** 150–320 px, 0.12 roll, 5 s cooldown.
+- **Crimson Gale and her field:** while her tornado travels or a seal of hers is armed, she presses the gale within 520 px (0.45 roll, 4 s cooldown), and the signature pick gives it triple weight.
+- On a press decision, the chance to try a signature rises from 50% to 62%, 73%, and 83% across the four phases. She picks from moves in range and off cooldown. Iron Blossom enters the random pick only while he mashes (`ActTwoReader.NormalPlay` attacks or more). Unplayed signatures have four times their usual weight. Phase II gives Petal Burst, Petal Storm and Petal Tornado four times their usual weight. Petal Storm gets five times its usual weight in III and nine times in Requiem. Mirror of Petals keeps its triple weight in Requiem.
 - **Catch-all:** a spacing rule (about 200 px) ends every decision, so the shared AI never chooses an attack for her.
 - **No shared presses:** `SharedPunish` is false for her style. The shared AI's quick presses then stay off: the punish of an opening, the punish out of blockstun, the trade punch, and a button answer to her parry. Her openings are answered by her own punish rule (fan3 into fan4), so the twin family's jab and fangs never appear in her fight. The only shared moves she plays are the back step, the slide and the get-ups (`AkariStyle.Moves`).
 
@@ -68,8 +75,9 @@ The shared AI never picks one of her abilities (their `when` is false). Every mo
   - The fail-safes (she falls, the phase changes, the burst is cut short) release him without damage.
 - **Returning Bloom:**
   - One wind blade at a time. It flies out to 900 px, or until it hits Kage, a wall or the floor.
-  - It then flies home to her moving fan grip at 1500 px/s, harmless.
-  - If her move is cut short, the blade goes with it.
+  - It then flies home to her moving fan grip at 1500 px/s. In phase I it is harmless on the way home. From phase II the blade on its way home (`BloomReturn`) cuts what it passes for 6 (once each, never the one the outbound blade just hit).
+  - In phase III, as the blade turns (at 80% of its reach, or off a hit), she blinks 95 px behind Kage and cuts (7, `returningBloom.cut`) while the blade comes home.
+  - If her move is cut short, the blade goes with it (the blink cut still owns it).
 - **Petal Burst:**
   - 8 or 10 blade petals launch 0.12 s apart from alternating fans. Each blade sweeps back and forth through the cast area on its own curves. The fight seed varies each pass’s height, bend, reach and duration.
   - Each petal hits once, with a 0.28 s lockout shared by the whole volley. The recall flies each petal back to her fans in 0.35 s.
@@ -95,9 +103,23 @@ The shared AI never picks one of her abilities (their `when` is false). Every mo
 - **The director** (`AkariDirector`, one per Akari, in the fight's late tick) enforces:
   - one-at-a-time limits;
   - the lotus collapse timer;
-  - interruption cleanup (blade, burst, Requiem);
+  - interruption cleanup (blade, burst, gale, Requiem);
   - releasing shades after hit resolution;
   - the ambient petal drift: one, two, then three layers by phase.
+
+## War-fan patterns (beyond the spec)
+
+Five moves added after the spec, in its units (`AkariFight.M`, `F`, `Dmg`), with fixed damage and `when = Never`. Their numbers are JS damage.
+
+| Move | Id | Phases | What it does |
+|---|---|---|---|
+| Swallow Vault | `akari.swallowVault` | I on (style) | A 0.16 s crouch, then a 0.5 s vault 240 px high to 130 px past Kage (`MoveDef.Vault`; a wall at his back puts her down on her own side). At the apex two petal darts (4, 1.2 s poison) are flicked down at him. Invulnerable from take-off to apex; she lands facing him. The corner escape, and now and then a mid-range crossover. |
+| Tessen Thrust | `akari.tessenThrust` | I on (signature) | The folded far fan driven straight out with a 600 px/s step (6, Thrust vector, posture ×1.8), then both fans snapped open point-blank 0.2 s later (10, heavy). The burst is an overhead in I and II. In III it is unguardable (parry or leave) and comes after a red-pink tell (`UnguardTellCue`). Band 0–200 px, 3.6 s. |
+| Iron Blossom | `akari.ironBlossom` | II on (read) | A 24-frame crossed-fan counter stance (frames 1–20). A light blow from the front is turned aside (he reels as from a parry) and answered by the twin-fan X (6, then 10 heavy 0.1 s later, the Petal Cross ink X). A heavy blow, a blow from behind, a projectile or a hazard lands as usual. 4.5 s. |
+| Crimson Gale | `akari.crimsonGale` | II on (signature) | After a 0.5 s wind-up both fans fling a gust 480 px each way from her, 260 px high, for 0.3 s: 4, unguardable (wind), pushing him away. Every projectile of his inside it is blown apart (`ParryCue`). Her travelling tornado speeds up ×1.8 (`Hazard.DriftScale`), and her armed seals spring at once (`Hazard.Spring`). Band 0–520 px, 7 s. |
+| Whirling Lotus | `akari.whirlingLotus` | II and III (signature) | A pirouette that draws Kage in along the floor for 33 frames (`MoveDef.Pull`, 4.2 m/s), then both fans bloom through him (16, knockdown). In III it is a feint 40% of the time: the pull breaks off after 18 frames into the evade cross (`UtsusemiEvade`). Band 0–420 px, 7.5 s. |
+
+Their cues follow the palette roles below: `Thrust` (a narrow stab and a disc of air), `FanBurst` (nine ribs and a fan leaf), `UnguardTell` (red-pink), `IronStance` (a held X of light), `IronCatch` (the crisp parry spark), `Gale` (wind lines across the box), `Vortex` (helix bands and a closing floor ring), `LotusBloom` (an eight-petal lotus) and `Swallow` (swept-back wing crescents). Their gust and darts are hers, so the director's cleanup takes them; the gust also ends if her move is cut short.
 
 ## VFX brief (effekseer-vfx craft rules, procedural Unity `Vfx`)
 
@@ -113,7 +135,7 @@ Akari’s fan gust and ground fracture are compiled Effekseer assets in `Art/Aka
 | Eye glint | `#ffb3d9` | `#ff5aa8` | `#ff1f8e` |
 
 - **Poison only:** jade green `#46D69B` at the centre, deep `#0D3B2B`, inside a dark pink rim. Ordinary cuts stay magenta.
-- **Unguardable tells** (the lotus seal, the Ashibari sweep): red-pink `#FF2D55`.
+- **Unguardable tells** (the lotus seal, the Ashibari sweep, Tessen Thrust's phase III burst): red-pink `#FF2D55`.
 - **Safe ground in the Requiem:** pale ivory `#FFF4E2`.
 
 ### Families
@@ -168,11 +190,11 @@ The four concept images are the targets: Phase I's cut, Phase II's storm, Phase 
 
 **The aura (`AkariAura`)**
 
-The aura wraps the real Akari's whole body: hair, head, torso, capelet, skirt, arms, legs and boots. It is built round her painted layers each frame (an ellipse inside each layer's bounds; the eye and the fans are left out), so it follows her real silhouette, not the gameplay skeleton. The copies have none of it.
+The aura wraps the real Akari's whole body: hair, head, torso, capelet, skirt, arms, legs and boots. Its sheath reuses her live painted body meshes behind her (ink halo, rising luminous heat sheath, and tight burning rim; the eye and fans are left out), and 108 flame tongues anchor directly inside the boundary edges of those meshes so every flame visibly erupts out of her real silhouette through every pose and cloth swing. The copies have none of it.
 
 | Phase | Body | Round her | Extra |
 | --- | --- | --- | --- |
-| Every phase | An ink haze and a glow a hand's width past every layer, behind her, so they show only round her outline; 46 flame tongues licking up off the outlines of her layers on their own rhythms, streaming back as she moves, tallest off her hair and crown; a few faint wisps rising over her body (never over her face); embers off every part of her | | A shadow under her stance |
+| Every phase | An alpha-masked silhouette ink halo, rising heat sheath, and tight burning contour rim behind her; 108 flame tongues rooted directly inside her painted mesh boundaries licking upward on continuous multi-harmonic waves, streaming back as she moves, tallest off her crown and hair; curved foreground wisps rising over her lower body (never over her face); embers off her silhouette edges | | A shadow under her stance |
 | I | Plum smoke flames with a pink glow | | |
 | II | Crimson fire with hot roots | A thin tilted ring of light round her waist, its far half behind her and its near half in front, blade petals riding it | |
 | III | Black flames edged in blood magenta, taller | The ring becomes a thorned blood ring (an ink band between two lit edges, thorns turning outward); a great sigil circle stands behind her whole body (two lit circles, ticks, a counter-turning dashed ring, thorns pointing in) and beats with the abyss | The abyss: an ink pool under her with crimson veins beating like a heart and four thorned tendrils writhing up beside her; her **angry eyes**; pale petals at her feet mark the real one |
@@ -220,13 +242,16 @@ Each row is a fresh headless fight with the move forced and her aura stepped by 
 - **Render review:** the concept pass and the 2026-12-05 aura, ring, eye, tornado and dread pass were rendered in edit mode and looked at by their author (see above); no independent VFX review, no Play-mode capture with the fan trails, and nothing seen on the real City of Echoes backdrop yet. The dread's darkness and the shift's screen flash are not checked against the reduced-flash setting beyond `GameFeel.Flash`'s own clamp.
 - **Intro:** the 3.6 s descending entrance in the spec is not built.
 - **Motion:** spec §3's motion rework is not done; her moves use the poses in `AkariFight.cs` on the twin rig.
-- **Rising Bloom:** its airborne-critical rule is not implemented.
 - **Shadow Flip:** the spec asks for a real backflip. Fighters stay upright in this game: no pose leans the hips past 45° (`UprightGroundedTests`, docs/combat-flow.md). So it is a backward leap with a laid-back arch (43°) and a tuck, and the flip reads from the cue's ribbon loops.
 - **Balance (for the owner):**
   - Her health is the JS 600 × 1.6 × the shared scale = 414. Raikon has 552.
   - With Kage on Act I's last gear (twenty times the health, the pacing convention), the Play mode fights ran:
     - Against the Kage bot the fight lasted 185.0 s. Requiem began at 153.8 s and the fight drew 874 cues.
     - Against Kage's own AI the fight lasted 72.9 s. Requiem began at 59.3 s and the fight drew 319 cues.
+  - With the war-fan patterns (2026-12-06; her health now reads 647 in these fights), the same two fights ran: against the Kage bot 420.1 s
+    (phases at 132.7, 263.4 and 353.8 s; 1847 cues), against Kage's own AI 117.6 s (phases at 38.3, 70.9 and 107.2 s; 508 cues). Every new
+    pattern came up in the bot fight (Crimson Gale 11, Swallow Vault 8, Tessen Thrust 8, Iron Blossom 6 with 3 answers, Whirling Lotus 4, the
+    phase III blink cut 2, Falling Blossom on a juggle). The bot fight is markedly longer than before; no baseline was re-measured at 647 health.
   - No health or damage was retuned; that is the owner's call (ADR-0010).
 - **Copies:** the copies are snapshot shades with a small scripted fight, not full fighters.
 - **`caught` read:** the read is not built, and neither are the extra parry posture losses (42, plus 12).

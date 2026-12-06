@@ -54,14 +54,17 @@ namespace Kage
             for (int i = 0; i < 4; i++)
             {
                 float u = -0.08f + i * 0.07f;
-                Add("Rib", 1, ledger ? KasanePartSet.Accent : Rib, PartRole.TrimDeep, Poly(u - 0.009f, -0.019f, u + 0.009f, -0.019f, u + 0.009f, 0.019f, u - 0.009f, 0.019f));
+                Add("Rib", 1, ledger ? KasanePartSet.RoseGold : Rib, PartRole.TrimDeep, Poly(u - 0.009f, -0.019f, u + 0.009f, -0.019f, u + 0.009f, 0.019f, u - 0.009f, 0.019f));
             }
-            Add("Flange", 2, Flange, PartRole.Metal, Poly(0.3f, -0.04f, 0.36f, -0.03f, 0.36f, 0.03f, 0.3f, 0.04f), true);
-            Add("Ring", 1, Ring, PartRole.Metal, Poly(PommelEnd, 0f, -0.165f, -0.032f, -0.12f, -0.032f, -0.1f, 0f, -0.12f, 0.032f, -0.165f, 0.032f), true);
+            Add("Flange", 2, ledger ? KasanePartSet.RoseGold : Flange, PartRole.Metal,
+                ledger ? Poly(0.28f, -0.052f, 0.37f, -0.036f, 0.37f, 0.036f, 0.28f, 0.052f) : Poly(0.3f, -0.04f, 0.36f, -0.03f, 0.36f, 0.03f, 0.3f, 0.04f), true);
+            Add("Ring", 1, ledger ? KasanePartSet.RoseGold : Ring, PartRole.Metal, Poly(PommelEnd, 0f, -0.165f, -0.032f, -0.12f, -0.032f, -0.1f, 0f, -0.12f, 0.032f, -0.165f, 0.032f), true);
             Add("RingHole", 2, KMath.Hex("#0d0a10"), PartRole.Body, Poly(-0.165f, 0f, -0.152f, -0.014f, -0.13f, -0.014f, -0.12f, 0f, -0.13f, 0.014f, -0.152f, 0.014f));
 
-            // the crescent: a hooked sickle blade with violet-blood inner cutting edge and back spur
-            Vector2[] spine = { new(0.3f, 0f), new(0.42f, -0.006f), new(0.52f, 0.012f), new(0.6f, 0.065f), new(0.64f, 0.145f), new(0.63f, 0.225f), new(0.595f, 0.285f) };
+            // the crescent: a hooked sickle blade with glowing inner cutting edge and back spur
+            Vector2[] spine = ledger
+                ? new Vector2[] { new(0.29f, 0f), new(0.43f, -0.012f), new(0.56f, 0.014f), new(0.65f, 0.082f), new(0.695f, 0.178f), new(0.675f, 0.275f), new(0.625f, 0.352f) }
+                : new Vector2[] { new(0.3f, 0f), new(0.42f, -0.006f), new(0.52f, 0.012f), new(0.6f, 0.065f), new(0.64f, 0.145f), new(0.63f, 0.225f), new(0.595f, 0.285f) };
             var outer = new List<Vector2>();
             var inner = new List<Vector2>();
             var edge = new List<Vector2>();
@@ -70,8 +73,8 @@ namespace Kage
                 Vector2 a = spine[Mathf.Max(0, i - 1)], b = spine[Mathf.Min(spine.Length - 1, i + 1)];
                 Vector2 t = (b - a).normalized, n = new Vector2(-t.y, t.x);
                 float k = i / (float)(spine.Length - 1);
-                float w = Mathf.Lerp(0.04f, 0.004f, Mathf.Pow(k, 0.8f));
-                float belly = legendary ? 0.034f * Mathf.Sin(Mathf.PI * k) : 0f;
+                float w = Mathf.Lerp(ledger ? 0.052f : 0.04f, 0.004f, Mathf.Pow(k, 0.8f));
+                float belly = legendary ? 0.034f * Mathf.Sin(Mathf.PI * k) : ledger ? 0.022f * Mathf.Sin(Mathf.PI * k) : 0f;
                 outer.Add(spine[i] - n * (w + belly));
                 inner.Add(spine[i] + n * w);
                 edge.Add(spine[i] + n * (w * 0.55f));
@@ -79,13 +82,36 @@ namespace Kage
             var poly = new List<Vector2>();
             foreach (var p in outer) poly.Add(At(p.x, p.y));
             for (int i = inner.Count - 2; i >= 0; i--) poly.Add(At(inner[i].x, inner[i].y));
-            Add("Blade", 0, legendary ? KMath.Hex("#54466e") : Palette.Steel, PartRole.Metal, poly.ToArray(), true);
+            Add("Blade", 0, legendary ? KMath.Hex("#54466e") : ledger ? KMath.Hex("#241925") : Palette.Steel, PartRole.Metal, poly.ToArray(), true);
 
             var stripe = new List<Vector2>();
             for (int i = 1; i < inner.Count - 1; i++) stripe.Add(At(Vector2.Lerp(inner[i], edge[i], 0.15f).x, Vector2.Lerp(inner[i], edge[i], 0.15f).y));
             for (int i = inner.Count - 2; i >= 1; i--) stripe.Add(At(edge[i].x, edge[i].y));
-            Add("Edge", 1, ledger ? KasanePartSet.Eye : Violet, PartRole.Trim, stripe.ToArray(), false, 1.6f);
-            Add("Spur", 0, Palette.SteelDark, PartRole.Metal, Poly(0.27f, -0.02f, 0.36f, -0.026f, 0.31f, -0.09f), true);
+            Add("Edge", 1, ledger ? KasanePartSet.Accent : Violet, PartRole.Trim, stripe.ToArray(), false, ledger ? 2.4f : 1.6f);
+            Add("Spur", 0, ledger ? KMath.Hex("#1A121C") : Palette.SteelDark, PartRole.Metal,
+                ledger ? Poly(0.26f, -0.022f, 0.37f, -0.032f, 0.31f, -0.12f) : Poly(0.27f, -0.02f, 0.36f, -0.026f, 0.31f, -0.09f), true);
+
+            if (ledger)
+            {
+                // Oversized thorny back-fangs, rose-gold ledger spine inlay, glowing seal gem and white-hot inner edge
+                Add("LedgerThorn0", 0, KMath.Hex("#1D1320"), PartRole.Metal, Poly(0.42f, -0.045f, 0.50f, -0.095f, 0.54f, -0.032f), true);
+                Add("LedgerThorn1", 0, KMath.Hex("#1D1320"), PartRole.Metal, Poly(0.56f, -0.022f, 0.68f, -0.025f, 0.66f, 0.046f), true);
+                Add("LedgerThorn2", 0, KMath.Hex("#1D1320"), PartRole.Metal, Poly(0.67f, 0.082f, 0.76f, 0.132f, 0.70f, 0.184f), true);
+                var hotEdge = new List<Vector2>();
+                for (int i = 1; i < inner.Count - 1; i++) hotEdge.Add(At(inner[i].x, inner[i].y));
+                for (int i = inner.Count - 2; i >= 1; i--) hotEdge.Add(At(Vector2.Lerp(inner[i], edge[i], 0.38f).x, Vector2.Lerp(inner[i], edge[i], 0.38f).y));
+                Add("EdgeHot", 2, KasanePartSet.Hot, PartRole.Trim, hotEdge.ToArray(), false, 2.8f);
+                Add("LedgerSealSocket", 2, KMath.Hex("#150B16"), PartRole.Metal, Poly(0.27f, 0f, 0.33f, -0.036f, 0.39f, 0f, 0.33f, 0.036f), true);
+                Add("LedgerSealGem", 3, KasanePartSet.Accent, PartRole.Trim, Poly(0.295f, 0f, 0.33f, -0.02f, 0.365f, 0f, 0.33f, 0.02f), false, 2.6f);
+                for (int i = 1; i < 5; i++)
+                {
+                    Vector2 v = spine[i], t = (spine[i + 1] - spine[i - 1]).normalized;
+                    Vector2 n = new(-t.y, t.x);
+                    Vector2 a0 = v - t * 0.022f, b0 = v - n * 0.015f, c0 = v + t * 0.018f;
+                    Add("LedgerInlay" + i, 2, KasanePartSet.RoseGold, PartRole.Metal,
+                        new[] { At(a0.x, a0.y), At(b0.x, b0.y), At(c0.x, c0.y), At(v.x, v.y) });
+                }
+            }
 
             if (legendary)
             {
@@ -200,12 +226,12 @@ namespace Kage
         FighterRig _rig;
         Fighter _fighter;
         Transform _anchor;
-        MeshRenderer _probe, _renderer;
-        Mesh _mesh;
-        MaterialPropertyBlock _mpb;
-        readonly List<Vector3> _v = new();
-        readonly List<Color> _c = new();
-        readonly List<int> _t = new();
+        MeshRenderer _probe, _renderer, _sealRenderer;
+        Mesh _mesh, _sealMesh;
+        MaterialPropertyBlock _mpb, _sealMpb;
+        readonly List<Vector3> _v = new(), _sv = new();
+        readonly List<Color> _c = new(), _sc = new();
+        readonly List<int> _t = new(), _st = new();
 
         readonly Vector2[] _nodePos = new Vector2[PendulumNodes];
         readonly Vector2[] _nodePrev = new Vector2[PendulumNodes];
@@ -234,6 +260,15 @@ namespace Kage
             _mesh.MarkDynamic();
             _renderer = MeshKit.MakeRenderer("Chain_Line", transform, _mesh, MeshKit.Alpha, 0);
             _mpb = new MaterialPropertyBlock();
+            if (_ledger)
+            {
+                _sealMesh = new Mesh { name = "LedgerFundoSeal" };
+                _sealMesh.MarkDynamic();
+                _sealRenderer = MeshKit.MakeRenderer("Chain_LedgerSeal", transform, _sealMesh, MeshKit.Alpha, 1);
+                _sealMpb = new MaterialPropertyBlock();
+                _sealMpb.SetVector("_Color", new Vector4(2.6f, 2.6f, 2.6f, 1f));
+                _sealRenderer.SetPropertyBlock(_sealMpb);
+            }
             _pendulumInit = false;
             Refresh();
         }
@@ -246,8 +281,8 @@ namespace Kage
 
         void OnDestroy()
         {
-            if (_mesh == null) return;
-            if (Application.isPlaying) Destroy(_mesh); else DestroyImmediate(_mesh);
+            if (_mesh != null) { if (Application.isPlaying) Destroy(_mesh); else DestroyImmediate(_mesh); }
+            if (_sealMesh != null) { if (Application.isPlaying) Destroy(_sealMesh); else DestroyImmediate(_sealMesh); }
         }
 
         /// <summary>Rebuilds the multi-segment tether chain, dynamic whip/pendulum chain, and faceted iron <c>fundo</c>.</summary>
@@ -256,6 +291,7 @@ namespace Kage
             if (_rig == null || _anchor == null || _renderer == null) return;
             bool visible = _probe == null || _probe.enabled;
             _renderer.enabled = visible;
+            if (_sealRenderer != null) _sealRenderer.enabled = visible;
             if (!visible) return;
             if (_probe != null)
             {
@@ -263,6 +299,7 @@ namespace Kage
                 _renderer.SetPropertyBlock(_mpb);
             }
             _renderer.sortingOrder = _rig.baseOrder + 16 * 3 + 1 + (_rig.swordFront ? 30 * 4 * 3 : 0);
+            if (_sealRenderer != null) _sealRenderer.sortingOrder = _renderer.sortingOrder + 1;
 
             // Keep the sickle firmly gripped in the lead hand at all times
             _anchor.localPosition = Vector3.zero;
@@ -272,6 +309,7 @@ namespace Kage
             Vector2 nearHand = _rig.World(B.HandN, _rig.def.fistLocal);
 
             _v.Clear(); _c.Clear(); _t.Clear();
+            _sv.Clear(); _sc.Clear(); _st.Clear();
 
             // 1. Short draping tether chain between sickle pommel ring (HandF) and off-hand (HandN)
             float tetherDist = (ring - nearHand).magnitude;
@@ -357,6 +395,14 @@ namespace Kage
             _mesh.SetColors(_c);
             _mesh.SetTriangles(_t, 0);
             _mesh.RecalculateBounds();
+            if (_sealMesh != null)
+            {
+                _sealMesh.Clear();
+                _sealMesh.SetVertices(_sv);
+                _sealMesh.SetColors(_sc);
+                _sealMesh.SetTriangles(_st, 0);
+                _sealMesh.RecalculateBounds();
+            }
         }
 
         void StepPendulum(Vector2 anchor)
@@ -449,19 +495,49 @@ namespace Kage
             bool face = (index & 1) == 0;
             float a = Mathf.Min(len * 0.68f, LinkLength * 0.85f) + (pass == 0 ? 0.005f : 0f);
             float b = (face ? 0.017f : 0.008f) + (pass == 0 ? 0.005f : 0f);
-            Color col = pass == 0 ? KMath.Hex("#07050a") : (face ? KMath.Hex("#a3a8b5") : KMath.Hex("#5d616d"));
+            Color col = pass == 0 ? KMath.Hex("#07050a")
+                : _ledger ? (face ? KMath.Hex("#59495B") : KMath.Hex("#281D2B"))
+                : (face ? KMath.Hex("#a3a8b5") : KMath.Hex("#5d616d"));
             if (_legendary && pass == 1)
             {
                 float pulse = Mathf.Clamp01(Mathf.Cos(Time.time * 4f - index * 0.64f));
                 col = Color.Lerp(col, VioletLink, pulse * pulse);
             }
+            else if (_ledger && pass == 1)
+            {
+                float pulse = Mathf.Clamp01(Mathf.Cos(Time.time * 3.6f - index * 0.55f));
+                col = Color.Lerp(col, KasanePartSet.Accent, 0.55f * pulse * pulse);
+            }
             if (face) Link(pm, tan, col, (-a, 0f), (-a * 0.5f, b), (a * 0.5f, b), (a, 0f), (a * 0.5f, -b), (-a * 0.5f, -b));
             else Link(pm, tan, col, (-a, -b), (a, -b), (a, b), (-a, b));
         }
 
-        /// <summary>Draws the faceted heavy iron <c>fundo</c> weight at the end of the chain with outline, steel bevel, and violet rune core.</summary>
+        /// <summary>Draws the faceted heavy iron <c>fundo</c> weight at the end of the chain with outline, steel bevel, and rune/ledger seal core.</summary>
         void DrawFundo(Vector2 centre, Vector2 tan)
         {
+            if (_ledger)
+            {
+                // Dread-heavy sealed-ledger iron fundo weight: larger obsidian-iron block banded in rose-gold with blazing crimson seal
+                Link(centre, tan, KMath.Hex("#070409"),
+                    (-0.060f, -0.032f), (-0.026f, -0.060f), (0.042f, -0.056f), (0.086f, 0f),
+                    (0.042f, 0.056f), (-0.026f, 0.060f), (-0.060f, 0.032f));
+                Link(centre, tan, KMath.Hex("#211723"),
+                    (-0.052f, -0.026f), (-0.022f, -0.052f), (0.036f, -0.048f), (0.075f, 0f),
+                    (0.036f, 0.048f), (-0.022f, 0.052f), (-0.052f, 0.026f));
+                // Tarnished rose-gold shrine iron binding bands
+                Link(centre, tan, KasanePartSet.RoseGold,
+                    (-0.044f, 0.008f), (-0.016f, 0.044f), (0.032f, 0.038f), (0.064f, 0.004f));
+                Link(centre, tan, KasanePartSet.RoseGold,
+                    (-0.022f, -0.046f), (-0.006f, -0.048f), (-0.006f, 0.048f), (-0.022f, 0.046f));
+                // Crimson-sealed ledger core + HDR glowing sakura-white heart
+                Link(centre, tan, KasanePartSet.Wine,
+                    (-0.012f, 0f), (0.014f, -0.028f), (0.044f, 0f), (0.014f, 0.028f));
+                SealLink(centre, tan, KasanePartSet.Accent,
+                    (-0.004f, 0f), (0.014f, -0.021f), (0.036f, 0f), (0.014f, 0.021f));
+                SealLink(centre, tan, KasanePartSet.Hot,
+                    (0.006f, 0f), (0.014f, -0.010f), (0.024f, 0f), (0.014f, 0.010f));
+                return;
+            }
             // Dark outline octagon
             Link(centre, tan, KMath.Hex("#07050a"),
                 (-0.044f, -0.022f), (-0.018f, -0.044f), (0.028f, -0.040f), (0.062f, 0f),
@@ -474,8 +550,21 @@ namespace Kage
             Link(centre, tan, KMath.Hex("#a8aebd"),
                 (-0.030f, 0.004f), (-0.010f, 0.031f), (0.022f, 0.027f), (0.046f, 0.002f));
             // Violet glowing rune core
-            Link(centre, tan, _ledger ? KasanePartSet.Eye : KMath.Hex("#b36bff"),
+            Link(centre, tan, KMath.Hex("#b36bff"),
                 (-0.014f, 0f), (0.004f, -0.014f), (0.022f, 0f), (0.004f, 0.014f));
+        }
+
+        void SealLink(Vector2 centre, Vector2 tan, Color col, params (float x, float y)[] pts)
+        {
+            Vector2 nrm = new(-tan.y, tan.x);
+            Color lc = MeshKit.L(col);
+            int b0 = _sv.Count;
+            foreach (var (x, y) in pts)
+            {
+                _sv.Add(transform.InverseTransformPoint(centre + tan * x + nrm * y));
+                _sc.Add(lc);
+            }
+            for (int i = 1; i < pts.Length - 1; i++) { _st.Add(b0); _st.Add(b0 + i); _st.Add(b0 + i + 1); }
         }
 
         /// <summary>Adds a convex polygon (points in link space: x along the chain) as a triangle fan.</summary>

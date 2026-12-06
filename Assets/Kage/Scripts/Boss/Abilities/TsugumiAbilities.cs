@@ -18,7 +18,7 @@ namespace Kage
 
         public static readonly string[] ExtraIds = { FanId, DashCutId, RisingKnifeId };
 
-        static readonly string[] CueIds =
+        public static readonly string[] CueIds =
         {
             FanTellCue, FanCastCue, FanContactCue, StepTellCue, StepCutCue, DashTellCue, DashCutCue,
             RiseTellCue, RiseCutCue, LungeTellCue, LungeCutCue,
@@ -29,11 +29,30 @@ namespace Kage
         static Mesh _kunai;
         static bool _registered;
 
-        /// <summary>Registers the courier's moves and their silent cue handlers. The JS slots stay first in the roster.</summary>
+        /// <summary>
+        /// Registers Tsugumi's cues (docs/act2-subbosses-vfx.md): the Courier's Fan glint and kunai trails, and the same glint on her other tells.
+        /// Contact is the combat look's (<see cref="TsugumiLook"/>), which a kunai's hit also reaches, so the fan's contact cue and the cut cues draw nothing.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        public static void RegisterCues()
+        {
+            EffectCues.Register(FanTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiFanGlint(a.owner));
+            EffectCues.Register(FanCastCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKunaiTrail(p, a));
+            EffectCues.Register(FanContactCue, Quiet);
+            EffectCues.Register(StepTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
+            EffectCues.Register(DashTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
+            EffectCues.Register(RiseTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
+            EffectCues.Register(LungeTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, true));
+            foreach (var cut in new[] { StepCutCue, DashCutCue, RiseCutCue, LungeCutCue }) EffectCues.Register(cut, Quiet);
+        }
+
+        static void Quiet(Vector2 pos, in CueArgs args) { }
+
+        /// <summary>Registers the courier's moves and their cues. The JS slots stay first in the roster.</summary>
         public static void Register()
         {
+            RegisterCues();
             if (_registered) return;
-            foreach (var id in CueIds) EffectCues.Register(id, EmptyCue);
 
             var step = JsTables.BossAbility(StepId);
             AbilityCatalog.Register(new AbilityDef
@@ -65,8 +84,6 @@ namespace Kage
             ActTwoSubBossLadder.Tsugumi.Chain(FanId, DashCutId, LungeId);
             _registered = true;
         }
-
-        static void EmptyCue(Vector2 pos, in CueArgs args) { }
 
         static int Damage(double js) => Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage);
         static Vector2 Range(double near, double far) => new((float)JsUnits.PxToMetres(near), (float)JsUnits.PxToMetres(far));
@@ -105,17 +122,20 @@ namespace Kage
             flightCue = FanCastCue, hitCue = FanContactCue,
         };
 
-        // The knife is the projectile's body. Its cue handlers can stay empty and all three flight lanes remain visible.
+        // Ornate thorn-ribbed obsidian & rose-gold Courier Kunai with crimson-sakura glowing edge.
         static Mesh KunaiMesh()
         {
             if (_kunai != null) return _kunai;
-            // a slim leaf blade (0.34 m tip to pommel), its lower half in shadow, on a violet-wrapped grip with a dark ring pommel
             _kunai = MeshKit.PolyMulti(new[]
             {
-                (new Vector2[] { new(-0.19f, 0f), new(-0.17f, -0.022f), new(-0.15f, 0f), new(-0.17f, 0.022f) }, TsugumiPalette.SteelDark),
-                (new Vector2[] { new(-0.16f, -0.014f), new(-0.05f, -0.016f), new(-0.05f, 0.016f), new(-0.16f, 0.014f) }, TsugumiPalette.Accent),
-                (new Vector2[] { new(-0.055f, -0.03f), new(0f, -0.038f), new(0.15f, 0f), new(0f, 0.038f), new(-0.055f, 0.03f) }, TsugumiPalette.SteelHi),
-                (new Vector2[] { new(-0.055f, -0.03f), new(0f, -0.038f), new(0.15f, 0f), new(-0.055f, -0.004f) }, TsugumiPalette.SteelDark),
+                (new Vector2[] { new(-0.20f, 0f), new(-0.175f, -0.025f), new(-0.148f, 0f), new(-0.175f, 0.025f) }, TsugumiPalette.RoseGold),
+                (new Vector2[] { new(-0.184f, 0f), new(-0.175f, -0.011f), new(-0.165f, 0f), new(-0.175f, 0.011f) }, TsugumiPalette.AshDeep),
+                (new Vector2[] { new(-0.155f, -0.014f), new(-0.05f, -0.016f), new(-0.05f, 0.016f), new(-0.155f, 0.014f) }, TsugumiPalette.Wine),
+                (new Vector2[] { new(-0.062f, -0.042f), new(-0.042f, -0.024f), new(-0.042f, 0.024f), new(-0.062f, 0.042f) }, TsugumiPalette.RoseGold),
+                (new Vector2[] { new(-0.05f, -0.028f), new(-0.01f, -0.046f), new(0.01f, -0.028f), new(0.05f, -0.042f), new(0.07f, -0.022f), new(0.16f, 0f), new(0.02f, 0.040f), new(-0.05f, 0.028f) }, TsugumiPalette.Steel),
+                (new Vector2[] { new(-0.05f, -0.028f), new(0.05f, -0.030f), new(0.16f, 0f), new(-0.05f, -0.002f) }, TsugumiPalette.SteelDark),
+                (new Vector2[] { new(-0.045f, 0.024f), new(0.02f, 0.040f), new(0.16f, 0f), new(0.02f, 0.022f), new(-0.045f, 0.014f) }, TsugumiPalette.Accent),
+                (new Vector2[] { new(-0.03f, 0.022f), new(0.02f, 0.035f), new(0.145f, 0.002f), new(0.02f, 0.028f) }, TsugumiPalette.Hot),
             }, Vector2.zero, "Courier Kunai");
             return _kunai;
         }

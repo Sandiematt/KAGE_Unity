@@ -25,7 +25,17 @@ namespace Kage
         /// <summary>The upper nodes of each zigzag carry their name above them: the road leaves them downward, and a name under them had it running through.</summary>
         static bool NameAbove(Vector2 slot) { return Mathf.Approximately(slot.y, UpperY) || Mathf.Approximately(slot.y, LowerY); }
 
-        const float MapX = 410, MapY = 124;
+        // Act II follows the owner's reference sheet (2026-12-06): a slimmer rail and map, the keys a little lower
+        bool actTwo;
+        float RailX { get { return actTwo ? 32f : 40f; } }
+        float RailY { get { return actTwo ? 125f : 124f; } }
+        float RailW { get { return actTwo ? 332f : 340f; } }
+        float RailH { get { return actTwo ? 82f : 80f; } }
+        float RailStep { get { return actTwo ? 92f : 88f; } }
+        float MapX { get { return actTwo ? 394f : 410f; } }
+        float MapY { get { return actTwo ? 125f : 124f; } }
+        float MapW { get { return actTwo ? 660f : 680f; } }
+        float MapH { get { return actTwo ? 721f : 736f; } }
 
         // what the last build showed: the rail rises when the screen opens, the map's nodes pop when the chapter changes, the card rises when the stage does
         string builtChapter, builtStage;
@@ -94,30 +104,35 @@ namespace Kage
             chapterIndex = 0;
 
             bool sakura = IsSakura(chId);
+            actTwo = sakura;
             if (sakura) SakuraBackdrop(Root);
             else Backdrop(Root);
 
             // ---- top bar ----
-            UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
-            Ui.Label(Root, "CAMPAIGN", UiFont.Title, 14, Ui.Gold, 118, 18, 400, 20, TextAnchor.MiddleLeft, 4.76f);
-            Ui.Label(Root, "The Last Betrayal", UiFont.Title, 34, Ui.Bone, 118, 38, 600, 42, TextAnchor.MiddleLeft);
             int cleared = 0;
             foreach (var c in view.Chapters) if (c.State == ChapterState.Cleared) cleared++;
-            float pipsW = view.Chapters.Length * 14 + (view.Chapters.Length - 1) * 8 + 14 + 70;
-            float px = 800 - pipsW / 2;
-            for (int i = 0; i < view.Chapters.Length; i++)
+            if (actTwo) ActTwoTopBar(view, save, cleared);
+            else
             {
-                var c = view.Chapters[i];
-                float cx = px + 7 + i * 22;
-                if (c.State == ChapterState.Cleared) Ui.Diamond(Root, cx, 48, 14, Ui.Acc, Ui.Acc, 0);
-                else Ui.Diamond(Root, cx, 48, 14, Color.clear, c.Selected ? Ui.Gold : Ui.GoldDim, 1.5f);
+                UiParts.Back(Root, Nav, () => C.Back(), 40, 19);
+                Ui.Label(Root, "CAMPAIGN", UiFont.Title, 14, Ui.Gold, 118, 18, 400, 20, TextAnchor.MiddleLeft, 4.76f);
+                Ui.Label(Root, "The Last Betrayal", UiFont.Title, 34, Ui.Bone, 118, 38, 600, 42, TextAnchor.MiddleLeft);
+                float pipsW = view.Chapters.Length * 14 + (view.Chapters.Length - 1) * 8 + 14 + 70;
+                float px = 800 - pipsW / 2;
+                for (int i = 0; i < view.Chapters.Length; i++)
+                {
+                    var c = view.Chapters[i];
+                    float cx = px + 7 + i * 22;
+                    if (c.State == ChapterState.Cleared) Ui.Diamond(Root, cx, 48, 14, Ui.Acc, Ui.Acc, 0);
+                    else Ui.Diamond(Root, cx, 48, 14, Color.clear, c.Selected ? Ui.Gold : Ui.GoldDim, 1.5f);
+                }
+                Ui.Label(Root, cleared + " / " + view.Chapters.Length, UiFont.Title, 18, Ui.Bone, px + view.Chapters.Length * 22 + 14, 32, 100, 32, TextAnchor.MiddleLeft);
+                UiParts.Pills(Root, save, 1560f);
             }
-            Ui.Label(Root, cleared + " / " + view.Chapters.Length, UiFont.Title, 18, Ui.Bone, px + view.Chapters.Length * 22 + 14, 32, 100, 32, TextAnchor.MiddleLeft);
-            UiParts.Pills(Root, save, 1560f);
 
             // ---- chapter rail ----
-            for (int i = 0; i < view.Chapters.Length; i++) ChapterRow(view.Chapters[i], 40, 124 + i * 88);
-            UiParts.Keys(Root, 40, 812, new[] { "ENTER", cardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
+            for (int i = 0; i < view.Chapters.Length; i++) ChapterRow(view.Chapters[i], RailX, RailY + i * RailStep);
+            UiParts.Keys(Root, actTwo ? 28 : 40, actTwo ? 835 : 812, new[] { "ENTER", cardShown && view.Card.CanStart ? view.Card.Action : "Select" }, new[] { "ESC", "Back" }, new[] { "Q / E", "Chapter" });
 
             // ---- the map ----
             MapPanel(view, save, sakura);
@@ -169,13 +184,30 @@ namespace Kage
         /// </summary>
         static void SakuraBackdrop(Transform p)
         {
-            Ui.Grad(p, 0, 0, 1600, 900, SakuraSky1, SakuraSky3, false, SakuraSky2);
-            UiFx.Loop(Ui.Glow(p, 1320, 180, 420, Ui.A(SakuraMoon, 0.45f), 1.2f).transform, UiAnims.WGlow(5f));
-            Ui.Disc(p, 1320, 180, 130, Ui.A(SakuraMoon, 0.55f));
-            Ui.Ground2(p, HomeKit.Hills(1600, 600, 60, 7), 900, Ui.A(Ui.Mix(SakuraGround, SakuraSky2, 0.45f), 0.55f));
-            Ui.Ground2(p, BackdropGround, 900, SakuraGround);
+            SakuraArt.Backdrop(p);
             UiPetalView.Build(p, "Petals", 0, 0, 1600, 900, new PetalField(30, 1600f, 900f, PetalField.Direction.Fall), 14f, 10f, PetalLight, PetalDeep);
-            Ui.Grad(p, 0, 0, 1600, 110, Ui.PanelA(0.6f), Ui.PanelA(0f));
+        }
+
+        /// <summary>
+        /// Act II's top bar: the back diamond, CAMPAIGN over the campaign's name with a red brush stroke under it, the chapter pips
+        /// (cleared filled red, the open one ringed red, the rest ringed bone) with the count, and the purse.
+        /// </summary>
+        void ActTwoTopBar(CampaignView view, SaveData save, int cleared)
+        {
+            UiParts.Back(Root, Nav, () => C.Back(), 25, 17);
+            Ui.Label(Root, "CAMPAIGN", UiFont.Title, 14, Ui.Gold, 104, 14, 400, 20, TextAnchor.MiddleLeft, 4.76f);
+            SakuraArt.BrushStroke(Root, 98, 75, 380);
+            Ui.Label(Root, "The Last Betrayal", UiFont.Title, 34, Ui.Bone, 104, 30, 600, 42, TextAnchor.MiddleLeft);
+            const float step = 26f, x0 = 704f, y = 46f;
+            for (int i = 0; i < view.Chapters.Length; i++)
+            {
+                var c = view.Chapters[i];
+                float cx = x0 + i * step;
+                if (c.State == ChapterState.Cleared) Ui.Diamond(Root, cx, y, 13, SakuraArt.Lacquer, SakuraArt.Lacquer, 0);
+                else Ui.Diamond(Root, cx, y, 13, Color.clear, c.Selected ? Ui.Hot : Ui.A(Ui.Bone, 0.85f), 1.6f);
+            }
+            Ui.Label(Root, cleared + " / " + view.Chapters.Length, UiFont.Title, 18, Ui.Bone, x0 + (view.Chapters.Length - 1) * step + 22, 30, 100, 32, TextAnchor.MiddleLeft);
+            UiParts.Pills(Root, save, 1556f, 20f);
         }
 
         /// <summary>A sparse layer of larger petals over everything, faint enough to read through and with no raycasts.</summary>
@@ -192,25 +224,46 @@ namespace Kage
 
         void ChapterRow(ChapterView c, float x, float y)
         {
-            var rt = Ui.Node(Root, "Chapter_" + c.Id, x, y, 340, 80);
+            float w = RailW, h = RailH;
+            var rt = Ui.Node(Root, "Chapter_" + c.Id, x, y, w, h);
             Enter(rt, UiAnims.WRise(.5f, chapterIndex * 0.04f));
             chapterIndex++;
             bool locked = c.State == ChapterState.Locked;
-            Ui.Box(rt, 0, 0, 340, 80, Ui.PanelA(0.82f));
-            if (c.Selected)
+            if (actTwo)
             {
-                Ui.Grad(rt, 0, 0, 340, 80, Ui.A(Ui.Acc, 0.34f), Ui.PanelA(0.90f), true);
-                Ui.Box(rt, 0, 0, 3.5f, 80, Ui.Gold);
-                Ui.Frame(rt, 0, 0, 340, 80, 1.5f, Ui.Gold);
+                // wine plates with a pale hairline; the open act glows red, lit from the left
+                if (c.Selected)
+                {
+                    Ui.Frame(rt, -6, -6, w + 12, h + 12, 3, Ui.A(Ui.Acc, 0.10f));
+                    Ui.Frame(rt, -3, -3, w + 6, h + 6, 3, Ui.A(Ui.Hot, 0.22f));
+                    Ui.Grad(rt, 0, 0, w, h, Ui.Hex("#a32436"), Ui.Hex("#4c1626"), true);
+                    Ui.Frame(rt, 0, 0, w, h, 1.5f, Ui.Hex("#ec4a56"));
+                }
+                else
+                {
+                    Ui.Box(rt, 0, 0, w, h, Ui.A(Ui.Hex("#3a1522"), 0.9f));
+                    Ui.Frame(rt, 0, 0, w, h, 1, Ui.A(Ui.Hex("#e8c8cc"), 0.42f));
+                }
             }
-            else Ui.Frame(rt, 0, 0, 340, 80, 1, Ui.A(Ui.GoldDim, 0.45f));
+            else
+            {
+                Ui.Box(rt, 0, 0, w, h, Ui.PanelA(0.82f));
+                if (c.Selected)
+                {
+                    Ui.Grad(rt, 0, 0, w, h, Ui.A(Ui.Acc, 0.34f), Ui.PanelA(0.90f), true);
+                    Ui.Box(rt, 0, 0, 3.5f, h, Ui.Gold);
+                    Ui.Frame(rt, 0, 0, w, h, 1.5f, Ui.Gold);
+                }
+                else Ui.Frame(rt, 0, 0, w, h, 1, Ui.A(Ui.GoldDim, 0.45f));
+            }
             float a = locked ? 0.5f : 1f;
-            Ui.Label(rt, c.Name.ToUpperInvariant(), UiFont.Title, 12, Ui.A(Ui.Gold, a), 20, 16, 240, 16, TextAnchor.MiddleLeft, 3.6f);
-            Ui.Label(rt, c.Title, UiFont.Mincho, 20, Ui.A(Ui.Bone, a), 20, 36, 250, 30, TextAnchor.MiddleLeft);
-            if (locked) LockIcon(rt, 316, 40, Ui.Muted);
-            else if (c.State == ChapterState.Cleared) Ui.Label(rt, "CLEARED", UiFont.Title, 12, Ui.Hot, 200, 16, 120, 16, TextAnchor.MiddleRight, 2.4f);      // level with the act's name: the title may be as long as the row
-            else Ui.Label(rt, c.Done + " / " + c.Total, UiFont.Title, 16, c.Selected ? Ui.Bone : Ui.Muted, 200, 0, 120, 80, TextAnchor.MiddleRight);
-            var ring = Ui.Box(rt, 0, 0, 340, 80, Color.clear);
+            float ty = actTwo ? 2f : 0f;
+            Ui.Label(rt, c.Name.ToUpperInvariant(), UiFont.Title, 12, Ui.A(Ui.Gold, a), 20, 16 + ty, 240, 16, TextAnchor.MiddleLeft, 3.6f);
+            Ui.Label(rt, c.Title, UiFont.Mincho, 20, Ui.A(Ui.Bone, a), 20, 36 + ty, 250, 30, TextAnchor.MiddleLeft);
+            if (locked) LockIcon(rt, w - 24, h / 2, Ui.Muted);
+            else if (c.State == ChapterState.Cleared) Ui.Label(rt, "CLEARED", UiFont.Title, 12, Ui.Hot, w - 140, 16 + ty, 120, 16, TextAnchor.MiddleRight, 2.4f);      // level with the act's name: the title may be as long as the row
+            else Ui.Label(rt, c.Done + " / " + c.Total, UiFont.Title, 16, c.Selected || actTwo ? Ui.Bone : Ui.Muted, w - 140, 0, 120, h, TextAnchor.MiddleRight);
+            var ring = Ui.Box(rt, 0, 0, w, h, Color.clear);
             string id = c.Id;
             var slide = UiFocusTween.On(rt, .18f, v =>
             {
@@ -236,40 +289,56 @@ namespace Kage
 
         void MapPanel(CampaignView view, SaveData save, bool sakura)
         {
-            var map = Ui.Node(Root, "Map", MapX, MapY, 680, 736);
+            float mw = MapW, mh = MapH;
+            var map = Ui.Node(Root, "Map", MapX, MapY, mw, mh);
             if (enterMap) UiFx.In(map, UiAnims.WFade(.5f));
-            // Act II keeps the dark map panel but its dusk and moon take the pink of the sky behind
-            Color dusk = sakura ? SakuraSky1 : Ui.Acc, moon = sakura ? SakuraSky2 : Ui.Hot;
-            Ui.Grad(map, 0, 0, 680, 736, Ui.Mix(dusk, Ui.Sky1, sakura ? 0.3f : 0.14f), Ui.Panel);
-            Ui.Glow(map, 520, 150, 220, Ui.A(moon, 0.35f), 1.2f);
-            Ui.Disc(map, 520, 150, 64, Ui.A(Ui.Mix(moon, Ui.Panel, 0.55f), 0.45f));
-            // the village skyline: roofs with glowing windows
-            var sky = new float[] { 0, 470, 40, 470, 40, 430, 20, 430, 60, 404, 100, 430, 80, 430, 80, 470, 140, 470, 140, 410, 120, 410, 170, 376, 220, 410, 200, 410, 200, 470,
-                260, 470, 260, 440, 240, 440, 280, 414, 320, 440, 300, 440, 300, 470, 380, 470, 380, 390, 356, 390, 410, 350, 464, 390, 440, 390, 440, 470, 520, 470, 520, 432, 500, 432,
-                540, 406, 580, 432, 560, 432, 560, 470, 680, 470 };
-            var pts = new List<Vector2>();
-            for (int i = 0; i < sky.Length; i += 2) pts.Add(new Vector2(sky[i], sky[i + 1]));
-            pts.Add(new Vector2(680, 736)); pts.Add(new Vector2(0, 736));
-            Ui.Shape(map, 0, 0, 680, 736, pts.ToArray(), Ui.Mix(Ui.Ground, Ui.Panel, 0.85f), Ui.Mix(Ui.Ground, Ui.Panel, 0.85f), null, false, "Skyline");
-            var lamps = Ui.Node(map, "Lamps", 0, 0, 680, 736);
-            foreach (var w in new[] { new Vector2(60, 452), new Vector2(410, 440), new Vector2(540, 452) })
+            if (actTwo) SakuraArt.MapBack(map, mw, mh);
+            else
             {
-                Ui.Disc(lamps, w.x, w.y, 14, Ui.A(Ui.Hot, 0.12f));
-                Ui.Disc(lamps, w.x, w.y, 4, Ui.Hot);
+                Color dusk = Ui.Acc, moon = Ui.Hot;
+                Ui.Grad(map, 0, 0, mw, mh, Ui.Mix(dusk, Ui.Sky1, 0.14f), Ui.Panel);
+                Ui.Glow(map, 520, 150, 220, Ui.A(moon, 0.35f), 1.2f);
+                Ui.Disc(map, 520, 150, 64, Ui.A(Ui.Mix(moon, Ui.Panel, 0.55f), 0.45f));
+                // the village skyline: roofs with glowing windows
+                var sky = new float[] { 0, 470, 40, 470, 40, 430, 20, 430, 60, 404, 100, 430, 80, 430, 80, 470, 140, 470, 140, 410, 120, 410, 170, 376, 220, 410, 200, 410, 200, 470,
+                    260, 470, 260, 440, 240, 440, 280, 414, 320, 440, 300, 440, 300, 470, 380, 470, 380, 390, 356, 390, 410, 350, 464, 390, 440, 390, 440, 470, 520, 470, 520, 432, 500, 432,
+                    540, 406, 580, 432, 560, 432, 560, 470, 680, 470 };
+                var pts = new List<Vector2>();
+                for (int i = 0; i < sky.Length; i += 2) pts.Add(new Vector2(sky[i], sky[i + 1]));
+                pts.Add(new Vector2(mw, mh)); pts.Add(new Vector2(0, mh));
+                Ui.Shape(map, 0, 0, mw, mh, pts.ToArray(), Ui.Mix(Ui.Ground, Ui.Panel, 0.85f), Ui.Mix(Ui.Ground, Ui.Panel, 0.85f), null, false, "Skyline");
+                var lamps = Ui.Node(map, "Lamps", 0, 0, mw, mh);
+                foreach (var w in new[] { new Vector2(60, 452), new Vector2(410, 440), new Vector2(540, 452) })
+                {
+                    Ui.Disc(lamps, w.x, w.y, 14, Ui.A(Ui.Hot, 0.12f));
+                    Ui.Disc(lamps, w.x, w.y, 4, Ui.Hot);
+                }
+                UiFx.Loop(lamps, UiAnims.WGlow(3f));
+                Ui.Box(map, 0, 0, mw, mh, Ui.PanelA(0.35f));
             }
-            UiFx.Loop(lamps, UiAnims.WGlow(3f));
-            Ui.Box(map, 0, 0, 680, 736, Ui.PanelA(0.35f));
 
             // title block
-            Ui.Label(map, (view.Chapter.Name + " · " + view.Chapter.Place).ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, 36, 30, 620, 20, TextAnchor.MiddleLeft, 4.2f);
-            Ui.Label(map, view.Chapter.Title, UiFont.Mincho, 46, Ui.Bone, 36, 52, 620, 56, TextAnchor.MiddleLeft);
+            Ui.Label(map, (view.Chapter.Name + " · " + view.Chapter.Place).ToUpperInvariant(), UiFont.Title, 14, Ui.Gold, actTwo ? 35 : 36, 30, 620, 20, TextAnchor.MiddleLeft, 4.2f);
+            Ui.Label(map, view.Chapter.Title, UiFont.Mincho, 46, Ui.Bone, actTwo ? 35 : 36, 52, 620, 56, TextAnchor.MiddleLeft);
             float frac = view.Chapter.Total == 0 ? 0 : view.Chapter.Done / (float)view.Chapter.Total;
-            Ui.Box(map, 36, 124, 420, 4, new Color(0.925f, 0.898f, 0.827f, 0.16f));
-            if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, Ui.Hex("#e2b56a"), Ui.Gold, true);
-            Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, Ui.Bone, 470, 114, 80, 24, TextAnchor.MiddleLeft);
-            Ui.Box(map, 0, 0, 680, 2, Ui.Gold);
-            Ui.Frame(map, 0, 0, 680, 736, 1.5f, Ui.A(Ui.GoldDim, 0.85f));
-            Ui.Frame(map, 4, 4, 672, 728, 1f, Ui.A(Ui.Bone, 0.05f));
+            if (actTwo)
+            {
+                // a heavier bar: a pale track, the done part amber to gold
+                const float bw = 412f;
+                Ui.Box(map, 36, 124, bw, 5, Ui.A(Ui.Hex("#c8b4b4"), 0.5f));
+                if (frac > 0f) Ui.Grad(map, 36, 124, bw * frac, 5, Ui.Hex("#f2cf6a"), Ui.Hex("#e0a03c"), true);
+                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, Ui.Bone, 36 + bw + 18, 114, 80, 24, TextAnchor.MiddleLeft);
+                Ui.Frame(map, 0, 0, mw, mh, 1.5f, Ui.A(Ui.Gold, 0.95f));
+            }
+            else
+            {
+                Ui.Box(map, 36, 124, 420, 4, new Color(0.925f, 0.898f, 0.827f, 0.16f));
+                if (frac > 0f) Ui.Grad(map, 36, 124, 420 * frac, 4, Ui.Hex("#e2b56a"), Ui.Gold, true);
+                Ui.Label(map, view.Chapter.Done + " / " + view.Chapter.Total, UiFont.Title, 16, Ui.Bone, 470, 114, 80, 24, TextAnchor.MiddleLeft);
+                Ui.Box(map, 0, 0, mw, 2, Ui.Gold);
+                Ui.Frame(map, 0, 0, mw, mh, 1.5f, Ui.A(Ui.GoldDim, 0.85f));
+                Ui.Frame(map, 4, 4, mw - 8, mh - 8, 1f, Ui.A(Ui.Bone, 0.05f));
+            }
 
             // layout of the nodes
             int n = view.Stages.Length;
@@ -285,8 +354,12 @@ namespace Kage
                 var path = new List<Vector2> { a };
                 if (Mathf.Approximately(a.x, 560) && b.y > 400) path.Add(new Vector2(560, b.y));      // straight down, then across: clear of the name over the next node
                 path.Add(b);
-                var line = Ui.Line(map, path.ToArray(), ok ? 3f : 2f, ok ? Ui.Acc : Ui.A(Ui.Muted, 0.5f), ok ? 0f : 8f, 8f);
-                line.rectTransform.sizeDelta = new Vector2(680, 736);
+                // Act II: pale dashes between the streets, a red dashed road into the boss
+                bool intoBoss = actTwo && view.Stages[i + 1].Kind == "boss";
+                Color road = ok ? Ui.Acc : intoBoss ? Ui.A(Ui.Hot, 0.95f) : actTwo ? Ui.A(Ui.Hex("#dcbcc4"), 0.55f) : Ui.A(Ui.Muted, 0.5f);
+                float width = ok ? 3f : intoBoss ? 2.2f : actTwo ? 1.6f : 2f, dash = actTwo ? 6f : 8f;
+                var line = Ui.Line(map, path.ToArray(), width, road, ok ? 0f : dash, dash);
+                line.rectTransform.sizeDelta = new Vector2(mw, mh);
                 if (!ok) UiDashFlow.On(line);
             }
             for (int i = 0; i < n; i++) Node(map, view.Stages[i], pos[i], i);
@@ -299,6 +372,11 @@ namespace Kage
             bool big = st.Big;
             float box = st.IsNext ? 92f : st.Kind == "boss" ? 88f : st.Kind == "subboss" ? 56f : 68f;
             float ds = st.IsNext ? 56f : st.Kind == "boss" ? 56f : st.Kind == "subboss" ? 36f : 44f;
+            if (actTwo && !st.IsNext)      // the reference's smaller, crisper diamonds
+            {
+                box = st.Kind == "boss" ? 86f : st.Kind == "subboss" ? 52f : 62f;
+                ds = st.Kind == "boss" ? 54f : st.Kind == "subboss" ? 34f : 40f;
+            }
             bool locked = st.State == StageState.Locked || st.State == StageState.ComingSoon, done = st.State == StageState.Cleared;
             bool paintedSlot = st.ComingSoon && !string.IsNullOrEmpty(st.CardArt) && Ui.Tex(st.CardArt) != null;
             // the name's real height first (how many lines it wraps to), then the node around the name and the diamond (or painted boss card)
@@ -307,8 +385,8 @@ namespace Kage
             float nh = Mathf.Ceil(probe.preferredHeight);
             HomeKit.Kill(probe.gameObject);
             bool typed = !string.IsNullOrEmpty(st.TypeLine);
-            float block = nh + (typed ? 20f : 0f), space = st.IsNext ? 14f : 8f;
             bool above = NameAbove(p);
+            float block = nh + (typed ? 20f : 0f), space = st.IsNext ? 14f : actTwo ? (above ? 16f : 10f) : 8f;
             float head = above ? block + space : 0f;
             var rt = Ui.Node(map, "Node_" + st.Id, p.x - 70, p.y - box / 2 - head, 140, box + block + space);
             float cx = 70, cy = head + box / 2;
@@ -336,8 +414,30 @@ namespace Kage
                 // opaque, so the road stops at the diamond's edge
                 Color fill = Ui.Hex("#140b0a"), edge = Ui.Hair;
                 float bw = 1.5f;
-                if (done) { fill = Ui.Acc; edge = Ui.Hot; }
-                if (st.Kind == "boss" && !locked) { fill = Ui.Acc; edge = Ui.Bone; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 42, Ui.A(Ui.Acc, 0.28f), 1.8f); }
+                if (actTwo)
+                {
+                    // streets dark with a bone edge (a cleared one warms to red), every foe in red lacquer, the boss glowing
+                    edge = Ui.A(Ui.Bone, 0.85f);
+                    fill = Ui.Hex("#1c0b11");
+                    if (done) { fill = Ui.Hex("#5a1823"); edge = Ui.Hot; }
+                    if (st.Kind == "subboss")
+                    {
+                        fill = locked ? Ui.Mix(SakuraArt.Lacquer, Ui.Hex("#1c0b11"), 0.45f) : SakuraArt.Lacquer;
+                        edge = locked ? Ui.A(SakuraArt.LacquerEdge, 0.5f) : SakuraArt.LacquerEdge;
+                        Ui.Glow(rt, 70, head + box / 2, 30, Ui.A(Ui.Acc, locked ? 0.1f : 0.22f), 1.8f);
+                    }
+                    if (st.Kind == "boss" && !locked)
+                    {
+                        fill = SakuraArt.Lacquer; edge = Ui.Hex("#ffd6dc"); bw = 2f;
+                        Ui.Glow(rt, 70, head + box / 2, 56, Ui.A(Ui.Hot, 0.42f), 1.6f);
+                        Ui.Diamond(rt, cx, cy, ds * 1.16f, Color.clear, Ui.A(Ui.Hot, 0.8f), 2f, true);
+                    }
+                }
+                else
+                {
+                    if (done) { fill = Ui.Acc; edge = Ui.Hot; }
+                    if (st.Kind == "boss" && !locked) { fill = Ui.Acc; edge = Ui.Bone; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 42, Ui.A(Ui.Acc, 0.28f), 1.8f); }
+                }
                 if (st.IsNext) { fill = Ui.InkOnGold; edge = Ui.Gold; bw = 2f; Ui.Glow(rt, 70, head + box / 2, 40, Ui.A(Ui.Gold, 0.25f), 1.8f); }
                 // the current node's ring breathes (cpHalo: 2.4 s, scale 1.3 to 1.45, opacity 1 to .45)
                 if (st.IsNext) UiFx.Loop(Ui.Diamond(rt, cx, cy, 56f, Color.clear, Ui.GoldHair, 1f, true).transform, UiAnims.CpHalo());
@@ -345,21 +445,21 @@ namespace Kage
                 if (selected && !st.IsNext) Ui.Diamond(rt, cx, cy, ds * 1.32f, Color.clear, Ui.Gold, 1.5f, true);
 
                 // the glyph
-                if (locked && !big && st.Kind != "boss") LockIcon(rt, cx, cy - 2, Ui.Muted);
-                else if (st.Kind == "boss") Ui.Label(rt, "戦", UiFont.Mincho, 26, Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
-                else if (st.Kind == "subboss") Ui.Label(rt, "鬼", UiFont.Mincho, 20, locked ? Ui.Muted : (done ? Ui.Bone : Ui.Bone), cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                if (locked && !big && st.Kind != "boss" && !(actTwo && st.Kind == "subboss")) LockIcon(rt, cx, cy - 2, Ui.Muted);
+                else if (st.Kind == "boss") Ui.Label(rt, "戦", UiFont.Mincho, actTwo ? 28 : 26, Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
+                else if (st.Kind == "subboss") Ui.Label(rt, "鬼", UiFont.Mincho, 20, actTwo ? Ui.A(Ui.Bone, locked ? 0.6f : 1f) : locked ? Ui.Muted : Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
                 else if (st.Kind == StageKind.Spar)       // the younger brother (SAN-158)
                     Ui.Label(rt, st.Glyph, UiFont.Mincho, st.IsNext ? 26 : 22, st.IsNext ? Ui.Gold : locked ? Ui.Muted : Ui.Bone, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
                 else
                 {
-                    Color nc = st.IsNext ? Ui.Gold : done ? Ui.Bone : Ui.Muted;
+                    Color nc = st.IsNext ? Ui.Gold : done || actTwo ? Ui.Bone : Ui.Muted;
                     Ui.Label(rt, CampaignView.RomanOf(st.Number), UiFont.Title, st.IsNext ? 24 : 20, nc, cx - 30, cy - 30, 60, 60, TextAnchor.MiddleCenter);
                 }
                 scaleTarget = dia.rectTransform;
             }
 
             // name and type under (or over) the diamond (with tight dark shadow so map paths never muddy the text)
-            Color nameC = selected || st.IsNext ? Ui.Gold : paintedSlot ? Ui.Bone : locked ? Ui.Muted : Ui.Bone;
+            Color nameC = selected || st.IsNext ? Ui.Gold : paintedSlot ? Ui.Bone : actTwo ? Ui.A(Ui.Hex("#f4e2dc"), locked ? 0.7f : 1f) : locked ? Ui.Muted : Ui.Bone;
             float nameY = above ? 0f : box + space;
             var nm = Ui.Label(rt, st.Label, UiFont.Title, nameSize, nameC, (140 - NameW) / 2f, nameY, NameW, nh, TextAnchor.UpperCenter, 0, true, 0.9f);
             var nmSh = nm.gameObject.AddComponent<Shadow>();
@@ -367,7 +467,11 @@ namespace Kage
             nmSh.effectDistance = new Vector2(0f, -1.5f);
             if (typed)
             {
-                var tp = Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 12, st.ComingSoon ? Ui.Gold : st.Kind == "boss" ? Ui.Hot : Ui.Muted, -10, nameY + nh + 3, 160, 16, TextAnchor.UpperCenter, 2.88f);
+                Color tc = st.ComingSoon ? Ui.Gold : st.Kind == "boss" ? Ui.Hot : actTwo ? Ui.A(Ui.Hex("#f4e2dc"), 0.72f) : Ui.Muted;
+                // Act II sets the line in the title caps, the boss's a size up
+                var tp = actTwo
+                    ? Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Title, st.Kind == "boss" ? 14 : 11, tc, -10, nameY + nh + 3, 160, 16, TextAnchor.UpperCenter, st.Kind == "boss" ? 2.2f : 2.6f)
+                    : Ui.Label(rt, st.TypeLine.ToUpperInvariant(), UiFont.Cond, 12, tc, -10, nameY + nh + 3, 160, 16, TextAnchor.UpperCenter, 2.88f);
                 var tpSh = tp.gameObject.AddComponent<Shadow>();
                 tpSh.effectColor = new Color(0f, 0f, 0f, 0.92f);
                 tpSh.effectDistance = new Vector2(0f, -1.5f);

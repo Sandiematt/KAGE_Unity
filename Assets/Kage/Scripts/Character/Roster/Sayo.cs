@@ -1,4 +1,5 @@
 using Kage.Rules;
+using UnityEngine;
 
 namespace Kage
 {
@@ -7,6 +8,8 @@ namespace Kage
     {
         public const string Id = "sayo";
         public const float BodyScale = 1.29f;
+        public static Wind MistBreeze => Wind.Blowing(new Vector2(-2.0f, 0.16f), 2.1f, 47, 0.65f);
+        public const int WindRampFrames = 55;
 
         public static CharacterDef Def()
         {
@@ -32,7 +35,11 @@ namespace Kage
                 var ids = new System.Collections.Generic.List<string>(phase.abilities);
                 ids.AddRange(SayoAbilities.ExtraIds);
                 phase.abilities = ids.ToArray();
+                phase.onEnter = SubBossAura.EnterSayo;
             }
+            b.phases[0].wind = Wind.Calm;
+            b.phases[1].wind = MistBreeze;
+            b.phases[1].windRampFrames = WindRampFrames;
             ActTwoSubBossLadder.Sayo.Apply(b);
             b.Validate();
             return b;

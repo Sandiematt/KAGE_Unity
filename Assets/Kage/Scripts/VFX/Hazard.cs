@@ -80,10 +80,26 @@ namespace Kage
         [System.NonSerialized] public object Tag;
         /// <summary>True once its strike has started (a trap that went off, against one that withered unstepped-on).</summary>
         public bool Struck => _strikeAt >= 0;
+        /// <summary>Scales this one's <see cref="HazardDef.drift"/> from now on (Akari's Crimson Gale speeds her tornado). 1: the def's speed.</summary>
+        [System.NonSerialized] public float DriftScale = 1f;
+        /// <summary>True while an armed trap waits for a target (its telegraph over, its strike not started): <see cref="Spring"/> can set it off.</summary>
+        public bool Armed => Def != null && Def.triggerHalfWidth > 0f && _strikeAt < 0 && Phase != HazardPhase.Done && Age > TelegraphFrames;
 
         readonly List<IHittable> _log = new();
         readonly Dictionary<IHittable, int> _lastHit = new();
         int _strikeAt = -1;
+        bool _sprung;
+
+        /// <summary>
+        /// Sets off an <see cref="Armed"/> trap on its next frame whether or not a target is near (Akari's Crimson Gale springs her seals). False when
+        /// it is not armed (still arming, already struck or gone, or not a trap).
+        /// </summary>
+        public bool Spring()
+        {
+            if (!Armed) return false;
+            _sprung = true;
+            return true;
+        }
         static readonly List<Hurtbox> BoxTmp = new();
         static readonly List<IHittable> TargetTmp = new();
 
@@ -139,7 +155,7 @@ namespace Kage
             {
                 int telegraph = TelegraphFrames;
                 if (Age <= telegraph) return;
-                if (Def.triggerHalfWidth > 0f && !TargetNear())
+                if (Def.triggerHalfWidth > 0f && !_sprung && !TargetNear())
                 {
                     if (Age > telegraph + Def.waitFrames) Finish(true);     // a trap nobody stepped on withers away
                     return;
@@ -164,7 +180,7 @@ namespace Kage
         bool Drift()
         {
             float dt = Time.fixedDeltaTime * Mathf.Max(0f, Ctx.Clock.ScaleFor(Owner));
-            Vector2 at = (Vector2)transform.position + new Vector2(Def.drift.x * Dir, Def.drift.y) * dt;
+            Vector2 at = (Vector2)transform.position + new Vector2(Def.drift.x * Dir, Def.drift.y) * (dt * DriftScale);
             transform.position = new Vector3(at.x, at.y, transform.position.z);
             Centre = at + new Vector2(0f, Def.size.y * 0.5f);
             if (Def.wallSlack < 0f) return false;

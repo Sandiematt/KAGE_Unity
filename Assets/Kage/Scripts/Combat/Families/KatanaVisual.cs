@@ -41,13 +41,40 @@ namespace Kage
 
         static void QuietKodachi(BladePen p)
         {
-            p.Grip("Tsuka", 0, -18, -1, 2, SayoPalette.Hood, SayoPalette.Mist, 5);
-            p.Ellipse("Guard", 2, SayoPalette.Mist, PartRole.Metal, 0, 0, 1.5f, 4, true);
-            p.Fill("Kodachi", 0, SayoPalette.Silver, PartRole.Metal, new[] {
-                V(0,-2), V(27,-2), V(50,-2.8f), V(66,-4), V(58,0), V(45,1.3f), V(0,2)
-            }, true);
-            p.Stroke("Ridge", 1, SayoPalette.Mist, PartRole.Metal,
-                new[] { V(1,-0.8f), V(36,-0.9f), V(58,-2.3f) }, 0.7f);
+            Color steel = KMath.Hex("#2F273B"), dark = KMath.Hex("#140F1C");
+            Color gold = SayoPalette.RoseGold, goldHi = SayoPalette.RoseGoldHi;
+            Color glow = SayoPalette.Mist, hot = SayoPalette.Hot;
+
+            // Wine-and-indigo wrapped tsuka with rose-gold kashira and crimson silk tassel
+            p.Grip("Tsuka", 0, -20f, -1.2f, 2.2f, SayoPalette.Hood, glow, 5);
+            p.Ellipse("Kashira", 1, gold, PartRole.Metal, -20.5f, 0f, 2.5f, 2.5f, true);
+            Tassel(p, -22.2f, 0f, 8.5f, SayoPalette.WineLit, 2);
+
+            // Tarnished rose-gold crescent sakura tsuba with glowing crimson center gem
+            var guard = new[]
+            {
+                V(1.6f, -1.8f), V(-0.4f, -6.2f), V(-2.8f, -5.0f), V(-1.4f, -1.8f),
+                V(-1.4f, 1.8f), V(-2.8f, 5.0f), V(-0.4f, 6.2f), V(1.6f, 1.8f),
+            };
+            p.Fill("Guard", 2, gold, PartRole.Metal, guard, true);
+            Outline(p, "GuardHi", 2, goldHi, guard, 0.55f);
+            p.Ellipse("GuardGem", 3, glow, PartRole.Trim, 0f, 0f, 1.2f, 1.2f, false, 2.2f, 10);
+
+            // Unfinished Crimson Blossom echo blade: dark obsidian-indigo steel, notched kissaki spine, rose-gold habaki, HDR crimson-sakura edge
+            var blade = new[]
+            {
+                V(0f, -2.2f), V(26f, -2.3f), V(42f, -3.1f), V(46f, -4.6f), V(49f, -3.0f),
+                V(66f, -4.2f), V(58f, 0.2f), V(44f, 1.9f), V(0f, 2.4f),
+            };
+            p.Fill("Kodachi", 0, steel, PartRole.Metal, blade, true);
+            p.Fill("SpineFlat", 1, dark, PartRole.Metal, BladePen.ClipBelowY(blade, -0.2f));
+            p.Fill("Habaki", 2, gold, PartRole.Metal, new[] { V(1.2f, -2.4f), V(4.2f, -2.4f), V(4.2f, 2.4f), V(1.2f, 2.4f) });
+            p.Stroke("Ridge", 1, goldHi, PartRole.Metal,
+                new[] { V(4.5f, -0.7f), V(36f, -1.0f), V(56f, -2.4f) }, 0.65f);
+            p.Glow("Edge", new[]
+            {
+                V(4.5f, 1.8f), V(24f, 1.7f), V(44f, 1.4f), V(57f, -0.2f), V(65f, -3.7f),
+            }, 0.78f, glow, hot, 1, 3);
         }
 
         // The Interlude's wooden practice sword (SAN-158, JS bokken: 80 units, trail #c9a878): one piece of pale oak with a gentle

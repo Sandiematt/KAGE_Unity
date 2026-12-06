@@ -86,6 +86,29 @@ namespace Kage
             rb.linearVelocity = new Vector2(_pushVx, rb.linearVelocity.y);
         }
 
+        /// <summary>
+        /// Fight loop, after <see cref="SyncPush"/> and before physics: the old push's wall rule, which the push colliders alone keep only for
+        /// small overlaps. When two push boxes overlap and one fighter is pressed against the wall the push would send it into, the other takes the
+        /// whole separation by position, so physics finds them apart and nobody is pushed through the wall (a roll that ends on top of a cornered
+        /// fighter pushed half of 0.72 m through it). With no wall involved physics shares the push as before.
+        /// </summary>
+        public static void KeepOffWall(Fighter a, Fighter b)
+        {
+            if (a._push == null || b._push == null || !a._push.enabled || !b._push.enabled) return;
+            if (a._push.gameObject.layer != PhysicsLayers.Push || b._push.gameObject.layer != PhysicsLayers.Push) return;
+            Vector2 pa = a.rb.position, pb = b.rb.position;
+            if (Mathf.Abs(pa.y - pb.y) >= PushClearance) return;
+            float dx = pb.x - pa.x;
+            if (Mathf.Abs(dx) >= PushWidth) return;
+            int wa = a.WallSide, wb = b.WallSide;
+            if (wa == 0 && wb == 0) return;
+            // the side of a that b is on; on one spot, b goes out from the wall
+            float dir = Mathf.Abs(dx) >= 0.001f ? Mathf.Sign(dx) : wa != 0 ? -wa : -wb;
+            float overlap = PushWidth - Mathf.Abs(dx);
+            if (wa == -dir) b.rb.position = pb + new Vector2(dir * overlap, 0f);
+            else if (wb == dir) a.rb.position = pa - new Vector2(dir * overlap, 0f);
+        }
+
         /// <summary>The box is sized in world metres whatever the fighter's scale (the Ronin is 1.04).</summary>
         void SyncPushSize()
         {

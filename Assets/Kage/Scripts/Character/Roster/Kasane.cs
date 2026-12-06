@@ -1,4 +1,5 @@
 using Kage.Rules;
+using UnityEngine;
 
 namespace Kage
 {
@@ -8,6 +9,8 @@ namespace Kage
         public const string Id = "kasane";
         public const float BodyScale = 1.36f;
         public const string WeaponId = "ledger_kusari";
+        public static Wind ShrineDraft => Wind.Blowing(new Vector2(-2.2f, 0.25f), 2.3f, 43, 0.7f);
+        public const int WindRampFrames = 55;
 
         public static CharacterDef Def()
         {
@@ -32,7 +35,11 @@ namespace Kage
                 var slots = new System.Collections.Generic.List<string>(phase.abilities)
                     { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook };
                 phase.abilities = slots.ToArray();
+                phase.onEnter = SubBossAura.EnterKasane;
             }
+            b.phases[0].wind = Wind.Calm;
+            b.phases[1].wind = ShrineDraft;
+            b.phases[1].windRampFrames = WindRampFrames;
             ActTwoSubBossLadder.Kasane.Apply(b);
             return b;
         }

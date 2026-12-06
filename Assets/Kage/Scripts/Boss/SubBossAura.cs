@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Standing between-move motif and Phase 2 escalation for each of the four Act I sub-bosses (wired to <see cref="PhaseDef.onEnter"/>,
+    /// Standing between-move motif and Phase 2 escalation for each sub-boss (Act I's four and Act II's Tsugumi, Sayo and Kasane) (wired to <see cref="PhaseDef.onEnter"/>,
     /// parallel to <see cref="RaikonStorm"/>):
     /// <list type="bullet">
     /// <item><b>Kuroe</b>: Phase 1 drips wet sumi ink from the calligraphy brush tip; Phase 2 ("Redacted") bursts with ink &amp; Raikon's crimson
@@ -15,12 +15,12 @@ namespace Kage
     /// <item><b>Shiden</b>: Phase 1 glimmers with disciplined violet static at the Vanguard Yari's point; Phase 2 ("Hold the Line") surges with
     /// lieutenant lightning on entry and crawls violet-crimson arcs up the spear shaft and maedate crest.</item>
     /// </list>
-    /// The drawing is each boss's own (Vfx.Kuroe.cs, Vfx.Garan.cs, Vfx.Hisame.cs, Vfx.Shiden.cs). None of these ambient cues uses a tell shape
+    /// The drawing is each boss's own (Vfx.Kuroe.cs, Vfx.Garan.cs, Vfx.Hisame.cs, Vfx.Shiden.cs, Vfx.Tsugumi.cs, Vfx.Sayo.cs, Vfx.Kasane.cs). None of these ambient cues uses a tell shape
     /// (docs/raikon-ascendant-vfx.md). Draws nothing headless or after knock-out.
     /// </summary>
     public sealed class SubBossAura : MonoBehaviour
     {
-        public enum Kind { Kuroe, Garan, Hisame, Shiden }
+        public enum Kind { Kuroe, Garan, Hisame, Shiden, Tsugumi, Sayo, Kasane }
 
         Fighter _f;
         Kind _kind;
@@ -33,6 +33,9 @@ namespace Kage
         public static void EnterGaran(Fighter f, int phase) => Enter(f, Kind.Garan, phase);
         public static void EnterHisame(Fighter f, int phase) => Enter(f, Kind.Hisame, phase);
         public static void EnterShiden(Fighter f, int phase) => Enter(f, Kind.Shiden, phase);
+        public static void EnterTsugumi(Fighter f, int phase) => Enter(f, Kind.Tsugumi, phase);
+        public static void EnterSayo(Fighter f, int phase) => Enter(f, Kind.Sayo, phase);
+        public static void EnterKasane(Fighter f, int phase) => Enter(f, Kind.Kasane, phase);
 
         public static void Enter(Fighter f, Kind kind, int phase)
         {
@@ -58,6 +61,9 @@ namespace Kage
                 case Kind.Garan: v.GaranPhaseBurst(_f); break;
                 case Kind.Hisame: v.HisamePhaseBurst(_f); break;
                 case Kind.Shiden: v.ShidenPhaseBurst(_f); break;
+                case Kind.Tsugumi: v.TsugumiPhaseBurst(_f); break;
+                case Kind.Sayo: v.SayoPhaseBurst(_f); break;
+                case Kind.Kasane: v.KasanePhaseBurst(_f); break;
             }
             GameFeel.Shake(0.28f);
         }
@@ -76,6 +82,9 @@ namespace Kage
                 case Kind.Garan: v.GaranAura(_f, Level); break;
                 case Kind.Hisame: v.HisameAura(_f, Level); break;
                 case Kind.Shiden: v.ShidenAura(_f, Level); break;
+                case Kind.Tsugumi: v.TsugumiAura(_f, Level); break;
+                case Kind.Sayo: v.SayoAura(_f, Level); break;
+                case Kind.Kasane: v.KasaneAura(_f, Level); break;
             }
         }
     }

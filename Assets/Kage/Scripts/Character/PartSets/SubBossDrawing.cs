@@ -40,13 +40,34 @@ namespace Kage
             return AddCel(rig, name, bone, slot, contour, tone, 8f, 3f, detail: marks, swordLayer: farArm);
         }
 
-        public void Drape(string name, B bone, int slot, float x, float y, ChainFeel feel,
+        public PartDef PieceSub(string name, B bone, int slot, int sub, Vector2[] contour, Tone tone, params (Vector2[], Color)[] marks)
+        {
+            bool farArm = bone == B.ArmFL || bone == B.HandF;
+            return AddCel(rig, name, bone, slot, contour, tone, 8f, 3f, sub: sub, detail: marks, swordLayer: farArm);
+        }
+
+        public PartDef Glow(string name, B bone, int slot, Color color, Vector2[] contour, float intensity = 2.4f, int sub = 2, PartRole role = PartRole.Trim)
+            => Add(rig, name, bone, slot, color, contour, sub: sub, role: role, rim: false, glow: intensity);
+
+        public PartDef GlowMulti(string name, B bone, int slot, float intensity, int sub, PartRole role, params (Vector2[], Color)[] polys)
+        {
+            var p = AddMulti(rig, name, bone, slot, new List<(Vector2[], Color)>(polys), sub: sub, role: role);
+            p.glow = intensity;
+            return p;
+        }
+
+        public PartDef Drape(string name, B bone, int slot, float x, float y, ChainFeel feel,
+            Vector2[] contour, Tone tone, params (Vector2[], Color)[] marks)
+            => DrapeSub(name, bone, slot, 0, x, y, feel, contour, tone, marks);
+
+        public PartDef DrapeSub(string name, B bone, int slot, int sub, float x, float y, ChainFeel feel,
             Vector2[] contour, Tone tone, params (Vector2[], Color)[] marks)
         {
-            var p = AddCel(rig, name, bone, slot, contour, tone, 10f, 4f, rim: false, detail: marks);
+            var p = AddCel(rig, name, bone, slot, contour, tone, 10f, 4f, sub: sub, rim: false, detail: marks);
             p.soft = SoftKind.Flow;
             p.flowRoot = P(x, y);
             p.chainFeel = feel;
+            return p;
         }
 
         static Tone Recede(Tone t) => new(Color.Lerp(t.shade, Seam, 0.22f), Color.Lerp(t.mid, t.shade, 0.5f), Color.Lerp(t.lit, t.mid, 0.6f));
@@ -128,7 +149,7 @@ namespace Kage
                 near ? Slot.NearHand : 5,palm,guard,fingers.ToArray());
         }
 
-        public void Face(Color eye, float x, float y, float radius, HollowAnimeBody.Profile profile)
+        public void Face(Color eye, float x, float y, float radius, HollowAnimeBody.Profile profile, float eyeGlow = 1.8f)
         {
             var f = Frame.Head(x, y, radius);
             Add(rig, "Face", B.Head, Slot.Head, Silhouette, HollowAnimeBody.FacePath(f, profile), rim: false);
@@ -136,11 +157,11 @@ namespace Kage
                 .LineTo(0.43f, 0.09f).LineTo(0.71f, 0.16f).Bind();
             var light = AddMulti(rig, "Eye", B.Head, Slot.Face, new List<(Vector2[], Color)>
             {
-                (MeshKit.Grow(slit, 0.009f), eye.WithA(0.15f)),
-                (MeshKit.Grow(slit, 0.004f), eye.WithA(0.32f)),
+                (MeshKit.Grow(slit, 0.009f), eye.WithA(0.18f)),
+                (MeshKit.Grow(slit, 0.004f), eye.WithA(0.38f)),
                 (slit, eye),
             }, 2, role: PartRole.Eye);
-            light.glow = 1.8f;
+            light.glow = eyeGlow;
         }
     }
 }

@@ -80,6 +80,64 @@ namespace Kage
             p.Glow("Edge", eg, 0.6f, glow, hot, 1, 2);
         }
 
+        /// <summary>
+        /// Tsugumi's ornate thorn-ribbed crimson-edged Courier Kunai: dark obsidian-damascus leaf blade with swept serrated
+        /// thorn ribs along the spine, rose-gold blossom crossguard and ring pommel, deep wine grip, and HDR crimson-sakura edge.
+        /// </summary>
+        static void CourierKunai(BladePen p)
+        {
+            const float L = 64f, hl = 0.30f;
+            Color steel = TsugumiPalette.Steel, dark = TsugumiPalette.SteelDark;
+            Color gold = TsugumiPalette.RoseGold, goldHi = TsugumiPalette.RoseGoldHi;
+            Color glow = TsugumiPalette.Accent, hot = TsugumiPalette.Hot;
+            static Vector2 V(float x, float y) => new(x, y);
+
+            // Wine-lacquer grip with crimson-rose wraps and ornate ring pommel
+            p.Grip("Grip", 0, -L * hl, 0f, 2.3f, TsugumiPalette.Wine, gold, 4);
+            float px = -L * hl - 4.2f;
+            p.Ellipse("PommelRing", 1, gold, PartRole.Metal, px, 0f, 4.4f, 4.4f, true);
+            p.Ellipse("PommelHole", 2, KMath.Hex("#0B060D"), PartRole.Body, px, 0f, 2.1f, 2.1f);
+            p.Stroke("PommelTassel", 2, TsugumiPalette.WineLit, PartRole.Trim,
+                new[] { V(px - 3.8f, 0f), V(px - 8.5f, 2.8f), V(px - 13.5f, 1.4f) }, 1.6f);
+
+            // Swept thorn-blossom rose-gold crossguard
+            var guard = new[]
+            {
+                V(2.4f, -1.8f), V(-1.0f, -7.8f), V(-4.4f, -9.8f), V(-1.8f, -4.6f),
+                V(-1.8f, 4.6f), V(-4.4f, 9.8f), V(-1.0f, 7.8f), V(2.4f, 1.8f),
+            };
+            p.Fill("Guard", 1, gold, PartRole.Metal, guard, true);
+            p.Stroke("GuardHi", 2, goldHi, PartRole.Metal, new List<Vector2>(guard) { guard[0] }, 0.7f);
+            p.Ellipse("GuardGem", 3, glow, PartRole.Trim, 0.2f, 0f, 1.4f, 1.4f, false, 2.2f, 10);
+
+            // Thorn-ribbed wicked leaf blade: three swept serrated thorns on the spine, sweeping crimson-edged belly
+            var spine = new List<Vector2>
+            {
+                V(0.02f, -2.5f), V(0.14f, -4.4f), V(0.19f, -7.2f), V(0.24f, -4.4f),
+                V(0.36f, -4.6f), V(0.41f, -6.9f), V(0.47f, -4.1f),
+                V(0.59f, -3.7f), V(0.64f, -5.6f), V(0.70f, -3.0f),
+                V(0.86f, -1.8f), V(1.00f, 0.0f),
+            };
+            var edge = new List<Vector2>
+            {
+                V(0.02f, 2.7f), V(0.16f, 4.8f), V(0.36f, 5.4f), V(0.58f, 4.5f),
+                V(0.78f, 3.0f), V(0.92f, 1.4f),
+            };
+            var blade = BladePen.Outline(L, spine, edge);
+            p.Fill("Steel", 0, steel, PartRole.Metal, blade, true);
+            p.Fill("SpineShadow", 1, dark, PartRole.Metal, BladePen.ClipBelowY(blade, 0.2f));
+            p.Stroke("Vein", 1, gold, PartRole.Trim,
+                new[] { V(0.08f * L, -0.4f), V(0.38f * L, -0.6f), V(0.74f * L, -0.3f) }, 0.9f);
+
+            // Glowing HDR crimson-sakura cutting edge
+            var eg = new List<Vector2>
+            {
+                V(0.06f * L, 3.0f), V(0.20f * L, 4.5f), V(0.40f * L, 5.0f),
+                V(0.60f * L, 4.1f), V(0.80f * L, 2.5f), V(0.97f * L, 0.3f),
+            };
+            p.Glow("Edge", eg, 0.85f, glow, hot, 1, 2);
+        }
+
         static void Blade(FighterRig rig, string side, B bone, Vector2 origin, Vector2 dir, Look look)
         {
             if (look == Look.Fans && rig.def.name == "HISAME")
@@ -88,6 +146,7 @@ namespace Kage
                 return;
             }
             if (look == Look.Tsubame) { Tsubame(new BladePen(rig, $"Twin_{side}Blade", bone, origin, dir, TwinMoves.BladeLength / 64f)); return; }
+            if (look == Look.CourierKunai) { CourierKunai(new BladePen(rig, $"Twin_{side}Blade", bone, origin, dir, TwinMoves.BladeLength / 64f)); return; }
             Vector2 perp = new(-dir.y, dir.x);
             Vector2[] Poly(params float[] uv)
             {

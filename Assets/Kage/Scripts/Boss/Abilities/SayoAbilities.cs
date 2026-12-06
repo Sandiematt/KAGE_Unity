@@ -20,7 +20,8 @@ namespace Kage
         static MoveDef Move(string id, string name, int total)
         {
             string cue = "VFX_Kage_" + id.Replace(".", "_");
-            EffectCues.Register(cue, null, (Vector2 pos, in CueArgs args) => { });
+            string captured = id;
+            EffectCues.Register(cue, null, (Vector2 pos, in CueArgs args) => Vfx.I?.SayoMoveCue(captured, pos, args));
             return new MoveDef(id, name, total).Cue(0, cue, sound: false).Sword();
         }
 
