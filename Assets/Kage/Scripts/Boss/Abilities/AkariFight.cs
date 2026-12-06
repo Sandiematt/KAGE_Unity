@@ -60,7 +60,7 @@ namespace Kage
 
         public static readonly string[] PhaseISignatures = { TwinFangId, SmokeStepId, BlinkId, PoisonKunaiId, ShadowFlipId, BlossomArcId, ReturningBloomId };
         public static readonly string[] PhaseIISignatures = { FalseOpeningId, PetalStormId, KunaiFanId, AerialDiveId, PoisonTrapId, PetalBurstId, PetalTornadoId };
-        /// <summary>Lotus Prison is enabled from phase II (the style's guard read throws it); it joins the random pool in phase III.</summary>
+        /// <summary>Lotus Prison is enabled from phase II (the style's guard read throws it, and it is in the style's signature pool from then).</summary>
         public static readonly string[] PhaseIIISignatures = { PetalCrossId, PhantomDashId, ThousandCutsId, MirrorClonesId, LotusBindId };
 
         /// <summary>Every ability she has, in slot order.</summary>
@@ -79,10 +79,14 @@ namespace Kage
         // ---------------------------------------------------------------------------------------------- phases (spec §2)
         public const float Phase2At = 0.66f, Phase3At = 0.33f, RequiemAt = 0.15f;
         public static readonly string[] PhaseNames = { "The Silent Assassin", "The Crimson Petal", "The Demon of Petals", "Thousand Petal Requiem" };
-        /// <summary>Speed, cooldown and damage per phase (the Requiem keeps phase III's). Her wind-ups are never compressed: move rate stays 1.</summary>
-        public static readonly float[] PhaseSpeed = { 1f, 1.15f, 1.3f, 1.3f };
-        public static readonly float[] PhaseCooldown = { 1f, 0.85f, 0.7f, 0.7f };
-        public static readonly float[] PhaseDamage = { 1f, 1.12f, 1.25f, 1.25f };
+        /// <summary>
+        /// Speed, cooldown and damage per phase (the Requiem's own). Her wind-ups are never compressed: move rate stays 1. Cooldowns and damage sit
+        /// past the spec's (1 / .85 / .7 and 1 / 1.12 / 1.25) and past Raikon's (<see cref="RaikonAscendant.PhaseCooldown"/>,
+        /// <see cref="RaikonAscendant.PhaseDamage"/>), so her signatures come round often and she is the harder boss (2026-12-06).
+        /// </summary>
+        public static readonly float[] PhaseSpeed = { 1.05f, 1.2f, 1.35f, 1.35f };
+        public static readonly float[] PhaseCooldown = { 0.62f, 0.52f, 0.42f, 0.38f };
+        public static readonly float[] PhaseDamage = { 1.2f, 1.32f, 1.45f, 1.55f };
 
         /// <summary>The phase palettes (base / highlight / dark, and the eye): the effects read them by her phase.</summary>
         public static readonly Color[] PhaseBase = { KMath.Hex("#ff66b2"), KMath.Hex("#ff3d9a"), KMath.Hex("#ff1493"), KMath.Hex("#ff1493") };
@@ -94,8 +98,10 @@ namespace Kage
         public static int PhaseOf(Fighter f) => f?.Phases != null ? f.Phases.Index : 0;
         /// <summary>Her phase for a per-phase table of three (the Requiem uses phase III's).</summary>
         static int Tier(Fighter f) => Mathf.Min(PhaseOf(f), 2);
-        /// <summary>The phase's cooldown factor: the "factor" of the spec's exit glints, max(a, b × factor).</summary>
-        static float Factor(int tier) => PhaseCooldown[Mathf.Clamp(tier, 0, 3)];
+        /// <summary>The spec's cooldown factor per phase, which its exit glints read; her cooldowns run faster (<see cref="PhaseCooldown"/>), her tells do not.</summary>
+        static readonly float[] GlintFactor = { 1f, 0.85f, 0.7f, 0.7f };
+        /// <summary>The phase's glint factor: the "factor" of the spec's exit glints, max(a, b × factor).</summary>
+        static float Factor(int tier) => GlintFactor[Mathf.Clamp(tier, 0, 3)];
         /// <summary>An exit glint of max(<paramref name="min"/>, <paramref name="k"/> × factor) seconds in frames.</summary>
         static int Glint(int tier, float min, float k) => F(Mathf.Max(min, k * Factor(tier)));
 

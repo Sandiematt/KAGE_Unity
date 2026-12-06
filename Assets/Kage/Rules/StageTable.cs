@@ -378,7 +378,12 @@ namespace Kage.Rules
                                 ("echo_house", 1300, false, false, null)),
                         },
                     },
-                    // act2.sub3 (Utsushi) inserts here
+                    new CampaignStage
+                    {
+                        Id = "act2.sub3", Kind = StageKind.SubBoss, Name = "Utsushi, the Borrowed Face", Location = Location.CityOfEchoes,
+                        Enemy = "utsushi", Foe = "Utsushi", FoeTitle = "the Borrowed Face",
+                        Reward = new StageReward { Helmets = new[] { "utsushi_men" } },
+                    },
                     new CampaignStage
                     {
                         Id = "act2.stretch4", Kind = StageKind.Stretch, Name = "The Unfinished Ward", Location = Location.CityOfEchoes, Enemy = "hollow_ward",

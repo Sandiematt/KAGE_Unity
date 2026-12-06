@@ -17,7 +17,7 @@ namespace Kage.Tests
         {
             "prologue.1", "act1.stretch1", "act1.sub1", "act1.stretch2", "act1.sub2", "act1.stretch3", "act1.sub3", "act1.stretch4", "act1.sub4", "act1.boss",
             "interlude.spar",       // SAN-158
-            "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.stretch4", "act2.sub4",       // SAN-161
+            "act2.stretch1", "act2.sub1", "act2.stretch2", "act2.sub2", "act2.stretch3", "act2.sub3", "act2.stretch4", "act2.sub4",       // SAN-161
             "act2.boss",            // Akari, once Coming soon
         };
 
@@ -86,6 +86,7 @@ namespace Kage.Tests
         [TestCase("act1.sub1", "kuroe")]
         [TestCase("act1.sub2", "garan")]
         [TestCase("act1.sub3", "hisame")]
+        [TestCase("act2.sub3", "utsushi")]
         [TestCase("act2.sub4", "kasane")]
         [TestCase("act1.sub4", "shiden")]
         [TestCase("act1.boss", "raikon")]
@@ -181,9 +182,9 @@ namespace Kage.Tests
 
             // coins and gems of B-rated first clears: chapter tier 1 (115 per stretch x 5, 255 per sub-boss x 4, 395 for Raikon),
             // the Interlude spar pays nothing (SAN-158), and chapter tier 2 (165 per Act II stretch x 4, 365 per Act II sub-boss) and 560 for Akari
-            Assert.AreEqual(250 + 5 * 115 + 4 * 255 + 395 + 4 * 165 + 3 * 365 + 560, saved.coins, "coins");
-            Assert.AreEqual(5 + 7 * 2 + 2 * 5, saved.gems, "gems: 2 per sub-boss, 5 for each boss, on the 5 to start");
-            Assert.AreEqual(19, saved.cleared.Count(kv => kv.Value), "ten Prologue and Act I stages, the spar, four Act II stretches, Tsugumi, Sayo, Kasane and Akari");
+            Assert.AreEqual(250 + 5 * 115 + 4 * 255 + 395 + 4 * 165 + 4 * 365 + 560, saved.coins, "coins");
+            Assert.AreEqual(5 + 8 * 2 + 2 * 5, saved.gems, "gems: 2 per sub-boss, 5 for each boss, on the 5 to start");
+            Assert.AreEqual(20, saved.cleared.Count(kv => kv.Value), "ten Prologue and Act I stages, the spar, four Act II stretches, four sub-bosses and Akari");
             Assert.AreEqual(1, saved.defeated["act1.boss"]);
             Assert.IsFalse(saved.defeated.ContainsKey("interlude.spar"), "the spar has no winner");
             Assert.AreEqual(1, saved.defeated["act2.boss"], "Akari");

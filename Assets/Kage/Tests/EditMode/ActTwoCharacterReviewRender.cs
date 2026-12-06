@@ -15,7 +15,7 @@ namespace Kage.Tests
         public void Render_lineup(bool actTwo, bool attack)
         {
             string[] ids = actTwo
-                ? new[] { KageCharacter.Id, Tsugumi.Id, Sayo.Id, Kasane.Id, Akari.Id }
+                ? new[] { KageCharacter.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, Akari.Id }
                 : new[] { KageCharacter.Id, Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
             string file = actTwo ? (attack ? "act2-attacks.png" : "act2-lineup.png") : "act1-reference.png";
             Render(file, ids, attack, showHud: false);
@@ -33,7 +33,7 @@ namespace Kage.Tests
             var sim = Physics2D.simulationMode;
             var previous = RenderTexture.active;
             var root = new GameObject("Character design review");
-            var rt = new RenderTexture(showHud ? 1920 : 2800, showHud ? 1080 : 900, 24) { antiAliasing = 4 };
+            var rt = new RenderTexture(showHud ? 1920 : ids.Length * 560, showHud ? 1080 : 900, 24) { antiAliasing = 4 };
             var image = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
             try
             {
@@ -89,6 +89,12 @@ namespace Kage.Tests
                 image.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
                 image.Apply();
                 File.WriteAllBytes(Path.Combine(dir, file), image.EncodeToPNG());
+                if (file == "act2-lineup.png")
+                {
+                    var bosses = new[] { fighters[1].rig, fighters[2].rig, fighters[3].rig, fighters[4].rig };
+                    RenderSubBossSheet(dir, cam, bosses, faces: true);
+                    RenderSubBossSheet(dir, cam, bosses, faces: false);
+                }
             }
             finally
             {
@@ -102,6 +108,40 @@ namespace Kage.Tests
             }
         }
 
+        static void RenderSubBossSheet(string dir, Camera cam, FighterRig[] bosses, bool faces)
+        {
+            int width = faces ? 480 : 600;
+            int height = faces ? 480 : 720;
+            var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default, 4);
+            var sheet = new Texture2D(width * bosses.Length, height, TextureFormat.RGB24, false);
+            var previous = RenderTexture.active;
+            var previousTarget = cam.targetTexture;
+            try
+            {
+                cam.targetTexture = target;
+                cam.aspect = width / (float)height;
+                cam.orthographicSize = faces ? 0.58f : 1.6f;
+                for (int i = 0; i < bosses.Length; i++)
+                {
+                    var head = bosses[i].Bone(B.Head).position;
+                    cam.transform.position = new Vector3(head.x, faces ? head.y : 1.25f, -10f);
+                    cam.Render();
+                    RenderTexture.active = target;
+                    sheet.ReadPixels(new Rect(0, 0, width, height), i * width, 0);
+                }
+                sheet.Apply();
+                string file = faces ? "act2-sub-boss-faces.png" : "act2-sub-bosses.png";
+                File.WriteAllBytes(Path.Combine(dir, file), sheet.EncodeToPNG());
+            }
+            finally
+            {
+                cam.targetTexture = previousTarget;
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.DestroyImmediate(sheet);
+            }
+        }
+
         static void PoseAttacks(FightLoop loop, Fighter[] fighters)
         {
             foreach (var fighter in fighters)
@@ -109,6 +149,7 @@ namespace Kage.Tests
                 var move = fighter.Character.id switch
                 {
                     Sayo.Id => AbilityCatalog.Get(SayoAbilities.Overhead).move,
+                    Utsushi.Id => AbilityCatalog.Get(UtsushiAbilities.Fang).move,
                     Kasane.Id => AbilityCatalog.Get(KasaneAbilities.Hook).move,
                     Akari.Id => AkariAbilities.PetalWaltzMove,
                     _ => fighter.moves.Select(Btn.S, 0, 0, false, fighter),
@@ -130,7 +171,7 @@ namespace Kage.Tests
                     remaining--;
                 }
             }
-            Assert.Zero(remaining, "All five strikes should reach their first active frame.");
+            Assert.Zero(remaining, "All strikes should reach their first active frame.");
         }
     }
 }
