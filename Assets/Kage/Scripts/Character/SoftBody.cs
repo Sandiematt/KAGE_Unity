@@ -215,11 +215,12 @@ namespace Kage
     public class CoatCloth
     {
         public const int N = 8;
-        readonly Transform _hips;
+        readonly Transform _hips, _belt;
+        readonly Vector2 _beltPivot;
         readonly Vector2[] _restF = new Vector2[N], _restB = new Vector2[N];
         readonly Vector2[] _f = new Vector2[N], _b = new Vector2[N], _pf = new Vector2[N], _pb = new Vector2[N];
         readonly Vector2[] _lf = new Vector2[N], _lb = new Vector2[N];
-        readonly float _segF, _segB;
+        float _segF, _segB, _windFreedom;
         readonly float[] _width = new float[N];
         float _time;
         float _wavePhase;
@@ -248,9 +249,11 @@ namespace Kage
         /// <summary>When true, falling sideways/upside-down relaxes shape matching so gravity drapes the dress onto the floor.</summary>
         public bool relaxOnTilt = true;
 
-        public CoatCloth(Transform hips, Vector2 f0, Vector2 f1, Vector2 b0, Vector2 b1, float loose = 1f, Transform leg = null, float follow = 0f, float phase = 0f)
+        public CoatCloth(Transform hips, Vector2 f0, Vector2 f1, Vector2 b0, Vector2 b1, float loose = 1f, Transform leg = null, float follow = 0f, float phase = 0f, Transform belt = null)
         {
             _hips = hips;
+            _belt = belt;
+            if (belt != null) _beltPivot = belt.localPosition;
             _loose = loose;
             _leg = leg;
             _follow = follow;
@@ -300,7 +303,20 @@ namespace Kage
         {
             _pendingImpulse += worldImpulse;
             _pendingTipBias = Mathf.Max(0f, tipBias);
-            _impulseRelax = 1f;
+            // A light step should not release the whole coat like a heavy landing (~8 m/s).
+            _impulseRelax = _belt == null ? 1f : Mathf.Max(_impulseRelax, Mathf.Clamp01(_pendingImpulse.magnitude / 8f));
+        }
+
+        internal void Mirror(float x)
+        {
+            // Reflect both Verlet samples so the stored velocity turns with the fighter.
+            for (int i = 0; i < N; i++)
+            {
+                _f[i].x = 2f * x - _f[i].x;
+                _pf[i].x = 2f * x - _pf[i].x;
+                _b[i].x = 2f * x - _b[i].x;
+                _pb[i].x = 2f * x - _pb[i].x;
+            }
         }
 
         public void Reset()
@@ -308,12 +324,13 @@ namespace Kage
             _swing = LegSwing();
             for (int i = 0; i < N; i++)
             {
-                _f[i] = _pf[i] = _hips.TransformPoint(Target(_restF[i], i));
-                _b[i] = _pb[i] = _hips.TransformPoint(Target(_restB[i], i));
+                _f[i] = _pf[i] = WorldTarget(_restF[i], i);
+                _b[i] = _pb[i] = WorldTarget(_restB[i], i);
             }
             _bodyVel = Vector2.zero;
             _pendingImpulse = Vector2.zero;
             _impulseRelax = 0f;
+            if (_belt != null) _time = 0f;
             _wavePhase = 0f;
         }
 
@@ -323,17 +340,31 @@ namespace Kage
             return Mathf.Clamp(Mathf.DeltaAngle(0f, _leg.localEulerAngles.z) * _follow, -34f, 34f);
         }
 
-        Vector2 Target(Vector2 rest, int i)
+        Vector2 WorldTarget(Vector2 rest, int i)
         {
-            if (_leg == null || Mathf.Abs(_swing) < 0.01f) return rest;
-            float k = i / (float)(N - 1);
-            Vector2 pivot = _leg.localPosition;
-            return pivot + KMath.Rot(rest - pivot, _swing * k * k * (3f - 2f * k));
+            Vector2 target = rest;
+            if (_leg != null && Mathf.Abs(_swing) >= 0.01f)
+            {
+                float k = i / (float)(N - 1);
+                Vector2 pivot = _leg.localPosition;
+                target = pivot + KMath.Rot(rest - pivot, _swing * k * k * (3f - 2f * k));
+            }
+            Vector2 world = _hips.TransformPoint(target);
+            // Exactly match the chest lapel at the cut, then blend back to the hips above the slit.
+            if (_belt != null && i < 3)
+                world = Vector2.Lerp(_belt.TransformPoint(rest - _beltPivot), world, KMath.Smooth01(i / 3f));
+            return world;
         }
 
         public void Tick(float dt, float facing, Vector2 bodyVel = default)
         {
-            float windFreedom = 0f;
+            Simulate(dt, facing, bodyVel);
+            Draw();
+        }
+
+        internal void Simulate(float dt, float facing, Vector2 bodyVel)
+        {
+            _windFreedom = 0f;
             if (dt > 0f)
             {
                 _time += dt;
@@ -342,23 +373,53 @@ namespace Kage
                 float h = clampedDt / sub;
 
                 // Teleport guard (generous enough not to trip on high-speed knockback launches)
-                if (((Vector2)_hips.TransformPoint(_restF[0]) - _f[0]).sqrMagnitude > 1.6f) Reset();
+                if ((WorldTarget(_restF[0], 0) - _f[0]).sqrMagnitude > 1.6f) Reset();
+
+                if (_belt != null)
+                {
+                    // Verlet positions are world-space. Landing squash scales each axis differently.
+                    var toWorld = _hips.localToWorldMatrix;
+                    _segF = toWorld.MultiplyVector(_restF[1] - _restF[0]).magnitude;
+                    _segB = toWorld.MultiplyVector(_restB[1] - _restB[0]).magnitude;
+                    for (int i = 1; i < N; i++)
+                        _width[i] = toWorld.MultiplyVector(_restB[i] - _restF[i]).magnitude;
+                }
 
                 _bodyVel = Vector2.Lerp(_bodyVel, bodyVel, 1f - Mathf.Exp(-12f * clampedDt));
                 _swing = Mathf.Lerp(_swing, LegSwing(), 1f - Mathf.Exp(-16f * clampedDt));
                 _impulseRelax = Mathf.MoveTowards(_impulseRelax, 0f, clampedDt * 2.4f);
 
                 if (!wind.IsCalm)
-                    windFreedom = Mathf.Clamp01(wind.At(_time, _f[0].x).magnitude / 8f);
+                    _windFreedom = Mathf.Clamp01(wind.At(_time, _f[0].x).magnitude / 8f);
 
-                float freedomNow = Mathf.Clamp01(Mathf.Max(_bodyVel.magnitude / 7f, windFreedom));
+                float freedomNow = Mathf.Clamp01(Mathf.Max(_bodyVel.magnitude / 7f, _windFreedom));
                 _wavePhase += clampedDt * (1f + 0.25f * freedomNow);
 
                 for (int s = 0; s < sub; s++) Step(h, facing, s == 0);
 
                 if (!IsFinite(_f[N - 1]) || !IsFinite(_b[N - 1])) Reset();
             }
+        }
 
+        internal void LinkTail(CoatCloth tail, float dt)
+        {
+            // The patch edges diverge below the belt. Preserve the cut at each row, then release the hem.
+            for (int i = 1; i <= 3; i++)
+            {
+                Vector2 overlap = _hips.TransformVector(tail._restF[i] - _restB[i]);
+                float strength = 1f - Mathf.Exp(-dt * 52f * (4 - i));
+                Vector2 shift = (tail._f[i] - _b[i] - overlap) * (0.5f * strength);
+                _b[i] += shift;
+                _pb[i] += shift;
+                tail._f[i] -= shift;
+                tail._pf[i] -= shift;
+                FloorCollide(ref _b[i], ref _pb[i], groundY + 0.02f);
+                FloorCollide(ref tail._f[i], ref tail._pf[i], groundY + 0.02f);
+            }
+        }
+
+        internal void Draw()
+        {
             for (int i = 0; i < N; i++)
             {
                 _lf[i] = _hips.InverseTransformPoint(_f[i]);
@@ -366,12 +427,15 @@ namespace Kage
             }
 
             // Wind-field overlay: slow flowing sway about belt + gentle travelling hem ripple
-            float freedom = Mathf.Clamp01(Mathf.Max(_bodyVel.magnitude / 7f, windFreedom));
+            float freedom = Mathf.Clamp01(Mathf.Max(_bodyVel.magnitude / 7f, _windFreedom));
             float sway = waveSway * (1f + 0.6f * freedom);
             float ripple = waveRipple * (1f + 0.65f * freedom);
-            float gust = (Mathf.PerlinNoise(_time * 0.20f, 5.3f + _phase) - 0.5f) * 2.4f * (1f + 0.5f * windFreedom);
+            float gust = (Mathf.PerlinNoise(_time * 0.20f, 5.3f + _phase) - 0.5f) * 2.4f * (1f + 0.5f * _windFreedom);
             Vector2 belt = Vector2.Lerp(_lf[0], _lb[0], 0.5f);
             float tm = _wavePhase + _phase;
+            float overlay = _belt == null ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.2f, 0.9f, _hips.up.y));
+            var toWorld = _hips.localToWorldMatrix;
+            Vector2 localUp = _hips.InverseTransformVector(Vector3.up);
 
             foreach (var m in _meshes)
             {
@@ -380,6 +444,7 @@ namespace Kage
                     float t = m.t[i], u = m.u[i];
                     Vector2 q = Vector2.LerpUnclamped(Eval(_lf, t), Eval(_lb, t), u);
                     float w = Mathf.Min(1.45f, KMath.Smooth01(Mathf.InverseLerp(0.12f, 1f, t)) + Mathf.Max(0f, t - 1f) * 0.9f);
+                    w *= overlay;
                     if (w > 0.0005f)
                     {
                         float wave = Mathf.Sin(tm * 1.15f - t * 4.2f + u * 1.6f)
@@ -390,6 +455,12 @@ namespace Kage
                         q = belt + new Vector2(d.x * cs - d.y * sn, d.x * sn + d.y * cs);
                         float ph = tm * 1.35f - u * 4.2f - t * 2.2f;
                         q += new Vector2(Mathf.Cos(ph) * 0.85f, Mathf.Sin(ph) * 0.22f) * (ripple * w * w);
+                    }
+                    // Interpolation, extrapolated trim and the final ripple can all overshoot the ropes.
+                    if (_belt != null)
+                    {
+                        float y = toWorld.m10 * q.x + toWorld.m11 * q.y + toWorld.m13;
+                        if (y < groundY + 0.02f) q += localUp * (groundY + 0.02f - y);
                     }
                     m.outV[i] = q;
                 }
@@ -412,11 +483,12 @@ namespace Kage
         void Step(float h, float facing, bool applyImpulse)
         {
             Vector2 back = new Vector2(-facing, 0f);
-            float breeze = 0.7f + Mathf.PerlinNoise(_time * 0.22f, 1.9f + _phase) * 0.75f;
-            Vector2 air = back * breeze;
+            Vector2 air = _belt != null ? wind.steady :
+                back * (0.7f + Mathf.PerlinNoise(_time * 0.22f, 1.9f + _phase) * 0.75f);
 
             bool windy = !wind.IsCalm;
-            Vector2 blow = windy ? wind.At(_time, _f[0].x) * windPush : Vector2.zero;
+            Vector2 blow = _belt != null ? (air - Vector2.ClampMagnitude(air, 1f)) * windPush :
+                windy ? wind.At(_time, _f[0].x) * windPush : Vector2.zero;
             float windFreedom = windy ? Mathf.Clamp01(blow.magnitude / 38f) : 0f;
 
             // Speed, falling, knockdown tilt, and hit impulses all relax shape matching
@@ -438,8 +510,8 @@ namespace Kage
 
             for (int i = 0; i < N; i++)
             {
-                Vector2 tf = _hips.TransformPoint(Target(_restF[i], i));
-                Vector2 tb = _hips.TransformPoint(Target(_restB[i], i));
+                Vector2 tf = WorldTarget(_restF[i], i);
+                Vector2 tb = WorldTarget(_restB[i], i);
                 if (i == 0) { _f[0] = _pf[0] = tf; _b[0] = _pb[0] = tb; continue; }
 
                 float k = i / (float)(N - 1);

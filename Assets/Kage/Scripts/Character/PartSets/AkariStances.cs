@@ -34,8 +34,10 @@ namespace Kage
         // Pre-combat / neutral / victory stance: tall, serene upright posture with both arms relaxed at her hips
         // and blades folded shut (near blade angled sleekly down-forward, far blade tucked shut behind her skirt).
         static readonly Stance Opening = new(0f, new(-.06f, -.74f, -56f, .02f), new(.22f, -.78f, -46f, .18f));
+        // Standalone paintings show the full fan silhouette without waiting for a combat transition.
+        static readonly Stance Portrait = new(1f, new(-.96f, -.28f, -154f, .9f), new(.91f, .41f, 36f, .96f));
         // Active combat stances (once combat begins): both war fans snap wide open in front of Akari.
-        static readonly Stance Middle = new(.58f, new(.84f, -.26f, -24f, .82f), new(.46f, .16f, 46f, .88f));
+        static readonly Stance Middle = new(.66f, new(.76f, -.36f, -40f, .82f), new(.72f, .21f, 39f, .88f));
         static readonly Stance Low = new(.72f, new(.76f, -.36f, -34f, .76f), new(.54f, -.04f, 18f, .84f));
         static readonly Stance High = new(.45f, new(.74f, -.04f, -4f, .76f), new(.50f, .50f, 64f, .90f));
         internal static AkariFanHold RaisedLead => High.near;
@@ -115,7 +117,8 @@ namespace Kage
 
         public Stance Select(Fighter fighter, FState state, Vector2 velocity)
         {
-            if (fighter == null || state == FState.Intro)
+            if (fighter == null) return Portrait;
+            if (state == FState.Intro)
             {
                 recovery = Middle;
                 return Opening;

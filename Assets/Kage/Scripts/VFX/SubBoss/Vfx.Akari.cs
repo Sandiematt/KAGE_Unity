@@ -57,15 +57,15 @@ namespace Kage
             });
             Needle(p - across * (0.22f * scale) - d * 0.04f, p + across * (0.22f * scale) + d * 0.04f, 0.014f * scale, pal.main, pal.hi, 0.12f);
             AkariShardBurst(p, d, (heavy ? 5 : 3) + pal.phase, heavy ? 3.2f : 2.4f, 40f, pal, 0.1f, 0.45f);
-            if (pal.phase > 0) AkariImpactPetals(p, d, scale, pal);
+            if (pal.phase > 0 || heavy) AkariImpactPetals(p, d, scale, pal, heavy);
             if (heavy) PetalBurst(p, d, 8, 2.6f);
         }
 
         // Broken blades of aura peel off the far side of the contact. The hole
         // between them keeps the strike point and the defender's pose visible.
-        void AkariImpactPetals(Vector2 at, Vector2 dir, float scale, APal pal)
+        void AkariImpactPetals(Vector2 at, Vector2 dir, float scale, APal pal, bool heavy)
         {
-            int count = 1 + pal.phase;
+            int count = Mathf.Max(2, 1 + pal.phase);
             float reach = (0.32f + 0.12f * pal.phase) * scale;
             Dyn("AkariImpactPetals", MeshKit.Alpha, Order + 47, 0.19f + 0.04f * pal.phase, true, (rib, u) =>
             {
@@ -77,6 +77,23 @@ namespace Kage
                     Vector2 aim = KMath.Rot(dir, side * (21f + (i / 2) * 38f));
                     Vector2 normal = new(-aim.y, aim.x);
                     float length = reach * (i < 2 ? 1f : 0.72f);
+                    // On a heavy hit each hook breaks at its tip. The pieces carry
+                    // the stroke forward, then roll over and fall as the ink cools.
+                    if (heavy && u > .24f)
+                    {
+                        float fall = Mathf.InverseLerp(.24f, 1f, u);
+                        float drift = KMath.Apply(Ease.OutQuad, fall);
+                        Vector2 tip = at + length * (aim + normal * (side * .48f));
+                        for (int j = 0; j < 2; j++)
+                        {
+                            Vector2 flight = KMath.Rot(aim, side * (34f - j * 42f));
+                            Vector2 pos = tip + flight * (drift * length * (.64f - .24f * j))
+                                + Vector2.down * (.23f * scale * fall * fall);
+                            float len = scale * (.21f - .07f * j) * (1f - fall * fall);
+                            AkariInk.Shard(rib, pos, KMath.Rot(flight, side * fall * 175f), len, .32f * len,
+                                pal.hi.WithA(1f - fall), Color.Lerp(pal.main, pal.dark, fall), AkariInk.Ink.WithA(1f - fall));
+                        }
+                    }
                     for (int layer = 0; layer < 2; layer++)
                     {
                         float width = (layer == 0 ? 0.045f : -0.095f) * side * scale * (1f - u);

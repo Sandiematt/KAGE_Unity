@@ -205,6 +205,8 @@ namespace Kage.Tests
             Assert.AreEqual(PartRole.Eye, painted.First(p => p.name == "Eye").role);
             Assert.Greater(painted.First(p => p.name == "Eye").glow, 1f, "her eye glows");
             int Of(string n) => def.parts.First(p => p.name == n).order;
+            Assert.AreEqual(Of("Head") - 1, Of(AkariPartSet.Crown));
+            Assert.AreEqual(def.parts.Count, def.parts.Select(p => p.order).Distinct().Count(), "each part has its own paint slot");
             foreach (bool near in new[] { false, true })
             {
                 string side = near ? AkariFans.Near : AkariFans.Far, s = near ? "Near" : "Far";

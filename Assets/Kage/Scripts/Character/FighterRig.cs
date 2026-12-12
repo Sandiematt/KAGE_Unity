@@ -49,6 +49,8 @@ namespace Kage
         bool _softPrimed;
         readonly List<HairField> _hair = new();
         readonly CoatCloth[] _cloths = new CoatCloth[2];
+        // Ronin and the training outfits reuse the coat panels without Kage's scarf.
+        bool HasKageCoat => def.coatTail && def.scarf;
         readonly List<SoftChains> _chains = new();
         readonly List<FlowField> _flows = new();
         public bool autoSecondary;          // gallery / preview rigs animate themselves
@@ -56,6 +58,7 @@ namespace Kage
         public float groundY;
         /// <summary>The wind on this fighter's spring chains (SAN-76; <see cref="Kage.Wind"/>). Calm by default: nothing moves differently.</summary>
         public Wind wind;
+        float _airTime;
         Vector2 _gustVel;
         float _gustTime, _gustDur;
         /// <summary>Current decaying directional swing-gust velocity in world m/s (zero when inactive).</summary>
@@ -102,6 +105,12 @@ namespace Kage
             foreach (var renderer in _all)
             {
                 var t = renderer.transform;
+                _impactParts.Add(new PaintedPose { mesh = t, world = t.position, worldRotation = t.rotation });
+            }
+            // Shake the frozen ribbons along with the painted knot, without stepping their ropes.
+            if (scarf != null)
+            {
+                var t = scarf.transform;
                 _impactParts.Add(new PaintedPose { mesh = t, world = t.position, worldRotation = t.rotation });
             }
         }
@@ -384,14 +393,17 @@ namespace Kage
             layer = d.coatTail ? Mathf.Clamp(layer, 0, 1) : 0;
             if (_cloths[layer] != null) return _cloths[layer];
             Vector2 hp = d.pivot[(int)B.Hips];
+            Transform belt = HasKageCoat ? Bone(B.Chest) : null;
             var c = layer == 0
-                ? new CoatCloth(Bone(B.Hips), d.coatF0 - hp, d.coatF1 - hp, d.coatB0 - hp, d.coatB1 - hp, 1f, Bone(B.LegNU), 0.7f, 0f)
-                : new CoatCloth(Bone(B.Hips), d.tailF0 - hp, d.tailF1 - hp, d.tailB0 - hp, d.tailB1 - hp, 1.45f, Bone(B.LegFU), 0.35f, 1.7f);
+                ? new CoatCloth(Bone(B.Hips), d.coatF0 - hp, d.coatF1 - hp, d.coatB0 - hp, d.coatB1 - hp, 1f, Bone(B.LegNU), 0.7f, 0f, belt)
+                : new CoatCloth(Bone(B.Hips), d.tailF0 - hp, d.tailF1 - hp, d.tailB0 - hp, d.tailB1 - hp, 1.45f, Bone(B.LegFU), 0.35f, 1.7f, belt);
             return _cloths[layer] = c;
         }
 
         public void ResetSoft()
         {
+            _airTime = 0f;
+            scarf?.ResetChain();
             foreach (var c in _cloths) c?.Reset();
             foreach (var h in _hair) h.Reset();
             foreach (var c in _chains) c.Reset();
@@ -442,7 +454,16 @@ namespace Kage
             if (autoSecondary) Secondary(Time.deltaTime, Vector2.zero);
         }
 
-        /// <summary>Called after Apply each frame: turn tween, squash, hair, coat, rim offsets, flash.</summary>
+        // Sample once in world space. The light idle draft gives way to even a moderate stage wind.
+        internal Vector2 SampleAir(Wind weather, float time)
+        {
+            Vector2 air = weather.At(time, Bone(B.Hips).position.x);
+            float idle = 1f - Mathf.Clamp01(air.magnitude / 1.5f);
+            air.x -= facing * idle * (scarf.wind / ScarfRibbon.DefaultWind);
+            return air;
+        }
+
+        /// <summary>Called after Apply each frame: facing, squash, hair, coat, scarf, rim offsets, flash.</summary>
         public void Secondary(float dt, Vector2 bodyVelocity)
         {
             if (dt <= 0f) return;
@@ -456,13 +477,16 @@ namespace Kage
 
             if (_painting != null && _painting.Tick(dt, bodyVelocity)) ApplyOrders();
             Vector2 hipsNow = Bone(B.Hips).position;
+            bool turned = !Mathf.Approximately(facing, _prevFacing);
+            if (turned && HasKageCoat)
+                foreach (var c in _cloths) c?.Mirror(hipsNow.x);
             Vector2 hv = Vector2.ClampMagnitude((hipsNow - _prevHips) / dt, 18f);
             _prevHips = hipsNow;
 
             // Dynamic direction-flip & sudden-stop snap whips (never on initial spawn/reset)
             if (_softPrimed)
             {
-                if (!Mathf.Approximately(facing, _prevFacing))
+                if (turned)
                     Impulse(new Vector2(-facing * 5.0f, 1.35f), 1.15f);
                 else
                 {
@@ -488,6 +512,16 @@ namespace Kage
                 if (_gustTime <= 0f) _gustVel = Vector2.zero;
             }
 
+            Wind clothWind = effWind;
+            if (scarf != null)
+            {
+                _airTime += dt;
+                Vector2 air = SampleAir(effWind, _airTime);
+                clothWind = Wind.Blowing(air);
+                scarf.groundY = groundY;
+                scarf.Tick(dt, air);
+            }
+
             // --- hair: lag behind head motion, sway in the wind ---
             float headAng = current.a[(int)B.Hips] + current.a[(int)B.Chest] + current.a[(int)B.Neck] + current.a[(int)B.Head];
             float dA = Mathf.DeltaAngle(_headAngPrev, headAng);
@@ -495,7 +529,7 @@ namespace Kage
             _headAngVel = Mathf.Lerp(_headAngVel, Mathf.Clamp(dA / dt, -900f, 900f), 0.5f);
             foreach (var h in _hair)
             {
-                h.worldWind = effWind;
+                h.worldWind = clothWind;
                 h.Tick(dt, vLocal, _headAngVel, facing, h.HasLongLocks ? headAng : 0f, hipsNow);
             }
             float drive = -_headAngVel * 0.04f - vLocal.x * 1.2f + hv.y * -1.4f;
@@ -512,9 +546,12 @@ namespace Kage
             {
                 if (c == null) continue;
                 c.groundY = groundY;
-                c.wind = effWind;
-                c.Tick(dt, facing, hv);
+                c.wind = clothWind;
+                c.Simulate(dt, facing, hv);
             }
+            if (HasKageCoat && _cloths[1] != null)
+                _cloths[0]?.LinkTail(_cloths[1], dt);
+            foreach (var c in _cloths) c?.Draw();
             // --- spring chains (the Hollow and Order SVG rigs' cloth and plates) ---
             foreach (var c in _chains)
             {

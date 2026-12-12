@@ -352,6 +352,11 @@ namespace Kage
         // ---------------------------------------------------------------- the rig's side
         public Transform Mount(PartDef part, out Vector2 paintedPivot)
         {
+            if (part.name == AkariPartSet.Crown)
+            {
+                paintedPivot = head.bind;
+                return head.node;
+            }
             if (AkariFans.Parse(part.name, out bool near, out var piece, out int index))
             {
                 var fan = fans[near ? 1 : 0];
@@ -961,7 +966,7 @@ namespace Kage
             bool near = limb == Limb.LegN;
             Vector2 hip = byBone[near ? B.LegNU : B.LegFU].bind;
             Vector2 knee = byBone[near ? B.LegNL : B.LegFL].bind;
-            float x = AkariPartSet.StanceAnkleX(hip, knee, paintedAnkle, near, stance);
+            float x = AkariPartSet.StanceAnkleX(hip, knee, paintedAnkle, near, stance, fighter == null ? .66f : 0f);
             Vector2 goal = new(x + shift.x, ground + support + lift);
             return (goal, roll, lift <= .001f);
         }

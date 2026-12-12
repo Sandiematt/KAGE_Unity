@@ -63,7 +63,7 @@ namespace Kage
 
         GameObject _root;
         Vfx _builtFor;
-        Ribbon _shadow, _pool, _veins, _dreadInk, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
+        Ribbon _shadow, _pool, _veins, _dreadInk, _maskInk, _maskLight, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
             _flameOuterInk, _flame, _flameInk, _flameCore, _feet, _frontInk, _front, _eyeInk, _eyeGlow;
         Ribbon[] _all = System.Array.Empty<Ribbon>();
         readonly List<MeshRenderer>[] _silDst = { new(), new(), new() };
@@ -177,6 +177,9 @@ namespace Kage
             _pool = new Ribbon("AkariAuraPool", _root.transform, MeshKit.Alpha, AkariInk.FloorOrder + 1);
             _veins = new Ribbon("AkariAuraVeins", _root.transform, v.AddHDR(2.2f), AkariInk.FloorOrder + 2);
             _dreadInk = new Ribbon("AkariAuraDread", _root.transform, MeshKit.Alpha, DreadOrder);
+            // Behind both fighters and their warnings, even when Akari crosses through Kage.
+            _maskInk = new Ribbon("AkariMaskInk", _root.transform, MeshKit.Alpha, DreadOrder + 1);
+            _maskLight = new Ribbon("AkariMaskLight", _root.transform, v.AddHDR(2f), DreadOrder + 2);
             _ringBackInk = new Ribbon("AkariRingBackInk", _root.transform, MeshKit.Alpha, 0);
             _ringBackEdge = new Ribbon("AkariRingBackEdge", _root.transform, v.AddHDR(2.2f), 0);
             _mantleInk = new Ribbon("AkariMantleInk", _root.transform, MeshKit.Alpha, 0);
@@ -192,7 +195,7 @@ namespace Kage
             _eyeGlow = new Ribbon("AkariEyeGlow", _root.transform, v.AddHDR(3f), 0);
             _all = new[]
             {
-                _shadow, _pool, _veins, _dreadInk, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
+                _shadow, _pool, _veins, _dreadInk, _maskInk, _maskLight, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
                 _flameOuterInk, _flame, _flameInk, _flameCore, _feet, _frontInk, _front, _eyeInk, _eyeGlow,
             };
             _builtOrder = _builtEyeOrder = int.MinValue;
@@ -408,7 +411,7 @@ namespace Kage
             {
                 if (r == null) continue;
                 string n = r.name;
-                if (n == "Eye" || n.StartsWith("fan") || n.EndsWith("_Rim") || n.EndsWith("_Pivot")) continue;
+                if (n == "Eye" || n == AkariPartSet.Crown || n.StartsWith("fan") || n.EndsWith("_Rim") || n.EndsWith("_Pivot")) continue;
                 var mf = r.GetComponent<MeshFilter>();
                 int partIdx = _layers.Count;
                 var role = RoleOf(n);
@@ -664,6 +667,7 @@ namespace Kage
             if (_dread > 0.01f) AkariInk.Veil(_dreadInk, _c, 1.5f * _s, AkariInk.Ink.WithA(0.66f * _dread * _alive));
             if (_abyss > 0.01f) DrawAbyss(feet, main, hi, dark, p);
             if (_sigil > 0.01f) DrawSigil(feet, head, main, hi, p);
+            if (p >= 1 && _vis > .005f && !Dimmed) DrawMask(head, main, hi, surge);
             DrawMantle(main, hi, dark, p, surge);
             DrawFlames(main, hi, dark, p, surge);
             DrawWisps(main, hi, dark, p);
@@ -889,6 +893,9 @@ namespace Kage
                 float breath = 0.60f + 0.27f * Mathf.Sin(bt) + 0.13f * Mathf.Sin(bt * 2.13f + 1.3f);
                 if (tg.tier == 1) breath = Mathf.Pow(Mathf.Clamp01(breath), 1.25f) * spireScale;
                 float L = Mathf.Min(baseLen * tg.len * RoleLenMul(role) * breath, baseLen * 1.62f);
+                // Leave a pocket of negative space between the crown and the apparition.
+                if (p >= 2 && role is LayerRole.Head or LayerRole.Hair)
+                    L = Mathf.Min(L, Mathf.Max(.1f * _s, faceRef.y + .57f * _s - edgePt.y));
                 if (L < 0.03f * _s) continue;
 
                 // Inset root directly inside her painted silhouette so the flame emerges seamlessly from her body
@@ -1163,6 +1170,114 @@ namespace Kage
             }
         }
 
+        // In II a pair of eyes hints at the mask during a wind-up. In III it rises out of
+        // the sigil. Its lids pinch on anticipation, then its jaws open with the fan snap.
+        void DrawMask(Vector2 head, Color main, Color hi, float surge)
+        {
+            float release = Mathf.Clamp01(Mathf.Max(_flare, _pulse));
+            float reveal = _phase == 1 ? _ring * Mathf.Max(_pull, Mathf.Max(release, surge)) * .72f : _anger;
+            if (_shiftT >= 0f && _shiftTo >= 2) reveal *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.22f, .76f, _shiftT));
+            float a = _vis * reveal;
+            if (a < .01f) return;
+            float beat = Beat(_t), breath = Mathf.Sin(_t * 2.8f);
+            float wake = Mathf.Clamp01(release + .6f * Halo + .35f * surge);
+            float size = _s * _collapse * (.78f + .22f * reveal + .18f * Halo + .09f * wake);
+            Vector2 anchor = EyeAt(_f, out var e) ? e : head;
+            Vector2 centre = anchor + new Vector2(-.14f * _face - Mathf.Clamp(_vel.x * .026f, -.16f, .16f),
+                .57f + .32f * reveal + .05f * breath + .12f * _pull + .13f * Halo + .08f * wake) * _s * _collapse;
+            Color ink = AkariInk.Ink.WithA(a * (.73f + .23f * wake));
+            Color wine = Color.Lerp(AkariInk.Ink, main, .34f).WithA(.8f * a);
+            Color rim = main.WithA(a * (.38f + .38f * wake + .12f * beat));
+            Color hot = hi.WithA(a * (.66f + .34f * wake));
+            // In II the eyes have no mask behind them to separate them from the sky.
+            if (_phase == 1)
+            {
+                rim.a *= 1.55f;
+                hot.a *= 1.35f;
+            }
+            float gape = .05f + .12f * wake + .025f * beat;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 P(float x, float y) => centre + new Vector2(side * x, y) * size;
+                if (_phase >= 2)
+                {
+                    // Two tapered locks peel off each temple, following the turn with a travelling curl.
+                    for (int j = 0; j < 2; j++)
+                    {
+                        _pts.Clear();
+                        for (int i = 0; i <= 14; i++)
+                        {
+                            float t = i / 14f, curl = Mathf.Sin(5.6f * t + _t * 3f + side + j * 1.6f);
+                            float spread = (.41f + .2f * j + .26f * wake - .2f * _pull) * Mathf.Sin(t * 2.4f);
+                            _pts.Add(P(.38f + spread + .16f * t * curl, .09f + .18f * Mathf.Sin(t * 4f) - t * (1.15f - .44f * j)));
+                        }
+                        float w = size * (.126f - .05f * j);
+                        AkariInk.Strap(_maskInk, _pts, w, 0, .86f, ink, ink.WithA(.45f * a));
+                        AkariInk.Outline(_maskLight, _pts, w, 0, .86f, .008f * size, rim, rim.WithA(0));
+                        Vector2 barb = _pts[6], along = (_pts[7] - _pts[5]).normalized;
+                        Vector2 hook = barb + (along * .22f + new Vector2(side * .16f, .06f)) * size;
+                        _maskInk.AddTriangle(barb, _pts[4], hook, ink, ink, wine);
+                        AkariInk.Segment(_maskLight, _pts[4], hook, .008f * size, rim.WithA(0), rim);
+                    }
+                    _maskInk.Break();
+                    _maskInk.Add(P(0, .29f), P(.31f, .25f), wine, ink);
+                    _maskInk.Add(P(0, .15f), P(.61f, .20f), ink, ink);
+                    _maskInk.Add(P(0, -.10f), P(.45f, -.12f), ink, ink);
+                    _maskInk.Add(P(0, -.23f), P(.28f, -.24f), ink, wine);
+                    _maskInk.Add(P(0, -.35f - gape), P(.17f, -.31f - gape), ink.WithA(0), ink.WithA(0));
+                    _maskInk.Break();
+
+                    // Curved horn, split cheek and the upper fangs of the grin.
+                    _pts.Clear();
+                    for (int i = 0; i <= 10; i++)
+                    {
+                        float t = i * .1f;
+                        _pts.Add(P(.31f + (.38f + .09f * wake) * t * (2f - t), .14f + .19f * t + .39f * t * t));
+                    }
+                    AkariInk.Strap(_maskInk, _pts, .136f * size, 0, .28f, ink, wine);
+                    AkariInk.Outline(_maskLight, _pts, .136f * size, 0, .28f, .008f * size, rim.WithA(0), rim);
+                    AkariInk.Strap(_maskLight, _pts, .036f * size, 0, .8f, rim.WithA(0), hot);
+                    _maskInk.AddTriangle(P(.18f, -.16f), P(.54f, -.06f), P(.29f, -.33f), wine, ink, ink);
+                    AkariInk.Segment(_maskLight, P(.16f, -.19f), P(.51f, -.07f), .009f * size, rim, rim.WithA(0));
+                    _maskLight.AddTriangle(P(.16f, -.19f), P(.26f, -.16f), P(.17f, -.29f - gape), rim, rim, hot);
+                    _maskLight.AddTriangle(P(.055f, -.22f), P(.13f, -.2f), P(.09f, -.27f - gape * .5f), rim, rim, rim.WithA(0));
+                }
+                float lid = .046f + .037f * wake - .027f * _pull;
+                Vector2 eye = P(.245f, .014f);
+                Vector2 slant = new(side, .36f);
+                AkariInk.Shard(_maskInk, eye, slant, .48f * size, .19f * size, ink.WithA(0), ink, ink);
+                AkariInk.Shard(_maskLight, eye, slant, .405f * size, 2f * lid * size, rim, hot, rim);
+                AkariInk.Shard(_maskLight, eye, Vector2.up, lid * 2.4f * size, .031f * size, rim, hot, rim);
+                AkariInk.Segment(_maskLight, eye, P(.57f + .39f * wake, .014f), .009f * size, hot, rim.WithA(0));
+            }
+            if (_phase >= 2)
+            {
+                // The jewel splits into a slit pupil and a fan of five petals unfolds in Requiem.
+                Vector2 jewel = centre + Vector2.up * (.18f * size);
+                if (_phase == 3)
+                {
+                    for (int i = -2; i <= 2; i++)
+                    {
+                        float spread = 14f + 13f * Halo + 3f * breath;
+                        Vector2 dir = KMath.Dir(90f + i * spread);
+                        float len = (.29f + .28f * Halo + .07f * wake - .06f * Mathf.Abs(i)) * size;
+                        Vector2 petal = jewel + dir * (.41f * len + .10f * size);
+                        AkariInk.Shard(_maskInk, petal, dir, len, .27f * len, wine, ink, ink);
+                        AkariInk.Shard(_maskLight, petal, dir, len, .105f * len, hot, rim, rim.WithA(0));
+                    }
+                }
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Vector2 split = Vector2.right * (side * .022f * Halo * size);
+                    Vector2 top = jewel + Vector2.up * ((.10f + .06f * Halo) * size);
+                    Vector2 bottom = jewel - Vector2.up * ((.07f + .06f * Halo) * size);
+                    Vector2 corner = jewel + Vector2.right * (side * (.028f + .1f * Halo) * size);
+                    _maskLight.AddTriangle(top, corner, jewel + split, rim, rim, hot);
+                    _maskLight.AddTriangle(bottom, corner, jewel + split, rim, rim, hot);
+                }
+            }
+        }
+
         /// <summary>A flat circular band from <paramref name="r0"/> to <paramref name="r1"/> (a standing sigil's ring, not a floor ellipse).</summary>
         static void CircleBand(Ribbon rib, Vector2 c, float r0, float r1, Color col)
         {
@@ -1401,7 +1516,7 @@ namespace Kage
             _all = System.Array.Empty<Ribbon>();
             if (_root != null) DestroyNow(_root);
             _root = null;
-            _shadow = _pool = _veins = _dreadInk = _ringBackInk = _ringBackEdge = _mantleInk = _mantle =
+            _shadow = _pool = _veins = _dreadInk = _maskInk = _maskLight = _ringBackInk = _ringBackEdge = _mantleInk = _mantle =
                 _flameOuterInk = _flame = _flameInk = _flameCore = _feet = _frontInk = _front = _eyeInk = _eyeGlow = null;
         }
 

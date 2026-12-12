@@ -161,6 +161,12 @@ namespace Kage.Tests
             }
 
             Run(40);
+            var mask = vgo.transform.Find("AkariAura/AkariMaskInk").GetComponent<MeshFilter>().sharedMesh;
+            var eyes = vgo.transform.Find("AkariAura/AkariMaskLight").GetComponent<MeshFilter>().sharedMesh;
+            Assert.Zero(mask.vertexCount);
+            Assert.Zero(eyes.vertexCount);
+            Assert.Less(vgo.transform.Find("AkariAura/AkariMaskLight").GetComponent<MeshRenderer>().sortingOrder,
+                AkariInk.FloorOrder, "the apparition stays behind warnings");
             // phase I: a wind-up pulls it in, the window flares it
             akari.QueueForcedMove(AkariFight.Fan1);
             Run(6);
@@ -174,13 +180,20 @@ namespace Kage.Tests
             Assert.Greater(aura.RingOpen, 0.9f, "the ring round her opens in II");
             Assert.AreEqual(0f, aura.Anger, "her eyes are not angry before the last two phases");
             AkariAura.Pulse(akari);
+            aura.Step(0f);
+            Assert.Positive(eyes.vertexCount, "a cast in phase II reveals the eyes");
+            int glimpse = mask.vertexCount;
             AkariAura.Collapse(akari);
+            aura.Step(0f);
+            Assert.Zero(eyes.vertexCount, "the eyes vanish with Akari");
             Run(30);
             akari.Phases.JumpTo(2);
             AkariAura.Attach(akari, 2);
             AkariAura.Shift(akari, 2);
             Run(80);
             Assert.Greater(aura.Anger, 0.9f, "her eyes turn angry in the Demon of Petals");
+            Assert.Greater(mask.vertexCount, glimpse, "the entire mask emerges in III");
+            int demon = mask.vertexCount;
             Assert.IsTrue(AkariAura.EyeAt(akari, out _), "her painted eye is found for the angry-eye overlay");
             akari.Phases.JumpTo(3);
             AkariAura.Attach(akari, 3);
@@ -190,11 +203,14 @@ namespace Kage.Tests
             Run(90);
             Assert.Greater(aura.Halo, 0.5f, "the spider lilies unfold round her ring after the ritual pull");
             Assert.Greater(aura.Dread, 0.5f, "the street goes dark round her through the ritual");
+            Assert.Greater(mask.vertexCount, demon, "the ritual adds the petal crown");
             Assert.Greater(aura.Anger, 0.9f, "her eyes stay angry in the Requiem");
             AkariAura.Requiem(akari, false);
             Assert.IsTrue(aura.Dimmed, "the aura dims through the punish window");
             Run(40);
             Assert.AreEqual(0f, aura.Halo);
+            Assert.Zero(mask.vertexCount, "the mask clears through the punish window");
+            Assert.Zero(eyes.vertexCount);
         }
 
         static IEnumerable<Ribbon> Ribbons(AkariAura aura)

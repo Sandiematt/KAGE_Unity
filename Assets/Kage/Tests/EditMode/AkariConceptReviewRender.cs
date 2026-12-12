@@ -34,6 +34,42 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Render_the_mask()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("KAGE_REVIEW_DIR");
+            if (string.IsNullOrEmpty(dir)) dir = Path.Combine(Application.dataPath, "..", "Temp", "akari-concept");
+            Directory.CreateDirectory(dir);
+            CharacterCatalog.Get(Akari.Id);
+            AkariFight.Register();
+            var log = new StringBuilder();
+            var rows = new Row[4];
+            for (int p = 0; p < rows.Length; p++)
+                rows[p] = new Row { name = AkariFight.PhaseNames[p], phase = p, move = () => AkariFight.TwinFang,
+                    frames = new[] { 0, 22, 26, 33, 44, 49, 60 }, size = 2.14f, camY = 1.82f };
+            Sheet(dir, "mask", log, rows);
+            Sheet(dir, "ritual", log, new[]
+            {
+                new Row { name = "Demon shift", phase = 2, move = () => AkariFight.ShiftIII,
+                    frames = new[] { 8, 22, 32, 44, 60 }, size = 2.3f, camY = 2f },
+                new Row { name = "Requiem", phase = 3, move = () => AkariFight.Requiem,
+                    frames = new[] { 40, 90, 140, 300, 460 }, size = 2.8f, camY = 2.45f }
+            });
+            File.WriteAllText(Path.Combine(dir, "mask.txt"), log.ToString());
+            var shots = new List<(int row, int col, Texture2D tex)>();
+            try
+            {
+                RenderRow(new Row { phase = 2, gap = 2.5f, size = 2.18f, camY = 1.78f,
+                    move = () => AkariFight.TwinFang, frames = new[] { 0, 22, 49 } }, 2, shots, city: true);
+                foreach (var shot in shots)
+                    File.WriteAllBytes(Path.Combine(dir, $"city_{shot.col}.png"), shot.tex.EncodeToPNG());
+            }
+            finally
+            {
+                foreach (var shot in shots) Object.DestroyImmediate(shot.tex);
+            }
+        }
+
+        [Test]
         public void Render_attack_progression()
         {
             string dir = Path.Combine(Application.dataPath, "..", "Temp", "akari-concept");
@@ -134,7 +170,7 @@ namespace Kage.Tests
         }
 
         /// <summary>One row: a fresh fight, the move forced on her, a tile for each sampled frame. Returns the cues her move played (for rows.txt).</summary>
-        static string RenderRow(Row row, int rowIndex, List<(int row, int col, Texture2D tex)> tiles)
+        static string RenderRow(Row row, int rowIndex, List<(int row, int col, Texture2D tex)> tiles, bool city = false)
         {
             var root = new GameObject("AkariConceptReview");
             var simMode = Physics2D.simulationMode;
@@ -193,12 +229,24 @@ namespace Kage.Tests
                 camGo.transform.SetParent(root.transform, false);
                 var cam = camGo.AddComponent<Camera>();
                 cam.orthographic = true;
-                cam.aspect = TileW / (float)TileH;
+                int width = city ? 1440 : TileW, height = city ? 960 : TileH;
+                cam.aspect = width / (float)height;
                 cam.orthographicSize = row.size;
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = Street;
-                rt = new RenderTexture(TileW, TileH, 24) { antiAliasing = 4 };
+                rt = new RenderTexture(width, height, 24) { antiAliasing = 4 };
                 cam.targetTexture = rt;
+                if (city)
+                {
+                    street.renderer.enabled = false;
+                    var cameraRig = camGo.AddComponent<CameraRig>();
+                    cameraRig.cam = cam;
+                    CityOfEchoesBackdrop.Build(root.transform, cameraRig, -8f, 8f, null);
+                    cameraRig.useOverride = true;
+                    cameraRig.overrideCenter = new Vector2(0f, row.camY);
+                    cameraRig.overrideSize = row.size;
+                    cameraRig.Snap();
+                }
 
                 // a second of standing first: the aura fades in and settles
                 for (int i = 0; i < 50; i++) Frame(b, kage, akari, v, aura);
@@ -211,7 +259,7 @@ namespace Kage.Tests
                     int col = System.Array.IndexOf(row.frames, frame);
                     if (col < 0) continue;
                     float mid = (kage.Pos.x + akari.Pos.x) * 0.5f;
-                    cam.transform.position = new Vector3(mid, row.camY, -10f);
+                    if (!city) cam.transform.position = new Vector3(mid, row.camY, -10f);
                     if (row.eye)
                     {
                         Vector2 e = AkariAura.EyeAt(akari, out var at) ? at : akari.rig.World(B.Head, Vector2.zero);
@@ -219,8 +267,8 @@ namespace Kage.Tests
                     }
                     cam.Render();
                     RenderTexture.active = rt;
-                    var tex = new Texture2D(TileW, TileH, TextureFormat.RGB24, false);
-                    tex.ReadPixels(new Rect(0, 0, TileW, TileH), 0, 0);
+                    var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+                    tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                     tex.Apply();
                     RenderTexture.active = null;
                     tiles.Add((rowIndex, col, tex));

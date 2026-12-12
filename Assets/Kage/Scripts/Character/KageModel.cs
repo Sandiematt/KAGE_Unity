@@ -13,6 +13,7 @@ namespace Kage
     {
         const float Scale = 400f;          // 400 reference px = 1 Unity unit (Kage is ~1.9 units tall)
         const float OriginX = 880f, OriginY = 815f;   // ground point between the feet
+        const float BeltY = 398f;         // shared edge of the chest lapel and both coat patches
 
         /// <summary>The reference-image scale and ground point, for art authored in other frames (helmet visuals).</summary>
         public const float RefScale = Scale, OriginXRef = OriginX, OriginYRef = OriginY;
@@ -118,7 +119,7 @@ namespace Kage
 
             // ---------- torso ----------
             Part("Torso", B.Chest, 11, body, PartRole.Body, V(834,226, 870,214, 908,220, 932,240, 946,268, 950,310, 951,355, 953,425, 880,428, 808,425, 807,360, 812,322, 818,290, 824,260));
-            Part("Lapel", B.Chest, 12, trim, PartRole.Trim, V(838,238, 850,236, 860,300, 862,398, 850,398, 846,300), false);
+            Part("Lapel", B.Chest, 12, trim, PartRole.Trim, V(838,238, 850,236, 860,300, 862,BeltY, 850,BeltY, 846,300), false);
             Part("Collar", B.Chest, 12, trimDeep, PartRole.TrimDeep, V(822,250, 842,232, 853,262, 838,292), false, 1);
             if (ronin)
                 Part("Mantle", B.Chest, 12, Palette.Straw, PartRole.Body, V(818,228, 952,232, 988,300, 966,322, 944,300, 922,334, 896,302, 866,328, 842,292, 812,300), true, 2);
@@ -218,11 +219,11 @@ namespace Kage
         static void BuildCoat(RigDef d, bool ronin)
         {
             d.softCoat = true;
-            d.coatF0 = P(806, 398); d.coatF1 = P(780, 736);      // front flap patch
-            d.coatB0 = P(890, 398); d.coatB1 = P(848, 738);
+            d.coatF0 = P(806, BeltY); d.coatF1 = P(780, 736);      // front flap patch
+            d.coatB0 = P(890, BeltY); d.coatB1 = P(848, 738);
             d.coatTail = true;
-            d.tailF0 = P(876, 398); d.tailF1 = P(928, 740);      // tail patch (side + back panels)
-            d.tailB0 = P(953, 398); d.tailB1 = P(1080, 724);
+            d.tailF0 = P(876, BeltY); d.tailF1 = P(928, 740);      // tail patch (side + back panels)
+            d.tailB0 = P(953, BeltY); d.tailB1 = P(1080, 724);
 
             Color cloth = KMath.Hex("#1A161B"), side = KMath.Hex("#151116"), inside = KMath.Hex("#120A0C");
             Color fold = KMath.Hex("#2B242A"), foldDark = KMath.Hex("#0C090B");
@@ -233,7 +234,7 @@ namespace Kage
             Vector2 light = new Vector2(-0.0055f, 0.0055f);
 
             // ---- back: the far half of the coat, behind both legs (inside / lining shows) ----
-            var back = Dense(V(870,398, 953,398, 976,450, 1004,522, 1034,600, 1060,672, 1082,726, 1046,734, 1000,746, 950,750, 906,744, 890,660, 880,560, 874,470));
+            var back = Dense(V(870,BeltY, 953,BeltY, 976,450, 1004,522, 1034,600, 1060,672, 1082,726, 1046,734, 1000,746, 950,750, 906,744, 890,660, 880,560, 874,470));
             var backPolys = new List<(Vector2[] pts, Color col)>
             {
                 (Shift(MeshKit.Grow(back, 0.004f), light), rim.Mul(0.75f)),
@@ -244,7 +245,7 @@ namespace Kage
             d.parts.Add(new PartDef { name = "Coat_Back", bone = B.Hips, order = 4 * 4 + 3, role = PartRole.Body, polys = backPolys, soft = SoftKind.Coat, clothLayer = 1, rim = false });
 
             // ---- side panel: wraps the hip, over the rear leg, behind the lead leg ----
-            var sidePanel = Dense(V(876,398, 953,398, 966,444, 986,512, 1008,590, 1030,664, 1056,726, 1010,738, 964,744, 928,740, 916,690, 904,630, 892,560, 882,470));
+            var sidePanel = Dense(V(876,BeltY, 953,BeltY, 966,444, 986,512, 1008,590, 1030,664, 1056,726, 1010,738, 964,744, 928,740, 916,690, 904,630, 892,560, 882,470));
             var sidePolys = new List<(Vector2[] pts, Color col)>
             {
                 (Shift(MeshKit.Grow(sidePanel, 0.0045f), light), rim),
@@ -261,13 +262,13 @@ namespace Kage
             d.parts.Add(new PartDef { name = "Coat_Side", bone = B.Hips, order = 8 * 4 + 1, role = PartRole.Body, polys = sidePolys, soft = SoftKind.Coat, clothLayer = 1, rim = false });
 
             // ---- front flap: in front of the lead leg, the lapel trim runs on down to the hem ----
-            var flap = Dense(V(806,398, 890,398, 892,470, 892,560, 882,620, 864,680, 848,738, 816,744, 780,736, 790,650, 798,560, 802,470));
+            var flap = Dense(V(806,BeltY, 890,BeltY, 892,470, 892,560, 882,620, 864,680, 848,738, 816,744, 780,736, 790,650, 798,560, 802,470));
             var front = new List<(Vector2[] pts, Color col)>
             {
                 (Shift(MeshKit.Grow(flap, 0.0045f), light), rim),
                 (flap, cloth),
                 (Band(2.5f, 872,430, 874,520, 868,600), fold),
-                (Band(12f, 856,398, 853,470, 842,560, 822,650, 800,730), trim),                 // lapel sweeping to the front hem
+                (Band(12f, 856,BeltY, 853,470, 842,560, 822,650, 800,730), trim),                 // lapel sweeping to the front hem
                 (Band(2.5f, 864,404, 861,470, 851,560, 832,650, 811,726), trimDeep),
                 (Band(3f, 890,560, 880,620, 863,680, 848,734), trimDeep),                       // slit edge
                 (Band(9f, 784,728, 816,735, 846,730), trim),                                     // hem band

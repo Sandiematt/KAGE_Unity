@@ -192,7 +192,6 @@ namespace Kage.Tests
                     {
                         if (i == 15) rig.Impulse(new Vector2(8f, 1.5f), 1.15f);
                         rig.Secondary(dt, Vector2.zero);
-                        rig.scarf?.Tick(dt);
                     }
 
                     // Cape / HaoriTailNear vertices must remain strictly behind Kage's torso midline (not clipping across front chest)
@@ -240,7 +239,6 @@ namespace Kage.Tests
                     for (int i = 0; i < 45; i++)
                     {
                         rig.Secondary(dt, Vector2.zero);
-                        rig.scarf?.Tick(dt);
                     }
                     var idleVerts = tailMf.sharedMesh.vertices.ToArray();
                     float idleDelta = 0f;
@@ -252,14 +250,12 @@ namespace Kage.Tests
                     {
                         go.transform.position += new Vector3(8f * dt, 0f, 0f);
                         rig.Secondary(dt, new Vector2(8f, 0f));
-                        rig.scarf?.Tick(dt);
                     }
                     rig.SetFacing(-1f);
                     rig.Impulse(new Vector2(6.5f, 2.2f), 1.15f);
                     for (int i = 0; i < 20; i++)
                     {
                         rig.Secondary(dt, Vector2.zero);
-                        rig.scarf?.Tick(dt);
                     }
                     var afterVerts = tailMf.sharedMesh.vertices;
                     for (int i = 0; i < afterVerts.Length; i++)

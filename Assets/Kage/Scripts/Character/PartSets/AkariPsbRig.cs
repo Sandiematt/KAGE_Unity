@@ -185,6 +185,7 @@ namespace Kage
                 if (swap == null || swap.layers[0] == ml.name)
                 {
                     string name = swap != null ? swap.category : ml.name;
+                    if (name == "Head") order++; // reserve a slot just behind the painted fringe for the crown
                     if (!renderers.TryGetValue(name, out var sr)) throw new InvalidOperationException("Akari's PSB prefab has no layer " + name);
                     var layer = new Layer { name = name, order = order++, hull = ml.hull, sole = ml.sole, category = swap?.category };
                     layer.skin = Read(sr.sprite, skeleton, toRig);

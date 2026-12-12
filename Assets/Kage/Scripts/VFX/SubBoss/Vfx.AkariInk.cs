@@ -607,6 +607,22 @@ namespace Kage
             {
                 if (f == null) return;
                 Vector2 c = rim ? FanTipOf(f, near) : FanGripOf(f, near);
+                // Petals curl into the active jewel before the fan opens. Follow the
+                // fist through the wind-up, leaving the other hand unmarked.
+                if (!rim && !f.Vanished)
+                {
+                    float t = Mathf.Clamp01(u * life / Mathf.Max(.01f, life - .04f));
+                    float close = t * t;
+                    float len = size * (1f - close) * (.76f + .1f * pal.phase);
+                    int count = 3 + pal.phase;
+                    for (int k = 0; k < count; k++)
+                    {
+                        Vector2 radial = KMath.Dir(k * 360f / count + (near ? 1f : -1f) * close * 80f);
+                        Vector2 at = c + radial * (size * (2.6f + .25f * pal.phase) * (1f - close));
+                        Vector2 petalDir = KMath.Rot(-radial, near ? -32f : 32f);
+                        AkariInk.Shard(rib, at, petalDir, len, len * .34f, pal.hi, pal.main.WithA(.7f), pal.main.WithA(0f));
+                    }
+                }
                 float pop = u < 0.25f ? KMath.Apply(Ease.OutExpo, u / 0.25f) : 1f - 0.65f * KMath.Apply(Ease.InQuad, (u - 0.25f) / 0.75f);
                 float a = u < 0.35f ? 1f : 1f - (u - 0.35f) / 0.65f;
                 float L = size * pop, W = L * aspect;

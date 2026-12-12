@@ -16,6 +16,7 @@ namespace Kage
         public string Id => Akari.Id;
         /// <summary>The HDR multiplier on her glowing eye (the PSB's Eye layer).</summary>
         public const float EyeGlow = 1.8f;
+        public const string Crown = "AkariCrown";
 
         public RigDef Build(CharacterDef character) => BuildPsb();
 
@@ -42,6 +43,11 @@ namespace Kage
                     skinned = layer.skin.rigid < 0 || layer.category != null,
                 });
             }
+            rig.parts.Add(new PartDef
+            {
+                name = Crown, bone = B.Head, order = psb.Find("Head").order - 1, rim = false,
+                role = PartRole.Metal, color = AkariArt.Body, polys = AkariArt.Crown()
+            });
             AkariFans.Add(rig, false, psb.FarFanOrder, AkariArt.Far, AkariArt.Body);
             AkariFans.Add(rig, true, psb.NearFanOrder, AkariArt.Far, AkariArt.Body);
             rig.createPainting = r => new AkariPsbMotion(r, psb);
@@ -66,10 +72,12 @@ namespace Kage
         }
 
         // Ankle targets for the poised forward guard, in the painting's own proportions.
-        internal static float StanceAnkleX(Vector2 hip, Vector2 knee, Vector2 ankle, bool near, float stance)
+        internal static float StanceAnkleX(Vector2 hip, Vector2 knee, Vector2 ankle, bool near, float stance, float portraitSpread)
         {
             float reach = Vector2.Distance(hip, knee) + Vector2.Distance(knee, ankle);
-            return Mathf.Lerp(ankle.x, hip.x + reach * (near ? .36f : -.32f), stance);
+            // Only the full-width portrait plants the feet out under the two outstretched fans.
+            float spread = portraitSpread > 0f ? portraitSpread : near ? .36f : .32f;
+            return Mathf.Lerp(ankle.x, hip.x + reach * (near ? spread : -spread), stance);
         }
 
         internal static float PlantDrop(Vector2 hip, Vector2 goal, float legLength, float stance)

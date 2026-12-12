@@ -678,7 +678,7 @@ namespace Kage
             bool near = limb == Limb.LegN;
             Vector2 hip = mounts[near ? B.LegNU : B.LegFU].bind;
             Vector2 knee = mounts[near ? B.LegNL : B.LegFL].bind;
-            float x = AkariPartSet.StanceAnkleX(hip, knee, paintedAnkle, near, stance);
+            float x = AkariPartSet.StanceAnkleX(hip, knee, paintedAnkle, near, stance, fighter == null ? .56f : 0f);
             Vector2 goal = new(x + shift.x, ground + support + lift);
             return (goal, roll, lift <= .001f);
         }

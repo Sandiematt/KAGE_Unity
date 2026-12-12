@@ -234,7 +234,6 @@ namespace Kage.Tests
                     for (int i = 0; i < 120; i++)
                     {
                         rig.Secondary(dt, Vector2.zero);
-                        rig.scarf.Tick(dt);
                     }
 
                     float minY = float.MaxValue, maxY = float.MinValue, maxVy = 0f;
@@ -243,7 +242,6 @@ namespace Kage.Tests
                     for (int i = 0; i < frames; i++)
                     {
                         rig.Secondary(dt, Vector2.zero);
-                        rig.scarf.Tick(dt);
                         var v = mf.sharedMesh.vertices;
                         float tipY = (v[v.Length - 2].y + v[v.Length - 1].y) * 0.5f;
                         Assert.IsTrue(float.IsFinite(tipY), "finite scarf tip");

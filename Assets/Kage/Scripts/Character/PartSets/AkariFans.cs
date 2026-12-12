@@ -214,6 +214,16 @@ namespace Kage
         // ---------------------------------------------------------------- pleat
         const float Overlap = .8f;
 
+        // Paired hooks flare away from the centre fold, within the span of the guard horns.
+        static Vector2[] Hook(int i, float inset, float width, float side = 0f)
+        {
+            float rib = PleatWidth * .5f;
+            float sweep = i < Pleats / 2 ? -1f : 1f;
+            float length = i is 1 or 3 or 4 or 6 ? .30f : .205f;
+            return Strand(Polar(.88f * Radius, rib), rib - sweep * 7f, length * Radius - inset,
+                sweep * 47f, width, .001f, 12, side * sweep);
+        }
+
         static List<(Vector2[] pts, Color col)> PleatPolys(int i)
         {
             float h = PleatWidth * .5f + Overlap;
@@ -226,8 +236,20 @@ namespace Kage
                 (Sector(LeafInner, LeafInner + .028f, -h, h, 6), Deep),
                 (Sector(.78f * Radius, .935f * Radius, -h, h), lit ? LitBand : ShadeBand),
             };
-            // a spider lily on every third pleat, a sweep of flame on the rest
-            if (i % 3 == 1)
+            // A slit pupil in a petal-shaped setting between the two lilies.
+            if (i == Pleats / 2)
+            {
+                Vector2 c = Polar(.65f * Radius, 0f);
+                p.Add((new[] { c + new Vector2(-.095f, 0), c + new Vector2(-.01f, .044f),
+                    c + new Vector2(.115f, 0), c + new Vector2(-.01f, -.044f) }, RibLight));
+                p.Add((new[] { c + new Vector2(-.084f, 0), c + new Vector2(-.01f, .038f),
+                    c + new Vector2(.093f, 0), c + new Vector2(-.01f, -.038f) }, Ink));
+                p.Add((Disc(c, .03f), Stamen));
+                p.Add((new[] { c + new Vector2(-.035f, 0), c + new Vector2(0, .011f),
+                    c + new Vector2(.035f, 0), c + new Vector2(0, -.011f) }, Ink));
+                p.Add((Disc(c + new Vector2(.009f, .013f), .008f, 8), PetalHeart));
+            }
+            else if (i % 3 == 1)
             {
                 Vector2 c = Polar(.63f * Radius, (i % 2 == 0 ? -1.5f : 1.5f));
                 for (int k = 0; k < 6; k++)
@@ -255,10 +277,9 @@ namespace Kage
                 p.Add((Strand(Polar(.05f, rib), rib, .97f * Radius - .05f, 0f, .0105f, .0068f, 6), Rib));
                 p.Add((Strand(Polar(.06f, rib + .9f), rib + .2f, .9f * Radius - .06f, 0f, .0028f, .0016f, 4), RibLight));
                 // its thorn, curving ahead, and the sakura stud at its foot
-                Vector2 foot = Polar(.925f * Radius, rib);
-                p.Add((Strand(foot, rib + 3f, .215f * Radius, 24f, .042f, .001f, 10), Ink));
-                p.Add((Strand(foot + Polar(.003f, rib), rib + 3f, .2f * Radius, 24f, .032f, .001f, 10), Thorn));
-                Flower(p, Polar(.885f * Radius, rib), .0175f, 9f * i);
+                p.Add((Hook(i, 0f, .062f), Ink));
+                p.Add((Hook(i, .007f, .049f), Thorn));
+                Flower(p, Polar(.86f * Radius, rib), .0175f, 9f * i);
             }
             return p;
         }
@@ -266,17 +287,12 @@ namespace Kage
         static List<(Vector2[] pts, Color col)> PleatGlow(int i)
         {
             float h = PleatWidth * .5f + Overlap;
-            float rib = PleatWidth * .5f;
             var p = new List<(Vector2[], Color)>
             {
-                (Sector(.935f * Radius, Radius, -h, h), Edge),
+                (Sector(.95f * Radius, Radius, -h, h), Edge),
                 (Sector(.978f * Radius, Radius, -h, h), EdgeHot),
             };
-            if (i < Pleats - 1)
-            {
-                Vector2 foot = Polar(.925f * Radius, rib) + Polar(.003f, rib);
-                p.Add((Strand(foot, rib + 3f, .2f * Radius, 24f, .032f, .001f, 10, .62f), ThornLit));
-            }
+            if (i < Pleats - 1) p.Add((Hook(i, .006f, .022f, 1.15f), ThornLit));
             return p;
         }
 

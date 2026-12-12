@@ -49,7 +49,7 @@ The shared AI never picks one of her abilities (their `when` is false). Every mo
   - **After an evade:** within 30 frames she plays the Utsusemi cross (the phase's roll).
 - **Evade (`ReadBlow`):** against a blow within 230 px she back-steps on the phase's evade roll and cooldown; otherwise she parries on a 0.12 roll.
 - **Corners (pressing or resting):** with her back to the wall she takes the Swallow Vault over him or Utsusemi past him (0.6 roll each, 1 s cooldown). With his back to the wall, from phase II, she lays Withered Bloom round him (if no set is out) or a Petal Storm on him (0.5 roll, 5 s cooldown).
-- Akari opens each round with both fans extended on opposing diagonals. In combat, horizontal cuts recover to middle guard, descending cuts settle low, and launchers finish high. She chambers the free fan during alternating strikes.
+- Akari holds her fans folded during the intro and opens them into a forward guard as combat starts. In standalone portraits she extends them on opposing diagonals. In combat, horizontal cuts recover to middle guard, descending cuts settle low, and launchers finish high. She chambers the free fan during alternating strikes.
 - Petal Waltz advances through a lead horizontal cut, a rear-hand backhand, a rising scoop and a twin descending finish. Akari leans toward her opponent in a three-quarter stance. The rear arm stays behind the torso as it reaches, and the lead fan lifts clear of the backhand.
 - The AI chooses strings by phase, weight and distance. The later strings link a low cut to a launcher or a sweep to a reverse cut and a rising scoop.
 - **Mix-ups (phase II on):** the probe (Tell, fan1, fan2) and the advancing crosscut no longer end in the back step. Each ends in a guess: Ashibari under his guard (36%), the falling overhead fan2_diagDown (36%) or the evade cross behind him (28%). A standing guard tilts it toward the low, a crouching guard toward the overhead, and a held guard a little toward the cross. A guess on cooldown is not picked.
@@ -123,7 +123,7 @@ Their cues follow the palette roles below: `Thrust` (a narrow stab and a disc of
 
 ## VFX brief (effekseer-vfx craft rules, procedural Unity `Vfx`)
 
-Akari’s fan gust and ground fracture are compiled Effekseer assets in `Art/Akari/AttackFx`. Their recipes and briefs live in `vfx/src` and `vfx/briefs`. The Unity renderer feature plays them on top of the dart, burst, tornado and spike cues. The original effect layers are code (`Vfx.AkariFans.cs`, `Vfx.AkariInk.cs`, `AkariAura.cs`) built to this brief and the concept pass below. The EditMode test drives every cue in every phase across its whole life and checks the meshes. `AkariConceptReviewRender` (explicit) renders one sheet per concept on her real rig; the author looked at those sheets, but no independent VFX review has been done.
+Akari’s fan gust and ground fracture are compiled Effekseer assets in `Art/Akari/AttackFx`. Their recipes and briefs live in `vfx/src` and `vfx/briefs`. The Unity renderer feature plays them on top of the dart, burst, tornado and spike cues. The original effect layers are code (`Vfx.AkariFans.cs`, `Vfx.AkariInk.cs`, `AkariAura.cs`) built to this brief and the concept pass below. The EditMode test drives every cue in every phase across its whole life and checks the meshes. `AkariConceptReviewRender` (explicit) renders one sheet per concept on her real rig.
 
 ### Palette roles
 
@@ -188,13 +188,19 @@ The four concept images are the targets: Phase I's cut, Phase II's storm, Phase 
 - **Fan trails:** `AkariFanTrail` uses the phase palette. It draws faint while a rim crescent follows the same fan, so no crescent is doubled.
 - **Parries:** a parry with her, either way round, plays `ParryCue` (a crisp white spark, no petals). It comes from the fight's `Parried` event.
 
+**Crown and fans**
+
+The two lacquer horns ride the head bone behind the painted fringe. The central fold of each fan carries a slit eye between two lilies. Paired hooks curve away from that fold. During the wind-up, three to six petals spiral into the active fan's jewel. On a heavy hit the tips of the curved impact marks break away, turn and fall.
+
 **The aura (`AkariAura`)**
+
+In phase II a pair of eyes appears above Akari as she gathers power. In phase III a horned mask rises behind her. The eyes narrow before a strike and the jaws open on release. The head and hair flames shorten to keep the outline clear. Requiem spreads five petals above the mask and opens its third eye. The mask vanishes with Akari and stays hidden through the punish window. Both layers sort behind the fighters and all floor warnings.
 
 The aura wraps the real Akari's whole body: hair, head, torso, capelet, skirt, arms, legs and boots. Its sheath reuses her live painted body meshes behind her (ink halo, rising luminous heat sheath, and tight burning rim; the eye and fans are left out), and 108 flame tongues anchor directly inside the boundary edges of those meshes so every flame visibly erupts out of her real silhouette through every pose and cloth swing. The copies have none of it.
 
 | Phase | Body | Round her | Extra |
 | --- | --- | --- | --- |
-| Every phase | An alpha-masked silhouette ink halo, rising heat sheath, and tight burning contour rim behind her; 108 flame tongues rooted directly inside her painted mesh boundaries licking upward on continuous multi-harmonic waves, streaming back as she moves, tallest off her crown and hair; curved foreground wisps rising over her lower body (never over her face); embers off her silhouette edges | | A shadow under her stance |
+| Every phase | A rising heat sheath and bright rim trace the painted silhouette. The 108 flame tongues stream back as she moves. Wisps cross her lower body and embers drift off her outline. | | A shadow under her stance |
 | I | Plum smoke flames with a pink glow | | |
 | II | Crimson fire with hot roots | A thin tilted ring of light round her waist, its far half behind her and its near half in front, blade petals riding it | |
 | III | Black flames edged in blood magenta, taller | The ring becomes a thorned blood ring (an ink band between two lit edges, thorns turning outward); a great sigil circle stands behind her whole body (two lit circles, ticks, a counter-turning dashed ring, thorns pointing in) and beats with the abyss | The abyss: an ink pool under her with crimson veins beating like a heart and four thorned tendrils writhing up beside her; her **angry eyes**; pale petals at her feet mark the real one |
@@ -237,9 +243,11 @@ Each row is a fresh headless fight with the move forced and her aura stepped by 
 
 `Render_attack_progression` writes `attack_progression.png` and `requiem_mirrors.png` under `Temp/akari-concept`. The first sheet shows Twin Blossom at the same six frames in all four phases. The second shows the three blink-and-copy beats. Independent review found the contact marks readable across all four stages. When copies overlap, the attacker can still be difficult to pick out.
 
+`Render_the_mask` writes `mask.png`, `ritual.png` and `mask.txt` to the concept review directory. The sheets show Twin Blossom in each phase, the Demon shift and Requiem. Three larger captures show phase III on the City of Echoes backdrop at frames 0, 22 and 49.
+
 ## Not done
 
-- **Render review:** the concept pass and the 2026-12-05 aura, ring, eye, tornado and dread pass were rendered in edit mode and looked at by their author (see above); no independent VFX review, no Play-mode capture with the fan trails, and nothing seen on the real City of Echoes backdrop yet. The dread's darkness and the shift's screen flash are not checked against the reduced-flash setting beyond `GameFeel.Flash`'s own clamp.
+- **Render review** still needs a Play mode capture with the fan trails and a check of the dread and shift flash at reduced flash settings. The mask received an independent review of the Edit mode sheets and City of Echoes captures. The phase II eyes were brightened after that review.
 - **Intro:** the 3.6 s descending entrance in the spec is not built.
 - **Motion:** spec §3's motion rework is not done; her moves use the poses in `AkariFight.cs` on the twin rig.
 - **Shadow Flip:** the spec asks for a real backflip. Fighters stay upright in this game: no pose leans the hips past 45° (`UprightGroundedTests`, docs/combat-flow.md). So it is a backward leap with a laid-back arch (43°) and a tuck, and the flip reads from the cue's ribbon loops.

@@ -5,10 +5,9 @@ namespace Kage
 {
     /// <summary>
     /// Kage's two scarf tails as verlet ropes (position-based dynamics): inertia from the body,
-    /// gravity, a back-wind with travelling flutter, length constraints and ground collision.
+    /// gravity, the rig's airflow with travelling flutter, length constraints and ground collision.
     /// Rendered as twisting two-tone ribbons (front red / back deep red) like the reference.
     /// </summary>
-    [DefaultExecutionOrder(100)]
     public class ScarfRibbon : MonoBehaviour
     {
         class Tail
@@ -25,7 +24,8 @@ namespace Kage
         RigDef _def;
         Tail[] _tails;
         public float alpha = 1f;
-        public float wind = 8f;
+        internal const float DefaultWind = 8f;
+        public float wind = DefaultWind; // idle draft setting, reduced on Armory cards
         public float groundY = 0f;
         float _time;
         float _wavePhase;
@@ -37,7 +37,6 @@ namespace Kage
         {
             _rig = rig;
             _def = d;
-            Transform chest = rig.Bone(B.Chest);
             Vector2 cp = d.pivot[(int)B.Chest];
             var tails = new List<Tail>
             {
@@ -78,6 +77,7 @@ namespace Kage
         {
             if (_tails == null) return;
             _pendingImpulse = Vector2.zero;
+            _time = 0f;
             _wavePhase = 0f;
             Transform chest = _rig.Bone(B.Chest);
             foreach (var t in _tails)
@@ -107,38 +107,33 @@ namespace Kage
         public void Prewarm(int steps)
         {
             if (_tails == null) return;
-            for (int i = 0; i < steps; i++) Tick(1f / 60f);
+            const float dt = 1f / 60f;
+            for (int i = 0; i < steps; i++) Tick(dt, _rig.SampleAir(_rig.wind, _time + dt));
         }
 
         /// <summary>Steps the scarf simulation by <paramref name="dt"/> seconds and redraws the ribbons.</summary>
-        public void Tick(float dt)
+        internal void Tick(float dt, Vector2 air)
         {
-            if (_tails == null || _rig == null) return;
-            if (dt > 0f)
-            {
-                _time += dt;
-                float clampedDt = Mathf.Min(dt, 1f / 30f);
-                float windMag = !_rig.wind.IsCalm ? _rig.wind.At(_time, _rig.Bone(B.Chest).position.x).magnitude : 0f;
-                _wavePhase += clampedDt * (1f + Mathf.Clamp(windMag * 0.04f, 0f, 0.30f));
-                const int sub = 3;
-                float h = clampedDt / sub;
-                for (int s = 0; s < sub; s++) Step(h, s == 0);
-            }
-            Draw();
+            if (_tails == null || _rig == null || dt <= 0f) return;
+            _time += dt;
+            float clampedDt = Mathf.Min(dt, 1f / 30f);
+            float strength = Mathf.Clamp(air.magnitude, 0.3f, 1.35f);
+            _wavePhase += clampedDt * (1f + Mathf.Clamp(air.magnitude * 0.04f, 0f, 0.30f));
+            const int sub = 3;
+            float h = clampedDt / sub;
+            float tailwind = Mathf.Clamp01(air.x * _rig.facing / 1.5f);
+            for (int s = 0; s < sub; s++) Step(h, s == 0, air, strength, tailwind);
+            Draw(strength, tailwind);
         }
 
-        void LateUpdate()
-        {
-            if (_tails == null || _rig == null) return;
-            Tick(Time.deltaTime);
-        }
+        // Keep the first links behind the collar. A tailwind can carry the free ends forward below it.
+        static float Clearance(Tail t, int i, float tailwind) =>
+            0.03f + Mathf.Max(0, i - 3) * t.seg * tailwind;
 
-        void Step(float h, bool applyImpulse)
+        void Step(float h, bool applyImpulse, Vector2 air, float airStrength, float tailwind)
         {
             Transform chest = _rig.Bone(B.Chest);
-            Vector2 back = new Vector2(-_rig.facing, 0f);
             float damp = Mathf.Exp(-4.2f * h);
-            bool windy = !_rig.wind.IsCalm;
             bool hasImpulse = applyImpulse && _pendingImpulse.sqrMagnitude > 1e-6f;
             Vector2 imp = hasImpulse ? Vector2.ClampMagnitude(_pendingImpulse, 24f) : Vector2.zero;
             if (hasImpulse) _pendingImpulse = Vector2.zero;
@@ -153,9 +148,6 @@ namespace Kage
                 }
                 t.p[0] = anchor;
                 t.prev[0] = anchor;
-                Vector2 worldWind = windy ? _rig.wind.At(_time, anchor.x) : Vector2.zero;
-                // Scale wave energy with actual airflow so calm/Armory cards drape gently instead of flapping vertically
-                float airStrength = Mathf.Clamp((Mathf.Abs(wind) + worldWind.magnitude * 1.6f) / 8f, 0.25f, 1.35f);
                 for (int i = 1; i < N; i++)
                 {
                     float k = i / (float)(N - 1);
@@ -170,20 +162,15 @@ namespace Kage
                     float env = KMath.Smooth01(k / 0.45f) * (0.5f + 0.5f * k);
                     float flutter = (Mathf.Sin(_wavePhase * 1.25f - k * 5.2f + t.phase) * 1.15f
                                     + Mathf.Sin(_wavePhase * 2.05f - k * 8.4f + t.phase * 1.4f) * 0.22f) * airStrength;
-                    float gustWave = wind + (Mathf.PerlinNoise(_time * 0.22f, t.phase) * 1.6f
-                                    + Mathf.Cos(_wavePhase * 0.9f - k * 3.2f + t.phase) * 0.45f) * airStrength;
-                    Vector2 acc = new Vector2(0f, -3.4f) + back * gustWave + new Vector2(0f, flutter * env);
-                    if (windy)
-                    {
-                        Vector2 windAccel = new Vector2(worldWind.x, worldWind.y * 0.3f) * (1.2f + 1.8f * k);
-                        acc += Vector2.ClampMagnitude(windAccel, 90f);
-                    }
+                    float gustWave = DefaultWind + Mathf.PerlinNoise(_time * 0.22f, t.phase) * 1.6f
+                                    + Mathf.Cos(_wavePhase * 0.9f - k * 3.2f + t.phase) * 0.45f;
+                    Vector2 windAccel = new Vector2(air.x * gustWave, air.y * (0.36f + 0.54f * k));
+                    Vector2 acc = new Vector2(0f, -3.4f + flutter * env) + Vector2.ClampMagnitude(windAccel, 90f);
                     // air drag on the world velocity: the tails stream behind dashes and lift on a fall
                     acc += Vector2.ClampMagnitude(-vel / h * (1.4f + 2.6f * k), 45f);
                     t.p[i] += vel + acc * h * h;
                 }
                 float upright = Mathf.Clamp01(Vector2.Dot(((Vector2)chest.up).normalized, Vector2.up));
-                float seamLimitX = anchor.x + _rig.facing * 0.03f;
                 for (int it = 0; it < 6; it++)
                 {
                     t.p[0] = anchor;
@@ -201,9 +188,10 @@ namespace Kage
                     {
                         for (int i = 1; i < N; i++)
                         {
-                            if ((t.p[i].x - anchor.x) * _rig.facing > 0.03f)
+                            float limit = Clearance(t, i, tailwind);
+                            if ((t.p[i].x - anchor.x) * _rig.facing > limit)
                             {
-                                t.p[i].x = seamLimitX;
+                                t.p[i].x = anchor.x + _rig.facing * limit;
                                 if ((t.p[i].x - t.prev[i].x) * _rig.facing > 0f) t.prev[i].x = t.p[i].x;
                             }
                         }
@@ -213,12 +201,10 @@ namespace Kage
             }
         }
 
-        void Draw()
+        void Draw(float airStrength, float tailwind)
         {
             Color edge = _def.scarfEdge;
             Transform chest = _rig.Bone(B.Chest);
-            float windMag = !_rig.wind.IsCalm ? _rig.wind.At(_time, chest.position.x).magnitude : 0f;
-            float airStrength = Mathf.Clamp((Mathf.Abs(wind) + windMag * 1.6f) / 8f, 0.30f, 1.35f);
             float upright = Mathf.Clamp01(Vector2.Dot(((Vector2)chest.up).normalized, Vector2.up));
             float floor = groundY + 0.015f;
 
@@ -227,7 +213,6 @@ namespace Kage
                 // Layer a silky, slow unidirectional travelling S-wave along the ribbon normal so the scarf flows gracefully without pendulum bobbing
                 float tailLen = t.seg * (N - 1);
                 float waveScale = Mathf.Min(0.036f, tailLen * 0.048f) * airStrength;
-                float seamLimitX = t.p[0].x + _rig.facing * 0.03f;
                 t.drawn[0] = t.p[0];
                 for (int i = 1; i < N; i++)
                 {
@@ -240,7 +225,8 @@ namespace Kage
                     float sWave = (Mathf.Sin(_wavePhase * 1.45f - k * 7.2f + t.phase) * 0.82f
                                  + Mathf.Sin(_wavePhase * 2.35f - k * 11.6f + t.phase * 1.3f) * 0.18f) * waveScale * sEnv;
                     Vector2 q = t.p[i] + nrm * sWave;
-                    if (upright > 0.55f && (q.x - t.p[0].x) * _rig.facing > 0.03f) q.x = seamLimitX;
+                    float limit = Clearance(t, i, tailwind);
+                    if (upright > 0.55f && (q.x - t.p[0].x) * _rig.facing > limit) q.x = t.p[0].x + _rig.facing * limit;
                     if (q.y < floor) q.y = floor;
                     t.drawn[i] = q;
                 }
@@ -261,8 +247,8 @@ namespace Kage
                     Color body = Color.Lerp(backC, front, 0.5f + 0.5f * twist);
                     Color e = Color.Lerp(body, edge, twist > 0 ? 0.55f : 0.1f);
                     body.a *= alpha; e.a *= alpha;
-                    Vector3 l = transform.InverseTransformPoint(t.drawn[i] + _rig.PaintOffset + nrm * w * 0.5f);
-                    Vector3 rr = transform.InverseTransformPoint(t.drawn[i] + _rig.PaintOffset - nrm * w * 0.5f);
+                    Vector3 l = transform.InverseTransformPoint(t.drawn[i] + nrm * w * 0.5f);
+                    Vector3 rr = transform.InverseTransformPoint(t.drawn[i] - nrm * w * 0.5f);
                     r.Add(l, rr, e, body, k);
                 }
                 r.End();
