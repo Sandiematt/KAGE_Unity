@@ -395,6 +395,55 @@ namespace Kage.Tests
         // ------------------------------------------------------------------------------------------------ cloth
 
         [Test]
+        public void MemoryBladeCutMatchesItsSourceAndSharesTheSpriteJoints()
+        {
+            var cut = SvgRigData.Load(AkariPartSet.OutfitResource);
+            Assert.AreEqual(cut.hash, cut.InputHash(System.IO.Path.Combine(Application.dataPath, "..")));
+            using var a = new Lone("Akari SVG mounts");
+            foreach (var p in cut.parts)
+            {
+                var renderer = a.rs[p.name];
+                Assert.AreSame(a.Paint.PaintNode(p.bone.ToString()), renderer.transform.parent, p.name);
+                Assert.IsNotEmpty(cut.regions[p.region].polys, p.name);
+            }
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        public void NewPanelsStaySewnOnInWindAndFoldAtTheFloor(int phase)
+        {
+            using var a = new Lone("Akari wind");
+            a.fighter.rig = a.rig;
+            AkariFight.EnterPhase(a.fighter, phase);
+            var pieces = a.rig.def.parts.Where(p => p.soft == SoftKind.Flow && a.rs[p.name].gameObject.activeSelf).ToArray();
+            Assert.AreEqual(phase == 1 ? 4 : 6, pieces.Length);
+            Vector3[] Points(PartDef p) => a.rs[p.name].GetComponent<MeshFilter>().sharedMesh.vertices;
+            var bind = pieces.ToDictionary(p => p, Points);
+            var pinned = pieces.ToDictionary(p => p, p =>
+            {
+                var root = p.flowRoot - a.Head(p.bone.ToString());
+                return Enumerable.Range(0, bind[p].Length).OrderBy(i => Vector2.Distance(bind[p][i], root)).First();
+            });
+            a.rig.wind = Wind.Blowing(new Vector2(-3.5f, .3f), .9f, 53);
+            a.Step(PoseLib.Stance(), Vector2.zero, 60);
+            foreach (var p in pieces)
+            {
+                var now = Points(p);
+                Assert.Less(Vector3.Distance(now[pinned[p]], bind[p][pinned[p]]), .001f, p.name + " seam");
+                Assert.Greater(now.Zip(bind[p], Vector3.Distance).Max(), .005f, p.name + " catches wind");
+            }
+            a.rig.SetFacing(-1, true);
+            a.rig.SwingGust(new Vector2(5, -2));
+            a.rig.wind = Wind.Blowing(new Vector2(0, -5));
+            a.Step(PoseLib.Crouch(), Vector2.zero, 40);
+            foreach (var p in pieces)
+            {
+                Assert.That(Points(p).All(v => float.IsFinite(v.x) && float.IsFinite(v.y)), p.name);
+                Assert.GreaterOrEqual(Bottom(a.rs[p.name]), a.rig.groundY - .001f, p.name);
+            }
+        }
+
+        [Test]
         public void WindASwingGustAndABlowDeflectTheClothAboveTheFloor()
         {
             using var a = new Lone("Akari cloth");
@@ -613,7 +662,7 @@ namespace Kage.Tests
                 fight.AddGround();
                 var akari = fight.Spawn(CharacterCatalog.Get(Akari.Id), 1, new ScriptedInput());
                 var kage = fight.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
-                var context = fight.Build(); context.Begin();
+                var context = fight.Build(); context.SimulateVisuals = true; context.Begin();
                 akari.ResetForRound(4, -1); akari.BeginFight();
                 kage.ResetForRound(-7, 1); kage.BeginFight();
                 void Step(int frames) { for (int i = 0; i < frames; i++) fight.Loop.StepHeadless(); }

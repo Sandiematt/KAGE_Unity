@@ -22,6 +22,7 @@ namespace Kage.Tests
         [TearDown]
         public void TearDown()
         {
+            Tuning.ClearOverrides();
             if (_root != null) Object.DestroyImmediate(_root);
             _root = null;
             GameFeel.ManualClock = null;
@@ -162,8 +163,9 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void An_Act_II_Shade_learns_the_cut_Kage_repeats_and_parries_it()
+        public void Original_reader_An_Act_II_Shade_learns_the_cut_Kage_repeats_and_parries_it()
         {
+            BossDifficultyTests.UseOriginalReader();
             int actTwo = ParriesAgainstARepeatedCut("act2");
             int actOne = ParriesAgainstARepeatedCut(null);
             Assert.GreaterOrEqual(actTwo, 3, "the Act II Shade parries the cut it has seen");

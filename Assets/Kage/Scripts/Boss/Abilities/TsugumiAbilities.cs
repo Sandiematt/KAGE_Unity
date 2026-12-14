@@ -1,5 +1,6 @@
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 
 namespace Kage
 {
@@ -12,6 +13,7 @@ namespace Kage
         public const string FanTellCue = "VFX_Kage_CourierFanTell", FanCastCue = "VFX_Kage_CourierFanCast";
         public const string FanContactCue = "VFX_Kage_CourierFanContact";
         public const string StepTellCue = "VFX_Kage_CourierStepTell", StepCutCue = "VFX_Kage_CourierStepCut";
+        public const string StepArriveCue = "VFX_Kage_CourierStepArrive";
         public const string DashTellCue = "VFX_Kage_CourierDashTell", DashCutCue = "VFX_Kage_CourierDashCut";
         public const string RiseTellCue = "VFX_Kage_CourierRiseTell", RiseCutCue = "VFX_Kage_CourierRiseCut";
         public const string LungeTellCue = "VFX_Kage_CourierLungeTell", LungeCutCue = "VFX_Kage_CourierLungeCut";
@@ -20,7 +22,7 @@ namespace Kage
 
         public static readonly string[] CueIds =
         {
-            FanTellCue, FanCastCue, FanContactCue, StepTellCue, StepCutCue, DashTellCue, DashCutCue,
+            FanTellCue, FanCastCue, FanContactCue, StepTellCue, StepCutCue, StepArriveCue, DashTellCue, DashCutCue,
             RiseTellCue, RiseCutCue, LungeTellCue, LungeCutCue,
         };
 
@@ -30,8 +32,8 @@ namespace Kage
         static bool _registered;
 
         /// <summary>
-        /// Registers Tsugumi's cues (docs/act2-subbosses-vfx.md): the Courier's Fan glint and kunai trails, and the same glint on her other tells.
-        /// Contact is the combat look's (<see cref="TsugumiLook"/>), which a kunai's hit also reaches, so the fan's contact cue and the cut cues draw nothing.
+        /// Registers Tsugumi's cues (docs/act2-subbosses-vfx.md): the Courier's Fan glint and kunai trails; on her knife moves the same glint and
+        /// one arc per cut, and Courier Step's two smoke curls (its tell, and where she stops). Contact is the combat look's (<see cref="TsugumiLook"/>), which a kunai's hit also reaches, so the fan's contact cue and the cut cues draw nothing.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
@@ -39,7 +41,12 @@ namespace Kage
             EffectCues.Register(FanTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiFanGlint(a.owner));
             EffectCues.Register(FanCastCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKunaiTrail(p, a));
             EffectCues.Register(FanContactCue, Quiet);
-            EffectCues.Register(StepTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
+            EffectCues.Register(StepTellCue, (Vector2 p, in CueArgs a) =>
+            {
+                Vfx.I?.TsugumiKnifeGlint(a.owner, p, false);
+                Vfx.I?.TsugumiStepSmoke(a.owner, p);
+            });
+            EffectCues.Register(StepArriveCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiStepSmoke(a.owner, p));
             EffectCues.Register(DashTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
             EffectCues.Register(RiseTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
             EffectCues.Register(LungeTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, true));
@@ -55,13 +62,9 @@ namespace Kage
             if (_registered) return;
 
             var step = JsTables.BossAbility(StepId);
-            AbilityCatalog.Register(new AbilityDef
-            {
-                id = StepId, move = Step(Mathf.RoundToInt((float)step.Windup * 60f), Damage(step.Dmg)),
-                cooldownFrames = Mathf.RoundToInt((float)step.Cd * 60f),
-                range = Range(step.Range[0], step.Range[1]), chance = (float)step.Chance,
-                when = (self, target) => TsugumiStyle.Withdrawing(self, target),
-            });
+            var courier = Def(StepId, Step(Frames(step.Windup), Dmg(step.Dmg)));
+            courier.when = (self, target) => TsugumiStyle.Withdrawing(self, target);
+            AbilityCatalog.Register(courier);
             AbilityCatalog.Register(new AbilityDef
             {
                 id = FanId, move = Fan(), cooldownFrames = 360, range = Range(220, 560), chance = 0.55f,
@@ -73,8 +76,9 @@ namespace Kage
             });
             AbilityCatalog.Register(new AbilityDef
             {
-                id = RisingKnifeId, move = RisingKnife(), cooldownFrames = 90, range = new Vector2(0f, 1.55f), chance = 1f,
-                when = (_, target) => !target.Grounded,
+                id = RisingKnifeId, move = RisingKnife(), cooldownFrames = 90, range = new Vector2(0f, 1.55f),
+                chance = BossTuning.Current.risingKnifeGate ? BossTuning.Current.risingKnifeChance : 1f,
+                when = (_, target) => !target.Grounded && (!BossTuning.Current.risingKnifeGate || target.state is FState.Air or FState.Attack),
             });
             AbilityCatalog.Register(new AbilityDef
             {
@@ -84,9 +88,6 @@ namespace Kage
             ActTwoSubBossLadder.Tsugumi.Chain(FanId, DashCutId, LungeId);
             _registered = true;
         }
-
-        static int Damage(double js) => Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage);
-        static Vector2 Range(double near, double far) => new((float)JsUnits.PxToMetres(near), (float)JsUnits.PxToMetres(far));
 
         internal static Pose Stance(Pose p) => p.Dual().Hip(-0.035f, -0.14f, 4f).Chest(-11f).Head(8f).Feet(0.31f, -0.32f)
             .HandF(0.37f, 1.13f).Blade(21f).HandN(0.17f, 0.89f).BladeN(-26f);
@@ -115,7 +116,7 @@ namespace Kage
             id = id, speed = 11f, radius = 0.12f, lifeFrames = 55,
             hit = new HitWindow
             {
-                dmg = Damage(5), level = level, strikeVector = vector, kb = new Vector2(0.45f, 0f),
+                dmg = Dmg(5), level = level, strikeVector = vector, kb = new Vector2(0.45f, 0f),
                 stun = 10, hitstop = 3, postureMul = 0.5f,
             },
             bodyMesh = KunaiMesh,
@@ -155,7 +156,7 @@ namespace Kage
             .Move(tell + 1, tell + 24, 17f).NoPush(tell + 1, tell + 28).Invuln(tell + 1, tell + 8)
             .Hit(tell + 4, tell + 23, Both, damage, HitLevel.Mid, new Vector2(0.9f, 0f), stun: 16, radius: 0.15f)
             .Vector(StrikeVector.Mid)
-            .Cue(12, StepTellCue, sound: false).Cue(tell + 4, StepCutCue, sound: false).Sword();
+            .Cue(12, StepTellCue, sound: false).Cue(tell + 4, StepCutCue, sound: false).Cue(tell + 24, StepArriveCue, sound: false).Sword();
 
         static MoveDef DashCut() => new MoveDef(DashCutId, "Dash Cut", 43)
             .Key(12, Coil().HandF(0.06f, 1.16f).Blade(128f))
@@ -184,7 +185,7 @@ namespace Kage
             .Key(37, Cut().Hip(0.17f, -0.31f, -16f).HandF(0.68f, 0.96f).Blade(-14f))
             .Key(59, Ready(), Ease.InOutQuad)
             .Armour(19, 24).Move(22, 38, 13.8f)
-            .Hit(25, 39, Both, Damage(15), HitLevel.Mid, new Vector2(3.6f, 0.8f), stun: 22, heavy: true, radius: 0.18f)
+            .Hit(25, 39, Both, Dmg(15), HitLevel.Mid, new Vector2(3.6f, 0.8f), stun: 22, heavy: true, radius: 0.18f)
             .Vector(StrikeVector.Thrust)
             .Cue(10, LungeTellCue, sound: false).Cue(25, LungeCutCue, sound: false).Sword();
     }

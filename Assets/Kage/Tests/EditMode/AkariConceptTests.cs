@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
@@ -39,6 +40,7 @@ namespace Kage.Tests
             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
             var akari = b.Spawn(CharacterCatalog.Get(Akari.Id), 1, new ScriptedInput());
             var ctx = b.Build();
+            ctx.SimulateVisuals = true;
             ctx.Begin();
             kage.ResetForRound(-gap * 0.5f, 1f); kage.BeginFight();
             akari.ResetForRound(gap * 0.5f, -1f); akari.BeginFight();
@@ -136,14 +138,94 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_aura_builds_finite_meshes_through_every_phase_both_shifts_a_vanish_and_the_Requiem()
+        public void PhaseWindOutfitAndFrozenCopiesFollowTheSamePhaseIncludingRoundReset()
         {
-            var (b, kage, akari) = Fight();
+            var (b, kage, akari) = Fight(5f);
+            var parts = akari.rig.Renderers.ToDictionary(r => r.name);
+            var costume = SvgRigData.Load(AkariPartSet.OutfitResource).parts.Select(p => p.name).ToArray();
+            float previousWind = 0;
+            foreach (int phase in new[] { 0, 1, 2, 3, 0 })
+            {
+                akari.Phases.JumpTo(phase);
+                for (int i = 0; i < 60; i++) b.Loop.StepHeadless();
+                float wind = akari.rig.wind.steady.magnitude;
+                Assert.Greater(wind, 0f);
+                if (phase == 1 || phase == 2) Assert.Greater(wind, previousWind);
+                if (phase == 3) Assert.AreEqual(previousWind, wind);
+                previousWind = wind;
+                Assert.AreEqual(kage.rig.wind.steady, akari.rig.wind.steady);
+                akari.rig.SetVisible(false);
+                akari.rig.SetVisible(true);
+                Assert.AreEqual(phase == 0, parts[AkariPartSet.BudCrown].gameObject.activeSelf);
+                Assert.AreEqual(phase > 0, parts[AkariPartSet.Crown].gameObject.activeSelf);
+                Assert.AreEqual(phase == 1, parts["CrimsonSash"].gameObject.activeSelf);
+                Assert.AreEqual(phase >= 2, parts["PetalSilk"].gameObject.activeSelf);
+                var ghost = akari.rig.Snapshot(Color.white, 0);
+                try
+                {
+                    var names = ghost.GetComponentsInChildren<MeshRenderer>().Select(r => r.name).ToHashSet();
+                    foreach (string n in costume) Assert.AreEqual(parts[n].gameObject.activeSelf, names.Contains(n), n);
+                }
+                finally { Object.DestroyImmediate(ghost); }
+            }
+        }
+
+        GameObject BuildVfx()
+        {
             var vgo = new GameObject("AkariConceptVfx");
             vgo.transform.SetParent(_root.transform, false);
             var v = vgo.AddComponent<Vfx>();
             typeof(Vfx).GetMethod("Awake", Any).Invoke(v, null);
             Vfx.I = v;
+            return vgo;
+        }
+
+        [Test]
+        public void Crown_turns_on_a_stationary_pose_without_mirroring_on_a_facing_change()
+        {
+            var (_, _, akari) = Fight();
+            var vgo = BuildVfx();
+            var aura = AkariAura.Attach(akari, 1);
+            aura.Step(1f);
+            var mesh = vgo.transform.Find("AkariAura/AkariRingBackInk").GetComponent<MeshFilter>().sharedMesh;
+            var start = mesh.vertices;
+            Assert.IsNotEmpty(start);
+            akari.facing *= -1f;
+            aura.Step(0f);
+            CollectionAssert.AreEqual(start, mesh.vertices, "turning the fighter must not flip the orbit");
+            aura.Step(.25f);
+            var next = mesh.vertices;
+            Assert.AreEqual(start.Length, next.Length);
+            Assert.IsTrue(start.Zip(next, Vector3.Distance).Any(d => d > .1f), "ornaments travel around the crown at idle");
+        }
+
+        [TestCase(0), TestCase(1), TestCase(2), TestCase(3)]
+        public void Aura_reaches_beyond_the_body_below_warnings_and_clears_on_vanish_and_KO(int phase)
+        {
+            var (_, _, akari) = Fight();
+            var vgo = BuildVfx();
+            var aura = AkariAura.Attach(akari, phase);
+            aura.Step(1f);
+            var wake = vgo.transform.Find("AkariAura/AkariMantle").GetComponent<MeshFilter>().sharedMesh;
+            Assert.Greater(wake.bounds.size.x, 1.5f);
+            Assert.Greater(wake.bounds.size.y, 2f);
+            foreach (var layer in new[] { "AkariMantle", "AkariMantleInk", "AkariRingBackInk", "AkariRingBackEdge", "AkariFloorSigil" })
+                Assert.Less(vgo.transform.Find("AkariAura/" + layer).GetComponent<MeshRenderer>().sortingOrder, AkariInk.FloorOrder, layer);
+            AkariAura.Collapse(akari);
+            aura.Step(0f);
+            Assert.IsTrue(Ribbons(aura).All(r => r.mesh.vertexCount == 0));
+            aura.Step(.3f);
+            Assert.Positive(wake.vertexCount);
+            akari.health = 0f;
+            aura.Step(.65f);
+            Assert.IsTrue(Ribbons(aura).All(r => r.mesh.vertexCount == 0));
+        }
+
+        [Test]
+        public void The_aura_builds_finite_meshes_through_every_phase_both_shifts_a_vanish_and_the_Requiem()
+        {
+            var (b, kage, akari) = Fight();
+            var vgo = BuildVfx();
             var aura = AkariAura.Attach(akari, 0);
             Assert.IsNotNull(aura);
 
@@ -161,6 +243,11 @@ namespace Kage.Tests
             }
 
             Run(40);
+            var crown = vgo.transform.Find("AkariAura/AkariRingBackEdge").GetComponent<MeshFilter>().sharedMesh;
+            var petals = vgo.transform.Find("AkariAura/AkariMantleInk").GetComponent<MeshFilter>().sharedMesh;
+            int glint = crown.vertexCount;
+            Assert.Positive(glint, "phase I star");
+            Assert.Positive(petals.vertexCount, "phase I petals");
             var mask = vgo.transform.Find("AkariAura/AkariMaskInk").GetComponent<MeshFilter>().sharedMesh;
             var eyes = vgo.transform.Find("AkariAura/AkariMaskLight").GetComponent<MeshFilter>().sharedMesh;
             Assert.Zero(mask.vertexCount);
@@ -177,6 +264,8 @@ namespace Kage.Tests
             AkariAura.Shift(akari, 1);
             Run(80);
             Assert.AreEqual(1, aura.Phase);
+            int ring = crown.vertexCount;
+            Assert.Greater(ring, glint, "phase II blossom ring");
             Assert.Greater(aura.RingOpen, 0.9f, "the ring round her opens in II");
             Assert.AreEqual(0f, aura.Anger, "her eyes are not angry before the last two phases");
             AkariAura.Pulse(akari);
@@ -186,12 +275,15 @@ namespace Kage.Tests
             AkariAura.Collapse(akari);
             aura.Step(0f);
             Assert.Zero(eyes.vertexCount, "the eyes vanish with Akari");
+            Assert.Zero(crown.vertexCount);
+            Assert.Zero(petals.vertexCount);
             Run(30);
             akari.Phases.JumpTo(2);
             AkariAura.Attach(akari, 2);
             AkariAura.Shift(akari, 2);
             Run(80);
             Assert.Greater(aura.Anger, 0.9f, "her eyes turn angry in the Demon of Petals");
+            Assert.Greater(crown.vertexCount, ring, "phase III curling flames");
             Assert.Greater(mask.vertexCount, glimpse, "the entire mask emerges in III");
             int demon = mask.vertexCount;
             Assert.IsTrue(AkariAura.EyeAt(akari, out _), "her painted eye is found for the angry-eye overlay");

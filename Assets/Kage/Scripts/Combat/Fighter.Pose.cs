@@ -86,7 +86,8 @@ namespace Kage
             if (state == FState.KO || FallingPhysically)
             {
                 if (state == FState.KO) KoLandingJolt();
-                rig.Secondary(dt, Vector2.zero);
+                if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
+                else rig.Secondary(dt, Vector2.zero);
                 return;
             }
             float sf = stateFrame + alpha;
@@ -168,7 +169,8 @@ namespace Kage
             if (CharacterId == Garan.Id && WeaponId == "onikiri")
                 rig.SetSlung(IsAttacking && move.id.StartsWith("garan.", System.StringComparison.Ordinal));
             rig.Apply(_display);
-            rig.Secondary(dt, LogicVelocity);
+            if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
+            else rig.Secondary(dt, LogicVelocity);
             if (PresentsCombat) UpdateTrails();
         }
 

@@ -214,7 +214,7 @@ namespace Kage
             if (stepped) yield return StepShares[3];
             if (!road)
             {
-                Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel });
+                Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel, difficulty = save.difficulty });
                 Player.onKO += OnKO;
                 Foe.onKO += OnKO;
             }
@@ -238,7 +238,7 @@ namespace Kage
             if (road)
             {
                 _stats = new FightStatsRecorder(Fight.Events, Player, stretch: true);
-                Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: foeLevel);
+                Stretch = new StretchSession(Fight, fight, roadData, Player, foeLevel: foeLevel, difficulty: save.difficulty);
                 Road.Bind(Stretch);
                 Stretch.GateChanged += (i, closed) => _bystanders.OnGate((float)Stretch.Data.Encounters[i].Gate, closed);
                 Cam.SetBounds(Stretch);

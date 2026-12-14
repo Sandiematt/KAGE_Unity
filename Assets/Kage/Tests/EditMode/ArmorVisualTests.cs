@@ -141,10 +141,10 @@ namespace Kage.Tests
             }
         }
 
-        // ---------------------------------------------------------------- skeleton, scarf and coat behave as before
+        // ---------------------------------------------------------------- skeleton and scarf behave as before; the coat cloth follows the cut
 
         [Test]
-        public void ArmourNeverTouchesTheSkeletonHurtCirclesScarfRigOrCoatPatches()
+        public void ArmourNeverTouchesTheSkeletonHurtCirclesOrScarfRig()
         {
             var bare = Bare();
             foreach (var id in Drawn)
@@ -165,13 +165,42 @@ namespace Kage.Tests
                 Assert.IsTrue(d.scarf, id);
                 Assert.AreEqual(bare.scarfAnchorA, d.scarfAnchorA, id);
                 Assert.AreEqual(bare.scarfAnchorB, d.scarfAnchorB, id);
-                Assert.IsTrue(d.softCoat, id);
-                Assert.IsTrue(d.coatTail, id);
-                Assert.AreEqual(new[] { bare.coatF0, bare.coatF1, bare.coatB0, bare.coatB1, bare.tailF0, bare.tailF1, bare.tailB0, bare.tailB1 },
-                                new[] { d.coatF0, d.coatF1, d.coatB0, d.coatB1, d.tailF0, d.tailF1, d.tailB0, d.tailB1 }, id);
                 Assert.AreEqual(bare.hairCentre, d.hairCentre, id);
                 Assert.AreEqual(bare.fistLocal, d.fistLocal, id);
                 Assert.AreEqual(bare.hiltLocal, d.hiltLocal, id);
+            }
+        }
+
+        [Test]
+        public void ArmourPinsTheCoatClothToTheCoatPanelsItRecuts()
+        {
+            // ArmorVisuals.ReplaceCoatPanel trims the base coat under structured armour and moves the cloth ropes to the new
+            // waist and hem, so the simulation hangs from the cut that is drawn. A rope end keeps Kage's own anchor or sits on
+            // a corner of its panel's new outline, close to where his own coat hangs, with the waist above the hem.
+            var bare = Bare();
+            foreach (var id in Drawn)
+            {
+                var d = Kage(id);
+                Assert.IsTrue(d.softCoat, id);
+                Assert.IsTrue(d.coatTail, id);
+                var ropes = new (string panel, Vector2 waist, Vector2 hem, Vector2 ownWaist, Vector2 ownHem)[]
+                {
+                    ("Coat", d.coatF0, d.coatF1, bare.coatF0, bare.coatF1),
+                    ("Coat", d.coatB0, d.coatB1, bare.coatB0, bare.coatB1),
+                    ("Coat_Side", d.tailF0, d.tailF1, bare.tailF0, bare.tailF1),
+                    ("Coat_Back", d.tailB0, d.tailB1, bare.tailB0, bare.tailB1),
+                };
+                foreach (var (panel, waist, hem, ownWaist, ownHem) in ropes)
+                {
+                    var outline = d.parts.Single(p => p.name == panel).polys[1].pts;
+                    foreach (var (pin, own) in new[] { (waist, ownWaist), (hem, ownHem) })
+                    {
+                        if (pin == own) continue;
+                        Assert.IsTrue(outline.Any(v => (v - pin).sqrMagnitude < 1e-8f), $"{id}/{panel}: the rope end {pin} is not on the panel's outline");
+                        Assert.Less((pin - own).magnitude, 0.3f, $"{id}/{panel}: the rope end {pin} is far from Kage's own {own}");
+                    }
+                    Assert.Greater(waist.y - hem.y, 0.4f, $"{id}/{panel}: the waist {waist} must hang above the hem {hem}");
+                }
             }
         }
 

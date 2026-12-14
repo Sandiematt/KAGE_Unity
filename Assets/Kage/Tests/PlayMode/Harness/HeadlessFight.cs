@@ -30,7 +30,91 @@ namespace Kage.Tests
         public readonly ScriptedInput KageInput;
         public readonly ScriptedInput RoninInput;   // set for Foe.Scripted (falls back to the AI when its script ends)
         public readonly AIInputSource Ai;
-        readonly List<string> _frames = new();
+        readonly LazyFrames _frames = new();
+
+        struct FighterSnap
+        {
+            public string id, moveId;
+            public float x, y, hp;
+            public FState state;
+            public int moveFrame;
+        }
+
+        struct FrameSnap
+        {
+            public int frame, fighterStart, fighterCount;
+            public bool hasBag;
+            public float bagX, bagY, bagRot;
+            public string formatted;
+        }
+
+        sealed class LazyFrames : IReadOnlyList<string>
+        {
+            readonly List<FrameSnap> _snaps = new();
+            readonly List<FighterSnap> _fighters = new();
+            static readonly StringBuilder _sb = new(160);
+
+            public int Count => _snaps.Count;
+
+            public void Capture(FightContext ctx, PunchingBag bag)
+            {
+                var fs = ctx.Fighters;
+                int start = _fighters.Count;
+                for (int i = 0; i < fs.Count; i++)
+                {
+                    var f = fs[i];
+                    var p = f.Pos;
+                    _fighters.Add(new FighterSnap
+                    {
+                        id = f.FighterId, x = p.x, y = p.y, state = f.state,
+                        moveId = f.state == FState.Attack && f.move != null ? f.move.id : null,
+                        moveFrame = f.moveFrame, hp = f.health,
+                    });
+                }
+                var snap = new FrameSnap { frame = ctx.Clock.Frame - 1, fighterStart = start, fighterCount = fs.Count };
+                if (bag != null)
+                {
+                    var bp = bag.BagPosition;
+                    snap.hasBag = true; snap.bagX = bp.x; snap.bagY = bp.y; snap.bagRot = bag.BagRotation;
+                }
+                _snaps.Add(snap);
+            }
+
+            public string this[int index]
+            {
+                get
+                {
+                    var s = _snaps[index];
+                    if (s.formatted != null) return s.formatted;
+                    var ci = CultureInfo.InvariantCulture;
+                    _sb.Clear();
+                    _sb.Append(s.frame.ToString(ci));
+                    int end = s.fighterStart + s.fighterCount;
+                    for (int i = s.fighterStart; i < end; i++)
+                    {
+                        var f = _fighters[i];
+                        _sb.Append(' ').Append(f.id)
+                           .Append(' ').Append(f.x.ToString("0.00000", ci))
+                           .Append(' ').Append(f.y.ToString("0.00000", ci))
+                           .Append(' ').Append(f.state)
+                           .Append(' ').Append(f.moveId != null ? f.moveId + ":" + f.moveFrame : "-")
+                           .Append(" hp=").Append(f.hp.ToString("0.###", ci));
+                    }
+                    if (s.hasBag)
+                    {
+                        _sb.Append(" bag ").Append(s.bagX.ToString("0.00000", ci))
+                           .Append(' ').Append(s.bagY.ToString("0.00000", ci))
+                           .Append(' ').Append(s.bagRot.ToString("0.00000", ci));
+                    }
+                    s.formatted = _sb.ToString();
+                    _snaps[index] = s;
+                    return s.formatted;
+                }
+            }
+
+            public IEnumerator<string> GetEnumerator() { for (int i = 0; i < _snaps.Count; i++) yield return this[i]; }
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+        }
 
         /// <param name="foeDef">Who the foe is (default the Ronin's catalog entry), for example the heavy test dummy.</param>
         /// <param name="kageDef">Kage's character data (default his catalog entry), for example with a helmet equipped.</param>
@@ -76,7 +160,7 @@ namespace Kage.Tests
             for (int i = 0; i < frames; i++)
             {
                 Loop.StepHeadless();
-                _frames.Add(FrameLine());
+                _frames.Capture(Ctx, Bag);
             }
             return this;
         }
@@ -95,31 +179,6 @@ namespace Kage.Tests
 
         /// <summary>One line per frame: frame, then each body's position (5 decimals) and each fighter's state and move.</summary>
         public IReadOnlyList<string> Frames => _frames;
-
-        string FrameLine()
-        {
-            var ci = CultureInfo.InvariantCulture;
-            var sb = new StringBuilder();
-            sb.Append((Ctx.Clock.Frame - 1).ToString(ci));
-            foreach (var f in Ctx.Fighters)
-            {
-                var p = f.Pos;
-                sb.Append(' ').Append(f.FighterId)
-                  .Append(' ').Append(p.x.ToString("0.00000", ci))
-                  .Append(' ').Append(p.y.ToString("0.00000", ci))
-                  .Append(' ').Append(f.state)
-                  .Append(' ').Append(f.state == FState.Attack && f.move != null ? f.move.id + ":" + f.moveFrame : "-")
-                  .Append(" hp=").Append(f.health.ToString("0.###", ci));
-            }
-            if (Bag != null)
-            {
-                var p = Bag.BagPosition;
-                sb.Append(" bag ").Append(p.x.ToString("0.00000", ci))
-                  .Append(' ').Append(p.y.ToString("0.00000", ci))
-                  .Append(' ').Append(Bag.BagRotation.ToString("0.00000", ci));
-            }
-            return sb.ToString();
-        }
 
         public void Dispose()
         {

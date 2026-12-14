@@ -62,13 +62,19 @@ namespace Kage
         /// a dash or getting up). This is what "attacking" means for the engagement rule's limit (SAN-83).
         /// </summary>
         public bool InAttackMove => state == FState.Attack && move != null &&
-                                    (move.hits.Count > 0 || move.isThrow || move.projectileFrame >= 0 || move.counterFrom >= 0);
+                                    (move.hits.Count > 0 || move.isThrow || move.HasProjectile || move.counterFrom >= 0);
 
         /// <summary>
         /// Committed to an attack: in an attack move, in the rage art, or with an attack button still buffered (it may start
         /// a move in the next frames). An engaged foe keeps its place while committed.
         /// </summary>
-        public bool CommittedToAttack => InAttackMove || state == FState.Ultimate || (_buffer != Btn.None && _bufferAge <= 10);
+        public bool CommittedToAttack => InAttackMove || state == FState.Ultimate || (_buffer != Btn.None && _bufferAge <= FairT.chainBuffer);
+
+        internal bool PendingBlow => state == FState.Ultimate ||
+            (_buffer != Btn.None && (FairT.queueInputs || _bufferAge <= FairT.chainBuffer)) ||
+            (IsAttacking && (move.then != null || _contactOf == move || move.isThrow || move.counterFrom >= 0 ||
+                move.HasProjectile || move.hazard != null || move.extraThrows.Count > 0 || move.extraHazards.Count > 0 ||
+                moveFrame < LastActiveFrame(move)));
 
         /// <summary>
         /// Input phase: a foe the engagement manager hasn't engaged can't attack, so its attack buttons are dropped
@@ -76,7 +82,8 @@ namespace Kage
         /// </summary>
         void HoldBackIfWaiting(ref FrameInput inp)
         {
-            if (ctx == null || ctx.Engagement.MayAttack(this)) return;
+            if (ctx == null || !(inp.p || inp.k || inp.s || inp.x || inp.ability > 0)) return;
+            if (ctx.Engagement.TryAttack(this)) return;
             inp.p = inp.k = inp.s = inp.x = false;
             inp.ability = 0;                 // an ability is an attack (SAN-95)
         }

@@ -3,8 +3,9 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Akari's look: her side-profile PSB rig (<see cref="AkariPsbRig"/>, the owner's parts sheet layered into <c>Art/Akari/Akari.psb</c>),
-    /// one textured mesh per layer drawn and skinned by <see cref="AkariPsbMotion"/>, and her two Crimson Blossom war fans
+    /// Akari wears the Memory Blade SVG cut on her side-profile SpriteSkin joints. The painted base, cloth chains and
+    /// fan sockets come from <see cref="AkariPsbRig"/>. The SVG locks and panels use the same flow fields as Raikon.
+    /// <see cref="AkariPsbMotion"/> poses both sets of parts and her two Crimson Blossom war fans
     /// (<see cref="AkariFans"/>) in the PSB's fan sockets: the far fan between the far forearm's drape and the far fist, the near fan between
     /// the near drape and the near fist, so each hand closes over its own fan's sticks. The gameplay skeleton is the shared one, untouched.
     /// <para>The web game's layered SVG cut (<see cref="Resource"/>, <see cref="AkariMotion"/>) is kept as <see cref="BuildSvg"/> for its
@@ -13,10 +14,20 @@ namespace Kage
     public sealed class AkariPartSet : IPartSet
     {
         public const string Resource = "Art/SvgRig/Akari";
+        public const string OutfitResource = "Art/SvgRig/AkariMemory";
         public string Id => Akari.Id;
         /// <summary>The HDR multiplier on her glowing eye (the PSB's Eye layer).</summary>
         public const float EyeGlow = 1.8f;
         public const string Crown = "AkariCrown";
+        public const string BudCrown = "BudCrown";
+
+        // The pin in each SVG map is the sewn end, in the sheet's pixel coordinates.
+        static readonly System.Collections.Generic.Dictionary<string, Vector2> Ties = new()
+        {
+            ["LongLock"] = new(226, 31), ["SilkLock"] = new(493, 38),
+            ["RoseTrain"] = new(191, 350), ["WaveBrocade"] = new(34, 353),
+            ["PetalSilk"] = new(380, 348), ["CrimsonSash"] = new(630, 319), ["ObiTassel"] = new(133, 187),
+        };
 
         public RigDef Build(CharacterDef character) => BuildPsb();
 
@@ -25,7 +36,9 @@ namespace Kage
         {
             var rig = KageModel.Skeleton("AKARI");
             var psb = AkariPsbRig.Load();
-            new SvgRigStyle { body = AkariArt.Body, rim = AkariArt.Rim, far = AkariArt.Far }.Dress(rig);
+            var outfit = SvgRigData.Load(OutfitResource);
+            var style = AkariArt.Style(outfit);
+            style.Dress(rig);
             foreach (var layer in psb.Layers)
             {
                 bool eye = layer.name == "Eye";
@@ -43,11 +56,15 @@ namespace Kage
                     skinned = layer.skin.rigid < 0 || layer.category != null,
                 });
             }
-            rig.parts.Add(new PartDef
-            {
-                name = Crown, bone = B.Head, order = psb.Find("Head").order - 1, rim = false,
-                role = PartRole.Metal, color = AkariArt.Body, polys = AkariArt.Crown()
-            });
+            SvgRig.Build(rig, outfit, style, Ties);
+            // The lined brocade hangs lower than the split silk in a crosswind.
+            foreach (var part in rig.parts)
+                if (part.name is "WaveBrocade" or "RoseTrain")
+                {
+                    part.chainFeel.stiffRoot = .34f;
+                    part.chainFeel.drag *= .53f;
+                    part.chainFeel.breeze *= .74f;
+                }
             AkariFans.Add(rig, false, psb.FarFanOrder, AkariArt.Far, AkariArt.Body);
             AkariFans.Add(rig, true, psb.NearFanOrder, AkariArt.Far, AkariArt.Body);
             rig.createPainting = r => new AkariPsbMotion(r, psb);

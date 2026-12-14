@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -13,6 +15,92 @@ namespace Kage
         static Shader _shader;
         static Material _alpha, _additive, _softAdd, _softAlpha;
         static Texture2D _softDot;
+
+        public static readonly int PropColor = Shader.PropertyToID("_Color");
+        public static readonly int PropFlashColor = Shader.PropertyToID("_FlashColor");
+        public static readonly int PropFlash = Shader.PropertyToID("_Flash");
+        static readonly int PropSrcBlend = Shader.PropertyToID("_SrcBlend");
+        static readonly int PropDstBlend = Shader.PropertyToID("_DstBlend");
+        static readonly int PropMainTex = Shader.PropertyToID("_MainTex");
+
+        [StructLayout(LayoutKind.Explicit)]
+        struct FloatBits { [FieldOffset(0)] public float f; [FieldOffset(0)] public uint u; }
+        static uint FBits(float v) => new FloatBits { f = v == 0f ? 0f : v }.u;
+
+        readonly struct MeshKey : IEquatable<MeshKey>
+        {
+            public readonly ulong h1, h2;
+            public readonly int count, tag;
+            public MeshKey(ulong h1, ulong h2, int count, int tag) { this.h1 = h1; this.h2 = h2; this.count = count; this.tag = tag; }
+            public bool Equals(MeshKey o) => h1 == o.h1 && h2 == o.h2 && count == o.count && tag == o.tag;
+            public override bool Equals(object o) => o is MeshKey k && Equals(k);
+            public override int GetHashCode() => (int)(h1 ^ (h1 >> 32) ^ (h2 * 31UL) ^ (uint)(count * 397 + tag));
+        }
+
+        readonly struct RefOffsetKey : IEquatable<RefOffsetKey>
+        {
+            public readonly object src;
+            public readonly uint ox, oy;
+            public RefOffsetKey(object src, Vector2 off) { this.src = src; ox = FBits(off.x); oy = FBits(off.y); }
+            public bool Equals(RefOffsetKey o) => ReferenceEquals(src, o.src) && ox == o.ox && oy == o.oy;
+            public override bool Equals(object o) => o is RefOffsetKey k && Equals(k);
+            public override int GetHashCode() => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(src) ^ (int)(ox * 397u ^ oy);
+        }
+
+        public sealed class MeshTemplate
+        {
+            public ulong id;
+            public Vector3[] verts;
+            public Color[] cols;
+            public Vector2[] uvs;
+            public int[] tris;
+            public Bounds bounds;
+            public IndexFormat indexFormat;
+            public Mesh sharedMesh;
+
+            public Mesh GetShared(string name)
+            {
+                if (sharedMesh != null) return sharedMesh;
+                sharedMesh = CreateMesh(name, dynamic: false);
+                return sharedMesh;
+            }
+
+            public Mesh CreateDynamic(string name) => CreateMesh(name, dynamic: true);
+
+            Mesh CreateMesh(string name, bool dynamic)
+            {
+                var m = new Mesh { name = name, indexFormat = indexFormat };
+                if (dynamic) m.MarkDynamic();
+                m.SetVertices(verts);
+                if (cols != null && cols.Length == verts.Length) m.SetColors(cols);
+                if (uvs != null && uvs.Length == verts.Length) m.SetUVs(0, uvs);
+                m.SetTriangles(tris, 0, calculateBounds: false);
+                m.bounds = bounds;
+                return m;
+            }
+        }
+
+        static readonly Dictionary<MeshKey, MeshTemplate> _tplByKey = new();
+        static readonly Dictionary<RefOffsetKey, MeshTemplate> _tplByRef = new();
+        static ulong _nextTemplateId = 1;
+
+        /// <summary>Destroys a Unity object safely in both PlayMode and EditMode.</summary>
+        public static void DestroySafe(UnityEngine.Object obj)
+        {
+            if (obj == null) return;
+            if (Application.isPlaying) UnityEngine.Object.Destroy(obj);
+            else UnityEngine.Object.DestroyImmediate(obj);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCaches()
+        {
+            _shader = null; _alpha = _additive = _softAdd = _softAlpha = null; _softDot = null;
+            _linear = -1;
+            _textured.Clear();
+            _tplByKey.Clear();
+            _tplByRef.Clear();
+        }
 
         static int _linear = -1;
         /// <summary>Colours are authored in sRGB; vertex colours must be linear in a linear-space project.</summary>
@@ -48,12 +136,12 @@ namespace Kage
         public static Material MakeMat(BlendMode src, BlendMode dst, string name, Texture tex)
         {
             var m = new Material(Shader) { name = name, renderQueue = 3000 };
-            if (m.HasProperty("_SrcBlend"))
+            if (m.HasProperty(PropSrcBlend))
             {
-                m.SetFloat("_SrcBlend", (float)src);
-                m.SetFloat("_DstBlend", (float)dst);
+                m.SetFloat(PropSrcBlend, (float)src);
+                m.SetFloat(PropDstBlend, (float)dst);
             }
-            if (tex != null && m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
+            if (tex != null && m.HasProperty(PropMainTex)) m.SetTexture(PropMainTex, tex);
             return m;
         }
 
@@ -126,9 +214,10 @@ namespace Kage
                 start = new int[w * h + 1];
                 items = new int[n];
                 var cellOf = new int[n];
-                for (int i = 0; i < n; i++) { cellOf[i] = Cell(pts[i].x, minX, inv, w) + Cell(pts[i].y, minY, inv, h) * w; start[cellOf[i] + 1]++; }
+                for (int i = 0; i < n; i++) { int c = Cell(pts[i].x, minX, inv, w) + Cell(pts[i].y, minY, inv, h) * w; cellOf[i] = c; start[c + 1]++; }
                 for (int c = 0; c < w * h; c++) start[c + 1] += start[c];
-                var fill = (int[])start.Clone();
+                var fill = new int[start.Length];
+                Array.Copy(start, fill, start.Length);
                 for (int i = 0; i < n; i++) items[fill[cellOf[i]]++] = i;
             }
 
@@ -158,49 +247,87 @@ namespace Kage
         /// <summary>Ear-clipping triangulation for simple (possibly concave) polygons.</summary>
         public static List<int> Triangulate(IList<Vector2> pts)
         {
-            var tris = new List<int>();
             int n = pts.Count;
+            var tris = new List<int>(n >= 3 ? (n - 2) * 3 : 0);
             if (n < 3) return tris;
-            var idx = new List<int>(n);
+            if (n == 3)
+            {
+                if (SignedArea(pts) > 0f) { tris.Add(0); tris.Add(1); tris.Add(2); }
+                else { tris.Add(2); tris.Add(1); tris.Add(0); }
+                return tris;
+            }
             bool ccw = SignedArea(pts) > 0f;
-            for (int i = 0; i < n; i++) idx.Add(ccw ? i : n - 1 - i);
-            // Each pass clips the first ear from the start of the ring, as it always has. Why a vertex is not an ear is remembered:
-            // its corner is not convex (holds until a neighbour is clipped), or a vertex of the ring lies in its triangle (holds
-            // while that vertex is in the ring, since the triangle is unchanged until a neighbour goes). So a pass only tests the
-            // clipped vertex's two neighbours and the vertices it was blocking, not every vertex again: the same triangles as the
-            // plain search, in O(n^2) instead of O(n^3). Raikon's traced rig (about 100k outline points) took 2.7 s the plain way.
-            // Whether a vertex lies in an ear is asked of a grid of the outline's points, so only the cells under the ear's box are
-            // looked at; the answer (some vertex left in the ring is in the triangle) is the plain scan's, so the triangles are too.
+            var prev = new int[n];
+            var next = new int[n];
+            int head;
+            if (ccw)
+            {
+                head = 0;
+                for (int i = 0; i < n; i++) { prev[i] = i == 0 ? n - 1 : i - 1; next[i] = i == n - 1 ? 0 : i + 1; }
+            }
+            else
+            {
+                head = n - 1;
+                for (int i = 0; i < n; i++) { prev[i] = i == n - 1 ? 0 : i + 1; next[i] = i == 0 ? n - 1 : i - 1; }
+            }
+
+            // Circular doubly-linked list gives O(1) ear removal while preserving the exact scan order from head,
+            // so the output triangles are index-for-index identical to the plain ear-clipping search.
             const int Unknown = -2, NotConvex = -1;
-            var grid = new PointGrid(pts);
             var why = new int[n];
             var gone = new bool[n];
             for (int i = 0; i < n; i++) why[i] = Unknown;
-            int guard = 0;
-            while (idx.Count > 3 && guard++ < 4000)
+            bool useGrid = n > 24;
+            PointGrid grid = useGrid ? new PointGrid(pts) : default;
+
+            int remaining = n, guard = 0;
+            while (remaining > 3 && guard++ < 4000)
             {
                 bool clipped = false;
-                int count = idx.Count;
-                for (int i = 0; i < count; i++)
+                int ib = head;
+                for (int step = 0; step < remaining; step++, ib = next[ib])
                 {
-                    int ib = idx[i];
                     int w = why[ib];
                     if (w == NotConvex || (w >= 0 && !gone[w])) continue;
-                    int ia = idx[(i + count - 1) % count], ic = idx[(i + 1) % count];
+                    int ia = prev[ib], ic = next[ib];
                     Vector2 a = pts[ia], b = pts[ib], c = pts[ic];
-                    if (Cross(b - a, c - b) <= 1e-9f) { why[ib] = NotConvex; continue; }
-                    int blocker = grid.FirstInside(pts, gone, ia, ib, ic);
+                    if ((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) <= 1e-9f) { why[ib] = NotConvex; continue; }
+                    int blocker = -1;
+                    if (useGrid)
+                    {
+                        blocker = grid.FirstInside(pts, gone, ia, ib, ic);
+                    }
+                    else
+                    {
+                        for (int p = next[ic]; p != ia; p = next[p])
+                        {
+                            if (InTri(pts[p], a, b, c)) { blocker = p; break; }
+                        }
+                    }
                     if (blocker >= 0) { why[ib] = blocker; continue; }
                     tris.Add(ia); tris.Add(ib); tris.Add(ic);
-                    idx.RemoveAt(i);
+                    next[ia] = ic;
+                    prev[ic] = ia;
+                    if (ib == head) head = ic;
+                    remaining--;
                     gone[ib] = true;
-                    why[ia] = why[ic] = Unknown;        // their corners are new triangles
+                    why[ia] = why[ic] = Unknown;
                     clipped = true;
                     break;
                 }
                 if (!clipped) break;
             }
-            for (int i = 1; i < idx.Count - 1; i++) { tris.Add(idx[0]); tris.Add(idx[i]); tris.Add(idx[i + 1]); }
+            if (remaining >= 3)
+            {
+                int cur = next[head];
+                int nxt = next[cur];
+                while (nxt != head)
+                {
+                    tris.Add(head); tris.Add(cur); tris.Add(nxt);
+                    cur = nxt;
+                    nxt = next[cur];
+                }
+            }
             return tris;
         }
 
@@ -224,56 +351,177 @@ namespace Kage
             return res;
         }
 
-        public static Mesh Poly(IList<Vector2> pts, Color col, string name = "poly")
+        static void Mix(ref ulong h1, ref ulong h2, uint v)
         {
-            var m = new Mesh { name = name };
-            var v = new Vector3[pts.Count];
-            var c = new Color[pts.Count];
-            Color lc = L(col);
-            for (int i = 0; i < pts.Count; i++) { v[i] = pts[i]; c[i] = lc; }
-            m.vertices = v;
-            m.colors = c;
-            m.SetTriangles(Triangulate(pts), 0);
-            m.RecalculateBounds();
-            return m;
+            h1 = (h1 ^ v) * 1099511628211UL;
+            h2 = (h2 + 0x9E3779B97F4A7C15UL) ^ ((ulong)v * 0xBF58476D1CE4E5B9UL);
+            h2 = (h2 << 13) | (h2 >> 51);
         }
 
-        /// <summary>Several polygons painted in list order into a single mesh (one draw call, stable overlap).</summary>
-        public static Mesh PolyMulti(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name = "multi")
+        static Bounds ComputeBounds(Vector3[] v)
         {
-            var v = new List<Vector3>();
-            var c = new List<Color>();
-            var t = new List<int>();
-            foreach (var (pts, col) in polys)
+            if (v.Length == 0) return default;
+            float x0 = v[0].x, x1 = x0, y0 = v[0].y, y1 = y0, z0 = v[0].z, z1 = z0;
+            for (int i = 1; i < v.Length; i++)
             {
+                var p = v[i];
+                if (p.x < x0) x0 = p.x; else if (p.x > x1) x1 = p.x;
+                if (p.y < y0) y0 = p.y; else if (p.y > y1) y1 = p.y;
+                if (p.z < z0) z0 = p.z; else if (p.z > z1) z1 = p.z;
+            }
+            var b = new Bounds();
+            b.SetMinMax(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1));
+            return b;
+        }
+
+        static MeshTemplate GetPolyTemplate(IList<Vector2> pts, Color col)
+        {
+            ulong h1 = 14695981039346656037UL, h2 = 0x517CC1B727220A95UL;
+            Color lc = L(col);
+            Mix(ref h1, ref h2, FBits(lc.r)); Mix(ref h1, ref h2, FBits(lc.g));
+            Mix(ref h1, ref h2, FBits(lc.b)); Mix(ref h1, ref h2, FBits(lc.a));
+            int n = pts.Count;
+            for (int i = 0; i < n; i++) { var p = pts[i]; Mix(ref h1, ref h2, FBits(p.x)); Mix(ref h1, ref h2, FBits(p.y)); }
+            var key = new MeshKey(h1, h2, n, 1);
+            if (_tplByKey.TryGetValue(key, out var tpl)) return tpl;
+
+            var v = new Vector3[n];
+            var c = new Color[n];
+            for (int i = 0; i < n; i++) { v[i] = pts[i]; c[i] = lc; }
+            var tri = Triangulate(pts);
+            tpl = new MeshTemplate
+            {
+                id = _nextTemplateId++,
+                verts = v, cols = c, tris = tri.ToArray(),
+                bounds = ComputeBounds(v),
+                indexFormat = n > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16,
+            };
+            _tplByKey[key] = tpl;
+            return tpl;
+        }
+
+        static MeshTemplate GetPolyMultiTemplate(IList<(Vector2[] pts, Color col)> polys, Vector2 offset)
+        {
+            var refKey = new RefOffsetKey(polys, offset);
+            if (_tplByRef.TryGetValue(refKey, out var byRef)) return byRef;
+
+            ulong h1 = 14695981039346656037UL, h2 = 0x243F6A8885A308D3UL;
+            Mix(ref h1, ref h2, FBits(offset.x)); Mix(ref h1, ref h2, FBits(offset.y));
+            int totalV = 0, totalT = 0;
+            for (int k = 0; k < polys.Count; k++)
+            {
+                var (pts, col) = polys[k];
                 if (pts == null || pts.Length < 3) continue;
-                int b = v.Count;
+                totalV += pts.Length;
+                totalT += (pts.Length - 2) * 3;
                 Color lc = L(col);
-                for (int i = 0; i < pts.Length; i++) { v.Add(pts[i] - offset); c.Add(lc); }
+                Mix(ref h1, ref h2, (uint)pts.Length);
+                Mix(ref h1, ref h2, FBits(lc.r)); Mix(ref h1, ref h2, FBits(lc.g));
+                Mix(ref h1, ref h2, FBits(lc.b)); Mix(ref h1, ref h2, FBits(lc.a));
+                for (int i = 0; i < pts.Length; i++) { var p = pts[i]; Mix(ref h1, ref h2, FBits(p.x)); Mix(ref h1, ref h2, FBits(p.y)); }
+            }
+            var key = new MeshKey(h1, h2, totalV, 2);
+            if (_tplByKey.TryGetValue(key, out var tpl))
+            {
+                _tplByRef[refKey] = tpl;
+                return tpl;
+            }
+
+            var v = new Vector3[totalV];
+            var c = new Color[totalV];
+            var t = new List<int>(totalT);
+            int vPos = 0;
+            for (int k = 0; k < polys.Count; k++)
+            {
+                var (pts, col) = polys[k];
+                if (pts == null || pts.Length < 3) continue;
+                int b = vPos;
+                Color lc = L(col);
+                for (int i = 0; i < pts.Length; i++)
+                {
+                    v[vPos] = new Vector3(pts[i].x - offset.x, pts[i].y - offset.y, 0f);
+                    c[vPos] = lc;
+                    vPos++;
+                }
                 var tri = Triangulate(pts);
                 for (int i = 0; i < tri.Count; i++) t.Add(b + tri[i]);
             }
-            var m = new Mesh { name = name };
-            m.SetVertices(v);
-            m.SetColors(c);
-            m.SetTriangles(t, 0);
-            m.RecalculateBounds();
-            return m;
+            tpl = new MeshTemplate
+            {
+                id = _nextTemplateId++,
+                verts = v, cols = c, tris = t.ToArray(),
+                bounds = ComputeBounds(v),
+                indexFormat = totalV > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16,
+            };
+            _tplByKey[key] = tpl;
+            _tplByRef[refKey] = tpl;
+            return tpl;
+        }
+
+        static MeshTemplate GetShiftedTemplate(Mesh src, Vector2 by)
+        {
+            var refKey = new RefOffsetKey(src, by);
+            if (_tplByRef.TryGetValue(refKey, out var tpl)) return tpl;
+            var v = src.vertices;
+            for (int i = 0; i < v.Length; i++) v[i] += (Vector3)by;
+            var uv = src.uv;
+            tpl = new MeshTemplate
+            {
+                id = _nextTemplateId++,
+                verts = v,
+                cols = src.colors,
+                uvs = uv != null && uv.Length == v.Length ? uv : null,
+                tris = src.triangles,
+                bounds = ComputeBounds(v),
+                indexFormat = src.indexFormat,
+            };
+            _tplByRef[refKey] = tpl;
+            return tpl;
+        }
+
+        public static Mesh Poly(IList<Vector2> pts, Color col, string name = "poly") =>
+            GetPolyTemplate(pts, col).CreateDynamic(name);
+
+        /// <summary>Cached immutable mesh for a rigid polygon part (shared across spawns, never mutated or destroyed per instance).</summary>
+        public static Mesh PolyShared(IList<Vector2> pts, Color col, string name = "poly") =>
+            GetPolyTemplate(pts, col).GetShared(name);
+
+        /// <summary>Per-instance dynamic mesh cloned from the cached triangulated template (zero triangulation on repeat spawns).</summary>
+        public static Mesh PolyDynamic(IList<Vector2> pts, Color col, string name, out ulong templateId)
+        {
+            var tpl = GetPolyTemplate(pts, col);
+            templateId = tpl.id;
+            return tpl.CreateDynamic(name);
+        }
+
+        /// <summary>Several polygons painted in list order into a single mesh (one draw call, stable overlap).</summary>
+        public static Mesh PolyMulti(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name = "multi") =>
+            GetPolyMultiTemplate(polys, offset).CreateDynamic(name);
+
+        /// <summary>Cached immutable mesh for a rigid multi-polygon part (shared across spawns, zero triangulation or allocation on repeat).</summary>
+        public static Mesh PolyMultiShared(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name = "multi") =>
+            GetPolyMultiTemplate(polys, offset).GetShared(name);
+
+        /// <summary>Per-instance dynamic multi-polygon mesh cloned from the cached template (returns templateId for soft-body bind caching).</summary>
+        public static Mesh PolyMultiDynamic(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name, out ulong templateId)
+        {
+            var tpl = GetPolyMultiTemplate(polys, offset);
+            templateId = tpl.id;
+            return tpl.CreateDynamic(name);
         }
 
         /// <summary>A copy of a mesh moved by <paramref name="by"/> (a part's bind-space mesh made relative to its bone).</summary>
-        public static Mesh Shifted(Mesh src, Vector2 by, string name)
+        public static Mesh Shifted(Mesh src, Vector2 by, string name) =>
+            GetShiftedTemplate(src, by).CreateDynamic(name);
+
+        public static Mesh ShiftedShared(Mesh src, Vector2 by, string name) =>
+            GetShiftedTemplate(src, by).GetShared(name);
+
+        public static Mesh ShiftedDynamic(Mesh src, Vector2 by, string name, out ulong templateId)
         {
-            var v = src.vertices;
-            for (int i = 0; i < v.Length; i++) v[i] += (Vector3)by;
-            var m = new Mesh { name = name, indexFormat = src.indexFormat };
-            m.SetVertices(v);
-            m.SetColors(src.colors);
-            var uv = src.uv;
-            if (uv.Length == v.Length) m.SetUVs(0, uv);   // a painted (textured) part keeps its UVs
-            m.SetTriangles(src.triangles, 0);
-            m.RecalculateBounds();
-            return m;
+            var tpl = GetShiftedTemplate(src, by);
+            templateId = tpl.id;
+            return tpl.CreateDynamic(name);
         }
 
         /// <summary>Polygon with a vertical colour gradient (bottom → top) in mesh space.</summary>
@@ -352,6 +600,37 @@ namespace Kage
             return m;
         }
 
+        /// <summary>Cached immutable star burst mesh for VFX contact flashes (zero per-hit mesh allocation).</summary>
+        public static Mesh StarShared(int points, float rOuter, float rInner, Color core, Color tip)
+        {
+            core = L(core); tip = L(tip);
+            ulong h1 = 14695981039346656037UL, h2 = 0x7F4A7C159E3779B9UL;
+            Mix(ref h1, ref h2, (uint)points);
+            Mix(ref h1, ref h2, FBits(rOuter)); Mix(ref h1, ref h2, FBits(rInner));
+            Mix(ref h1, ref h2, FBits(core.r)); Mix(ref h1, ref h2, FBits(core.g)); Mix(ref h1, ref h2, FBits(core.b)); Mix(ref h1, ref h2, FBits(core.a));
+            Mix(ref h1, ref h2, FBits(tip.r)); Mix(ref h1, ref h2, FBits(tip.g)); Mix(ref h1, ref h2, FBits(tip.b)); Mix(ref h1, ref h2, FBits(tip.a));
+            var key = new MeshKey(h1, h2, points, 3);
+            if (_tplByKey.TryGetValue(key, out var tpl)) return tpl.GetShared("star");
+            int n = points * 2;
+            var v = new Vector3[n + 2];
+            var cs = new Color[n + 2];
+            var t = new int[n * 3];
+            v[0] = Vector3.zero;
+            cs[0] = core;
+            Color mid = Color.Lerp(core, tip, 0.5f);
+            for (int i = 0; i <= n; i++)
+            {
+                float a = i / (float)n * Mathf.PI * 2f;
+                float r = (i % 2 == 0) ? rOuter : rInner;
+                v[i + 1] = new Vector3(Mathf.Cos(a) * r, Mathf.Sin(a) * r);
+                cs[i + 1] = i % 2 == 0 ? tip : mid;
+                if (i < n) { int k = i * 3; t[k] = 0; t[k + 1] = i + 1; t[k + 2] = i + 2; }
+            }
+            tpl = new MeshTemplate { id = _nextTemplateId++, verts = v, cols = cs, tris = t, bounds = ComputeBounds(v) };
+            _tplByKey[key] = tpl;
+            return tpl.GetShared("star");
+        }
+
         /// <summary>A star burst used for contact flashes.</summary>
         public static Mesh Star(int points, float rOuter, float rInner, Color core, Color tip)
         {
@@ -410,6 +689,7 @@ namespace Kage
         readonly List<Vector2> _uv = new();
         readonly List<int> _t = new();
         int _stripStart;
+        bool _hasGeo;
 
         public Ribbon(string name, Transform parent, Material mat, int order)
         {
@@ -449,6 +729,14 @@ namespace Kage
 
         public void End()
         {
+            if (_v.Count == 0)
+            {
+                if (!_hasGeo) return;
+                _hasGeo = false;
+                mesh.Clear();
+                return;
+            }
+            _hasGeo = true;
             mesh.Clear();
             mesh.SetVertices(_v);
             mesh.SetColors(_c);

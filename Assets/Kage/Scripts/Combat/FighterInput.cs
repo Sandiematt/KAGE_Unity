@@ -47,8 +47,38 @@ namespace Kage
     public class PlayerInputSource : IInputSource
     {
         bool _p, _k, _s, _x, _tapL, _tapR, _jump, _dash, _guard;
-        float _lastLeft = -9f, _lastRight = -9f;
-        int _prevDx;
+        int _prevDx, _inputFrame;
+        TapHistory _left, _right;
+
+        struct TapHistory
+        {
+            int? _lastFrame;
+            float? _lastTime;
+
+            public bool Press(int frame)
+            {
+                var t = Tuning.Get<LocomotionTuning>();
+                if (t.gameFrameTaps)
+                {
+                    bool paired = _lastFrame.HasValue && frame - _lastFrame.Value <= t.doubleTapFrames;
+                    _lastFrame = frame;
+                    return paired;
+                }
+
+                float now = Time.unscaledTime;
+                bool legacyPair = _lastTime.HasValue && now - _lastTime.Value < t.legacyTapSeconds;
+                _lastTime = now;
+                return legacyPair;
+            }
+        }
+
+        internal void ResetTaps()
+        {
+            if (!Tuning.Get<LocomotionTuning>().gameFrameTaps) return;
+            _left = _right = default;
+            _tapL = _tapR = false;
+            _inputFrame = 0;
+        }
 
         public void Sample()
         {
@@ -64,9 +94,8 @@ namespace Kage
             int dx = ReadDx();
             if (dx != _prevDx && dx != 0)
             {
-                float now = Time.unscaledTime;
-                if (dx < 0) { if (now - _lastLeft < 0.26f) _tapL = true; _lastLeft = now; }
-                else { if (now - _lastRight < 0.26f) _tapR = true; _lastRight = now; }
+                if (dx < 0) _tapL |= _left.Press(_inputFrame);
+                else _tapR |= _right.Press(_inputFrame);
             }
             _prevDx = dx;
         }
@@ -105,6 +134,8 @@ namespace Kage
         {
             var kb = Keyboard.current;
             var gp = Gamepad.current;
+            // FightLoop polls only when this fighter advances. Sample can see multiple edges in between.
+            _inputFrame++;
             var f = new FrameInput
             {
                 dx = ReadDx(), dy = ReadDy(), p = _p, k = _k, s = _s, x = _x, tapLeft2 = _tapL, tapRight2 = _tapR,

@@ -4,25 +4,28 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Tsugumi, the Memory Courier (Act II sub-boss I). One motif, the <b>Courier's Fan</b> (docs/act2-subbosses-vfx.md): a small rose-gold glint
-    /// at her throwing hand that swells into each release, and a short rose-gold trail on each kunai. The high, mid and low throws read by order and
-    /// height alone: each glint builds where the hand will let go, each trail stays at its kunai's height, and the low kunai also draws a faint line
-    /// on the floor under it. Her other tells borrow the same glint; contacts are a small rose-gold nick. Nothing of Akari's.
+    /// Tsugumi, the Memory Courier (Act II sub-boss I): <b>sealed glass</b> (docs/act2-subbosses-vfx.md). She carries stored memories sealed in glass,
+    /// and her light is the light of the soul vials on her hat: sakura pink with a porcelain core, rose-gold sparks. The Courier's Fan glint builds at
+    /// her throwing hand into each release and every kunai trails a short pink streak; the high, mid and low throws read by order and height alone, and
+    /// the low kunai also marks the floor. Her knife cuts each leave one thin pink arc, and Courier Step curls wine-coloured smoke at her feet where she
+    /// leaves and again where she stops (her tip's "second puff"). A heavy hit cracks two tiny pink glass chips off the contact. Nothing of Akari's.
     /// </summary>
     public partial class Vfx
     {
-        public static readonly Color TsugumiGlintCore = KMath.Hex("#FFF3E8");
-        public static readonly Color TsugumiGlint = KMath.Hex("#F0C2A4");      // rose-gold, lit
-        public static readonly Color TsugumiGlintDeep = KMath.Hex("#C98E72");  // rose-gold, in shadow
+        public static readonly Color TsugumiGlintCore = TsugumiPalette.Hot;      // porcelain, the glass's hot core
+        public static readonly Color TsugumiGlint = TsugumiPalette.Eye;          // soul-vial pink, lit
+        public static readonly Color TsugumiGlintDeep = TsugumiPalette.Accent;   // soul-vial pink
+        public static readonly Color TsugumiSpark = TsugumiPalette.RoseGold;     // her rose-gold filigree (sparks burn at 2.6: drawn at under half alpha)
+        public static readonly Color TsugumiSmoke = KMath.Hex("#7A4A5C").WithA(0.45f); // wine silk gone to ash: mid-value, so it reads on dark and light stages
 
         const float KunaiTrailLength = 0.42f;    // the three kunai leave 10 and 17 frames apart (1.8 m and 3.1 m at 11 m/s): the trails never meet
 
         // =========================================================================================== Courier's Fan
 
         /// <summary>
-        /// Courier's Fan, from its tell frame: a rose-gold glint rides the throwing hand and builds into each release, from the tell for the first
-        /// kunai and over the last 8 frames for the next two, then goes out on the release frame as the kunai's own trail takes over. The release frames
-        /// come from the move (<see cref="MoveDef.projectileFrame"/>, <see cref="MoveDef.extraThrows"/>).
+        /// Courier's Fan, from its tell frame: a pink glint rides the throwing hand and builds into each release, from the tell for the first kunai and
+        /// over the last 8 frames for the next two, then goes out on the release frame as the kunai's own trail takes over. The release frames come
+        /// from the move (<see cref="MoveDef.projectileFrame"/>, <see cref="MoveDef.extraThrows"/>).
         /// </summary>
         public void TsugumiFanGlint(Fighter f)
         {
@@ -48,15 +51,15 @@ namespace Kage
                 if (k <= 0.01f) return true;
                 Vector2 hand = f.rig.World(B.HandN, f.NearBladeBaseLocal);
                 float size = Mathf.Lerp(0.05f, 0.16f, k), rot = 14f + 22f * k;
-                GlintShape(rib, hand, size, rot, TsugumiGlint.WithA(0.75f * (0.4f + 0.6f * k)), TsugumiGlint.WithA(0f));
+                GlintShape(rib, hand, size, rot, TsugumiGlint.WithA(0.7f * (0.4f + 0.6f * k)), TsugumiGlintDeep.WithA(0f));
                 GlintShape(rib, hand, size * 0.45f, rot, TsugumiGlintCore.WithA(0.5f + 0.5f * k), TsugumiGlintCore.WithA(0f));
                 return true;
             });
         }
 
         /// <summary>
-        /// One thrown kunai's trail (the fan's flight cue, riding the projectile): a short tapered rose-gold streak behind the grip with a pale core,
-        /// no longer than the distance flown. A <see cref="HitLevel.Low"/> kunai also draws a faint rose-gold line on the floor under its trail.
+        /// One thrown kunai's trail (the fan's flight cue, riding the projectile): a short tapered pink streak behind the grip with a porcelain core,
+        /// no longer than the distance flown. A <see cref="HitLevel.Low"/> kunai also draws a faint pink line on the floor under its trail.
         /// Ends on the frame the kunai is gone.
         /// </summary>
         public void TsugumiKunaiTrail(Vector2 pos, in CueArgs a)
@@ -78,67 +81,102 @@ namespace Kage
                 float len = Mathf.Min(KunaiTrailLength, Mathf.Max(0f, Mathf.Abs(head.x - spawn.x)));
                 if (len < 0.02f) return true;
                 Vector2 tail = head + back * len;
-                Streak(rib, tail, head, 0.026f, TsugumiGlint.WithA(0.7f));
-                Streak(rib, tail + back * (-len * 0.35f), head, 0.009f, TsugumiGlintCore.WithA(0.95f));
-                if (low) Streak(rib, new Vector2(tail.x, floor) + back * (len * 0.25f), new Vector2(head.x, floor), 0.008f, TsugumiGlintDeep.WithA(0.55f));
+                Streak(rib, tail, head, 0.024f, TsugumiGlintDeep.WithA(0.62f));
+                Streak(rib, tail + back * (-len * 0.35f), head, 0.008f, TsugumiGlintCore.WithA(0.95f));
+                if (low) Streak(rib, new Vector2(tail.x, floor) + back * (len * 0.25f), new Vector2(head.x, floor), 0.008f, TsugumiGlintDeep.WithA(0.45f));
                 return true;
             });
         }
 
-        // =========================================================================================== her other tells
+        // =========================================================================================== her knife
 
-        /// <summary>The same rose-gold glint, once, on the knife about to cut (Courier Step, Dash Cut, Rising Knife, Return to Sender).</summary>
+        /// <summary>
+        /// The tell of a knife move (Courier Step, Dash Cut, Rising Knife, Return to Sender): the pink glint, once, riding the knife about to cut (up to
+        /// nine frames, out before the knife turns into the blow), and one thin pink arc for each of the move's blows.
+        /// </summary>
         public void TsugumiKnifeGlint(Fighter f, Vector2 pos, bool heavy)
         {
-            Vector2 at = f != null && f.rig != null ? f.rig.World(B.Sword, f.BladeTipLocal * 0.8f) : pos + Vector2.up;
-            MotifGlint(at, heavy ? 0.17f : 0.13f, TsugumiGlint.WithA(0.75f), TsugumiGlintCore, heavy ? 0.2f : 0.16f);
+            var m = f != null ? f.move : null;
+            if (f == null || f.rig == null || m == null) return;
+            float from = f.MoveTime, to = from + 9f;
+            if (m.hits.Count > 0) to = Mathf.Min(to, m.hits[0].from - 3f);
+            BladeGlint(f, m, from, Mathf.Max(from + 3f, to), heavy ? 0.17f : 0.13f, TsugumiGlint.WithA(0.75f), TsugumiGlintCore, false, "TsugumiKnifeGlint");
+            CutArcs(f, TsugumiGlintDeep.WithA(0.9f), TsugumiGlintCore.WithA(0.95f), heavy ? 0.05f : 0.045f, 2f, 100f);
+        }
+
+        /// <summary>
+        /// Courier Step leaves (its tell, and again where she stops): a small curl of wine-coloured smoke at her feet with one pink vial mote, the
+        /// smoke her tip tells the player to watch for.
+        /// </summary>
+        public void TsugumiStepSmoke(Fighter f, Vector2 pos)
+        {
+            Vector2 feet = f != null && f.rig != null ? new Vector2(f.Pos.x, f.rig.groundY) : pos;
+            SmokeCurl(feet, f != null ? f.facing : 1f, TsugumiSmoke, TsugumiGlint.WithA(0.8f), 3, 1);
         }
 
         // =========================================================================================== contact & guard
 
-        /// <summary>A kunai or knife landed: a small rose-gold nick across the line of the blow and a few sparks along it.</summary>
+        /// <summary>
+        /// A kunai or knife landed: a small pink nick across the line of the blow, a porcelain glint and a few rose-gold sparks along it. A heavy hit
+        /// also cracks two tiny pink glass chips off the contact, a vial breaking.
+        /// </summary>
         public void TsugumiNick(Vector2 p, Vector2 dir, bool heavy)
         {
             Vector2 d = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
             Vector2 across = new(-d.y, d.x);
-            MotifGlint(p, heavy ? 0.22f : 0.16f, TsugumiGlint.WithA(0.8f), TsugumiGlintCore, heavy ? 0.12f : 0.1f);
-            Needle(p - across * 0.15f - d * 0.03f, p + across * 0.15f + d * 0.03f, 0.008f, TsugumiGlint, TsugumiGlintCore, 0.12f, 2.4f);
+            MotifGlint(p, heavy ? 0.22f : 0.16f, TsugumiGlint.WithA(0.75f), TsugumiGlintCore, heavy ? 0.12f : 0.1f);
+            Needle(p - across * 0.15f - d * 0.03f, p + across * 0.15f + d * 0.03f, 0.008f, TsugumiGlintDeep, TsugumiGlintCore, 0.12f, 2.2f);
             float ang = KMath.Ang(d);
             for (int i = 0; i < (heavy ? 5 : 3); i++)
-                Spark(p, KMath.Dir(ang + Random.Range(-35f, 35f)) * Random.Range(3f, 6f), TsugumiGlint, 0.02f, 0.18f);
+                Spark(p, KMath.Dir(ang + Random.Range(-35f, 35f)) * Random.Range(3f, 6f), TsugumiSpark.WithA(0.45f), 0.02f, 0.18f);
+            if (heavy)
+                for (int i = 0; i < 2; i++)
+                    Chip(p + across * Random.Range(-0.05f, 0.05f), KMath.Dir(ang + Random.Range(-40f, 40f)) * Random.Range(1.2f, 2.2f) + Vector2.up * 0.6f,
+                        TsugumiGlintDeep.WithA(0.85f), 0.028f, 0.38f);
         }
 
-        /// <summary>A kunai or knife was guarded: a pale glint on the guard and a few rose-gold sparks flicked back.</summary>
+        /// <summary>A kunai or knife was guarded: a porcelain glint on the guard and a few rose-gold sparks flicked back.</summary>
         public void TsugumiGuardFlick(Vector2 p, Vector2 dir)
         {
             Vector2 d = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
-            MotifGlint(p, 0.14f, TsugumiGlint.WithA(0.7f), Color.white, 0.09f);
+            MotifGlint(p, 0.14f, TsugumiGlint.WithA(0.65f), TsugumiGlintCore, 0.09f);
             float back = KMath.Ang(-d);
             for (int i = 0; i < 3; i++)
-                Spark(p, KMath.Dir(back + Random.Range(-50f, 50f)) * Random.Range(2.5f, 5f), TsugumiGlint, 0.018f, 0.16f);
+                Spark(p, KMath.Dir(back + Random.Range(-50f, 50f)) * Random.Range(2.5f, 5f), TsugumiSpark.WithA(0.45f), 0.018f, 0.16f);
         }
 
         // =========================================================================================== presence & phase 2
 
-        /// <summary>Between moves: nothing in Delivery; in Return to Sender, now and then one faint rose-gold mote off a memory vial on her hat.</summary>
+        /// <summary>The two soul vials hanging from her hat brim, in world space: one in front of the face, one behind.</summary>
+        static void TsugumiVials(Fighter f, out Vector2 front, out Vector2 back)
+        {
+            Vector2 head = f.rig.World(B.Head, Vector2.zero);
+            front = head + new Vector2(f.facing * 0.3f, 0.04f);
+            back = head + new Vector2(-f.facing * 0.3f, 0.04f);
+        }
+
+        /// <summary>Between moves: nothing in Delivery; in Return to Sender, now and then one faint pink mote rises off a memory vial on her hat.</summary>
         public void TsugumiAura(Fighter f, int level)
         {
             if (level < 1 || Random.value > 0.5f) return;
-            Vector2 head = f.rig.World(B.Head, Vector2.zero);
-            Vector2 vial = head + new Vector2(Random.value < 0.5f ? -0.3f : 0.3f, 0.04f);
-            Embers(vial, new Vector2(-f.facing * 0.15f, Random.Range(0.25f, 0.45f)), TsugumiGlint.WithA(0.7f), 0.026f, 0.5f);
+            TsugumiVials(f, out var front, out var back);
+            Vector2 vial = Random.value < 0.5f ? front : back;
+            Embers(vial, new Vector2(-f.facing * 0.15f, Random.Range(0.25f, 0.45f)), TsugumiGlint.WithA(0.65f), 0.026f, 0.5f);
         }
 
-        /// <summary>Return to Sender begins: one rose-gold ring off her chest and a glint at the throwing hand.</summary>
+        /// <summary>Return to Sender begins: one pink ring off her chest, a glint at the throwing hand, and a mote off each vial.</summary>
         public void TsugumiPhaseBurst(Fighter f)
         {
             Vector2 c = f.Pos + Vector2.up * 0.95f;
-            Ring(c, 0.1f, 0.9f, 0.035f, TsugumiGlint.WithA(0.8f), 0.32f, false, 1f, 2.2f);
-            MotifGlint(f.rig.World(B.HandN, f.NearBladeBaseLocal), 0.2f, TsugumiGlint.WithA(0.8f), TsugumiGlintCore, 0.24f);
+            Ring(c, 0.1f, 0.9f, 0.035f, TsugumiGlintDeep.WithA(0.75f), 0.32f, false, 1f, 2f);
+            MotifGlint(f.rig.World(B.HandN, f.NearBladeBaseLocal), 0.2f, TsugumiGlint.WithA(0.75f), TsugumiGlintCore, 0.24f);
+            TsugumiVials(f, out var front, out var back);
+            Embers(front, new Vector2(0f, 0.4f), TsugumiGlint.WithA(0.7f), 0.03f, 0.55f);
+            Embers(back, new Vector2(0f, 0.4f), TsugumiGlint.WithA(0.7f), 0.03f, 0.55f);
         }
     }
 
-    /// <summary>Tsugumi's combat look: small rose-gold nicks and guard flicks. Her moves open no trail window, so she has no blade trail of her own.</summary>
+    /// <summary>Tsugumi's combat look: small pink nicks and guard flicks. Her moves open no trail window; her knife cues draw their own arcs.</summary>
     public sealed class TsugumiLook : CombatLook
     {
         public override bool Hit(Fighter a, Vector2 p, Vector2 dir, HitWindow w, bool crit)

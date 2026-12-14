@@ -20,7 +20,7 @@ namespace Kage.Tests
 
         GameObject _root;
         SimulationMode2D _simMode;
-        readonly List<(AbilityDef a, System.Func<Fighter, float> chance)> _restore = new();
+        readonly List<(AbilityDef a, System.Func<Fighter, float> chance, float whiff)> _restore = new();
 
         [SetUp]
         public void SetUp() { _simMode = Physics2D.simulationMode; CharacterCatalog.Get(Raikon.Id); }
@@ -28,7 +28,7 @@ namespace Kage.Tests
         [TearDown]
         public void TearDown()
         {
-            foreach (var (a, chance) in _restore) a.chainChance = chance;
+            foreach (var (a, chance, whiff) in _restore) { a.chainChance = chance; a.whiffChainMul = whiff; }
             _restore.Clear();
             if (_root != null) Object.DestroyImmediate(_root);
             _root = null;
@@ -213,7 +213,8 @@ namespace Kage.Tests
             var (loop, _, kage, raikon) = Fight(-1.5f, 2.0f, ai);           // the kick whiffs: it ends ~3.1 m off, in the iaijutsu's band
             Assert.IsNotNull(ai.profile, "Raikon decides with the boss profile");
             var kick = AbilityCatalog.Get(RaikonAscendant.PommelKickId);
-            _restore.Add((kick, kick.chainChance));
+            _restore.Add((kick, kick.chainChance, kick.whiffChainMul));
+            kick.whiffChainMul = 1f;
             kick.chainChance = _ => 1f;                                       // follow it every time, for the test
             raikon.QueueForcedMove(RaikonAscendant.PommelKick);
             Run(loop, 2, () => kage.health = kage.maxHealth);
@@ -230,6 +231,7 @@ namespace Kage.Tests
             }
             Assert.GreaterOrEqual(flashAt, 0, $"Crimson Flash followed the kick (distance {Mathf.Abs(kage.Pos.x - raikon.Pos.x):0.00} m)");
             int beat = RaikonAscendant.ChainBeat(raikon);
+            if (BossTuning.Current.whiffOpenings) beat = Mathf.Max(beat, BossTuning.Current.whiffBeat);
             Assert.GreaterOrEqual(flashAt - endedAt, beat, "after the string's beat");
             Assert.LessOrEqual(flashAt - endedAt, beat + 4, "and straight after it");
         }

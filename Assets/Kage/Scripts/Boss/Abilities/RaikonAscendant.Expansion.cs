@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static Kage.BossAbility;
 using static Kage.PoseLib;
 
 namespace Kage

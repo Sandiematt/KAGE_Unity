@@ -137,8 +137,6 @@ namespace Kage
         readonly Pose _airA = new(), _airB = new();
         Pose _hurt;
         readonly List<(HitWindow, IHittable)> _hitLog = new();
-        Btn _buffer = Btn.None;
-        int _bufferAge = 99, _bufferDy, _bufferFwd;
         bool _guardHeld, _crouchHeld;
         float _gaitPhase, _gaitRate, _gaitDir = 1f, _runBlend, _walkHeld;
         int _airFrame, _jumpDir, _airJumpFrame = 99;
@@ -203,7 +201,7 @@ namespace Kage
             gameObject.layer = KageGame.LayerFighter;
 
             rb = gameObject.AddComponent<Rigidbody2D>();
-            rb.gravityScale = Gravity;
+            rb.gravityScale = MotionT.gravity;
             rb.constraints = RigidbodyConstraints2D.FreezeRotation;
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -240,6 +238,8 @@ namespace Kage
 
         public void ResetForRound(float x, float face)
         {
+            if (team == 0) ctx?.Engagement.ResetCoordination();
+            if (input is PlayerInputSource playerInput) playerInput.ResetTaps();
             rig?.ClearImpactPose();
             ClearStoryPose();
             StoryFacing = false;
@@ -252,7 +252,7 @@ namespace Kage
             rb.position = new Vector2(x, 0.02f);
             transform.position = new Vector3(x, 0.02f, 0f);
             rb.linearVelocity = Vector2.zero;
-            rb.gravityScale = Gravity;
+            rb.gravityScale = MotionT.gravity;
             _runBlend = 0f; _walkHeld = 0f; _dashCool = 0; _jumpBuf = _dashBuf = 99; _prevDy = 0;
             _airJumpUsed = _airDashUsed = false;
             health = maxHealth;
@@ -264,6 +264,9 @@ namespace Kage
             SetFacing(face, true);
             move = null;
             comboCount = 0;
+            if (FairT.queueInputs) _presses.Clear();
+            _landingLock = _pendingLanding = 0;
+            _comboHits = _comboBounces = 0;
             _juggle = 0;
             _hidden = false;
             rig.SetVisible(true);
@@ -297,7 +300,7 @@ namespace Kage
         public float Mass { get => rb.mass; set => rb.mass = value; }
         /// <summary>The legacy switch (combat.json): the old manual push and knockback that ignores mass.</summary>
         bool LegacyPhysics => ctx != null && ctx.LegacyHits;
-        public bool CanBeThrown => Grounded && (state == FState.Idle || state == FState.Walk || state == FState.Run || state == FState.Skid || state == FState.Crouch || state == FState.Blockstun || (state == FState.Attack && move != null && !move.isThrow && !move.Invulnerable(moveFrame)));
+        public bool CanBeThrown => Grounded && (state == FState.Idle || state == FState.Walk || state == FState.Run || state == FState.Skid || state == FState.Crouch || (state == FState.Blockstun && !FairT.protectBlockstun) || (state == FState.Attack && move != null && !move.isThrow && !BaseInvulnerable()));
         public bool IsAttacking => state == FState.Attack && move != null;
         /// <summary>True while dashing forward along the ground (routes Dash + S / Dash + P to each weapon's dash attack).</summary>
         public bool IsForwardDash => state == FState.Dash && !_dashAir && _dashDir > 0;
@@ -313,6 +316,9 @@ namespace Kage
             if (s != FState.Attack) { move = null; rig.SetSwordFront(false); }
             _start.CopyFrom(_display);
             _start.Normalize();
+            if (s is not (FState.Hitstun or FState.Launched or FState.Down))
+                _comboHits = _comboBounces = 0;
+            if (s is not (FState.Attack or FState.Air or FState.Dash)) _pendingLanding = 0;
             state = s;
             stateFrame = 0;
             _recoverAt = -1;        // a stagger's early way out belongs to the stagger that set it (Fighter.Parry.cs)
@@ -325,6 +331,7 @@ namespace Kage
         internal KageAudio CombatAudio => ctx?.Audio ?? KageGame.I?.Audio;
         bool Headless => ctx != null && ctx.Clock.Manual;
         bool Ready => def != null && moves != null && rig != null && rig.def != null;   // false mid hot-reload: KageGame rebuilds the scene
+        static CombatTuning CombatT => Tuning.Get<CombatTuning>();
         FrameInput _inp;
         internal bool DashInputActive { get; private set; }
 
@@ -339,8 +346,10 @@ namespace Kage
         {
             _inp = default;
             DashInputActive = false;
+            _techInput = false;
             if (!Ready || state == FState.KO) return;
             if (controlEnabled && input != null) _inp = input.Poll(this);
+            _techInput = !IsBound && ((_inp.p && _inp.k) || (_inp.guard && _inp.dx * facing > 0));
             DashInputActive = _inp.dashHeld || _inp.dash;
             HoldBackIfWaiting(ref _inp);     // only engaged foes attack (SAN-83, Fighter.Targets.cs)
         }
@@ -357,7 +366,7 @@ namespace Kage
             StatusTick(ref inp);     // poison, and a lotus bind that holds the fighter and eats its input (Fighter.Status.cs)
             if (state == FState.KO) return;
             stateFrame++;
-            _bufferAge++;
+            AgeBuffer();
             TurnTick();
             FlowTick();
             if (inp.p) Buffer(Btn.P, inp);
@@ -366,14 +375,14 @@ namespace Kage
             if (inp.x) Buffer(Btn.X, inp);
             // jump: an explicit press, or up going from released to held (AI / stick)
             _jumpBuf++;
-            _dashBuf++;
+            if (_dashCool <= 0 || !FairT.keepDashThroughCooldown) _dashBuf++;
             if (inp.jump || (inp.dy > 0 && _prevDy <= 0)) _jumpBuf = 0;
-            if (inp.dash) _dashBuf = 0;
+            if (inp.dash) { _dashBuf = 0; _dashForward = (int)(inp.dx * facing); }
             _prevDy = inp.dy;
             if (_dashCool > 0) _dashCool--;
 
             Vector2 v = rb.linearVelocity;
-            Grounded = rb.position.y < 0.045f && v.y <= 0.1f && rb.bodyType == RigidbodyType2D.Dynamic;
+            Grounded = rb.position.y < MotionT.groundHeight && v.y <= MotionT.groundRiseLimit && rb.bodyType == RigidbodyType2D.Dynamic;
             int fwd = Mathf.RoundToInt(Mathf.Sign(inp.dx) * (inp.dx != 0 ? 1 : 0) * facing);
             ReadGuard(inp);
             _crouchHeld = inp.dy < 0;
@@ -395,18 +404,18 @@ namespace Kage
                 case FState.Attack: AttackUpdate(inp, fwd); break;
                 case FState.Hitstun:
                     if (TryStaggerEscape(inp, fwd)) break;     // a parried blow's stagger: guard or dodge out of its end (Fighter.Parry.cs)
-                    rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, 11f * Time.fixedDeltaTime), v.y);
+                    rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, CombatT.hitstunDecel * Time.fixedDeltaTime), v.y);
                     if (--_stun <= 0) { _juggle = 0; SetState(FState.Idle); }
                     break;
                 case FState.Blockstun:
                     if (TryRiposte()) break;          // the weapon's iai counter cancels the guard (Fighter.Style.cs)
-                    rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, 9f * Time.fixedDeltaTime), v.y);
+                    rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, CombatT.blockstunDecel * Time.fixedDeltaTime), v.y);
                     if (--_stun <= 0) SetState(FState.Idle);
                     break;
                 case FState.Launched: LaunchedUpdate(); break;
                 case FState.Down:
-                    rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, 14f * Time.fixedDeltaTime), v.y);
-                    if (health > 0 && (stateFrame > 52 || (stateFrame > 16 && inp.Any)))
+                    rb.linearVelocity = new Vector2(Mathf.MoveTowards(v.x, 0f, CombatT.downDecel * Time.fixedDeltaTime), v.y);
+                    if (health > 0 && (stateFrame > CombatT.wakeFrames || (stateFrame > CombatT.quickWakeFrames && inp.Any)))
                     {
                         _juggle = 0;
                         StartMove(_liePose == _lieFront ? moves.getUpFront : moves.getUp);

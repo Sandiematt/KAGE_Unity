@@ -20,25 +20,41 @@ namespace Kage
     /// </summary>
     public static class Tuning
     {
-        static readonly Dictionary<Type, object> Cache = new();
-        static readonly Dictionary<Type, object> Overrides = new();
+        static int _cacheGen = 1;
+        static int _overrideGen = 1;
+
+        static class Slot<T> where T : class, new()
+        {
+            public static T Cached;
+            public static int CachedGen;
+            public static T Override;
+            public static int OverrideGen;
+        }
 
         public static T Get<T>() where T : class, new()
         {
-            if (Overrides.TryGetValue(typeof(T), out var o)) return (T)o;
-            if (Cache.TryGetValue(typeof(T), out var c)) return (T)c;
+            if (Slot<T>.OverrideGen == _overrideGen && Slot<T>.Override != null) return Slot<T>.Override;
+            if (Slot<T>.CachedGen == _cacheGen && Slot<T>.Cached != null) return Slot<T>.Cached;
             var value = Load<T>();
-            Cache[typeof(T)] = value;
+            Slot<T>.Cached = value;
+            Slot<T>.CachedGen = _cacheGen;
             return value;
         }
 
         /// <summary>Uses <paramref name="value"/> instead of the file until <see cref="ClearOverrides"/>.</summary>
-        public static void Override<T>(T value) where T : class, new() => Overrides[typeof(T)] = value;
+        public static void Override<T>(T value) where T : class, new()
+        {
+            Slot<T>.Override = value;
+            Slot<T>.OverrideGen = _overrideGen;
+        }
 
-        public static void ClearOverrides() => Overrides.Clear();
+        public static void ClearOverrides() => _overrideGen++;
 
         /// <summary>Forgets the cached files, so the next Get reads them again.</summary>
-        public static void Reload() => Cache.Clear();
+        public static void Reload() => _cacheGen++;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { _cacheGen++; _overrideGen++; }
 
         public static string FileOf(Type t)
         {

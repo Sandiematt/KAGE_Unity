@@ -26,8 +26,8 @@ namespace Kage
         /// </summary>
         public float runInBeyond;
 
-        /// <summary>The level every choice reads: the stage's <see cref="level"/> plus the character's <see cref="skill"/>, 0..1.</summary>
-        public float Level => Mathf.Clamp01(level + skill);
+        // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
+        public float Level => Scaled ? Mathf.Max(0f, level + skill + Mode.levelOffset) : Mathf.Clamp01(level + skill);
 
         /// <summary>
         /// Takes the character's AI knobs (ADR-0005): its <see cref="CharacterDef.aiProfile"/> (<see cref="AiProfiles"/>), <see cref="CharacterDef.attackRate"/>
@@ -37,10 +37,16 @@ namespace Kage
         {
             if (def == null) return;
             profile = AiProfiles.Get(def.aiProfile);
+            // Akari is authored in Unity and has no generated enemy row for TierOf.
+            _role = Rules.JsTables.AiRole(def.id == Akari.Id ? "boss" : Fighter.TierOf(def) switch
+            {
+                CombatTier.Boss => "boss", CombatTier.Sub => "sub", _ => "regular"
+            });
             attackRate = def.attackRate;
             skill = def.aiSkill;
             runInBeyond = def.runInBeyond;
-            parryRate = def.parryRate > 0f ? def.parryRate : (profile != null ? profile.parryRate : 0f);
+            _characterParryRate = def.parryRate;
+            parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
         }
 
@@ -55,6 +61,7 @@ namespace Kage
         /// With a <see cref="profile"/> (SAN-95) it is the chance per attack, the JS <c>parry</c> number, and it comes from the profile unless the character sets its own.
         /// </summary>
         public float parryRate;
+        float _characterParryRate;
         /// <summary>True while the guard being held is a parry attempt. A foe's parry only happens then (see Fighter.Parry.cs), so a plain guard that goes up by chance inside the window is only a block.</summary>
         public bool ParryAttempt { get; private set; }
         bool _parryTry;
@@ -79,16 +86,40 @@ namespace Kage
             _rng ??= self.ctx != null ? self.ctx.Random.Stream("ai/" + self.FighterId) : new FightRandom(1234);
             var opp = self.opponent;
             var o = new FrameInput();
-            if (opp == null) return o;
+            if (opp == null) { DropPattern(); return o; }
             WatchOpponent(opp);              // the read: which attacks the opponent keeps starting (AIInputSource.Profile.cs)
             float face = self.facing;
             float dist = Mathf.Abs(opp.Pos.x - self.Pos.x);
-            bool waiting = self.ctx != null && !self.ctx.Engagement.MayAttack(self);   // not engaged: no attacks (SAN-83)
+            var group = self.ctx?.Engagement;
+            bool waiting = group != null && !group.MayAttack(self);
             StyleWatch(self, opp, dist, waiting);    // a foe style's reader watches Kage and reads each new attack (AIInputSource.Style.cs)
+            CheckPattern(self, waiting);
+            if (UsesPatterns && _stance && self.PostureFill >= T.patternPosture)
+            {
+                _guardFrames = _stanceRepress = _parryWait = 0;
+                _stance = _parryTry = ParryAttempt = false;
+            }
 
             // knocked down: mash for a quick kip-up (a waiting foe gets up in its own time: a mashed button would attack)
             if (self.state == FState.Down) { if (!waiting && R() < 0.08f * Level) o.p = true; return o; }
             if (self.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.KO) { _plan.Clear(); _curLeft = 0; _parryTry = ParryAttempt = false; _stance = false; _stanceRepress = 0; DropChain(); return o; }
+
+            if (!passive && waiting && group.Coordinated && opp.IsAttacking &&
+                NextBlow(self, opp, dist, out _, out var level) && level != HitLevel.Unblockable)
+            {
+                DropGuard();
+                o.guard = true;
+                o.dy = level == HitLevel.Low ? -1 : 0;
+                return o;
+            }
+
+            // Reserve the opening before a reaction slot or ordinary decision can fill it.
+            if (!passive && !waiting && Profiled && !LegacyReplay && BossTuning.Current.whiffOpenings)
+            {
+                if (_polls < _whiffUntil) return o;
+                if (!self.IsAttacking && !_chainConnected && _chainFrom?.chain != null &&
+                    ChainStep(self, opp, dist, ref o)) return o;
+            }
 
             // it just parried: hold for its tier's beat, then answer (the wind-up shows a tell; AIInputSource.Profile.cs)
             if (!passive && !waiting) AnswerParry(self, dist);
@@ -100,32 +131,17 @@ namespace Kage
             if (!passive && !waiting && !self.Busy && _guardFrames <= 0)
             {
                 int slot = ReactiveAbility(self, dist);
-                if (slot > 0) { _plan.Clear(); _curLeft = 0; _comboLeft = 0; o.ability = slot; return o; }
+                if (slot > 0) { DropPattern(); _plan.Clear(); _curLeft = 0; _comboLeft = 0; o.ability = slot; return o; }
             }
 
-            // react to the opponent's technique: guard high/low (a profile answers once per attack on its own rates, AIInputSource.Profile.cs)
-            if (Profiled) { if (!passive) ReactProfiled(self, opp, dist); }
-            else if (!passive && _guardFrames <= 0 && opp.IsAttacking && opp.move != null && !self.IsAttacking && self.Grounded && !StyleOwnsBlow)
+            if (!passive)
             {
-                var m = opp.move;
-                int firstHit = 999; HitLevel lvl = HitLevel.Mid;
-                foreach (var w in m.hits) if (w.from >= opp.moveFrame && w.from < firstHit) { firstHit = w.from; lvl = w.level; }
-                float reach = m.swordFront ? 1.6f : 1.15f;
-                if (m.projectileFrame > 0) reach = 9f;
-                if (firstHit < 999 && dist < reach && R() < Mathf.Lerp(0.18f, 0.75f, Level))
-                {
-                    int ahead = firstHit - opp.moveFrame;
-                    _guardFrames = ahead + 10;
-                    _guardLow = lvl == HitLevel.Low;
-                    // a parry attempt holds the press back until the blow is half a window away (SAN-91); no extra roll when the rate is 0
-                    _parryTry = parryRate > 0f && lvl != HitLevel.Unblockable && R() < parryRate;
-                    _parryWait = _parryTry ? Mathf.Max(0, ahead - Tuning.Get<ParryTuning>().windowFrames / 2) : 0;
-                    _plan.Clear(); _curLeft = 0;
-                    if (lvl == HitLevel.Unblockable && R() < Level) { _guardFrames = 0; Backflip(Cornered(self, opp)); }
-                }
+                if (Profiled) ReactProfiled(self, opp, dist);
+                else ReactUnprofiled(self, opp, dist);
             }
             if (_guardFrames > 0)
             {
+                DropPattern();
                 _guardFrames--;
                 bool up = _parryWait <= 0;      // the same Guard input the player has; Down makes it a low guard
                 if (_stanceRepress > 0 && --_stanceRepress == 0) up = false;    // a stance parry: one frame down, then up again is the press
@@ -134,18 +150,40 @@ namespace Kage
                 o.dy = _guardLow ? -1 : 0;
                 ParryAttempt = _parryTry;
                 if (_guardFrames == 0) { _parryTry = false; ParryAttempt = false; _stance = false; _stanceRepress = 0; }
-                if (_guardFrames == 0 && self.state == FState.Blockstun && !waiting) Punish(dist);
+                if (_guardFrames == 0 && self.state == FState.Blockstun && !waiting) Punish(self, dist);
                 return o;
             }
             if (passive) return o;
-            if (waiting) return WaitTurn(self, opp, dist, o);
+            if (waiting)
+            {
+                if (!group.IsEngaged(self)) return WaitTurn(self, opp, dist, o);
+                _waited = true;
+                return o;
+            }
             if (_waited) { _waited = false; _plan.Clear(); _curLeft = 0; _think = 0; }   // just engaged: decide afresh
+
+            if (group != null && group.ShouldAnswer(self) && !self.Busy && self.Grounded)
+            {
+                DropPattern();
+                DropChain();
+                _plan.Clear();
+                _curLeft = _comboLeft = 0;
+                if (QuickPress(self, dist, out var button, out int forward))
+                {
+                    o.dx = (int)(forward * face);
+                    Press(ref o, button);
+                }
+                else o.dx = (int)face;
+                return o;
+            }
 
             // a boss string: straight from one ability into the next on the string's beat (AbilityDef.chain; Raikon's)
             if (Profiled && ChainStep(self, opp, dist, ref o)) return o;
 
             // a foe style's reactions, asked on every free frame (some styles can break off their own footwork)
-            if (Style != null && !self.Busy && StyleCanReact) StyleRules(self, opp, dist, everyFrame: true);
+            if (Style != null && !self.Busy && _pattern == null && StyleCanReact) StyleRules(self, opp, dist, everyFrame: true);
+            if (_pattern != null && _plan.Count != 0) DropPattern();
+            if (_pattern != null && FollowPattern(self, dist, ref o)) return o;
 
             // chase a launch: jump-cancel the launcher and follow with an air attack
             bool followUps = Style == null || Style.SharedFollowUps;
@@ -297,18 +335,19 @@ namespace Kage
         /// </summary>
         void Restrain(float dist)
         {
-            if (attackRate >= 1f || _plan.Count == 0) return;
-            bool attacks = false;
+            if (attackRate >= 1f || (_plan.Count == 0 && _pattern == null)) return;
+            bool attacks = _pattern != null;
             foreach (var st in _plan) if (st.btn != Btn.None) { attacks = true; break; }
             if (!attacks || R() < attackRate) return;
+            DropPattern();
             _plan.Clear();
-            Enqueue(dist > 1.25f ? 10 + N(12) : 30 + N(30), dist > 1.25f ? 1 : 0, 0, Btn.None);
+            Enqueue(dist > T.meleeReach ? 10 + N(12) : 30 + N(30), dist > T.meleeReach ? 1 : 0, 0, Btn.None);
         }
 
-        void Punish(float dist)
+        void Punish(Fighter self, float dist)
         {
             if (R() > PunishChance()) return;
-            QuickAttack(dist);
+            QuickAttack(self, dist);
         }
 
         void Decide(Fighter self, Fighter opp, float dist)
@@ -318,12 +357,12 @@ namespace Kage
             bool cornered = Cornered(self, opp);
             if (oppDown)
             {
-                if (dist < 1.0f && r < 0.5f) { Enqueue(2, 0, -1, Btn.P); return; }
-                if (dist > 1.3f) Enqueue(18 + N(12), 1, 0, Btn.None); else StepBack(18 + N(12), cornered);
+                if (dist < T.downReach && r < 0.5f) { Enqueue(2, 0, -1, Btn.P); return; }
+                if (dist > T.downApproach) Enqueue(18 + N(12), 1, 0, Btn.None); else StepBack(18 + N(12), cornered);
                 return;
             }
-            if (self.meter >= 35f && dist > 2.0f && r < 0.25f * Level + 0.05f && self.moves.Select(Btn.X, 0, 0, false, self)?.projectileFrame >= 0) { Enqueue(2, 0, 0, Btn.X); return; }     // the ranged Special (a family whose Special is a melee move, like the fists, never throws it at range)
-            if (dist > 2.2f)
+            if (self.meter >= T.specialMeter && dist > T.legacyShotRange && r < 0.25f * Level + 0.05f && self.moves.Select(Btn.X, 0, 0, false, self)?.HasProjectile == true) { Enqueue(2, 0, 0, Btn.X); return; }
+            if (dist > T.legacyFarRange)
             {
                 if (r < 0.62f) Enqueue(14 + N(16), 1, 0, Btn.None);
                 else if (r < 0.75f) { Enqueue(1, 1, 1, Btn.None); Enqueue(14, 1, 0, Btn.None); Enqueue(2, 0, 0, Btn.K); }
@@ -331,7 +370,7 @@ namespace Kage
                 else Enqueue(18, 0, 0, Btn.None);
                 return;
             }
-            if (dist > 1.25f)
+            if (dist > T.meleeReach)
             {
                 if (r < 0.35f) Enqueue(10 + N(10), 1, 0, Btn.None);
                 else if (r < 0.5f) Enqueue(2, 1, 0, Btn.S);                       // shadow step
@@ -341,7 +380,7 @@ namespace Kage
                 else Enqueue(14, 0, 0, Btn.None);
                 return;
             }
-            if (dist > 0.82f)
+            if (dist > T.closeReach)
             {
                 if (r < 0.2f) Enqueue(2, 0, 0, Btn.S);
                 else if (r < 0.38f) Enqueue(2, 0, 0, Btn.K);

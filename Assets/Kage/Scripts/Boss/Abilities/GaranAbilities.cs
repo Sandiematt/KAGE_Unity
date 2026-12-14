@@ -1,5 +1,6 @@
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 using static Kage.PoseLib;
 
 namespace Kage
@@ -73,44 +74,30 @@ namespace Kage
         public static MoveDef GedanComboMove, ShikoStompMove, BrokenPalmMove;
         public static HazardDef ShikoSparkLine;
 
-        static int Frames(double seconds) => Mathf.RoundToInt((float)(seconds * 60.0));
-        static float Metres(double px) => (float)JsUnits.PxToMetres(px);
-
-        public static double Windup => JsTables.Difficulty("normal").Windup * JsTables.AiRole("sub").Windup;
+        public static double Windup => JsTables.AiRole("sub").Windup;
         public static float UnityPerJsDamage => KatanaMoves.Build().jab.hits[0].dmg / (float)JsTables.Move("p1").Dmg;
 
-        static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * UnityPerJsDamage));
         static float PostureMul(double gb, double jsDmg) => (float)(gb / (jsDmg * GuardLeanPerDmg));
-
-        static AbilityDef Def(string id, MoveDef move)
-        {
-            var js = JsTables.BossAbility(id);
-            return new AbilityDef
-            {
-                id = id, move = move, cooldownFrames = Frames(js.Cd),
-                range = new Vector2(Metres(js.Range[0]), Metres(js.Range[1])), chance = (float)js.Chance,
-            };
-        }
 
         /// <summary>Registers Garan's abilities in the <see cref="AbilityCatalog"/> for build scale <paramref name="scale"/>. Idempotent.</summary>
         public static void Register(float scale)
         {
             RegisterCues();
-            AbilityCatalog.Register(Def(StormFistId, StormFist(JsTables.BossAbility(StormFistId), scale)));
-            AbilityCatalog.Register(Def(TsuppariId, Tsuppari()));
+            AbilityCatalog.Register(Def(StormFistId, StormFist(JsTables.BossAbility(StormFistId), scale), roleWindupBaked: true));
+            AbilityCatalog.Register(Def(TsuppariId, Tsuppari(), roleWindupBaked: true));
             AbilityCatalog.Register(Def(ChargeId, Charge()));
             var clinch = JsTables.FightStyle(Garan.Id).Strings;
             JsStyleString grab = null;
             foreach (var s in clinch) if (s.Seq.Length == 1 && s.Seq[0] == "grab") grab = s;
             AbilityCatalog.Register(new AbilityDef
             {
-                id = ClinchId, move = Clinch(Metres(grab.Range[1]), scale), cooldownFrames = 0,
+                id = ClinchId, move = Clinch(Metres(grab.Range[1]), scale), cooldownFrames = BossTuning.Current.clinchPressure ? BossTuning.Current.clinchCooldown : 0,
                 range = new Vector2(Metres(grab.Range[0]), Metres(grab.Range[1])), chance = ClinchChance,
-                when = (self, opp) => opp != null && opp.IsGuarding,
+                when = (self, opp) => opp != null && (opp.IsGuarding || (BossTuning.Current.clinchPressure && opp.CanBeThrown)),
             });
 
             BuildMartialKit();
-            System.Func<Fighter, Fighter, bool> whenOpen = (self, opp) => opp == null || !opp.IsGuarding;
+            System.Func<Fighter, Fighter, bool> whenOpen = (self, opp) => BossTuning.Current.clinchPressure || opp == null || !opp.IsGuarding;
             Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.22f, whenOpen);
             Reg(ShikoStompId, ShikoStompMove, 10.0f, 0.65f, 2.5f, 0.20f, whenOpen);
             Reg(BrokenPalmId, BrokenPalmMove, 9.5f, 0f, 1.75f, 0.22f, whenOpen);
@@ -134,11 +121,6 @@ namespace Kage
             t.Chain(StormFistId, FaultStepsId, ChargeId, GedanComboId);
             t.Chain(FaultStepsId, ChargeId, HammerDropId);
             t.Chain(BrokenPalmId, ChargeId, TsuppariId);
-        }
-
-        static void Reg(string id, MoveDef m, float cd, float near, float far, float chance, System.Func<Fighter, Fighter, bool> when = null)
-        {
-            AbilityCatalog.Register(new AbilityDef { id = id, move = m, cooldownFrames = Frames(cd), range = new Vector2(near, far), chance = chance, when = when });
         }
 
         static Pose P() => new Pose();

@@ -17,6 +17,11 @@ namespace Kage
         /// <summary>Punch, Kick, Weapon and plain Special, by direction (relative to facing) and context. Null = the press does nothing.</summary>
         public abstract MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self);
 
+        // Families without a standalone Special use their forward weapon technique
+        // as the on-hit finisher. This leaves their neutral button maps untouched.
+        public MoveDef CancelSpecial(Fighter self) =>
+            Select(Btn.X, 0, 0, false, self) ?? Select(Btn.S, 1, 0, false, self);
+
         /// <summary>A named ability move for foes and bosses (ADR-0008); null when the family has none.</summary>
         public virtual MoveDef Ability(string abilityId) => null;
 

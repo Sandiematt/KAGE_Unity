@@ -172,6 +172,10 @@ fists.crouchPunch total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 ar
 fists.fists.airSlam total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 7..30 pts=Fist+FistF r=0.13 dmg=10 lvl=Overhead kb=1.6,-2.2 stun=24 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=8 shake=0.22 posture=1 crit=False fixed=False
   fx 6..14 TrailFist
+fists.fists.fallingHammer total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 18..23 pts=Fist r=0.14 dmg=11 lvl=Overhead kb=1.2,-1.2 stun=24 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=5 shake=0.12 posture=1.45 crit=False fixed=False
+  move 12..18 v=1.8,0 setY=False
+  fx 12..23 TrailFist
 fists.fists.grapple total=78 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=2..43 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=True:9..-1/43/18 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 43..43 Dust
 fists.fists.grappleWhiff total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=2..9 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
@@ -181,10 +185,18 @@ fists.fists.haymaker total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..
   fx 12..21 TrailFist
   fx 15..15 Dust
 fists.fists.ironGuard total=36 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=5..26 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+fists.fists.lowHook total=23 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 7..11 pts=Fist r=0.14 dmg=5 lvl=Low kb=1.2,0 stun=15 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
+  move 5..7 v=1.8,0 setY=False
+  fx 5..11 TrailFist
 fists.fists.quake total=48 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 9..15 pts=Fist+FistF r=0.14 dmg=9 lvl=Low kb=1.4,3.6 stun=24 kd=True launch=False otg=True heavy=True sword=False breaks=False stop=8 shake=0.28 posture=1 crit=False fixed=False
   fx 10..10 Dust
   fx 10..10 Shockwave
+fists.fists.risingPalm total=32 cancel=999 jumpCancel=16 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 7..13 pts=Fist r=0.14 dmg=8 lvl=Mid kb=1.2,6.6 stun=28 kd=False launch=True otg=False heavy=True sword=False breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
+  move 0..7 v=1.8,0 setY=False
+  fx 5..13 TrailFist
 fists.fists.shadowPalm total=40 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=25 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 12..16 pts=Fist r=0.18 dmg=10 lvl=Mid kb=7,1.4 stun=26 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.3 posture=1.3 crit=False fixed=False
   move 8..14 v=1.6,0 setY=False

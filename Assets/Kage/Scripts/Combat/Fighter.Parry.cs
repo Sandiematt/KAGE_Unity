@@ -294,7 +294,7 @@ namespace Kage
         {
             if (_recoverAt < 0 || stateFrame < _recoverAt || !Grounded || health <= 0f || GuardBroken) return false;
             if (_guardHeld) { _juggle = 0; SetState(FState.Idle); return true; }
-            if (_dashBuf <= 4 && _dashCool <= 0) { _dashBuf = 99; _juggle = 0; StartDash(fwd < 0 ? -1 : 1, false); return true; }
+            if (TakeDash(fwd, out int dir)) { _juggle = 0; StartDash(dir, false); return true; }
             bool tapFwd = facing > 0 ? inp.tapRight2 : inp.tapLeft2;
             bool tapBack = facing > 0 ? inp.tapLeft2 : inp.tapRight2;
             if (tapBack && moves?.backflip != null) { _juggle = 0; StartMove(moves.backflip); return true; }
@@ -316,6 +316,11 @@ namespace Kage
         {
             if (_answerTellLeft <= 0 || isPlayer || m == null || m.hits.Count == 0) return;
             _answerTellLeft = 0;
+            AttackTell();
+        }
+
+        internal void AttackTell()
+        {
             var t = ParryT;
             Vector2 hand = rig != null ? (Vector2)rig.World(B.HandF, Vector2.zero) : Pos + Vector2.up;
             Vfx.I?.Glint(hand, t.foeParryTint);

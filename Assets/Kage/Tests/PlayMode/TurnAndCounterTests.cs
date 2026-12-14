@@ -161,6 +161,8 @@ namespace Kage.Tests
         [Test]
         public void The_first_clean_blow_on_a_foe_Kage_parried_is_a_counter_hit()
         {
+            // combo scaling (fairness.json comboLimits) would also trim the follow-up blow; this test is about the counter alone
+            Tuning.Override(new FairnessTuning { comboLimits = false });
             var f = Still(1.2f);
             var foe = f.Foes[0];
             f.KageInput.Add(1200, buttons: "G");
@@ -193,6 +195,8 @@ namespace Kage.Tests
         [Test]
         public void A_counter_hit_stuns_longer_and_takes_more_posture()
         {
+            // the plain case's light tap makes its blow a combo's second hit, which combo scaling would trim; compare the counter alone
+            Tuning.Override(new FairnessTuning { comboLimits = false });
             int stun = 0, plainStun = 0;
             float posture = 0f, plainPosture = 0f;
             foreach (bool counter in new[] { true, false })

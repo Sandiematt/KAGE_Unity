@@ -10,10 +10,21 @@ namespace Kage
     /// </summary>
     public class HairField
     {
+        sealed class HairBind
+        {
+            public Vector3[] baseVerts;
+            public float[] w, phi, dist;
+            public Bounds restBounds;
+        }
+        static readonly Dictionary<(ulong, int, int, int), HairBind> _hairCache = new();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetHairCache() => _hairCache.Clear();
+
         readonly Mesh _mesh;
         readonly Vector3[] _base, _out;
         readonly float[] _w, _phi, _dist;
         readonly Vector2 _c;
+        readonly Bounds _restBounds;
         float _lag, _lagVel, _time, _wavePhase;
         float _tipBend, _tipVelocity;
         public bool HasLongLocks { get; }
@@ -30,41 +41,48 @@ namespace Kage
         /// <param name="outerRadius">radius where hair reaches full weight</param>
         /// <param name="faceMinDeg">start of rigid face/neck sector in degrees</param>
         /// <param name="faceMaxDeg">end of rigid face/neck sector in degrees</param>
-        public HairField(Mesh mesh, Vector2 centre, float innerRadius = 0.1f, float outerRadius = 0.31f, float faceMinDeg = -150f, float faceMaxDeg = 8f, float trailLength = 0f)
+        public HairField(Mesh mesh, Vector2 centre, float innerRadius = 0.1f, float outerRadius = 0.31f, float faceMinDeg = -150f, float faceMaxDeg = 8f, float trailLength = 0f, ulong templateId = 0)
         {
             HasLongLocks = trailLength > 0f;
             _mesh = mesh;
             _mesh.MarkDynamic();
             _c = centre;
-            _base = mesh.vertices;
-            _out = new Vector3[_base.Length];
-            _w = new float[_base.Length];
-            _phi = new float[_base.Length];
-            _dist = new float[_base.Length];
 
-            float feather = 20f;
-            for (int i = 0; i < _base.Length; i++)
+            HairBind hb = null;
+            var key = (templateId, System.BitConverter.SingleToInt32Bits(centre.x), System.BitConverter.SingleToInt32Bits(centre.y), System.BitConverter.SingleToInt32Bits(trailLength));
+            if (templateId != 0) _hairCache.TryGetValue(key, out hb);
+            if (hb == null)
             {
-                Vector2 d = (Vector2)_base[i] - _c;
-                float dist = d.magnitude;
-                float phi = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
-                // face + neck sector stays rigid
-                float mask = 1f;
-                if (phi > faceMinDeg && phi < faceMaxDeg)
+                var baseVerts = mesh.vertices;
+                var w = new float[baseVerts.Length];
+                var phiArr = new float[baseVerts.Length];
+                var distArr = new float[baseVerts.Length];
+                float feather = 20f;
+                for (int i = 0; i < baseVerts.Length; i++)
                 {
-                    if (phi < faceMinDeg + feather) mask = Mathf.InverseLerp(faceMinDeg + feather, faceMinDeg, phi);
-                    else if (phi > faceMaxDeg - feather) mask = Mathf.InverseLerp(faceMaxDeg - feather, faceMaxDeg, phi);
-                    else mask = 0f;
+                    Vector2 d = (Vector2)baseVerts[i] - _c;
+                    float dist = d.magnitude;
+                    float phi = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+                    float mask = 1f;
+                    if (phi > faceMinDeg && phi < faceMaxDeg)
+                    {
+                        if (phi < faceMinDeg + feather) mask = Mathf.InverseLerp(faceMinDeg + feather, faceMinDeg, phi);
+                        else if (phi > faceMaxDeg - feather) mask = Mathf.InverseLerp(faceMaxDeg - feather, faceMaxDeg, phi);
+                        else mask = 0f;
+                    }
+                    float wd = KMath.Smooth01(Mathf.InverseLerp(innerRadius, outerRadius, dist));
+                    w[i] = HasLongLocks
+                        ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.10f, trailLength, -d.x))
+                        : wd * mask;
+                    phiArr[i] = phi * Mathf.Deg2Rad;
+                    distArr[i] = dist;
                 }
-                float wd = KMath.Smooth01(Mathf.InverseLerp(innerRadius, outerRadius, dist));
-                // The flowing cut includes the face in the same mesh. Anchor the entire skull and
-                // weight locks by distance behind the nape, including tips that hang below the neck.
-                _w[i] = HasLongLocks
-                    ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.10f, trailLength, -d.x))
-                    : wd * mask;
-                _phi[i] = phi * Mathf.Deg2Rad;
-                _dist[i] = dist;
+                hb = new HairBind { baseVerts = baseVerts, w = w, phi = phiArr, dist = distArr, restBounds = mesh.bounds };
+                if (templateId != 0) _hairCache[key] = hb;
             }
+            _base = hb.baseVerts;
+            _out = new Vector3[_base.Length];
+            _w = hb.w; _phi = hb.phi; _dist = hb.dist; _restBounds = hb.restBounds;
         }
 
         /// <summary>
@@ -150,31 +168,42 @@ namespace Kage
             float gust = (Mathf.PerlinNoise(_time * 0.22f, 3.7f) - 0.5f) * 3.0f * windBoost;
             float amp = wind * windBoost;
             float flowingAmplitude = Mathf.Lerp(.45f, 5.5f, Mathf.Clamp01(air.magnitude / 5f));
-            for (int i = 0; i < _base.Length; i++)
+            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+            int n = _base.Length;
+            float cx = _c.x, cy = _c.y, tx = _trail.x, ty = _trail.y;
+            float wp1 = _wavePhase * 1.25f, wp2 = _wavePhase * 2.05f, wpLong = _wavePhase * 2.8f, amp2 = amp * 0.18f;
+            for (int i = 0; i < n; i++)
             {
                 float w = _w[i];
-                if (w <= 0.0005f) { _out[i] = _base[i]; continue; }
-                float bend;
-                if (HasLongLocks)
-                {
-                    // Phase moves down the length; upper and lower locks catch a gust slightly apart.
-                    float phase = _wavePhase * 2.8f - _dist[i] * 6f + (_base[i].y - _c.y) * 3f;
-                    float ripple = Mathf.Sin(phase) + .24f * Mathf.Sin(phase * 1.8f + .6f);
-                    bend = Mathf.Lerp(_lag, _tipBend, w) + ripple * flowingAmplitude;
-                }
+                float ox, oy;
+                if (w <= 0.0005f) { ox = _base[i].x; oy = _base[i].y; }
                 else
                 {
-                    float wave = Mathf.Sin(_wavePhase * 1.25f + _phi[i] * 1.6f - _dist[i] * 5.2f) * amp
-                               + Mathf.Sin(_wavePhase * 2.05f + _phi[i] * 2.6f - _dist[i] * 8.4f) * amp * 0.18f;
-                    bend = _lag + gust + wave;
+                    float bend;
+                    if (HasLongLocks)
+                    {
+                        float phase = wpLong - _dist[i] * 6f + (_base[i].y - cy) * 3f;
+                        float ripple = Mathf.Sin(phase) + .24f * Mathf.Sin(phase * 1.8f + .6f);
+                        bend = Mathf.Lerp(_lag, _tipBend, w) + ripple * flowingAmplitude;
+                    }
+                    else
+                    {
+                        float wave = Mathf.Sin(wp1 + _phi[i] * 1.6f - _dist[i] * 5.2f) * amp
+                                   + Mathf.Sin(wp2 + _phi[i] * 2.6f - _dist[i] * 8.4f) * amp2;
+                        bend = _lag + gust + wave;
+                    }
+                    float ang = bend * w * Mathf.Deg2Rad;
+                    float cs = Mathf.Cos(ang), sn = Mathf.Sin(ang);
+                    float dx = _base[i].x - cx, dy = _base[i].y - cy, w2 = w * w;
+                    ox = cx + dx * cs - dy * sn + tx * w2;
+                    oy = cy + dx * sn + dy * cs + ty * w2;
                 }
-                float ang = bend * w * Mathf.Deg2Rad;
-                float cs = Mathf.Cos(ang), sn = Mathf.Sin(ang);
-                float dx = _base[i].x - _c.x, dy = _base[i].y - _c.y;
-                _out[i] = new Vector3(_c.x + dx * cs - dy * sn + _trail.x * w * w, _c.y + dx * sn + dy * cs + _trail.y * w * w, 0f);
+                _out[i] = new Vector3(ox, oy, 0f);
+                if (ox < minX) minX = ox; if (ox > maxX) maxX = ox;
+                if (oy < minY) minY = oy; if (oy > maxY) maxY = oy;
             }
-            _mesh.vertices = _out;
-            _mesh.RecalculateBounds();
+            _mesh.SetVertices(_out);
+            if (n > 0) { var b = new Bounds(); b.SetMinMax(new Vector3(minX, minY, 0f), new Vector3(maxX, maxY, 0f)); _mesh.bounds = b; }
         }
 
         static bool IsFinite(float f) => !float.IsNaN(f) && !float.IsInfinity(f);
@@ -187,8 +216,8 @@ namespace Kage
             if (HasLongLocks)
             {
                 _time = 0f;
-                _mesh.vertices = _base;
-                _mesh.RecalculateBounds();
+                _mesh.SetVertices(_base);
+                _mesh.bounds = _restBounds;
             }
             _trail = _trailVel = Vector2.zero;
             _pendingImpulse = Vector2.zero;
@@ -220,6 +249,10 @@ namespace Kage
         readonly Vector2[] _restF = new Vector2[N], _restB = new Vector2[N];
         readonly Vector2[] _f = new Vector2[N], _b = new Vector2[N], _pf = new Vector2[N], _pb = new Vector2[N];
         readonly Vector2[] _lf = new Vector2[N], _lb = new Vector2[N];
+        readonly Vector2[] _targetF = new Vector2[N], _targetB = new Vector2[N];
+        static readonly Dictionary<(ulong, int, int, int, int), (float[] u, float[] t)> _coatBindCache = new();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCoatCache() => _coatBindCache.Clear();
         float _segF, _segB, _windFreedom;
         readonly float[] _width = new float[N];
         float _time;
@@ -271,12 +304,22 @@ namespace Kage
         }
 
         /// <summary>Binds a mesh (vertices in hips-local rest space) to the patch.</summary>
-        public void Bind(Mesh mesh)
+        public void Bind(Mesh mesh, ulong templateId = 0)
         {
             mesh.MarkDynamic();
+            Vector2 f0 = _restF[0], f1 = _restF[N - 1], b0 = _restB[0], b1 = _restB[N - 1];
+            var key = (templateId,
+                System.BitConverter.SingleToInt32Bits(f0.x) ^ System.BitConverter.SingleToInt32Bits(f0.y),
+                System.BitConverter.SingleToInt32Bits(f1.x) ^ System.BitConverter.SingleToInt32Bits(f1.y),
+                System.BitConverter.SingleToInt32Bits(b0.x) ^ System.BitConverter.SingleToInt32Bits(b0.y),
+                System.BitConverter.SingleToInt32Bits(b1.x) ^ System.BitConverter.SingleToInt32Bits(b1.y));
+            if (templateId != 0 && _coatBindCache.TryGetValue(key, out var cached))
+            {
+                _meshes.Add(new Bound { mesh = mesh, outV = new Vector3[cached.u.Length], u = cached.u, t = cached.t });
+                return;
+            }
             var v = mesh.vertices;
             var bd = new Bound { mesh = mesh, outV = new Vector3[v.Length], u = new float[v.Length], t = new float[v.Length] };
-            Vector2 f0 = _restF[0], f1 = _restF[N - 1], b0 = _restB[0], b1 = _restB[N - 1];
             for (int i = 0; i < v.Length; i++)
             {
                 Vector2 p = v[i];
@@ -292,6 +335,7 @@ namespace Kage
                 }
                 bd.u[i] = u; bd.t[i] = t;
             }
+            if (templateId != 0) _coatBindCache[key] = (bd.u, bd.t);
             _meshes.Add(bd);
         }
 
@@ -395,6 +439,13 @@ namespace Kage
                 float freedomNow = Mathf.Clamp01(Mathf.Max(_bodyVel.magnitude / 7f, _windFreedom));
                 _wavePhase += clampedDt * (1f + 0.25f * freedomNow);
 
+                // Cache world targets once per tick (hips/belt transforms do not move across substeps)
+                for (int i = 0; i < N; i++)
+                {
+                    _targetF[i] = WorldTarget(_restF[i], i);
+                    _targetB[i] = WorldTarget(_restB[i], i);
+                }
+
                 for (int s = 0; s < sub; s++) Step(h, facing, s == 0);
 
                 if (!IsFinite(_f[N - 1]) || !IsFinite(_b[N - 1])) Reset();
@@ -420,10 +471,12 @@ namespace Kage
 
         internal void Draw()
         {
+            var toWorld = _hips.localToWorldMatrix;
+            var toLocal = _hips.worldToLocalMatrix;
             for (int i = 0; i < N; i++)
             {
-                _lf[i] = _hips.InverseTransformPoint(_f[i]);
-                _lb[i] = _hips.InverseTransformPoint(_b[i]);
+                _lf[i] = toLocal.MultiplyPoint3x4(_f[i]);
+                _lb[i] = toLocal.MultiplyPoint3x4(_b[i]);
             }
 
             // Wind-field overlay: slow flowing sway about belt + gentle travelling hem ripple
@@ -434,12 +487,13 @@ namespace Kage
             Vector2 belt = Vector2.Lerp(_lf[0], _lb[0], 0.5f);
             float tm = _wavePhase + _phase;
             float overlay = _belt == null ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.2f, 0.9f, _hips.up.y));
-            var toWorld = _hips.localToWorldMatrix;
-            Vector2 localUp = _hips.InverseTransformVector(Vector3.up);
+            Vector2 localUp = toLocal.MultiplyVector(Vector3.up);
 
             foreach (var m in _meshes)
             {
-                for (int i = 0; i < m.outV.Length; i++)
+                float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+                int vLen = m.outV.Length;
+                for (int i = 0; i < vLen; i++)
                 {
                     float t = m.t[i], u = m.u[i];
                     Vector2 q = Vector2.LerpUnclamped(Eval(_lf, t), Eval(_lb, t), u);
@@ -462,10 +516,12 @@ namespace Kage
                         float y = toWorld.m10 * q.x + toWorld.m11 * q.y + toWorld.m13;
                         if (y < groundY + 0.02f) q += localUp * (groundY + 0.02f - y);
                     }
-                    m.outV[i] = q;
+                    m.outV[i] = new Vector3(q.x, q.y, 0f);
+                    if (q.x < minX) minX = q.x; if (q.x > maxX) maxX = q.x;
+                    if (q.y < minY) minY = q.y; if (q.y > maxY) maxY = q.y;
                 }
-                m.mesh.vertices = m.outV;
-                m.mesh.RecalculateBounds();
+                m.mesh.SetVertices(m.outV);
+                if (vLen > 0) { var b = new Bounds(); b.SetMinMax(new Vector3(minX, minY, 0f), new Vector3(maxX, maxY, 0f)); m.mesh.bounds = b; }
             }
         }
 
@@ -510,8 +566,8 @@ namespace Kage
 
             for (int i = 0; i < N; i++)
             {
-                Vector2 tf = WorldTarget(_restF[i], i);
-                Vector2 tb = WorldTarget(_restB[i], i);
+                Vector2 tf = _targetF[i];
+                Vector2 tb = _targetB[i];
                 if (i == 0) { _f[0] = _pf[0] = tf; _b[0] = _pb[0] = tb; continue; }
 
                 float k = i / (float)(N - 1);
@@ -657,11 +713,22 @@ namespace Kage
             public float[] restAng;
             public float[] angle, spin, dev; // optional angular solver: world angle, spin, and the link's turn off its painted direction
             public float[] segLen;      // cached per-tick world segment lengths
-            public Vector2[] p, prev;
+            public Vector2[] p, prev, worldTarget;
             public Vector2[] local;
             public float[] jointAng;
             public bool trailingBack;   // true for capes, haori tails and sashes whose rest shape hangs behind the root
         }
+
+        sealed class ChainBind
+        {
+            public Vector3[] baseVerts;
+            public int[] ca, cb, ia, ib;
+            public float[] ta, tb, w;
+            public Vector2[] oa, ob;
+        }
+        static readonly Dictionary<(ulong, int), ChainBind> _chainBindCache = new();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetChainCache() => _chainBindCache.Clear();
 
         readonly Mesh _mesh;
         readonly Transform _bone;
@@ -692,7 +759,7 @@ namespace Kage
         float _rootFacing;
         bool _rootKnown;
 
-        public SoftChains(Mesh mesh, Transform bone, IList<Vector2[]> chains, ChainFeel feel, AngleSpring[] springs = null)
+        public SoftChains(Mesh mesh, Transform bone, IList<Vector2[]> chains, ChainFeel feel, AngleSpring[] springs = null, ulong templateId = 0)
         {
             _mesh = mesh;
             _mesh.MarkDynamic();
@@ -700,9 +767,11 @@ namespace Kage
             _feel = feel;
             _springs = springs;
             _c = new Chain[chains.Count];
+            int chainSig = chains.Count;
             for (int k = 0; k < _c.Length; k++)
             {
                 var r = chains[k];
+                chainSig = chainSig * 31 + r.Length;
                 var c = new Chain
                 {
                     rest = r,
@@ -713,6 +782,7 @@ namespace Kage
                     segLen = new float[r.Length - 1],
                     p = new Vector2[r.Length],
                     prev = new Vector2[r.Length],
+                    worldTarget = new Vector2[r.Length],
                     local = new Vector2[r.Length],
                     jointAng = new float[r.Length],
                     trailingBack = r.Length >= 2 && (r[r.Length - 1].x - r[0].x) < -0.02f
@@ -721,16 +791,38 @@ namespace Kage
                 _c[k] = c;
             }
 
-            _base = mesh.vertices;
-            _out = new Vector3[_base.Length];
-            if (springs != null) BindAngularSurface();
+            if (springs != null)
+            {
+                _base = mesh.vertices;
+                _out = new Vector3[_base.Length];
+                BindAngularSurface();
+            }
             else
             {
-                int n = _base.Length;
-                _ca = new int[n]; _cb = new int[n]; _ia = new int[n]; _ib = new int[n];
-                _ta = new float[n]; _tb = new float[n]; _w = new float[n];
-                _oa = new Vector2[n]; _ob = new Vector2[n];
-                BindNearestPair();
+                var key = (templateId, chainSig);
+                if (templateId != 0 && _chainBindCache.TryGetValue(key, out var cb))
+                {
+                    _base = cb.baseVerts;
+                    _out = new Vector3[_base.Length];
+                    _ca = cb.ca; _cb = cb.cb; _ia = cb.ia; _ib = cb.ib;
+                    _ta = cb.ta; _tb = cb.tb; _w = cb.w; _oa = cb.oa; _ob = cb.ob;
+                }
+                else
+                {
+                    _base = mesh.vertices;
+                    int n = _base.Length;
+                    _out = new Vector3[n];
+                    _ca = new int[n]; _cb = new int[n]; _ia = new int[n]; _ib = new int[n];
+                    _ta = new float[n]; _tb = new float[n]; _w = new float[n];
+                    _oa = new Vector2[n]; _ob = new Vector2[n];
+                    BindNearestPair();
+                    if (templateId != 0)
+                        _chainBindCache[key] = new ChainBind
+                        {
+                            baseVerts = _base, ca = _ca, cb = _cb, ia = _ia, ib = _ib,
+                            ta = _ta, tb = _tb, w = _w, oa = _oa, ob = _ob,
+                        };
+                }
             }
             Reset();
         }
@@ -843,12 +935,15 @@ namespace Kage
                 float freedomNow = Mathf.Clamp01(Mathf.Max(_bodyVel.magnitude / 7f, Mathf.Max(-_bodyVel.y / 5.5f, windFreedom)));
                 _wavePhase += clampedDt * (1f + 0.25f * freedomNow);
 
-                // Cache world segment lengths once per tick (respects bone scale without calling TransformVector in inner loop)
+                // Cache world targets & segment lengths once per tick (bone does not move across substeps)
+                Matrix4x4 boneToWorld = _bone.localToWorldMatrix;
                 for (int k = 0; k < _c.Length; k++)
                 {
                     var c = _c[k];
+                    for (int i = 0; i < c.rest.Length; i++)
+                        c.worldTarget[i] = boneToWorld.MultiplyPoint3x4(c.rest[i]);
                     for (int i = 0; i < c.segLen.Length; i++)
-                        c.segLen[i] = ((Vector2)_bone.TransformVector(c.rest[i + 1] - c.rest[i])).magnitude;
+                        c.segLen[i] = (c.worldTarget[i + 1] - c.worldTarget[i]).magnitude;
                 }
 
                 for (int s = 0; s < sub; s++) Step(h, facing, s == 0);
@@ -889,7 +984,7 @@ namespace Kage
                 int n = c.rest.Length;
                 float gust = _feel.breeze * (0.65f + Mathf.PerlinNoise(_time * 0.22f + k * 3.1f, 1.9f) * 0.7f);
                 Vector2 air = back * gust;
-                c.p[0] = c.prev[0] = _bone.TransformPoint(c.rest[0]);
+                c.p[0] = c.prev[0] = c.worldTarget[0];
 
                 bool windy = !wind.IsCalm;
                 Vector2 blow = windy ? wind.At(_time, c.p[0].x) * (_feel.drag * WindPush) : Vector2.zero;
@@ -905,7 +1000,7 @@ namespace Kage
                         c.prev[i] -= imp * (iw * h);
                     }
 
-                    Vector2 target = _bone.TransformPoint(c.rest[i]);
+                    Vector2 target = c.worldTarget[i];
                     Vector2 v = (c.p[i] - c.prev[i]) / h;
                     // Slow, phase-locked travelling wind wave along normalized length u: horizontal billow leads with minimal vertical bounce
                     float rippleWave = Mathf.Sin(_wavePhase * 1.25f - u * 4.6f + k * 1.9f + 0.8f)
@@ -946,7 +1041,7 @@ namespace Kage
                 const float maxBendCos = 0.375f; // ~68 deg max kink between consecutive links
                 for (int it = 0; it < 4; it++)
                 {
-                    c.p[0] = _bone.TransformPoint(c.rest[0]);
+                    c.p[0] = c.worldTarget[0];
                     for (int i = 0; i < n - 1; i++)
                     {
                         float rest = c.segLen[i];
@@ -1018,10 +1113,11 @@ namespace Kage
 
         void Deform()
         {
+            Matrix4x4 toLocal = _bone.worldToLocalMatrix;
             foreach (var c in _c)
             {
                 int n = c.rest.Length;
-                for (int i = 0; i < n; i++) c.local[i] = _bone.InverseTransformPoint(c.p[i]);
+                for (int i = 0; i < n; i++) c.local[i] = toLocal.MultiplyPoint3x4(c.p[i]);
                 for (int i = 0; i < n; i++)
                 {
                     float a0 = i > 0 ? Mathf.DeltaAngle(c.restAng[i - 1], KMath.Ang(c.local[i] - c.local[i - 1])) : float.NaN;
@@ -1033,8 +1129,21 @@ namespace Kage
             }
             if (_springs != null) SkinAngularSurface();
             else SkinNearestPair();
-            _mesh.vertices = _out;
-            _mesh.RecalculateBounds();
+            _mesh.SetVertices(_out);
+            int vn = _out.Length;
+            if (vn > 0)
+            {
+                float minX = _out[0].x, maxX = minX, minY = _out[0].y, maxY = minY;
+                for (int i = 1; i < vn; i++)
+                {
+                    float x = _out[i].x, y = _out[i].y;
+                    if (x < minX) minX = x; else if (x > maxX) maxX = x;
+                    if (y < minY) minY = y; else if (y > maxY) maxY = y;
+                }
+                var b = new Bounds();
+                b.SetMinMax(new Vector3(minX, minY, 0f), new Vector3(maxX, maxY, 0f));
+                _mesh.bounds = b;
+            }
         }
 
         void SkinNearestPair()
@@ -1058,6 +1167,6 @@ namespace Kage
     public class MeshOwner : MonoBehaviour
     {
         public readonly List<Mesh> meshes = new();
-        void OnDestroy() { foreach (var m in meshes) if (m != null) Destroy(m); }
+        void OnDestroy() { foreach (var m in meshes) MeshKit.DestroySafe(m); }
     }
 }

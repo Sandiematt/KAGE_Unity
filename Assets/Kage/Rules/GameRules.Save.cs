@@ -22,6 +22,14 @@ namespace Kage.Rules
     {
         static readonly string StarterWeapon = StarterWeaponId, StarterArmor = "tachibana_yoroi";
 
+        public static JsDifficulty Difficulty(string id) => JsTables.Difficulty(id) ?? JsTables.Difficulty("normal");
+
+        public static void SetDifficulty(SaveData save, string id)
+        {
+            save.difficulty = Difficulty(id).Id;
+            save.difficultyPicked = true;
+        }
+
         // ---------------- opening ----------------
 
         /// <summary>
@@ -86,7 +94,7 @@ namespace Kage.Rules
             s.settings.voiceVol = SaveSettings.Percent(s.settings.voiceVol);
             if (s.settings.touch == null) s.settings.touch = defaults.touch;
             if (s.settings.stick == null) s.settings.stick = defaults.stick;
-            if (string.IsNullOrEmpty(s.difficulty)) s.difficulty = "normal";
+            s.difficulty = Difficulty(s.difficulty).Id;
             foreach (var key in new List<string>(s.clues.Keys))
                 if (s.clues[key] == null) s.clues[key] = new Dictionary<string, bool>();
 

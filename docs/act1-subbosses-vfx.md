@@ -151,7 +151,7 @@ Sub-boss I is the gentlest and sub-boss IV the hardest, and every rung is harder
 | Damage P1 / P2 (× JS dmg) | 0.9 / 0.95 (→ 1.04) | 1.0 / 1.06 (→ 1.1) | 1.2 / 1.26 (→ 1.14) | 1.3 / 1.38 (→ 1.21) |
 | Ability cooldowns P1 / P2 | ×1.15 / ×1.0 | ×1.0 / ×0.9 | ×0.9 / ×0.8 | ×0.8 / ×0.7 |
 | Phase 2 speed-up | ×1.05 | ×1.08 | ×1.1 | ×1.12 |
-| Health (JS hp × pacing mul) | 360 × 1.15 = 414 | 395 × 1.15 = 454 | 375 × 1.22 = 458 | 400 × 1.31 = 524 |
+| Health (JS hp × pacing mul) | 360 × 1.05 = 378 | 395 × 1.0 = 395 | 375 × 1.6 = 600 | 400 × 1.75 = 700 |
 | String chance P1 / P2 | 0.3 / 0.5 | 0.45 / 0.62 | 0.6 / 0.76 | 0.72 / 0.88 |
 | Beat between links P1 / P2 | 16 / 13 f | 13 / 11 f | 10 / 8 f | 8 / 6 f |
 
@@ -181,7 +181,7 @@ The Act II road level rounds `0.50 × (0.80 / 0.70)` to two decimal places. The 
 | Damage P1 / P2 (× JS dmg) | 1.31 / 1.40 | 1.34 / 1.43 | 1.37 / 1.46 | 1.75 / 1.85 |
 | Ability cooldowns P1 / P2 | ×0.78 / ×0.68 | ×0.75 / ×0.65 | ×0.72 / ×0.62 | ×0.69 / ×0.59 |
 | Phase 2 speed-up | ×1.14 | ×1.16 | ×1.18 | ×1.20 |
-| Health (JS hp × pacing mul) | 380 × 1.40 = 532 | 425 × 1.42 = 603.5 | 400 × 1.53 = 612 | 470 × 1.55 = 728.5 |
+| Health (JS hp × pacing mul) | 380 × 1.88 = 714.4 | 425 × 1.90 = 807.5 | 400 × 2.05 = 820 | 470 × 2.08 = 977.6 |
 | String chance P1 / P2 | 0.76 / 0.90 | 0.80 / 0.92 | 0.84 / 0.94 | 0.88 / 0.96 |
 | Beat between links P1 / P2 | 7 / 5 f | 6 / 4 f | 5 / 3 f | 4 / 2 f |
 

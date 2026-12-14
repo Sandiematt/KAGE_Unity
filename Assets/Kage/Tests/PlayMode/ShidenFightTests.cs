@@ -33,6 +33,7 @@ namespace Kage.Tests
             foreach (var f in _fights) f.Dispose();
             _fights.Clear();
             _cues.Clear();
+            Tuning.ClearOverrides();
         }
 
         void OnCue(string id, Vector2 pos, in CueArgs a) { if (_current != null && a.owner == _current.Ronin) _cues.Add((_current.Ctx.Clock.Frame, id)); }
@@ -370,6 +371,8 @@ namespace Kage.Tests
             }
             Assert.IsTrue(charged, "the charging thrust from range");
 
+            // ADR-0014's pattern spacing walks him in to 0.82 m on an idle Kage, inside the brace's 1.3 m minimum: test the brace without it
+            Tuning.Override(new AiTuning { attackPatterns = false });
             var near = Fight(-1.2f, 1.2f, Foe.Ai);
             near.KageInput.Add(2400);
             bool braced = false;

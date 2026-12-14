@@ -36,6 +36,7 @@ namespace Kage.Tests
         [TearDown]
         public void TearDown()
         {
+            Tuning.ClearOverrides();
             if (_root != null) Object.DestroyImmediate(_root);
             GameFeel.ManualClock = null;
             Physics2D.simulationMode = _savedSimulation;
@@ -217,8 +218,9 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void She_answers_a_jump_as_soon_as_she_sees_it()
+        public void Original_reader_She_answers_a_jump_as_soon_as_she_sees_it()
         {
+            BossDifficultyTests.UseOriginalReader();
             Fight(-0.6f, 0.6f, useAi: true);
             _player.next.dy = 1;
             Run(4);
@@ -271,8 +273,9 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void She_steps_aside_on_the_beat_then_parries_the_seen_cut()
+        public void Original_reader_She_steps_aside_on_the_beat_then_parries_the_seen_cut()
         {
+            BossDifficultyTests.UseOriginalReader();
             Fight(-0.45f, 0.45f, useAi: true);
             Run(1);     // Kage is grounded from his first tick on: a cut started before it reads as a jump attack
             var cut = _kage.moves.Select(Btn.S, 0, 0, false, _kage);

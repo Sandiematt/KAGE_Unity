@@ -63,7 +63,7 @@ namespace Kage
 
         /// <summary>
         /// Hook for the AI (SAN-95): true when Special + Down would start the rage art now (the flag, a full meter, on the ground,
-        /// free to act). The AI input source doesn't use it yet.
+        /// free to act). The profiled attack-pattern layer uses the same command as the player.
         /// </summary>
         public bool RageArtReady => Has(CharacterFlags.CanRageArt) && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch;
 

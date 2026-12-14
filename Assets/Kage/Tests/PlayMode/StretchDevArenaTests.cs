@@ -78,8 +78,12 @@ namespace Kage.Tests
         {
             var ids = KageGame.DevStretchIds();
             Assert.AreEqual(StretchData.DevFootmenId, ids[0]);
-            CollectionAssert.IsSubsetOf(new[] { "prologue.1", "act1.stretch1", "act1.stretch2", "act1.stretch3", "act1.stretch4" }, ids);
-            Assert.AreEqual(6, ids.Count);
+            CollectionAssert.IsSubsetOf(new[]
+            {
+                "prologue.1", "act1.stretch1", "act1.stretch2", "act1.stretch3", "act1.stretch4",
+                "act2.stretch1", "act2.stretch2", "act2.stretch3", "act2.stretch4",
+            }, ids);
+            Assert.AreEqual(10, ids.Count);
             string id = ids[0];
             for (int i = 1; i < ids.Count; i++) { id = KageGame.NextStretch(id); Assert.AreEqual(ids[i], id); }
             Assert.AreEqual(ids[0], KageGame.NextStretch(id), "it wraps round");

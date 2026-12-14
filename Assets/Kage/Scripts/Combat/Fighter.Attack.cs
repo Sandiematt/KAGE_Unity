@@ -29,29 +29,18 @@ namespace Kage
             return lo <= to && moveFrame >= from;
         }
 
-        void Buffer(Btn b, FrameInput inp)
-        {
-            _buffer = b;
-            _bufferAge = 0;
-            _bufferDy = inp.dy;
-            _bufferFwd = inp.dx == 0 ? 0 : (int)Mathf.Sign(inp.dx * facing);
-        }
-
-        void ConsumeBuffer() { _buffer = Btn.None; _bufferAge = 99; }
-
         bool TryBuffered(FrameInput inp, int fwd)
         {
-            if (_bufferAge > 8 || _buffer == Btn.None) return false;
+            if (_bufferAge > FairT.attackBuffer || _buffer == Btn.None) return false;
             if (TryRiposte()) return true;                       // after a guard or a parry, the weapon's iai counter (Fighter.Style.cs)
-            if (FaceTargetForAttack()) { fwd = -fwd; _bufferFwd = -_bufferFwd; }    // the target is behind: turn between animations; a held direction reads on the new side (Fighter.Facing.cs)
-            int dy = inp.dy != 0 ? inp.dy : _bufferDy;
-            int f = fwd != 0 ? fwd : _bufferFwd;
-            // Special + Down is the rage art / a kunai; a full Rage bar also spends itself on a plain Special press (the player's I),
-            // all of it at once, instead of bleeding away 35 at a time through the ranged Special
-            bool rageNow = _buffer == Btn.X && Grounded && Has(CharacterFlags.CanRageArt) && meter >= 100f && !(input is AIInputSource);
+            bool turned = FaceTargetForAttack();
+            if (turned) fwd = -fwd;
+            int dy = !FairT.queueInputs && inp.dy != 0 ? inp.dy : _bufferDy;
+            int f = FairT.queueInputs ? _bufferFwd : fwd != 0 ? fwd : turned ? -_bufferFwd : _bufferFwd;
+            bool rageNow = !FairT.rageRequiresDown && _buffer == Btn.X && Grounded && Has(CharacterFlags.CanRageArt) && meter >= 100f && !(input is AIInputSource);
             if (_buffer == Btn.X && (dy < 0 || rageNow) && TrySpecialDown()) return true;
             var m = moves.Select(_buffer, f, dy, !Grounded, this);
-            if (m == null) return false;
+            if (m == null) { if (FairT.queueInputs) ConsumeBuffer(); return false; }
             m = Armed(m);
             if (m == null) { ConsumeBuffer(); return false; }    // a sword move with the sword broken: the press does nothing
             if (m.meterCost > 0 && meter < m.meterCost) { ConsumeBuffer(); KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.1f, "NO SHADOW", new Color(0.7f, 0.7f, 0.7f), 0.7f); return false; }
@@ -72,6 +61,7 @@ namespace Kage
             _walkHeld = 0f;
             SetState(FState.Attack);
             move = m;
+            if (m.airborne && FairT.airRecovery) _pendingLanding = FairT.LandingFrames(m.id);
             moveFrame = 0;
             _moveTime = 0f;
             _movePrev = 0;
@@ -96,7 +86,7 @@ namespace Kage
             var m = move;
             if (m == null) { SetState(FState.Idle); return; }
             if (ContactFollowUp(m)) return;                       // a blow of a move with onContact landed: its follow-up plays (SAN-104)
-            float rate = PlaybackRate * StyleRate(m);           // the twin blades' momentum (Fighter.Style.cs); 1 for every other weapon
+            float rate = CurrentMoveRate(m);           // the twin blades' momentum (Fighter.Style.cs); 1 for every other weapon
             _moveRateNow = rate;
             // the first update passes frame 0 as well (Passed is "after _movePrev"): a cue, hazard, impulse or dust authored on a move's first
             // frame fires once, like any other frame's (2026-12-01: Raikon's decoy, the Overload's dim and cloud and the blink links' eye flash never played)
@@ -107,20 +97,13 @@ namespace Kage
             int f = moveFrame;
             if (BraceStep(m)) return;                             // a rush onto a braced spear sets off the thrust (SAN-106)
 
-            // chains / cancels
-            if (_bufferAge <= 10 && _buffer != Btn.None && f >= m.cancelFrom && m.chain.TryGetValue(_buffer, out var next) && (next = Armed(next)) != null)
-            {
-                ConsumeBuffer();
-                if (!next.airborne) FaceTargetForAttack();             // the next link faces its target before its wind-up, never during it (Fighter.Facing.cs)
-                StartMove(next);
-                return;
-            }
+            if (TryLink(m)) return;
 
             if (DashCancelStep(m, fwd)) return;                        // a landed twin cut flows into a dash (Fighter.Style.cs)
             if (RecoveryCancel(m, fwd)) return;                        // a move that connected: dash or guard out of its recovery (Fighter.Flow.cs)
 
             // launchers: after a hit, jump cancels the recovery so the launch can be chased
-            if (moveHit && m.jumpCancelFrom >= 0 && f >= m.jumpCancelFrom && Grounded && (_jumpBuf <= 6 || inp.dy > 0))
+            if (moveHit && m.jumpCancelFrom >= 0 && f >= m.jumpCancelFrom && Grounded && (_jumpBuf <= FairT.jumpCancelBuffer || inp.dy > 0))
             {
                 Jump(fwd);
                 return;
@@ -191,7 +174,7 @@ namespace Kage
                 }
             }
 
-            if (m.projectileFrame >= 0 && Passed(m.projectileFrame))
+            if (m.HasProjectile && Passed(m.projectileFrame))
             {
                 if (m.projectile != null) SpawnMoveProjectile(m);      // a thrown ability (Smoke Bomb, SAN-105)
                 else if (IsKunaiThrow(m)) ThrowKunai();
@@ -204,9 +187,9 @@ namespace Kage
             foreach (var g in m.gusts) if (Passed(g.frame)) rig?.SwingGust(new Vector2(g.gust.x * facing, g.gust.y), g.duration);
             if (m.pullTo >= m.pullFrom && m.pullFrom >= 0 && Touches(m.pullFrom, m.pullTo)) PullTarget(m.pullSpeed);
             if (m.selfPosture.Count > 0) ApplySelfPosture(m);
-            if (m.isThrow) ThrowUpdate();
+            if (m.isThrow) { ThrowUpdate(); if (state != FState.Attack) return; }
 
-            if (m.airborne && m.endsOnLanding && f > 4 && Grounded) { Landed(); return; }
+            if (m.airborne && m.endsOnLanding && (f > 4 || _pendingLanding > 0) && Grounded) { Landed(); return; }
             if (f >= m.total)
             {
                 var link = Armed(m.then);                               // the next link of a chain (Blink Flurry); a blade link with the sword broken ends it

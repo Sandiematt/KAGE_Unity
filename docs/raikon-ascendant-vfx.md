@@ -94,7 +94,7 @@ sets multipliers above the rank-4 sub-boss Shiden (`RaikonAscendant.Phase*` arra
 | 3b — Final Overload | ×1.2 | ×1.5 | ×0.4 | ×1.15 | yes |
 
 He also gets AI skill +0.3, ground speed ×1.35 and a run-in beyond 2.4 m (`Raikon.Def`). His strings
-chain at 65 / 82 / 93 / 97 % on a 10 / 6 / 3 / 2 frame beat. His health multiplier in `Tuning/health.json` is 2.0 (1.4, then 1.7; raised 2026-12-02 to bring the fight back to 2 to 3 minutes).
+chain at 65 / 82 / 93 / 97 % on a 10 / 6 / 3 / 2 frame beat. His health multiplier in `Tuning/health.json` is 2.6 (1.4, then 1.7, then 2.0; raised 2026-12-02 and again 2026-12-13 to bring the fight back to 2 to 3 minutes).
 
 **Combat look (2026-11-29).** Before this, only his abilities had his effects: every ordinary blow played the generic
 spark. Now three things put his storm on screen through the whole fight:

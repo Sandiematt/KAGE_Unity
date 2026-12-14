@@ -47,9 +47,12 @@ namespace Kage
             /// <summary>The bone carrying the most weight.</summary>
             public int dominant;
 
-            /// <summary>A mesh of this skin in rig units, white vertex colours (the texture is the paint).</summary>
+            Mesh _cachedMesh;
+
+            /// <summary>A cached immutable mesh of this skin in rig units, white vertex colours (the texture is the paint).</summary>
             public Mesh Mesh(string name)
             {
+                if (_cachedMesh != null) return _cachedMesh;
                 var m = new Mesh { name = name };
                 m.SetVertices(bind);
                 m.SetUVs(0, uv);
@@ -58,6 +61,7 @@ namespace Kage
                 m.SetColors(white);
                 m.SetTriangles(triangles, 0);
                 m.RecalculateBounds();
+                _cachedMesh = m;
                 return m;
             }
         }
@@ -174,7 +178,8 @@ namespace Kage
                 if (sr != null && sr.sprite != null) renderers[child.name] = sr;
             }
 
-            int order = 0;
+            // Leave room behind the ponytail and between sprite layers for MemoryBlade.svg (memory.json).
+            int order = 4;
             var layers = new List<MetaLayer>(meta.layers);
             layers.Sort((a, b) => a.order.CompareTo(b.order));
             foreach (var ml in layers)
@@ -185,9 +190,10 @@ namespace Kage
                 if (swap == null || swap.layers[0] == ml.name)
                 {
                     string name = swap != null ? swap.category : ml.name;
-                    if (name == "Head") order++; // reserve a slot just behind the painted fringe for the crown
+                    if (name == "Head") order += 2; // the two horn silhouettes sit under the fringe
                     if (!renderers.TryGetValue(name, out var sr)) throw new InvalidOperationException("Akari's PSB prefab has no layer " + name);
-                    var layer = new Layer { name = name, order = order++, hull = ml.hull, sole = ml.sole, category = swap?.category };
+                    var layer = new Layer { name = name, order = order, hull = ml.hull, sole = ml.sole, category = swap?.category };
+                    order += 2;
                     layer.skin = Read(sr.sprite, skeleton, toRig);
                     if (swap != null)
                     {

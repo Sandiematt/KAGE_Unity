@@ -35,16 +35,17 @@ namespace Kage
         /// <summary>Phase 2's walk/run/dash speed on top of everything else (<see cref="PhaseDef.speedMul"/>).</summary>
         public float phase2Speed = 1f;
         /// <summary>Phase 1 / Phase 2 chance that a finished ability strings into its follow-up.</summary>
-        public float chain1, chain2;
+        public float chain1 => Table.chance[0];
+        public float chain2 => Table.chance[1];
         /// <summary>Phase 1 / Phase 2 frames held between one link of a string and the next (the tell the player gets).</summary>
-        public int beat1 = 12, beat2 = 10;
+        public int beat1 => Table.beat[0];
+        public int beat2 => Table.beat[1];
 
         public static readonly SubBossTier Kuroe = new()
         {
             id = Kage.Kuroe.Id, rank = 1,
             groundSpeed = 1.25f, runInBeyond = 3.3f, skill = -0.08f,
             moveRate1 = 1.0f, moveRate2 = 1.03f, damage1 = 0.9f, damage2 = 0.95f, cooldown1 = 1.15f, cooldown2 = 1.0f, phase2Speed = 1.05f,
-            chain1 = 0.3f, chain2 = 0.5f, beat1 = 16, beat2 = 13,
         };
 
         public static readonly SubBossTier Garan = new()
@@ -52,7 +53,6 @@ namespace Kage
             id = Kage.Garan.Id, rank = 2,
             groundSpeed = 1.36f, runInBeyond = 3.0f, skill = 0f,
             moveRate1 = 1.03f, moveRate2 = 1.07f, damage1 = 1.0f, damage2 = 1.06f, cooldown1 = 1.0f, cooldown2 = 0.9f, phase2Speed = 1.08f,
-            chain1 = 0.45f, chain2 = 0.62f, beat1 = 13, beat2 = 11,
         };
 
         public static readonly SubBossTier Hisame = new()
@@ -60,7 +60,6 @@ namespace Kage
             id = Kage.Hisame.Id, rank = 3,
             groundSpeed = 1.3f, runInBeyond = 2.6f, skill = 0.04f,
             moveRate1 = 1.07f, moveRate2 = 1.11f, damage1 = 1.2f, damage2 = 1.26f, cooldown1 = 0.9f, cooldown2 = 0.8f, phase2Speed = 1.1f,
-            chain1 = 0.6f, chain2 = 0.76f, beat1 = 10, beat2 = 8,
         };
 
         public static readonly SubBossTier Shiden = new()
@@ -68,7 +67,6 @@ namespace Kage
             id = Kage.Shiden.Id, rank = 4,
             groundSpeed = 1.55f, runInBeyond = 2.3f, skill = 0.2f,
             moveRate1 = 1.1f, moveRate2 = 1.15f, damage1 = 1.3f, damage2 = 1.38f, cooldown1 = 0.8f, cooldown2 = 0.7f, phase2Speed = 1.12f,
-            chain1 = 0.72f, chain2 = 0.88f, beat1 = 8, beat2 = 6,
         };
 
         /// <summary>The four rungs in Act I order.</summary>
@@ -102,22 +100,9 @@ namespace Kage
             p2.moveRateMul = moveRate2; p2.damageMul = damage2; p2.cooldownMul = cooldown2; p2.speedMul = phase2Speed;
         }
 
-        static bool PhaseTwo(Fighter f) => f?.Phases != null && f.Phases.Index >= 1;
-
-        /// <summary>The chance a finished ability strings into the next (<see cref="AbilityDef.chainChance"/>).</summary>
-        public float ChainChance(Fighter f) => PhaseTwo(f) ? chain2 : chain1;
-
-        /// <summary>The frames between two links of a string (<see cref="AbilityDef.chainBeat"/>).</summary>
-        public int ChainBeat(Fighter f) => PhaseTwo(f) ? beat2 : beat1;
-
-        /// <summary>Makes <paramref name="id"/>'s ability string into the first ready one of <paramref name="next"/>, at this tier's chance and beat.</summary>
-        public void Chain(string id, params string[] next)
-        {
-            var a = AbilityCatalog.Get(id);
-            if (a == null) return;
-            a.chain = next;
-            a.chainChance = ChainChance;
-            a.chainBeat = ChainBeat;
-        }
+        BossTuning.StringTable Table => BossTuning.Current.Table(id);
+        public float ChainChance(Fighter f) => Table.Chance(f);
+        public int ChainBeat(Fighter f) => Table.Beat(f);
+        public void Chain(string from, params string[] next) => BossTuning.Current.Chain(id, from, next);
     }
 }

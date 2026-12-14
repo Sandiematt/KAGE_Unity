@@ -19,12 +19,13 @@ namespace Kage.Tests
         /// <summary>The per-foe health multipliers the pacing report (PacingReportTests) tuned. Every other character stays at 1.</summary>
         static readonly Dictionary<string, float> Multipliers = new Dictionary<string, float>
         {
-            { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.5f }, { "order_chainthrower", 1.7f },
+            { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.75f }, { "order_chainthrower", 1.7f },
             { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
-            { "kuroe", 1.15f }, { "garan", 1.15f }, { "hisame", 1.22f }, { "shiden", 1.31f }, { "raikon", 2.0f },
-            { "tsugumi", 1.40f }, { "sayo", 1.42f }, { "utsushi", 1.53f }, { "kasane", 1.55f },      // the Act II ladder's health rungs (SAN-162)
-            { "akari", 3.2f },      // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
+            // 2026-12-13 (owner): retuned after the combat-improvement pass moved the pacing report (docs/adr/0010, implementation notes)
+            { "kuroe", 1.05f }, { "garan", 1.0f }, { "hisame", 1.6f }, { "shiden", 1.75f }, { "raikon", 2.6f },
+            { "tsugumi", 1.88f }, { "sayo", 1.90f }, { "utsushi", 2.05f }, { "kasane", 2.08f },      // the Act II ladder's health rungs (SAN-162), raised with Shiden's
+            { "akari", 4.16f },     // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
         };
 
         static readonly string[] Foes =
@@ -136,22 +137,31 @@ namespace Kage.Tests
         // fanCounter, tell/tellShort, and every signature: twinFang, smokeStep, blink, poisonKunai, shadowFlip, blossomArc, returningBloom, falseOpening,
         // petalStorm, kunaiFan, aerialDive, poisonTrap, petalBurst, lotusBind, petalCross, phantomDash, thousandCuts, petalTornado, mirrorClones,
         // akariSweep, akariCross(Evade), akariKawarimi, akariSkyKunai, risingFang); the signature without them still hashes to the old e3b471afcc6dd3d2.
-        // Akari's war-fan patterns (2026-12-06) add five ability lines only: akari.tessenThrust 13-16:5,25-29:8, akari.whirlingLotus 58-63:13, and
-        // akari.swallowVault, akari.ironBlossom, akari.crimsonGale (no blow of their own: darts, a counter answer, a gust); the Petal Waltz's line is
-        // unchanged (its damage is now fixed, which this signature does not show). Without the five the signature still hashes to the old 2a584aebe1302153.
-        const string DamageHash = "3db5e1165aef4300";
+        // 2026-12-13 (owner): Akari's combat is designed without the five war-fan pattern moves, which never reached the code, so the
+        // hash is the one from before they were counted.
+        const string DamageHash = "2a584aebe1302153";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
         {
             var lines = DamageSignature().Split('\n');
-            var utsushi = lines.Where(line => line.StartsWith("ability:stolenBlink|") || line.StartsWith("ability:stolenFang|")).ToArray();
+            var utsushi = lines.Where(line => line.StartsWith("ability:utsushi.") || line.StartsWith("ability:stolenBlink|") || line.StartsWith("ability:stolenFang|")).ToArray();
             CollectionAssert.AreEqual(new[]
             {
                 "ability:stolenBlink|stolenBlink|47-50:4",
                 "ability:stolenFang|stolenFang|31-34:4,43-46:7",
+                "ability:utsushi.borrowedCut|utsushi.borrowedCut|",
+                "ability:utsushi.echoStep|utsushi.echoStep|",
             }, utsushi);
-            var sig = string.Join("\n", lines.Except(utsushi));
+            var techniques = lines.Where(line => line.StartsWith("fists|fists.fallingHammer|") ||
+                line.StartsWith("fists|fists.lowHook|") || line.StartsWith("fists|fists.risingPalm|")).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "fists|fists.fallingHammer|18-23:11",
+                "fists|fists.lowHook|7-11:5",
+                "fists|fists.risingPalm|7-13:8",
+            }, techniques);
+            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

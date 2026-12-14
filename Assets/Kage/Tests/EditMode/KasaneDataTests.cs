@@ -13,7 +13,7 @@ namespace Kage.Tests
             RaikonAscendant.RegisterCues(); // EditMode does not run the shared eye cue's before-scene initializer.
             var d = CharacterCatalog.Get("kasane");
             Assert.AreEqual(470, d.jsHealth);
-            Assert.AreEqual(470 * 1.55 * 100 / 232, d.MaxHealth(), 0.001);
+            Assert.AreEqual(470 * 2.08 * 100 / 232, d.MaxHealth(), 0.001);
             Assert.AreEqual(1.03f, d.damageMul);
             Assert.AreEqual(0.12f, d.defense);
             Assert.AreEqual(80f / 0.9f, d.postureMax, 0.001f);

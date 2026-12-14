@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 using static Kage.PoseLib;
 
 namespace Kage
@@ -75,22 +76,8 @@ namespace Kage
 
         static float _scale = 1.24f;
 
-        static int Frames(double seconds) => Mathf.RoundToInt((float)(seconds * 60.0));
-        static float Metres(double px) => (float)JsUnits.PxToMetres(px);
-        static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage));
-
         /// <summary>JS <c>ai.p.windup</c> for a boss on Normal: the mode's wind-up times the boss role's (1 x 0.93).</summary>
-        public static double Windup => JsTables.Difficulty("normal").Windup * JsTables.AiRole("boss").Windup;
-
-        static AbilityDef Def(string id, MoveDef move)
-        {
-            var js = JsTables.BossAbility(id);
-            return new AbilityDef
-            {
-                id = id, move = move, cooldownFrames = Frames(js.Cd),
-                range = new Vector2(Metres(js.Range[0]), Metres(js.Range[1])), chance = (float)js.Chance,
-            };
-        }
+        public static double Windup => JsTables.AiRole("boss").Windup;
 
         /// <summary>Registers the four abilities in the <see cref="AbilityCatalog"/> for a Raikon of build scale <paramref name="scale"/>. Idempotent.</summary>
         public static void Register(float scale)
@@ -101,9 +88,9 @@ namespace Kage
             _punish = null;
             var swing = ThunderSwing(0);
             swing.variantFor = f => SecondWaveSwing(f.SecondWaveDelay);
-            AbilityCatalog.Register(Def(ThunderSwingId, swing));
-            AbilityCatalog.Register(Def(StormBreakId, StormBreak()));
-            AbilityCatalog.Register(Def(SkyfallId, Skyfall()));
+            AbilityCatalog.Register(Def(ThunderSwingId, swing, roleWindupBaked: true));
+            AbilityCatalog.Register(Def(StormBreakId, StormBreak(), roleWindupBaked: true));
+            AbilityCatalog.Register(Def(SkyfallId, Skyfall(), roleWindupBaked: true));
             var redline = Redline(0);
             redline.variantFor = f => RedlineForPhase(f.Phases != null ? f.Phases.Index : 0);
             var d = Def(RedlineId, redline);

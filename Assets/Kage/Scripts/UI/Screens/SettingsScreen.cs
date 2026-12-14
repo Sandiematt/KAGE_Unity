@@ -5,8 +5,7 @@ namespace Kage
     /// <summary>
     /// The settings screen, in the home screen's look: the home sky (the crimson gradient, the sun low on the right, the hills and the
     /// petals), the settings in a home panel on the left (Audio, Comfort, then Development at the foot), and on the right a Continue-style
-    /// card that opens the controls guide, a small card about the menus and the save, and Restore defaults. The challenge row (difficulty)
-    /// is replaced by the dev-mode switch, because the Unity game is fixed to Normal. Turning dev mode off asks first (the flow's confirm
+    /// card that opens the controls guide, a small card about the menus and the save, and Restore defaults. Difficulty takes effect next fight. Turning dev mode off asks first (the flow's confirm
     /// overlay) because it replaces the save with a fresh one, so that switch alone is pressed, never changed by left and right.
     /// </summary>
     public sealed class SettingsScreen : FlowPanel
@@ -15,11 +14,11 @@ namespace Kage
 
         protected override string DefaultFocus { get { return SettingsRows.FirstKey; } }
 
-        const float PanelX = 40f, PanelY = 112f, PanelW = 920f, Pad = 44f, RowH = 74f, SideX = 996f, SideW = 564f;
+        const float PanelX = 40f, PanelY = 112f, PanelW = 920f, Pad = 44f, RowH = 64f, SideX = 996f, SideW = 564f;
         const float Top = 28f, HeadH = 32f, Gap = 22f, Foot = 18f, SideGap = 22f, GuideH = 214f;
 
         /// <summary>As tall as its three sections; the cards on the right end level with it.</summary>
-        const float PanelH = Top + HeadH * 3 + Gap * 2 + RowH * (SettingsRows.AudioCount + SettingsRows.ComfortCount + 1) + Foot;
+        const float PanelH = Top + HeadH * 3 + Gap * 2 + RowH * (SettingsRows.AudioCount + SettingsRows.ComfortCount + 2) + Foot;
 
         protected override void Build()
         {
@@ -40,7 +39,13 @@ namespace Kage
             y = SettingsRows.Audio(panel, Nav, C, Pad, y + HeadH, w, RowH, false) + Gap;
             HomeKit.Section(panel, Pad, y, w, "Comfort");
             y = SettingsRows.Comfort(panel, Nav, C, Pad, y + HeadH, w, RowH, false) + Gap;
-            HomeKit.Section(panel, Pad, y, w, "Development");
+            var modes = Rules.JsTables.Difficulties;
+            var labels = System.Array.ConvertAll(modes, mode => char.ToUpperInvariant(mode.Id[0]) + mode.Id.Substring(1));
+            HomeKit.Section(panel, Pad, y, w, "Game");
+            HomeKit.SettingRow(panel, Nav, Pad, y + HeadH, w, RowH, "Difficulty", "Applies from the next fight.",
+                "difficulty", labels, System.Array.FindIndex(modes, mode => mode.Id == Rules.GameRules.Difficulty(s.difficulty).Id),
+                i => C.SetDifficulty(modes[i].Id), false, true);
+            y += RowH;
             HomeKit.SettingRow(panel, Nav, Pad, y + HeadH, w, RowH, "Dev Mode", "On unlocks every stage and item and grants coins. Off starts a fresh save.",
                 "devmode", new[] { "On", "Off" }, s.devMode ? 0 : 1, i => C.SetDevMode(i == 0), false, instant: false);
 

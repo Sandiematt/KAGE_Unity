@@ -42,6 +42,8 @@ namespace Kage
         public KageAudio Audio;
         /// <summary>When true, <see cref="FightLoop.Step"/> freezes immediately (mid-fight boss phase dialogues).</summary>
         public bool FightPaused;
+        /// <summary>When false (default for headless manual-clock fights), cosmetic cloth/hair/PSB mesh skinning is skipped in PoseOutput while keeping bones, hurtboxes, facing, and combat physics identical.</summary>
+        public bool SimulateVisuals;
 
         /// <summary>
         /// The physics scene the fight's bodies live in: the fight loop simulates it and every hit query (melee sweeps,
@@ -58,6 +60,7 @@ namespace Kage
             LegacyHits = Tuning.Get<CombatTuning>().legacyHitResolution;
             Random = new FightRandom(seed);
             Clock = new FightClock(manualClock);
+            SimulateVisuals = !manualClock;
         }
 
         internal void UseOwnScene(UnityEngine.SceneManagement.Scene scene)

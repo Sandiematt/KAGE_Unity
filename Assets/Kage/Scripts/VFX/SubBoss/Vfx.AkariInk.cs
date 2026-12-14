@@ -380,6 +380,7 @@ namespace Kage
             Vector2 end = edge + new Vector2(face, along.y * 0.45f) * ((0.16f + 0.12f * phase) * scale);
             float radius = (0.16f + phase * 0.12f) * scale;
             float width = (heavy ? 0.077f : 0.055f) * scale;
+            AkariFanSpray(edge, along, across, scale, pal, heavy);
             var path = new List<Vector2>(21);
             Color ink = phase == 0 ? AkariInk.Plum : Color.Lerp(AkariInk.Ink, pal.dark, 0.32f);
             Vector2 Path(float q, float turn)
@@ -430,6 +431,43 @@ namespace Kage
                     float open = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 0.48f, u));
                     AkariInk.SpiderLily(rib, rib, edge, 0.42f * scale, open, face * u * 38f,
                         ink.WithA(alpha), pal.main.WithA(alpha), pal.hi.WithA(alpha), path);
+                }
+            });
+        }
+
+        // The fan sheds curved streaks on release, including casts. The ribs spread
+        // quickly, then their tips turn into petals as the light drains out of them.
+        // Draw under the fighters so a close release never paints over either face.
+        void AkariFanSpray(Vector2 edge, Vector2 along, Vector2 across, float scale, APal pal, bool heavy)
+        {
+            int count = (heavy ? 5 : 3) + pal.phase;
+            float radius = (heavy ? .88f : .58f) * scale * (1f + .13f * pal.phase);
+            Dyn("AkariFanSpray", AddHDR(1.85f), AkariInk.FloorOrder - 1, heavy ? .38f : .28f, false, (rib, u) =>
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    float lane = i * 2f / (count - 1) - 1f;
+                    float age = Mathf.Clamp01((u - .06f * (i % 3)) * 1.15f);
+                    if (age <= 0f || age >= 1f) continue;
+                    float head = KMath.Apply(Ease.OutCubic, age);
+                    float tail = head * KMath.Apply(Ease.OutQuad, Mathf.InverseLerp(.08f, .84f, age));
+                    float fade = 1f - age * age;
+                    float length = radius * ((i & 1) == 0 ? 1f : .72f);
+                    Vector2 tip = edge;
+                    rib.Break();
+                    for (int j = 0; j <= 12; j++)
+                    {
+                        float t = j / 12f;
+                        float q = Mathf.Lerp(tail, head, t);
+                        float bend = lane * q * (.98f - .38f * q);
+                        tip = edge + length * (along * (q - .32f * lane * lane * q * q) + across * bend)
+                            + Vector2.down * (.22f * scale * age * age * q);
+                        float w = .054f * length * (head - tail) * SinPos(t * Mathf.PI);
+                        rib.Add(tip + across * w, tip - across * w, pal.main.WithA(0f), pal.hi.WithA(t * fade));
+                    }
+                    float size = length * .22f * fade;
+                    Vector2 turn = KMath.Rot(along, lane * (28f + 125f * age));
+                    AkariInk.Shard(rib, tip, turn, size, size * .36f, AkariCore.WithA(fade), pal.main.WithA(fade), pal.main.WithA(0f));
                 }
             });
         }

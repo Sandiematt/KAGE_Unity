@@ -1,0 +1,167 @@
+{
+    "difficulty": true,
+    "delayedReads": true,
+    "whiffOpenings": true,
+    "borrowedFace": true,
+    "clinchPressure": true,
+    "risingKnifeGate": true,
+    "modes": [
+        {
+            "id": "easy",
+            "levelOffset": -0.22,
+            "reactionFloor": 15,
+            "styleMul": 0.74
+        },
+        {
+            "id": "normal",
+            "levelOffset": 0,
+            "reactionFloor": 10,
+            "styleMul": 1
+        },
+        {
+            "id": "hard",
+            "levelOffset": 0.08,
+            "reactionFloor": 8,
+            "styleMul": 1.08
+        },
+        {
+            "id": "impossible",
+            "levelOffset": 0.16,
+            "reactionFloor": 6,
+            "styleMul": 1.15
+        }
+    ],
+    "slowRead": 22,
+    "fastRead": 12,
+    "wideError": 7,
+    "narrowError": 3,
+    "readMin": 0.48,
+    "readMax": 0.9,
+    "unfamiliarMul": 0.52,
+    "antiAirChance": 0.86,
+    "whiffChainMul": 0.25,
+    "whiffBeat": 16,
+    "strings": [
+        {
+            "id": "kuroe",
+            "chance": [
+                0.3,
+                0.5
+            ],
+            "beat": [
+                16,
+                13
+            ]
+        },
+        {
+            "id": "garan",
+            "chance": [
+                0.45,
+                0.62
+            ],
+            "beat": [
+                13,
+                11
+            ]
+        },
+        {
+            "id": "hisame",
+            "chance": [
+                0.6,
+                0.76
+            ],
+            "beat": [
+                10,
+                8
+            ]
+        },
+        {
+            "id": "shiden",
+            "chance": [
+                0.72,
+                0.88
+            ],
+            "beat": [
+                8,
+                6
+            ]
+        },
+        {
+            "id": "tsugumi",
+            "chance": [
+                0.76,
+                0.9
+            ],
+            "beat": [
+                7,
+                5
+            ]
+        },
+        {
+            "id": "sayo",
+            "chance": [
+                0.8,
+                0.92
+            ],
+            "beat": [
+                6,
+                4
+            ]
+        },
+        {
+            "id": "utsushi",
+            "chance": [
+                0.84,
+                0.94
+            ],
+            "beat": [
+                5,
+                3
+            ]
+        },
+        {
+            "id": "kasane",
+            "chance": [
+                0.88,
+                0.96
+            ],
+            "beat": [
+                4,
+                2
+            ]
+        },
+        {
+            "id": "raikon",
+            "chance": [
+                0.65,
+                0.82,
+                0.93,
+                0.97
+            ],
+            "beat": [
+                10,
+                6,
+                3,
+                2
+            ]
+        }
+    ],
+    "whiffOverrides": [
+        {
+            "id": "tsubaPress",
+            "whiffChainMul": 0.55
+        }
+    ],
+    "clinchCooldown": 180,
+    "risingKnifeChance": 0.65,
+    "copyWait": 6,
+    "echoNear": 1.25,
+    "echoRange": 2.6,
+    "echoSpeed": 5.2,
+    "copyRange": 1.6,
+    "copyChance": 0.72,
+    "copyCooldown": 150,
+    "echoChance": 0.58,
+    "echoCooldown": 210,
+    "echoWait": 12
+}

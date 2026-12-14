@@ -261,7 +261,7 @@ namespace Kage
 
         // ---- placeholder cues ----
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void RegisterCues()
+        internal static void RegisterCues()
         {
             EffectCues.Register("VFX_Kage_HazardTelegraph", PlayTelegraph);
             EffectCues.Register("VFX_Kage_HazardStrike", PlayStrike);

@@ -36,6 +36,8 @@ namespace Kage
     /// <summary>The reads every Act II road style shares: a spent blow, a habit, a retreat, a committed jump.</summary>
     public abstract class ActTwoRoadStyle : FoeStyle
     {
+        public override bool UsesDelayedReads => true;
+
         /// <summary>
         /// Kage's attack is spent: past its last blow, it touched nothing, and its recovery has at least <paramref name="framesLeft"/> frames to
         /// run (the opening a road foe of Act II steps into).
@@ -55,8 +57,9 @@ namespace Kage
             v.Reader.Repeats(blow.id, lookback) > 0 || v.Mash >= ActTwoReader.NormalPlay;
 
         /// <summary>A blow a guard can stop (not a throw, a projectile or an unblockable one).</summary>
-        public static bool Guardable(MoveDef blow) =>
-            !blow.isThrow && blow.projectileFrame <= 0 && blow.hits.Count > 0 && blow.hits.TrueForAll(h => h.level != HitLevel.Unblockable);
+        public static bool Guardable(MoveDef blow, HitWindow window = null) =>
+            !blow.isThrow && !AIInputSource.ReadsProjectile(blow) && blow.hits.Count > 0 &&
+            (window != null ? window.level != HitLevel.Unblockable : blow.hits.TrueForAll(h => h.level != HitLevel.Unblockable));
 
         /// <summary>A grounded Kage moving away from the foe (<see cref="TsugumiStyle.Withdrawing"/>).</summary>
         public static bool Withdrawing(StyleView v) => TsugumiStyle.Withdrawing(v.Self, v.Kage);
@@ -79,7 +82,7 @@ namespace Kage
             Rule("a spent blow: the draw cut and its follow-up", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S)))
                 .Within(0f, 1.55f).When(v => Spent(v.Kage)).Chance(0.75f).Cooldown(40).EveryFrame();
             Rule("a jump: the rising cut", StyleResponse.Move(Btn.S))
-                .Within(0f, 1.5f).When(Jumping).Chance(0.5f).Cooldown(60).EveryFrame();
+                .Within(0f, 1.5f).KageAirborne().When(Jumping).Chance(0.5f).Cooldown(60).EveryFrame();
             Rule("a held guard, close: the throw", StyleResponse.Move(Btn.P, fwd: 1))
                 .Within(0f, 0.82f).When(Throwable).Chance(0.65f).Cooldown(70);
             Rule("a held guard: the crown wheel under it", StyleResponse.Move(Btn.S, dy: -1))
@@ -90,7 +93,7 @@ namespace Kage
 
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (!Guardable(blow)) return BlowRead.Pass;
+            if (!Guardable(blow, v.Reader.CurrentWindow)) return BlowRead.Pass;
             if (Habit(v, blow)) return v.Chance(0.7f) ? BlowRead.Parry : BlowRead.Guard;
             return v.Chance(0.3f) ? BlowRead.Guard : BlowRead.Pass;
         }
@@ -114,7 +117,7 @@ namespace Kage
             Rule("a spent blow up close: the fang string", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Press(Btn.S)))
                 .Within(0f, 0.6f).When(v => Spent(v.Kage)).Chance(0.7f).Cooldown(45).EveryFrame();
             Rule("a jump: under him and out", StyleResponse.String(StyleStep.Dash(1), StyleStep.Press(Btn.S)))
-                .Within(0.8f, 2.4f).When(Jumping).Chance(0.45f).Cooldown(80).EveryFrame();
+                .Within(0.8f, 2.4f).KageAirborne().When(Jumping).Chance(0.45f).Cooldown(80).EveryFrame();
             Rule("a held guard: the low slice", StyleResponse.Move(Btn.S, dy: -1))
                 .Within(0f, 1.3f).KageGuarding().Chance(0.6f).Cooldown(55);
             Rule("his flurry: give him nothing to hit", StyleResponse.String(StyleStep.Dash(-1), StyleStep.Wait(10)))
@@ -123,7 +126,7 @@ namespace Kage
 
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (blow.hits.Count == 0 || blow.projectileFrame > 0) return BlowRead.Pass;
+            if (blow.hits.Count == 0 || AIInputSource.ReadsProjectile(blow)) return BlowRead.Pass;
             if (Habit(v, blow)) return v.Chance(0.65f) ? BlowRead.Dodge : BlowRead.Pass;
             return v.Chance(0.2f) ? BlowRead.Dodge : BlowRead.Pass;
         }
@@ -154,7 +157,7 @@ namespace Kage
         /// <summary>The blow Kage reaches for most is the one it turns aside; any other it leaves to the shared AI.</summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (!Guardable(blow)) return BlowRead.Pass;
+            if (!Guardable(blow, v.Reader.CurrentWindow)) return BlowRead.Pass;
             bool favourite = v.Reader.TimesSeen(blow.id) >= 3 || v.Reader.Repeats(blow.id, 4) >= 2;
             return favourite && v.Chance(0.75f) ? BlowRead.Parry : BlowRead.Pass;
         }
@@ -173,7 +176,7 @@ namespace Kage
             Rule("a spent blow close: the thrust", StyleResponse.Move(Btn.S))
                 .Within(0f, 1.2f).When(v => Spent(v.Kage)).Chance(0.7f).Cooldown(50).EveryFrame();
             Rule("a jump: the rising serpent up at him", StyleResponse.Move(Btn.K, fwd: -1))
-                .Within(0f, 1.6f).When(Jumping).Chance(0.4f).Cooldown(80).EveryFrame();
+                .Within(0f, 1.6f).KageAirborne().When(Jumping).Chance(0.4f).Cooldown(80).EveryFrame();
             Rule("a held guard, close: the throw", StyleResponse.Move(Btn.P, fwd: 1))
                 .Within(0f, 0.82f).When(Throwable).Chance(0.6f).Cooldown(70);
             Rule("a held guard: the sweep", StyleResponse.Move(Btn.S, dy: -1))
@@ -184,7 +187,7 @@ namespace Kage
 
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (!Guardable(blow)) return BlowRead.Pass;
+            if (!Guardable(blow, v.Reader.CurrentWindow)) return BlowRead.Pass;
             if (v.Mash >= ActTwoReader.NormalPlay) return BlowRead.Guard;
             if (v.Reader.Repeats(blow.id, 4) > 0 || v.Reader.TimesSeen(blow.id) >= 2) return v.Chance(0.6f) ? BlowRead.Parry : BlowRead.Guard;
             return v.Chance(0.35f) ? BlowRead.Guard : BlowRead.Pass;
@@ -213,7 +216,7 @@ namespace Kage
 
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (!Guardable(blow)) return BlowRead.Pass;
+            if (!Guardable(blow, v.Reader.CurrentWindow)) return BlowRead.Pass;
             return Habit(v, blow, 4) && v.Chance(0.75f) ? BlowRead.Guard : BlowRead.Pass;
         }
     }
@@ -238,7 +241,7 @@ namespace Kage
 
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (blow.hits.Count == 0 || blow.projectileFrame > 0) return BlowRead.Pass;
+            if (blow.hits.Count == 0 || AIInputSource.ReadsProjectile(blow)) return BlowRead.Pass;
             return Habit(v, blow) && v.Chance(0.55f) ? BlowRead.Dodge : BlowRead.Pass;
         }
     }

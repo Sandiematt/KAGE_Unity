@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 using static Kage.PoseLib;
 
 namespace Kage
@@ -63,8 +64,6 @@ namespace Kage
         public static HazardDef InkSparkLine, RedactionSeal;
         public static ProjectileDef InkWave;
 
-        static int Frames(double seconds) => Mathf.RoundToInt((float)(seconds * 60.0));
-        static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage));
         static int PhaseOf(Fighter f) => f?.Phases != null ? f.Phases.Index : 0;
 
         /// <summary>Registers Kuroe's abilities in the <see cref="AbilityCatalog"/>. Idempotent.</summary>
@@ -73,16 +72,7 @@ namespace Kage
             RegisterCues();
             BuildMoves();
 
-            var js = JsTables.BossAbility(CensureId);
-            AbilityCatalog.Register(new AbilityDef
-            {
-                id = CensureId,
-                move = Censure(js),
-                cooldownFrames = Frames(js.Cd),
-                range = new Vector2((float)JsUnits.PxToMetres(js.Range[0]), (float)JsUnits.PxToMetres(js.Range[1])),
-                chance = (float)js.Chance,
-            });
-
+            AbilityCatalog.Register(Def(CensureId, Censure(JsTables.BossAbility(CensureId))));
             var nidan = Reg(SumiNidanId, SumiNidanMove, 5.5f, 0.85f, 2.35f, 0.45f);
             nidan.move.variantFor = f => PhaseOf(f) >= 1 ? SumiNidanStormMove : null;
             Reg(SumiBaraiId, SumiBaraiMove, 6.5f, 0.7f, 2.05f, 0.4f);
@@ -107,13 +97,6 @@ namespace Kage
             t.Chain(QuillReversalId, BokusekiWaveId, SumiNidanId);
             t.Chain(ThunderRedactionId, CrossedSealId, BokusekiWaveId);
             t.Chain(CrossedSealId, QuillReversalId, SumiBaraiId);
-        }
-
-        static AbilityDef Reg(string id, MoveDef m, float cdSeconds, float near, float far, float chance)
-        {
-            var d = new AbilityDef { id = id, move = m, cooldownFrames = Frames(cdSeconds), range = new Vector2(near, far), chance = chance };
-            AbilityCatalog.Register(d);
-            return d;
         }
 
         static Pose P() => new Pose();

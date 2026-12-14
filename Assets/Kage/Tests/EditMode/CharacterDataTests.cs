@@ -28,7 +28,7 @@ namespace Kage.Tests
             // raw JS hp (ADR-0005 table), no JS role multipliers (owner decision on SAN-59)
             Assert.AreEqual(170f * 1.8f * 100f / 232f, CharacterDef.FromJs("order_footman").MaxHealth(), 1e-3);
             Assert.AreEqual(131.8966f, CharacterDef.FromJs("order_footman").MaxHealth(), 1e-3, "170 x the pacing multiplier 1.8 (SAN-110; raised 2026-12-02)");
-            Assert.AreEqual(640f * 2.0f * 100f / 232f, CharacterDef.FromJs("raikon").MaxHealth(), 1e-3, "640 x the pacing multiplier 2.0 (SAN-110; raised 2026-12-02)");
+            Assert.AreEqual(640f * 2.6f * 100f / 232f, CharacterDef.FromJs("raikon").MaxHealth(), 1e-3, "640 x the pacing multiplier 2.6 (SAN-110; raised 2026-12-02 and 2026-12-13)");
         }
 
         [Test]

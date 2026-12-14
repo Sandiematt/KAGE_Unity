@@ -26,6 +26,10 @@ namespace Kage
 
         static void Register()
         {
+            // Shared cues are also needed by headless catalog validation before scene load.
+            Hazard.RegisterCues();
+            RaikonAbilities.RegisterCues();
+            RaikonAscendant.RegisterCues();
             // ---- characters ----
             Add(KageCharacter.Def(ReferenceSave()));     // the reference Kage: Kagetsu, the katana family's x1 weapon (tests, the dev arena's default)
             Add(Ronin.Def());              // dev only: today's recolour

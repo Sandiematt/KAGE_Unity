@@ -23,6 +23,8 @@ namespace Kage
     /// </summary>
     public sealed class AkariStyle : FoeStyle
     {
+        public override bool UsesDelayedReads => true;
+
         static float M(double px) => AkariFight.M(px);
         static int F(double s) => AkariFight.F(s);
 

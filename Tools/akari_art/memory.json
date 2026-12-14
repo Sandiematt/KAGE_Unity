@@ -1,0 +1,42 @@
+{
+  "svg": "original/MemoryBlade.svg",
+  "out": "Assets/Kage/Resources/Art/SvgRig/AkariMemory.txt",
+  "preview": "Temp/AkariMemory/cut",
+  "supersample": 3,
+  "crop": [0,0,710,660],
+  "fit": {"k": 1.2, "svg": [0,0], "ref": [880,815]},
+  "tones": [
+    ["150B1D","#150B1D"], ["211026","#211026"], ["360E28","#360E28"],
+    ["500F31","#500F31"], ["670E35","#670E35"], ["970C40","#970C40"],
+    ["B91348","#B91348"], ["D51C55","#D51C55"], ["E82356","#E82356"],
+    ["ED3162","#ED3162"], ["FD627E","#FD627E"], ["FF8297","#FF8297"],
+    ["FFA1AC","#FFA1AC"], ["EFAC6F","#EFAC6F"], ["B33E68","#B33E68"],
+    ["E06987","#E06987"], ["FFAFBA","#FFAFBA"]
+  ],
+  "silhouette": {"closeTrace":0, "holeArea":1},
+  "speck": 0.8, "eps": 0.48, "smooth": 0, "softCell": 26, "resample": 9,
+  "regions": {
+    "AkariCrown":    {"poly": [[0,0],[85,0],[85,130],[0,130]]},
+    "BudCrown":      {"poly": [[86,0],[195,0],[195,90],[86,90]]},
+    "LongLock":      {"poly": [[197,0],[457,0],[457,322],[197,322]]},
+    "SilkLock":      {"poly": [[460,0],[705,0],[705,280],[460,280]]},
+    "SleeveBow":     {"poly": [[86,95],[175,95],[175,174],[86,174]]},
+    "ObiTassel":     {"poly": [[110,180],[155,180],[155,290],[110,290]]},
+    "WaveBrocade":   {"poly": [[3,326],[158,326],[158,630],[3,630]]},
+    "RoseTrain":     {"poly": [[164,326],[350,326],[350,620],[164,620]]},
+    "PetalSilk":     {"poly": [[355,326],[595,326],[595,583],[355,583]]},
+    "CrimsonSash":   {"poly": [[607,290],[704,290],[704,460],[607,460]]}
+  },
+  "parts": [
+    {"name":"LongLock",    "bone":"Head",  "order":[0,2],  "map":"pin 226 31 928 193 1.2", "role":"Hair", "soft":"Hair"},
+    {"name":"SilkLock",    "bone":"Head",  "order":[0,3],  "map":"pin 493 38 928 193 1.1", "role":"Hair", "soft":"Hair"},
+    {"name":"RoseTrain",   "bone":"Hips",  "order":[11,0], "map":"pin 191 350 905 435 1.28", "soft":"Haori"},
+    {"name":"WaveBrocade", "bone":"Hips",  "order":[11,2], "map":"pin 34 353 902 435 1.32 -7", "soft":"Tails"},
+    {"name":"PetalSilk",   "bone":"Hips",  "order":[13,0], "map":"pin 380 348 919 436 1.20 -4", "soft":"Cape"},
+    {"name":"CrimsonSash", "bone":"Hips",  "order":[13,2], "map":"pin 630 319 914 433 1.68 19", "soft":"Strip"},
+    {"name":"ObiTassel",   "bone":"Hips",  "order":[14,2], "map":"pin 133 187 925 439 1.2", "soft":"Tassel", "role":"Trim"},
+    {"name":"BudCrown",    "bone":"Head",  "order":[14,3], "map":"pin 137 72 905 186 1.12", "role":"Metal"},
+    {"name":"AkariCrown",  "bone":"Head",  "order":[15,0], "map":"pin 40 108 872 190 1.2", "role":"Metal"},
+    {"name":"SleeveBow",   "bone":"ArmNU", "order":[17,0], "map":"pin 127 134 898 402 0.86", "role":"Trim"}
+  ]
+}

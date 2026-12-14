@@ -136,6 +136,8 @@ namespace Kage
         readonly AkariPsbRig.SkinBone[] skinBones;
         readonly List<SkinTarget> skinned = new();
         readonly List<PsbSoftBoneChain> chains = new();
+        readonly List<(GameObject part, int first, int last)> outfit = new();
+        int outfitPhase;
         Vector2[] pivotOutline;
         readonly Vector2[][] guardOutline = new Vector2[2][];
         readonly Vector2[][] pleatOutline = new Vector2[AkariFans.Pleats][];
@@ -168,6 +170,7 @@ namespace Kage
             this.rig = rig;
             this.psb = psb;
             fighter = rig.GetComponentInParent<Fighter>();
+            outfitPhase = AkariFight.PhaseOf(fighter);
             paint = new GameObject("Paint").transform;
             paint.SetParent(rig.transform, false);
             skinBones = new AkariPsbRig.SkinBone[psb.Bones.Count];
@@ -352,11 +355,6 @@ namespace Kage
         // ---------------------------------------------------------------- the rig's side
         public Transform Mount(PartDef part, out Vector2 paintedPivot)
         {
-            if (part.name == AkariPartSet.Crown)
-            {
-                paintedPivot = head.bind;
-                return head.node;
-            }
             if (AkariFans.Parse(part.name, out bool near, out var piece, out int index))
             {
                 var fan = fans[near ? 1 : 0];
@@ -370,7 +368,14 @@ namespace Kage
                 };
             }
             var layer = psb.Find(part.name);
-            if (layer != null && layer.skin.rigid >= 0 && byId.TryGetValue(layer.skin.rigid, out var mount))
+            if (layer == null)
+            {
+                // SvgRig maps to the painting's bind space. Follow its joints, including the solved arm.
+                var joint = byBone[part.bone];
+                paintedPivot = joint.bind;
+                return joint.node;
+            }
+            if (layer.skin.rigid >= 0 && byId.TryGetValue(layer.skin.rigid, out var mount))
             {
                 paintedPivot = mount.bind;   // a rigid layer rides its joint's node: its mesh is drawn about the joint's bind point
                 return mount.node;
@@ -381,8 +386,22 @@ namespace Kage
 
         public void Bound(PartDef part, MeshRenderer renderer)
         {
+            if (AkariFans.Parse(part.name, out _, out _, out _)) return;
             var layer = psb.Find(part.name);
-            if (layer == null) return;
+            if (layer == null)
+            {
+                // Requiem keeps the complete third outfit. Local activity is independent of combat visibility.
+                var (first, last) = part.name switch
+                {
+                    AkariPartSet.BudCrown => (0, 0),
+                    "CrimsonSash" => (1, 1),
+                    "LongLock" or "WaveBrocade" or "PetalSilk" => (2, 3),
+                    _ => (1, 3),
+                };
+                outfit.Add((renderer.gameObject, first, last));
+                renderer.gameObject.SetActive(outfitPhase >= first && outfitPhase <= last);
+                return;
+            }
             var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
             mesh.MarkDynamic();
             if (layer.category != null)
@@ -397,6 +416,14 @@ namespace Kage
             var target = new SkinTarget { skin = layer.skin, mesh = mesh, buffer = new Vector3[layer.skin.bind.Length] };
             skinned.Add(target);
             Skin(target);
+        }
+
+        internal void DressForPhase(int phase)
+        {
+            if (phase == outfitPhase) return;
+            outfitPhase = phase;
+            foreach (var (part, first, last) in outfit)
+                part.SetActive(phase >= first && phase <= last);
         }
 
         // The rear arm can reach past the torso while remaining on its far side.

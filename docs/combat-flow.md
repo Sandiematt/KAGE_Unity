@@ -65,12 +65,38 @@ flash, a lower, harsher clang (`SfxKind.FoeParry`), a red "PARRIED" over Kage an
 
 **When foes parry** (profiled AI only; the Ronin's legacy AI is unchanged):
 
-- The base chance is the profile's JS parry rate on the stage's curve, as before.
+- The base chance is the character's positive parry rate or, when unset, the current profile's JS rate on the stage's curve.
 - **The read**: a foe remembers the opponent's last 6 attack starts for 4 s. Each earlier start of the attack now coming adds
   0.12 (at most 0.36), times its tier's skill. Mashing one button, or repeating one string, gets read.
 - **The stance**: a blow into a guard a foe is holding for its own sake (its defensive stance) adds 0.3, times its tier's skill.
   The guard stays up and drops for one frame just before the blow: that re-press opens the parry window.
 - The read and the stance never lift the chance above 0.55 (`parryCap`). A grunt barely reads; a boss reads well.
+
+### How a foe reads a move
+
+Crown Wheel counts as one attack for repetition and mash history. Its low sweep (frames 10–14) and Mid cut
+(26–30) each get a defensive read. A foe that raises a plain guard keeps it up between blows and changes height
+after the previous window closes. A parry attempt can still release Guard for one frame to make a fresh press.
+The Act II reader can give a different answer to each blow. A pass leaves that window to the shared AI.
+
+The AI estimates strike reach from the equipped fighter's poses across the hit window. It includes the active
+blade segment, chain extension, body scale, strike radius and the target's hurt radius. The estimate uses current
+spacing. The live sweep still decides contact as the fighters move. A quick punish checks the opening strike of
+the move it can actually press, including Forward + Weapon for the chain lash.
+
+Each switch defaults to `true`. Set it to `false` to restore the previous rule. The Ronin's legacy AI always
+uses its original decisions and random draws.
+
+| Tuning file | Switch | Enabled behaviour |
+|---|---|---|
+| `ai.json` | `defendPerWindow` | Read each strike window on the attacker's playback clock. Hold Guard through later windows, with `guardTailFrames` after the expected blow. |
+| `ai.json` | `readThrows` | Recognise the grab frame or grab window at the move's own range. A foe may step back, jump at a wall or interrupt with a punch. |
+| `ai.json` | `useMoveReach` | Use the strike reach estimate for defence, whiff punishes and quick answers. |
+| `ai.json` | `readProjectiles` | Recognise frame-zero releases and shots without melee windows. The defensive range is `projectileReach`. |
+| `ai.json` | `keepCharacterParryRate` | Keep a character's explicit rate when a boss phase changes profile. |
+| `flow.json` | `consumeRejectedLinks` | Spend a press that matched an unavailable chain link. A press with no matching link keeps its normal buffer lifetime. |
+
+The fixed-seed EditMode cases live in `Assets/Kage/Tests/EditMode/AiDefenceTests.cs`.
 
 ## 2b. The contact-matched parry: blade meets blade
 
@@ -122,15 +148,162 @@ is built to meet. Bare-handed (a broken sword) Back+P stays the jab; the fists k
 `MoveDef.profiledOnly`: a legacy AI (the Ronin) never picks them, by Back+P or a chain, so its fights replay as before; a profiled
 katana or tachi foe opens with Back+P now and then at mid range and chains into both on hits.
 
+## 2d. Profiled attack patterns (ADR-0014)
+
+`attackPatterns` in `Resources/Tuning/ai.json` is on. Turn it off before building the fight for the old shared table,
+fixed jump-in, old fists buttons and cleaver buttons on hammer foes. The Ronin keeps the old path either way. A style or
+boss ability still gets its own decision first. A family without a book keeps the old table.
+
+Each row has eight patterns: pressure, trap, high, low, throw, anti-air, punish and wake. P = Punch, K = Kick, S = Weapon;
+directions are relative to the fighter. Parentheses mean a corner-only link. A comma means recover first. A slash separates
+the two finishes of the **same** opener. The short jump notation means jump, visibly wait, then air K.
+
+| Kit | Pressure on block | Shared opener, high / delayed low | Anti-air | Whiff punish | Wake |
+| --- | --- | --- | --- | --- | --- |
+| Katana | P P (S) | S, Back P / Down S | S S | S | K |
+| Tachi | S S (P) | K, Back P / Down S | P P | Forward S | S |
+| Twin | S S (S) | S, jump K / Down S | Back S | S | Down S |
+| Spear | P P (S) | S, jump K / Down S | Up S | S | S |
+| Chain | P S (S) | S, jump K / Down S | Up S | Forward S | Down S |
+| Cleaver | P P (P) | K, S / Down P | Up S | S | K |
+| Hammer | S S (S) | K, Forward S / Down S | Up S | P | Down S |
+| Fists | P P (P) | K, Up P / Down-Back P | Up S | S | Down S |
+
+- **Trap:** after a blocked P, leave a short gap, then press S (katana, twin, chain), K (fists) or P (other kits). Follow a clean hit with S. A reply caught during startup uses the normal counter-hit rules. **Throw:** against a held guard, block P, recover, step within grab range and press Forward P with the glint and sound. The low route resets with Forward K only if the low missed.
+- The AI checks the actual weapon reach before punishing. On a knockdown it closes, watches which get-up started and times the wake press from the remaining rise and the attack's playback rate. It attacks a broken guard, avoids a voluntary guard near its own posture limit and uses Down + Special when `RageArtReady` is true. This grants no new character flags.
+- **Playtest:** the profile's scaled reaction floor still applies after contact. Try the trap's 4 frames after the link opens, the low/reset's 9 and the throw's 6 after recovery. Check the 14-frame jump tell, distance-based jump presses at 14–21 frames, the 80% posture threshold, ×2 pressure weight at the wall or against high posture and ×1.8 guard read. Each named band has its own range in metres, level bounds, weight and cooldown in frames.
+- Fists gain **Low Hook** (Down-Back P, low, 7–11, 5 damage), **Falling Hammer** (Up P, overhead, 18–23, 11) and **Rising Palm** (Up S, launcher, 7–13, 8, jump cancel at 16). `fists.json` tunes these windows, damage, stun and movement. The existing jab, crouch punch, Iron Haymaker and Iron Grip remain available.
+
+### Phase 3 verification
+
+`AttackPatternTests.One_minute_of_guard_jump_and_pressure`, seed 327, runs 3,600 advancing frames per kit. The first 45 use a guaranteed guard against Crown Wheel, then the regular profile faces alternating high/low guard, jumps and approaches. Both sides have a health floor. These are coverage checks, not win rates. Every kit blocked the second window. No intentional whiff is scripted here; `AiDefenceTests` separately checks the long spear and chain punishes.
+
+| Kit | Distinct patterns started | Follow-up presses after block | Longest juggle (cap 5) |
+| --- | ---: | ---: | ---: |
+| Katana | 7 | 6 | 2 |
+| Tachi | 6 | 8 | 1 |
+| Twin | 6 | 12 | 2 |
+| Spear | 6 | 8 | 2 |
+| Chain | 6 | 13 | 3 |
+| Cleaver | 6 | 5 | 1 |
+| Hammer | 6 | 4 | 2 |
+| Fists | 6 | 16 | 1 |
+
+The frame snapshot adds only the three fists techniques. Each group is the move header, hit, forward motion and fist trail, in that order: Falling Hammer at lines 175–178, Low Hook at 188–191, Rising Palm at 196–199. `PacingTuningTests` checks their three damage lines separately before computing the previous signature. The expected hash is unchanged.
+
+### Phase 4: group fights
+
+`groupCoordination` in `Resources/Tuning/engagement.json` defaults to `true`. Turn it off to restore the old engagement cap and circling behavior. Duels and fights with the legacy Ronin AI bypass coordination. Kage's team never needs a token.
+
+- **Attack token.** Up to `maxAttackers` foes can stay engaged. The first attack or ability press in fighter order takes the token before any fighter ticks. Another foe's denied press never enters its buffer. The holder can continue its own string. `attackGapFrames` (12) starts on a press and restarts on a hit or block. It counts advancing frames, not hit-stop. The partner must also wait out pending blows, including later windows, automatic links and live shots. Recoveries may overlap.
+- **Waiting and answering.** A waiting AI covers a reachable, guardable blow at its level. A clean hit, not chip, gives the waiter priority for the next free place or the farthest uncommitted foe's place. It never interrupts a committed attack. The AI has `answerFrames` (90) from the hit to recover, close distance and press a reachable quick attack through ordinary input. A newer hit on another waiter takes priority.
+- **Pincer.** A confirmed block gives one engaged AI partner on the other side of the same target `pincerFrames` (48) to answer, subject to the same token and gap. The partner uses the same punch, weapon or forward weapon reach check as a whiff punish. Losing the flank, losing a participant, changing targets or interrupting the pair cancels the handoff. Blocking the finish does not start another pincer.
+
+`GroupFightTests` exercises these rules with seed 438. Playtest the gap and both answer windows in the F6 arena. This phase adds no family moves or snapshot entries.
+
+## 2e. Bosses and difficulty
+
+**Settings → Game → Difficulty** saves the choice for the next fight, including road encounters. Missing or unknown values open on Normal. The fight owns its setting, so the same move definition can be used at different speeds. The legacy Ronin ignores these changes.
+
+| Difficulty | Added AI level | Minimum reaction (frames) | Wind-up time | Style rule chance |
+| --- | ---: | ---: | ---: | ---: |
+| Easy | −0.22 | 15 | ×1.35 | ×0.74 |
+| Normal | 0 | 10 | ×1 | ×1 |
+| Hard | +0.08 | 8 | ×0.85 | ×1.08 |
+| Impossible | +0.16 | 6 | ×0.72 | ×1.15 |
+
+The JS difficulty rows supply wind-up time. The JS role multiplies reaction time by 1.32 for regular fighters, 0.93 for sub-bosses and 0.82 for bosses. Apply the floor last. Zero-delay test profiles remain immediate. AI skill above level 1 still distinguishes late bosses. Pattern eligibility stays within the original 0–1 bands. All sub-bosses use the ×0.98 role wind-up once, including techniques where it was already built into the timeline. Difficulty scales startup until the first attack, grab, shot or hazard. Damage, health and recovery keep their existing settings.
+
+### Playtest and rollback
+
+The switches below default to true in [boss.json](../Assets/Kage/Resources/Tuning/boss.json). Change the desired switch to false and restart the game so the ability catalog and styles are rebuilt. Phase 5 has no items marked **[owner]**. These are the defaults to try before recording new baselines.
+
+- **`difficulty`** controls the table above. Try the Normal floor against a quick cut. A defensive profile can already be holding guard. Between attacks inside lunge range, it rolls its combined guard and parry rate for a full stance (42 frames), provided posture is under 80%.
+- **`delayedReads`** records a move start immediately, then asks the style after a delay. From level 0 to 1 the base delay falls from 22 to 12 frames, success rises from 48% to 90% and timing error narrows from ±7 to ±3 frames. Role and difficulty adjust these values. Tsugumi and Kasane get ×0.52 success against an unfamiliar blow. A miss spends the window. Jump responses get one attempt per jump at ×0.86 success, followed by the rule's own chance. Try mixing attacks, repeating a cut and jumping in from different ranges.
+- **`whiffOpenings`** gives a missed string starter at least 16 frames before another attack, even when no follow-up wins the roll. Its chain chance is multiplied by 0.25, or 0.55 for Tsuba Press. Hitting a guard keeps the normal phase chance and beat. Try punishing the last phases of Raikon and Kasane.
+- **`borrowedFace`** adds two Utsushi slots in both phases. Borrowed Cut starts in place within 1.6 m (72%, 6-frame tell, 150-frame cooldown). Echo Step advances at 5.2 m/s from 1.25–2.6 m (58%, 12-frame tell, 210-frame cooldown). Each locks Kage's latest move when pressed. It must be a grounded, meter-free strike or shot without a throw, counter or scripted steps. A broken sword disables copying.
+- **`clinchPressure`** gives Garan's Clinch a 180-frame cooldown and lets him use it on a throwable opponent as well as a guarding one. All five martial attacks may pressure guard.
+- **`risingKnifeGate`** gives Rising Knife a 65% chance against jumps and airborne attacks. It excludes a launched target.
+
+Akari uses the boss role explicitly because she has no imported enemy row. Her own signature picker is unchanged. A follow-up can look at sharing it with the other bosses.
+
+### Adding a boss attack
+
+Use `BossAbility.Def` for JS rows or `BossAbility.Reg` for authored slots. Register the cues, list the slot in `CharacterDef.abilities` and enable it in the intended phases. `BossDef.Validate` checks the completed roster, including chain targets, linked moves, shots and hazards. `BossTuning.Chain` reads phase chances and beats from `strings`, with per-starter overrides in `whiffOverrides`. Run `BossDifficultyTests` after changing a kit.
+
+### Phase 5 verification
+
+The same seed 327 and 3,600 advancing frames as Phase 3 gave the following on Normal. All eight kits blocked Crown Wheel's second hit in the opening guard drill. The juggle cap is five.
+
+| Kit | Distinct patterns | Follow-ups after block | Longest juggle |
+| --- | ---: | ---: | ---: |
+| Katana | 6 | 6 | 2 |
+| Tachi | 7 | 9 | 1 |
+| Twin | 6 | 12 | 2 |
+| Spear | 7 | 4 | 2 |
+| Chain | 7 | 16 | 3 |
+| Cleaver | 6 | 13 | 1 |
+| Hammer | 6 | 4 | 2 |
+| Fists | 7 | 10 | 1 |
+
+Phase 5 changes no `MoveFrameData.txt` line or expected damage hash (`3db5e1165aef4300`). `PacingTuningTests` checks two added entries separately. Both are tells with no damage of their own. Their follow-up uses the original move's hit data.
+
+```text
+ability:utsushi.borrowedCut|utsushi.borrowedCut|
+ability:utsushi.echoStep|utsushi.echoStep|
+```
+
 ## 3. Cancels, punishes and pressure
 
-- **Recovery cancels.** Once a ground move's last action is over (its blows, a throw, a hazard, a pull, its sheathing) and one of
-  its blows landed or was guarded, a dash press cancels the rest of the recovery; if one landed, Guard does too. A whiffed move
-  recovers in full. Throws and moves with a next link (`then`) never cancel. The twin blades' own earlier dash-cancel stays theirs.
+- **Recovery cancels.** Once a ground move's last action is over, a clean hit allows Dash or Guard to cancel
+  the rest of recovery. A blocked or whiffed move recovers in full. Throws and moves with a next link (`then`)
+  never cancel. The twin blades keep their earlier dash cancel on hit.
 - **The whiff punish.** A clean melee blow on a fighter recovering from a move that touched nothing: damage × 1.25, 6 more frames
   of reel, 2 more of hit-stop, "PUNISH". Kage's only (`foesPunishWhiffs` off).
 - **Guard pressure.** Guarded blows from one attacker less than 40 frames apart are a string: each after the first adds 15 % more
   posture, up to × 1.6. It works both ways: Kage's strings break guards sooner, and so do a boss's on Kage's guard.
+
+### Player inputs and fairness
+
+`Resources/Tuning/fairness.json` applies to both fighters. Set `enabled` to false to restore all pre-Phase 2 rules.
+A duel against the legacy AI always uses those rules on both sides, including the original 10% crit stream.
+The switches below are independent unless noted. Times count live simulation frames, excluding hit-stop.
+
+- **Guard and landing.** `guardInRecovery` allows standing or low guard during Land and Skid.
+  With `airRecovery`, the last airborne move sets a minimum delay before an attack, jump or dash on landing.
+  The `landing` entries use move ids. Unlisted air moves use `defaultLandingFrames`.
+- **Throw tech.** With `throwTech`, press Punch and Kick together or hold Guard and Forward on any of
+  `techFrames` ticks starting with the catch. BREAK releases the carry without damage and separates the fighters at
+  `techPush` metres per second each. `protectBlockstun` prevents grabbing someone still in blockstun.
+- **Press queue.** With `queueInputs`, store up to `queueSize` attacks, oldest first. Simultaneous buttons enter in
+  P, K, S, X order. Each remembers direction relative to facing when pressed. A full queue ignores extra presses.
+  The front press waits for its matching cancel frame before aging. A press without a matching link expires normally.
+  `attackBuffer`, `chainBuffer`, `airBuffer`, `jumpCancelBuffer`, `jumpBuffer`, `quickJumpBuffer`, `dashBuffer`
+  and `riposteBuffer` set inclusive age limits. `keepDashThroughCooldown` preserves one dash and its direction
+  while the cooldown runs. Ground recovery cancels, twin cancels and stagger escapes share the same check.
+- **Chains.** With `directionalChains`, neutral buttons keep their authored links. A directional press on a linked
+  button selects the family's corresponding strike. For example, Jab into Down + Kick gives Leg Sweep.
+  `airChain` links Air Punch into neutral Air Weapon after the punch's final active frame for every family.
+  With `specialCancel`, a normal with chain links that lands can cancel on its link frame into plain Special.
+  Katana and fists spend the usual Rage for Crimson Crescent or Shadow Palm. Families with no standalone Special
+  use their Forward + Weapon technique for this cancel only. This gives tachi Lightning Thrust, twin Swallow Pass,
+  spear Dragon Piercer, chain Iron Whip Lash, cleaver Lunging Meat-Hook Cleave and hammer Meteor Sunder.
+- **Defence and meter.** `neutralRiposte` reserves Iai Counter for neutral Weapon. `riposteCost` sets its Rage cost
+  (zero restores free ripostes). `shortShadowStep` ends protection before the first hit frame.
+  `hitOnlyDashCancel` restricts the recovery dash in `flow.json` to clean hits. `rageRequiresDown` leaves plain
+  Special available at full Rage and requires Down + Special for the art.
+- **Combo limits.** With `comboLimits`, count hits on each victim until recovery, including relaunches and knockdown.
+  Each prior hit removes `damageStep` of base damage down to `damageFloor`, and `stunStep` frames of hitstun
+  down to `stunFloor`. The launcher counts toward `juggleCap`. At the cap, further hits and bounces wait for
+  the fall to finish. `bounceCap` counts across relaunches. The existing ground-hit rules still apply once down.
+  A rage art's blows (the attacker in `FState.Ultimate`) count toward the combo but are never scaled: the art is
+  a paid move with fixed damage (owner, 2026-12-13).
+  `wallPush` sets melee recoil speed on a corner hit before mass scaling. Zero disables it.
+- **Timing and criticals.** `adjustStunForSpeed` adds the change in remaining attack ticks to melee hitstun and
+  blockstun, preserving frame advantage down to a one-frame stun minimum. `randomCritChance` defaults to zero.
+  Authored criticals, airborne criticals and guard breaks still apply. With `startupCounter`, a clean melee hit
+  before the target's first offensive frame earns a critical, `counterBonusFrames` extra hitstun and COUNTER.
+  The existing post-parry counter takes priority and keeps its own numbers in `parry.json`.
 
 ## 4. Falls, landings, get-ups and footwork (2026-11-27)
 
@@ -150,6 +323,28 @@ The attack keys were audited on the skeleton (every grounded move of the seven f
 knee, no hyperextended elbow, no grounded frame with both feet off the floor, and every blow loads the hips or trunk (or rides root
 motion) in the 8 frames before it. Feet still travel with the root on root-motion moves (the dodges are flat slides by design; a
 lunge is a sliding step).
+
+## 5. Combat tuning and double taps
+
+Two presses in the same horizontal direction within **15 advancing player frames** trigger Shadow Slide (forward) or Back Step (back). At 60 Hz the previous limit of less than 0.26 seconds allowed gaps through frame 15. Frame 16 is too late. Releasing and pressing again between two polls still counts, and the next poll consumes the dodge once.
+
+`PlayerInputSource.Sample` captures direction changes. `Poll` advances the input clock once per player step. Hit-stop and skipped slow-motion frames consume no time. During a perfect dodge the player can keep moving while enemies slow down, so the player's window continues to age. The global `FightClock.Frame` includes frozen frames. A fresh round clears tap history. Scripted inputs and AI still supply explicit dodge flags.
+
+The Phase 6 switch is **`gameFrameTaps`**, enabled in [locomotion.json](../Assets/Kage/Resources/Tuning/locomotion.json). Set it to false for the original unscaled timer (`legacyTapSeconds` = 0.26). For playtesting, try a quick pair across a long impact freeze, a held direction, and a second press just inside and outside `doubleTapFrames`. Check both keyboard and gamepad. No Phase 6 item was marked **[owner]**.
+
+### Where to tune
+
+Each file under `Assets/Kage/Resources/Tuning` has matching defaults in its C# tuning class. Distances are metres. Movement speeds use metres per second and braking rates use metres per second squared. The movement and combat values retain their previous defaults.
+
+| File | Controls and defaults |
+| --- | --- |
+| [ai.json](../Assets/Kage/Resources/Tuning/ai.json) | Attack ranges, approach margins and legacy spacing. A missed reactive ability waits 20 frames. Chain range slack is 0.6 m. A string without a custom phase rule defaults to 60% chance and an 8-frame beat. |
+| [ai.json](../Assets/Kage/Resources/Tuning/ai.json) | Act II guard and dodge leads are 10 and 6 frames. The reader counts starts over 240 frames, uses 6 for the normal-play threshold and 9 for mashing, and remembers the latest 8 move ids. |
+| [combat.json](../Assets/Kage/Resources/Tuning/combat.json) | A clean hit grants the attacker 5 + 0.6 × damage and the defender 3 + 0.3 × damage before Rage multipliers. The OTG cap is 2. Ordinary wake-up starts on frame 53 and an attack can start quick wake-up on frame 17, just after thresholds 52 and 16. Hitstun, blockstun and down braking rates are 11, 9 and 14. |
+| [guard.json](../Assets/Kage/Resources/Tuning/guard.json) | A block keeps 55% of horizontal knockback plus 0.8 m/s along the push direction before mass and resistance. Blocking earns 0.4 × damage before Rage and block bonuses. |
+| [locomotion.json](../Assets/Kage/Resources/Tuning/locomotion.json) | Walk, run, skid, jump, air control, dash, gravity, landing, ground and wall tolerances, and the double-tap window. Dash lengths are 13 frames forward, 15 back and 14 airborne. |
+
+`DoubleTapTests` uses a virtual keyboard and a manual fight clock. `CombatTuningTests` changes individual values to check their effects in a fight. All eight headless family fights reproduced the [Phase 5 table](#phase-5-verification) on the default settings. The Ronin comparison matched all 1,100 frames and 58 combat events. Phase 6 edits no move or damage snapshot.
 
 ## Playstyles
 

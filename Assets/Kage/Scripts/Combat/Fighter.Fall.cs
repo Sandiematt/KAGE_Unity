@@ -29,7 +29,7 @@ namespace Kage
             // so the bodies don't overshoot the lying angle the tether holds (docs/combat-flow.md)
             float left = _tumbleTo - _tumbleAng;
             float spin = facing * Mathf.Sign(left) * Mathf.Min(Mathf.Abs(_tumbleVel), Mathf.Abs(left) * 4f);
-            if (_ragdoll == null) _ragdoll = Ragdoll2D.ActivateFall(rig, v, spin, Gravity);
+            if (_ragdoll == null) _ragdoll = Ragdoll2D.ActivateFall(rig, v, spin, MotionT.gravity);
             else if (_ragdoll.Tethered) _ragdoll.AddMotion(v - _ragdoll.bodies[B.Hips].linearVelocity, spin * 0.5f);
         }
 

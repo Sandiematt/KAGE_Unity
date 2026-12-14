@@ -27,6 +27,60 @@ namespace Kage
         /// </summary>
         public float reactionScale = 0.5f;
 
+        // Range bands, approach margins and the distance to leave a downed opponent.
+        public float downReach = 1f, downApproach = 1.3f, legacyShotRange = 2f, legacyFarRange = 2.2f;
+        public float tradeMargin = 0.1f, pursueMeleeMargin = 0.3f, pursuePreferredMargin = 0.15f;
+        public float approachMargin = 0.05f, stepInMargin = 0.12f;
+
+        public int reactiveRetryFrames = 20, defaultChainBeat = 8;
+        public float chainRangeSlack = 0.6f, defaultChainChance = 0.6f;
+
+        // The Act II reader counts starts in a rolling window and keeps recent move ids separately.
+        public int mashWindowFrames = 240, normalPlay = 6, mashing = 9, recentKept = 8;
+        public int guardLead = 10, dodgeLead = 6;
+
+        public bool attackPatterns = true;
+        public float patternPosture = 0.8f, cornerWeight = 2f, postureWeight = 2f, guardReadWeight = 1.8f;
+        public int trapWait = 4, resetWait = 9, throwWait = 6, overheadTell = 14, patternTimeout = 100;
+        public int jumpNear = 14, jumpFar = 21, approachFrames = 8;
+        public PatternBand pressure = new(3f, 1.35f, 55);
+        public PatternBand trap = new(2f, 1.2f, 72, 0.25f);
+        public PatternBand high = new(2f, 1.35f, 90);
+        public PatternBand low = new(2f, 1.35f, 78);
+        public PatternBand grab = new(1.5f, 1.05f, 115, 0.15f);
+        public PatternBand antiAir = new(1f, 2.2f, 36);
+        public PatternBand opening = new(1f, 4f, 30);
+        public PatternBand wake = new(1f, 2f, 60);
+
+        [System.Serializable]
+        public class PatternBand
+        {
+            public float weight, near, far, minLevel, maxLevel;
+            public int cooldown;
+
+            public PatternBand(float weight, float far, int cooldown, float minLevel = 0f)
+            {
+                this.weight = weight;
+                this.far = far;
+                this.cooldown = cooldown;
+                this.minLevel = minLevel;
+                maxLevel = 1f;
+            }
+        }
+
+        // Defence and punish switches. The Ronin keeps the original decisions and random draws.
+        public bool defendPerWindow = true;
+        public bool readThrows = true;
+        public bool useMoveReach = true;
+        public bool readProjectiles = true;
+        public bool keepCharacterParryRate = true;
+        /// <summary>Minimum guard time after the expected impact. Longer windows stay covered to their end.</summary>
+        public int guardTailFrames = 10;
+        public float projectileReach = 9f;
+        /// <summary>Fixed distances used only for replay compatibility or with move reach disabled.</summary>
+        public float legacyBladeReach = 1.6f, legacyBodyReach = 1.15f;
+        public float legacyPunchReach = 0.85f, legacyWeaponReach = 1.3f;
+
         // ---- ranges ----
         /// <summary>The reach of the sword family's strikes: where the AI's close band ends (the legacy bands' 0.82 and 1.25).</summary>
         public float closeReach = 0.82f, meleeReach = 1.25f;

@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The Act II sub-boss motif kit (docs/act2-subbosses-vfx.md). Akari is the act's visual ceiling, so Tsugumi, Sayo and Kasane each get one
-    /// small motif that reads at gameplay distance and nothing of hers: no petals, no fan blooms, no Effekseer gusts or fractures, no arena-scale
-    /// rings. The pieces here follow a fighter through a move and read its move clock, not the effect clock, so they hold through hit-stop and stop
-    /// when the move is cut short.
+    /// The Act II sub-boss kit (docs/act2-subbosses-vfx.md). Akari is the act's visual ceiling, so Tsugumi, Sayo, Utsushi and Kasane each get a
+    /// small set built from one idea of their story, in their own costume's colours, and nothing of hers: no petals, no fan blooms, no Effekseer
+    /// gusts or fractures, no arena-scale rings. The pieces here follow a fighter through a move and read its move clock, not the effect clock, so
+    /// they hold through hit-stop and stop when the move is cut short.
     /// </summary>
     public partial class Vfx
     {
@@ -106,7 +106,8 @@ namespace Kage
         /// guard instead of joining the tips with chords: a blade can turn 80° in one fight frame.
         /// </summary>
         public void BladeHoldArc(Fighter f, MoveDef m, int holdFrom, int swingFrom, int swingTo, Color body, Color core,
-            float holdWidth, float arcWidth, float k = 2.4f, float fade = 0.16f, float maxArcDeg = 120f, int order = Order + 54)
+            float holdWidth, float arcWidth, float k = 2.4f, float fade = 0.16f, float maxArcDeg = 120f, int order = Order + 54,
+            string name = "BladeHoldArc", float maxRun = float.MaxValue)
         {
             if (f == null || f.rig == null || m == null) return;
             var arc = new List<BladeSample>(16);
@@ -121,7 +122,7 @@ namespace Kage
                 if (arc.Count == 0 || Mathf.Abs(Mathf.DeltaAngle(arc[^1].ang, s.ang)) > 0.2f || (arc[^1].pivot - s.pivot).sqrMagnitude > 1e-6f)
                     arc.Add(s);
             }
-            Track("BladeHoldArc", AddHDR(k), order, life, (rib, u) =>
+            Track(name, AddHDR(k), order, life, (rib, u) =>
             {
                 float now = u * life;
                 bool inMove = f != null && f.rig != null && f.state == FState.Attack && f.move == m;
@@ -146,7 +147,7 @@ namespace Kage
                 if (endAt < 0f && arc.Count > 0 && (!inMove || mt > swingTo + 0.5f)) endAt = now;
 
                 float arcA = endAt < 0f ? 1f : 1f - Mathf.Clamp01((now - endAt) / fade);
-                if (arc.Count >= 2 && arcA > 0f) DrawBladeArc(rib, arc, arcWidth, body, core, arcA, maxArcDeg);
+                if (arc.Count >= 2 && arcA > 0f) DrawBladeArc(rib, arc, arcWidth, body, core, arcA, maxArcDeg, maxRun);
 
                 if (endAt >= 0f) return now - endAt < fade;
                 return inMove;
@@ -158,13 +159,19 @@ namespace Kage
 
         static readonly List<(Vector2 inner, Vector2 outer, Vector2 mid)> _arcPts = new(64);
 
-        /// <summary>Draws the recorded swing: a thin band along the outer edge, widest in the middle, clear at its old end, and a hot hairline inside it.</summary>
-        static void DrawBladeArc(Ribbon rib, List<BladeSample> arc, float width, Color body, Color core, float alpha, float maxArcDeg)
+        /// <summary>
+        /// Draws the recorded swing: a thin band along the outer edge, widest in the middle, clear at its old end, and a hot hairline inside it.
+        /// Clipped to its newest <paramref name="maxArcDeg"/> of turn and <paramref name="maxRun"/> metres of tip travel, so a cut made on the run
+        /// (Tsugumi's Courier Step covers a metre and a half in its swing) stays an arc and never becomes a long smear along the path.
+        /// </summary>
+        static void DrawBladeArc(Ribbon rib, List<BladeSample> arc, float width, Color body, Color core, float alpha, float maxArcDeg,
+            float maxRun = float.MaxValue)
         {
             _arcPts.Clear();
-            // newest first, so the arc can be clipped to its last maxArcDeg
-            float turned = 0f;
-            for (int i = arc.Count - 1; i > 0 && turned < maxArcDeg; i--)
+            // newest first, so the arc can be clipped to its last maxArcDeg and maxRun
+            float turned = 0f, run = 0f;
+            bool full = false;
+            for (int i = arc.Count - 1; i > 0 && turned < maxArcDeg && !full; i--)
             {
                 var a = arc[i]; var b = arc[i - 1];
                 float delta = Mathf.DeltaAngle(a.ang, b.ang);
@@ -173,12 +180,18 @@ namespace Kage
                 {
                     float s = j / (float)n;
                     float step = Mathf.Abs(delta) * s;
-                    if (turned + step > maxArcDeg) { j = n + 1; break; }
+                    if (turned + step > maxArcDeg) break;
                     float ang = a.ang + delta * s;
                     Vector2 piv = Vector2.Lerp(a.pivot, b.pivot, s);
                     float len = Mathf.Lerp(a.len, b.len, s);
                     Vector2 dir = KMath.Dir(ang);
-                    _arcPts.Add((piv + dir * (len * 0.98f - width), piv + dir * (len * 1.02f), piv + dir * len));
+                    Vector2 mid = piv + dir * len;
+                    if (_arcPts.Count > 0)
+                    {
+                        run += (mid - _arcPts[^1].mid).magnitude;
+                        if (run > maxRun) { full = true; break; }
+                    }
+                    _arcPts.Add((piv + dir * (len * 0.98f - width), piv + dir * (len * 1.02f), mid));
                 }
                 turned += Mathf.Abs(delta);
             }
@@ -203,6 +216,115 @@ namespace Kage
                 Vector2 inner = Vector2.Lerp(outer, p.inner, 0.22f * q);
                 Color c = core.WithA(core.a * alpha * q * q);
                 rib.Add(outer, inner, c, c.WithA(0f));
+            }
+            rib.Break();
+        }
+
+        // =========================================================================================== cuts, glints, smoke
+
+        /// <summary>
+        /// One thin arc on <paramref name="f"/>'s far blade for the swing from <paramref name="from"/> to <paramref name="to"/> of <paramref name="m"/>,
+        /// with no held line: the cut's own trace, gone <paramref name="fade"/> seconds after the swing. At most <paramref name="maxArcDeg"/> of turn and
+        /// <paramref name="maxRun"/> metres of tip travel.
+        /// </summary>
+        public void BladeArc(Fighter f, MoveDef m, int from, int to, Color body, Color core, float width, float k = 2.2f, float fade = 0.12f,
+            float maxArcDeg = 100f, float maxRun = 1.1f)
+            => BladeHoldArc(f, m, int.MaxValue / 2, from, to, body, core, 0f, width, k, fade, maxArcDeg, Order + 54, "BladeArc", maxRun);
+
+        /// <summary>
+        /// One <see cref="BladeArc"/> for each blow of <paramref name="f"/>'s current move: from <paramref name="lead"/> frames before its window opens to
+        /// <paramref name="follow"/> after, where the blade turns. Played from a cue on or before the first swing.
+        /// </summary>
+        public void CutArcs(Fighter f, Color body, Color core, float width = 0.04f, float k = 2.2f, float maxArcDeg = 100f, int lead = 3, int follow = 2)
+        {
+            var m = f != null ? f.move : null;
+            if (f == null || f.rig == null || m == null) return;
+            foreach (var h in m.hits)
+            {
+                int from = Mathf.Max(0, h.from - lead);
+                if (f.MoveTime > from + 0.5f) continue;            // that swing has begun: a late cue draws only the blows still to come
+                BladeArc(f, m, from, h.from + follow, body, core, width, k);
+            }
+        }
+
+        /// <summary>
+        /// A four-point glint riding a blade between frames <paramref name="from"/> and <paramref name="to"/> of <paramref name="m"/> (its move clock): it
+        /// pops open over the first third, then shrinks out before <paramref name="to"/>. On the far blade (the sickle, not its chain), or with
+        /// <paramref name="near"/> on the near hand's blade.
+        /// </summary>
+        public void BladeGlint(Fighter f, MoveDef m, float from, float to, float size, Color body, Color core, bool near = false, string name = "BladeGlint")
+        {
+            if (f == null || f.rig == null || m == null || to <= from) return;
+            float life = (m.total + 6) / 60f;
+            Track(name, AddHDR(1.9f), Order + 64, life, (rib, u) =>
+            {
+                if (f == null || f.rig == null || f.state != FState.Attack || f.move != m) return false;
+                float t = f.MoveTime;
+                if (t >= to) return false;
+                if (t < from) return true;
+                float q = (t - from) / (to - from);
+                float pop = q < 0.35f ? KMath.Apply(Ease.OutExpo, q / 0.35f) : 1f - KMath.Apply(Ease.InQuad, (q - 0.35f) / 0.65f);
+                Vector2 at = near
+                    ? f.rig.World(B.HandN, Vector2.Lerp(f.NearBladeBaseLocal, f.NearBladeTipLocal, 0.82f))
+                    : f.rig.World(B.Sword, Vector2.Lerp(f.BladeBaseLocal, BladeOnlyTip(f), 0.82f));
+                float s = size * Mathf.Lerp(0.45f, 1f, pop), rot = 14f + 30f * q;
+                GlintShape(rib, at, s, rot, body.WithA(body.a * pop), body.WithA(0f));
+                GlintShape(rib, at, s * 0.45f, rot, core.WithA(core.a * pop), core.WithA(0f));
+                return true;
+            });
+        }
+
+        /// <summary>
+        /// A small curl of smoke at <paramref name="feet"/>: <paramref name="puffs"/> soft puffs that rise a little and spread, drifting away from
+        /// <paramref name="face"/>, and <paramref name="embers"/> tiny embers in <paramref name="ember"/>. Courier Step's and Ledger Step's tell.
+        /// </summary>
+        public void SmokeCurl(Vector2 feet, float face, Color smoke, Color ember, int puffs = 3, int embers = 1, float scale = 1f)
+        {
+            for (int i = 0; i < puffs; i++)
+            {
+                float s = i - (puffs - 1) * 0.5f;
+                Vector2 p = feet + new Vector2(s * 0.13f * scale, 0.07f + 0.05f * (i % 2));
+                Vector2 v = new Vector2(s * 0.45f - face * 0.25f, Random.Range(0.3f, 0.55f)) * scale;
+                Emit(_dust, p, v, Random.Range(0.16f, 0.22f) * scale, Random.Range(0.42f, 0.55f), smoke.WithA(smoke.a * Random.Range(0.8f, 1f)));
+            }
+            for (int i = 0; i < embers; i++)
+                Emit(_embers, feet + new Vector2(Random.Range(-0.15f, 0.15f) * scale, 0.12f), new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0.45f, 0.8f)),
+                    0.028f, Random.Range(0.35f, 0.5f), ember);
+        }
+
+        /// <summary>
+        /// A crescent band: an arc of radius <paramref name="r"/> round <paramref name="c"/> centred on <paramref name="midDeg"/>, <paramref name="sweepDeg"/>
+        /// long, its width swelling to <paramref name="w"/> in the middle and clear at both tips; the outer edge in <paramref name="col"/>, the inner edge clear.
+        /// </summary>
+        public static void CrescentBand(Ribbon rib, Vector2 c, float r, float midDeg, float sweepDeg, float w, Color col)
+        {
+            if (col.a <= 0.003f || r <= 0f || w <= 0f) return;
+            const int seg = 14;
+            rib.Break();
+            for (int i = 0; i <= seg; i++)
+            {
+                float s = i / (float)seg;
+                float prof = Mathf.Sin(s * Mathf.PI);
+                Vector2 d = KMath.Dir(midDeg + (s - 0.5f) * sweepDeg);
+                Color k = col.WithA(col.a * Mathf.Sqrt(Mathf.Max(0f, prof)));
+                rib.Add(c + d * r, c + d * Mathf.Max(0f, r - w * prof), k, k.WithA(0f));
+            }
+            rib.Break();
+        }
+
+        /// <summary>A flat ring on the floor (a ground ellipse <paramref name="rx"/> by <paramref name="ry"/>), its line <paramref name="w"/> wide, lit on the inside edge.</summary>
+        public static void FloorEllipse(Ribbon rib, Vector2 c, float rx, float ry, float w, Color col)
+        {
+            if (col.a <= 0.003f || rx <= 0f || ry <= 0f) return;
+            const int seg = 36;
+            rib.Break();
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i / (float)seg * Mathf.PI * 2f;
+                Vector2 d = new(Mathf.Cos(a), Mathf.Sin(a));
+                Vector2 o = c + new Vector2(d.x * rx, d.y * ry);
+                Vector2 n = c + new Vector2(d.x * Mathf.Max(0f, rx - w), d.y * Mathf.Max(0f, ry - w * ry / rx));
+                rib.Add(o, n, col.WithA(0f), col);
             }
             rib.Break();
         }

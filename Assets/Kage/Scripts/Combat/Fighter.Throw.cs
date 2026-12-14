@@ -9,6 +9,30 @@ namespace Kage
         // =====================================================================================
         //  THROWS
         // =====================================================================================
+        bool _techInput;
+        int _techLeft;
+
+        // Both inputs were polled before either fighter ticked. Count game ticks
+        // from the actual catch, even when a clinch skips ahead to its carry.
+        bool TryThrowTech()
+        {
+            if (_techLeft <= 0) return false;
+            _techLeft--;
+            var v = _victim;
+            if (!v._techInput) return false;
+            float away = v.Pos.x == Pos.x ? facing : Mathf.Sign(v.Pos.x - Pos.x);
+            ReleaseVictim(false);
+            SetState(FState.Idle);
+            v._inp = default;
+            v._presses.Clear();
+            v._techInput = false;
+            Vector2 push = Vector2.right * (away * FairT.techPush);
+            rb.linearVelocity = -push;
+            v.rb.linearVelocity = push;
+            (ctx?.Hud ?? KageGame.I?.Hud)?.Float(v.Pos + Vector2.up * FairT.techLabelHeight, "BREAK", Color.white, FairT.techLabelScale);
+            return true;
+        }
+
         void ThrowUpdate()
         {
             var m = move;
@@ -31,7 +55,7 @@ namespace Kage
                 opponent.BeginThrown(this);
                 CombatAudio?.Play("throw_grab", SfxKind.Grab);
             }
-            if (_victim == null) return;
+            if (_victim == null || TryThrowTech()) return;
             float f = _moveTime;
             int caught = Mathf.Max(m.grabFrame, m.grabTo);       // the carry starts where the grab took (its window's end for the clinch)
             if (f > caught && f < m.releaseFrame)
@@ -99,7 +123,13 @@ namespace Kage
             v.rig.Flash(Color.white, 0.9f);
             v.JoltSoftParts(info, 1.3f);
             if (v.health <= 0f) v.KnockOut(info);
-            else { v.Launch(info); v._tumbleVel = Mathf.Abs(v._tumbleVel) * 0.5f; v._tumbleTo = Mathf.Abs(v._tumbleTo); }    // thrown: onto its back
+            else
+            {
+                if (FairT.comboLimits) v._comboHits = 1;
+                v.Launch(info);
+                v._tumbleVel = Mathf.Abs(v._tumbleVel) * 0.5f;
+                v._tumbleTo = Mathf.Abs(v._tumbleTo);    // thrown onto its back
+            }
             v._bounces = -1;
             comboCount++;
             GameFeel.Hitstop(8);
@@ -115,6 +145,7 @@ namespace Kage
             if (move != null && move.isThrow && _victim != null) ReleaseVictim(false);
             SetState(FState.Thrown);
             _thrower = by;
+            if (by != null) by._techLeft = FairT.throwTech ? FairT.techFrames : 0;
             _thrownSpin = 0f;
             rb.linearVelocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Kinematic;

@@ -78,7 +78,8 @@ namespace Kage
             var id = ids[slot - 1];
             if (!AbilityEnabled(id) || AbilityCooldownLeft(id) > 0) return false;
             var m = AbilityMove(id);
-            return m != null && meter >= m.meterCost;
+            var follow = AbilityCatalog.Get(id)?.followUp;
+            return m != null && meter >= m.meterCost && (follow == null || follow(this) != null);
         }
 
         /// <summary>Called from Neutral with this frame's input: starts the requested ability when it may. True when a move started.</summary>
@@ -92,6 +93,7 @@ namespace Kage
             m = Armed(m);                                         // a blade ability with the sword broken does nothing
             if (m == null) return false;
             var a = AbilityCatalog.Get(id);
+            if (a?.followUp != null) m = m.WithFollowUp(a.followUp(this));
             if (a != null && a.cooldownFrames > 0 && ctx != null) _abilityReady[id] = ctx.Clock.Frame + Mathf.RoundToInt(a.cooldownFrames * AbilityCooldownMul);
             if (!m.airborne) FaceTargetForAttack();               // the target is behind: turn before the wind-up (Fighter.Facing.cs)
             StartMove(m);

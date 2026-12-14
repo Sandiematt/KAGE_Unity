@@ -67,6 +67,9 @@ namespace Kage
     {
         /// <summary>The same id as the boss's <see cref="CharacterDef.id"/> ("kuroe", "raikon").</summary>
         public string id;
+        /// <summary>The character whose <see cref="CharacterDef.abilities"/> hold this kit's slots (<see cref="Validate"/>); null means <see cref="id"/>.
+        /// <see cref="FromJs"/> sets it, so a kit registered under an id of its own (RaikonFightTests' "raikon.san107") keeps its character's slots.</summary>
+        public string characterId;
         /// <summary>Boss bar text: the name ("Raikon") and title ("the Lightning Ascendant").</summary>
         public string name, title;
         /// <summary>UI image id of the boss bar's art card (SAN-67 imports the JS art cards); null = none.</summary>
@@ -81,7 +84,7 @@ namespace Kage
         {
             var e = JsTables.Enemy(enemyId);
             if (e == null || e.Phases == null || e.Phases.Length == 0) return null;
-            var b = new BossDef { id = e.Id, name = e.Name, title = e.Title };
+            var b = new BossDef { id = e.Id, characterId = e.Id, name = e.Name, title = e.Title };
             foreach (var p in e.Phases)
                 b.phases.Add(new PhaseDef
                 {
@@ -89,18 +92,82 @@ namespace Kage
                     abilities = p.Abilities != null ? (string[])p.Abilities.Clone() : null,
                     aggressive = p.Aggressive, berserk = p.Berserk, secondWave = (float)p.SecondWave,
                 });
-            b.Validate();
+            b.ValidateThresholds();
             return b;
         }
 
         /// <summary>Throws when the phases are not a list of strictly falling thresholds starting at 1.</summary>
-        public void Validate()
+        void ValidateThresholds()
         {
             if (phases == null || phases.Count == 0) throw new InvalidOperationException($"boss {id}: no phases");
             if (phases[0].at != 1f) throw new InvalidOperationException($"boss {id}: the first phase must open at 1, not {phases[0].at}");
             for (int i = 1; i < phases.Count; i++)
                 if (!(phases[i].at < phases[i - 1].at && phases[i].at > 0f))
                     throw new InvalidOperationException($"boss {id}: phase {i} opens at {phases[i].at}, which does not fall below phase {i - 1} ({phases[i - 1].at})");
+        }
+
+        /// <summary>Validate the finished kit after the roster has registered moves and cues.</summary>
+        public void Validate()
+        {
+            ValidateThresholds();
+            var owner = CharacterCatalog.Get(characterId ?? id);
+            var visited = new HashSet<MoveDef>();
+            var checkedIds = new HashSet<string>();
+
+            void CheckCue(string cue, string move)
+            {
+                if (!string.IsNullOrEmpty(cue) && !EffectCues.IsRegistered(cue))
+                    throw new InvalidOperationException($"boss {id}: {move} uses unregistered cue '{cue}'");
+            }
+
+            void CheckShot(ProjectileDef shot)
+            {
+                if (shot == null) return;
+                CheckCue(shot.flightCue, shot.id);
+                CheckCue(shot.hitCue, shot.id);
+                CheckCue(shot.endCue, shot.id);
+            }
+
+            void CheckHazard(HazardDef hazard)
+            {
+                if (hazard == null) return;
+                CheckCue(hazard.telegraphCue, hazard.id);
+                CheckCue(hazard.strikeCue, hazard.id);
+            }
+
+            void CheckMove(MoveDef m)
+            {
+                if (m == null || !visited.Add(m)) return;
+                foreach (var cue in m.cues) CheckCue(cue.cue, m.id);
+                CheckShot(m.projectile);
+                CheckHazard(m.hazard);
+                foreach (var shot in m.extraThrows) CheckShot(shot.def);
+                foreach (var hazard in m.extraHazards) CheckHazard(hazard.def);
+                CheckMove(m.then);
+                CheckMove(m.onContact);
+                CheckMove(m.counterAnswer);
+                CheckMove(m.braceAnswer);
+                CheckMove(m.whiff);
+                foreach (var link in m.chain.Values) CheckMove(link);
+            }
+
+            void CheckSlot(string slot)
+            {
+                if (!checkedIds.Add(slot)) return;
+                var a = AbilityCatalog.Get(slot);
+                if (a == null) throw new InvalidOperationException($"boss {id}: unknown ability '{slot}'");
+                if (owner?.abilities == null || !owner.abilities.Contains(slot))
+                    throw new InvalidOperationException($"boss {id}: '{slot}' missing from CharacterDef.abilities");
+                CheckMove(a.move);
+                if (a.chain != null) foreach (var next in a.chain) CheckSlot(next);
+            }
+
+            if (owner?.abilities != null) foreach (var slot in owner.abilities) CheckSlot(slot);
+            foreach (var phase in phases)
+            {
+                CheckMove(phase.enterMove);
+                if (phase.abilities != null) foreach (var slot in phase.abilities) CheckSlot(slot);
+            }
         }
     }
 
@@ -148,7 +215,7 @@ namespace Kage
             if (id == null) return null;
             if (_defs.TryGetValue(id, out var d)) return d;
             d = BossDef.FromJs(id);
-            if (d != null) _defs[id] = d;
+            if (d != null) Register(d);
             return d;
         }
     }

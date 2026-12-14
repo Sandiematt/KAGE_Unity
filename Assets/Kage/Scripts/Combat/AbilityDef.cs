@@ -16,6 +16,8 @@ namespace Kage
         public string id;
         /// <summary>The move it starts, written in a character file. Null: the family's <see cref="MoveSet.Ability"/> under <see cref="moveId"/>, <see cref="id"/> or "&lt;characterId&gt;.&lt;id&gt;".</summary>
         public MoveDef move;
+        // Capture a per-cast follow-up when pressing the slot. Null from the selector means unavailable.
+        public System.Func<Fighter, MoveDef> followUp;
         /// <summary>The id to ask <see cref="MoveSet.Ability"/> for when <see cref="move"/> is null; null = <see cref="id"/>.</summary>
         public string moveId;
         /// <summary>Frames before it can be used again, counted from the frame it starts (JS <c>cd</c> seconds x 60).</summary>
@@ -25,8 +27,8 @@ namespace Kage
         /// <summary>The chance per decision that the AI uses it when it is in range, ready and enabled (JS <c>chance</c>).</summary>
         public float chance = 1f;
         /// <summary>
-        /// A situation the AI also waits for (self, current target), on top of range, cooldown and phase (SAN-104: Garan clinches only a
-        /// guard, the JS style's <c>when</c>). Null: any. The fighter itself doesn't ask it, so a scripted press starts the ability anyway.
+        /// A situation the AI also waits for (self, current target), on top of range, cooldown and phase.
+        /// Null allows any situation. The fighter itself doesn't ask it, so a scripted press starts the ability anyway.
         /// </summary>
         public System.Func<Fighter, Fighter, bool> when;
         /// <summary>
@@ -47,9 +49,10 @@ namespace Kage
         /// <see cref="chainChance"/> roll. Not after a knockdown, a KO or a blow that stunned the fighter. Null: none.
         /// </summary>
         public string[] chain;
-        /// <summary>The chance a <see cref="chain"/> is followed, asked of the fighter (by boss phase); null = 0.6.</summary>
+        public float whiffChainMul;
+        /// <summary>The chance a <see cref="chain"/> is followed, asked of the fighter (by boss phase); defaults to <see cref="AiTuning.defaultChainChance"/>.</summary>
         public System.Func<Fighter, float> chainChance;
-        /// <summary>Frames the AI holds between the end of this ability and the chained one (the string's beat), asked of the fighter; null = 8.</summary>
+        /// <summary>Frames the AI holds between the end of this ability and the chained one (the string's beat), asked of the fighter; defaults to <see cref="AiTuning.defaultChainBeat"/>.</summary>
         public System.Func<Fighter, int> chainBeat;
         /// <summary>
         /// The <see cref="chain"/> is followed only when the move that just ended passes this (Raikon's Tsuba Press: only a whiffed shove, which ends as the

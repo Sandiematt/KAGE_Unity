@@ -5,6 +5,9 @@ namespace Kage
     /// <summary>Tsugumi fights at throwing distance, closes behind the fan, and reads the beat of a committed attack.</summary>
     public sealed class TsugumiStyle : FoeStyle
     {
+        public override bool UsesDelayedReads => true;
+        public override bool Familiar(StyleView v, MoveDef blow) => v.Reader.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 4) > 0;
+
         const float ThrowingDistance = 2.75f, FanReach = 4.85f;
 
         public override bool ReactDuringFootwork => true;
@@ -13,13 +16,14 @@ namespace Kage
         {
             Rule("corner escape", StyleResponse.Ability(TsugumiAbilities.StepId)).Within(0f, 1.75f).OwnCornered().EveryFrame();
             Rule("rising knife", StyleResponse.Ability(TsugumiAbilities.RisingKnifeId))
-                .Within(0f, 1.55f).KageAirborne().When(v => CommittedJump(v.Kage)).EveryFrame();
+                .Within(0f, 1.55f).KageAirborne().When(v => CommittedJump(v.Kage))
+                .Chance(BossTuning.Current.risingKnifeGate ? BossTuning.Current.risingKnifeChance : 1f).EveryFrame();
             Rule("catch the retreat", StyleResponse.Ability(TsugumiAbilities.StepId))
                 .Within(1.25f, 4.4f).When(v => Withdrawing(v.Self, v.Kage)).EveryFrame();
             Rule("cut into a dash", StyleResponse.Ability(TsugumiAbilities.DashCutId))
                 .Within(1.3f, 3.65f).When(v => v.Kage.state == FState.Dash).EveryFrame();
             Rule("steel into a jump or dash", StyleResponse.Ability(TsugumiAbilities.FanId))
-                .Within(1.55f, FanReach).When(v => CommittedJump(v.Kage) || v.Kage.state == FState.Dash).EveryFrame();
+                .Within(1.55f, FanReach).AlsoAntiAir().When(v => CommittedJump(v.Kage) || v.Kage.state == FState.Dash).EveryFrame();
             Rule("full knife string under pressure", StyleResponse.String(
                 StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Press(Btn.S)))
                 .Within(0f, 1.35f).KageAirborne(false)
@@ -39,8 +43,10 @@ namespace Kage
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
             if (blow.hits.Count == 0) return BlowRead.Pass;
-            bool habit = v.Reader.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 4) > 0;
-            return habit && blow.hits.Exists(h => h.level != HitLevel.Unblockable) ? BlowRead.Parry : BlowRead.Dodge;
+            bool habit = Familiar(v, blow);
+            var window = v.Reader.CurrentWindow;
+            bool parryable = window != null ? window.level != HitLevel.Unblockable : blow.hits.Exists(h => h.level != HitLevel.Unblockable);
+            return habit && parryable ? BlowRead.Parry : BlowRead.Dodge;
         }
 
         static bool CommittedJump(Fighter target) => !target.Grounded && target.state is FState.Air or FState.Attack;

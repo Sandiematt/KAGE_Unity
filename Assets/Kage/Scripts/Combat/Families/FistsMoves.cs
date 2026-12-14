@@ -24,6 +24,7 @@ namespace Kage
         readonly KatanaMoves _k;
 
         public MoveDef haymaker, grapple, grappleWhiff, quake, ironGuard, shadowPalm, airSlam;
+        public MoveDef lowHook, fallingHammer, risingPalm;
 
         public static readonly WeaponFamilyDef Family = new()
         {
@@ -135,12 +136,46 @@ namespace Kage
                 .Hit(7, 30, BothFists, 10, HitLevel.Overhead, new Vector2(1.6f, -2.2f), stun: 24, hitstop: 8, shake: 0.22f, knockdown: true, heavy: true, radius: 0.13f)
                 .Fx(6, 14, FxKind.TrailFist).Air();
 
+            var tuning = Tuning.Get<FistsTuning>();
+            m.lowHook = new MoveDef("fists.lowHook", "Low Hook", tuning.lowTotal)
+                .Key(tuning.lowWind, katana.crouchPunch.keys[0].pose)
+                .Key(tuning.lowFrom, katana.crouchPunch.keys[1].pose, Ease.OutExpo)
+                .Key(tuning.lowTo, katana.crouchPunch.keys[2].pose)
+                .Key(tuning.lowTotal, Guard(), Ease.InOutQuad)
+                .Move(tuning.lowWind, tuning.lowFrom, tuning.advance)
+                .Hit(tuning.lowFrom, tuning.lowTo, Fist, tuning.lowDamage, HitLevel.Low, Vector2.right * tuning.push,
+                    stun: tuning.lowStun, radius: tuning.reach)
+                .Fx(tuning.lowWind, tuning.lowTo, FxKind.TrailFist);
+            m.fallingHammer = new MoveDef("fists.fallingHammer", "Falling Hammer", tuning.highTotal)
+                .Key(tuning.highWind, m.haymaker.keys[2].pose, Ease.OutQuad)
+                .Key(tuning.highFrom, m.haymaker.keys[3].pose, Ease.InCubic)
+                .Key(tuning.highTo, m.haymaker.keys[4].pose)
+                .Key(tuning.highTotal, Guard(), Ease.InOutQuad)
+                .Move(tuning.highWind, tuning.highFrom, tuning.advance)
+                .Hit(tuning.highFrom, tuning.highTo, Fist, tuning.highDamage, HitLevel.Overhead, new Vector2(tuning.push, -tuning.push),
+                    stun: tuning.highStun, knockdown: true, heavy: true, radius: tuning.reach, postureMul: tuning.highPosture)
+                .Fx(tuning.highWind, tuning.highTo, FxKind.TrailFist);
+            m.risingPalm = new MoveDef("fists.risingPalm", "Rising Palm", tuning.riseTotal)
+                .Key(tuning.riseWind, katana.uppercut.keys[0].pose)
+                .Key(tuning.riseFrom, katana.uppercut.keys[1].pose, Ease.OutExpo)
+                .Key(tuning.riseTo, katana.uppercut.keys[2].pose)
+                .Key(tuning.riseTotal, Guard(), Ease.InOutQuad)
+                .Move(0, tuning.riseFrom, tuning.advance).JumpCancel(tuning.riseCancel)
+                .Hit(tuning.riseFrom, tuning.riseTo, Fist, tuning.riseDamage, HitLevel.Mid, new Vector2(tuning.push, tuning.lift),
+                    stun: tuning.riseStun, launch: true, heavy: true, radius: tuning.reach)
+                .Fx(tuning.riseWind, tuning.riseTo, FxKind.TrailFist);
             return m;
         }
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
             if (air) return b switch { Btn.P => _k.airPunch, Btn.K => _k.airKick, Btn.S => airSlam, _ => null };
+            if (!LegacyAi(self) && !(self?.opponent?.input is AIInputSource rival && rival.LegacyReplay) && Tuning.Get<AiTuning>().attackPatterns)
+            {
+                if (b == Btn.P && dy < 0 && fwd < 0) return lowHook;
+                if (b == Btn.P && dy > 0) return fallingHammer;
+                if (b == Btn.S && dy > 0) return risingPalm;
+            }
             switch (b)
             {
                 case Btn.P:
@@ -170,7 +205,7 @@ namespace Kage
         public override IEnumerable<MoveDef> All => new[]
         {
             _k.jab, _k.crossFist, _k.uppercut, _k.crouchPunch, _k.lunge, _k.kick1, _k.kick2, _k.axeKick, _k.sweep, _k.pushKick,
-            haymaker, grapple, grappleWhiff, quake, ironGuard, shadowPalm,
+            haymaker, grapple, grappleWhiff, quake, ironGuard, shadowPalm, lowHook, fallingHammer, risingPalm,
             throwGrab, throwWhiff, _k.airKick, _k.airPunch, airSlam, roll, backflip, _k.groundPound, getUp, getUpFront,
         };
     }

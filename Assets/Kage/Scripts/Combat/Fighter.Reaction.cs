@@ -14,7 +14,8 @@ namespace Kage
             switch (state)
             {
                 case FState.KO: case FState.Thrown: case FState.Intro: case FState.Victory: case FState.Ultimate: return false;
-                case FState.Down: return w.otg && _otgHits < 2;
+                case FState.Launched: return !JuggleFull;
+                case FState.Down: return w.otg && _otgHits < CombatT.otgCap;
                 case FState.Attack: return move == null || !MoveInvulnerable();
                 case FState.Dash: return DashHittable();
             }
@@ -118,12 +119,41 @@ namespace Kage
             LastHitDamage = info.dmg;
             LastHitCounter = res == HitResult.Hit && _hitCounter;
             LastHitPunish = res == HitResult.Hit && _hitPunish;
+            ctx?.Engagement.Contact(info.attacker, this, res);
             if (info.attacker != null && info.origin != HitOrigin.Hazard)
             {
                 if (LastHitCrit && LastDamageTaken > 0f) ApplyHelmetDecayFrom(info.attacker);
                 else if (res == HitResult.Parried) info.attacker.ApplyHelmetDecayFrom(this);
             }
             return res;
+        }
+
+        // Track the victim's continuous reel, flight and knockdown. The attacker's
+        // displayed combo count can span targets and is not a stun clock.
+        int _comboHits, _comboBounces;
+        bool JuggleFull => FairT.comboLimits && _juggle >= FairT.juggleCap;
+
+        // Preserve the signed frame gap. A percentage of stun alone still drifts
+        // on moves whose recovery is much longer than the defender's stun.
+        int MatchRecovery(in HitInfo info, int frames)
+        {
+            var a = info.attacker;
+            if (!FairT.adjustStunForSpeed || info.origin != HitOrigin.Melee || a == null ||
+                !a.IsAttacking || a.move.id != info.moveId || a._moveRateNow <= 0f || a._moveRateNow == 1f) return frames;
+            int authored = a.move.total - a.moveFrame;
+            int remaining = Mathf.CeilToInt((a.move.total - a.MoveTime) / a._moveRateNow);
+            return Mathf.Max(1, frames + remaining - authored);
+        }
+
+        bool InWindup()
+        {
+            if (!IsAttacking) return false;
+            int first = int.MaxValue;
+            foreach (var hit in move.hits) first = Mathf.Min(first, hit.from);
+            if (move.isThrow) first = Mathf.Min(first, move.grabFrame);
+            if (move.HasProjectile) first = Mathf.Min(first, move.projectileFrame);
+            if (move.hazard != null) first = Mathf.Min(first, move.hazardFrame);
+            return first != int.MaxValue && moveFrame < first;
         }
 
         /// <summary>Set by step 7 when this hit is a whiff punish (Fighter.Flow.cs).</summary>
@@ -135,6 +165,7 @@ namespace Kage
         HitResult ReceiveHitCore(ref HitInfo info)
         {
             var w = info.w;
+            if (state == FState.Launched && JuggleFull) return HitResult.Whiff;
             // step 4, the counter window. Mirror Guard: parry and teleport-slash behind the attacker; a counter stance (Censure): turn
             // the blow aside and answer it where it stands
             if (state == FState.Attack && move != null && move.counterFrom >= 0 && moveFrame >= move.counterFrom && moveFrame <= move.counterTo && w.level != HitLevel.Unblockable
@@ -152,7 +183,25 @@ namespace Kage
             _hitOnBrokenGuard = GuardBroken;        // the armour check below reads it: the break is spent next (Fighter.Armour.cs)
             ApplyGuardBreakCrit(ref info);
             _hitCounter = ApplyCounterHit(ref info);     // the parrier's answer: more damage, stun and posture (Fighter.Counter.cs)
+            var rules = FairT;
+            bool startup = !_hitCounter && rules.startupCounter && info.origin == HitOrigin.Melee &&
+                           info.attacker != null && info.attacker != this && InWindup();
+            if (startup)
+            {
+                _hitCounter = true;
+                if (!info.crit) info.dmg = StyleScale(info.dmg, DamageCalc.CritMul);
+                info.crit = true;
+                if (isPlayer && !info.attacker.isPlayer)
+                    (ctx?.Hud ?? KageGame.I?.Hud)?.ShowCallout(CombatCalloutKind.Counter, info.contact);
+            }
             _hitPunish = !_hitCounter && ApplyWhiffPunish(ref info);     // caught recovering from a move that touched nothing (Fighter.Flow.cs)
+            int chain = rules.comboLimits && (state is FState.Hitstun or FState.Launched or FState.Down) ? _comboHits : 0;
+            // a rage art (the attacker in FState.Ultimate) is a paid, fixed-damage move: its blows count in the combo but are not scaled (owner, 2026-12-13)
+            bool artBlow = info.attacker != null && info.attacker.state == FState.Ultimate;
+            int prior = artBlow ? 0 : chain;
+            if (prior > 0)
+                info.dmg = StyleScale(info.dmg, Mathf.Max(rules.damageFloor, 1f - prior * rules.damageStep));
+            if (rules.comboLimits) _comboHits = chain + 1;
             if (state == FState.Down)
             {
                 // ground hit: damage and a jolt, but no re-launch (prevents infinite down-loops)
@@ -168,7 +217,7 @@ namespace Kage
             }
 
             health = Mathf.Max(healthFloor, health - info.dmg);
-            meter = Mathf.Min(100f, meter + (3f + info.dmg * 0.3f) * RageMul);
+            meter = Mathf.Min(100f, meter + (CombatT.rageTakenBase + info.dmg * CombatT.rageTakenPerDamage) * RageMul);
             CleanHitPosture(info, _hitCounter ? ParryT.counterPostureMul : 1f);
             rig.Flash(Color.white, 0.95f, 14f);
             JoltSoftParts(info, info.w.heavy || info.w.launch || info.w.knockdown || health <= 0f ? 1.3f : 1f);
@@ -187,7 +236,10 @@ namespace Kage
                 TurnToBlow(info, true);               // a blow from behind: reel facing the blade, not into it (Fighter.Facing.cs)
                 SetState(FState.Hitstun);
                 rig.Squash(w.heavy ? 0.09f : 0.05f);
-                _stun = ScaleStun(w.stun) + (_hitCounter ? ParryT.counterStunBonus : 0) + (_hitPunish ? FlowT.whiffPunishStunBonus : 0);
+                int bonus = startup ? rules.counterBonusFrames : _hitCounter ? ParryT.counterStunBonus :
+                    _hitPunish ? FlowT.whiffPunishStunBonus : 0;
+                _stun = MatchRecovery(info, ScaleStun(w.stun)) + bonus;
+                if (prior > 0) _stun = Mathf.Min(_stun, Mathf.Max(rules.stunFloor, _stun - prior * rules.stunStep));
                 _hurt = w.level == HitLevel.Low || info.zone == HitZone.Legs ? _hurtLow : info.zone == HitZone.Head ? _hurtHigh : _hurtBody;
                 Knock(KnockVelocity(new Vector2(info.kb.x, Mathf.Max(0f, info.kb.y * 0.3f))));
                 TryEscapeAbility();                   // Afterimage Feint: out of a long combo (Fighter.Ascendant.cs)
@@ -202,7 +254,8 @@ namespace Kage
             // the launch impulse over this fighter's mass; the minimum pops below keep every launch off the ground
             Vector2 v = KnockVelocity(info.kb);
             if (v.y > 0f) v.y *= jm;
-            if (Grounded && v.y < 2.5f) v.y = info.w.knockdown && info.kb.y < 0 ? 2.2f : 2.8f;
+            if (Grounded && v.y < 2.5f)
+                v.y = (info.w.knockdown && info.kb.y < 0 ? 2.2f : 2.8f) * (FairT.comboLimits ? jm : 1f);
             if (!Grounded && v.y < 1.5f && info.kb.y >= 0f) v.y = Mathf.Max(v.y, 1.5f * jm);
             bool falling = state == FState.Launched;     // a juggle: the body keeps the turn it has (the pose read below is stale mid-fall)
             SetState(FState.Launched);
@@ -237,9 +290,11 @@ namespace Kage
             if (stateFrame > 3 && Grounded)
             {
                 float impact = Mathf.Abs(_lastVy);
-                if (_bounces < 1 && (impact > 4.2f || _bounces < 0))
+                bool canBounce = FairT.comboLimits ? !JuggleFull && _comboBounces < FairT.bounceCap : _bounces < 1;
+                if (canBounce && (impact > 4.2f || _bounces < 0))
                 {
                     _bounces = 1;
+                    _comboBounces++;
                     rb.linearVelocity = new Vector2(rb.linearVelocity.x * 0.5f, Mathf.Clamp(impact * 0.38f, 2.2f, 4.2f));
                     _lastVy = rb.linearVelocity.y;
                     Vfx.I?.Dust(Pos, 1.2f, 0f);

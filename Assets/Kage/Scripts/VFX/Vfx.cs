@@ -24,7 +24,7 @@ namespace Kage
             public bool unscaled;
             public GameObject go;
             public abstract void Tick(float u);
-            public virtual void Kill() { if (go != null) Destroy(go); }
+            public virtual void Kill() { if (go != null) MeshKit.DestroySafe(go); }
         }
 
         public Material AddHDR(float k)
@@ -32,7 +32,7 @@ namespace Kage
             int key = Mathf.RoundToInt(k * 100f);
             if (_hdrAdd.TryGetValue(key, out var m) && m != null) return m;
             m = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage AddHDR " + k, null);
-            m.SetVector("_Color", new Vector4(k, k, k, 1f));
+            m.SetVector(MeshKit.PropColor, new Vector4(k, k, k, 1f));
             _hdrAdd[key] = m;
             return m;
         }
@@ -49,7 +49,7 @@ namespace Kage
         Material AddHDRSoft(float k)
         {
             var m = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage SoftHDR " + k, MeshKit.SoftDot);
-            m.SetVector("_Color", new Vector4(k, k, k, 1f));
+            m.SetVector(MeshKit.PropColor, new Vector4(k, k, k, 1f));
             return m;
         }
 
@@ -130,10 +130,10 @@ namespace Kage
         // =========================================================================================
         //  MESH EFFECTS
         // =========================================================================================
+        static MaterialPropertyBlock _sharedMpb;
         class StarFx : Fx
         {
             public MeshRenderer r; public float size, spin;
-            readonly MaterialPropertyBlock _mpb = new();
             public override void Tick(float u)
             {
                 float pop = u < 0.25f ? KMath.Apply(Ease.OutExpo, u / 0.25f) : 1f;
@@ -141,8 +141,9 @@ namespace Kage
                 go.transform.localScale = new Vector3(s, s * (u < 0.25f ? 1f : Mathf.Lerp(1f, 0.25f, (u - 0.25f) / 0.75f)), 1f);
                 go.transform.Rotate(0, 0, spin * Time.unscaledDeltaTime);
                 float a = u < 0.3f ? 1f : 1f - (u - 0.3f) / 0.7f;
-                _mpb.SetVector("_Color", new Vector4(3f, 3f, 3f, a));
-                r.SetPropertyBlock(_mpb);
+                var mpb = _sharedMpb ??= new MaterialPropertyBlock();
+                mpb.SetVector(MeshKit.PropColor, new Vector4(3f, 3f, 3f, a));
+                r.SetPropertyBlock(mpb);
             }
         }
 
@@ -152,9 +153,8 @@ namespace Kage
             go.transform.SetParent(transform, false);
             go.transform.position = p;
             go.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
-            var mesh = MeshKit.Star(points, 1f, 0.22f * aspect, core, tip.WithA(0f));
+            var mesh = MeshKit.StarShared(points, 1f, 0.22f * aspect, core, tip.WithA(0f));
             var r = MeshKit.MakeRenderer("FlashMesh", go.transform, mesh, MeshKit.Additive, order);
-            if (Application.isPlaying) go.AddComponent<MeshOwner>().meshes.Add(mesh);
             var fx = new StarFx { go = go, r = r, size = size, life = life, unscaled = unscaled, spin = Random.Range(-90f, 90f) };
             _live.Add(fx);
             fx.Tick(0f);
@@ -179,7 +179,7 @@ namespace Kage
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
             var rib = new Ribbon(name, go.transform, mat, order);
-            if (Application.isPlaying) go.AddComponent<MeshOwner>().meshes.Add(rib.mesh);
+            go.AddComponent<MeshOwner>().meshes.Add(rib.mesh);
             var fx = new DynFx { go = go, rib = rib, build = build, life = life, unscaled = unscaled };
             _live.Add(fx);
             fx.Tick(0f);

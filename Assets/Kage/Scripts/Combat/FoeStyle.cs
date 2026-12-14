@@ -54,11 +54,14 @@ namespace Kage
         public virtual StyleResponse AfterParry(StyleView v) => null;
 
         /// <summary>
-        /// The defensive read: asked once for each attack Kage starts, on the frame the foe first sees it. <see cref="BlowRead.Pass"/> (the default)
-        /// leaves the blow to the shared AI; anything else is carried out by the Act II reader's timed answer (<see cref="ActTwoReader"/>), whatever
-        /// the AI's own reaction delay. Rolls go through <see cref="StyleView.Chance"/>.
+        /// Asked once per incoming window, after any style delay. A deliberate <see cref="BlowRead.Pass"/>
+        /// hands the blow back to the profile. Rolls go through <see cref="StyleView.Chance"/>.
         /// </summary>
         public virtual BlowRead ReadBlow(StyleView v, MoveDef blow) => BlowRead.Pass;
+
+        // Act II styles use one imperfect defensive read per threat.
+        public virtual bool UsesDelayedReads => false;
+        public virtual bool Familiar(StyleView view, MoveDef blow) => true;
 
         /// <summary>Whether an every-frame rule can interrupt a standalone walk or wait in this style.</summary>
         public virtual bool ReactDuringFootwork => false;
@@ -109,6 +112,8 @@ namespace Kage
         /// A style can let it interrupt a standalone walk or wait with <see cref="FoeStyle.ReactDuringFootwork"/>.
         /// </summary>
         public bool everyFrame;
+        internal bool alsoAntiAir;
+        public StyleRule AlsoAntiAir() { alsoAntiAir = true; return this; }
 
         internal int readyAt;
 
@@ -125,7 +130,8 @@ namespace Kage
         public StyleRule OwnCornered(bool yes = true) { ownCornered = yes; return this; }
         public StyleRule KagePostureAtLeast(float fill) { kagePostureAtLeast = fill; return this; }
         public StyleRule OwnPostureAtLeast(float fill) { ownPostureAtLeast = fill; return this; }
-        public StyleRule KageMashing(int atLeast = ActTwoReader.NormalPlay) { kageMashAtLeast = atLeast; return this; }
+        public StyleRule KageMashing() => KageMashing(ActTwoReader.NormalPlay);
+        public StyleRule KageMashing(int atLeast) { kageMashAtLeast = atLeast; return this; }
         public StyleRule When(System.Func<StyleView, bool> test) { when = test; return this; }
         public StyleRule Chance(float p) { chance = p; return this; }
         public StyleRule Cooldown(int frames) { cooldownFrames = frames; return this; }
@@ -201,6 +207,7 @@ namespace Kage
         static readonly Dictionary<string, System.Func<FoeStyle>> Makers = new()
         {
             [YoungRem.Id] = () => new YoungRemStyle(),
+            [Utsushi.Id] = () => BossTuning.Current.borrowedFace ? new UtsushiStyle() : null,
             [Sayo.Id] = () => new SayoStyle(),
             [Tsugumi.Id] = () => new TsugumiStyle(),
             [Kasane.Id] = () => new KasaneStyle(),
@@ -209,7 +216,7 @@ namespace Kage
 
         public static void Register(string characterId, System.Func<FoeStyle> make) => Makers[characterId] = make;
         public static bool Unregister(string characterId) => Makers.Remove(characterId);
-        public static bool Has(string characterId) => characterId != null && Makers.ContainsKey(characterId);
+        public static bool Has(string characterId) => characterId != null && Makers.ContainsKey(characterId) && (characterId != Utsushi.Id || BossTuning.Current.borrowedFace);
 
         /// <summary>A new instance of the character's style, or null when it has none.</summary>
         public static FoeStyle For(string characterId) =>

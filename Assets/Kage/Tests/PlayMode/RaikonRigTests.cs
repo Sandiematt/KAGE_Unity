@@ -13,7 +13,12 @@ namespace Kage.Tests
     {
         static readonly string[] Soft = { "Cape", "Ponytail", "Tassel1", "Tassel2", "Tassel3", "Fur", "Skirt" };
 
-        static HeadlessFight Fight() => new(KageMoveScenarios.Seed, Foe.None, 0f, kageDef: CharacterCatalog.Get(Raikon.Id));
+        static HeadlessFight Fight()
+        {
+            var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.None, 0f, kageDef: CharacterCatalog.Get(Raikon.Id));
+            f.Ctx.SimulateVisuals = true;
+            return f;
+        }
 
         static MeshFilter Part(Fighter f, string name) =>
             f.rig.Renderers.First(r => r.gameObject.name == name).GetComponent<MeshFilter>();

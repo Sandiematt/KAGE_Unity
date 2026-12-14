@@ -1284,8 +1284,10 @@ namespace Kage
                         }
                     }
                 }
-                AkariRide("AkariPillarInk", MeshKit.Alpha, Order + 10, life, follow, at, (rib, u, p) => Spikes(rib, u, p, 0));
-                AkariRide("AkariPillarEdge", AddHDR(2.2f), Order + 11, life, follow, at, (rib, u, p) =>
+                // Behind the fighters, above the aura. Keep the solid floor boundary visible
+                // even when the whole pillar is directly in front of Akari.
+                AkariRide("AkariPillarInk", MeshKit.Alpha, AkariInk.FloorOrder + 4, life, follow, at, (rib, u, p) => Spikes(rib, u, p, 0));
+                AkariRide("AkariPillarEdge", AddHDR(2.2f), AkariInk.FloorOrder + 5, life, follow, at, (rib, u, p) =>
                 {
                     Spikes(rib, u, p, 1);
                     if (++frame % 3 == 0)
@@ -1296,13 +1298,13 @@ namespace Kage
                 });
             }
             // the spirals: two broad dark bands twisting up (one round the Requiem's pillar), thorn-edged, each with a bright leading edge
-            int strands = spike ? 0 : 2;
+            int strands = spike ? 1 : 2;
             void Spiral(Ribbon rib, float u, Vector2 p, int layer)
             {
                 float t = u * life;
                 float rise = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.18f));
                 float fray = KMath.Apply(Ease.InQuad, Mathf.Clamp01((u - 0.72f) / 0.28f));
-                float top = h * rise;
+                float top = h * rise * (spike ? .88f : 1f);
                 const int seg = 22;
                 for (int k = 0; k < strands; k++)
                 {
@@ -1314,6 +1316,7 @@ namespace Kage
                         float rx = hw * (0.42f + 0.4f * q) * (1f + 0.15f * fray);
                         float x = Mathf.Sin(th) * rx, depth = Mathf.Cos(th);
                         float w = (0.1f + 0.04f * q) * (1f - 0.7f * fray) * (0.65f + 0.35f * Mathf.Max(0f, depth));
+                        if (spike) w *= .52f;
                         Vector2 c = p + new Vector2(x, y);
                         if (layer == 0)
                         {
@@ -1338,7 +1341,8 @@ namespace Kage
                             Vector2 c = p + new Vector2(Mathf.Sin(th) * rx, y);
                             float side = Mathf.Sign(Mathf.Cos(th + 0.3f) * Mathf.Sin(th) + 1e-3f);
                             Color ink = Color.Lerp(AkariInk.Ink, pal.dark, 0.6f).WithA(0.9f * (1f - fray));
-                            rib.AddTriangle(c + Vector2.up * 0.06f, c - Vector2.up * 0.02f, c + new Vector2(side * 0.13f, 0.1f), ink, ink, pal.main.WithA(ink.a));
+                            float hook = Mathf.Min(.13f, Mathf.Max(0f, hw - Mathf.Abs(c.x - p.x)));
+                            rib.AddTriangle(c + Vector2.up * 0.06f, c - Vector2.up * 0.02f, c + new Vector2(side * hook, 0.1f), ink, ink, pal.main.WithA(ink.a));
                         }
                 }
                 if (layer == 1 && !spike && ++frame % 3 == 0)

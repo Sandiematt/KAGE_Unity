@@ -69,6 +69,48 @@ namespace Kage
     {
         const float RefScale = KageModel.RefScale;
 
+        readonly struct BuildKey : IEquatable<BuildKey>
+        {
+            public readonly SvgRigData data;
+            public readonly SvgRigStyle style;
+            public readonly object flowRoots;
+            public readonly ulong skelHash;
+            public BuildKey(SvgRigData data, SvgRigStyle style, object flowRoots, ulong skelHash)
+            { this.data = data; this.style = style; this.flowRoots = flowRoots; this.skelHash = skelHash; }
+            public bool Equals(BuildKey o) => ReferenceEquals(data, o.data) && ReferenceEquals(style, o.style) && ReferenceEquals(flowRoots, o.flowRoots) && skelHash == o.skelHash;
+            public override bool Equals(object o) => o is BuildKey k && Equals(k);
+            public override int GetHashCode() =>
+                System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(data) ^
+                (System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(style) * 397) ^
+                (flowRoots != null ? System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(flowRoots) : 0) ^
+                (int)(skelHash ^ (skelHash >> 32));
+        }
+
+        static readonly Dictionary<BuildKey, List<PartDef>> _buildCache = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCache() => _buildCache.Clear();
+
+        static ulong SkeletonHash(RigDef d)
+        {
+            ulong h = 14695981039346656037UL;
+            h = (h ^ (uint)BitConverter.SingleToInt32Bits(d.bladeBindAngle)) * 1099511628211UL;
+            for (int i = 0; i < d.pivot.Length; i++)
+            {
+                h = (h ^ (uint)BitConverter.SingleToInt32Bits(d.pivot[i].x)) * 1099511628211UL;
+                h = (h ^ (uint)BitConverter.SingleToInt32Bits(d.pivot[i].y)) * 1099511628211UL;
+            }
+            return h;
+        }
+
+        static PartDef ShallowClone(PartDef src) => new()
+        {
+            name = src.name, bone = src.bone, order = src.order, polys = src.polys, rim = src.rim, glow = src.glow,
+            swordLayer = src.swordLayer, color = src.color, role = src.role, rimPts = src.rimPts,
+            soft = src.soft, chainFeel = src.chainFeel, chains = src.chains, flowRoot = src.flowRoot,
+            jigglePivot = src.jigglePivot, jiggle = src.jiggle,
+        };
+
         /// <param name="flowRoots">
         /// For a soft part with no chains (a <see cref="SoftKind.Flow"/> piece): where it is tied on, in SVG px, by part name (a
         /// ponytail's knot, as Kage's hair has its skull centre). A part not named hangs from the top middle of its region
@@ -76,6 +118,13 @@ namespace Kage
         /// </param>
         public static void Build(RigDef d, SvgRigData data, SvgRigStyle style, IReadOnlyDictionary<string, Vector2> flowRoots = null)
         {
+            var key = new BuildKey(data, style, flowRoots, SkeletonHash(d));
+            if (_buildCache.TryGetValue(key, out var cached))
+            {
+                for (int i = 0; i < cached.Count; i++) d.parts.Add(ShallowClone(cached[i]));
+                return;
+            }
+            var built = new List<PartDef>(data.parts.Count);
             foreach (var spec in data.parts)
             {
                 if (!data.regions.TryGetValue(spec.region, out var region)) throw new ArgumentException($"{spec.name}: no region {spec.region}");
@@ -109,8 +158,10 @@ namespace Kage
                     p.jigglePivot = map(spec.swingPivot.Value);
                     p.jiggle = spec.swing;
                 }
-                d.parts.Add(p);
+                built.Add(p);
+                d.parts.Add(ShallowClone(p));
             }
+            _buildCache[key] = built;
         }
 
         /// <summary>

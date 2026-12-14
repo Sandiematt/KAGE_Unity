@@ -85,7 +85,7 @@ namespace Kage.Tests
             Assert.IsNull(ChainVisual.LineOf(f.Kage.rig), "no chain on a katana");
             f.Kage.EquipWeapon("yamigama");
             int parts = f.Kage.rig.FamilyPartCount;
-            f.Kage.EquipWeapon("chain_hook");
+            f.Kage.EquipWeapon("yamigama");   // the same weapon again: the legendary Yamigama draws more parts than chain_hook
             Assert.AreEqual(parts, f.Kage.rig.FamilyPartCount, "attaching again never doubles the parts");
             Assert.AreEqual(1, f.Kage.rig.transform.parent.GetComponentsInChildren<ChainLine>().Length, "or the chain");
         }

@@ -51,10 +51,11 @@ namespace Kage
                 [Hisame.Id] = new HisameLook(),
                 [Shiden.Id] = new ShidenLook(),
                 [Raikon.Id] = new RaikonLook(),         // the Act I boss: crimson lightning on every blade path and contact, grown by phase
-                // Act II's sub-bosses stay under Akari (docs/act2-subbosses-vfx.md): one motif each, small contacts in its colour
-                [Tsugumi.Id] = new TsugumiLook(),       // sub-boss I, Courier's Fan: rose-gold glint and kunai trails
-                [Sayo.Id] = new SayoLook(),             // sub-boss II, Slow Hand: a held indigo line and one short arc
-                [Kasane.Id] = new KasaneLook(),         // sub-boss IV, Ledger Chain: the bright weight, a crimson stamp on a catch, the sickle
+                // Act II's sub-bosses stay under Akari (docs/act2-subbosses-vfx.md): one story idea each, in its own costume's colours, small contacts
+                [Tsugumi.Id] = new TsugumiLook(),       // sub-boss I, sealed glass: vial-pink glints, kunai trails and knife arcs, smoke at the step
+                [Sayo.Id] = new SayoLook(),             // sub-boss II, a still edge: thin pink arcs with a silver core, low indigo mist
+                [Utsushi.Id] = new UtsushiLook(),       // sub-boss III, echoes: lavender trails that repeat, the blink's floor mark, a left-behind ghost
+                [Kasane.Id] = new KasaneLook(),         // sub-boss IV, ledger and seal: the rose-gold weight, a seal-red stamp on a catch, the pink sickle
                 [Akari.Id] = new AkariLook(),           // the Act II boss: magenta crescents along her painted war fans, blossom cuts and petals
             };
         }

@@ -1,5 +1,6 @@
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 using static Kage.PoseLib;
 
 namespace Kage
@@ -64,30 +65,18 @@ namespace Kage
         public static MoveDef MakiOtoshiMove, SojutsuSweepMove, RaijinLanceMove;
         public static ProjectileDef RaijinWave;
 
-        static int Frames(double seconds) => Mathf.RoundToInt((float)(seconds * 60.0));
-        static float Metres(double px) => (float)JsUnits.PxToMetres(px);
-        static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage));
         static float Lean(double jsDmg) => HisameAbilities.PostureMul(jsDmg * GuardLeanPerDmg, Dmg(jsDmg));
-
-        static AbilityDef Def(string id, MoveDef move)
-        {
-            var js = JsTables.BossAbility(id);
-            return new AbilityDef
-            {
-                id = id, move = move, cooldownFrames = Frames(js.Cd),
-                range = new Vector2(Metres(js.Range[0]), Metres(js.Range[1])), chance = (float)js.Chance,
-            };
-        }
 
         /// <summary>Registers Shiden's abilities in the <see cref="AbilityCatalog"/> for build scale <paramref name="scale"/>. Idempotent.</summary>
         public static void Register(float scale)
         {
             RegisterCues();
-            AbilityCatalog.Register(Def(VanguardBreakId, VanguardBreak(JsTables.BossAbility(VanguardBreakId), scale)));
-            AbilityCatalog.Register(Def(BraceId, Brace(JsTables.ShidenBrace, scale)));
+            AbilityCatalog.Register(Def(VanguardBreakId, VanguardBreak(JsTables.BossAbility(VanguardBreakId), scale), roleWindupBaked: true));
+            AbilityCatalog.Register(Def(BraceId, Brace(JsTables.ShidenBrace, scale), roleWindupBaked: true));
             AbilityCatalog.Register(Def(VanguardGuardId, HoldTheLine(JsTables.BossAbility(VanguardGuardId))));
             var charge = JsTables.BossAbility(GaranAbilities.ChargeId);
             var move = ChargingThrust(out float reach);
+            move.roleWindupBaked = true;
             AbilityCatalog.Register(new AbilityDef
             {
                 id = ChargeId, move = move, cooldownFrames = Frames(charge.Cd), chance = (float)charge.Chance,
@@ -118,11 +107,6 @@ namespace Kage
             t.Chain(RaijinLanceId, ChargeId, MakiOtoshiId);
             t.Chain(ChargeId, YieldingPointId, SojutsuSweepId, MakiOtoshiId);
             t.Chain(YieldingPointId, MakiOtoshiId, ChargeId);
-        }
-
-        static void Reg(string id, MoveDef m, float cd, float near, float far, float chance)
-        {
-            AbilityCatalog.Register(new AbilityDef { id = id, move = m, cooldownFrames = Frames(cd), range = new Vector2(near, far), chance = chance });
         }
 
         static double DashStringNear()

@@ -18,6 +18,7 @@ namespace Kage
         {
             if (SwordBroken || !HasBlade) return;
             SwordBroken = true;
+            _strikeReach.Clear();
             Vector2 mid = rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, def.bladeTipLocal, 0.4f));
             Vfx.I?.BlockBurst(mid, new Vector2(-facing, 0.3f));
             Vfx.I?.Glint(mid, Color.white);
@@ -29,6 +30,7 @@ namespace Kage
         public void RestoreSword()
         {
             SwordBroken = false;
+            _strikeReach.Clear();
             rig.SetSwordVisible(true);
             Family?.visual?.Attach(rig, WeaponId);     // the family's own drawing (bare hands hide the sword again)
         }
@@ -49,7 +51,7 @@ namespace Kage
             if (m == null || !BareHanded) return m;
             var bare = moves.BareHanded(m);
             if (bare != null) return bare;
-            if (m.swordFront || (m.projectileFrame >= 0 && !IsKunaiThrow(m))) return null;
+            if (m.swordFront || (m.HasProjectile && !IsKunaiThrow(m))) return null;
             foreach (var w in m.hits) if (w.sword) return null;
             return m;
         }

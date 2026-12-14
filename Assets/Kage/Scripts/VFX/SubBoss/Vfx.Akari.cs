@@ -120,10 +120,40 @@ namespace Kage
             PetalBurst(p, -dir, 2, 1.4f);
         }
 
-        /// <summary>The waltz's turning ring: a flat magenta circle round her feet that widens as she turns.</summary>
-        public void AkariWaltzRing(Vector2 feet, float radius)
+        /// <summary>Two petal tips trace the turn at her boots. Follow the advancing step, then lift off the floor and unravel.</summary>
+        public void AkariWaltzRing(Vector2 feet, float radius, Fighter owner = null, bool finish = false)
         {
-            Ring(feet + Vector2.up * 0.08f, radius * 0.35f, radius, 0.05f, AkariMagenta.WithA(0.75f), 0.45f, false, 0.22f, 2.2f);
+            var pal = AkariPal(new CueArgs { owner = owner });
+            float face = owner != null ? owner.facing : 1f;
+            AkariRide("AkariWaltz", AddHDR(1.8f), AkariInk.FloorOrder - 1, finish ? .4f : .235f,
+                owner != null ? owner.transform : null, feet, (rib, u, at) =>
+            {
+                if (owner != null && (owner.Vanished || !owner.Grounded || owner.health <= 0f)) return;
+                float spread = KMath.Apply(Ease.OutCubic, u);
+                float lift = KMath.Apply(Ease.InQuad, u) * (finish ? .54f : .2f);
+                float r = radius * (.42f + .58f * spread);
+                float fade = 1f - u * u;
+                float sweep = 158f * Mathf.Clamp01(6f * u) * fade;
+                for (int side = 0; side < 2; side++)
+                {
+                    float angle = side * 180f + spread * (finish ? 405f : 245f);
+                    Vector2 tip = default;
+                    rib.Break();
+                    for (int i = 0; i <= 24; i++)
+                    {
+                        float t = i / 24f;
+                        Vector2 d = KMath.Dir(angle - sweep * (1f - t));
+                        float z = .5f - .5f * d.y;
+                        tip = at + new Vector2(face * d.x * r, .11f + d.y * .105f * r + lift * t);
+                        float w = (.012f + .027f * z) * SinPos(t * Mathf.PI) * fade;
+                        rib.Add(tip + Vector2.up * w, tip - Vector2.up * w, pal.hi.WithA(t * fade), pal.main.WithA(.22f * fade));
+                    }
+                    Vector2 dir = KMath.Dir(angle + 90f);
+                    dir.x *= face;
+                    AkariInk.Shard(rib, tip, new Vector2(dir.x, dir.y * .18f + lift), .19f * fade, .062f * fade,
+                        AkariCore.WithA(fade), pal.main.WithA(fade), pal.main.WithA(0f));
+                }
+            });
             for (int i = 0; i < 6; i++)
                 Petal(feet + new Vector2(Random.Range(-radius, radius), Random.Range(0.1f, 1.4f)), new Vector2(Random.Range(-1.4f, 1.4f), Random.Range(0.2f, 1.2f)));
         }
@@ -157,20 +187,19 @@ namespace Kage
         {
             var v = Vfx.I;
             if (v == null || attacker == null || attacker.move == null) return;
-            if (attacker.move.id == AkariAbilities.PetalWaltzId && !w.heavy) v.AkariWaltzRing(attacker.Pos, 1.05f);
+            if (attacker.move.id == AkariAbilities.PetalWaltzId)
+                v.AkariWaltzRing(attacker.Pos, w.heavy ? 1.28f : 1.05f, attacker, w.heavy);
         }
     }
 
     /// <summary>
     /// A war fan's magenta crescent along its real, painted path (<see cref="IAkariFanPainting.FanLine"/>, not the gameplay blade's line, which can
     /// sit a hand's width off the painted fan): a dark wine backing, a translucent magenta body, an additive magenta glow and a white-pink edge
-    /// while fresh, the inner edge closing toward the rim as it ages. Petals peel off the rim as it moves, and an open fan at rest lets one go
-    /// now and then. Gone in 0.22 s.
+    /// while fresh, the inner edge closing toward the rim as it ages. Petals peel off the rim as it moves. Gone in 0.22 s.
     /// </summary>
     public sealed class AkariFanTrail : SampledTrail
     {
         readonly bool near;
-        float _idle;
 
         public AkariFanTrail(Transform parent, int order, Fighter f, bool near)
             : base("AkariFanTrail" + (near ? "N" : "F"), parent, 0.22f, order, f, MeshKit.Alpha, MeshKit.Alpha,
@@ -186,13 +215,6 @@ namespace Kage
             var m = Painting;
             if (m != null && m.FanLine(near, out var inner, out var outer)) { a = inner; b = outer; }
             base.Tick(emit, a, b);
-            // an open fan at rest sheds a petal now and then
-            var v = Vfx.I;
-            if (v == null || m == null || emit) return;
-            _idle += Time.deltaTime * (0.35f + 0.9f * Mathf.Clamp01(m.FanSpeed(near) / 600f)) * m.FanOpen(near);
-            if (_idle < 1f) return;
-            _idle -= 1f;
-            v.Petal(Vector2.Lerp(a, b, Random.Range(0.6f, 1f)), new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(-0.1f, 0.25f)), 0.04f, 1.6f);
         }
 
         protected override void DrawStroke(List<Section> secs, bool live)

@@ -35,7 +35,7 @@ namespace Kage.Tests
             Assert.AreEqual("Garan", d.displayName);
             Assert.AreEqual("the Stormbroken", d.title);
             Assert.AreEqual(395f, d.jsHealth, "41-styles/garan.js lowers 10-data.js's 420 to 395");
-            Assert.AreEqual(395f * 1.15f * 100f / 232f, d.MaxHealth(), 1e-3, "through the shared health scale");
+            Assert.AreEqual(395f * 1.0f * 100f / 232f, d.MaxHealth(), 1e-3, "through the shared health scale");
             Assert.AreEqual(0.1f, d.defense, 1e-6);
             Assert.AreEqual(1.1f, d.damageMul, 1e-6);
             Assert.AreEqual(0.92f, d.speedMul, 1e-6);
@@ -146,8 +146,8 @@ namespace Kage.Tests
             Assert.AreEqual(0f, cl.range.x, 1e-4);
             Assert.AreEqual(1f, cl.range.y, 1e-4, "the style's clinch string: 0 to 115 px");
             Assert.AreEqual(0.55f, cl.chance, 1e-6, "41-styles/garan.js decide(): chance(0.55)");
-            Assert.AreEqual(0, cl.cooldownFrames, "the JS clinch has no cooldown");
-            Assert.IsNotNull(cl.when, "he clinches only a guard");
+            Assert.AreEqual(BossTuning.Current.clinchPressure ? BossTuning.Current.clinchCooldown : 0, cl.cooldownFrames);
+            Assert.IsNotNull(cl.when, "the clinch checks for a valid target");
         }
 
         // ---------------------------------------------------------------- the moves

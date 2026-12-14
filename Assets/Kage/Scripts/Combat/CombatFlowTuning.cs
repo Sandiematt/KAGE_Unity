@@ -27,6 +27,8 @@ namespace Kage
         public float tumbleMaxSpeed = 300f;
 
         // ---- cancels ----
+        /// <summary>Spend a matched chain press even when the equipped weapon cannot play the link.</summary>
+        public bool consumeRejectedLinks = true;
         /// <summary>Once a move's last blow is over and one of its blows landed or was guarded, a dash press cancels the rest of the recovery.</summary>
         public bool dashCancelOnContact = true;
         /// <summary>Once a move's last blow is over and one of its blows landed, Guard cancels the rest of the recovery into the guard. A guarded or whiffed move recovers in full.</summary>

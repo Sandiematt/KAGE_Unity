@@ -117,6 +117,8 @@ namespace Kage
         public float grabRange = 0.95f, carryFrom = 0.62f, carryTo = -0.78f, carryHeight = 1.3f;
         public Vector2 throwKb = new Vector2(-2.4f, -3f);
         public int meterCost;
+        // Some JS tells already include the role multiplier in their authored frame numbers.
+        internal bool roleWindupBaked;
         /// <summary>
         /// How far the weapon's <see cref="HitPoint.Blade"/> line runs past its blade, in metres at reach x1 (SAN-87: the
         /// chain sickle's lash). Keys are eased like pose keys from 0 at frame 0; empty = never extended.
@@ -126,6 +128,8 @@ namespace Kage
         public readonly List<ChainKey> chainArc = new();
         public bool HasChainArc => chainArc.Count > 0;
         public int projectileFrame = -1;
+        /// <summary>Frame zero fires on the first move update. Only a negative frame means no projectile.</summary>
+        public bool HasProjectile => projectileFrame >= 0;
         public int counterFrom = -1, counterTo = -1;
         /// <summary>
         /// What a hit caught in the counter window starts (ADR-0008). Null: the Mirror Guard's answer, a teleport behind the attacker and the
@@ -378,6 +382,14 @@ namespace Kage
         public MoveDef Pull(int from, int to, float speed) { pullFrom = from; pullTo = to; pullSpeed = speed; return this; }
         /// <summary>Starts <paramref name="next"/> when this move runs out (see <see cref="then"/>).</summary>
         public MoveDef Then(MoveDef next) { then = next; return this; }
+
+        internal MoveDef WithFollowUp(MoveDef next)
+        {
+            // The timeline is read-only in combat. Only the link belongs to this cast.
+            var cast = (MoveDef)MemberwiseClone();
+            cast.then = next;
+            return cast;
+        }
         /// <summary>The last hit window added cannot be guarded but can be parried (<see cref="HitWindow.unguardable"/>).</summary>
         public MoveDef Unguardable() { hits[hits.Count - 1].unguardable = true; return this; }
         /// <summary>The last hit window added is a critical every time it lands (<see cref="HitWindow.critical"/>: the iai counters).</summary>

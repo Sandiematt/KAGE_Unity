@@ -74,8 +74,10 @@ namespace Kage.Tests
         public static ProbeResult Probe(AiProfile profile, int seed, int attacks, float parryOverride = -1f)
         {
             RegisterSlow();
-            // a guard held for its own sake, and the read of an attack thrown over and over (docs/combat-flow.md), would inflate the count
-            Tuning.Override(new AiTuning { holdGuardChance = 0f, readPerRepeat = 0f, stanceParry = 0f });
+            // a guard held for its own sake (the hold chance and the defensive profile's guard between attacks, which lungeRange 0 turns off),
+            // and the read of an attack thrown over and over (docs/combat-flow.md), would inflate the count. The slow blow's fist does not
+            // reach the foe, so the foe reads it at the old 1.6 m blade reach (useMoveReach off), as if every blow could land.
+            Tuning.Override(new AiTuning { holdGuardChance = 0f, readPerRepeat = 0f, stanceParry = 0f, useMoveReach = false, lungeRange = 0f });
             var foe = Footman(attackRate: 0f);
             var kage = CharacterCatalog.Get("kage");
             kage.abilities = new List<string> { SlowId };

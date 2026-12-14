@@ -28,5 +28,7 @@ namespace Kage
         /// <summary>Blockstun: the window's stun × this, at least <see cref="minBlockstun"/> frames.</summary>
         public float blockstunFactor = 0.6f;
         public int minBlockstun = 8;
+        public float blockPushScale = 0.55f, blockPushBase = 0.8f;
+        public float blockRagePerDamage = 0.4f;
     }
 }

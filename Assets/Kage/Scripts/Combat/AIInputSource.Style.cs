@@ -1,12 +1,13 @@
+using UnityEngine;
+
 namespace Kage
 {
     /// <summary>
     /// The foe style hook (ADR-0012, SAN-155). A character with a <see cref="FoeStyle"/> (<see cref="FoeStyles"/>, by character id) gets it
     /// when the AI is configured, with an <see cref="ActTwoReader"/> watching Kage. Each frame:
     /// <list type="bullet">
-    /// <item>the reader watches Kage, and on the frame a new attack of his is seen the style's defensive read (<see cref="FoeStyle.ReadBlow"/>) is asked;</item>
-    /// <item>an answer the style chose is carried out when the blow is close enough (the timed guard, a plain guard or the back step), whatever the
-    /// AI's reaction delay; the shared AI's own parry, guard and dodge rolls leave that attack alone;</item>
+    /// <item>The reader records starts immediately. An Act II style chooses its answer after its reaction delay.</item>
+    /// <item>The shared AI leaves pending and missed reads alone. A deliberate pass hands the blow back to the profile.</item>
     /// <item>on every frame the foe is free, the style's <see cref="StyleRule.everyFrame"/> rules are asked; at each decision point its other
     /// rules are asked before the shared AI decides. The first rule that fires plays its response; when none does, the shared AI decides
     /// exactly as it would with no style.</item>
@@ -31,7 +32,9 @@ namespace Kage
         /// <summary>The frames a step of a style's string waits for the fighter to be able to take it before the string is dropped.</summary>
         public const int StyleStepMaxWait = 60;
 
-        FightRandom _styleRng;
+        FightRandom _styleRng, _readRng;
+        static FightRandom StyleStream(Fighter self, string prefix) =>
+            self.ctx != null ? self.ctx.Random.Stream(prefix + self.FighterId) : new FightRandom(4321);
         readonly StyleView _view = new();
         int _gateWaited;
         // the move running when the string's latest button was pressed (null: pressed from neutral) and its frame then: a later button
@@ -43,6 +46,9 @@ namespace Kage
         public void UseStyle(FoeStyle style)
         {
             Style = style;
+            _readTarget = null;
+            _readAt = _airAt = -1;
+            _missedRead = false;
             Reader = style != null ? new ActTwoReader() : null;
         }
 
@@ -53,22 +59,89 @@ namespace Kage
 
         StyleView View(Fighter self, Fighter opp, float dist)
         {
-            _styleRng ??= self.ctx != null ? self.ctx.Random.Stream("style/" + self.FighterId) : new FightRandom(4321);
+            _styleRng ??= StyleStream(self, "style/");
             _view.Refresh(self, opp, dist, Reader, _styleRng);
             return _view;
         }
 
-        /// <summary>Every poll: the reader watches Kage; a new attack of his is read by the style (an idle or waiting foe reads nothing).</summary>
+        bool DelayedReads => Style?.UsesDelayedReads == true && !LegacyReplay && BossTuning.Current.delayedReads;
+        int _readAt = -1, _airAt = -1;
+        bool _missedRead, _airSuccess, _airSpent;
+        Fighter _readTarget;
+
+        float ReadChance => Mathf.Clamp01(Mathf.LerpUnclamped(BossTuning.Current.readMin,
+            BossTuning.Current.readMax, Level) * StyleMultiplier);
+
+        int ReadDelay()
+        {
+            var t = BossTuning.Current;
+            float role = Scaled ? (float)(_role.React * Difficulty.Windup) : 1f;
+            return Mathf.Max(ReactionFloor, Mathf.RoundToInt(Mathf.LerpUnclamped(t.slowRead, t.fastRead, Level) * role));
+        }
+
+        // Count the attack immediately for history, but do not ask the style until it could react.
+        // A missed read spends this window. A deliberate Pass still permits the profile to answer.
         void StyleWatch(Fighter self, Fighter opp, float dist, bool waiting)
         {
             if (Style == null) return;
-            Reader.Observe(opp, StyleNow(self));
-            if (Reader.NewAttack == null) return;
-            Reader.Arm(passive || waiting ? BlowRead.Pass : Style.ReadBlow(View(self, opp, dist), Reader.NewAttack));
+            int now = StyleNow(self);
+            Reader.Observe(opp, now, PerWindow ? _window : null);
+            if (DelayedReads)
+            {
+                // Timing and success rolls must not reshuffle the style's offensive choices.
+                _readRng ??= StyleStream(self, "style/read/");
+                if (opp != _readTarget)
+                {
+                    _readTarget = opp;
+                    _airAt = _readAt = -1;
+                    _missedRead = false;
+                }
+                if (opp.Grounded) _airAt = -1;
+                else if (_airAt < 0 && opp.state is FState.Air or FState.Attack)
+                {
+                    _airAt = now + ReadDelay();
+                    _airSpent = false;
+                    _airSuccess = _readRng.Chance(ReadChance * BossTuning.Current.antiAirChance);
+                }
+                if (!opp.InAttackMove || passive || waiting)
+                {
+                    _readAt = -1;
+                    _missedRead = false;
+                    return;
+                }
+                if (Reader.NewBlow)
+                {
+                    _readAt = now + ReadDelay();
+                    _missedRead = false;
+                }
+                if (_readAt < 0 || now < _readAt) return;
+                _readAt = -1;
+            }
+            else if (!Reader.NewBlow) return;
+
+            var read = passive || waiting ? BlowRead.Pass : Style.ReadBlow(View(self, opp, dist), opp.move);
+            if (ReadsThrow(opp.move) && read != BlowRead.Dodge) read = BlowRead.Pass;
+            int error = 0;
+            if (DelayedReads && read != BlowRead.Pass)
+            {
+                var t = BossTuning.Current;
+                float chance = ReadChance;
+                if (!Style.Familiar(_view, opp.move)) chance *= t.unfamiliarMul;
+                if (!_readRng.Chance(chance))
+                {
+                    _missedRead = true;
+                    return;
+                }
+                int spread = Mathf.Max(0, Mathf.RoundToInt(Mathf.LerpUnclamped(t.wideError, t.narrowError, Level)));
+                error = _readRng.Range(-spread, spread + 1);
+            }
+            Reader.Arm(read, error);
         }
 
-        /// <summary>The style answers the attack running now itself: the shared AI's reactions leave it alone.</summary>
-        bool StyleOwnsBlow => Reader != null && Reader.OwnsCurrentAttack;
+        bool CanAntiAir(Fighter target) => !DelayedReads || (!_airSpent && _airSuccess && _airAt >= 0 &&
+            StyleNow(target) >= _airAt && !target.Grounded && target.state is FState.Air or FState.Attack);
+
+        bool StyleOwnsBlow => Reader != null && (Reader.OwnsCurrentAttack || (DelayedReads && (_readAt >= 0 || _missedRead)));
 
         /// <summary>
         /// The reader's timed answer: when the blow the style chose to answer is its lead away, raise the guard (a parry attempt or a plain guard)
@@ -76,25 +149,24 @@ namespace Kage
         /// </summary>
         void StyleDefend(Fighter self, Fighter opp, float dist)
         {
-            if (!StyleOwnsBlow || !opp.IsAttacking || opp.move == null) return;
+            if (Reader == null || !Reader.OwnsCurrentAttack || !opp.IsAttacking || opp.move == null) return;
             if (!self.Grounded || (self.Busy && self.state != FState.Blockstun)) return;
-            if (!NextBlow(opp, dist, out int firstHit, out var lvl)) return;
-            int ahead = firstHit - opp.moveFrame;
+            if (!NextBlow(self, opp, dist, out int ahead, out var lvl)) return;
             var due = Reader.TakeDue(ahead);
             if (due == BlowRead.Pass) return;
             _plan.Clear(); _curLeft = 0; _comboLeft = 0;
             if (due == BlowRead.Dodge)
             {
-                _guardFrames = 0; _parryTry = false; ParryAttempt = false; _stance = false; _stanceRepress = 0;
-                Backflip(Cornered(self, opp), style: true);
+                DropGuard();
+                Evade(self, opp, style: true);
                 return;
             }
             if (lvl == HitLevel.Unblockable || opp.move.isThrow) return;      // no guard stops it
-            _parryTry = due == BlowRead.Parry;
+            _parryTry = due == BlowRead.Parry && (!PerWindow || !self.GuardHeld || ahead > 1);
             _parryWait = 0;
             _stance = false;
-            _stanceRepress = self.GuardHeld ? 1 : 0;
-            _guardFrames = ahead + 10;
+            _stanceRepress = self.GuardHeld && (_parryTry || !PerWindow) ? 1 : 0;
+            _guardFrames = GuardDuration(opp, ahead);
             _guardLow = lvl == HitLevel.Low;
         }
 
@@ -111,7 +183,11 @@ namespace Kage
             foreach (var r in Style.Rules)
             {
                 if (r.everyFrame != everyFrame || now < r.readyAt) continue;
-                if (!r.Holds(v) || !r.response.CanStart(self, opp) || !v.Chance(r.chance)) continue;
+                bool antiAir = DelayedReads && (r.kageAirborne == true || (r.alsoAntiAir && v.KageAirborne));
+                if (antiAir && !CanAntiAir(opp)) continue;
+                if (!r.Holds(v) || !r.response.CanStart(self, opp)) continue;
+                if (antiAir) _airSpent = true;
+                if (!v.Chance(r.chance * StyleMultiplier)) continue;
                 r.readyAt = now + r.cooldownFrames;
                 PlayStyle(self, r.response);
                 StyleRulesFired++;

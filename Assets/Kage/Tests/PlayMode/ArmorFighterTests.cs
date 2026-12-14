@@ -103,6 +103,7 @@ namespace Kage.Tests
             foreach (var id in ArmorVisuals.Ids)
             {
                 using var fight = new HeadlessFight(KageMoveScenarios.Seed, Foe.None, -0.8f, kageDef: KageWearing(id));
+                fight.Ctx.SimulateVisuals = true;
                 fight.Run(10);
                 var mesh = Named(fight.Kage, "Coat_Side").GetComponent<MeshFilter>().sharedMesh;
                 var before = mesh.vertices.ToArray();
@@ -207,6 +208,7 @@ namespace Kage.Tests
             foreach (var id in new[] { "yami_yoroi", "raiko_yoroi", "shiden_yoroi", "yurei_yoroi", "mugen_yoroi" })
             {
                 using var fight = new HeadlessFight(KageMoveScenarios.Seed, Foe.Scripted, -0.8f, 0.8f, kageDef: KageWearing(id));
+                fight.Ctx.SimulateVisuals = true;
                 fight.Run(8);
                 var tail = fight.Kage.rig.GetComponentsInChildren<MeshFilter>(true).First(m => m.name.Contains("HaoriTailNear"));
                 var before = tail.sharedMesh.vertices.ToArray();

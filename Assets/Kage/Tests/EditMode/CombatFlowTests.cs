@@ -356,6 +356,7 @@ namespace Kage.Tests
         [TestCase(null, false)]
         public void A_dash_cancels_the_recovery_of_a_move_that_connected(HitResult? contact, bool cancels)
         {
+            Tuning.Override(new FairnessTuning { hitOnlyDashCancel = false });
             var d = JabIntoRecovery(this, contact);
             d.kageIn.Add(1, dash: true);
             Live(d.loop, 1);

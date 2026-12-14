@@ -3,6 +3,8 @@ namespace Kage
     /// <summary>Sayo watches the last two cuts, gives ground as her posture fills, and clinches a held guard.</summary>
     public sealed class SayoStyle : FoeStyle
     {
+        public override bool UsesDelayedReads => true;
+
         int previousBeat;
 
         public SayoStyle()
@@ -20,8 +22,8 @@ namespace Kage
 
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (blow.isThrow || blow.projectileFrame > 0 || blow.hits.Count == 0 ||
-                blow.hits[0].level == HitLevel.Unblockable) return BlowRead.Pass;
+            if (blow.isThrow || AIInputSource.ReadsProjectile(blow) || blow.hits.Count == 0 ||
+                (v.Reader.CurrentWindow ?? blow.hits[0]).level == HitLevel.Unblockable) return BlowRead.Pass;
             bool familiar = v.Reader.Repeats(blow.id, 2) > 0 || v.Mash >= ActTwoReader.NormalPlay;
             return v.Chance(familiar ? 0.92f : 0.50f) ? BlowRead.Parry : BlowRead.Pass;
         }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 using static Kage.PoseLib;
 
 namespace Kage
@@ -88,7 +89,6 @@ namespace Kage
 
         static float _scale = -1f;
 
-        static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage));
 
         /// <summary>Builds the moves for a Raikon of build scale <paramref name="scale"/> and registers the abilities. Idempotent.</summary>
         public static void Register(float scale)
@@ -121,7 +121,7 @@ namespace Kage
             foreach (var id in Phase3Adds) AbilityCatalog.Get(id).weight = Phase3Weight;
             foreach (var id in ExpansionIds) AbilityCatalog.Get(id).weight *= ExpansionWeight;       // the expansion's moves show in a playtest
             FeatureCloseQuarters();                                                                  // his close abilities come round often (RaikonAscendant.CloseQuarters.cs)
-            foreach (var (from, next) in Strings) Chain(from, next);
+            foreach (var (from, next) in Strings) BossTuning.Current.Chain(Raikon.Id, from, next);
         }
 
         // ---------------------------------------------------------------------------------------------- the boss strings
@@ -167,29 +167,9 @@ namespace Kage
             (MirageSeveranceId, new[] { CrimsonFlashId, BlinkFlurryId }),
         };
 
-        /// <summary>The chance he follows a string, by phase: flowing martial-arts strings from the first phase, nearly always in the last.</summary>
-        public static float ChainChance(Fighter f) => PhaseOf(f) switch { 0 => 0.65f, 1 => 0.82f, 2 => 0.93f, _ => 0.97f };
+        public static float ChainChance(Fighter f) => BossTuning.Current.Table(Raikon.Id).Chance(f);
+        public static int ChainBeat(Fighter f) => BossTuning.Current.Table(Raikon.Id).Beat(f);
 
-        /// <summary>The beat in frames between the end of one ability and the next of a string, by phase: tight in phase 1, a snap in phase 3.</summary>
-        public static int ChainBeat(Fighter f) => PhaseOf(f) switch { 0 => 10, 1 => 6, 2 => 3, _ => 2 };
-
-        static void Chain(string from, string[] next)
-        {
-            var a = AbilityCatalog.Get(from);
-            if (a == null) return;
-            a.chain = next;
-            a.chainChance = ChainChance;
-            a.chainBeat = ChainBeat;
-        }
-
-        static AbilityDef Reg(string id, MoveDef m, float cdSeconds, float near, float far, float chance)
-        {
-            var d = new AbilityDef { id = id, move = m, cooldownFrames = Mathf.RoundToInt(cdSeconds * 60f), range = new Vector2(near, far), chance = chance };
-            AbilityCatalog.Register(d);
-            return d;
-        }
-
-        /// <summary>The boss phase index of <paramref name="f"/> (0 without a phase controller).</summary>
         public static int PhaseOf(Fighter f) => f?.Phases != null ? f.Phases.Index : 0;
 
         static bool Facing(Fighter self, Fighter opp) => Mathf.Sign(opp.Pos.x - self.Pos.x) == self.facing;

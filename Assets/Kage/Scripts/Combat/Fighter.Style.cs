@@ -37,7 +37,7 @@ namespace Kage
         // ---- the riposte (the katanas) ----
         int _riposteLeft;
         /// <summary>True while a Weapon press would play the style's Iai Counter (after a guard or a parry).</summary>
-        public bool RiposteReady => _riposteLeft > 0 && Style != null && Style.HasRiposte;
+        public bool RiposteReady => _riposteLeft > 0 && Style != null && Style.HasRiposte && meter >= FairT.riposteCost;
 
         // ---- the hook mark (the chain sickle): on the fighter that carries it ----
         int _hookLeft;
@@ -246,15 +246,17 @@ namespace Kage
         }
 
         /// <summary>
-        /// The riposte: a Weapon press (not Down, which stays the low cut) in its window plays the style's Iai Counter at once, out of a
+        /// The riposte: a neutral Weapon press with enough Rage in its window plays the style's Iai Counter at once, out of a
         /// guard's blockstun too. True when it started.
         /// </summary>
         bool TryRiposte()
         {
-            if (!RiposteReady || _buffer != Btn.S || _bufferAge > 8 || !Grounded || _bufferDy < 0 || SwordBroken) return false;
+            if (!RiposteReady || _buffer != Btn.S || _bufferAge > FairT.riposteBuffer || !Grounded || _bufferDy < 0 || SwordBroken) return false;
+            if (FairT.neutralRiposte && (_bufferFwd != 0 || _bufferDy != 0)) return false;
             var m = Armed(Style.riposte);
             if (m == null) return false;
             ConsumeBuffer();
+            meter -= FairT.riposteCost;
             _riposteLeft = 0;
             if (opponent != null && opponent.Pos.x != Pos.x) SetFacing(opponent.Pos.x - Pos.x, true);
             StartMove(m);
@@ -273,12 +275,10 @@ namespace Kage
         /// <summary>The twin blades' flow: after a landed blade blow, a dash press cancels the rest of the move into a dash.</summary>
         bool DashCancelStep(MoveDef m, int fwd)
         {
-            if (Style == null || !Style.dashCancelOnHit || !moveHit || !Grounded || m.airborne || _dashBuf > 4 || _dashCool > 0) return false;
+            if (Style == null || !Style.dashCancelOnHit || !moveHit || !Grounded || m.airborne) return false;
             bool blade = false;
             foreach (var w in m.hits) if (w.sword) { blade = true; break; }
-            if (!blade) return false;
-            _dashBuf = 99;
-            int dir = fwd < 0 ? -1 : 1;                       // the way the stick is held: back flows out, anything else on through
+            if (!blade || !TakeDash(fwd, out int dir)) return false;
             PlayCancel(dir * facing);
             StartDash(dir, false);
             return true;

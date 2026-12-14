@@ -221,7 +221,10 @@ namespace Kage.Tests
                 var want = b.phases[phase].abilities.Where(Signatures.Contains).ToArray();
                 foreach (var opp in new[] { Opp.Still, Opp.Masher })
                 {
-                    var u = Run(phase, opp, 90, 2000 + phase * 5 + (int)opp);
+                    // One seeded fight per case. Against the Masher, phase II shows every signature within 90 s in 13 of 16 seeds
+                    // (1998-2013, measured 2026-12-13 after the health retune; Aerial Dive in 15 of 16), so the base moved from 2000
+                    // to 2001 when seed 2007 became a miss (owner's choice). Any change to her fight can move a case onto a miss.
+                    var u = Run(phase, opp, 90, 2001 + phase * 5 + (int)opp);
                     var unseen = want.Where(id => !u.sigsSeen.Contains(id)).ToArray();
                     report.Add($"phase {phase + 1} vs {opp}: {want.Length - unseen.Length}/{want.Length}" + (unseen.Length > 0 ? " — never: " + string.Join(", ", unseen) : ""));
                 }

@@ -10,24 +10,24 @@ namespace Kage
     /// <item><b>the seen moves</b>: which of Kage's moves it has seen start, how often over the fight, and his last <see cref="RecentKept"/> starts in order;</item>
     /// <item><b>the timed answer</b>: a <see cref="BlowRead"/> the style chose for the attack now running, held until the blow is close enough
     /// (<see cref="LeadFrames"/>), then handed to the AI to carry out: a guard pressed so the blow lands inside the parry window, a plain guard,
-    /// or a back step whose invulnerable frames meet the blow. The moment comes from the blow's own timing, never the AI's reaction delay.</item>
+    /// or a back step whose invulnerable frames meet the blow. The AI supplies the delay and timing error.</item>
     /// </list>
     /// One per foe that has a style; the four Act II sub-boss styles and Young Rem's read Kage through it. It rolls no dice.
     /// </summary>
     public sealed class ActTwoReader
     {
         /// <summary>The mash window: 4 s of fight-clock frames.</summary>
-        public const int WindowFrames = 240;
+        public static int WindowFrames => Tuning.Get<AiTuning>().mashWindowFrames;
         /// <summary>About this many attacks in the window is ordinary play; a style that reads a flurry usually asks for at least this many.</summary>
-        public const int NormalPlay = 6;
+        public static int NormalPlay => Tuning.Get<AiTuning>().normalPlay;
         /// <summary>From this many attacks in the window Kage is mashing.</summary>
-        public const int Mashing = 9;
+        public static int Mashing => Tuning.Get<AiTuning>().mashing;
         /// <summary>How many of Kage's latest attack starts the reader keeps in order.</summary>
-        public const int RecentKept = 8;
+        public static int RecentKept => Tuning.Get<AiTuning>().recentKept;
         /// <summary>A plain guard goes up this many frames before the blow.</summary>
-        public const int GuardLead = 10;
+        public static int GuardLead => Tuning.Get<AiTuning>().guardLead;
         /// <summary>The back step starts this many frames before the blow (its invulnerability runs from its 2nd to its 16th frame).</summary>
-        public const int DodgeLead = 6;
+        public static int DodgeLead => Tuning.Get<AiTuning>().dodgeLead;
 
         readonly List<int> _starts = new();                 // fight-clock frames of Kage's attack starts, oldest first
         readonly Dictionary<string, int> _seen = new();
@@ -37,9 +37,15 @@ namespace Kage
         int _armedSerial = -1;
         BlowRead _armed;
         bool _fired;
+        int _timingError;
+        public MoveDef LastAttack { get; private set; }
 
         /// <summary>The attack Kage started on this frame (as first seen by the foe), or null.</summary>
         public MoveDef NewAttack { get; private set; }
+
+        /// <summary>The strike being read. A later window gets its own answer without adding a move to the history.</summary>
+        public HitWindow CurrentWindow { get; private set; }
+        public bool NewBlow { get; private set; }
 
         /// <summary>The attacks Kage started in the last <see cref="WindowFrames"/>.</summary>
         public int Mash
@@ -47,7 +53,8 @@ namespace Kage
             get
             {
                 int n = 0;
-                foreach (int f in _starts) if (_now - f < WindowFrames) n++;
+                int window = WindowFrames;
+                foreach (int f in _starts) if (_now - f < window) n++;
                 return n;
             }
         }
@@ -79,19 +86,22 @@ namespace Kage
         /// Watches Kage for one frame at fight-clock frame <paramref name="frame"/>: a new attack move (one with a blow, a throw, a projectile or a
         /// counter window, <see cref="Fighter.InAttackMove"/>) is counted and remembered, and <see cref="NewAttack"/> is it for this frame.
         /// </summary>
-        public void Observe(Fighter kage, int frame)
+        public void Observe(Fighter kage, int frame, HitWindow window = null)
         {
             _now = frame;
             NewAttack = null;
+            NewBlow = false;
             while (_starts.Count > 0 && _now - _starts[0] >= WindowFrames) _starts.RemoveAt(0);
-            if (kage == null || !kage.InAttackMove) { _watch = null; _watchFrame = -1; return; }
+            if (kage == null || !kage.InAttackMove) { _watch = null; CurrentWindow = null; _watchFrame = -1; return; }
             var m = kage.move;
             bool fresh = m != _watch || kage.moveFrame < _watchFrame;
+            NewBlow = fresh || (window != null && window != CurrentWindow);
+            CurrentWindow = window;
+            if (NewBlow) _serial++;
             _watch = m;
             _watchFrame = kage.moveFrame;
             if (!fresh) return;
-            NewAttack = m;
-            _serial++;
+            LastAttack = NewAttack = m;
             AttacksSeen++;
             _starts.Add(frame);
             _seen[m.id] = TimesSeen(m.id) + 1;
@@ -101,9 +111,10 @@ namespace Kage
 
         // ---------------------------------------------------------------- the timed answer
 
-        /// <summary>Holds <paramref name="read"/> as the answer to the attack Kage started this frame (<see cref="NewAttack"/>). Pass holds nothing.</summary>
-        public void Arm(BlowRead read)
+        /// <summary>Holds the answer for the current blow. Pass leaves it to the shared AI.</summary>
+        public void Arm(BlowRead read, int timingError = 0)
         {
+            _timingError = timingError;
             _armedSerial = _serial;
             _armed = read;
             _fired = false;
@@ -116,7 +127,7 @@ namespace Kage
         /// the answer's <see cref="LeadFrames"/>. Each answer is handed over once. Pass otherwise.</summary>
         public BlowRead TakeDue(int framesToBlow)
         {
-            if (!OwnsCurrentAttack || _fired || framesToBlow < 0 || framesToBlow > LeadFrames(_armed)) return BlowRead.Pass;
+            if (!OwnsCurrentAttack || _fired || framesToBlow < 0 || framesToBlow > LeadFrames(_armed) + _timingError) return BlowRead.Pass;
             _fired = true;
             return _armed;
         }

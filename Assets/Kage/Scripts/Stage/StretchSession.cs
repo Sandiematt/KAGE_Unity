@@ -66,13 +66,13 @@ namespace Kage
 
         /// <param name="foeInput">The input source of each foe (default: an AI at <paramref name="foeLevel"/> that knows the road's chapter, so an
         /// Act II road's foes fight in their Act II styles, <see cref="ActTwoRoadStyles"/>); tests pass their own.</param>
-        public StretchSession(FightContext ctx, FightBuilder builder, StretchData data, Fighter kage, Func<CharacterDef, IInputSource> foeInput = null, float foeLevel = 0.5f)
+        public StretchSession(FightContext ctx, FightBuilder builder, StretchData data, Fighter kage, Func<CharacterDef, IInputSource> foeInput = null, float foeLevel = 0.5f, string difficulty = null)
         {
             _ctx = ctx;
             _builder = builder;
             Data = data;
             _kage = kage;
-            _foeInput = foeInput ?? (_ => new AIInputSource { level = foeLevel, chapter = data.Chapter });
+            _foeInput = foeInput ?? (_ => new AIInputSource { level = foeLevel, chapter = data.Chapter, difficulty = difficulty });
             kage.turnToWalk = true;
             ctx.LateTicks.Add(this);
             ApplyBounds();

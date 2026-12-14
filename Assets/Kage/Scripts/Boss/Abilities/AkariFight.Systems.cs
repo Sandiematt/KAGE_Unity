@@ -843,7 +843,7 @@ namespace Kage
             if (d != null) d.RequiemActive = false;
         }
 
-        /// <summary>A phase opened (or the fight reset): everything she left out is cleared and the ambient drift takes the phase's layers.</summary>
+        /// <summary>A phase opened (or the fight reset): everything she left out is cleared.</summary>
         public static void EnterPhase(Fighter f, int index)
         {
             var d = AkariDirector.Of(f);
@@ -853,6 +853,7 @@ namespace Kage
             f.fxMain = PhaseBase[p];
             f.fxCore = PhaseHigh[p];
             f.fxDark = PhaseDark[p];
+            if (f.rig != null && f.rig.Painting is AkariPsbMotion paint) paint.DressForPhase(p);
             // her standing aura (drawing only, so only where the fight is shown): the phase's silhouette; a shift's move draws the transition
             if (f.PresentsCombat) AkariAura.Attach(f, p);
         }
@@ -861,7 +862,7 @@ namespace Kage
     /// <summary>
     /// Akari's fight-time bookkeeping (one per Akari, in her fight's late tick): the one-at-a-time rules (one returning blade, one trap set, one
     /// tornado), the petal volley and the lotus, the husk and the copies, the Requiem's spawns, and the cleanup when she falls, a phase opens or the
-    /// move that owns something is cut short; and the real Akari's ambient petal drift (one, two, then three layers).
+    /// move that owns something is cut short.
     /// </summary>
     public sealed class AkariDirector : ILateTick
     {
@@ -906,9 +907,6 @@ namespace Kage
         public bool RequiemActive;
         public float RequiemSafeX;
         public readonly List<Object> RequiemSpawns = new();
-
-        int _layers = 1;
-        float _drift;
 
         /// <summary>Counts her cleanups (a phase opened, she fell): an effect bound to her ends when it changes (Vfx.AkariOwned).</summary>
         public int Epoch { get; private set; }
@@ -1001,26 +999,7 @@ namespace Kage
             Traps.RemoveAll(h => h == null || !h.Alive);
             BurstSpawns.RemoveAll(o => o == null || !o.Alive);
             RequiemSpawns.RemoveAll(o => o == null);
-
-            Ambient(f);
         }
-
-        /// <summary>The real Akari's steady falling petals: one layer in phase I, two in II, three in III (copies have none).</summary>
-        void Ambient(Fighter f)
-        {
-            var v = Vfx.I;
-            if (v == null || f.Vanished) return;
-            _drift += _layers * 0.9f * Time.fixedDeltaTime;
-            while (_drift >= 0.25f)
-            {
-                _drift -= 0.25f;
-                float k = AkariFightScale(f);
-                Vector2 at = f.Pos + new Vector2(Random.Range(-0.45f, 0.45f) * k, Random.Range(1.2f, 2.0f) * k);
-                v.Petal(at, new Vector2(Random.Range(-0.25f, 0.25f), Random.Range(-0.4f, -0.1f)), 0.035f, 1.8f);
-            }
-        }
-
-        static float AkariFightScale(Fighter f) => f.Character != null ? f.Character.bodyScale / 1.4f : 1f;
 
         /// <summary>
         /// The strike's beats from the move's authored hit windows, once each in fight frames (hit-stop holds the frame, a new move starts over):
@@ -1107,8 +1086,7 @@ namespace Kage
         }
 
         /// <summary>
-        /// Clears everything she owns: projectiles, hazards, the bind, the husk and the copies. <paramref name="phase"/> ≥ 0: a phase opened (its
-        /// ambient layers); -1: she fell (the drift stops).
+        /// Clears everything she owns: projectiles, hazards, the bind, the husk and the copies. <paramref name="phase"/> ≥ 0: a phase opened. -1: she fell.
         /// </summary>
         public void Cleanup(int phase)
         {
@@ -1129,7 +1107,6 @@ namespace Kage
             Epoch++;
             _strikeMove = null;
             _strikeFrame = -1;
-            _layers = phase < 0 ? 0 : Mathf.Clamp(phase + 1, 1, 3);
         }
     }
 }

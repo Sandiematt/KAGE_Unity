@@ -111,8 +111,8 @@ namespace Kage
             Hud.SetPlayerLevel(save.level);
             Hud.PauseRequested += TogglePause;
             player = fight.Spawn(KageCharacter.Def(save), 0, new PlayerInputSource());
-            if (stretchData != null) { BuildStretch(fight, stretchData); return; }      // the session brings the foes
-            _ai = new AIInputSource();
+            if (stretchData != null) { BuildStretch(fight, stretchData, save.difficulty); return; }      // the session brings the foes
+            _ai = new AIInputSource { difficulty = save.difficulty };
             if (NextFoeId != null) { foeId = NextFoeId; NextFoeId = null; }
             if (NextGroupSize.HasValue) { groupSize = NextGroupSize.Value; NextGroupSize = null; }
             var foeDef = (groupSize > 1 ? CharacterCatalog.Get(groupFoeId) : CharacterCatalog.Get(foeId)) ?? CharacterCatalog.Get(Ronin.Id);
@@ -122,7 +122,7 @@ namespace Kage
             _ais.Add(_ai);
             for (int i = 1; i < groupSize; i++)
             {
-                var ai = new AIInputSource();
+                var ai = new AIInputSource { difficulty = save.difficulty };
                 _ais.Add(ai);
                 foes.Add(fight.Spawn(foeDef, 1, ai));
             }

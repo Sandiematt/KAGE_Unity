@@ -44,7 +44,60 @@ namespace Kage.Tests
         public readonly RoadWalker Walker;
         /// <summary>The tutorial prompts of the road (SAN-96), when built with <c>tutorial: true</c>; else null.</summary>
         public readonly StretchTutorial Tutorial;
-        readonly List<string> _frames = new();
+        readonly LazyFrames _frames = new();
+
+        struct FighterSnap { public string id; public float x, y, hp; public FState state; }
+        struct FrameSnap { public int frame, fighterStart, fighterCount; public StretchState state; public string formatted; }
+
+        sealed class LazyFrames : IReadOnlyList<string>
+        {
+            readonly List<FrameSnap> _snaps = new();
+            readonly List<FighterSnap> _fighters = new();
+            static readonly StringBuilder _sb = new(200);
+
+            public int Count => _snaps.Count;
+
+            public void Capture(FightContext ctx, StretchSession session)
+            {
+                var fs = ctx.Fighters;
+                int start = _fighters.Count;
+                for (int i = 0; i < fs.Count; i++)
+                {
+                    var f = fs[i];
+                    var p = f.Pos;
+                    _fighters.Add(new FighterSnap { id = f.FighterId, x = p.x, y = p.y, state = f.state, hp = f.health });
+                }
+                _snaps.Add(new FrameSnap { frame = ctx.Clock.Frame - 1, state = session.State, fighterStart = start, fighterCount = fs.Count });
+            }
+
+            public string this[int index]
+            {
+                get
+                {
+                    var s = _snaps[index];
+                    if (s.formatted != null) return s.formatted;
+                    var ci = CultureInfo.InvariantCulture;
+                    _sb.Clear();
+                    _sb.Append(s.frame.ToString(ci)).Append(' ').Append(s.state);
+                    int end = s.fighterStart + s.fighterCount;
+                    for (int i = s.fighterStart; i < end; i++)
+                    {
+                        var f = _fighters[i];
+                        _sb.Append(' ').Append(f.id)
+                           .Append(' ').Append(f.x.ToString("0.00000", ci))
+                           .Append(' ').Append(f.y.ToString("0.00000", ci))
+                           .Append(' ').Append(f.state)
+                           .Append(" hp=").Append(f.hp.ToString("0.###", ci));
+                    }
+                    s.formatted = _sb.ToString();
+                    _snaps[index] = s;
+                    return s.formatted;
+                }
+            }
+
+            public IEnumerator<string> GetEnumerator() { for (int i = 0; i < _snaps.Count; i++) yield return this[i]; }
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+        }
 
         /// <summary>Kage hits hard and lasts (as in the group-fight tests), so a long run reaches its end without him going down first.</summary>
         public static CharacterDef StrongKage()
@@ -84,7 +137,7 @@ namespace Kage.Tests
             for (int i = 0; i < frames; i++)
             {
                 Loop.StepHeadless();
-                _frames.Add(FrameLine());
+                _frames.Capture(Ctx, Session);
                 after?.Invoke();
             }
             return this;
@@ -116,23 +169,6 @@ namespace Kage.Tests
 
         /// <summary>One line per frame: frame, the session's state, then each fighter's id, x, y, state and health.</summary>
         public IReadOnlyList<string> Frames => _frames;
-
-        string FrameLine()
-        {
-            var ci = CultureInfo.InvariantCulture;
-            var sb = new StringBuilder();
-            sb.Append((Ctx.Clock.Frame - 1).ToString(ci)).Append(' ').Append(Session.State);
-            foreach (var f in Ctx.Fighters)
-            {
-                var p = f.Pos;
-                sb.Append(' ').Append(f.FighterId)
-                  .Append(' ').Append(p.x.ToString("0.00000", ci))
-                  .Append(' ').Append(p.y.ToString("0.00000", ci))
-                  .Append(' ').Append(f.state)
-                  .Append(" hp=").Append(f.health.ToString("0.###", ci));
-            }
-            return sb.ToString();
-        }
 
         public void Dispose()
         {

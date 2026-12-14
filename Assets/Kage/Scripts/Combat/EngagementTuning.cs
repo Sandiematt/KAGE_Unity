@@ -10,6 +10,10 @@ namespace Kage
     {
         /// <summary>Foes engaged (allowed to attack) at once. JS STRETCH.maxEngaged.</summary>
         public int maxAttackers = 2;
+        public bool groupCoordination = true;
+        public int attackGapFrames = 12;
+        public int answerFrames = 90;
+        public int pincerFrames = 48;
         /// <summary>
         /// An engaged foe that is not committed to an attack gives its place to a waiting foe this much nearer to their target.
         /// Large, so places don't change hands as foes shuffle; a foe knocked far away is replaced by one standing close.

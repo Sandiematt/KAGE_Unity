@@ -26,7 +26,7 @@
                 scaleContactRadii = true,
                 armStrikes = true,              // her fans sit 1.2 m out: a Kage pressed against her is struck by the arm that carries the fan
                 jsHealth = 600,
-                healthMul = HealthTuning.MulOf(Id),     // Tuning/health.json, as every foe's (SAN-110): 3.2, half again Raikon's health
+                healthMul = HealthTuning.MulOf(Id),     // Tuning/health.json, as every foe's (SAN-110): 4.16, half again Raikon's health
                 // the Act II boss fights above Raikon (2026-12-06, owner: "make her harder than raikon"): more defence than his .16, more damage
                 // than his ×1.1, a sharper brain than his +0.3, and a guard bar that breaks less easily than the spec's 100 / 1.45 (his phase
                 // tempo is matched and passed in AkariFight's phase tables)
@@ -90,6 +90,15 @@
                 p.cooldownMul = AkariFight.PhaseCooldown[i];
                 p.damageMul = AkariFight.PhaseDamage[i];
                 p.moveRateMul = 1f;
+                // PhaseController turns this breeze into world space and ramps it on both fighters.
+                // Keep a common gust seed so the longer trains catch the same breeze as the short skirt.
+                p.wind = i switch
+                {
+                    0 => Wind.Blowing(new(-.45f, .05f), .55f, 53, .55f),
+                    1 => Wind.Blowing(new(-1.35f, .14f), 1.1f, 53, .72f),
+                    _ => Wind.Blowing(new(-2.35f, .26f), 1.65f, 53, .92f)
+                };
+                p.windRampFrames = 54;
             }
             b.Validate();
             return b;

@@ -60,6 +60,7 @@ namespace Kage.Tests
         public void A_guarded_blow_opens_the_Iai_Counter(string weapon, string counter)
         {
             var f = Close(weapon);
+            f.Kage.meter = 40f;      // the counter costs fairness.json's riposteCost (15) Rage
             f.RoninInput.Add(20).Add(1, buttons: "P").Add(400);
             f.KageInput.Add(28, buttons: "G").Add(1, buttons: "S").Add(400);      // the jab lands on frame 26
             f.Run(120);

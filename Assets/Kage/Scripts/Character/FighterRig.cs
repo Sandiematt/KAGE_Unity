@@ -32,7 +32,10 @@ namespace Kage
         }
 
         readonly List<PartRT> _parts = new();
+        readonly List<PartRT> _jiggles = new();
+        readonly List<Transform> _rims = new();
         readonly List<MeshRenderer> _all = new();
+        readonly List<Mesh> _ownedMeshes = new();
         MaterialPropertyBlock _mpb;
         Vector3[] _bindLocal;
         IPaintedPose _painting;
@@ -52,7 +55,7 @@ namespace Kage
         // Ronin and the training outfits reuse the coat panels without Kage's scarf.
         bool HasKageCoat => def.coatTail && def.scarf;
         readonly List<SoftChains> _chains = new();
-        readonly List<FlowField> _flows = new();
+        readonly List<(FlowField field, GameObject piece)> _flows = new();
         public bool autoSecondary;          // gallery / preview rigs animate themselves
         /// <summary>The floor (world y) every soft part drapes on and never falls through: 0, the fight floor, unless a gallery sets it.</summary>
         public float groundY;
@@ -194,30 +197,48 @@ namespace Kage
                     pivot = p.jigglePivot.Value;
                     parent = j;
                     rt.jiggle = j;
+                    _jiggles.Add(rt);
                 }
+                bool needsDynamic = p.soft != SoftKind.None || p.skinned || p.helmetFire != null;
                 if (p.polys != null || p.mesh != null)
                 {
-                    var multi = p.polys != null ? MeshKit.PolyMulti(p.polys, pivot, p.name) : MeshKit.Shifted(p.mesh, -pivot, p.name);
+                    ulong tplId = 0;
+                    Mesh multi;
+                    if (needsDynamic)
+                    {
+                        multi = p.polys != null
+                            ? MeshKit.PolyMultiDynamic(p.polys, pivot, p.name, out tplId)
+                            : MeshKit.ShiftedDynamic(p.mesh, -pivot, p.name, out tplId);
+                        _ownedMeshes.Add(multi);
+                    }
+                    else
+                    {
+                        multi = p.polys != null
+                            ? MeshKit.PolyMultiShared(p.polys, pivot, p.name)
+                            : MeshKit.ShiftedShared(p.mesh, -pivot, p.name);
+                    }
                     rt.main = MeshKit.MakeRenderer(p.name, parent, multi, p.texture != null ? MeshKit.Textured(p.texture) : MeshKit.Alpha, 0);
                     _all.Add(rt.main);
                     _parts.Add(rt);
                     _painting?.Bound(p, rt.main);
-                    if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength));
-                    else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi);
+                    if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength, templateId: tplId));
+                    else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi, tplId);
                     else if (p.soft == SoftKind.Chain)
                     {
-                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel, p.angleSprings) { followRoot = p.chainFollowsRoot };
+                        var chains = new SoftChains(multi, parent, Relative(p.chains, pivot), p.chainFeel, p.angleSprings, tplId) { followRoot = p.chainFollowsRoot };
                         _chains.Add(chains);
                         if (p.name.EndsWith("_CapeOuter", System.StringComparison.Ordinal)) ArmorCape = chains;
                     }
-                    else if (p.soft == SoftKind.Flow) _flows.Add(new FlowField(multi, parent, transform, p.flowRoot - pivot, p.chainFeel, _flows.Count * 1.37f));
+                    else if (p.soft == SoftKind.Flow)
+                        _flows.Add((new FlowField(multi, parent, transform, p.flowRoot - pivot, p.chainFeel, _flows.Count * 1.37f, tplId), rt.main.gameObject));
                     if (p.glow > 1.01f) Glow(rt.main, p.glow);
                     if (p.rimPts != null)   // a cel part (OpponentKit.AddCel): the world-fixed back-light rim round its outline
                     {
                         var rl = new Vector2[p.rimPts.Length];
                         for (int k = 0; k < rl.Length; k++) rl[k] = p.rimPts[k] - pivot;
-                        rt.rim = MeshKit.MakeRenderer(p.name + "_Rim", parent, MeshKit.Poly(MeshKit.Grow(rl, p.rimGrow), p.rimColor ?? d.rimColor, p.name + "_Rim"), MeshKit.Alpha, 0);
+                        rt.rim = MeshKit.MakeRenderer(p.name + "_Rim", parent, MeshKit.PolyShared(MeshKit.Grow(rl, p.rimGrow), p.rimColor ?? d.rimColor, p.name + "_Rim"), MeshKit.Alpha, 0);
                         _all.Add(rt.rim);
+                        _rims.Add(rt.rim.transform);
                     }
                     continue;
                 }
@@ -225,14 +246,24 @@ namespace Kage
                 for (int k = 0; k < local.Length; k++) local[k] = p.pts[k] - pivot;
 
                 Color c = p.color;
-                var mesh = MeshKit.Poly(local, c, p.name);
+                Mesh mesh;
+                if (needsDynamic)
+                {
+                    mesh = MeshKit.PolyDynamic(local, c, p.name, out _);
+                    _ownedMeshes.Add(mesh);
+                }
+                else
+                {
+                    mesh = MeshKit.PolyShared(local, c, p.name);
+                }
                 rt.main = MeshKit.MakeRenderer(p.name, parent, mesh, MeshKit.Alpha, 0);
                 if (p.helmetFire != null) LegendaryHelmetFire.Bind(rt.main, mesh, p.helmetFire);
                 if (p.rim)
                 {
-                    var rimMesh = MeshKit.Poly(MeshKit.Grow(local, p.rimGrow), p.rimColor ?? d.rimColor, p.name + "_Rim");
+                    var rimMesh = MeshKit.PolyShared(MeshKit.Grow(local, p.rimGrow), p.rimColor ?? d.rimColor, p.name + "_Rim");
                     rt.rim = MeshKit.MakeRenderer(p.name + "_Rim", parent, rimMesh, MeshKit.Alpha, 0);
                     _all.Add(rt.rim);
+                    _rims.Add(rt.rim.transform);
                 }
                 _all.Add(rt.main);
                 _parts.Add(rt);
@@ -253,7 +284,7 @@ namespace Kage
         void Glow(MeshRenderer r, float g)
         {
             _mpb.Clear();
-            _mpb.SetVector("_Color", new Vector4(g, g, g, 1f));
+            _mpb.SetVector(MeshKit.PropColor, new Vector4(g, g, g, 1f));
             r.SetPropertyBlock(_mpb);
         }
 
@@ -345,7 +376,7 @@ namespace Kage
         public void Impulse(Vector2 world, float tipBias = 1f)
         {
             foreach (var c in _chains) c.AddImpulse(world, tipBias);
-            foreach (var f in _flows) f.AddImpulse(world, tipBias);
+            foreach (var (field, _) in _flows) field.AddImpulse(world, tipBias);
             foreach (var c in _cloths) c?.AddImpulse(world, tipBias);
             scarf?.AddImpulse(world, tipBias);
             var local = new Vector2(world.x * facing, world.y);
@@ -407,7 +438,7 @@ namespace Kage
             foreach (var c in _cloths) c?.Reset();
             foreach (var h in _hair) h.Reset();
             foreach (var c in _chains) c.Reset();
-            foreach (var f in _flows) f.Reset();
+            foreach (var (field, _) in _flows) field.Reset();
             _painting?.ResetSoft();
             _prevHips = Bone(B.Hips).position;
             _prevBodyVel = Vector2.zero;
@@ -461,6 +492,28 @@ namespace Kage
             float idle = 1f - Mathf.Clamp01(air.magnitude / 1.5f);
             air.x -= facing * idle * (scarf.wind / ScarfRibbon.DefaultWind);
             return air;
+        }
+
+        /// <summary>Minimal secondary update for headless combat simulations: facing, squash/stretch, and hit-flash state without cosmetic cloth/hair/PSB mesh deformation.</summary>
+        public void SecondaryHeadless(float dt)
+        {
+            if (dt <= 0f) return;
+            if (!Mathf.Approximately(_vis, facing) || Mathf.Abs(_sq) > 0.0005f || Mathf.Abs(_sqVel) > 0.005f)
+            {
+                _vis = facing;
+                Spring(ref _sq, ref _sqVel, 0f, 320f, 15f, dt);
+                ApplyScale();
+            }
+            if (_gustTime > 0f)
+            {
+                _gustTime = Mathf.Max(0f, _gustTime - dt);
+                if (_gustTime <= 0f) _gustVel = Vector2.zero;
+            }
+            if (_flash > 0f || _alphaDirty)
+            {
+                _flash = Mathf.Max(0f, _flash - dt * _flashDecay);
+                ApplyTint();
+            }
         }
 
         /// <summary>Called after Apply each frame: facing, squash, hair, coat, scarf, rim offsets, flash.</summary>
@@ -533,9 +586,9 @@ namespace Kage
                 h.Tick(dt, vLocal, _headAngVel, facing, h.HasLongLocks ? headAng : 0f, hipsNow);
             }
             float drive = -_headAngVel * 0.04f - vLocal.x * 1.2f + hv.y * -1.4f;
-            foreach (var p in _parts)
+            for (int i = 0; i < _jiggles.Count; i++)
             {
-                if (p.jiggle == null) continue;
+                var p = _jiggles[i];
                 float tgt = Mathf.Clamp(drive * p.def.jiggle, -22f, 22f);
                 Spring(ref p.jAngle, ref p.jVel, tgt, 260f, 9f, dt);
                 p.jiggle.localRotation = Quaternion.Euler(0, 0, p.jAngle);
@@ -560,22 +613,24 @@ namespace Kage
                 c.Tick(dt, facing, _painting == null ? hv : bodyVelocity, _painting?.ThighTurns ?? default);
             }
             // --- flow fields (Raikon's ponytail, ribbons, tassels, fur, cape, apron, skirt and hem): Kage's hair motion ---
-            foreach (var f in _flows)
+            foreach (var (f, piece) in _flows)
             {
                 f.groundY = groundY;
                 f.wind = effWind;
-                f.Tick(dt, facing, hv);
+                f.Tick(dt, facing, _painting == null ? hv : bodyVelocity, piece.activeSelf);
             }
             // --- the painting's own bone chains (Akari's PSB hair, coat, skirt, scarf and sleeves), skinned into its meshes ---
             _painting?.Soft(dt, facing, bodyVelocity, effWind, groundY);
 
             // --- rim light: keep the outline offset fixed towards the back-top in world space ---
-            Vector3 lw = new Vector3(lightDir.x * facing, lightDir.y, 0f);
-            foreach (var p in _parts)
+            if (_rims.Count > 0)
             {
-                if (p.rim == null) continue;
-                var t = p.rim.transform;
-                t.localPosition = t.parent.InverseTransformVector(lw);
+                Vector3 lw = new Vector3(lightDir.x * facing, lightDir.y, 0f);
+                for (int i = 0; i < _rims.Count; i++)
+                {
+                    var t = _rims[i];
+                    if (t != null) t.localPosition = t.parent.InverseTransformVector(lw);
+                }
             }
 
             // --- hit flash ---
@@ -627,17 +682,18 @@ namespace Kage
         void ApplyTint()
         {
             _alphaDirty = false;
-            foreach (var p in _parts)
+            for (int i = 0; i < _parts.Count; i++)
             {
+                var p = _parts[i];
                 float g = p.def.glow;
                 _mpb.Clear();
-                _mpb.SetVector("_Color", new Vector4(g, g, g, _alpha));
-                _mpb.SetColor("_FlashColor", _flashColor);
-                _mpb.SetFloat("_Flash", p.def.role == PartRole.Eye ? 0f : _flash);
+                _mpb.SetVector(MeshKit.PropColor, new Vector4(g, g, g, _alpha));
+                _mpb.SetColor(MeshKit.PropFlashColor, _flashColor);
+                _mpb.SetFloat(MeshKit.PropFlash, p.def.role == PartRole.Eye ? 0f : _flash);
                 p.main.SetPropertyBlock(_mpb);
                 if (p.rim != null)
                 {
-                    _mpb.SetVector("_Color", new Vector4(1, 1, 1, _alpha));
+                    _mpb.SetVector(MeshKit.PropColor, new Vector4(1, 1, 1, _alpha));
                     p.rim.SetPropertyBlock(_mpb);
                 }
             }
@@ -734,19 +790,20 @@ namespace Kage
             var pd = new PartDef { name = name, bone = bone, order = onSword ? 4 * 4 + sub : 28 * 4 + 1 + sub, color = color, role = role, rim = rim, rimGrow = 0.003f, rimColor = KMath.Hex("#050304"), glow = glow, swordLayer = onSword };
             var rt = new PartRT { def = pd, family = true, sheath = sheath };
             Transform parent = onSword && _sling != null ? _sling : bones[(int)bone];
-            rt.main = MeshKit.MakeRenderer(name, parent, MeshKit.Poly(local, color, name), MeshKit.Alpha, 0);
+            rt.main = MeshKit.MakeRenderer(name, parent, MeshKit.PolyShared(local, color, name), MeshKit.Alpha, 0);
             _all.Add(rt.main);
             if (rim)
             {
-                rt.rim = MeshKit.MakeRenderer(name + "_Rim", parent, MeshKit.Poly(MeshKit.Grow(local, pd.rimGrow), pd.rimColor.Value, name + "_Rim"), MeshKit.Alpha, 0);
+                rt.rim = MeshKit.MakeRenderer(name + "_Rim", parent, MeshKit.PolyShared(MeshKit.Grow(local, pd.rimGrow), pd.rimColor.Value, name + "_Rim"), MeshKit.Alpha, 0);
                 _all.Add(rt.rim);
+                _rims.Add(rt.rim.transform);
             }
             _parts.Add(rt);
             _familyParts.Add(rt);
             if (glow > 1.01f)
             {
                 _mpb.Clear();
-                _mpb.SetVector("_Color", new Vector4(glow, glow, glow, 1f));
+                _mpb.SetVector(MeshKit.PropColor, new Vector4(glow, glow, glow, 1f));
                 rt.main.SetPropertyBlock(_mpb);
             }
             ApplyOrders();
@@ -774,10 +831,11 @@ namespace Kage
         {
             if (r == null) return;
             _all.Remove(r);
+            _rims.Remove(r.transform);
             var mesh = r.GetComponent<MeshFilter>()?.sharedMesh;
-            if (mesh != null) Destroy(mesh);
+            if (mesh != null && _ownedMeshes.Remove(mesh)) MeshKit.DestroySafe(mesh);
             r.gameObject.SetActive(false);     // gone from view at once: Destroy lands at the end of the frame (SAN-114)
-            Destroy(r.gameObject);
+            MeshKit.DestroySafe(r.gameObject);
         }
 
         public Vector2 World(B b, Vector2 local) => bones[(int)b].TransformPoint(local);
@@ -789,7 +847,7 @@ namespace Kage
             MeshOwner owner = null;
             foreach (var p in _parts)
             {
-                if (!p.main.enabled) continue;
+                if (!p.main.enabled || !p.main.gameObject.activeSelf) continue;
                 var mf = p.main.GetComponent<MeshFilter>();
                 Mesh gm = mf.sharedMesh;
                 if (p.def.soft != SoftKind.None || p.def.helmetFire != null || p.def.skinned)
@@ -812,7 +870,9 @@ namespace Kage
 
         void OnDestroy()
         {
-            if (scarf != null) Destroy(scarf.gameObject);
+            if (scarf != null) MeshKit.DestroySafe(scarf.gameObject);
+            for (int i = 0; i < _ownedMeshes.Count; i++) MeshKit.DestroySafe(_ownedMeshes[i]);
+            _ownedMeshes.Clear();
         }
     }
 }

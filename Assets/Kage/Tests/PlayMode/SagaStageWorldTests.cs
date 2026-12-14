@@ -92,7 +92,8 @@ namespace Kage.Tests
             {
                 Assert.IsNotNull(w.Match, "the boss fight's match");
                 Assert.IsNull(w.Stretch);
-                Assert.AreSame(FightFormat.Boss, w.Match.Format, "one round, no clock");
+                // the campaign's single fight is one round with no clock; the interlude spar is one round on its own clock (SAN-158)
+                Assert.AreSame(w.Kind == StageWorldKind.Spar ? FightFormat.Spar : FightFormat.Boss, w.Match.Format, "one round; no clock but the spar's");
                 Assert.AreEqual(st.Enemy, w.Foe.Character.id, "the stage's boss");
             }
 
@@ -102,7 +103,7 @@ namespace Kage.Tests
             w = flow.World;
             if (w.Kind == StageWorldKind.Road)
                 Assert.IsTrue(w.Hud.gameObject.activeSelf);
-            else
+            else if (w.Kind != StageWorldKind.Spar)      // the spar's sparring partner has no phases, so no boss bar
                 Assert.IsNotNull(w.Hud.Boss, "the boss bar of " + st.Enemy + " when it has phases");
         }
 

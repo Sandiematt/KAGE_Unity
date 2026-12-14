@@ -10,6 +10,7 @@ namespace Kage
         //  HIT DETECTION
         // =====================================================================================
         readonly List<Vector2> _pts = new();
+        static readonly Vector2 ShinLocal = new(0f, -0.1f);
 
         // ChainLine draws the free links and weight at a fixed width in world space.
         float StrikeRadius(HitWindow window) => window.chainWhip ? window.radius : window.radius * _contactScale;
@@ -23,8 +24,8 @@ namespace Kage
                 case HitPoint.FistF: into.Add(rig.World(B.HandF, def.BindLocal(B.Sword))); break;
                 case HitPoint.FootN: into.Add(rig.World(B.FootN, def.footTipLocal)); into.Add(rig.World(B.FootN, def.heelLocal)); break;
                 case HitPoint.FootF: into.Add(rig.World(B.FootF, def.footTipLocal)); into.Add(rig.World(B.FootF, def.heelLocal)); break;
-                case HitPoint.ShinN: into.Add(rig.World(B.LegNL, new Vector2(0f, -0.1f))); break;
-                case HitPoint.ShinF: into.Add(rig.World(B.LegFL, new Vector2(0f, -0.1f))); break;
+                case HitPoint.ShinN: into.Add(rig.World(B.LegNL, ShinLocal)); break;
+                case HitPoint.ShinF: into.Add(rig.World(B.LegFL, ShinLocal)); break;
                 case HitPoint.KneeN: into.Add(rig.World(B.LegNL, Vector2.zero)); break;
                 case HitPoint.Blade:
                 {
@@ -484,7 +485,11 @@ namespace Kage
         bool CritFor(HitWindow w, IHittable t) => w.critical || (w.criticalAirborne && t is Fighter tf && !tf.Grounded) || RollCrit();
 
         /// <summary>Crits come from the fight's "crit" stream (ADR-0002).</summary>
-        bool RollCrit() => ctx != null ? ctx.Random.Stream("crit").Chance(0.1f) : Random.value < 0.1f;
+        bool RollCrit()
+        {
+            float chance = FairT.randomCritChance;
+            return chance > 0f && (ctx != null ? ctx.Random.Stream("crit").Chance(chance) : Random.value < chance);
+        }
 
         public void ResolveExternal(IHittable t, HitInfo info, HitResult res) => OnHitResolved(t, info, res);
 
@@ -569,8 +574,15 @@ namespace Kage
             var w = info.w;
             if (res == HitResult.Hit)
             {
+                if (t is Fighter victim && FairT.comboLimits && victim.LastHitDamage > 0)
+                    info.dmg = victim.LastHitDamage;
+                if (info.origin == HitOrigin.Melee && t is Fighter corner && corner.AtWall && FairT.wallPush > 0f)
+                {
+                    float away = Mathf.Sign(Pos.x - corner.Pos.x);
+                    Knock(new Vector2(KnockVelocity(Vector2.right * (away * FairT.wallPush)).x, rb.linearVelocity.y));
+                }
                 moveHit = true;
-                meter = Mathf.Min(100f, meter + (5f + info.dmg * 0.6f) * RageMul);
+                meter = Mathf.Min(100f, meter + (CombatT.rageDealtBase + info.dmg * CombatT.rageDealtPerDamage) * RageMul);
                 comboCount++;
                 GameFeel.Hitstop(w.hitstop + (info.crit ? 3 : 0) + LegendaryHold(w, info.crit));
                 if (PresentsCombat) PresentHit(t, info, counterOn != null);

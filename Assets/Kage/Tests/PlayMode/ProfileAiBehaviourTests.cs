@@ -36,9 +36,10 @@ namespace Kage.Tests
             using var f = new HeadlessFight(seed, Foe.Ai, -1.2f, 1.2f, foeDef: Footman(profile));
             if (movementOnly)
             {
-                // the shipped profile with its attacking switched off: what is left is where it chooses to stand
+                // the shipped profile with its attacking (and the defensive profile's guard between attacks) switched off: what is left
+                // is where it chooses to stand
                 var p = AiProfiles.Get(profile);
-                p.aggression = p.grabRate = p.dashInRate = p.jumpRate = p.kunaiRate = 0f;
+                p.aggression = p.grabRate = p.dashInRate = p.jumpRate = p.kunaiRate = p.guardRate = p.parryRate = 0f;
                 f.Ai.SetProfile(p);
             }
             f.Kage.maxHealth = f.Kage.health = 1e7f;

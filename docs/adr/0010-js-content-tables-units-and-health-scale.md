@@ -148,3 +148,25 @@ The owner asked for the fights to be rebalanced after `PacingReportTests` failed
 | Stretch I, II, III, IV mean wave | (through the foes) | 35.7, 37.7, 33.6, 36.9 → 39.2, 40.1, 38.1, 38.3 | 35-55 |
 
 Hisame's AI skill also went from +0.1 to +0.04 (`SubBossTier.Hisame`): on health alone she stayed over 90 s. Garan came down because each rung of the ladder must have more health than the one before (`SubBossLadderTests`). The "before" column already has the corrected gear. No damage, defence or frame data changed. The bots still lose to most bosses with real health (Kuroe 0/3, Garan 1/3, Hisame 3/3, Shiden 1/3, Raikon 0/3), so the bot fight tests play with the helped Kage.
+
+## Implementation notes (2026-12-13: the rebalance after the combat-improvement pass)
+
+A full PlayMode run failed `PacingReportTests` again, and the owner chose to retune health. The cause was the combat-improvement pass (`docs/combat-improvement-brief.md`): the fairness rules (combo scaling, startup counters, landing lag), the AI's move-reach defence, and the attack patterns of ADR-0014. The same day, rage arts were exempted from combo scaling (`docs/combat-flow.md`, "Combo limits"); that is in the "after" column.
+
+| Character | multiplier before, after | TTK before, after | Target |
+|---|---|---|---|
+| order_runner | 1.5, 1.75 | 14.3, 16.4 | 15-25 |
+| kuroe | 1.15, 1.05 | 74.2, 64.1 | 60-90 |
+| garan | 1.15, 1.0 | 100.3, 80.9 | 60-90 |
+| hisame | 1.22, 1.6 | 52.4, 62.1 | 60-90 |
+| shiden | 1.31, 1.75 | 51.7, 74.8 | 60-90 |
+| raikon | 2.0, 2.6 | 104.1, 136.2 | 120-180 |
+| Stretch I, II, III, IV mean wave | (through the foes) | 42.4, 49.0, 42.5, 42.5 → 48.0, 49.3, 38.4, 43.4 | 35-55 |
+
+- **Kuroe:** came down so that Garan could stay above her on the ladder (`SubBossLadderTests`).
+- **The Act II ladder:** every Act II rung must outrank Shiden (`ActTwoDifficultyTests`). So the owner had the rungs raised with him by about 1.34×: Tsugumi 1.40 → 1.88, Sayo 1.42 → 1.90, Utsushi 1.53 → 2.05, Kasane 1.55 → 2.08. The report does not measure Act II, so those fight lengths were not checked.
+- **Akari:** went from 3.2 to 4.16, so she keeps half again Raikon's health (`AkariKitUsageTests`). Her fight was not re-measured.
+- **The runner:** at 1.9 the runner took 16.9 s, but Stretch II's mean wave rose to 56.8 s, because one mixed wave with a runner went from 51 to 84 s. At 1.75 both are in range.
+- **Close to the floor:** Kuroe (64.1 s) and Hisame (62.1 s) sit near the 60 s minimum.
+- **Bots with real health:** Kuroe 2/3, Garan 0/3, Hisame 3/3, Shiden 3/3, Raikon 0/3.
+- **Unchanged:** no damage, defence or frame data.

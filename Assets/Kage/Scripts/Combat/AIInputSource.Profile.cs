@@ -27,11 +27,13 @@ namespace Kage
         /// </summary>
         public bool IsProfiled => Profiled;
 
-        /// <summary>Swaps the profile (a boss phase, ADR-0008). The parry rate follows the new profile.</summary>
+        /// <summary>Swaps the profile for a boss phase. An explicit character parry rate takes precedence.</summary>
         public void SetProfile(AiProfile p)
         {
+            DropPattern();
             profile = p;
-            parryRate = p != null ? p.parryRate : 0f;
+            parryRate = _characterParryRate > 0f && !LegacyReplay && T.keepCharacterParryRate
+                ? _characterParryRate : p?.parryRate ?? 0f;
         }
 
         int _comboLeft;                       // attacks still to chain on hit in this string
@@ -61,15 +63,15 @@ namespace Kage
         /// <summary>The frames it takes this AI to notice an attack and answer it: the profile's reaction range, scaled to Unity's moves and the stage's level.</summary>
         int ReactFrames()
         {
-            float k = T.reactionScale / LevelScale();
+            float k = ReactionScale;
             float lo = profile.reactMinFrames * k, hi = profile.reactMaxFrames * k;
-            return Mathf.Max(0, Mathf.RoundToInt(Mathf.Lerp(lo, hi, R())));
+            return Mathf.Max(ReactionFloor, Mathf.RoundToInt(Mathf.Lerp(lo, hi, R())));
         }
 
         // ---------------------------------------------------------------- answering an attack
 
         /// <summary>
-        /// Once per opponent attack, when it is in reach of a blow: roll parry, guard, dodge in that order on the profile's rates (the
+        /// Once per incoming window, when it is in reach of a blow: roll parry, guard, dodge in that order on the profile's rates (the
         /// JS AIController.respond). The answer starts after the reaction delay counted from the start of the attack, so a quick attack
         /// can land before the guard is up. A parry attempt also holds its press back until the blow is half a window away (SAN-91).
         /// </summary>
@@ -80,26 +82,32 @@ namespace Kage
             _lastOppFrame = opp.moveFrame;
             if (StyleOwnsBlow) return;                                  // the foe style answers this attack itself (AIInputSource.Style.cs)
             if (_decidedFor == opp.move || self.IsAttacking || !self.Grounded) return;
-            if (_guardFrames > 0) { StanceParry(self, opp, dist); return; }     // a guard already up: the stance may turn the blow aside
-
             var m = opp.move;
-            if (!NextBlow(opp, dist, out int firstHit, out var lvl)) return;     // no blow coming yet: look again next frame
+            if (_guardFrames > 0 && !ReadsThrow(m) && (!PerWindow || _stance))
+            {
+                StanceParry(self, opp, dist);
+                return;
+            }
+            if (!NextBlow(self, opp, dist, out int ahead, out var lvl)) return;
             _decidedFor = m;
+            if (ReadsThrow(m)) DropGuard();
 
             var t = T;
             float parry = lvl == HitLevel.Unblockable ? 0f : ParryChance(self, m, false), guard = Rate(profile.guardRate), dodge = profile.dodgeRate;
             if (lvl == HitLevel.Unblockable || m.isThrow) { parry = guard = 0f; dodge += t.unblockableDodgeBonus; }
-            int ahead = firstHit - opp.moveFrame;
-            int wait = Mathf.Max(0, ReactFrames() - opp.moveFrame);
+            int age = Scaled ? _polls - _attackSeenAt : opp.moveFrame;
+            int wait = Mathf.Max(0, ReactFrames() - age);
             float r = R();
-            if (r < parry + guard)
+            bool covering = _guardFrames > 0 && lvl != HitLevel.Unblockable;
+            if (r < parry + guard || covering)
             {
-                bool tryParry = r < parry;
-                _parryTry = tryParry;
-                _parryWait = tryParry ? Mathf.Max(wait, ahead - Tuning.Get<ParryTuning>().windowFrames / 2) : wait;
-                _guardFrames = Mathf.Max(ahead, _parryWait) + 10;
+                _parryTry = r < parry && (!covering || ahead > 1);
+                int press = _parryTry ? Mathf.Max(wait, ahead - Tuning.Get<ParryTuning>().windowFrames / 2) : wait;
+                _parryWait = covering ? 0 : press;
+                _guardFrames = GuardDuration(opp, ahead, _parryWait);
                 _guardLow = lvl == HitLevel.Low;
-                _stance = false; _stanceRepress = 0;
+                _stance = false;
+                _stanceRepress = covering && _parryTry ? Mathf.Max(1, press) : 0;
                 _plan.Clear(); _curLeft = 0;
             }
             else if (r < parry + guard + dodge)
@@ -111,30 +119,21 @@ namespace Kage
                     // the wall is behind: no backflip into it (SAN-130); guard the blow instead (no parry), after the same reaction delay
                     _parryTry = false;
                     _parryWait = wait;
-                    _guardFrames = Mathf.Max(ahead, wait) + 10;
+                    _guardFrames = GuardDuration(opp, ahead, wait);
                     _guardLow = lvl == HitLevel.Low;
                     return;
                 }
+                if (_guardFrames > 0) DropGuard();
                 if (wait > 0) Enqueue(wait, 0, 0, Btn.None);
-                Backflip(cornered);                                     // the back step (a flat invulnerable slide back); cornered, the slide forward out of the corner
+                Evade(self, opp);
             }
-            else if (SharedPresses && dist < t.closeReach + 0.1f && R() < Aggression(self) * t.tradeChance * attackRate)
+            else if (SharedPresses && dist < t.closeReach + t.tradeMargin && R() < Aggression(self) * t.tradeChance * attackRate)
             {
                 _plan.Clear(); _curLeft = 0;
+                if (Scaled && wait > 0) Enqueue(wait, 0, 0, Btn.None);
                 Enqueue(2, 0, 0, Btn.P);                                // trade with a quick punch
                 _comboLeft = 0;
             }
-        }
-
-        /// <summary>The opponent's next blow in <paramref name="opp"/>'s current move: its first frame and level. False when none is coming or it is out of reach.</summary>
-        static bool NextBlow(Fighter opp, float dist, out int firstHit, out HitLevel lvl)
-        {
-            var m = opp.move;
-            firstHit = 999; lvl = HitLevel.Mid;
-            foreach (var w in m.hits) if (w.from >= opp.moveFrame && w.from < firstHit) { firstHit = w.from; lvl = w.level; }
-            float reach = m.swordFront ? 1.6f : 1.15f;
-            if (m.projectileFrame > 0) reach = 9f;
-            return firstHit < 999 && dist < reach;
         }
 
         // ---------------------------------------------------------------- reading the opponent, and the two-way parry (docs/combat-flow.md)
@@ -143,14 +142,16 @@ namespace Kage
         int _stanceRepress;                    // frames until the stance drops its guard for one frame and raises it again: the parry press
         readonly List<(string id, int frame)> _seen = new();      // the opponent's recent attack starts, oldest first
         MoveDef _seenMove;
-        int _seenMoveFrame = -1, _polls, _parriesSeen;
+        int _seenMoveFrame = -1, _polls, _parriesSeen, _attackSeenAt;
 
         /// <summary>Every poll: notes a new attack start by the opponent (a move with blows) for the read.</summary>
         void WatchOpponent(Fighter opp)
         {
             _polls++;
-            if (!opp.IsAttacking || opp.move == null) { _seenMove = null; _seenMoveFrame = -1; return; }
+            if (!opp.IsAttacking || opp.move == null) { _seenMove = null; _window = null; _seenMoveFrame = -1; return; }
             bool fresh = opp.move != _seenMove || opp.moveFrame < _seenMoveFrame;
+            if (fresh || _seenTarget != opp) _attackSeenAt = _polls;
+            WatchWindow(opp, fresh);
             _seenMove = opp.move;
             _seenMoveFrame = opp.moveFrame;
             if (!fresh || opp.move.hits.Count == 0) return;
@@ -184,19 +185,21 @@ namespace Kage
         }
 
         /// <summary>
-        /// The guard is already up as a stance and a blow is coming into it: once per attack, roll the stance parry. On a hit the guard stays up
+        /// The guard is already up as a stance and a blow is coming into it: roll the stance parry. On a hit the guard stays up
         /// and drops for one frame half a window before the blow, then goes up again: the press that opens the parry window.
         /// </summary>
         void StanceParry(Fighter self, Fighter opp, float dist)
         {
-            if (!_stance || _parryTry || !NextBlow(opp, dist, out int firstHit, out var lvl)) return;
+            if (!_stance || (_parryTry && !PerWindow) || !NextBlow(self, opp, dist, out int ahead, out var lvl)) return;
             var m = opp.move;
+            if (Scaled && _polls - _attackSeenAt < ReactionFloor) return;
             _decidedFor = m;
-            if (lvl == HitLevel.Unblockable || m.isThrow || R() >= ParryChance(self, m, true)) return;
-            int ahead = firstHit - opp.moveFrame;
-            _parryTry = true;
-            _stanceRepress = Mathf.Max(1, ahead - Tuning.Get<ParryTuning>().windowFrames / 2);
-            _guardFrames = Mathf.Max(_guardFrames, ahead + 10);
+            bool parry = lvl != HitLevel.Unblockable && !m.isThrow && R() < ParryChance(self, m, true);
+            if (!PerWindow && !parry) return;
+            // Releasing Guard on the impact tick would give away the hit.
+            _parryTry = parry && (!PerWindow || ahead > 1);
+            _stanceRepress = _parryTry ? Mathf.Max(1, ahead - Tuning.Get<ParryTuning>().windowFrames / 2) : 0;
+            _guardFrames = Mathf.Max(_guardFrames, GuardDuration(opp, ahead));
             _guardLow = lvl == HitLevel.Low;
         }
 
@@ -220,12 +223,12 @@ namespace Kage
                 return true;
             }
             Enqueue(Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)), 0, 0, Btn.None);
-            if (!QuickAttack(dist)) Attack(self, dist);
+            if (!QuickAttack(self, dist)) Attack(self, dist);
             return true;
         }
 
         /// <summary>The distance at which a run-in (<see cref="runInBeyond"/>) stops: the profile's fighting range, a little beyond melee reach.</summary>
-        float PursueStop() => Mathf.Max(T.meleeReach + 0.3f, Profiled ? profile.preferredRange + 0.15f : 0f);
+        float PursueStop() => Mathf.Max(T.meleeReach + T.pursueMeleeMargin, Profiled ? profile.preferredRange + T.pursuePreferredMargin : 0f);
 
         // ---------------------------------------------------------------- openings
 
@@ -239,19 +242,41 @@ namespace Kage
             var m = opp.move;
             if (_punished == m || m.hits.Count == 0) return false;
             foreach (var w in m.hits) if (w.to >= opp.moveFrame) return false;       // still a blow to come
-            if (opp.moveFrame >= m.total - 3 || dist > T.meleeReach) return false;
-            _punished = m;
-            if (R() >= Rate(profile.punishRate) * attackRate) return false;
-            return QuickAttack(dist);
+            if (opp.moveFrame >= m.total - 3 || (!MoveReach && dist > T.meleeReach)) return false;
+            return QuickAttack(self, dist, m);
         }
 
-        /// <summary>A punch up close, the weapon from the middle; false when out of reach.</summary>
-        bool QuickAttack(float dist)
+        bool QuickPress(Fighter self, float dist, out Btn button, out int forward)
         {
-            if (!SharedPresses) return false;
-            if (dist < 0.85f) Enqueue(2, 0, 0, Btn.P);
-            else if (dist < 1.3f) Enqueue(2, 0, 0, Btn.S);
-            else return false;
+            button = Btn.S;
+            forward = 0;
+            if (MoveReach)
+            {
+                bool Reaches(Btn b, int fwd) => self.CanPoke(self.moves.Select(b, fwd, 0, false, self), self.opponent, dist);
+                if (dist < T.closeReach && Reaches(Btn.P, 0)) button = Btn.P;
+                else if (!Reaches(Btn.S, 0))
+                {
+                    if (Reaches(Btn.S, 1)) forward = 1; // the chain's distant weight is on Forward + S
+                    else if (Reaches(Btn.P, 0)) button = Btn.P;
+                    else return false;
+                }
+            }
+            else if (dist < T.legacyPunchReach) button = Btn.P;
+            else if (dist >= T.legacyWeaponReach) return false;
+            return true;
+        }
+
+        /// <summary>Choose a reachable first blow before spending the one punish roll for an opening.</summary>
+        bool QuickAttack(Fighter self, float dist, MoveDef opening = null)
+        {
+            if (!SharedPresses || !QuickPress(self, dist, out var button, out int forward)) return false;
+            if (opening != null)
+            {
+                _punished = opening;
+                if (R() >= Rate(profile.punishRate) * attackRate) return false;
+                if (MoveReach && PickPattern(self, dist, PatternGate.Recovering)) return true;
+            }
+            Enqueue(2, forward, 0, button);
             _comboLeft = 1;
             return true;
         }
@@ -266,10 +291,25 @@ namespace Kage
             float aggr = Aggression(self);
             float pref = p.preferredRange;
 
+            if (HasBook(self))
+            {
+                if ((oppDown || Rising(opp)) && PickPattern(self, dist, PatternGate.Down)) return;
+                if (!oppDown && !Rising(opp))
+                {
+                    if (self.RageArtReady) { Enqueue(1, 0, -1, Btn.X); _comboLeft = 0; return; }
+                    if (opp.GuardBroken)
+                    {
+                        if (!QuickAttack(self, dist)) Enqueue(t.approachFrames, 1, 0, Btn.None);
+                        return;
+                    }
+                    if (!opp.Grounded && PickPattern(self, dist, PatternGate.Airborne)) return;
+                }
+            }
+
             if (oppDown)
             {
-                if (dist < 1.0f && R() < 0.5f) { Enqueue(2, 0, -1, Btn.P); _comboLeft = 0; return; }
-                if (dist > 1.3f) Enqueue(18 + N(12), 1, 0, Btn.None); else StepBack(18 + N(12), wallBehind);
+                if (dist < t.downReach && R() < 0.5f) { Enqueue(2, 0, -1, Btn.P); _comboLeft = 0; return; }
+                if (dist > t.downApproach) Enqueue(18 + N(12), 1, 0, Btn.None); else StepBack(18 + N(12), wallBehind);
                 return;
             }
             if (TryAbility(self, dist)) return;
@@ -286,6 +326,14 @@ namespace Kage
                 if (dist > t.shotRange && R() < p.kunaiRate && AnyShotReady(self)) { Shoot(self); return; }
             }
 
+            // Anticipate pressure between attacks. A defensive foe cannot react to a jab inside the floor.
+            if (Scaled && p.id == "defensive" && !opp.InAttackMove && dist <= t.lungeRange
+                && self.PostureFill < t.patternPosture && R() < Rate(p.guardRate + parryRate))
+            {
+                HoldStance(t.holdGuardMax);
+                return;
+            }
+
             if (dist > t.meleeReach + t.attackRangeMargin)
             {
                 // out of range: the profile's ways of closing, else walk in to the preferred range and hold there
@@ -297,7 +345,9 @@ namespace Kage
                 }
                 if (p.jumpRate > 0f && dist < t.jumpInRange && R() < p.jumpRate)
                 {
-                    Enqueue(1, 1, 1, Btn.None); Enqueue(12, 1, 0, Btn.None); Enqueue(2, 0, 0, R() < 0.5f ? Btn.K : Btn.S);
+                    int wait = UsesPatterns ? Mathf.RoundToInt(Mathf.Lerp(t.jumpNear, t.jumpFar,
+                        Mathf.InverseLerp(t.meleeReach + t.attackRangeMargin, t.jumpInRange, dist))) - 1 : 12;
+                    Enqueue(1, 1, 1, Btn.None); Enqueue(wait, 1, 0, Btn.None); Enqueue(2, 0, 0, R() < 0.5f ? Btn.K : Btn.S);
                     Combo(); return;
                 }
                 if (dist > t.specialFar && p.kunaiRate > 0f && R() < p.kunaiRate * 0.6f && AnyShotReady(self)) { Shoot(self); return; }
@@ -308,13 +358,18 @@ namespace Kage
                     Enqueue(Mathf.Clamp(Mathf.RoundToInt(dist * 12f) + 30, 36, 96), 1, 0, Btn.None, pursue: true);
                     return;
                 }
-                if (dist > pref + 0.05f) Enqueue(8 + N(8), 1, 0, Btn.None);
+                if (dist > pref + t.approachMargin) Enqueue(8 + N(8), 1, 0, Btn.None);
                 else Enqueue(10 + N(10), 0, 0, Btn.None);
                 return;
             }
 
             // in range
-            if (R() < aggr) { Attack(self, dist); return; }
+            if (R() < aggr)
+            {
+                if (!HasBook(self)) Attack(self, dist);
+                else if (!PickPattern(self, dist, PatternGate.Any)) Enqueue(t.approachFrames, dist > t.closeReach ? 1 : 0, 0, Btn.None);
+                return;
+            }
             if (p.grabRate > 0f && dist < t.grabRange && (opp.IsGuarding || R() < 0.3f) && R() < p.grabRate)
             {
                 Enqueue(2, 1, 0, Btn.P);                                // the throw: Punch toward the foe
@@ -333,14 +388,19 @@ namespace Kage
                 if (dir < 0 && wallBehind) dir = 1;
                 Enqueue(8 + N(8), dir, 0, Btn.None);
             }
-            else if (r < t.strafeChance + t.holdGuardChance && p.guardRate > 0.3f)
+            else if (r < t.strafeChance + t.holdGuardChance && p.guardRate > 0.3f && (!UsesPatterns || self.PostureFill < t.patternPosture))
             {
-                _guardFrames = t.holdGuardMin + N(t.holdGuardMax - t.holdGuardMin + 1);       // a guard held for its own sake: the defensive stance
-                _guardLow = false; _parryTry = false; _parryWait = 0;
-                _stance = true; _stanceRepress = 0;
+                HoldStance(t.holdGuardMin + N(t.holdGuardMax - t.holdGuardMin + 1));
             }
-            else if (dist > pref + 0.12f) Enqueue(6 + N(6), 1, 0, Btn.None);
+            else if (dist > pref + t.stepInMargin) Enqueue(6 + N(6), 1, 0, Btn.None);
             else Enqueue(8 + N(10), 0, 0, Btn.None);
+        }
+
+        void HoldStance(int duration)
+        {
+            _guardFrames = duration;
+            _guardLow = false; _parryTry = false; _parryWait = 0;
+            _stance = true; _stanceRepress = 0;
         }
 
         /// <summary>The roll for chaining the next attack of a string after a hit: the legacy odds, or (profiled) the string's remaining attacks and <see cref="AiTuning.comboFollow"/>.</summary>
@@ -390,7 +450,7 @@ namespace Kage
         }
 
         /// <summary>The ranged Special (a projectile move on the X button) is there to throw and the Shadow it costs is in the bar.</summary>
-        bool ShotReady(Fighter self) => self.meter >= T.specialMeter && self.moves.Select(Btn.X, 0, 0, false, self)?.projectileFrame >= 0;
+        bool ShotReady(Fighter self) => self.meter >= T.specialMeter && self.moves.Select(Btn.X, 0, 0, false, self)?.HasProjectile == true;
 
         /// <summary>A fighter with the kunai flag (the Hollow Mimic) and a knife left throws it as Special + Down, which costs no Shadow meter (SAN-159).</summary>
         static bool KunaiReady(Fighter self) => self.Has(CharacterFlags.CanThrowKunai) && self.KunaiCount > 0;
@@ -432,7 +492,7 @@ namespace Kage
         }
 
         /// <summary>Frames a reaction ability waits after its chance roll failed before it is rolled again.</summary>
-        public const int ReactiveRetryFrames = 20;
+        public static int ReactiveRetryFrames => Tuning.Get<AiTuning>().reactiveRetryFrames;
         readonly System.Collections.Generic.Dictionary<string, int> _reactiveWait = new();
 
         bool TryAbility(Fighter self, float dist)
@@ -445,6 +505,8 @@ namespace Kage
             {
                 var a = AbilityCatalog.Get(ids[i]);
                 if (a == null || !self.AbilityReady(i + 1) || dist < KitNear(self, a) || dist > a.range.y) continue;
+                // The style owns these jump responses, including its missed rolls.
+                if (DelayedReads && (a.id == SayoAbilities.Rising || a.id == TsugumiAbilities.RisingKnifeId)) continue;
                 if (a.reactive || a.escapeAfterHits > 0)
                 {
                     // a reaction or an escape answers its own situation (ReactiveAbility, Fighter.TryEscapeAbility); a whole-kit phase also throws one
@@ -561,7 +623,9 @@ namespace Kage
         MoveDef _chainSeen;          // the move last seen running (to notice a new one)
         MoveDef _chainLast;          // the last move that ran (what ended, for AbilityDef.chainIf)
         AbilityDef _chainFrom;       // the ability whose move (or its links) is running or just ended
-        int _chainSlot, _chainWait;  // the chained slot waiting out its beat
+        bool _chainConnected;
+        int _whiffUntil;
+        int _chainSlot, _chainWait;  // the chained slot and its remaining free frames
 
         /// <summary>
         /// A boss string (<see cref="AbilityDef.chain"/>): while an ability's move runs it is remembered; on the first free frame after it, the AI rolls the
@@ -577,9 +641,14 @@ namespace Kage
                     _chainSeen = self.move;
                     _chainLast = self.move;
                     var a = AbilityOf(self, self.move);
-                    if (a != null) _chainFrom = a;          // a link of the same ability (a then follow-up) keeps the one it came from
+                    if (a != null)
+                    {
+                        _chainFrom = a;
+                        _chainConnected = false;
+                    } // a then follow-up keeps the connection of the first move
                     _chainSlot = 0;
                 }
+                _chainConnected |= self.MoveConnected;
                 return false;
             }
             _chainSeen = null;
@@ -598,8 +667,18 @@ namespace Kage
             var from = _chainFrom;
             _chainFrom = null;
             if (from.chain == null || from.chain.Length == 0 || opp.state is FState.Down or FState.KO or FState.Thrown) return false;
-            if (from.chainIf != null && !from.chainIf(_chainLast)) return false;
-            if (R() >= (from.chainChance != null ? from.chainChance(self) : 0.6f)) return false;
+            bool whiff = !LegacyReplay && BossTuning.Current.whiffOpenings && !_chainConnected;
+            if (whiff)
+            {
+                // Also hold the opening when the roll fails or no follow-up is ready.
+                _whiffUntil = _polls + BossTuning.Current.whiffBeat;
+                _plan.Clear();
+                _curLeft = _comboLeft = 0;
+                DropPattern();
+            }
+            if (from.chainIf != null && !from.chainIf(_chainLast)) return whiff;
+            float chance = from.chainChance != null ? from.chainChance(self) : T.defaultChainChance;
+            if (R() >= chance * (whiff ? from.whiffChainMul : 1f)) return whiff;
             var ids = self.AbilityIds;
             bool kitLeft = KitLeft(self);
             int pick = 0;
@@ -614,15 +693,20 @@ namespace Kage
                 if (pick == 0) pick = s;
             }
             // with abilities still to show and none of them on this string, the string waits: the decision picks one (or makes room for it)
-            if (pick == 0 || (kitLeft && self.AbilitySeen(ids[pick - 1]))) return false;
+            if (pick == 0 || (kitLeft && self.AbilitySeen(ids[pick - 1]))) return whiff;
             _chainSlot = pick;
-            _chainWait = Mathf.Max(1, from.chainBeat != null ? from.chainBeat(self) : 8);
+            _chainWait = Mathf.Max(1, from.chainBeat != null ? from.chainBeat(self) : T.defaultChainBeat);
+            if (whiff)
+            {
+                _whiffUntil = _polls + Mathf.Max(_chainWait, BossTuning.Current.whiffBeat);
+                _chainWait = 1; // the first free frame after the opening can press the slot
+            }
             _plan.Clear(); _curLeft = 0;
             return true;
         }
 
         /// <summary>How far outside a follow-up's distance band a string still takes it, metres.</summary>
-        public const float ChainRangeSlack = 0.6f;
+        public static float ChainRangeSlack => Tuning.Get<AiTuning>().chainRangeSlack;
 
         /// <summary>The ability whose move <paramref name="m"/> is (its own, or the phase variant it starts), or null.</summary>
         static AbilityDef AbilityOf(Fighter self, MoveDef m)
@@ -644,6 +728,6 @@ namespace Kage
         }
 
         /// <summary>Drops a string in progress (the fighter was hit, or a round began).</summary>
-        void DropChain() { _chainFrom = null; _chainSeen = null; _chainSlot = 0; }
+        void DropChain() { _whiffUntil = 0; _chainConnected = false; _chainFrom = null; _chainSeen = null; _chainSlot = 0; }
     }
 }

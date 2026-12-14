@@ -66,11 +66,17 @@ namespace Kage.Tests
 
         static bool JabCrit(int seed, int unityRandomSeed)
         {
-            UnityEngine.Random.InitState(unityRandomSeed);
-            using var f = new HeadlessFight(seed, Foe.Bag, kageX: 0.95f);
-            f.KageInput.Add(1, buttons: "P");
-            f.Run(30);
-            return f.Events(CombatEventType.Hit).Single().Crit;
+            // ordinary hits no longer roll criticals (fairness.json randomCritChance 0, docs/combat-flow.md): turn the roll back on to test its seed
+            Tuning.Override(new FairnessTuning { randomCritChance = 0.1f });
+            try
+            {
+                UnityEngine.Random.InitState(unityRandomSeed);
+                using var f = new HeadlessFight(seed, Foe.Bag, kageX: 0.95f);
+                f.KageInput.Add(1, buttons: "P");
+                f.Run(30);
+                return f.Events(CombatEventType.Hit).Single().Crit;
+            }
+            finally { Tuning.ClearOverrides(); }
         }
 
         /// <summary>Kage plays a fixed combo script against the AI.</summary>

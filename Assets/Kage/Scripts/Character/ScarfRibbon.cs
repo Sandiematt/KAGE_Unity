@@ -268,5 +268,12 @@ namespace Kage
                 mr.transform.localScale = transform.lossyScale;
             }
         }
+
+        void OnDestroy()
+        {
+            if (_tails == null) return;
+            for (int i = 0; i < _tails.Length; i++)
+                if (_tails[i]?.ribbon?.mesh != null) MeshKit.DestroySafe(_tails[i].ribbon.mesh);
+        }
     }
 }

@@ -168,7 +168,7 @@ namespace Kage.Tests
             var reachable = new HashSet<MoveDef>();
             foreach (var b in new[] { Btn.P, Btn.K, Btn.S, Btn.X })
                 foreach (int fwd in new[] { -1, 0, 1 })
-                    foreach (int dy in new[] { -1, 0 })
+                    foreach (int dy in new[] { -1, 0, 1 })      // Up + P / S: Falling Hammer and Rising Palm (docs/combat-flow.md)
                         foreach (bool air in new[] { false, true })
                         {
                             var m = set.Select(b, fwd, dy, air, f.Kage);
@@ -229,7 +229,7 @@ namespace Kage.Tests
             f.RunUntil(() => f.Kage.state == FState.Attack && f.Kage.moveFrame >= 8, 30);
             float before = f.Kage.health;
             f.Kage.ReceiveHit(Incoming(f.Ronin, heavy: false));
-            Assert.AreEqual(before - 5f, f.Kage.health, "the damage lands");
+            Assert.AreEqual(before - 8f, f.Kage.health, "the damage lands (a startup counter: 5 x 1.5)");
             Assert.AreEqual(FState.Attack, f.Kage.state, "no flinch in the wind-up");
             float roninBefore = f.Ronin.health;
             f.Run(60);

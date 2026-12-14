@@ -4,26 +4,30 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Kasane, the Ledger Warden (Act II sub-boss IV). One motif, the <b>Ledger Chain</b> (docs/act2-subbosses-vfx.md): the brightest accent of his
-    /// fight rides the moving chain weight. The windup tells the two casts apart: the full cast's turn overhead traces a faint circle that closes
-    /// three frames before the release, while the quick flick shows only a small point on the weight. A confirmed catch gets one small crimson ledger
-    /// stamp on the caught fighter, and attention moves to the sickle: a thin line held on it, then one short arc for the reap. Nothing of Akari's.
+    /// Kasane, the Ledger Warden (Act II sub-boss IV): <b>ledger and seal</b> (docs/act2-subbosses-vfx.md). He kept the ledger of every memory stored in
+    /// the City of Echoes. His colours are his costume's: the rose-gold of his crown and trim on the chain weight, the pink of his sickle's edge, and seal
+    /// red on the ledger stamp only. The brightest accent of his fight rides the moving weight; the windup tells the two casts apart (the full cast's
+    /// turn overhead traces a faint circle that closes three frames before the release, the quick flick shows only a small point). A confirmed catch
+    /// gets one small seal-red stamp on the caught fighter, and attention moves to the sickle: a thin line held on it, then one short arc for the reap.
+    /// Ledger Fang's sickle glints twice before its two cuts, every sickle cut leaves one thin pink arc, and Ledger Step leaves and returns through a
+    /// small curl of ink smoke. Nothing of Akari's.
     /// </summary>
     public partial class Vfx
     {
-        public static readonly Color KasaneWeightCore = KMath.Hex("#FFFFFF");
-        public static readonly Color KasaneWeightGlow = KMath.Hex("#FFD3A8");
-        public static readonly Color KasaneLedgerRed = KMath.Hex("#C21534");   // the stamp's ink, the one crimson in his fight
-        public static readonly Color KasaneLedgerEdge = KMath.Hex("#FF5468");
-        public static readonly Color KasaneSickle = KMath.Hex("#D9D1E6");
-        public static readonly Color KasaneSickleCore = KMath.Hex("#FFF8F2");
+        public static readonly Color KasaneWeightCore = KasanePartSet.Hot;          // the hot core, porcelain pink
+        public static readonly Color KasaneWeightGlow = KMath.Hex("#C98E6E");       // rose-gold: his crown and trim (mid-value, so it stays rose-gold when added)
+        public static readonly Color KasaneLedgerRed = KasanePartSet.SealRed;        // the stamp's ink, the one seal red in his fight
+        public static readonly Color KasaneLedgerEdge = KasanePartSet.Accent;
+        public static readonly Color KasaneSickle = KMath.Hex("#F08AB0");           // the sickle's lit pink edge (his rim light)
+        public static readonly Color KasaneSickleCore = KasanePartSet.Hot;
+        public static readonly Color KasaneSmoke = KMath.Hex("#6E5E78").WithA(0.55f);  // his obsidian coat, lit: ink smoke that reads on a dark stage
 
         const float StreakLength = 0.6f;     // the weight's streak, metres: a mark of its motion, never the whole throw
 
         // =========================================================================================== the weight
 
         /// <summary>
-        /// Ledger Chain or Weight Flick, from the windup: a white-hot point on the weight with a soft glow and a short streak along its path, the
+        /// Ledger Chain or Weight Flick, from the windup: a hot rose-gold point on the weight with a soft glow and a short streak along its path, the
         /// brightest thing he shows. The full cast's turn traces a faint circle round the hand that closes as the windup ends; both casts pulse the
         /// point over the three frames before the release, the full cast harder. The streak becomes the throw line, and the accent fades as the chain
         /// comes home. A catch starts the reap, a new move, so the accent stops there and hands over to the stamp and the sickle.
@@ -103,8 +107,8 @@ namespace Kage
         // =========================================================================================== the catch and the reap
 
         /// <summary>
-        /// A confirmed catch (the reap's first frame): one small crimson ledger stamp pressed on the caught fighter, then the sickle: a thin line held on
-        /// it from frame 3, and one short arc over the reap (three frames either side of its hit window).
+        /// A confirmed catch (the reap's first frame): one small seal-red ledger stamp pressed on the caught fighter, then the sickle: a thin pink line
+        /// held on it from frame 3, and one short arc over the reap (three frames either side of its hit window).
         /// </summary>
         public void KasaneCatch(Fighter f, Vector2 pos)
         {
@@ -116,7 +120,7 @@ namespace Kage
         }
 
         /// <summary>
-        /// The ledger stamp: a small square seal (0.24 m) in crimson ink with a lit edge, riding <paramref name="target"/>'s chest (or <paramref name="at"/>).
+        /// The ledger stamp: a small square seal (0.24 m) in seal-red ink with a lit pink edge, riding <paramref name="target"/>'s chest (or <paramref name="at"/>).
         /// It presses on over three frames, holds, and is gone by frame <paramref name="goneBy"/> of <paramref name="owner"/>'s <paramref name="move"/> (the
         /// reap), so it never shares the screen with the cut, whatever the reap's playback rate; with no move it runs <paramref name="goneBy"/> frames of its own.
         /// </summary>
@@ -165,16 +169,42 @@ namespace Kage
             AkariInk.Segment(rib, P(0f, 0.08f), P(0f, -0.08f), mw, k, k);
         }
 
+        // =========================================================================================== the sickle's other cuts, Ledger Step
+
+        /// <summary>One thin pink arc with a hot core on the sickle (not the chain) for each blow of his current move.</summary>
+        public void KasaneSickleCuts(Fighter f) => CutArcs(f, KasaneSickle.WithA(0.75f), KasaneSickleCore.WithA(0.9f), 0.04f, 2.1f, 110f);
+
+        /// <summary>
+        /// Ledger Fang: the sickle glints twice before the cuts, as his tip describes (centred on cut−10 and cut−4, the second a little larger), then one
+        /// thin pink arc on each of the two cuts.
+        /// </summary>
+        public void KasaneLedgerFang(Fighter f)
+        {
+            var m = f != null ? f.move : null;
+            if (f == null || m == null || m.hits.Count == 0) return;
+            int cut = m.hits[0].from;
+            BladeGlint(f, m, cut - 12, cut - 8, 0.13f, KasaneSickle.WithA(0.8f), KasaneSickleCore, false, "KasaneFangGlint");
+            BladeGlint(f, m, cut - 6, cut - 2, 0.15f, KasaneSickle.WithA(0.85f), KasaneSickleCore, false, "KasaneFangGlint");
+            KasaneSickleCuts(f);
+        }
+
+        /// <summary>Ledger Step leaves, and again where he reappears: a small curl of ink smoke at his feet with one rose-gold ember.</summary>
+        public void KasaneStepSmoke(Fighter f, Vector2 pos)
+        {
+            Vector2 feet = f != null && f.rig != null ? new Vector2(f.Pos.x, f.rig.groundY) : pos;
+            SmokeCurl(feet, f != null ? f.facing : 1f, KasaneSmoke, KasaneWeightGlow.WithA(0.8f), 4, 1, 1.2f);
+        }
+
         // =========================================================================================== contact & guard
 
-        /// <summary>A blow landed: a small warm glint and a few rose-gold iron sparks. No crimson: that is the stamp's.</summary>
+        /// <summary>A blow landed: a small rose-gold glint and a few rose-gold iron sparks. No seal red: that is the stamp's.</summary>
         public void KasaneIronHit(Vector2 p, Vector2 dir, bool heavy)
         {
             Vector2 d = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
             MotifGlint(p, heavy ? 0.2f : 0.15f, KasaneWeightGlow.WithA(0.8f), KasaneSickleCore, heavy ? 0.12f : 0.1f);
             float ang = KMath.Ang(d);
             for (int i = 0; i < (heavy ? 6 : 4); i++)
-                Spark(p, KMath.Dir(ang + Random.Range(-45f, 45f)) * Random.Range(3f, 6.5f), KasaneWeightGlow, 0.02f, Random.Range(0.16f, 0.26f));
+                Spark(p, KMath.Dir(ang + Random.Range(-45f, 45f)) * Random.Range(3f, 6.5f), KasaneWeightGlow.WithA(0.5f), 0.02f, Random.Range(0.16f, 0.26f));
         }
 
         /// <summary>A blow was guarded: a pale glint and a few iron sparks thrown back off the guard.</summary>
@@ -184,12 +214,12 @@ namespace Kage
             MotifGlint(p, 0.14f, KasaneWeightGlow.WithA(0.7f), Color.white, 0.09f);
             float back = KMath.Ang(-d);
             for (int i = 0; i < 4; i++)
-                Spark(p, KMath.Dir(back + Random.Range(-55f, 55f)) * Random.Range(2.5f, 5.5f), KasaneWeightGlow, 0.018f, 0.18f);
+                Spark(p, KMath.Dir(back + Random.Range(-55f, 55f)) * Random.Range(2.5f, 5.5f), KasaneWeightGlow.WithA(0.5f), 0.018f, 0.18f);
         }
 
         // =========================================================================================== presence & phase 2
 
-        /// <summary>Between moves: nothing in phase 1; in Balanced Accounts, now and then one faint warm glint off the hanging weight.</summary>
+        /// <summary>Between moves: nothing in phase 1; in Balanced Accounts, now and then one faint rose-gold glint off the hanging weight.</summary>
         public void KasaneAura(Fighter f, int level)
         {
             if (level < 1 || Random.value > 0.4f) return;
@@ -198,17 +228,17 @@ namespace Kage
             Embers(fundo, new Vector2(Random.Range(-0.1f, 0.1f), Random.Range(0.25f, 0.45f)), KasaneWeightGlow.WithA(0.7f), 0.026f, 0.45f);
         }
 
-        /// <summary>Balanced Accounts begins: a glint on the weight and one warm ring off his chest.</summary>
+        /// <summary>Balanced Accounts begins: a glint on the weight and one rose-gold ring off his chest.</summary>
         public void KasanePhaseBurst(Fighter f)
         {
             var chain = ChainVisual.LineOf(f.rig);
             Vector2 fundo = chain != null ? chain.WeightWorld : f.rig.World(B.HandN, Vector2.zero);
             MotifGlint(fundo, 0.24f, KasaneWeightGlow.WithA(0.9f), KasaneWeightCore, 0.26f, 2.4f);
-            Ring(f.Pos + Vector2.up * 1.05f, 0.1f, 1f, 0.035f, KasaneWeightGlow.WithA(0.8f), 0.34f, false, 1f, 2.2f);
+            Ring(f.Pos + Vector2.up * 1.05f, 0.1f, 1f, 0.035f, KasaneWeightGlow.WithA(0.8f), 0.34f, false, 1f, 1.4f);
         }
     }
 
-    /// <summary>Kasane's combat look: small warm glints and iron sparks. His moves open no trail window; the weight and the sickle draw their own.</summary>
+    /// <summary>Kasane's combat look: small rose-gold glints and iron sparks. His moves open no trail window; the weight and the sickle draw their own.</summary>
     public sealed class KasaneLook : CombatLook
     {
         public override bool Hit(Fighter a, Vector2 p, Vector2 dir, HitWindow w, bool crit)

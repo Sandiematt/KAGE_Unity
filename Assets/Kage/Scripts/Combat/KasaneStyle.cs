@@ -3,6 +3,9 @@ namespace Kage
     /// <summary>Keep the fight at the end of the weight. A failing guard or a repeated attack earns a deliberate answer.</summary>
     public sealed class KasaneStyle : FoeStyle
     {
+        public override bool UsesDelayedReads => true;
+        public override bool Familiar(StyleView v, MoveDef blow) => v.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 2) > 0;
+
         public KasaneStyle()
         {
             var fullString = StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Press(Btn.S));
@@ -27,9 +30,11 @@ namespace Kage
         /// <summary>A familiar melee rhythm earns a timed sickle parry. The flying weight is answered with guard.</summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
-            if (blow.isThrow || blow.hits.Count == 0 || blow.hits[0].level == HitLevel.Unblockable) return BlowRead.Pass;
-            if (blow.projectile != null || blow.hits[0].chainWhip) return BlowRead.Guard;
-            bool read = v.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 2) > 0;
+            if (blow.isThrow || blow.hits.Count == 0) return BlowRead.Pass;
+            var window = v.Reader.CurrentWindow ?? blow.hits[0];
+            if (window.level == HitLevel.Unblockable) return BlowRead.Pass;
+            if (blow.projectile != null || window.chainWhip) return BlowRead.Guard;
+            bool read = Familiar(v, blow);
             return v.Chance(read ? 0.8f : 0.22f) ? BlowRead.Parry : BlowRead.Guard;
         }
     }

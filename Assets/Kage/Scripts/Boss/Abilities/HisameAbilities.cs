@@ -1,5 +1,6 @@
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 
 namespace Kage
 {
@@ -72,22 +73,8 @@ namespace Kage
         public static ProjectileDef RainGustBlade;
         public static HazardDef InazumaDelayedSlash;
 
-        static int Frames(double seconds) => Mathf.RoundToInt((float)(seconds * 60.0));
-        static float Metres(double px) => (float)JsUnits.PxToMetres(px);
-        static int Dmg(double js) => Mathf.Max(1, Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage));
-
         public static float PostureMul(double gb, int unityDmg) =>
             (float)(gb / JsGuardMax * new CharacterDef().postureMax / (unityDmg * Tuning.Get<GuardTuning>().blockPostureFactor));
-
-        static AbilityDef Def(string id, MoveDef move)
-        {
-            var js = JsTables.BossAbility(id);
-            return new AbilityDef
-            {
-                id = id, move = move, cooldownFrames = Frames(js.Cd),
-                range = new Vector2(Metres(js.Range[0]), Metres(js.Range[1])), chance = (float)js.Chance,
-            };
-        }
 
         public static bool Chased(Fighter self, Fighter kage)
         {
@@ -104,8 +91,8 @@ namespace Kage
         public static void Register(float scale)
         {
             RegisterCues();
-            AbilityCatalog.Register(Def(LightningCutId, LightningCut(JsTables.BossAbility(LightningCutId))));
-            var kocho = Def(KochoId, Kocho(scale));
+            AbilityCatalog.Register(Def(LightningCutId, LightningCut(JsTables.BossAbility(LightningCutId)), roleWindupBaked: true));
+            var kocho = Def(KochoId, Kocho(scale), roleWindupBaked: true);
             kocho.when = Chased;
             AbilityCatalog.Register(kocho);
             AbilityCatalog.Register(Def(SmokeBombId, SmokeBomb()));
@@ -135,11 +122,6 @@ namespace Kage
             t.Chain(RainScissorsId, PartingFanId, KasumiMaiId);
             t.Chain(KochoId, PartingFanId, KasumiMaiId, LightningCutId);
             t.Chain(PartingFanId, RainGustId, LightningCutId);
-        }
-
-        static void Reg(string id, MoveDef m, float cd, float near, float far, float chance)
-        {
-            AbilityCatalog.Register(new AbilityDef { id = id, move = m, cooldownFrames = Frames(cd), range = new Vector2(near, far), chance = chance });
         }
 
         static Pose T() => new Pose().Dual();

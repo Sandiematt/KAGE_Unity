@@ -3,6 +3,10 @@
 - Status: Accepted (2026-12-03, SAN-155)
 - Affects: SAN-153 (Act II spec), the Act II sub-boss tickets (Tsugumi, Sayo, Utsushi, Kasane) and the Interlude's Young Rem, each of which adds one style
 
+## Phase 5 amendment
+
+The [boss difficulty rules](../combat-flow.md#2e-bosses-and-difficulty) supersede the immediate Act II answer below. Observation still records a start immediately. For styles using delayed reads, the AI schedules the decision, rolls success and timing error on `style/read/<FighterId>`, and hands the result to the reader. This keeps extra draws separate from the style's offensive choices. Each jump allows one anti-air attempt. The original timing remains available through the tuning switches.
+
 ## Context
 
 In the JS game each Act II sub-boss (and Young Rem) has a fighting-style file, `41-styles/<name>.js`. A style wraps the foe's AI: its `decide` is asked before the shared AI's decision (Kage mashing, his posture failing, its own posture failing, a guard held, Kage in the air, a corner), its `strings` are weighted sequences with situations of their own, its per-tick `update` reads Kage's blows (parry the cut it has seen, dash on the beat a blow would land), and two helpers in `kasane.js` are shared by all four: `act2Mash` (the attacks Kage started in the last 4 s) and `act2Guard` (a guard raised so it lands inside the parry window, timed by the blow and not by the AI's reaction).

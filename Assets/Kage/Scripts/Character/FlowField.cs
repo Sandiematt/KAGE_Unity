@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Kage
@@ -19,12 +20,26 @@ namespace Kage
     /// </summary>
     public sealed class FlowField
     {
+        sealed class BindData
+        {
+            public Vector3[] baseVerts;
+            public float[] w, w2, phi1, phi2, dx, dy;
+            public Vector2 axis;
+            public float reach;
+            public Bounds restBounds;
+        }
+
+        static readonly Dictionary<(ulong, int, int), BindData> _bindCache = new();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCache() => _bindCache.Clear();
+
         readonly Mesh _mesh;
         readonly Transform _bone, _rig;
         readonly Vector3[] _base, _out;
-        readonly float[] _w, _u, _phi;
+        readonly float[] _w, _w2, _phi1, _phi2, _dx, _dy;
         readonly Vector2 _root, _axis;
         readonly float _reach, _seed;
+        readonly Bounds _restBounds;
         readonly float _k, _damp, _swing, _maxAng, _wave, _hang, _windGain, _angLag;
 
         float _time, _wavePhase, _lag, _lagVel, _prevAng, _angVel, _mirror;
@@ -44,7 +59,7 @@ namespace Kage
         /// <param name="root">the tie point, in <paramref name="bone"/>'s space</param>
         /// <param name="feel">the part's preset (<see cref="SoftPresets"/>)</param>
         /// <param name="seed">a phase offset, so neighbouring pieces do not wave in step</param>
-        public FlowField(Mesh mesh, Transform bone, Transform rig, Vector2 root, ChainFeel feel, float seed = 0f)
+        public FlowField(Mesh mesh, Transform bone, Transform rig, Vector2 root, ChainFeel feel, float seed = 0f, ulong templateId = 0)
         {
             _mesh = mesh;
             _mesh.MarkDynamic();
@@ -52,34 +67,61 @@ namespace Kage
             _rig = rig;
             _root = root;
             _seed = seed;
-            _base = mesh.vertices;
-            _out = new Vector3[_base.Length];
-            int n = _base.Length;
-            _w = new float[n]; _u = new float[n]; _phi = new float[n];
 
-            // the axis: root to the piece's middle; the reach: the furthest vertex from the root
-            Vector2 mean = Vector2.zero;
-            float reach = 1e-4f;
-            for (int i = 0; i < n; i++)
+            BindData bd = null;
+            var key = (templateId, System.BitConverter.SingleToInt32Bits(root.x), System.BitConverter.SingleToInt32Bits(root.y));
+            if (templateId != 0) _bindCache.TryGetValue(key, out bd);
+            if (bd == null)
             {
-                Vector2 d = (Vector2)_base[i] - root;
-                mean += d;
-                reach = Mathf.Max(reach, d.magnitude);
+                var baseVerts = mesh.vertices;
+                int n = baseVerts.Length;
+                var wArr = new float[n]; var w2Arr = new float[n];
+                var phi1 = new float[n]; var phi2 = new float[n];
+                var dxArr = new float[n]; var dyArr = new float[n];
+
+                Vector2 mean = Vector2.zero;
+                float reach = 1e-4f;
+                for (int i = 0; i < n; i++)
+                {
+                    float dxi = baseVerts[i].x - root.x, dyi = baseVerts[i].y - root.y;
+                    dxArr[i] = dxi; dyArr[i] = dyi;
+                    mean.x += dxi; mean.y += dyi;
+                    float m = Mathf.Sqrt(dxi * dxi + dyi * dyi);
+                    if (m > reach) reach = m;
+                }
+                Vector2 axis = n > 0 && mean.sqrMagnitude > 1e-10f ? (mean / n).normalized : Vector2.down;
+                float along = 1e-4f;
+                for (int i = 0; i < n; i++)
+                {
+                    float dot = dxArr[i] * axis.x + dyArr[i] * axis.y;
+                    if (dot > along) along = dot;
+                }
+                float invAlong = 1f / along, invReachHalf = 0.5f / reach;
+                for (int i = 0; i < n; i++)
+                {
+                    float dxi = dxArr[i], dyi = dyArr[i];
+                    float dot = dxi * axis.x + dyi * axis.y;
+                    float mag = Mathf.Sqrt(dxi * dxi + dyi * dyi);
+                    float t = Mathf.Clamp01(Mathf.Max(dot * invAlong, mag * invReachHalf));
+                    float wi = KMath.Smooth01(Mathf.InverseLerp(0.03f, 1f, t));
+                    float phi = Mathf.Atan2(axis.x * dyi - axis.y * dxi, dot);
+                    wArr[i] = wi;
+                    w2Arr[i] = wi * wi;
+                    phi1[i] = phi * 1.5f - t * 4.4f;
+                    phi2[i] = phi * 2.6f - t * 7.2f;
+                }
+                bd = new BindData
+                {
+                    baseVerts = baseVerts, w = wArr, w2 = w2Arr, phi1 = phi1, phi2 = phi2,
+                    dx = dxArr, dy = dyArr, axis = axis, reach = reach, restBounds = mesh.bounds,
+                };
+                if (templateId != 0) _bindCache[key] = bd;
             }
-            _axis = n > 0 && mean.sqrMagnitude > 1e-10f ? (mean / n).normalized : Vector2.down;
-            _reach = reach;
-            float along = 1e-4f;
-            for (int i = 0; i < n; i++) along = Mathf.Max(along, Vector2.Dot((Vector2)_base[i] - root, _axis));
-            for (int i = 0; i < n; i++)
-            {
-                Vector2 d = (Vector2)_base[i] - root;
-                // how far down the piece a vertex is: along the axis (a panel's whole top edge stays on the belt), and a little by plain
-                // distance (a tuft that sticks out sideways from the root still stirs)
-                float t = Mathf.Max(Vector2.Dot(d, _axis) / along, d.magnitude / reach * 0.5f);
-                _u[i] = Mathf.Clamp01(t);
-                _w[i] = KMath.Smooth01(Mathf.InverseLerp(0.03f, 1f, t));
-                _phi[i] = Mathf.Atan2(Cross(_axis, d),Vector2.Dot(_axis, d));
-            }
+
+            _base = bd.baseVerts;
+            _out = new Vector3[_base.Length];
+            _w = bd.w; _w2 = bd.w2; _phi1 = bd.phi1; _phi2 = bd.phi2;
+            _dx = bd.dx; _dy = bd.dy; _axis = bd.axis; _reach = bd.reach; _restBounds = bd.restBounds;
 
             // the preset as spring, swing, wave and hang (smooth flowing wave and graceful damping)
             float loose = 1f - Mathf.Clamp01(feel.stiffRoot);
@@ -120,21 +162,23 @@ namespace Kage
             _pendingImpulse = Vector2.zero;
             _hasPrev = false;
             _angVel = 0f;
-            for (int i = 0; i < _base.Length; i++) _out[i] = _base[i];
-            _mesh.vertices = _out;
-            _mesh.RecalculateBounds();
+            System.Array.Copy(_base, _out, _base.Length);
+            _mesh.SetVertices(_out);
+            _mesh.bounds = _restBounds;
         }
 
         static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
 
         /// <param name="bodyVel">the world velocity of the body (m/s), as the cloth and chains take it</param>
-        public void Tick(float dt, float facing, Vector2 bodyVel = default)
+        /// <param name="deform">Keep the spring current on an inactive costume layer without rewriting its mesh.</param>
+        public void Tick(float dt, float facing, Vector2 bodyVel = default, bool deform = true)
         {
             if (dt <= 0f) return;      // hit-stop: hold still, keep the jolt for later
             _time += dt;
             dt = Mathf.Min(dt, 1f / 20f);
 
             Matrix4x4 m = _bone.localToWorldMatrix;
+            Matrix4x4 inv = m.inverse;
             float det = m.m00 * m.m11 - m.m01 * m.m10;
             float mirror = det < 0f ? -1f : 1f;
             Vector2 axisW = ((Vector2)m.MultiplyVector(_axis)).normalized;
@@ -163,14 +207,14 @@ namespace Kage
                 Vector2 imp = Vector2.ClampMagnitude(_pendingImpulse, 26f);
                 float tip = Mathf.Lerp(0.6f, 1.2f, Mathf.Clamp01(_pendingTipBias - 0.5f));
                 _lagVel += Mathf.Clamp(Cross(axisW, imp) * 42f * tip * (_swing / 9f + 0.35f), -700f, 700f) * mirror;
-                Vector2 impLocal = m.inverse.MultiplyVector(imp);
+                Vector2 impLocal = inv.MultiplyVector(imp);
                 _trailVel += Vector2.ClampMagnitude(impLocal * 0.05f, 0.6f);
                 _pendingImpulse = Vector2.zero;
             }
 
-            Vector2 vLocal = m.inverse.MultiplyVector(_bodyVel);
+            Vector2 vLocal = inv.MultiplyVector(_bodyVel);
             Vector2 tt = Vector2.ClampMagnitude(-vLocal * 0.006f * (_swing / 9f), 0.05f * _reach);
-            if (!wind.IsCalm) tt += Vector2.ClampMagnitude((Vector2)m.inverse.MultiplyVector(windV) * 0.003f * _windGain, 0.04f * _reach);
+            if (!wind.IsCalm) tt += Vector2.ClampMagnitude((Vector2)inv.MultiplyVector(windV) * 0.003f * _windGain, 0.04f * _reach);
             int steps = Mathf.Max(1, Mathf.CeilToInt(dt / 0.008f));
             float h = dt / steps;
             for (int s = 0; s < steps; s++)
@@ -186,21 +230,38 @@ namespace Kage
                 return;
             }
 
+            if (!deform) return;
             // Smooth outward-travelling wind wave: slow swell and phase-locked ripple flowing from root to free end
             float gust = (Mathf.PerlinNoise(_time * 0.22f, 3.7f + _seed) - 0.5f) * 0.9f * _wave * windBoost;
             float amp = _wave * windBoost;
+            float amp2 = amp * 0.18f;
             float tm = _wavePhase + _seed;
-            for (int i = 0; i < _base.Length; i++)
+            float tm1 = tm * 1.20f, tm2 = tm * 1.95f;
+            float lagGust = _lag + gust;
+            float rx = _root.x, ry = _root.y, tx = _trail.x, ty = _trail.y;
+            const float d2r = Mathf.Deg2Rad;
+            int n = _base.Length;
+            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+            for (int i = 0; i < n; i++)
             {
                 float w = _w[i];
-                if (w <= 0.0005f) { _out[i] = _base[i]; continue; }
-                float u = _u[i], phi = _phi[i];
-                float wave = Mathf.Sin(tm * 1.20f + phi * 1.5f - u * 4.4f) * amp
-                           + Mathf.Sin(tm * 1.95f + phi * 2.6f - u * 7.2f) * amp * 0.18f;
-                float a = (_lag + gust + wave) * w * Mathf.Deg2Rad;
-                float cs = Mathf.Cos(a), sn = Mathf.Sin(a);
-                float dx = _base[i].x - _root.x, dy = _base[i].y - _root.y;
-                _out[i] = new Vector3(_root.x + dx * cs - dy * sn + _trail.x * w * w, _root.y + dx * sn + dy * cs + _trail.y * w * w, 0f);
+                float ox, oy;
+                if (w <= 0.0005f)
+                {
+                    ox = _base[i].x; oy = _base[i].y;
+                }
+                else
+                {
+                    float wave = Mathf.Sin(tm1 + _phi1[i]) * amp + Mathf.Sin(tm2 + _phi2[i]) * amp2;
+                    float a = (lagGust + wave) * w * d2r;
+                    float cs = Mathf.Cos(a), sn = Mathf.Sin(a);
+                    float dxi = _dx[i], dyi = _dy[i], w2 = _w2[i];
+                    ox = rx + dxi * cs - dyi * sn + tx * w2;
+                    oy = ry + dxi * sn + dyi * cs + ty * w2;
+                }
+                _out[i] = new Vector3(ox, oy, 0f);
+                if (ox < minX) minX = ox; if (ox > maxX) maxX = ox;
+                if (oy < minY) minY = oy; if (oy > maxY) maxY = oy;
             }
 
             // drape on the floor: nothing that moves goes under it (only checked when the piece can reach it)
@@ -210,20 +271,29 @@ namespace Kage
                 float reachW = ((Vector2)m.MultiplyVector(new Vector2(_reach, 0f))).magnitude + 0.1f;
                 if (rootW.y - reachW < floor)
                 {
-                    Matrix4x4 inv = m.inverse;
-                    for (int i = 0; i < _out.Length; i++)
+                    minX = float.MaxValue; maxX = float.MinValue; minY = float.MaxValue; maxY = float.MinValue;
+                    for (int i = 0; i < n; i++)
                     {
-                        // every vertex, the tied-on ones too: lying on his back, a cape's top edge is pressed flat under the body
                         Vector3 p = m.MultiplyPoint3x4(_out[i]);
-                        if (p.y >= floor) continue;
-                        p.y = floor;
-                        _out[i] = inv.MultiplyPoint3x4(p);
-                        _out[i].z = 0f;
+                        if (p.y < floor)
+                        {
+                            p.y = floor;
+                            Vector3 q = inv.MultiplyPoint3x4(p);
+                            _out[i] = new Vector3(q.x, q.y, 0f);
+                        }
+                        float ox = _out[i].x, oy = _out[i].y;
+                        if (ox < minX) minX = ox; if (ox > maxX) maxX = ox;
+                        if (oy < minY) minY = oy; if (oy > maxY) maxY = oy;
                     }
                 }
             }
-            _mesh.vertices = _out;
-            _mesh.RecalculateBounds();
+            _mesh.SetVertices(_out);
+            if (n > 0)
+            {
+                var b = new Bounds();
+                b.SetMinMax(new Vector3(minX, minY, 0f), new Vector3(maxX, maxY, 0f));
+                _mesh.bounds = b;
+            }
         }
 
         static bool Finite(float f) => !float.IsNaN(f) && !float.IsInfinity(f);

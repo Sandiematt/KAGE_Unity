@@ -4,22 +4,8 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Akari's standing aura (docs/akari-fans-combat.md, "The aura"): it wraps her whole body all fight long, from her boots to the crown of her
-    /// head, and climbs with the phases from a quiet ambush to a ritual:
-    /// <list type="bullet">
-    /// <item><b>Every phase:</b> a glow and an ink mantle a hand's width past her whole silhouette (torso, head, skirt, both arms, both legs), flame
-    /// tongues licking up off every part of it and streaming back as she moves, a few faint wisps rising across her body, embers off all of her,
-    /// and a shadow under her stance.</item>
-    /// <item><b>I, the Silent Assassin:</b> dark plum smoke flames with a thin pink glow.</item>
-    /// <item><b>II, the Crimson Petal:</b> crimson fire, and a thin ring of light round her waist with blade petals riding it (the near half in
-    /// front of her, the far half behind).</item>
-    /// <item><b>III, the Demon of Petals:</b> black flames with magenta edges; the ring becomes a thorned blood ring; a great sigil circle stands
-    /// behind her whole body; an ink pool spreads under her with crimson veins beating like a heart and four thorned tendrils writhing up out of
-    /// it; her eyes turn angry (<see cref="Anger"/>); a few pale petals at her feet mark the real one (the copies have none of it).</item>
-    /// <item><b>The Requiem:</b> all of III, taller; a second ring turning the other way; spider lilies bloom round the ring at the ritual pose
-    /// (<see cref="Requiem"/>) and the street goes dark around her for as long as the ritual runs. At its end the lilies fall as petals and the
-    /// aura dims through the 1.4 s punish window.</item>
-    /// </list>
+    /// Rising silk, sakura and a turning crown follow the real Akari. The first crescent opens into
+    /// a blossom ring, catches fire, then gains a counter-rotating outer ring in Requiem.
     /// The aura reads her move every frame from its authored hit windows: dim at idle, pulled in through a wind-up, flared as a window opens
     /// (a heavy blow in III also throws a crimson arc to the fan that strikes), settling through the recovery. It collapses into her silhouette
     /// when she vanishes (<see cref="Collapse"/>) and grows back where she lands. Drawing only: nothing here touches the fight; nothing is built
@@ -28,23 +14,23 @@ namespace Kage
     [DefaultExecutionOrder(260)]
     public sealed class AkariAura : MonoBehaviour
     {
-        /// <summary>Sorting offsets from her rig's base order. Her own parts run from about +0 to +230; Kage sorts 500 above or below her.</summary>
-        const int RingBackInkOrder = -66, RingBackEdgeOrder = -64, MantleInkOrder = -58, MantleOrder = -54,
-            FlameOuterInkOrder = -50, FlameOrder = -48, FlameInkOrder = -44, FlameCoreOrder = -40, SilRimOrder = -14,
-            FeetOrder = -6, FrontInkOrder = 258, FrontOrder = 262;
+        static readonly Color VioletInk = KMath.Hex("#10091D"), MaskWine = KMath.Hex("#321634");
+        static readonly Color Rose = KMath.Hex("#E91C55"), Pink = KMath.Hex("#FF497C"),
+            Sakura = KMath.Hex("#FF98AD"), Pollen = KMath.Hex("#FFDFB2");
         /// <summary>
         /// The dread's darkness (the Requiem, a phase shift): an absolute order over the street (-1250), its props (-1150) and the backdrop
         /// particles (-1100), under every floor mark (<see cref="AkariInk.FloorOrder"/>), so the world goes dark and the warnings stay lit.
         /// </summary>
-        public const int DreadOrder = AkariInk.FloorOrder - 6;
+        public const int DreadOrder = AkariInk.FloorOrder - 9;
 
         Fighter _f;
         int _phase;
-        float _t, _alive, _pull, _flare, _pulse, _hide = 1f, _dim, _ritual, _groundY, _emberAcc, _anger, _dread, _ring, _abyss, _sigil;
+        float _t, _alive, _pull, _flare, _pulse, _hide = 1f, _dim, _ritual, _groundY, _anger, _dread, _ring, _sigil;
+        float _turn, _fireTime, _crownDip;
+        bool _heavyWindup;
         bool _hasGround;
-        // a phase shift's transition (seconds since it began, < 0 none) and its target
+        // a phase shift's transition (seconds since it began, < 0 none)
         float _shiftT = -1f;
-        int _shiftTo;
         // the Requiem's lilies: unfolding (0..1) while on, falling (0..1) after
         bool _haloOn;
         float _halo, _haloFall = -1f;
@@ -53,9 +39,8 @@ namespace Kage
         MoveDef _lastMove;
         int _lastFrame = -1;
         HitWindow _arc;
-        // her motion (the flames stream back from it) and her eye
-        Vector2 _lastPos, _vel;
-        bool _hasPos;
+        // The painted head and the active horn tips set mask clearance.
+        MeshRenderer _head, _crown, _buds;
         MeshRenderer _eye;
         bool _eyeLooked;
         readonly Vector2[] _eyeTrail = new Vector2[10];
@@ -63,15 +48,11 @@ namespace Kage
 
         GameObject _root;
         Vfx _builtFor;
-        Ribbon _shadow, _pool, _veins, _dreadInk, _maskInk, _maskLight, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
-            _flameOuterInk, _flame, _flameInk, _flameCore, _feet, _frontInk, _front, _eyeInk, _eyeGlow;
+        Ribbon _dreadInk, _maskInk, _maskLight, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
+            _sigilInk, _feet, _eyeInk, _eyeGlow;
         Ribbon[] _all = System.Array.Empty<Ribbon>();
-        readonly List<MeshRenderer>[] _silDst = { new(), new(), new() };
-        readonly List<MeshFilter>[] _silDstMf = { new(), new(), new() };
-        readonly Material[] _silMat = new Material[3];
-        Texture _silTex;
-        int _builtOrder = int.MinValue, _builtEyeOrder = int.MinValue;
-        readonly List<Vector2> _pts = new(48), _tmp = new(32);
+        int _builtEyeOrder = int.MinValue;
+        readonly List<Vector2> _pts = new(80), _tmp = new(32);
 
         /// <summary>The phase look it draws (0..3; 3 is the Requiem's phase).</summary>
         public int Phase => _phase;
@@ -99,13 +80,19 @@ namespace Kage
             if (a == null) a = f.gameObject.AddComponent<AkariAura>();
             a._f = f;
             a._phase = Mathf.Clamp(phase, 0, 3);
-            if (phase <= 0) { a._haloOn = false; a._haloFall = -1f; a._dim = 0f; a._dread = 0f; }
+            if (phase <= 0)
+            {
+                a._haloOn = false;
+                a._haloFall = a._shiftT = -1f;
+                a._dim = a._dread = a._ring = a._anger = a._sigil = a._ritual = 0f;
+                a._crownDip = a._flare = a._pull = a._pulse = 0f;
+            }
             return a;
         }
 
         public static AkariAura Of(Fighter f) => f != null ? f.GetComponent<AkariAura>() : null;
 
-        /// <summary>She raises her fans to cast: the aura flares up her whole body.</summary>
+        /// <summary>She raises her fans to cast: a short pulse along her back.</summary>
         public static void Pulse(Fighter f, float amount = 1f)
         {
             var a = Of(f);
@@ -119,13 +106,12 @@ namespace Kage
             if (a != null) a._hide = 1f;
         }
 
-        /// <summary>A phase shift into <paramref name="to"/>: the flames surge up, the ring drops onto her from above, and in III the sigil and the abyss open.</summary>
+        /// <summary>A phase shift into <paramref name="to"/>: the petals surge and the crown flares.</summary>
         public static void Shift(Fighter f, int to)
         {
             var a = Of(f);
             if (a == null) return;
             a._phase = Mathf.Clamp(to, 0, 3);
-            a._shiftTo = a._phase;
             a._shiftT = 0f;
             a._flare = 1f;
         }
@@ -140,6 +126,7 @@ namespace Kage
             if (a == null) return;
             if (on)
             {
+                a._shiftT = 0f;
                 a._haloOn = true;
                 a._halo = 0f;
                 a._haloFall = -1f;
@@ -148,6 +135,7 @@ namespace Kage
             }
             else if (a._haloOn)
             {
+                a._shiftT = -1f;
                 a._haloOn = false;
                 a._haloFall = 0f;
                 a._haloPetals = false;
@@ -173,59 +161,32 @@ namespace Kage
             _builtFor = v;
             _root = new GameObject("AkariAura");
             _root.transform.SetParent(v.transform, false);
-            _shadow = new Ribbon("AkariAuraShadow", _root.transform, MeshKit.Alpha, AkariInk.FloorOrder);
-            _pool = new Ribbon("AkariAuraPool", _root.transform, MeshKit.Alpha, AkariInk.FloorOrder + 1);
-            _veins = new Ribbon("AkariAuraVeins", _root.transform, v.AddHDR(2.2f), AkariInk.FloorOrder + 2);
+            // Keep the whole wake below both fighters and every floor warning, even on a cross-up.
             _dreadInk = new Ribbon("AkariAuraDread", _root.transform, MeshKit.Alpha, DreadOrder);
-            // Behind both fighters and their warnings, even when Akari crosses through Kage.
-            _maskInk = new Ribbon("AkariMaskInk", _root.transform, MeshKit.Alpha, DreadOrder + 1);
-            _maskLight = new Ribbon("AkariMaskLight", _root.transform, v.AddHDR(2f), DreadOrder + 2);
-            _ringBackInk = new Ribbon("AkariRingBackInk", _root.transform, MeshKit.Alpha, 0);
-            _ringBackEdge = new Ribbon("AkariRingBackEdge", _root.transform, v.AddHDR(2.2f), 0);
-            _mantleInk = new Ribbon("AkariMantleInk", _root.transform, MeshKit.Alpha, 0);
-            _mantle = new Ribbon("AkariMantle", _root.transform, v.AddHDR(1.5f), 0);
-            _flameOuterInk = new Ribbon("AkariFlameOuterInk", _root.transform, MeshKit.Alpha, 0);
-            _flame = new Ribbon("AkariFlame", _root.transform, v.AddHDR(1.9f), 0);
-            _flameInk = new Ribbon("AkariFlameInk", _root.transform, MeshKit.Alpha, 0);
-            _flameCore = new Ribbon("AkariFlameCore", _root.transform, v.AddHDR(2.4f), 0);
+            _sigilInk = new Ribbon("AkariFloorSigil", _root.transform, MeshKit.Alpha, DreadOrder + 1);
+            _mantleInk = new Ribbon("AkariMantleInk", _root.transform, MeshKit.Alpha, DreadOrder + 2);
+            _mantle = new Ribbon("AkariMantle", _root.transform, v.AddHDR(1.5f), DreadOrder + 3);
+            _ringBackInk = new Ribbon("AkariRingBackInk", _root.transform, MeshKit.Alpha, DreadOrder + 4);
+            _ringBackEdge = new Ribbon("AkariRingBackEdge", _root.transform, v.AddHDR(2.2f), DreadOrder + 5);
+            _maskInk = new Ribbon("AkariMaskInk", _root.transform, MeshKit.Alpha, DreadOrder + 6);
+            _maskLight = new Ribbon("AkariMaskLight", _root.transform, v.AddHDR(2f), DreadOrder + 7);
             _feet = new Ribbon("AkariAuraFeet", _root.transform, MeshKit.Alpha, 0);
-            _frontInk = new Ribbon("AkariRingFrontInk", _root.transform, MeshKit.Alpha, 0);
-            _front = new Ribbon("AkariAuraFront", _root.transform, v.AddHDR(2.2f), 0);
             _eyeInk = new Ribbon("AkariEyeInk", _root.transform, MeshKit.Alpha, 0);
             _eyeGlow = new Ribbon("AkariEyeGlow", _root.transform, v.AddHDR(3f), 0);
             _all = new[]
             {
-                _shadow, _pool, _veins, _dreadInk, _maskInk, _maskLight, _ringBackInk, _ringBackEdge, _mantleInk, _mantle,
-                _flameOuterInk, _flame, _flameInk, _flameCore, _feet, _frontInk, _front, _eyeInk, _eyeGlow,
+                _sigilInk, _dreadInk, _maskInk, _maskLight, _ringBackInk, _ringBackEdge,
+                _mantleInk, _mantle, _feet, _eyeInk, _eyeGlow,
             };
-            _builtOrder = _builtEyeOrder = int.MinValue;
-            _silBuilt = false;
-        }
-
-        void SetOrders(int b)
-        {
-            if (b == _builtOrder) return;
-            _builtOrder = b;
-            _ringBackInk.renderer.sortingOrder = b + RingBackInkOrder;
-            _ringBackEdge.renderer.sortingOrder = b + RingBackEdgeOrder;
-            _mantleInk.renderer.sortingOrder = b + MantleInkOrder;
-            _mantle.renderer.sortingOrder = b + MantleOrder;
-            _flameOuterInk.renderer.sortingOrder = b + FlameOuterInkOrder;
-            _flame.renderer.sortingOrder = b + FlameOrder;
-            _flameInk.renderer.sortingOrder = b + FlameInkOrder;
-            _flameCore.renderer.sortingOrder = b + FlameCoreOrder;
-            _feet.renderer.sortingOrder = b + FeetOrder;
-            _frontInk.renderer.sortingOrder = b + FrontInkOrder;
-            _front.renderer.sortingOrder = b + FrontOrder;
-            int[] silOrders = { b + MantleInkOrder, b + MantleOrder, b + SilRimOrder };
-            for (int l = 0; l < 3; l++)
-                foreach (var r in _silDst[l]) if (r != null) r.sortingOrder = silOrders[l];
+            _builtEyeOrder = int.MinValue;
         }
 
         void Hide()
         {
             if (_root != null && _root.activeSelf) _root.SetActive(false);
         }
+
+        void OnDisable() => Hide();
 
         void LateUpdate()
         {
@@ -240,14 +201,19 @@ namespace Kage
             if (_f == null || _f.rig == null || v == null) { Hide(); return; }
             if (_root == null || _builtFor != v) Build(v);
             if (!_root.activeSelf) _root.SetActive(true);
-            SetOrders(_f.rig.baseOrder);
+            _feet.renderer.sortingOrder = _f.rig.baseOrder - 6;
 
             _t += dt;
             bool ko = _f.state == FState.KO || _f.health <= 0f;
             _alive = ko ? Mathf.Max(0f, _alive - dt / 0.6f) : Mathf.Min(1f, _alive + dt / 0.5f);
-            bool gone = _f.Vanished || !_f.rig.gameObject.activeInHierarchy;
+            bool gone = _f.Vanished || !_f.rig.gameObject.activeInHierarchy || _f.rig.VisibleAlpha <= 0f;
             _hide = gone ? Mathf.Min(1f, _hide + dt / 0.1f) : Mathf.Max(0f, _hide - dt / 0.28f);
             ReadMove(dt);
+            // Integrate velocity. Multiplying elapsed time by the current attack strength
+            // made the fire jump to a different point in its cycle whenever a window opened.
+            float kick = Mathf.Max(_flare, _pulse);
+            _turn = Mathf.Repeat(_turn + dt * (38f + 14f * _phase + 105f * kick + 20f * _pull), 360f);
+            _fireTime = Mathf.Repeat(_fireTime + dt * (.64f + .38f * kick + .16f * _pull), 1f);
             if (_shiftT >= 0f) { _shiftT += dt; if (_shiftT > 1.4f) _shiftT = -1f; }
             if (_ritual > 0f) _ritual = Mathf.Max(0f, _ritual - dt);
             else if (_haloOn) _halo = Mathf.Min(1f, _halo + dt / 0.8f);
@@ -255,19 +221,15 @@ namespace Kage
             if (_haloFall >= 0f) { _haloFall += dt / 0.45f; if (_haloFall >= 1f) _haloFall = -1f; }
             if (_dim > 0f) _dim = Mathf.Max(0f, _dim - dt);
 
-            // the slow states: her eyes in the last two phases, the ring from II, the sigil and the abyss from III, the Requiem's dark
+            // the slow states: her eyes in the last two phases, the ring from II, the floor sigil in IV, the Requiem's dark
             _anger = Mathf.MoveTowards(_anger, _phase >= 2 && !ko ? 1f : 0f, dt / 0.5f);
             _ring = Mathf.MoveTowards(_ring, _phase >= 1 && !ko ? 1f : 0f, dt / 0.6f);
-            _sigil = Mathf.MoveTowards(_sigil, _phase >= 2 && !ko ? 1f : 0f, dt / 0.7f);
-            _abyss = Mathf.MoveTowards(_abyss, _phase >= 2 && !ko ? 1f : 0f, dt / 0.8f);
+            _sigil = Mathf.MoveTowards(_sigil, _phase == 3 && !ko ? 1f : 0f, dt / 0.7f);
             _dread = Mathf.MoveTowards(_dread, _haloOn && !ko ? 1f : 0f, dt / (_haloOn ? 0.6f : 0.9f));
 
             Vector2 pos = _f.Pos;
-            if (_hasPos && dt > 0f) _vel = Vector2.Lerp(_vel, Vector2.ClampMagnitude((pos - _lastPos) / dt, 9f), Mathf.Clamp01(dt * 10f));
-            _lastPos = pos;
-            _hasPos = true;
             if (_f.Grounded || !_hasGround) { _groundY = pos.y; _hasGround = true; }
-            Draw(v, dt);
+            Draw(v);
         }
 
         /// <summary>
@@ -277,16 +239,18 @@ namespace Kage
         void ReadMove(float dt)
         {
             float goal = 0f;
+            bool open = false;
+            _heavyWindup = false;
             var f = _f;
             if (f.IsAttacking && f.move.hits.Count > 0)
             {
                 var m = f.move;
                 int fr = f.moveFrame, first = int.MaxValue, last = int.MinValue;
-                bool open = false;
                 foreach (var w in m.hits)
                 {
                     first = Mathf.Min(first, w.from);
                     last = Mathf.Max(last, w.to);
+                    if (fr < w.from && (w.heavy || w.knockdown)) _heavyWindup = true;
                     if (fr >= w.from && fr <= w.to) open = true;
                 }
                 if (fr < first) goal = Mathf.Clamp01((fr - (first - 22)) / 22f);
@@ -311,302 +275,26 @@ namespace Kage
             _pull = Mathf.MoveTowards(_pull, goal, dt * (goal > _pull ? 5f : 3f));
             _flare = Mathf.Max(0f, _flare - dt / 0.2f);
             _pulse = Mathf.Max(0f, _pulse - dt / 0.4f);
+            // Let the fan take the brightest value during contact, while the body still flares.
+            _crownDip = Mathf.MoveTowards(_crownDip, open ? 1f : 0f, dt * (open ? 30f : 12f));
         }
 
-        // ------------------------------------------------------------------------------------------------ her body
-        /// <summary>One capsule of her silhouette: a bone line with a radius at each end.</summary>
-        struct Seg { public Vector2 a, b; public float ra, rb; }
+        bool _foundLayers;
 
-        const int SegTorso = 0, SegHead = 1, SegSkirt = 2, SegLegNU = 3, SegLegNL = 4, SegLegFU = 5, SegLegFL = 6, SegArmNU = 7, SegArmNL = 8,
-            SegArmFU = 9, SegArmFL = 10, SegCount = 11;
-        readonly Seg[] _segs = new Seg[SegCount];
-
-        /// <summary>Anatomical zone of a painted body layer, used to shape flame density, length and floor/face safety.</summary>
-        enum LayerRole { Body, Head, Hair, Skirt, Arm, Leg }
-
-        /// <summary>A flame tongue anchored directly on one boundary edge (vA, vB) of a painted body mesh (with opposite triangle vertex vC for true outward normal).</summary>
-        struct Tongue
+        void FindLayers()
         {
-            public int part, vA, vB, vC;
-            public float u, seed, rate, len, wid, curlSign;
-            public byte tier; // 0 = primary silhouette flame, 1 = taller flickering accent spire
-        }
-
-        /// <summary>Fallback capsule silhouette for rigs without painted meshes.</summary>
-        struct Ell { public Vector2 c; public float rx, ry; public bool head; }
-
-        const int TongueCount = 108;
-        readonly List<Ell> _ells = new(32);
-        readonly List<MeshRenderer> _layers = new(24);
-        readonly List<MeshFilter> _layerMf = new(24);
-        readonly List<LayerRole> _layerRole = new(24);
-        readonly List<List<Vector3>> _vertLists = new(24);
-        Tongue[] _tongues;
-        bool _layersLooked, _silBuilt;
-
-        static LayerRole RoleOf(string n)
-        {
-            if (n == "Head") return LayerRole.Head;
-            if (n == "Hair_Back") return LayerRole.Hair;
-            if (n == "Dress_Skirt" || n == "Coat_Back") return LayerRole.Skirt;
-            if (n.StartsWith("Arm_") || n.StartsWith("Hand_")) return LayerRole.Arm;
-            if (n.StartsWith("Leg_") || n.StartsWith("Boot_")) return LayerRole.Leg;
-            return LayerRole.Body;
-        }
-
-        static float RoleDensity(LayerRole role) => role switch
-        {
-            LayerRole.Head => 1.35f,
-            LayerRole.Hair => 1.30f,
-            LayerRole.Body => 1.20f,
-            LayerRole.Skirt => 1.15f,
-            LayerRole.Leg => 0.90f,
-            LayerRole.Arm => 0.55f,
-            _ => 1f,
-        };
-
-        static float RoleLenMul(LayerRole role) => role switch
-        {
-            LayerRole.Head => 1.24f,
-            LayerRole.Hair => 1.18f,
-            LayerRole.Body => 1.10f,
-            LayerRole.Skirt => 1.12f,
-            LayerRole.Leg => 0.96f,
-            LayerRole.Arm => 0.74f,
-            _ => 1f,
-        };
-
-        static float RoleWidMul(LayerRole role) => role switch
-        {
-            LayerRole.Head => 1.08f,
-            LayerRole.Hair => 1.05f,
-            LayerRole.Body => 1.06f,
-            LayerRole.Skirt => 1.04f,
-            LayerRole.Leg => 0.86f,
-            LayerRole.Arm => 0.76f,
-            _ => 1f,
-        };
-
-        struct CandEdge { public int part, vA, vB, vC; public float weight; }
-
-        /// <summary>
-        /// Collects her painted body layers (excluding eye and fans) and extracts their exact mesh boundary edges once, then anchors every flame
-        /// tongue directly onto those contour edges so flames visibly erupt out of her silhouette through every pose and cloth deformation.
-        /// Falls back on skeleton capsules for rigs without painted meshes.
-        /// </summary>
-        void LookLayers()
-        {
-            if (_layersLooked) return;
-            _layersLooked = true;
-            _layers.Clear();
-            _layerMf.Clear();
-            _layerRole.Clear();
-            _vertLists.Clear();
-            var cands = new List<CandEdge>(1600);
-            var edgeMap = new Dictionary<long, (int a, int b, int c, int count)>(512);
-            var tmpVerts = new List<Vector3>(1024);
-            float totalWeight = 0f;
-
-            foreach (var r in _f.rig.Renderers)
+            if (_foundLayers) return;
+            _foundLayers = true;
+            foreach (var layer in _f.rig.Renderers)
             {
-                if (r == null) continue;
-                string n = r.name;
-                if (n == "Eye" || n == AkariPartSet.Crown || n.StartsWith("fan") || n.EndsWith("_Rim") || n.EndsWith("_Pivot")) continue;
-                var mf = r.GetComponent<MeshFilter>();
-                int partIdx = _layers.Count;
-                var role = RoleOf(n);
-                _layers.Add(r);
-                _layerMf.Add(mf);
-                _layerRole.Add(role);
-                _vertLists.Add(new List<Vector3>(256));
-
-                var mesh = mf != null ? mf.sharedMesh : null;
-                if (mesh == null || mesh.vertexCount < 3) continue;
-                mesh.GetVertices(tmpVerts);
-                var tris = mesh.triangles;
-                edgeMap.Clear();
-                for (int t = 0; t + 2 < tris.Length; t += 3)
+                if (layer == null) continue;
+                switch (layer.name)
                 {
-                    int i0 = tris[t], i1 = tris[t + 1], i2 = tris[t + 2];
-                    AddEdge(edgeMap, i0, i1, i2);
-                    AddEdge(edgeMap, i1, i2, i0);
-                    AddEdge(edgeMap, i2, i0, i1);
-                }
-                float dens = RoleDensity(role);
-                foreach (var kv in edgeMap)
-                {
-                    if (kv.Value.count != 1) continue;
-                    int a = kv.Value.a, b = kv.Value.b, c = kv.Value.c;
-                    if (a >= tmpVerts.Count || b >= tmpVerts.Count || c >= tmpVerts.Count) continue;
-                    float len = Vector2.Distance(tmpVerts[a], tmpVerts[b]);
-                    if (len < 1e-4f) continue;
-                    float w = len * dens;
-                    cands.Add(new CandEdge { part = partIdx, vA = a, vB = b, vC = c, weight = w });
-                    totalWeight += w;
+                    case "Head": _head = layer; break;
+                    case AkariPartSet.Crown: _crown = layer; break;
+                    case AkariPartSet.BudCrown: _buds = layer; break;
                 }
             }
-
-            var rnd = new System.Random(1717);
-            float R() => (float)rnd.NextDouble();
-            if (cands.Count > 0 && totalWeight > 1e-5f)
-            {
-                _tongues = new Tongue[TongueCount];
-                int cur = 0;
-                float run = cands[0].weight;
-                for (int k = 0; k < TongueCount; k++)
-                {
-                    float at = (k + 0.5f) / TongueCount * totalWeight;
-                    while (cur + 1 < cands.Count && run < at) { cur++; run += cands[cur].weight; }
-                    var ce = cands[cur];
-                    bool spire = k % 3 == 2;
-                    _tongues[k] = new Tongue
-                    {
-                        part = ce.part,
-                        vA = ce.vA,
-                        vB = ce.vB,
-                        vC = ce.vC,
-                        u = 0.15f + 0.7f * R(),
-                        seed = R(),
-                        rate = spire ? (0.95f + 0.55f * R()) : (0.75f + 0.5f * R()),
-                        len = spire ? (1.05f + 0.45f * R()) : (0.72f + 0.42f * R()),
-                        wid = spire ? (0.68f + 0.28f * R()) : (0.86f + 0.36f * R()),
-                        curlSign = (k & 1) == 0 ? 1f : -1f,
-                        tier = spire ? (byte)1 : (byte)0,
-                    };
-                }
-                return;
-            }
-
-            // Fallback for skeleton-only rigs without painted meshes
-            Shapes();
-            var weights = new float[_ells.Count];
-            float total = 0f;
-            for (int i = 0; i < _ells.Count; i++)
-            {
-                var e = _ells[i];
-                weights[i] = Mathf.Sqrt(Mathf.Max(1e-4f, e.rx * e.ry)) * (e.head ? 1.4f : 1f);
-                total += weights[i];
-            }
-            _tongues = new Tongue[46];
-            for (int k = 0; k < _tongues.Length; k++)
-            {
-                float at = (k + 0.5f) / _tongues.Length * total, run = 0f;
-                int part = 0;
-                for (int i = 0; i < weights.Length; i++) { run += weights[i]; if (run >= at) { part = i; break; } }
-                _tongues[k] = new Tongue
-                {
-                    part = part,
-                    vA = -1,
-                    u = Mathf.Lerp(-40f, 220f, R()),
-                    seed = R(),
-                    rate = 0.8f + 0.6f * R(),
-                    len = 0.75f + 0.45f * R(),
-                    wid = 0.8f + 0.4f * R(),
-                    curlSign = (k & 1) == 0 ? 1f : -1f,
-                    tier = (byte)(k % 3 == 2 ? 1 : 0),
-                };
-            }
-        }
-
-        static void AddEdge(Dictionary<long, (int a, int b, int c, int count)> map, int a, int b, int opp)
-        {
-            long key = a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
-            if (map.TryGetValue(key, out var e)) map[key] = (e.a, e.b, e.c, e.count + 1);
-            else map[key] = (a, b, opp, 1);
-        }
-
-        void BuildSilhouetteCopies()
-        {
-            _silBuilt = true;
-            ClearSilhouetteCopies();
-            if (_layers.Count == 0 || _root == null) return;
-            _silTex = null;
-            for (int i = 0; i < _layers.Count; i++)
-            {
-                var r = _layers[i];
-                if (r != null && r.sharedMaterial != null && r.sharedMaterial.HasProperty("_MainTex"))
-                {
-                    _silTex = r.sharedMaterial.mainTexture;
-                    if (_silTex != null) break;
-                }
-            }
-            _silMat[0] = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha, "AkariSilInk", _silTex);
-            _silMat[1] = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "AkariSilGlow", _silTex);
-            _silMat[2] = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "AkariSilRim", _silTex);
-            for (int l = 0; l < 3; l++) _silMat[l].SetFloat("_Flash", 1f);
-
-            int b = _f.rig.baseOrder;
-            int[] silOrders = { b + MantleInkOrder, b + MantleOrder, b + SilRimOrder };
-            for (int i = 0; i < _layers.Count; i++)
-            {
-                var src = _layers[i];
-                var mf = _layerMf[i];
-                var sm = mf != null ? mf.sharedMesh : null;
-                for (int l = 0; l < 3; l++)
-                {
-                    if (src == null || sm == null) { _silDst[l].Add(null); _silDstMf[l].Add(null); continue; }
-                    var go = new GameObject("Sil" + l + "_" + src.name);
-                    go.transform.SetParent(_root.transform, false);
-                    var dmf = go.AddComponent<MeshFilter>();
-                    dmf.sharedMesh = sm;
-                    var dr = go.AddComponent<MeshRenderer>();
-                    dr.sharedMaterial = _silMat[l];
-                    dr.sortingOrder = silOrders[l];
-                    dr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    dr.receiveShadows = false;
-                    dr.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
-                    dr.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
-                    _silDst[l].Add(dr);
-                    _silDstMf[l].Add(dmf);
-                }
-            }
-        }
-
-        void ClearSilhouetteCopies()
-        {
-            for (int l = 0; l < 3; l++)
-            {
-                foreach (var r in _silDst[l]) if (r != null) DestroyNow(r.gameObject);
-                _silDst[l].Clear();
-                _silDstMf[l].Clear();
-                if (_silMat[l] != null) { DestroyNow(_silMat[l]); _silMat[l] = null; }
-            }
-            _silTex = null;
-        }
-
-        /// <summary>Fallback capsule silhouette shapes (used only when the rig has no painted meshes).</summary>
-        void Shapes()
-        {
-            _ells.Clear();
-            if (_layers.Count > 0) return;
-            for (int k = 0; k < SegCount; k++)
-            {
-                var sg = _segs[k];
-                Vector2 lo = Vector2.Min(sg.a, sg.b) - Vector2.one * Mathf.Max(sg.ra, sg.rb), hi = Vector2.Max(sg.a, sg.b) + Vector2.one * Mathf.Max(sg.ra, sg.rb);
-                _ells.Add(new Ell { c = (lo + hi) * 0.5f, rx = (hi.x - lo.x) * 0.5f, ry = (hi.y - lo.y) * 0.5f, head = k == SegHead });
-            }
-        }
-
-        /// <summary>Her silhouette as capsules on the gameplay skeleton the painting follows (torso, head to the crown, skirt, legs, arms).</summary>
-        void Body(FighterRig rig)
-        {
-            Vector2 W(B b) => rig.World(b, Vector2.zero);
-            Vector2 hips = W(B.Hips), neck = W(B.Neck), head = W(B.Head);
-            Vector2 up = head - neck;
-            up = up.sqrMagnitude > 1e-6f ? up.normalized : Vector2.up;
-            Vector2 kneeMid = (W(B.LegNL) + W(B.LegFL)) * 0.5f;
-            float s = _s;
-            _segs[SegTorso] = new Seg { a = hips, b = neck, ra = 0.2f * s, rb = 0.17f * s };
-            _segs[SegHead] = new Seg { a = neck, b = head + up * (0.2f * s), ra = 0.1f * s, rb = 0.16f * s };
-            _segs[SegSkirt] = new Seg { a = hips, b = Vector2.Lerp(hips, kneeMid, 0.85f), ra = 0.2f * s, rb = 0.26f * s };
-            _segs[SegLegNU] = new Seg { a = W(B.LegNU), b = W(B.LegNL), ra = 0.1f * s, rb = 0.08f * s };
-            _segs[SegLegNL] = new Seg { a = W(B.LegNL), b = W(B.FootN), ra = 0.08f * s, rb = 0.07f * s };
-            _segs[SegLegFU] = new Seg { a = W(B.LegFU), b = W(B.LegFL), ra = 0.1f * s, rb = 0.08f * s };
-            _segs[SegLegFL] = new Seg { a = W(B.LegFL), b = W(B.FootF), ra = 0.08f * s, rb = 0.07f * s };
-            _segs[SegArmNU] = new Seg { a = W(B.ArmNU), b = W(B.ArmNL), ra = 0.07f * s, rb = 0.06f * s };
-            _segs[SegArmNL] = new Seg { a = W(B.ArmNL), b = W(B.HandN), ra = 0.06f * s, rb = 0.055f * s };
-            _segs[SegArmFU] = new Seg { a = W(B.ArmFU), b = W(B.ArmFL), ra = 0.07f * s, rb = 0.06f * s };
-            _segs[SegArmFL] = new Seg { a = W(B.ArmFL), b = W(B.HandF), ra = 0.06f * s, rb = 0.055f * s };
         }
 
         /// <summary>Her painted eye (the PSB's Eye layer), looked up once; null on a rig without one.</summary>
@@ -621,13 +309,8 @@ namespace Kage
         }
 
         // ------------------------------------------------------------------------------------------------ drawing
-        float _s, _face, _size, _bright, _vis;
+        float _s, _face, _rear, _vis, _collapse;
         Vector2 _c;
-
-        /// <summary>A point of the aura drawn in toward her body only as it collapses during a vanish/blink (never shifting roots during a move wind-up).</summary>
-        Vector2 K(Vector2 p) => _c + (p - _c) * _size;
-        Vector2 CollapsePt(Vector2 p) => _c + (p - _c) * _collapse;
-        float _collapse = 1f;
 
         /// <summary>A heartbeat, lub-dub, about 50 a minute: 0 between beats, 1 at the first.</summary>
         static float Beat(float t)
@@ -640,419 +323,381 @@ namespace Kage
         /// <summary>A sine that never goes below 0 (sin(π) is a tiny negative float, and a fractional power of it is NaN).</summary>
         static float SinPos(float x) => Mathf.Max(0f, Mathf.Sin(x));
 
-        void Draw(Vfx v, float dt)
+        void Draw(Vfx v)
         {
             foreach (var r in _all) r.Begin();
-            int p = Mathf.Clamp(_phase, 0, 3);
-            Color main = AkariFight.PhaseBase[p], hi = AkariFight.PhaseHigh[p], dark = AkariFight.PhaseDark[p];
+            int p = _phase;
+            Color main = AkariFight.PhaseBase[p], hi = AkariFight.PhaseHigh[p];
             _s = _f.Character != null ? Mathf.Max(0.6f, _f.Character.bodyScale) / 1.4f : 1f;
             _face = _f.facing >= 0f ? 1f : -1f;
             var rig = _f.rig;
-            Vector2 feet = _f.Pos, hips = rig.World(B.Hips, Vector2.zero), chest = rig.World(B.Chest, Vector2.zero), head = rig.World(B.Head, Vector2.zero);
+            Vector2 feet = _f.Pos, hips = rig.World(B.Hips, Vector2.zero), chest = rig.World(B.Chest, Vector2.zero);
+            _rear = _f.opponent != null && _f.opponent.Pos.x != feet.x ? Mathf.Sign(feet.x - _f.opponent.Pos.x) : -_face;
             _c = (hips + chest) * 0.5f;
-            Body(rig);
-            LookLayers();
-            Shapes();
-            float surge = _shiftT >= 0f ? 1f - Mathf.Clamp01(_shiftT / 1.2f) : 0f;
-            _vis = _alive * (1f - _hide) * (_dim > 0f ? 0.45f : 1f);
+            FindLayers();
+            Vector2 head = rig.World(B.Head, Vector2.zero);
+            head.y = _head != null ? _head.bounds.max.y : head.y + .25f * _s;
+            var horns = p == 0 ? _buds : _crown;
+            if (horns != null && horns.enabled && horns.gameObject.activeInHierarchy)
+            {
+                head.x = horns.bounds.center.x;
+                head.y = Mathf.Max(head.y, horns.bounds.max.y);
+            }
+            float height = Mathf.Max(head.y - feet.y, 1.6f * _s);
+            float surge = _shiftT < 0f ? 0f : 1f - Mathf.InverseLerp(.65f, 1.2f, _shiftT);
+            float burst = Mathf.Clamp01(Mathf.Max(Mathf.Max(surge, _pulse), Mathf.Max(_pull * 1.1f, _flare * 1.65f)));
+            float dim = KMath.Smooth01(Mathf.Clamp01(_dim / .22f));
+            _vis = _alive * (1f - _hide) * (1f - .6f * dim);
             _collapse = Mathf.Lerp(1f, 0.14f, _hide);
-            _size = (1f - 0.24f * _pull + 0.2f * _flare) * _collapse;
-            _bright = (0.68f + 0.22f * _pull + 0.65f * _flare + 0.6f * _pulse + 0.5f * surge) * (_dim > 0f ? 0.3f : 1f);
-
-            // the faint shadow under her stance (every phase; dimmer the higher she leaps)
-            float lift = Mathf.Clamp01(1f - (feet.y - _groundY) / 2.5f);
-            AkariInk.Disc(_shadow, new Vector2(feet.x, _groundY + 0.012f), 0.6f * _s, 0.075f * _s, AkariInk.Ink.WithA((0.42f + 0.06f * p) * _alive * lift),
-                AkariInk.Ink.WithA(0f));
 
             if (_dread > 0.01f) AkariInk.Veil(_dreadInk, _c, 1.5f * _s, AkariInk.Ink.WithA(0.66f * _dread * _alive));
-            if (_abyss > 0.01f) DrawAbyss(feet, main, hi, dark, p);
-            if (_sigil > 0.01f) DrawSigil(feet, head, main, hi, p);
-            if (p >= 1 && _vis > .005f && !Dimmed) DrawMask(head, main, hi, surge);
-            DrawMantle(main, hi, dark, p, surge);
-            DrawFlames(main, hi, dark, p, surge);
-            DrawWisps(main, hi, dark, p);
-            if (_ring > 0.01f) DrawRing(hips, chest, main, hi, dark, p);
-            if (p >= 2) DrawFeetPetals(feet, hi);
-            DrawEyes(main, p);
+            if (_vis > .003f)
+            {
+                Vector2 centre = _head != null
+                    ? (Vector2)_head.bounds.center + Vector2.up * (.13f * _s)
+                    : head - Vector2.up * (.23f * _s);
+                if (p == 3 && _f.Grounded) DrawSigil(feet, height, burst);
+                if (p >= 2 && burst > 0f) DrawTendrils(feet, burst, main);
+                if (p >= 1 && !Dimmed) DrawMask(centre, height, surge);
+                if (_shiftT >= 0f && p >= 1) DrawShiftBloom();
+                DrawPetalWake(feet, centre, burst);
+                DrawCrown(centre, burst);
+                if (_haloOn || _haloFall >= 0f)
+                {
+                    float spin = _t * 140f;
+                    float unfold = _haloOn ? KMath.Smooth01(1f - _ritual / .45f) : 1f - KMath.Smooth01(_haloFall);
+                    float r = 1.15f * _s * _collapse * Mathf.Lerp(.65f, 1f, unfold);
+                    Color dark = AkariFight.PhaseDark[3];
+                    RitualOrbit(_c, r, .28f, -14f, spin, main, hi, dark, _vis * unfold, true);
+                    RitualOrbit(_c + Vector2.up * (.18f * _s), r * .82f, .3f, 25f, -spin * 1.3f, main, hi, dark, _vis * unfold * .75f, false);
+                }
+            }
+            if (p >= 2 && _vis > .003f && AkariDirector.Peek(_f)?.Clones.Count > 0) DrawFeetPetals(feet, hi);
+            if (p >= 2 && !Dimmed) DrawEyes(main, p);
+            else _eyeCount = 0;
             if (_arc != null) { HeavyArc(v, chest, main); _arc = null; }
-            Embers(v, main, hi, dt, p);
-
             foreach (var r in _all) r.End();
         }
 
-        /// <summary>
-        /// The silhouette sheath: three alpha-masked copies of her live painted body meshes behind her (an ink halo, a rising luminous heat sheath,
-        /// and a tight burning contour rim). Because they reuse her deforming meshes and expand per part, they hug every hair lock, sleeve, skirt
-        /// pleat and boot with zero floating bounding-box halos, visually welding the flames directly into her body.
-        /// </summary>
-        void DrawMantle(Color main, Color hi, Color dark, int p, float surge)
+        // Two fans of silk unfold behind the crossed arms. Their roots dissolve first,
+        // leaving a moving tip and detached petal as the phase push takes over.
+        void DrawShiftBloom()
         {
-            float a = _vis;
-            if (_layers.Count > 0)
+            bool ritual = _phase == 3;
+            int blades = 3 + _phase;
+            float scale = _s * _collapse;
+            float time = _shiftT / (ritual ? .98f : 1.32f);
+            Color rim = ritual ? Pollen : Sakura;
+            Color ink = _phase == 1 ? MaskWine : VioletInk;
+            for (int i = 0; i < blades; i++)
             {
-                if (!_silBuilt) BuildSilhouetteCopies();
-                bool showAny = a > 0.003f && _silMat[0] != null;
-                float flick = 1f + 0.08f * (Mathf.PerlinNoise(_t * 5.2f, 0.7f) - 0.5f) * 2f;
-                float breathe = 1f + 0.01f * Mathf.Sin(_t * 6.5f);
-                float sway = (Mathf.PerlinNoise(_t * 1.9f, 3.1f) - 0.5f) * 2f;
-                Vector2 drag = Vector2.ClampMagnitude(-_vel * 0.015f, 0.07f) * _s;
-                float boost = Mathf.Min(1.55f, _bright + 0.35f * surge);
-
-                // Per-phase colours and layer intensities:
-                // I: refined plum ink + clear sakura rim; II: crimson-wine + vivid crimson fire sheath & warm rose rim;
-                // III: abyssal ink halo + electric magenta sheath & crisp magenta rim; IV (Requiem): peak blazing inferno.
-                Color inkCol = p == 0 ? Color.Lerp(AkariInk.Ink, AkariInk.Plum, 0.50f)
-                             : p == 1 ? Color.Lerp(AkariInk.Ink, dark, 0.60f)
-                             : AkariInk.Ink;
-                Color glowCol = p == 0 ? main
-                              : p == 1 ? Color.Lerp(main, new Color(1f, 0.12f, 0.44f), 0.42f)
-                              : main;
-                Color rimCol = p == 0 ? Color.Lerp(main, hi, 0.25f)
-                             : p == 1 ? Color.Lerp(main, hi, 0.24f)
-                             : Color.Lerp(main, hi, p == 3 ? 0.28f : 0.18f);
-
-                float hideFade = (1f - _hide) * (1f - _hide);
-                float inkA = (p == 0 ? 0.58f : p == 1 ? 0.52f : p == 2 ? 0.78f : 0.86f) * a * hideFade;
-                float glowA = (p == 0 ? 0.28f : p == 1 ? 0.38f : p == 2 ? 0.46f : 0.54f) * a * hideFade * boost * flick;
-                float rimA = (p == 0 ? 0.48f : p == 1 ? 0.56f : p == 2 ? 0.64f : 0.74f) * a * hideFade * boost * flick;
-
-                // Wind-up pull tightens the sheath closer to her body without ever shrinking copies off her limbs
-                float pullTight = 1f - 0.48f * _pull;
-                float flareBoost = 1f + 0.45f * _flare + 0.65f * surge;
-                float inkSc = 1f + ((p == 0 ? 0.052f : p == 1 ? 0.064f : p == 2 ? 0.082f : 0.096f) * pullTight * flareBoost) * breathe;
-                float glowSc = 1f + ((p == 0 ? 0.044f : p == 1 ? 0.058f : p == 2 ? 0.074f : 0.088f) * pullTight * flareBoost) * breathe;
-                float rimSc = 1f + ((p == 0 ? 0.020f : p == 1 ? 0.025f : p == 2 ? 0.030f : 0.034f) * (1f - 0.3f * _pull + 0.35f * _flare));
-
-                Vector2 inkOff = (new Vector2(sway * 0.012f * _s, (0.014f + 0.007f * p) * _s) + drag * 0.6f) * pullTight;
-                Vector2 glowOff = (new Vector2(sway * 0.018f * _s, (0.020f + 0.009f * p) * _s) + drag * 0.85f) * pullTight;
-                Vector2 rimOff = new Vector2(0f, (0.005f + 0.002f * p) * _s) * pullTight;
-
-                Color[] cols = { inkCol, glowCol, rimCol };
-                float[] alphas = { Mathf.Clamp01(inkA), Mathf.Clamp01(glowA), Mathf.Clamp01(rimA) };
-                float[] hdrs = { 1f, p >= 2 ? 1.55f : 1.38f, p >= 2 ? 1.72f : 1.52f };
-                float[] scales = { inkSc, glowSc, rimSc };
-                Vector2[] offs = { inkOff, glowOff, rimOff };
-
-                for (int l = 0; l < 3; l++)
+                float lane = i / (blades - 1f);
+                float age = Mathf.InverseLerp(.05f + .13f * lane, .88f + .12f * lane, time);
+                if (age <= 0f || age >= 1f) continue;
+                float open = KMath.Smooth01(Mathf.Clamp01(age / .41f));
+                float shed = KMath.Apply(Ease.OutQuad, Mathf.InverseLerp(.49f, 1f, age));
+                float width = (.18f - .05f * lane) * scale * open * (1f - shed);
+                float alpha = _vis * open * (1f - shed * shed);
+                float angle = Mathf.Lerp(77f, 54f - 82f * lane, open) + 12f * shed;
+                float length = (1.38f + .23f * _phase - .43f * lane + .14f * Mathf.Sin(i * 2f)) * scale;
+                for (int side = -1; side <= 1; side += 2)
                 {
-                    if (_silMat[l] == null) continue;
-                    _silMat[l].SetColor("_FlashColor", cols[l]);
-                    float h = hdrs[l];
-                    _silMat[l].SetVector("_Color", new Vector4(h, h, h, alphas[l]));
-                    bool on = showAny && alphas[l] > 0.004f;
-                    var dst = _silDst[l];
-                    var dmf = _silDstMf[l];
-                    for (int i = 0; i < _layers.Count && i < dst.Count; i++)
+                    Vector2 d = KMath.Dir(angle);
+                    d.x *= side;
+                    Vector2 n = new(-side * d.y, side * d.x);
+                    _mantleInk.Break();
+                    _mantle.Break();
+                    _pts.Clear();
+                    for (int j = 0; j <= 20; j++)
                     {
-                        var s = _layers[i];
-                        var d = dst[i];
-                        if (d == null) continue;
-                        bool vis = on && s != null && s.enabled && s.gameObject.activeInHierarchy;
-                        if (d.enabled != vis) d.enabled = vis;
-                        if (!vis) continue;
-                        var sm = _layerMf[i] != null ? _layerMf[i].sharedMesh : null;
-                        if (sm != null && dmf[i].sharedMesh != sm) dmf[i].sharedMesh = sm;
-                        var st = s.transform;
-                        Vector2 bc = s.bounds.center;
-                        Vector2 sp = st.position;
-                        float sc = scales[l];
-                        Vector2 off = offs[l];
-                        // Keep boots and lower legs cleanly grounded (no downward halo bleed under the pavement)
-                        if (_layerRole[i] == LayerRole.Leg)
-                        {
-                            sc = 1f + (sc - 1f) * 0.62f;
-                            off.y = Mathf.Max(0.003f * _s, off.y * 0.65f);
-                        }
-                        float totalSc = sc * _collapse;
-                        Vector2 targetBc = CollapsePt(bc);
-                        Vector2 pos = targetBc + (sp - bc) * totalSc + off * _collapse;
-                        d.transform.SetPositionAndRotation(new Vector3(pos.x, pos.y, st.position.z), st.rotation);
-                        d.transform.localScale = st.lossyScale * totalSc;
+                        float t = j / 20f;
+                        float q = Mathf.Lerp(shed, 1f, t);
+                        float curl = q * (.24f * Mathf.Sin(4.8f * q - 2.7f * age) + .42f * q * q);
+                        Vector2 p = _c + length * open * (d * q + n * curl);
+                        float w = width * SinPos(t * Mathf.PI) * (.44f + 1.36f * t);
+                        float notch = _phase == 1 ? 0f : Mathf.Clamp01(1f - 13f * Mathf.Abs(t - .75f));
+                        Vector2 outer = p + n * w, inner = p - n * (w * (1f - .86f * notch));
+                        _mantleInk.Add(outer, inner, Rose.WithA(.85f * alpha), ink.WithA(.94f * alpha));
+                        _mantle.Add(outer, inner, Pink.WithA(.42f * alpha), Pink.WithA(0f));
+                        _pts.Add(outer);
                     }
-                }
-                return;
-            }
-
-            // Fallback capsule mantle for skeleton-only rigs
-            if (a <= 0.003f) return;
-            float pad = (p == 0 ? 0.07f : p == 1 ? 0.1f : p == 2 ? 0.13f : 0.16f) * _s * (1f + 0.08f * Mathf.Sin(_t * 2.2f));
-            Color ink = p == 0 ? Color.Lerp(AkariInk.Ink, AkariInk.Plum, 0.6f) : p == 1 ? Color.Lerp(AkariInk.Ink, dark, 0.5f) : AkariInk.Ink;
-            float fbInkA = (p == 0 ? 0.3f : p == 1 ? 0.2f : p == 2 ? 0.34f : 0.4f) * a;
-            float fbGlowA = (p == 0 ? 0.22f : p == 1 ? 0.24f : p == 2 ? 0.22f : 0.26f) * a * Mathf.Min(1.6f, _bright);
-            foreach (var e in _ells)
-            {
-                if (e.rx <= 0.001f) continue;
-                Vector2 at = K(e.c);
-                float rx = (e.rx + pad) * _size, ry = (e.ry + pad) * _size;
-                Vfx.SoftBlob(_mantleInk, at, rx * 1.05f, ry * 1.05f, ink.WithA(fbInkA), 0.45f, 14);
-                Vfx.SoftBlob(_mantle, at, rx * 1.2f, ry * 1.2f, main.WithA(fbGlowA), 0.2f, 14);
-            }
-        }
-
-        /// <summary>
-        /// The flames: tongues rooted directly inside the boundary contour of her live painted body meshes so every lick unmistakably erupts out of
-        /// her silhouette (hair, crown, shoulders, torso, kimono skirt, arms, legs, boots) and never detaches into empty air. Upward-traveling wave
-        /// motion and multi-harmonic breathing animate each flame continuously while its base stays locked to her outline:
-        /// <list type="bullet">
-        /// <item><b>I (Silent Assassin):</b> sleek dark plum-wine smoke flames edged in soft sakura pink with a warm root glow.</item>
-        /// <item><b>II (Crimson Petal):</b> vibrant crimson-magenta fire framed by a crisp deep-crimson outer contour and hot rose-white core.</item>
-        /// <item><b>III (Demon of Petals):</b> tall roaring abyssal-black flames wrapped in searing electric-magenta edges and incandescent roots.</item>
-        /// <item><b>IV (Requiem):</b> peak ritual inferno—taller, faster, surging black-and-magenta fire with blazing white-rose ignition.</item>
-        /// </list>
-        /// </summary>
-        void DrawFlames(Color main, Color hi, Color dark, int p, float surge)
-        {
-            float a = _vis;
-            if (a <= 0.003f || _tongues == null) return;
-
-            // Refresh deformed vertices once per active body layer (zero GC allocations)
-            for (int i = 0; i < _layers.Count; i++)
-            {
-                var vl = _vertLists[i];
-                vl.Clear();
-                var r = _layers[i];
-                var mf = _layerMf[i];
-                if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || mf == null || mf.sharedMesh == null) continue;
-                mf.sharedMesh.GetVertices(vl);
-            }
-
-            Vector2 fwd = new(_face, 0f);
-            bool hasEye = EyeAt(_f, out Vector2 eyePos);
-            Vector2 faceRef = hasEye ? eyePos : _segs[SegHead].b;
-
-            float reactive = 1f - 0.34f * _pull + 0.56f * _flare + 0.30f * _pulse + 0.85f * surge;
-            float baseLen = (p == 0 ? 0.34f : p == 1 ? 0.46f : p == 2 ? 0.62f : 0.78f) * _s * reactive * _collapse;
-            float baseWid = (p == 0 ? 0.052f : p == 1 ? 0.064f : p == 2 ? 0.076f : 0.086f) * _s * _collapse;
-            float waveSpeed = p == 0 ? 6.2f : p == 1 ? 8.2f : p == 2 ? 10.2f : 11.8f;
-            float breathSpeed = p == 0 ? 2.6f : p == 1 ? 3.5f : p == 2 ? 4.4f : 5.2f;
-            float swayAmp = p == 0 ? 0.16f : p == 1 ? 0.20f : p == 2 ? 0.23f : 0.26f;
-            float spireScale = p == 0 ? 0.82f : p == 1 ? 1.02f : p == 2 ? 1.18f : 1.28f;
-            float bright = Mathf.Min(1.65f, _bright + 0.35f * surge);
-            Vector2 drag = Vector2.ClampMagnitude(-_vel * 0.055f, 0.36f) * _s;
-
-            // Phase-specific value layering colours
-            Color plumBody = Color.Lerp(AkariInk.Ink, AkariInk.Plum, 0.45f);
-            Color plumMid = Color.Lerp(AkariInk.Plum, dark, 0.50f);
-            Color sakuraRim = Color.Lerp(main, hi, 0.22f);
-            Color crimsonFrame = Color.Lerp(AkariInk.Ink, dark, 0.52f);
-            Color crimsonFire = Color.Lerp(main, new Color(1f, 0.08f, 0.34f), 0.55f);
-            Color crimsonTip = Color.Lerp(crimsonFire, hi, 0.26f);
-            Color demonEdge = p == 3 ? Color.Lerp(main, new Color(1f, 0.22f, 0.66f), 0.24f) : main;
-            Color demonCoreInk = AkariInk.Ink;
-            Color demonCoreMid = Color.Lerp(AkariInk.Ink, dark, 0.36f);
-            Color hotRoot = p == 0 ? Color.Lerp(main, hi, 0.62f)
-                          : p == 1 ? Color.Lerp(crimsonFire, hi, 0.68f)
-                          : Color.Lerp(main, hi, p == 3 ? 0.78f : 0.68f);
-
-            const int seg = 10;
-            for (int idx = 0; idx < _tongues.Length; idx++)
-            {
-                var tg = _tongues[idx];
-                Vector2 edgePt, outN;
-                LayerRole role;
-
-                if (tg.vA >= 0)
-                {
-                    if (tg.part >= _layers.Count) continue;
-                    var vl = _vertLists[tg.part];
-                    if (vl.Count == 0 || tg.vA >= vl.Count || tg.vB >= vl.Count || tg.vC >= vl.Count) continue;
-                    var tr = _layers[tg.part].transform;
-                    Vector2 wA = tr.TransformPoint(vl[tg.vA]);
-                    Vector2 wB = tr.TransformPoint(vl[tg.vB]);
-                    Vector2 wC = tr.TransformPoint(vl[tg.vC]);
-                    Vector2 ev = wB - wA;
-                    if (ev.sqrMagnitude < 1e-10f) continue;
-                    outN = new Vector2(-ev.y, ev.x).normalized;
-                    if (Vector2.Dot(outN, wC - wA) > 0f) outN = -outN;
-                    edgePt = Vector2.Lerp(wA, wB, tg.u);
-                    role = _layerRole[tg.part];
-                }
-                else
-                {
-                    if (tg.part >= _ells.Count) continue;
-                    var e = _ells[tg.part];
-                    if (e.rx <= 0.001f) continue;
-                    float th = (_face > 0f ? tg.u : 180f - tg.u) * Mathf.Deg2Rad;
-                    float cs = Mathf.Cos(th), sn = Mathf.Sin(th);
-                    outN = new Vector2(cs / Mathf.Max(0.01f, e.rx), sn / Mathf.Max(0.01f, e.ry)).normalized;
-                    edgePt = e.c + new Vector2(cs * e.rx, sn * e.ry);
-                    role = e.head ? LayerRole.Head : LayerRole.Body;
-                }
-
-                // Keep her face/eye completely unobstructed and skip downward-facing sole/underside edges
-                if (role == LayerRole.Head)
-                {
-                    Vector2 toPt = edgePt - faceRef;
-                    if (Vector2.Dot(toPt, fwd) > 0.01f * _s && Mathf.Abs(toPt.y) < 0.14f * _s) continue;
-                }
-                if (outN.y < -0.78f) continue;
-                if (edgePt.y < _groundY + 0.06f * _s && outN.y < -0.35f) continue;
-
-                // Continuous multi-harmonic breathing (flame stays rooted on her body, never detaches)
-                float bt = _t * breathSpeed * tg.rate + tg.seed * 19.7f;
-                float breath = 0.60f + 0.27f * Mathf.Sin(bt) + 0.13f * Mathf.Sin(bt * 2.13f + 1.3f);
-                if (tg.tier == 1) breath = Mathf.Pow(Mathf.Clamp01(breath), 1.25f) * spireScale;
-                float L = Mathf.Min(baseLen * tg.len * RoleLenMul(role) * breath, baseLen * 1.62f);
-                // Leave a pocket of negative space between the crown and the apparition.
-                if (p >= 2 && role is LayerRole.Head or LayerRole.Hair)
-                    L = Mathf.Min(L, Mathf.Max(.1f * _s, faceRef.y + .57f * _s - edgePt.y));
-                if (L < 0.03f * _s) continue;
-
-                // Inset root directly inside her painted silhouette so the flame emerges seamlessly from her body
-                float inset = (tg.tier == 0 ? 0.036f : 0.024f) * _s;
-                Vector2 root = edgePt - outN * inset;
-                if (root.y < _groundY + 0.01f) root.y = _groundY + 0.01f;
-
-                // Smooth bend from outward contour normal at root -> rising buoyancy & back-sweep toward tip
-                Vector2 launchDir = (outN * 0.56f + Vector2.up * 0.85f).normalized;
-                Vector2 riseDir = (Vector2.up + outN * 0.14f - fwd * (0.09f + 0.035f * p)).normalized;
-                Vector2 side = new(-riseDir.y, riseDir.x);
-
-                _pts.Clear();
-                Vector2 curPt = root;
-                float stepL = L / seg;
-                for (int j = 0; j <= seg; j++)
-                {
-                    float q = j / (float)seg;
-                    if (j > 0)
+                    AkariInk.Strap(_mantle, _pts, .004f * scale, .012f * scale, 1f, Pink.WithA(0f), rim.WithA(alpha));
+                    Vector2 tip = _pts[20];
+                    if (shed > 0f)
                     {
-                        float bend = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, q * 1.45f));
-                        Vector2 dir = Vector2.Lerp(launchDir, riseDir, bend).normalized;
-                        curPt += dir * stepL;
+                        Vector2 drift = (d * .45f + n * (.18f - shed * .47f)) * (shed * scale);
+                        Petal(tip + drift, KMath.Rot(d, side * shed * 155f), .18f * scale, .67f, alpha * Mathf.Clamp01(shed * 5f));
                     }
-                    // Upward-traveling S-curve wave: zero at root (q=0), curling organically to the tip (q=1)
-                    float wp = _t * waveSpeed * tg.rate - q * (4.6f + 1.1f * tg.tier) + tg.seed * 6.2831f;
-                    float wave = (Mathf.Sin(wp) * 0.68f + Mathf.Sin(wp * 1.87f + 1.1f) * 0.32f) * swayAmp * L * (q * q);
-                    // Subtle sumi-e tip curl hook on the upper third
-                    float tipQ = Mathf.InverseLerp(0.55f, 1f, q);
-                    float hook = tg.curlSign * (0.09f + 0.025f * p) * L * (tipQ * tipQ);
-                    Vector2 pt = curPt + side * (wave + hook) + drag * (q * q);
-                    // Root stays welded to her body during wind-up pull; CollapsePt only pulls in on vanish
-                    _pts.Add(CollapsePt(pt));
-                }
-
-                float w = baseWid * tg.wid * RoleWidMul(role) * (0.76f + 0.24f * Mathf.Clamp01(breath));
-                float ripplePhase = _t * (waveSpeed * 1.15f) * tg.rate + tg.seed * 11.3f;
-
-                if (p == 0)
-                {
-                    // Phase I (Silent Assassin): luminous sakura outer edge + sleek dark plum smoke-flame + warm sakura root
-                    FlameRibbon(_flame, _pts, w * 1.38f, 1f, ripplePhase, sakuraRim.WithA(Mathf.Clamp01(0.86f * a * bright)),
-                        main.WithA(Mathf.Clamp01(0.48f * a * bright)), main.WithA(0f));
-                    FlameRibbon(_flameInk, _pts, w * 0.84f, 0.93f, ripplePhase, plumBody.WithA(0.92f * a), plumMid.WithA(0.72f * a), plumMid.WithA(0f));
-                    FlameRibbon(_flameCore, _pts, w * 0.48f, 0.38f, ripplePhase, hotRoot.WithA(Mathf.Clamp01(0.56f * a * bright)),
-                        main.WithA(Mathf.Clamp01(0.22f * a * bright)), main.WithA(0f));
-                }
-                else if (p == 1)
-                {
-                    // Phase II (Crimson Petal): deep crimson ink contour + rich blazing crimson-magenta fire + warm rose root
-                    FlameRibbon(_flameOuterInk, _pts, w * 1.28f, 1f, ripplePhase, crimsonFrame.WithA(0.86f * a), crimsonFrame.WithA(0.58f * a), crimsonFrame.WithA(0f));
-                    FlameRibbon(_flame, _pts, w * 1.02f, 0.96f, ripplePhase, crimsonFire.WithA(Mathf.Clamp01(0.94f * a * bright)),
-                        crimsonTip.WithA(Mathf.Clamp01(0.64f * a * bright)), crimsonFire.WithA(0f));
-                    FlameRibbon(_flameCore, _pts, w * 0.44f, 0.36f, ripplePhase, hotRoot.WithA(Mathf.Clamp01(0.54f * a * bright)),
-                        crimsonTip.WithA(Mathf.Clamp01(0.20f * a * bright)), crimsonFire.WithA(0f));
-                }
-                else
-                {
-                    // Phase III (Demon of Petals) & IV (Requiem): searing electric-magenta corona + razor abyssal-black core + rose-magenta root ignition
-                    float coronaW = p == 3 ? 1.44f : 1.38f;
-                    float inkW = p == 3 ? 0.84f : 0.82f;
-                    float coreFrac = p == 3 ? 0.34f : 0.30f;
-                    float coreA = (p == 3 ? 0.62f : 0.54f) * a * bright;
-                    FlameRibbon(_flame, _pts, w * coronaW, 1f, ripplePhase, demonEdge.WithA(Mathf.Clamp01(0.96f * a * bright)),
-                        Color.Lerp(demonEdge, hi, 0.22f).WithA(Mathf.Clamp01(0.72f * a * bright)), demonEdge.WithA(0f));
-                    FlameRibbon(_flameInk, _pts, w * inkW, 0.94f, ripplePhase, demonCoreInk.WithA((p == 3 ? 0.98f : 0.96f) * a),
-                        demonCoreMid.WithA(0.86f * a), demonCoreMid.WithA(0f));
-                    FlameRibbon(_flameCore, _pts, w * 0.48f, coreFrac, ripplePhase, hotRoot.WithA(Mathf.Clamp01(coreA)),
-                        demonEdge.WithA(Mathf.Clamp01(coreA * 0.32f)), demonEdge.WithA(0f));
+                    if (ritual)
+                        AkariInk.Shard(_mantle, tip, d, .22f * scale, .053f * scale, Pink.WithA(0f), Pollen.WithA(alpha), Rose.WithA(0f));
                 }
             }
         }
 
-        /// <summary>
-        /// Draws one tapered, organic flame tongue along <paramref name="p"/> (clipped to fraction <paramref name="span"/> of its length):
-        /// broad flaring root that merges into the silhouette sheath, full brush-painted belly, and a razor-sharp flickering tip.
-        /// </summary>
-        static void FlameRibbon(Ribbon rib, List<Vector2> p, float baseHalfW, float span, float ripplePhase, Color c0, Color cMid, Color c1)
+        // The light extends past her skirt and hair even in guard. The wind that drives the
+        // train carries the petals, all sampled in pose space so a blink leaves nothing behind.
+        void DrawPetalWake(Vector2 feet, Vector2 crown, float burst)
         {
-            int n = p.Count;
-            if (n < 2 || baseHalfW <= 1e-4f || span <= 0.05f || (c0.a <= 0.003f && cMid.a <= 0.003f)) return;
-            int lastIdx = Mathf.Max(1, Mathf.RoundToInt((n - 1) * Mathf.Clamp01(span)));
-            rib.Break();
-            for (int i = 0; i <= lastIdx; i++)
+            float a = _vis * (.86f + .14f * burst);
+            float scale = _s * _collapse;
+            Vector2 wind = Vector2.ClampMagnitude(_f.rig.wind.At(_t, feet.x) + _f.rig.ActiveGust, 5f);
+            float reach = (.78f + .10f * _phase - .12f * _pull + .27f * _flare + .12f * burst) * scale;
+            Color glow = AkariFight.PhaseBase[_phase];
+            Vector2 heart = Vector2.Lerp(_c, crown, .13f);
+            float depth = Mathf.Clamp(heart.y - feet.y + .08f * scale, .5f * scale, 1.48f * scale);
+            Vfx.SoftBlob(_mantle, heart, reach * 1.23f, depth, glow.WithA((.26f + .11f * burst) * a), .04f, 28);
+            Vfx.SoftBlob(_mantle, crown, .91f * reach, .82f * scale, Rose.WithA(.22f * a), 0f, 24);
+            if (_f.Grounded)
             {
-                float q = i / (float)lastIdx;
-                Vector2 t = p[Mathf.Min(i + 1, lastIdx)] - p[Mathf.Max(i - 1, 0)];
-                t = t.sqrMagnitude > 1e-10f ? t.normalized : Vector2.up;
-                Vector2 nrm = new(-t.y, t.x);
-                float baseFlare = 1f + 0.24f * Mathf.Exp(-q * 6f);
-                float belly = 1f + 0.34f * Mathf.Sin(q * Mathf.PI * 0.85f);
-                float taper = Mathf.Pow(Mathf.Max(0f, 1f - q), 1.05f);
-                float ripple = 1f + 0.14f * Mathf.Sin(q * 7.2f - ripplePhase) * (1f - q);
-                float w = baseHalfW * baseFlare * belly * taper * ripple;
-                Color c = q < 0.45f ? Color.Lerp(c0, cMid, q / 0.45f) : Color.Lerp(cMid, c1, (q - 0.45f) / 0.55f);
-                rib.Add(p[i] + nrm * w, p[i] - nrm * w, c, c);
+                Vector2 ground = new(feet.x, _groundY + .01f * scale);
+                Vfx.SoftBlob(_mantle, ground, 1.18f * reach, .12f * scale, Rose.WithA(.52f * a), .12f, 24);
+                Vfx.SoftBlob(_mantle, ground, .74f * reach, .034f * scale, Sakura.WithA(.62f * a), .14f, 24);
             }
-            rib.Break();
+
+            for (int side = -1; side <= 1; side += 2)
+                DrawSilk(feet, crown, side, reach, burst, a);
+
+            int count = 20 + 5 * _phase;
+            for (int i = 0; i < count; i++)
+            {
+                float t = Mathf.Repeat(_t * (.29f + .047f * (i % 4)) + .618034f * i, 1f);
+                float roll = i * 2.4f + t * 8.4f;
+                float fade = Mathf.Clamp01(1.8f * SinPos(t * Mathf.PI));
+                float side = (i & 1) == 0 ? 1f : -1f;
+                float spread = .52f + .18f * (i % 3) + .23f * Mathf.Sin(roll);
+                Vector2 at = Vector2.Lerp(feet, crown + Vector2.up * (.45f * scale), t)
+                    + Vector2.right * (side * spread * reach) + wind * (.09f * t * scale);
+                float size = (.074f + .016f * (i % 4)) * scale * (1f + .32f * burst);
+                if (i % 3 == 1)
+                {
+                    float len = size * (.55f + .36f * Mathf.Sin(roll * 2f));
+                    AkariInk.Shard(_mantle, at, Vector2.up, len, .32f * len, Pink.WithA(0f),
+                        Pollen.WithA(fade * a), glow.WithA(0f));
+                }
+                else Petal(at, KMath.Dir(roll * 62f), size, .2f + .37f * Mathf.Abs(Mathf.Cos(roll)), a * fade);
+            }
         }
 
-        /// <summary>
-        /// Delicate flame wisps rising across her lower body (skirt, waist, legs — strictly below chest height so her face, eye and upper torso
-        /// stay clean): anchors the 3D feel that the aura wraps around her rather than sitting only behind her.
-        /// </summary>
-        void DrawWisps(Color main, Color hi, Color dark, int p)
+        // Rising, split tongues of silk. The dark fold keeps its edge over a lit backdrop.
+        // A ripple travels up each strand, then a petal detaches from its tip.
+        void DrawSilk(Vector2 feet, Vector2 crown, int side, float reach, float burst, float a)
         {
-            float a = _vis * (p == 0 ? 0.18f : p == 1 ? 0.28f : p == 2 ? 0.36f : 0.44f);
-            if (a <= 0.003f) return;
-            float chestCapY = _segs[SegTorso].b.y - 0.08f * _s;
-            int count = p == 0 ? 4 : p == 1 ? 5 : 7;
-            for (int k = 0; k < count; k++)
+            float scale = _s * _collapse;
+            Color body = _phase < 2 ? AkariInk.Plum : VioletInk;
+            Color rim = _phase == 0 ? Sakura : _phase == 3 ? Pollen : Pink;
+            Color light = AkariFight.PhaseBase[_phase];
+            float fan = side == _rear ? 1.13f : .83f;
+            for (int i = 0; i < 3 + _phase; i++)
             {
-                int seg = k < 2 ? SegSkirt : k < 4 ? SegLegNU : k < 6 ? SegLegFU : SegTorso;
-                var sg = _segs[seg];
-                float age = Mathf.Repeat(_t * (0.58f + 0.09f * k + 0.12f * p) + k * 0.37f, 1f);
-                float env = Mathf.Sin(age * Mathf.PI);
-                if (env <= 0.02f) continue;
-                Vector2 root = Vector2.Lerp(sg.a, sg.b, 0.18f + 0.16f * (k % 4)) + new Vector2(Mathf.Sin(k * 2.7f) * 0.11f * _s, 0f);
-                float L = (0.24f + 0.06f * (k % 3) + 0.04f * p) * _s * _size * (0.65f + 0.35f * env);
+                float age = Mathf.Repeat(_t * (.71f + .08f * (i % 3)) + .382f * i + .16f * side, 1f);
+                float life = SinPos(Mathf.PI * age);
+                float alpha = a * life;
+                float root = i % 3 * .24f + age * .15f;
+                float length = (.32f + .10f * life + .08f * burst) * (i >= 3 ? .74f : 1f);
+                float width = scale * (.062f + .018f * _phase + .055f * burst) * life;
+                _mantleInk.Break();
+                _mantle.Break();
                 _pts.Clear();
-                for (int j = 0; j <= 7; j++)
+                for (int j = 0; j <= 20; j++)
                 {
-                    float q = j / 7f;
-                    float y = root.y + L * (q + age * 0.32f);
-                    if (y > chestCapY) y = Mathf.Lerp(y, chestCapY, 0.7f);
-                    float x = root.x + Mathf.Sin(_t * (4.2f + 0.7f * p) - q * 4.5f + k * 2.1f) * 0.045f * _s * q - _face * 0.03f * q * _s;
-                    _pts.Add(CollapsePt(new Vector2(x, y)));
+                    float q = j * .05f, h = root + q * length;
+                    Vector2 spine = h < .5f ? Vector2.Lerp(feet, _c, h * 2f) : Vector2.LerpUnclamped(_c, crown, 2f * h - 1f);
+                    float wave = Mathf.Sin(7f * q - 5f * age + i * 2.1f + side);
+                    float x = (.11f + .83f * q + .18f * wave * q + .1f * life) * fan;
+                    Vector2 at = spine + Vector2.right * (side * reach * x);
+                    Vector2 fold = Vector2.right * (side * width * SinPos(q * Mathf.PI) * (1.3f - .74f * q));
+                    float fade = alpha * Mathf.Clamp01(q * 4f);
+                    _mantleInk.Add(at - fold, at + fold, body.WithA((.32f + .53f * _anger) * fade), Rose.WithA(.74f * fade));
+                    _mantle.Add(at - fold, at + fold, light.WithA(0f), rim.WithA(.51f * fade));
+                    _pts.Add(at + fold);
                 }
-                float w = (0.015f + 0.0035f * p) * _s * env;
-                float rp = _t * 6.5f + k * 3.1f;
-                if (p >= 2)
+                AkariInk.Strap(_mantle, _pts, .011f * scale, 0f, 2.3f, light.WithA(0f), Sakura.WithA(alpha));
+                if (age > .45f)
                 {
-                    FlameRibbon(_frontInk, _pts, w * 0.72f, 0.9f, rp, AkariInk.Ink.WithA(0.55f * a * env), dark.WithA(0.32f * a * env), dark.WithA(0f));
+                    Vector2 dir = (_pts[20] - _pts[18]).normalized;
+                    Vector2 tip = _pts[20] + dir * ((age - .45f) * .45f * scale);
+                    Petal(tip, dir, .14f * scale, .46f, alpha * Mathf.Clamp01((age - .45f) * 6f));
                 }
-                Color mid = Color.Lerp(main, hi, 0.45f);
-                FlameRibbon(_front, _pts, w * 1.15f, 1f, rp, main.WithA(0.15f * a * env), mid.WithA(a * env), hi.WithA(0f));
             }
         }
 
-        /// <summary>
-        /// The ring round her (II on), tilted, its far half drawn behind her and its near half in front, so she stands inside it. II: a thin ring
-        /// of light with blade petals riding it. III: a thorned blood ring, an ink band between two lit edges, thorns turning outward. The Requiem: a
-        /// second ring turning the other way, and spider lilies blooming round the first at the ritual pose. A shift drops it onto her from above.
-        /// </summary>
-        void DrawRing(Vector2 hips, Vector2 chest, Color main, Color hi, Color dark, int p)
+        // A petal folds along a darker vein and has two round lobes with a nick between them.
+        void Petal(Vector2 at, Vector2 dir, float length, float width, float alpha)
         {
-            float a = _vis * _ring;
-            if (a <= 0.003f) return;
-            float drop = _shiftT >= 0f && _shiftTo >= 1 ? KMath.Apply(Ease.OutBack, Mathf.Clamp01((_shiftT - 0.25f) / 0.6f)) : 1f;
-            a *= Mathf.Clamp01(0.2f + drop * 1.6f);
-            Vector2 C = K(Vector2.Lerp(hips, chest, 0.3f)) + Vector2.up * ((1f - drop) * 0.9f * _s);
-            float R = (p == 1 ? 0.72f : p == 2 ? 0.9f : 1.02f) * _s * Mathf.Lerp(2.2f, 1f, drop) * _size * (1f - 0.1f * _pull + 0.18f * _flare);
-            float tilt = (p == 1 ? 9f : 14f) * _face;
-            float spin = _t * (p == 1 ? 60f : p == 2 ? 95f : 140f);
-            float glow = Mathf.Min(1.4f, _bright) * (0.75f + 0.35f * Beat(_t));
-            Orbit(C, R, 0.25f, tilt, spin, p, main, hi, dark, a, glow, true);
-            if (p >= 3) Orbit(C + Vector2.up * (0.18f * _s), R * 0.82f, 0.3f, -tilt * 1.8f, -spin * 1.3f, p, main, hi, dark, a * 0.75f, glow, false);
+            Vector2 d = dir * length, n = new Vector2(-d.y, d.x) * width;
+            Vector2 basePt = at - d * .5f, notch = at + d * .32f;
+            Color root = Rose.WithA(.84f * alpha), outer = Sakura.WithA(alpha);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 edge = at + n * (.5f * side), tip = at + d * .5f + n * (.28f * side);
+                Color body = (side < 0 ? Pink : Sakura).WithA(alpha);
+                _mantleInk.AddTriangle(basePt, edge, notch, root, body, body);
+                _mantleInk.AddTriangle(edge, tip, notch, body, outer, body);
+            }
+            Vfx.SoftBlob(_mantle, at, length, length, Pink.WithA(.21f * alpha), 0f, 8);
+        }
+
+        void Blossom(Vector2 at, float radius, float twist, float alpha)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                Vector2 dir = KMath.Dir(twist + 72f * j);
+                Petal(at + dir * (.49f * radius), dir, radius, .84f, alpha);
+            }
+            AkariInk.Disc(_mantleInk, at, radius * .16f, radius * .16f, Pollen.WithA(alpha), Rose.WithA(alpha), 8);
+        }
+
+        void Star(Vector2 at, float length, float width, float a)
+        {
+            Vfx.SoftBlob(_ringBackEdge, at, length * 1.3f, length * 1.3f, Rose.WithA(.12f * a), 0f);
+            Vfx.SoftBlob(_ringBackEdge, at, length * .46f, length * .46f, Pink.WithA(.37f * a), 0f);
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 d = KMath.Dir(90f * i), n = new(-d.y, d.x);
+                // Concave arms with a pale inner glint. The vertical ray is longest.
+                float ray = length * (i % 2 == 0 ? width : 1f);
+                _ringBackEdge.Break();
+                for (int j = 0; j <= 8; j++)
+                {
+                    float t = j / 8f;
+                    float w = .12f * length * (1f - t) * (1f - t);
+                    Color c = Color.Lerp(Sakura, Rose, t).WithA(a * (1f - t * .75f));
+                    Vector2 p = at + d * (ray * t);
+                    _ringBackEdge.Add(p + n * w, p - n * w, c, c);
+                }
+            }
+        }
+
+        // The crown stays circular in screen space. Only its centre follows the paint.
+        // The flowers and their trailing arcs keep turning through changes of facing.
+        void DrawCrown(Vector2 centre, float burst)
+        {
+            float a = _vis * (.9f + .1f * burst) * (1f - .3f * _anger * _crownDip);
+            float scale = _s * _collapse;
+            float breath = Mathf.Sin(2.65f * _t);
+            float flicker = 1f + .08f * breath + .38f * burst;
+            bool fire = _phase >= 2;
+            float r = (.49f + .11f * _ring + .08f * _anger + .012f * breath - .055f * _pull + .07f * _flare) * scale;
+            Star(centre + Vector2.up * r, (fire ? .21f : .14f) * flicker * scale, .6f, a);
+            float sweep = Mathf.Lerp(65f, 180f, KMath.Smooth01(_ring));
+            for (int side = -1; side <= 1; side += 2)
+            {
+                _pts.Clear();
+                for (int i = 0; i <= 54; i++) _pts.Add(centre + KMath.Dir(90f + side * sweep * i / 54f) * r);
+                float w = (.009f + .004f * _ring + .005f * _anger) * scale;
+                float end = .52f * _ring;
+                AkariInk.Strap(_ringBackInk, _pts, 1.65f * w, w * end, .35f, Rose.WithA(a), MaskWine.WithA(end * a));
+                Vfx.SoftLine(_ringBackEdge, _pts, .12f * scale, .045f * scale * _ring, Rose.WithA(.21f * a));
+                AkariInk.Strap(_ringBackEdge, _pts, w, w * end, .4f, Sakura.WithA(.79f * a), Pink.WithA(end * a));
+                if (fire) DrawFire(centre, r, side, sweep, a, burst);
+            }
+
+            float orbit = r + .064f * scale;
+            int count = 2 + _phase;
+            for (int i = 0; i < count; i++)
+            {
+                float angle = 26f + _turn + i * 360f / count;
+                float span = 48f + 14f * _ring + 12f * burst;
+                _pts.Clear();
+                for (int j = 0; j <= 20; j++)
+                {
+                    float t = j * .05f;
+                    _pts.Add(centre + KMath.Dir(angle - span * t) * Mathf.Lerp(orbit, r, t * t));
+                }
+                AkariInk.Strap(_ringBackInk, _pts, .019f * scale, 0f, .6f, Rose.WithA(a), MaskWine.WithA(0f));
+                AkariInk.Strap(_ringBackEdge, _pts, .011f * scale, 0f, .8f, Pollen.WithA(a), Pink.WithA(.24f * a));
+                if (i == 0 || (fire && i == 2))
+                    Blossom(_pts[0], (i == 0 ? .105f : .074f) * scale, angle * 2f, a);
+                else
+                    Star(_pts[0], .096f * flicker * scale, .67f, a);
+                if (_phase >= 1)
+                    Petal(_pts[8], KMath.Dir(angle + 35f), .09f * scale, .55f, a);
+            }
+
+            // Requiem's outer lotus turns against the inner flowers. Each leaf opens
+            // on the heartbeat, with a longer pulse when the lilies are in bloom.
+            if (_sigil > .005f)
+            {
+                float beat = Beat(_t);
+                float outer = orbit + .088f * scale;
+                float alpha = a * _sigil;
+                for (int i = 0; i < 12; i++)
+                {
+                    Vector2 d = KMath.Dir(i * 30f - _turn);
+                    Vector2 mid = centre + d * outer;
+                    float len = (i % 3 == 0 ? .24f : .12f) * scale * (1f + .32f * beat + .35f * Halo);
+                    AkariInk.Shard(_ringBackInk, mid, d, len, len * .5f, Rose.WithA(alpha), VioletInk.WithA(alpha), Pink.WithA(alpha));
+                    AkariInk.Shard(_ringBackEdge, mid, d, len * .86f, len * .18f, Pollen.WithA(alpha), Pink.WithA(alpha), Rose.WithA(0f));
+                    _pts.Clear();
+                    for (int j = 0; j <= 8; j++)
+                        _pts.Add(centre + KMath.Rot(d, 3f + 3f * j) * (outer - .048f * scale * SinPos(j * Mathf.PI / 8f)));
+                    AkariInk.Line(_ringBackEdge, _pts, .007f * scale, Sakura.WithA(.72f * alpha), Pink.WithA(.33f * alpha));
+                }
+            }
+        }
+
+        // Opposing banks of flame curl up the arc. Tips peel out and fade as the next curl grows.
+        void DrawFire(Vector2 centre, float r, int side, float sweep, float a, float burst)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                float age = Mathf.Repeat(_fireTime + i * .38197f + side * .2f, 1f);
+                float life = Mathf.Sin(age * Mathf.PI);
+                float start = (i + 1.1f - .66f * age) * .105f * sweep;
+                float span = Mathf.Min(start, 17f + 16f * life);
+                float lift = r * (.08f + .13f * life + .08f * burst) * (i % 2 == 0 ? 1f : .65f);
+                _ringBackInk.Break();
+                _ringBackEdge.Break();
+                float alpha = a * life;
+                for (int j = 0; j <= 16; j++)
+                {
+                    float t = j / 16f;
+                    float curl = t * t + .36f * Mathf.Sin(6.28f * t + age * 3f) * Mathf.Sin(t * Mathf.PI);
+                    Vector2 radial = KMath.Dir(90f + side * (start - span * t));
+                    Vector2 at = centre + radial * (r + lift * curl);
+                    // Both edges grow out of the stroke. A notch on the leading edge breaks up the silhouette.
+                    float w = r * (.065f + .038f * life) * Mathf.Sin(t * Mathf.PI) * (1f - .68f * t);
+                    Vector2 outer = at + radial * (w * (1f + .38f * Mathf.Sin(12f * t + i)));
+                    Vector2 inner = at - radial * w;
+                    _ringBackInk.Add(inner, outer, Rose.WithA(alpha), Pink.WithA(alpha));
+                    _ringBackEdge.Add(inner, outer, Rose.WithA(.24f * alpha), Sakura.WithA(.66f * alpha));
+                }
+            }
+        }
+
+        void DrawSigil(Vector2 feet, float height, float burst)
+        {
+            float radius = Mathf.Min(.57f * _s, .55f * height) * _sigil * _collapse;
+            Vector2 centre = new(feet.x + _rear * .08f * _s, _groundY);
+            Color line = Color.Lerp(new Color(.65f, .46f, .75f), AkariFight.PhaseBase[3], burst)
+                .WithA(Mathf.Lerp(.25f, .75f, burst) * _vis * _sigil);
+            for (int ring = 0; ring < 2; ring++)
+            {
+                _pts.Clear();
+                for (int i = 0; i <= 72; i++) _pts.Add(Orb(centre, radius, .16f, 0f, 5f * i));
+                AkariInk.Line(_sigilInk, _pts, .004f, line, line);
+                radius *= .74f;
+            }
+        }
+
+        void DrawTendrils(Vector2 feet, float burst, Color main)
+        {
+            float knee = Mathf.Min(_f.rig.World(B.LegNL, Vector2.zero).y, _f.rig.World(B.LegFL, Vector2.zero).y);
+            float h = Mathf.Min(knee - _groundY - .04f, .5f * _s) * burst;
+            if (h <= .01f || !_f.Grounded) return;
+            float a = burst * _vis;
+            for (int k = 0; k < 4; k++)
+            {
+                _pts.Clear();
+                for (int i = 0; i <= 12; i++)
+                {
+                    float t = i / 12f;
+                    float x = .38f + k * .105f + .08f * t * Mathf.Sin(5f * t + k + _t * 5f);
+                    _pts.Add(new Vector2(feet.x + _rear * x * _s, _groundY + h * t * (.55f + .15f * k)));
+                }
+                AkariInk.Strap(_ringBackInk, _pts, .032f * _s, 0f, .3f, VioletInk.WithA(.86f * a), VioletInk.WithA(.5f * a));
+                AkariInk.Outline(_ringBackEdge, _pts, .032f * _s, 0f, .3f, .003f, main.WithA(.24f * a), main.WithA(0f));
+            }
         }
 
         static Vector2 Orb(Vector2 c, float r, float sq, float tiltDeg, float thDeg)
@@ -1063,56 +708,50 @@ namespace Kage
             return c + new Vector2(x * ct - y * st, x * st + y * ct);
         }
 
-        void Orbit(Vector2 C, float R, float sq, float tilt, float spin, int p, Color main, Color hi, Color dark, float a, float glow, bool primary)
+        void RitualOrbit(Vector2 C, float R, float sq, float tilt, float spin, Color main, Color hi, Color dark, float a, bool primary)
         {
-            // the band: its far half (sin > 0) behind her, its near half in front
+            // The two ornamented rings are reserved for the Requiem ritual.
             for (int half = 0; half < 2; half++)
             {
-                Ribbon ink = half == 0 ? _ringBackInk : _frontInk, edge = half == 0 ? _ringBackEdge : _front;
+                Ribbon ink = _ringBackInk, edge = _ringBackEdge;
                 float near = half == 0 ? 0.5f : 1f;
                 _pts.Clear();
                 for (int i = 0; i <= 30; i++) _pts.Add(Orb(C, R, sq, tilt, half * 180f + 180f * i / 30f));
-                if (p == 1)
-                    AkariInk.Line(edge, _pts, 0.006f * _s, main.WithA(0.75f * near * glow * a), main.WithA(0.75f * near * glow * a));
-                else
-                {
-                    float bw = 0.028f * _s;
-                    Color band = Color.Lerp(AkariInk.Ink, dark, 0.45f).WithA((half == 0 ? 0.6f : 0.82f) * a);
-                    AkariInk.Line(ink, _pts, bw, band, band);
-                    AkariInk.Outline(edge, _pts, bw, bw, 0f, 0.0045f * _s, main.WithA(0.85f * near * glow * a), main.WithA(0.85f * near * glow * a));
-                }
+                float bw = 0.028f * _s;
+                Color band = Color.Lerp(AkariInk.Ink, dark, 0.45f).WithA((half == 0 ? 0.6f : 0.82f) * a);
+                AkariInk.Line(ink, _pts, bw, band, band);
+                AkariInk.Outline(edge, _pts, bw, bw, 0f, 0.0045f * _s, main.WithA(0.85f * near * a), main.WithA(0.85f * near * a));
             }
-            // what rides it: II blade petals, III thorns turned outward and a few blades between them
-            int thorns = p >= 2 ? (primary ? 14 : 10) : 0, blades = p == 1 ? 8 : primary ? 5 : 0;
+            int thorns = primary ? 14 : 10, blades = primary ? 5 : 0;
             for (int k = 0; k < thorns; k++)
             {
                 float th = spin + k * 360f / thorns;
-                bool front = Mathf.Sin(th * Mathf.Deg2Rad) < 0f;
                 Vector2 at = Orb(C, R, sq, tilt, th);
                 Vector2 rad = at - C;
                 rad = rad.sqrMagnitude > 1e-8f ? rad.normalized : Vector2.up;
                 float len = (k % 2 == 0 ? 0.19f : 0.11f) * _s * (1f + 0.5f * _flare);
-                float fa = (front ? 1f : 0.6f) * a;
-                AkariInk.Shard(front ? _frontInk : _ringBackInk, at + rad * (len * 0.35f), rad, len, 0.05f * _s, dark.WithA(fa), AkariInk.Ink.WithA(fa), AkariInk.Ink.WithA(fa));
-                AkariInk.Shard(front ? _front : _ringBackEdge, at + rad * (len * 0.72f), rad, len * 0.4f, 0.016f * _s, Color.Lerp(hi, Color.white, 0.4f).WithA(fa * glow),
-                    main.WithA(fa * glow), main.WithA(0f));
+                float fa = (.8f - .2f * Mathf.Sin(th * Mathf.Deg2Rad)) * a;
+                AkariInk.Shard(_ringBackInk, at + rad * (len * 0.35f), rad, len, 0.05f * _s, dark.WithA(fa), AkariInk.Ink.WithA(fa), AkariInk.Ink.WithA(fa));
+                AkariInk.Shard(_ringBackEdge, at + rad * (len * 0.72f), rad, len * 0.4f, 0.016f * _s, Color.Lerp(hi, Color.white, 0.4f).WithA(fa),
+                    main.WithA(fa), main.WithA(0f));
             }
             for (int k = 0; k < blades; k++)
             {
                 float th = spin * 1.6f + k * 360f / blades + 20f;
-                bool front = Mathf.Sin(th * Mathf.Deg2Rad) < 0f;
                 Vector2 at = Orb(C, R, sq, tilt, th), ahead = Orb(C, R, sq, tilt, th + 4f);
-                float fa = (front ? 0.95f : 0.45f) * a;
+                float near = .5f - .5f * Mathf.Sin(th * Mathf.Deg2Rad);
+                float fa = (.45f + .5f * near) * a;
                 Color tip = Color.Lerp(hi, Color.white, 0.35f);
-                AkariInk.Shard(front ? _frontInk : _ringBackInk, at, ahead - at, 0.15f * _s, 0.045f * _s, tip.WithA(fa), (front ? main : dark).WithA(fa), dark.WithA(fa));
+                AkariInk.Shard(_ringBackInk, at, ahead - at, 0.15f * _s, 0.045f * _s, tip.WithA(fa), Color.Lerp(dark, main, near).WithA(fa), dark.WithA(fa));
             }
-            if (primary && p >= 3) Lilies(C, R, sq, tilt, spin, main, hi);
+            if (primary) Lilies(C, R, sq, tilt, spin, main, hi);
         }
 
         /// <summary>The Requiem's spider lilies round the ring: they unfold after the ritual pull and fall as petals when it ends.</summary>
         void Lilies(Vector2 C, float R, float sq, float tilt, float spin, Color main, Color hi)
         {
-            float open = _haloOn ? KMath.Apply(Ease.OutCubic, _halo) : _haloFall >= 0f ? 1f - KMath.Apply(Ease.InQuad, Mathf.Clamp01(_haloFall)) : 0f;
+            float open = KMath.Apply(Ease.OutCubic, _halo);
+            if (!_haloOn) open *= 1f - KMath.Apply(Ease.InQuad, Mathf.Clamp01(_haloFall));
             if (open <= 0.01f) return;
             float fade = _haloFall >= 0f ? 1f - Mathf.Clamp01(_haloFall) : 1f;
             var v = Vfx.I;
@@ -1120,11 +759,13 @@ namespace Kage
             for (int k = 0; k < 6; k++)
             {
                 float th = spin * 0.4f + k * 60f + 30f;
-                bool front = Mathf.Sin(th * Mathf.Deg2Rad) < 0f;
                 Vector2 c = Orb(C, R, sq, tilt, th);
-                float fa = (front ? 1f : 0.7f) * _alive * fade;
-                AkariInk.SpiderLily(front ? _frontInk : _ringBackInk, front ? _front : _ringBackEdge, c, 0.42f * _s, open, 8f * Mathf.Sin(_t * 0.9f + k),
+                float fa = (.85f - .15f * Mathf.Sin(th * Mathf.Deg2Rad)) * _vis * fade;
+                AkariInk.SpiderLily(_ringBackInk, _ringBackEdge, c, .36f * _s * _collapse, open, 8f * Mathf.Sin(_t * 0.9f + k),
                     AkariInk.Ink.WithA(0.94f * fa), main.WithA(0.9f * fa), Color.Lerp(hi, Color.white, 0.4f).WithA(fa), _tmp);
+                float core = .085f * _s * _collapse * open;
+                Vfx.SoftBlob(_ringBackEdge, c, core, core, Pink.WithA(.8f * fa), 0f, 10);
+                AkariInk.Shard(_ringBackEdge, c, Vector2.up, core, core * .55f, main.WithA(fa), Pollen.WithA(fa), main.WithA(fa));
                 if (drop)
                     for (int i = 0; i < 3; i++)
                         v.Petal(c + Random.insideUnitCircle * 0.15f, new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(-0.5f, -0.15f)), 0.05f, 1.5f);
@@ -1132,69 +773,26 @@ namespace Kage
             if (drop) _haloPetals = true;
         }
 
-        /// <summary>
-        /// III on: a great sigil circle standing behind her whole body, boots to crown inside it: two thin lit circles with an ink band between,
-        /// ticks, a dashed ring turning the other way, thorns pointing in at her; it beats with the abyss. A shift opens it out of her.
-        /// </summary>
-        void DrawSigil(Vector2 feet, Vector2 head, Color main, Color hi, int p)
-        {
-            float open = _sigil * (_shiftT >= 0f && _shiftTo >= 2 ? KMath.Apply(Ease.OutBack, Mathf.Clamp01((_shiftT - 0.3f) / 0.7f)) : 1f);
-            float a = _vis * Mathf.Clamp01(open) * (p >= 3 ? 0.7f + 0.3f * Halo : 0.6f);
-            if (a <= 0.003f || open <= 0.01f) return;
-            float beat = Beat(_t);
-            float glow = Mathf.Min(1.4f, _bright) * (0.7f + 0.5f * beat);
-            Vector2 floor = new(feet.x, _groundY);
-            Vector2 C = K(Vector2.Lerp(floor, head, 0.52f));
-            float R = (Vector2.Distance(floor, head) * 0.6f + 0.1f * _s) * open * (p >= 3 ? 1.1f : 1f) * (1f + 0.05f * _flare) * _size;
-            if (R <= 0.01f) return;
-            Color lit = main.WithA(0.6f * a * glow);
-            CircleBand(_ringBackInk, C, R * 0.9f, R, AkariInk.Ink.WithA(0.42f * a));
-            CircleBand(_ringBackEdge, C, R, R + 0.009f * _s, lit);
-            CircleBand(_ringBackEdge, C, R * 0.9f - 0.006f * _s, R * 0.9f, lit.WithA(lit.a * 0.7f));
-            float turn = _t * 12f;
-            for (int k = 0; k < 36; k++)
-            {
-                Vector2 d = KMath.Dir(turn + k * 10f);
-                float r1 = k % 3 == 0 ? 0.985f : 0.945f;
-                AkariInk.Segment(_ringBackEdge, C + d * (R * 0.91f), C + d * (R * r1), 0.0035f * _s, lit, lit);
-            }
-            AkariInk.DashedRing(_ringBackEdge, C, R * 0.8f, R * 0.8f, 0.006f * _s, main.WithA(0.45f * a * glow), 24, 0.5f, -turn * 2.5f);
-            for (int k = 0; k < 8; k++)
-            {
-                Vector2 d = KMath.Dir(-turn * 1.5f + k * 45f);
-                float len = (0.2f + 0.06f * beat) * _s;
-                AkariInk.Shard(_ringBackInk, C + d * (R * 0.86f - len * 0.4f), -d, len, 0.045f * _s, AkariInk.Ink.WithA(0.85f * a), AkariInk.Ink.WithA(0.7f * a),
-                    AkariInk.Ink.WithA(0.7f * a));
-                AkariInk.Shard(_ringBackEdge, C + d * (R * 0.86f - len * 0.75f), -d, len * 0.35f, 0.012f * _s, hi.WithA(0.8f * a * glow), main.WithA(0.5f * a * glow),
-                    main.WithA(0f));
-            }
-        }
-
-        // In II a pair of eyes hints at the mask during a wind-up. In III it rises out of
-        // the sigil. Its lids pinch on anticipation, then its jaws open with the fan snap.
-        void DrawMask(Vector2 head, Color main, Color hi, float surge)
+        // A cast in II still hints at the eyes. The full apparition belongs to III and IV.
+        void DrawMask(Vector2 crown, float height, float surge)
         {
             float release = Mathf.Clamp01(Mathf.Max(_flare, _pulse));
-            float reveal = _phase == 1 ? _ring * Mathf.Max(_pull, Mathf.Max(release, surge)) * .72f : _anger;
-            if (_shiftT >= 0f && _shiftTo >= 2) reveal *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.22f, .76f, _shiftT));
+            float wake = Mathf.Max(release, Mathf.Max(surge, Halo));
+            float charge = _heavyWindup && _flare <= 0f ? Mathf.Clamp01(_pull * 1.1f) : 0f;
+            float reveal = _phase == 1 ? _ring * Mathf.Max(_pull, wake) * .72f
+                : _anger * Mathf.Lerp(.58f, 1f, Mathf.Max(charge, wake));
             float a = _vis * reveal;
             if (a < .01f) return;
+
             float beat = Beat(_t), breath = Mathf.Sin(_t * 2.8f);
-            float wake = Mathf.Clamp01(release + .6f * Halo + .35f * surge);
-            float size = _s * _collapse * (.78f + .22f * reveal + .18f * Halo + .09f * wake);
-            Vector2 anchor = EyeAt(_f, out var e) ? e : head;
-            Vector2 centre = anchor + new Vector2(-.14f * _face - Mathf.Clamp(_vel.x * .026f, -.16f, .16f),
-                .57f + .32f * reveal + .05f * breath + .12f * _pull + .13f * Halo + .08f * wake) * _s * _collapse;
-            Color ink = AkariInk.Ink.WithA(a * (.73f + .23f * wake));
-            Color wine = Color.Lerp(AkariInk.Ink, main, .34f).WithA(.8f * a);
-            Color rim = main.WithA(a * (.38f + .38f * wake + .12f * beat));
-            Color hot = hi.WithA(a * (.66f + .34f * wake));
-            // In II the eyes have no mask behind them to separate them from the sky.
-            if (_phase == 1)
-            {
-                rim.a *= 1.55f;
-                hot.a *= 1.35f;
-            }
+            float size = Mathf.Min(.36f * _s, .22f * height) * _collapse;
+            // Keep the mask close to the crown so its horns fit in the normal duel view.
+            float clearance = .94f + .14f * _anger + .08f * _sigil;
+            Vector2 centre = crown + Vector2.up * ((clearance + .022f * breath) * _s * _collapse);
+            Color ink = VioletInk.WithA(a);
+            Color wine = MaskWine.WithA(.8f * a);
+            Color rim = new Color(.76f, .34f, .76f, .54f * a);
+            Color hot = new Color(.94f, .58f, .81f, .56f * a);
             float gape = .05f + .12f * wake + .025f * beat;
             for (int side = -1; side <= 1; side += 2)
             {
@@ -1208,14 +806,14 @@ namespace Kage
                         for (int i = 0; i <= 14; i++)
                         {
                             float t = i / 14f, curl = Mathf.Sin(5.6f * t + _t * 3f + side + j * 1.6f);
-                            float spread = (.41f + .2f * j + .26f * wake - .2f * _pull) * Mathf.Sin(t * 2.4f);
-                            _pts.Add(P(.38f + spread + .16f * t * curl, .09f + .18f * Mathf.Sin(t * 4f) - t * (1.15f - .44f * j)));
+                            float spread = (.30f + .14f * j + .15f * wake - .10f * _pull) * Mathf.Sin(t * 2.4f);
+                            _pts.Add(P(.38f + spread + .10f * t * curl, .09f + .09f * Mathf.Sin(t * 4f) - t * (.575f - .22f * j)));
                         }
                         float w = size * (.126f - .05f * j);
                         AkariInk.Strap(_maskInk, _pts, w, 0, .86f, ink, ink.WithA(.45f * a));
                         AkariInk.Outline(_maskLight, _pts, w, 0, .86f, .008f * size, rim, rim.WithA(0));
                         Vector2 barb = _pts[6], along = (_pts[7] - _pts[5]).normalized;
-                        Vector2 hook = barb + (along * .22f + new Vector2(side * .16f, .06f)) * size;
+                        Vector2 hook = barb + (along * .12f + new Vector2(side * .08f, .03f)) * size;
                         _maskInk.AddTriangle(barb, _pts[4], hook, ink, ink, wine);
                         AkariInk.Segment(_maskLight, _pts[4], hook, .008f * size, rim.WithA(0), rim);
                     }
@@ -1236,7 +834,7 @@ namespace Kage
                     }
                     AkariInk.Strap(_maskInk, _pts, .136f * size, 0, .28f, ink, wine);
                     AkariInk.Outline(_maskLight, _pts, .136f * size, 0, .28f, .008f * size, rim.WithA(0), rim);
-                    AkariInk.Strap(_maskLight, _pts, .036f * size, 0, .8f, rim.WithA(0), hot);
+                    AkariInk.Strap(_maskLight, _pts, .008f * size, 0, .8f, rim.WithA(0), hot);
                     _maskInk.AddTriangle(P(.18f, -.16f), P(.54f, -.06f), P(.29f, -.33f), wine, ink, ink);
                     AkariInk.Segment(_maskLight, P(.16f, -.19f), P(.51f, -.07f), .009f * size, rim, rim.WithA(0));
                     _maskLight.AddTriangle(P(.16f, -.19f), P(.26f, -.16f), P(.17f, -.29f - gape), rim, rim, hot);
@@ -1278,90 +876,10 @@ namespace Kage
             }
         }
 
-        /// <summary>A flat circular band from <paramref name="r0"/> to <paramref name="r1"/> (a standing sigil's ring, not a floor ellipse).</summary>
-        static void CircleBand(Ribbon rib, Vector2 c, float r0, float r1, Color col)
-        {
-            if (col.a <= 0.003f || r1 <= 0f) return;
-            const int seg = 64;
-            rib.Break();
-            for (int i = 0; i <= seg; i++)
-            {
-                Vector2 d = KMath.Dir(i * 360f / seg);
-                rib.Add(c + d * r1, c + d * Mathf.Max(0f, r0), col, col);
-            }
-            rib.Break();
-        }
-
-        /// <summary>
-        /// III on: the abyss under her. An ink pool spreads round her feet, crimson veins crack out across it and beat like a heart, and four
-        /// thorned ink tendrils writhe up out of it beside her and curl in toward her (behind her, so they never cover her or Kage).
-        /// </summary>
-        void DrawAbyss(Vector2 feet, Color main, Color hi, Color dark, int p)
-        {
-            float open = _abyss * (_shiftT >= 0f && _shiftTo >= 2 ? KMath.Apply(Ease.OutCubic, Mathf.Clamp01((_shiftT - 0.2f) / 0.5f)) : 1f);
-            float a = _alive * (1f - 0.6f * _hide) * open * (_dim > 0f ? 0.5f : 1f);
-            if (a <= 0.003f) return;
-            Vector2 g = new(feet.x, _groundY + 0.01f);
-            float R = (p >= 3 ? 1.3f : 1.05f) * _s * open;
-            float beat = Beat(_t);
-            AkariInk.Disc(_pool, g, R, R * 0.17f, AkariInk.Ink.WithA(0.72f * a), AkariInk.Ink.WithA(0f), 36);
-            AkariInk.Disc(_pool, g, R * 0.6f, R * 0.1f, Color.Lerp(AkariInk.Ink, dark, 0.5f).WithA(0.5f * a), AkariInk.Ink.WithA(0f), 28);
-            // the veins: jagged cracks across the pool, lit by the beat from the centre out
-            for (int k = 0; k < 9; k++)
-            {
-                float ang = (k * 40f + 13f * Mathf.Sin(k * 2.1f)) * Mathf.Deg2Rad;
-                float reach = R * (0.8f + 0.3f * Hash(k, 9));
-                _pts.Clear();
-                for (int i = 0; i <= 6; i++)
-                {
-                    float q = i / 6f;
-                    float rr = Mathf.Lerp(0.18f * R, reach, q);
-                    float jit = (Hash(k, i) - 0.5f) * 0.14f * R * q;
-                    float aa = ang + jit / Mathf.Max(0.1f, rr);
-                    _pts.Add(g + new Vector2(Mathf.Cos(aa) * rr, Mathf.Sin(aa) * rr * 0.17f));
-                }
-                Color c0 = Color.Lerp(main, hi, beat * 0.5f).WithA((0.35f + 0.65f * beat) * a), c1 = main.WithA(0.15f * a);
-                AkariInk.Strap(_veins, _pts, 0.008f * _s * (1f + 0.6f * beat), 0.002f * _s, 0f, c0, c1);
-            }
-            // the tendrils: two behind her back, two on her far side of the front, writhing up and curling in
-            for (int k = 0; k < 4; k++)
-            {
-                float side = k % 2 == 0 ? -_face : _face;
-                float x0 = feet.x + side * (k < 2 ? 0.62f : 0.95f) * _s * open;
-                float H = (k < 2 ? 0.66f : 0.9f) * _s * open * (1f + 0.25f * _flare + 0.15f * _pulse) * (0.88f + 0.12f * Mathf.Sin(_t * 1.3f + k * 2f));
-                if (H < 0.03f) continue;
-                _pts.Clear();
-                for (int i = 0; i <= 12; i++)
-                {
-                    float q = i / 12f;
-                    float curl = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.6f, 1f, q));
-                    float x = x0 + side * 0.12f * q * q * _s + Mathf.Sin(_t * 2.4f + k * 1.9f + q * 5.5f) * 0.07f * q * _s - side * curl * 0.22f * _s;
-                    float y = g.y + H * q - curl * curl * 0.06f * _s;
-                    _pts.Add(new Vector2(x, y));
-                }
-                float w = 0.05f * _s;
-                AkariInk.Strap(_ringBackInk, _pts, w, w * 0.06f, 0.2f, AkariInk.Ink.WithA(0.95f * a), AkariInk.Ink.WithA(0.9f * a));
-                AkariInk.Outline(_ringBackEdge, _pts, w, w * 0.06f, 0.2f, 0.004f * _s, dark.WithA(0.3f * a), main.WithA((0.55f + 0.4f * beat) * a));
-                for (int i = 3; i < 11; i += 3)
-                {
-                    Vector2 at = _pts[i], along = _pts[i + 1] - _pts[i - 1];
-                    Vector2 n = new Vector2(-along.y, along.x).normalized * (i % 2 == 0 ? 1f : -1f);
-                    AkariInk.Shard(_ringBackInk, at + n * (w * 0.8f), n + along.normalized * 0.6f, 0.07f * _s, 0.022f * _s, AkariInk.Ink.WithA(a), AkariInk.Ink.WithA(a), AkariInk.Ink.WithA(a));
-                }
-            }
-        }
-
-        /// <summary>A fixed 0..1 number for (k, i): the veins' shape, the same every frame.</summary>
-        static float Hash(int k, int i)
-        {
-            float x = Mathf.Sin(k * 127.1f + i * 311.7f) * 43758.5453f;
-            return x - Mathf.Floor(x);
-        }
-
         /// <summary>III: a small cluster of pale petals turning slowly at her feet (the real Akari's mark; the copies have none).</summary>
         void DrawFeetPetals(Vector2 feet, Color hi)
         {
-            float a = _alive * (1f - 0.7f * _hide);
+            float a = _vis;
             if (a <= 0.003f) return;
             Color pale = Color.Lerp(hi, Vfx.AkariIvory, 0.45f);
             for (int i = 0; i < 7; i++)
@@ -1395,7 +913,8 @@ namespace Kage
             Vector2 fwd = new(_face, 0f), up = Vector2.up;
             bool req = p >= 3;
             Color red = Color.Lerp(AkariFight.PhaseEye[p], new Color(1f, 0.06f, 0.22f), 0.55f);
-            float hot = a * (0.9f + 0.6f * _pull + 0.7f * _flare + 0.12f * Mathf.Sin(_t * 23f));
+            float heat = Mathf.Max(Mathf.Max(_pull, _flare), Mathf.Max(_pulse, Halo));
+            float hot = a * (.45f + 1.05f * heat + .09f * Mathf.Sin(_t * 23f));
 
             // the brow: a dark wedge over the eye, low at its front end (toward her nose), the shape that reads as a glare
             _pts.Clear();
@@ -1429,7 +948,7 @@ namespace Kage
             Vfx.SoftBlob(_eyeGlow, E, 2.4f * ew, 1.3f * ew, red.WithA(0.45f * hot), 0.1f, 14);
 
             // the glare: a thin streak through the eye, longest toward her front
-            float sl = (4f + 3f * (req ? 1f : 0f) + 4f * _flare + 2f * _pull) * ew;
+            float sl = (2f + (req ? 5f : 3f) * heat + 4f * _flare + 2f * _pull) * ew;
             GlareArm(E, fwd, sl, 0.12f * ew, red, hot);
             GlareArm(E, -fwd, sl * 0.6f, 0.1f * ew, red, hot);
 
@@ -1475,49 +994,15 @@ namespace Kage
             v.Bolt(chest, tip, 0.024f * _s, 0.16f, main, AkariInk.Ink, 2.4f, 0.5f, 9, -1f, 1, false, Vfx.Order + 50, 1f, 0.6f);
         }
 
-        /// <summary>Embers rising directly off her silhouette boundary edges: a few in I, a rising stream by the Requiem; none while hidden.</summary>
-        void Embers(Vfx v, Color main, Color hi, float dt, int p)
-        {
-            if (_vis < 0.5f || dt <= 0f) return;
-            float rate = (p == 0 ? 2.5f : p == 1 ? 5f : p == 2 ? 7.5f : 10f) * (1f + 1.5f * _flare + _pulse) * (_dim > 0f ? 0.2f : 1f);
-            _emberAcc += rate * dt;
-            while (_emberAcc >= 1f)
-            {
-                _emberAcc -= 1f;
-                Vector2 at;
-                if (_tongues != null && _tongues.Length > 0 && _layers.Count > 0)
-                {
-                    var tg = _tongues[Random.Range(0, _tongues.Length)];
-                    if (tg.vA < 0 || tg.part >= _layers.Count) continue;
-                    var vl = _vertLists[tg.part];
-                    if (vl.Count == 0 || tg.vA >= vl.Count || tg.vB >= vl.Count) continue;
-                    var tr = _layers[tg.part].transform;
-                    at = Vector2.Lerp(tr.TransformPoint(vl[tg.vA]), tr.TransformPoint(vl[tg.vB]), Random.value);
-                }
-                else
-                {
-                    if (_ells.Count == 0) break;
-                    var e = _ells[Random.Range(0, _ells.Count)];
-                    if (e.rx <= 0.001f) continue;
-                    Vector2 rim = Random.insideUnitCircle.normalized;
-                    at = e.c + new Vector2(rim.x * e.rx, rim.y * e.ry) * Random.Range(0.75f, 1.0f);
-                }
-                v.Embers(at, new Vector2(-_face * Random.Range(0.05f, 0.3f), Random.Range(0.4f, 0.9f)) - _vel * 0.1f, Random.value < 0.28f ? hi : main,
-                    Random.Range(0.018f, 0.032f), Random.Range(0.65f, 1.15f));
-            }
-        }
-
         void Release()
         {
-            ClearSilhouetteCopies();
-            _silBuilt = false;
             foreach (var r in _all)
                 if (r != null && r.mesh != null) DestroyNow(r.mesh);
             _all = System.Array.Empty<Ribbon>();
             if (_root != null) DestroyNow(_root);
             _root = null;
-            _shadow = _pool = _veins = _dreadInk = _maskInk = _maskLight = _ringBackInk = _ringBackEdge = _mantleInk = _mantle =
-                _flameOuterInk = _flame = _flameInk = _flameCore = _feet = _frontInk = _front = _eyeInk = _eyeGlow = null;
+            _sigilInk = _dreadInk = _maskInk = _maskLight = _ringBackInk = _ringBackEdge = _mantleInk = _mantle =
+                _feet = _eyeInk = _eyeGlow = null;
         }
 
         static void DestroyNow(Object o)

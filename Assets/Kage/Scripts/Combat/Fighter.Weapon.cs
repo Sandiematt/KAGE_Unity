@@ -194,8 +194,10 @@ namespace Kage
             // handed its family's reference weapon (a Footman's "kagetsu") and must keep fighting exactly as its family does.
             Style = chosen && isPlayer ? WeaponStyles.Of(weaponId) : null;
             ResetStyleState();
-            moves = (ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets()).Get(fam.id, Style);
+            var buttons = weaponId == "iwakudaki" && input is AIInputSource ai && ai.UsesPatterns ? WeaponStyles.Of(weaponId) : Style;
+            moves = (ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets()).Get(fam.id, buttons);
             SetBlade();
+            _strikeReach.Clear();
             fam.visual?.Attach(rig, weaponId);
             if (_trailBlade is MotionTrail bladeTrail)
             {

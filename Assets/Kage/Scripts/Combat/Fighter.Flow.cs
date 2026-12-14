@@ -7,8 +7,7 @@ namespace Kage
     /// Numbers are in Resources/Tuning/flow.json (<see cref="CombatFlowTuning"/>).
     /// <list type="bullet">
     /// <item><b>Recovery cancels.</b> Once a ground move's last action is over (its blows, throws, hazards, its sheathing) and one of its
-    /// blows landed or was guarded, a dash press cancels the rest of the recovery; if one landed, Guard does too. A whiffed move
-    /// recovers in full. Hit-and-run: strike, dash out. Rushdown: keep the guard busy without eating every punish.</item>
+    /// blows landed, Dash or Guard cancels the rest of recovery. The original rules allow a dash on block too.</item>
     /// <item><b>The whiff punish.</b> A clean melee blow on a fighter recovering from a move that touched nothing deals
     /// <see cref="CombatFlowTuning.whiffPunishDamageMul"/>, reels it longer and calls "PUNISH". Only Kage scores it unless
     /// <see cref="CombatFlowTuning.foesPunishWhiffs"/>. Spacing and baiting pay.</item>
@@ -82,11 +81,10 @@ namespace Kage
             if (!_moveContact || !Grounded || m.airborne || m.isThrow || m.then != null || _victim != null) return false;
             if (m.hits.Count == 0 || moveFrame <= LastActionFrame(m)) return false;
             var t = FlowT;
-            if (t.dashCancelOnContact && _dashBuf <= 4 && _dashCool <= 0)
+            if (t.dashCancelOnContact && (!FairT.hitOnlyDashCancel || moveHit) && TakeDash(fwd, out int dir))
             {
-                _dashBuf = 99;
-                PlayCancel(fwd < 0 ? -facing : facing);
-                StartDash(fwd < 0 ? -1 : 1, false);
+                PlayCancel(dir * facing);
+                StartDash(dir, false);
                 return true;
             }
             if (t.guardCancelOnHit && moveHit && _guardHeld)

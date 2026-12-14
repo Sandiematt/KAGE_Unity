@@ -21,10 +21,12 @@ namespace Kage
         public int FramesSinceGuardPress => _sinceGuardPress;
 
         /// <summary>
-        /// The fighter is in its guard: on the ground, in a neutral state or in blockstun, with Guard held. A hit
+        /// The fighter is in its guard: on the ground, in neutral, blockstun or a guardable landing/skid, with Guard held. A hit
         /// that reaches it is blocked by the level rules (<see cref="GuardBlocks"/>).
         /// </summary>
-        public bool IsGuarding => _guardHeld && Grounded && state is FState.Idle or FState.Walk or FState.Crouch or FState.Blockstun;
+        public bool IsGuarding => _guardHeld && Grounded &&
+            (state is FState.Idle or FState.Walk or FState.Crouch or FState.Blockstun ||
+             (FairT.guardInRecovery && state is FState.Land or FState.Skid));
 
         /// <summary>The guard is low (Guard with Down).</summary>
         public bool LowGuard => _crouchHeld;
@@ -72,7 +74,7 @@ namespace Kage
             var want = inp.dy < 0 ? FState.Crouch : FState.Idle;
             if (state != want) SetState(want);
             Vector2 v = rb.linearVelocity;
-            v.x = Mathf.MoveTowards(v.x, 0f, GroundDecel * Time.fixedDeltaTime);
+            v.x = Mathf.MoveTowards(v.x, 0f, MotionT.groundDecel * Time.fixedDeltaTime);
             rb.linearVelocity = v;
             return true;
         }
@@ -103,8 +105,8 @@ namespace Kage
             if (!IsGuarding || w.unguardable || !GuardBlocks(w.level, _crouchHeld)) return false;     // unguardable: only a parry stops it (Raikon's iaijutsu)
             var t = Tuning.Get<GuardTuning>();
             SetState(FState.Blockstun);
-            _stun = Mathf.Max(t.minBlockstun, Mathf.RoundToInt(w.stun * t.blockstunFactor));
-            Knock(new Vector2(KnockVelocity(new Vector2(info.kb.x * 0.55f + Mathf.Sign(info.kb.x) * 0.8f, 0f)).x, rb.linearVelocity.y));
+            _stun = MatchRecovery(info, Mathf.Max(t.minBlockstun, Mathf.RoundToInt(w.stun * t.blockstunFactor)));
+            Knock(new Vector2(KnockVelocity(new Vector2(info.kb.x * t.blockPushScale + Mathf.Sign(info.kb.x) * t.blockPushBase, 0f)).x, rb.linearVelocity.y));
             health = Mathf.Max(Mathf.Max(1f, healthFloor), health - (w.sword ? Mathf.Ceil(info.dmg * t.chipFactor) : 0f));
             rig.Flash(new Color(0.85f, 0.9f, 1f), 0.35f);
             rig.Impulse(new Vector2(-facing * (w.heavy ? 4.8f : 2.6f), 1.0f), 1.15f);

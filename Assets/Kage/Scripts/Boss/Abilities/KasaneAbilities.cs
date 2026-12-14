@@ -1,5 +1,6 @@
 using Kage.Rules;
 using UnityEngine;
+using static Kage.BossAbility;
 
 namespace Kage
 {
@@ -18,23 +19,31 @@ namespace Kage
 
         static Pose Cut(float angle) => Reach().HandF(0.56f, 1.12f).HandN(-0.05f, 1.06f).Blade(angle);
 
-        static int Frames(double seconds) => Mathf.RoundToInt((float)(seconds * 60));
-        static float Metres(double px) => (float)JsUnits.PxToMetres(px);
-        static int Damage(double js) => Mathf.RoundToInt((float)js * GaranAbilities.UnityPerJsDamage);
-
         // Contact is the combat look's (KasaneLook); the named contact cues stay registered and draw nothing.
         static void Quiet(Vector2 pos, in CueArgs args) { }
+
+        /// <summary>The sickle's effects (docs/act2-subbosses-vfx.md, "Kasane"): Ledger Fang's two glints and arcs, the hook's arc, Ledger Step's smoke.</summary>
+        public const string FangCue = "ledgerFang.sickle", HookCue = "kasane.overheadHook.sickle";
+        public const string StepLeaveCue = "ledgerStep.leave", StepReturnCue = "ledgerStep.return";
+
+        static void RegisterCues()
+        {
+            EffectCues.Register(FangCue, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneLedgerFang(args.owner));
+            EffectCues.Register(HookCue, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneSickleCuts(args.owner));
+            EffectCues.Register(StepLeaveCue, (Vector2 pos, in CueArgs args) =>
+            {
+                Vfx.I?.KasaneStepSmoke(args.owner, pos);
+                Vfx.I?.KasaneSickleCuts(args.owner);
+            });
+            EffectCues.Register(StepReturnCue, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneStepSmoke(args.owner, pos));
+        }
 
         static void RegisterMove(MoveDef move, int contact, double cd, double near, double far, double chance)
         {
             string cue = move.id + ".contact";
             EffectCues.Register(cue, Quiet);
             move.Cue(contact, cue, sound: false);
-            AbilityCatalog.Register(new AbilityDef
-            {
-                id = move.id, move = move, cooldownFrames = Frames(cd),
-                range = new Vector2(Metres(near), Metres(far)), chance = (float)chance,
-            });
+            Reg(move.id, move, cd, Metres(near), Metres(far), (float)chance);
         }
 
         /// <summary>The two throws use the same weight trajectory at release. Only the full ledger cast buys a critical.</summary>
@@ -53,7 +62,7 @@ namespace Kage
                 .Chain(release, 2.8f, 0f, spinDeg: turn, e: Ease.OutExpo)
                 .Chain(release + 4, 2.8f, -4f, spinDeg: turn)
                 .Chain(release + 14, 0f, -30f, spinDeg: turn)
-                .Hit(release, release + 4, Blade, full ? Damage(8) : 4, HitLevel.Mid, Vector2.zero,
+                .Hit(release, release + 4, Blade, full ? Dmg(8) : 4, HitLevel.Mid, Vector2.zero,
                     stun: full ? 42 : 30, radius: 0.13f, postureMul: full ? 1.9f : 1f)
                 .ChainWhip(0.36f).Vector(StrikeVector.Thrust).Sword();
             var reap = new MoveDef(full ? Reap : "kasane.flickReap", "Sickle Reap", 42)
@@ -101,9 +110,10 @@ namespace Kage
                 .Key(cut + 32, Ready(), Ease.InOutQuad)
                 .Move(cut - 10, cut + 2, Metres(js.Dash))
                 .Move(cut + 6, cut + 12, Metres(js.Dash))
-                .Hit(cut, cut + 4, Blade, Damage(js.DmgRange[0]), HitLevel.Mid, Vector2.zero, stun: 18)
-                .Hit(cut + 12, cut + 16, Blade, Damage(js.DmgRange[1]), HitLevel.Mid, new Vector2(2f, 0.4f))
-                .Cue(6, RaikonAscendant.EyeCue, false).Cue(cut - 10, RaikonAscendant.EyeCue, false).Sword();
+                .Hit(cut, cut + 4, Blade, Dmg(js.DmgRange[0]), HitLevel.Mid, Vector2.zero, stun: 18)
+                .Hit(cut + 12, cut + 16, Blade, Dmg(js.DmgRange[1]), HitLevel.Mid, new Vector2(2f, 0.4f))
+                .Cue(6, RaikonAscendant.EyeCue, false).Cue(cut - 10, RaikonAscendant.EyeCue, false)
+                .Cue(1, FangCue, sound: false).Sword();
         }
 
         static MoveDef LedgerStep(JsBossAbility js)
@@ -118,13 +128,15 @@ namespace Kage
                 .Vault(step, step + 8, Metres(js.Dist), 0.06f, 0.5f, 0.25f)
                 .NoPush(step, step + 8).Invuln(step, step + 8)
                 .Move(step + 10, step + 16, 3.5f)
-                .Hit(step + 16, step + 21, Blade, Damage(js.Dmg), HitLevel.Mid, new Vector2(2f, 0.2f))
-                .Cue(7, RaikonAscendant.EyeCue, false).Sword();
+                .Hit(step + 16, step + 21, Blade, Dmg(js.Dmg), HitLevel.Mid, new Vector2(2f, 0.2f))
+                .Cue(7, RaikonAscendant.EyeCue, false)
+                .Cue(step, StepLeaveCue, sound: false).Cue(step + 8, StepReturnCue, sound: false).Sword();
         }
 
         /// <summary>Registers both JS variants, the two weight casts and the overhead guard test, with rung-four strings.</summary>
         public static void Register()
         {
+            RegisterCues();
             RegisterMove(Cast(true), 30, 5.5, 150, 350, 0.7);
             RegisterMove(Cast(false), 16, 3, 140, 340, 0.45);
             var hook = new MoveDef(Hook, "Overhead Hook", 49)
@@ -135,7 +147,8 @@ namespace Kage
                 .Key(49, Ready(), Ease.InOutQuad)
                 .Move(14, 22, 3.8f)
                 .Hit(22, 27, Blade, 7, HitLevel.Overhead, new Vector2(0.8f, 0f), postureMul: 1.45f)
-                .Vector(StrikeVector.HighOverhead).Sword();
+                .Vector(StrikeVector.HighOverhead)
+                .Cue(1, HookCue, sound: false).Sword();
             RegisterMove(hook, 22, 3.5, 0, 175, 0.4);
             var fang = JsTables.BossAbility(Fang);
             var step = JsTables.BossAbility(Step);

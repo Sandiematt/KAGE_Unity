@@ -34,12 +34,16 @@ namespace Kage
         public Vector2 Centre => transform.position;
 
         static readonly List<Hurtbox> Live = new();
+        static readonly Dictionary<Collider2D, Hurtbox> ByCollider = new();
         static readonly List<Collider2D> ColTmp = new();
         static readonly List<RaycastHit2D> CastTmp = new();
         static readonly ContactFilter2D Filter = new()
         {
             useLayerMask = true, layerMask = PhysicsLayers.HurtboxMask, useTriggers = true,
         };
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { Live.Clear(); ByCollider.Clear(); }
 
         /// <summary>Makes <paramref name="go"/> a kinematic body for the hurtboxes below it.</summary>
         public static Rigidbody2D AddCarrier(GameObject go)
@@ -60,6 +64,7 @@ namespace Kage
             col.isTrigger = true;
             var h = go.AddComponent<Hurtbox>();
             h.Collider = col;
+            ByCollider[col] = h;
             h.Owner = owner;
             h.Zone = zone;
             h.Index = index;
@@ -68,8 +73,19 @@ namespace Kage
             return h;
         }
 
-        void OnEnable() => Live.Add(this);
-        void OnDisable() => Live.Remove(this);
+        void OnEnable()
+        {
+            Live.Add(this);
+            if (Collider != null) ByCollider[Collider] = this;
+        }
+
+        void OnDisable()
+        {
+            Live.Remove(this);
+            if (Collider != null) ByCollider.Remove(Collider);
+        }
+
+        float _appliedRadius = -1f;
 
         void SyncRadius()
         {
@@ -77,7 +93,7 @@ namespace Kage
             Vector3 s = transform.lossyScale;
             float m = Mathf.Max(Mathf.Abs(s.x), Mathf.Abs(s.y));
             float r = m > 1e-6f ? Radius / m : Radius;
-            if (Collider.radius != r) Collider.radius = r;
+            if (_appliedRadius != r) { _appliedRadius = r; Collider.radius = r; }
         }
 
         /// <summary>Call before querying: fixes every radius for the current scale and syncs the posed transforms to physics.</summary>
@@ -99,8 +115,8 @@ namespace Kage
             into.Clear();
             ColTmp.Clear();
             physics.OverlapCircle(p, r, Filter, ColTmp);
-            foreach (var c in ColTmp)
-                if (c.TryGetComponent<Hurtbox>(out var h)) into.Add(h);
+            for (int i = 0; i < ColTmp.Count; i++)
+                if (ByCollider.TryGetValue(ColTmp[i], out var h)) into.Add(h);
         }
 
         /// <summary>Every hurtbox an axis-aligned box centred at <paramref name="centre"/> touches (hazards, SAN-75), in the default physics scene.</summary>
@@ -112,8 +128,8 @@ namespace Kage
             into.Clear();
             ColTmp.Clear();
             physics.OverlapBox(centre, size, 0f, Filter, ColTmp);
-            foreach (var c in ColTmp)
-                if (c.TryGetComponent<Hurtbox>(out var h)) into.Add(h);
+            for (int i = 0; i < ColTmp.Count; i++)
+                if (ByCollider.TryGetValue(ColTmp[i], out var h)) into.Add(h);
         }
 
         /// <summary><see cref="Sweep(PhysicsScene2D, Vector2, Vector2, float, List{HurtboxHit})"/> in the default physics scene.</summary>
@@ -131,9 +147,12 @@ namespace Kage
             if (len < 1e-6f) return;
             CastTmp.Clear();
             physics.CircleCast(from, r, d / len, len, Filter, CastTmp);
-            foreach (var hit in CastTmp)
-                if (hit.collider.TryGetComponent<Hurtbox>(out var h))
+            for (int i = 0; i < CastTmp.Count; i++)
+            {
+                var hit = CastTmp[i];
+                if (ByCollider.TryGetValue(hit.collider, out var h))
                     into.Add(new HurtboxHit { box = h, fraction = hit.fraction, point = hit.point });
+            }
         }
     }
 }

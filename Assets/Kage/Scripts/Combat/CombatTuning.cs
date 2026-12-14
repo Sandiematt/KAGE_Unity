@@ -11,5 +11,13 @@ namespace Kage
         /// and knockback that ignores mass (SAN-68). Read when a fight is built.
         /// </summary>
         public bool legacyHitResolution;
+
+        // Rage earned on a clean hit, before the fighter's Rage multiplier.
+        public float rageDealtBase = 5f, rageDealtPerDamage = 0.6f;
+        public float rageTakenBase = 3f, rageTakenPerDamage = 0.3f;
+
+        // Wake on the first frame after the threshold. Any attack button allows the early kip-up.
+        public int otgCap = 2, wakeFrames = 52, quickWakeFrames = 16;
+        public float hitstunDecel = 11f, blockstunDecel = 9f, downDecel = 14f;
     }
 }
