@@ -74,9 +74,10 @@ namespace Kage
 
         /// <summary>
         /// Whether the shared AI's quick presses run for this style: the punish of an opening (the moment Kage's blow is spent, before the style is
-        /// asked), the punish out of blockstun, the trade punch against a blow up close, and the button answer to its own parry when
-        /// <see cref="AfterParry"/> gives none. False leaves all of them to the style's own rules, so a foe whose every blow is an ability never
-        /// presses its family's buttons. The check comes before each of those rolls, so a style that keeps them rolls exactly as before.
+        /// asked), the punish out of blockstun, the trade punch against a blow up close, the button answer to its own parry when
+        /// <see cref="AfterParry"/> gives none, and the mashed kip-up while knocked down (the input queue would play it as a jab after the get-up).
+        /// False leaves all of them to the style's own rules, so a foe whose every blow is an ability never presses its family's buttons. The check
+        /// comes before each of those rolls (after it for the kip-up), so a style that keeps them rolls exactly as before.
         /// </summary>
         public virtual bool SharedPunish => true;
     }

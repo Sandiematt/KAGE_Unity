@@ -100,8 +100,10 @@ namespace Kage
                 _stance = _parryTry = ParryAttempt = false;
             }
 
-            // knocked down: mash for a quick kip-up (a waiting foe gets up in its own time: a mashed button would attack)
-            if (self.state == FState.Down) { if (!waiting && R() < 0.08f * Level) o.p = true; return o; }
+            // knocked down: mash for a quick kip-up (a waiting foe gets up in its own time: a mashed button would attack). A style without the
+            // shared presses gets up in its own time too: the input queue keeps the mashed Punch through the get-up and plays it as the family's
+            // jab (Akari's "twin.jab", 2026-12-14). The roll stays first, so the AI's random stream is unchanged.
+            if (self.state == FState.Down) { if (!waiting && R() < 0.08f * Level && SharedPresses) o.p = true; return o; }
             if (self.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.KO) { _plan.Clear(); _curLeft = 0; _parryTry = ParryAttempt = false; _stance = false; _stanceRepress = 0; DropChain(); return o; }
 
             if (!passive && waiting && group.Coordinated && opp.IsAttacking &&

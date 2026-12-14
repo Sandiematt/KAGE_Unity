@@ -66,8 +66,16 @@ namespace Kage.Tests
             player(pos, a);
         }
 
-        /// <summary>Kage with Act I's last gear and twenty times the health (the pacing convention: his real damage against her real health).</summary>
-        static CharacterDef Kage() => PacingKit.Helped(PacingKit.LoadoutOf("act1.boss").Kage);
+        /// <summary>
+        /// Kage with Act I's last gear and twenty times the health (the pacing convention: his real damage against her real health), times
+        /// <paramref name="help"/> more for a driver that never guards.
+        /// </summary>
+        static CharacterDef Kage(float help = 1f)
+        {
+            var d = PacingKit.Helped(PacingKit.LoadoutOf("act1.boss").Kage);
+            d.healthMul *= help;
+            return d;
+        }
 
         /// <summary>What one fight did, and the first frame that broke a rule (null when none did).</summary>
         sealed class Watch
@@ -119,15 +127,15 @@ namespace Kage.Tests
 
         static bool Combat(CombatEvent e) => e.Type is CombatEventType.Hit or CombatEventType.Blocked or CombatEventType.Parried or CombatEventType.Clashed or CombatEventType.Countered;
 
-        IEnumerator Play(IInputSource kage, string label, int minSignatures)
+        IEnumerator Play(IInputSource kage, string label, int minSignatures, float help = 1f, int cap = Cap)
         {
-            _fight = new HeadlessFight(Seed, Foe.Ai, -2.0f, 2.0f, foeDef: CharacterCatalog.Get(Akari.Id), kageDef: Kage());
+            _fight = new HeadlessFight(Seed, Foe.Ai, -2.0f, 2.0f, foeDef: CharacterCatalog.Get(Akari.Id), kageDef: Kage(help));
             var f = _fight;
             f.Ai.level = StageWorld.FoeLevel(StageWorldKind.Boss);
             f.KageInput.fallback = kage;
             f.KageInput.Add(1);
             var w = new Watch();
-            while (w.Frames < Cap && f.Kage.state != FState.KO && f.Ronin.state != FState.KO && w.Broken == null)
+            while (w.Frames < cap && f.Kage.state != FState.KO && f.Ronin.state != FState.KO && w.Broken == null)
             {
                 f.Run(1);
                 w.Frame(f, Live);
@@ -158,7 +166,7 @@ namespace Kage.Tests
             Debug.Log(sb.ToString());
 
             Assert.IsNull(w.Broken, w.Broken);
-            Assert.IsTrue(ended, $"no knock-out of hers in {Cap} frames (Kage {f.Kage.health:0.0}, Akari {f.Ronin.health:0.0})");
+            Assert.IsTrue(ended, $"no knock-out of hers in {cap} frames (Kage {f.Kage.health:0.0}, Akari {f.Ronin.health:0.0})");
             CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Index).ToArray(), "three phases and the Requiem, in order");
             var allowed = new HashSet<string>(AkariStyle.Moves);
             var stray = w.Moves.Keys.Where(id => !allowed.Contains(id)).ToArray();
@@ -185,7 +193,10 @@ namespace Kage.Tests
         [UnityTest]
         public IEnumerator A_Kage_bot_beats_her_through_every_phase_with_the_effects_live_and_nothing_breaks()
         {
-            yield return Play(new ProfileAiTestKit.KageBot(), "Kage bot", 10);
+            // twice the helped health and half as long again: the bot never blocks or parries, and since her health went up (health.json
+            // akari 4.16) it ran out of twenty times the health at about 400 s with her a fifth left; with twice that it knocked her out at
+            // 584 s (2026-12-14). This test watches the fight's rules, not its balance.
+            yield return Play(new ProfileAiTestKit.KageBot(), "Kage bot", 10, help: 2f, cap: Cap * 3 / 2);
         }
 
         [UnityTest]
