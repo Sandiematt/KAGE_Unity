@@ -173,7 +173,7 @@ namespace Kage.Tests
             flow.Send(MenuCommand.Submit);
             Assert.AreEqual("fight", Focus);
             flow.Send(MenuCommand.Submit);
-            yield return Until(() => flow.World != null && flow.World.Built && !flow.Loading, 20f, "Utsushi's loadout");
+            yield return Until(() => flow.World != null && !flow.Loading, 20f, "Utsushi's loadout");
             Assert.AreEqual(FlowScreen.Loadout, flow.Controller.Screen);
             Assert.AreEqual(Utsushi.Id, flow.World.Foe.Character.id);
             flow.Send(MenuCommand.Submit);

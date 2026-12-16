@@ -57,6 +57,7 @@ namespace Kage.Tests
         [TestCase("tsubame")]
         [TestCase("onikiri")]
         [TestCase("mizuchi")]
+        [TestCase("nichirin")]
         [TestCase("temple_staff")]
         [TestCase("vanguard_yari")]
         [TestCase("yamigama")]
@@ -83,6 +84,7 @@ namespace Kage.Tests
                 Assert.AreEqual(poly, tris, poly * 1e-3f, $"{weapon}: {r.name}'s triangles cover {tris:0.000000} of its {poly:0.000000}");
                 checkedShapes++;
             }
+            if (weapon == "nichirin") Assert.AreEqual(4, checkedShapes, "all four facets of the glaive");
             if (weapon == "iwakudaki") Assert.Greater(checkedShapes, 0, "the hammer head was checked");
         }
     }

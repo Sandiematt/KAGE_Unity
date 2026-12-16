@@ -117,32 +117,24 @@ namespace Kage.Tests
         }
 
         [UnityTest]
-        public IEnumerator WeaponPickLoadsInsideItsCardAndKeepsTheArena()
+        public IEnumerator WeaponPickIsInHisHandsAtOnceAndKeepsTheArena()
         {
             new SaveStore(dir).Save(Loadout());
             flow = GameFlow.Create(dir);
             flow.Controller.OpenCampaign();
             flow.Controller.BeginLoadout();
             var world = flow.World;
-            flow.loadingScreen = true;
+            flow.coverBuilds = true;
             var nav = flow.Active.Nav;
             nav.SetFocus("weapon:onikiri");
-            var card = nav.Focus.Rt;
             flow.Send(MenuCommand.Submit);
 
-            var fill = (RectTransform)card.Find("WeaponProgress/Fill");
-            Assert.IsNotNull(fill);
-            Assert.IsTrue(fill.gameObject.activeInHierarchy);
-            Assert.Less(fill.localScale.x, 1f);
-            Assert.IsFalse(flow.Wipe.Running);
-            yield return Until(() => fill == null || fill.localScale.x >= 1f, 3f, "the card to fill");
-            Assert.IsNotNull(fill, "the completed bar is visible for a frame");
             Assert.AreEqual("onikiri", world.Player.WeaponId);
-            yield return Until(() => !flow.Loading, 3f, "the weapon pick to finish");
-            Assert.AreEqual("weapon:onikiri", nav.Focus.key);
-            Assert.IsNull(nav.Focus.Rt.Find("WeaponProgress"));
-            Assert.AreSame(world, flow.World);
+            Assert.IsFalse(flow.Loading);
             Assert.IsFalse(flow.Wipe.Running);
+            Assert.AreEqual("weapon:onikiri", nav.Focus.key);
+            yield return null;
+            Assert.AreSame(world, flow.World);
             Assert.IsTrue(flow.Controller.StartStage());
             Assert.AreSame(world, flow.World);
             AssertBuiltFrom(world.Player, "onikiri", 2);

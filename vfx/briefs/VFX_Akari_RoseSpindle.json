@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_RoseSpindle",
+  "role": "Akari phase 2 strike accent at the centre of a marked lane or at a heavy fan release",
+  "style": "Stylized ink and luminous silk on a violet street",
+  "dominant_shape": "Two crossing ribbons climbing a vertical spindle",
+  "palette": {
+    "core": [
+      255,
+      227,
+      242
+    ],
+    "body": [
+      255,
+      55,
+      140
+    ],
+    "dark": [
+      80,
+      6,
+      40
+    ],
+    "matter": [
+      255,
+      117,
+      163
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "gather",
+      "expect": "A narrow seam contracts"
+    },
+    {
+      "frame": 8,
+      "name": "body",
+      "expect": "Two crimson bands wind up from the floor in opposite tilts"
+    },
+    {
+      "frame": 21,
+      "name": "exit",
+      "expect": "Spray carries the spin upward"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Spool",
+      "role": "gather",
+      "primitive": "flash",
+      "exit": "clear by f3"
+    },
+    {
+      "name": "1:Spine",
+      "role": "vertical cut",
+      "primitive": "slice_line",
+      "exit": "clear by f12"
+    },
+    {
+      "name": "2:Lower coil",
+      "role": "silk band",
+      "primitive": "lacquer",
+      "exit": "clear by f16"
+    },
+    {
+      "name": "3:Upper coil",
+      "role": "silk band",
+      "primitive": "lacquer",
+      "exit": "clear by f19"
+    },
+    {
+      "name": "4:Scarlet twist",
+      "role": "climbing ribbon",
+      "primitive": "wisps",
+      "exit": "clear by f16"
+    },
+    {
+      "name": "5:Rose twist",
+      "role": "counter ribbon",
+      "primitive": "wisps",
+      "exit": "clear by f19"
+    },
+    {
+      "name": "6:Knot",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "clear by f6"
+    },
+    {
+      "name": "7:Strands",
+      "role": "vertical sparks",
+      "primitive": "radial_sparks",
+      "exit": "clear by f27"
+    },
+    {
+      "name": "8:Blush",
+      "role": "reflected pink light at the contact",
+      "primitive": "glow",
+      "exit": "clear by f17"
+    },
+    {
+      "name": "9:Undertow",
+      "role": "downward counterturn",
+      "primitive": "lacquer",
+      "exit": "clear by f19"
+    }
+  ],
+  "acceptance": [
+    "Two crimson bands wind up from the floor in opposite tilts",
+    "Roughly one fighter tall, clears by f27 and leaves the next lane readable"
+  ],
+  "avoid": [
+    "A white disc across either face",
+    "An opaque tail mistaken for a second hit"
+  ]
+}

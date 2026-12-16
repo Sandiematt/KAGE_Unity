@@ -90,6 +90,7 @@ namespace Kage
                 KatanaMoves => Book(P, P, S, slash, overhead, sweep, slash, kick, new PatternStep(S, gate: Airborne), Link(S)),
                 TachiMoves => Book(S, S, P, kick, overhead, sweep, thrust, slash, new PatternStep(P, gate: Airborne), Link(P)),
                 TwinMoves => Book(S, S, S, slash, jump, sweep, slash, sweep, new PatternStep(S, -1, gate: Airborne)),
+                NichirinMoves => Book(S, S, S, slash, thrust, sweep, slash, sweep, rising),
                 SpearMoves => Book(P, P, S, slash, jump, sweep, slash, slash, rising),
                 ChainMoves => Book(P, S, S, slash, jump, sweep, thrust, sweep, rising),
                 CleaverMoves => Book(P, P, P, kick, slash, new PatternStep(P, vertical: -1, wait: tuning.resetWait), slash, kick, rising),

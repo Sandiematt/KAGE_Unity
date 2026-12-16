@@ -33,7 +33,7 @@ namespace Kage.Tests
         public void Weapons_list_the_shop_weapons_and_nothing_else()
         {
             CollectionAssert.AreEqual(
-                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "iwakudaki" },
+                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" },
                 Weapons(Dev()));
             CollectionAssert.AreEqual(Weapons(Dev()), Weapons(Fresh()), "what is owned does not change what is listed");
         }
@@ -181,9 +181,9 @@ namespace Kage.Tests
                     all++;
                     if (ArmoryListing.Listed(kind, it.Id)) listed++;
                 }
-            // 12 weapons, 20 head cosmetics and 18 armors. Act I exposes eight weapons and ten armors.
-            Assert.AreEqual(50, all);
-            Assert.AreEqual(38, listed);
+            // 13 weapons, 20 head cosmetics and 18 armors. Act I exposes nine weapons and ten armors.
+            Assert.AreEqual(51, all);
+            Assert.AreEqual(39, listed);
         }
     }
 }

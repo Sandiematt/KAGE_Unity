@@ -37,9 +37,9 @@ namespace Kage.Rules
         }
 
         /// <summary>
-        /// Weapons Unity adds to the JS table (docs/weapon-styles.md; the generated rows are never edited): <b>Mumei</b>, the plain
+        /// Unity adds Yari, the golden glaive, and Mumei, the plain
         /// starting katana (owner, 2026-11-23: "a basic katana with no design as the common and starting weapon"). It is a Kagetsu
-        /// with nothing on it: the same steel numbers (so it is x1 against the katana family's reference), no style, the basic rage art.
+        /// with the same base stats and the basic rage art. Yari keeps the original ID for saved loadouts.
         /// </summary>
         public static readonly JsWeapon[] UnityWeapons =
         {
@@ -58,6 +58,14 @@ namespace Kage.Rules
                 Len = 82,
                 Hands = "2",
                 Stats = new int[] { 60, 64, 58 },
+            },
+            new JsWeapon
+            {
+                Id = "nichirin", Name = "Yari", Cls = "Glaive", Tab = "polearms",
+                Tier = "epic", Base = "mizuchi", Stance = "spear",
+                Desc = "Chain three sweeping cuts into a golden wheel. Dash to pierce or press forward and strike to split the ground.",
+                Lore = "The last bell of the mountain shrine melted in the fire. At daybreak the smith found a single ring of gold in the ashes.",
+                Price = 2100, Len = 196, Hands = "2", Stats = new int[] { 50, 62, 96 },
             },
         };
 

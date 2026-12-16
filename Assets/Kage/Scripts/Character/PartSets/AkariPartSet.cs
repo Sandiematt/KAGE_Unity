@@ -48,7 +48,8 @@ namespace Kage
                     bone = layer.bone,
                     mesh = layer.skin.Mesh(layer.name),
                     texture = psb.Texture,
-                    order = layer.order,
+                    // Leave the slot above the torso for its silhouette, below the obi tassel.
+                    order = layer.name == "Torso_Full" ? layer.order - 1 : layer.order,
                     rim = false,                      // the painting carries its own rim light
                     color = AkariArt.Body,
                     role = eye ? PartRole.Eye : Role(layer.name),
@@ -56,6 +57,7 @@ namespace Kage
                     skinned = layer.skin.rigid < 0 || layer.category != null,
                 });
             }
+            AkariArt.AddProfile(rig, psb);
             SvgRig.Build(rig, outfit, style, Ties);
             // The lined brocade hangs lower than the split silk in a crosswind.
             foreach (var part in rig.parts)

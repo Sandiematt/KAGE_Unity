@@ -22,6 +22,7 @@ namespace Kage.Tests
             Assert.AreEqual("epic", Tier("shizuka"));
             Assert.AreEqual("epic", Tier("onikiri"));
             Assert.AreEqual("epic", Tier("mizuchi"));
+            Assert.AreEqual("epic", Tier("nichirin"));
             Assert.AreEqual(JsTables.Legendary.Id, Tier("yamigama"));
             Assert.AreEqual(JsTables.Legendary.Id, Tier("iwakudaki"));
             var listed = JsTables.AllWeapons.Select(w => w.Id).Where(id => ArmoryListing.Listed(GearKind.Weapons, id)).ToList();
@@ -32,7 +33,7 @@ namespace Kage.Tests
         [Test]
         public void The_tiers_climb_with_the_price()
         {
-            var shop = new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "iwakudaki" };
+            var shop = new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" };
             for (int i = 1; i < shop.Length; i++)
             {
                 var a = GameRules.Item(GearKind.Weapons, shop[i - 1]);

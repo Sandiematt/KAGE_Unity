@@ -166,6 +166,9 @@ namespace Kage
         public Fighter Kage { get; private set; }
         /// <summary>Horizontal distance between them, metres.</summary>
         public float Distance { get; private set; }
+        /// <summary>Kage is walking or running towards this foe.</summary>
+        public bool KageApproaching => Kage.state is FState.Walk or FState.Run &&
+            Kage.LogicVelocity.x * (Self.Pos.x - Kage.Pos.x) > 0f;
         public bool KageGuarding { get; private set; }
         public bool KageAirborne { get; private set; }
         /// <summary>Kage's back is to a wall, the foe in front of him (<see cref="AIInputSource.WallBehind"/>).</summary>
@@ -180,6 +183,9 @@ namespace Kage
         public int Mash => Reader.Mash;
         /// <summary>The foe's boss phase index (0 without phases).</summary>
         public int Phase { get; private set; }
+        /// <summary>The fight's difficulty as a factor on a style's chances (<see cref="BossTuning.Mode.styleMul"/>: 0.74 on Easy, 1 on Normal, up to 1.15).
+        /// The AI applies it to each rule's own chance; a roll a style makes inside a rule's test multiplies it in itself.</summary>
+        public float Edge { get; internal set; } = 1f;
         /// <summary>The shared Act II reader watching Kage for this foe.</summary>
         public ActTwoReader Reader { get; private set; }
 

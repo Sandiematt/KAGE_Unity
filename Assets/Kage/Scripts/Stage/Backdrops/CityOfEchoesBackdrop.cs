@@ -54,6 +54,23 @@ namespace Kage
             bool arena = c.SpanEnd - c.SpanStart < 20f;
             var pulse = EchoPulseFx.Make(c.Root, "CityPulse");
 
+            Night(c, new Vector2(2.7f, 2.95f));
+            Rooftops(c, pulse);
+            Street(c, pulse);
+
+            // ---- near: road props (echo houses, lantern posts, fixed-text signs, bridge shrine) ----
+            const BackdropLayer N = BackdropLayer.Near;
+            var nearLayer = c.Layer(N);
+            int nearOrder = BackdropCanvas.OrderOf(N);
+            var roadProps = explicitProps ?? DefaultRoadProps(c.SpanStart, c.SpanEnd, arena);
+            CityOfEchoesProps.PlaceAll(nearLayer, roadProps, nearOrder);
+
+            WeatherFx.Flecks(c.Layer(BackdropLayer.Particles), 52, FleckLight.WithA(0.75f), FleckViolet.WithA(0.60f),
+                BackdropCanvas.OrderOf(BackdropLayer.Particles), c.Seed);
+        }
+
+        static void Night(BackdropCanvas c, Vector2 moonPos)
+        {
             // ---- sky: deep night-indigo stepping down to dusky violet and a warm sepia-lavender horizon ----
             c.Sky(new[] { -6f, -0.3f, 0.55f, 1.55f, 2.85f, 4.6f, 14f },
                 new[] { SepiaHorizon, Horizon, SkyLow, SkyMid, SkyHigh, SkyTop, SkyTop });
@@ -70,7 +87,6 @@ namespace Kage
             }
             c.Multi(FW, "Stars", stars);
 
-            var moonPos = new Vector2(2.7f, 2.95f);
             c.Glow(FW, "MoonHaloOuter", moonPos, 3.1f, MoonHalo.WithA(0.11f), 1.2f, 1.05f, 1);
             c.Glow(FW, "MoonHalo", moonPos, 1.55f, MoonHalo.WithA(0.24f), 1.1f, 1.05f, 2);
             c.Poly(FW, "Moon", Ellipse(moonPos, 0.58f, 0.58f, 40), Moon, 3);
@@ -92,7 +108,10 @@ namespace Kage
                     (i % 2 == 0 ? CloudDark : CloudMid).WithA(0.72f)));
             }
             c.Multi(FW, "NightClouds", clouds, 5);
+        }
 
+        static void Rooftops(BackdropCanvas c, EchoPulseFx pulse)
+        {
             // ---- far: distant rooftop skyline with pagodas, amber lights, and dashed ghost buildings ----
             const BackdropLayer F = BackdropLayer.Far;
             var skyline = new List<(Vector2[], Color)>();
@@ -230,13 +249,21 @@ namespace Kage
             // The violet-sepia memory wash over the rooftop layers (behind the floor, road props and fighters).
             c.Band(M, "MemoryWashViolet", c.From(M) - 4f, c.To(M) + 4f, -2.5f, 9f, WashViolet.WithA(0.20f), WashViolet.WithA(0.18f), 25);
             c.Band(M, "MemoryWashSepia", c.From(M) - 4f, c.To(M) + 4f, -0.35f, 2.6f, WashSepia.WithA(0.18f), WashSepia.WithA(0f), 26);
+        }
 
-            // ---- floor: dark violet-slate road with pavers and ruled memory tiles ----
+        internal static void Street(BackdropCanvas c, EchoPulseFx pulse, bool rose = false)
+        {
+            // The moonlight changes in Akari's court, including the light on the paving.
+            Color road = rose ? KMath.Hex("#591832") : RoadTop;
+            Color joint = rose ? KMath.Hex("#300b20") : RoadJoint;
+            Color edge = rose ? KMath.Hex("#d45179") : RoadEdge;
+            Color tile = rose ? KMath.Hex("#ff95b2") : TileBase;
+            Color lit = rose ? KMath.Hex("#ffcad7") : TileLit;
             const BackdropLayer FL = BackdropLayer.Floor;
             float x0 = c.SpanStart - 25f, x1 = c.SpanEnd + 25f;
-            c.Band(FL, "Road", x0, x1, -9f, 0f, RoadDark, RoadTop);
-            var pavers = SceneryInk.Pavers(c, x0, x1, 0.72f, RoadTop, RoadJoint);
-            pavers.Add((Rect(x0, -0.018f, x1, 0.015f), RoadEdge));
+            c.Band(FL, "Road", x0, x1, -9f, 0f, rose ? joint : RoadDark, road);
+            var pavers = SceneryInk.Pavers(c, x0, x1, 0.72f, road, joint);
+            pavers.Add((Rect(x0, -0.018f, x1, 0.015f), edge));
             c.Multi(FL, "Pavers", pavers, 1);
 
             // Faint memory tiles ruled along the road, some periodically lit as if still being written.
@@ -247,11 +274,11 @@ namespace Kage
             for (float tx = Mathf.Floor(x0 / TilePitch) * TilePitch; tx < x1; tx += TilePitch, ti++)
             {
                 var tileRect = Rect(tx + 0.04f, -0.105f, tx + TilePitch - 0.05f, -0.025f);
-                tilesBase.Add((tileRect, TileBase.WithA(0.10f)));
-                tilesBase.Add((Rect(tx + 0.04f, -0.032f, tx + TilePitch - 0.05f, -0.022f), TileBase.WithA(0.22f)));
+                tilesBase.Add((tileRect, tile.WithA(0.10f)));
+                tilesBase.Add((Rect(tx + 0.04f, -0.032f, tx + TilePitch - 0.05f, -0.022f), tile.WithA(0.22f)));
                 int mod = ((ti % 7) + 7) % 7;
-                if (mod == 1 || mod == 4) tilesLitA.Add((tileRect, TileLit.WithA(0.32f)));
-                else if (mod == 3 || mod == 6) tilesLitB.Add((tileRect, TileLit.WithA(0.30f)));
+                if (mod == 1 || mod == 4) tilesLitA.Add((tileRect, lit.WithA(0.32f)));
+                else if (mod == 3 || mod == 6) tilesLitB.Add((tileRect, lit.WithA(0.30f)));
             }
             c.Multi(FL, "MemoryTiles", tilesBase, 2);
             var litMrA = c.Multi(FL, "MemoryTilesLitA", tilesLitA, 3);
@@ -259,26 +286,15 @@ namespace Kage
             pulse.AddWave(litMrA, 0.15f, 1f, 1.3f, 0.9f);
             pulse.AddWave(litMrB, 0.15f, 1f, 1.3f, 3.6f);
 
-            // ---- near: road props (echo houses, lantern posts, fixed-text signs, bridge shrine) ----
-            const BackdropLayer N = BackdropLayer.Near;
-            var nearLayer = c.Layer(N);
-            int nearOrder = BackdropCanvas.OrderOf(N);
-            var roadProps = explicitProps ?? DefaultRoadProps(c.SpanStart, c.SpanEnd, arena);
-            CityOfEchoesProps.PlaceAll(nearLayer, roadProps, nearOrder);
-
             // ---- foreground: sparse low dark stone ridges along the bottom edge (below fighters' feet) ----
             const BackdropLayer FG = BackdropLayer.Foreground;
             var front = new List<(Vector2[], Color)>();
-            n = 0;
+            int n = 0;
             for (float x = c.From(FG) - 4f; x < c.To(FG) + 8f; x += 11.5f + c.H(1400 + n) * 4.5f, n++)
             {
-                front.Add((Tufts(x, x + 2.4f + c.H(1440 + n) * 1.4f, -0.82f, 0.20f, 71 + n, 0.14f), Front.WithA(0.88f)));
+                front.Add((Tufts(x, x + 2.4f + c.H(1440 + n) * 1.4f, -0.82f, 0.20f, 71 + n, 0.14f), (rose ? joint : Front).WithA(0.88f)));
             }
             c.Multi(FG, "ForegroundEaves", front);
-
-            // ---- particles: pale violet memory flecks drifting gently upward ----
-            WeatherFx.Flecks(c.Layer(BackdropLayer.Particles), 52, FleckLight.WithA(0.75f), FleckViolet.WithA(0.60f),
-                BackdropCanvas.OrderOf(BackdropLayer.Particles), c.Seed);
         }
 
         static void AddGhostBuilding(List<(Vector2[], Color)> into, float x, float baseY, float w, float h, bool pagodaTiers)

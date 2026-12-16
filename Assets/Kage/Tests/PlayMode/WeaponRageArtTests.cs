@@ -8,7 +8,7 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The shop weapons' own rage arts (docs/weapon-styles.md) in the fight harness: Silent Moon (Shizuka), Thousand Swallows (Tsubame),
-    /// Hell Splitter (Onikiri), Rising Water Dragon (Mizuchi) and Reaper's Requiem (Yamigama). Each starts on Special + Down with full
+    /// Hell Splitter (Onikiri), Rising Water Dragon (Mizuchi), Heavenly Wheel (Yari) and Reaper's Requiem (Yamigama). Each starts on Special + Down with full
     /// Rage, freezes the world until its finisher, lands only unblockable blows on the foe it started on, throws it at the finisher, and
     /// gives the world back. Silent Moon's own beats (the owner's brief): the blade sheathed, the draw that carries Kage past the foe,
     /// the foe standing still until the blade clicks home, then falling.
@@ -53,6 +53,7 @@ namespace Kage.Tests
         [TestCase("tsubame", Fighter.SwallowStorm, 9)]
         [TestCase("onikiri", Fighter.HellSplitter, 1)]
         [TestCase("mizuchi", Fighter.WaterDragon, 7)]
+        [TestCase("nichirin", Fighter.Tenrin, 7)]
         [TestCase("yamigama", Fighter.ReaperRequiem, 5)]
         public void Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(string weapon, string art, int minHits)
         {

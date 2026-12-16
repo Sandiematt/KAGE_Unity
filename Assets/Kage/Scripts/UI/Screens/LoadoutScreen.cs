@@ -18,12 +18,11 @@ namespace Kage
 
         float scroll;
         RectTransform content;
-        RectTransform weaponTrack, weaponFill;
         int cellIndex;
 
         static readonly Dictionary<string, string> WeaponKanji = new Dictionary<string, string>
         {
-            { "mumei", "無銘" }, { "kagetsu", "影月" }, { "tsubame", "燕" }, { "shizuka", "静" }, { "onikiri", "鬼斬" }, { "mizuchi", "蛟" },
+            { "mumei", "無銘" }, { "kagetsu", "影月" }, { "tsubame", "燕" }, { "shizuka", "静" }, { "onikiri", "鬼斬" }, { "mizuchi", "蛟" }, { "nichirin", "槍" },
             { "yamigama", "闇鎌" }, { "iwakudaki", "岩砕き" }, { "shinsen", "神閃" }, { "raiko_no_tachi", "雷" },
         };
 
@@ -278,34 +277,6 @@ namespace Kage
                 lift.Set(f);
                 if (f) KeepVisible(cardX, maxScroll);
             });
-        }
-
-        internal void BeginWeaponLoad(string id)
-        {
-            string key = "weapon:" + id;
-            Nav.SetFocus(key); // Also scroll a partially visible weapon fully into view.
-            if (Nav.Focus == null || Nav.Focus.key != key) return;
-            float width = CardW - 20f;
-            weaponTrack = Ui.Box(Nav.Focus.Rt, 10, 42, width, 4, Ui.GoldDim, "WeaponProgress").rectTransform;
-            weaponFill = Ui.Grad(weaponTrack, 0, 0, width, 4, Ui.Hot, Ui.Gold, true).rectTransform;
-            weaponFill.name = "Fill";
-            SetWeaponProgress(0f);
-        }
-
-        internal void SetWeaponProgress(float completion)
-        {
-            if (weaponFill != null)
-                weaponFill.localScale = new Vector3(Mathf.Lerp(0.15f, 1f, completion), 1f, 1f);
-        }
-
-        internal void EndWeaponLoad()
-        {
-            if (weaponTrack != null)
-            {
-                weaponTrack.gameObject.SetActive(false);
-                Object.Destroy(weaponTrack.gameObject);
-            }
-            weaponTrack = weaponFill = null;
         }
 
         // the row scrolls so the focused card is always inside the window

@@ -43,6 +43,32 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Moonlight_tracks_the_moon_across_the_deck_but_never_rises_with_the_sky()
+        {
+            var arena = Arena();
+            var rig = arena.GetComponentInChildren<CameraRig>();
+            rig.cam = rig.gameObject.AddComponent<Camera>();
+            rig.useOverride = true;
+            var art = arena.GetComponentsInChildren<MeshRenderer>();
+            var moon = art.Single(r => r.name == "BloodMoon");
+            var reflection = art.Single(r => r.name == "Moon reflection");
+            var houses = art.Single(r => r.name == "Hillside houses");
+            var clouds = art.Where(r => r.name == "Crimson thunderheads").ToArray();
+            Assert.IsNotEmpty(clouds);
+            Assert.IsTrue(clouds.All(r => moon.sortingOrder < r.sortingOrder && r.sortingOrder < houses.sortingOrder));
+            Assert.Less(houses.sortingOrder, BackdropCanvas.OrderOf(BackdropLayer.Near));
+
+            foreach (float x in new[] { -4f, 0f, 4f })
+            {
+                rig.overrideSize = x == 0f ? rig.maxSize : rig.minSize;
+                rig.overrideCenter = new Vector2(x, rig.overrideSize * 0.64f);
+                rig.Snap();
+                Assert.AreEqual(moon.bounds.center.x, reflection.transform.position.x, 0.001f);
+                Assert.Less(reflection.bounds.max.y, 0f);
+            }
+        }
+
+        [Test]
         public void The_gates_stand_at_the_right_end_of_the_arena_and_start_shut()
         {
             var gates = Arena().GetComponentInChildren<GateBridgeGates>();

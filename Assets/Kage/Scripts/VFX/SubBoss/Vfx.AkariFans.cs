@@ -14,8 +14,7 @@ namespace Kage
     /// <item>mist and traps: low jade-green poison (ground, drifting);</item>
     /// <item>blinks and copies: thin silhouette smears and petal imprints (vertical slit, instant).</item>
     /// </list>
-    /// The palette is the phase's (I soft pink, II hot pink, III deep crimson-magenta). Nothing here is render-reviewed (no Effekseer runtime, no
-    /// Godot filmstrip in this project): the timings and layers follow the brief and are covered by cue tests only.
+    /// Phase-specific Effekseer cuts accent heavy strikes and the marked lanes of Folding Sky.
     /// </summary>
     public partial class Vfx
     {
@@ -340,6 +339,9 @@ namespace Kage
             }
             else Star(pivot, 0.2f * k, Color.white, pal.hi, life, 4, false, Order + 62, 0.5f);
             Ring(pivot, 0.22f * k, 0.04f, 0.018f, pal.main.WithA(0.8f), life, false, 1f, 2f);
+            // the hanafubuki pass: petals spiral into the pivot round a glowing bud (Vfx.AkariHanafubuki.cs)
+            bool heavyBlow = a.window != null && (a.window.heavy || a.window.knockdown);
+            AkariHanaGather(pivot, pal, life, heavyBlow, f != null ? ABody(f) : 1f);
         }
 
         /// <summary>
@@ -359,8 +361,11 @@ namespace Kage
                 bool near = (FanTipOf(f, true) - edge).sqrMagnitude < (FanTipOf(f, false) - edge).sqrMagnitude;
                 AkariFanStar(f, near, true, (heavy ? 0.24f : 0.17f) * k, heavy ? 0.13f : 0.1f, pal);
                 if (heavy) Ring(edge, 0.04f, 0.3f * k, 0.03f, pal.main.WithA(0.8f), 0.18f, true, 1f, 2.2f);
+                // the hanafubuki pass: a wide crescent of petals along this fan's real sweep (Vfx.AkariHanafubuki.cs)
+                AkariHanaEdge(f, near, pal, heavy, a.window);
             }
             else AkariFlash(edge, (heavy ? 0.34f : 0.24f) * k, pal, heavy ? 0.11f : 0.08f, heavy);
+            AkariHanaPop(edge, a.dir, pal, heavy, (f != null ? ABody(f) : 1f) * (!heavy && HanaRapid(f, a.window) ? 0.7f : 1f));
         }
 
         /// <summary>A parry with her (either way round): a crisp white spark, a thin cross of light and a few hard sparks, no petals.</summary>
@@ -548,6 +553,8 @@ namespace Kage
                 Petal(from, (at + Vector2.up * s - from) * 2.2f, 0.04f, 0.35f);
             }
             AkariGlintAt(at + Vector2.up * 1.55f * s, 0.22f, pal.eye, pal.main, 0.14f);
+            AkariHanaPop(at + Vector2.up * 1.1f * s, Vector2.up, pal, false, s);
+            HanaSpray(at + Vector2.up * 0.9f * s, Vector2.up, 10 + 4 * pal.phase, 3f, 120f, pal.phase, 0.4f * s);
         }
 
         /// <summary>Smoke Step's veil: a low burst of dark plum petal smoke that hangs and sinks round her crouch (her aura pulls in to her).</summary>
@@ -685,6 +692,7 @@ namespace Kage
             for (int side = -1; side <= 1; side += 2)
                 AkariShardBurst(at + new Vector2(side * 0.2f, 0.06f), new Vector2(side, 0.08f), 4, 3.4f, 12f, pal, 0.11f, 0.45f);
             Dust(at, 1.1f, 0f);
+            AkariHanaSetPiece(a.owner, at + Vector2.up * 0.4f, pal, 1.2f, 0f, false);
         }
 
         /// <summary>Shadow Flip: a back-arched ghost of her and an arc of wind over it.</summary>
@@ -763,6 +771,7 @@ namespace Kage
             Ring(at, 0.05f, 0.35f, 0.04f, AkariPoison.WithA(0.85f), 0.16f, true, 1f, 2.2f);
             AkariGlintAt(at, 0.22f, pal.hi, pal.main, 0.08f);
             for (int i = 0; i < 5; i++) Drop(at, Random.insideUnitCircle * 1.6f + Vector2.up * 0.6f, AkariPoison.WithA(0.85f), 0.04f, 0.35f);
+            HanaSpray(at, a.dir, 6 + 2 * pal.phase, 3f, 80f, pal.phase);
         }
 
         /// <summary>A dart spent in the air: it withers into two drifting petals.</summary>
@@ -885,6 +894,7 @@ namespace Kage
             var pal = AkariPal(a);
             PetalBurst(at, Vector2.up, 8, 1.8f);
             AkariShardBurst(at, Vector2.up, 3, 1.6f, 120f, pal);
+            AkariHanaPop(at, Vector2.up, pal, false, 1f);
         }
 
         /// <summary>The blade caught: its last petals spiral into the fan's pivot and the pivot clicks with a tight flash.</summary>
@@ -899,6 +909,7 @@ namespace Kage
                 Vector2 to = at - from;
                 Petal(from, to * 3.2f + new Vector2(-to.y, to.x) * 1.6f, 0.035f, 0.28f);
             }
+            AkariHanaPop(at, Vector2.up, pal, false, 0.8f);
         }
 
         /// <summary>Lotus Prison's tell: a lotus seal draws itself in front of her fans, petal by petal.</summary>
@@ -1050,6 +1061,7 @@ namespace Kage
             Star(at, 1.2f, pal.hi, pal.main, 0.16f, 8, true, Order + 62);
             PetalBurst(at, Vector2.up, 20, 3.6f);
             GameFeel.Shake(0.3f);
+            AkariHanaSetPiece(a.owner, at, pal, 1.6f, 2.4f, true);
         }
 
         // =========================================================================================
@@ -1176,6 +1188,7 @@ namespace Kage
             PetalBurst(at + Vector2.up * 0.5f, Vector2.up, 10, 3f);
             AkariShardBurst(at + Vector2.up * 0.6f, Vector2.up, 8, 3.4f, 80f, pal);
             GameFeel.Shake(0.15f);
+            AkariHanaSetPiece(a.owner, at + Vector2.up * 1.2f, pal, 1.2f, blast * 1.1f, false);
         }
 
         /// <summary>
@@ -1193,6 +1206,51 @@ namespace Kage
         // =========================================================================================
         //  storms, mist, traps, the tornado
         // =========================================================================================
+        /// <summary>The two needles meet at the floor on the strike. Use fight frames so hit-stop holds the countdown.</summary>
+        public void AkariSkyLane(Vector2 at, in CueArgs a, bool strike)
+        {
+            var pal = AkariPal(a);
+            float half = a.size.x * .5f, height = a.size.y;
+            var follow = a.follow;
+            var hazard = follow != null ? follow.GetComponent<Hazard>() : null;
+            if (strike)
+                AkariAttackEffects.PhaseCut(at + Vector2.up * height * .5f, pal.phase, 1f, a.owner != null ? a.owner.facing : 1f);
+
+            // The hazard's destruction ends the ribbon. A wall-clock timeout could expire during hit-stop.
+            AkariRide("AkariSkyLane", AddHDR(1.8f), AkariInk.FloorOrder + 8,
+                hazard != null ? float.PositiveInfinity : a.seconds, follow, at, (rib, u, p) =>
+            {
+                if (hazard != null)
+                {
+                    if (!hazard.Alive || hazard.Struck != strike) return;
+                    u = strike ? (hazard.Age - hazard.TelegraphFrames - 1f) / hazard.Def.strikeFrames
+                               : hazard.Age / (float)hazard.TelegraphFrames;
+                }
+                Vector2 floor = p + Vector2.up * .04f;
+                if (strike)
+                {
+                    AkariInk.Ring(rib, floor, half, half * .19f, .08f, pal.hi, pal.main);
+                    float width = half * (1f - u);
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        var end = Vector2.right * (side * width);
+                        AkariInk.Segment(rib, floor - end, floor + end + Vector2.up * height, .058f, pal.main, pal.hi.WithA(.4f));
+                    }
+                    return;
+                }
+                AkariInk.DashedRing(rib, floor, half, half * .19f, .052f, pal.main, 16, .58f, u * 100f);
+                float remaining = 1f - u;
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Vector2 outer = floor + Vector2.right * (side * half);
+                    var tip = floor + new Vector2(side * half * remaining, .1f + remaining * .64f);
+                    AkariInk.Segment(rib, outer, outer + Vector2.up * (.25f + .65f * u), .028f, pal.main, pal.main.WithA(0f));
+                    AkariInk.Segment(rib, outer, tip, .028f, pal.main.WithA(.25f), pal.hi);
+                    AkariInk.Segment(rib, tip, tip + new Vector2(side * .09f, .13f), .05f, pal.hi, pal.main);
+                }
+            });
+        }
+
         /// <summary>
         /// A storm's mark (pending; seconds = its warning, size = its floor box): a dashed floor ring exactly as wide as the column's box, short posts at
         /// both edges so the bound reads, pulsing faster to the strike; a few petals stir inside it, never outside.
@@ -1240,6 +1298,11 @@ namespace Kage
             // contact: the floor flashes inside the bound as the column lands
             Star(at + Vector2.up * 0.06f, hw * 0.9f, Color.white, pal.hi, 0.09f, 4, true, Order + 60, 0.18f);
             Ring(at + Vector2.up * 0.04f, 0.2f, hw * 0.95f, 0.08f, pal.hi.WithA(0.9f), 0.2f, false, 0.2f, 2.4f, AkariInk.FloorOrder + 8);
+            // the hanafubuki pass: a blossom bursts at the column's foot and a fountain of petals climbs it
+            AkariHanaPop(at + Vector2.up * 0.5f, Vector2.up, pal, true, Mathf.Clamp(hw, 0.6f, 1.4f));
+            for (int i = 0; i < 18 + 8 * pal.phase; i++)
+                HanaEmit(Random.value < 0.5f, at + new Vector2(Random.Range(-hw, hw) * 0.8f, Random.Range(0.05f, 0.4f)),
+                    new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(3f, 7.5f)), Random.Range(0.07f, 0.12f), Random.Range(1.1f, 1.9f), HanaPetalColor(pal.phase));
             // the solid floor ring, held for the whole strike
             AkariRide("AkariStormFloor", AddHDR(1.8f), AkariInk.FloorOrder + 6, life, follow, at, (rib, u, p) =>
             {
@@ -1607,6 +1670,7 @@ namespace Kage
             Ring(feet + Vector2.up * 0.04f, 0.3f, 1.8f * s, 0.08f, pal.main.WithA(0.85f), 0.5f, false, 0.22f, 2.2f, AkariInk.FloorOrder + 6);
             Star(feet + Vector2.up * 1.4f * s, 0.9f * s, Color.white, pal.main, 0.12f, 4, true, Order + 62, 0.16f);
             for (int i = 0; i < 10; i++) Petal(feet + new Vector2(Random.Range(-0.4f, 0.4f), Random.Range(0f, 3f)) * s, new Vector2(Random.Range(-0.9f, 0.9f), Random.Range(0.4f, 1.8f)), 0.05f, 1.4f);
+            AkariHanaSetPiece(f, feet + Vector2.up * 1.5f * s, pal, 1.4f, 2.8f * s, true);
         }
 
         /// <summary>
@@ -1628,6 +1692,7 @@ namespace Kage
                 AkariInk.Disc(rib, feet + Vector2.up * 0.03f, 1.6f * s * open, 0.3f * s * open, AkariInk.Ink.WithA(0.8f * fade), AkariInk.Ink.WithA(0f));
             });
             if (f != null && f.rig != null) f.rig.Flash(pal.main, 0.5f, 8f);
+            AkariHanaSetPiece(f, feet + Vector2.up * 1.5f * s, pal, 1.6f, 3.1f * s, true);
         }
 
         /// <summary>A shift's push: a horizontal pressure wave both ways along the floor, petals blown out.</summary>
@@ -1663,6 +1728,7 @@ namespace Kage
             Vector2 c = (f != null ? f.Pos : hand) + Vector2.up * 1.4f * s;
             for (int i = 0; i < 18; i++) Petal(c + new Vector2(Random.Range(-6f, 6f), Random.Range(-1.4f, -1.2f)), new Vector2(Random.Range(-0.2f, 0.2f), Random.Range(0.8f, 2f)), 0.05f, 1.6f);
             GameFeel.Shake(0.2f);
+            AkariHanaSetPiece(f, c, pal, 1.8f, 3.4f * s, true);
         }
 
         /// <summary>

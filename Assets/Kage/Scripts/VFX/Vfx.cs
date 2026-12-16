@@ -518,6 +518,26 @@ namespace Kage
         {
             var hot = ribs[^1];
             foreach (var ribbon in ribs) ribbon.Break();
+            if (_weaponLook == RageArtLook.Sun)
+            {
+                // Leave the centre of the wheel open. Taper both ends so a reversal never leaves a square cap.
+                foreach (var s in sections)
+                {
+                    float k = 1f - s.age;
+                    float taper = Mathf.Sqrt(Mathf.Max(0, Mathf.Sin(Mathf.PI * s.along)));
+                    Vector2 width = (s.b - s.a) * (taper * (0.12f + 0.28f * k));
+                    var gold = _main.WithA(k * taper);
+                    ribs[0].Add(s.b - width, s.b + width * 0.08f, _weaponLook.deep.WithA(0), _weaponLook.deep.WithA(k * taper * 0.62f));
+                    hot.Add(s.b - width, s.b, gold.WithA(0), gold);
+                }
+                hot.Break();
+                foreach (var s in sections)
+                {
+                    float k = (1 - s.age) * Mathf.Sin(Mathf.PI * s.along);
+                    hot.Add(s.b, Vector2.Lerp(s.b, s.a, 0.058f * k), _core.WithA(k), _main.WithA(0));
+                }
+                return;
+            }
             foreach (var s in sections)
             {
                 float k = 1f - s.age;

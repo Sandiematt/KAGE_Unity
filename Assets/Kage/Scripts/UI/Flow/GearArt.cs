@@ -34,7 +34,7 @@ namespace Kage
     public static class GearArt
     {
         // JS WEAPON_ART: the weapons that have a render
-        static readonly HashSet<string> Renders = new HashSet<string> { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "iwakudaki" };
+        static readonly HashSet<string> Renders = new HashSet<string> { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" };
 
         public static bool HasRender(string weaponId) { return weaponId != null && Renders.Contains(weaponId); }
 

@@ -127,6 +127,7 @@ namespace Kage
         public readonly List<Layer> Layers = new();
         public Texture Texture { get; private set; }
         public Vector2 Face { get; private set; }
+        internal float PixelsPerUnit { get; }
         public float FaceRadius { get; private set; }
         /// <summary>The first paint order of each fan's block (the far fan behind her far fist, the near fan behind her near fist).</summary>
         public int FarFanOrder { get; private set; } = -1;
@@ -153,6 +154,7 @@ namespace Kage
                 throw new InvalidOperationException("Akari's PSB rig is missing (Resources/" + PrefabResource + "): run KAGE/Akari/Build PSB Rig");
             var meta = JsonUtility.FromJson<Meta>(metaAsset.text);
             Face = meta.face;
+            PixelsPerUnit = meta.ppu;
             FaceRadius = meta.faceRadius;
 
             foreach (var b in meta.bones)
@@ -218,6 +220,7 @@ namespace Kage
                 }
             }
             if (FarFanOrder < 0 || NearFanOrder < 0) throw new InvalidOperationException("Akari's PSB rig has no fan sockets");
+            AkariArt.FitProfile(this);
         }
 
         void AddBone(string name)

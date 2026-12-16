@@ -12,7 +12,7 @@ namespace Kage.Tests
     public class WeaponStyleTests
     {
         /// <summary>The weapons with a pattern of their own; Mumei, the plain starter, has a style with no trait at all.</summary>
-        static readonly string[] Shop = { "kagetsu", "shizuka", "tsubame", "onikiri", "mizuchi", "yamigama", "iwakudaki" };
+        static readonly string[] Shop = { "kagetsu", "shizuka", "tsubame", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" };
 
         readonly List<GameObject> _objects = new();
 
@@ -41,7 +41,7 @@ namespace Kage.Tests
                 Assert.IsFalse(string.IsNullOrEmpty(s.name), w);
                 Assert.IsFalse(string.IsNullOrEmpty(s.summary), w);
             }
-            Assert.AreEqual(Shop.Length, Shop.Select(w => WeaponStyles.Of(w).name).Distinct().Count(), "seven styles, seven names");
+            Assert.AreEqual(Shop.Length, Shop.Select(w => WeaponStyles.Of(w).name).Distinct().Count(), "one name per style");
             CollectionAssert.AreEquivalent(Shop.Append("mumei"), WeaponStyles.All.Select(s => s.weaponId));
         }
 

@@ -38,7 +38,7 @@ namespace Kage
             return state switch
             {
                 FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO => true,
-                FState.Attack => InAttackMove && !MoveInvulnerable() && !RageArtCaught(by),
+                FState.Attack => (move != null && move == AkariFight.Requiem) || (InAttackMove && !MoveInvulnerable() && !RageArtCaught(by)),
                 _ => false,
             };
         }

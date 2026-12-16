@@ -91,11 +91,26 @@ namespace Kage
         public static HudRageCue RageCue(Fighter kage)
         {
             if (kage == null || !kage.Has(CharacterFlags.CanRageArt) || kage.meter < 100f || kage.health <= 0f || !kage.Grounded) return default;
-            if (kage.state is FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory) return default;
             var t = kage.opponent;
-            if (t == null || !t.isActiveAndEnabled || t.health <= 0f || !t.CountersRageArts || !t.OpenToRageArt(kage)) return default;
+            if (t == null || !t.isActiveAndEnabled || t.health <= 0f) return default;
+            if (t.CastingPetalRain)
+            {
+                if (!kage.RageArtReady) return default;
+            }
+            else
+            {
+                if (!t.CountersRageArts || !t.OpenToRageArt(kage)) return default;
+                if (kage.state is FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory) return default;
+            }
             float scale = t.Character != null ? t.Character.bodyScale : 1f;
             return new HudRageCue { On = true, World = t.Pos + Vector2.up * (2.2f * scale) };
+        }
+
+        public static int PetalRainFrame(Fighter kage)
+        {
+            if (kage == null || kage.health <= 0f) return -1;
+            var caster = kage.opponent;
+            return caster != null && caster.isActiveAndEnabled && caster.CastingPetalRain ? caster.moveFrame : -1;
         }
 
         /// <summary>

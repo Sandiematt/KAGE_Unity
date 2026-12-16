@@ -123,12 +123,16 @@ namespace Kage
             public Vector2 point;
             public MountPoint[] on;
             public float[] weight;
+            /// <summary>A point of her painted skull: it rests on the floor by turning at the neck, never holds her trunk up.</summary>
+            public bool head;
 
-            public float Height()
+            public float Height() => Position().y;
+
+            public Vector2 Position()
             {
-                float y = 0f;
-                for (int k = 0; k < on.Length; k++) y += weight[k] * on[k].Carry(point).y;
-                return y;
+                Vector2 at = Vector2.zero;
+                for (int k = 0; k < on.Length; k++) at += weight[k] * on[k].Carry(point);
+                return at;
             }
         }
         readonly List<FloorPoint> hull = new();
@@ -314,8 +318,20 @@ namespace Kage
             var s = layer.skin;
             var on = new List<MountPoint>(4);
             var weights = new List<float>(4);
+            // The Head layer paints the hair mass at the back of her head too, reaching a third of a metre behind her face: lying on her back it
+            // points into the street and propped her whole body up. Only the skull holds her; the hair, skinned like her cloth, is held flat at
+            // the floor (Skin). The skull: within SkullReach of the head bone's length round that bone's middle.
+            bool isHead = layer.name == "Head";
+            Vector2 skull = default;
+            float skullR = 0f;
+            if (isHead && psb.Joints.TryGetValue("Head", out var headJoint))
+            {
+                skull = (headJoint.head + headJoint.tail) * .5f;
+                skullR = (headJoint.tail - headJoint.head).magnitude * SkullReach;
+            }
             for (int v = 0; v < s.bind.Length; v++)
             {
+                if (isHead && skullR > 0f && ((Vector2)s.bind[v] - skull).sqrMagnitude > skullR * skullR) continue;
                 on.Clear(); weights.Clear();
                 float total = 0f;
                 for (int k = 0; k < 4; k++)
@@ -331,9 +347,12 @@ namespace Kage
                     on.Add(m); weights.Add(1f); total = 1f;
                 }
                 for (int k = 0; k < weights.Count; k++) weights[k] /= total;
-                hull.Add(new FloorPoint { point = s.bind[v], on = on.ToArray(), weight = weights.ToArray() });
+                hull.Add(new FloorPoint { point = s.bind[v], on = on.ToArray(), weight = weights.ToArray(), head = isHead });
             }
         }
+
+        /// <summary>How far round the head bone's middle her skull reaches, as a share of the bone's length (the hair behind it reaches further).</summary>
+        const float SkullReach = .52f;
 
         // Support height for a rolling boot, from its painted sole and outline: the planted sole touches the floor, the ankle stays on the greave.
         float[] MeasureSole(string layerName, Vector2 ankle)
@@ -390,6 +409,7 @@ namespace Kage
             var layer = psb.Find(part.name);
             if (layer == null)
             {
+                if (part.name is AkariArt.Expression or AkariArt.Bust) return;
                 // Requiem keeps the complete third outfit. Local activity is independent of combat visibility.
                 var (first, last) = part.name switch
                 {
@@ -1033,6 +1053,10 @@ namespace Kage
                 return Mathf.Atan2(-up.x, up.y) * Mathf.Rad2Deg;
             }
             void Toward(MountPoint m, Vector2 at, float turn) => m.Set(at, m.turn + Mathf.DeltaAngle(m.turn, turn) * w);
+            // how settled her fall is: 1 when her bodies have nearly stopped, 0 while they fly
+            var fallen = fighter != null ? fighter.FallBody(B.Hips) : null;
+            float still = fallen != null ? 1f - Mathf.Clamp01((fallen.linearVelocity.magnitude - .5f) / 1.5f) : 1f;
+            float flight = FlightStraight * (1f - still);
             float hipsTurn = Turned(B.Hips) - neutralAbs[(int)B.Hips];
             float chestTurn = Turned(B.Chest) - neutralAbs[(int)B.Chest];
             float headTurn = Turned(B.Head) - neutralAbs[(int)B.Head];
@@ -1048,6 +1072,9 @@ namespace Kage
                 // shin through the floor and lifts the entire torso away from its bodies.
                 Vector2 h = hips.Carry(thigh.bind);
                 Vector2 target = Joint(foot);
+                // In flight her legs keep nearer the line of her body: fitted wholly to the flailing ragdoll's ankles they kicked out ahead of
+                // a trunk still upright, a jackknife rather than a body falling. As she comes to rest they lie where the ragdoll's do.
+                if (flight > 0f) target = Vector2.Lerp(target, hips.Carry(shoe.bind), flight);
                 float shoeTurn = Turned(foot) - neutralAbs[(int)foot];
                 var boot = psb.Find(foot == B.FootN ? "Boot_Near" : "Boot_Far");
                 foreach (Vector2 point in boot.hull)
@@ -1066,12 +1093,109 @@ namespace Kage
             }
             Along(B.LegNU, B.LegNL, B.FootN);
             Along(B.LegFU, B.LegFL, B.FootF);
-            // the mesh runs up to a cell past the paint, so its outline on the floor leaves the paint just clear of it
+            // the mesh runs up to a cell past the paint, so its outline on the floor leaves the paint just clear of it; her trunk and legs hold
+            // her up, and her head rests on the floor by turning at the neck (HeadRest)
+            float lift = floor + .002f - Lowest(false);
+            if (lift > 0f) Lift(lift);
+            // come to rest flat: only once she is on the floor (her outline within a hand of it) and her bodies have nearly stopped; a
+            // knock-out keeps the sprawl its free ragdoll fell into (a seated fold, a heap), so only her head finds its rest there
+            float rest = w * still * Mathf.Clamp01(1f + lift / LieContact);
+            if (fighter == null || fighter.state != FState.KO) Settle(floor, rest);
+            HeadRest(floor, rest);
+            float under = floor + .002f - Lowest(true);
+            if (under > 0f) Lift(under);
+        }
+
+        /// <summary>How far toward their standing line (relative to her hips) her legs are drawn while she flies (0 the ragdoll's, 1 straight).</summary>
+        const float FlightStraight = .6f;
+
+        /// <summary>The lowest point of her painted anatomy (with or without her head).</summary>
+        float Lowest(bool withHead)
+        {
             float low = float.MaxValue;
-            foreach (var p in hull) low = Mathf.Min(low, p.Height());
-            float lift = floor + .002f - low;
-            if (lift > 0f)
-                foreach (var m in body) m.Shift(Vector2.up * lift);
+            foreach (var p in hull)
+                if (withHead || !p.head) low = Mathf.Min(low, p.Height());
+            return low;
+        }
+
+        void Lift(float by)
+        {
+            foreach (var m in body) m.Shift(Vector2.up * by);
+        }
+
+        /// <summary>The most her head turns at the neck to lie on the floor (degrees), and the step its search takes.</summary>
+        const float HeadRestMax = 50f, HeadRestStep = 5f;
+
+        /// <summary>
+        /// Lying, her painted skull can reach past her back line and hold her shoulders off the street; instead it turns at the neck,
+        /// the smallest turn either way that brings it clear of the floor (up to <see cref="HeadRestMax"/>, scaled by <paramref name="w"/>), else
+        /// the turn that clears it most. Whatever is still under the floor after it lifts the whole body.
+        /// </summary>
+        void HeadRest(float floor, float w)
+        {
+            if (w <= .001f) return;
+            float low = float.MaxValue;
+            foreach (var p in hull) if (p.head) low = Mathf.Min(low, p.Height());
+            if (low >= floor + .002f) return;
+            Vector2 neck = head.position;
+            float best = 0f, bestLow = low;
+            bool clear = false;
+            for (int i = 1; i * HeadRestStep <= HeadRestMax + .01f && !clear; i++)
+                for (int s = -1; s <= 1 && !clear; s += 2)
+                {
+                    float turn = s * i * HeadRestStep * w;
+                    float l = float.MaxValue;
+                    foreach (var p in hull)
+                        if (p.head) l = Mathf.Min(l, neck.y + KMath.Rot(p.Position() - neck, turn).y);
+                    if (l > bestLow + 1e-4f) { bestLow = l; best = turn; }
+                    clear = l >= floor + .002f;
+                }
+            if (best != 0f) head.Set(neck, head.turn + best);
+        }
+
+        /// <summary>How near the floor her outline must come (local m) before she starts to settle onto it.</summary>
+        const float LieContact = .08f;
+        /// <summary>How far from the first support the second must lie (local m): her head's own round outline is not a second support.</summary>
+        const float SettleSpan = .35f;
+        /// <summary>The most she is tipped to come to rest (degrees).</summary>
+        const float SettleMax = 40f;
+
+        /// <summary>
+        /// Lying, her trunk and legs rest on two points of their outline, not one. Lifted clear of the floor by a single lowest point (it was her
+        /// painted head, which reaches past the ragdoll's), she lay on a slope: one end on the street, her back and legs in the air. This finds the
+        /// tip about that point, toward her hips, that brings a second point at least <see cref="SettleSpan"/> away down to the floor (by no more
+        /// than <see cref="SettleMax"/>), as a dropped body comes to rest; it turns her by it about her hips (so they stay over where her bodies
+        /// fell) and sets her outline back on the floor. <paramref name="w"/> scales the tip (0 none, 1 full); it keeps nothing between frames.
+        /// </summary>
+        void Settle(float floor, float w)
+        {
+            if (w <= .001f || hull.Count < 2) return;
+            // the supports are her trunk and legs; her head finds its own rest after (HeadRest)
+            Vector2 pivot = default;
+            float low = float.MaxValue;
+            foreach (var p in hull)
+            {
+                if (p.head) continue;
+                Vector2 at = p.Position();
+                if (at.y < low) { low = at.y; pivot = at; }
+            }
+            float side = hips.position.x - pivot.x;
+            if (Mathf.Abs(side) < SettleSpan * .5f) return;      // she sits or kneels over her support: nothing to tip
+            side = Mathf.Sign(side);
+            float tip = SettleMax;
+            foreach (var p in hull)
+            {
+                if (p.head) continue;
+                Vector2 d = p.Position() - pivot;
+                if (d.x * side < SettleSpan) continue;
+                tip = Mathf.Min(tip, Mathf.Atan2(Mathf.Max(0f, d.y), d.x * side) * Mathf.Rad2Deg);
+            }
+            float turn = -side * tip * w;
+            if (Mathf.Abs(turn) < .01f) return;
+            // the same lie turned about her hips, then set down (or lifted) onto the floor: her hips stay over where her bodies fell
+            Vector2 about = hips.position;
+            foreach (var m in body) m.Set(about + KMath.Rot(m.position - about, turn), m.turn + turn);
+            Lift(floor + .002f - Lowest(false));
         }
 
         // ---------------------------------------------------------------- solver

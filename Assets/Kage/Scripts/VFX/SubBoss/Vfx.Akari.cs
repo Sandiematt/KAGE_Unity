@@ -41,12 +41,14 @@ namespace Kage
         /// <summary>
         /// A blossom cut where a fan's blow lands (docs/akari-fans-combat.md, "Concept pass"): a compact pink-white flash at the point of impact, a short
         /// magenta nick across the line of the blow over a dark wine fleck, and a few sharp petals thrown on; a heavy finish adds a short petal burst
-        /// and a tight ring. Kept small, so both fighters' faces stay readable through it. <paramref name="owner"/> picks the phase palette.
+        /// and a tight ring. Over it the hanafubuki pass bursts a blossom (<see cref="AkariHanaBurst"/>: a flash, a sakura shock ring, a bloom that
+        /// shatters along the blow, small blossoms thrown out). <paramref name="owner"/> picks the phase palette.
         /// </summary>
         public void AkariBloomCut(Vector2 p, Vector2 dir, float scale, bool heavy, Fighter owner = null)
         {
             var pal = AkariPal(new CueArgs { owner = owner });
             Vector2 d = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
+            AkariHanaBurst(p, d, scale, pal, heavy, owner);
             Vector2 across = new(-d.y, d.x);
             AkariFlash(p, (heavy ? 0.34f : 0.24f) * scale, pal, heavy ? 0.1f : 0.07f, heavy);
             Dyn("AkariFleck", MeshKit.Alpha, Order + 46, 0.24f, true, (rib, u) =>
@@ -118,6 +120,7 @@ namespace Kage
             Star(p, 0.22f, Color.white, pal.hi, 0.07f, 4, true, Order + 60, 0.4f);
             OrientedRing(p, dir, 0.04f, 0.2f, 0.03f, pal.main.WithA(0.8f), 0.14f, depth: 0.4f);
             PetalBurst(p, -dir, 2, 1.4f);
+            AkariHanaGuard(p, dir, pal);
         }
 
         /// <summary>Two petal tips trace the turn at her boots. Follow the advancing step, then lift off the floor and unravel.</summary>

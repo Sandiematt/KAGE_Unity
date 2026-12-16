@@ -112,6 +112,14 @@ namespace Kage
 
             Add(new WeaponStyle
             {
+                weaponId = "nichirin", name = "Sun Wheel", summary = "Cross two cuts, then turn the blade through a full circle. A dash carries the point forward.",
+                footwork = Footwork.Sun,
+                buildMoves = spear => new NichirinMoves((SpearMoves)spear),
+                rageArt = Fighter.Tenrin,
+            });
+
+            Add(new WeaponStyle
+            {
                 weaponId = "yamigama", name = "Reaper Chain", summary = "Hook and reap: a cut marks the foe, the next one spends the mark, cuts deeper and drags the foe in.",
                 footwork = Footwork.Shadow,
                 hookFrames = 90, hookDamage = 1.4f, hookPull = 5.5f,

@@ -31,7 +31,8 @@ namespace KageEditor
             var data = camGo.AddComponent<UniversalAdditionalCameraData>();
             data.renderPostProcessing = true;
 
-            new GameObject("KAGE Campaign").AddComponent<GameFlow>().showSplash = true;
+            var flow = new GameObject("KAGE Campaign").AddComponent<GameFlow>();
+            flow.showSplash = flow.coverBuilds = true;
 
             EditorSceneManager.SaveScene(scene, ScenePath);
 

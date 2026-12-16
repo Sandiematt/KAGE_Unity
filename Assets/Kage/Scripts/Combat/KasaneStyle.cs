@@ -11,13 +11,18 @@ namespace Kage
             var fullString = StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Press(Btn.S));
             Rule("Rest the chain arm", StyleResponse.StepOut(24)).OwnPostureAtLeast(0.65f).Within(0f, 2.1f);
             Rule("Throw into the flurry", StyleResponse.Ability(KasaneAbilities.Flick)).KageMashing().Within(1.48f, 2.96f);
-            Rule("Cover the pocket", StyleResponse.Guard(23)).KageMashing().Within(0f, 1.30f);
+            Rule("Cover the pocket", StyleResponse.String(StyleStep.Guard(14), StyleStep.Press(Btn.S)))
+                .KageMashing(4).Within(0f, 1.30f).Cooldown(54);
             Rule("Close the account", fullString).KagePostureAtLeast(0.60f).Within(0.92f, 1.65f);
             Rule("Catch the failing guard", StyleResponse.Ability(KasaneAbilities.Chain)).KagePostureAtLeast(0.6f).Within(1.65f, 2.87f);
             Rule("Hook the held guard", StyleResponse.Ability(KasaneAbilities.Hook)).KageGuarding().Within(0f, 1.52f);
             Rule("Wrap the guard", StyleResponse.Ability(KasaneAbilities.Chain)).KageGuarding().Within(1.3f, 3.04f);
             Rule("Catch the jump", StyleResponse.Move(Btn.S, dy: 1)).KageAirborne().Within(0f, 1.7f).EveryFrame();
             Rule("Give ground", StyleResponse.StepOut(18)).Within(0f, 0.83f).Cooldown(36);
+            Rule("Cast across the approach", StyleResponse.Ability(KasaneAbilities.Chain))
+                .Within(2.1f, 3.35f).When(v => v.KageApproaching).Chance(0.75f);
+            Rule("Reap the approach", StyleResponse.Move(Btn.S))
+                .Within(0.84f, 1.65f).When(v => v.KageApproaching).Chance(0.8f).Cooldown(42);
             // Let the sickle cut recover. A buffered S in its cancel window would link into the long lash.
             Rule("Cut inside the chain", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Wait(1), StyleStep.Press(Btn.S, dy: 1),
                 StyleStep.Walk(-1, 12))).Within(0f, 1.05f).Chance(0.35f);

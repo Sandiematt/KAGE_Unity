@@ -352,7 +352,7 @@ namespace Kage
     {
         static readonly Dictionary<string, string> WeaponKanji = new Dictionary<string, string>
         {
-            { "mumei", "無銘" }, { "kagetsu", "影月" }, { "tsubame", "燕" }, { "shizuka", "静" }, { "onikiri", "鬼斬" }, { "mizuchi", "蛟" },
+            { "mumei", "無銘" }, { "kagetsu", "影月" }, { "tsubame", "燕" }, { "shizuka", "静" }, { "onikiri", "鬼斬" }, { "mizuchi", "蛟" }, { "nichirin", "槍" },
             { "yamigama", "闇鎌" }, { "iwakudaki", "岩砕き" }, { "shinsen", "神閃" },
         };
 
@@ -366,6 +366,7 @@ namespace Kage
             { "shizuka", new[] { "Silent Moon", "The world goes silent. One unseen draw, a lattice of violet cuts, and they all open as the blade clicks home. Unblockable." } },
             { "onikiri", new[] { "Hell Splitter", "A demon aura and a flaming leap; the cleaver splits the floor, fire runs along the fissures and lava pillars erupt. Unblockable." } },
             { "mizuchi", new[] { "Rising Water Dragon", "The arena floods. A giant water dragon bursts from the spear, coils round the enemy and crashes down on them. Unblockable." } },
+            { "nichirin", new[] { "Heavenly Wheel", "Kage lifts the foe in a golden spiral. Twelve spears lock into place, then the wheel slams them into the ground. Unblockable." } },
             { "yamigama", new[] { "Reaper's Requiem", "Darkness falls and three shadow clones rise: they chain the enemy and cut in turn, then two enormous scythe crescents carve down. Unblockable." } },
             { "iwakudaki", new[] { "Earthsplitter", "Runes wake and rocks rise; one slam on the enemy cracks the ground open and three golden shockwaves race out. If it kills, the whole screen shatters like glass. Unblockable." } },
             { "shinsen", new[] { "Final Flow", "Rising, overhead and diagonal cuts from both sides, then one decisive horizontal cut. Unblockable." } },

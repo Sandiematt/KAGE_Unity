@@ -761,7 +761,11 @@ namespace Kage
             bool perfectParry = e.Type == CombatEventType.Parried && e.Target != null && e.Target.LastParryPerfect;
             _model.Handle(e, perfectParry);
             if (e.Type == CombatEventType.BossPhaseChanged && _boss != null && e.TargetId == _model.Boss.Id && e.Index > 0)
-                Banner("PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant(), Hex("#FFD08A"), 1.6f);
+            {
+                // A single hit can cross several thresholds. Retire the previous phase's banner too.
+                if (_boss.EntersPetalRain(e.Index)) _bannerT = _bannerDur;
+                else Banner("PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant(), Hex("#FFD08A"), 1.6f);
+            }
         }
 
         HudLayout CurrentLayout => _boss != null ? HudLayout.Boss : (_stretch != null || _format == FightFormat.Stretch) ? HudLayout.Stretch : HudLayout.Duel;

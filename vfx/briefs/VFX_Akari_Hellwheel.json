@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_Hellwheel",
+  "role": "Heavy closer for the two late phase fan combos",
+  "style": "Stylized luminous lacquer and ink",
+  "dominant_shape": "A three-hook crimson wheel cut by one long diagonal",
+  "palette": {
+    "core": [
+      255,
+      239,
+      205
+    ],
+    "body": [
+      255,
+      24,
+      97
+    ],
+    "dark": [
+      48,
+      2,
+      31
+    ],
+    "matter": [
+      222,
+      70,
+      126
+    ],
+    "accent": [
+      255,
+      155,
+      55
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "gather",
+      "expect": "The rim pinches toward the striking fan"
+    },
+    {
+      "frame": 4,
+      "name": "release",
+      "expect": "An angled cut flashes across the waist"
+    },
+    {
+      "frame": 12,
+      "name": "body",
+      "expect": "Three curling hooks turn as their gold afterimages catch them"
+    },
+    {
+      "frame": 25,
+      "name": "exit",
+      "expect": "The last threads unravel into falling chips"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Intake",
+      "role": "contracting arc",
+      "primitive": "tilted_ring",
+      "exit": "clear by f5"
+    },
+    {
+      "name": "1:Turn",
+      "role": "backlight",
+      "primitive": "glow",
+      "exit": "clear by f16"
+    },
+    {
+      "name": "2:Cut",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "clear by f8"
+    },
+    {
+      "name": "3:Razor",
+      "role": "diagonal slice",
+      "primitive": "slice_line",
+      "exit": "clear by f13"
+    },
+    {
+      "name": "4:Hook 1",
+      "role": "turning edge",
+      "primitive": "lacquer",
+      "exit": "clear by f20"
+    },
+    {
+      "name": "5:Echo 1",
+      "role": "trailing thread",
+      "primitive": "lacquer",
+      "exit": "clear by f24"
+    },
+    {
+      "name": "6:Hook 2",
+      "role": "turning edge",
+      "primitive": "lacquer",
+      "exit": "clear by f22"
+    },
+    {
+      "name": "7:Echo 2",
+      "role": "trailing thread",
+      "primitive": "lacquer",
+      "exit": "clear by f26"
+    },
+    {
+      "name": "8:Hook 3",
+      "role": "turning edge",
+      "primitive": "lacquer",
+      "exit": "clear by f24"
+    },
+    {
+      "name": "9:Echo 3",
+      "role": "trailing thread",
+      "primitive": "lacquer",
+      "exit": "clear by f28"
+    },
+    {
+      "name": "10:Cinders",
+      "role": "radial sparks",
+      "primitive": "radial_sparks",
+      "exit": "clear by f26"
+    },
+    {
+      "name": "11:Petal tips",
+      "role": "debris",
+      "primitive": "debris",
+      "exit": "clear by f32"
+    }
+  ],
+  "acceptance": [
+    "The silhouette reads against the street at one fighter height",
+    "The shoulder line stays readable as the hooks coil inward"
+  ],
+  "avoid": [
+    "A white core that hides both characters",
+    "A second apparent hit during recovery"
+  ]
+}

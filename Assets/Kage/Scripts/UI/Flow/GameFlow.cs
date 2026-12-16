@@ -32,12 +32,13 @@ namespace Kage
         public bool showSplash;
 
         /// <summary>
-        /// Screen changes that build or put away a 3D world (the loadout's tableau, a fight, a retry, the Armory: <see cref="FlowLoads"/>) play under
-        /// a held ink stroke with a loading mark: the stroke covers the old screen first, the world and the new screen are built under it, then it
-        /// slides off. Without it they are built the frame the button is pressed, and the old screen freezes until they are. Input waits while
-        /// the stroke is held. The campaign scene turns it on; tests and fixtures leave it off, so their screens change at once.
+        /// Screen changes that build or put away a 3D world (the loadout's tableau, a fight, a retry, the Armory: <see cref="FlowLoads"/>) are made
+        /// under a held ink stroke: it covers the old screen first, the world and the new screen are built under it, then it slides off.
+        /// Without it they are built the frame the button is pressed. Input waits while the stroke is held. The campaign scene turns it on;
+        /// tests and fixtures leave it off, so their screens change at once.
         /// </summary>
-        public bool loadingScreen;
+        [UnityEngine.Serialization.FormerlySerializedAs("loadingScreen")]
+        public bool coverBuilds;
 
         public FlowController Controller { get; private set; }
         public SaveStore Store { get; private set; }
@@ -67,7 +68,7 @@ namespace Kage
         Vector2 lastMouse;
         bool loading, syncAfterLoad;
 
-        /// <summary>A world is being built under the held ink stroke; the screens and input wait for it.</summary>
+        /// <summary>A world is being built under the held ink stroke: the screens and input wait for it.</summary>
         public bool Loading { get { return loading; } }
 
         /// <summary>Creates a flow on its own object. <paramref name="saveDirectory"/> null uses the persistent data path.</summary>
@@ -114,6 +115,7 @@ namespace Kage
             music = MenuMusic.Create(transform);
             music.Held = splash != null;
             Sync();
+            if (splash != null) { splash.BeginLoad(); StartCoroutine(Preload()); }
         }
 
         void BuildCanvas()
@@ -189,57 +191,20 @@ namespace Kage
 
         void Sync()
         {
-            // a load under way syncs again once it is done, from the controller as it is then
+            // a build under way syncs again once it is done, from the controller as it is then
             if (loading) { syncAfterLoad = true; return; }
             if (shown == FlowScreen.Loadout && Controller.Screen == FlowScreen.Loadout && World != null
                 && World.CanSwapWeapon(Controller.StageId, Controller.Save))
             {
-                if (loadingScreen && Application.isPlaying)
-                {
-                    StartCoroutine(LoadWeapon());
-                    return;
-                }
                 World.SwapWeapon(Controller.Save);
             }
-            if (loadingScreen && Application.isPlaying && wipe != null && (splash == null || !splash.Active) && shown.HasValue
+            if (coverBuilds && Application.isPlaying && wipe != null && (splash == null || !splash.Active) && shown.HasValue
                 && FlowLoads.NeedsWorldWork(Controller.Screen, Worlds()))
             {
-                StartCoroutine(LoadThenSync());
+                StartCoroutine(BuildUnderStroke());
                 return;
             }
             SyncNow(true);
-        }
-
-        System.Collections.IEnumerator LoadWeapon()
-        {
-            loading = true;
-            syncAfterLoad = false;
-            var panel = (LoadoutScreen)panels[FlowScreen.Loadout];
-            try
-            {
-                if (wipe.Running) wipe.Finish(true);
-                panel.BeginWeaponLoad(Controller.Save.equipped.weapon);
-                yield return null; // Draw the picked card before changing the fighter's mesh.
-                if (!syncAfterLoad)
-                {
-                    World.SwapWeapon(Controller.Save);
-                    float started = Time.unscaledTime;
-                    while (!syncAfterLoad)
-                    {
-                        float t = UiClock.Animate ? Mathf.Clamp01((Time.unscaledTime - started) / 0.18f) : 1f;
-                        panel.SetWeaponProgress(t);
-                        yield return null;
-                        if (t >= 1f) break;
-                    }
-                }
-            }
-            finally
-            {
-                panel.EndWeaponLoad();
-                loading = false;
-            }
-            syncAfterLoad = false;
-            Sync();
         }
 
         /// <summary>The flow's worlds as <see cref="FlowLoads"/> reads them.</summary>
@@ -263,73 +228,44 @@ namespace Kage
         }
 
         /// <summary>
-        /// A screen change with a world to build: the ink stroke slides over the old screen and holds with its loading card (where the
-        /// load is going, <see cref="FlowLoadCards.For"/>), the worlds are built under it a frame later (so the covered screen is what
-        /// shows while they are), a stage world a piece at a time with the card's bar filling and naming each piece
-        /// (<see cref="StageWorld.CreateStepped"/>), then the new screen; the stroke slides off once the bar has filled.
+        /// A screen change with a world to build: the ink stroke slides over the old screen and holds, the world and the new screen are
+        /// built under it, and it slides off once the new screen has been drawn.
         /// </summary>
-        System.Collections.IEnumerator LoadThenSync()
+        System.Collections.IEnumerator BuildUnderStroke()
         {
             loading = true;
             syncAfterLoad = false;
-            var scr = Controller.Screen;
             if (wipe.Running) wipe.Finish(true);
             KageAudio.PlayUi("ui_ink_wipe");
-            var card = FlowLoadCards.For(scr, Controller.StageId);
-            wipe.BeginHold(card.Kicker, card.Title, card.Sub);
-            wipe.SetProgress(0.04f, FlowLoadCards.Step(0, Controller.StageId));
+            wipe.BeginHold();
             while (!wipe.Covered) yield return null;
-            yield return null;                          // one frame of the covered screen, with its card, on show before the long one
+            yield return null;                          // one frame of the covered screen on show before the long one
             // a build that throws must not leave the game under the stroke with input off: it is logged and the flow carries on
-            var build = BuildWorldsStepped(scr);
-            while (true)
-            {
-                bool more;
-                try { more = build.MoveNext(); }
-                catch (System.Exception e) { Debug.LogException(e); more = false; }
-                if (!more) break;
-                yield return null;                      // the card draws the step done and names the next
-            }
-            wipe.SetProgress(LoadBuilt, FlowLoadCards.Ready);
-            yield return null;                          // the bar ticks once between the world and the screen
             try { SyncNow(false); }
             catch (System.Exception e) { Debug.LogException(e); }
-            wipe.SetProgress(1f);
             yield return null;                          // the new screen's first frame draws under the stroke
-            // then the bar lands on its end (a moment: it eases), and the stroke lifts
-            float waitUntil = UiClock.Now + 0.5f;
-            while (!wipe.ProgressSettled && UiClock.Now < waitUntil) yield return null;
             wipe.Release();
             loading = false;
             if (syncAfterLoad) { syncAfterLoad = false; Sync(); }
         }
 
-        /// <summary>The bar's share once the worlds are built: the rest is the new screen.</summary>
-        const float LoadBuilt = 0.92f;
-
         /// <summary>
-        /// <see cref="BuildWorlds"/> for a load: a new stage world is built a piece at a time, a frame apart, with the card's bar at
-        /// the share of it done; everything else is done at once. The flow's <see cref="World"/> is the new one only once it is whole;
-        /// a piece that throws puts the half-built world away and rethrows (the load logs it and carries on, as a build that throws
-        /// at once does).
+        /// The game's one load (<see cref="GamePreload"/>), behind the splash: it starts once the name is written, so the opening plays
+        /// smoothly, and the splash opens the title only when it is done. A frame is drawn between the pieces: the bar moves, and what
+        /// was built is on the graphics card before it is put away.
         /// </summary>
-        System.Collections.IEnumerator BuildWorldsStepped(FlowScreen scr)
+        System.Collections.IEnumerator Preload()
         {
-            if (!PrepareWorlds(scr)) yield break;
-            var c = Controller;
-            var w = StageWorld.CreateStepped(transform, c.StageId, c.Save, out var steps);
-            int step = 0;
-            while (true)
+            while (!splash.Written) yield return null;
+            var screens = new FlowPanel[] { panels[FlowScreen.Campaign], panels[FlowScreen.Settings], controls, records, trophies, profile };
+            var load = GamePreload.Run(GamePreload.Plan(transform, Controller.Save, screens));
+            while (load.MoveNext())
             {
-                bool more;
-                try { more = steps.MoveNext(); }
-                catch { DestroyImmediate(w.gameObject); throw; }
-                if (!more) break;
-                step++;
-                wipe.SetProgress(Mathf.Lerp(0.04f, LoadBuilt, steps.Current), FlowLoadCards.Step(step, c.StageId));
+                splash.SetLoad(Mathf.Min(load.Current, 0.99f));
                 yield return null;
             }
-            World = w;
+            System.GC.Collect();                        // what the load threw away, here rather than in a fight
+            splash.SetLoad(1f);
         }
 
         void SyncNow(bool wipeIn)
@@ -337,7 +273,7 @@ namespace Kage
             var c = Controller;
             var scr = c.Screen;
             // a change of screen plays the JS ink wipe: the old screen is copied first and stays under the stroke until it covers the
-            // screen; the new one is built at once (input and the controller never wait for the animation). After a load the held
+            // screen; the new one is built at once (input and the controller never wait for the animation). After a build the held
             // stroke is already over the screen, so there is nothing to copy.
             GameObject ghost = null;
             bool changing = wipeIn && shown.HasValue && shown.Value != scr && wipe != null && UiClock.Animate && (splash == null || !splash.Active);
@@ -433,16 +369,6 @@ namespace Kage
         /// </summary>
         void BuildWorlds(FlowScreen scr)
         {
-            if (PrepareWorlds(scr)) World = StageWorld.Create(transform, Controller.StageId, Controller.Save);
-        }
-
-        /// <summary>
-        /// The part of <see cref="BuildWorlds"/> that is quick: puts away the worlds the screen doesn't show and builds the Armory's.
-        /// True when the screen needs a new stage world for the controller's stage (the old one is already put away): the caller
-        /// builds it, at once or a piece at a time.
-        /// </summary>
-        bool PrepareWorlds(FlowScreen scr)
-        {
             var c = Controller;
             if (scr != FlowScreen.Armory) DestroyArmoryWorld();
             switch (scr)
@@ -451,26 +377,28 @@ namespace Kage
                 case FlowScreen.Campaign:
                 case FlowScreen.Settings:
                     DestroyWorld();
-                    return false;
+                    break;
                 case FlowScreen.Loadout:
-                    if (WorldFitsTableau()) return false;
+                    if (WorldFitsTableau()) break;
                     DestroyWorld();
-                    return true;
+                    World = StageWorld.Create(transform, c.StageId, c.Save);
+                    break;
                 case FlowScreen.Stage:
                     // the loadout's tableau begins as it is; a retry, or a fight with no tableau, gets a fresh world
-                    if (WorldFitsTableau() || (World != null && World.StageId == c.StageId && worldAttempt == c.Attempt)) return false;
+                    if (WorldFitsTableau() || (World != null && World.StageId == c.StageId && worldAttempt == c.Attempt)) break;
                     DestroyWorld();
-                    return true;
+                    World = StageWorld.Create(transform, c.StageId, c.Save);
+                    break;
                 case FlowScreen.Results:
                     // back from the Armory the stage world was put away: stand the fighters up again for the results
-                    return World == null && c.StageId != null;
+                    if (World == null && c.StageId != null) World = StageWorld.Create(transform, c.StageId, c.Save);
+                    break;
                 case FlowScreen.Armory:
                     // the Armory has its own camera and fighters
                     DestroyWorld();
                     if (ArmoryWorld == null) ArmoryWorld = ArmoryWorld.Create(transform);
-                    return false;
+                    break;
             }
-            return false;
         }
 
         void EnsureStageWorld()
@@ -556,9 +484,9 @@ namespace Kage
         {
             // the splash has only its slash sounds: the menu theme waits until it is dismissed
             if (music != null) music.Held = splash != null && splash.Active;
-            // the splash takes the first press (any key, click or button); the menu hears nothing until it is open
+            // the splash takes the first press once the game is loaded (any key, click or button); the menu hears nothing until it is open
             if (splash != null && splash.Active) return;
-            // under the held stroke the screens wait for the load; a press made then is dropped, not queued
+            // under the held stroke the screens wait for the build; a press made then is dropped, not queued
             if (loading) { lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : lastMouse; return; }
             commands.Clear();
             input.Poll(commands, InFight, Controller.Screen == FlowScreen.Stage && Controller.Paused);

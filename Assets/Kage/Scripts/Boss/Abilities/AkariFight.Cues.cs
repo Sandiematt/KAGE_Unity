@@ -22,6 +22,11 @@ namespace Kage
         // the strike's beats, driven by the director from every move's authored hit windows: a fan-pivot glint a few frames before a window (the
         // wind-up), an edge flash on its first frame (the release); and a crisp spark when a blow of hers is parried, or she parries one
         public const string WindupCue = C + "Windup", ReleaseCue = C + "Release", ParryCue = C + "Parry";
+        /// <summary>
+        /// The blossom storm of one blow (the hanafubuki pass, Vfx.AkariHanafubuki.cs): once per window on its first frame, at the striking fan's
+        /// edge, whichever fans strike: petals thrown at him and a shake; gusts, cherry branches and the giant blossom on the heavier blows.
+        /// </summary>
+        public const string HanafubukiCue = C + "Hanafubuki";
         /// <summary>How many frames before a window its wind-up glint comes (fewer when the window follows another closely; none under 3).</summary>
         public const int WindupLead = 8;
 
@@ -46,6 +51,9 @@ namespace Kage
 
         // storms, mist, traps, the tornado
         public const string StormMarkCue = C + "StormMark", StormColumnCue = C + "StormColumn", MistCue = C + "Mist";
+        public const string SkyMarkCue = C + "SkyMark", SkyCutCue = C + "SkyCut";
+        public const string PhaseCutCue = C + "PhaseCut";
+        public const string HellwheelCue = C + "Hellwheel", BloodSunCue = C + "BloodSun";
         public const string TrapCastCue = C + "TrapCast", TrapSealCue = C + "TrapSeal", TrapSpringCue = C + "TrapSpring";
         public const string TornadoSpinCue = C + "TornadoSpin", TornadoCue = C + "Tornado";
 
@@ -82,6 +90,7 @@ namespace Kage
             [WindupCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariWindup(p, a),
             [ReleaseCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariRelease(p, a),
             [ParryCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariParry(p, a),
+            [HanafubukiCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariHanafubuki(p, a),
 
             [VanishCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariVanish(p, a),
             [ArriveCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariArrive(p, a),
@@ -124,6 +133,11 @@ namespace Kage
             [OpeningCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariOpening(p, a),
 
             [StormMarkCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariStormMark(p, a),
+            [SkyMarkCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariSkyLane(p, a, false),
+            [SkyCutCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariSkyLane(p, a, true),
+            [PhaseCutCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.PhaseCut(p, PhaseOf(a.owner), .73f, a.dir.x),
+            [HellwheelCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.Hellwheel(p, a.dir.x),
+            [BloodSunCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.BloodSun(p, a.owner),
             [StormColumnCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariStormColumn(p, a),
             [MistCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariMist(p, a),
             [TrapCastCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariTrapCast(p, a),

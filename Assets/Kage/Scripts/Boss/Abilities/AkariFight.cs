@@ -6,7 +6,7 @@ namespace Kage
 {
     /// <summary>
     /// Akari, the Memory Blade: her whole boss fight with the two Crimson Blossom war fans (KAGE MATERIALS/akari_revised.md;
-    /// docs/akari-fans-combat.md; ADR-0013). Three phases and the Thousand Petal Requiem, eleven fan normals, twenty signatures, five style moves and
+    /// docs/akari-fans-combat.md; ADR-0013). Three phases and the Thousand Petal Requiem, eleven fan normals, twenty-three signatures, six style moves and
     /// the two phase shifts. Every number is the spec's JS one converted once here: seconds × 60 = frames, JS px / 115 = metres, JS damage ×
     /// <see cref="GaranAbilities.UnityPerJsDamage"/>, fixed on every window (her weapon family's multiplier does not count).
     /// <list type="bullet">
@@ -14,7 +14,7 @@ namespace Kage
     /// <item>AkariFight.Signatures.cs: the signatures, the style moves, the phase shifts and the Requiem.</item>
     /// <item>AkariFight.Systems.cs: the petal darts and poison, the returning blade, the lotus seal and bind, the petal volley, storms, traps,
     /// mist and the tornado, blinks, the decoy, the clones and <see cref="AkariDirector"/> (cleanup, one-at-a-time rules, ambient drift).</item>
-    /// <item>AkariFight.Cues.cs and Vfx.AkariFans.cs: the effect cues, drawn with the effekseer-vfx craft rules (not render-reviewed).</item>
+    /// <item>AkariFight.Cues.cs and Vfx.AkariFans.cs: the effect cues and their procedural and Effekseer layers.</item>
     /// </list>
     /// Her AI is <see cref="AkariStyle"/>: press and rest, strings, guard reads, anti-air and evades. The abilities here are never picked by the shared
     /// AI (their <c>when</c> is false): the style presses each one.
@@ -39,6 +39,8 @@ namespace Kage
         public const string PoisonTrapId = P + "poisonTrap", PetalBurstId = P + "petalBurst";
         public const string PetalCrossId = P + "petalCross", PhantomDashId = P + "phantomDash", ThousandCutsId = P + "thousandCuts";
         public const string PetalTornadoId = P + "petalTornado", MirrorClonesId = P + "mirrorClones", LotusBindId = P + "lotusBind";
+        public const string FoldingSkyId = P + "foldingSky", SilkReversalId = P + "silkReversal";
+        public const string DemonReelId = P + "demonReel", NightParadeId = P + "nightParade";
         /// <summary>The Requiem is not an ability: it is the last phase's entry move (once, at 15 %).</summary>
         public const string RequiemId = P + "demonRequiem";
 
@@ -58,10 +60,10 @@ namespace Kage
         /// <summary>The style moves (the style presses them; every phase has them).</summary>
         public static readonly string[] StyleIds = { UtsusemiId, UtsusemiEvadeId, KawarimiId, AshibariId, SkyPetalsId, RisingBloomId };
 
-        public static readonly string[] PhaseISignatures = { TwinFangId, SmokeStepId, BlinkId, PoisonKunaiId, ShadowFlipId, BlossomArcId, ReturningBloomId };
+        public static readonly string[] PhaseISignatures = { TwinFangId, SmokeStepId, BlinkId, PoisonKunaiId, ShadowFlipId, BlossomArcId, ReturningBloomId, FoldingSkyId, SilkReversalId };
         public static readonly string[] PhaseIISignatures = { FalseOpeningId, PetalStormId, KunaiFanId, AerialDiveId, PoisonTrapId, PetalBurstId, PetalTornadoId };
         /// <summary>Lotus Prison is enabled from phase II (the style's guard read throws it, and it is in the style's signature pool from then).</summary>
-        public static readonly string[] PhaseIIISignatures = { PetalCrossId, PhantomDashId, ThousandCutsId, MirrorClonesId, LotusBindId };
+        public static readonly string[] PhaseIIISignatures = { PetalCrossId, PhantomDashId, ThousandCutsId, MirrorClonesId, LotusBindId, DemonReelId, NightParadeId };
 
         /// <summary>Every ability she has, in slot order.</summary>
         public static IEnumerable<string> AllAbilityIds
@@ -82,11 +84,12 @@ namespace Kage
         /// <summary>
         /// Speed, cooldown and damage per phase (the Requiem's own). Her wind-ups are never compressed: move rate stays 1. Cooldowns and damage sit
         /// past the spec's (1 / .85 / .7 and 1 / 1.12 / 1.25) and past Raikon's (<see cref="RaikonAscendant.PhaseCooldown"/>,
-        /// <see cref="RaikonAscendant.PhaseDamage"/>), so her signatures come round often and she is the harder boss (2026-12-06).
+        /// <see cref="RaikonAscendant.PhaseDamage"/>), so her signatures come round often and she is the harder boss (2026-12-06; both up again on
+        /// 2026-12-15, when she still emptied Kage's bar slower than Raikon did: docs/akari-fans-combat.md, "Difficulty").
         /// </summary>
         public static readonly float[] PhaseSpeed = { 1.05f, 1.2f, 1.35f, 1.35f };
-        public static readonly float[] PhaseCooldown = { 0.62f, 0.52f, 0.42f, 0.38f };
-        public static readonly float[] PhaseDamage = { 1.2f, 1.32f, 1.45f, 1.55f };
+        public static readonly float[] PhaseCooldown = { 0.56f, 0.47f, 0.38f, 0.34f };
+        public static readonly float[] PhaseDamage = { 1.36f, 1.48f, 1.6f, 1.7f };
 
         /// <summary>The phase palettes (base / highlight / dark, and the eye): the effects read them by her phase.</summary>
         public static readonly Color[] PhaseBase = { KMath.Hex("#ff66b2"), KMath.Hex("#ff3d9a"), KMath.Hex("#ff1493"), KMath.Hex("#ff1493") };

@@ -18,6 +18,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | --- | --- | --- | --- |
 | Opening splash: moon scene fading up, K-A-G-E written stroke by stroke, slashes, final cut, subtitle, tagline, pulsing prompt | `65-splash.js` `Splash` | `SplashPanel`, `SplashTimeline` | ported now |
 | Boot overlay: any key, click or button opens the title (fade .5 s) | `70-ui.js` `UIManager.init` (`start`), `index.html` `#boot` | `SplashPanel.Dismiss`, `GameFlow.Update` | ported now |
+| No loading screen in the JS | none | `GamePreload`, `SplashPanel.BeginLoad`, `GameFlow.BuildUnderStroke` | Unity only: the splash's bar loads everything before the prompt shows; later screens build their world under the plain ink wipe, with no loading card |
 | Ink wipe between screens (brush stroke in .225 s, swap at 235 ms, out .225 s) | `70-ui.js` `UIManager.go`, `styles.css` `#wipe` | `ScreenWipe`, `UiWipe`, `GameFlow.Sync` | ported now |
 | Toasts (drop in with a pop, stay 2.6 s, slip away) | `70-ui.js` `UIManager.toast`, `#toasts` | `ToastLayer`, `FlowController.Toasted` | ported now |
 | Overlay card pop (`cardIn2`) | `styles.css` `.ov-card` | `OverlayKit.Card` | ported now |

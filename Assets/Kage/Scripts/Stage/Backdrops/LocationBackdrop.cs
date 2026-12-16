@@ -117,6 +117,10 @@ namespace Kage
         /// <summary>True when the location put anything in the layer.</summary>
         public bool Has(BackdropLayer l) => _layers.ContainsKey(l);
 
+        /// <summary>Follow a distant light horizontally while keeping its reflection on the floor.</summary>
+        internal void TrackReflection(Transform reflection, BackdropLayer source) =>
+            _cam?.AddParallax(reflection, FactorOf(source));
+
         /// <summary>The left end of the content a layer needs (its own coordinates).</summary>
         public float From(BackdropLayer l) => FactorOf(l) >= 1f ? -ViewHalf * 2.5f : SpanStart * (1f - FactorOf(l)) - ViewHalf;
         /// <summary>The right end of the content a layer needs (its own coordinates).</summary>

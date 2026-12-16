@@ -65,7 +65,9 @@ namespace Kage
         /// Hook for the AI (SAN-95): true when Special + Down would start the rage art now (the flag, a full meter, on the ground,
         /// free to act). The profiled attack-pattern layer uses the same command as the player.
         /// </summary>
-        public bool RageArtReady => Has(CharacterFlags.CanRageArt) && meter >= 100f && Grounded && state is FState.Idle or FState.Walk or FState.Run or FState.Crouch;
+        public bool RageArtReady => Has(CharacterFlags.CanRageArt) && meter >= 100f && Grounded &&
+            (state is FState.Idle or FState.Walk or FState.Run or FState.Crouch ||
+             (state is FState.Hitstun or FState.Blockstun && opponent != null && opponent.CastingPetalRain));
 
         /// <summary>
         /// Starts the equipped weapon's rage art (the caller checked the flag, the meter and the ground), unless the target is a sub-boss or the
@@ -75,6 +77,14 @@ namespace Kage
         {
             string art = RageArtId;
             if (opponent != null && opponent.WouldCounterRageArt(this)) { RageArtTurnedAside(opponent, art); return; }
+            if (opponent != null && opponent.CastingPetalRain)
+            {
+                // Cancel before the art freezes the world, including a mark already about to strike.
+                var director = AkariDirector.Peek(opponent);
+                director?.KillRequiem();
+                opponent.Stagger(BindBreakStagger);
+                if (director != null) opponent.Warp(new Vector2(opponent.Pos.x, director.GroundY), Pos.x);
+            }
             if (art == Mikazuki && StartMikazuki()) return;
             // a weapon's art needs someone to cut; with no target (the training bag) the press is spent as Thousand Shadows always was
             var cine = opponent != null && ctx != null ? MakeArt(art) : null;

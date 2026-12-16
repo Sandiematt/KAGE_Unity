@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_OniFangs",
+  "role": "Akari phase 3 strike accent at the centre of a marked lane or at a heavy fan release",
+  "style": "Stylized ink and luminous silk on a violet street",
+  "dominant_shape": "A pair of hooked black and magenta jaws biting inward",
+  "palette": {
+    "core": [
+      255,
+      215,
+      240
+    ],
+    "body": [
+      253,
+      18,
+      127
+    ],
+    "dark": [
+      54,
+      2,
+      32
+    ],
+    "matter": [
+      212,
+      61,
+      121
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "gather",
+      "expect": "Two points of light mark the bite"
+    },
+    {
+      "frame": 8,
+      "name": "body",
+      "expect": "Black hooks scissor through a magenta X"
+    },
+    {
+      "frame": 23,
+      "name": "exit",
+      "expect": "Ruby fragments tumble down from the intersection"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Left eye",
+      "role": "gather",
+      "primitive": "flash",
+      "exit": "clear by f4"
+    },
+    {
+      "name": "1:Right eye",
+      "role": "gather",
+      "primitive": "flash",
+      "exit": "clear by f4"
+    },
+    {
+      "name": "2:Left hook",
+      "role": "closing fang",
+      "primitive": "sprite",
+      "exit": "clear by f17"
+    },
+    {
+      "name": "3:Right hook",
+      "role": "closing fang",
+      "primitive": "sprite",
+      "exit": "clear by f17"
+    },
+    {
+      "name": "4:Slash",
+      "role": "diagonal edge",
+      "primitive": "slice_line",
+      "exit": "clear by f11"
+    },
+    {
+      "name": "5:Backslash",
+      "role": "counter edge",
+      "primitive": "slice_line",
+      "exit": "clear by f14"
+    },
+    {
+      "name": "6:Bite",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "clear by f7"
+    },
+    {
+      "name": "7:Splinters",
+      "role": "fallout",
+      "primitive": "debris",
+      "exit": "clear by f29"
+    },
+    {
+      "name": "8:Blush",
+      "role": "reflected pink light at the contact",
+      "primitive": "glow",
+      "exit": "clear by f17"
+    },
+    {
+      "name": "9:Left enamel",
+      "role": "left biting edge",
+      "primitive": "lacquer",
+      "exit": "clear by f16"
+    },
+    {
+      "name": "10:Right enamel",
+      "role": "right biting edge",
+      "primitive": "lacquer",
+      "exit": "clear by f16"
+    },
+    {
+      "name": "11:Suction",
+      "role": "sparks drawn into the bite",
+      "primitive": "radial_sparks",
+      "exit": "clear by f11"
+    }
+  ],
+  "acceptance": [
+    "Black hooks scissor through a magenta X",
+    "Roughly one fighter tall, clears by f29 and leaves the next lane readable"
+  ],
+  "avoid": [
+    "A white disc across either face",
+    "An opaque tail mistaken for a second hit"
+  ]
+}

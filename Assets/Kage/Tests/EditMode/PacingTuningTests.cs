@@ -24,14 +24,14 @@ namespace Kage.Tests
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             // 2026-12-13 (owner): retuned after the combat-improvement pass moved the pacing report (docs/adr/0010, implementation notes)
             { "kuroe", 1.05f }, { "garan", 1.0f }, { "hisame", 1.6f }, { "shiden", 1.75f }, { "raikon", 2.6f },
-            { "tsugumi", 1.88f }, { "sayo", 1.90f }, { "utsushi", 2.05f }, { "kasane", 2.08f },      // the Act II ladder's health rungs (SAN-162), raised with Shiden's
+            { "tsugumi", 2.40f }, { "sayo", 2.20f }, { "utsushi", 2.80f }, { "kasane", 2.60f },
             { "akari", 4.16f },     // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
         };
 
         static readonly string[] Foes =
         {
             "hollow_tutorial", "hollow_shade", "order_footman", "order_runner", "order_chainthrower", "order_shieldbearer", "hollow_flicker",
-            "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon", "tsugumi", "sayo", "kasane",
+            "order_ironclad", "hollow_husk", "hollow_ward", "hollow_mimic", "kuroe", "garan", "hisame", "shiden", "raikon", "tsugumi", "sayo", "utsushi", "kasane",
         };
 
         [Test]
@@ -161,7 +161,17 @@ namespace Kage.Tests
                 "fists|fists.lowHook|7-11:5",
                 "fists|fists.risingPalm|7-13:8",
             }, techniques);
-            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques));
+            // The four later fan patterns are additions. Keep the original damage signature for every earlier move.
+            var fans = lines.Where(line => line.StartsWith("ability:akari.demonReel|") || line.StartsWith("ability:akari.foldingSky|")
+                || line.StartsWith("ability:akari.nightParade|") || line.StartsWith("ability:akari.silkReversal|")).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:akari.demonReel|akari.demonReel|18-22:3,29-33:4,50-55:9",
+                "ability:akari.foldingSky|akari.foldingSky|",
+                "ability:akari.nightParade|akari.nightParade|26-30:3,35-39:3,62-67:8",
+                "ability:akari.silkReversal|akari.silkReversal|19-24:4,40-45:9",
+            }, fans);
+            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

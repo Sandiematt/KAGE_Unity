@@ -16,10 +16,11 @@ namespace Kage
         /// <summary>Poison takes 2.2 JS health every .25 s (Fighter.Status.cs ticks it).</summary>
         public static float PoisonPerTick => Hp(2.2);
 
-        public static ProjectileDef PoisonDart, FlipDart, RainDart, SkyDart, RequiemDart, Bloom, Seal, BurstSeal, BurstPetal;
+        public static ProjectileDef PoisonDart, FlipDart, RainDart, SkyDart, RequiemDart, Bloom, BloomReturn, Seal, BurstSeal, BurstPetal;
         public static HazardDef Storm, StormMist, RequiemStorm, Mist, TrapMist, Trap, Tornado, DiveRing, LotusFinish, LotusCollapse, HomeBurst, ShiftPush, CloneCut;
 
         static readonly HitWindow Probe = new() { level = HitLevel.Unblockable };
+        public static HazardDef SkyCut;
 
         // ---------------------------------------------------------------------------------------------- defs
         static void BuildSystems()
@@ -39,7 +40,17 @@ namespace Kage
                 flightCue = BloomFlightCue, endCue = BloomEndCue,
                 steer = SteerBloom,
                 canHit = (p, t) => p.Tag is BloomState s && !s.back,
-                onHit = (p, t, r) => { if (p.Tag is BloomState s) s.back = true; },
+                onHit = (p, t, r) => { if (p.Tag is BloomState s) { s.back = true; s.struck = t; } },
+            };
+            // from phase II the blade on its way home is a second blade in its place: it cuts what it passes, once, and never the one it has just hit
+            BloomReturn = new ProjectileDef
+            {
+                id = ReturningBloomId + ".home",
+                hit = new HitWindow { dmg = Dmg(6), level = HitLevel.Mid, kb = new Vector2(1.0f, 0.3f), stun = 16, hitstop = 4, shake = 0.08f, fixedDamage = true },
+                speed = M(1500), radius = 0.3f, lifeFrames = 300, maxHits = 99, ignoreBounds = true,
+                flightCue = BloomFlightCue, endCue = BloomEndCue,
+                steer = SteerBloomHome,
+                canHit = (p, t) => p.Tag is BloomState s && s.struck != t,
             };
 
             Seal = new ProjectileDef
@@ -72,6 +83,13 @@ namespace Kage
                 onHit = (p, t, r) => { var d = AkariDirector.Of(p.Owner); if (d != null) d.PetalHitAt[t] = d.Now; },
             };
 
+            SkyCut = new HazardDef
+            {
+                id = FoldingSkyId, telegraphFrames = 36, strikeFrames = 7, size = new Vector2(1.56f, 2.3f),
+                hit = new HitWindow { dmg = Dmg(8), level = HitLevel.Mid, kb = new Vector2(1.35f, .45f),
+                    stun = 12, hitstop = 4, shake = .12f, fixedDamage = true },
+                telegraphCue = SkyMarkCue, strikeCue = SkyCutCue, strikeFollows = true,
+            };
             Storm = StormDef(PetalStormId, F(0.75), F(1.4), null);
             StormMist = StormDef(PetalStormId + ".mist", F(0.75), F(1.4), h => SpawnMist(h.Owner, Mist, h.Centre.x));
             RequiemStorm = StormDef(RequiemId + ".storm", F(0.85), F(1.6), null);
@@ -283,7 +301,7 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- Returning Bloom
-        sealed class BloomState { public Vector2 start; public bool back; }
+        sealed class BloomState { public Vector2 start; public bool back; public float reach = M(900); public IHittable struck; }
 
         /// <summary>The wind blade leaves the far fan at Kage, its aim clamped to ±.52 rad of level; one at a time.</summary>
         static void LaunchBloom(Fighter f)
@@ -296,11 +314,15 @@ namespace Kage
             float ang = Mathf.Clamp(Mathf.Atan2(aim.y, Mathf.Abs(aim.x)), -0.52f, 0.52f);
             float dir = aim.x >= 0f ? 1f : -1f;
             var p = Projectile.SpawnAimed(f.ctx, f, Bloom, from, new Vector2(dir * Mathf.Cos(ang), Mathf.Sin(ang)) * M(1700));
-            p.Tag = new BloomState { start = from };
+            // the Demon's blade turns at four fifths of its reach, on the beat she blinks behind him (ReturningBloomDemon)
+            p.Tag = new BloomState { start = from, reach = M(900) * (Tier(f) >= 2 ? BloomDemonReach : 1f) };
             if (d != null) d.Bloom = p;
         }
 
-        /// <summary>Out until 900 px, a hit, a wall or the floor; then home to her moving fan grip at 1500 px/s, harmless.</summary>
+        /// <summary>
+        /// Out until 900 px, a hit, a wall or the floor; then home to her moving fan grip at 1500 px/s: harmless in phase I, still cutting from phase
+        /// II (<see cref="BloomReturn"/>).
+        /// </summary>
         static void SteerBloom(Projectile p)
         {
             var f = p.Owner;
@@ -308,13 +330,34 @@ namespace Kage
             if (!s.back)
             {
                 var b = p.Ctx.Bounds;
-                bool far = (p.Position - s.start).sqrMagnitude >= M(900) * M(900);
+                bool far = (p.Position - s.start).sqrMagnitude >= s.reach * s.reach;
                 bool wall = p.Position.x > b.Right + 0.3f || p.Position.x < b.Left - 0.3f;
                 bool floor = p.Position.y < Ground(f) + 0.12f;
                 if (far || wall || floor) s.back = true;
                 if (!s.back) return;
             }
+            if (Tier(f) >= 1)
+            {
+                var d = AkariDirector.Of(f);
+                Vector2 way = FanGrip(f) - p.Position;
+                var home = Projectile.SpawnAimed(p.Ctx, f, BloomReturn, p.Position, (way.sqrMagnitude > 1e-4f ? way.normalized : Vector2.right * -f.facing) * M(1500));
+                home.Tag = s;
+                if (d != null) d.Bloom = home;
+                p.Kill();
+                return;
+            }
             p.Harmless = true;
+            FlyHome(p, f);
+        }
+
+        static void SteerBloomHome(Projectile p)
+        {
+            if (p.Owner == null || p.Owner.state == FState.KO) { p.Kill(); return; }
+            FlyHome(p, p.Owner);
+        }
+
+        static void FlyHome(Projectile p, Fighter f)
+        {
             Vector2 grip = FanGrip(f);
             Vector2 to = grip - p.Position;
             if (to.sqrMagnitude < 0.45f * 0.45f)
@@ -617,6 +660,13 @@ namespace Kage
             Play(ImprintCue, at, f, default, 0.6f);
         }
 
+        // Cross over from her current side even when Kage turns between the two marks.
+        static void MarkCrossover(Fighter f, int k)
+        {
+            var foe = Foe(f);
+            MarkBlink(f, k, foe == null || (f.Pos.x - foe.Pos.x) * foe.facing >= 0f);
+        }
+
         /// <summary>Blink <paramref name="k"/>: a thin silhouette smear where she was, and she is at its marked destination.</summary>
         static void BlinkHop(Fighter f, int k)
         {
@@ -809,7 +859,8 @@ namespace Kage
         {
             var d = AkariDirector.Of(f);
             if (d != null) { d.KillRequiem(); d.RequiemActive = true; }
-            Float(f, "THOUSAND PETAL REQUIEM", PhaseBase[3], 1.15f);
+            if (f.move == Requiem) Foe(f)?.PushFromPetalRain(f);
+            else Float(f, "THOUSAND PETAL REQUIEM", PhaseBase[3], 1.15f);
         }
 
         /// <summary>
@@ -840,7 +891,9 @@ namespace Kage
         static void RequiemDone(Fighter f)
         {
             var d = AkariDirector.Of(f);
-            if (d != null) d.RequiemActive = false;
+            if (d == null) return;
+            d.ClearBloodSun();
+            d.RequiemActive = false;
         }
 
         /// <summary>A phase opened (or the fight reset): everything she left out is cleared.</summary>
@@ -886,6 +939,7 @@ namespace Kage
         public Projectile Bloom;
         public Hazard Tornado;
         public readonly List<Hazard> Traps = new();
+        public readonly List<Hazard> SkyCuts = new();
 
         // the bind and the petal burst
         public Fighter Bound;
@@ -905,6 +959,9 @@ namespace Kage
 
         // the Requiem
         public bool RequiemActive;
+        internal readonly Vector2[] RainLocks = new Vector2[AkariFight.RainBeats.Length];
+        internal Fighter RainVictim;
+        internal System.Action StopBloodSun;
         public float RequiemSafeX;
         public readonly List<Object> RequiemSpawns = new();
 
@@ -963,7 +1020,7 @@ namespace Kage
         {
             var f = Akari;
             if (f == null) return;
-            if (f.Grounded) GroundY = f.Pos.y;
+            if (f.Grounded && !(RequiemActive && f.move == AkariFight.Requiem)) GroundY = f.Pos.y;
             if (f.state == FState.KO || f.health <= 0f) { Cleanup(-1); return; }
             DriveStrikes(f);
 
@@ -972,6 +1029,14 @@ namespace Kage
             if (Bloom != null && (id != AkariFight.ReturningBloomId || !Bloom.Alive)) KillBloom();
             if (BurstActive && id != AkariFight.PetalBurstId) KillBurst(false);
             if (RequiemActive && id != AkariFight.RequiemId) KillRequiem();
+            if (RequiemActive && f.move == AkariFight.Requiem) AkariFight.Hover(f, GroundY);
+            if (RainVictim != null && (!RequiemActive || RainVictim.state is not (FState.Hitstun or FState.Idle) || RainVictim.IsGuarding))
+                RainVictim = null;
+            if (id != AkariFight.FoldingSkyId && SkyCuts.Count > 0)
+            {
+                foreach (var h in SkyCuts) if (h != null && h.Alive) h.Kill();
+                SkyCuts.Clear();
+            }
 
             // the burst's lotus collapses on a still-bound Kage
             if (LotusCollapseAt >= 0 && Now >= LotusCollapseAt)
@@ -1024,7 +1089,19 @@ namespace Kage
                 bool windup = lead >= 3 && w.from - lead > prev && w.from - lead <= fr;
                 bool release = w.from > prev && w.from <= fr;
                 if (!windup && !release) continue;
+                // One phase flourish per heavy window, including when both fans swing together.
+                if (release && (w.heavy || w.knockdown))
+                {
+                    bool wheel = m.id is AkariFight.DemonReelId or AkariFight.NightParadeId;
+                    EffectCues.Play(wheel ? AkariFight.HellwheelCue : AkariFight.PhaseCutCue,
+                        f.Pos + new Vector2(f.facing * 1.16f, 1.18f),
+                        new CueArgs { owner = f, dir = Vector2.right * f.facing, scale = 1f, window = w });
+                }
                 Vfx.AkariHands(w, out bool far, out bool near);
+                // the hanafubuki pass: one blossom storm per window, at the edge of the fan that strikes (the far one when both do)
+                if (release)
+                    EffectCues.Play(AkariFight.HanafubukiCue, AkariFight.FanTip(f, !far && near),
+                        new CueArgs { owner = f, dir = Vector2.right * f.facing, scale = 1f, window = w });
                 for (int hand = 0; hand < 2; hand++)
                 {
                     bool n = hand == 1;
@@ -1073,8 +1150,16 @@ namespace Kage
             if (!homed && Bound != null && BoundFromBurst && Bound.IsBound) Bound.ReleaseBind(BindEnd.Cancelled);
         }
 
+        internal void ClearBloodSun()
+        {
+            StopBloodSun?.Invoke();
+            StopBloodSun = null;
+        }
+
         public void KillRequiem()
         {
+            RainVictim = null;
+            ClearBloodSun();
             if (RequiemActive) KillClones();
             foreach (var o in RequiemSpawns)
             {
@@ -1090,6 +1175,8 @@ namespace Kage
         /// </summary>
         public void Cleanup(int phase)
         {
+            RainVictim = null;
+            ClearBloodSun();
             var f = Akari;
             if (_ctx != null)
             {
@@ -1098,6 +1185,7 @@ namespace Kage
                 foreach (var v in _ctx.Fighters) if (v != null && v.IsBound && v.BoundBy == f) v.ReleaseBind(BindEnd.Cancelled);
             }
             Bloom = null; Tornado = null;
+            SkyCuts.Clear();
             Traps.Clear(); BurstSpawns.Clear(); RequiemSpawns.Clear(); PetalHitAt.Clear();
             BurstActive = false; RequiemActive = false; LotusCollapseAt = -1; Bound = null;
             KillDecoy();

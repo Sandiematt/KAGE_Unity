@@ -484,9 +484,22 @@ namespace Kage.Tests
             Assert.AreEqual(FState.Ultimate, hero.state);
         }
 
+        // Owner, 2026-12-14: a full bar spends itself on a plain Special press again (rageRequiresDown off in fairness.json).
         [Test]
-        public void Full_bar_plain_special_keeps_the_projectile()
+        public void Full_bar_plain_special_spends_the_art()
         {
+            Fight();
+            hero.meter = 100;
+            keys.Add(1, buttons: "X");
+            Step();
+            Assert.AreEqual(FState.Ultimate, hero.state);
+            Assert.AreEqual(0, hero.meter);
+        }
+
+        [Test]
+        public void Rage_requiring_down_keeps_the_projectile_on_plain_special()
+        {
+            Tuning.Override(new FairnessTuning { rageRequiresDown = true });
             Fight();
             hero.meter = 100;
             keys.Add(1, buttons: "X");

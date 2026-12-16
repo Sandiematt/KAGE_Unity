@@ -22,6 +22,7 @@ The Armor tab shows one list: the starter and the seven shop armours, then the A
 | Shizuka | shop 1100 | katana, epic | (a) | listed |
 | Onikiri | shop 1400 | cleaver, epic | (a) | listed |
 | Mizuchi | shop 1700 | spear, epic | (a) | listed |
+| Yari | shop 2100 | glaive, epic | (a) | listed |
 | Yamigama | shop 2600 | chain sickle, legendary | (a) | listed |
 | Iwakudaki | shop 3200 | hammer (its own style and smash string over the cleaver set), legendary | (a) | listed |
 | Raikō no Tachi | Act I boss (Raikon) | heavy tachi | (b) withheld | removed: Raikon no longer grants it (owner, 2026-11-23) |
@@ -61,7 +62,7 @@ Helmet health scales the total from Kage's level and armor. Damage, movement spe
 
 ## Counts
 
-The current campaign offers eight weapons, six hairstyles, fourteen helmets and ten armors, including two reward armors.
+The current campaign offers nine weapons, six hairstyles, fourteen helmets and ten armors, including two reward armors.
 
 ## Withheld weapons
 

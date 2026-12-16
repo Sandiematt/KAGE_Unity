@@ -4,7 +4,7 @@ using NUnit.Framework;
 
 namespace Kage.Tests
 {
-    /// <summary>The Act II difficulty rules can be checked from the chapter id and the foe data before the stages and rosters arrive.</summary>
+    /// <summary>The campaign difficulty ladder from Shiden through the City of Echoes.</summary>
     public class ActTwoDifficultyTests
     {
         [TestCase("prologue", StageWorldKind.Road, 0.5f)]
@@ -28,20 +28,40 @@ namespace Kage.Tests
             CollectionAssert.AreEqual(new[] { 1, 2, 3, 4 }, ladder.Select(t => t.rank).ToArray());
         }
 
+        [TestCase("easy")]
+        [TestCase("normal")]
+        [TestCase("hard")]
+        [TestCase("impossible")]
+        public void Each_sub_boss_has_a_higher_AI_level_than_the_last_but_lower_than_Akari(string difficulty)
+        {
+            float Level(string stageId)
+            {
+                var stage = GameRules.Stage(stageId);
+                var ai = new AIInputSource { level = StageWorld.FoeLevel(GameRules.WorldKindOf(stageId), stage.Chapter), difficulty = difficulty };
+                ai.Configure(CharacterCatalog.Get(stage.Enemy));
+                return ai.Level;
+            }
+
+            float previous = Level("act1.sub4");
+            float akari = Level("act2.boss");
+            foreach (var tier in ActTwoSubBossLadder.Ladder)
+            {
+                float level = Level("act2.sub" + tier.rank);
+                Assert.Greater(level, previous, tier.id);
+                Assert.Less(level, akari, tier.id);
+                previous = level;
+            }
+        }
+
         [Test]
         public void Every_rung_climbs_from_Shiden_on_the_same_difficulty_axes()
         {
             var previous = SubBossTier.Shiden;
-            var before = CharacterDef.FromJs(previous.id);
-            previous.Apply(before);
-            var beforeAi = new AIInputSource { level = StageWorld.FoeLevel(StageWorldKind.SubBoss, "act1"), skill = before.aiSkill };
+            var before = CharacterCatalog.Get(previous.id);
             foreach (var tier in ActTwoSubBossLadder.Ladder)
             {
-                var after = CharacterDef.FromJs(tier.id);
-                tier.Apply(after);
-                var afterAi = new AIInputSource { level = StageWorld.FoeLevel(StageWorldKind.SubBoss, "act2"), skill = after.aiSkill };
+                var after = CharacterCatalog.Get(tier.id);
                 string who = tier.id + " over " + previous.id;
-                Assert.Greater(afterAi.Level, beforeAi.Level, who + ": AI level");
                 Assert.Greater(after.speedMul * after.groundSpeedMul, before.speedMul * before.groundSpeedMul, who + ": footwork");
                 Assert.Less(tier.runInBeyond, previous.runInBeyond, who + ": runs the gap down sooner");
                 Assert.Greater(after.MaxHealth(), before.MaxHealth(), who + ": health");
@@ -58,8 +78,8 @@ namespace Kage.Tests
                 Assert.Less(tier.beat2, previous.beat2, who + ": Phase 2 time between links");
                 previous = tier;
                 before = after;
-                beforeAi = afterAi;
             }
+            Assert.Less(before.MaxHealth(), CharacterCatalog.Get(Akari.Id).MaxHealth(), "Kasane leaves a health step for Akari");
         }
     }
 }

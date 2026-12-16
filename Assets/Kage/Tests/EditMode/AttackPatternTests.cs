@@ -256,6 +256,7 @@ namespace Kage.Tests
         [TestCase("raiko_no_tachi")]
         [TestCase("tsubame")]
         [TestCase("mizuchi")]
+        [TestCase("nichirin")]
         [TestCase("yamigama")]
         [TestCase("onikiri")]
         [TestCase("iwakudaki")]

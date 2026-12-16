@@ -170,22 +170,31 @@ Sub-boss I is the gentlest and sub-boss IV the hardest, and every rung is harder
 
 The Act II road level rounds `0.50 × (0.80 / 0.70)` to two decimal places. The Interlude spar uses 0.50.
 
-`ActTwoSubBossLadder` starts above Shiden. Its AI skill offsets leave room for each rung to climb under the 1.0 cap after adding the Act II sub-boss stage level. Effective walk/run speed, damage and health also climb after applying the JS base stats.
+`ActTwoSubBossLadder` starts above Shiden (0.90 on Normal) and ends below Akari (1.20). Campaign AI profiles support levels above 1.0. Each difficulty setting adds the same level offset to all six fighters. Effective walk/run speed, damage and health also climb after applying the JS base stats.
 
 | Knob | Tsugumi (I) | Sayo (II) | Utsushi (III) | Kasane (IV) |
 |---|---|---|---|---|
 | Walk/run speed (× JS speed) | 1.56 (→ 1.78) | 1.80 (→ 1.80) | 1.82 (→ 2.00) | 2.02 (→ 2.02) |
 | Runs in beyond | 2.2 m | 2.1 m | 2.0 m | 1.9 m |
-| AI skill (→ effective level) | +0.12 (→ 0.92) | +0.14 (→ 0.94) | +0.16 (→ 0.96) | +0.18 (→ 0.98) |
+| AI skill (→ Normal level) | +0.20 (→ 1.00) | +0.24 (→ 1.04) | +0.28 (→ 1.08) | +0.32 (→ 1.12) |
 | Attack speed P1 / P2 | 1.12 / 1.17 | 1.14 / 1.19 | 1.16 / 1.21 | 1.18 / 1.23 |
-| Damage P1 / P2 (× JS dmg) | 1.31 / 1.40 | 1.34 / 1.43 | 1.37 / 1.46 | 1.75 / 1.85 |
-| Ability cooldowns P1 / P2 | ×0.78 / ×0.68 | ×0.75 / ×0.65 | ×0.72 / ×0.62 | ×0.69 / ×0.59 |
+| Damage P1 / P2 (× JS dmg) | 1.46 / 1.56 | 1.48 / 1.58 | 1.41 / 1.50 | 1.86 / 1.96 |
+| Ability cooldowns P1 / P2 | ×0.72 / ×0.62 | ×0.68 / ×0.58 | ×0.64 / ×0.54 | ×0.60 / ×0.50 |
 | Phase 2 speed-up | ×1.14 | ×1.16 | ×1.18 | ×1.20 |
-| Health (JS hp × pacing mul) | 380 × 1.88 = 714.4 | 425 × 1.90 = 807.5 | 400 × 2.05 = 820 | 470 × 2.08 = 977.6 |
+| Health (JS hp × pacing mul) | 380 × 2.40 = 912 | 425 × 2.20 = 935 | 400 × 2.80 = 1120 | 470 × 2.60 = 1222 |
 | String chance P1 / P2 | 0.76 / 0.90 | 0.80 / 0.92 | 0.84 / 0.94 | 0.88 / 0.96 |
 | Beat between links P1 / P2 | 7 / 5 f | 6 / 4 f | 5 / 3 f | 4 / 2 f |
 
 Each sub-boss ticket applies its named rung to the character, both phases and the ability strings through `SubBossTier`. `CharacterDef.FromJs` reads the health multipliers from `Tuning/health.json`.
+
+The Act II styles put more pressure on a predictable approach without shortening attack tells or the opening after a missed string starter.
+
+- Tsugumi can launch an approaching Kage, cut twice on the way out, or dash in while Courier's Fan cools.
+- Sayo meets an approach with Dash Cut and can guard a flurry before drawing her blade.
+- Utsushi sweeps repeated attacks and moves back after a knockdown to set up Echo Step.
+- Kasane casts Ledger Chain from a distance and answers close pressure with a short guard and a reap.
+
+The explicit EditMode test `AkariDifficultyTests.Act_II_sub_bosses_sit_between_Act_I_and_Akari` compares 16 seeds for each of four scripted play styles on Normal. Kage enters each stage with the gear earned from earlier clears. The test averages the [danger scores](akari-fans-combat.md#difficulty) across play styles and checks each Act II sub-boss against the highest Act I sub-boss score and Akari.
 
 ## 6. Attack patterns (boss strings)
 

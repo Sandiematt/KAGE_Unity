@@ -11,13 +11,16 @@ namespace Kage
     /// </summary>
     public static partial class AkariFight
     {
-        public static MoveDef TwinFang, ShadowFlip, BlossomArc, ReturningBloom, KunaiFan, AerialDive, AerialDiveLand, PoisonTrap;
+        public static MoveDef TwinFang, ShadowFlip, BlossomArc, ReturningBloom, ReturningBloomDemon, KunaiFan, AerialDive, AerialDiveLand, PoisonTrap;
         public static MoveDef PetalCross, PhantomDash, ThousandCuts, PetalTornado, MirrorClones, LotusBind;
         public static MoveDef Ashibari, SkyPetals, RisingBloom, UtsusemiRetreat, ShiftII, ShiftIII, Requiem;
         /// <summary>Per phase tier (I, II, III): the moves that change with her phase.</summary>
         public static readonly MoveDef[] SmokeStep = new MoveDef[3], Blink = new MoveDef[3], PoisonKunai = new MoveDef[3], FalseOpening = new MoveDef[3];
         public static readonly MoveDef[] PetalStorm = new MoveDef[3], PetalBurst = new MoveDef[3], Utsusemi = new MoveDef[3], UtsusemiEvade = new MoveDef[3];
         public static readonly MoveDef[] Kawarimi = new MoveDef[3];
+        public static readonly MoveDef[] FoldingSky = new MoveDef[4];
+        public static MoveDef SilkReversal;
+        public static MoveDef DemonReel, DemonReelFinal, NightParade, NightParadeFinal;
 
         /// <summary>Every move of her fight, for the tests and the style's move list.</summary>
         public static readonly List<MoveDef> AllMoves = new();
@@ -44,17 +47,25 @@ namespace Kage
         /// <summary>One of her ability moves by phase tier (the variants share the ability's id).</summary>
         static MoveDef ByTier(MoveDef[] tiers, Fighter f) => tiers[Tier(f)];
 
+        /// <summary>The blows in a row she takes before she is gone (Raikon's Afterimage Feint waits for four).</summary>
+        public const int KawarimiAfterHits = 3;
+        /// <summary>The share of its reach the phase III blade flies before it turns.</summary>
+        const float BloomDemonReach = 0.8f;
+
         // ---------------------------------------------------------------------------------------------- registration
         static void RegisterSignatures()
         {
             // phase I: precision and misdirection
             Reg(TwinFangId, TwinFang, 3.2f, 0, 300, 0.7f);
+            Reg(SilkReversalId, SilkReversal, 5f, 0, 184, .85f);
+            Reg(FoldingSkyId, FoldingSky[0], 9f, 85, 920).move.variantFor = f => FoldingSky[PhaseOf(f)];
             Reg(SmokeStepId, SmokeStep[0], 5.5f, 120, 700, 0.55f).move.variantFor = f => ByTier(SmokeStep, f);
             Reg(BlinkId, Blink[0], 4.2f, 80, 800, 0.55f).move.variantFor = f => ByTier(Blink, f);
             Reg(PoisonKunaiId, PoisonKunai[0], 4.2f, 220, 900, 0.6f).move.variantFor = f => ByTier(PoisonKunai, f);
             Reg(ShadowFlipId, ShadowFlip, 4.5f, 0, 170, 0.55f);
             Reg(BlossomArcId, BlossomArc, 3.4f, 0, 260, 0.7f);
-            Reg(ReturningBloomId, ReturningBloom, 4.6f, 220, 980, 0.6f);     // the spec's 280 px: a Kage who chases her never saw it (2026-12-06)
+            // the spec's 280 px: a Kage who chases her never saw it (2026-12-06)
+            Reg(ReturningBloomId, ReturningBloom, 4.6f, 220, 980, 0.6f).move.variantFor = f => Tier(f) >= 2 ? ReturningBloomDemon : ReturningBloom;
             // phase II: dance of petals
             Reg(FalseOpeningId, FalseOpening[1], 9f, 100, 520, 0.6f).move.variantFor = f => ByTier(FalseOpening, f);
             Reg(PetalStormId, PetalStorm[1], 6f, 0, 900, 0.65f).move.variantFor = f => ByTier(PetalStorm, f);
@@ -63,6 +74,8 @@ namespace Kage
             Reg(PoisonTrapId, PoisonTrap, 9f, 100, 800, 0.5f);
             Reg(PetalBurstId, PetalBurst[1], 15f, 0, 1400, 0.6f).move.variantFor = f => ByTier(PetalBurst, f);
             // phase III: demon of petals
+            Reg(DemonReelId, DemonReel, 6f, 0, 208).move.variantFor = f => PhaseOf(f) == 3 ? DemonReelFinal : DemonReel;
+            Reg(NightParadeId, NightParade, 8f, 100, 800).move.variantFor = f => PhaseOf(f) == 3 ? NightParadeFinal : NightParade;
             Reg(PetalCrossId, PetalCross, 7f, 120, 520, 0.7f);
             Reg(PhantomDashId, PhantomDash, 5f, 100, 700, 0.7f);
             Reg(ThousandCutsId, ThousandCuts, 5.5f, 0, 220, 0.65f);
@@ -72,7 +85,10 @@ namespace Kage
             // style moves
             Reg(UtsusemiId, Utsusemi[0], 2.4f, 0, 380).move.variantFor = f => ByTier(Utsusemi, f);
             Reg(UtsusemiEvadeId, UtsusemiEvade[0], 2.4f, 0, 380).move.variantFor = f => ByTier(UtsusemiEvade, f);
-            Reg(KawarimiId, Kawarimi[0], 6.5f, 0, 400).move.variantFor = f => ByTier(Kawarimi, f);
+            // the substitution is also her way out of a long string: the third blow in a row lands and leaves him the husk (Fighter.Ascendant.cs)
+            var kawarimi = Reg(KawarimiId, Kawarimi[0], 6.5f, 0, 400);
+            kawarimi.move.variantFor = f => ByTier(Kawarimi, f);
+            kawarimi.escapeAfterHits = KawarimiAfterHits;
             Reg(AshibariId, Ashibari, 4.8f, 0, 190);
             Reg(SkyPetalsId, SkyPetals, 2.6f, 140, 460);
             Reg(RisingBloomId, RisingBloom, 2.2f, 0, 215);
@@ -88,9 +104,67 @@ namespace Kage
             BuildPhaseI();
             BuildPhaseII();
             BuildPhaseIII();
+            BuildFanPatterns();
             BuildStyle();
             BuildShifts();
             BuildRequiem();
+            BuildPetalRain();
+        }
+
+        static void BuildFanPatterns()
+        {
+            // Give ground, skim in at shin height, hang the other fan high before the overhead.
+            SilkReversal = Keep(new MoveDef(SilkReversalId, "Silk Reversal", 68)
+                .Key(10, Coil(.07f), Ease.OutQuad)
+                .Key(17, Crouch().Fans2(.22f, .58f, 122f, -.06f, 1.2f, 148f))
+                .Key(22, Lunge(1.2f).Fans2(.69f, .44f, -22f, .04f, 1.36f, 133f), Ease.OutExpo)
+                .Key(28, LowGuard())
+                .Key(37, Body(-.04f, -.04f, 7f, 10f, -6f, .32f, -.26f).Fans2(.34f, .84f, -24f, .16f, 1.65f, 115f), Ease.OutQuad)
+                .Key(43, Lunge(1.2f).Fans2(.25f, .87f, 32f, .72f, .85f, -36f), Ease.OutExpo)
+                .Key(50, Crouch(-.1f).Fans2(.25f, .99f, 80f, .56f, .54f, -65f))
+                .Key(68, Ready(), Ease.InOutQuad)
+                .Move(2, 10, -3.5f).Move(15, 23, 6.6f).Move(38, 44, 3.3f)
+                .Hit(19, 24, Near, Dmg(5), HitLevel.Low, new Vector2(.65f, 0f), stun: 12, hitstop: 4, shake: .06f, radius: HeavyR)
+                .Hit(40, 45, Far, Dmg(11), HitLevel.Overhead, new Vector2(2.5f, -.5f), stun: 24, hitstop: 7, shake: .19f, heavy: true, radius: HeavyR)
+                .Cue(5, GemNearCue).Cue(19, ArcLowCue).Cue(30, GemCue).Cue(40, FallCutCue)
+                .Fx(19, 26, FxKind.TrailBladeN).Fx(40, 48, FxKind.TrailBlade)
+                .Sword().Fixed());
+
+            // Pairs are (lane relative to Kage, extra warning frames). The first mark locks the whole formation.
+            FoldingSky[0] = SkyCast("Silk Moon", (-1, 0), (0, 12), (1, 24));
+            FoldingSky[1] = SkyCast("Rose Spindle", (-1, 0), (1, 0), (0, 18));
+            FoldingSky[2] = SkyCast("Oni Fangs", (0, 0), (-1, 10), (1, 18), (-2, 26), (2, 34));
+            FoldingSky[3] = SkyCast("Eclipse Lily", (-2, 0), (2, 0), (-1, 11), (1, 11), (0, 22));
+        }
+
+        static MoveDef SkyCast(string name, params (int lane, int delay)[] pattern)
+        {
+            const int cast = 14;
+            int first = cast + SkyCut.telegraphFrames;
+            int last = first + pattern[pattern.Length - 1].delay;
+            var m = new MoveDef(FoldingSkyId, name, last + 24)
+                .Key(cast, CrossedHigh(Coil()), Ease.OutQuad)
+                .Key(cast + 6, Spread(Ready(), .36f), Ease.OutExpo)
+                .Key(first - 3, Crossed(Coil(.08f)), Ease.InOutQuad)
+                .Key(first + 2, Spread(Lunge(), -.24f), Ease.OutExpo)
+                .Key(last - 4, CrossedHigh(Ready()), Ease.InOutQuad)
+                .Key(last + 2, Spread(Crouch(-.16f)), Ease.OutExpo)
+                .Key(last + 10, Spent()).Key(last + 24, Ready(), Ease.InOutQuad)
+                .Cue(2, GemCue).Cue(cast, ConductCue).Cue(first, WindCutCue).Cue(last, CrossCutCue)
+                .Step(cast, f =>
+                {
+                    if (Foe(f) == null) return;
+                    float origin = Foe(f).Pos.x;
+                    foreach (var (lane, delay) in pattern)
+                    {
+                        float x = origin + lane * f.facing * 1.95f;
+                        // Never pile off-stage hits on the nearest wall.
+                        if (x < f.StageLeft || x > f.StageRight) continue;
+                        var h = Lay(f, SkyCut, x, telegraph: SkyCut.telegraphFrames + delay);
+                        AkariDirector.Of(f).SkyCuts.Add(h);
+                    }
+                }).Sword();
+            return Keep(m);
         }
 
         // ============================================================================================== PHASE I
@@ -181,6 +255,26 @@ namespace Kage
                 .Cue(6, GemCue).Cue(w, BloomCastCue)
                 .Fx(w - 2, w + 8, FxKind.TrailBlade).Fx(w - 2, w + 8, FxKind.TrailBladeN)
                 .Sword());
+
+            // Phase III: the blade turns at four fifths of its reach and she is gone with it, to the petal imprint laid behind Kage twelve frames
+            // before; the exit glint, then one cut (7) while the blade comes home to her new place. One move, so the director keeps the blade alive.
+            int turn = w + Mathf.CeilToInt(BloomDemonReach * M(900) / M(1700) * 60f), cut = turn + Glint(2, 0.2f, 0.26f);
+            ReturningBloomDemon = Keep(new MoveDef(ReturningBloomId, "Returning Bloom", cut + 32)
+                .Key(w - 2, Crossed(Coil(0.06f)), Ease.InOutQuad)
+                .Key(w + 4, Spread(Body(0.04f, -0.1f, -4f, -6f, 4f, 0.34f, -0.28f), 0.04f), Ease.OutExpo)
+                .Key(turn - 2, Crouch(0.04f).Fans2(0.2f, 0.84f, 100f, 0.1f, 0.86f, 120f), Ease.InOutQuad)
+                .Key(cut - 1, Coil(0.04f), Ease.InOutQuad)
+                .Key(cut + 3, Lunge(1.1f).Fans2(0.22f, 0.96f, 40f, 0.72f, 1.04f, -10f), Ease.OutExpo)
+                .Key(cut + 8, Lunge(1.1f).Fans2(0.22f, 0.94f, 36f, 0.6f, 0.96f, -30f))
+                .Key(cut + 32, Ready(), Ease.InOutQuad)
+                .Move(cut - 2, cut + 3, 2.2f)
+                .Step(w, f => LaunchBloom(f))
+                .Step(turn - 12, f => MarkBlink(f, 0, true)).Step(turn, f => BlinkHop(f, 0))
+                .Invuln(turn, turn + 6).NoPush(turn, turn + 2)
+                .Hit(cut, cut + 4, Far, Dmg(7), HitLevel.Mid, new Vector2(1.4f, 0.2f), stun: 20, hitstop: 5, shake: 0.1f, radius: HeavyR)
+                .Cue(6, GemCue).Cue(w, BloomCastCue).Cue(turn + 1, GlintCue).Cue(cut, CutCue)
+                .Fx(w - 2, w + 8, FxKind.TrailBlade).Fx(w - 2, w + 8, FxKind.TrailBladeN).Fx(cut, cut + 6, FxKind.TrailBlade)
+                .Sword().Fixed());
         }
 
         static MoveDef SmokeStepMove(int tier)
@@ -422,6 +516,11 @@ namespace Kage
         // ============================================================================================== PHASE III
         static void BuildPhaseIII()
         {
+            DemonReel = Keep(Reel(false));
+            DemonReelFinal = Keep(Reel(true));
+            NightParade = Keep(Parade(false));
+            NightParadeFinal = Keep(Parade(true));
+
             // PETAL CROSS: both fans crossed at the chest build an X of two thin light lines; a real 1100 px/s dash for .2 s (190 px reach); the second
             // blow .1 s later knocks down; gb 90 each. The X-shaped slash shows only at the commit. W .72, 9.6 + 14.4.
             int w = F(0.72), dash = F(0.2), second = w + F(0.1);
@@ -525,6 +624,73 @@ namespace Kage
                 .Step(w, f => LaunchSeal(f, BindFrames, false))
                 .Cue(w - F(0.3), SealTellCue)
                 .Sword());
+        }
+
+        // A high feint, an advancing backhand and a low scissor. In Requiem she steals another beat
+        // under the guard before the overhead. Even a clean low hit leaves time to stand and guard.
+        static MoveDef Reel(bool requiem)
+        {
+            int end = requiem ? 63 : 50;
+            var m = new MoveDef(DemonReelId, "Demon Reel", end + 32)
+                .Key(9, CrossedHigh(Coil()), Ease.OutQuad)
+                .Key(16, Coil(.04f), Ease.InOutQuad)
+                .Key(21, Lunge().Fans2(.21f, 1.22f, 105f, .71f, 1.02f, -12f), Ease.OutExpo)
+                .Key(26, LowGuard())
+                .Key(32, Crouch(-.1f).Fans2(.7f, .43f, -18f, .21f, 1.12f, 128f), Ease.OutExpo)
+                .Move(14, 22, 3.8f).Move(27, 33, 2.1f)
+                .Hit(18, 22, Far, Dmg(4), HitLevel.Mid, new Vector2(.52f, 0), stun: 11, hitstop: 3, shake: .07f, radius: HeavyR)
+                .Hit(29, 33, Near, Dmg(5), HitLevel.Low, new Vector2(.54f, 0), stun: 11, hitstop: 3, shake: .08f, radius: HeavyR)
+                .Cue(3, GemCue).Cue(18, CutCue).Cue(29, ArcLowCue)
+                .Fx(18, 24, FxKind.TrailBlade).Fx(29, 35, FxKind.TrailBladeN);
+            if (requiem)
+                m.Key(38, Coil(.1f)).Key(43, Lunge().Fans2(.22f, .82f, 48f, .68f, .93f, 18f), Ease.OutExpo)
+                 .Move(38, 43, 2.4f)
+                 .Hit(40, 44, Far, Dmg(4), HitLevel.Mid, new Vector2(.55f, 0), stun: 10, hitstop: 3, shake: .08f, radius: HeavyR)
+                 .Cue(40, RiseCue).Fx(40, 46, FxKind.TrailBlade);
+
+            return m.Key(end - 5, CrossedHigh(Ready()), Ease.InOutQuad)
+                .Key(end + 3, Lunge(1.22f).Fans2(.66f, .92f, -42f, .7f, 1.02f, -37f), Ease.OutExpo)
+                .Key(end + 10, Crouch(-.08f).Fans2(.56f, .51f, -64f, .44f, .58f, -120f))
+                .Key(end + 32, Ready(), Ease.InOutQuad).Move(end - 3, end + 4, 3.2f)
+                .Hit(end, end + 5, Fans, Dmg(11), HitLevel.Overhead, new Vector2(2.8f, -.8f),
+                     stun: 24, hitstop: 8, shake: .22f, heavy: true, knockdown: true, radius: HeavyR)
+                .Cue(end - 12, GemNearCue).Cue(end, FallCutCue)
+                .Fx(end, end + 8, FxKind.TrailBlade).Fx(end, end + 8, FxKind.TrailBladeN)
+                .Sword().Fixed();
+        }
+
+        // A marked pass behind, a rapid double cut, then a marked return. Requiem adds a third
+        // change of sides. Each hop commits to the old mark even if Kage moves away.
+        static MoveDef Parade(bool requiem)
+        {
+            int finish = requiem ? 89 : 62;
+            var m = new MoveDef(NightParadeId, "Night Parade", finish + 30)
+                .Key(10, Crossed(Coil()), Ease.OutQuad)
+                .Key(22, Crouch(.05f).Fans2(.2f, .86f, 94f, .08f, .88f, 142f))
+                .Key(29, Lunge().Fans2(.28f, 1.18f, 88f, .69f, 1.04f, -9f), Ease.OutExpo)
+                .Key(38, Lunge().Fans2(.68f, 1.08f, 16f, .18f, .81f, 76f), Ease.OutExpo)
+                .Step(5, f => MarkBlink(f, 0, true)).Step(23, f => BlinkHop(f, 0))
+                .Step(41, f => MarkCrossover(f, 1)).Step(59, f => BlinkHop(f, 1))
+                .Move(24, 29, 2.7f).Move(33, 38, 2.2f)
+                .Hit(26, 30, Far, Dmg(4), HitLevel.Mid, new Vector2(.42f, 0), stun: 12, hitstop: 3, shake: .06f, radius: HeavyR)
+                .Hit(35, 39, Near, Dmg(4), HitLevel.Mid, new Vector2(.74f, 0), stun: 12, hitstop: 3, shake: .08f, radius: HeavyR)
+                .Cue(3, GemCue).Cue(26, CutCue).Cue(35, RiseCue)
+                .Fx(26, 31, FxKind.TrailBlade).Fx(35, 41, FxKind.TrailBladeN);
+            if (requiem)
+                m.Key(56, HighGuard()).Key(65, Lunge().Fans2(.69f, .61f, -38f, .1f, 1.18f, 140f), Ease.OutExpo)
+                 .Move(60, 65, 3f)
+                 .Hit(62, 66, Near, Dmg(5), HitLevel.Low, new Vector2(.85f, 0f), stun: 12, hitstop: 4, shake: .1f, radius: HeavyR)
+                 .Cue(62, ArcLowCue).Fx(62, 68, FxKind.TrailBladeN)
+                 .Step(68, f => MarkCrossover(f, 2)).Step(86, f => BlinkHop(f, 2));
+
+            return m.Key(finish - 6, Crossed(Coil(.07f)), Ease.InOutQuad)
+                .Key(finish + 3, Lunge(1.3f).Fans2(.69f, 1.36f, 36f, .67f, .81f, -34f), Ease.OutExpo)
+                .Key(finish + 10, Spread(Lunge(), .16f)).Key(finish + 30, Ready(), Ease.InOutQuad)
+                .Move(finish - 2, finish + 5, 3.6f)
+                .Hit(finish, finish + 5, Fans, Dmg(10), HitLevel.Mid, new Vector2(2.5f, 1.7f),
+                     stun: 24, hitstop: 8, shake: .21f, heavy: true, knockdown: true, radius: HeavyR)
+                .Cue(finish, CrossCutCue).Fx(finish, finish + 8, FxKind.TrailBlade).Fx(finish, finish + 8, FxKind.TrailBladeN)
+                .Sword().Fixed();
         }
 
         // ============================================================================================== STYLE MOVES
@@ -653,13 +819,16 @@ namespace Kage
         /// <summary>The Requiem's beats in frames: the tell W, the three blink cuts' beats, the leap, the storm field and the end of the storms.</summary>
         public static readonly int RequiemTell = F(0.80), RequiemBeat = F(0.5), RequiemLeap = F(0.80) + F(1.6);
         public static readonly int RequiemStorms = F(0.80) + F(1.6) + F(1.05);
+        // Blood Sun gathers for 18 frames before the first active storm column.
+        public static int RequiemSun => RequiemStorms + RequiemStorm.telegraphFrames - 18;
         public static readonly int RequiemStormsEnd = F(0.80) + F(1.6) + F(1.05) + F(0.85) + F(1.6);
-        public static readonly int RequiemEnd = F(0.80) + F(1.6) + F(1.05) + F(0.85) + F(1.6) + F(1.4);
+        public static readonly int BloodSunEnd = RequiemStormsEnd + F(1.4);
+        public static MoveDef BloodSunRitual;
 
         static void BuildRequiem()
         {
             int w = RequiemTell, leap = RequiemLeap, hang = leap + F(0.4), rain = leap + F(0.5), storms = RequiemStorms, done = RequiemStormsEnd;
-            var m = new MoveDef(RequiemId, "Thousand Petal Requiem", RequiemEnd)
+            var m = new MoveDef(RequiemId, "Blood Sun", BloodSunEnd)
                 // 1. the tell: the arena dims, the name, the fans crossed in the ritual pose, the spider-lily mandala behind her
                 .Key(10, CrossedHigh(Body(0f, -0.06f, 0f, 6f, -12f, 0.26f, -0.26f)), Ease.OutQuad)
                 .Key(w - 4, Crossed(Coil(0.06f)), Ease.InOutQuad)
@@ -667,7 +836,7 @@ namespace Kage
                 .Step(0, f => RequiemBegin(f))
                 .Cue(0, RequiemTellCue)
                 .Sword();
-            // 2. three marked blink cuts: .5 s beats, rear / front / rear, each destination marked .2 s before its cut, the fans alternating
+            // 2. Each half-second beat has a mark, a light cut and a heavy return with the opposite fan.
             for (int k = 0; k < 3; k++)
             {
                 int beat = k, start = w + k * RequiemBeat, cut = start + F(0.3);
@@ -677,10 +846,13 @@ namespace Kage
                  .Step(cut, RequiemMirror)
                  .Key(cut - 2, Crouch(0.04f).Fans2(0.22f, 0.86f, 90f, 0.1f, 0.9f, 150f), Ease.OutQuad)
                  .Key(cut + 3, farFan ? Lunge(1.2f).Fans2(0.2f, 0.98f, 40f, 0.72f, 1.02f, -10f) : Lunge(1.2f).Fans2(0.72f, 1.0f, -12f, 0.2f, 1.0f, 50f), Ease.OutExpo)
-                 .Key(start + RequiemBeat - 2, Coil(0.04f), Ease.InOutQuad)
-                 .Hit(cut, cut + 4, farFan ? Far : Near, Dmg(8), HitLevel.Mid, new Vector2(1.6f, 0.2f), stun: 22, hitstop: 6, shake: 0.12f, heavy: true, radius: HeavyR)
-                 .Cue(cut, CutHeavyCue)
-                 .Fx(cut, cut + 6, farFan ? FxKind.TrailBlade : FxKind.TrailBladeN);
+                 .Key(cut + 9, farFan ? Lunge().Fans2(.71f, 1.12f, 22f, .19f, .78f, 65f) : Lunge().Fans2(.19f, .78f, 65f, .71f, 1.12f, 22f), Ease.OutExpo)
+                 .Key(start + RequiemBeat - 1, Coil(0.04f), Ease.InOutQuad)
+                 .Hit(cut, cut + 4, farFan ? Far : Near, Dmg(4), HitLevel.Mid, new Vector2(.48f, 0f), stun: 11, hitstop: 3, shake: .06f, radius: HeavyR)
+                 .Hit(cut + 7, cut + 10, farFan ? Near : Far, Dmg(5), HitLevel.Mid, new Vector2(1.6f, .2f), stun: 18, hitstop: 5, shake: .14f, heavy: true, radius: HeavyR)
+                 .Cue(cut, CutCue).Cue(cut + 7, CutHeavyCue)
+                 .Fx(cut, cut + 5, farFan ? FxKind.TrailBlade : FxKind.TrailBladeN)
+                 .Fx(cut + 7, cut + 11, farFan ? FxKind.TrailBladeN : FxKind.TrailBlade);
             }
             // 3. the aerial rain: a leap, a hang .4 s in (timed out explicitly), eight darts at .5 s, .16 rad apart, 1.4 s poison; a real landing
             m.Key(leap - 2, Crouch(0.12f).Fans2(0.2f, 0.8f, 100f, 0.1f, 0.82f, 120f), Ease.InOutQuad)
@@ -692,16 +864,20 @@ namespace Kage
              .Step(rain, f => RequiemRain(f))
              .Cue(leap, LeapCue);
             // 4. the storm field with its pale safe opening; she conducts it from the floor
+            int ignition = storms + RequiemStorm.telegraphFrames;
             m.Key(storms + 10, Spread(Body(0f, -0.16f, 0f, 6f, -10f, 0.3f, -0.3f), 0.3f), Ease.InOutQuad)
+             .Key(RequiemSun, CrossedHigh(Coil(.08f)), Ease.InOutQuad)
+             .Key(ignition, Spread(Ready(), .42f), Ease.InExpo)
              .Key(done - 6, Spread(Body(0f, -0.2f, 0f, 8f, -12f, 0.3f, -0.32f), 0.36f), Ease.InOutQuad)
-             .Step(storms, f => RequiemField(f));
+             .Step(storms, RequiemField)
+             .Step(RequiemSun, f => Play(BloodSunCue, new Vector2(f.Pos.x, Ground(f) + 2.94f), f));
             // 5. the recovery: armour gone, the OPENING, fans lowered, knees flexed, shoulders dropped for 1.4 s
             m.Key(done + 8, Spent(), Ease.OutQuad)
-             .Key(RequiemEnd - 8, Spent(), Ease.InOutQuad)
-             .Key(RequiemEnd, Ready(), Ease.InOutQuad)
+             .Key(BloodSunEnd - 8, Spent(), Ease.InOutQuad)
+             .Key(BloodSunEnd, Ready(), Ease.InOutQuad)
              .Step(done, f => Opening(f))
-             .Step(RequiemEnd - 1, f => RequiemDone(f));
-            Requiem = Keep(m.Fixed());
+             .Step(BloodSunEnd - 1, f => RequiemDone(f));
+            BloodSunRitual = Keep(m.Fixed());
         }
     }
 }

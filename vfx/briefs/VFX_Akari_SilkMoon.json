@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_SilkMoon",
+  "role": "Akari phase 1 strike accent at the centre of a marked lane or at a heavy fan release",
+  "style": "Stylized ink and luminous silk on a violet street",
+  "dominant_shape": "One slender rising sickle with an open inside",
+  "palette": {
+    "core": [
+      255,
+      238,
+      248
+    ],
+    "body": [
+      255,
+      106,
+      178
+    ],
+    "dark": [
+      90,
+      10,
+      50
+    ],
+    "matter": [
+      233,
+      128,
+      175
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "gather",
+      "expect": "A glint folds in at waist height"
+    },
+    {
+      "frame": 8,
+      "name": "body",
+      "expect": "A pale crescent cuts upward along one side of the lane"
+    },
+    {
+      "frame": 18,
+      "name": "exit",
+      "expect": "Pink scales peel up and out to the right"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Pinch",
+      "role": "gather",
+      "primitive": "flash",
+      "exit": "clear by f3"
+    },
+    {
+      "name": "1:Plum shadow",
+      "role": "contrast",
+      "primitive": "slash_arc",
+      "exit": "clear by f15"
+    },
+    {
+      "name": "2:Silk",
+      "role": "rising blade",
+      "primitive": "lacquer",
+      "exit": "clear by f15"
+    },
+    {
+      "name": "3:Silver lip",
+      "role": "thin rim",
+      "primitive": "lacquer",
+      "exit": "clear by f12"
+    },
+    {
+      "name": "4:Snap",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "clear by f5"
+    },
+    {
+      "name": "5:Silk scales",
+      "role": "shed tips",
+      "primitive": "debris",
+      "exit": "clear by f24"
+    },
+    {
+      "name": "6:Blush",
+      "role": "reflected pink light at the contact",
+      "primitive": "glow",
+      "exit": "clear by f15"
+    },
+    {
+      "name": "7:Thread",
+      "role": "delayed outer rim",
+      "primitive": "lacquer",
+      "exit": "clear by f19"
+    }
+  ],
+  "acceptance": [
+    "A pale crescent cuts upward along one side of the lane",
+    "Roughly one fighter tall, clears by f24 and leaves the next lane readable"
+  ],
+  "avoid": [
+    "A white disc across either face",
+    "An opaque tail mistaken for a second hit"
+  ]
+}

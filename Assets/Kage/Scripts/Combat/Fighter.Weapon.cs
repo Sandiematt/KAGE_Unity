@@ -194,14 +194,15 @@ namespace Kage
             // handed its family's reference weapon (a Footman's "kagetsu") and must keep fighting exactly as its family does.
             Style = chosen && isPlayer ? WeaponStyles.Of(weaponId) : null;
             ResetStyleState();
-            var buttons = weaponId == "iwakudaki" && input is AIInputSource ai && ai.UsesPatterns ? WeaponStyles.Of(weaponId) : Style;
+            var buttons = (weaponId == "iwakudaki" || weaponId == "nichirin") && input is AIInputSource ai && ai.UsesPatterns ? WeaponStyles.Of(weaponId) : Style;
             moves = (ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets()).Get(fam.id, buttons);
             SetBlade();
             _strikeReach.Clear();
             fam.visual?.Attach(rig, weaponId);
             if (_trailBlade is MotionTrail bladeTrail)
             {
-                RageArtLook look = Style?.legendary == true ? RageArtLook.Of(Style.rageArt) : null;
+                RageArtLook look = Style?.legendary == true || Style?.rageArt == Tenrin
+                    ? RageArtLook.Of(Style.rageArt) : null;
                 bladeTrail.SetWeaponLook(look, fxMain, fxCore);
             }
             if (SwordBroken) rig.SetSwordVisible(false);

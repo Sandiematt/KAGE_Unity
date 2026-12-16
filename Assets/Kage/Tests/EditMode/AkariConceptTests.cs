@@ -289,7 +289,7 @@ namespace Kage.Tests
             Assert.IsTrue(AkariAura.EyeAt(akari, out _), "her painted eye is found for the angry-eye overlay");
             akari.Phases.JumpTo(3);
             AkariAura.Attach(akari, 3);
-            akari.QueueForcedMove(AkariFight.Requiem);
+            akari.QueueForcedMove(AkariFight.BloodSunRitual);
             Run(2);
             AkariAura.Requiem(akari, true);
             Run(90);

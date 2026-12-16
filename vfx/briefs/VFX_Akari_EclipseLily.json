@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_EclipseLily",
+  "role": "Akari phase 4 strike accent at the centre of a marked lane or at a heavy fan release",
+  "style": "Stylized ink and luminous silk on a violet street",
+  "dominant_shape": "A sixfold spider lily opening around a dark sun with a gold rim",
+  "palette": {
+    "core": [
+      255,
+      237,
+      199
+    ],
+    "body": [
+      255,
+      24,
+      124
+    ],
+    "dark": [
+      45,
+      2,
+      26
+    ],
+    "matter": [
+      255,
+      146,
+      84
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "body",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "gather",
+      "expect": "A seed contracts to a pinpoint"
+    },
+    {
+      "frame": 8,
+      "name": "body",
+      "expect": "Six curved petals open in staggered pairs around a turning gold eclipse"
+    },
+    {
+      "frame": 27,
+      "name": "exit",
+      "expect": "Amber pollen floats out as the last petal unravels"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Seed",
+      "role": "gather",
+      "primitive": "flash",
+      "exit": "clear by f4"
+    },
+    {
+      "name": "1:Petal 1",
+      "role": "rotating corolla",
+      "primitive": "lacquer",
+      "exit": "clear by f19"
+    },
+    {
+      "name": "2:Petal 2",
+      "role": "rotating corolla",
+      "primitive": "lacquer",
+      "exit": "clear by f21"
+    },
+    {
+      "name": "3:Petal 3",
+      "role": "rotating corolla",
+      "primitive": "lacquer",
+      "exit": "clear by f23"
+    },
+    {
+      "name": "4:Petal 4",
+      "role": "rotating corolla",
+      "primitive": "lacquer",
+      "exit": "clear by f19"
+    },
+    {
+      "name": "5:Petal 5",
+      "role": "rotating corolla",
+      "primitive": "lacquer",
+      "exit": "clear by f21"
+    },
+    {
+      "name": "6:Petal 6",
+      "role": "rotating corolla",
+      "primitive": "lacquer",
+      "exit": "clear by f23"
+    },
+    {
+      "name": "7:Blush",
+      "role": "reflected pink light at the contact",
+      "primitive": "glow",
+      "exit": "clear by f22"
+    },
+    {
+      "name": "8:Eclipse",
+      "role": "dark heart",
+      "primitive": "sprite",
+      "exit": "clear by f19"
+    },
+    {
+      "name": "9:Corona",
+      "role": "gold rim",
+      "primitive": "lacquer",
+      "exit": "clear by f21"
+    },
+    {
+      "name": "10:First light",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "clear by f7"
+    },
+    {
+      "name": "11:Pollen",
+      "role": "amber sparks",
+      "primitive": "radial_sparks",
+      "exit": "clear by f33"
+    },
+    {
+      "name": "12:Gold echo",
+      "role": "outer whorl of gold",
+      "primitive": "lacquer",
+      "exit": "clear by f21"
+    }
+  ],
+  "acceptance": [
+    "Six curved petals open in staggered pairs around a turning gold eclipse",
+    "Roughly one fighter tall, clears by f33 and leaves the next lane readable"
+  ],
+  "avoid": [
+    "A white disc across either face",
+    "An opaque tail mistaken for a second hit"
+  ]
+}

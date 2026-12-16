@@ -61,6 +61,7 @@ namespace Kage
         {
             _styleRng ??= StyleStream(self, "style/");
             _view.Refresh(self, opp, dist, Reader, _styleRng);
+            _view.Edge = StyleMultiplier;
             return _view;
         }
 

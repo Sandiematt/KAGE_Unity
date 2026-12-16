@@ -226,13 +226,15 @@ namespace Kage
     /// The opening splash (JS boot screen, 65-splash.js): the moon scene settles, K-A-G-E is written stroke by stroke, each letter cut in by a
     /// slash from outside the frame, then the subtitle, the tagline and the prompt. Any key, click or gamepad button opens the title (the JS boot
     /// screen fades away in .5 s). Reduced motion opens on the finished card. The timeline is <see cref="SplashTimeline"/>.
+    /// It is also the game's one loading screen (<see cref="BeginLoad"/>): a blade drawn out along a hairline stands where the prompt goes until
+    /// the load is done, and only then does the prompt show and a press open the title. A press before that skips the writing of the name.
     /// </summary>
     public sealed class SplashPanel : MonoBehaviour
     {
         const float FadeOut = 0.5f;
 
         RectTransform root, art, sceneWrap, letters, subtitle, prompt, ruleL, ruleR;
-        CanvasGroup rootGroup, sceneGroup, subtitleGroup, promptGroup;
+        CanvasGroup rootGroup, sceneGroup, subtitleGroup, promptGroup, loadGroup;
         SplashScarfGraphic scarf;
         readonly SplashLetterGraphic[] letterGfx = new SplashLetterGraphic[4];
         readonly SplashBladeGraphic[] blades = new SplashBladeGraphic[4];
@@ -248,6 +250,11 @@ namespace Kage
         RectTransform canvasRoot;
         bool dismissed;
         Text sub, promptText;
+
+        // the load's bar, where the prompt goes: the share done, the share drawn (it eases up) and when the load was done
+        const float BarW = 460f;
+        RectTransform loadFill, loadTip;
+        float load = 1f, loadShown, loadedAt = -1f;
 
         struct Petal { public float x, y, vx, vy, r, a, va, ph; }
         struct Spark { public float x, y, vx, vy, life, t; public bool white; }
@@ -419,9 +426,65 @@ namespace Kage
             promptGroup = prompt.gameObject.AddComponent<CanvasGroup>();
             promptText = Ui.Label(prompt, "TAP  OR  PRESS  ANY  KEY", UiFont.Teko, 38, Ui.Hex("#efe4d2"), 0, 0, 1000, 60, TextAnchor.MiddleCenter, 9f);
 
+            BuildLoadBar();
+
             startedAt = UiClock.Now;
             Fit();
             Tick(Elapsed());
+        }
+
+        void BuildLoadBar()
+        {
+            var bar = Ui.Node(art, "Load", 887 - BarW / 2f, 832 - 30, BarW, 60);
+            loadGroup = bar.gameObject.AddComponent<CanvasGroup>();
+            loadGroup.alpha = 0f;
+            Ui.Label(bar, "LOADING", UiFont.Teko, 26, Ui.Hex("#efe4d2"), 0, 0, BarW, 30, TextAnchor.MiddleCenter, 9f);
+            const float y = 42f;
+            Ui.Box(bar, 0, y, BarW, 2f, Ui.A(Ui.Bone, 0.18f), "Track");
+            Ui.Diamond(bar, -9f, y + 1f, 8f, Ui.A(Ui.GoldDim, 0.9f), Ui.Gold, 1f);
+            Ui.Diamond(bar, BarW + 9f, y + 1f, 8f, Ui.A(Ui.GoldDim, 0.9f), Ui.Gold, 1f);
+            loadFill = Ui.Grad(bar, 0, y - 1.5f, 0f, 5f, Ui.Deep, Ui.Hot, true, Ui.Acc).rectTransform;
+            loadFill.name = "Fill";
+            loadTip = Ui.Diamond(bar, 0, y + 1f, 10f, Ui.Bone, Ui.Hot, 1.5f, centerPivot: true).rectTransform;
+        }
+
+        // ---------------- the load ----------------
+
+        /// <summary>The game is still loading: the bar stands in the prompt's place and a press does not open the title.</summary>
+        public bool Loading { get { return load < 1f; } }
+
+        /// <summary>The name, the cut and the subtitle are drawn: what follows can drop frames without spoiling the opening.</summary>
+        public bool Written { get { return Elapsed() >= SplashTimeline.PromptStart; } }
+
+        /// <summary>The share of the load the bar shows now (it eases up to <see cref="SetLoad"/>'s).</summary>
+        public float LoadShown { get { return loadShown; } }
+
+        /// <summary>The splash waits for a load: call before its first frame, then <see cref="SetLoad"/> until it is told 1.</summary>
+        public void BeginLoad() { load = 0f; loadShown = 0f; loadedAt = -1f; Tick(Elapsed(), 0f); }
+
+        /// <summary>How much of the load is done, 0 to 1. At 1 the prompt takes the bar's place.</summary>
+        public void SetLoad(float share)
+        {
+            if (!Loading) return;
+            load = Mathf.Max(load, Mathf.Clamp01(share));
+            if (!Loading) loadedAt = manualAt >= 0f ? manualAt : Elapsed();
+        }
+
+        /// <summary>The time the prompt's pulse is at: its own on the timeline, or from the moment the load was done when that is later.</summary>
+        float PromptTime(float t)
+        {
+            return loadedAt < 0f || !UiClock.Animate ? t : Mathf.Min(t, SplashTimeline.PromptStart + t - loadedAt);
+        }
+
+        void DrawLoad(float t, float dt)
+        {
+            bool animate = UiClock.Animate;
+            float up = animate ? Mathf.Clamp01((t - SplashTimeline.PromptStart) / 0.3f) : 1f;
+            if (!Loading) up = loadedAt < 0f || !animate ? 0f : Mathf.Clamp01(1f - (t - loadedAt) / 0.25f);
+            loadGroup.alpha = up;
+            loadShown = !Loading || !animate ? load : Mathf.Lerp(loadShown, load, 1f - Mathf.Exp(-14f * dt));
+            loadFill.sizeDelta = new Vector2(BarW * loadShown, loadFill.sizeDelta.y);
+            loadTip.anchoredPosition = new Vector2(BarW * loadShown, loadTip.anchoredPosition.y);
         }
 
         float Elapsed()
@@ -471,7 +534,11 @@ namespace Kage
                 return;
             }
             Fit();
-            if (AnyPress()) { Dismiss(); return; }
+            if (AnyPress())
+            {
+                if (!Loading) { Dismiss(); return; }
+                if (!Written) startedAt = UiClock.Now - SplashTimeline.FinishedAt;      // straight to the finished card, and the load starts
+            }
             // a fixture drew a chosen moment (ShowAt): the splash stays on it
             if (manualAt >= 0f) return;
             float t = Elapsed();
@@ -497,10 +564,10 @@ namespace Kage
             return false;
         }
 
-        /// <summary>Opens the title: the splash fades away in half a second (the JS boot screen's opacity transition).</summary>
+        /// <summary>Opens the title (nothing happens while the game is still loading): the splash fades away in half a second (the JS boot screen's opacity transition).</summary>
         public void Dismiss()
         {
-            if (dismissed) return;
+            if (dismissed || Loading) return;
             dismissed = true;
             dismissedAt = UiClock.Now;
             if (!UiClock.Animate) gameObject.SetActive(false);
@@ -673,7 +740,8 @@ namespace Kage
                 SetRule(ruleR, 887 + half + 40, lw, mk);
             }
             else { SetRule(ruleL, 0, 0, 0); SetRule(ruleR, 0, 0, 0); }
-            promptGroup.alpha = SplashTimeline.PromptAlpha(t);
+            promptGroup.alpha = Loading ? 0f : SplashTimeline.PromptAlpha(PromptTime(t));
+            DrawLoad(t, dt);
         }
 
         static void SetRule(RectTransform r, float x, float w, float alpha)

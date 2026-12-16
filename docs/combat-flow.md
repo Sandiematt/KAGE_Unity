@@ -225,7 +225,7 @@ The switches below default to true in [boss.json](../Assets/Kage/Resources/Tunin
 - **`clinchPressure`** gives Garan's Clinch a 180-frame cooldown and lets him use it on a throwable opponent as well as a guarding one. All five martial attacks may pressure guard.
 - **`risingKnifeGate`** gives Rising Knife a 65% chance against jumps and airborne attacks. It excludes a launched target.
 
-Akari uses the boss role explicitly because she has no imported enemy row. Her own signature picker is unchanged. A follow-up can look at sharing it with the other bosses.
+Akari uses the boss role explicitly because she has no imported enemy row, and the `boss` profile since 2026-12-15. A style that rolls inside a rule's test multiplies the roll by `StyleView.Edge`, the style rule chance in the table above. Her own signature picker is unchanged. A follow-up can look at sharing it with the other bosses.
 
 ### Adding a boss attack
 
@@ -291,7 +291,8 @@ The switches below are independent unless noted. Times count live simulation fra
 - **Defence and meter.** `neutralRiposte` reserves Iai Counter for neutral Weapon. `riposteCost` sets its Rage cost
   (zero restores free ripostes). `shortShadowStep` ends protection before the first hit frame.
   `hitOnlyDashCancel` restricts the recovery dash in `flow.json` to clean hits. `rageRequiresDown` leaves plain
-  Special available at full Rage and requires Down + Special for the art.
+  Special available at full Rage and requires Down + Special for the art. It ships off (owner, 2026-12-14): with
+  full Rage, plain Special starts the art too, as it did before the fairness pass.
 - **Combo limits.** With `comboLimits`, count hits on each victim until recovery, including relaunches and knockdown.
   Each prior hit removes `damageStep` of base damage down to `damageFloor`, and `stunStep` frames of hitstun
   down to `stunFloor`. The launcher counts toward `juggleCap`. At the cap, further hits and bounces wait for

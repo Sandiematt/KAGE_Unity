@@ -230,7 +230,8 @@ namespace Kage
             NoteHitTaken();                         // the run of blows taken (Afterimage Feint, Fighter.Ascendant.cs)
             if (resists) { rig.Squash(0.03f); TryEscapeAbility(); return HitResult.Hit; }
 
-            if (state == FState.Launched || !Grounded || w.launch || w.knockdown) Launch(info);
+            // The wheel owns a suspended foe until the final downward impulse.
+            if (state == FState.Launched || (!Grounded && _tenrinBind == null) || w.launch || w.knockdown) Launch(info);
             else
             {
                 TurnToBlow(info, true);               // a blow from behind: reel facing the blade, not into it (Fighter.Facing.cs)

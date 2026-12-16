@@ -35,7 +35,7 @@ namespace Kage.Tests
             var v = View(MidGame(), ArmoryTab.Weapons);
             // the owner's tiers (docs/weapon-styles.md): one common, rare, epic, then the two legendary weapons last
             CollectionAssert.AreEqual(
-                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "yamigama", "iwakudaki" },
+                new[] { "mumei", "kagetsu", "tsubame", "shizuka", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" },
                 v.Tiles.Select(t => t.Id).ToArray());
         }
 
@@ -292,7 +292,7 @@ namespace Kage.Tests
         public void Armor_preview_always_strips_any_equipped_weapon_so_only_armor_displays()
         {
             var save = MidGame();
-            foreach (var weaponId in new[] { "mumei", "kagetsu", "onikiri", "mizuchi", "yamigama", "iwakudaki" })
+            foreach (var weaponId in new[] { "mumei", "kagetsu", "onikiri", "mizuchi", "nichirin", "yamigama", "iwakudaki" })
             {
                 save.equipped.weapon = weaponId;
                 var a = ArmoryView.PreviewSave(save, ArmoryTab.Armor, "mugen_yoroi");

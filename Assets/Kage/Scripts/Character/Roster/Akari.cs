@@ -5,7 +5,7 @@
     /// Crimson Blossom war fans, one in each hand (<see cref="AkariFans"/>). Her numbers start from the JS row (10-data.js <c>akari</c>: health 600,
     /// defence 0.1, damage ×1.05, speed ×1.12, build 1.16, no grab), typed here because the SAN-154 export left her out of the generated tables;
     /// defence, damage, guard and brain are raised above Raikon's (2026-12-06), so the Act II boss is the harder fight.
-    /// Her fight is docs/akari-fans-combat.md (the revised spec): fan normals and strings, nineteen signatures, six style moves, three phases and the
+    /// Her fight is docs/akari-fans-combat.md (the revised spec): fan normals and strings, twenty-three signatures, six style moves, three phases and the
     /// Thousand Petal Requiem at 15 % (<see cref="AkariFight"/>), pressed by her style (<see cref="AkariStyle"/>). Her moves still ride the twin
     /// family's two-handed rig; her painted fans draw them (<see cref="AkariMotion"/>).
     /// </summary>
@@ -39,7 +39,9 @@
                 flags = CharacterFlags.NoGrab,
                 family = WeaponFamilies.Twin,   // the twin family's two-handed strikes; its blades are not drawn on her: her fans are painted
                 bladeLength = .46f,             // her hit lines reach the fans' glowing edges
-                aiProfile = "heavy",
+                // the boss archetype, as Raikon's (2026-12-15): "heavy", the Ironclad's, guarded one blow in eight, never parried, and thought 1.3 times
+                // as long. Her style still makes every attack; the profile only answers the blows the style passes on, so no grab or kunai of it runs.
+                aiProfile = "boss",
                 colors = new FighterColors(KMath.Hex("#FF66B2"), KMath.Hex("#FFB3D9"), KMath.Hex("#1D1A22")),
                 bossId = Id,
             };

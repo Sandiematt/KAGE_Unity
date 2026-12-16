@@ -145,7 +145,8 @@ namespace Kage
                         _ => CityOfEchoesProp.House(px, alt: p.Alt, unfinished: p.Unfinished),
                     });
                 }
-                CityOfEchoesBackdrop.Build(scenery, cam, 0f, len, cityProps);
+                if (!SpringBackdrop.TryBuild(scenery, cam, Data.Id, 0f, len, cityProps))
+                    CityOfEchoesBackdrop.Build(scenery, cam, 0f, len, cityProps);
             }
             else LocationBackdrop.Build(scenery, cam, location, 0f, len);
 

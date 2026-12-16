@@ -191,6 +191,55 @@ namespace Kage.Tests
         }
 
         [UnityTest]
+        public IEnumerator Petal_rain_follows_the_painted_fan_and_clears_after_the_opening()
+        {
+            _fight = new HeadlessFight(Seed, Foe.Scripted, -1.68f, .94f, foeDef: CharacterCatalog.Get(Akari.Id));
+            _fight.Ctx.SimulateVisuals = true;
+            _fight.RoninInput.Add(1300);
+            var a = _fight.Ronin;
+            var art = (IAkariFanPainting)a.rig.Painting;
+            AkariAura.Attach(a, 3);
+            a.health = a.maxHealth * .14f;
+            var low = Vector2.zero;
+            bool raised = false, opened = false, eruption = false;
+            bool previous = GameFeel.reduceFlash;
+            try
+            {
+                for (int i = 0; i < 1250; i++)
+                {
+                    _fight.Run(1);
+                    yield return null;
+                    if (a.move != AkariFight.Requiem) continue;
+                    int frame = a.moveFrame;
+                    if (frame == 40) low = AkariFight.FanTip(a, true);
+                    if (frame == 120)
+                    {
+                        raised = AkariFight.FanTip(a, true).y - low.y > .5f;
+                        Assert.Less(art.FanOpen(false), .2f);
+                        Assert.Greater(art.FanOpen(true), .85f);
+                    }
+                    if (frame == 670) GameFeel.reduceFlash = true;
+                    if (frame == 947)
+                    {
+                        var mesh = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Flashes").GetComponent<MeshFilter>().sharedMesh;
+                        eruption = mesh.vertexCount > 0 && mesh.bounds.size.y > 2f;
+                    }
+                    if (frame == 1005)
+                    {
+                        opened = !_fight.Kage.IsBound && _fight.Kage.state == FState.Idle;
+                        _fight.KageInput.Add(12, fwd: 1);
+                    }
+                    if (frame == 1012) Assert.AreEqual(FState.Walk, _fight.Kage.state);
+                }
+                Assert.IsTrue(raised && eruption && opened, $"raised {raised}, eruption {eruption}, opening {opened}");
+                Assert.IsFalse(_vfxGo.transform.Find("AkariAura/Petal Rain").gameObject.activeSelf);
+                Assert.AreEqual(6, _fight.Events(CombatEventType.Hit).Count(e => e.Source == a));
+                Assert.IsEmpty(_fight.Ctx.Hazards);
+            }
+            finally { GameFeel.reduceFlash = previous; }
+        }
+
+        [UnityTest]
         public IEnumerator A_Kage_bot_beats_her_through_every_phase_with_the_effects_live_and_nothing_breaks()
         {
             // twice the helped health and half as long again: the bot never blocks or parries, and since her health went up (health.json

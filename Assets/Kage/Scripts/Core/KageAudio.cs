@@ -24,20 +24,35 @@ namespace Kage
         {
             LoadBank();
             BuildVoices();
+            BuildClips();
+        }
+
+        // The synthesised clips take a tenth of a second to make and are the same every time, so every player shares one set for the run
+        // (the splash's preload makes it: a fight's world is then built without them).
+        static AudioClip _synthAmbience;
+        static AudioClip[] _synthThunder;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetSynth() { _synthAmbience = null; _synthThunder = null; }
+
+        static void Synthesise()
+        {
+            if (_synthAmbience != null && _synthThunder != null && System.Array.TrueForAll(_synthThunder, c => c != null)) return;
             // Waveform noise has its own reproducible start without advancing the scene's cosmetic random sequence.
             var previous = Random.state;
             try
             {
                 Random.InitState(7);
-                BuildClips();
+                _synthAmbience = Ambience(8f);
+                _synthThunder = Variants(2, v => Thunder(3.4f, v));        // after the ambience, so its noise stays as it was
             }
             finally { Random.state = previous; }
         }
 
         void BuildClips()
         {
+            Synthesise();
             _ambience = gameObject.AddComponent<AudioSource>();
-            _synthAmbience = Ambience(8f);                                       // built either way, so the thunder's noise below stays as it was
             _ambience.clip = _bank.TryGetValue("amb_wind_taiko_loop", out var recorded) ? recorded[0] : _synthAmbience;
             _ambience.loop = true;
             _ambienceBase = _ambience.clip == _synthAmbience ? 0.8f : 1f;
@@ -45,7 +60,7 @@ namespace Kage
             _ambience.volume = AmbienceVolume(1f);
             _ambience.Play();
 
-            _clips[SfxKind.Thunder] = Variants(2, v => Thunder(3.4f, v));      // after the ambience, so its noise stays as it was
+            _clips[SfxKind.Thunder] = _synthThunder;
         }
 
         /// <summary>
@@ -62,16 +77,7 @@ namespace Kage
             }
         }
 
-        void OnDestroy()
-        {
-            foreach (var variants in _clips.Values)
-                foreach (var clip in variants) Destroy(clip);
-            if (_synthAmbience != null) Destroy(_synthAmbience);            // the recorded clips are assets: never destroyed
-        }
-
-        AudioClip _synthAmbience;
-
-        AudioClip[] Variants(int n, System.Func<int, AudioClip> make)
+        static AudioClip[] Variants(int n, System.Func<int, AudioClip> make)
         {
             var a = new AudioClip[n];
             for (int i = 0; i < n; i++) a[i] = make(i);
@@ -128,7 +134,7 @@ namespace Kage
         }
 
         /// <summary>Thunder far off (SAN-148): a short crack, then a low rumble that rolls in swells and dies away.</summary>
-        AudioClip Thunder(float dur, int v)
+        static AudioClip Thunder(float dur, int v)
         {
             int n = (int)(dur * Rate);
             var d = new float[n];
@@ -151,7 +157,7 @@ namespace Kage
             return Make("thunder", d);
         }
 
-        AudioClip Ambience(float dur)
+        static AudioClip Ambience(float dur)
         {
             int n = (int)(dur * Rate);
             var d = new float[n];

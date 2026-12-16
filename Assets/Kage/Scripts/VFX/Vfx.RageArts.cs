@@ -688,6 +688,10 @@ namespace Kage
                 case Kage.Footwork.Flame:
                     Emit(_embers, pos + new Vector2(-dir * 0.15f, Random.Range(0.1f, 1.0f)), new Vector2(-dir * Random.Range(0.4f, 1.2f), Random.Range(1.4f, 2.8f)), Random.Range(0.04f, 0.08f), Random.Range(0.3f, 0.5f), Random.value < 0.5f ? KMath.Hex("#ffb35a") : KMath.Hex("#ff3a1c"));
                     break;
+                case Kage.Footwork.Sun:
+                    Spark(back, new Vector2(-dir * 3f, 0.35f), RageArtLook.Sun.col, 0.045f, 0.22f);
+                    if (grounded) Embers(pos + Vector2.up * 0.06f, new Vector2(-dir, 1.2f), RageArtLook.Sun.hot);
+                    break;
                 case Kage.Footwork.Water:
                     if (grounded)
                         for (int i = 0; i < 2; i++)

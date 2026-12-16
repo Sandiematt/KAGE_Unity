@@ -57,7 +57,7 @@ namespace Kage
         public string LoadoutKey { get; private set; }
 
         internal bool CanSwapWeapon(string stageId, SaveData save) =>
-            Built && phase == Phase.Tableau && Kind != StageWorldKind.Spar      // young Kage's bokken is fixed (SAN-158)
+            phase == Phase.Tableau && Kind != StageWorldKind.Spar      // young Kage's bokken is fixed (SAN-158)
             && StageId == stageId && Player.WeaponId != save.equipped.weapon
             && LoadoutKey == KageCharacter.LoadoutKey(save, Player.WeaponId);
 
@@ -118,45 +118,15 @@ namespace Kage
         /// <summary>Builds the world of a stage, in the tableau phase: Kage (and the boss) stand and wait. Kage is built from <paramref name="save"/>'s loadout (null = a fresh save).</summary>
         public static StageWorld Create(Transform parent, string stageId, SaveData save = null)
         {
-            var w = New(parent);
-            var build = w.Build(stageId, save ?? GameRules.DefaultSave(false), stepped: false);
-            while (build.MoveNext()) { }
-            return w;
-        }
-
-        /// <summary>
-        /// The same world as <see cref="Create"/>, built a piece at a time so a loading screen can draw between the pieces: each
-        /// <c>MoveNext</c> of <paramref name="steps"/> builds one (the camera and effects, the arena, the HUD, Kage, the foe, the
-        /// fight), and its <c>Current</c> is the share of the build done so far, 0 to 1. Between steps the world's own update
-        /// waits (<see cref="Built"/>); what is already built runs as it does in the tableau (the fighters stand, the effects and
-        /// the arena's weather play) and the last step sets it in place. When <c>MoveNext</c> returns false the world is whole, as
-        /// <see cref="Create"/> leaves it. A step that throws leaves a broken world: the caller destroys it.
-        /// </summary>
-        public static StageWorld CreateStepped(Transform parent, string stageId, SaveData save, out IEnumerator<float> steps)
-        {
-            var w = New(parent);
-            steps = w.Build(stageId, save ?? GameRules.DefaultSave(false), stepped: true);
-            return w;
-        }
-
-        static StageWorld New(Transform parent)
-        {
             var go = new GameObject("StageWorld");
             go.transform.SetParent(parent, false);
-            return go.AddComponent<StageWorld>();
+            var w = go.AddComponent<StageWorld>();
+            try { w.Build(stageId, save ?? GameRules.DefaultSave(false)); }
+            catch { DestroyImmediate(go); throw; }          // half a world must not stay and run
+            return w;
         }
 
-        /// <summary>
-        /// The share of a stepped build each step ends at, from where the time goes in Raikon's build (2026-12-01, the Editor): the
-        /// camera, effects and audio about 0.15 s, the arena 0.03, the HUD 0.04, Kage 0.01, Raikon's traced rig 0.45, the fight under
-        /// 0.01. A sub-boss or a road is built in a sixth of that, so its bar simply runs faster.
-        /// </summary>
-        public static readonly float[] StepShares = { 0.2f, 0.26f, 0.32f, 0.36f, 0.97f, 1f };
-
-        /// <summary>The whole world is built (<see cref="CreateStepped"/>'s steps are done); its update waits until then.</summary>
-        public bool Built { get; private set; }
-
-        IEnumerator<float> Build(string stageId, SaveData save, bool stepped)
+        void Build(string stageId, SaveData save)
         {
             StageId = stageId;
             LoadoutKey = KageCharacter.LoadoutKey(save);
@@ -188,13 +158,11 @@ namespace Kage
             _audio = fight.Context.Audio;
             FightSfx.Attach(fight.Context);   // wave, stage-end and boss-phase sounds
             _audio.AmbienceOn = false;      // silent on the loadout's tableau: the menu theme plays there; Begin turns it on
-            if (stepped) yield return StepShares[0];
 
             var arena = new GameObject("Stage");
             arena.transform.SetParent(transform, false);
             if (road) Road = StretchRoad.Build(arena.transform, roadData, fight.Context.Bounds, Cam);
             else if (!BossArena.TryBuildForStage(arena.transform, Cam, stageId)) ArenaBuilder.Build(arena.transform, Cam);
-            if (stepped) yield return StepShares[1];
 
             var hudGo = new GameObject("HUD", typeof(RectTransform));
             hudGo.transform.SetParent(transform, false);
@@ -207,18 +175,15 @@ namespace Kage
                 if (t != null) t.gameObject.SetActive(false);
             }
             Hud.gameObject.SetActive(false);
-            if (stepped) yield return StepShares[2];
 
             // the save's equipped weapon, hairstyle and armour (SAN-84); in the spar, young Kage, who ignores them all (SAN-158)
             Player = fight.Spawn(Kind == StageWorldKind.Spar ? YoungKage.Def() : KageCharacter.Def(save), 0, new PlayerInputSource());
-            if (stepped) yield return StepShares[3];
             if (!road)
             {
                 Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel, difficulty = save.difficulty });
                 Player.onKO += OnKO;
                 Foe.onKO += OnKO;
             }
-            if (stepped) yield return StepShares[4];
             Hud.Bind(Player);
             Hud.SetNames("KAGE  影", road ? "" : FoeName.ToUpperInvariant());
 
@@ -267,7 +232,6 @@ namespace Kage
             }
             SetTableauCamera();
             Cam.Snap();
-            Built = true;
         }
 
         /// <summary>The stage's story director, its stager (this world's fighters and camera) and the speakers' portraits (Kage in his loadout).</summary>
@@ -406,7 +370,7 @@ namespace Kage
             Cam.useOverride = false;
             SetPhase(Phase.Intro);
             if (_audio != null) _audio.AmbienceOn = true;
-            // the loading bar's brush stroke is the only sound of the way in: no title-card gong as it lifts
+            // the ink wipe's brush stroke is the only sound of the way in: no title-card gong as it lifts
             if (Match != null) Match.StartRound(titleCardSound: false);
         }
 
@@ -475,7 +439,6 @@ namespace Kage
 
         void Update()
         {
-            if (!Built) return;             // a stepped build is under way (CreateStepped)
             GameFeel.Tick();
             float dt = Time.unscaledDeltaTime;
             if (!_paused) PhaseTime += dt;

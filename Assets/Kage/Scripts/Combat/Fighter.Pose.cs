@@ -98,9 +98,19 @@ namespace Kage
                     break;
                 case FState.Idle:
                     if (_guardPose) { BlendTo(Unarmed(_block), sf, 5f); break; }     // the guard: the blade held straight up
+                    if (AkariFight.RainRecovery(this, _target))
+                    {
+                        if (opponent.moveFrame > AkariFight.RequiemEnd - 22)
+                            Pose.Blend(def, _target, Unarmed(_stance), KMath.Smooth01(1f - (AkariFight.RequiemEnd - opponent.moveFrame) / 22f), _display);
+                        else BlendTo(_target, sf, 9f);
+                        break;
+                    }
                     _target.CopyFrom(Unarmed(_stance));
                     WeaponStance(_target, time);
                     SubBossStance(_target);
+                    if (!BareHanded && Family?.id == WeaponFamilies.Katana && opponent != null &&
+                        opponent.IsAttacking && opponent.move == AkariFight.Requiem)
+                        AkariFight.RainStance(_target, opponent.moveFrame);
                     float br = Mathf.Sin(time * 2.4f + (isPlayer ? 0f : 1.3f));
                     _target.hip.y += br * 0.007f;
                     _target.a[(int)B.Chest] += br * 1.2f;
@@ -124,6 +134,12 @@ namespace Kage
                     break;
                 case FState.Blockstun: BlendTo(Unarmed(_crouchHeld ? _crouchBlock : _block), sf, 2f); break;
                 case FState.Hitstun:
+                    if (_tenrinBind != null) { _tenrinBind.PoseVictim(_display); break; }
+                    if (AkariFight.RainRecovery(this, _target))
+                    {
+                        Pose.Blend(def, _hurt ?? _hurtBody, _target, KMath.Smooth01((opponent.moveFrame - AkariFight.RainPillar - 38f) / 14f), _display);
+                        break;
+                    }
                     if (_stun > 6) BlendTo(_hurt ?? _hurtBody, sf, 3f);
                     else { Pose.Blend(def, _hurt ?? _hurtBody, _stance, 1f - _stun / 6f, _display); }
                     break;
@@ -171,6 +187,7 @@ namespace Kage
             rig.Apply(_display);
             if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, LogicVelocity);
+            if (_art is TenrinArt tenrin) tenrin.DrawWheel(alpha);
             if (PresentsCombat) UpdateTrails();
         }
 

@@ -55,6 +55,11 @@ namespace Kage
                 SubBossBlades.LieutenantKatana(rig);
                 return;
             }
+            if (weaponId == "nichirin")
+            {
+                NichirinVisual.Attach(rig);
+                return;
+            }
             var look = LookOf(weaponId, rig.def.name);
             float tip = 0.08f + SpearMoves.BladeLength;
             bool staff = look.head == Head.None;

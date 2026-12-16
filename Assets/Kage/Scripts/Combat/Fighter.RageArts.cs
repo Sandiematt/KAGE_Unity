@@ -28,6 +28,8 @@ namespace Kage
         public const string SilentMoon = "silentMoon", SwallowStorm = "swallowStorm", HellSplitter = "hellSplitter",
             WaterDragon = "waterDragon", ReaperRequiem = "reaperRequiem", Earthsplitter = "earthsplitter";
 
+        public const string Tenrin = "tenrin";
+
         CinematicArt _art;
 
         /// <summary>The cinematic art of <paramref name="id"/>; null for Crimson Moon and Thousand Shadows (their own code) and unknown ids.</summary>
@@ -36,6 +38,7 @@ namespace Kage
             SilentMoon => new SilentMoonArt(),
             SwallowStorm => new SwallowStormArt(),
             HellSplitter => new HellSplitterArt(),
+            Tenrin => new TenrinArt(),
             WaterDragon => new WaterDragonArt(),
             ReaperRequiem => new ReaperRequiemArt(),
             Earthsplitter => new EarthsplitterArt(),
@@ -258,7 +261,7 @@ namespace Kage
             /// The finisher's screen work at <paramref name="at"/>: the art's word, an impact flash in its colour, hit-stop, slow motion, shake and
             /// punch; then the world runs again.
             /// </summary>
-            protected void Finish(Vector2 at, int hitstop = 7, float slow = 0.3f, float slowSeconds = 0.45f, float shake = 0.9f, float punch = 0.12f)
+            protected void Finish(Vector2 at, int hitstop = 7, float slow = 0.3f, float slowSeconds = 0.45f, float shake = 0.9f, float punch = 0.12f, bool rings = true)
             {
                 finished = true;
                 var look = Look;
@@ -269,7 +272,7 @@ namespace Kage
                     Vfx.I?.PrismRing(at, 0.12f, 1.16f, 0.048f, 0.36f);
                     Vfx.I?.PrismSparks(at, 10, 1f);
                 }
-                else
+                else if (rings)
                 {
                     Vfx.I?.Ring(at, 0.2f, 1.5f, 0.12f, look.col, 0.42f, true, 1f, 2.2f);
                     Vfx.I?.Ring(at, 0.1f, 0.9f, 0.07f, look.hot, 0.3f, true, 1f, 1.8f);
@@ -307,7 +310,12 @@ namespace Kage
                 int idx = -1;
                 for (int i = 0; i < _track.Count; i++) if (_track[i].at <= f) idx = i;
                 if (idx < 0) { Pose.Blend(k.def, k._start, k._start, 0f, d); return; }
-                if (idx != _seg) { _segStart.CopyFrom(d); _seg = idx; }
+                if (idx != _seg)
+                {
+                    _segStart.CopyFrom(d);
+                    if (_seg >= 0 && _track[_seg].move?.normalizeAtEnd == true) _segStart.Normalize();
+                    _seg = idx;
+                }
                 var s = _track[idx];
                 float u = Mathf.Clamp01((f - s.at) / s.len);
                 if (s.move != null)

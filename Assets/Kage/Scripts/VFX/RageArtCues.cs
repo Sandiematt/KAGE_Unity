@@ -38,7 +38,9 @@ namespace Kage
         /// <summary>Mikazuki, 三日月 (Mumei, the plain starter's basic art): moonlight silver-blue, a white core, a night blue. Its word: MIKAZUKI.</summary>
         public static readonly RageArtLook Moon = L(Fighter.Mikazuki, "Mikazuki", "三日月", "MIKAZUKI", "#9fd4ff", "#ffffff", "#060c1c");
 
-        static readonly RageArtLook[] All = { Crimson, Silent, Swallows, Hell, Dragon, Reaper, Earth };
+        public static readonly RageArtLook Sun = L(Fighter.Tenrin, "Heavenly Wheel", "天輪", "TENRIN", "#ffac19", "#fff7ca", "#190e0b");
+
+        static readonly RageArtLook[] All = { Sun, Crimson, Silent, Swallows, Hell, Dragon, Reaper, Earth };
 
         /// <summary>The look of the art with this id, or null (Thousand Shadows is not in the cinematic table).</summary>
         public static RageArtLook Of(string artId)

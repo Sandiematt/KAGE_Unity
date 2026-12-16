@@ -44,7 +44,7 @@ namespace Kage
         public bool specialCancel = true;
         public bool airChain = true;
         public float randomCritChance = 0f;
-        public bool rageRequiresDown = true;
+        public bool rageRequiresDown = false;
         public bool startupCounter = true;
         public int counterBonusFrames = 4;
 

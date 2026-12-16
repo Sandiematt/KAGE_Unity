@@ -14,7 +14,7 @@ namespace Kage
     }
 
     /// <summary>
-    /// Two status effects a fighter can carry (ADR-0013; Akari's fight, docs/akari-fans-combat.md). Both are off until a move puts them on, so no
+    /// Status effects a fighter can carry (ADR-0013; Akari's fight, docs/akari-fans-combat.md). They are off until a move puts them on, so no
     /// other fight changes.
     /// <list type="bullet">
     /// <item><b>Poison</b> (<see cref="Poison"/>): a timer that only ever refreshes to the longer of the two (the JS max(current, new)); every
@@ -163,10 +163,41 @@ namespace Kage
             }
         }
 
-        /// <summary>Once a frame, at the top of <see cref="Tick"/>: the bind (which may eat the input) and the poison.</summary>
+        // Petal Rain shares an id with Blood Sun. Only the live fan choreography locks attacks.
+        // Derive the lock from the caster so an interruption or reset releases it on the same frame.
+        internal bool CastingPetalRain => IsAttacking && move == AkariFight.Requiem && moveFrame < AkariFight.RainOpening && health > 0f;
+
+        internal void PushFromPetalRain(Fighter caster)
+        {
+            _presses.Clear();
+            if (state is FState.KO or FState.Down or FState.Launched or FState.Thrown or FState.Ultimate or FState.Intro or FState.Victory) return;
+            float away = Pos.x == caster.Pos.x ? caster.facing : Mathf.Sign(Pos.x - caster.Pos.x);
+            Stagger(24);
+            rb.linearVelocity = new Vector2(away * 4.7f, 0f);
+        }
+
+        void PetalRainTick(ref FrameInput inp)
+        {
+            if (opponent == null || !opponent.CastingPetalRain) return;
+            // Read Rage before stripping attack buttons. A failed attempt must never queue a kunai,
+            // a riposte or a combo for the opening. Movement, evasion and guard remain available.
+            bool counter = inp.x && (inp.dy < 0 || (!FairT.rageRequiresDown && input is not AIInputSource)) && RageArtReady;
+            inp.p = inp.k = inp.s = inp.x = false;
+            inp.ability = 0;
+            if (!counter) return;
+
+            inp = default;
+            _stun = 0;
+            rb.linearVelocity = Vector2.zero;
+            SetFacing(opponent.Pos.x - Pos.x, true);
+            StartRageArt();
+        }
+
+        /// <summary>Apply status effects before any attack input enters the buffer.</summary>
         void StatusTick(ref FrameInput inp)
         {
             BindTick(ref inp);
+            PetalRainTick(ref inp);
             PoisonTick();
         }
 

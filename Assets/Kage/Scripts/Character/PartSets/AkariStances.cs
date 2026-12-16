@@ -94,6 +94,14 @@ namespace Kage
             roll = 1f;
             if (f == null) return .8f;
             if (f.state == FState.Ultimate) return 1f;
+            if (f.IsAttacking && f.move == AkariFight.Requiem)
+            {
+                if (!near) { roll = .55f; return .08f; }
+                // The lead fan folds edge-on between the first burst and the second lift.
+                float fold = Mathf.InverseLerp(458, 477, f.moveFrame) * Mathf.InverseLerp(500, 482, f.moveFrame);
+                roll = 1f - .55f * fold;
+                return .98f - .85f * fold;
+            }
             if (!f.IsAttacking || f.move.hits.Count == 0) { roll = .7f; return .22f; }
             int frame = f.moveFrame, first = int.MaxValue;
             bool laterCut = false;

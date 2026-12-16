@@ -96,6 +96,13 @@ namespace Kage
             return font;
         }
 
+        /// <summary>Loads every font and UI image, so no screen waits for its first picture.</summary>
+        public static void LoadAll()
+        {
+            foreach (UiFont f in System.Enum.GetValues(typeof(UiFont))) FontOf(f);
+            foreach (var t in Resources.LoadAll<Texture2D>("UI/Img")) textures[t.name] = t;
+        }
+
         /// <summary>A JS image converted to PNG under Resources/UI/Img (name without extension), or null.</summary>
         public static Texture2D Tex(string name)
         {

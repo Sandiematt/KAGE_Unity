@@ -104,6 +104,123 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Every_phase_has_its_compiled_cut_and_textures()
+        {
+            using var library = new UnityEditor.SerializedObject(Resources.Load<AkariAttackEffects>("AkariAttackEffects"));
+            var cuts = library.FindProperty("phaseCuts");
+            string[] names = { "SilkMoon", "RoseSpindle", "OniFangs", "EclipseLily" };
+            Assert.AreEqual(names.Length, cuts.arraySize);
+            for (int i = 0; i < names.Length; i++)
+                Check(cuts.GetArrayElementAtIndex(i).objectReferenceValue, names[i]);
+            Check(library.FindProperty("hellwheel").objectReferenceValue, "Hellwheel");
+            Check(library.FindProperty("bloodSun").objectReferenceValue, "BloodSun");
+
+            void Check(Object asset, string name)
+            {
+                Assert.IsNotNull(asset, name);
+                Assert.AreEqual("VFX_Akari_" + name, asset.name);
+                using var effect = new UnityEditor.SerializedObject(asset);
+                var textures = effect.FindProperty("textureResources");
+                Assert.Positive(textures.arraySize);
+                for (int j = 0; j < textures.arraySize; j++)
+                    Assert.IsNotNull(textures.GetArrayElementAtIndex(j).FindPropertyRelative("texture").objectReferenceValue, asset.name);
+            }
+        }
+
+        [TestCase(2, AkariFight.DemonReelId, 3, 0)]
+        [TestCase(3, AkariFight.DemonReelId, 4, 0)]
+        [TestCase(2, AkariFight.NightParadeId, 3, 2)]
+        [TestCase(3, AkariFight.NightParadeId, 4, 3)]
+        public void Late_combos_commit_to_their_marks_and_finish_once(int phase, string move, int hits, int marks)
+        {
+            int slot = CharacterCatalog.Get(Akari.Id).abilities.IndexOf(move) + 1;
+            var press = new ScriptedInput().Add(3).Add(1, ability: slot).Add(180);
+            var (loop, ctx, kage, akari) = Fight(-.6f, .6f, press);
+            Assert.IsFalse(akari.AbilityEnabled(move));
+            akari.health = akari.maxHealth * (phase == 2 ? .28f : .12f);
+            akari.Phases.JumpTo(phase);
+            var marked = new List<Vector2>();
+            var visited = new List<Vector2>();
+            int wheels = 0;
+            void Observe(string id, Vector2 at, in CueArgs args)
+            {
+                if (args.owner != akari) return;
+                if (id == AkariFight.ImprintCue) marked.Add(at);
+                if (id == AkariFight.ArriveCue) visited.Add(at);
+                if (id == AkariFight.HellwheelCue)
+                {
+                    Assert.AreSame(akari.move.hits.Last(), args.window);
+                    wheels++;
+                }
+            }
+            EffectCues.Played += Observe;
+            try
+            {
+                Run(loop, 12);
+                Assert.AreEqual(move, akari.move?.id);
+                Assert.AreEqual(hits, akari.move.hits.Count);
+                Run(loop, 150, () => kage.health = kage.maxHealth);
+                Assert.AreEqual(marks, marked.Count);
+                CollectionAssert.AreEqual(marked, visited);
+                Assert.AreEqual(1, wheels);
+            }
+            finally { EffectCues.Played -= Observe; }
+        }
+
+        [TestCase(0, "-1:36,0:48,1:60")]
+        [TestCase(1, "-1:36,1:36,0:54")]
+        [TestCase(2, "0:36,-1:46,1:54,-2:62,2:70")]
+        [TestCase(3, "-2:36,2:36,-1:47,1:47,0:58")]
+        public void Folding_Sky_locks_its_lanes_then_strikes_once_per_mark(int phase, string expected)
+        {
+            int slot = CharacterCatalog.Get(Akari.Id).abilities.IndexOf(AkariFight.FoldingSkyId) + 1;
+            var press = new ScriptedInput().Add(3).Add(1, ability: slot).Add(160);
+            var (loop, ctx, kage, akari) = Fight(0f, 3f, press);
+            akari.health = akari.maxHealth * new[] { .95f, .55f, .27f, .12f }[phase];
+            akari.Phases.JumpTo(phase);
+            float hp = kage.health;
+            var strikes = new List<string>();
+            void Observe(string id, Vector2 at, in CueArgs args)
+            {
+                if (id != AkariFight.SkyCutCue) return;
+                var h = args.follow.GetComponent<Hazard>();
+                Assert.AreEqual(h.TelegraphFrames + 1, h.Age);
+                Assert.AreEqual(h.Def.size, args.size);
+                Assert.AreEqual(h.Centre.x, at.x);
+                strikes.Add($"{Mathf.RoundToInt(-at.x / 1.95f)}:{h.TelegraphFrames}");
+            }
+            EffectCues.Played += Observe;
+            try
+            {
+                Run(loop, 24);
+                Assert.AreSame(AkariFight.FoldingSky[phase], akari.move);
+                Assert.AreEqual(expected.Split(',').Length, ctx.Hazards.Count);
+                Assert.AreEqual(hp, kage.health);
+                Run(loop, 120);
+                Assert.AreEqual(expected, string.Join(",", strikes));
+                Assert.Less(kage.health, hp);
+                Assert.IsEmpty(ctx.Hazards);
+            }
+            finally { EffectCues.Played -= Observe; }
+        }
+
+        [Test]
+        public void Folding_Sky_skips_offstage_lanes_and_cancels_on_interrupt()
+        {
+            var (loop, ctx, kage, akari) = Fight(-7.4f, -3f);
+            akari.QueueForcedMove(AkariFight.FoldingSky[0]);
+            Run(loop, 23);
+            Assert.AreEqual(2, ctx.Hazards.Count);
+            Assert.AreEqual(2, ctx.Hazards.Select(h => h.Centre.x).Distinct().Count());
+            float hp = kage.health;
+            akari.QueueForcedMove(AkariFight.Tell);
+            Run(loop, 2);
+            Assert.IsEmpty(ctx.Hazards);
+            Run(loop, 80);
+            Assert.AreEqual(hp, kage.health);
+        }
+
+        [Test]
         public void Every_move_of_hers_is_well_formed()
         {
             AkariFight.Register();
@@ -254,10 +371,42 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Requiem_pairs_the_fans_then_opens_Blood_Sun_on_the_storm()
+        {
+            var (loop, ctx, kage, akari) = Fight();
+            akari.health = akari.maxHealth * .14f;
+            akari.Phases.JumpTo(3);
+            akari.QueueForcedMove(AkariFight.BloodSunRitual);
+            CollectionAssert.AreEqual(new[] { 66, 73, 96, 103, 126, 133 }, AkariFight.BloodSunRitual.hits.Select(h => h.from));
+            var suns = new List<int>();
+            int firstStorm = int.MaxValue, safe = 0, openings = 0;
+            void Observe(string id, Vector2 at, in CueArgs args)
+            {
+                if (args.owner != akari) return;
+                if (id == AkariFight.SafeMarkCue) safe++;
+                if (id == AkariFight.BloodSunCue) suns.Add(akari.moveFrame);
+                if (id == AkariFight.StormColumnCue) firstStorm = Mathf.Min(firstStorm, akari.moveFrame);
+                if (id == AkariFight.OpeningCue) openings++;
+            }
+            EffectCues.Played += Observe;
+            try
+            {
+                Run(loop, AkariFight.BloodSunEnd, () => kage.health = kage.maxHealth);
+                Assert.AreEqual(1, safe);
+                Assert.AreEqual(1, suns.Count);
+                Assert.AreEqual(18, firstStorm - suns[0]);
+                Assert.AreEqual(1, openings);
+            }
+            finally { EffectCues.Played -= Observe; }
+        }
+
+        [Test]
         public void Three_Requiem_copies_warn_and_strike_before_the_storm_field()
         {
             var (loop, ctx, kage, akari) = Fight();
             akari.health = akari.maxHealth * 0.14f;
+            akari.Phases.JumpTo(3);
+            akari.QueueForcedMove(AkariFight.BloodSunRitual);
             var warnings = new List<int>();
             var cuts = new List<int>();
             void Observe(string id, Vector2 at, in CueArgs args)
@@ -278,6 +427,158 @@ namespace Kage.Tests
                 Assert.IsEmpty(AkariDirector.Of(akari).Clones);
             }
             finally { EffectCues.Played -= Observe; }
+        }
+
+        [Test]
+        public void Petal_rain_title_persists_until_the_counter_and_shows_the_full_meter_command()
+        {
+            var input = new ScriptedInput();
+            var (loop, ctx, kage, akari) = Fight(kageIn: input);
+            var cam = _root.AddComponent<Camera>();
+            cam.orthographic = true;
+            var go = new GameObject("HUD", typeof(RectTransform));
+            try
+            {
+                var hud = go.AddComponent<Hud>();
+                hud.Build(cam);
+                hud.Bind(kage);
+                hud.BindBoss(akari, BossCatalog.Get(Akari.Id), ctx.Events);
+                akari.health = akari.maxHealth * .14f;
+                Run(loop, 10);
+                hud.Tick(kage, akari, 60f, 1, false);
+                var title = go.GetComponentsInChildren<UnityEngine.UI.Text>().Single(t => t.text == "Thousand Petal Requiem");
+                Assert.IsTrue(title.isActiveAndEnabled);
+                Assert.IsEmpty(go.transform.Find("Banner").GetComponent<UnityEngine.UI.Text>().text);
+                Run(loop, 680);
+                kage.meter = 100f;
+                hud.Tick(kage, akari, 60f, 1, false);
+                Assert.IsTrue(title.isActiveAndEnabled);
+                Assert.IsTrue(go.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t => t.text.Contains("DOWN + SPECIAL")));
+                input.Add(1, dy: -1, buttons: "X");
+                Run(loop, 1);
+                hud.Tick(kage, akari, 60f, 1, false);
+                Assert.IsFalse(title.isActiveAndEnabled);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [TestCase(-1f)]
+        [TestCase(1f)]
+        public void Petal_rain_pushes_out_of_an_attack_and_discards_inputs_until_the_opening(float side)
+        {
+            var input = new ScriptedInput();
+            var (loop, _, kage, akari) = Fight(side, -side, kageIn: input);
+            input.Add(1, buttons: "S");
+            Run(loop, 1);
+            Assert.IsTrue(kage.IsAttacking);
+            float start = kage.Pos.x;
+            akari.health = akari.maxHealth * .14f;
+            Run(loop, 5);
+            Assert.AreEqual(FState.Hitstun, kage.state);
+            Assert.Greater(HudReader.PetalRainFrame(kage), 0);
+            Run(loop, 26);
+            Assert.Greater((kage.Pos.x - start) * side, .75f);
+            input.Add(6, buttons: "G");
+            Run(loop, 6);
+            Assert.IsTrue(kage.IsGuarding);
+            for (int i = 0; i < 1100 && HudReader.PetalRainFrame(kage) >= 0; i++)
+            {
+                kage.meter = 60f;
+                // Hit-stop pauses input polling too. Never schedule a press beyond the locked frames.
+                if (input.Done) input.Add(1, dy: -1, buttons: "PKSX", ability: 1);
+                loop.StepHeadless();
+                Assert.IsFalse(kage.IsAttacking);
+                Assert.IsNull(kage.ActiveRageArt);
+            }
+            Assert.AreEqual(984, akari.moveFrame);
+            Run(loop, 6);
+            Assert.IsFalse(kage.IsAttacking, "No queued attack should leak into the opening");
+            input.Add(1, buttons: "S");
+            Run(loop, 1);
+            Assert.IsTrue(kage.IsAttacking);
+        }
+
+        [TestCase(5, false)]
+        [TestCase(690, false)]
+        [TestCase(714, false)]
+        [TestCase(714, true)]
+        public void Petal_rain_breaks_to_full_Rage_during_pushback_a_mark_or_stun(int at, bool guard)
+        {
+            var input = new ScriptedInput();
+            var (loop, ctx, kage, akari) = Fight(kageIn: input);
+            akari.health = akari.maxHealth * .14f;
+            if (guard) input.fallback = new ScriptedInput().Add(1000, buttons: "G");
+            Run(loop, at);
+            if (at == 690) Assert.IsNotEmpty(ctx.Hazards);
+            else Assert.AreEqual(guard ? FState.Blockstun : FState.Hitstun, kage.state);
+            float hp = akari.health;
+            int arts = 0;
+            ctx.Events.Published += e => { if (e.Type == CombatEventType.RageArt && e.Source == kage) arts++; };
+            kage.meter = 100f;
+            Assert.IsTrue(HudReader.RageCue(kage).On);
+            input.Add(1, dy: -1, buttons: "X");
+            // A block freezes both fighters. Check the first tick that actually polls the command.
+            for (int i = 0; i < 12 && !input.Done; i++) loop.StepHeadless();
+            Assert.IsTrue(input.Done);
+            Assert.AreEqual(1, arts);
+            Assert.AreEqual(0f, kage.meter);
+            Assert.AreEqual(-1, HudReader.PetalRainFrame(kage));
+            Assert.IsFalse(AkariDirector.Of(akari).RequiemActive);
+            Assert.IsFalse(ctx.Hazards.Any(h => h.Alive));
+            Run(loop, 170);
+            Assert.Less(akari.health, hp);
+            Assert.IsEmpty(ctx.Hazards);
+        }
+
+        [Test]
+        public void Petal_rain_can_be_evaded_and_an_interruption_releases_the_lane()
+        {
+            var (loop, ctx, kage, akari) = Fight(1.5f, -1.5f);
+            akari.health = akari.maxHealth * .14f;
+            float hp = kage.health;
+            Run(loop, 690);
+            Assert.AreEqual(1, ctx.Hazards.Count);
+            kage.Warp(new Vector2(4f, kage.Pos.y));
+            Run(loop, 40);
+            Assert.AreEqual(hp, kage.health);
+            Assert.AreEqual(1, ctx.Hazards.Count);
+            Assert.That(ctx.Hazards[0].Centre.x, Is.EqualTo(4f).Within(.01f));
+            akari.QueueForcedMove(AkariFight.Tell);
+            Run(loop, 2);
+            Assert.IsEmpty(ctx.Hazards);
+            Assert.IsFalse(AkariDirector.Of(akari).RequiemActive);
+            Run(loop, 55);
+            Assert.AreEqual(hp, kage.health);
+            Assert.IsTrue(akari.Grounded);
+        }
+
+        [Test]
+        public void Petal_rain_hovers_and_hits_the_six_locked_marks_on_the_film_beats()
+        {
+            var (loop, ctx, kage, akari) = Fight(-1.35f, 1.05f);
+            float floor = akari.Pos.y;
+            akari.health = akari.maxHealth * .14f;
+            var strikes = new List<int>();
+            var locks = new Dictionary<Hazard, Vector2>();
+            for (int i = 0; i < 1250; i++)
+            {
+                if (!loop.StepHeadless()) continue;
+                kage.health = kage.maxHealth;
+                if (akari.move != AkariFight.Requiem) continue;
+                if (akari.moveFrame > 40 && akari.moveFrame < 1150)
+                    Assert.That(akari.Pos.y - floor, Is.InRange(.10f, .27f));
+                foreach (var h in ctx.Hazards.Where(h => h.Owner == akari && h.Alive))
+                {
+                    if (h.Age == 1) locks.Add(h, h.Centre);
+                    Assert.AreEqual(locks[h], h.Centre);
+                    if (h.Age == h.TelegraphFrames + 1) strikes.Add(akari.moveFrame);
+                }
+            }
+            Assert.AreEqual(1200, AkariFight.Requiem.total);
+            CollectionAssert.AreEqual(new[] { 710, 747, 773, 795, 875, 920 }, strikes);
+            Assert.IsTrue(akari.Grounded);
+            Assert.IsFalse(AkariDirector.Of(akari).RequiemActive);
+            Assert.IsEmpty(ctx.Hazards);
         }
 
         [Test]

@@ -16,6 +16,10 @@ namespace Kage
             Rule("press the posture", StyleResponse.Ability(SayoAbilities.Pocket)).Within(0f, 1.6f)
                 .KagePostureAtLeast(0.60f).Chance(0.55f);
             Rule("rise under the jump", StyleResponse.Ability(SayoAbilities.Rising)).Within(0f, 1.7f).KageAirborne().EveryFrame();
+            Rule("brace for the next cut", StyleResponse.String(StyleStep.Guard(16), StyleStep.Press(Btn.S)))
+                .Within(0f, 1.5f).KageMashing(3).Cooldown(60);
+            Rule("meet the approach", StyleResponse.Ability(SayoAbilities.Dash))
+                .Within(1.7f, 2.9f).When(v => v.KageApproaching).Chance(0.65f);
             Rule("wait for the approach", StyleResponse.String(StyleStep.Wait(19))).Within(1.65f, 99f)
                 .When(v => v.Phase == 0).Chance(0.83f);
         }

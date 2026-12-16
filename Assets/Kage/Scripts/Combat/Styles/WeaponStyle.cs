@@ -3,7 +3,7 @@ using System;
 namespace Kage
 {
     /// <summary>The trail a weapon's footwork leaves on a dash (the JS <c>WeaponFootwork</c>): its element, never a recolour.</summary>
-    public enum Footwork { None, Crimson, Lightning, Violet, Flame, Water, Shadow, Earth }
+    public enum Footwork { None, Crimson, Lightning, Violet, Flame, Water, Shadow, Earth, Sun }
 
     /// <summary>
     /// A weapon's attack pattern (docs/weapon-styles.md): the small set of rules that make one weapon fight unlike another on

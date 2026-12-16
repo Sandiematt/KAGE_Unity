@@ -12,7 +12,7 @@ namespace Kage
     /// without a <see cref="Vfx"/>. <see cref="Step"/> is public so an edit-mode review can drive it frame by frame.
     /// </summary>
     [DefaultExecutionOrder(260)]
-    public sealed class AkariAura : MonoBehaviour
+    public sealed partial class AkariAura : MonoBehaviour
     {
         static readonly Color VioletInk = KMath.Hex("#10091D"), MaskWine = KMath.Hex("#321634");
         static readonly Color Rose = KMath.Hex("#E91C55"), Pink = KMath.Hex("#FF497C"),
@@ -229,6 +229,7 @@ namespace Kage
 
             Vector2 pos = _f.Pos;
             if (_f.Grounded || !_hasGround) { _groundY = pos.y; _hasGround = true; }
+            Blizzard(v, dt);
             Draw(v);
         }
 
@@ -350,18 +351,32 @@ namespace Kage
             _vis = _alive * (1f - _hide) * (1f - .6f * dim);
             _collapse = Mathf.Lerp(1f, 0.14f, _hide);
 
-            if (_dread > 0.01f) AkariInk.Veil(_dreadInk, _c, 1.5f * _s, AkariInk.Ink.WithA(0.66f * _dread * _alive));
-            if (_vis > .003f)
+            bool rain = _f.IsAttacking && _f.move == AkariFight.Requiem && _f.health > 0f && _vis > .003f;
+            if (rain)
+            {
+                Vector2 halo = _head != null ? (Vector2)_head.bounds.center + Vector2.up * .12f : head - Vector2.up * .28f;
+                DrawRain(v, halo);
+            }
+            else if (_rainRoot != null && _rainRoot.activeSelf) _rainRoot.SetActive(false);
+            if (!rain && _dread > 0.01f) AkariInk.Veil(_dreadInk, _c, 1.5f * _s, AkariInk.Ink.WithA(0.66f * _dread * _alive));
+            if (!rain && _vis > .003f)
             {
                 Vector2 centre = _head != null
                     ? (Vector2)_head.bounds.center + Vector2.up * (.13f * _s)
                     : head - Vector2.up * (.23f * _s);
                 if (p == 3 && _f.Grounded) DrawSigil(feet, height, burst);
                 if (p >= 2 && burst > 0f) DrawTendrils(feet, burst, main);
-                if (p >= 1 && !Dimmed) DrawMask(centre, height, surge);
+                // Give the eye the mask's space until its wings have shed their petals.
+                float sun = 0f;
+                if (_f.IsAttacking && _f.move == AkariFight.BloodSunRitual)
+                {
+                    int age = _f.moveFrame - AkariFight.RequiemSun;
+                    sun = Mathf.InverseLerp(-3f, 10f, age) * Mathf.InverseLerp(82f, 62f, age);
+                }
+                if (p >= 1 && !Dimmed) DrawMask(centre, height, surge, sun);
                 if (_shiftT >= 0f && p >= 1) DrawShiftBloom();
                 DrawPetalWake(feet, centre, burst);
-                DrawCrown(centre, burst);
+                DrawCrown(centre, burst, sun);
                 if (_haloOn || _haloFall >= 0f)
                 {
                     float spin = _t * 140f;
@@ -570,9 +585,9 @@ namespace Kage
 
         // The crown stays circular in screen space. Only its centre follows the paint.
         // The flowers and their trailing arcs keep turning through changes of facing.
-        void DrawCrown(Vector2 centre, float burst)
+        void DrawCrown(Vector2 centre, float burst, float sun)
         {
-            float a = _vis * (.9f + .1f * burst) * (1f - .3f * _anger * _crownDip);
+            float a = _vis * (.9f + .1f * burst) * (1f - .3f * _anger * _crownDip) * (1f - .8f * sun);
             float scale = _s * _collapse;
             float breath = Mathf.Sin(2.65f * _t);
             float flicker = 1f + .08f * breath + .38f * burst;
@@ -774,14 +789,14 @@ namespace Kage
         }
 
         // A cast in II still hints at the eyes. The full apparition belongs to III and IV.
-        void DrawMask(Vector2 crown, float height, float surge)
+        void DrawMask(Vector2 crown, float height, float surge, float sun)
         {
             float release = Mathf.Clamp01(Mathf.Max(_flare, _pulse));
             float wake = Mathf.Max(release, Mathf.Max(surge, Halo));
             float charge = _heavyWindup && _flare <= 0f ? Mathf.Clamp01(_pull * 1.1f) : 0f;
             float reveal = _phase == 1 ? _ring * Mathf.Max(_pull, wake) * .72f
                 : _anger * Mathf.Lerp(.58f, 1f, Mathf.Max(charge, wake));
-            float a = _vis * reveal;
+            float a = _vis * reveal * (1f - sun);
             if (a < .01f) return;
 
             float beat = Beat(_t), breath = Mathf.Sin(_t * 2.8f);
@@ -996,6 +1011,7 @@ namespace Kage
 
         void Release()
         {
+            ReleaseRain();
             foreach (var r in _all)
                 if (r != null && r.mesh != null) DestroyNow(r.mesh);
             _all = System.Array.Empty<Ribbon>();

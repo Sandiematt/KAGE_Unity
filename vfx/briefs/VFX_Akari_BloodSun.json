@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Akari_BloodSun",
+  "role": "Thousand Petal Requiem storm release, 18 frames of anticipation",
+  "style": "Stylized luminous lacquer and ink",
+  "dominant_shape": "A dark red sun with a gold slit framed by two unfolding fans",
+  "palette": {
+    "core": [
+      255,
+      239,
+      205
+    ],
+    "body": [
+      255,
+      24,
+      97
+    ],
+    "dark": [
+      48,
+      2,
+      31
+    ],
+    "matter": [
+      222,
+      70,
+      126
+    ],
+    "accent": [
+      255,
+      155,
+      55
+    ]
+  },
+  "delivery": {
+    "kind": "self"
+  },
+  "anchor": "caster",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "gather",
+      "expect": "Gold points collapse toward a thin gold pupil in the sky"
+    },
+    {
+      "frame": 18,
+      "name": "release",
+      "expect": "A slit of white light opens the instant the storm rises"
+    },
+    {
+      "frame": 33,
+      "name": "body",
+      "expect": "Three curved blades unfold on each side around one burning eye"
+    },
+    {
+      "frame": 61,
+      "name": "break",
+      "expect": "The gold arcs pull away as the dark sun closes"
+    },
+    {
+      "frame": 76,
+      "name": "exit",
+      "expect": "Red flakes and the last glints fall over the storm"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Gather",
+      "role": "inward sparks",
+      "primitive": "radial_sparks",
+      "exit": "clear by f18"
+    },
+    {
+      "name": "1:Night sky",
+      "role": "crimson backlight",
+      "primitive": "glow",
+      "exit": "clear by f73"
+    },
+    {
+      "name": "2:Left plume 1",
+      "role": "opening fan blade",
+      "primitive": "lacquer",
+      "exit": "clear by f62"
+    },
+    {
+      "name": "3:Left wire 1",
+      "role": "tracing the outer edge",
+      "primitive": "lacquer",
+      "exit": "clear by f58"
+    },
+    {
+      "name": "4:Left plume 2",
+      "role": "opening fan blade",
+      "primitive": "lacquer",
+      "exit": "clear by f65"
+    },
+    {
+      "name": "5:Left wire 2",
+      "role": "tracing the outer edge",
+      "primitive": "lacquer",
+      "exit": "clear by f61"
+    },
+    {
+      "name": "6:Left plume 3",
+      "role": "opening fan blade",
+      "primitive": "lacquer",
+      "exit": "clear by f68"
+    },
+    {
+      "name": "7:Left wire 3",
+      "role": "tracing the outer edge",
+      "primitive": "lacquer",
+      "exit": "clear by f64"
+    },
+    {
+      "name": "8:Right plume 1",
+      "role": "opening fan blade",
+      "primitive": "lacquer",
+      "exit": "clear by f62"
+    },
+    {
+      "name": "9:Right wire 1",
+      "role": "tracing the outer edge",
+      "primitive": "lacquer",
+      "exit": "clear by f58"
+    },
+    {
+      "name": "10:Right plume 2",
+      "role": "opening fan blade",
+      "primitive": "lacquer",
+      "exit": "clear by f65"
+    },
+    {
+      "name": "11:Right wire 2",
+      "role": "tracing the outer edge",
+      "primitive": "lacquer",
+      "exit": "clear by f61"
+    },
+    {
+      "name": "12:Right plume 3",
+      "role": "opening fan blade",
+      "primitive": "lacquer",
+      "exit": "clear by f68"
+    },
+    {
+      "name": "13:Right wire 3",
+      "role": "tracing the outer edge",
+      "primitive": "lacquer",
+      "exit": "clear by f64"
+    },
+    {
+      "name": "14:Moon",
+      "role": "ink backing",
+      "primitive": "sprite",
+      "exit": "clear by f75"
+    },
+    {
+      "name": "15:Corona",
+      "role": "outer fire",
+      "primitive": "lacquer",
+      "exit": "clear by f71"
+    },
+    {
+      "name": "16:Iris",
+      "role": "inner orbit",
+      "primitive": "lacquer",
+      "exit": "clear by f69"
+    },
+    {
+      "name": "17:Slit",
+      "role": "vertical eye",
+      "primitive": "sprite",
+      "exit": "clear by f66"
+    },
+    {
+      "name": "18:Gaze",
+      "role": "gold pupil pulse",
+      "primitive": "glow",
+      "exit": "clear by f63"
+    },
+    {
+      "name": "19:Horizon",
+      "role": "horizontal snap",
+      "primitive": "slice_line",
+      "exit": "clear by f30"
+    },
+    {
+      "name": "20:Daybreak",
+      "role": "contact",
+      "primitive": "flash",
+      "exit": "clear by f23"
+    },
+    {
+      "name": "21:Pollen",
+      "role": "shed sparks",
+      "primitive": "radial_sparks",
+      "exit": "clear by f65"
+    },
+    {
+      "name": "22:Red rain",
+      "role": "falling flakes",
+      "primitive": "debris",
+      "exit": "clear by f83"
+    },
+    {
+      "name": "23:Afterglow",
+      "role": "last lights",
+      "primitive": "sparkle",
+      "exit": "clear by f84"
+    },
+    {
+      "name": "24:First light",
+      "role": "the pupil anchors the inward sparks before the flare",
+      "primitive": "sprite",
+      "exit": "clear by f20"
+    }
+  ],
+  "acceptance": [
+    "The sun sits above the caster and spans two to three fighters at full spread",
+    "The ivory escape lane stays clear throughout the storm",
+    "All light is gone before Akari lowers her fans"
+  ],
+  "avoid": [
+    "A screen-wide white flash",
+    "Long strands touching the safe strip"
+  ]
+}

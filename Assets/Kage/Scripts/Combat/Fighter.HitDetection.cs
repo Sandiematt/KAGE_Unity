@@ -553,6 +553,11 @@ namespace Kage
                 }
             }
             if (LegendaryArmed && w.sword && info.origin == HitOrigin.Melee) LegendaryImpact(info, dir);
+            else if (Style?.rageArt == Tenrin && w.sword && info.origin == HitOrigin.Melee)
+            {
+                var sun = RageArtLook.Sun;
+                Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, true, sun.col, sun.hot, sun.deep, strong);
+            }
             else if (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit))
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, w.sword, fxMain, fxCore, fxDark, strong);
             PlayHitSfx(info, strong, counter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)

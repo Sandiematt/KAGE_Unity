@@ -292,7 +292,7 @@ namespace Kage.Tests
         {
             var d = CharacterCatalog.Get(Akari.Id);
             Assert.IsFalse(d.IsPlayer, "an AI foe");
-            Assert.AreEqual("heavy", d.aiProfile, "short strings, no throws and no thrown kunai");
+            Assert.AreEqual("boss", d.aiProfile, "she defends as the boss she is (2026-12-15); her style makes every attack, so the profile's throws and kunai never run");
             Assert.AreEqual(WeaponFamilies.Twin, d.family, "a war fan in each hand: the twin family's two-handed strikes");
             Assert.AreEqual(Akari.Id, d.bossId, "her full fight is built: three phases and the Requiem (AkariBossTests)");
             CollectionAssert.Contains(d.abilities, AkariAbilities.PetalWaltzId, "the Petal Waltz stays hers");

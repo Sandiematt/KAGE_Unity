@@ -25,7 +25,7 @@ namespace Kage.Tests
             var arts = new System.Collections.Generic.Dictionary<string, string>
             {
                 { "kagetsu", Fighter.CrimsonMoon }, { "shizuka", Fighter.SilentMoon }, { "tsubame", Fighter.SwallowStorm },
-                { "onikiri", Fighter.HellSplitter }, { "mizuchi", Fighter.WaterDragon }, { "yamigama", Fighter.ReaperRequiem },
+                { "onikiri", Fighter.HellSplitter }, { "mizuchi", Fighter.WaterDragon }, { "nichirin", Fighter.Tenrin }, { "yamigama", Fighter.ReaperRequiem },
                 { "iwakudaki", Fighter.Earthsplitter },
             };
             foreach (var kv in arts)
@@ -52,6 +52,7 @@ namespace Kage.Tests
                 { Fighter.SilentMoon, ("Silent Moon", "静月", "SILENCE") },
                 { Fighter.SwallowStorm, ("Thousand Swallows", "雷燕", "RAIJIN") },
                 { Fighter.HellSplitter, ("Hell Splitter", "鬼斬", "HELL SPLIT") },
+                { Fighter.Tenrin, ("Heavenly Wheel", "天輪", "TENRIN") },
                 { Fighter.WaterDragon, ("Rising Water Dragon", "水龍", "MIZUCHI") },
                 { Fighter.ReaperRequiem, ("Reaper's Requiem", "闇鎌", "REQUIEM") },
                 { Fighter.Earthsplitter, ("Earthsplitter", "地裂", "EARTHSPLITTER") },
@@ -112,6 +113,7 @@ namespace Kage.Tests
                 ("tsubame", Fighter.SwallowStorm, "Tsubame", "RAGE ART  ·  TSUBAME", "RAIJIN", "THOUSAND SWALLOWS  ·  TSUBAME", false),
                 ("shizuka", Fighter.SilentMoon, "Shizuka", "RAGE ART  ·  SHIZUKA", "SILENCE", "SILENT MOON  ·  SHIZUKA", false),
                 ("onikiri", Fighter.HellSplitter, "Onikiri", "RAGE ART  ·  ONIKIRI", "HELL SPLIT", "HELL SPLITTER  ·  ONIKIRI", false),
+                ("nichirin", Fighter.Tenrin, "Yari", "RAGE ART  ·  YARI", "TENRIN", "HEAVENLY WHEEL  ·  YARI", false),
                 ("mizuchi", Fighter.WaterDragon, "Mizuchi", "RAGE ART  ·  MIZUCHI", "MIZUCHI", "RISING WATER DRAGON", false),
                 ("yamigama", Fighter.ReaperRequiem, "Yamigama", "LEGENDARY RAGE ART  ·  YAMIGAMA", "REQUIEM", "REAPER'S REQUIEM  ·  YAMIGAMA", true),
                 ("iwakudaki", Fighter.Earthsplitter, "Iwakudaki", "LEGENDARY RAGE ART  ·  IWAKUDAKI", "EARTHSPLITTER", "LEGENDARY RAGE ART  ·  IWAKUDAKI", true),
@@ -151,7 +153,7 @@ namespace Kage.Tests
             var looks = new[]
             {
                 RageArtLook.Crimson, RageArtLook.Silent, RageArtLook.Swallows, RageArtLook.Hell,
-                RageArtLook.Dragon, RageArtLook.Reaper, RageArtLook.Earth, RageArtLook.Shadows,
+                RageArtLook.Dragon, RageArtLook.Sun, RageArtLook.Reaper, RageArtLook.Earth, RageArtLook.Shadows,
             };
             foreach (var look in looks)
             {
