@@ -41,6 +41,8 @@ namespace Kage
         /// ability itself on its next frame, out of the hit-stun or through its armour (Fighter.Ascendant.cs). The AI never picks it in neutral. 0: not an escape.
         /// </summary>
         public int escapeAfterHits;
+        /// <summary>Optional extra condition for a combo escape, checked only after the required hits land.</summary>
+        public System.Func<Fighter, HitInfo, bool> escapeIf;
         /// <summary>How often the AI picks it among the abilities it could use, against the others' weights (1 = as often as any). Raikon's later phases weight their own kit up.</summary>
         public float weight = 1f;
         /// <summary>

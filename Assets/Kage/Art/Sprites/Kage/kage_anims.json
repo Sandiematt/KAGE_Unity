@@ -1,0 +1,517 @@
+{
+  "frameIndexBase": 0,
+  "activeEndInclusive": true,
+  "coordinateOrigin": "bottom-left",
+  "clips": [
+    {
+      "name": "Idle",
+      "fileName": "Kage_Idle.png",
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "frameCount": 8,
+      "fps": 12,
+      "loop": true,
+      "pivotNormalized": [
+        0.5,
+        0.15
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "Blade_Hilt": [
+            0.5796264,
+            0.5130637
+          ],
+          "Blade_Tip": [
+            0.7236991,
+            0.6939371
+          ]
+        },
+        {
+          "frame": 1,
+          "Blade_Hilt": [
+            0.5788485,
+            0.5173397
+          ],
+          "Blade_Tip": [
+            0.726056,
+            0.695671
+          ]
+        },
+        {
+          "frame": 2,
+          "Blade_Hilt": [
+            0.5784935,
+            0.5215822
+          ],
+          "Blade_Tip": [
+            0.7287909,
+            0.6973172
+          ]
+        },
+        {
+          "frame": 3,
+          "Blade_Hilt": [
+            0.5799242,
+            0.5219939
+          ],
+          "Blade_Tip": [
+            0.7332656,
+            0.6950791
+          ]
+        },
+        {
+          "frame": 4,
+          "Blade_Hilt": [
+            0.5822697,
+            0.5141217
+          ],
+          "Blade_Tip": [
+            0.732567,
+            0.6898568
+          ]
+        },
+        {
+          "frame": 5,
+          "Blade_Hilt": [
+            0.5817409,
+            0.5097585
+          ],
+          "Blade_Tip": [
+            0.7258136,
+            0.6906319
+          ]
+        },
+        {
+          "frame": 6,
+          "Blade_Hilt": [
+            0.5797428,
+            0.5131289
+          ],
+          "Blade_Tip": [
+            0.7206368,
+            0.6964892
+          ]
+        },
+        {
+          "frame": 7,
+          "Blade_Hilt": [
+            0.5787119,
+            0.5183918
+          ],
+          "Blade_Tip": [
+            0.719606,
+            0.7017521
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Run",
+      "fileName": "Kage_Run.png",
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "frameCount": 8,
+      "fps": 12,
+      "loop": true,
+      "pivotNormalized": [
+        0.5,
+        0.15
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "Blade_Hilt": [
+            0.4256436,
+            0.423327
+          ],
+          "Blade_Tip": [
+            0.2207461,
+            0.3297199
+          ]
+        },
+        {
+          "frame": 1,
+          "Blade_Hilt": [
+            0.4383989,
+            0.4081031
+          ],
+          "Blade_Tip": [
+            0.2405302,
+            0.3004312
+          ]
+        },
+        {
+          "frame": 2,
+          "Blade_Hilt": [
+            0.4378699,
+            0.4005346
+          ],
+          "Blade_Tip": [
+            0.2491322,
+            0.2799532
+          ]
+        },
+        {
+          "frame": 3,
+          "Blade_Hilt": [
+            0.4321395,
+            0.4084376
+          ],
+          "Blade_Tip": [
+            0.2399076,
+            0.2948216
+          ]
+        },
+        {
+          "frame": 4,
+          "Blade_Hilt": [
+            0.419576,
+            0.4199138
+          ],
+          "Blade_Tip": [
+            0.2149306,
+            0.3305719
+          ]
+        },
+        {
+          "frame": 5,
+          "Blade_Hilt": [
+            0.403643,
+            0.4412511
+          ],
+          "Blade_Tip": [
+            0.1919897,
+            0.3700852
+          ]
+        },
+        {
+          "frame": 6,
+          "Blade_Hilt": [
+            0.3977093,
+            0.4292706
+          ],
+          "Blade_Tip": [
+            0.1854331,
+            0.3538777
+          ]
+        },
+        {
+          "frame": 7,
+          "Blade_Hilt": [
+            0.4147376,
+            0.4298963
+          ],
+          "Blade_Tip": [
+            0.206104,
+            0.3432925
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jump",
+      "fileName": "Kage_Jump.png",
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "frameCount": 5,
+      "fps": 12,
+      "loop": false,
+      "pivotNormalized": [
+        0.5,
+        0.15
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "Blade_Hilt": [
+            0.3909208,
+            0.3516018
+          ],
+          "Blade_Tip": [
+            0.1742698,
+            0.270766
+          ]
+        },
+        {
+          "frame": 1,
+          "Blade_Hilt": [
+            0.4081038,
+            0.7435741
+          ],
+          "Blade_Tip": [
+            0.1963357,
+            0.8099099
+          ]
+        },
+        {
+          "frame": 2,
+          "Blade_Hilt": [
+            0.3372225,
+            0.7746158
+          ],
+          "Blade_Tip": [
+            0.1101965,
+            0.7804636
+          ]
+        },
+        {
+          "frame": 3,
+          "Blade_Hilt": [
+            0.3485805,
+            0.6159323
+          ],
+          "Blade_Tip": [
+            0.1342544,
+            0.5316139
+          ]
+        },
+        {
+          "frame": 4,
+          "Blade_Hilt": [
+            0.3993855,
+            0.3360042
+          ],
+          "Blade_Tip": [
+            0.1835058,
+            0.3874063
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Roll",
+      "fileName": "Kage_Roll.png",
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "frameCount": 6,
+      "fps": 12,
+      "loop": false,
+      "pivotNormalized": [
+        0.5,
+        0.15
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "Blade_Hilt": [
+            0.3988648,
+            0.3974741
+          ],
+          "Blade_Tip": [
+            0.1998306,
+            0.3061177
+          ]
+        },
+        {
+          "frame": 1,
+          "Blade_Hilt": [
+            0.7167184,
+            0.3015284
+          ],
+          "Blade_Tip": [
+            0.9405897,
+            0.2518579
+          ]
+        },
+        {
+          "frame": 2,
+          "Blade_Hilt": [
+            0.6147251,
+            0.2550104
+          ],
+          "Blade_Tip": [
+            0.8277864,
+            0.188178
+          ]
+        },
+        {
+          "frame": 3,
+          "Blade_Hilt": [
+            0.3853763,
+            0.2708614
+          ],
+          "Blade_Tip": [
+            0.163873,
+            0.2335424
+          ]
+        },
+        {
+          "frame": 4,
+          "Blade_Hilt": [
+            0.5503042,
+            0.3238262
+          ],
+          "Blade_Tip": [
+            0.6881046,
+            0.4920697
+          ]
+        },
+        {
+          "frame": 5,
+          "Blade_Hilt": [
+            0.3886965,
+            0.3326214
+          ],
+          "Blade_Tip": [
+            0.186282,
+            0.2399675
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ThrustSlash",
+      "fileName": "Kage_ThrustSlash.png",
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "frameCount": 7,
+      "fps": 12,
+      "loop": false,
+      "pivotNormalized": [
+        0.5,
+        0.15
+      ],
+      "activeStartFrame": 2,
+      "activeEndFrame": 4,
+      "frames": [
+        {
+          "frame": 0,
+          "Blade_Hilt": [
+            0.410933,
+            0.3794914
+          ],
+          "Blade_Tip": [
+            0.6377055,
+            0.4053563
+          ]
+        },
+        {
+          "frame": 1,
+          "Blade_Hilt": [
+            0.410933,
+            0.3794914
+          ],
+          "Blade_Tip": [
+            0.6377055,
+            0.4053563
+          ]
+        },
+        {
+          "frame": 2,
+          "Blade_Hilt": [
+            0.7369708,
+            0.4263453
+          ],
+          "Blade_Tip": [
+            0.9698979,
+            0.4525327
+          ]
+        },
+        {
+          "frame": 3,
+          "Blade_Hilt": [
+            0.7243428,
+            0.3734636
+          ],
+          "Blade_Tip": [
+            0.9483054,
+            0.3111125
+          ]
+        },
+        {
+          "frame": 4,
+          "Blade_Hilt": [
+            0.7243428,
+            0.3734636
+          ],
+          "Blade_Tip": [
+            0.9483054,
+            0.3111125
+          ]
+        },
+        {
+          "frame": 5,
+          "Blade_Hilt": [
+            0.6617379,
+            0.4351898
+          ],
+          "Blade_Tip": [
+            0.8665082,
+            0.5416415
+          ]
+        },
+        {
+          "frame": 6,
+          "Blade_Hilt": [
+            0.5547945,
+            0.3928186
+          ],
+          "Blade_Tip": [
+            0.7151583,
+            0.5559974
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hit",
+      "fileName": "Kage_Hit.png",
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "frameCount": 4,
+      "fps": 12,
+      "loop": false,
+      "pivotNormalized": [
+        0.5,
+        0.15
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "Blade_Hilt": [
+            0.5893465,
+            0.5075381
+          ],
+          "Blade_Tip": [
+            0.7486351,
+            0.6751664
+          ]
+        },
+        {
+          "frame": 1,
+          "Blade_Hilt": [
+            0.6050389,
+            0.4935164
+          ],
+          "Blade_Tip": [
+            0.8137229,
+            0.5885769
+          ]
+        },
+        {
+          "frame": 2,
+          "Blade_Hilt": [
+            0.5982777,
+            0.4739205
+          ],
+          "Blade_Tip": [
+            0.7939056,
+            0.5892667
+          ]
+        },
+        {
+          "frame": 3,
+          "Blade_Hilt": [
+            0.5914403,
+            0.5000608
+          ],
+          "Blade_Tip": [
+            0.7463918,
+            0.6691037
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -41,8 +41,8 @@ namespace Kage
         /// <summary>A jagged path from a to b with forks; <see cref="Strike"/> re-draws it on a new path for each strike index (deterministic per seed).</summary>
         sealed class Jag
         {
-            public readonly List<Vector2> main = new();
-            public readonly List<List<Vector2>> forks = new();
+            public readonly List<Vector2> main;
+            public readonly List<List<Vector2>> forks;
             readonly Vector2 _a, _b;
             readonly int _segs, _forks, _seed;
             readonly float _jit;
@@ -51,14 +51,17 @@ namespace Kage
             public Jag(Vector2 a, Vector2 b, int segs, float jitter, int forks, int seed)
             {
                 _a = a; _b = b; _segs = Mathf.Max(2, segs); _jit = jitter; _forks = forks; _seed = seed;
+                main = new List<Vector2>(_segs + 1);
+                this.forks = new List<List<Vector2>>(forks);
+                for (int k = 0; k < forks; k++) this.forks.Add(new List<Vector2>(5));
             }
 
             public void Strike(int s)
             {
                 if (s == _strike) return;
                 _strike = s;
-                var r = new System.Random(_seed * 7919 + s * 104729);
-                float F() => (float)r.NextDouble();
+                uint rng = (uint)(_seed * 7919 + s * 104729) | 1u;
+                float F() { rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5; return (rng & 0xFFFFFFu) * (1f / 16777216f); }
                 main.Clear();
                 Vector2 d = _b - _a;
                 Vector2 n = d.sqrMagnitude > 1e-8f ? new Vector2(-d.y, d.x).normalized : Vector2.right;
@@ -69,17 +72,18 @@ namespace Kage
                     float along = (i > 0 && i < _segs) ? (F() - 0.5f) * 0.6f / _segs : 0f;
                     main.Add(_a + d * (t + along) + n * ((F() - 0.5f) * 2f * _jit * pin));
                 }
-                forks.Clear();
+                float dAng = KMath.Ang(d), dMag = d.magnitude;
                 for (int k = 0; k < _forks; k++)
                 {
                     int at = Mathf.Clamp(Mathf.RoundToInt(_segs * (0.25f + F() * 0.45f)), 1, _segs - 1);
                     Vector2 from = main[at];
-                    float ang = KMath.Ang(d) + (F() < 0.5f ? -1f : 1f) * (25f + F() * 25f);
-                    float len = d.magnitude * (0.14f + F() * 0.16f);
-                    var f = new List<Vector2> { from };
+                    float ang = dAng + (F() < 0.5f ? -1f : 1f) * (25f + F() * 25f);
+                    float len = dMag * (0.14f + F() * 0.16f);
+                    var f = forks[k];
+                    f.Clear();
+                    f.Add(from);
                     Vector2 fd = KMath.Dir(ang), fn = new(-fd.y, fd.x);
-                    for (int i = 1; i <= 4; i++) f.Add(from + fd * (len * i / 4f) + fn * ((F() - 0.5f) * _jit));
-                    forks.Add(f);
+                    for (int i = 1; i <= 4; i++) f.Add(from + fd * (len * i * 0.25f) + fn * ((F() - 0.5f) * _jit));
                 }
             }
         }
@@ -418,10 +422,17 @@ namespace Kage
             public override void Tick(float u)
             {
                 float a = 0.78f + Random.Range(-0.12f, 0.08f);
-                _mpb.SetVector("_Color", new Vector4(1f, 1f, 1f, a));
-                _mpb.SetColor("_FlashColor", Color.Lerp(HotWhite, Crimson, 0.35f + 0.4f * u));
-                _mpb.SetFloat("_Flash", 0.85f);
-                foreach (var r in rs) if (r != null) r.SetPropertyBlock(_mpb);
+                var col = new Vector4(1f, 1f, 1f, a);
+                var flash = Color.Lerp(HotWhite, Crimson, 0.35f + 0.4f * u);
+                foreach (var r in rs)
+                {
+                    if (r == null) continue;
+                    r.GetPropertyBlock(_mpb);
+                    _mpb.SetVector(MeshKit.PropColor, col);
+                    _mpb.SetColor(MeshKit.PropFlashColor, flash);
+                    _mpb.SetFloat(MeshKit.PropFlash, 0.85f);
+                    r.SetPropertyBlock(_mpb);
+                }
             }
             public override void Kill()
             {

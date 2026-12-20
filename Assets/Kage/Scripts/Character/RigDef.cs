@@ -54,6 +54,7 @@ namespace Kage
         public float jiggle;
         public List<(Vector2[] pts, Color col)> polys;   // many polygons painted in order into one mesh (SVG groups)
         public Vector2[] rimPts;       // a polys part's silhouette for the world-fixed back-light rim (SAN-112 cel parts; null: no rim)
+        public Vector2[] silhouettePts; // optional single-polygon outer silhouette for flat aura/ghost copies (bind space)
         public SoftKind soft;          // deformed every frame by HairField / CoatCloth
         public string helmetFire;      // helmet portrait id for the head-mounted flame flipbook
         public float hairTrailLength;   // metres behind the skull over which loose hair bends, zero for short styles

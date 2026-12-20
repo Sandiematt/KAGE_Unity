@@ -859,7 +859,11 @@ namespace Kage
         {
             var d = AkariDirector.Of(f);
             if (d != null) { d.KillRequiem(); d.RequiemActive = true; }
-            if (f.move == Requiem) Foe(f)?.PushFromPetalRain(f);
+            if (f.move == Requiem)
+            {
+                Foe(f)?.PushFromPetalRain(f);
+                if (f.ctx.Camera != null) f.ctx.Camera.FrameCrossing(f, RainSever + 40);
+            }
             else Float(f, "THOUSAND PETAL REQUIEM", PhaseBase[3], 1.15f);
         }
 
@@ -959,8 +963,10 @@ namespace Kage
 
         // the Requiem
         public bool RequiemActive;
-        internal readonly Vector2[] RainLocks = new Vector2[AkariFight.RainBeats.Length];
+        internal readonly Vector2?[] RainLocks = new Vector2?[AkariFight.RainBeats.Length];
+        internal AkariFight.RainPass RainPath;
         internal Fighter RainVictim;
+        internal int RainContact;
         internal System.Action StopBloodSun;
         public float RequiemSafeX;
         public readonly List<Object> RequiemSpawns = new();
@@ -1029,7 +1035,7 @@ namespace Kage
             if (Bloom != null && (id != AkariFight.ReturningBloomId || !Bloom.Alive)) KillBloom();
             if (BurstActive && id != AkariFight.PetalBurstId) KillBurst(false);
             if (RequiemActive && id != AkariFight.RequiemId) KillRequiem();
-            if (RequiemActive && f.move == AkariFight.Requiem) AkariFight.Hover(f, GroundY);
+            if (RequiemActive && f.move == AkariFight.Requiem) AkariFight.FlyRain(f, this);
             if (RainVictim != null && (!RequiemActive || RainVictim.state is not (FState.Hitstun or FState.Idle) || RainVictim.IsGuarding))
                 RainVictim = null;
             if (id != AkariFight.FoldingSkyId && SkyCuts.Count > 0)
@@ -1158,6 +1164,8 @@ namespace Kage
 
         public void KillRequiem()
         {
+            RainPath = default;
+            System.Array.Clear(RainLocks, 0, RainLocks.Length);
             RainVictim = null;
             ClearBloodSun();
             if (RequiemActive) KillClones();

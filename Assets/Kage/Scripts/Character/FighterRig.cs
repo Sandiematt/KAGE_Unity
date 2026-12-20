@@ -29,9 +29,17 @@ namespace Kage
             public float jAngle, jVel;
             public bool family;         // drawn by a weapon family (AddFamilyPart), not by the character's part set
             public SheathPart sheath;   // a scabbard part (Shizuka's saya): shown by its own rule, not with the drawn blade
+            public FlowField flow;
+            public Vector2 pivot;
+            public Mesh silhouetteMesh;
         }
 
         readonly List<PartRT> _parts = new();
+        readonly Dictionary<MeshRenderer, PartRT> _partByRenderer = new();
+        static readonly HashSet<Mesh> _flowSilhouetteBaked = new();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetSilhouetteCache() => _flowSilhouetteBaked.Clear();
+        public bool gpuFlow;
         readonly List<PartRT> _jiggles = new();
         readonly List<Transform> _rims = new();
         readonly List<MeshRenderer> _all = new();
@@ -199,7 +207,9 @@ namespace Kage
                     rt.jiggle = j;
                     _jiggles.Add(rt);
                 }
-                bool needsDynamic = p.soft != SoftKind.None || p.skinned || p.helmetFire != null;
+                bool useGpuFlow = p.soft == SoftKind.Flow && gpuFlow;
+                bool needsDynamic = (p.soft != SoftKind.None && !useGpuFlow) || p.skinned || p.helmetFire != null;
+                rt.pivot = pivot;
                 if (p.polys != null || p.mesh != null)
                 {
                     ulong tplId = 0;
@@ -211,6 +221,12 @@ namespace Kage
                             : MeshKit.ShiftedDynamic(p.mesh, -pivot, p.name, out tplId);
                         _ownedMeshes.Add(multi);
                     }
+                    else if (useGpuFlow)
+                    {
+                        multi = p.polys != null
+                            ? MeshKit.PolyMultiShared(p.polys, pivot, p.name, out tplId)
+                            : MeshKit.ShiftedShared(p.mesh, -pivot, p.name, out tplId);
+                    }
                     else
                     {
                         multi = p.polys != null
@@ -220,7 +236,9 @@ namespace Kage
                     rt.main = MeshKit.MakeRenderer(p.name, parent, multi, p.texture != null ? MeshKit.Textured(p.texture) : MeshKit.Alpha, 0);
                     _all.Add(rt.main);
                     _parts.Add(rt);
+                    _partByRenderer[rt.main] = rt;
                     _painting?.Bound(p, rt.main);
+                    if (p.glow > 1.01f) Glow(rt.main, p.glow);
                     if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength, templateId: tplId));
                     else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi, tplId);
                     else if (p.soft == SoftKind.Chain)
@@ -230,8 +248,11 @@ namespace Kage
                         if (p.name.EndsWith("_CapeOuter", System.StringComparison.Ordinal)) ArmorCape = chains;
                     }
                     else if (p.soft == SoftKind.Flow)
-                        _flows.Add((new FlowField(multi, parent, transform, p.flowRoot - pivot, p.chainFeel, _flows.Count * 1.37f, tplId), rt.main.gameObject));
-                    if (p.glow > 1.01f) Glow(rt.main, p.glow);
+                    {
+                        var ff = new FlowField(multi, parent, transform, p.flowRoot - pivot, p.chainFeel, _flows.Count * 1.37f, tplId, rt.main, useGpuFlow);
+                        rt.flow = ff;
+                        _flows.Add((ff, rt.main.gameObject));
+                    }
                     if (p.rimPts != null)   // a cel part (OpponentKit.AddCel): the world-fixed back-light rim round its outline
                     {
                         var rl = new Vector2[p.rimPts.Length];
@@ -267,6 +288,7 @@ namespace Kage
                 }
                 _all.Add(rt.main);
                 _parts.Add(rt);
+                _partByRenderer[rt.main] = rt;
                 if (p.glow > 1.01f) Glow(rt.main, p.glow);
             }
             ApplyOrders();
@@ -690,10 +712,14 @@ namespace Kage
                 _mpb.SetVector(MeshKit.PropColor, new Vector4(g, g, g, _alpha));
                 _mpb.SetColor(MeshKit.PropFlashColor, _flashColor);
                 _mpb.SetFloat(MeshKit.PropFlash, p.def.role == PartRole.Eye ? 0f : _flash);
+                if (p.flow != null && p.flow.IsGpu) p.flow.ApplyTo(_mpb);
                 p.main.SetPropertyBlock(_mpb);
                 if (p.rim != null)
                 {
+                    _mpb.Clear();
                     _mpb.SetVector(MeshKit.PropColor, new Vector4(1, 1, 1, _alpha));
+                    _mpb.SetColor(MeshKit.PropFlashColor, _flashColor);
+                    _mpb.SetFloat(MeshKit.PropFlash, p.def.role == PartRole.Eye ? 0f : _flash);
                     p.rim.SetPropertyBlock(_mpb);
                 }
             }
@@ -799,6 +825,7 @@ namespace Kage
                 _rims.Add(rt.rim.transform);
             }
             _parts.Add(rt);
+            _partByRenderer[rt.main] = rt;
             _familyParts.Add(rt);
             if (glow > 1.01f)
             {
@@ -831,6 +858,7 @@ namespace Kage
         {
             if (r == null) return;
             _all.Remove(r);
+            _partByRenderer.Remove(r);
             _rims.Remove(r.transform);
             var mesh = r.GetComponent<MeshFilter>()?.sharedMesh;
             if (mesh != null && _ownedMeshes.Remove(mesh)) MeshKit.DestroySafe(mesh);
@@ -840,24 +868,60 @@ namespace Kage
 
         public Vector2 World(B b, Vector2 local) => bones[(int)b].TransformPoint(local);
 
+        /// <summary>The FlowField driving <paramref name="r"/>, or null.</summary>
+        public FlowField FlowOf(MeshRenderer r) => r != null && _partByRenderer.TryGetValue(r, out var rt) ? rt.flow : null;
+
+        /// <summary>True when <paramref name="r"/> is an eye part (occluded inside the head for silhouette auras).</summary>
+        public bool IsEyeRenderer(MeshRenderer r) => r != null && _partByRenderer.TryGetValue(r, out var rt) && rt.def.role == PartRole.Eye;
+
+        /// <summary>A low-poly single-polygon silhouette mesh for flat-shaded auras and ghosts, or the renderer's own mesh when none applies.</summary>
+        public Mesh SilhouetteMeshOf(MeshRenderer r)
+        {
+            if (r == null) return null;
+            var mf = r.GetComponent<MeshFilter>();
+            Mesh fallback = mf != null ? mf.sharedMesh : null;
+            if (!_partByRenderer.TryGetValue(r, out var rt) || rt.def.silhouettePts == null) return fallback;
+            // CPU-deformed soft parts keep their live deforming mesh so the aura matches them.
+            if (rt.def.soft != SoftKind.None && (rt.flow == null || !rt.flow.IsGpu)) return fallback;
+            if (rt.silhouetteMesh != null) return rt.silhouetteMesh;
+            var pts = rt.def.silhouettePts;
+            var local = new Vector2[pts.Length];
+            for (int i = 0; i < pts.Length; i++) local[i] = pts[i] - rt.pivot;
+            var m = MeshKit.PolyShared(local, Color.white, rt.def.name + "_Sil");
+            if (rt.flow != null && rt.flow.IsGpu && _flowSilhouetteBaked.Add(m))
+                rt.flow.BakeFlowUvTo(m);
+            rt.silhouetteMesh = m;
+            return m;
+        }
+
         /// <summary>Copies every visible part into a frozen, tinted ghost (afterimage VFX).</summary>
-        public GameObject Snapshot(Color tint, int order)
+        public GameObject Snapshot(Color tint, int order, bool silhouette = false)
         {
             var root = new GameObject(name + "_Ghost");
             MeshOwner owner = null;
+            MaterialPropertyBlock flowMpb = null;
             foreach (var p in _parts)
             {
                 if (!p.main.enabled || !p.main.gameObject.activeSelf) continue;
+                if (silhouette && p.def.role == PartRole.Eye) continue;
+                bool gpuFlowPart = p.flow != null && p.flow.IsGpu;
                 var mf = p.main.GetComponent<MeshFilter>();
-                Mesh gm = mf.sharedMesh;
-                if (p.def.soft != SoftKind.None || p.def.helmetFire != null || p.def.skinned)
+                Mesh gm = silhouette ? SilhouetteMeshOf(p.main) : mf.sharedMesh;
+                if ((p.def.soft != SoftKind.None && !gpuFlowPart) || p.def.helmetFire != null || p.def.skinned)
                 {
-                    gm = Instantiate(gm);        // soft meshes keep deforming: freeze a copy
+                    gm = Instantiate(gm);        // CPU soft meshes keep deforming: freeze a copy
                     if (owner == null) owner = root.AddComponent<MeshOwner>();
                     owner.meshes.Add(gm);
                 }
                 var material = p.def.helmetFire != null || p.def.texture != null ? p.main.sharedMaterial : MeshKit.Alpha;
                 var mr = MeshKit.MakeRenderer(p.def.name, root.transform, gm, material, order + (p.main.sortingOrder - baseOrder));
+                if (gpuFlowPart)
+                {
+                    flowMpb ??= new MaterialPropertyBlock();
+                    flowMpb.Clear();
+                    p.flow.ApplyTo(flowMpb);
+                    mr.SetPropertyBlock(flowMpb);
+                }
                 var t = mr.transform;
                 t.SetPositionAndRotation(p.main.transform.position, p.main.transform.rotation);
                 t.localScale = p.main.transform.lossyScale;

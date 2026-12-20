@@ -228,7 +228,7 @@ namespace Kage
 
             if (health <= 0f) { KnockOut(info); return HitResult.Hit; }
             NoteHitTaken();                         // the run of blows taken (Afterimage Feint, Fighter.Ascendant.cs)
-            if (resists) { rig.Squash(0.03f); TryEscapeAbility(); return HitResult.Hit; }
+            if (resists) { rig.Squash(0.03f); TryEscapeAbility(info); return HitResult.Hit; }
 
             // The wheel owns a suspended foe until the final downward impulse.
             if (state == FState.Launched || (!Grounded && _tenrinBind == null) || w.launch || w.knockdown) Launch(info);
@@ -243,7 +243,7 @@ namespace Kage
                 if (prior > 0) _stun = Mathf.Min(_stun, Mathf.Max(rules.stunFloor, _stun - prior * rules.stunStep));
                 _hurt = w.level == HitLevel.Low || info.zone == HitZone.Legs ? _hurtLow : info.zone == HitZone.Head ? _hurtHigh : _hurtBody;
                 Knock(KnockVelocity(new Vector2(info.kb.x, Mathf.Max(0f, info.kb.y * 0.3f))));
-                TryEscapeAbility();                   // Afterimage Feint: out of a long combo (Fighter.Ascendant.cs)
+                TryEscapeAbility(info);               // Afterimage Feint: out of a long combo (Fighter.Ascendant.cs)
             }
             return HitResult.Hit;
         }

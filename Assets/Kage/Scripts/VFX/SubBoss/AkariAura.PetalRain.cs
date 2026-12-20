@@ -9,17 +9,20 @@ namespace Kage
         // One set of dynamic batches, allocated only on the first Petal Rain. Positions are
         // evaluated from the move frame so a pause, hit-stop or slow world holds every layer.
         GameObject _rainRoot;
-        Ribbon _petals, _shine, _wind, _blast;
+        ParticleSystem _rainShards;
+        readonly ParticleSystem.Particle[] _flakes = new ParticleSystem.Particle[129];
+        Ribbon _petals, _shine, _wind, _blast, _cuts;
         static readonly Color Pearl = KMath.Hex("#FFF3F8"), Blush = KMath.Hex("#FFB5CE"),
-            Carmine = KMath.Hex("#EA344F"), Fuchsia = KMath.Hex("#FF2284"),
-            Orchid = KMath.Hex("#E04CFF"), Soot = KMath.Hex("#292237");
+            Carmine = KMath.Hex("#C8233F"), Fuchsia = KMath.Hex("#E91C55"),
+            Orchid = KMath.Hex("#A21A49"), Soot = KMath.Hex("#10091D");
 
         void ReleaseRain()
         {
             if (_petals == null) return;
-            foreach (var r in new[] { _petals, _shine, _wind, _blast }) DestroyNow(r.mesh);
-            _petals = _shine = _wind = _blast = null;
+            foreach (var r in new[] { _petals, _shine, _wind, _blast, _cuts }) DestroyNow(r.mesh);
+            _petals = _shine = _wind = _blast = _cuts = null;
             _rainRoot = null;
+            _rainShards = null;
         }
 
         static float Ramp(float x, float a, float b) => KMath.Smooth01(InverseLerp(a, b, x));
@@ -35,18 +38,29 @@ namespace Kage
                 _rainRoot = new GameObject("Petal Rain");
                 var tr = _rainRoot.transform;
                 tr.SetParent(_root.transform, false);
+                _rainShards = v.MakeHanaPS("Rain Shards", Vfx.Order - 11);
+                _rainShards.transform.SetParent(tr, false);
+                _rainShards.Pause();
                 _wind = new Ribbon("Rain Streamers", tr, v.AddHDR(1.55f), Vfx.Order - 10);
                 _petals = new Ribbon("Rain Blossoms", tr, MeshKit.Alpha, Vfx.Order - 9);
                 _shine = new Ribbon("Rain Radiance", tr, MeshKit.SoftAdditive, Vfx.Order - 8);
                 _blast = new Ribbon("Rain Flashes", tr, v.AddHDR(2.5f), Vfx.Order - 7);
+                _cuts = new Ribbon("Rain Cuts", tr, MeshKit.Alpha, Vfx.Order - 6);
             }
             if (!_rainRoot.activeSelf) _rainRoot.SetActive(true);
-            _wind.Begin(); _petals.Begin(); _shine.Begin(); _blast.Begin();
+            _wind.Begin(); _petals.Begin(); _shine.Begin(); _blast.Begin(); _cuts.Begin();
             float frame = _f.moveFrame;
+            var director = AkariDirector.Peek(_f);
+            if (director != null) DashWake(v, director.RainPath, _f.moveFrame);
+            TurnCrests(head, .66f * _s * _collapse, _vis * Gate(frame, 0, 30, RequiemEnd - 45, RequiemEnd));
             Vector2 centre = _f.Pos + Vector2.up * 1.22f;
             Vector2 grip = FanGrip(_f, true), tip = FanTip(_f, true);
             RainMantle(centre, head, frame);
-            float ember = Gate(frame, 86, 120, 376, 392);
+            // Let the court darken behind the blades, keeping the floor warnings in front.
+            float dusk = .45f * Gate(frame, 32, 70, 450, 488) + .35f * Gate(frame, 306, 344, 456, 483);
+            Vector2 focus = _f.opponent != null ? _f.opponent.Pos + Vector2.up : centre;
+            AkariInk.Veil(_dreadInk, focus, .69f, Soot.WithA(dusk));
+            float ember = Gate(frame, 33, 53, 172, 188);
             if (ember > 0f)
             {
                 // Trace the moving rim, with small tongues of light lifting off it.
@@ -59,19 +73,52 @@ namespace Kage
                         .22f * flick, .045f, Blush.WithA(0), Pink.WithA(ember * (1f - flick)), Rose.WithA(0f));
                 }
             }
-            float density = Gate(frame, 44, 125, 199, 315) + Gate(frame, 227, 332, 441, 650)
-                + .36f * Gate(frame, 642, 695, 757, 841) + Gate(frame, 829, 873, 941, 1089)
-                + .32f * Gate(frame, 1000, 1075, 1162, RequiemEnd);
-            if (density > 0f) Shower(centre, frame, density);
-            Swirl(centre, frame, 5, 205, 1f, 1.48f, 2.12f);
-            Swirl(centre, frame, 400, 578, -1f, 1.74f, 1.77f);
-            Swirl(centre, frame, 647, 700, 1f, 1.35f, .94f);
-            Swirl(centre, frame, 804, 887, -1f, 1.39f, 1.32f);
-            if (frame >= 177 && frame <= 393) Streamers(centre, frame);
-            if (frame >= 360 && frame < 458) Charge(grip + (tip - grip) * .34f - Vector2.up * .14f, frame - RainBloom);
-            var director = AkariDirector.Peek(_f);
+            float density = .61f * Gate(frame, 16, 48, 81, 155) + .68f * Gate(frame, 104, 154, 210, 307)
+                + .23f * Gate(frame, 308, 340, 390, 422) + .72f * Gate(frame, 417, 448, 503, 607)
+                + .32f * Gate(frame, 551, 593, 627, RequiemEnd);
+            if (density > 0f) Shower(focus, frame, density * .75f);
+            else _rainShards.Clear();
+            Swirl(focus, frame, 5, 94, 1f, 1.48f, 2.12f);
+            Swirl(focus, frame, 190, 281, -1f, 1.74f, 1.77f);
+            Swirl(focus, frame, 311, 343, 1f, 1.35f, .94f);
+            Swirl(focus, frame, 418, 454, -1f, 1.39f, 1.32f);
+            if (frame >= 81 && frame <= 185) Streamers(focus, frame);
+            if (frame >= RainBloom - 24 && frame < RainBloom + 34) Charge(grip + (tip - grip) * .34f - Vector2.up * .14f, (frame - RainBloom) * 1.8f);
             if (director != null) Contacts(director, frame, grip);
-            _wind.End(); _petals.End(); _shine.End(); _blast.End();
+            _wind.End(); _petals.End(); _shine.End(); _blast.End(); _cuts.End();
+        }
+
+        // Sample the posed rig once per step along the pass. Pausing or rendering the same
+        // move frame twice must not stack copies. The silk follows the same curve as her body.
+        int _lastEcho = -1;
+        Vector2 _echoAt;
+        void DashWake(Vfx v, RainPass path, int frame)
+        {
+            if (!path.Active) { _lastEcho = -1; return; }
+            if (path.Dashing(frame) && (_lastEcho < 0 || frame - _lastEcho > 8 ||
+                (frame - _lastEcho >= 2 && (_f.Pos - _echoAt).sqrMagnitude > .48f)))
+            {
+                _lastEcho = frame;
+                _echoAt = _f.Pos;
+                // Keep the painting legible through the tint, especially the two fans.
+                Color tint = frame % 4 < 2 ? new Color(1.55f, .05f, .49f) : new Color(.96f, .18f, 1.42f);
+                v.Ghost(_f.rig, tint, .41f, opacity: .96f, flashStrength: .28f);
+            }
+            if (_lastEcho < 0 || frame - _lastEcho > 6) return;
+            float fade = Ramp(frame - _lastEcho, 7, 0);
+            for (int side = -1; side <= 1; side++)
+            {
+                _pts.Clear();
+                for (int k = 0; k <= 8; k++)
+                {
+                    Vector2 p = path.At(frame - k);
+                    float t = k / 8f;
+                    p.y += .98f + side * (.12f + .31f * t) + .13f * Sin(PI * t);
+                    _pts.Add(p);
+                }
+                AkariInk.Strap(_wind, _pts, .018f, .004f, 2.6f, Fuchsia.WithA(fade * Light), Rose.WithA(0f));
+                AkariInk.Strap(_blast, _pts, .005f, .001f, 1.3f, (side == 0 ? Pollen : Blush).WithA(fade * Light), Pink.WithA(0f));
+            }
         }
 
         // The soft material samples the shared radial texture. One quad per glow.
@@ -87,7 +134,8 @@ namespace Kage
 
         void RainMantle(Vector2 centre, Vector2 head, float frame)
         {
-            float fade = _vis * Gate(frame, 0, 22, 1160, RequiemEnd);
+            float fade = _vis * Gate(frame, 0, 18, RequiemEnd - 40, RequiemEnd);
+            fade *= 1f - .86f * Gate(frame, 44, 67, 493, 541);
             float breath = Sin(frame * .049f);
             float radius = .61f + .014f * breath;
             Vfx.SoftBlob(_mantle, centre, 1.65f, 1.38f, Rose.WithA(.3f * fade), 0);
@@ -188,6 +236,7 @@ namespace Kage
             if (_f.opponent != null) middle.x = .5f * (c.x + _f.opponent.Pos.x);
             float width = Max(8.8f, Abs(c.x - middle.x) * 2f + 5f);
             float time = frame / 60f;
+            int count = 0;
             for (int i = 0; i < 385; i++)
             {
                 float a = Ramp(density - Seed(i), -.06f, .09f);
@@ -199,8 +248,24 @@ namespace Kage
                 Vector2 p = middle + new Vector2(x, y);
                 a *= Ramp(Abs(y), 3f, 2.37f) * Ramp(Abs(x), width * .5f, width * .45f);
                 float r = (.026f + .071f * z) * (i % 21 == 0 ? 1.48f : 1f);
+                // The foreground third tumbles in depth, evaluated on the same combat frame
+                // as the ribbons. Frozen time and repeated review frames stay deterministic.
+                if (i % 3 == 0)
+                {
+                    _flakes[count++] = new ParticleSystem.Particle
+                    {
+                        position = p,
+                        startLifetime = 1f, remainingLifetime = .55f,
+                        startSize = 2.25f * r,
+                        startColor = Color.Lerp(Rose, Sakura, z).WithA(a * .87f),
+                        rotation3D = new Vector3(phase * 93, phase * 47, phase * 84),
+                        randomSeed = (uint)(i + 1)
+                    };
+                    continue;
+                }
                 Flake(p, phase * 1.53f, r, phase * 2.6f, a * (.67f + .33f * z), i);
             }
+            _rainShards.SetParticles(_flakes, count);
         }
 
         void Swirl(Vector2 c, float frame, int start, int end, float sign, float radius, float loops)
@@ -217,7 +282,7 @@ namespace Kage
                 Vector2 dir = Unit(a);
                 dir.x *= -_face * (1f + .38f * q);
                 return c + dir * (r + offset + .08f * Sin(a * 3f + frame * .04f) - .23f * t)
-                    + Vector2.right * _face * (start == 400 ? 1.15f : .5f) * q;
+                    + Vector2.right * _face * (start == 190 ? 1.15f : .5f) * q;
             }
             for (int strand = 0; strand < 3; strand++)
             {
@@ -238,11 +303,11 @@ namespace Kage
 
         void Streamers(Vector2 c, float frame)
         {
-            float gather = Ramp(frame, 255, 385);
+            float gather = Ramp(frame, 119, 178);
             Vector2 focus = Vector2.Lerp(c, FanGrip(_f, true), gather);
             for (int arm = 0; arm < 4; arm++)
             {
-                float fade = Gate(frame, 177 + arm * 21, 211 + arm * 21, 363, 393);
+                float fade = Gate(frame, 81 + arm * 10, 98 + arm * 10, 166, 185);
                 if (fade <= 0f) continue;
                 for (int thread = 0; thread < 3; thread++)
                 {
@@ -250,7 +315,7 @@ namespace Kage
                     for (int i = 0; i <= 72; i++)
                     {
                         float t = i / 72f;
-                        float angle = frame * .033f + arm * PI / 2 - 2.57f * t + thread * .095f * Sin(t * 12f + frame * .09f);
+                        float angle = frame * .065f + arm * PI / 2 - 2.57f * t + thread * .095f * Sin(t * 12f + frame * .09f);
                         Vector2 d = Unit(angle);
                         d.x *= -_face * 1.55f;
                         Vector2 p = focus + d * (.18f + 2.8f * t - .18f * gather);
@@ -258,7 +323,7 @@ namespace Kage
                         if (thread == 0 && i % 2 == 0)
                         {
                             float s = Repeat(i / 72f - frame * .014f, 1f);
-                            Vector2 ray = Unit(frame * .033f + arm * PI / 2 - 2.57f * s);
+                            Vector2 ray = Unit(frame * .065f + arm * PI / 2 - 2.57f * s);
                             ray.x *= -_face * 1.55f;
                             Vector2 pt = focus + ray * (.18f + 2.8f * s - .18f * gather + .14f * Sin(i));
                             Flake(pt, i + frame * .083f, .065f, frame * .13f + i, fade * SinPos(s * PI), i + arm);
@@ -304,47 +369,224 @@ namespace Kage
                 var beat = RainBeats[i];
                 float age = frame - beat.frame;
                 if (frame < beat.Lock || age > 142) continue;
-                Vector2 floor = director.RainLocks[i];
+                if (director.RainLocks[i] is not Vector2 floor) continue;
                 Vector2 heart = floor + Vector2.up * 1.12f;
                 float width = beat.strike.size.x * .5f;
+                float lockIn = InverseLerp(beat.Lock, beat.frame, frame);
                 if (age < 0)
                 {
-                    float lockIn = InverseLerp(beat.Lock, beat.frame, frame);
-                    AkariInk.DashedRing(_sigilInk, floor, width, .095f, .034f, Blush.WithA(.45f + .5f * lockIn), 15, .39f + .6f * lockIn, frame * 2f);
-                    if (beat.frame != RainPillar)
-                        Volley(hand, heart, lockIn, i);
-                    else
-                        Glow(floor, width * lockIn, Orchid, .4f * lockIn);
+                    AkariInk.Disc(_sigilInk, floor, width + .045f, .135f, Carmine.WithA(.46f), MaskWine.WithA(.86f));
+                    AkariInk.DashedRing(_sigilInk, floor, width, .105f, .043f, Pearl.WithA(.64f + .36f * lockIn), 15, .39f + .6f * lockIn, frame * 2f);
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        Vector2 edge = floor + new Vector2(side * width, .14f + .13f * (1f - lockIn));
+                        AkariInk.Shard(_sigilInk, edge, Vector2.down, .24f, .115f, Pearl, Pollen, Carmine);
+                    }
+                }
+                else if (age < beat.strike.strikeFrames)
+                    AkariInk.Ring(_sigilInk, floor, width, .095f, .04f, Pearl, Pink);
+
+                if (beat.cut == RainCut.Sever)
+                {
+                    FinalFan(floor, age);
+                    Sever(heart, director.RainPath.direction, age);
+                    continue;
+                }
+                BladeRain(heart, beat, i, age);
+                if (beat.cut is RainCut.Falling or RainCut.Rising or RainCut.Cross)
+                {
+                    bool cross = beat.cut == RainCut.Cross;
+                    FanWave(hand, heart, age * 1.45f, beat.cut == RainCut.Rising ? 1 : -1, cross);
+                    if (cross)
+                    {
+                        FanWave(FanGrip(_f, false), heart, age * 1.45f, 1, true);
+                        AkariInk.SakuraBlossom(_tmp, _petals, heart, 1.52f * Ramp(age, 0, 13), .92f,
+                            age * 2.4f, .68f * Gate(age, 0, 6, 13, 33));
+                    }
+                    Burst(heart, age, cross ? .93f : .84f, cross ? Carmine : Fuchsia, 19);
+                    continue;
+                }
+                if (beat.cut == RainCut.Spears)
+                {
+                    PetalSpears(heart, age, lockIn, width);
+                    Burst(heart, age, .85f, Pink, 19);
+                    continue;
+                }
+                if (age < 0) Volley(hand, heart, lockIn, i);
+                else if (beat.cut == RainCut.Crescent)
+                {
+                    Crescent(heart, age);
+                    Charge(heart, age, true);
                 }
                 else
                 {
-                    if (age < beat.strike.strikeFrames)
-                        AkariInk.Ring(_sigilInk, floor, width, .095f, .04f, Pearl, Pink);
-                    if (beat.frame == RainPillar) Eruption(floor, age);
-                    else
+                    bool bolt = beat.cut == RainCut.Lightning;
+                    Burst(heart, age, bolt ? 1.07f : .81f, Fuchsia, 23);
+                    if (bolt && age < 17) Lightning(heart, age);
+                    if (beat.cut == RainCut.Cyclone && age < 61) Cyclones(heart, hand, age * 1.7f);
+                    if (age >= 20) continue;
+                    for (int k = -1; k <= 1; k += 2)
                     {
-                        if (beat.frame == RainCrescent)
-                        {
-                            Crescent(heart, age);
-                            Charge(heart, age, true);
-                        }
-                        else Burst(heart, age, i == 0 ? 1.07f : .81f, Fuchsia, 23);
-                        if (i == 0 && age < 17) Lightning(heart, age);
-                        if (i < 4 && age < 20)
-                        {
-                            for (int k = -1; k <= 1; k += 2)
-                            {
-                                float t = Ramp(age, 0, 21);
-                                Vector2 d = new Vector2(_face, k * (.34f + i * .052f)).normalized;
-                                Vector2 p = heart + d * (.3f + t * .94f);
-                                AkariInk.Shard(_petals, p, d, 1.83f - t, .13f * (1 - t),
-                                    AkariInk.Ink.WithA(1 - t), Carmine.WithA(1 - t), Pink.WithA(0));
-                                AkariInk.Segment(_wind, heart, p + d * .6f, .017f * (1 - t), Blush.WithA(1 - t), Rose.WithA(0));
-                            }
-                        }
-                        if (i == 1 && age < 104) Cyclones(heart, hand, age);
+                        float t = Ramp(age, 0, 21);
+                        Vector2 d = new Vector2(_face, k * (bolt ? .34f : .48f)).normalized;
+                        Vector2 p = heart + d * (.3f + t * .94f);
+                        AkariInk.Shard(_petals, p, d, 1.83f - t, .13f * (1 - t),
+                            AkariInk.Ink.WithA(1 - t), Carmine.WithA(1 - t), Pink.WithA(0));
+                        AkariInk.Segment(_wind, heart, p + d * .6f, .017f * (1 - t), Blush.WithA(1 - t), Rose.WithA(0));
                     }
                 }
+            }
+        }
+
+        // A wrist flick sends several parallel edges through the mark at once. The next flick
+        // changes direction halfway to the next damaging tick, crossing the previous cut's wake.
+        void BladeRain(Vector2 at, RainBeat beat, int index, float age)
+        {
+            bool cross = beat.cut == RainCut.Cross;
+            bool frenzy = beat.cut == RainCut.Crescent;
+            const int stride = RainInterval / 2;
+            int waves = frenzy ? 9 : cross ? 6 : beat.strike.strikeFrames > 9 ? 5 : 4;
+            if (age < 0 || age >= (waves - 1) * stride + 12) return;
+            for (int wave = 0; wave < waves; wave++)
+            {
+                float t = age - wave * stride;
+                if (t < 0 || t >= 12) continue;
+                int seed = index * 673 + wave * 31;
+                int side = (index + wave) % 2 == 0 ? 1 : -1;
+                bool lattice = (cross && wave < 2) || (frenzy && wave >= 7);
+                float angle = lattice ? .77f : .13f + Seed(seed) * 1.09f;
+                Vector2 ray = Unit(angle * side);
+                int count = lattice ? 7 : frenzy || cross ? 4 : 3;
+                for (int blade = 0; blade < count; blade++)
+                {
+                    int id = seed + blade;
+                    float offset = (blade - (count - 1) * .5f) * (lattice ? .28f : .33f);
+                    Vector2 d = lattice ? ray : KMath.Rot(ray, (Seed(id + 7) - .5f) * 21f);
+                    Vector2 normal = new(-d.y, d.x);
+                    Vector2 centre = at + normal * (offset + (lattice ? 0f : .28f * (Seed(id + 11) - .5f)));
+                    float reach = (lattice ? 2.37f : 1.35f + 1.17f * Seed(id + 15)) * (frenzy ? 1.15f : 1f);
+                    if ((wave + blade) % 2 == 1) d = -d;
+                    Slice(centre, d, reach, t, id, blade == count / 2);
+                }
+            }
+        }
+
+        // The leading edge crosses in two ticks. The ink splits, then recedes from the centre
+        // to leave short streaks flying out on both sides of the silhouette.
+        void Slice(Vector2 at, Vector2 d, float reach, float t, int seed, bool main)
+        {
+            Vector2 n = new(-d.y, d.x);
+            float fly = Ramp(t, -1, 2), split = Ramp(t, 2, 10), fade = Ramp(t, 12, 3);
+            float width = (main ? .125f : .064f) * (1f - split * .87f);
+            Vector2 start = at - d * reach * (.84f + .34f * split);
+            Vector2 end = at + d * reach * (fly * 1.55f - .49f + .32f * split);
+            Vector2 mid = Vector2.Lerp(start, end, .52f) + n * (split * .16f);
+            float len = (end - start).magnitude;
+            Color hot = (main ? Pollen : Pearl).WithA(fade * Light);
+            Color red = Carmine.WithA(.96f * fade), ink = Soot.WithA(.95f * fade);
+            AkariInk.Shard(_cuts, mid, d, len, width * 1.6f, ink, ink, red);
+            AkariInk.Shard(_cuts, mid + n * (.028f + split * .09f), d, len * .96f, width, red, red, ink);
+            AkariInk.Shard(_cuts, mid + n * .013f, d, len * 1.06f, width * .41f, hot, hot, Blush.WithA(.5f * fade * Light));
+            AkariInk.Shard(_wind, mid, d, len, width * 3.6f, Rose.WithA(0f), Fuchsia.WithA(.48f * fade * Light), Rose.WithA(0f));
+            if (main && t < 4) Glow(end, .24f, Blush, .65f * Light);
+            float travel = KMath.Apply(Ease.OutQuad, t / 12f);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 dir = d * side + n * (.52f * Seed(seed + side + 24) - .26f);
+                Vector2 p = at + dir * (reach * (.22f + travel)) - Vector2.up * (.23f * travel * travel);
+                AkariInk.Shard(_cuts, p, dir, .57f * fade, .056f, hot, red, ink);
+                if (!main) continue;
+                // Fine, fast glints break away from the cut. Keep the space around the mark clear on wind-up.
+                for (int j = 0; j < 6; j++)
+                {
+                    float s = Seed(seed + side * j + 85);
+                    Vector2 ray = dir + n * ((s - .5f) * .85f);
+                    Vector2 glint = at + ray * (travel * (1.1f + 1.78f * Seed(seed + 42 + j)));
+                    glint.y -= .45f * travel * travel;
+                    AkariInk.Shard(_cuts, glint, ray, (.16f + .68f * s) * fade, .012f + .015f * s, hot, hot, red);
+                }
+            }
+        }
+
+        // The crescent unrolls at the wrist, cuts across the marked point and sheds its gilt rim.
+        void FanWave(Vector2 hand, Vector2 heart, float age, int slope, bool paired)
+        {
+            float a = Gate(age, -26, -15, 3, 19);
+            if (a <= 0) return;
+            float travel = Ramp(age, -17, 0), scatter = Ramp(age, 0, 21);
+            Vector2 axis = new Vector2(_face, slope * .87f).normalized;
+            Vector2 along = new Vector2(-axis.y, axis.x) * _face;
+            Vector2 centre = Vector2.Lerp(hand, heart, travel) + axis * (.75f * scatter);
+            centre.y -= slope * .52f * Sin(travel * PI);
+            float length = .35f + 1.07f * Ramp(age, -22, -1) + .32f * scatter;
+            _pts.Clear();
+            for (int j = 0; j <= 40; j++)
+            {
+                float u = j / 20f - 1f;
+                Vector2 p = centre + length * (along * u - axis * (.49f * u * u));
+                if (p.y < heart.y - .82f) p.y = heart.y - .82f - .28f * Ramp(heart.y - p.y, .82f, 1.9f);
+                _pts.Add(p);
+                if (j % 2 != 0) continue;
+                Vector2 drift = along * u * .8f - axis * (.17f + .48f * Seed(j));
+                Flake(p + drift * (.36f + scatter), age * .13f + j, .075f, j - age * .2f, a, j);
+            }
+            Vfx.SoftLine(_wind, _pts, .23f, .13f, Fuchsia.WithA(a * .8f * Light));
+            AkariInk.Strap(_petals, _pts, .009f, .018f, 9f, MaskWine.WithA(a), Carmine.WithA(a));
+            AkariInk.Strap(_blast, _pts, .004f, .008f, 5f, (paired ? Pollen : Sakura).WithA(a * Light), Pearl.WithA(a * Light));
+        }
+
+        // Five blades hang above the dashed oval before diving to the same locked lane.
+        void PetalSpears(Vector2 heart, float age, float lockIn, float width)
+        {
+            float a = Ramp(lockIn, 0, .3f) * Ramp(age, 13, 2);
+            if (a <= 0) return;
+            float dive = Pow(Ramp(age, -17, 0), 2f);
+            for (int k = -2; k <= 2; k++)
+            {
+                Vector2 high = heart + new Vector2(k * .63f * lockIn, 1.77f + .19f * Abs(k) + .21f * lockIn);
+                Vector2 at = heart + Vector2.right * (k * width * .38f);
+                Vector2 dir = (at - high).normalized;
+                Vector2 p = Vector2.Lerp(high, at, dive) + dir * (.65f * Ramp(age, 0, 9));
+                float len = .8f + .66f * dive;
+                AkariInk.Segment(_wind, high - dir * .5f, p, .07f, Rose.WithA(0), Pink.WithA(a * Light));
+                AkariInk.Shard(_petals, p, dir, len, .23f, Pearl.WithA(a), Carmine.WithA(a), MaskWine.WithA(a));
+                AkariInk.Shard(_blast, p, dir, len, .059f, Pearl.WithA(a * Light), Pollen.WithA(a * Light), Rose.WithA(0));
+                Glow(p, .52f, Rose, a * Light * .58f);
+            }
+        }
+
+        // The giant fan opens behind the mark, then breaks along the finishing cut.
+        void FinalFan(Vector2 floor, float age)
+        {
+            float dim = Gate(age, -30, -7, 18, 64);
+            if (dim <= 0) return;
+            AkariInk.Veil(_dreadInk, floor + Vector2.up, .47f, Soot.WithA(.84f * dim));
+            float open = Ramp(age, -30, -7), split = Ramp(age, 1, 33);
+            float fade = Ramp(age, -30, -19) * Ramp(age, 31, 4);
+            if (fade <= 0) return;
+            Vector2 hinge = floor + Vector2.up * .14f;
+            const int pleats = 16;
+            float sweep = Lerp(.09f, 1.13f, open) + .21f * split;
+            for (int i = 0; i < pleats; i++)
+            {
+                float angle = ((i + .5f) * (2f / pleats) - 1f) * sweep;
+                float half = (1f - split * .83f) * sweep / pleats;
+                Vector2 ray = Unit(PI * .5f + angle);
+                Vector2 left = Unit(PI * .5f + angle - half), right = Unit(PI * .5f + angle + half);
+                float drift = split * (.63f + Seed(i) * 1.12f);
+                float outer = 2.12f + .65f * open + drift, inner = .99f + drift * 1.62f;
+                Color baseInk = MaskWine.WithA(fade * .94f);
+                Color rim = (i % 2 == 0 ? Orchid : Carmine).WithA(fade * .93f);
+                Vector2 a = hinge + left * outer, b = hinge + right * outer;
+                _mantleInk.Break();
+                _mantleInk.Add(hinge + left * inner, a, baseInk, rim);
+                _mantleInk.Add(hinge + right * inner, b, baseInk, rim);
+                AkariInk.Segment(_mantleInk, hinge + left * (.26f + drift), a, .015f, baseInk, Pollen.WithA(fade));
+                AkariInk.Segment(_mantle, a, b, .028f, Pollen.WithA(fade * Light), Blush.WithA(fade * Light));
+                AkariInk.Shard(_mantle, hinge + ray * (outer - .23f), ray, .49f, .1f * open,
+                    Pollen.WithA(fade * Light), Blush.WithA(fade * Light), Rose.WithA(0));
+                if (i % 3 == 0) AkariInk.SakuraBlossom(_tmp, _mantleInk, hinge + ray * (outer - .63f),
+                    .155f * open, 1f, i * 35f + age, fade);
             }
         }
 
@@ -451,89 +693,66 @@ namespace Kage
             AkariInk.Strap(_blast, _pts, .003f, .004f, 2.2f, Pink.WithA(a * Light), Pearl.WithA(a * Light));
         }
 
-        void Eruption(Vector2 floor, float age)
+        // One uninterrupted edge from the high fan through the mark and out past the
+        // ground. The coloured lips part along the cut as the white core burns away.
+        void Sever(Vector2 at, float direction, float age)
         {
-            float fade = Ramp(age, 65, 36);
-            float shaft = Gate(age, 9, 29, 47, 65);
-            Vector2 at = floor + Vector2.up * .83f;
+            if (age < -4 || age > 53) return;
+            Vector2 d = new Vector2(direction, -.405f).normalized;
+            Vector2 n = new(-d.y * direction, d.x * direction);
+            float draw = Ramp(age, -4, 0);
+            float fade = Ramp(age, 34, 6);
+            float open = Ramp(age, -1, 1) * Ramp(age, 24, 5);
+            float split = Ramp(age, 1, 33);
             if (fade > 0)
             {
-                float grow = Ramp(age, -3, 12);
-                float shards = Ramp(age, 52, 16);
-                // Dark points open first. The broken purple shock front overtakes them.
-                for (int j = 0; j < 34; j++)
+                _pts.Clear();
+                _cuts.Break();
+                for (int j = 0; j <= 80; j++)
                 {
-                    Vector2 d = Unit(j * 2.4f + age * .004f);
-                    float length = (.7f + .96f * Seed(j)) * (.55f + .49f * grow) * (1f - .32f * shaft);
-                    Vector2 tip = at + d * length;
-                    tip.y = Max(floor.y, tip.y);
-                    Vector2 side = new Vector2(-d.y, d.x) * (.18f * shards);
-                    Vector2 baseAt = Vector2.Lerp(at, tip, .52f * shaft);
-                    _petals.AddTriangle(baseAt - side, baseAt + side, tip, Soot.WithA(fade), AkariInk.Ink.WithA(fade), AkariInk.Ink.WithA(fade));
-                    _blast.AddTriangle(baseAt - side * .28f, baseAt + side * .28f, tip + d * .09f, Pearl.WithA(fade * Light), Orchid.WithA(fade * Light), Orchid.WithA(0));
+                    float t = j / 80f;
+                    float x = Lerp(-7.4f, Lerp(-1.7f, 7.4f, draw), t);
+                    Vector2 p = at + d * x + n * (.025f * x * x);
+                    float taper = Sin(PI * t);
+                    float w = (.025f + .39f * open + .066f * split) * taper;
+                    _pts.Add(p);
+                    _cuts.Add(p - n * w, p + n * w, Soot.WithA(fade), MaskWine.WithA(fade));
                 }
-                Glow(at, 1.52f, Orchid, fade * Light * .68f);
-                Burst(at, age, .94f, Orchid, 24);
-                float r = 1.74f * Ramp(age, 1, 27);
-                AkariInk.Ring(_blast, floor, r, r * .158f, .072f, Pearl.WithA(fade * Light), Orchid.WithA(fade * Light));
-                Vfx.SoftBlob(_wind, floor, r, .2f, Orchid.WithA(fade * Light), 0f);
-                Vfx.SoftBlob(_wind, at, .7f * shaft, 1.92f * shaft, Orchid.WithA(.66f * shaft * Light), .18f);
-                for (int j = 0; j < 11; j++)
+                Vfx.SoftLine(_wind, _pts, 1.27f * open, .26f * open, Fuchsia.WithA(fade * Light));
+                for (int side = -1; side <= 1; side += 2)
                 {
-                    float x = (j - 5) * .074f * fade * (1f - .92f * Ramp(age, 60, 39));
-                    Vector2 p = floor + Vector2.right * x;
-                    float h = shaft * (3.65f - Abs(j - 5) * .24f + Sin(age * .32f + j) * .38f);
-                    float w = (.145f + .07f * Seed(66+j)) * fade;
-                    Color body = Abs(j - 5) < 2 ? Pearl : Orchid;
-                    _blast.Break();
-                    for (int k = 0; k <= 12; k++)
+                    _cuts.Break();
+                    for (int j = 0; j < _pts.Count; j++)
                     {
-                        float t = k / 12f;
-                        Vector2 axis = p + new Vector2(.025f * Sin(j + 18f * t + age * .44f), h * t);
-                        Vector2 edge = Vector2.right * (w * (1f - t * t));
-                        Color c = Color.Lerp(body, Orchid, t).WithA(.46f * shaft * Light * (1f - t * t));
-                        _blast.Add(axis - edge, axis + edge, c, c);
+                        float taper = Sin(PI * j / 80f);
+                        Vector2 edge = n * (side * taper);
+                        Vector2 p = _pts[j] + edge * (split * (.54f + .12f * Seed(j)));
+                        float w = .013f + .19f * open;
+                        _cuts.Add(p + edge * w, p + edge * (w * 2.7f),
+                            Carmine.WithA(fade), Fuchsia.WithA(.16f * fade));
                     }
                 }
-                for (int j = 0; j < 31; j++)
-                {
-                    float q = age / 68f, x = (Seed(86+j) - .5f) * 4.6f * q;
-                    float y = (1.6f + Seed(j) * 3.6f) * q - 4.1f * q * q;
-                    if (y > 0) AkariInk.Shard(_petals, floor + new Vector2(x, y), Unit(j + age * .18f), .15f, .104f, Soot, AkariInk.Ink, Soot);
-                }
+                AkariInk.Strap(_cuts, _pts, .009f, .004f, 1.7f + 22f * open,
+                    Pollen.WithA(fade), Pearl.WithA(fade));
+                AkariInk.Strap(_blast, _pts, .006f, .003f, 1.3f + 9f * open,
+                    Pearl.WithA(fade * Light), Blush.WithA(fade * Light));
+                Glow(at, 2.27f, Fuchsia, .62f * open * Light);
             }
-            // Two banks of scalloped smoke. The lit edge cools and the clumps shear apart.
-            for (int j = 0; j < 44; j++)
+            if (age < 0) return;
+            float flight = KMath.Apply(Ease.OutQuad, age / 53f);
+            for (int j = 0; j < 98; j++)
             {
-                float q = (age - Seed(j) * 26f) / 108f;
-                float a = Gate(q, 0, .16f, .49f, 1f);
-                if (a <= 0) continue;
-                float side = Seed(j + 45) - .5f;
-                float spread = KMath.Apply(Ease.OutQuad, q);
-                float x = side * spread * 3.6f + _face * q * 1.03f;
-                float y = (.22f + Seed(j + 71) * 3.84f) * q * (1f - Abs(side) * 1.5f);
-                Vector2 p = floor + new Vector2(x, y);
-                float r = (.25f + .29f * Seed(40 + j)) * spread;
-                Ribbon smoke = j % 3 == 0 && side * _face > .18f ? _petals : _mantleInk;
-                Color tint = Color.Lerp(Soot, MaskWine, Seed(j + 152) * .28f);
-                AkariInk.Disc(smoke, p, r, .9f * r, tint.WithA(a), Soot.WithA(.85f * a), 12);
-                AkariInk.Disc(smoke, p + Vector2.up * (r * .35f), .83f * r, .57f * r,
-                    Color.Lerp(Sakura, Color.gray, q * 3f).WithA(.37f * a), Soot.WithA(.5f * a), 10);
-            }
-            // The last red current flickers through the smoke over the bent shoulders.
-            float residual = Gate(age, 51, 64, 77, 92);
-            if (residual > 0 && _f.opponent != null && AkariDirector.Peek(_f)?.RainVictim == _f.opponent)
-            {
-                Vector2 shoulder = _f.opponent.rig.World(B.Chest, Vector2.zero);
-                _pts.Clear();
-                for (int i = 0; i <= 18; i++)
-                {
-                    float t = i / 18f;
-                    float y = .23f * Sin(t * 7f) + .16f * Seed(i + FloorToInt(age / 4f) * 19);
-                    _pts.Add(shoulder + new Vector2(_face * (.77f - t * 1.1f), y));
-                }
-                Vfx.SoftLine(_wind, _pts, .14f, .035f, Carmine.WithA(.63f * residual * Light));
-                AkariInk.Strap(_blast, _pts, .003f, .005f, 1.1f, Pink.WithA(residual * Light), Carmine.WithA(.45f * residual * Light));
+                float x = (Seed(j) - .5f) * 7.7f;
+                float side = j % 2 == 0 ? 1f : -1f;
+                Vector2 p = at + d * (x + flight * (1.1f + Seed(j + 186)));
+                p += n * (side * flight * (.48f + Seed(j + 35) * 2.27f));
+                p.y -= 1.45f * flight * flight;
+                float a = Ramp(age, 52, 13) * Ramp(p.y - at.y, -1.25f, -.86f);
+                if (a < .01f) continue;
+                Vector2 ray = d + n * (side * Seed(j + 75) * .65f);
+                AkariInk.Shard(_cuts, p, ray, (.26f + Seed(j + 145) * .83f) * a,
+                    .062f * a, Pollen.WithA(a * Light), Carmine.WithA(a), Soot.WithA(a));
+                if (j % 3 == 0) Flake(p, j + age * .21f, .087f, j - age * .24f, a, j);
             }
         }
     }

@@ -32,24 +32,39 @@ namespace Kage
         static bool _registered;
 
         /// <summary>
-        /// Registers Tsugumi's cues (docs/act2-subbosses-vfx.md): the Courier's Fan glint and kunai trails; on her knife moves the same glint and
-        /// one arc per cut, and Courier Step's two smoke curls (its tell, and where she stops). Contact is the combat look's (<see cref="TsugumiLook"/>), which a kunai's hit also reaches, so the fan's contact cue and the cut cues draw nothing.
+        /// Registers Tsugumi's cues (docs/act2-subbosses-vfx.md): the Courier's Fan glint, kunai trails and the seal breaking at each release; on her
+        /// knife moves the same glint and one arc per cut; Courier Step's two smoke curls and glass panes (its tell, and where she stops); Return to
+        /// Sender's shards gathering into a vial and its long return line. Contact is the combat look's (<see cref="TsugumiLook"/>), which a kunai's
+        /// hit also reaches, so the fan's contact cue and the cut cues draw nothing.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
             EffectCues.Register(FanTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiFanGlint(a.owner));
-            EffectCues.Register(FanCastCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKunaiTrail(p, a));
+            EffectCues.Register(FanCastCue, (Vector2 p, in CueArgs a) =>
+            {
+                Vfx.I?.TsugumiKunaiTrail(p, a);
+                Vfx.I?.TsugumiSealFlare(p, a.dir.x);
+            });
             EffectCues.Register(FanContactCue, Quiet);
             EffectCues.Register(StepTellCue, (Vector2 p, in CueArgs a) =>
             {
                 Vfx.I?.TsugumiKnifeGlint(a.owner, p, false);
                 Vfx.I?.TsugumiStepSmoke(a.owner, p);
+                Vfx.I?.TsugumiGlassPane(a.owner, true);
             });
-            EffectCues.Register(StepArriveCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiStepSmoke(a.owner, p));
+            EffectCues.Register(StepArriveCue, (Vector2 p, in CueArgs a) =>
+            {
+                Vfx.I?.TsugumiStepSmoke(a.owner, p);
+                Vfx.I?.TsugumiGlassPane(a.owner, false);
+            });
             EffectCues.Register(DashTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
             EffectCues.Register(RiseTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, false));
-            EffectCues.Register(LungeTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, true));
+            EffectCues.Register(LungeTellCue, (Vector2 p, in CueArgs a) =>
+            {
+                Vfx.I?.TsugumiKnifeGlint(a.owner, p, true);
+                Vfx.I?.TsugumiReturnToSender(a.owner);
+            });
             foreach (var cut in new[] { StepCutCue, DashCutCue, RiseCutCue, LungeCutCue }) EffectCues.Register(cut, Quiet);
         }
 

@@ -103,7 +103,10 @@ namespace Kage
         public static void Collapse(Fighter f)
         {
             var a = Of(f);
-            if (a != null) a._hide = 1f;
+            if (a == null) return;
+            a._hide = 1f;
+            a.HideCrests();
+            if (a._rainRoot) a._rainRoot.SetActive(false);
         }
 
         /// <summary>A phase shift into <paramref name="to"/>: the petals surge and the crown flares.</summary>
@@ -161,6 +164,7 @@ namespace Kage
             _builtFor = v;
             _root = new GameObject("AkariAura");
             _root.transform.SetParent(v.transform, false);
+            BuildCrests();
             // Keep the whole wake below both fighters and every floor warning, even on a cross-up.
             _dreadInk = new Ribbon("AkariAuraDread", _root.transform, MeshKit.Alpha, DreadOrder);
             _sigilInk = new Ribbon("AkariFloorSigil", _root.transform, MeshKit.Alpha, DreadOrder + 1);
@@ -326,6 +330,7 @@ namespace Kage
 
         void Draw(Vfx v)
         {
+            HideCrests();
             foreach (var r in _all) r.Begin();
             int p = _phase;
             Color main = AkariFight.PhaseBase[p], hi = AkariFight.PhaseHigh[p];
@@ -593,6 +598,7 @@ namespace Kage
             float flicker = 1f + .08f * breath + .38f * burst;
             bool fire = _phase >= 2;
             float r = (.49f + .11f * _ring + .08f * _anger + .012f * breath - .055f * _pull + .07f * _flare) * scale;
+            TurnCrests(centre, r, a);
             Star(centre + Vector2.up * r, (fire ? .21f : .14f) * flicker * scale, .6f, a);
             float sweep = Mathf.Lerp(65f, 180f, KMath.Smooth01(_ring));
             for (int side = -1; side <= 1; side += 2)
@@ -602,8 +608,9 @@ namespace Kage
                 float w = (.009f + .004f * _ring + .005f * _anger) * scale;
                 float end = .52f * _ring;
                 AkariInk.Strap(_ringBackInk, _pts, 1.65f * w, w * end, .35f, Rose.WithA(a), MaskWine.WithA(end * a));
-                Vfx.SoftLine(_ringBackEdge, _pts, .12f * scale, .045f * scale * _ring, Rose.WithA(.21f * a));
-                AkariInk.Strap(_ringBackEdge, _pts, w, w * end, .4f, Sakura.WithA(.79f * a), Pink.WithA(end * a));
+                float trim = a * (1 - .58f * _ring);
+                Vfx.SoftLine(_ringBackEdge, _pts, .12f * scale, .045f * scale * _ring, Rose.WithA(.21f * trim));
+                AkariInk.Strap(_ringBackEdge, _pts, w, w * end, .4f, Sakura.WithA(.79f * trim), Pink.WithA(end * trim));
                 if (fire) DrawFire(centre, r, side, sweep, a, burst);
             }
 
@@ -804,10 +811,12 @@ namespace Kage
             // Keep the mask close to the crown so its horns fit in the normal duel view.
             float clearance = .94f + .14f * _anger + .08f * _sigil;
             Vector2 centre = crown + Vector2.up * ((clearance + .022f * breath) * _s * _collapse);
+            bool sculpted = _phase >= 2 && _hannya;
+            if (sculpted) RaiseMask(centre, size, a, wake);
             Color ink = VioletInk.WithA(a);
             Color wine = MaskWine.WithA(.8f * a);
-            Color rim = new Color(.76f, .34f, .76f, .54f * a);
-            Color hot = new Color(.94f, .58f, .81f, .56f * a);
+            Color rim = Rose.WithA(.48f * a);
+            Color hot = Sakura.WithA(.51f * a);
             float gape = .05f + .12f * wake + .025f * beat;
             for (int side = -1; side <= 1; side += 2)
             {
@@ -832,6 +841,8 @@ namespace Kage
                         _maskInk.AddTriangle(barb, _pts[4], hook, ink, ink, wine);
                         AkariInk.Segment(_maskLight, _pts[4], hook, .008f * size, rim.WithA(0), rim);
                     }
+                    // Keep the curling temple locks and the ritual flowers around the sculpt.
+                    if (sculpted) continue;
                     _maskInk.Break();
                     _maskInk.Add(P(0, .29f), P(.31f, .25f), wine, ink);
                     _maskInk.Add(P(0, .15f), P(.61f, .20f), ink, ink);

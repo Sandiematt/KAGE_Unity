@@ -51,21 +51,8 @@ namespace Kage
 
         // ------------------------------------------------------------------------------------------------ shapes
         /// <summary>A soft ellipse: flat colour out to <paramref name="solid"/> of the radius, then a fade to alpha 0 at the rim (a cloud puff, a glow).</summary>
-        public static void SoftBlob(Ribbon rib, Vector2 c, float rx, float ry, Color col, float solid = 0.5f, int seg = 16)
-        {
-            if (col.a <= 0.003f || rx <= 0f || ry <= 0f) return;
-            Vector2 P(int i, float k)
-            {
-                float a = i * Tau / seg;
-                return c + new Vector2(Mathf.Cos(a) * rx * k, Mathf.Sin(a) * ry * k);
-            }
-            if (solid > 0.01f)
-                for (int i = 0; i < seg; i++) rib.AddTriangle(c, P(i, solid), P(i + 1, solid), col, col, col);
-            rib.Break();
-            Color e = col.WithA(0f);
-            for (int i = 0; i <= seg; i++) rib.Add(P(i, solid), P(i, 1f), col, e);
-            rib.Break();
-        }
+        public static void SoftBlob(Ribbon rib, Vector2 c, float rx, float ry, Color col, float solid = 0.5f, int seg = 16) =>
+            rib.AddSoftBlob(c, rx, ry, col, solid, seg);
 
         /// <summary>A polyline as a soft ribbon (bright centre, clear edges), <paramref name="w0"/> wide at its first point and <paramref name="w1"/> at its last.</summary>
         public static void SoftLine(Ribbon rib, List<Vector2> p, float w0, float w1, Color c) => PolyStrip(rib, p, w0, w1, c, true);
@@ -149,6 +136,10 @@ namespace Kage
         /// </summary>
         public void GroundCracks(Vector2 p, float reach, int n, float life = 0.7f)
         {
+            if (n <= 0) return;
+            var jags = new Jag[n];
+            var widths = new float[n];
+            int maxPts = 0;
             for (int k = 0; k < n; k++)
             {
                 float ang = (k + Random.Range(0.15f, 0.85f)) * 360f / n;
@@ -157,26 +148,34 @@ namespace Kage
                 Vector2 end = p + new Vector2(d.x * len, d.y * len * 0.16f);
                 var jag = new Jag(p + Vector2.up * 0.01f, end + Vector2.up * 0.01f, Mathf.Clamp(Mathf.RoundToInt(len / 0.12f), 4, 12), 0.03f, 0, Random.Range(1, 1 << 20));
                 jag.Strike(0);
-                var run = new List<Vector2>(jag.main.Count);
-                float w = Random.Range(0.012f, 0.02f);
-                void Part(float head)
-                {
-                    run.Clear();
-                    int last = Mathf.Clamp(Mathf.CeilToInt(head * (jag.main.Count - 1)), 1, jag.main.Count - 1);
-                    for (int i = 0; i <= last; i++) run.Add(jag.main[i]);
-                }
-                Dyn("CrackGlow", AddHDR(2.2f), Order - 22, life, false, (rib, u) =>
-                {
-                    Part(KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.16f)));
-                    Color c = u < 0.07f ? HotWhite : Crimson.WithA(Mathf.Pow(1f - u, 1.6f));
-                    PolyStrip(rib, run, w * 1.5f, w * 0.5f, c, true);
-                });
-                Dyn("CrackResidue", MeshKit.Alpha, Order - 26, life * 1.7f, false, (rib, u) =>
-                {
-                    Part(KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u * 1.7f / 0.16f)));
-                    PolyStrip(rib, run, w * 2.4f, w, BloodBlack.WithA(0.7f * Mathf.Pow(1f - u, 0.8f)), true);
-                });
+                jags[k] = jag;
+                widths[k] = Random.Range(0.012f, 0.02f);
+                if (jag.main.Count > maxPts) maxPts = jag.main.Count;
             }
+            var run = new List<Vector2>(maxPts);
+            void DrawAll(Ribbon rib, float head, float wMul0, float wMul1, Color col)
+            {
+                for (int k = 0; k < n; k++)
+                {
+                    var pts = jags[k].main;
+                    run.Clear();
+                    int last = Mathf.Clamp(Mathf.CeilToInt(head * (pts.Count - 1)), 1, pts.Count - 1);
+                    for (int i = 0; i <= last; i++) run.Add(pts[i]);
+                    float w = widths[k];
+                    PolyStrip(rib, run, w * wMul0, w * wMul1, col, true);
+                }
+            }
+            Dyn("CrackGlow", AddHDR(2.2f), Order - 22, life, false, (rib, u) =>
+            {
+                float head = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.16f));
+                Color c = u < 0.07f ? HotWhite : Crimson.WithA(Mathf.Pow(1f - u, 1.6f));
+                DrawAll(rib, head, 1.5f, 0.5f, c);
+            });
+            Dyn("CrackResidue", MeshKit.Alpha, Order - 26, life * 1.7f, false, (rib, u) =>
+            {
+                float head = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u * 1.7f / 0.16f));
+                DrawAll(rib, head, 2.4f, 1f, BloodBlack.WithA(0.7f * Mathf.Pow(1f - u, 0.8f)));
+            });
         }
 
         // ------------------------------------------------------------------------------------------------ strikes

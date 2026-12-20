@@ -32,6 +32,7 @@ Shader "Kage/Unlit"
                 float4 positionOS : POSITION;
                 float4 color : COLOR;
                 float2 uv : TEXCOORD0;
+                float3 flow : TEXCOORD1;
             };
 
             struct Varyings
@@ -51,12 +52,36 @@ Shader "Kage/Unlit"
                 float _Flash;
                 float _SrcBlend;
                 float _DstBlend;
+                float4 _FlowA;
+                float4 _FlowB;
+                float4 _FlowC;
             CBUFFER_END
 
             Varyings vert (Attributes v)
             {
                 Varyings o;
-                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                float3 posOS = v.positionOS.xyz;
+                if (_FlowC.z > 0.5)
+                {
+                    float w = v.flow.x;
+                    if (w > 0.0005)
+                    {
+                        float wave = sin(_FlowB.w + v.flow.y) * _FlowB.y + sin(_FlowC.x + v.flow.z) * _FlowB.z;
+                        float a = (_FlowB.x + wave) * w;
+                        float sn, cs;
+                        sincos(a, sn, cs);
+                        float2 d = posOS.xy - _FlowA.xy;
+                        float w2 = w * w;
+                        posOS.xy = _FlowA.xy + float2(d.x * cs - d.y * sn, d.x * sn + d.y * cs) + _FlowA.zw * w2;
+                    }
+                    float3 posWS = TransformObjectToWorld(posOS);
+                    if (posWS.y < _FlowC.y) posWS.y = _FlowC.y;
+                    o.positionCS = TransformWorldToHClip(posWS);
+                }
+                else
+                {
+                    o.positionCS = TransformObjectToHClip(posOS);
+                }
                 o.color = v.color;
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 return o;

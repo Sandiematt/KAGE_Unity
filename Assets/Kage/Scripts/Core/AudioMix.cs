@@ -151,7 +151,7 @@ namespace Kage
             if (string.IsNullOrEmpty(key)) return SfxCategory.Attack;
             switch (key)
             {
-                case "def_parry_kage": case "def_parry_perfect": case "def_parry_foe":
+                case "def_bokken": case "def_parry_kage": case "def_parry_perfect": case "def_parry_foe":
                 case "kind_clang": case "kind_clashring": case "kind_foeparry": case "kind_perfectchime":
                     return SfxCategory.Parry;
                 case "move_dash_ground": case "move_dash_air": case "move_backstep": case "move_shadow_slide":

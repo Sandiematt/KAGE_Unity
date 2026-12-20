@@ -60,6 +60,11 @@ namespace Kage
             public HudBar chip, fill, posture;
             public Image postureTrack;
             public RawImage portrait;
+            public RectTransform medal, body, timingRow;
+            public RadialGlow medalRim, innerFace;
+            public DiamondGraphic diamond;
+            public GameObject sparCrest;
+            public bool spar;
             public Texture2D kagePortrait;
             public RectTransform rageBarRoot, readyRoot, kunaiRoot;
             public HudBar rageFill;
@@ -166,13 +171,14 @@ namespace Kage
 
             // medal: ring, dark face, glow, portrait, diamond
             var medal = Ui.Node(root, "Medal", medalX, 0, Medal, Medal);
-            Ui.Disc(medal, Medal / 2, Medal / 2, Medal / 2, right ? Hex("#d84a3c") : PlayerHpFrame);
+            p.medal = medal;
+            p.medalRim = Ui.Disc(medal, Medal / 2, Medal / 2, Medal / 2, right ? Hex("#d84a3c") : PlayerHpFrame);
             Ui.Disc(medal, Medal / 2, Medal / 2, Medal / 2 - 3f, Hex("#0a0707"));
             Ui.Glow(medal, Medal / 2, Medal * 0.45f, Medal * 0.5f, right ? Hex("#6a1d16") : Hex("#4a2a1a"), 1.2f);
             float portraitInset = right ? 3f : 4f;
             float portraitSize = Medal - 2f * portraitInset;
             if (!right)
-                Ui.Disc(medal, Medal / 2, Medal / 2, Medal / 2 - 3f, Hex("#775033"));
+                p.innerFace = Ui.Disc(medal, Medal / 2, Medal / 2, Medal / 2 - 3f, Hex("#775033"));
             var maskGo = Ui.Node(medal, "PortraitMask", portraitInset, portraitInset, portraitSize, portraitSize);
             var maskImg = maskGo.gameObject.AddComponent<Image>();
             maskImg.sprite = CircleSprite();
@@ -182,11 +188,12 @@ namespace Kage
             ri.raycastTarget = false;
             ri.color = Color.clear;
             p.portrait = ri;
-            Ui.Diamond(medal, right ? 3.2f : 70.4f, 63.2f, 14.4f, Crimson, Crimson, 0f);
+            p.diamond = Ui.Diamond(medal, right ? 3.2f : 70.4f, 63.2f, 14.4f, Crimson, Crimson, 0f);
 
             // body
             float bodyH = right ? HudLayoutRects.FoeBodyH : HudLayoutRects.KageBodyH, by = (Medal - bodyH) / 2f;
             var body = Ui.Node(root, "Body", bodyX, by, BodyW, bodyH);
+            p.body = body;
             var al = right ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
             p.name = Lbl(body, "", UiFont.Title, 21, NameCream, 0f, 0f, BodyW, 24.8f, al);
             p.sub = Lbl(body, "", UiFont.Body, 17, Gold, 0f, 0f, 200f, 24.8f, al);
@@ -221,6 +228,7 @@ namespace Kage
         {
             const float dotR = 3.6f, step = 13.5f;
             var row = Ui.Node(body, "TimingDots", 2f, 77f, step * 3f + 4f, 12f);
+            p.timingRow = row;
             for (int i = 0; i < 3; i++)
             {
                 float cx = 5f + i * step;
@@ -293,9 +301,17 @@ namespace Kage
             }
             if (f == null || p.portraitDone) return;
 
-            if (p.kagePortrait != null && f.Character?.id == KageCharacter.Id)
+            // The painted profiles are independent of the current attack, facing and gear.
+            Texture2D painted = f.Character?.id switch
             {
-                p.portrait.texture = p.kagePortrait;
+                YoungKage.Id => Ui.Tex("young_kage_hud_portrait"),
+                YoungRem.Id => Ui.Tex("young_rem_hud_portrait"),
+                KageCharacter.Id => p.kagePortrait,
+                _ => null
+            };
+            if (painted != null)
+            {
+                p.portrait.texture = painted;
                 p.portrait.color = Color.white;
                 p.portraitDone = true;
                 return;
@@ -337,12 +353,13 @@ namespace Kage
             bool vis = v.Visible;
             if (p.root.gameObject.activeSelf != vis) p.root.gameObject.SetActive(vis);
             if (!vis) return;
+            if (p.spar != (_format == FightFormat.Spar)) SetSparPanel(p, _format == FightFormat.Spar);
             UpdatePortrait(p, f);
             var off = HurtOffset(v.Hurt);
             p.root.anchoredPosition = p.basePos + new Vector2(p.right ? -off.x : off.x, off.y);
 
             // name and the small gold word beside it (level for Kage, the foe's title)
-            string sub = p.right ? v.Title : v.LevelText;
+            string sub = p.spar ? "" : p.right ? v.Title : v.LevelText;
             if (p.shownName != v.Name || p.shownSub != sub)
             {
                 p.shownName = v.Name; p.shownSub = sub;
@@ -393,6 +410,7 @@ namespace Kage
             }
 
             if (p.right) return;
+            if (p.spar) { ApplyTimingDots(p, v); return; }
             // rage
             bool ready = v.RageReady;
             float ragePulse = ready ? Mathf.PingPong(Time.unscaledTime * 1.4f, 1f) : 0f;
@@ -758,6 +776,7 @@ namespace Kage
         void OnCombatEvent(CombatEvent e)
         {
             if (e.Type == CombatEventType.FightLineSaid) _lineSpeaker = e.Source;       // the popup follows this fighter (Hud.FightLine.cs)
+            if (ShowSparImpact(e)) return;
             bool perfectParry = e.Type == CombatEventType.Parried && e.Target != null && e.Target.LastParryPerfect;
             _model.Handle(e, perfectParry);
             if (e.Type == CombatEventType.BossPhaseChanged && _boss != null && e.TargetId == _model.Boss.Id && e.Index > 0)

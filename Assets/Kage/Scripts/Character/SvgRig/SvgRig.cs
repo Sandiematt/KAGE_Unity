@@ -106,7 +106,7 @@ namespace Kage
         static PartDef ShallowClone(PartDef src) => new()
         {
             name = src.name, bone = src.bone, order = src.order, polys = src.polys, rim = src.rim, glow = src.glow,
-            swordLayer = src.swordLayer, color = src.color, role = src.role, rimPts = src.rimPts,
+            swordLayer = src.swordLayer, color = src.color, role = src.role, rimPts = src.rimPts, silhouettePts = src.silhouettePts,
             soft = src.soft, chainFeel = src.chainFeel, chains = src.chains, flowRoot = src.flowRoot,
             jigglePivot = src.jigglePivot, jiggle = src.jiggle,
         };
@@ -139,6 +139,8 @@ namespace Kage
                     role = spec.role != null ? (PartRole)Enum.Parse(typeof(PartRole), spec.role) : PartRole.Body,
                 };
                 if (spec.rim && spec.soft == null && region.outline != null) p.rimPts = Apply(map, region.outline);
+                if (region.outline != null && region.outline.Length >= 3 && OutlineCovers(region.outline, region.polys))
+                    p.silhouettePts = p.rimPts ?? Apply(map, region.outline);
                 if (spec.soft != null && spec.chains.Count > 0)
                 {
                     p.soft = SoftKind.Chain;
@@ -191,6 +193,31 @@ namespace Kage
             int n = 0;
             foreach (var q in pts) if (q.y <= band) { sx += q.x; n++; }
             return new Vector2(sx / n, top);
+        }
+
+        static bool OutlineCovers(Vector2[] outline, List<(string tone, Vector2[] pts)> polys)
+        {
+            float ox0 = float.MaxValue, oy0 = float.MaxValue, ox1 = float.MinValue, oy1 = float.MinValue;
+            for (int i = 0; i < outline.Length; i++)
+            {
+                var q = outline[i];
+                if (q.x < ox0) ox0 = q.x; if (q.x > ox1) ox1 = q.x;
+                if (q.y < oy0) oy0 = q.y; if (q.y > oy1) oy1 = q.y;
+            }
+            float px0 = float.MaxValue, py0 = float.MaxValue, px1 = float.MinValue, py1 = float.MinValue;
+            for (int k = 0; k < polys.Count; k++)
+            {
+                var pts = polys[k].pts;
+                for (int i = 0; i < pts.Length; i++)
+                {
+                    var q = pts[i];
+                    if (q.x < px0) px0 = q.x; if (q.x > px1) px1 = q.x;
+                    if (q.y < py0) py0 = q.y; if (q.y > py1) py1 = q.y;
+                }
+            }
+            float pw = px1 - px0, ph = py1 - py0;
+            if (pw <= 1e-4f || ph <= 1e-4f) return false;
+            return (ox1 - ox0) >= pw * 0.82f && (oy1 - oy0) >= ph * 0.82f;
         }
 
         static Vector2[] Apply(Func<Vector2, Vector2> map, Vector2[] pts)

@@ -53,6 +53,7 @@ namespace Kage
             public readonly bool near;
             public Arm arm;
             public Transform root, hang, pivot;
+            public AkariFans.Leaf leaf;
             public readonly Transform[] pleats = new Transform[AkariFans.Pleats];
             public readonly Transform[] guards = new Transform[2];
             public Vector2 hand, handVel;
@@ -405,7 +406,21 @@ namespace Kage
 
         public void Bound(PartDef part, MeshRenderer renderer)
         {
-            if (AkariFans.Parse(part.name, out _, out _, out _)) return;
+            if (AkariFans.Parse(part.name, out bool near, out var piece, out int index))
+            {
+                var lib = AkariAttackEffects.Library;
+                if (!lib || !lib.openFan || !lib.nearFan || !lib.farFan) return;
+                var fan = fans[near ? 1 : 0];
+                // Keep the painted outlines for the floor solver and both guard sockets for the tells.
+                if (piece is AkariFans.Piece.Pleat or AkariFans.Piece.Guard)
+                    renderer.gameObject.SetActive(false);
+                else if (piece == AkariFans.Piece.Pivot && index == 0)
+                {
+                    fan.leaf = new AkariFans.Leaf(renderer, lib, near);
+                    fan.leaf.Fold(fan.spread);
+                }
+                return;
+            }
             var layer = psb.Find(part.name);
             if (layer == null)
             {
@@ -828,6 +843,7 @@ namespace Kage
             float roll = Mathf.Abs(fan.roll) < .12f ? (fan.roll < 0f ? -.12f : .12f) : fan.roll;
             fan.root.SetLocalPositionAndRotation(pivotAt, Quaternion.Euler(0f, 0f, fan.drawn));
             fan.root.localScale = new Vector3(1f, roll, 1f);
+            fan.leaf?.Fold(fan.spread);
             float half = fan.spread * .5f, width = fan.spread / AkariFans.Pleats;
             float narrow = Mathf.Clamp(width / AkariFans.PleatWidth, .2f, 1.08f);
             for (int i = 0; i < fan.pleats.Length; i++)

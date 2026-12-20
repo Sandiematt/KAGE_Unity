@@ -88,13 +88,14 @@ namespace Kage.Tests
                 var rem = self.opponent;
                 var o = new FrameInput();
                 if (_cool > 0) _cool--;
-                bool comingDown = rem.state == FState.Land || (rem.state == FState.Air && !rem.Grounded && rem.Pos.y < 0.5f);
+                bool comingDown = rem.state == FState.Land || (rem.state == FState.Air && !rem.Grounded && rem.rb.linearVelocity.y < 0f && rem.Pos.y < 0.5f);
                 if (comingDown && _cool == 0 && Mathf.Abs(rem.Pos.x - self.Pos.x) < 1.6f)
                 {
                     o.p = true; _cool = 40; punishes++; _guarding = false;
                     return o;
                 }
-                bool guard = (rem.IsAttacking || rem.state == FState.Dash || rem.state == FState.Air) && Mathf.Abs(rem.Pos.x - self.Pos.x) < 2.6f;
+                // Hold through the single neutral frame between Rising Moon and take-off.
+                bool guard = (_guarding || rem.IsAttacking || rem.state == FState.Dash || rem.state == FState.Air) && Mathf.Abs(rem.Pos.x - self.Pos.x) < 2.6f;
                 o.guard = guard; o.guardPressed = guard && !_guarding;
                 _guarding = guard;
                 return o;
@@ -110,7 +111,9 @@ namespace Kage.Tests
             Assert.IsInstanceOf<YoungRemStyle>(FoeStyles.For(YoungRem.Id));
             var d = Fight(Stand(), -1.5f, 1.5f);
             Assert.IsInstanceOf<YoungRemStyle>(d.ai.Style, "the spar's Rem fights with it");
-            Assert.AreEqual(4, d.ai.Style.Rules.Count);
+            CollectionAssert.IsSubsetOf(new[] { YoungRemStyle.ThrustRule, YoungRemStyle.SplitRule, YoungRemStyle.DoubleRule,
+                YoungRemStyle.FeintRule, YoungRemStyle.RushRule, YoungRemStyle.HikiRule, YoungRemStyle.DiveRule, YoungRemStyle.ReceiveRule },
+                d.ai.Style.Rules.Select(r => r.name));
             Assert.IsFalse(FoeStyles.Has(KageCharacter.Id));
             Assert.IsFalse(FoeStyles.Has("young_kage"), "only Rem has one in the spar");
             Assert.IsFalse(FoeStyles.Has("order_footman"), "Act I's foes have none");
@@ -126,7 +129,7 @@ namespace Kage.Tests
                 Assert.IsNull(r.when, r.name + " asks the reader about nothing");
             }
             var d = Fight(Stand(), -1.5f, 1.5f);
-            // the defensive read stays the default: the shared AI answers Kage's blows as it does for any foe
+            // the style cannot read a blow without a live opponent
             Assert.AreEqual(BlowRead.Pass, style.ReadBlow(new StyleView(), d.kage.moves.Select(Btn.P, 0, 0, false, d.kage)));
         }
 
@@ -155,11 +158,11 @@ namespace Kage.Tests
         public void Close_in_he_throws_two_quick_light_cuts()
         {
             var d = Fight(Stand(), -0.5f, 0.5f);
-            Run(d, 400, () => d.Fired(YoungRemStyle.LightCutsRule) && d.moves.Contains("cross"));
+            Run(d, 400, () => d.Fired(YoungRemStyle.LightCutsRule) && d.moves.Contains("bokkenReturn"));
             Assert.IsTrue(d.Fired(YoungRemStyle.LightCutsRule), "the light cuts rule fired when Kage is close: " + d.Log());
-            int i = d.moves.IndexOf("jab");
+            int i = d.moves.IndexOf("bokkenWrist");
             Assert.GreaterOrEqual(i, 0, d.Log());
-            Assert.Greater(d.moves.LastIndexOf("cross"), i, "a jab into the cross: two cuts: " + d.Log());
+            Assert.Greater(d.moves.LastIndexOf("bokkenReturn"), i, "a wrist cut into the return: " + d.Log());
             Assert.IsFalse(d.Fired(YoungRemStyle.FormRule), "never the form from this close");
         }
 
@@ -193,6 +196,51 @@ namespace Kage.Tests
             Assert.Greater(d.ai.StyleDecisionsAsked, 0, "the style was asked");
             Assert.AreEqual(0, d.ai.StyleRulesFired, "and none of its rules fired");
             Assert.Less(d.rem.Pos.x, x0 - 0.2f, "the shared AI closes the distance on its own");
+        }
+
+        // This player alternates between pressing the attack and catching the answer.
+        // No direct state changes or injected hits. Both sides must actually meet a blade.
+        sealed class Rally : IInputSource
+        {
+            int _cool, _beat;
+            public void Sample() { }
+            public FrameInput Poll(Fighter self)
+            {
+                --_cool;
+                var rem = self.opponent;
+                float distance = Mathf.Abs(rem.Pos.x - self.Pos.x);
+                if (rem.IsAttacking && rem.moveFrame > 1 && distance < 1.6f) return new FrameInput { guard = true };
+                if (self.Busy || !self.Grounded) return default;
+                if (distance > 1.16f) return new FrameInput { dx = (int)self.facing };
+                if (_cool > 0) return default;
+                _cool = 18;
+                return (_beat++ % 5) switch
+                {
+                    0 => new FrameInput { p = true },
+                    1 => new FrameInput { s = true },
+                    2 => new FrameInput { x = true },
+                    3 => new FrameInput { s = true, dy = -1 },
+                    _ => new FrameInput { s = true, dx = (int)self.facing }
+                };
+            }
+        }
+
+        [Test]
+        public void The_brothers_can_trade_parries_and_Rem_returns_to_the_attack()
+        {
+            var d = Fight(new Rally(), -1.25f, 1.25f);
+            d.ai.level = .5f;
+            Run(d, 2700, () => d.kage.health <= .3f * d.kage.maxHealth || d.rem.health <= .3f * d.rem.maxHealth);
+            Assert.GreaterOrEqual(d.kage.ParriesMade, 3, d.Log());
+            Assert.GreaterOrEqual(d.rem.ParriesMade, 3, d.Log());
+            // The 13-frame pause can follow seven frames of perfect-parry hitstop.
+            // Count the frame Rem recognises the catch and the frame he presses attack.
+            const int replyWindow = 7 + 13 + 2;
+            var catches = d.events.Where(e => e.Type == CombatEventType.Parried && e.Target == d.rem);
+            int replies = catches.Count(c => d.events.Exists(e => e.Source == d.rem && e.Type == CombatEventType.MoveStarted &&
+                e.Frame > c.Frame && e.Frame <= c.Frame + replyWindow && e.MoveId.StartsWith("bokken")));
+            Assert.GreaterOrEqual(replies, 3, d.Log());
+            Assert.GreaterOrEqual(d.moves.Where(m => m.StartsWith("bokken")).Distinct().Count(), 4, d.Log());
         }
 
         // ================================================================ the lesson

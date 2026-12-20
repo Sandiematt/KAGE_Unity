@@ -92,9 +92,9 @@ namespace Kage
         public static readonly float[] PhaseDamage = { 1.36f, 1.48f, 1.6f, 1.7f };
 
         /// <summary>The phase palettes (base / highlight / dark, and the eye): the effects read them by her phase.</summary>
-        public static readonly Color[] PhaseBase = { KMath.Hex("#ff66b2"), KMath.Hex("#ff3d9a"), KMath.Hex("#ff1493"), KMath.Hex("#ff1493") };
-        public static readonly Color[] PhaseHigh = { KMath.Hex("#ffd6ea"), KMath.Hex("#ffc0e0"), KMath.Hex("#ff9ccd"), KMath.Hex("#ff9ccd") };
-        public static readonly Color[] PhaseDark = { KMath.Hex("#5a0a32"), KMath.Hex("#4a0626"), KMath.Hex("#2a0214"), KMath.Hex("#2a0214") };
+        public static readonly Color[] PhaseBase = { KMath.Hex("#F4A7C0"), KMath.Hex("#C8233F"), KMath.Hex("#8E1530"), KMath.Hex("#8E1530") };
+        public static readonly Color[] PhaseHigh = { KMath.Hex("#FF98AD"), KMath.Hex("#FF98AD"), KMath.Hex("#E91C55"), KMath.Hex("#E91C55") };
+        public static readonly Color[] PhaseDark = { KMath.Hex("#3A1530"), KMath.Hex("#3B0B18"), KMath.Hex("#10091D"), KMath.Hex("#10091D") };
         public static readonly Color[] PhaseEye = { KMath.Hex("#ffb3d9"), KMath.Hex("#ff5aa8"), KMath.Hex("#ff1f8e"), KMath.Hex("#ff1f8e") };
 
         /// <summary>Her boss phase (0 without phases; 3 is the Requiem).</summary>

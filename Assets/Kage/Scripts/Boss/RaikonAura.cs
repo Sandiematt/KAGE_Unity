@@ -54,11 +54,17 @@ namespace Kage
 
         GameObject _root;
         readonly List<MeshRenderer> _src = new(), _seen = new();
+        readonly List<Transform> _srcT = new();
+        readonly List<FlowField> _srcFlow = new();
+        readonly List<bool> _srcUsesSil = new();
         float _groundY;
         readonly List<MeshFilter> _srcMf = new();
         readonly List<MeshRenderer>[] _dst = { new(), new(), new() };
+        readonly List<Transform>[] _dstT = { new(), new(), new() };
         readonly List<MeshFilter>[] _dstMf = { new(), new(), new() };
+        readonly bool[] _layerOn = { true, true, true };
         readonly Material[] _mat = new Material[3];
+        MaterialPropertyBlock _mpb;
         Ribbon _tRim, _tBody, _tCore, _floor;
         int _builtOrder = int.MinValue;
         readonly List<Vector2> _pts = new(8);
@@ -102,7 +108,11 @@ namespace Kage
             if (_root == null)
             {
                 for (int l = 0; l < 3; l++) if (_mat[l] != null) Destroy(_mat[l]);           // a new Vfx: the old root went with the old one
-                foreach (var r in new[] { _tRim, _tBody, _tCore, _floor }) if (r != null && r.mesh != null) Destroy(r.mesh);
+                if (_tRim != null && _tRim.mesh != null) Destroy(_tRim.mesh);
+                if (_tBody != null && _tBody.mesh != null) Destroy(_tBody.mesh);
+                if (_tCore != null && _tCore.mesh != null) Destroy(_tCore.mesh);
+                if (_floor != null && _floor.mesh != null) Destroy(_floor.mesh);
+                _mpb ??= new MaterialPropertyBlock();
                 _root = new GameObject("RaikonAura");
                 _root.transform.SetParent(v.transform, false);
                 _tRim = new Ribbon("AuraTongueRim", _root.transform, MeshKit.Alpha, 0);
@@ -121,27 +131,33 @@ namespace Kage
             for (int l = 0; l < 3; l++)
             {
                 foreach (var r in _dst[l]) if (r != null) Destroy(r.gameObject);
-                _dst[l].Clear(); _dstMf[l].Clear();
+                _dst[l].Clear(); _dstT[l].Clear(); _dstMf[l].Clear();
+                _layerOn[l] = true;
             }
-            _src.Clear(); _srcMf.Clear(); _seen.Clear();
+            _src.Clear(); _srcT.Clear(); _srcMf.Clear(); _srcFlow.Clear(); _srcUsesSil.Clear(); _seen.Clear();
             foreach (var r in _f.rig.Renderers)
             {
                 _seen.Add(r);
-                if (r == null) continue;
+                if (r == null || _f.rig.IsEyeRenderer(r)) continue;
                 var mf = r.GetComponent<MeshFilter>();
                 if (mf == null || mf.sharedMesh == null) continue;
-                _src.Add(r); _srcMf.Add(mf);
+                var sil = _f.rig.SilhouetteMeshOf(r);
+                var flow = _f.rig.FlowOf(r);
+                bool usesSil = sil != null && !ReferenceEquals(sil, mf.sharedMesh);
+                _src.Add(r); _srcT.Add(r.transform); _srcMf.Add(mf); _srcFlow.Add(flow); _srcUsesSil.Add(usesSil);
                 for (int l = 0; l < 3; l++)
                 {
                     var go = new GameObject(r.name);
                     go.transform.SetParent(_root.transform, false);
                     var dmf = go.AddComponent<MeshFilter>();
-                    dmf.sharedMesh = mf.sharedMesh;
+                    dmf.sharedMesh = sil != null ? sil : mf.sharedMesh;
                     var dr = go.AddComponent<MeshRenderer>();
                     dr.sharedMaterial = _mat[l];
                     dr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                     dr.receiveShadows = false;
-                    _dst[l].Add(dr); _dstMf[l].Add(dmf);
+                    dr.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+                    dr.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+                    _dst[l].Add(dr); _dstT[l].Add(go.transform); _dstMf[l].Add(dmf);
                 }
             }
             _builtOrder = int.MinValue;
@@ -220,22 +236,44 @@ namespace Kage
             for (int l = 0; l < 3; l++)
             {
                 float a = Mathf.Clamp01(alpha[l]), k = LayerHdr[l];
-                _mat[l].SetVector("_Color", new Vector4(k, k, k, a));
                 bool on = a > 0.004f;
-                var dst = _dst[l]; var dmf = _dstMf[l];
+                var dst = _dst[l];
+                if (!on)
+                {
+                    if (_layerOn[l])
+                    {
+                        for (int j = 0; j < dst.Count; j++) if (dst[j] != null) dst[j].enabled = false;
+                        _layerOn[l] = false;
+                    }
+                    continue;
+                }
+                _layerOn[l] = true;
+                _mat[l].SetVector(MeshKit.PropColor, new Vector4(k, k, k, a));
+                var dmf = _dstMf[l]; var dstT = _dstT[l];
+                float sc = scale[l], ox = offset[l].x, oy = offset[l].y;
                 for (int j = 0; j < _src.Count && j < dst.Count; j++)
                 {
                     var s = _src[j]; var d = dst[j];
                     if (s == null || d == null) continue;
-                    bool show = on && s.enabled && s.gameObject.activeInHierarchy;
+                    bool show = s.enabled && s.gameObject.activeInHierarchy;
                     if (d.enabled != show) d.enabled = show;
                     if (!show) continue;
-                    var sm = _srcMf[j].sharedMesh;
-                    if (dmf[j].sharedMesh != sm) dmf[j].sharedMesh = sm;
-                    var st = s.transform;
-                    Vector2 p = st.position;
-                    d.transform.SetPositionAndRotation(new Vector3(c.x + (p.x - c.x) * scale[l] + offset[l].x, c.y + (p.y - c.y) * scale[l] + offset[l].y, st.position.z), st.rotation);
-                    d.transform.localScale = st.lossyScale * scale[l];
+                    if (!_srcUsesSil[j])
+                    {
+                        var sm = _srcMf[j].sharedMesh;
+                        if (dmf[j].sharedMesh != sm) dmf[j].sharedMesh = sm;
+                    }
+                    var flow = _srcFlow[j];
+                    if (flow != null && flow.IsGpu)
+                    {
+                        _mpb.Clear();
+                        flow.ApplyTo(_mpb);
+                        d.SetPropertyBlock(_mpb);
+                    }
+                    var st = _srcT[j];
+                    Vector3 p = st.position;
+                    dstT[j].SetPositionAndRotation(new Vector3(c.x + (p.x - c.x) * sc + ox, c.y + (p.y - c.y) * sc + oy, p.z), st.rotation);
+                    dstT[j].localScale = st.lossyScale * sc;
                 }
             }
 
@@ -331,7 +369,10 @@ namespace Kage
         {
             if (_root != null) Destroy(_root);
             for (int l = 0; l < 3; l++) if (_mat[l] != null) Destroy(_mat[l]);
-            foreach (var r in new[] { _tRim, _tBody, _tCore, _floor }) if (r != null && r.mesh != null) Destroy(r.mesh);
+            if (_tRim != null && _tRim.mesh != null) Destroy(_tRim.mesh);
+            if (_tBody != null && _tBody.mesh != null) Destroy(_tBody.mesh);
+            if (_tCore != null && _tCore.mesh != null) Destroy(_tCore.mesh);
+            if (_floor != null && _floor.mesh != null) Destroy(_floor.mesh);
         }
     }
 }

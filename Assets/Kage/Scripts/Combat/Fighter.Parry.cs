@@ -119,7 +119,8 @@ namespace Kage
             if (_parryAge < NoPress) _parryAge++;
             if (!press || _parryLock > 0) return;
             _parryAge = 0;
-            _parryLock = ParryT.lockoutFrames;
+            // A second press can catch the return of the brothers' double cut.
+            _parryLock = moves is BokkenMoves ? 12 : ParryT.lockoutFrames;
         }
 
         void ResetParry()
@@ -168,9 +169,11 @@ namespace Kage
             if (info.origin == HitOrigin.Melee) LastParryPosture = attacker.GetParried(this, info, sol);
             rig?.Impulse(new Vector2(-facing * 7.6f, 2.5f), 1.1f);
             attacker.rig?.Impulse(new Vector2(-attacker.facing * 5.2f, 1.9f), 1.1f);
-            GameFeel.Hitstop((isPlayer ? t.playerHitstopFrames : t.foeHitstopFrames) + (LegendaryArmed && LastParryPerfect ? (ReaperBlade ? 1 : 2) : 0));
+            bool wood = moves is BokkenMoves && attacker.moves is BokkenMoves && info.w.sword;
+            if (wood) GameFeel.Hitstop(LastParryPerfect ? 7 : 4);
+            else GameFeel.Hitstop((isPlayer ? t.playerHitstopFrames : t.foeHitstopFrames) + (LegendaryArmed && LastParryPerfect ? (ReaperBlade ? 1 : 2) : 0));
             NoteDefended();                                                // a parry opens the weapon's riposte (Fighter.Style.cs)
-            if (PresentsCombat) GameFeel.Shake(t.shake);
+            if (PresentsCombat) GameFeel.Shake(wood ? .14f : t.shake);
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
             Vector2 at = LastParryContact;
             Vector2 dir = sol.valid && sol.clashNormalWorld.sqrMagnitude > 0.5f ? sol.clashNormalWorld : new Vector2(facing, 0f);
@@ -179,6 +182,12 @@ namespace Kage
                 if (LegendaryArmed) LegendaryParry(at, dir);
                 rig.HitShake(-dir, 0.017f, 0.11f);
                 attacker.rig?.HitShake(dir, 0.021f, 0.11f);
+            }
+            if (wood)
+            {
+                if (!isPlayer) _answerTellLeft = t.answerTellWindow;
+                if (PresentsCombat) BokkenImpact.Play(this, at, dir, LastParryPerfect ? 1.2f : .85f);
+                return;
             }
             if (isPlayer)
             {
@@ -263,6 +272,17 @@ namespace Kage
             var tier = Tier;
             int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0);
             float share = t.PostureShareFor(tier);
+            // Brush the point aside and stay in reach. A last-instant catch buys
+            // a longer opening. Both use the solver's blade lock and recoil.
+            bool wood = moves is BokkenMoves && by.moves is BokkenMoves && info.w?.sword == true;
+            if (wood)
+            {
+                bool catchCut = by.move?.counterAnswer != null && by.state == FState.Attack;
+                bool perfect = !catchCut && by.LastParryPerfect;
+                // Keep the full aerial reel until the jump has come down.
+                if (Grounded) frames = perfect ? 21 : 13;
+                share = perfect ? .22f : .12f;
+            }
             if (_victim != null) ReleaseVictim(false);
             SetState(FState.Hitstun);
             _hurt = _hurtBody;
@@ -270,9 +290,9 @@ namespace Kage
             if (tier == CombatTier.Player && t.playerRecoverFrames > 0) _recoverAt = Mathf.Min(_stun, t.playerRecoverFrames);
             float away = Mathf.Sign(Pos.x - by.Pos.x);
             if (away == 0f) away = -facing;
-            Knock(new Vector2(KnockVelocity(new Vector2(away * t.pushback, 0f)).x, rb.linearVelocity.y));
+            Knock(new Vector2(KnockVelocity(new Vector2(away * (wood ? 1.25f : t.pushback), 0f)).x, rb.linearVelocity.y));
             rig.Squash(0.06f);
-            rig.Flash(Color.white, 0.5f, 10f);
+            rig.Flash(Color.white, wood ? .16f : .5f, 10f);
             float taken = AddPosture(PostureMax * share, true, new HitInfo { attacker = by, moveId = info.moveId, window = info.window, contact = breakContact });
             OpenToCounter(by, _stun);                                      // the parrier's next clean blow is a counter hit (Fighter.Counter.cs)
             return taken;
@@ -325,7 +345,7 @@ namespace Kage
             Vector2 hand = rig != null ? (Vector2)rig.World(B.HandF, Vector2.zero) : Pos + Vector2.up;
             Vfx.I?.Glint(hand, t.foeParryTint);
             KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.3f, "!", t.foeParryTint, 1.2f);
-            CombatAudio?.Play("def_answer_tell", SfxKind.Block);
+            if (moves is not BokkenMoves) CombatAudio?.Play("def_answer_tell", SfxKind.Block);
         }
 
         // ---- the cues ----

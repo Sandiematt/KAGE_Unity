@@ -843,10 +843,17 @@ namespace Kage
                 float tt = u * life;
                 if (tt > hold) go.transform.position = from + (Vector3)(by * KMath.Apply(Ease.OutExpo, Mathf.Clamp01((tt - hold) / Mathf.Max(0.01f, life - hold))));
                 float a = 0.72f + Random.Range(-0.12f, 0.08f);
-                _mpb.SetVector("_Color", new Vector4(1f, 1f, 1f, a));
-                _mpb.SetColor("_FlashColor", Color.Lerp(HotWhite, Crimson, 0.3f + 0.4f * u));
-                _mpb.SetFloat("_Flash", 0.85f);
-                foreach (var r in rs) if (r != null) r.SetPropertyBlock(_mpb);
+                var col = new Vector4(1f, 1f, 1f, a);
+                var flash = Color.Lerp(HotWhite, Crimson, 0.3f + 0.4f * u);
+                foreach (var r in rs)
+                {
+                    if (r == null) continue;
+                    r.GetPropertyBlock(_mpb);
+                    _mpb.SetVector(MeshKit.PropColor, col);
+                    _mpb.SetColor(MeshKit.PropFlashColor, flash);
+                    _mpb.SetFloat(MeshKit.PropFlash, 0.85f);
+                    r.SetPropertyBlock(_mpb);
+                }
             }
             public override void Kill()
             {

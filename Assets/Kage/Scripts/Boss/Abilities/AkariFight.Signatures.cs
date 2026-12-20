@@ -84,7 +84,10 @@ namespace Kage
             Reg(LotusBindId, LotusBind, 11f, 120, 880, 0.6f);      // the spec's 200 px near edge let a Kage who chases her never see it (2026-12-06)
             // style moves
             Reg(UtsusemiId, Utsusemi[0], 2.4f, 0, 380).move.variantFor = f => ByTier(Utsusemi, f);
-            Reg(UtsusemiEvadeId, UtsusemiEvade[0], 2.4f, 0, 380).move.variantFor = f => ByTier(UtsusemiEvade, f);
+            var slip = Reg(UtsusemiEvadeId, UtsusemiEvade[0], 2.4f, 0, 380);
+            slip.move.variantFor = f => ByTier(UtsusemiEvade, f);
+            slip.escapeAfterHits = 1;
+            slip.escapeIf = AkariStyle.CanSlipPressure;
             // the substitution is also her way out of a long string: the third blow in a row lands and leaves him the husk (Fighter.Ascendant.cs)
             var kawarimi = Reg(KawarimiId, Kawarimi[0], 6.5f, 0, 400);
             kawarimi.move.variantFor = f => ByTier(Kawarimi, f);
@@ -747,7 +750,10 @@ namespace Kage
 
         static MoveDef UtsusemiMove(string id, int tier, int tell)
         {
+            // The phase I evade skims past the follow-up launcher. She still shows the full
+            // exit glint, then loses protection before the cut and through its recovery.
             int pass = F(0.16), g = Glint(tier, 0.16f, 0.22f), cut = tell + pass + g;
+            int slipEnd = tell + pass + (id == UtsusemiEvadeId && tier == 0 ? 7 : 0);
             var m = new MoveDef(id, "Utsusemi", cut + 26)
                 .Key(Mathf.Max(1, tell), Crouch(0.06f).Fans2(0.16f, 0.86f, 110f, 0.1f, 0.82f, 70f), Ease.OutQuad)
                 .Key(tell + pass, Crouch(0.02f).Fans2(0.2f, 0.9f, 100f, -0.06f, 0.96f, 160f))
@@ -756,7 +762,7 @@ namespace Kage
                 .Key(cut + 8, Lunge(1f).Fans2(0.22f, 0.94f, 36f, 0.58f, 0.96f, -28f))
                 .Key(cut + 26, Ready(), Ease.InOutQuad)
                 .Step(tell, f => UtsusemiPass(f, pass))
-                .Invuln(tell, tell + pass).NoPush(tell, tell + pass)
+                .Invuln(tell, slipEnd).NoPush(tell, tell + pass)
                 .Hit(cut, cut + 4, Far, Dmg(8), HitLevel.Mid, new Vector2(1.6f, 0.2f), stun: 22, hitstop: 6, shake: 0.1f, radius: LightR)
                 .Cue(tell + pass, GlintCue).Cue(cut, CutCue)
                 .Fx(cut, cut + 6, FxKind.TrailBlade)

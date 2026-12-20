@@ -28,6 +28,13 @@ namespace Kage
         float _gustDeg, _t;
         Material _ownMat;
 
+        // PlayMode batched downpour: all drops of a layer in one dynamic mesh (1 draw call instead of 100–220)
+        Mesh _batchMesh;
+        Vector2[] _batchPos;
+        float[] _batchLen, _batchHw0, _batchHw1;
+        Vector3[] _batchVerts;
+        Rect _batchBox;
+
         /// <summary>The wind's current extra slant (degrees) of a downpour: it gusts, the same for every layer of rain at the same time.</summary>
         public float Gust => _gustDeg <= 0f ? 0f : GustAt(_t, _gustDeg);
 
@@ -37,10 +44,10 @@ namespace Kage
         /// <summary>The velocity (layer-local m/s) particle <paramref name="i"/> moves at.</summary>
         public Vector2 VelocityOf(int i) => _vel[i];
 
-        public int Count => _items?.Length ?? 0;
+        public int Count => _batchPos != null ? _batchPos.Length : (_items?.Length ?? 0);
 
         /// <summary>The box particle <paramref name="i"/> wraps round (layer-local).</summary>
-        public Rect BoxOf(int i) => _box[i];
+        public Rect BoxOf(int i) => _batchPos != null ? _batchBox : _box[i];
 
         static Rect DefaultBox => Rect.MinMaxRect(-HalfWidth, Bottom, HalfWidth, Top);
 
@@ -174,11 +181,16 @@ namespace Kage
             var fx = Make(layer, name, sway: 0f);
             fx._ownMat = new Material(MeshKit.Alpha) { name = name };
             fx._gustDeg = gustDeg;
-            var meshes = new Mesh[3];
-            for (int k = 0; k < 3; k++) meshes[k] = Streak(width, length * (0.7f + 0.3f * k), c, name + k);
             fx._ang = new float[count];
             fx._spd = new float[count];
             Rect b = box ?? DefaultBox;
+            if (Application.isPlaying)
+            {
+                fx.InitBatchedDownpour(count, c, slantDeg, spreadDeg, speed, length, width, order, seed, b);
+                return fx;
+            }
+            var meshes = new Mesh[3];
+            for (int k = 0; k < 3; k++) meshes[k] = Streak(width, length * (0.7f + 0.3f * k), c, name + k);
             fx.Init(count, seed, i =>
             {
                 float h = KMath.Hash(seed * 41 + i * 3);
@@ -188,6 +200,73 @@ namespace Kage
             }, order, fx._ownMat);
             fx.Steer();
             return fx;
+        }
+
+        void InitBatchedDownpour(int count, Color c, float slantDeg, float spreadDeg, float speed, float length, float width, int order, int seed, Rect b)
+        {
+            _batchBox = b;
+            _batchPos = new Vector2[count];
+            _batchLen = new float[count];
+            _batchHw0 = new float[count];
+            _batchHw1 = new float[count];
+            _vel = new Vector2[count];
+            _batchVerts = new Vector3[count * 4];
+            var cols = new Color[count * 4];
+            var tris = new int[count * 6];
+            Color head = MeshKit.L(c), tail = MeshKit.L(c.WithA(0f));
+            for (int i = 0; i < count; i++)
+            {
+                float h = KMath.Hash(seed * 41 + i * 3);
+                _ang[i] = slantDeg + spreadDeg * (2f * KMath.Hash(seed * 53 + i * 7) - 1f);
+                _spd[i] = speed * (0.8f + 0.4f * h);
+                float scale = 0.85f + 0.3f * KMath.Hash(seed * 59 + i);
+                _batchLen[i] = length * (0.7f + 0.3f * (i % 3)) * scale;
+                _batchHw0[i] = width * 0.5f * scale;
+                _batchHw1[i] = width * 0.15f * scale;
+                _batchPos[i] = new Vector2(Mathf.Lerp(b.xMin, b.xMax, KMath.Hash(seed * 7 + i * 3)), Mathf.Lerp(b.yMin, b.yMax, KMath.Hash(seed * 11 + i * 5)));
+                int v = i * 4, t = i * 6;
+                cols[v] = head; cols[v + 1] = head; cols[v + 2] = tail; cols[v + 3] = tail;
+                tris[t] = v; tris[t + 1] = v + 2; tris[t + 2] = v + 1;
+                tris[t + 3] = v; tris[t + 4] = v + 3; tris[t + 5] = v + 2;
+            }
+            _batchMesh = new Mesh { name = name + "_Batch" };
+            _batchMesh.MarkDynamic();
+            UpdateBatchedDownpour(0f);
+            _batchMesh.SetColors(cols);
+            _batchMesh.SetTriangles(tris, 0, calculateBounds: false);
+            float pad = length * 1.5f;
+            var bnd = new Bounds();
+            bnd.SetMinMax(new Vector3(b.xMin - pad, b.yMin - pad, -0.1f), new Vector3(b.xMax + pad, b.yMax + pad, 0.1f));
+            _batchMesh.bounds = bnd;
+            MeshKit.MakeRenderer("Drops", transform, _batchMesh, _ownMat, order);
+        }
+
+        void UpdateBatchedDownpour(float dt)
+        {
+            float g = Gust;
+            float xMin = _batchBox.xMin, xMax = _batchBox.xMax, yMin = _batchBox.yMin, yMax = _batchBox.yMax;
+            float bw = _batchBox.width, bh = _batchBox.height;
+            int n = _batchPos.Length;
+            for (int i = 0; i < n; i++)
+            {
+                float rad = (_ang[i] + g) * Mathf.Deg2Rad;
+                float sn = Mathf.Sin(rad), cs = Mathf.Cos(rad);
+                float vx = sn * _spd[i], vy = -cs * _spd[i];
+                _vel[i] = new Vector2(vx, vy);
+                float px = _batchPos[i].x + vx * dt;
+                float py = _batchPos[i].y + vy * dt;
+                if (py < yMin) py += bh; else if (py > yMax) py -= bh;
+                if (px > xMax) px -= bw; else if (px < xMin) px += bw;
+                _batchPos[i] = new Vector2(px, py);
+                float len = _batchLen[i], hw0 = _batchHw0[i], hw1 = _batchHw1[i];
+                float tx = px - sn * len, ty = py + cs * len;
+                int v = i * 4;
+                _batchVerts[v] = new Vector3(px - cs * hw0, py - sn * hw0, 0f);
+                _batchVerts[v + 1] = new Vector3(px + cs * hw0, py + sn * hw0, 0f);
+                _batchVerts[v + 2] = new Vector3(tx + cs * hw1, ty + sn * hw1, 0f);
+                _batchVerts[v + 3] = new Vector3(tx - cs * hw1, ty - sn * hw1, 0f);
+            }
+            _batchMesh.SetVertices(_batchVerts);
         }
 
         /// <summary>Lights a downpour with a flash: 0 its own colour, 1 lit bright (HDR) by lightning. Nothing for other weather.</summary>
@@ -229,6 +308,7 @@ namespace Kage
 
         void OnDestroy()
         {
+            if (_batchMesh != null) MeshKit.DestroySafe(_batchMesh);
             if (_ownMat == null) return;
             if (Application.isPlaying) Destroy(_ownMat); else DestroyImmediate(_ownMat);
         }
@@ -271,7 +351,14 @@ namespace Kage
 
         public void Tick(float dt)
         {
-            if (_items == null || dt <= 0f) return;
+            if (dt <= 0f) return;
+            if (_batchPos != null)
+            {
+                _t += dt;
+                UpdateBatchedDownpour(dt);
+                return;
+            }
+            if (_items == null) return;
             _t += dt;
             if (_ang != null) Steer();
             for (int i = 0; i < _items.Length; i++)

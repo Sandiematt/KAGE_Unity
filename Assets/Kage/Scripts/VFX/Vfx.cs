@@ -10,13 +10,26 @@ namespace Kage
     /// eased particle travel (fast then hanging), and screen feedback (hit-stop, shake, flash).
     /// Contact flashes and sparks run on unscaled time so they bloom during hit-stop.
     /// </summary>
+    [DefaultExecutionOrder(300)]
     public partial class Vfx : MonoBehaviour
     {
         public static Vfx I;
         ParticleSystem _sparks, _dust, _embers, _motes;
         readonly List<Fx> _live = new();
         readonly Dictionary<int, Material> _hdrAdd = new();
+        readonly Dictionary<(Material mat, int order), DynBatch> _dynBatches = new();
+        readonly List<DynBatch> _dynBatchList = new();
+        readonly Stack<(GameObject go, MeshFilter mf, MeshRenderer r)> _starPool = new();
+        bool _destroying;
+        const int MaxStarPool = 24;
         public const int Order = 4000;
+
+        sealed class DynBatch
+        {
+            public Ribbon rib;
+            public readonly List<DynFx> items = new();
+            public bool hadGeo;
+        }
 
         abstract class Fx
         {
@@ -29,10 +42,11 @@ namespace Kage
 
         public Material AddHDR(float k)
         {
-            int key = Mathf.RoundToInt(k * 100f);
+            int key = Mathf.Max(0, Mathf.RoundToInt(k * 10f));
             if (_hdrAdd.TryGetValue(key, out var m) && m != null) return m;
-            m = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage AddHDR " + k, null);
-            m.SetVector(MeshKit.PropColor, new Vector4(k, k, k, 1f));
+            float q = key * 0.1f;
+            m = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, UnityEngine.Rendering.BlendMode.One, "Kage AddHDR " + q, null);
+            m.SetVector(MeshKit.PropColor, new Vector4(q, q, q, 1f));
             _hdrAdd[key] = m;
             return m;
         }
@@ -125,6 +139,57 @@ namespace Kage
                 if (f.t >= f.life) { f.Kill(); _live.RemoveAt(i); continue; }
                 f.Tick(f.t / f.life);
             }
+            // Advance batched dynamic ribbon clocks; geometry is rebuilt once per (material, order) bucket in LateUpdate
+            // after RaikonAura / RaikonSkyStorm / ThunderCloud have spawned any new bolts for this frame.
+            for (int b = 0; b < _dynBatchList.Count; b++)
+            {
+                var items = _dynBatchList[b].items;
+                for (int i = items.Count - 1; i >= 0; i--)
+                {
+                    var fx = items[i];
+                    if (fx.spawnFrame == Time.frameCount) continue;
+                    fx.t += fx.unscaled ? ud : dt;
+                    if (fx.t >= fx.life) items.RemoveAt(i);
+                }
+            }
+        }
+
+        void LateUpdate() => FlushDynBatches();
+
+        void FlushDynBatches()
+        {
+            // Iterate up to current batch count; if a callback spawns into a new bucket, flush that too.
+            for (int b = 0; b < _dynBatchList.Count; b++)
+            {
+                var batch = _dynBatchList[b];
+                var items = batch.items;
+                if (items.Count == 0)
+                {
+                    if (batch.hadGeo)
+                    {
+                        batch.rib.Begin();
+                        batch.rib.End();
+                        batch.rib.renderer.enabled = false;
+                        batch.hadGeo = false;
+                    }
+                    continue;
+                }
+                batch.rib.Begin();
+                for (int i = 0; i < items.Count; i++)
+                {
+                    var fx = items[i];
+                    if (fx.t >= fx.life) continue;
+                    batch.rib.Break();
+                    fx.build(batch.rib, fx.t / fx.life);
+                }
+                batch.rib.End();
+                bool has = batch.rib.Count > 0;
+                if (batch.rib.renderer.enabled != has) batch.rib.renderer.enabled = has;
+                batch.hadGeo = has;
+                // Drop any items that marked themselves finished during build (e.g. Track / AkariOwned)
+                for (int i = items.Count - 1; i >= 0; i--)
+                    if (items[i].t >= items[i].life) items.RemoveAt(i);
+            }
         }
 
         // =========================================================================================
@@ -133,7 +198,7 @@ namespace Kage
         static MaterialPropertyBlock _sharedMpb;
         class StarFx : Fx
         {
-            public MeshRenderer r; public float size, spin;
+            public Vfx owner; public MeshFilter mf; public MeshRenderer r; public float size, spin;
             public override void Tick(float u)
             {
                 float pop = u < 0.25f ? KMath.Apply(Ease.OutExpo, u / 0.25f) : 1f;
@@ -145,44 +210,91 @@ namespace Kage
                 mpb.SetVector(MeshKit.PropColor, new Vector4(3f, 3f, 3f, a));
                 r.SetPropertyBlock(mpb);
             }
+            public override void Kill()
+            {
+                if (owner != null && !owner._destroying && go != null && r != null && owner._starPool.Count < MaxStarPool)
+                {
+                    r.enabled = false;
+                    owner._starPool.Push((go, mf, r));
+                    go = null;
+                    return;
+                }
+                base.Kill();
+            }
         }
 
         StarFx Star(Vector2 p, float size, Color core, Color tip, float life, int points, bool unscaled, int order, float aspect = 1f)
         {
-            var go = new GameObject("Flash");
-            go.transform.SetParent(transform, false);
-            go.transform.position = p;
-            go.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
             var mesh = MeshKit.StarShared(points, 1f, 0.22f * aspect, core, tip.WithA(0f));
-            var r = MeshKit.MakeRenderer("FlashMesh", go.transform, mesh, MeshKit.Additive, order);
-            var fx = new StarFx { go = go, r = r, size = size, life = life, unscaled = unscaled, spin = Random.Range(-90f, 90f) };
+            GameObject go; MeshFilter mf; MeshRenderer r;
+            if (_starPool.Count > 0)
+            {
+                (go, mf, r) = _starPool.Pop();
+                if (go == null || r == null)
+                {
+                    go = new GameObject("Flash");
+                    go.transform.SetParent(transform, false);
+                    r = MeshKit.MakeRenderer("FlashMesh", go.transform, mesh, MeshKit.Additive, order);
+                    mf = r.GetComponent<MeshFilter>();
+                }
+                else
+                {
+                    mf.sharedMesh = mesh;
+                    r.sortingOrder = order;
+                    r.enabled = true;
+                }
+            }
+            else
+            {
+                go = new GameObject("Flash");
+                go.transform.SetParent(transform, false);
+                r = MeshKit.MakeRenderer("FlashMesh", go.transform, mesh, MeshKit.Additive, order);
+                mf = r.GetComponent<MeshFilter>();
+            }
+            go.transform.SetPositionAndRotation(p, Quaternion.Euler(0, 0, Random.Range(0f, 360f)));
+            var fx = new StarFx { owner = this, go = go, mf = mf, r = r, size = size, life = life, unscaled = unscaled, spin = Random.Range(-90f, 90f) };
             _live.Add(fx);
             fx.Tick(0f);
             return fx;
         }
 
-        /// <summary>Dynamic-mesh effect: a callback rebuilds a ribbon every frame.</summary>
+        /// <summary>Dynamic-mesh effect: batched with all active effects sharing the same (material, sortingOrder) ribbon.</summary>
         class DynFx : Fx
         {
-            public Ribbon rib;
             public System.Action<Ribbon, float> build;
-            public override void Tick(float u)
-            {
-                rib.Begin();
-                build(rib, u);
-                rib.End();
-            }
+            public int spawnFrame;
+            /// <summary>The name it was made with: batched effects share a ribbon, so tests and review renders find each one by this.</summary>
+            public string name;
+            public override void Tick(float u) { }
         }
 
         DynFx Dyn(string name, Material mat, int order, float life, bool unscaled, System.Action<Ribbon, float> build)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(transform, false);
-            var rib = new Ribbon(name, go.transform, mat, order);
-            go.AddComponent<MeshOwner>().meshes.Add(rib.mesh);
-            var fx = new DynFx { go = go, rib = rib, build = build, life = life, unscaled = unscaled };
-            _live.Add(fx);
-            fx.Tick(0f);
+            var key = (mat, order);
+            if (!_dynBatches.TryGetValue(key, out var batch))
+            {
+                batch = new DynBatch { rib = new Ribbon($"VfxBatch_{order}_{(mat != null ? mat.name : "none")}", transform, mat, order) };
+                batch.rib.renderer.enabled = false;
+                _dynBatches[key] = batch;
+                _dynBatchList.Add(batch);
+            }
+            var fx = new DynFx { build = build, life = life, unscaled = unscaled, spawnFrame = Time.frameCount, name = name };
+            batch.items.Add(fx);
+            if (!Application.isPlaying)
+            {
+                batch.rib.Begin();
+                for (int i = 0; i < batch.items.Count; i++)
+                {
+                    var it = batch.items[i];
+                    if (it.t >= it.life) continue;
+                    batch.rib.Break();
+                    it.build(batch.rib, it.t / it.life);
+                }
+                batch.rib.End();
+                bool has = batch.rib.Count > 0;
+                batch.rib.renderer.enabled = has;
+                batch.hadGeo = has;
+            }
             return fx;
         }
 
@@ -370,13 +482,13 @@ namespace Kage
         }
 
         /// <summary>A fading flat snapshot of <paramref name="rig"/>, moved by <paramref name="offset"/> (metres; the perfect dodge's trail).</summary>
-        public void Ghost(FighterRig rig, Color tint, float life, Vector2 offset = default)
+        public void Ghost(FighterRig rig, Color tint, float life, Vector2 offset = default, float opacity = .55f, float flashStrength = 1f)
         {
-            var root = rig.Snapshot(tint, rig.baseOrder - 40);
+            var root = rig.Snapshot(tint, rig.baseOrder - 40, silhouette: true);
             root.transform.SetParent(transform, true);
             if (offset != Vector2.zero) root.transform.position += (Vector3)offset;
             var rs = root.GetComponentsInChildren<MeshRenderer>();
-            var fx = new GhostFx { go = root, rs = rs, tint = tint, life = life };
+            var fx = new GhostFx { go = root, rs = rs, tint = tint, life = life, opacity = opacity, flashStrength = flashStrength };
             _live.Add(fx);
             fx.Tick(0f);
         }
@@ -384,14 +496,22 @@ namespace Kage
         class GhostFx : Fx
         {
             public MeshRenderer[] rs; public Color tint;
+            public float opacity = .55f, flashStrength = 1f;
             readonly MaterialPropertyBlock _mpb = new();
             public override void Tick(float u)
             {
-                float a = 0.55f * (1f - KMath.Apply(Ease.OutQuad, u));
-                _mpb.SetVector("_Color", new Vector4(1f, 1f, 1f, a));
-                _mpb.SetColor("_FlashColor", Color.Lerp(tint, Color.black, 0.35f + 0.4f * u));
-                _mpb.SetFloat("_Flash", 1f);
-                foreach (var r in rs) if (r != null) r.SetPropertyBlock(_mpb);
+                float a = opacity * (1f - KMath.Apply(Ease.OutQuad, u));
+                var col = new Vector4(1f, 1f, 1f, a);
+                var flash = Color.Lerp(tint, Color.black, 0.35f + 0.4f * u);
+                foreach (var r in rs)
+                {
+                    if (r == null) continue;
+                    r.GetPropertyBlock(_mpb);
+                    _mpb.SetVector(MeshKit.PropColor, col);
+                    _mpb.SetColor(MeshKit.PropFlashColor, flash);
+                    _mpb.SetFloat(MeshKit.PropFlash, flashStrength);
+                    r.SetPropertyBlock(_mpb);
+                }
                 go.transform.position += new Vector3(0f, Time.deltaTime * 0.15f, 0f);
             }
         }
@@ -475,8 +595,27 @@ namespace Kage
 
         void OnDestroy()
         {
+            _destroying = true;
             foreach (var f in _live) f.Kill();
             _live.Clear();
+            for (int i = 0; i < _dynBatchList.Count; i++)
+            {
+                var r = _dynBatchList[i].rib;
+                if (r != null)
+                {
+                    if (r.mesh != null) MeshKit.DestroySafe(r.mesh);
+                    if (r.renderer != null) MeshKit.DestroySafe(r.renderer.gameObject);
+                }
+            }
+            _dynBatchList.Clear();
+            _dynBatches.Clear();
+            while (_starPool.Count > 0)
+            {
+                var (go, _, _) = _starPool.Pop();
+                if (go != null) MeshKit.DestroySafe(go);
+            }
+            foreach (var m in _hdrAdd.Values) if (m != null) MeshKit.DestroySafe(m);
+            _hdrAdd.Clear();
             if (I == this) I = null;
         }
     }

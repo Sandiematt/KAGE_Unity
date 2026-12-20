@@ -9,7 +9,7 @@ namespace Kage.Tests
     /// The Interlude spar as fought (SAN-158): young Kage against Young Rem in a <see cref="FightFormat.Spar"/> session, headless on a manual
     /// clock (<see cref="FightBuilder"/>, as <see cref="CombatFlowTests"/>). Nobody is knocked out: blows stop at the interrupt threshold,
     /// and the round is interrupted with no winner when either side reaches it, or when the 45 s clock runs out. The stage is cleared all
-    /// the same. Young Kage ignores the save's loadout; Young Rem cuts with Kage's katana moves at his faster rate.
+    /// the same. Young Kage ignores the save's loadout; Young Rem runs the shared practice form at his faster rate.
     /// </summary>
     public class InterludeSparFightTests
     {
@@ -203,7 +203,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Young_Rem_cuts_with_Kages_katana_moves_at_his_faster_rate()
+        public void Young_Rem_cuts_with_Kages_bokken_moves_at_his_faster_rate()
         {
             var s = Begin();
             Assert.AreEqual(WeaponFamilies.Katana, s.rem.Character.family);
@@ -212,10 +212,68 @@ namespace Kage.Tests
             Assert.Greater(s.rem.PlaybackRate, s.kage.PlaybackRate, "his cuts play faster than young Kage's");
             Assert.Less(s.rem.Character.bodyScale, 1f, "a smaller build");
             Assert.AreEqual(YoungRem.Id, s.rem.Character.partSet);
-            var jab = s.rem.moves.Select(Btn.P, 0, 0, false, s.rem);
-            var kageJab = s.kage.moves.Select(Btn.P, 0, 0, false, s.kage);
-            Assert.IsNotNull(jab);
-            Assert.AreEqual(kageJab.id, jab.id, "the same katana move set as young Kage");
+            Assert.IsInstanceOf<BokkenMoves>(s.kage.moves);
+            Assert.AreSame(s.kage.moves, s.rem.moves);
+            var wrist = s.rem.moves.Select(Btn.P, 0, 0, false, s.rem);
+            var shin = s.kage.moves.Select(Btn.S, 0, -1, false, s.kage);
+            Assert.IsTrue(wrist.hits[0].sword && wrist.chain[Btn.P].hits[0].sword);
+            Assert.AreEqual(HitLevel.Low, shin.hits[0].level);
+            Assert.AreEqual(HitLevel.Overhead, shin.chain[Btn.S].hits[0].level);
+            Assert.AreEqual(2, s.rem.moves.Select(Btn.X, 0, 0, false, s.rem).hits.Count);
+            var katana = s.ctx.MoveSets.Get(WeaponFamilies.Katana);
+            Assert.AreEqual("jab", katana.Select(Btn.P, 0, 0, false, s.kage).id, "the normal family stays unchanged");
+        }
+
+        Spar Exchange(ScriptedInput kage, ScriptedInput rem)
+        {
+            var s = Begin();
+            s.kage.input = kage;
+            s.rem.input = rem;
+            s.kage.ResetForRound(-.48f, 1f); s.kage.BeginFight();
+            s.rem.ResetForRound(.48f, -1f); s.rem.BeginFight();
+            return s;
+        }
+
+        [Test]
+        public void The_brothers_leave_room_for_the_blades_between_them()
+        {
+            var s = Exchange(new ScriptedInput().Add(40), new ScriptedInput().Add(40));
+            Step(s, () => false, 18);
+            Assert.GreaterOrEqual(s.rem.Pos.x - s.kage.Pos.x, .99f, "the spar's live colliders");
+            s.kage.rb.position = new Vector2(-.31f, 0f);
+            s.rem.rb.position = new Vector2(.31f, 0f);
+            FightLoop.Pushbox(s.kage, s.rem);
+            Assert.GreaterOrEqual(s.rem.rb.position.x - s.kage.rb.position.x, 1f);
+            Assert.AreEqual(0f, s.rem.rb.position.x + s.kage.rb.position.x, .001f);
+        }
+
+        [Test]
+        public void A_held_guard_can_release_and_deflect_the_second_crossing_cut()
+        {
+            var s = Exchange(new ScriptedInput().Add(24, buttons:"G").Add(2).Add(16, buttons:"G"),
+                new ScriptedInput().Add(14).Add(1, buttons:"X"));
+            Step(s, () => Count(s, CombatEventType.Blocked) > 0, 30);
+            Assert.AreEqual(1, Count(s, CombatEventType.Blocked));
+            Assert.AreEqual(DynamicParryController.Role.Defender, s.kage.ParryController.Mode);
+            Assert.AreEqual(0, s.kage.ParriesMade);
+            Step(s, () => s.kage.ParriesMade > 0, 30);
+            Assert.AreEqual(1, s.kage.ParriesMade);
+            Assert.IsTrue(s.kage.LastParrySolution.valid);
+            Assert.AreEqual(0, Count(s, CombatEventType.Hit));
+            Assert.AreEqual(DynamicParryController.Role.Attacker, s.rem.ParryController.Mode);
+        }
+
+        [Test]
+        public void Back_and_weapon_turn_a_frontal_cut_into_a_return_without_teleporting()
+        {
+            var s = Exchange(new ScriptedInput().Add(1, fwd:-1, buttons:"S"), new ScriptedInput().Add(1, buttons:"P"));
+            Step(s, () => Count(s, CombatEventType.Countered) > 0, 22);
+            Assert.AreEqual(1, Count(s, CombatEventType.Countered));
+            Assert.AreEqual("bokkenReturn", s.kage.move?.id);
+            Assert.Less(s.kage.Pos.x, s.rem.Pos.x);
+            Step(s, () => Count(s, CombatEventType.Hit) > 0, 22);
+            Assert.Less(s.rem.health, s.rem.maxHealth);
+            Assert.AreEqual(s.kage.maxHealth, s.kage.health);
         }
     }
 }

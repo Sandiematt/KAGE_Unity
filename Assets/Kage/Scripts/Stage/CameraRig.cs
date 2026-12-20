@@ -32,6 +32,18 @@ namespace Kage
         float _size = 2.3f;
         float _look;
         Vector2 _pos = new(0f, 1.4f);
+        Fighter _crossing;
+        MoveDef _crossingMove;
+        int _crossingEnd;
+
+        // Hold the target near centre while an attacker repeatedly changes sides.
+        // The normal duel camera resumes on the first frame of an interruption.
+        internal void FrameCrossing(Fighter attacker, int through)
+        {
+            _crossing = attacker;
+            _crossingMove = attacker.move;
+            _crossingEnd = through;
+        }
 
         struct Layer { public Transform t; public float factor; public float baseX; public float baseY; public float yFactor; }
         readonly List<Layer> _layers = new();
@@ -84,6 +96,15 @@ namespace Kage
             float cx = (minX + maxX) * 0.5f;
             if (group && n == 1) cx += _look;          // nobody to fight: look down the road
             float cy = size * 0.64f + Mathf.Max(0f, maxY - 1.6f) * 0.35f;
+            if (_crossing != null && _crossing.IsAttacking && _crossing.move == _crossingMove &&
+                _crossing.moveFrame <= _crossingEnd && _crossing.opponent != null)
+            {
+                size = Mathf.Max(size, 2.68f);
+                float room = Mathf.Max(0f, size * aspect - 1.24f - spread * .5f);
+                cx = Mathf.MoveTowards(cx, _crossing.opponent.Pos.x, room);
+                cy = Mathf.Max(cy, 1.86f);
+            }
+            else { _crossing = null; _crossingMove = null; }
             float half = size * aspect;
             cx = ClampX(cx, half);
             center = new Vector2(cx, cy);

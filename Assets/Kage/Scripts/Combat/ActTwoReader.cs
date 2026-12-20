@@ -48,15 +48,14 @@ namespace Kage
         public bool NewBlow { get; private set; }
 
         /// <summary>The attacks Kage started in the last <see cref="WindowFrames"/>.</summary>
-        public int Mash
+        public int Mash => AttacksWithin(WindowFrames);
+
+        /// <summary>Distinct attack starts in the last few ticks, up to the retained mash window.</summary>
+        public int AttacksWithin(int frames)
         {
-            get
-            {
-                int n = 0;
-                int window = WindowFrames;
-                foreach (int f in _starts) if (_now - f < window) n++;
-                return n;
-            }
+            int n = 0;
+            foreach (int f in _starts) if (_now - f < frames) n++;
+            return n;
         }
 
         /// <summary>Kage is mashing (<see cref="Mash"/> at least <see cref="Mashing"/>).</summary>

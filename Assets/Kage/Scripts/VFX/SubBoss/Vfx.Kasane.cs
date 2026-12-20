@@ -75,6 +75,20 @@ namespace Kage
                     ring.Add(At(to));
                     float ra = 0.32f * (0.5f + 0.5f * wind) * (1f - Mathf.Clamp01((t - release) / 4f));
                     TaperedPath(rib, ring, 0.011f, KasaneWeightGlow.WithA(ra), 0.35f);
+                    float mint = wind * (1f - Mathf.Clamp01((t - closeAt) / 3f));
+                    KasaneDie(rib, frame.ToWorld(handRoot), 0.58f * reach * wind, 135f * wind, mint * 0.46f);
+                    // the count (signature pass): a bead clicks onto the circle each fifth of the windup, the fifth as it closes
+                    float beadA = 1f - Mathf.Clamp01((t - release) / 4f);
+                    for (int b = 0; b < 5; b++)
+                    {
+                        float at = orbitFrom + (b + 1) / 5f * (closeAt - orbitFrom);
+                        if (t < at) break;
+                        float pop = Mathf.Clamp01((t - at) / 3f), sz = 0.019f * (1f + 0.7f * Mathf.Sin(pop * Mathf.PI));
+                        Vector2 bp = At(at);
+                        SoftBlob(rib, bp, sz, sz, KasaneWeightGlow.WithA(0.8f * beadA), 0.75f, 10);
+                        SoftBlob(rib, bp, sz * 0.4f, sz * 0.4f, KasaneWeightCore.WithA(0.8f * beadA), 0.7f, 8);
+                        if (pop < 1f) GlintShape(rib, bp, 0.07f * (1f - pop), 0f, KasaneWeightCore.WithA((1f - pop) * beadA), KasaneWeightGlow.WithA(0f));
+                    }
                 }
 
                 // the streak: its path back from the weight, at most 3.5 frames and StreakLength metres (the throw flies 2 m in a frame)
@@ -117,6 +131,8 @@ namespace Kage
             KasaneLedgerStamp(f != null ? f.opponent : null, pos, f, m, cut - 6);
             if (f == null || f.rig == null || m == null || m.hits.Count == 0) return;
             BladeHoldArc(f, m, 3, cut - 3, cut + 3, KasaneSickle, KasaneSickleCore, 0.006f, 0.05f, 2.3f, 0.16f, 120f);
+            KasaneChainLock(f, cut);
+            KasaneScythes(f, true);
         }
 
         /// <summary>
@@ -172,7 +188,11 @@ namespace Kage
         // =========================================================================================== the sickle's other cuts, Ledger Step
 
         /// <summary>One thin pink arc with a hot core on the sickle (not the chain) for each blow of his current move.</summary>
-        public void KasaneSickleCuts(Fighter f) => CutArcs(f, KasaneSickle.WithA(0.75f), KasaneSickleCore.WithA(0.9f), 0.04f, 2.1f, 110f);
+        public void KasaneSickleCuts(Fighter f)
+        {
+            CutArcs(f, KasaneSickle.WithA(0.75f), KasaneSickleCore.WithA(0.9f), 0.04f, 2.1f, 110f);
+            KasaneScythes(f);
+        }
 
         /// <summary>
         /// Ledger Fang: the sickle glints twice before the cuts, as his tip describes (centred on cut−10 and cut−4, the second a little larger), then one
@@ -186,6 +206,7 @@ namespace Kage
             BladeGlint(f, m, cut - 12, cut - 8, 0.13f, KasaneSickle.WithA(0.8f), KasaneSickleCore, false, "KasaneFangGlint");
             BladeGlint(f, m, cut - 6, cut - 2, 0.15f, KasaneSickle.WithA(0.85f), KasaneSickleCore, false, "KasaneFangGlint");
             KasaneSickleCuts(f);
+            KasaneLedgerRules(f);
         }
 
         /// <summary>Ledger Step leaves, and again where he reappears: a small curl of ink smoke at his feet with one rose-gold ember.</summary>
@@ -202,6 +223,9 @@ namespace Kage
         {
             Vector2 d = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
             MotifGlint(p, heavy ? 0.2f : 0.15f, KasaneWeightGlow.WithA(0.8f), KasaneSickleCore, heavy ? 0.12f : 0.1f);
+            if (heavy)
+                Dyn("KasaneGoldStrike", AddHDR(1.8f), Order + 53, 0.3f, true, (rib, u) =>
+                    KasaneDie(rib, p, 0.65f * KMath.Apply(Ease.OutExpo, u), 85f * u, 1f - u * u));
             float ang = KMath.Ang(d);
             for (int i = 0; i < (heavy ? 6 : 4); i++)
                 Spark(p, KMath.Dir(ang + Random.Range(-45f, 45f)) * Random.Range(3f, 6.5f), KasaneWeightGlow.WithA(0.5f), 0.02f, Random.Range(0.16f, 0.26f));
@@ -228,25 +252,42 @@ namespace Kage
             Embers(fundo, new Vector2(Random.Range(-0.1f, 0.1f), Random.Range(0.25f, 0.45f)), KasaneWeightGlow.WithA(0.7f), 0.026f, 0.45f);
         }
 
-        /// <summary>Balanced Accounts begins: a glint on the weight and one rose-gold ring off his chest.</summary>
+        /// <summary>Balanced Accounts begins: a glint on the weight, one rose-gold ring off his chest, and the balance over his head settling level.</summary>
         public void KasanePhaseBurst(Fighter f)
         {
             var chain = ChainVisual.LineOf(f.rig);
             Vector2 fundo = chain != null ? chain.WeightWorld : f.rig.World(B.HandN, Vector2.zero);
             MotifGlint(fundo, 0.24f, KasaneWeightGlow.WithA(0.9f), KasaneWeightCore, 0.26f, 2.4f);
             Ring(f.Pos + Vector2.up * 1.05f, 0.1f, 1f, 0.035f, KasaneWeightGlow.WithA(0.8f), 0.34f, false, 1f, 1.4f);
+            KasaneBalanceBeam(f);
+            KasaneVault(f);
         }
     }
 
-    /// <summary>Kasane's combat look: small rose-gold glints and iron sparks. His moves open no trail window; the weight and the sickle draw their own.</summary>
+    /// <summary>
+    /// Kasane's combat look: small rose-gold glints and iron sparks; the weight's blows and his heavy or critical ones also spill mon coins (the
+    /// signature pass). His moves open no trail window; the weight and the sickle draw their own.
+    /// </summary>
     public sealed class KasaneLook : CombatLook
     {
         public override bool Hit(Fighter a, Vector2 p, Vector2 dir, HitWindow w, bool crit)
         {
             var v = Vfx.I;
             if (v == null) return false;
-            v.KasaneIronHit(p, dir, w.heavy || w.knockdown || crit);
+            bool heavy = w.heavy || w.knockdown || crit;
+            v.KasaneIronHit(p, dir, heavy);
+            int coins = CoinsFor(a, heavy);
+            if (coins > 0) v.KasaneCoinSpill(p, dir, coins, a != null && a.rig != null ? a.rig.groundY : p.y - 1.1f);
             return true;
+        }
+
+        /// <summary>How many coins a landed blow spills: six for the full Ledger Chain's weight, four for the flick's, three for a heavy or critical blow.</summary>
+        public static int CoinsFor(Fighter a, bool heavy)
+        {
+            string id = a != null && a.move != null ? a.move.id : null;
+            if (id == KasaneAbilities.Chain) return 6;
+            if (id == KasaneAbilities.Flick) return 4;
+            return heavy ? 3 : 0;
         }
 
         public override bool Block(Fighter a, Vector2 p, Vector2 dir, HitWindow w)

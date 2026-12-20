@@ -168,7 +168,7 @@ namespace Kage
             Vector2 pa = a.rb.position, pb = b.rb.position;
             if (Mathf.Abs(pa.y - pb.y) > 1.1f) return;
             float dx = pb.x - pa.x;
-            const float min = 0.72f;
+            float min = Fighter.PushDistance(a, b);
             if (Mathf.Abs(dx) >= min) return;
             float dir = Mathf.Abs(dx) < 0.001f ? a.facing : Mathf.Sign(dx);
             float overlap = min - Mathf.Abs(dx);

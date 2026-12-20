@@ -13,17 +13,11 @@ namespace Kage
         public static readonly Color AkariPetal = KMath.Hex("#F57DB0");    // sakura petals
         public static readonly Color AkariPetalDeep = KMath.Hex("#D2215B");
 
-        ParticleSystem _petals;
-
-        /// <summary>Soft petals that drift: stretched along their flight, slowed by the air, falling slowly.</summary>
-        ParticleSystem Petals => _petals != null ? _petals
-            : (_petals = MakePS("Petals", MeshKit.SoftAlpha, Order + 33, false, ParticleSystemRenderMode.Stretch, drag: 2.4f, gravity: 0.22f, sizeEnd: 0.7f));
-
         /// <summary>One petal at <paramref name="p"/> flying at <paramref name="v"/>.</summary>
         public void Petal(Vector2 p, Vector2 v, float size = 0.045f, float life = 1.1f)
         {
             Color c = Color.Lerp(AkariPetal, AkariPetalDeep, Random.Range(0f, 0.6f)).WithA(Random.Range(0.75f, 0.95f));
-            Emit(Petals, p, v, size * Random.Range(0.75f, 1.2f), life * Random.Range(0.8f, 1.15f), c);
+            HanaEmit(true, p, v, size * Random.Range(1.1f, 1.7f), life * Random.Range(0.8f, 1.15f), c);
         }
 
         /// <summary>A scatter of petals and magenta motes from <paramref name="p"/>, thrown along <paramref name="dir"/>.</summary>
@@ -48,7 +42,7 @@ namespace Kage
         {
             var pal = AkariPal(new CueArgs { owner = owner });
             Vector2 d = dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
-            AkariHanaBurst(p, d, scale, pal, heavy, owner);
+            if (!WheelCombo(owner)) AkariHanaBurst(p, d, scale, pal, heavy, owner);
             Vector2 across = new(-d.y, d.x);
             AkariFlash(p, (heavy ? 0.34f : 0.24f) * scale, pal, heavy ? 0.1f : 0.07f, heavy);
             Dyn("AkariFleck", MeshKit.Alpha, Order + 46, 0.24f, true, (rib, u) =>

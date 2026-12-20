@@ -37,6 +37,7 @@ namespace Kage
         }
 
         float _lastPoseTime;
+        float _sparRest;
 
         /// <summary>
         /// A frame a headless fight's clock held (a hit-stop, FightLoop.StepHeadless): nothing of the fight moves, but a parry's clash pose
@@ -90,6 +91,10 @@ namespace Kage
                 else rig.Secondary(dt, Vector2.zero);
                 return;
             }
+            // After the call, land and finish any reaction before lowering the tip.
+            if (moves is BokkenMoves)
+                _sparRest = !controlEnabled && healthFloor > 0f && state == FState.Idle
+                    ? Mathf.Min(1f, _sparRest + dt / (isPlayer ? .36f : .49f)) : 0f;
             float sf = stateFrame + alpha;
             switch (state)
             {
@@ -135,9 +140,17 @@ namespace Kage
                 case FState.Blockstun: BlendTo(Unarmed(_crouchHeld ? _crouchBlock : _block), sf, 2f); break;
                 case FState.Hitstun:
                     if (_tenrinBind != null) { _tenrinBind.PoseVictim(_display); break; }
+                    int flinch = AkariFight.RainFlinch(this);
+                    if (flinch != 0)
+                    {
+                        Pose recoil = flinch > 0 ? _hurtHigh : _hurtBody;
+                        if (_stun > 3) BlendTo(recoil, sf, 2f);
+                        else Pose.Blend(def, recoil, _stance, 1f - _stun / 3f, _display);
+                        break;
+                    }
                     if (AkariFight.RainRecovery(this, _target))
                     {
-                        Pose.Blend(def, _hurt ?? _hurtBody, _target, KMath.Smooth01((opponent.moveFrame - AkariFight.RainPillar - 38f) / 14f), _display);
+                        Pose.Blend(def, _hurt ?? _hurtBody, _target, KMath.Smooth01((opponent.moveFrame - AkariFight.RainSever - 38f) / 14f), _display);
                         break;
                     }
                     if (_stun > 6) BlendTo(_hurt ?? _hurtBody, sf, 3f);
@@ -198,6 +211,19 @@ namespace Kage
         void WeaponStance(Pose p, float time)
         {
             if (BareHanded || Family == null) return;
+            if (moves is BokkenMoves)
+            {
+                float rock = Mathf.Sin(time * 3.4f);
+                bool rem = CharacterId == YoungRem.Id;
+                float rest = KMath.Smooth01(_sparRest);
+                float EaseDown(float from, float to) => Mathf.Lerp(from, to, rest);
+                p.Hip(EaseDown(rem ? .035f : -.02f, 0f), EaseDown(rem ? -.17f + .012f * rock : -.10f, -.035f), EaseDown(rem ? -5f : -3f, 0f))
+                    .Chest(EaseDown(rem ? -14f : -6f, 0f)).Head(EaseDown(rem ? 10f : 4f, rem ? 4f : 8f))
+                    .Feet(EaseDown(rem ? .34f : .29f, .18f), EaseDown(rem ? -.32f : -.29f, -.19f))
+                    .HandF(EaseDown(rem ? .29f : .26f, .17f), EaseDown(rem ? .81f + .014f * rock : 1.03f, .85f))
+                    .Blade(EaseDown(rem ? 15f + rock * 3f : 42f + rock * 1.6f, rem ? -58f : -49f)).Grip();
+                return;
+            }
             if (WeaponId == "iwakudaki")
             {
                 // Hammer: counterbalanced two-handed maul guard resting angled back over trailing shoulder

@@ -7,8 +7,8 @@ namespace Kage
     /// runs Akari's drills at half speed; her mask is the kasumi (mist) mask. Her light is the pink of her kodachi's edge with the silver of her forelock
     /// at its core, and her effects are quiet: hairlines, few sparks, mist that stays low. Slow Hand holds a thin line on the kodachi through the windup
     /// and traces one arc when the blade moves; Half Fang glints on the low-drawn blade before its two cuts; every other cut leaves one thin arc; Counter
-    /// Stance holds a silver hairline and a flat ripple while the counter is live. The unguardable overhead keeps the red of the three-colour rule on her
-    /// raised hands. Nothing of Akari's.
+    /// Stance holds a silver hairline and two kasumi bands while the counter is live. The unguardable overhead keeps the red of the three-colour rule on
+    /// her raised hands. The signature pass (Vfx.SayoKasumi.cs) adds the screen haze, the half-speed strobe and the late line. Nothing of Akari's.
     /// </summary>
     public partial class Vfx
     {
@@ -26,13 +26,26 @@ namespace Kage
         {
             var f = a.owner;
             if (f == null || f.move == null || f.move.id != moveId) return;
+            if (f.rig != null && f.move.hits.Count > 0)
+            {
+                SayoSilverCuts(f);
+                if (moveId == SayoAbilities.Slow || moveId == SayoAbilities.Answer) SayoMoonrise(f);
+            }
             switch (moveId)
             {
                 case SayoAbilities.Slow: SayoSlowHand(f); break;
                 case SayoAbilities.Overhead: SayoOverheadWarning(f); SayoCuts(f); break;
                 case SayoAbilities.Fang: SayoHalfFang(f); break;
                 case SayoAbilities.Counter: SayoCounterStance(f); break;
-                case SayoAbilities.Answer: SayoCuts(f); SayoKaeshiCross(f); break;
+                case SayoAbilities.Answer:
+                    SayoCuts(f); SayoKaeshiCross(f); SayoBandsCut(f);
+                    if (f.move.hits.Count > 0)
+                    {
+                        int beat = f.move.hits[0].from;
+                        SayoStrobe(f, f.move, beat - 4, beat + 2);
+                        SayoLateLine(f, beat);
+                    }
+                    break;
                 default: SayoCuts(f); break;
             }
         }
@@ -49,6 +62,8 @@ namespace Kage
             if (m == null || m.hits.Count == 0) return;
             int beat = m.hits[0].from;
             BladeHoldArc(f, m, 4, beat - 4, beat + 2, SayoEdgeDeep.WithA(0.85f), SayoSilver, 0.009f, 0.045f, 2.2f, 0.12f, 110f);
+            SayoStrobe(f, m, beat - 4, beat + 2);
+            SayoLateLine(f, beat);
         }
 
         /// <summary>
@@ -92,12 +107,13 @@ namespace Kage
             int first = m.hits[0].from;
             BladeGlint(f, m, first - 7, first - 1, 0.15f, SayoSilverShade.WithA(0.8f), SayoSilver, false, "SayoFangGlint");
             SayoCuts(f);
+            foreach (var h in m.hits) SayoStrobe(f, m, h.from - 4, h.from + 2);
         }
 
         /// <summary>
         /// Counter Stance, while the counter is live (<see cref="MoveDef.counterFrom"/>..<see cref="MoveDef.counterTo"/>): a silver hairline held on the
-        /// raised kodachi and, on the floor at her feet, a faint flat silver ripple that breathes slowly, water left still. Both go out when the window
-        /// closes or the answer takes the move.
+        /// raised kodachi, and two kasumi bands held still behind her (<see cref="SayoCounterBands"/>; they replace the floor ripple, which was water,
+        /// Hisame's). All go out when the window closes or the answer takes the move.
         /// </summary>
         public void SayoCounterStance(Fighter f)
         {
@@ -105,6 +121,7 @@ namespace Kage
             if (f == null || f.rig == null || m == null || m.counterFrom < 0) return;
             float from = m.counterFrom, to = m.counterTo;
             float life = (m.total + 6) / 60f;
+            SayoCounterBands(f, m);
             Track("SayoCounterStance", AddHDR(1.6f), Order + 52, life, (rib, u) =>
             {
                 if (f == null || f.rig == null || f.state != FState.Attack || f.move != m) return false;
@@ -115,9 +132,6 @@ namespace Kage
                 if (a <= 0.01f) return true;
                 Vector2 g = f.rig.World(B.Sword, f.BladeBaseLocal), tip = f.rig.World(B.Sword, BladeOnlyTip(f));
                 AkariInk.Segment(rib, Vector2.Lerp(g, tip, 0.3f), tip, 0.004f, SayoSilver.WithA(0.35f * a), SayoSilver.WithA(0.75f * a));
-                float breathe = 0.5f + 0.5f * Mathf.Sin((t - from) * 0.16f);
-                Vector2 c = new(f.Pos.x + f.facing * 0.15f, f.rig.groundY + 0.02f);
-                FloorEllipse(rib, c, 0.3f + 0.06f * breathe, 0.05f + 0.01f * breathe, 0.014f, SayoSilverShade.WithA(0.42f * a));
                 return true;
             });
         }
@@ -154,6 +168,12 @@ namespace Kage
             MotifGlint(p, heavy ? 0.18f : 0.13f, SayoEdge.WithA(0.8f), SayoSilver, heavy ? 0.11f : 0.09f, 2f);
             Needle(p - d * 0.2f, p + d * 0.3f, 0.008f, SayoEdgeDeep, SayoSilver, 0.13f, 2.2f);
             if (heavy) Needle(p - across * 0.16f, p + across * 0.16f, 0.006f, SayoEdgeDeep, SayoSilver, 0.11f, 2f);
+            if (heavy)
+                Dyn("SayoCrossMoon", AddHDR(1.8f), Order + 53, 0.32f, true, (rib, u) =>
+                {
+                    SweepEdge(rib, p, d * 0.61f + across * 0.62f, -across * 0.24f, 0.15f, u, SayoEdgeDeep, SayoSilver);
+                    SweepEdge(rib, p, d * 0.61f - across * 0.62f, across * 0.24f, 0.13f, (u - 0.15f) / 0.85f, SayoEdge, SayoSilver);
+                });
             float ang = KMath.Ang(d);
             for (int i = 0; i < (heavy ? 4 : 2); i++)
                 Spark(p, KMath.Dir(ang + Random.Range(-25f, 25f)) * Random.Range(3.5f, 6.5f), SayoSilverShade.WithA(0.5f), 0.018f, 0.16f);
@@ -170,23 +190,15 @@ namespace Kage
 
         // =========================================================================================== presence & phase 2
 
-        /// <summary>One low curl of her mist at the feet, carried a little by the breeze.</summary>
-        void SayoMistCurl(Fighter f, float spread)
-        {
-            Vector2 feet = new(f.Pos.x + Random.Range(-spread, spread), f.rig.groundY + 0.08f);
-            Vector2 drift = new(f.rig.wind.steady.x * 0.12f + Random.Range(-0.12f, 0.12f), Random.Range(0.02f, 0.1f));
-            MistPuff(feet, drift, SayoMist, Random.Range(0.3f, 0.42f), Random.Range(0.8f, 1.1f));
-        }
-
         /// <summary>
-        /// Between moves: nothing in Quiet Hand; in Second Hand, now and then a faint curl of indigo mist at her feet, or a pink hairline along the
-        /// kodachi.
+        /// Between moves: nothing in Quiet Hand; in Second Hand, now and then a small kasumi band drifting behind her knees (it replaces the mist curl,
+        /// which was Hisame's), or a pink hairline along the kodachi.
         /// </summary>
         public void SayoAura(Fighter f, int level)
         {
             if (level < 1) return;
             float r = Random.value;
-            if (r < 0.3f) SayoMistCurl(f, 0.35f);
+            if (r < 0.3f) SayoDriftBand(f);
             else if (r < 0.5f)
             {
                 Vector2 g = f.rig.World(B.Sword, f.BladeBaseLocal), tip = f.rig.World(B.Sword, f.BladeTipLocal);
@@ -194,13 +206,17 @@ namespace Kage
             }
         }
 
-        /// <summary>Second Hand begins: a pink-and-silver line along the kodachi, one thin pink ring off her chest, and three low curls of mist.</summary>
+        /// <summary>
+        /// Second Hand begins: a pink-and-silver line along the kodachi, one thin pink ring off her chest, and three kasumi bands sweeping across her
+        /// from back to front (<see cref="SayoKasumiWipe"/>).
+        /// </summary>
         public void SayoPhaseBurst(Fighter f)
         {
             Vector2 g = f.rig.World(B.Sword, f.BladeBaseLocal), tip = f.rig.World(B.Sword, f.BladeTipLocal);
             Needle(g, tip, 0.008f, SayoEdgeDeep, SayoSilver, 0.24f, 2.4f);
             Ring(f.Pos + Vector2.up * 0.98f, 0.1f, 0.85f, 0.03f, SayoEdgeDeep.WithA(0.7f), 0.32f, false, 1f, 1.8f);
-            for (int i = 0; i < 3; i++) SayoMistCurl(f, 0.5f);
+            SayoKasumiWipe(f);
+            SayoMoonrise(f, true);
         }
     }
 

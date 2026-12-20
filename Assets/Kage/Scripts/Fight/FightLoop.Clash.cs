@@ -71,13 +71,19 @@ namespace Kage
             ctx.Events.Publish(CombatEvent.Clashed(ctx.Clock.Frame, fa, fb, moveA, windowA, moveB, posture, contact));
             fa.FlushGuardBreak();
             fb.FlushGuardBreak();
-            GameFeel.Hitstop(t.hitstopFrames);
+            bool wood = fa.moves is BokkenMoves && fb.moves is BokkenMoves;
+            GameFeel.Hitstop(wood ? 5 : t.hitstopFrames);
             Vector2 dir = new Vector2(Mathf.Sign(fb.Pos.x - fa.Pos.x), 0f);
             if (fa.PresentsCombat)
             {
-                GameFeel.Shake(t.shake);
+                GameFeel.Shake(wood ? .18f : t.shake);
                 fa.rig.HitShake(-dir, 0.024f, 0.12f);
                 fb.rig.HitShake(dir, 0.024f, 0.12f);
+            }
+            if (wood)
+            {
+                if (fa.PresentsCombat) BokkenImpact.Play(fa, contact, dir, 1f);
+                return;
             }
             EffectCues.Play(ClashCues.Clash, contact, new CueArgs { owner = fa, dir = dir, scale = 1f });
         }

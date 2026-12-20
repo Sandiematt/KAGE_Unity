@@ -215,6 +215,7 @@ namespace Kage
             var vis = new GameObject("Visual");
             vis.transform.SetParent(transform, false);
             rig = vis.AddComponent<FighterRig>();
+            rig.gpuFlow = PresentsCombat;
             rig.Build(d, sortBase);
             BuildHurtboxes();
 

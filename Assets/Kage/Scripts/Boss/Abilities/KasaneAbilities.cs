@@ -22,7 +22,10 @@ namespace Kage
         // Contact is the combat look's (KasaneLook); the named contact cues stay registered and draw nothing.
         static void Quiet(Vector2 pos, in CueArgs args) { }
 
-        /// <summary>The sickle's effects (docs/act2-subbosses-vfx.md, "Kasane"): Ledger Fang's two glints and arcs, the hook's arc, Ledger Step's smoke.</summary>
+        /// <summary>
+        /// The sickle's effects (docs/act2-subbosses-vfx.md, "Kasane" and "Signature pass"): Ledger Fang's two glints, arcs and ledger rules, the hook's
+        /// arc, Ledger Step's smoke and ledger page.
+        /// </summary>
         public const string FangCue = "ledgerFang.sickle", HookCue = "kasane.overheadHook.sickle";
         public const string StepLeaveCue = "ledgerStep.leave", StepReturnCue = "ledgerStep.return";
 
@@ -33,9 +36,14 @@ namespace Kage
             EffectCues.Register(StepLeaveCue, (Vector2 pos, in CueArgs args) =>
             {
                 Vfx.I?.KasaneStepSmoke(args.owner, pos);
+                Vfx.I?.KasaneLedgerPage(args.owner, false);
                 Vfx.I?.KasaneSickleCuts(args.owner);
             });
-            EffectCues.Register(StepReturnCue, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneStepSmoke(args.owner, pos));
+            EffectCues.Register(StepReturnCue, (Vector2 pos, in CueArgs args) =>
+            {
+                Vfx.I?.KasaneStepSmoke(args.owner, pos);
+                Vfx.I?.KasaneLedgerPage(args.owner, true);
+            });
         }
 
         static void RegisterMove(MoveDef move, int contact, double cd, double near, double far, double chance)

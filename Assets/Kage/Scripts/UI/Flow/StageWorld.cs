@@ -181,6 +181,8 @@ namespace Kage
             if (!road)
             {
                 Foe = fight.Spawn(foeDef, 1, new AIInputSource { level = foeLevel, difficulty = save.difficulty });
+                if (Kind == StageWorldKind.Spar)
+                    Player.rig.wind = Foe.rig.wind = YoungPartSet.DojoDraft;
                 Player.onKO += OnKO;
                 Foe.onKO += OnKO;
             }
@@ -411,14 +413,10 @@ namespace Kage
         /// <summary>The fight's match is decided (the K.O. has played out): the stage is over.</summary>
         void OnMatchEnded() { _matchDone = true; }
 
-        /// <summary>
-        /// The spar was stopped (SAN-158): a plain banner where the JS plays Takashi's call from the veranda (his scenes are a later ticket);
-        /// nobody won, and the stage is over once the round's end has played out.
-        /// </summary>
+        /// <summary>Takashi interrupts the spar. Neither brother wins.</summary>
         void OnRoundEnded(RoundOutcome o)
         {
             if (o.Reason != RoundEnd.Interrupted) return;
-            Hud.ShowInkBanner("Enough!", "Takashi calls the brothers in", Ui.Gold);
             SetPhase(Phase.Over);
         }
         bool _matchDone;
@@ -522,6 +520,8 @@ namespace Kage
             // the spar's clock counts on the HUD while it is fought (SAN-158); the boss format has none
             bool clock = Match.Format.HasClock;
             if (phase != Phase.Tableau) Hud.Tick(Player, Foe, clock ? Match.TimeLeft : 0f, 1, clock);
+            if (Kind == StageWorldKind.Spar)
+                Hud.SetSparCall(Match.Interrupted && !Match.Over ? Match.StateTime : -1f);
             if (phase == Phase.Scene && !_matchDone) return AfterScene();
             if (_matchDone) return phase == Phase.Scene ? AfterScene() : PlayOver(Match.Interrupted || Match.MatchWinner == Player);
             return false;
@@ -701,6 +701,8 @@ namespace Kage
 
         // ---------------- camera, post, shadows (the dev arena's, without KageGame) ----------------
 
+        float _originalSparSize;
+
         void BuildCamera()
         {
             _camera = Camera.main;
@@ -726,6 +728,11 @@ namespace Kage
             Cam = _camera.GetComponent<CameraRig>();
             if (Cam == null) Cam = _camera.gameObject.AddComponent<CameraRig>();
             Cam.cam = _camera;
+            if (Kind == StageWorldKind.Spar)
+            {
+                _originalSparSize = Cam.minSize;
+                Cam.minSize = 1.96f; // shorter fighters, with headroom for the rising cut
+            }
             Cam.targets.Clear();
             Cam.useOverride = false;
             Cam.lookAhead = 0f;
@@ -841,6 +848,7 @@ namespace Kage
             GameFeel.paused = false;
             GameFeel.SetStoryPaused(false);
             Time.timeScale = 1f;
+            if (Cam != null && Kind == StageWorldKind.Spar) Cam.minSize = _originalSparSize;
             if (Cam != null) { Cam.targets.Clear(); Cam.useOverride = false; Cam.SetBounds(null); Cam.lookAhead = 0f; }
         }
     }

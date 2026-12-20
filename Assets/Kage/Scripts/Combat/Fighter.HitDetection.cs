@@ -552,6 +552,12 @@ namespace Kage
                     else _trailBlade?.Flare();
                 }
             }
+            if (moves is BokkenMoves && w.sword)
+            {
+                CombatAudio?.Play("wpn_bokken_hit", SfxKind.Hit, strong ? 1f : .84f, strong ? .9f : 1.04f);
+                Vfx.I?.HitBurst(info.contact, dir, strong ? .88f : .58f, false, KMath.Hex("#c89151"), KMath.Hex("#ffdfa2"), KMath.Hex("#684133"), strong);
+                return;
+            }
             if (LegendaryArmed && w.sword && info.origin == HitOrigin.Melee) LegendaryImpact(info, dir);
             else if (Style?.rageArt == Tenrin && w.sword && info.origin == HitOrigin.Melee)
             {
@@ -568,6 +574,18 @@ namespace Kage
             // a parried blow met the parrier's blade at the blades' crossing, not on its hurt circle: the event (and every call-out anchored
             // on it) carries the clash point (the contact-matched parry, ParryContactSolver)
             if (res == HitResult.Parried && t is Fighter parrier && parrier.HasParryContact) info.contact = parrier.LastParryContact;
+            // A held wooden guard follows the incoming line too. It stays a block:
+            // no free counter, posture refund or interruption of the attacker's string.
+            if (res == HitResult.Blocked && moves is BokkenMoves && info.w.sword && info.hasStrikeGeometry &&
+                t is Fighter guard && guard.moves is BokkenMoves && guard.state == FState.Blockstun)
+            {
+                var crossing = guard._parryCtrl.SolveDefender(guard, this, info.Strike);
+                if (crossing.valid)
+                {
+                    guard._parryCtrl.ActivateDefender(guard);
+                    info.contact = crossing.clashWorld;
+                }
+            }
             // a guard-broken target turned the hit into a guaranteed critical (ADR-0004 step 7)
             if (res == HitResult.Hit && t is Fighter hf && hf.LastHitCrit && !info.crit) { info.crit = true; info.dmg = hf.LastHitDamage; }
             // the parrier's answer landed: a counter hit (Fighter.Counter.cs)
@@ -599,8 +617,12 @@ namespace Kage
                 {
                     GameFeel.Shake(0.05f);
                     Vector2 dir = ImpactDirection(info, facing);
-                    if (Look == null || !Look.Block(this, info.contact, dir, w)) Vfx.I?.BlockBurst(info.contact, -dir);
-                    PlayBlockSfx(info);
+                    if (moves is BokkenMoves && w.sword) BokkenImpact.Play(this, info.contact, -dir, .57f);
+                    else
+                    {
+                        if (Look == null || !Look.Block(this, info.contact, dir, w)) Vfx.I?.BlockBurst(info.contact, -dir);
+                        PlayBlockSfx(info);
+                    }
                 }
                 if (opponent != null && opponent.AtWall)
                     Knock(new Vector2(KnockVelocity(new Vector2(-facing * 1.6f, 0f)).x, rb.linearVelocity.y));     // recoil off a cornered guard

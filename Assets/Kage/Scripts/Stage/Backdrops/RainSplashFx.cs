@@ -14,7 +14,7 @@ namespace Kage
         /// <summary>How long a crown of spray and a ring on a puddle last (seconds).</summary>
         public const float CrownLife = 0.2f, RingLife = 0.55f;
 
-        struct Slot { public Transform t; public MeshRenderer r; public float age, life, size; public bool ring, alive; }
+        struct Slot { public Transform t; public MeshRenderer r; public Vector2 pos; public float age, life, size; public bool ring, alive; }
 
         readonly List<Slot> _slots = new();
         readonly List<(Rect area, float rate, float nearY, float farY)> _areas = new();
@@ -23,6 +23,18 @@ namespace Kage
         float _ringRate, _ringAcc, _lit;
         uint _seed;
         static MaterialPropertyBlock _mpb;
+
+        // PlayMode batched splashes: all crowns in 1 mesh, all rings in 1 mesh (2 draw calls instead of 88)
+        bool _batched;
+        Vector3[] _crownTplV, _ringTplV;
+        Color[] _crownTplC, _ringTplC;
+        int[] _crownTplT, _ringTplT;
+        Mesh _crownMesh, _ringMesh;
+        readonly List<Vector3> _cv = new(), _rv = new();
+        readonly List<Color> _cc = new(), _rc = new();
+        readonly List<int> _ct = new(), _rt = new();
+        Bounds _batchBounds = new(Vector3.zero, new Vector3(120f, 20f, 1f));
+        bool _hadCrowns, _hadRings;
 
         /// <summary>How many splashes and rings have started.</summary>
         public int Spawned { get; private set; }
@@ -48,6 +60,20 @@ namespace Kage
                 (Silhouettes.Line(new Vector2(0.008f, 0f), new Vector2(0.042f, 0.05f), 0.008f), c),
             }, Vector2.zero, "SplashCrown");
             var ring = MeshKit.Ring(Vector2.zero, 1f, 0.82f, c, 28);
+            if (Application.isPlaying)
+            {
+                fx._batched = true;
+                fx._crownTplV = crown.vertices; fx._crownTplC = crown.colors; fx._crownTplT = crown.triangles;
+                fx._ringTplV = ring.vertices; fx._ringTplC = ring.colors; fx._ringTplT = ring.triangles;
+                MeshKit.DestroySafe(crown);
+                MeshKit.DestroySafe(ring);
+                fx._crownMesh = new Mesh { name = "SplashCrowns" }; fx._crownMesh.MarkDynamic(); fx._crownMesh.bounds = fx._batchBounds;
+                fx._ringMesh = new Mesh { name = "SplashRings" }; fx._ringMesh.MarkDynamic(); fx._ringMesh.bounds = fx._batchBounds;
+                MeshKit.MakeRenderer("Crowns", go.transform, fx._crownMesh, MeshKit.Alpha, order + 1);
+                MeshKit.MakeRenderer("Rings", go.transform, fx._ringMesh, MeshKit.Alpha, order);
+                for (int i = 0; i < crowns + rings; i++) fx._slots.Add(new Slot { ring = i >= crowns });
+                return fx;
+            }
             for (int i = 0; i < crowns + rings; i++)
             {
                 bool isRing = i >= crowns;
@@ -107,6 +133,11 @@ namespace Kage
                 }
             }
 
+            if (_batched)
+            {
+                TickBatched(dt);
+                return;
+            }
             _mpb ??= new MaterialPropertyBlock();
             int alive = 0;
             for (int i = 0; i < _slots.Count; i++)
@@ -137,6 +168,79 @@ namespace Kage
             Alive = alive;
         }
 
+        void TickBatched(float dt)
+        {
+            _cv.Clear(); _cc.Clear(); _ct.Clear();
+            _rv.Clear(); _rc.Clear(); _rt.Clear();
+            float lr = 1f + 2f * _lit, lg = 1f + 1.6f * _lit, lb = 1f + 1.7f * _lit;
+            int alive = 0;
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                var s = _slots[i];
+                if (!s.alive) continue;
+                s.age += dt;
+                if (s.age >= s.life) { s.alive = false; _slots[i] = s; continue; }
+                _slots[i] = s;
+                alive++;
+                float u = s.age / s.life;
+                if (s.ring)
+                {
+                    float grow = 0.25f + 0.75f * Mathf.Sqrt(u);
+                    float sx = s.size * grow, sy = sx * 0.2f;
+                    float alpha = 0.75f * (1f - u);
+                    AppendBatch(_rv, _rc, _rt, _ringTplV, _ringTplC, _ringTplT, s.pos, sx, sy, lr, lg, lb, alpha);
+                }
+                else
+                {
+                    float sx = s.size * (0.8f + 0.5f * u), sy = s.size * (0.45f + 0.75f * Mathf.Sin(u * Mathf.PI * 0.6f));
+                    float alpha = Mathf.Pow(1f - u, 1.5f);
+                    AppendBatch(_cv, _cc, _ct, _crownTplV, _crownTplC, _crownTplT, s.pos, sx, sy, lr, lg, lb, alpha);
+                }
+            }
+            UploadBatch(_crownMesh, _cv, _cc, _ct, ref _hadCrowns);
+            UploadBatch(_ringMesh, _rv, _rc, _rt, ref _hadRings);
+            Alive = alive;
+        }
+
+        static void AppendBatch(List<Vector3> vs, List<Color> cs, List<int> ts, Vector3[] tv, Color[] tc, int[] tt,
+            Vector2 pos, float sx, float sy, float lr, float lg, float lb, float alpha)
+        {
+            int b = vs.Count;
+            for (int k = 0; k < tv.Length; k++)
+            {
+                vs.Add(new Vector3(pos.x + tv[k].x * sx, pos.y + tv[k].y * sy, 0f));
+                var c = tc[k];
+                cs.Add(new Color(c.r * lr, c.g * lg, c.b * lb, c.a * alpha));
+            }
+            for (int k = 0; k < tt.Length; k++) ts.Add(b + tt[k]);
+        }
+
+        void UploadBatch(Mesh m, List<Vector3> vs, List<Color> cs, List<int> ts, ref bool hadGeo)
+        {
+            if (vs.Count == 0)
+            {
+                if (!hadGeo) return;
+                hadGeo = false;
+                m.Clear();
+                return;
+            }
+            int prev = m.vertexCount;
+            hadGeo = true;
+            if (vs.Count < prev)
+            {
+                m.SetTriangles(ts, 0, calculateBounds: false);
+                m.SetVertices(vs);
+                m.SetColors(cs);
+            }
+            else
+            {
+                m.SetVertices(vs);
+                m.SetColors(cs);
+                m.SetTriangles(ts, 0, calculateBounds: false);
+            }
+            m.bounds = _batchBounds;
+        }
+
         void Spawn(bool ring, Vector2 at, float size, float life)
         {
             for (int i = 0; i < _slots.Count; i++)
@@ -147,13 +251,23 @@ namespace Kage
                 s.age = 0f;
                 s.life = life;
                 s.size = size;
-                s.t.localPosition = new Vector3(at.x, at.y, 0f);
-                s.t.localScale = Vector3.zero;
-                s.r.enabled = true;
+                s.pos = at;
+                if (!_batched)
+                {
+                    s.t.localPosition = new Vector3(at.x, at.y, 0f);
+                    s.t.localScale = Vector3.zero;
+                    s.r.enabled = true;
+                }
                 _slots[i] = s;
                 Spawned++;
                 return;
             }
+        }
+
+        void OnDestroy()
+        {
+            if (_crownMesh != null) MeshKit.DestroySafe(_crownMesh);
+            if (_ringMesh != null) MeshKit.DestroySafe(_ringMesh);
         }
 
         float Rand()

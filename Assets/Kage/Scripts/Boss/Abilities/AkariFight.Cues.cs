@@ -136,7 +136,7 @@ namespace Kage
             [SkyMarkCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariSkyLane(p, a, false),
             [SkyCutCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariSkyLane(p, a, true),
             [PhaseCutCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.PhaseCut(p, PhaseOf(a.owner), .73f, a.dir.x),
-            [HellwheelCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.Hellwheel(p, a.dir.x),
+            [HellwheelCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.Hellwheel(p, a.dir.x, PhaseOf(a.owner)),
             [BloodSunCue] = (Vector2 p, in CueArgs a) => AkariAttackEffects.BloodSun(p, a.owner),
             [StormColumnCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariStormColumn(p, a),
             [MistCue] = (Vector2 p, in CueArgs a) => Vfx.I?.AkariMist(p, a),

@@ -19,6 +19,9 @@ namespace Kage
         public static readonly int PropColor = Shader.PropertyToID("_Color");
         public static readonly int PropFlashColor = Shader.PropertyToID("_FlashColor");
         public static readonly int PropFlash = Shader.PropertyToID("_Flash");
+        public static readonly int PropFlowA = Shader.PropertyToID("_FlowA");
+        public static readonly int PropFlowB = Shader.PropertyToID("_FlowB");
+        public static readonly int PropFlowC = Shader.PropertyToID("_FlowC");
         static readonly int PropSrcBlend = Shader.PropertyToID("_SrcBlend");
         static readonly int PropDstBlend = Shader.PropertyToID("_DstBlend");
         static readonly int PropMainTex = Shader.PropertyToID("_MainTex");
@@ -502,6 +505,14 @@ namespace Kage
         public static Mesh PolyMultiShared(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name = "multi") =>
             GetPolyMultiTemplate(polys, offset).GetShared(name);
 
+        /// <summary>Cached immutable multi-polygon mesh returning its templateId (used for GPU-deformed FlowField parts).</summary>
+        public static Mesh PolyMultiShared(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name, out ulong templateId)
+        {
+            var tpl = GetPolyMultiTemplate(polys, offset);
+            templateId = tpl.id;
+            return tpl.GetShared(name);
+        }
+
         /// <summary>Per-instance dynamic multi-polygon mesh cloned from the cached template (returns templateId for soft-body bind caching).</summary>
         public static Mesh PolyMultiDynamic(IList<(Vector2[] pts, Color col)> polys, Vector2 offset, string name, out ulong templateId)
         {
@@ -516,6 +527,13 @@ namespace Kage
 
         public static Mesh ShiftedShared(Mesh src, Vector2 by, string name) =>
             GetShiftedTemplate(src, by).GetShared(name);
+
+        public static Mesh ShiftedShared(Mesh src, Vector2 by, string name, out ulong templateId)
+        {
+            var tpl = GetShiftedTemplate(src, by);
+            templateId = tpl.id;
+            return tpl.GetShared(name);
+        }
 
         public static Mesh ShiftedDynamic(Mesh src, Vector2 by, string name, out ulong templateId)
         {
@@ -690,23 +708,49 @@ namespace Kage
         readonly List<int> _t = new();
         int _stripStart;
         bool _hasGeo;
+        int _prevVerts;
+        bool _needUv;
+        float _minX, _maxX, _minY, _maxY;
+
+        static readonly Dictionary<int, (float[] cx, float[] sy)> _circleCache = new();
 
         public Ribbon(string name, Transform parent, Material mat, int order)
         {
             mesh = new Mesh { name = name };
             mesh.MarkDynamic();
             renderer = MeshKit.MakeRenderer(name, parent, mesh, mat, order);
+            RefreshMaterialFlags(mat);
         }
 
-        public void Begin() { _v.Clear(); _c.Clear(); _uv.Clear(); _t.Clear(); _stripStart = 0; }
+        internal void RefreshMaterialFlags(Material mat)
+        {
+            _needUv = mat != null && (mat.shader != MeshKit.Shader || (mat.HasProperty(Shader.PropertyToID("_MainTex")) && mat.mainTexture != null));
+        }
+
+        public void Begin()
+        {
+            _v.Clear(); _c.Clear(); _t.Clear();
+            if (_needUv) _uv.Clear();
+            _stripStart = 0;
+            _minX = float.MaxValue; _maxX = float.MinValue;
+            _minY = float.MaxValue; _maxY = float.MinValue;
+        }
+
+        void ExpandBounds(float x, float y)
+        {
+            if (x < _minX) _minX = x; if (x > _maxX) _maxX = x;
+            if (y < _minY) _minY = y; if (y > _maxY) _maxY = y;
+        }
 
         /// <summary>Add a cross-section (left and right edge). Consecutive sections are joined.</summary>
         public void Add(Vector3 left, Vector3 right, Color cl, Color cr, float u = 0f)
         {
             int k = _v.Count;
             _v.Add(left); _v.Add(right);
+            ExpandBounds(left.x, left.y);
+            ExpandBounds(right.x, right.y);
             _c.Add(MeshKit.L(cl)); _c.Add(MeshKit.L(cr));
-            _uv.Add(new Vector2(u, 0f)); _uv.Add(new Vector2(u, 1f));
+            if (_needUv) { _uv.Add(new Vector2(u, 0f)); _uv.Add(new Vector2(u, 1f)); }
             if (k - 2 >= _stripStart)
             {
                 _t.Add(k - 2); _t.Add(k - 1); _t.Add(k);
@@ -721,28 +765,122 @@ namespace Kage
         {
             int k = _v.Count;
             _v.Add(a); _v.Add(b); _v.Add(c);
+            ExpandBounds(a.x, a.y); ExpandBounds(b.x, b.y); ExpandBounds(c.x, c.y);
             _c.Add(MeshKit.L(ca)); _c.Add(MeshKit.L(cb)); _c.Add(MeshKit.L(cc));
-            _uv.Add(Vector2.zero); _uv.Add(Vector2.zero); _uv.Add(Vector2.zero);
+            if (_needUv) { _uv.Add(Vector2.zero); _uv.Add(Vector2.zero); _uv.Add(Vector2.zero); }
             _t.Add(k); _t.Add(k + 1); _t.Add(k + 2);
+            _stripStart = _v.Count;
+        }
+
+        /// <summary>Appends a soft feathered ellipse (solid fan + alpha-0 outer ring) with cached trig and pre-linearized colour.</summary>
+        public void AddSoftBlob(Vector2 c, float rx, float ry, Color col, float solid = 0.5f, int seg = 16)
+        {
+            if (col.a <= 0.003f || rx <= 0f || ry <= 0f) return;
+            if (seg < 3) seg = 3;
+            if (!_circleCache.TryGetValue(seg, out var tbl))
+            {
+                var cx = new float[seg + 1];
+                var sy = new float[seg + 1];
+                float step = Mathf.PI * 2f / seg;
+                for (int i = 0; i <= seg; i++) { float a = i * step; cx[i] = Mathf.Cos(a); sy[i] = Mathf.Sin(a); }
+                tbl = (cx, sy);
+                _circleCache[seg] = tbl;
+            }
+            var cosT = tbl.cx; var sinT = tbl.sy;
+            Color lc = MeshKit.L(col);
+            Color le = new(lc.r, lc.g, lc.b, 0f);
+            ExpandBounds(c.x - rx, c.y - ry);
+            ExpandBounds(c.x + rx, c.y + ry);
+
+            float srx = rx * solid, sry = ry * solid;
+            int innerBase = -1;
+            if (solid > 0.01f)
+            {
+                int centerIdx = _v.Count;
+                _v.Add(new Vector3(c.x, c.y, 0f));
+                _c.Add(lc);
+                if (_needUv) _uv.Add(Vector2.zero);
+                innerBase = _v.Count;
+                for (int i = 0; i <= seg; i++)
+                {
+                    _v.Add(new Vector3(c.x + cosT[i] * srx, c.y + sinT[i] * sry, 0f));
+                    _c.Add(lc);
+                    if (_needUv) _uv.Add(Vector2.zero);
+                }
+                for (int i = 0; i < seg; i++)
+                {
+                    _t.Add(centerIdx); _t.Add(innerBase + i); _t.Add(innerBase + i + 1);
+                }
+            }
+            int outerBase = _v.Count;
+            if (innerBase < 0)
+            {
+                // solid <= 0.01: fan directly from center to outer rim
+                int centerIdx = _v.Count;
+                _v.Add(new Vector3(c.x, c.y, 0f));
+                _c.Add(lc);
+                if (_needUv) _uv.Add(Vector2.zero);
+                outerBase = _v.Count;
+                for (int i = 0; i <= seg; i++)
+                {
+                    _v.Add(new Vector3(c.x + cosT[i] * rx, c.y + sinT[i] * ry, 0f));
+                    _c.Add(le);
+                    if (_needUv) _uv.Add(Vector2.zero);
+                }
+                for (int i = 0; i < seg; i++)
+                {
+                    _t.Add(centerIdx); _t.Add(outerBase + i); _t.Add(outerBase + i + 1);
+                }
+            }
+            else
+            {
+                for (int i = 0; i <= seg; i++)
+                {
+                    _v.Add(new Vector3(c.x + cosT[i] * rx, c.y + sinT[i] * ry, 0f));
+                    _c.Add(le);
+                    if (_needUv) _uv.Add(Vector2.zero);
+                }
+                for (int i = 0; i < seg; i++)
+                {
+                    int i0 = innerBase + i, i1 = i0 + 1;
+                    int o0 = outerBase + i, o1 = o0 + 1;
+                    _t.Add(i0); _t.Add(o0); _t.Add(i1);
+                    _t.Add(o0); _t.Add(o1); _t.Add(i1);
+                }
+            }
             _stripStart = _v.Count;
         }
 
         public void End()
         {
-            if (_v.Count == 0)
+            int vc = _v.Count;
+            if (vc == 0)
             {
                 if (!_hasGeo) return;
                 _hasGeo = false;
+                _prevVerts = 0;
                 mesh.Clear();
                 return;
             }
             _hasGeo = true;
-            mesh.Clear();
-            mesh.SetVertices(_v);
-            mesh.SetColors(_c);
-            mesh.SetUVs(0, _uv);
-            mesh.SetTriangles(_t, 0);
-            mesh.RecalculateBounds();
+            if (vc < _prevVerts)
+            {
+                mesh.SetTriangles(_t, 0, calculateBounds: false);
+                mesh.SetVertices(_v);
+                mesh.SetColors(_c);
+                if (_needUv) mesh.SetUVs(0, _uv);
+            }
+            else
+            {
+                mesh.SetVertices(_v);
+                mesh.SetColors(_c);
+                if (_needUv) mesh.SetUVs(0, _uv);
+                mesh.SetTriangles(_t, 0, calculateBounds: false);
+            }
+            _prevVerts = vc;
+            var b = new Bounds();
+            b.SetMinMax(new Vector3(_minX, _minY, -0.1f), new Vector3(_maxX, _maxY, 0.1f));
+            mesh.bounds = b;
         }
 
         public int Count => _v.Count;

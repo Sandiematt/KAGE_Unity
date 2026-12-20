@@ -23,10 +23,12 @@ namespace Kage
         sealed class BindData
         {
             public Vector3[] baseVerts;
+            public Vector3[] uv1;
             public float[] w, w2, phi1, phi2, dx, dy;
             public Vector2 axis;
-            public float reach;
-            public Bounds restBounds;
+            public float reach, along;
+            public Bounds restBounds, paddedBounds;
+            public Mesh uvBakedOn;
         }
 
         static readonly Dictionary<(ulong, int, int), BindData> _bindCache = new();
@@ -34,13 +36,21 @@ namespace Kage
         static void ResetCache() => _bindCache.Clear();
 
         readonly Mesh _mesh;
+        readonly MeshRenderer _renderer;
+        readonly bool _gpu;
+        readonly MaterialPropertyBlock _mpb;
         readonly Transform _bone, _rig;
         readonly Vector3[] _base, _out;
         readonly float[] _w, _w2, _phi1, _phi2, _dx, _dy;
         readonly Vector2 _root, _axis;
-        readonly float _reach, _seed;
+        readonly float _reach, _along, _seed;
         readonly Bounds _restBounds;
         readonly float _k, _damp, _swing, _maxAng, _wave, _hang, _windGain, _angLag;
+
+        public Vector4 FlowA { get; private set; }
+        public Vector4 FlowB { get; private set; }
+        public Vector4 FlowC { get; private set; }
+        public bool IsGpu => _gpu;
 
         float _time, _wavePhase, _lag, _lagVel, _prevAng, _angVel, _mirror;
         bool _hasPrev;
@@ -59,10 +69,13 @@ namespace Kage
         /// <param name="root">the tie point, in <paramref name="bone"/>'s space</param>
         /// <param name="feel">the part's preset (<see cref="SoftPresets"/>)</param>
         /// <param name="seed">a phase offset, so neighbouring pieces do not wave in step</param>
-        public FlowField(Mesh mesh, Transform bone, Transform rig, Vector2 root, ChainFeel feel, float seed = 0f, ulong templateId = 0)
+        public FlowField(Mesh mesh, Transform bone, Transform rig, Vector2 root, ChainFeel feel, float seed = 0f, ulong templateId = 0, MeshRenderer renderer = null, bool gpu = false)
         {
             _mesh = mesh;
-            _mesh.MarkDynamic();
+            _renderer = renderer;
+            _gpu = gpu && renderer != null;
+            if (_gpu) _mpb = new MaterialPropertyBlock();
+            else _mesh.MarkDynamic();
             _bone = bone;
             _rig = rig;
             _root = root;
@@ -78,6 +91,7 @@ namespace Kage
                 var wArr = new float[n]; var w2Arr = new float[n];
                 var phi1 = new float[n]; var phi2 = new float[n];
                 var dxArr = new float[n]; var dyArr = new float[n];
+                var uv1 = new Vector3[n];
 
                 Vector2 mean = Vector2.zero;
                 float reach = 1e-4f;
@@ -109,19 +123,30 @@ namespace Kage
                     w2Arr[i] = wi * wi;
                     phi1[i] = phi * 1.5f - t * 4.4f;
                     phi2[i] = phi * 2.6f - t * 7.2f;
+                    uv1[i] = new Vector3(wi, phi1[i], phi2[i]);
                 }
+                var rb = mesh.bounds;
+                var pb = rb;
+                pb.Expand(new Vector3(reach * 1.4f, reach * 1.4f, 0f));
                 bd = new BindData
                 {
-                    baseVerts = baseVerts, w = wArr, w2 = w2Arr, phi1 = phi1, phi2 = phi2,
-                    dx = dxArr, dy = dyArr, axis = axis, reach = reach, restBounds = mesh.bounds,
+                    baseVerts = baseVerts, uv1 = uv1, w = wArr, w2 = w2Arr, phi1 = phi1, phi2 = phi2,
+                    dx = dxArr, dy = dyArr, axis = axis, reach = reach, along = along, restBounds = rb, paddedBounds = pb,
                 };
                 if (templateId != 0) _bindCache[key] = bd;
             }
 
             _base = bd.baseVerts;
-            _out = new Vector3[_base.Length];
+            _out = _gpu ? null : new Vector3[_base.Length];
             _w = bd.w; _w2 = bd.w2; _phi1 = bd.phi1; _phi2 = bd.phi2;
-            _dx = bd.dx; _dy = bd.dy; _axis = bd.axis; _reach = bd.reach; _restBounds = bd.restBounds;
+            _dx = bd.dx; _dy = bd.dy; _axis = bd.axis; _reach = bd.reach; _along = bd.along; _restBounds = bd.restBounds;
+
+            if (_gpu && !ReferenceEquals(bd.uvBakedOn, mesh))
+            {
+                mesh.SetUVs(1, bd.uv1);
+                mesh.bounds = bd.paddedBounds;
+                bd.uvBakedOn = mesh;
+            }
 
             // the preset as spring, swing, wave and hang (smooth flowing wave and graceful damping)
             float loose = 1f - Mathf.Clamp01(feel.stiffRoot);
@@ -152,6 +177,46 @@ namespace Kage
             _pendingTipBias = Mathf.Max(0f, tipBias);
         }
 
+        /// <summary>Stamps the current GPU flow uniforms onto <paramref name="mpb"/> (shared by FighterRig, RaikonAura and frozen Ghosts).</summary>
+        public void ApplyTo(MaterialPropertyBlock mpb)
+        {
+            mpb.SetVector(MeshKit.PropFlowA, FlowA);
+            mpb.SetVector(MeshKit.PropFlowB, FlowB);
+            mpb.SetVector(MeshKit.PropFlowC, FlowC);
+        }
+
+        /// <summary>Bakes this field's per-vertex GPU flow weights (TEXCOORD1) onto an alternate mesh (e.g. a simplified silhouette) in the same bone space.</summary>
+        public void BakeFlowUvTo(Mesh m)
+        {
+            if (m == null) return;
+            var verts = m.vertices;
+            int n = verts.Length;
+            var uv1 = new Vector3[n];
+            float invAlong = 1f / _along, invReachHalf = 0.5f / _reach;
+            for (int i = 0; i < n; i++)
+            {
+                float dxi = verts[i].x - _root.x, dyi = verts[i].y - _root.y;
+                float dot = dxi * _axis.x + dyi * _axis.y;
+                float mag = Mathf.Sqrt(dxi * dxi + dyi * dyi);
+                float t = Mathf.Clamp01(Mathf.Max(dot * invAlong, mag * invReachHalf));
+                float wi = KMath.Smooth01(Mathf.InverseLerp(0.03f, 1f, t));
+                float phi = Mathf.Atan2(_axis.x * dyi - _axis.y * dxi, dot);
+                uv1[i] = new Vector3(wi, phi * 1.5f - t * 4.4f, phi * 2.6f - t * 7.2f);
+            }
+            m.SetUVs(1, uv1);
+            var b = m.bounds;
+            b.Expand(new Vector3(_reach * 1.4f, _reach * 1.4f, 0f));
+            m.bounds = b;
+        }
+
+        void PushMpb()
+        {
+            if (_renderer == null) return;
+            _renderer.GetPropertyBlock(_mpb);
+            ApplyTo(_mpb);
+            _renderer.SetPropertyBlock(_mpb);
+        }
+
         /// <summary>Back to the drawn shape (a round reset, or recovery from a bad frame).</summary>
         public void Reset()
         {
@@ -162,6 +227,14 @@ namespace Kage
             _pendingImpulse = Vector2.zero;
             _hasPrev = false;
             _angVel = 0f;
+            if (_gpu)
+            {
+                FlowA = new Vector4(_root.x, _root.y, 0f, 0f);
+                FlowB = Vector4.zero;
+                FlowC = new Vector4(0f, -1e9f, 1f, 0f);
+                PushMpb();
+                return;
+            }
             System.Array.Copy(_base, _out, _base.Length);
             _mesh.SetVertices(_out);
             _mesh.bounds = _restBounds;
@@ -240,6 +313,21 @@ namespace Kage
             float lagGust = _lag + gust;
             float rx = _root.x, ry = _root.y, tx = _trail.x, ty = _trail.y;
             const float d2r = Mathf.Deg2Rad;
+            if (_gpu)
+            {
+                float floorClamp = -1e9f;
+                if (groundY > float.MinValue * 0.5f)
+                {
+                    float floor = groundY + 0.02f;
+                    float reachW = ((Vector2)m.MultiplyVector(new Vector2(_reach, 0f))).magnitude + 0.1f;
+                    if (rootW.y - reachW < floor) floorClamp = floor;
+                }
+                FlowA = new Vector4(rx, ry, tx, ty);
+                FlowB = new Vector4(lagGust * d2r, amp * d2r, amp2 * d2r, tm1);
+                FlowC = new Vector4(tm2, floorClamp, 1f, 0f);
+                PushMpb();
+                return;
+            }
             int n = _base.Length;
             float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
             for (int i = 0; i < n; i++)

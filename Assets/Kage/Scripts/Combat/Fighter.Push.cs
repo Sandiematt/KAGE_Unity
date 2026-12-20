@@ -7,7 +7,7 @@ namespace Kage
     /// collides only with other push colliders. Physics keeps fighters apart and shares the push between
     /// them by mass. It follows the old push's rules:
     /// <list type="bullet">
-    /// <item>Two fighters are kept <see cref="PushWidth"/> apart, sideways only. The box is taller than the
+    /// <item>Two fighters are kept <see cref="PushDistance"/> apart, sideways only. The box is taller than the
     /// push zone by its own width, so whenever two boxes touch they overlap more up and down than sideways,
     /// and physics always separates them sideways (nobody stands on a head or gets bumped up).</item>
     /// <item>A fighter <see cref="PushClearance"/> or more above another passes over it.</item>
@@ -24,7 +24,13 @@ namespace Kage
         public const float PushWidth = 0.72f;
         /// <summary>A fighter this far or more above another passes over it (the old push's height limit).</summary>
         public const float PushClearance = 1.1f;
-        const float PushHeight = PushClearance + PushWidth, PushCentreY = 0.75f;
+        const float PushCentreY = 0.75f;
+
+        // Both boys lean into the cut. Leave space for their two guards, but let
+        // either fighter step into the normal grabbing distance for a clinch.
+        internal static float PushDistance(Fighter a, Fighter b) =>
+            a.moves is BokkenMoves && b?.moves is BokkenMoves &&
+            a.move?.isThrow != true && b.move?.isThrow != true ? 1.02f : PushWidth;
 
         BoxCollider2D _push;
         float _pushVx;
@@ -52,7 +58,7 @@ namespace Kage
             {
                 if (o == this || o == null || o.rb == null || !o.isActiveAndEnabled) continue;
                 Vector2 q = o.Pos;
-                if (Mathf.Abs(q.x - p.x) < PushWidth * 1.5f && p.y - q.y >= PushClearance) return true;
+                if (Mathf.Abs(q.x - p.x) < PushDistance(this, o) * 1.5f && p.y - q.y >= PushClearance) return true;
             }
             return false;
         }
@@ -99,12 +105,13 @@ namespace Kage
             Vector2 pa = a.rb.position, pb = b.rb.position;
             if (Mathf.Abs(pa.y - pb.y) >= PushClearance) return;
             float dx = pb.x - pa.x;
-            if (Mathf.Abs(dx) >= PushWidth) return;
+            float gap = PushDistance(a, b);
+            if (Mathf.Abs(dx) >= gap) return;
             int wa = a.WallSide, wb = b.WallSide;
             if (wa == 0 && wb == 0) return;
             // the side of a that b is on; on one spot, b goes out from the wall
             float dir = Mathf.Abs(dx) >= 0.001f ? Mathf.Sign(dx) : wa != 0 ? -wa : -wb;
-            float overlap = PushWidth - Mathf.Abs(dx);
+            float overlap = gap - Mathf.Abs(dx);
             if (wa == -dir) b.rb.position = pb + new Vector2(dir * overlap, 0f);
             else if (wb == dir) a.rb.position = pa - new Vector2(dir * overlap, 0f);
         }
@@ -114,7 +121,8 @@ namespace Kage
         {
             Vector3 s = transform.lossyScale;
             float sx = Mathf.Abs(s.x) > 1e-6f ? Mathf.Abs(s.x) : 1f, sy = Mathf.Abs(s.y) > 1e-6f ? Mathf.Abs(s.y) : 1f;
-            var size = new Vector2(PushWidth / sx, PushHeight / sy);
+            float width = PushDistance(this, opponent);
+            var size = new Vector2(width / sx, (PushClearance + width) / sy);
             var offset = new Vector2(0f, PushCentreY / sy);
             if (_push.size != size) _push.size = size;
             if (_push.offset != offset) _push.offset = offset;

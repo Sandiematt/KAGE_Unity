@@ -53,23 +53,27 @@ The four compiled effects live beside Fan Gust and Fault Bloom in `Assets/Kage/A
 
 ## Thousand Petal Requiem · Petal Rain
 
-[Watch the 20-second Unity capture with the HUD](../Screenshots/act2-redesign/akari-requiem-hud.mp4) or [compare the clean animation](../Screenshots/act2-redesign/akari-petal-rain.mp4). The staged EditMode fight uses the painted rig on the City of Echoes street and a fixed camera. The HUD preview includes the opening pushback. Both sample every other move frame at 30 fps and omit audio and hit-stop holds.
+[Watch the showdown in the court](../Screenshots/act2-redesign/akari-showdown.mp4). The PlayMode capture uses a stationary Kage and the gameplay camera at 60 fps, including hit-stop. The [earlier HUD capture](../Screenshots/act2-redesign/akari-requiem-hud.mp4) shows the six-strike version.
 
-Akari rises at 15% health and conducts the attack with her lead fan. The other fan folds behind her. The 1,200-frame timeline follows the supplied 24 fps clip. Hit-stop and slow motion can extend its duration in play.
+Akari rises at 15% health. She makes 15 passes through 14 marked areas with both fans, landing up to **29 hits in 11 seconds**. Each flick sends three to seven blades at once. A fresh group crosses the previous one every three frames within a burst. The first sweep lands 1.23 seconds in. Hit-stop and slow motion can extend the 660-frame sequence in play.
 
-**Thousand Petal Requiem** stays under Kage's health bar while the attack is active. The first gust interrupts his swing and pushes him away for 24 frames without dealing damage. He can then move, guard and dodge. Ordinary attacks, abilities and kunai are discarded until Akari's opening on frame 984.
+Each warning fixes both the hit area and Akari’s route. She dives, skims the floor, rises on the far side and leaves fading copies of her pose along the way. If a wall blocks her landing, she rebounds into the court. The camera keeps Kage near the centre during the passes. An interrupt releases the framing and cancels the remaining strikes.
+
+**Thousand Petal Requiem** stays under Kage's health bar while the attack is active. The first gust interrupts his swing and pushes him away for 24 frames without dealing damage. He can then move, guard and dodge. Ordinary attacks, abilities and kunai are discarded until Akari's opening on frame 548.
 
 **[Rage Art is the only counter](../Screenshots/act2-redesign/akari-requiem-counter.mp4).** With full Rage, press **Down + Special** on the ground, even during the opening push, hit-stun or block-stun. Kage spends his meter on his equipped art, Akari drops out of the air and all pending strikes vanish immediately. The phase entry is spent. This six-second EditMode capture shows the interruption and damage without the live cut-in or camera changes.
 
 | Move frames | Action |
 | --- | --- |
-| 0–388 | Nine pink tails open behind the coat. A spiral of roses spreads across the street and four streams converge on the fan. |
-| 389–646 | The fan flashes, the bloom unwinds, and Akari folds and raises the fan again. |
-| 647–804 | The next sweep sends three trails toward Kage. The four impacts land on 710, 747, 773 and 795 with lightning and three funnels. |
-| 805–983 | Akari raises her fan, cuts a crimson crescent on 875 and erupts a violet pillar on 920. Ash, fragments and petals fall around the fading light. |
-| 984–1200 | Akari becomes vulnerable, lowers the fan and settles to the ground. A grounded Kage hit by the pillar drops to one knee and can act as soon as hit-stun ends. |
+| 0–126 | Nine tails open as the court darkens. A descending crescent lands on 74 and the return stroke on 107. Each cuts twice. |
+| 127–201 | Five blades dive on 142. On 180 both fans open and two rows of cuts cross through the roses. |
+| 202–319 | Three alternating volleys land on 218, 246 and 274. A two-handed scissor cut follows on 306. |
+| 320–426 | Lightning and three funnels accompany triple strikes on 344 and 370. Double cuts follow on 394 and 417. |
+| 427–472 | Akari cuts through the target and doubles back through the same mark on 460. She swaps hands every six frames for five hits. |
+| 473–547 | Akari draws both fans overhead and dives through the last mark on 488. One sweeping diagonal slash splits the giant fan across the screen. She lands low and turns back toward Kage. |
+| 548–660 | Akari becomes vulnerable and descends. A grounded Kage hit by the last slash falls to one knee and can act as soon as hit-stun ends. |
 
-Each hit is a guardable mid. Dashed ovals lock to Kage's position 36, 30, 24, 21, 34 and 38 frames before impact. Leaving the oval avoids the strike. Each lasts four frames and deals 5, 5, 4, 4, 9 or 16 base JS damage. The initial bloom at Akari's fan deals no damage. The bodies, hazards and effects share the move clock. Reduced Flash attenuates the impact light.
+Each hit is a guardable mid. The dashed oval and gold points mark a fixed area 18–30 frames before the first impact. Step clear or guard until the solid ring fades. A burst deals up to one hit every six frames. Missing a dodge still leaves the full-meter Rage counter available during hit-stun. The long streak shows the direction of the last cut. Its single hit only lands in the marked area and holds for seven frames on clean contact. Reduced Flash dims the bright edges and impact light.
 
 ## Hellwheel and Blood Sun
 
@@ -93,6 +97,7 @@ The shared AI never picks one of her abilities (their `when` is false). Every mo
   - During rest she opens the gap to 280 px, makes one ranged try on a 0.9 roll, and otherwise holds.
   - In phase I, two hits on her within 1.2 s while pressing switch her to a 0.5–0.8 s rest. From phase II hitting her no longer buys a rest.
 - **Reads (every frame):**
+  - **Phase I pressure** triggers on two attack starts in 54 frames, or four in 180 frames with a repeated move. Each move counts once regardless of its hit count. Against a grounded melee follow-up in reach, Akari slips through Kage with Utsusemi or dashes back and returns with a stepping cut. If a hit catches her first, she takes the damage and can use the same Utsusemi cooldown to escape before the launcher. She cannot slip through a wall or escape a knockdown. [Watch her dodge repeated sword strikes](../Screenshots/act2-redesign/akari-pressure.mp4). Look for the exit glint, guard the counter and hit her during its recovery.
   - **Held guard:** a guard held 0.5 s within 560 px triggers a 0.7 roll. In priority order she answers with Lotus Prison (phase II on, beyond 90 px), Ashibari (within 190 px) or Utsusemi (within 360 px).
   - **Juggle:** a launched Kage is followed up by how long he has left in the air: Falling Blossom (`fanAir`) with 17 frames or more, the falling petal cut (`fan2_diagDown`) with 7 or more, Sky Petals from 200–460 px with 20 or more. Only the fan4 diagonal lifts him long enough; her other launchers come down before she is free. Strings that end on a launcher hold a 0.4 s beat this rule cuts into.
   - **Anti-air:** against an airborne, non-juggled Kage she uses Rising Bloom within 215 px, and Sky Petals at 140–460 px (0.7 roll). Rising Bloom is a critical on an airborne Kage (no roll).

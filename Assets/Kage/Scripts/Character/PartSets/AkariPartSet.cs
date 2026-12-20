@@ -67,8 +67,8 @@ namespace Kage
                     part.chainFeel.drag *= .53f;
                     part.chainFeel.breeze *= .74f;
                 }
-            AkariFans.Add(rig, false, psb.FarFanOrder, AkariArt.Far, AkariArt.Body);
-            AkariFans.Add(rig, true, psb.NearFanOrder, AkariArt.Far, AkariArt.Body);
+            AkariFans.Add(rig, false, psb.FarFanOrder, AkariArt.Far, AkariArt.Body, foldingMesh: true);
+            AkariFans.Add(rig, true, psb.NearFanOrder, AkariArt.Far, AkariArt.Body, foldingMesh: true);
             rig.createPainting = r => new AkariPsbMotion(r, psb);
             Hangings(rig, AkariPsbMotion.DragScale);
             return rig;

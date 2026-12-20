@@ -195,6 +195,7 @@ namespace Kage
             Style = chosen && isPlayer ? WeaponStyles.Of(weaponId) : null;
             ResetStyleState();
             var buttons = (weaponId == "iwakudaki" || weaponId == "nichirin") && input is AIInputSource ai && ai.UsesPatterns ? WeaponStyles.Of(weaponId) : Style;
+            if (weaponId == "bokken") buttons = BokkenMoves.Buttons;
             moves = (ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets()).Get(fam.id, buttons);
             SetBlade();
             _strikeReach.Clear();

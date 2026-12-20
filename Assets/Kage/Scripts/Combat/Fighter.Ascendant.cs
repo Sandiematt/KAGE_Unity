@@ -176,7 +176,7 @@ namespace Kage
         /// After a blow landed (in hit-stun, or through armour): an enabled, ready ability with <see cref="AbilityDef.escapeAfterHits"/> is queued as a
         /// forced move once <see cref="HitsTakenInARow"/> reaches that many. A player-driven fighter never escapes on its own; a launched or downed one waits.
         /// </summary>
-        void TryEscapeAbility()
+        void TryEscapeAbility(in HitInfo hit)
         {
             if (isPlayer || _forced != null || state is FState.Launched or FState.Down or FState.Thrown or FState.KO) return;
             var ids = AbilityIds;
@@ -184,6 +184,7 @@ namespace Kage
             {
                 var a = AbilityCatalog.Get(ids[i]);
                 if (a == null || a.escapeAfterHits <= 0 || HitsTakenInARow < a.escapeAfterHits || !AbilityReady(i + 1)) continue;
+                if (a.escapeIf != null && !a.escapeIf(this, hit)) continue;
                 var m = Armed(AbilityMove(ids[i]));
                 if (m == null) continue;
                 if (a.cooldownFrames > 0 && ctx != null) _abilityReady[a.id] = ctx.Clock.Frame + Mathf.RoundToInt(a.cooldownFrames * AbilityCooldownMul);

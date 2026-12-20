@@ -60,6 +60,8 @@ namespace Kage
         public const string GuardSweepRule = "a held guard: Ashibari under it";
         public const string GuardCrossRule = "a held guard: Utsusemi behind it";
         public const string KawarimiRule = "the same blow again: Kawarimi";
+        public const string PressureCrossRule = "quick follow-up: slip through and cut back";
+        public const string PressureStepRule = "quick follow-up: back step and return";
         public const string RiseRule = "Kage in the air, close: Rising Bloom";
         public const string SkyRule = "Kage in the air: Sky Petals";
         public const string CrossAfterEvadeRule = "after her evade: the Utsusemi cross";
@@ -213,6 +215,12 @@ namespace Kage
             Rule(GuardCrossRule, StyleResponse.Ability(AkariFight.UtsusemiId))
                 .When(v => GuardRead(v) && v.Distance <= M(360)).EveryFrame();
 
+            // Phase I anticipates the follow-up from the rhythm. Save the substitution for a true combo.
+            Rule(PressureCrossRule, StyleResponse.Ability(AkariFight.UtsusemiEvadeId))
+                .KageCornered(false).When(QuickFollowUp).EveryFrame();
+            Rule(PressureStepRule, StyleResponse.String(StyleStep.Dash(-1), StyleStep.Ability(AkariFight.Fan1FwdId)))
+                .When(QuickFollowUp).Cooldown(60).EveryFrame();
+
             Rule(KawarimiRule, StyleResponse.Ability(AkariFight.KawarimiId))
                 .When(v => Update(v) && v.Kage.IsAttacking && v.Kage.move != null && v.Kage.moveFrame <= 3 && v.Distance <= M(400)
                            && v.Reader.Repeats(v.Kage.move.id, 3) >= 2)
@@ -320,6 +328,33 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- the defensive read
+        // The launcher in a sword string can arrive while she is still reeling from the first cut.
+        // Recognise its repeated opener after a knockdown as well as a run of quick attacks.
+        static bool Pressure(ActTwoReader reader, MoveDef move) =>
+            reader.AttacksWithin(54) >= 2 || (reader.AttacksWithin(180) >= 4 && reader.Repeats(move.id, 4) > 0);
+
+        // If she was committed when the flurry caught her, pay for the hit and slip the next cut.
+        // Shares Utsusemi's cooldown with the neutral dodge. A lone multi-hit move cannot trigger it.
+        internal static bool CanSlipPressure(Fighter self, HitInfo hit)
+        {
+            var k = self.opponent;
+            return hit.origin == HitOrigin.Melee && hit.attacker == k && AkariFight.PhaseOf(self) == 0 &&
+                   self.input is AIInputSource { passive: false, Style: AkariStyle } ai &&
+                   k != null && k.InAttackMove && k.Grounded && !k.move.HasProjectile && k.move.hits.Count > 0 &&
+                   Pressure(ai.Reader, k.move) && Mathf.Abs(self.Pos.x - k.Pos.x) <= M(230) && !AIInputSource.WallBehind(k, self);
+        }
+
+        // Count actual attacks, not button presses or windows of a single move. She has to be free,
+        // on her feet and in reach. A pause resets the read and the return cut has normal recovery.
+        static bool QuickFollowUp(StyleView v)
+        {
+            var k = v.Kage;
+            var hit = v.Reader.CurrentWindow;
+            return v.Phase == 0 && v.Self.Grounded && k.Grounded && hit != null && !k.move.HasProjectile &&
+                   Pressure(v.Reader, k.move) && k.TicksUntil(hit.from) <= ActTwoReader.DodgeLead &&
+                   k.InStrikeRange(k.move, hit, v.Self, v.Distance);
+        }
+
         /// <summary>
         /// A blow of his within 230 px: the back step on the phase's evade roll (its cooldown), else the phase's parry roll, raised by every time the same
         /// blow is in his last four (a Kage who finds one good cut and keeps throwing it feeds her), else the shared profile's guard.

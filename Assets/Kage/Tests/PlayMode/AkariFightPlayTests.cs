@@ -201,45 +201,62 @@ namespace Kage.Tests
             AkariAura.Attach(a, 3);
             a.health = a.maxHealth * .14f;
             var low = Vector2.zero;
-            bool raised = false, opened = false, eruption = false;
+            bool raised = false, opened = false, finisher = false;
             bool previous = GameFeel.reduceFlash;
             try
             {
-                for (int i = 0; i < 1250; i++)
+                for (int i = 0; i < AkariFight.RequiemEnd + 60; i++)
                 {
                     _fight.Run(1);
                     yield return null;
                     if (a.move != AkariFight.Requiem) continue;
                     int frame = a.moveFrame;
-                    if (frame == 40) low = AkariFight.FanTip(a, true);
-                    if (frame == 120)
+                    if (frame == 18) low = AkariFight.FanTip(a, true);
+                    if (frame == 52)
                     {
                         raised = AkariFight.FanTip(a, true).y - low.y > .5f;
                         Assert.Less(art.FanOpen(false), .2f);
                         Assert.Greater(art.FanOpen(true), .85f);
+                        var kit = Resources.Load<AkariAttackEffects>("AkariAttackEffects");
+                        Assert.AreSame(kit.farClosed, a.rig.Renderers.Single(r => r.name == "fanF_pivot").sharedMaterial);
+                        Assert.AreSame(kit.nearFan, a.rig.Renderers.Single(r => r.name == "fanN_pivot").sharedMaterial);
+                        var rain = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Shards");
+                        Assert.AreSame(kit.petalShard, rain.GetComponent<ParticleSystemRenderer>().mesh);
+                        Assert.Positive(rain.GetComponent<ParticleSystem>().particleCount);
                     }
-                    if (frame == 670) GameFeel.reduceFlash = true;
-                    if (frame == 947)
+                    if (frame is 180 or 306 or 488) Assert.Greater(art.FanOpen(false), .85f, "the second fan opens for the cross and finishing cut");
+                    if (frame == 210) GameFeel.reduceFlash = true;
+                    if (frame is 80 or 312 or 472 or 565)
                     {
-                        var mesh = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Flashes").GetComponent<MeshFilter>().sharedMesh;
-                        eruption = mesh.vertexCount > 0 && mesh.bounds.size.y > 2f;
+                        var cuts = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Cuts").GetComponent<MeshFilter>().sharedMesh;
+                        if (frame == 565) Assert.Zero(cuts.vertexCount, "the opening is clear");
+                        else Assert.Greater(cuts.vertexCount, 120, "overlapping blades, including with Reduced Flash");
                     }
-                    if (frame == 1005)
+                    if (frame == 80)
+                        Assert.IsTrue(_vfxGo.GetComponentsInChildren<Transform>().Any(t => t.name.EndsWith("_Ghost")), "Akari leaves a frozen pose behind her");
+                    if (frame == 490)
+                    {
+                        var mesh = _vfxGo.transform.Find("AkariAura/Petal Rain/Rain Cuts").GetComponent<MeshFilter>().sharedMesh;
+                        finisher = mesh.vertexCount > 0 && mesh.bounds.size.x > 11f && mesh.bounds.size.y > 3f;
+                    }
+                    if (frame == 565)
                     {
                         opened = !_fight.Kage.IsBound && _fight.Kage.state == FState.Idle;
                         _fight.KageInput.Add(12, fwd: 1);
                     }
-                    if (frame == 1012) Assert.AreEqual(FState.Walk, _fight.Kage.state);
+                    if (frame == 572) Assert.AreEqual(FState.Walk, _fight.Kage.state);
                 }
-                Assert.IsTrue(raised && eruption && opened, $"raised {raised}, eruption {eruption}, opening {opened}");
+                Assert.IsTrue(raised && finisher && opened, $"raised {raised}, finisher {finisher}, opening {opened}");
                 Assert.IsFalse(_vfxGo.transform.Find("AkariAura/Petal Rain").gameObject.activeSelf);
-                Assert.AreEqual(6, _fight.Events(CombatEventType.Hit).Count(e => e.Source == a));
+                Assert.AreEqual(29, _fight.Events(CombatEventType.Hit).Count(e => e.Source == a));
+                Assert.Positive(_fight.Kage.health, "a full-health Kage survives a direct hit from every rake");
                 Assert.IsEmpty(_fight.Ctx.Hazards);
             }
             finally { GameFeel.reduceFlash = previous; }
         }
 
-        [UnityTest]
+        // One rendered frame per tick. Allow the editor time to draw all 54,000 ticks on a long run.
+        [UnityTest, Timeout(600000)]
         public IEnumerator A_Kage_bot_beats_her_through_every_phase_with_the_effects_live_and_nothing_breaks()
         {
             // twice the helped health and half as long again: the bot never blocks or parries, and since her health went up (health.json

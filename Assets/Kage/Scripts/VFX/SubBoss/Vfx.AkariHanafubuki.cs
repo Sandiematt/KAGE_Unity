@@ -108,9 +108,13 @@ namespace Kage
         ParticleSystem HanaGlintPS => _hanaGlint != null ? _hanaGlint
             : (_hanaGlint = MakePS("HanaGlint", AddHDRSoft(1.7f), Order + 42, false, ParticleSystemRenderMode.Billboard, drag: 2.2f, gravity: -0.02f, sizeEnd: 0.15f));
 
-        ParticleSystem MakeHanaPS(string name, int order)
+        internal ParticleSystem MakeHanaPS(string name, int order)
         {
-            var ps = MakePS(name, HanaMat, order, false, ParticleSystemRenderMode.Billboard, drag: 1.5f, gravity: 0.1f, sizeEnd: 0.75f);
+            var kit = AkariAttackEffects.Library;
+            bool solid = kit && kit.petalShard && kit.petalInk;
+            var ps = MakePS(name, solid ? kit.petalInk : HanaMat, order, false,
+                solid ? ParticleSystemRenderMode.Mesh : ParticleSystemRenderMode.Billboard, drag: 1.5f, gravity: 0.1f, sizeEnd: 0.75f);
+            if (solid) ps.GetComponent<ParticleSystemRenderer>().mesh = kit.petalShard;
             var main = ps.main;
             main.maxParticles = 4000;
             main.startRotation3D = true;
@@ -642,7 +646,8 @@ namespace Kage
             // a rapid cut (Thousand Cuts' later cuts) keeps the stream and the shake; the gust and the branch wait for the string's big blows
             bool rapid = !heavy && HanaRapid(f, w);
             // every blow: a stream of petals thrown at him, and the screen answers
-            int stream = Mathf.RoundToInt((14 + 9 * ph) * (heavy ? 2f : rapid ? 0.6f : 1f));
+            bool wheel = WheelCombo(f);
+            int stream = wheel ? (heavy ? 12 : 5) : Mathf.RoundToInt((14 + 9 * ph) * (heavy ? 2f : rapid ? 0.6f : 1f));
             for (int i = 0; i < stream; i++)
                 HanaEmit(Random.value < 0.65f, at + Random.insideUnitCircle * (0.35f * s),
                     new Vector2(face * Random.Range(2.5f, 8f), Random.Range(-1f, 2.4f)), Random.Range(0.075f, 0.13f) * s, Random.Range(1.1f, 2f), HanaPetalColor(ph));
@@ -653,6 +658,8 @@ namespace Kage
                 GameFeel.Flash(Color.Lerp(HanaGlow[ph], Color.white, 0.35f).WithA(0.08f + 0.035f * ph), 0.2f);
             }
 
+            // Keep the recoil and stream, leave the open space between Hellwheel's hooks clear.
+            if (wheel) return;
             if (heavy || (ph == 3 && !rapid)) AkariHanaGust(mid, face, pal, heavy ? 1f : 0.5f);
             if (heavy || (ph >= 1 && !rapid))
             {

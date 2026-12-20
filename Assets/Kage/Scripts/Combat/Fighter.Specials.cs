@@ -47,7 +47,11 @@ namespace Kage
             GameFeel.Shake(0.2f);
             rig.Flash(fxMain, 0.4f, 10f);
             StartMove(answer);
-            CombatAudio?.Play("def_counter_catch", SfxKind.Counter);
+            if (moves is BokkenMoves)
+            {
+                if (PresentsCombat) BokkenImpact.Play(this, info.contact, Vector2.right * facing, .95f);
+            }
+            else CombatAudio?.Play("def_counter_catch", SfxKind.Counter);
         }
 
         /// <summary>The Crimson Crescent as data for the generic projectile (SAN-75): the numbers it always had.</summary>

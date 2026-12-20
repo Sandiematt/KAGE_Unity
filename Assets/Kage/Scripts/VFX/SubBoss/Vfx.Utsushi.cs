@@ -52,11 +52,16 @@ namespace Kage
             });
         }
 
-        /// <summary>The frame before Stolen Blink's vanish: a lavender ghost of its borrowed body where it stands, fading over 0.3 s.</summary>
+        /// <summary>
+        /// The frame before Stolen Blink's vanish: a lavender ghost of its borrowed body where it stands, fading over 0.3 s, and the borrowed mask left
+        /// hanging there to split (<see cref="UtsushiShedMask"/>, the signature pass). Echo Step plays the same cue and leaves only the ghost.
+        /// </summary>
         public void UtsushiBlinkVanish(Fighter f)
         {
             if (f == null || f.rig == null) return;
             Ghost(f.rig, UtsushiEcho, 0.3f);
+            UtsushiRift(f, false);
+            if (f.move != null && f.move.id == UtsushiAbilities.Blink) UtsushiShedMask(f);
         }
 
         /// <summary>Stolen Blink lands: a small pearl glint at its feet.</summary>
@@ -64,6 +69,9 @@ namespace Kage
         {
             Vector2 feet = f != null && f.rig != null ? new Vector2(f.Pos.x, f.rig.groundY + 0.07f) : pos;
             MotifGlint(feet, 0.16f, UtsushiEchoDeep.WithA(0.8f), UtsushiPearl, 0.14f, 1.8f, 0f);
+            if (f == null || f.rig == null) return;
+            UtsushiRift(f, true);
+            if (f.move?.id == UtsushiAbilities.Blink) UtsushiMirrorCuts(f);
         }
 
         /// <summary>Stolen Fang: a small lavender glint on the raised blade over the seven frames before the first cut. The cuts are its echo trails.</summary>
@@ -87,6 +95,7 @@ namespace Kage
             MotifGlint(p, heavy ? 0.18f : 0.14f, UtsushiEchoDeep.WithA(0.85f), UtsushiPearl, heavy ? 0.11f : 0.09f, 1.9f);
             EchoNick(p, d, 0f, 1f, heavy);
             EchoNick(p - d * 0.09f + Vector2.down * 0.02f, d, UtsushiEchoDelay, 0.38f, heavy);
+            if (heavy) UtsushiMaskCrack(p, d);
             float ang = KMath.Ang(d);
             for (int i = 0; i < (heavy ? 4 : 2); i++)
                 Spark(p, KMath.Dir(ang + Random.Range(-30f, 30f)) * Random.Range(3f, 5.5f), UtsushiEchoDeep.WithA(0.55f), 0.016f, 0.15f);
@@ -120,10 +129,14 @@ namespace Kage
 
         // =========================================================================================== presence & phase 2
 
-        /// <summary>Between moves: nothing in Borrowed Face; in Borrowed Blade, now and then a faint lavender crescent, the mask's outline, drifts off its face.</summary>
+        /// <summary>
+        /// Between moves: nothing in Borrowed Face; in Borrowed Blade, now and then a faint lavender crescent, the mask's outline, drifts off its face,
+        /// or a puppet thread glints down to one of its hands.
+        /// </summary>
         public void UtsushiAura(Fighter f, int level)
         {
             if (level < 1 || Random.value > 0.35f) return;
+            if (Random.value < 0.35f) { UtsushiPuppetThread(f); return; }
             float face = f.facing;
             Vector2 head = f.rig.World(B.Head, Vector2.zero) + new Vector2(face * 0.04f, 0.02f);
             Dyn("UtsushiMaskEcho", AddHDR(1.5f), Order + 12, 0.7f, false, (rib, u) =>
@@ -135,11 +148,13 @@ namespace Kage
         }
 
         /// <summary>
-        /// Borrowed Blade begins: a lavender ghost of its body set back a quarter metre, one lavender ring off its chest, and a fainter copy of the ring
-        /// <see cref="UtsushiEchoDelay"/> later.
+        /// Borrowed Blade begins: a theatre curtain drawn across it (<see cref="UtsushiCurtain"/>), a lavender ghost of its body set back a quarter metre,
+        /// one lavender ring off its chest, and a fainter copy of the ring <see cref="UtsushiEchoDelay"/> later.
         /// </summary>
         public void UtsushiPhaseBurst(Fighter f)
         {
+            UtsushiCurtain(f);
+            UtsushiChorus(f, true);
             Vector2 c = f.Pos + Vector2.up * 1f;
             Ghost(f.rig, UtsushiEcho, 0.45f, new Vector2(-f.facing * 0.25f, 0f));
             Ring(c, 0.1f, 0.9f, 0.032f, UtsushiEchoDeep.WithA(0.8f), 0.32f, false, 1f, 1.6f);

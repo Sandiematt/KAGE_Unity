@@ -53,14 +53,18 @@ namespace KageEditor
 
         void OnPreprocessTexture()
         {
-            if (!assetPath.Replace('\\', '/').Contains("/Resources/UI/Img/")) return;
+            string path = assetPath.Replace('\\', '/');
+            if (!path.Contains("/Resources/UI/Img/")) return;
+            // The two 512px illustrations shrink to roughly 78px inside the HUD.
+            // Prefilter those lines while preserving the original JS textures.
+            bool sparPortrait = path.EndsWith("/young_kage_hud_portrait.png") || path.EndsWith("/young_rem_hud_portrait.png");
             var t = (TextureImporter)assetImporter;
             t.textureType = TextureImporterType.Default;
-            t.mipmapEnabled = false;
+            t.mipmapEnabled = sparPortrait;
             t.npotScale = TextureImporterNPOTScale.None;
             t.alphaIsTransparency = true;
             t.textureCompression = TextureImporterCompression.Uncompressed;
-            t.filterMode = FilterMode.Bilinear;
+            t.filterMode = sparPortrait ? FilterMode.Trilinear : FilterMode.Bilinear;
             t.maxTextureSize = 2048;
             t.wrapMode = TextureWrapMode.Clamp;
         }

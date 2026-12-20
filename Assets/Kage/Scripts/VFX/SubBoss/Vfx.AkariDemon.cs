@@ -201,7 +201,8 @@ namespace Kage
             float life = a.seconds > 0f ? a.seconds : 3.2f;
             float hw = a.size.x > 0f ? a.size.x * 0.5f : 0.7f, h = a.size.y > 0f ? a.size.y : 3.8f;
             float lean = a.dir.x < 0f ? -1f : 1f;
-            AkariAttackEffects.Gust(at + Vector2.up * (h * .28f), new Vector2(lean * .45f, 1f), hw * 1.4f);
+            AkariAttackEffects.Gust(at + Vector2.up * (h * .28f), new Vector2(lean * .45f, 1f), hw * 1.4f, pal.phase);
+            AkariFunnel(at, hw * 1.68f, h, lean, pal.phase, life, follow);
             var tw = new Twister { hw = hw, h = h, lean = lean, seed = Random.Range(0f, 40f) };
             int seed = Random.Range(1, 9999), frame = 0;
             float nextBolt = 0.35f;

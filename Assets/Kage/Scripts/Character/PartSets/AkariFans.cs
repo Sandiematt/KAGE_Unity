@@ -73,7 +73,7 @@ namespace Kage
         /// Adds one fan's pieces to the rig: the near fan on the near hand, the far one (darkened by <paramref name="far"/>) on the far hand.
         /// <paramref name="order"/> is the first paint order of the fan's block (<see cref="Pieces"/> orders).
         /// </summary>
-        public static void Add(RigDef rig, bool near, int order, Func<Color, Color> far, Color body)
+        public static void Add(RigDef rig, bool near, int order, Func<Color, Color> far, Color body, bool foldingMesh = false)
         {
             string side = near ? Near : Far;
             B bone = near ? B.HandN : B.HandF;
@@ -112,8 +112,103 @@ namespace Kage
             }
             Part("guard1", Recolour(GuardPolys(1), T));
             Part("guard1_glow", Recolour(GuardGlow(1), G), glow, PartRole.Trim);
-            Part("pivot", Recolour(PivotPolys(), T));
+            // Give each folding mesh its own rig-owned buffer. Snapshots then freeze its current spread.
+            Part("pivot", Recolour(PivotPolys(), T)).skinned = foldingMesh;
             Part("jewel", Recolour(JewelPolys(), G), near ? JewelGlow : 1.5f, PartRole.Eye);
+        }
+
+        /// <summary>Use the existing pivot slot so the rig owns depth order, flashes, visibility and afterimages.</summary>
+        internal sealed class Leaf
+        {
+            // Both intro holds (2% and 18%) and Requiem's tucked wrist stay latched.
+            const float Unlatch = 34f;
+            readonly MeshRenderer pivot;
+            readonly Mesh mesh;
+            readonly Material open, closed;
+            readonly Vector2[] openUV, shutUV;
+            readonly int[] openIndices, shutIndices;
+            readonly Color32[] openColors, shutColors;
+            readonly Vector3[] shut, shutNormals, scaled;
+            readonly Vector3[] bind, normals, vertices, turned;
+            readonly float[] angles;
+            float previous = -1;
+
+            public Leaf(MeshRenderer pivot, AkariAttackEffects library, bool near)
+            {
+                this.pivot = pivot;
+                mesh = pivot.GetComponent<MeshFilter>().sharedMesh;
+                var source = library.openFan;
+                open = near ? library.nearFan : library.farFan;
+                openUV = source.uv;
+                openIndices = source.triangles;
+                openColors = source.colors32;
+                if (library.closedFan)
+                {
+                    closed = near ? library.nearClosed : library.farClosed;
+                    shutUV = library.closedFan.uv;
+                    shutIndices = library.closedFan.triangles;
+                    shutColors = library.closedFan.colors32;
+                    shutNormals = library.closedFan.normals;
+                    shut = library.closedFan.vertices;
+                    scaled = new Vector3[shut.Length];
+                    if (!near)
+                        for (int i = 0; i < shut.Length; i++) shut[i].z += .065f;
+                }
+                bind = source.vertices;
+                normals = source.normals;
+                vertices = new Vector3[bind.Length];
+                turned = new Vector3[bind.Length];
+                angles = new float[bind.Length];
+                for (int i = 0; i < bind.Length; i++)
+                {
+                    // The hinge stays round as the folds turn. Leave both fans behind Z=0
+                    // and the far fan behind the near one, even when the wrists cross.
+                    var p = bind[i];
+                    angles[i] = Mathf.Atan2(p.y, p.x) * Mathf.InverseLerp(.026f, .076f, ((Vector2)p).magnitude);
+                    if (!near) bind[i].z += .065f;
+                }
+            }
+
+            public void Fold(float spread)
+            {
+                if (Mathf.Abs(spread - previous) < .05f) return;
+                bool latched = closed && spread <= Unlatch;
+                if (previous < 0 || latched != (closed && previous <= Unlatch))
+                {
+                    pivot.sharedMaterial = latched ? closed : open;
+                    mesh.Clear();
+                    mesh.vertices = latched ? shut : bind;
+                    mesh.uv = latched ? shutUV : openUV;
+                    mesh.colors32 = latched ? shutColors : openColors;
+                    mesh.triangles = latched ? shutIndices : openIndices;
+                    if (latched) mesh.normals = shutNormals;
+                }
+                previous = spread;
+                if (latched)
+                {
+                    // Match the opening leaf's projected width at the change of topology.
+                    float expand = Mathf.InverseLerp(ShutSpread, Unlatch, spread);
+                    for (int i = 0; i < shut.Length; i++)
+                    {
+                        var p = shut[i];
+                        p.y *= 1 + 1.22f * expand * Mathf.InverseLerp(.02f, Radius, p.x);
+                        scaled[i] = p;
+                    }
+                    mesh.SetVertices(scaled);
+                    return;
+                }
+                float leafAngle = closed ? Mathf.Lerp(12, spread, Mathf.InverseLerp(Unlatch, 63f, spread)) : spread;
+                float fold = Mathf.Clamp(leafAngle, ShutSpread, OpenSpread) / OpenSpread - 1f;
+                for (int i = 0; i < vertices.Length; i++)
+                {
+                    float a = angles[i] * fold, c = Mathf.Cos(a), s = Mathf.Sin(a);
+                    Vector3 Turn(Vector3 v) => new(v.x * c - v.y * s, v.x * s + v.y * c, v.z);
+                    vertices[i] = Turn(bind[i]);
+                    turned[i] = Turn(normals[i]);
+                }
+                mesh.SetVertices(vertices);
+                mesh.SetNormals(turned);
+            }
         }
 
         /// <summary>The spring chains (fan space, knot first) of the hanging pieces: one each, five points, as every chain of her cut.</summary>

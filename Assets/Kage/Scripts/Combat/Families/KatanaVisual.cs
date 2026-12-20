@@ -89,7 +89,7 @@ namespace Kage
             p.Ellipse("Tsuba", 2, guard, PartRole.Detail, -0.6f, 0f, 1.6f, 4.6f, true);
 
             float Cy(float u) => -0.04f * u * u * L;
-            float W(float u) => Mathf.Lerp(2.3f, 1.6f, u);
+            float W(float u) => Mathf.Lerp(2.5f, 1.85f, u);
             var spine = new List<Vector2>();
             var edge = new List<Vector2>();
             for (int i = 0; i <= 8; i++)
@@ -98,8 +98,13 @@ namespace Kage
                 spine.Add(V(u, Cy(u) - W(u)));
                 edge.Add(V(u, Cy(u) + W(u)));
             }
-            spine.Add(V(0.985f, Cy(0.985f) - W(0.985f) * 0.55f));
-            spine.Add(V(1f, Cy(1f)));
+            // Rounded practice tip, with the curved grain running into the end cap.
+            for (int i = 0; i <= 6; i++)
+            {
+                float a = i * Mathf.PI / 6f;
+                float u = 1f - W(1f) / L * (1f - Mathf.Sin(a));
+                spine.Add(V(u, Cy(u) - W(1f) * Mathf.Cos(a)));
+            }
             var blade = BladePen.Outline(L, spine, edge);
             p.Fill("Blade", 0, wood, PartRole.Detail, blade, true);
             p.Fill("Shade", 1, woodLo, PartRole.Detail, BladePen.ClipBelowY(blade, -0.6f));       // the back of the blade in shadow

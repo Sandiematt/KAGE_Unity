@@ -33,6 +33,7 @@ namespace Kage
         static readonly float[] SheetShareOf = { 0.55f, 0.35f, 0.2f, 0.15f };
 
         Fighter _f;
+        Camera _cam;
         int _level;
         int _burst;
         float _next = 1.2f, _t;
@@ -63,7 +64,9 @@ namespace Kage
 
         void Build(Vfx v)
         {
-            foreach (var r in new[] { _back, _body, _glow }) if (r != null && r.mesh != null) Destroy(r.mesh);     // a new Vfx: the old root went with the old one
+            if (_back != null && _back.mesh != null) Destroy(_back.mesh);
+            if (_body != null && _body.mesh != null) Destroy(_body.mesh);
+            if (_glow != null && _glow.mesh != null) Destroy(_glow.mesh);
             _root = new GameObject("RaikonSkyStorm");
             _root.transform.SetParent(v.transform, false);
             _back = new Ribbon("StormBankBack", _root.transform, MeshKit.Alpha, OrderBankBack);
@@ -86,8 +89,8 @@ namespace Kage
             if (_root == null) Build(v);
             float dt = Time.deltaTime;
             _t += dt;
-            var cam = Vfx.ViewCam(_f);
-            var view = Vfx.ViewRect(cam);
+            if (_cam == null || !_cam.isActiveAndEnabled) _cam = Vfx.ViewCam(_f);
+            var view = Vfx.ViewRect(_cam);
             float thick = ThicknessOf[_level];
             float baseY = view.yMax - thick;
 
@@ -210,7 +213,9 @@ namespace Kage
         void OnDestroy()
         {
             if (_root != null) Destroy(_root);
-            foreach (var r in new[] { _back, _body, _glow }) if (r != null && r.mesh != null) Destroy(r.mesh);
+            if (_back != null && _back.mesh != null) Destroy(_back.mesh);
+            if (_body != null && _body.mesh != null) Destroy(_body.mesh);
+            if (_glow != null && _glow.mesh != null) Destroy(_glow.mesh);
         }
     }
 }

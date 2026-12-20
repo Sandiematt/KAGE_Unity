@@ -8,9 +8,14 @@ namespace Kage.Tests
     /// <summary>
     /// One Act II sub-boss move in a headless fight with its real cues drawn (docs/act2-subbosses-vfx.md). <see cref="EffectCues.Play"/> draws nothing in
     /// edit mode, so every cue the boss plays is handed to its registered player here, into a scratch <see cref="Vfx"/> ticked by hand (<see cref="Step"/>).
-    /// Kage stands still and never guards; both fighters are healed every frame. Records which effects lived (by their GameObject's name), the most
-    /// effects and particles alive at once, and checks every effect mesh for non-finite vertices. Used by <see cref="ActTwoSubBossVfxTests"/> and
+    /// Kage stands still and never guards; both fighters are healed every frame. Records which effects lived (by name), the most effects and particles
+    /// alive at once, and checks every effect mesh for non-finite vertices. Used by <see cref="ActTwoSubBossVfxTests"/> and
     /// <see cref="ActTwoMotifReviewRender"/>.
+    /// <para>
+    /// <see cref="Vfx"/> keeps two kinds of effect: whole objects in its live list (stars, ghosts) and dynamic ribbons, which it batches by material and
+    /// sorting order into shared meshes. Both are ticked here; a batched effect is found by the name it was made with, and its bounds are probed by
+    /// building it alone into a scratch ribbon.
+    /// </para>
     /// </summary>
     internal sealed class ActTwoMotifRun : System.IDisposable
     {
@@ -29,6 +34,7 @@ namespace Kage.Tests
         public string badMesh;
         readonly CueObserver _obs;
         readonly SimulationMode2D _sim;
+        Ribbon _probe;
 
         public ActTwoMotifRun(string bossId, float gap, float bossX = 0f)
         {
@@ -60,10 +66,54 @@ namespace Kage.Tests
             EffectCues.Played += _obs;
         }
 
+        /// <summary>The whole-object effects alive now (stars, ghosts); <see cref="LiveCount"/> also counts the batched ribbons.</summary>
         public IList Live => (IList)typeof(Vfx).GetField("_live", Any).GetValue(vfx);
 
-        /// <summary>True once Akari's petal particle system has been made: nothing of the sub-bosses' may make it.</summary>
-        public bool PetalsMade => typeof(Vfx).GetField("_petals", Any).GetValue(vfx) != null;
+        /// <summary>Every effect alive now: whole objects and batched ribbons.</summary>
+        public int LiveCount
+        {
+            get
+            {
+                int n = Live.Count;
+                foreach (var items in BatchItems()) n += items.Count;
+                return n;
+            }
+        }
+
+        /// <summary>The item lists of <see cref="Vfx"/>'s ribbon batches (empty when it does not batch).</summary>
+        IEnumerable<IList> BatchItems()
+        {
+            var list = typeof(Vfx).GetField("_dynBatchList", Any)?.GetValue(vfx) as IList;
+            if (list == null) yield break;
+            foreach (var batch in list)
+                if (batch.GetType().GetField("items", Any)?.GetValue(batch) is IList items) yield return items;
+        }
+
+        IEnumerable<Ribbon> BatchRibbons()
+        {
+            var list = typeof(Vfx).GetField("_dynBatchList", Any)?.GetValue(vfx) as IList;
+            if (list == null) yield break;
+            foreach (var batch in list)
+                if (batch.GetType().GetField("rib", Any)?.GetValue(batch) is Ribbon rib) yield return rib;
+        }
+
+        static string NameOf(object fx) => fx.GetType().GetField("name", Any)?.GetValue(fx) as string;
+
+        /// <summary>
+        /// True once Akari's petal particle system has been made: nothing of the sub-bosses' may make it. Read from its field while <see cref="Vfx"/> keeps
+        /// one, else from any particle system named for petals under the scratch Vfx.
+        /// </summary>
+        public bool PetalsMade
+        {
+            get
+            {
+                var field = typeof(Vfx).GetField("_petals", Any);
+                if (field != null) return field.GetValue(vfx) != null;
+                foreach (var ps in vfx.GetComponentsInChildren<ParticleSystem>(true))
+                    if (ps.name.IndexOf("Petal", System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                return false;
+            }
+        }
 
         /// <summary>One fight frame and one frame of effects.</summary>
         public void Step()
@@ -106,7 +156,29 @@ namespace Kage.Tests
                 foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
                     if (mf.sharedMesh != null && mf.sharedMesh.vertexCount > 0) r.Add((fx, mf.sharedMesh.bounds));
             }
+            foreach (var items in BatchItems())
+                foreach (var fx in items)
+                {
+                    if (NameOf(fx) != name) continue;
+                    var b = Probe(fx);
+                    if (b.HasValue) r.Add((fx, b.Value));
+                }
             return r;
+        }
+
+        /// <summary>Builds one batched effect alone at its current age into a scratch ribbon: its bounds, or null if it drew nothing.</summary>
+        Bounds? Probe(object fx)
+        {
+            var type = fx.GetType();
+            float t = (float)type.GetField("t", Any).GetValue(fx), life = (float)type.GetField("life", Any).GetValue(fx);
+            if (t >= life) return null;
+            var build = (System.Action<Ribbon, float>)type.GetField("build", Any).GetValue(fx);
+            _probe ??= new Ribbon("MotifProbe", root.transform, MeshKit.Additive, 0);
+            _probe.renderer.enabled = false;
+            _probe.Begin();
+            build(_probe, t / life);
+            _probe.End();
+            return _probe.Count > 0 ? _probe.mesh.bounds : (Bounds?)null;
         }
 
         /// <summary>How many distinct effects named <paramref name="name"/> have lived.</summary>
@@ -114,27 +186,43 @@ namespace Kage.Tests
 
         void Observe()
         {
-            var live = Live;
-            maxLive = Mathf.Max(maxLive, live.Count);
+            maxLive = Mathf.Max(maxLive, LiveCount);
             int particles = 0;
             foreach (var ps in vfx.GetComponentsInChildren<ParticleSystem>()) particles += ps.particleCount;
             maxParticles = Mathf.Max(maxParticles, particles);
-            foreach (var fx in live)
+            foreach (var fx in Live)
             {
                 var go = (GameObject)fx.GetType().GetField("go", Any).GetValue(fx);
                 if (go == null) continue;
-                if (!seen.TryGetValue(go.name, out var set)) seen[go.name] = set = new HashSet<object>();
-                set.Add(fx);
-                foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
-                {
-                    if (mf.sharedMesh == null) continue;
-                    foreach (var p in mf.sharedMesh.vertices)
-                        if (!float.IsFinite(p.x) || !float.IsFinite(p.y)) { badMesh ??= go.name + " at frame " + frame; break; }
-                }
+                Saw(go.name, fx);
+                foreach (var mf in go.GetComponentsInChildren<MeshFilter>()) CheckMesh(mf.sharedMesh, go.name);
             }
+            foreach (var items in BatchItems())
+                foreach (var fx in items)
+                {
+                    string n = NameOf(fx);
+                    if (n != null) Saw(n, fx);
+                }
+            foreach (var rib in BatchRibbons()) CheckMesh(rib.mesh, rib.mesh.name);
         }
 
-        /// <summary>One frame of <see cref="Vfx"/> by hand (its Update needs Play mode): every live effect's clock and Tick, the expired destroyed at once, the particles simulated.</summary>
+        void Saw(string name, object fx)
+        {
+            if (!seen.TryGetValue(name, out var set)) seen[name] = set = new HashSet<object>();
+            set.Add(fx);
+        }
+
+        void CheckMesh(Mesh mesh, string what)
+        {
+            if (mesh == null || badMesh != null) return;
+            foreach (var p in mesh.vertices)
+                if (!float.IsFinite(p.x) || !float.IsFinite(p.y)) { badMesh = what + " at frame " + frame; return; }
+        }
+
+        /// <summary>
+        /// One frame of <see cref="Vfx"/> by hand (its Update needs Play mode): every live effect's clock and Tick, the expired destroyed at once, every
+        /// batched ribbon's clock advanced and the batches rebuilt, the particles simulated.
+        /// </summary>
         public void Tick(float dt)
         {
             var live = Live;
@@ -156,6 +244,15 @@ namespace Kage.Tests
                 }
                 fx.GetType().GetMethod("Tick", Any).Invoke(fx, new object[] { t / life });
             }
+            foreach (var items in BatchItems())
+                for (int i = items.Count - 1; i >= 0; i--)
+                {
+                    var fx = items[i];
+                    float t = (float)tF.GetValue(fx) + dt, life = (float)lifeF.GetValue(fx);
+                    tF.SetValue(fx, t);
+                    if (t >= life) items.RemoveAt(i);
+                }
+            typeof(Vfx).GetMethod("FlushDynBatches", Any)?.Invoke(vfx, null);
             foreach (var ps in vfx.GetComponentsInChildren<ParticleSystem>()) ps.Simulate(dt, false, false, false);
         }
 

@@ -182,9 +182,14 @@ namespace Kage
         /// </summary>
         public void AkariCut(Vector2 hand, in CueArgs a, ArcKind kind)
         {
-            if (kind != ArcKind.CloneCut && a.owner != null && AkariRimFamily(hand, a, kind)) return;
             var pal = AkariPal(a);
             float face = AFace(a), s = AScale(a) * (a.owner != null ? ABody(a.owner) : 1f);
+            if (!WheelCombo(a.owner) && kind is ArcKind.Wind or ArcKind.Low or ArcKind.High or ArcKind.Heavy or ArcKind.Sweep)
+            {
+                float lift = kind == ArcKind.Low ? -.32f : kind == ArcKind.High ? .38f : 0;
+                AkariCrescent(hand, new Vector2(face, lift), .76f * s, pal.phase);
+            }
+            if (kind != ArcKind.CloneCut && a.owner != null && AkariRimFamily(hand, a, kind)) return;
             Vector2 c = AChest(a, hand);
             float r = Mathf.Clamp(Vector2.Distance(c, hand), 0.45f * s, 1.05f * s) + 0.12f * s;
             switch (kind)
@@ -354,6 +359,11 @@ namespace Kage
             float k = AScale(a);
             bool heavy = a.window != null && (a.window.heavy || a.window.knockdown);
             var f = a.owner;
+            if (WheelCombo(f))
+            {
+                AkariFlash(edge, .16f * k, pal, .09f, false);
+                return;
+            }
             AkariAuraStroke(edge, a, pal, heavy);
             if (f != null && AkariFans(f) != null)
             {
@@ -714,7 +724,7 @@ namespace Kage
             var pal = AkariPal(a);
             AkariAuraStroke(at, a, pal, false);
             Vector2 d = a.dir.sqrMagnitude > 1e-4f ? a.dir.normalized : Vector2.right;
-            AkariAttackEffects.Gust(at, d, .65f);
+            AkariAttackEffects.Gust(at, d, .65f, pal.phase);
             for (int i = -1; i <= 1; i++)
             {
                 Vector2 dd = KMath.Rot(d, i * 14f);
@@ -734,6 +744,7 @@ namespace Kage
             int frame = 0;
             var proj = follow != null ? follow.GetComponent<Projectile>() : null;
             bool requiem = proj != null && proj.Def != null && proj.Def.id == AkariFight.RequiemDart?.id;
+            AkariKunai(at, dir, requiem ? .37f : .32f, life, pal.phase, follow);
             Color rim = Color.Lerp(pal.dark, pal.main, 0.45f);
             // the petal: an alpha dark-pink rim round a small additive jade core (poison reads by shape and colour both; jade means poison only)
             AkariRide("AkariDartRim", MeshKit.Alpha, Order + 33, life, follow, at, (rib, u, p) =>
@@ -817,7 +828,46 @@ namespace Kage
         }
 
         /// <summary>The wind blade's state, shared by its layers: where it is, its turn, how far it has unravelled on the way home.</summary>
-        sealed class BloomBlade { public Vector2 prev, dir = Vector2.right; public float spin, unravel, last = -1f; public int frame; public Projectile proj; }
+        sealed class BloomBlade : Fx
+        {
+            public Vector2 prev;
+            public float spin, unravel;
+            public Transform follow;
+            public Projectile proj;
+            public Vfx owner;
+            public MeshRenderer leaf;
+            float last;
+            int frame;
+            readonly MaterialPropertyBlock tint = new();
+
+            public override void Tick(float u)
+            {
+                if (!follow)
+                {
+                    t = life;
+                    leaf.enabled = false;
+                    return;
+                }
+                Vector2 p = follow.position, v = p - prev;
+                float dt = t - last;
+                last = t;
+                prev = p;
+                bool home = proj != null && proj.Harmless;
+                spin += (home ? 13f : 26f) * 60f * dt;
+                if (home) unravel = Mathf.Min(1f, unravel + dt / .45f);
+                if (++frame % (home ? 1 : 3) == 0 && v.sqrMagnitude > 1e-6f)
+                    owner.Petal(p - v.normalized * .2f + Random.insideUnitCircle * .12f,
+                        -v.normalized * (home ? .4f : .8f) + Random.insideUnitCircle * .5f, .04f, home ? .9f : .6f);
+
+                // Tilt the actual blade into the same ellipse as the wind trail.
+                float r = .76f * (1 - .25f * unravel);
+                leaf.transform.localScale = Vector3.one * r;
+                leaf.transform.SetPositionAndRotation(new Vector3(p.x, p.y, .37f),
+                    Quaternion.AngleAxis(53f, Vector3.right) * Quaternion.AngleAxis(spin - 76f, Vector3.forward));
+                tint.SetVector(MeshKit.PropColor, new Vector4(1, 1, 1, 1 - .68f * unravel));
+                leaf.SetPropertyBlock(tint);
+            }
+        }
 
         /// <summary>
         /// The wind blade: outbound, one sharpened fan-shaped crescent spinning edge-first, a dark wine body with razor tips, a narrow phase edge and
@@ -829,21 +879,17 @@ namespace Kage
             var pal = AkariPal(a);
             Transform follow = a.follow;
             float life = a.seconds > 0f ? a.seconds + 0.1f : 5f;
-            var st = new BloomBlade { prev = at, proj = follow != null ? follow.GetComponent<Projectile>() : null };
-            void Advance(float now, Vector2 p)
+            var lib = AkariAttackEffects.Library;
+            if (!lib || !lib.openFan || !lib.nearFan) return;
+            var leaf = MeshKit.MakeRenderer("Akari_BloomFlight", transform, lib.openFan, lib.nearFan, Order + 33);
+            var st = new BloomBlade
             {
-                if (now <= st.last) return;
-                float dt = st.last < 0f ? 0f : now - st.last;
-                st.last = now;
-                Vector2 v = p - st.prev;
-                if (v.sqrMagnitude > 1e-6f) st.dir = v.normalized;
-                st.prev = p;
-                bool home = st.proj != null && st.proj.Harmless;
-                st.spin += (home ? 13f : 26f) * 60f * dt;
-                if (home) st.unravel = Mathf.Min(1f, st.unravel + dt / 0.45f);
-                if (++st.frame % (home ? 1 : 3) == 0 && v.sqrMagnitude > 1e-6f)
-                    Petal(p - st.dir * 0.2f + Random.insideUnitCircle * 0.12f, -st.dir * (home ? 0.4f : 0.8f) + Random.insideUnitCircle * 0.5f, 0.04f, home ? 0.9f : 0.6f);
-            }
+                owner = this, life = life, prev = at, go = leaf.gameObject, leaf = leaf,
+                follow = follow ? follow : leaf.transform, proj = follow ? follow.GetComponent<Projectile>() : null
+            };
+            leaf.transform.position = at;
+            st.Tick(0f);
+            _live.Add(st);
             void Blade(Ribbon rib, Vector2 p, int layer)
             {
                 float un = st.unravel;
@@ -869,12 +915,11 @@ namespace Kage
                     }
                 }
             }
-            AkariRide("AkariBloomInk", MeshKit.Alpha, Order + 33, life, follow, at, (rib, u, p) => { Advance(u * life, p); Blade(rib, p, 0); });
-            AkariRide("AkariBloomEdge", AddHDR(2.4f), Order + 34, life, follow, at, (rib, u, p) => { Advance(u * life, p); Blade(rib, p, 1); });
+            AkariRide("AkariBloomInk", MeshKit.Alpha, Order + 32, life, follow, at, (rib, u, p) => Blade(rib, p, 0));
+            AkariRide("AkariBloomEdge", MeshKit.Alpha, Order + 34, life, follow, at, (rib, u, p) => Blade(rib, p, 1));
             // the hot core: a small hard disc that pulses while it is dangerous
-            AkariRide("AkariBloomCore", AddHDR(3f), Order + 35, life, follow, at, (rib, u, p) =>
+            AkariRide("AkariBloomCore", MeshKit.Alpha, Order + 35, life, follow, at, (rib, u, p) =>
             {
-                Advance(u * life, p);
                 if (st.unravel >= 1f) return;
                 float r = (0.07f + 0.015f * Mathf.Sin(u * 90f)) * (1f - st.unravel);
                 const int seg = 12;
@@ -971,6 +1016,7 @@ namespace Kage
             float life = a.seconds > 0f ? a.seconds : 2.4f;
             int frame = 0;
             float secs = life;
+            AkariLotus(at, pal.phase, 1.65f, life, follow, Vector2.up * .23f, true);
             AkariRide("AkariCage", AddHDR(1.9f), Order + 32, life, follow, at, (rib, u, p) =>
             {
                 Vector2 c = p + Vector2.up * 0.9f;
@@ -1042,6 +1088,7 @@ namespace Kage
             Transform follow = a.follow;
             float life = a.seconds > 0f ? a.seconds : 0.95f;
             Vector2 off = follow != null ? at - (Vector2)follow.position : Vector2.up * 3f;
+            AkariLotus(at, pal.phase, 2.2f, life, follow, off, false);
             AkariRide("AkariLotusForm", AddHDR(2f), Order + 30, life, follow, at, (rib, u, p) =>
             {
                 Vector2 c = p + off;
@@ -1096,7 +1143,7 @@ namespace Kage
                 LotusGlyph(rib, c, 1.6f * s, 90f + 20f * u, 6, open, 0.8f, pal.hi.WithA(fade), pal.dark.WithA(0.5f * fade), 0.42f);
             });
             Star(c, 0.8f * s, pal.hi, pal.main, 0.14f, 6, true, Order + 62);
-            AkariAttackEffects.Gust(hand, Vector2.right * (a.owner != null ? a.owner.facing : 1f), s);
+            AkariAttackEffects.Gust(hand, Vector2.right * (a.owner != null ? a.owner.facing : 1f), s, pal.phase);
             AkariAura.Pulse(a.owner);
         }
 
@@ -1315,7 +1362,8 @@ namespace Kage
             float erupt(float t) => 1f + 2.2f * (1f - Mathf.Clamp01(t / 0.25f));
             if (spike)
             {
-                AkariAttackEffects.Fracture(at, hw);
+                AkariSpike(at, hw, h, life, pal.phase, follow);
+                AkariAttackEffects.Fracture(at, hw, pal.phase, follow);
                 // the Requiem's pillar: jagged ink spikes, edged in the phase colour, bright on eruption
                 var spikes = new (float x, float h, float w, float lean)[6];
                 for (int i = 0; i < spikes.Length; i++)
@@ -1461,6 +1509,7 @@ namespace Kage
             Transform follow = a.follow;
             float warn = a.seconds > 0f ? a.seconds : 0.5f;
             const float span = 12f;
+            AkariLotus(at, pal.phase, .78f, span, follow, Vector2.up * .105f, true, jade: true);
             AkariRide("AkariTrapSeal", AddHDR(1.6f), AkariInk.FloorOrder + 4, span, follow, at, (rib, u, p) =>
             {
                 float age = u * span;

@@ -7,7 +7,10 @@ namespace Kage
     public static class UtsushiAbilities
     {
         public const string Blink = "stolenBlink", Fang = "stolenFang";
-        /// <summary>Its effects (docs/act2-subbosses-vfx.md, "Utsushi"): the blink's floor mark, the ghost it leaves, its arrival, and Stolen Fang's glint.</summary>
+        /// <summary>
+        /// Its effects (docs/act2-subbosses-vfx.md, "Utsushi" and "Signature pass"): the blink's floor mark, the ghost and the mask it leaves, its arrival,
+        /// Stolen Fang's glint and spotlight, and the stolen threads while Borrowed Cut copies.
+        /// </summary>
         public const string BlinkMarkCue = "VFX_Kage_StolenBlinkMark", BlinkVanishCue = "VFX_Kage_StolenBlinkVanish";
         public const string BlinkArriveCue = "VFX_Kage_StolenBlinkArrive", FangTellCue = "VFX_Kage_StolenFangTell";
         public const string Copy = "utsushi.borrowedCut", Echo = "utsushi.echoStep";
@@ -33,7 +36,7 @@ namespace Kage
             EffectCues.Register(BlinkMarkCue, (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiBlinkMark(a.owner));
             EffectCues.Register(BlinkVanishCue, (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiBlinkVanish(a.owner));
             EffectCues.Register(BlinkArriveCue, (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiBlinkArrive(a.owner, p));
-            EffectCues.Register(FangTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiFangGlint(a.owner));
+            EffectCues.Register(FangTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.UtsushiFangTell(a.owner));
         }
 
         public static void Register()

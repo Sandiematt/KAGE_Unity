@@ -109,6 +109,84 @@ namespace Kage.Tests
 
         static string[] StageIds() => GameRules.Stages.Select(s => s.Id).ToArray();
 
+        [UnityTest]
+        public IEnumerator InterludeSpar_shows_actions_at_the_point_of_impact()
+        {
+            StartFlow(devMode: true);
+            yield return null;
+            ToLoadout("interlude.spar");
+            flow.Controller.StartStage();
+            yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 6f, "the spar");
+            var w = flow.World;
+            var events = w.Fight.Events;
+            var contact = new Vector2(.37f, .83f);
+            void Check(string label, Vector2 point)
+            {
+                Assert.AreEqual(label, w.Hud.LatestCalloutLabel);
+                var entry = w.Hud.Model.Callouts.Entries[0];
+                Assert.IsTrue(entry.HasWorldPos);
+                Assert.AreEqual(point, entry.WorldPos);
+                Assert.IsTrue(w.Hud.transform.Find("JsHud/Callouts/Callout_0").gameObject.activeInHierarchy);
+            }
+            void Resolve(CombatEventType type, Fighter source, Fighter target) =>
+                events.Publish(CombatEvent.HitResolved(1, type, source, target, target.FighterId,
+                    "iai", 0, 0f, false, default, default, contact, Vector2.zero));
+
+            Resolve(CombatEventType.Parried, w.Foe, w.Player);
+            Check("PARRY", contact);
+            events.Publish(CombatEvent.MoveStarted(2, w.Foe, "backflip"));
+            Check("DODGE", w.Foe.rig.Bone(B.Hips).position);
+            contact = new Vector2(-.41f, 1.15f);
+            Resolve(CombatEventType.PerfectDodged, w.Foe, w.Player);
+            Check("DODGE", contact);
+            events.Publish(CombatEvent.CounterHit(3, w.Player, w.Foe, "iai", 0, 10, contact));
+            Check("COUNTER", contact);
+            Resolve(CombatEventType.Countered, w.Player, w.Foe);
+            Check("COUNTER", contact);
+            Resolve(CombatEventType.Parried, w.Player, w.Foe);
+            Check("PARRY", contact);
+            w.Hud.SetSparCall(.2f);
+            Assert.Zero(w.Hud.ActiveCalloutCount);
+        }
+
+        [UnityTest]
+        public IEnumerator InterludeSpar_stops_for_Takashis_line_before_results()
+        {
+            StartFlow(devMode: true);
+            yield return null;
+            ToLoadout("interlude.spar");
+            flow.Controller.StartStage();
+            yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 6f, "the spar");
+            var w = flow.World;
+            Assert.IsFalse(w.Player.rig.wind.IsCalm);
+            Assert.AreEqual(w.Player.rig.wind, w.Foe.rig.wind);
+            var icons = w.Hud.GetComponentsInChildren<UnityEngine.UI.RawImage>()
+                .Where(img => img.name == "Portrait" && img.transform.parent.name == "PortraitMask").ToArray();
+            Assert.AreEqual(2, icons.Length);
+            foreach (var icon in icons)
+            {
+                bool left = icon.transform.IsChildOf(w.Hud.transform.Find("JsHud/Left"));
+                Assert.AreEqual(left ? "young_kage_hud_portrait" : "young_rem_hud_portrait", icon.texture?.name);
+                Assert.Greater(icon.texture.mipmapCount, 1);
+                Assert.AreEqual(1f, icon.color.a);
+            }
+            w.Hud.RefreshPortraits();
+            yield return null;
+            Assert.IsTrue(icons.All(icon => icon.color.a == 1f && icon.texture is Texture2D));
+            w.ForceKnockOut(true);
+            yield return Until(() => w.Match.Interrupted && w.Match.StateTime > .32f, 3f, "the call");
+            var panel = w.Hud.GetComponentsInChildren<CanvasGroup>().Single(g => g.name == "TakashiCall");
+            Assert.AreEqual(1f, panel.alpha, .01f);
+            Assert.IsFalse(panel.blocksRaycasts);
+            Assert.IsFalse(w.Hud.InkBannerShowing);
+            Assert.IsTrue(panel.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t => t.text == "Enough! Both of you. Inside, now."));
+            Assert.Greater(((RectTransform)panel.transform).anchoredPosition.y, 0);
+            Assert.IsFalse(w.Player.controlEnabled || w.Foe.controlEnabled);
+            yield return Until(() => w.Match.Over, 6f, "the end of the interruption");
+            Assert.IsFalse(panel.gameObject.activeSelf);
+            Assert.IsNull(w.Match.MatchWinner);
+        }
+
         // ---------------- the end of a stage goes through the rules ----------------
 
         [UnityTest]

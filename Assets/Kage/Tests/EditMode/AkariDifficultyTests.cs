@@ -287,6 +287,78 @@ namespace Kage.Tests
             return (b.Loop, ctx, kage, akari, hands);
         }
 
+        [TestCase(0, 21, HitOrigin.Melee, true)]
+        [TestCase(0, 60, HitOrigin.Melee, false)]
+        [TestCase(0, 21, HitOrigin.Projectile, false)]
+        [TestCase(1, 21, HitOrigin.Melee, false)]
+        public void Only_close_phase_one_melee_pressure_can_trigger_an_early_escape(int phase, int gap, HitOrigin origin, bool escapes)
+        {
+            var ai = new AIInputSource { passive = true };
+            var (loop, ctx, kage, akari, _) = Duel(1.05f, phase, ai);
+            ai.passive = false;
+            var moves = (KatanaMoves)kage.moves;
+            kage.StartMove(moves.cleave);
+            ai.Reader.Observe(kage, ctx.Clock.Frame - gap);
+            kage.StartMove(moves.jab);
+            ai.Reader.Observe(kage, ctx.Clock.Frame);
+            float before = akari.health;
+            akari.ReceiveHit(new HitInfo
+            {
+                attacker = kage, w = moves.jab.hits[0], dmg = 2, moveId = moves.jab.id,
+                origin = origin, contact = akari.Pos + Vector2.up
+            });
+            Assert.Less(akari.health, before, "the blow still lands");
+            Assert.AreEqual(escapes, akari.ForcedMove == AkariFight.UtsusemiEvade[0]);
+            if (!escapes) return;
+            for (int i = 0; i < 16; i++) loop.StepHeadless();
+            Assert.Less(akari.Pos.x, kage.Pos.x, "she crossed behind him");
+            Assert.Positive(akari.AbilityCooldownLeft(AkariFight.UtsusemiEvadeId));
+            Assert.IsFalse(akari.move.Invulnerable(akari.move.hits[0].from), "she can be hit on the return cut");
+        }
+
+        [TestCase("S")]
+        [TestCase("P")]
+        [TestCase("PPKS")]
+        public void Phase_one_evades_continuous_close_attacks(string buttons)
+        {
+            int evades = 0, hits = 0, replies = 0, pressure = 0;
+            float lost = 0;
+            for (int seed = 0; seed < 6; seed++)
+            {
+                var ai = new AIInputSource { level = StageWorld.FoeLevel(StageWorldKind.Boss) };
+                var (loop, ctx, kage, akari, hands) = Duel(1.05f, 0, ai, 700 + seed * 31);
+                ctx.Events.Published += e =>
+                {
+                    if (e.Type != CombatEventType.Hit) return;
+                    if (e.Source == akari) replies++;
+                    if (e.Source == kage) hits++;
+                };
+                int press = 0;
+                for (int tick = 0; tick < 60 * 20; tick++)
+                {
+                    if (hands.Done)
+                    {
+                        if (Mathf.Abs(kage.Pos.x - akari.Pos.x) > 1.18f) hands.Add(1, fwd: 1);
+                        else hands.Add(5, buttons: buttons[press++ % buttons.Length].ToString());
+                    }
+                    float hp = akari.health;
+                    if (!loop.StepHeadless()) continue;
+                    if (akari.IsAttacking && akari.moveFrame == 1 &&
+                        akari.move.id is AkariFight.UtsusemiEvadeId or AkariFight.KawarimiId or "backflip") evades++;
+                    lost += hp - akari.health;
+                    // Keep measuring the first phase even if one fighter would run out of life.
+                    kage.health = kage.maxHealth;
+                    if (akari.health < akari.maxHealth * .8f) akari.health = akari.maxHealth * .95f;
+                }
+                pressure += ai.Reader.AttacksSeen;
+            }
+            string report = $"{buttons}: {pressure} attacks, {evades} evades, {hits} landed, {lost} damage taken, {replies} replies";
+            TestContext.WriteLine(report);
+            Assert.GreaterOrEqual(evades, 18, report);
+            Assert.Less(hits, pressure * .4f, report);
+            Assert.GreaterOrEqual(replies, 50, report);
+        }
+
         [Test]
         public void The_third_blow_in_a_row_lands_on_her_and_then_she_is_behind_him()
         {
