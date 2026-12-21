@@ -109,6 +109,7 @@ namespace Kage
             swordLayer = src.swordLayer, color = src.color, role = src.role, rimPts = src.rimPts, silhouettePts = src.silhouettePts,
             soft = src.soft, chainFeel = src.chainFeel, chains = src.chains, flowRoot = src.flowRoot,
             jigglePivot = src.jigglePivot, jiggle = src.jiggle,
+            followMin = src.followMin, followMax = src.followMax,
         };
 
         /// <param name="flowRoots">

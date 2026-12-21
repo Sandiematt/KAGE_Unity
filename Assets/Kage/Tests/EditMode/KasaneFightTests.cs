@@ -258,5 +258,74 @@ namespace Kage.Tests
             Until(() => kasane.state != FState.Idle || kasane.GuardHeld);
             Assert.Zero(ai.StyleRulesFired);
         }
+
+        [Test]
+        public void Ledger_Sweep_beats_standing_guard_and_is_blocked_by_low_guard()
+        {
+            Fight(1.9f);
+            kageInput.Add(90, buttons: "G");
+            foeInput.Add(1, ability: AIInputSource.SlotOf(kasane, KasaneAbilities.Sweep));
+            Until(() => Saw(CombatEventType.Hit, KasaneAbilities.Sweep));
+            Assert.Less(kage.health, kage.maxHealth);
+
+            TearDown();
+            Fight(1.9f);
+            kageInput.Add(90, dy: -1, buttons: "G");
+            foeInput.Add(1, ability: AIInputSource.SlotOf(kasane, KasaneAbilities.Sweep));
+            Until(() => Saw(CombatEventType.Blocked, KasaneAbilities.Sweep));
+        }
+
+        [Test]
+        public void Audit_Slam_opens_in_Balanced_Accounts_and_lands_armoured_overhead_with_shock()
+        {
+            Fight(1.85f);
+            int slot = AIInputSource.SlotOf(kasane, KasaneAbilities.Slam);
+            Assert.IsFalse(kasane.AbilityReady(slot), "locked in Phase 1");
+            kasane.health = kasane.maxHealth * 0.49f;
+            loop.StepHeadless();
+            Assert.IsTrue(kasane.AbilityReady(slot), "enabled in Phase 2");
+            foeInput.Add(1, ability: slot);
+            Until(() => Saw(CombatEventType.Hit, KasaneAbilities.Slam) || Saw(CombatEventType.Hit, KasaneAbilities.SlamShock));
+            Assert.Less(kage.health, kage.maxHealth);
+        }
+
+        [Test]
+        public void KasaneStyle_plays_Ledger_Sweep_Audit_Slam_and_Phase_2_corner_Ledger_Step()
+        {
+            // Standing guard at sweep range -> Ledger Sweep ("Sweep the standing guard").
+            var ai = new AIInputSource { passive = true };
+            Fight(1.9f, ai, seed: 401);
+            kageInput.Add(180, buttons: "G");
+            Until(() => kage.IsGuarding);
+            ai.passive = false;
+            Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Sweep), 240);
+            Assert.AreEqual("Sweep the standing guard", ai.LastStyleRule);
+
+            // Phase 2 cornered Kage -> Audit Slam ("Settle the corner").
+            TearDown();
+            ai = new AIInputSource { passive = true };
+            Fight(1.8f, ai, seed: 402);
+            kage.Warp(new Vector2(kage.StageLeft, kage.Pos.y), kasane.Pos.x);
+            kasane.Warp(new Vector2(kage.Pos.x + 1.7f, kasane.Pos.y), kage.Pos.x);
+            kasane.health = kasane.maxHealth * 0.49f;
+            loop.StepHeadless();
+            Assert.IsTrue(AIInputSource.WallBehind(kage, kasane), "Kage is backed against the left wall");
+            ai.passive = false;
+            Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Slam), 240);
+            Assert.AreEqual("Settle the corner", ai.LastStyleRule);
+
+            // Phase 2 cornered Kasane -> Ledger Step ("Step out of the corner").
+            TearDown();
+            ai = new AIInputSource { passive = true };
+            Fight(1.8f, ai, seed: 403);
+            kasane.Warp(new Vector2(kasane.StageRight, kasane.Pos.y), kage.Pos.x);
+            kage.Warp(new Vector2(kasane.Pos.x - 1.6f, kage.Pos.y), kasane.Pos.x);
+            kasane.health = kasane.maxHealth * 0.49f;
+            loop.StepHeadless();
+            Assert.IsTrue(AIInputSource.WallBehind(kasane, kage), "Kasane is backed against the right wall");
+            ai.passive = false;
+            Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Step), 240);
+            Assert.AreEqual("Step out of the corner", ai.LastStyleRule);
+        }
     }
 }

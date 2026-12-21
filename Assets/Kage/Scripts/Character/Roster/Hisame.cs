@@ -35,8 +35,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// Hisame's two phases: "Rainfall" (Lightning Cut, Kocho + Tessenjutsu Kasumi Fan Dance and Shigure Fan Gust) and at 50 %
-        /// "Downpour" (berserk, squall wind, fan static, Smoke Bomb + Raikon-trained Inazuma Mist Step).
+        /// Rainfall teaches the fan dance, gust, Parting Fan and Rain Lift alongside Lightning Cut and Kocho.
+        /// Downpour adds Smoke Bomb, Inazuma Mist Step, Rain Scissors and Thunder Fold at half health.
         /// </summary>
         public static BossDef Boss()
         {
@@ -46,7 +46,7 @@ namespace Kage
             {
                 HisameAbilities.LightningCutId, HisameAbilities.KochoId,
                 HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId,
-                HisameAbilities.PartingFanId,
+                HisameAbilities.PartingFanId, HisameAbilities.RainLiftId,
             };
             b.phases[0].wind = RainWind;
             b.phases[0].onEnter = SubBossAura.EnterHisame;
@@ -55,7 +55,7 @@ namespace Kage
             {
                 HisameAbilities.LightningCutId, HisameAbilities.SmokeBombId, HisameAbilities.KochoId,
                 HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.InazumaStepId,
-                HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId,
+                HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId, HisameAbilities.RainLiftId, HisameAbilities.ThunderFoldId,
             };
             b.phases[1].wind = DownpourSquall;
             b.phases[1].windRampFrames = WindRampFrames;

@@ -30,7 +30,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HeUsesTheTwinSetAndTheAgileProfile()
+        public void HeUsesTheChainSetAndTheRangedProfile()
         {
             var d = CharacterCatalog.Get(Id);
             Assert.AreEqual("ranged", d.aiProfile);

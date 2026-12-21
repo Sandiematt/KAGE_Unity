@@ -171,5 +171,45 @@ namespace Kage.Tests
             Assert.GreaterOrEqual(actTwo, 3, "the Act II Shade parries the cut it has seen");
             Assert.Greater(actTwo, actOne, "far more often than the Act I Shade");
         }
+
+        [Test]
+        public void EchoMimicStyle_does_not_retreat_to_knife_range_when_out_of_kunai()
+        {
+            var style = FoeStyles.For(HollowMimic.Id, "act2");
+            Assert.IsInstanceOf<EchoMimicStyle>(style);
+            var dashCut = style.Rules.First(r => r.name.Contains("dash cut"));
+            Assert.AreEqual(2.4f, dashCut.range.y, 1e-4f, "closes the 1.9-2.4 m dead zone up to KnifeRange");
+
+            _root = new GameObject("MimicNoKunai");
+            var b = new FightBuilder(_root.transform, 163, manualClock: true);
+            b.AddGround();
+            var ai = new AIInputSource { level = 0.57f, chapter = "act2" };
+            var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput().Add(400));
+            var mimic = b.Spawn(CharacterCatalog.Get(HollowMimic.Id), 1, ai);
+            var ctx = b.Build();
+            ctx.Begin();
+            kage.ResetForRound(-0.4f, 1f); kage.BeginFight();
+            mimic.ResetForRound(0.4f, -1f); mimic.BeginFight();
+            mimic.SetKunaiCount(0);
+
+            bool backedAway = false;
+            for (int i = 0; i < 240; i++)
+            {
+                b.Loop.StepHeadless();
+                if (ai.LastStyleRule != null && ai.LastStyleRule.Contains("knife range")) backedAway = true;
+            }
+            Assert.IsFalse(backedAway, "with no kunai left, the Mimic does not stall by stepping back to knife range");
+        }
+
+        [Test]
+        public void EchoHuskStyle_keeps_quake_in_reach_and_includes_hollow_slam()
+        {
+            var style = FoeStyles.For(HollowHusk.Id, "act2");
+            Assert.IsInstanceOf<EchoHuskStyle>(style);
+            var quake = style.Rules.First(r => r.name.Contains("quake"));
+            Assert.LessOrEqual(quake.range.y, 1.35f, "Quake Fist has no forward motion and reaches ~1.3 m");
+            var slam = style.Rules.FirstOrDefault(r => r.response.Steps.Any(s => s.kind == StyleStep.Kind.Ability && s.ability == HollowHusk.SlamId));
+            Assert.IsNotNull(slam, "EchoHuskStyle wires HollowHusk.SlamId");
+        }
     }
 }

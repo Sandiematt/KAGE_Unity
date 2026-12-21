@@ -280,7 +280,17 @@ namespace Kage
             return s;
         }
 
-        /// <summary>The live world segment of a hit point's striking part on the currently posed rig (used by pre-contact parry anticipation).</summary>
+        // Anticipation becomes part of the defender's next starting pose. If the attacker
+        // has already drawn this frame, sample the same bones as before the motion pass.
+        internal bool TryGuardStrikeSegment(HitPoint kind, HitWindow w, out Vector2 a, out Vector2 b)
+        {
+            if (!_restorePose) return TryLiveStrikeSegment(kind, w, out a, out b);
+            rig.Apply(_display);
+            try { return TryLiveStrikeSegment(kind, w, out a, out b); }
+            finally { rig.Apply(_motion); }
+        }
+
+        /// <summary>The live world segment of a hit point's striking part on the currently posed rig.</summary>
         internal bool TryLiveStrikeSegment(HitPoint kind, HitWindow w, out Vector2 a, out Vector2 b)
         {
             a = b = default;
@@ -569,22 +579,36 @@ namespace Kage
             PlayHitSfx(info, strong, counter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)
         }
 
+        // Run once when a guard actually holds, after any turn or sword break. A limb
+        // supplies a segment too. Projectiles use the solver's contact/level fallback.
+        void BraceBlock(in HitInfo info)
+        {
+            _visualBrace = false;
+            _blockWeight = 0f;
+            if (BareHanded) return;
+            bool spar = moves is BokkenMoves && info.attacker?.moves is BokkenMoves && info.w.sword && info.hasStrikeGeometry;
+            if (FeelT.blockBrace)
+                _blockWeight = info.w.heavy || info.w.launch || info.w.knockdown ? 1.5f : info.w.sword ? 1f : .7f;
+            else if (!spar) return;
+            var crossing = _parryCtrl.SolveDefender(this, info.attacker, info.Strike);
+            if (!crossing.valid) return;
+            _visualBrace = !spar;
+            _parryCtrl.ActivateDefender(this);
+        }
+
         void OnHitResolved(IHittable t, HitInfo info, HitResult res)
         {
             // a parried blow met the parrier's blade at the blades' crossing, not on its hurt circle: the event (and every call-out anchored
             // on it) carries the clash point (the contact-matched parry, ParryContactSolver)
             if (res == HitResult.Parried && t is Fighter parrier && parrier.HasParryContact) info.contact = parrier.LastParryContact;
-            // A held wooden guard follows the incoming line too. It stays a block:
-            // no free counter, posture refund or interruption of the attacker's string.
-            if (res == HitResult.Blocked && moves is BokkenMoves && info.w.sword && info.hasStrikeGeometry &&
-                t is Fighter guard && guard.moves is BokkenMoves && guard.state == FState.Blockstun)
+            // Draw sparks at the crossing. Only the original wooden spar reports that
+            // position to the event stream. Other blocks keep their exact hit contact.
+            Vector2 blockContact = info.contact;
+            if (res == HitResult.Blocked && t is Fighter guard && guard.state == FState.Blockstun &&
+                guard._parryCtrl.Mode == DynamicParryController.Role.Defender)
             {
-                var crossing = guard._parryCtrl.SolveDefender(guard, this, info.Strike);
-                if (crossing.valid)
-                {
-                    guard._parryCtrl.ActivateDefender(guard);
-                    info.contact = crossing.clashWorld;
-                }
+                blockContact = guard._parryCtrl.Solution.clashWorld;
+                if (!guard._visualBrace) info.contact = blockContact;
             }
             // a guard-broken target turned the hit into a guaranteed critical (ADR-0004 step 7)
             if (res == HitResult.Hit && t is Fighter hf && hf.LastHitCrit && !info.crit) { info.crit = true; info.dmg = hf.LastHitDamage; }
@@ -617,10 +641,10 @@ namespace Kage
                 {
                     GameFeel.Shake(0.05f);
                     Vector2 dir = ImpactDirection(info, facing);
-                    if (moves is BokkenMoves && w.sword) BokkenImpact.Play(this, info.contact, -dir, .57f);
+                    if (moves is BokkenMoves && w.sword) BokkenImpact.Play(this, blockContact, -dir, .57f);
                     else
                     {
-                        if (Look == null || !Look.Block(this, info.contact, dir, w)) Vfx.I?.BlockBurst(info.contact, -dir);
+                        if (Look == null || !Look.Block(this, blockContact, dir, w)) Vfx.I?.BlockBurst(blockContact, -dir);
                         PlayBlockSfx(info);
                     }
                 }

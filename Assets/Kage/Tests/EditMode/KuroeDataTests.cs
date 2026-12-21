@@ -7,7 +7,7 @@ namespace Kage.Tests
 {
     /// <summary>
     /// Kuroe, the Ink Censor (SAN-103), the first Act I sub-boss, as data: her character entry (JS stats, the spear/staff family, the
-    /// defensive profile, her one ability), her boss data (the two JS phases) and Censure's ability entry (JS cooldown, range, chance).
+    /// defensive profile and ability slots), her two phases and Censure's ability entry (JS cooldown, range, chance).
     /// The expected numbers are the JS game's (10-data.js: ENEMIES.kuroe, RAIKON_VARIANTS.censure). How she fights is in KuroeFightTests.
     /// </summary>
     public class KuroeDataTests
@@ -64,11 +64,11 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("The Black Line", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.QuillReversalId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.QuillReversalId, KuroeAbilities.MarginStrokeId }, b.phases[0].abilities);
             Assert.IsFalse(b.phases[0].aggressive);
             Assert.AreEqual("Redacted", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId }, b.phases[1].abilities);
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.MarginStrokeId, KuroeAbilities.InkUndertowId }, b.phases[1].abilities);
             Assert.IsTrue(b.phases[1].aggressive, "phase two: the JS aggressive flag");
             Assert.IsNull(b.phases[1].aiProfile, "she stays on the defensive profile");
         }

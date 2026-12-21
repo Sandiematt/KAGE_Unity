@@ -229,19 +229,26 @@ namespace Kage
         }
 
         /// <summary>
-        /// The storm on his blade, by phase: Pure Samurai's white static (<see cref="BladeStatic"/>); Storm Blade's crimson arcs crawling the blade
-        /// (<see cref="BladeArc"/>); from the Lightning Ascendant two arcs and a spark shed off the point. Plays through every move (<see cref="ChargeBlades"/>).
-        /// </summary>
-        /// <summary>
         /// The <see cref="BladeChargeCue"/> player shared by both Raikon kits (the cue id is the same in <see cref="RaikonAbilities"/>): the phase look
         /// (<see cref="BladeCharge"/>) once his <see cref="RaikonStorm"/> is attached, the classic red sparks (<see cref="RaikonAbilities.PlayLegacyCharge"/>) otherwise.
+        /// Nothing is drawn while the blade is out of his hand or out of sight (<see cref="BladeHidden"/>): the cue still plays (its observers hear it), but
+        /// sparks on a sheathed, thrown or vanished blade crackled in his empty hand or in thin air.
         /// </summary>
         public static void PlayBladeCharge(Vector2 pos, in CueArgs a)
         {
+            if (BladeHidden(a.owner)) return;
             if (a.owner != null && a.owner.GetComponent<RaikonStorm>() != null) BladeCharge(a.owner);
             else RaikonAbilities.PlayLegacyCharge(pos, a);
         }
 
+        /// <summary>His move holds the blade sheathed or thrown (<see cref="MoveDef.Sheathed"/>) or him out of sight (<see cref="MoveDef.Vanished"/>) on this frame.</summary>
+        public static bool BladeHidden(Fighter f) =>
+            f != null && f.state == FState.Attack && f.move != null && (f.move.Sheathed(f.moveFrame) || f.move.Vanished(f.moveFrame));
+
+        /// <summary>
+        /// The storm on his blade, by phase: Pure Samurai's white static (<see cref="BladeStatic"/>); Storm Blade's crimson arcs crawling the blade
+        /// (<see cref="BladeArc"/>); from the Lightning Ascendant two arcs and a spark shed off the point. Plays through every move (<see cref="ChargeBlades"/>).
+        /// </summary>
         public static void BladeCharge(Fighter f)
         {
             if (f == null) return;

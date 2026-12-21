@@ -48,8 +48,9 @@ namespace Kage
         public const string GlintCue = "VFX_Kage_RaikonGlint";
         /// <summary>The lightning wave racing along the floor (rides the projectile).</summary>
         public const string ThunderWaveCue = "VFX_Raikon_Thunder_Wave";
-        /// <summary>The bolt that strikes Skyfall's mark.</summary>
+        /// <summary>Storm Break's shock along the floor (rides its hazard's strike).</summary>
         public const string StormBreakCue = "VFX_Raikon_Storm_Break";
+        /// <summary>Skyfall's mark locking onto the floor, and the bolt that strikes it.</summary>
         public const string SkyLockCue = "VFX_Raikon_Sky_Lock";
         public const string SkyStrikeCue = "VFX_Raikon_Sky_Strike";
         /// <summary>The crescent of red lightning in front of him while the Redline stance stands, its settle lock, its spent self-break, and its punish.</summary>
@@ -153,8 +154,11 @@ namespace Kage
             };
         }
 
-        /// <summary>The wide cut's reach: the JS area is 210 px wide from 10 px behind him, x his scale; the blade line (the painted blade) reaches less, so the hit is a fat arc.</summary>
-        public static float SwingRadius(float scale) => Mathf.Max(0.09f, 0.3f);
+        /// <summary>
+        /// The blade windows' radius round the painted blade line: a fat arc, 0.3 m at every build scale (the JS area, 210 px from 10 px behind him x his
+        /// scale, is wider than the painted blade reaches; the scale is already in the blade line, so the radius does not grow with it).
+        /// </summary>
+        public static float SwingRadius(float scale) => 0.3f;
 
         /// <summary>Thunder Swing; <paramref name="secondDelay"/> &gt; 0 frames adds the late second cut and wave (the last phase).</summary>
         static MoveDef ThunderSwing(int secondDelay)

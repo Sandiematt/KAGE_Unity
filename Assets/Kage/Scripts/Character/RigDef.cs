@@ -52,6 +52,12 @@ namespace Kage
         public bool swordLayer;        // moves to the front during sword techniques
         public Vector2? jigglePivot;   // hair spikes: own pivot with spring motion
         public float jiggle;
+        /// <summary>
+        /// Optional damped bone-follow limits (degrees relative to the bone's parent, <c>followMax &gt; followMin</c>):
+        /// a rigid shoulder plate (sode) mounted on an upper-arm bone tilts smoothly with <c>sin(boneDeg)</c> inside
+        /// <c>[followMin, followMax]</c> instead of flipping upside-down or slipping off the shoulder at large arm bends.
+        /// </summary>
+        public float followMin, followMax;
         public List<(Vector2[] pts, Color col)> polys;   // many polygons painted in order into one mesh (SVG groups)
         public Vector2[] rimPts;       // a polys part's silhouette for the world-fixed back-light rim (SAN-112 cel parts; null: no rim)
         public Vector2[] silhouettePts; // optional single-polygon outer silhouette for flat aura/ghost copies (bind space)
@@ -122,6 +128,7 @@ namespace Kage
         public Vector2 scarfAnchorA, scarfAnchorB;   // bind space, carried by the chest
         public Color scarfEdge = Palette.TrimBright; // the lit edge of the scarf's ribbons
         public readonly List<ScarfStrand> scarfStrands = new();   // extra tails beside the two main ones (armour looks)
+        public int swordFrontSlots = 30;             // depth slots to advance swordLayer parts during techniques
         public float bladeBindAngle;                  // world angle of the blade in bind pose
         public Vector2 bladeTipLocal;                 // sword-bone local tip
         public Vector2 bladeBaseLocal;                // sword-bone local blade base (guard)

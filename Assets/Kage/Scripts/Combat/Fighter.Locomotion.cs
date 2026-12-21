@@ -53,7 +53,11 @@ namespace Kage
             _runBlend = Mathf.MoveTowards(_runBlend, runT, t.runBlendRate * dt);
             if (Mathf.Abs(vl) > t.gaitThreshold) _gaitDir = Mathf.Sign(vl);
             _gaitRate = PoseLib.GaitRate(Mathf.Abs(vl), _runBlend);
-            _gaitPhase = Mathf.Repeat(_gaitPhase + _gaitRate * dt, 1f);
+            float before = _gaitPhase;
+            _gaitPhase = Mathf.Repeat(before + _gaitRate * dt, 1f);
+            if (PresentsCombat && Grounded && (state is FState.Walk or FState.Run) &&
+                Mathf.Abs(vl) > t.gaitThreshold && FeelT.footsteps && PoseLib.GaitPlant(before, _gaitPhase) is B foot)
+                PlayFootstep(foot);
         }
         void ClampStage()
         {

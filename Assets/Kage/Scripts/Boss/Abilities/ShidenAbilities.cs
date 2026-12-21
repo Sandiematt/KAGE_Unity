@@ -28,8 +28,10 @@ namespace Kage
 
         public const string YieldingPointId = "shiden.yieldingPoint", StormFurrowId = "shiden.stormFurrow";
         static MoveDef YieldingPointMove, StormFurrowMove;
+        public const string GateSplitterId = "shiden.gateSplitter", ForkedBoltId = "shiden.forkedBolt";
+        static MoveDef GateSplitterMove, ForkedBoltMove;
 
-        public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId };
+        public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId, GateSplitterId, ForkedBoltId };
 
         // ---- effect cues ----
         public const string ChargeGlintCue = "VFX_Kage_ShidenGlint";
@@ -89,6 +91,8 @@ namespace Kage
             Reg(RaijinLanceId, RaijinLanceMove, 6.8f, 2.2f, 6.8f, 0.45f);
             Reg(YieldingPointId, YieldingPointMove, 5.4f, 0.5f, 2.25f, 0.42f);
             Reg(StormFurrowId, StormFurrowMove, 7.4f, 1.2f, 4.5f, 0.42f);
+            Reg(GateSplitterId, GateSplitterMove, 6.2f, 0.6f, 2.1f, 0.4f);
+            Reg(ForkedBoltId, ForkedBoltMove, 7.2f, 0.8f, 2.25f, 0.42f);
             Patterns();
         }
 
@@ -106,7 +110,9 @@ namespace Kage
             t.Chain(VanguardBreakId, MakiOtoshiId, RaijinLanceId);
             t.Chain(RaijinLanceId, ChargeId, MakiOtoshiId);
             t.Chain(ChargeId, YieldingPointId, SojutsuSweepId, MakiOtoshiId);
-            t.Chain(YieldingPointId, MakiOtoshiId, ChargeId);
+            t.Chain(YieldingPointId, GateSplitterId, MakiOtoshiId, ChargeId);
+            t.Chain(GateSplitterId, ForkedBoltId, SojutsuSweepId);
+            t.Chain(ForkedBoltId, YieldingPointId, RaijinLanceId);
         }
 
         static double DashStringNear()
@@ -121,13 +127,13 @@ namespace Kage
             if (self == null || kage == null) return false;
             float toward = Mathf.Sign(self.Pos.x - kage.Pos.x);
             if (toward == 0f) toward = 1f;
-            if (kage.state == FState.Dash) return true;
+            if (kage.state == FState.Dash) return kage.LogicVelocity.x * toward > 0f;
             float vx = kage.LogicVelocity.x;
             if ((kage.state == FState.Walk || kage.state == FState.Run) && Mathf.Sign(vx) == toward && Mathf.Abs(vx) > Metres(RushRunPx)) return true;
             if (kage.state != FState.Attack || kage.move == null) return false;
             int first = int.MaxValue;
             foreach (var w in kage.move.hits) first = Mathf.Min(first, w.from);
-            return kage.moveFrame < first && kage.facing == toward && Mathf.Sign(vx) == toward && Mathf.Abs(vx) > Metres(RushCutPx);
+            return first != int.MaxValue && kage.moveFrame < first && kage.facing == toward && Mathf.Sign(vx) == toward && Mathf.Abs(vx) > Metres(RushCutPx);
         }
 
         static Pose P() => new Pose();
@@ -175,6 +181,29 @@ namespace Kage
                 .Fx(15, 22, FxKind.TrailBlade).Fx(38, 43, FxKind.TrailBlade).Impulse(41, new Vector2(1.4f, 2.2f)).Sword();
 
             // Hōzōin-ryū Maki-Otoshi · Ren-Tsuki: circular winding beat -> snapping probe thrust -> body-weighted piston Ō-Tsuki
+            // Show the shaft above the helmet, then bring the point straight down without a shockwave.
+            GateSplitterMove = new MoveDef(GateSplitterId, "Gate Splitter", 57)
+                .Key(12, Hold(GuardBody().Chest(8f), 0.12f, 1.78f, 96f))
+                .Key(22, Hold(GuardBody().Chest(12f), 0.04f, 1.84f, 112f))
+                .Key(29, Hold(GuardBody().Hip(0.14f, -0.28f, -12f).Chest(-30f), 0.72f, 0.98f, -16f), Ease.InCubic)
+                .Key(37, drag).Key(57, Ready(), Ease.InOutQuad)
+                .Move(22, 28, 3.2f)
+                .Hit(26, 31, new[] { HitPoint.Blade }, Dmg(11), HitLevel.Overhead, new Vector2(2.5f, 0.4f), stun: 26, heavy: true, radius: 0.16f)
+                .Cue(12, ChargeGlintCue).Cue(29, MakiBeatCue)
+                .Fx(24, 32, FxKind.TrailBlade).Fx(30, 30, FxKind.Dust).Impulse(29, new Vector2(1.5f, -2.8f)).Sword();
+
+            // A chest thrust draws standing guard. The point crackles at his knee before the second drive.
+            ForkedBoltMove = new MoveDef(ForkedBoltId, "Forked Bolt", 69)
+                .Key(12, coil).Key(20, extended, Ease.OutExpo)
+                .Key(33, Hold(GuardBody().Hip(-0.1f, -0.34f, 4f), 0.08f, 0.62f, 0f), Ease.InOutQuad)
+                .Key(43, Hold(GuardBody().Hip(0.18f, -0.32f, -10f).Chest(-24f), 0.82f, 0.58f, -4f), Ease.InCubic)
+                .Key(49, drag).Key(69, Ready(), Ease.InOutQuad)
+                .Move(15, 20, 3.4f).Move(36, 44, 4.4f)
+                .Hit(18, 22, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Mid, new Vector2(1.2f, 0f), stun: 17, radius: 0.12f)
+                .Hit(40, 46, new[] { HitPoint.Blade }, Dmg(9), HitLevel.Low, new Vector2(3.2f, 0.5f), stun: 24, heavy: true, radius: 0.15f)
+                .Cue(6, ChargeGlintCue).Cue(19, SpearPierceCue).Cue(28, CrackleCue).Cue(33, ChargeGlintCue).Cue(42, StormPierceCue)
+                .Fx(17, 23, FxKind.TrailBlade).Fx(39, 47, FxKind.TrailBlade).Impulse(42, new Vector2(3.6f, -0.6f)).Sword();
+
             MakiOtoshiMove = new MoveDef(MakiOtoshiId, "Maki-Otoshi · Ren-Tsuki", 72)
                 .Key(9, Hold(P().Hip(-0.04f, -0.1f, 4f).Chest(10f).Head(-6f).Feet(0.28f, -0.32f), 0.14f, 1.54f, 52f), Ease.OutQuad)
                 .Key(17, Hold(P().Hip(0.1f, -0.22f, -10f).Chest(-20f).Head(10f).Feet(0.42f, -0.32f), 0.56f, 0.84f, -22f), Ease.OutExpo)

@@ -9,6 +9,8 @@ namespace Kage
     {
         public const string Chain = "kasaneChain", Fang = "ledgerFang", Step = "ledgerStep";
         public const string Flick = "kasane.weightFlick", Hook = "kasane.overheadHook", Reap = "kasane.criticalReap";
+        public const string Sweep = "kasane.ledgerSweep", Slam = "kasane.auditSlam";
+        public const string SlamShock = "kasane.auditSlam.shock", SlamShockCue = "kasane.auditSlam.shock";
         static readonly HitPoint[] Blade = { HitPoint.Blade };
 
         static Pose Ready() => new Pose().Hip(-0.04f, -0.11f, 4f).Chest(6f).Head(-4f).Feet(0.33f, -0.32f)
@@ -43,6 +45,10 @@ namespace Kage
             {
                 Vfx.I?.KasaneStepSmoke(args.owner, pos);
                 Vfx.I?.KasaneLedgerPage(args.owner, true);
+            });
+            EffectCues.Register(SlamShockCue, (Vector2 pos, in CueArgs args) =>
+            {
+                Vfx.I?.KasaneIronHit(pos, Vector2.right, true);
             });
         }
 
@@ -141,7 +147,69 @@ namespace Kage
                 .Cue(step, StepLeaveCue, sound: false).Cue(step + 8, StepReturnCue, sound: false).Sword();
         }
 
-        /// <summary>Registers both JS variants, the two weight casts and the overhead guard test, with rung-four strings.</summary>
+        static MoveDef LedgerSweep()
+        {
+            var crouch = Ready().Hip(-0.08f, -0.26f, 10f).Chest(14f).HandN(-0.14f, 0.72f).HandF(0.18f, 0.84f).Blade(58f);
+            var lowWhip = Reach().Hip(0.10f, -0.22f, -8f).Chest(-16f).HandN(0.54f, 0.62f).HandF(0.14f, 0.86f).Blade(-30f);
+            var m = new MoveDef(Sweep, "Ledger Sweep", 48)
+                .Key(5, crouch, Ease.OutQuad)
+                .Key(17, crouch)
+                .Key(20, lowWhip, Ease.OutExpo)
+                .Key(25, lowWhip)
+                .Key(48, Ready(), Ease.InOutQuad)
+                .Chain(4, 0.52f, -135f, bow: 0.14f)
+                .Chain(17, 0.58f, -145f, bow: 0.16f, e: Ease.Linear)
+                .Chain(20, 2.35f, -14f, bow: -0.08f, e: Ease.OutExpo)
+                .Chain(25, 2.35f, -18f)
+                .Chain(36, 0f, -35f)
+                .Hit(20, 25, Blade, 6, HitLevel.Low, new Vector2(1.3f, 0.2f), stun: 22, radius: 0.13f, postureMul: 1.25f)
+                .ChainWhip(0.32f).Sword();
+            string windup = m.id + ".windup";
+            EffectCues.Register(windup, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneWeightAccent(args.owner));
+            m.Cue(1, windup, sound: false);
+            return m;
+        }
+
+        static MoveDef AuditSlam()
+        {
+            var high = Ready().Hip(-0.06f, -0.10f, 6f).Chest(14f).HandN(0.06f, 1.72f).HandF(0.16f, 0.94f).Blade(64f);
+            var slamPose = Reach().Hip(0.14f, -0.24f, -12f).Chest(-22f).HandN(0.56f, 0.68f).HandF(0.12f, 0.90f).Blade(-48f);
+            var shock = new HazardDef
+            {
+                id = SlamShock,
+                telegraphFrames = 33, withMove = true,
+                strikeFrames = 10,
+                size = new Vector2(1.8f, 0.5f),
+                hit = new HitWindow
+                {
+                    dmg = 5, level = HitLevel.Mid, kb = new Vector2(1.8f, 2.6f),
+                    stun = 22, hitstop = 6, shake = 0.25f, knockdown = true, heavy = true, postureMul = 1.2f,
+                },
+                strikeCue = SlamShockCue,
+            };
+            var m = new MoveDef(Slam, "Audit Slam", 64)
+                .Key(6, high, Ease.OutQuad)
+                .Key(30, high.HandN(0.12f, 1.76f))
+                .Key(34, slamPose, Ease.OutExpo)
+                .Key(40, slamPose)
+                .Key(64, Ready(), Ease.InOutQuad)
+                .Armour(6, 33)
+                .Chain(5, 0.56f, 105f, bow: 0.16f)
+                .Chain(30, 0.68f, 110f, bow: 0.20f, spinDeg: 360f, e: Ease.Linear)
+                .Chain(34, 2.2f, -22f, spinDeg: 360f, e: Ease.OutExpo)
+                .Chain(39, 2.2f, -24f, spinDeg: 360f)
+                .Chain(50, 0f, -32f, spinDeg: 360f)
+                .Hit(34, 39, Blade, 8, HitLevel.Overhead, new Vector2(1.6f, 0.6f), heavy: true, knockdown: true, radius: 0.16f, postureMul: 2.2f)
+                .Hazard(1, shock, 1.85f)
+                .ChainWhip(0.36f).Vector(StrikeVector.HighOverhead).Sword();
+            m.Cue(5, RaikonAscendant.EyeCue, sound: false);
+            string windup = m.id + ".windup";
+            EffectCues.Register(windup, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneWeightAccent(args.owner));
+            m.Cue(1, windup, sound: false);
+            return m;
+        }
+
+        /// <summary>Registers both JS variants, the weight casts, sweep, slam and overhead guard test, with rung-four strings.</summary>
         public static void Register()
         {
             RegisterCues();
@@ -158,16 +226,20 @@ namespace Kage
                 .Vector(StrikeVector.HighOverhead)
                 .Cue(1, HookCue, sound: false).Sword();
             RegisterMove(hook, 22, 3.5, 0, 175, 0.4);
+            RegisterMove(LedgerSweep(), 20, 4.0, 80, 295, 0.5);
+            RegisterMove(AuditSlam(), 34, 5.8, 105, 300, 0.55);
             var fang = JsTables.BossAbility(Fang);
             var step = JsTables.BossAbility(Step);
             RegisterMove(LedgerFang(fang), Frames(fang.Windup), fang.Cd, fang.Range[0], fang.Range[1], fang.Chance);
             RegisterMove(LedgerStep(step), Frames(step.Windup) + 16, step.Cd, step.Range[0], step.Range[1], step.Chance);
             var rung = ActTwoSubBossLadder.Kasane;
-            rung.Chain(Hook, Chain, Flick, Fang);
-            rung.Chain(Chain, Step, Fang);
-            rung.Chain(Flick, Fang, Hook);
-            rung.Chain(Fang, Step, Chain, Hook);
-            rung.Chain(Step, Hook, Flick);
+            rung.Chain(Hook, Chain, Sweep, Flick, Fang);
+            rung.Chain(Chain, Step, Slam, Fang);
+            rung.Chain(Flick, Fang, Sweep, Hook);
+            rung.Chain(Sweep, Fang, Hook);
+            rung.Chain(Fang, Step, Slam, Chain, Hook);
+            rung.Chain(Step, Slam, Hook, Flick);
+            rung.Chain(Slam, Fang, Flick);
         }
     }
 }

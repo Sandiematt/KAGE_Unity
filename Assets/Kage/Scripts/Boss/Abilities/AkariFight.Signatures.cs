@@ -76,7 +76,8 @@ namespace Kage
             // phase III: demon of petals
             Reg(DemonReelId, DemonReel, 6f, 0, 208).move.variantFor = f => PhaseOf(f) == 3 ? DemonReelFinal : DemonReel;
             Reg(NightParadeId, NightParade, 8f, 100, 800).move.variantFor = f => PhaseOf(f) == 3 ? NightParadeFinal : NightParade;
-            Reg(PetalCrossId, PetalCross, 7f, 120, 520, 0.7f);
+            // the dash and the second blow reach about 440 px: the spec's 520 px top of the band whiffed (2026-12-21)
+            Reg(PetalCrossId, PetalCross, 7f, 120, 420, 0.7f);
             Reg(PhantomDashId, PhantomDash, 5f, 100, 700, 0.7f);
             Reg(ThousandCutsId, ThousandCuts, 5.5f, 0, 220, 0.65f);
             Reg(PetalTornadoId, PetalTornado, 8f, 125, 1200, 0.6f);
@@ -104,11 +105,14 @@ namespace Kage
         static void BuildSignatures()
         {
             foreach (var m in new[] { Fan1, Fan2, Fan3, Fan4, FanAir, FanCounter, Fan1Fwd, Fan2DiagDown, Fan4DiagUp, Fan3Up, Tell, TellShort }) Keep(m);
+            // the Petal Waltz (fan5) is built by AkariAbilities; kept here so the well-formed and cue checks see it like every move of hers
+            Keep(AkariAbilities.PetalWaltzMove);
             BuildPhaseI();
             BuildPhaseII();
             BuildPhaseIII();
             BuildFanPatterns();
             BuildStyle();
+            BuildFanArts();
             BuildShifts();
             BuildRequiem();
             BuildPetalRain();
@@ -306,11 +310,13 @@ namespace Kage
         {
             int w = F(0.32), gap = F(0.24), inv = F(0.12);
             int n = tier + 1;
-            var cut = Keep(new MoveDef(BlinkId + ".cut", "Blink Cut", 18)
+            // 18 frames of recovery after the cut (it had 12: after one to three invulnerable warps nothing was left to punish; 2026-12-21)
+            var cut = Keep(new MoveDef(BlinkId + ".cut", "Blink Cut", 24)
                 .Key(3, Coil(0.02f).Fans2(0.34f, 1.0f, 24f, -0.04f, 1.12f, 150f), Ease.OutQuad)
                 .Key(6, Lunge(0.9f).Fans2(0.22f, 0.98f, 44f, 0.68f, 1.06f, -6f), Ease.OutExpo)
                 .Key(9, Lunge(0.9f).Fans2(0.22f, 0.98f, 40f, 0.54f, 0.98f, -24f))
-                .Key(18, Ready(), Ease.InOutQuad)
+                .Key(14, Lunge(0.6f).Fans2(0.22f, 0.98f, 36f, 0.5f, 0.96f, -28f))
+                .Key(24, Ready(), Ease.InOutQuad)
                 .Move(2, 6, 1.4f)
                 .Hit(3, 6, Far, Dmg(5), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 18, hitstop: 5, shake: 0.08f, radius: LightR)
                 .Cue(3, CutCue, sound: false).Fx(3, 9, FxKind.TrailBlade)
@@ -733,9 +739,11 @@ namespace Kage
                 .Fx(w, w + sweep + 2, FxKind.TrailBladeN).Fx(rise, rise + 7, FxKind.TrailBlade)
                 .Sword().Fixed());
 
-            // SKY PETALS: a skip back and two upward petal darts at Kage's projected air position, ±.07 rad, 1 s poison. Tell .16, 4 each.
+            // SKY PETALS: a skip back and two upward petal darts at Kage's projected air position, ±.07 rad, 1 s poison. Tell .16, 4 each; the gem
+            // glints as the skip starts (it had no cue: the darts came out of nothing; 2026-12-21).
             w = F(0.16);
             SkyPetals = Keep(new MoveDef(SkyPetalsId, "Sky Petals", w + 30)
+                .Cue(1, GemCue)
                 .Key(w - 1, Coil(0.04f).Fans2(0.1f, 0.9f, 140f, 0.2f, 0.9f, 60f), Ease.OutQuad)
                 .Key(w + 4, Body(-0.04f, -0.06f, 6f, 16f, -14f, 0.2f, -0.3f).Fans2(0.5f, 1.4f, 60f, 0.54f, 1.46f, 68f), Ease.OutExpo)
                 .Key(w + 30, Ready(), Ease.InOutQuad)
@@ -746,6 +754,8 @@ namespace Kage
 
             // RISING BLOOM: a grounded knee dip, then the rising dual-fan scoop (fan3_up's two windows); startup at most .10 s. 5.5 a window.
             RisingBloom = Keep(Scoop(RisingBloomId, "Rising Bloom", F(0.10)));
+            // the spec's anti-air critical: either scoop crits a Kage in the air, no roll (HitWindow.criticalAirborne was never set: 2026-12-21)
+            foreach (var hw in RisingBloom.hits) hw.criticalAirborne = true;
         }
 
         static MoveDef UtsusemiMove(string id, int tier, int tell)

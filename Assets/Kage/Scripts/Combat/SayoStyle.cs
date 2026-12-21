@@ -13,11 +13,21 @@ namespace Kage
             Rule("clinch", StyleResponse.Move(Btn.P, fwd: 1)).Within(0f, 0.84f).KageGuarding()
                 .When(v => v.Kage.CanBeThrown).Chance(0.6f);
             Rule("overhead", StyleResponse.Ability(SayoAbilities.Overhead)).Within(0f, 1.6f).KageGuarding();
+            Rule("mist sweep at the guard", StyleResponse.Ability(SayoAbilities.MistSweep)).Within(0.4f, 2.0f).KageGuarding().Chance(0.6f).Cooldown(95);
+            Rule("slow hand bait", StyleResponse.Ability(SayoAbilities.Slow)).Within(0.4f, 1.65f).KageGuarding().Chance(0.55f).Cooldown(110);
             Rule("press the posture", StyleResponse.Ability(SayoAbilities.Pocket)).Within(0f, 1.6f)
                 .KagePostureAtLeast(0.60f).Chance(0.55f);
             Rule("rise under the jump", StyleResponse.Ability(SayoAbilities.Rising)).Within(0f, 1.7f).KageAirborne().EveryFrame();
+            Rule("counter stance into a flurry", StyleResponse.Ability(SayoAbilities.Counter))
+                .Within(0.4f, 2.2f).KageMashing(3).When(v => v.Phase >= 1).Chance(0.8f).Cooldown(120).EveryFrame();
             Rule("brace for the next cut", StyleResponse.String(StyleStep.Guard(16), StyleStep.Press(Btn.S)))
                 .Within(0f, 1.5f).KageMashing(3).Cooldown(60);
+            Rule("sweep the cornered", StyleResponse.Ability(SayoAbilities.MistSweep))
+                .Within(0.5f, 1.9f).KageCornered().KageAirborne(false).Chance(0.55f).Cooldown(100);
+            Rule("quiet pierce in Second Hand", StyleResponse.Ability(SayoAbilities.QuietPierce))
+                .Within(1.3f, 3.0f).When(v => v.Phase >= 1).Chance(0.65f).Cooldown(100);
+            Rule("half fang on the approach", StyleResponse.Ability(SayoAbilities.Fang))
+                .Within(1.2f, 2.1f).When(v => v.KageApproaching || v.Phase >= 1).Chance(0.6f).Cooldown(95);
             Rule("meet the approach", StyleResponse.Ability(SayoAbilities.Dash))
                 .Within(1.7f, 2.9f).When(v => v.KageApproaching).Chance(0.65f);
             Rule("wait for the approach", StyleResponse.String(StyleStep.Wait(19))).Within(1.65f, 99f)

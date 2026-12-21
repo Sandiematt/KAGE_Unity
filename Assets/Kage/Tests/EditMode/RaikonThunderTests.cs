@@ -137,7 +137,8 @@ namespace Kage.Tests
         public void A_phase_weights_its_own_new_abilities_up()
         {
             // the expansion's moves are featured in their phase, and so are his close abilities (RaikonAscendant.CloseQuarters.cs)
-            float Featured(string id) => (System.Array.IndexOf(RaikonAscendant.ExpansionIds, id) >= 0 ? RaikonAscendant.ExpansionWeight : 1f)
+            // the move set's four are featured like the expansion's (RaikonAscendant.MoveSet.cs)
+            float Featured(string id) => (System.Array.IndexOf(RaikonAscendant.ExpansionIds, id) >= 0 || System.Array.IndexOf(RaikonAscendant.MoveSetIds, id) >= 0 ? RaikonAscendant.ExpansionWeight : 1f)
                 * (System.Array.IndexOf(RaikonAscendant.CloseQuartersIds, id) >= 0 ? RaikonAscendant.CloseQuartersWeight : 1f);
             foreach (var id in RaikonAscendant.Phase1) Assert.AreEqual(Featured(id), AbilityCatalog.Get(id).weight, id);
             foreach (var id in RaikonAscendant.Phase2Adds) Assert.AreEqual(RaikonAscendant.Phase2Weight * Featured(id), AbilityCatalog.Get(id).weight, 1e-5f, id);

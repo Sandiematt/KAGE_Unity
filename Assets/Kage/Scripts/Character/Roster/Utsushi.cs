@@ -19,6 +19,7 @@ namespace Kage
             d.colors = new FighterColors(Echo, Color.white, KMath.Hex("#161222"));
             ActTwoSubBossLadder.Utsushi.Apply(d);
             UtsushiAbilities.Register();
+            d.abilities.AddRange(UtsushiAbilities.ExtraIds);
             if (BossTuning.Current.borrowedFace) d.abilities.AddRange(UtsushiAbilities.Copies);
             return d;
         }
@@ -27,15 +28,14 @@ namespace Kage
         {
             UtsushiAbilities.Register();
             var boss = BossDef.FromJs(Id);
-            foreach (var phase in boss.phases) phase.onEnter = SubBossAura.EnterUtsushi;   // its echoes (docs/act2-subbosses-vfx.md)
-            if (BossTuning.Current.borrowedFace)
+            for (int i = 0; i < boss.phases.Count; i++)
             {
-                foreach (var phase in boss.phases)
-                {
-                    var slots = new System.Collections.Generic.List<string>(phase.abilities);
-                    slots.AddRange(UtsushiAbilities.Copies);
-                    phase.abilities = slots.ToArray();
-                }
+                var phase = boss.phases[i];
+                phase.onEnter = SubBossAura.EnterUtsushi;   // its echoes (docs/act2-subbosses-vfx.md)
+                var slots = new System.Collections.Generic.List<string>(phase.abilities) { UtsushiAbilities.Crescent };
+                if (i >= 1) slots.Add(UtsushiAbilities.Counter);
+                if (BossTuning.Current.borrowedFace) slots.AddRange(UtsushiAbilities.Copies);
+                phase.abilities = slots.ToArray();
             }
             ActTwoSubBossLadder.Utsushi.Apply(boss);
             return boss;

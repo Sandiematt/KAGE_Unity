@@ -25,8 +25,10 @@ namespace Kage
 
         public const string PartingFanId = "hisame.partingFan", RainScissorsId = "hisame.rainScissors";
         static MoveDef PartingFanMove, RainScissorsMove;
+        public const string RainLiftId = "hisame.rainLift", ThunderFoldId = "hisame.thunderFold";
+        static MoveDef RainLiftMove, ThunderFoldMove;
 
-        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId };
+        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId, RainLiftId, ThunderFoldId };
 
         // ---- effect cues ----
         public const string KochoGlintCue = "VFX_Kage_HisameGlint";
@@ -100,9 +102,11 @@ namespace Kage
             BuildMartialKit();
             Reg(KasumiMaiId, KasumiMaiMove, 5.2f, 0.4f, 2.0f, 0.45f);
             Reg(RainGustId, RainGustMove, 6.0f, 2.0f, 5.8f, 0.45f);
-            Reg(InazumaStepId, InazumaStepMove, 7.0f, 1.1f, 4.2f, 0.45f);
+            Reg(InazumaStepId, InazumaStepMove, 7.0f, 1.1f, 2.2f, 0.45f);
             Reg(PartingFanId, PartingFanMove, 5.6f, 0.3f, 1.55f, 0.4f);
             Reg(RainScissorsId, RainScissorsMove, 6.8f, 0.4f, 1.8f, 0.42f);
+            Reg(RainLiftId, RainLiftMove, 5.4f, 0.3f, 1.45f, 0.4f);
+            Reg(ThunderFoldId, ThunderFoldMove, 7.2f, 0.4f, 1.5f, 0.42f);
             Patterns();
         }
 
@@ -121,7 +125,9 @@ namespace Kage
             t.Chain(InazumaStepId, RainScissorsId, KasumiMaiId, RainGustId);
             t.Chain(RainScissorsId, PartingFanId, KasumiMaiId);
             t.Chain(KochoId, PartingFanId, KasumiMaiId, LightningCutId);
-            t.Chain(PartingFanId, RainGustId, LightningCutId);
+            t.Chain(PartingFanId, RainLiftId, RainGustId, LightningCutId);
+            t.Chain(RainLiftId, ThunderFoldId, RainGustId);
+            t.Chain(ThunderFoldId, PartingFanId, InazumaStepId);
         }
 
         static Pose T() => new Pose().Dual();
@@ -156,6 +162,30 @@ namespace Kage
                 telegraphCue = InazumaMarkCue,
                 strikeCue = InazumaDetonateCue,
             };
+
+            // The fans scoop together from a deep crouch. One rising contact, even at point blank.
+            RainLiftMove = new MoveDef(RainLiftId, "Rain Lift", 49)
+                .Key(10, Rest().Hip(-0.08f, -0.36f, 6f).Chest(-26f).HandN(0.22f, 0.62f).BladeN(-64f).HandF(0.14f, 0.7f).Blade(-82f))
+                .Key(18, Rest().Hip(0.1f, -0.2f, -10f).HandN(0.68f, 0.94f).BladeN(4f).HandF(0.62f, 1.02f).Blade(12f), Ease.InCubic)
+                .Key(23, Rest().Chest(9f).HandN(0.48f, 1.54f).BladeN(54f).HandF(0.42f, 1.66f).Blade(78f), Ease.OutQuad)
+                .Key(49, Rest(), Ease.InOutQuad)
+                .Move(14, 20, 3.6f)
+                .Hit(17, 22, Fans, Dmg(8), HitLevel.Mid, new Vector2(1.8f, 2.5f), stun: 23, radius: 0.16f)
+                .Cue(6, KochoGlintCue).Cue(18, FanWheelCue)
+                .Fx(16, 23, FxKind.TrailBladeN).Fx(16, 23, FxKind.TrailBlade).Impulse(18, new Vector2(0.8f, 2.2f)).Sword();
+
+            // A closed-fan check buys a beat to raise the other fan for the lightning chop.
+            ThunderFoldMove = new MoveDef(ThunderFoldId, "Thunder Fold", 65)
+                .Key(10, Rest().HandN(0.16f, 1.18f).BladeN(116f).HandF(-0.12f, 1.26f).Blade(140f))
+                .Key(18, Rest().Chest(-18f).HandN(0.68f, 1.08f).BladeN(0f), Ease.OutExpo)
+                .Key(32, Rest().Chest(8f).HandN(0.2f, 0.9f).BladeN(112f).HandF(0.08f, 1.84f).Blade(108f))
+                .Key(40, Rest().Chest(-26f).HandF(0.68f, 1.08f).Blade(-26f), Ease.InCubic)
+                .Key(65, Rest(), Ease.InOutQuad)
+                .Move(12, 18, 3.6f).Move(36, 40, 2.4f)
+                .Hit(16, 20, new[] { HitPoint.Fist, HitPoint.BladeN }, Dmg(4), HitLevel.Mid, new Vector2(0.8f, 0f), stun: 16, radius: 0.15f)
+                .Hit(38, 42, new[] { HitPoint.Hilt, HitPoint.Blade }, Dmg(9), HitLevel.Overhead, new Vector2(2.9f, 0.6f), stun: 24, heavy: true, radius: 0.16f)
+                .Cue(5, KochoGlintCue).Cue(17, AtemiCue).Cue(24, CrackleCue).Cue(30, CutGlintCue).Cue(40, StormFanSlashCue)
+                .Fx(15, 21, FxKind.TrailBladeN).Fx(36, 43, FxKind.TrailBlade).Impulse(40, new Vector2(2f, -2f)).Sword();
 
             // Clip the lead leg, retreat behind the other fan, then release a gust back down the lane.
             var lowFan = Rest().Hip(0.08f, -0.34f, -8f).Chest(-24f).HandN(0.64f, 0.65f).BladeN(-20f);

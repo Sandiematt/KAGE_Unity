@@ -297,6 +297,42 @@ namespace Kage
             a[(int)lower] = KMath.Wrap(rLower - rUpper);
         }
 
+        // Re-time the upper body of an already blended pose. Keep the leg goals, step arcs,
+        // grip changes and edge flips on the authored clock. Never change either key.
+        internal void StaggerBlend(Pose p, Pose q, float t, float weight)
+        {
+            if (weight <= 0f || t <= 0f || t >= 1f) return;
+            float pulse = 4f * t * (1f - t) * weight;
+            float hips = t + .065f * pulse;
+            float chest = t + .018f * pulse;
+            float head = t - .015f * pulse;
+            // The wrists catch up just before the key, with a smaller return on the blade.
+            float settle = KMath.Smooth01((t - .6f) / .33f);
+            float arms = t + pulse * Mathf.Lerp(-.05f, .025f, settle);
+            float blade = t + pulse * Mathf.Lerp(-.075f, .04f, settle);
+            hip = Vector2.LerpUnclamped(p.hip, q.hip, hips);
+            for (int i = (int)B.Hips; i <= (int)B.Sword; i++)
+            {
+                float phase = (B)i switch
+                {
+                    B.Hips => hips,
+                    B.Chest => chest,
+                    B.Neck or B.Head => head,
+                    B.Sword => blade,
+                    _ => arms
+                };
+                a[i] = Mathf.LerpUnclamped(p.a[i], q.a[i], phase);
+            }
+            for (int l = (int)Limb.ArmN; l <= (int)Limb.ArmF; l++)
+                target[l] = Vector2.LerpUnclamped(p.target[l], q.target[l], arms);
+            swAbs = Mathf.LerpUnclamped(p.swAbs, q.swAbs, blade);
+            swNAbs = Mathf.LerpUnclamped(p.swNAbs, q.swNAbs, blade);
+            shaftSlide = Mathf.LerpUnclamped(p.shaftSlide, q.shaftSlide, blade);
+            gripSpacing = Mathf.LerpUnclamped(p.gripSpacing, q.gripSpacing, arms);
+            gripPommel = Mathf.LerpUnclamped(p.gripPommel, q.gripPommel, arms);
+            MarkDirty();
+        }
+
         /// <summary>output = lerp(p, q, t). Limbs that use IK in both poses blend their goals (feet stay planted).</summary>
         public static void Blend(RigDef d, Pose p, Pose q, float t, Pose output)
         {

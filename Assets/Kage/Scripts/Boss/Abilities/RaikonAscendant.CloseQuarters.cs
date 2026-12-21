@@ -32,7 +32,7 @@ namespace Kage
         public const float CloseRange = 2.0f;
 
         /// <summary>His close abilities (each one's distance band starts at or under 0.3 m): featured so they come round often when Kage is in close.</summary>
-        public static readonly string[] CloseQuartersIds = { PommelKickId, TsubaPressId, StaticPalmId, AscendantRushId };
+        public static readonly string[] CloseQuartersIds = { PommelKickId, TsubaPressId, StaticPalmId, AscendantRushId, RaijinCoilId };
 
         /// <summary>
         /// How the close abilities are featured: picked half again as often (<see cref="AbilityDef.weight"/>, on top of their phase's and the expansion's),

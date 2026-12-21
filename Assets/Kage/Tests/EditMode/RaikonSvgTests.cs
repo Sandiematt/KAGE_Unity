@@ -143,8 +143,8 @@ namespace Kage.Tests
             var rig = Rig();
             foreach (var (part, bone) in Bones) Assert.AreEqual(bone, Part(rig, part).bone, part);
             CollectionAssert.AreEquivalent(Bones.Select(b => b.part), rig.parts.Select(p => p.name), "exactly these parts");
-            // the far (sword) arm and the tachi come to the front in techniques, as Kage's do
-            foreach (var p in rig.parts.Where(q => q.bone is B.ArmFU or B.ArmFL or B.HandF or B.Sword))
+            // Both forearms and fists come forward with the tachi. The far shoulder stays behind the chest.
+            foreach (var p in rig.parts.Where(q => q.bone is B.ArmFL or B.ArmNL or B.HandF or B.HandN or B.Sword))
                 Assert.IsTrue(p.swordLayer, p.name + " is on the sword layer");
             // drawn where its bone is: each limb part holds its bone's pivot or lies within a hand's width of it
             foreach (var name in new[] { "ThighN", "ShinN", "BootN", "ArmN_Upper", "ArmN_Fore", "HandN", "HandF", "Head", "Torso", "Skirt" })
@@ -278,8 +278,15 @@ namespace Kage.Tests
             float mid = RaikonPartSet.PaintedBladeLength * 0.5f;
             Vector2 m = baseAt + along * mid;
             Assert.Less(Drawn(Part(rig, "Tachi_Blade")).Min(v => (v - m).magnitude), 0.03f, "the blade runs along the hit line");
-            float hilt = Drawn(Part(rig, "Tachi_Hilt")).Min(v => Vector2.Dot(v - baseAt, along));
-            Assert.Less(hilt, -0.1f, "a hilt behind the guard for both hands");
+            // Fighter.ApplyGrip uses the heavy grip for Raikon. The rear fist can slide all
+            // the way to the pommel, along the handle axis (before the blade curves).
+            var hilt = Part(rig, "Tachi_Hilt");
+            Vector2 axis = KMath.Dir(rig.bladeBindAngle);
+            for (int i = 0; i <= 12; i++)
+            {
+                float offset = Mathf.Lerp(Pose.HeavySpacing, Pose.HeavyPommel, i / 12f);
+                Assert.IsTrue(hilt.polys.Any(q => Inside(q.pts, pivot + axis * offset)), $"no handle under rear fist at {offset}");
+            }
         }
 
         // ---- on a real rig: the limbs stay joined in every pose ----
@@ -349,6 +356,130 @@ namespace Kage.Tests
                     }
                 }
                 Assert.IsEmpty(gaps, "background shows at a joint:\n" + string.Join("\n", gaps));
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void BendingTheKneesDoesNotCarryBlocksOfTheCoatWithTheLegs()
+        {
+            var d = Rig();
+            // Measure from the bone segment, including its ends. An offcut that hides under
+            // the skirt at rest sticks out past the kneecap when the shin turns.
+            void Check(string name, B end, float radius)
+            {
+                var part = Part(d, name);
+                Vector2 start = d.pivot[(int)part.bone], axis = d.pivot[(int)end] - start;
+                float Distance(Vector2 v)
+                {
+                    float t = Mathf.Clamp01(Vector2.Dot(v - start, axis) / axis.sqrMagnitude);
+                    return (v - start - t * axis).magnitude;
+                }
+                Assert.Less(Drawn(part).Max(Distance), radius, name);
+            }
+            Check("ThighN", B.LegNL, 0.10f);
+            Check("ThighF", B.LegFL, 0.10f);
+            Check("ShinN", B.FootN, 0.09f);
+            Check("ShinF", B.FootF, 0.09f);
+        }
+
+        [Test]
+        public void TheFarShoulderStaysBehindTheChestAndBothHandsStayOverTheHilt()
+        {
+            var go = new GameObject("RaikonRig");
+            try
+            {
+                var rig = go.AddComponent<FighterRig>();
+                rig.Build(Rig(), FightBuilder.FoeSortOrder);
+                int Order(string name) => rig.Renderers.Single(r => r.name == name).sortingOrder;
+                foreach (bool attack in new[] { false, true })
+                {
+                    rig.SetSwordFront(attack);
+                    Assert.Less(Order("SodeF"), Order("Torso"), "second shoulder emblem over the chest");
+                    Assert.Less(Order("ArmF_Upper"), Order("Torso"));
+                    Assert.Greater(Order("Tachi_Hilt"), Order("Rope"), "handle hidden behind the belt");
+                    Assert.Greater(Order("Tachi_Blade"), Order("Apron"));
+                    Assert.Greater(Order("HandF"), Order("Tachi_Hilt"));
+                    Assert.Greater(Order("HandN"), Order("Tachi_Hilt"));
+                    if (attack) Assert.Greater(Order("ArmF_Fore"), Order("Hat"), "overhead cut");
+                    Assert.Less(rig.Renderers.Max(r => r.sortingOrder), FightBuilder.PlayerSortOrder,
+                        "Raikon's weapon and hands must stay behind the player");
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void BothGlovesCoverTheirGripPoints()
+        {
+            var d = Rig();
+            void Check(string name, Vector2 centre)
+            {
+                var glove = Part(d, name);
+                for (int k = 0; k < 16; k++)
+                {
+                    Vector2 q = centre + KMath.Dir(k * 22.5f) * 0.025f;
+                    Assert.IsTrue(glove.polys.Any(p => Inside(p.pts, q)), $"{name} grip sample {k}");
+                }
+            }
+            Check("HandF", d.pivot[(int)B.Sword]);
+            Check("HandN", d.pivot[(int)B.HandN] + d.fistLocal);
+        }
+
+        [Test]
+        public void TheBackIsCoveredWhenTheSleeveLiftsAway()
+        {
+            var d = Rig();
+            var back = Part(d, "Cape").polys.Concat(Part(d, "Torso").polys).ToArray();
+            // Sample the strip behind the elbow from belt to shoulder, without the moving arm.
+            for (int k = 0; k <= 8; k++)
+            {
+                Vector2 q = d.pivot[(int)B.Chest] + new Vector2(-0.10f, k * 0.025f);
+                Assert.IsTrue(back.Any(p => Inside(p.pts, q)), $"open back at sample {k}");
+            }
+        }
+
+        [Test]
+        public void ShoulderPauldronsStayAnchoredAndCleanlyCutWhenTheShoulderBends()
+        {
+            var rigDef = Rig();
+            var style = RaikonArt.Style;
+            var sode = Part(rigDef, "SodeN");
+            // SodeN hugs the pauldron's black/crimson lacquer without slicing white/mauve fur off the mantle.
+            foreach (var (_, col) in sode.polys)
+            {
+                Assert.AreNotEqual(style.tones["White"], col, "SodeN must not include mantle fur (White)");
+                Assert.AreNotEqual(style.tones["Pale"], col, "SodeN must not include mantle fur (Pale)");
+                Assert.AreNotEqual(style.tones["Mauve"], col, "SodeN must not include mantle fur (Mauve)");
+            }
+
+            var go = new GameObject("RaikonRig");
+            try
+            {
+                var rig = go.AddComponent<FighterRig>();
+                rig.Build(rigDef, 1000);
+                var sodeN = go.GetComponentsInChildren<MeshFilter>().First(m => m.name == "SodeN").transform;
+                var sodeF = go.GetComponentsInChildren<MeshFilter>().First(m => m.name == "SodeF").transform;
+                var chest = rig.Bone(B.Chest);
+
+                foreach (float deg in new[] { 0f, 35f, 90f, 135f, 175f, -175f, -75f, -45f })
+                {
+                    rig.Apply(new Pose().ArmN(deg, 25f).ArmF(deg, 25f));
+                    float relN = Mathf.DeltaAngle(chest.eulerAngles.z, sodeN.eulerAngles.z);
+                    float relF = Mathf.DeltaAngle(chest.eulerAngles.z, sodeF.eulerAngles.z);
+                    Assert.That(relN, Is.InRange(-22.5f, 36.5f), $"SodeN stays damped on shoulder at ArmNU={deg}");
+                    Assert.That(relF, Is.InRange(-22.5f, 36.5f), $"SodeF stays damped on shoulder at ArmFU={deg}");
+                    // The shoulder joint itself stays covered by SodeN through extreme bends.
+                    var tris = Triangles(go, "SodeN");
+                    Assert.IsTrue(Covered(tris, rig.Bone(B.ArmNU).position), $"SodeN covers ArmNU pivot at {deg}");
+                }
+
+                // Continuous across +/-180 deg (no sudden flip when an arm swings past straight overhead).
+                rig.Apply(new Pose().ArmN(178f, 0f));
+                float aPos = Mathf.DeltaAngle(chest.eulerAngles.z, sodeN.eulerAngles.z);
+                rig.Apply(new Pose().ArmN(-178f, 0f));
+                float aNeg = Mathf.DeltaAngle(chest.eulerAngles.z, sodeN.eulerAngles.z);
+                Assert.Less(Mathf.Abs(aPos - aNeg), 5f, "SodeN transitions smoothly across +-180 deg");
             }
             finally { Object.DestroyImmediate(go); }
         }

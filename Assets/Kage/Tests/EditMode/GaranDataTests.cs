@@ -79,10 +79,10 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("Thunderstruck", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "stormFist", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.HammerDropId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "stormFist", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.HammerDropId, GaranAbilities.GateLiftId }, b.phases[0].abilities);
             Assert.AreEqual("Stormbroken", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at, "the JS threshold");
-            CollectionAssert.AreEquivalent(new[] { "stormFist", "charge", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId, GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId }, b.phases[1].abilities, "phase two adds the charge and Broken Static Palm");
+            CollectionAssert.AreEquivalent(new[] { "stormFist", "charge", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId, GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId, GaranAbilities.GateLiftId, GaranAbilities.IronReapId }, b.phases[1].abilities, "phase two adds Charge, Broken Static Palm, Fault Steps and Iron Reap");
             Assert.IsNull(b.phases[1].aiProfile, "he stays on the heavy profile");
             Assert.IsFalse(b.phases[0].aggressive || b.phases[1].aggressive);
         }
@@ -212,8 +212,9 @@ namespace Kage.Tests
             var m = Ability("garan.clinch").move;
             Assert.IsNotNull(m);
             Assert.IsTrue(m.isThrow);
-            Assert.AreEqual(4, m.grabFrame, "the JS grab's 0.06 s wind-up");
-            Assert.AreEqual(8, m.grabTo, "...and its 0.08 s reach: he takes whoever he touches in it");
+            Assert.AreEqual(14, m.grabFrame, "ten warning frames before the JS four-frame step");
+            Assert.IsTrue(m.cues.Any(c => c.cue == GaranAbilities.ScarChargeCue && c.frame <= m.grabFrame - 10));
+            Assert.AreEqual(5, m.grabTo - m.grabFrame + 1, "keep the JS five-frame reach");
             Assert.AreEqual(m.grabTo + 30, m.releaseFrame, "the JS 0.5 s carry");
             Assert.AreEqual(1f, m.grabRange, 1e-4, "the clinch's 115 px");
             Assert.Greater(m.throwDmg, 0);

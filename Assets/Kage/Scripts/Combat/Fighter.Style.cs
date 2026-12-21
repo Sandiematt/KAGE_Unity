@@ -52,10 +52,9 @@ namespace Kage
         /// <summary>Silent cuts waiting to open (their owner's frames).</summary>
         public int PendingSilentCuts => _echoes.Count;
 
-        // ---- the scabbard and the heavy steps ----
+        // ---- the scabbard ----
         /// <summary>A rage art holds the blade in its scabbard (Silent Moon).</summary>
         bool _artSheathed;
-        float _stepPhase = -1f;
 
         void ResetStyleState()
         {
@@ -64,7 +63,6 @@ namespace Kage
             _hookLeft = 0; _hookBy = null;
             _echoes.Clear();
             _artSheathed = false;
-            _stepPhase = -1f;
             if (rig != null && rig.Sheathed) rig.SetSheathed(false);
         }
 
@@ -102,7 +100,6 @@ namespace Kage
             EchoStep();
             SheathStep();
             QuakeStep();
-            HeavyStepStep();
         }
 
         // =====================================================================================
@@ -362,22 +359,6 @@ namespace Kage
             Vfx.I.FootworkTrail(Style.footwork, rig, Pos, facing * _dashDir, Grounded);
             if (Style.legendary && f % 4 == 0) Vfx.I.PrismSparks(Pos + new Vector2(-facing * _dashDir * 0.2f, Random.Range(0.3f, 1.4f)), 2, 0.5f);
         }
-
-        /// <summary>A heavy weapon thuds on every running footfall: dust and a tremor (the JS <c>WeaponFootwork.stomp</c>).</summary>
-        void HeavyStepStep()
-        {
-            if (!Style.heavyStep || state != FState.Run || !Grounded) { _stepPhase = -1f; return; }
-            float ph = _gaitPhase;
-            if (_stepPhase >= 0f && (Crossed(_stepPhase, ph, 0f) || Crossed(_stepPhase, ph, 0.5f)))
-            {
-                Vfx.I?.Dust(Pos + new Vector2(facing * 0.1f, 0f), 0.6f, -facing);
-                GameFeel.Shake(0.025f);
-                CombatAudio?.Play("move_heavy_step");
-            }
-            _stepPhase = ph;
-        }
-
-        static bool Crossed(float a, float b, float at) => a <= b ? a < at && b >= at : a < at || b >= at;     // phase wraps at 1
 
         void StyleLanded(float hard)
         {

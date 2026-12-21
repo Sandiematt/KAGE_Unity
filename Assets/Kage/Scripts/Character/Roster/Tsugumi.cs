@@ -21,7 +21,7 @@ namespace Kage
             d.mass = 0.82f;
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(TsugumiPalette.Accent, TsugumiPalette.Eye, TsugumiPalette.Ash);
-            d.abilities.AddRange(TsugumiAbilities.ExtraIds);
+            d.abilities.AddRange(TsugumiAbilities.AllExtraIds);
             TsugumiAbilities.Register();
             ActTwoSubBossLadder.Tsugumi.Apply(d);       // sub-boss rank on the Act II ladder: walk speed, run-in, AI skill
             return d;
@@ -35,9 +35,11 @@ namespace Kage
         {
             TsugumiAbilities.Register();
             var b = BossDef.FromJs(Id);
-            foreach (var p in b.phases)
+            for (int i = 0; i < b.phases.Count; i++)
             {
-                p.abilities = p.abilities.Concat(TsugumiAbilities.ExtraIds).ToArray();
+                var p = b.phases[i];
+                var extra = i >= 1 ? TsugumiAbilities.AllExtraIds : TsugumiAbilities.ExtraIds;
+                p.abilities = p.abilities.Concat(extra).ToArray();
                 p.onEnter = SubBossAura.EnterTsugumi;
             }
             b.phases[0].wind = Wind.Calm;

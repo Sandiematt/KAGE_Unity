@@ -105,6 +105,8 @@ namespace Kage.Tests
         [TestCase(Kuroe.Id, CombatTier.Sub)]
         [TestCase(Hisame.Id, CombatTier.Sub)]
         [TestCase(Raikon.Id, CombatTier.Boss)]
+        [TestCase(Akari.Id, CombatTier.Boss)]
+        [TestCase(FootmanBoss.Id, CombatTier.Regular)]
         public void Every_fighter_has_a_parry_tier(string id, CombatTier tier)
         {
             Assert.AreEqual(tier, Fighter.TierOf(CharacterCatalog.Get(id)));

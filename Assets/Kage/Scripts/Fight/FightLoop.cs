@@ -69,7 +69,13 @@ namespace Kage
             {
                 var fs = ctx.Fighters;
                 var clock = ctx.Clock;
-                foreach (var f in fs) if (Live(f)) f.RestoreWorldTime();
+                // Hurtboxes are children of the rendered bones. Restore every fighter before
+                // any input, swept query, ragdoll or legacy overlap can read the last drawing.
+                foreach (var f in fs) if (Live(f))
+                {
+                    f.RestoreCombatPose();
+                    f.RestoreWorldTime();
+                }
                 if (ctx.LegacyHits)
                 {
                     for (int i = 0; i < fs.Count; i++)

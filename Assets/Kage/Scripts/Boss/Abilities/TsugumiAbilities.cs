@@ -4,11 +4,12 @@ using static Kage.BossAbility;
 
 namespace Kage
 {
-    /// <summary>Tsugumi's five ability slots (SAN-163). All tells and attacks play on the ordinary move timeline.</summary>
+    /// <summary>Tsugumi's seven ability slots (SAN-163 + combat pass). All tells and attacks play on the ordinary move timeline.</summary>
     public static class TsugumiAbilities
     {
         public const string StepId = "courierStep", LungeId = "lunge", FanId = "tsugumiFan";
         public const string DashCutId = "tsugumi.dashCut", RisingKnifeId = "tsugumi.risingKnife";
+        public const string BackstepTossId = "tsugumi.backstepToss", GlassScissorId = "tsugumi.glassScissor";
 
         public const string FanTellCue = "VFX_Kage_CourierFanTell", FanCastCue = "VFX_Kage_CourierFanCast";
         public const string FanContactCue = "VFX_Kage_CourierFanContact";
@@ -17,13 +18,20 @@ namespace Kage
         public const string DashTellCue = "VFX_Kage_CourierDashTell", DashCutCue = "VFX_Kage_CourierDashCut";
         public const string RiseTellCue = "VFX_Kage_CourierRiseTell", RiseCutCue = "VFX_Kage_CourierRiseCut";
         public const string LungeTellCue = "VFX_Kage_CourierLungeTell", LungeCutCue = "VFX_Kage_CourierLungeCut";
+        public const string BackstepTellCue = "VFX_Kage_CourierBackstepTell";
+        public const string ScissorTellCue = "VFX_Kage_CourierScissorTell", ScissorCutCue = "VFX_Kage_CourierScissorCut";
 
-        public static readonly string[] ExtraIds = { FanId, DashCutId, RisingKnifeId };
+        /// <summary>Abilities enabled in both phases (Delivery and Return to Sender).</summary>
+        public static readonly string[] ExtraIds = { FanId, DashCutId, RisingKnifeId, BackstepTossId };
+        /// <summary>Abilities unlocked in Phase 2 (Return to Sender) alongside <see cref="LungeId"/>.</summary>
+        public static readonly string[] PhaseTwoExtraIds = { GlassScissorId };
+        /// <summary>All non-JS ability ids registered on Tsugumi's character definition.</summary>
+        public static readonly string[] AllExtraIds = { FanId, DashCutId, RisingKnifeId, BackstepTossId, GlassScissorId };
 
         public static readonly string[] CueIds =
         {
             FanTellCue, FanCastCue, FanContactCue, StepTellCue, StepCutCue, StepArriveCue, DashTellCue, DashCutCue,
-            RiseTellCue, RiseCutCue, LungeTellCue, LungeCutCue,
+            RiseTellCue, RiseCutCue, LungeTellCue, LungeCutCue, BackstepTellCue, ScissorTellCue, ScissorCutCue,
         };
 
         static readonly HitPoint[] Far = { HitPoint.Blade };
@@ -65,7 +73,13 @@ namespace Kage
                 Vfx.I?.TsugumiKnifeGlint(a.owner, p, true);
                 Vfx.I?.TsugumiReturnToSender(a.owner);
             });
-            foreach (var cut in new[] { StepCutCue, DashCutCue, RiseCutCue, LungeCutCue }) EffectCues.Register(cut, Quiet);
+            EffectCues.Register(BackstepTellCue, (Vector2 p, in CueArgs a) =>
+            {
+                Vfx.I?.TsugumiFanGlint(a.owner);
+                Vfx.I?.TsugumiStepSmoke(a.owner, p);
+            });
+            EffectCues.Register(ScissorTellCue, (Vector2 p, in CueArgs a) => Vfx.I?.TsugumiKnifeGlint(a.owner, p, true));
+            foreach (var cut in new[] { StepCutCue, DashCutCue, RiseCutCue, LungeCutCue, ScissorCutCue }) EffectCues.Register(cut, Quiet);
         }
 
         static void Quiet(Vector2 pos, in CueArgs args) { }
@@ -99,8 +113,17 @@ namespace Kage
             {
                 id = LungeId, move = Lunge(), cooldownFrames = 210, range = Range(180, 520), chance = 0.7f,
             });
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = BackstepTossId, move = BackstepToss(), cooldownFrames = 210, range = new Vector2(0f, 2.1f), chance = 0.55f,
+            });
+            AbilityCatalog.Register(new AbilityDef
+            {
+                id = GlassScissorId, move = GlassScissor(), cooldownFrames = 240, range = new Vector2(0.4f, 2.2f), chance = 0.6f,
+            });
             // her string (rung one of the Act II ladder): the fan is followed in with the dash cut, or the lunge while the cut cools
             ActTwoSubBossLadder.Tsugumi.Chain(FanId, DashCutId, LungeId);
+            ActTwoSubBossLadder.Tsugumi.Chain(DashCutId, GlassScissorId);
             _registered = true;
         }
 
@@ -203,5 +226,38 @@ namespace Kage
             .Hit(25, 39, Both, Dmg(15), HitLevel.Mid, new Vector2(3.6f, 0.8f), stun: 22, heavy: true, radius: 0.18f)
             .Vector(StrikeVector.Thrust)
             .Cue(10, LungeTellCue, sound: false).Cue(25, LungeCutCue, sound: false).Sword();
+
+        /// <summary>
+        /// Backstep Toss (Phase 1 &amp; 2): a quick disengage slide backward that flicks a single Mid kunai on the way out.
+        /// Readable 17-frame wind-up with smoke and hand glint, no invulnerability, and 27 frames of recovery after release.
+        /// </summary>
+        static MoveDef BackstepToss() => new MoveDef(BackstepTossId, "Backstep Toss", 44)
+            .Key(5, Pocket().Hip(-0.08f, -0.22f, 9f))
+            .Key(13, Pocket().HandN(0.02f, 1.26f).BladeN(96f))
+            .Key(17, Ready().Hip(-0.14f, -0.18f, 12f).Chest(-16f).HandN(0.56f, 1.08f).BladeN(2f), Ease.OutExpo)
+            .Key(25, Ready().Hip(-0.08f, -0.16f, 6f))
+            .Key(44, Ready(), Ease.InOutQuad)
+            .Move(10, 22, -8.5f)
+            .Cue(5, BackstepTellCue, sound: false)
+            .Throw(17, Kunai("tsugumi.backstepToss.kunai", HitLevel.Mid, StrikeVector.Mid), new Vector2(0.48f, 1.06f));
+
+        /// <summary>
+        /// Glass Scissor (Phase 2 — Return to Sender): wide twin-kunai draw-back into a two-beat stepping cross-slash.
+        /// 19-frame readable tell, blockable/parryable Mid into heavy knockdown finisher, and 24 frames of recovery.
+        /// </summary>
+        static MoveDef GlassScissor() => new MoveDef(GlassScissorId, "Glass Scissor", 60)
+            .Key(4, Coil().HandF(-0.14f, 1.24f).Blade(150f).HandN(-0.06f, 0.68f).BladeN(-140f))
+            .Key(15, Coil().Hip(-0.14f, -0.34f, 10f).HandF(-0.16f, 1.30f).Blade(158f).HandN(-0.08f, 0.64f).BladeN(-148f))
+            .Key(20, Cut().HandF(0.72f, 1.06f).Blade(-8f).HandN(0.18f, 0.82f).BladeN(-120f), Ease.OutExpo)
+            .Key(27, Coil().Hip(-0.06f, -0.26f, 6f).HandF(0.02f, 1.38f).Blade(142f).HandN(0.04f, 0.72f).BladeN(-132f))
+            .Key(32, Cut().Hip(0.14f, -0.24f, -15f).HandF(0.78f, 1.18f).Blade(-12f).HandN(0.68f, 0.94f).BladeN(14f), Ease.OutExpo)
+            .Key(40, Cut().HandF(0.64f, 0.96f).Blade(-22f).HandN(0.52f, 0.82f).BladeN(-18f))
+            .Key(60, Ready(), Ease.InOutQuad)
+            .Move(14, 21, 7.5f).Move(27, 32, 6.0f)
+            .Hit(19, 23, Far, 6, HitLevel.Mid, new Vector2(0.6f, 0f), stun: 14, radius: 0.16f)
+            .Vector(StrikeVector.Mid)
+            .Hit(31, 36, Both, 9, HitLevel.Mid, new Vector2(3.2f, 1.2f), stun: 22, knockdown: true, heavy: true, radius: 0.17f, postureMul: 1.5f)
+            .Vector(StrikeVector.HighOverhead)
+            .Cue(4, ScissorTellCue, sound: false).Cue(19, ScissorCutCue, sound: false).Sword();
     }
 }

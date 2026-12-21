@@ -37,6 +37,20 @@ namespace Kage
                 case SayoAbilities.Overhead: SayoOverheadWarning(f); SayoCuts(f); break;
                 case SayoAbilities.Fang: SayoHalfFang(f); break;
                 case SayoAbilities.Counter: SayoCounterStance(f); break;
+                case SayoAbilities.MistSweep:
+                    if (f.move.hits.Count > 0)
+                        BladeGlint(f, f.move, 4, f.move.hits[0].from - 2, 0.13f, SayoEdge.WithA(0.75f), SayoSilver, false, "SayoSweepGlint");
+                    SayoCuts(f);
+                    break;
+                case SayoAbilities.QuietPierce:
+                    if (f.move.hits.Count > 0)
+                    {
+                        int beat = f.move.hits[0].from;
+                        BladeGlint(f, f.move, 4, beat - 2, 0.16f, SayoSilverShade.WithA(0.85f), SayoSilver, false, "SayoPierceGlint");
+                        SayoLateLine(f, beat);
+                    }
+                    SayoCuts(f);
+                    break;
                 case SayoAbilities.Answer:
                     SayoCuts(f); SayoKaeshiCross(f); SayoBandsCut(f);
                     if (f.move.hits.Count > 0)

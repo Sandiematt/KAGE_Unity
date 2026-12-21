@@ -212,11 +212,16 @@ namespace Kage
         /// </summary>
         public CombatTier Tier => isPlayer ? CombatTier.Player : TierOf(Character);
 
-        /// <summary>The tier of a character (<see cref="Tier"/>): Kage's is Player; null or a character with no JS entry and no armour is Regular.</summary>
+        /// <summary>
+        /// The tier of a character (<see cref="Tier"/>): Kage's is Player; a JS entry's type decides a sub-boss or a boss; Akari, the Act II
+        /// boss authored in Unity with no JS entry, is a Boss (the test Footman Captain, which also has boss data and no JS entry, stays
+        /// Regular); null, or any other character with no armour, is Regular.
+        /// </summary>
         public static CombatTier TierOf(CharacterDef c)
         {
             if (c == null) return CombatTier.Regular;
             if (c.IsPlayer) return CombatTier.Player;
+            if (c.id == Akari.Id) return CombatTier.Boss;
             string type = Rules.JsTables.Enemy(c.id)?.Type;
             if (type == "boss") return CombatTier.Boss;
             if (type == "sub") return CombatTier.Sub;

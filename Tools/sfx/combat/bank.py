@@ -4,6 +4,7 @@ articulation and a recipe. Layer offsets are measured from the gameplay event.
 import numpy as np
 
 from dsp_core import attack, decay, delay
+from impacts import bind, chop, clash, foe_parry, layer, parry, strike, wood
 
 
 # (align first contact, lock pitch)
@@ -11,11 +12,6 @@ HIT = (True, False)
 SWELL = (False, False)
 TONAL_HIT = (True, True)
 TONAL_SWELL = (False, True)
-
-
-def parry(v, hz, length, brightness=1):
-    return (.78 * v.steel(hz, length, brightness, .29) + .30 * v.steel(hz * 1.87, length * .58)
-            + .92 * v.spark(.034) + .23 * v.knock(410, .075))
 
 
 def scabbard(v):
@@ -51,18 +47,16 @@ def prism(v):
 
 
 DEFENCE = (
-    ("def_parry_kage", 3, -.5, .65, HIT, lambda v: parry(v, 1490, .65, 1.19)),
-    ("def_parry_perfect", 2, -.5, .85, TONAL_HIT, lambda v:
-        .65 * parry(v, 1567.98, .22) + v.bell(86, .85) + .68 * delay(v.bell(93, .77), .026)),
-    ("def_parry_foe", 2, -.8, .55, HIT, lambda v:
-        parry(v, 710, .52, 1.27) + .57 * v.steel(766, .28) + .35 * v.band(1320, .14)),
-    ("def_block_blade", 3, -3, .25, HIT, lambda v:
-        .81 * v.steel(985, .22, .8) + .72 * v.knock(484, .105) + .66 * v.spark(.027)),
-    ("def_block_blunt", 2, -3.5, .22, HIT, lambda v:
-        v.thump(147, 66, .20) + .83 * v.knock(255, .16) + .35 * v.band(1140, .078)),
-    ("def_answer_tell", 1, -5, .35, HIT, lambda v: v.steel(2430, .35, .64, .18) + .28 * v.spark(.016)),
-    ("def_counter_catch", 2, -2, .45, HIT, lambda v:
-        parry(v, 1820, .21) + delay(.56 * v.blow(216, 73, .32, 2000) + .32 * v.steel(1040, .35), .066)),
+    ("def_parry_kage", 3, -.5, .43, HIT, parry),
+    ("def_parry_perfect", 2, -.5, .65, TONAL_HIT, lambda v: parry(v, perfect=True)),
+    ("def_parry_foe", 2, -.8, .36, HIT, foe_parry),
+    ("def_block_blade", 3, -3, .21, HIT, lambda v: bind(v, .83, .13)),
+    ("def_block_blunt", 2, -3.5, .22, HIT, lambda v: strike(v, 1.14, 970)),
+    ("def_bokken", 3, -2, .24, HIT, lambda v: wood(v, crossed=True)),
+    ("def_answer_tell", 1, -5, .29, HIT, lambda v:
+        layer(v, "def_answer_tell_01", 1, 1.14, .51, 1200) + .31 * v.spark(.014)),
+    ("def_counter_catch", 2, -2, .42, HIT, lambda v:
+        bind(v, 1.08) + delay(.79 * chop(v, .93), .066)),
     ("def_guard_break_foe", 2, -1, .70, HIT, lambda v: v.armour_break(264, .70, 45)),
     ("def_guard_broken_player", 1, -1, .90, HIT, lambda v:
         v.armour_break(173, .90, 34) + .66 * delay(v.plate(132, .80, .21)
@@ -75,21 +69,28 @@ DEFENCE = (
         v.steel(1170, .135, 1.35) + v.band(3300, .061) + .72 * delay(v.shards(.69), .085)),
     ("combat_ko", 1, -1, 1.20, TONAL_HIT, lambda v:
         v.blow(147, 36.71, .56, 1590) + .81 * v.gong(38, 1.20) + .33 * delay(v.bell(57, .94), .062)),
-    ("off_counter_hit", 2, -4.5, .25, HIT, lambda v: v.blow(223, 88, .14, 1850) + .47 * v.steel(1620, .25)),
-    ("off_crit_accent", 2, -4.5, .25, HIT, lambda v: v.electric(.18) + .60 * v.steel(2120, .25)),
-    ("off_whiff_punish", 2, -4.5, .20, HIT, lambda v: v.steel(2580, .20, .64) + .47 * v.knock(1430, .041)),
+    ("off_counter_hit", 2, -9, .25, HIT, lambda v:
+        .38 * v.band(1450, .026) + layer(v, "def_guard_break_foe_02", 21, 1.08, .31, 180, 4900)),
+    ("off_crit_accent", 2, -9, .25, HIT, lambda v:
+        .38 * v.spark(.024) + layer(v, "off_crit_accent_01", 42, 1.08, .29, 1100)),
+    ("off_whiff_punish", 2, -11, .20, HIT, lambda v:
+        .38 * v.band(2850, .021) + layer(v, "off_whiff_punish_02", 12, .88, .27, 930)),
     ("proj_kunai_throw", 2, -4, .18, SWELL, lambda v:
         v.air(1600, 6900, .14, .09, 2) + .46 * v.sweep(2600, 1350, .115) * decay(v.t, .18)),
 )
 
 UNARMED = (
-    ("unarmed_punch_hit", 3, -3, .16, HIT, lambda v: v.blow(160, 50, .16, 1780)),
-    ("unarmed_punch_heavy", 2, -1.5, .32, HIT, lambda v: v.blow(110, 32, .32, 1180) + .32 * v.band(2850, .062)),
-    ("unarmed_kick_hit", 3, -3, .20, HIT, lambda v: v.blow(130, 42, .20, 1170) + .44 * v.knock(201, .15)),
+    ("unarmed_punch_hit", 3, -3, .16, HIT, lambda v: strike(v, .88, 1950)),
+    ("unarmed_punch_heavy", 2, -1.5, .32, HIT, lambda v:
+        strike(v, 1.12, 1520) + .80 * layer(v, "wpn_iwakudaki_hit_blunt_02", 0, 1.14, .45)),
+    ("unarmed_kick_hit", 3, -3, .20, HIT, lambda v:
+        strike(v, 1.06, 1120) + .45 * layer(v, "def_guard_break_foe_01", 129, 1.21, .20)),
     ("unarmed_kick_heavy", 2, -1.5, .36, HIT, lambda v:
-        v.blow(117, 36, .36, 1350) + .52 * v.knock(178, .21) + .22 * delay(v.thump(93, 42, .24), .032)),
-    ("unarmed_hilt_hit", 2, -3, .18, HIT, lambda v: v.blow(182, 64, .17, 1710) + .49 * v.steel(780, .13, .68)),
+        strike(v, 1.28, 1180) + .92 * layer(v, "def_guard_break_foe_01", 131, .89, .54)),
+    ("unarmed_hilt_hit", 2, -3, .18, HIT, lambda v:
+        strike(v, .93) + .54 * layer(v, "wpn_onikiri_hit_light_01", 0, .78, .12)),
 )
+
 
 LOCOMOTION = (
     ("move_dash_ground", 3, -3.5, .22, SWELL, lambda v: v.air(500, 2600, .22, .23)),
@@ -110,49 +111,62 @@ LOCOMOTION = (
 )
 
 WEAPONS = (
-    ("wpn_mumei_hit_light", 3, -3, .22, HIT, lambda v: v.cut(1560, .22, .72)),
-    ("wpn_mumei_hit_heavy", 2, -1.5, .38, HIT, lambda v: v.cut(1040, .38, 1.12) + .52 * v.blow(134, 47, .26, 1470)),
+    ("wpn_bokken_hit", 2, -2, .22, HIT, wood),
+    ("wpn_mumei_hit_light", 3, -3, .22, HIT, chop),
+    ("wpn_mumei_hit_heavy", 2, -1.5, .38, HIT, lambda v: chop(v, 1.24, 1.08)),
     ("wpn_mumei_mikazuki_cast", 1, -2.5, .75, SWELL, lambda v: wave(v, .75, 196) + .34 * delay(v.bell(69, .49), .19)),
     ("wpn_katana_crescent_cast", 1, -3, .50, SWELL, lambda v: wave(v, .50, 466) + .48 * v.air(2800, 7100, .19)),
-    ("wpn_kagetsu_hit_light", 3, -3, .25, HIT, lambda v: v.cut(1280, .22, .79) + .83 * v.fire(.25)),
-    ("wpn_kagetsu_hit_heavy", 2, -1.5, .45, HIT, lambda v: v.cut(890, .41) + v.fire(.44) + .58 * v.thump(124, 42, .32)),
+    ("wpn_kagetsu_hit_light", 3, -3, .25, HIT, lambda v:
+        chop(v, .96, .64) + .52 * v.fire(.25) + .56 * layer(v, "wpn_kagetsu_hit_heavy_01", 118, 1.19, .42)),
+    ("wpn_kagetsu_hit_heavy", 2, -1.5, .45, HIT, lambda v:
+        chop(v, 1.17) + .52 * layer(v, "wpn_kagetsu_hit_heavy_01", 116, .84, .62) + .32 * v.fire(.38)),
     ("wpn_kagetsu_iai_counter", 1, -1.5, .55, HIT, lambda v:
-        v.steel(1720, .17) + v.air(2100, 7200, .09, .04) + delay(v.cut(1190, .43) + .92 * v.fire(.45), .063)),
+        bind(v, 1.17, .16) + delay(chop(v, 1.06) + .42 * v.fire(.39), .063)),
     ("wpn_shizuka_saya_click", 2, -4.5, .18, HIT, lambda v: scabbard(v) + .13 * v.knock(410, .18)),
     ("wpn_shizuka_silent_cut_small", 1, -3.5, .30, HIT, lambda v:
         v.spark(.021) + .60 * v.steel(2980, .26, .55) + .81 * delay(v.air(8100, 3700, .16, .03, 2), .048)),
     ("wpn_shizuka_silent_cut_big", 1, -1.5, .65, HIT, lambda v:
         v.cut(2310, .32, .42) + delay(shock(v, .50), .135)),
-    ("wpn_shizuka_iai_counter", 1, -1.5, .55, HIT, lambda v: v.cut(2080, .52, .68) + .81 * delay(scabbard(v), .095)),
-    ("wpn_tsubame_hit_light", 3, -3, .20, HIT, lambda v: v.cut(1940, .19, .45) + .95 * v.electric(.18)),
+    ("wpn_shizuka_iai_counter", 1, -1.5, .47, HIT, lambda v:
+        chop(v, .91, 1.28) + .47 * delay(scabbard(v), .095)),
+    ("wpn_tsubame_hit_light", 3, -3, .20, HIT, lambda v:
+        chop(v, .79, 1.24) + .48 * v.electric(.16)),
     ("wpn_tsubame_hit_heavy", 2, -1.8, .35, HIT, lambda v:
-        v.cut(1880, .17, .65) + delay(.93 * v.cut(1590, .28, .82) + .83 * v.electric(.29), .045)),
+        chop(v, .85) + delay(.79 * chop(v, 1.04) + .39 * v.electric(.21), .045)),
     ("wpn_tsubame_dash_cancel", 2, -3, .22, SWELL, lambda v: v.air(960, 6200, .22, .11, 2) + .64 * v.electric(.16)),
     ("wpn_tsubame_storm_max", 1, -2.5, .90, TONAL_SWELL, lambda v:
         v.rise(.81 * v.bell(57, 3) + v.noise("bp", 2300) * (.5 + .5 * np.cos(2*np.pi*36*v.t)), .65)
         + delay(.70 * v.electric(.17) + v.bell(81, .32) + .44 * v.bell(88, .32), .58)),
-    ("wpn_mizuchi_hit_inner", 2, -3.5, .20, HIT, lambda v: v.knock(317, .20) + .45 * v.knock(784, .083) + .32 * v.band(1370, .05)),
-    ("wpn_mizuchi_hit_normal", 3, -3, .26, HIT, lambda v: v.cut(1470, .23, .72) + 1.10 * v.water(.26)),
+    ("wpn_mizuchi_hit_inner", 2, -3.5, .20, HIT, wood),
+    ("wpn_mizuchi_hit_normal", 3, -3, .26, HIT, lambda v:
+        chop(v, .97, .58) + .75 * layer(v, "art_water_coil_hit_01", 0, 1.14, .51, 360)),
     ("wpn_mizuchi_hit_tip", 2, -1.5, .38, HIT, lambda v:
-        v.steel(2230, .36, .93) + v.spark(.039) + 1.23 * v.water(.37) + .63 * v.thump(187, 68, .20)),
+        chop(v, 1.09) + .72 * layer(v, "wpn_mizuchi_hit_tip_01", 87, 1.13, .46, 710)
+        + .49 * layer(v, "art_water_coil_hit_02", 0, 1, .53, 530)),
     ("wpn_mizuchi_counter_riposte", 1, -1.8, .55, HIT, lambda v:
-        parry(v, 1430, .32) + delay(.80 * v.cut(1770, .36) + 1.24 * v.water(.44), .10)),
-    ("wpn_yamigama_hit_hook", 2, -3, .28, HIT, lambda v: v.cut(1230, .22) + .72 * v.chain(.28)),
+        parry(v) + delay(.80 * chop(v) + .74 * v.water(.42), .10)),
+    ("wpn_yamigama_hit_hook", 2, -3, .28, HIT, lambda v:
+        chop(v, .95, .43) + .83 * delay(layer(v, "wpn_yamigama_hit_hook_01", 37, .80, .59), .017)),
     ("wpn_yamigama_hit_reap", 2, -1.5, .45, HIT, lambda v:
-        v.cut(780, .37, 1.2) + .79 * v.chain(.45) + .41 * v.air(3800, 760, .34, .045)),
-    ("wpn_onikiri_hit_light", 3, -2.5, .28, HIT, lambda v: v.blow(154, 47, .25, 1290) + .76 * v.steel(495, .28, .92)),
+        chop(v, 1.12) + .83 * layer(v, "wpn_yamigama_hit_reap_01", 128, .95, .58)
+        + .35 * delay(layer(v, "wpn_yamigama_hit_hook_01", 37, 1.12, .36), .056)),
+    ("wpn_onikiri_hit_light", 3, -2.5, .28, HIT, lambda v:
+        chop(v, 1.14, .68) + .59 * layer(v, "wpn_onikiri_hit_light_01", 0, .73, .19)),
     ("wpn_onikiri_hit_heavy", 2, -1.2, .55, HIT, lambda v:
-        v.blow(125, 34, .47, 1180) + .81 * v.steel(385, .52) + .77 * v.fire(.49)),
+        chop(v, 1.39, .76) + .89 * layer(v, "wpn_onikiri_hit_heavy_02", 28, .90, .60) + .29 * v.fire(.39)),
     ("wpn_onikiri_guard_crush", 2, -1.5, .55, HIT, lambda v:
-        parry(v, 620, .32) + .75 * v.thump(143, 46, .41) + .73 * v.air(640, 3400, .52, .19)
-        + .77 * v.grains(.54, 108, 3300, .01)),
-    ("wpn_iwakudaki_hit_blunt", 3, -1.5, .40, HIT, lambda v: v.blow(121, 36, .39, 890) + 1.04 * v.stone(.36)),
+        foe_parry(v) + .75 * delay(v.stone(.34), .037)),
+    ("wpn_iwakudaki_hit_blunt", 3, -1.5, .40, HIT, lambda v:
+        strike(v, 1.38, 920) + layer(v, "wpn_iwakudaki_hit_blunt_02", 0, .88, .58)
+        + .72 * delay(layer(v, "art_earth_smash_01", 268, 1.19, .48), .012)),
     ("wpn_iwakudaki_ground_slam", 2, -1, .85, HIT, lambda v:
         v.blow(144, 32, .54, 1200) + shock(v, .82) + 1.19 * v.stone(.85)),
     ("wpn_iwakudaki_counter_anvil", 1, -1.2, .70, HIT, lambda v:
-        parry(v, 525, .66, 1.23) + delay(v.blow(131, 34, .47, 1100) + .71 * v.stone(.51), .150)),
-    ("wpn_tachi_hit_heavy", 2, -1.5, .42, HIT, lambda v: v.cut(815, .42, 1.23) + .56 * v.steel(565, .36)),
+        clash(v) + delay(strike(v, 1.37, 1100) + .63 * v.stone(.49), .150)),
+    ("wpn_tachi_hit_heavy", 2, -1.5, .42, HIT, lambda v:
+        chop(v, 1.26, .78) + .72 * layer(v, "wpn_tachi_hit_heavy_01", 0, .84, .48, 440)),
 )
+
 
 RAGE_ARTS = (
     ("art_cutin_freeze", 1, -1.5, .75, SWELL, lambda v:
@@ -383,21 +397,23 @@ BOSS = (
 )
 
 CORE = (
-    ("kind_clashring", 2, -.5, .70, HIT, lambda v: parry(v, 1180, .70, 1.19) + .67 * v.steel(1705, .57, 1.04, .2)),
-    ("kind_clang", 2, -1, .55, HIT, lambda v: parry(v, 1235, .55)),
-    ("kind_foeparry", 2, -1, .45, HIT, lambda v: parry(v, 666, .45, 1.29) + .49 * v.band(1540, .12)),
-    ("kind_perfectchime", 1, -1, .75, TONAL_HIT, lambda v: v.bell(88, .75) + .57 * v.bell(95, .56) + .16 * v.spark(.019)),
+    ("kind_clashring", 2, -.5, .48, HIT, clash),
+    ("kind_clang", 2, -1, .43, HIT, parry),
+    ("kind_foeparry", 2, -1, .36, HIT, foe_parry),
+    ("kind_perfectchime", 1, -6, .52, TONAL_HIT, lambda v:
+        layer(v, "def_parry_perfect_02", 33, 1.12, .92, 1100) + .11 * v.bell(93, .47)),
     ("kind_gong", 1, -1.5, 1.60, TONAL_HIT, lambda v: v.gong(43, 1.60) + .35 * v.knock(294, .14)),
     ("kind_ko", 1, -1, 1.10, TONAL_HIT, lambda v: v.blow(131, 32.70, .51, 1320) + .91 * v.gong(36, 1.1)),
     ("kind_shatter", 2, -1.5, .60, HIT, lambda v: v.armour_break(227, .60, 48)),
-    ("kind_hitheavy", 2, -1.5, .35, HIT, lambda v: v.blow(124, 38, .35, 1390) + .37 * v.knock(216, .18)),
+    ("kind_hitheavy", 2, -1.5, .35, HIT, lambda v:
+        strike(v, 1.24, 1300) + .74 * layer(v, "wpn_iwakudaki_hit_blunt_02", 0, 1, .47)),
     ("kind_ultimate", 1, -2, .70, SWELL, lambda v: wave(v, .34, 247) + delay(shock(v, .49), .201)),
     ("kind_counter", 1, -2, .45, TONAL_HIT, lambda v: v.bell(81, .45) + .59 * v.bell(88, .32) + .25 * v.spark(.023)),
     ("kind_crescent", 1, -2.5, .45, SWELL, lambda v: wave(v, .45, 349)),
-    ("kind_slash", 3, -2.5, .22, HIT, lambda v: v.cut(1380, .22, .66)),
-    ("kind_hit", 3, -3, .16, HIT, lambda v: v.blow(173, 57, .16, 1590)),
+    ("kind_slash", 3, -2.5, .22, HIT, chop),
+    ("kind_hit", 3, -3, .16, HIT, strike),
     ("kind_thud", 2, -3, .25, HIT, lambda v: v.thump(136, 47, .25) + .44 * v.knock(194, .16) + .2 * v.band(860, .07)),
-    ("kind_block", 2, -3.5, .18, HIT, lambda v: v.knock(483, .16) + .63 * v.steel(815, .14, .72) + .32 * v.band(1740, .055)),
+    ("kind_block", 2, -3.5, .18, HIT, lambda v: bind(v, .81, .13)),
     ("kind_swordwhoosh", 3, -4, .24, SWELL, lambda v: v.air(780, 4700, .24, .31, 1.8) + .35 * v.air(5600, 1860, .21, .37)),
     ("kind_grab", 1, -4, .18, HIT, lambda v: v.knock(355, .17) + .48 * v.thump(174, 72, .14) + .45 * v.band(1280, .092)),
     ("kind_punishconfirm", 1, -4.5, .18, HIT, lambda v: v.steel(2220, .18, .64) + .46 * v.spark(.016)),

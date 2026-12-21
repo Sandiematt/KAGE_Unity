@@ -36,12 +36,12 @@ namespace Kage.Tests
             Assert.AreEqual("Delivery", boss.phases[0].name);
             Assert.AreEqual(1f, boss.phases[0].at);
             Assert.IsFalse(boss.phases[0].berserk);
-            CollectionAssert.AreEquivalent(new[] { "courierStep", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife" },
+            CollectionAssert.AreEquivalent(new[] { "courierStep", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss" },
                 boss.phases[0].abilities);
             Assert.AreEqual("Return to Sender", boss.phases[1].name);
             Assert.AreEqual(0.5f, boss.phases[1].at);
             Assert.IsTrue(boss.phases[1].berserk);
-            CollectionAssert.AreEqual(new[] { "courierStep", "lunge", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife" },
+            CollectionAssert.AreEqual(new[] { "courierStep", "lunge", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.glassScissor" },
                 d.abilities);
             CollectionAssert.AreEquivalent(d.abilities, boss.phases[1].abilities);
             Assert.AreSame(AbilityCatalog.Get("lunge").move, boss.phases[1].enterMove);

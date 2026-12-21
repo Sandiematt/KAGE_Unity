@@ -35,14 +35,20 @@ namespace Kage
             Rule("hold for the beat", StyleResponse.String(StyleStep.Wait(1)))
                 .Within(0f, 1.55f).When(v => v.Reader.OwnsCurrentAttack && v.Kage.IsAttacking);
             Rule("Courier's Fan at throwing distance", StyleResponse.Ability(TsugumiAbilities.FanId)).Within(ThrowingDistance, FanReach);
+            Rule("Return to Sender at range", StyleResponse.Ability(TsugumiAbilities.LungeId))
+                .Within(1.8f, 4.5f).When(v => v.Phase >= 1).Chance(0.65f).Cooldown(120);
+            Rule("glass scissor in Return to Sender", StyleResponse.Ability(TsugumiAbilities.GlassScissorId))
+                .Within(0.4f, 2.2f).KageAirborne(false).When(v => v.Phase >= 1).Chance(0.65f).Cooldown(110);
             // While the fan cools, contest the approach instead of backing up all the way to the wall.
             Rule("dash in behind the fan", StyleResponse.Ability(TsugumiAbilities.DashCutId))
                 .Within(1.65f, 3.3f).When(v => v.Self.AbilitySeen(TsugumiAbilities.FanId)).Chance(0.6f);
+            Rule("backstep toss under pressure", StyleResponse.Ability(TsugumiAbilities.BackstepTossId))
+                .Within(0f, 1.9f).OwnCornered(false).When(v => v.OwnPosture >= 0.45f || v.KageApproaching).Chance(0.65f).Cooldown(90);
             Rule("lift the approach", StyleResponse.Move(Btn.S, fwd: -1))
                 .Within(0f, 1.45f).When(v => v.KageApproaching).Chance(0.45f).Cooldown(100);
             Rule("two cuts on the way out", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Walk(-1, 12)))
                 .Within(0f, 1.5f).KageAirborne(false).Chance(0.65f).Cooldown(60);
-            Rule("wait at throwing distance", StyleResponse.String(StyleStep.Wait(10))).Within(ThrowingDistance, FanReach);
+            Rule("wait at throwing distance", StyleResponse.String(StyleStep.Wait(10))).Within(ThrowingDistance, FanReach).Cooldown(20);
             Rule("make room to throw", StyleResponse.StepOut(12)).Within(0f, ThrowingDistance).Cooldown(32);
         }
 

@@ -81,12 +81,12 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("Vanguard", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "vanguardBreak", "shidenBrace", ShidenAbilities.ChargeId, ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.YieldingPointId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "vanguardBreak", "shidenBrace", ShidenAbilities.ChargeId, ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.YieldingPointId, ShidenAbilities.GateSplitterId }, b.phases[0].abilities);
             Assert.IsFalse(b.phases[0].aggressive);
             Assert.AreEqual("Hold the Line", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at, "the JS threshold");
-            CollectionAssert.AreEquivalent(new[] { "vanguardBreak", "vanguardGuard", "shidenBrace", ShidenAbilities.ChargeId, ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId, ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId }, b.phases[1].abilities,
-                "phase two adds Vanguard Guard and Vanguard Raijin Arc");
+            CollectionAssert.AreEquivalent(new[] { "vanguardBreak", "vanguardGuard", "shidenBrace", ShidenAbilities.ChargeId, ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId, ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId }, b.phases[1].abilities,
+                "phase two adds Vanguard Guard, Vanguard Raijin Arc, Storm Furrow and Forked Bolt");
             Assert.IsTrue(b.phases[1].aggressive, "and the JS aggressive flag");
             Assert.IsNull(b.phases[1].aiProfile, "he stays on the boss profile");
             Assert.IsFalse(b.phases[0].berserk || b.phases[1].berserk);

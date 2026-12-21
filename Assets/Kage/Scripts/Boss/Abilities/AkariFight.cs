@@ -6,14 +6,15 @@ namespace Kage
 {
     /// <summary>
     /// Akari, the Memory Blade: her whole boss fight with the two Crimson Blossom war fans (KAGE MATERIALS/akari_revised.md;
-    /// docs/akari-fans-combat.md; ADR-0013). Three phases and the Thousand Petal Requiem, eleven fan normals, twenty-three signatures, six style moves and
-    /// the two phase shifts. Every number is the spec's JS one converted once here: seconds × 60 = frames, JS px / 115 = metres, JS damage ×
+    /// docs/akari-fans-combat.md; ADR-0013). Three phases and the Thousand Petal Requiem, eleven fan normals, twenty-three signatures, six style moves,
+    /// four fan arts and the two phase shifts. Every number is the spec's JS one converted once here: seconds × 60 = frames, JS px / 115 = metres, JS damage ×
     /// <see cref="GaranAbilities.UnityPerJsDamage"/>, fixed on every window (her weapon family's multiplier does not count).
     /// <list type="bullet">
     /// <item>This file: ids, phase tables, units, poses and the fan normals.</item>
     /// <item>AkariFight.Signatures.cs: the signatures, the style moves, the phase shifts and the Requiem.</item>
     /// <item>AkariFight.Systems.cs: the petal darts and poison, the returning blade, the lotus seal and bind, the petal volley, storms, traps,
     /// mist and the tornado, blinks, the decoy, the clones and <see cref="AkariDirector"/> (cleanup, one-at-a-time rules, ambient drift).</item>
+    /// <item>AkariFight.FanArts.cs: the four fan arts (Skyward Bloom, Spring Gale, the Hazy Moon, the Peony Wheel) and the thrown bloom's blade.</item>
     /// <item>AkariFight.Cues.cs and Vfx.AkariFans.cs: the effect cues and their procedural and Effekseer layers.</item>
     /// </list>
     /// Her AI is <see cref="AkariStyle"/>: press and rest, strings, guard reads, anti-air and evades. The abilities here are never picked by the shared
@@ -57,7 +58,7 @@ namespace Kage
             Fan1Id, Fan2Id, Fan3Id, Fan4Id, Fan5Id, FanAirId, FanCounterId, Fan1FwdId, Fan2DiagDownId, Fan4DiagUpId, Fan3UpId, TellId, TellShortId,
         };
 
-        /// <summary>The style moves (the style presses them; every phase has them).</summary>
+        /// <summary>The style moves (the style presses them; every phase has them). Her fan arts are AkariFight.FanArts.cs.</summary>
         public static readonly string[] StyleIds = { UtsusemiId, UtsusemiEvadeId, KawarimiId, AshibariId, SkyPetalsId, RisingBloomId };
 
         public static readonly string[] PhaseISignatures = { TwinFangId, SmokeStepId, BlinkId, PoisonKunaiId, ShadowFlipId, BlossomArcId, ReturningBloomId, FoldingSkyId, SilkReversalId };
@@ -75,6 +76,7 @@ namespace Kage
                 foreach (var id in PhaseISignatures) yield return id;
                 foreach (var id in PhaseIISignatures) yield return id;
                 foreach (var id in PhaseIIISignatures) yield return id;
+                foreach (var id in FanArtIds) yield return id;
             }
         }
 
@@ -189,6 +191,7 @@ namespace Kage
             Reg(TellId, Tell, 0f, 0, 400);
             Reg(TellShortId, TellShort, 0f, 0, 400);
             RegisterSignatures();
+            RegisterFanArts();
             // her ability ids for the scripted presses: the waltz is fan5, already registered by AkariAbilities
             var waltz = AbilityCatalog.Get(Fan5Id);
             if (waltz != null) waltz.when = Never;

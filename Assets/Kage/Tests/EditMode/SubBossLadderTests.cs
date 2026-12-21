@@ -256,7 +256,12 @@ namespace Kage.Tests
             v.ShidenEnergyCrescent(p, 0f, 1f, 0.5f, 200f, 140f, 0.2f, 0.3f, d, 1.1f, true); v.ShidenThunderBlast(p, d, 1f, true, true); v.ShidenLance(p, d, 2.4f, true);
 
             var live = (System.Collections.IList)typeof(Vfx).GetField("_live", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(v);
-            Assert.Greater(live.Count, 60, "the effects are alive");
+            // sparks, arcs and streaks are batched out of _live into shared ribbons (Vfx's Dyn batches): count those items too
+            int batched = 0;
+            if (typeof(Vfx).GetField("_dynBatchList", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.GetValue(v) is System.Collections.IList batches)
+                foreach (var batch in batches)
+                    if (batch?.GetType().GetField("items")?.GetValue(batch) is System.Collections.IList items) batched += items.Count;
+            Assert.Greater(live.Count + batched, 60, "the effects are alive");
             for (int step = 0; step <= 20; step++)
             {
                 float u = step / 20f;

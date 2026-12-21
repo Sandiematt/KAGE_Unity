@@ -46,7 +46,7 @@ namespace Kage
             {
                 GaranAbilities.StormFistId, GaranAbilities.TsuppariId, GaranAbilities.ClinchId,
                 GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId,
-                GaranAbilities.HammerDropId,
+                GaranAbilities.HammerDropId, GaranAbilities.GateLiftId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterGaran;
@@ -55,7 +55,7 @@ namespace Kage
             {
                 GaranAbilities.StormFistId, GaranAbilities.ChargeId, GaranAbilities.TsuppariId, GaranAbilities.ClinchId,
                 GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId,
-                GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId,
+                GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId, GaranAbilities.GateLiftId, GaranAbilities.IronReapId,
             };
             b.phases[1].wind = EmberGust;
             b.phases[1].windRampFrames = WindRampFrames;

@@ -229,7 +229,12 @@ namespace Kage.Tests
                 }, Vfx.CloseKind.Limb, phase, 0f);
             }
             var live = (System.Collections.IList)typeof(Vfx).GetField("_live", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(v);
-            Assert.Greater(live.Count, 20, "the effects are alive");
+            // the sparks, arcs and streaks are batched out of _live into shared ribbons (Vfx's Dyn batches): count those items too
+            int batched = 0;
+            if (typeof(Vfx).GetField("_dynBatchList", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.GetValue(v) is System.Collections.IList batches)
+                foreach (var batch in batches)
+                    if (batch?.GetType().GetField("items")?.GetValue(batch) is System.Collections.IList items) batched += items.Count;
+            Assert.Greater(live.Count + batched, 20, "the effects are alive");
             var fxType = typeof(Vfx).GetNestedType("Fx", System.Reflection.BindingFlags.NonPublic);
             var tField = fxType.GetField("t");
             var lifeField = fxType.GetField("life");

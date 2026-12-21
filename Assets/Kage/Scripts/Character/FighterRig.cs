@@ -41,6 +41,7 @@ namespace Kage
         static void ResetSilhouetteCache() => _flowSilhouetteBaked.Clear();
         public bool gpuFlow;
         readonly List<PartRT> _jiggles = new();
+        readonly List<PartRT> _followers = new();
         readonly List<Transform> _rims = new();
         readonly List<MeshRenderer> _all = new();
         readonly List<Mesh> _ownedMeshes = new();
@@ -237,6 +238,7 @@ namespace Kage
                     _all.Add(rt.main);
                     _parts.Add(rt);
                     _partByRenderer[rt.main] = rt;
+                    if (p.followMax > p.followMin && !p.jigglePivot.HasValue) _followers.Add(rt);
                     _painting?.Bound(p, rt.main);
                     if (p.glow > 1.01f) Glow(rt.main, p.glow);
                     if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength, templateId: tplId));
@@ -289,6 +291,7 @@ namespace Kage
                 _all.Add(rt.main);
                 _parts.Add(rt);
                 _partByRenderer[rt.main] = rt;
+                if (p.followMax > p.followMin && !p.jigglePivot.HasValue) _followers.Add(rt);
                 if (p.glow > 1.01f) Glow(rt.main, p.glow);
             }
             ApplyOrders();
@@ -361,7 +364,8 @@ namespace Kage
         {
             foreach (var p in _parts)
             {
-                int o = (_painting?.Order(p.def) ?? p.def.order) + (p.def.swordLayer && (swordFront || _frontAlways) ? 30 * 4 : 0);
+                int o = _painting?.Order(p.def) ?? p.def.order;
+                if (p.def.swordLayer && (swordFront || _frontAlways)) o += def.swordFrontSlots * 4;
                 if (_slung && p.family && p.def.bone == B.Sword) o = p.def.order % 4 - 8;
                 p.main.sortingOrder = baseOrder + o * 3 + 2 + Mathf.Clamp(p.def.underSlot, -2, 0);
                 if (p.rim != null) p.rim.sortingOrder = baseOrder + (o - o % 4) * 3;
@@ -481,6 +485,18 @@ namespace Kage
                 var b = (B)i;
                 if (b == B.CoatN || b == B.CoatF) continue;
                 bones[i].localRotation = Quaternion.Euler(0f, 0f, p.a[i]);
+            }
+            // Rigid parts with damped bone-follow (shoulder pauldrons / sode): tilt smoothly within [followMin, followMax]
+            // relative to the bone's parent (Chest) via sin(boneDeg) so they stay anchored on the shoulder through 360 deg.
+            for (int i = 0; i < _followers.Count; i++)
+            {
+                var fp = _followers[i];
+                float boneDeg = KMath.Wrap(p.a[(int)fp.def.bone]);
+                float s = Mathf.Sin(boneDeg * Mathf.Deg2Rad);
+                float targetDeg = s >= 0f ? s * fp.def.followMax : s * (-fp.def.followMin);
+                var rot = Quaternion.Euler(0f, 0f, targetDeg - boneDeg);
+                fp.main.transform.localRotation = rot;
+                if (fp.rim != null) fp.rim.transform.localRotation = rot;
             }
             // the katana turned over (Pose.edgeUp, SAN-118): the sword bone mirrored across the blade's own line, so the edge is
             // drawn on the other side while the blade's line (and its hit points) stays put: a turn of 2 x the bind angle and a flip

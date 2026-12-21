@@ -39,6 +39,21 @@ namespace Kage
         float _lastPoseTime;
         float _sparRest;
 
+        static MotionFeelTuning FeelT => Tuning.Get<MotionFeelTuning>();
+        // _display and _start still feed hit detection and state changes. Only the rig
+        // sees the second pose. Keep its start for smooth transitions out of a carry.
+        readonly Pose _motion = new(), _motionStart = new(), _motionTarget = new();
+        bool _motionActive, _blendFromMotion, _restorePose;
+        float _blockWeight;
+        bool _visualBrace;
+
+        internal void RestoreCombatPose()
+        {
+            if (!_restorePose) return;
+            _restorePose = false;
+            rig.Apply(_display);
+        }
+
         /// <summary>
         /// A frame a headless fight's clock held (a hit-stop, FightLoop.StepHeadless): nothing of the fight moves, but a parry's clash pose
         /// still snaps in and holds, as it does on real time in play. Does nothing unless a parry's motion is on.
@@ -83,12 +98,18 @@ namespace Kage
                 if (!Headless && ctx != null) alpha = Mathf.Clamp01(ctx.Clock.WorldPhase + alpha * _worldApplied);
                 dt *= _worldApplied;
             }
-            if (StoryPoseOutput(dt)) return;      // a story scene holds the fighter (a beaten foe on one knee, SAN-142)
+            _motionActive = _restorePose = false;
+            if (StoryPoseOutput(dt))
+            {
+                FadeTrails();
+                return;
+            }
             if (state == FState.KO || FallingPhysically)
             {
                 if (state == FState.KO) KoLandingJolt();
                 if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
                 else rig.Secondary(dt, Vector2.zero);
+                FadeTrails();
                 return;
             }
             // After the call, land and finish any reaction before lowering the tip.
@@ -99,7 +120,12 @@ namespace Kage
             switch (state)
             {
                 case FState.Attack:
-                    move?.Evaluate(def, _moveTime + alpha * PlaybackRate, _start, _display);
+                    if (move != null)
+                    {
+                        int first = moveFrame > _movePrev ? _movePrev + 1 : moveFrame;
+                        _motionActive = move.SamplePoses(def, _moveTime + alpha * PlaybackRate, _start, _display,
+                            Grounded ? _motion : null, _blendFromMotion ? _motionStart : null, first);
+                    }
                     break;
                 case FState.Idle:
                     if (_guardPose) { BlendTo(Unarmed(_block), sf, 5f); break; }     // the guard: the blade held straight up
@@ -126,12 +152,17 @@ namespace Kage
                 case FState.Walk:
                 case FState.Run:
                     GaitPose(alpha);
-                    BlendTo(Unarmed(_target), sf, state == FState.Run ? 6f : 4f);
+                    BlendTo(Unarmed(_target), sf, state == FState.Run ? 6f : 4f, GaitCarry(time));
                     break;
                 case FState.Dash:
-                    BlendTo(_dashAir ? _airDash : (_dashDir > 0 ? _dashF : _dashB), sf, 3f);
+                    Pose dash = _dashAir ? _airDash : (_dashDir > 0 ? _dashF : _dashB);
+                    if (FeelT.dashPhases)
+                        PoseLib.Dash(dash, (_dashFrame + alpha) / Mathf.Max(1, _dashTotal), _dashDir, _dashAir, _motionTarget);
+                    BlendTo(dash, sf, 3f, FeelT.dashPhases ? _motionTarget : null);
                     break;
-                case FState.Skid: BlendTo(_skid, sf, 4f); break;
+                case FState.Skid:
+                    BlendTo(_skid, sf, 4f, SkidPose(time));
+                    break;
                 case FState.Crouch: BlendTo(Unarmed(_guardPose ? _crouchBlock : _crouch), sf, 5f); break;
                 case FState.Land:
                     Pose.Blend(def, _land, _landDeep, _landHard, _target);
@@ -155,6 +186,11 @@ namespace Kage
                     }
                     if (_stun > 6) BlendTo(_hurt ?? _hurtBody, sf, 3f);
                     else { Pose.Blend(def, _hurt ?? _hurtBody, _stance, 1f - _stun / 6f, _display); }
+                    if (FeelT.stagger && (_hurt == _hurtBody || _hurt == _hurtHigh || _hurt == _hurtLow))
+                    {
+                        PoseLib.Stagger(def, _hurt, Unarmed(_stance), sf, _stun - alpha, _motionTarget);
+                        BlendMotion(_motionTarget, KMath.Apply(Ease.OutQuad, sf / 2f));
+                    }
                     break;
                 case FState.Air: AirPose(sf, time); break;
                 case FState.Launched:
@@ -187,17 +223,48 @@ namespace Kage
                     else _display.CopyFrom(_ref);
                     break;
             }
+            bool brace = state == FState.Blockstun && _visualBrace;
             if (_parryCtrl.HasActiveVisual || InParryWindow)
             {
                 // the contact-matched parry (DynamicParryController): the blade on the clash point, the parried weapon locked then
                 // recoiling, or the guard leaning towards a coming blow; over the pose with its grip already finished, so the two blend alike
-                ApplyGrip(_display);
-                _parryCtrl.ApplyPose(this, _display, alpha, realDt, GameFeel.InHitstop);
+                if (brace)
+                {
+                    // A newly contact-matched block only moves the drawing. Sparring's
+                    // original crossing and real parries keep their original combat pose.
+                    EnsureMotion();
+                    ApplyGrip(_motion);
+                    _parryCtrl.ApplyPose(this, _motion, alpha, realDt, GameFeel.InHitstop);
+                }
+                else
+                {
+                    ApplyGrip(_display);
+                    _parryCtrl.ApplyPose(this, _display, alpha, realDt, GameFeel.InHitstop);
+                    // Keep the exact impact lock and let the stagger emerge as the blade releases.
+                    if (_parryCtrl.Weight >= 1f) _motionActive = false;
+                    else if (_motionActive && _parryCtrl.Weight > 0f)
+                    {
+                        Pose.Blend(def, _motion, _display, _parryCtrl.Weight, _motionTarget);
+                        _motion.CopyFrom(_motionTarget);
+                    }
+                }
             }
             ApplyGrip(_display);     // no handle to hold, or the family holds it one-handed; a polearm's wide grip
+            if (state == FState.Blockstun && FeelT.blockBrace && _blockWeight > 0f && !GameFeel.InHitstop)
+            {
+                EnsureMotion();
+                PoseLib.BlockRecoil(_motion, sf, _stun - alpha, _blockWeight);
+            }
             if (CharacterId == Garan.Id && WeaponId == "onikiri")
                 rig.SetSlung(IsAttacking && move.id.StartsWith("garan.", System.StringComparison.Ordinal));
-            rig.Apply(_display);
+            if (_motionActive)
+            {
+                _display.Resolve(def);
+                ApplyGrip(_motion);
+                rig.Apply(_motion);
+                _restorePose = true;
+            }
+            else rig.Apply(_display);
             if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, LogicVelocity);
             if (_art is TenrinArt tenrin) tenrin.DrawWheel(alpha);
@@ -259,7 +326,7 @@ namespace Kage
 
         // Keep the ankles pinned by the same IK as the walk cycle. The blade and both wrists
         // resolve from the new guard before we blend out into an attack.
-        void SubBossStance(Pose p)
+        bool SubBossStance(Pose p)
         {
             switch (CharacterId)
             {
@@ -290,13 +357,68 @@ namespace Kage
                 case Tsugumi.Id:
                     TsugumiAbilities.Stance(p);
                     break;
+                default: return false;
             }
+            return true;
         }
 
-        void BlendTo(Pose target, float sf, float frames)
+        void BlendTo(Pose target, float sf, float frames, Pose motionTarget = null)
         {
             float t = KMath.Apply(Ease.OutQuad, sf / frames);
             Pose.Blend(def, _start, target, t, _display);
+            if (motionTarget != null || (_blendFromMotion && t < 1f)) BlendMotion(motionTarget ?? target, t);
+        }
+
+        void BlendMotion(Pose target, float t)
+        {
+            Pose.Blend(def, _blendFromMotion ? _motionStart : _start, target, t, _motion);
+            _motionActive = true;
+        }
+
+        void EnsureMotion()
+        {
+            if (!_motionActive) _motion.CopyFrom(_display);
+            _motionActive = true;
+        }
+
+        Pose CarryStance(float time)
+        {
+            if (!FeelT.weaponCarry || BareHanded || Family == null) return null;
+            var carry = _motionTarget;
+            carry.CopyFrom(_stance);
+            WeaponStance(carry, time);
+            bool boss = SubBossStance(carry);
+            if (!boss && Family.id == WeaponFamilies.Katana && moves is not BokkenMoves) return null;
+            // Split a shared guard before resolving it. Hisame authored a separate fan angle.
+            if (Dual && carry.grip)
+            {
+                float near = carry.swNAbs;
+                carry.SplitHands(DualHandOffset);
+                if (carry.dual) carry.BladeN(near);
+                else carry.Dual();
+            }
+            return carry;
+        }
+
+        Pose GaitCarry(float time)
+        {
+            var carry = CarryStance(time);
+            if (carry != null)
+                PoseLib.Carry(carry, _target, _runBlend, Style?.heavyStep == true || Family.grip == GripPose.HeavyTwoHand);
+            return carry;
+        }
+
+        Pose SkidPose(float time)
+        {
+            // Keep the running grip through the plant. Otherwise a raised maul swings
+            // all the way down to the katana's low guard in the first four frames.
+            var carry = CarryStance(time);
+            if (carry != null) PoseLib.SkidCarry(carry, _skid);
+            else if (FeelT.skidLean) _motionTarget.CopyFrom(_skid);
+            else return null;
+            if (FeelT.skidLean)
+                PoseLib.SkidLean(_motionTarget, Mathf.Abs(LogicVelocity.x) / Mathf.Max(.01f, MotionT.runSpeed * GroundSpeedMul));
+            return _motionTarget;
         }
 
         /// <summary>Walk and run cycles share one phase, blended by how far into a run the fighter is.</summary>
@@ -354,6 +476,18 @@ namespace Kage
             _target.MarkDirty();
             _target.SpinAbout(def, Mathf.Clamp(-vxl * 2.6f, -10f, 10f) + Mathf.Clamp(vy * 0.35f, -3f, 3f) * (1f - kLand));
             BlendTo(_target, sf, 4f);
+        }
+
+        // Ragdolls and story poses skip the attack pose. Let the last stroke age on its
+        // normal clock without sampling the displaced bones or drawing a new stroke.
+        void FadeTrails()
+        {
+            if (!PresentsCombat) return;
+            _trailBlade.Tick(false, default, default);
+            _trailBladeN.Tick(false, default, default);
+            _trailFist.Tick(false, default, default);
+            _trailFootN.Tick(false, default, default);
+            _trailFootF.Tick(false, default, default);
         }
 
         void UpdateTrails()

@@ -237,6 +237,11 @@ namespace Kage.Tests
         {
             var raikon = Fights(Raikon.Id, player, 4, 700, Geared("act1.boss"));
             var akari = Fights(Akari.Id, player, 4, 700, Geared("act2.boss"));
+            string line = $"{player}: danger Akari {akari.Danger:0.00} vs Raikon {raikon.Danger:0.00} (x{akari.Danger / Mathf.Max(0.001f, raikon.Danger):0.00})\nRaikon {raikon}\nAkari {akari}";
+            TestContext.WriteLine(line);
+            // Temp/ goes with the Editor; Logs/ (git-ignored) keeps the numbers of a passing run for whoever tunes her next
+            System.IO.File.AppendAllText(System.IO.Path.Combine(Application.dataPath, "../Logs/akari-difficulty.txt"),
+                $"{System.DateTime.Now:yyyy-MM-dd HH:mm} {line}\n");
             Assert.Greater(akari.Danger, raikon.Danger * 1.25f, $"Raikon {raikon}\nAkari {akari}");
             Assert.Less(akari.reeling / (akari.seconds * 60f), .42f, "she is not beaten on for half the fight: " + akari);
         }
@@ -430,9 +435,12 @@ namespace Kage.Tests
             var log = new List<string>();
             for (int seed = 0; seed < 4; seed++)
             {
-                var ai = new AIInputSource { level = .85f };
+                // passive through the duel's first frame: a string she picks then would sit gated behind the forced launcher and play out after it
+                // whatever he does (the harness's doing, not hers; 2026-12-21, when a reshuffled pick landed on a string there)
+                var ai = new AIInputSource { level = .85f, passive = true };
                 var (loop, _, kage, akari, _) = Duel(1.1f, 1, ai, 100 + seed);
                 akari.QueueForcedMove(AkariFight.Fan4DiagUp);
+                ai.passive = false;
                 bool up = false;
                 float top = 0f;
                 for (int i = 0; i < 70; i++)

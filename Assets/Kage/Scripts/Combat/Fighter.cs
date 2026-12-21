@@ -255,6 +255,7 @@ namespace Kage
             rb.linearVelocity = Vector2.zero;
             rb.gravityScale = MotionT.gravity;
             _runBlend = 0f; _walkHeld = 0f; _dashCool = 0; _jumpBuf = _dashBuf = 99; _prevDy = 0;
+            _motionActive = _restorePose = false;
             _airJumpUsed = _airDashUsed = false;
             health = maxHealth;
             _decaySource = null;
@@ -317,6 +318,12 @@ namespace Kage
             if (s != FState.Attack) { move = null; rig.SetSwordFront(false); }
             _start.CopyFrom(_display);
             _start.Normalize();
+            _blendFromMotion = _motionActive;
+            if (_blendFromMotion)
+            {
+                _motionStart.CopyFrom(_motion);
+                _motionStart.Normalize();
+            }
             if (s is not (FState.Hitstun or FState.Launched or FState.Down))
                 _comboHits = _comboBounces = 0;
             if (s is not (FState.Attack or FState.Air or FState.Dash)) _pendingLanding = 0;

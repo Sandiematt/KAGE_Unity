@@ -87,7 +87,8 @@ namespace Kage.Tests
                 .Concat(HisameAbilities.ExtraIds)
                 .Concat(ShidenAbilities.ExtraIds)
                 .ToArray();
-            Assert.AreEqual(21, allExtra.Length);
+            Assert.AreEqual(29, allExtra.Length, "21 from the SAN pass, plus two new moves per Act I sub-boss (2026-12-21 combat pass)");
+            CollectionAssert.AllItemsAreUnique(allExtra);
             foreach (var id in allExtra)
             {
                 var a = AbilityCatalog.Get(id);

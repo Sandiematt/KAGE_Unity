@@ -9,9 +9,10 @@ namespace Kage
     /// <list type="bullet">
     /// <item><b>Press and rest</b> (by phase): she presses for 3.4–6.4 s (signatures and strings), then rests .35–1.1 s, opening the gap to 280 px and
     /// trying a ranged ability on a .9 roll. In phase I two hits on her within 1.2 s while pressing cut the press short; from phase II they don't.</item>
-    /// <item><b>Reads</b> (every frame): a guard held .5 s within 560 px → .7 roll: Lotus Prison (phase II on, past 90 px), Ashibari, Utsusemi; Kage in
-    /// the air within 460 px → Rising Bloom close, Sky Petals further (.7); the same blow of his three times → Kawarimi (.85); after her evade, the
-    /// Utsusemi cross behind him on the phase's roll.</item>
+    /// <item><b>Reads</b> (every frame): a guard held .5 s within 560 px → .7 roll: Lotus Prison (phase II on, past 90 px), Ashibari, the Hazy Moon
+    /// (phase II on, .5), Spring Gale (60–320 px, .6), Utsusemi; Kage in the air → Rising Bloom within 160 px, Skyward Bloom from 300 to 560 px,
+    /// Sky Petals (.7) between, and the bloom there when the darts are spent; the same blow of his three times → Kawarimi (one .9 roll a blow); after her evade, the Utsusemi cross behind him on the phase's
+    /// roll (one a dodge).</item>
     /// <item><b>Evade</b> (<see cref="ReadBlow"/>): a blow of his within 230 px → the back step on the phase's evade roll and cooldown; else the phase's
     /// parry roll, higher for every time he has just thrown the same blow.</item>
     /// <item><b>No free hits</b> (2026-12-15, owner: "make it hard"; docs/akari-fans-combat.md, "Difficulty"): a blow of his that is spent within her reach is
@@ -21,7 +22,10 @@ namespace Kage
     /// <item><b>Follow-ups</b>: a Kage she launched is met in the air. A corner is hers: out of her own with the cross, his laid with Withered Bloom or
     /// a Petal Storm (phase II on).</item>
     /// <item><b>Strings</b> (§4's table, weighted, by phase): a gem tell, two to four fan cuts with their authored waits, then a back dash, a beat for
-    /// the follow-up after a launcher, or (phase II on) a guess: low, overhead or behind him.</item>
+    /// the follow-up after a launcher, or (phase II on) a guess: low, overhead (behind its own gem glint) or behind him. Her fan arts ride here too:
+    /// Spring Gale, the Hazy Moon (phase II on, alone or after a probe) and the Peony Wheel (phase III); close in, when no signature is picked and
+    /// the walks to an unshown signature did not go, the moon (phase II on) and the wheel (phase III) come before the strings, and from mid range
+    /// she closes behind Spring Gale (.35) instead of walking in bare (AkariFight.FanArts.cs).</item>
     /// <item><b>Signatures</b>: tried first on most decisions (.8 rising to .95 by phase). A signature not yet shown this phase weighs ten times
     /// a shown one. After 20 s, fresh signatures take priority and she steps into range for them (her
     /// effects carry the fight; 2026-12-06, owner: her designed effects were rarely seen). Mirror of Petals weighs extra in the Requiem. Range and
@@ -42,7 +46,15 @@ namespace Kage
         static readonly float[] RestMin = { 0.7f, 0.5f, 0.35f }, RestMax = { 1.1f, 0.8f, 0.55f };
         static readonly float[] StringRoll = { 0.55f, 0.6f, 0.65f };
         static readonly float[] SignatureRoll = { 0.8f, 0.85f, 0.9f, 0.95f };
-        static readonly float[] EvadeRoll = { 0.5f, 0.58f, 0.66f }, EvadeCd = { 1.4f, 1.15f, 0.95f }, CrossAfterEvade = { 0.6f, 0.7f, 0.8f };
+        /// <summary>
+        /// The cross after her evade is one roll a dodge (2026-12-21: it re-rolled every free frame for half a second, so .6 was nearly always); the
+        /// table is raised so she still crosses most of the time, and now says how often.
+        /// </summary>
+        static readonly float[] EvadeRoll = { 0.5f, 0.58f, 0.66f }, EvadeCd = { 1.4f, 1.15f, 0.95f }, CrossAfterEvade = { 0.75f, 0.85f, 0.92f };
+        /// <summary>Kawarimi against the same blow again: one roll a blow of his (it rolled on each of his first three frames).</summary>
+        const float KawarimiRoll = 0.9f;
+        /// <summary>The back dash's frames (LocomotionTuning.backDashFrames, 15) and one: an ability pressed inside a dash is dropped.</summary>
+        const int BackDashWait = 16;
         /// <summary>The parry roll against a blow she read and did not step from, plus this much for each time he threw it in his last four.</summary>
         static readonly float[] ParryRoll = { 0.24f, 0.32f, 0.4f };
         const float ParryPerRepeat = 0.12f, ParryCap = 0.65f;
@@ -63,6 +75,12 @@ namespace Kage
         public const string PressureCrossRule = "quick follow-up: slip through and cut back";
         public const string PressureStepRule = "quick follow-up: back step and return";
         public const string RiseRule = "Kage in the air, close: Rising Bloom";
+        public const string KiteRule = "Kage in the air, further: Skyward Bloom";
+        public const string GuardMoonRule = "a held guard: the Hazy Moon";
+        public const string GuardGaleRule = "a held guard: Spring Gale";
+        public const string WheelRule = "press, close: the Peony Wheel";
+        public const string MoonRule = "press, close: the Hazy Moon";
+        public const string GaleRule = "press, mid range: Spring Gale";
         public const string SkyRule = "Kage in the air: Sky Petals";
         public const string CrossAfterEvadeRule = "after her evade: the Utsusemi cross";
         public const string RestOpenRule = "rest: opens the gap";
@@ -113,7 +131,10 @@ namespace Kage
         {
             public string name; public StyleResponse response; public float near, far, weight; public int from, to = 3;
             public Guess guess;
-            /// <summary>The ability the string ends on: one on its cooldown would leave the string hanging, so it is not picked.</summary>
+            /// <summary>
+            /// The ability the string hangs on (the one it ends on, or the cooldown ability inside it): one on its cooldown would leave the string
+            /// hanging or skip its point, so it is not picked.
+            /// </summary>
             public string end;
         }
 
@@ -138,27 +159,40 @@ namespace Kage
                     response = StyleResponse.String(A(AkariFight.TellId), StyleStep.Walk(1, 8), A(AkariFight.Fan1FwdId), A(AkariFight.Fan2Id), back) },
                 new() { name = "Utsusemi", near = 110, far = 360, weight = 1.2f, from = 0,
                     response = StyleResponse.Ability(AkariFight.UtsusemiId) },
-                new() { name = "Low cut into rising diagonal", near = 0, far = 175, weight = 2.2f, from = 1,
-                    response = StyleResponse.String(A(AkariFight.TellShortId), A(AkariFight.Fan1Id), A(AkariFight.Fan2DiagDownId), W(0.24), A(AkariFight.Fan4DiagUpId), beat) },
+                // the return is fan2, not the falling petal cut: that knocked him down and the launcher passed over him (2026-12-21)
+                new() { name = "Return cut into rising diagonal", near = 0, far = 175, weight = 2.2f, from = 1,
+                    response = StyleResponse.String(A(AkariFight.TellShortId), A(AkariFight.Fan1Id), A(AkariFight.Fan2Id), W(0.24), A(AkariFight.Fan4DiagUpId), beat) },
                 new() { name = "High feint and falling cut", near = 0, far = 175, weight = 1.4f, from = 1,
                     response = StyleResponse.String(A(AkariFight.TellShortId), A(AkariFight.Fan4Id), W(0.28), A(AkariFight.Fan1Id), A(AkariFight.Fan2DiagDownId), back) },
-                new() { name = "Sweep, reverse and rise", near = 0, far = 175, weight = 2.4f, from = 2,
+                new() { name = "Sweep, reverse and rise", near = 0, far = 175, weight = 2.4f, from = 2, end = AkariFight.AshibariId,
                     response = StyleResponse.String(A(AkariFight.TellShortId), A(AkariFight.AshibariId), A(AkariFight.Fan2Id), W(0.22), A(AkariFight.Fan3UpId), beat) },
+                // the fan arts (AkariFight.FanArts.cs): the gale from mid range, the moon's high/low guess (alone, or after a probe) and the wheel
+                new() { name = "Spring Gale", near = 60, far = 320, weight = 1.2f, from = 0, end = AkariFight.SpringGaleId,
+                    response = StyleResponse.Ability(AkariFight.SpringGaleId) },
+                new() { name = "Hazy Moon", near = 0, far = 190, weight = 1.6f, from = 1, end = AkariFight.HazyMoonId,
+                    response = StyleResponse.Ability(AkariFight.HazyMoonId) },
+                new() { name = "Probe into the Hazy Moon", near = 0, far = 175, weight = 1.0f, from = 1, end = AkariFight.HazyMoonId,
+                    response = StyleResponse.String(A(AkariFight.TellShortId), A(AkariFight.Fan1Id), A(AkariFight.HazyMoonId)) },
+                new() { name = "Peony Wheel", near = 0, far = 200, weight = 1.8f, from = 2, end = AkariFight.PeonyWheelId,
+                    response = StyleResponse.Ability(AkariFight.PeonyWheelId) },
             };
             // from phase II the probe and the crosscut end in a guess instead of the back step: the same two cuts, then under his guard (36 %), over
-            // it (36 %) or behind it (28 %)
+            // it (36 %) or behind it (28 %). Each ending has a tell he can read: the sweep's crouch, the cross's crouch, and a gem glint before the
+            // overhead (the falling petal cut strikes on its fourth frame: bare, it was a knockdown nobody could see coming; 2026-12-21)
             void Mixed(string name, double near, double far, float weight, params StyleStep[] opening)
             {
-                void End(Guess guess, float share, string id, params StyleStep[] tail)
+                void End(Guess guess, float share, string id, StyleStep? lead, params StyleStep[] tail)
                 {
-                    var steps = new List<StyleStep>(opening) { A(id) };
+                    var steps = new List<StyleStep>(opening);
+                    if (lead.HasValue) steps.Add(lead.Value);
+                    steps.Add(A(id));
                     steps.AddRange(tail);
                     all.Add(new Str { name = $"{name}: {guess}", near = (float)near, far = (float)far, weight = weight * share, from = 1, guess = guess, end = id,
                         response = StyleResponse.String(steps.ToArray()) });
                 }
-                End(Guess.Low, .36f, AkariFight.AshibariId, beat);
-                End(Guess.Overhead, .36f, AkariFight.Fan2DiagDownId, back);
-                End(Guess.Cross, .28f, AkariFight.UtsusemiId);
+                End(Guess.Low, .36f, AkariFight.AshibariId, null, beat);
+                End(Guess.Overhead, .36f, AkariFight.Fan2DiagDownId, A(AkariFight.TellShortId), back);
+                End(Guess.Cross, .28f, AkariFight.UtsusemiId, null);
             }
             Mixed("Probe", 0, 175, 2.4f, A(AkariFight.TellId), A(AkariFight.Fan1Id), A(AkariFight.Fan2Id));
             Mixed("Crosscut", 150, 300, 1.7f, A(AkariFight.TellId), StyleStep.Walk(1, 8), A(AkariFight.Fan1FwdId), A(AkariFight.Fan2Id));
@@ -193,8 +227,10 @@ namespace Kage
         int _frame = -1;
         string _sigPick, _restPick;
         int _strPick = -1, _unshown = 2;
-        // one roll per blow of his, one per hit on her
-        MoveDef _readMove;
+        // one roll per blow of his, one per hit on her, one per dodge of hers
+        MoveDef _readMove, _kawarimiMove;
+        int _kawarimiFrame, _crossRolledFor = -9999;
+        bool _kawarimiRoll, _crossAfter;
         int _readFrame, _hurtAt = -9999, _answeredHurt = -9999, _answerAt = -1;
         bool _punish;
         Answer _answer, _lastAnswer;
@@ -212,24 +248,38 @@ namespace Kage
                 .When(v => GuardRead(v) && v.Phase >= 1 && v.Distance > M(90) && v.Distance <= M(880)).EveryFrame();
             Rule(GuardSweepRule, StyleResponse.Ability(AkariFight.AshibariId))
                 .When(v => GuardRead(v) && v.Distance <= M(190)).EveryFrame();
+            // the sweep on its cooldown: the moon's high/low guess (phase II on), else from mid range the gale that bites his guard
+            Rule(GuardMoonRule, StyleResponse.Ability(AkariFight.HazyMoonId))
+                .When(v => GuardRead(v) && v.Phase >= 1 && v.Distance <= M(190)).Chance(0.5f).EveryFrame();
+            Rule(GuardGaleRule, StyleResponse.Ability(AkariFight.SpringGaleId))
+                .When(v => GuardRead(v) && v.Distance >= M(60) && v.Distance <= M(320)).Chance(0.6f).EveryFrame();
             Rule(GuardCrossRule, StyleResponse.Ability(AkariFight.UtsusemiId))
                 .When(v => GuardRead(v) && v.Distance <= M(360)).EveryFrame();
 
             // Phase I anticipates the follow-up from the rhythm. Save the substitution for a true combo.
             Rule(PressureCrossRule, StyleResponse.Ability(AkariFight.UtsusemiEvadeId))
                 .KageCornered(false).When(QuickFollowUp).EveryFrame();
-            Rule(PressureStepRule, StyleResponse.String(StyleStep.Dash(-1), StyleStep.Ability(AkariFight.Fan1FwdId)))
+            // the wait lets the back dash end: an ability pressed inside the dash was dropped, so the return cut never came (2026-12-21)
+            Rule(PressureStepRule, StyleResponse.String(StyleStep.Dash(-1), StyleStep.Wait(BackDashWait), StyleStep.Ability(AkariFight.Fan1FwdId)))
                 .When(QuickFollowUp).Cooldown(60).EveryFrame();
 
             Rule(KawarimiRule, StyleResponse.Ability(AkariFight.KawarimiId))
                 .When(v => Update(v) && v.Kage.IsAttacking && v.Kage.move != null && v.Kage.moveFrame <= 3 && v.Distance <= M(400)
-                           && v.Reader.Repeats(v.Kage.move.id, 3) >= 2)
-                .Chance(0.85f).EveryFrame();
+                           && v.Reader.Repeats(v.Kage.move.id, 3) >= 2 && KawarimiRead(v))
+                .EveryFrame();
 
+            // the scoops rise almost straight up: past 160 px they pass under a jump (2026-12-21: the rule reached 215 px), so the thrown bloom takes it
             Rule(RiseRule, StyleResponse.Ability(AkariFight.RisingBloomId))
-                .KageAirborne().Within(0f, M(215)).When(v => Update(v) && !Juggled(v.Kage)).EveryFrame();
+                .KageAirborne().Within(0f, M(160)).When(v => Update(v) && !Juggled(v.Kage)).EveryFrame();
+            // a jump from far off (300 px on) meets the thrown bloom; nearer, the darts, and the bloom when they are spent. With delayed reads the
+            // first anti-air rule that could fire spends the jump's read, so the bloom takes no roll of its own and never stands ahead of the darts
+            // in their own range
+            Rule(KiteRule, StyleResponse.Ability(AkariFight.SkywardBloomId))
+                .KageAirborne().Within(M(300), M(560)).When(v => Update(v) && !Juggled(v.Kage)).EveryFrame();
             Rule(SkyRule, StyleResponse.Ability(AkariFight.SkyPetalsId))
                 .KageAirborne().Within(M(140), M(460)).When(v => Update(v) && !Juggled(v.Kage)).Chance(0.7f).Cooldown(30).EveryFrame();
+            Rule(KiteRule + " (the darts spent)", StyleResponse.Ability(AkariFight.SkywardBloomId))
+                .KageAirborne().Within(M(160), M(300)).When(v => Update(v) && !Juggled(v.Kage)).EveryFrame();
 
             // ---- every frame: no free hits. A launched Kage is met in the air, a spent blow of his is punished, and out of a hit she answers at once
             Rule(JuggleRule, StyleResponse.Ability(AkariFight.FanAirId))
@@ -254,9 +304,9 @@ namespace Kage
                 .When(v => AnswerOf(v) == Answer.Flip).EveryFrame();
 
             Rule(CrossAfterEvadeRule, StyleResponse.Ability(AkariFight.UtsusemiEvadeId))
-                .Within(0f, M(230)).When(v => Update(v) && Now(v) - _evadedAt < 30 && v.Chance(CrossAfterEvade[Tier(v)])).EveryFrame();
+                .Within(0f, M(230)).When(v => Update(v) && Now(v) - _evadedAt < 30 && CrossAfterEvadeRead(v)).EveryFrame();
             Rule(CrossAfterEvadeRule + " (from further)", StyleResponse.Ability(AkariFight.UtsusemiId))
-                .Within(M(230), M(380)).When(v => Update(v) && Now(v) - _evadedAt < 30 && v.Chance(CrossAfterEvade[Tier(v)])).EveryFrame();
+                .Within(M(230), M(380)).When(v => Update(v) && Now(v) - _evadedAt < 30 && CrossAfterEvadeRead(v)).EveryFrame();
 
             // ---- he is swinging and she has read it: she starts nothing into the blow, so its recovery is hers (the punish cuts into this wait)
             Rule(WaitOutRule, StyleResponse.String(StyleStep.Wait(3))).Within(0f, M(290)).When(v => Reads(v) && !Spent(v.Kage));
@@ -281,9 +331,9 @@ namespace Kage
             Rule(CornerStormRule, StyleResponse.Ability(AkariFight.PetalStormId))
                 .KageCornered().Within(0f, M(900)).When(v => Update(v) && v.Phase >= 1 && !Fresh(v)).Chance(0.5f).Cooldown(300);
             Rule(CoverRule + " into Rising Bloom", Behind(20, true))
-                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && Off(v, AkariFight.RisingBloomId) && v.Chance(CoverRoll[Tier(v)])).Cooldown(60);
+                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && Off(v, AkariFight.RisingBloomId) && v.Chance(CoverRoll[Tier(v)] * v.Edge)).Cooldown(60);
             Rule(CoverRule, Behind(20, false))
-                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && v.Chance(CoverRoll[Tier(v)] * 0.5f)).Cooldown(60);
+                .KageMashing(CoverMash).Within(0f, M(185)).When(v => Update(v) && !NeedsRoom(v) && v.Chance(CoverRoll[Tier(v)] * 0.5f * v.Edge)).Cooldown(60);
 
             // ---- rest: open the gap, maybe a ranged try, else hold
             Rule(RestOpenRule, StyleResponse.DashOut())
@@ -311,6 +361,15 @@ namespace Kage
             // a Kage who chases her down never lets a walk open the gap for her long throws: she dashes out
             Rule(UnshownOutRule, StyleResponse.DashOut()).When(v => Update(v) && _pressing && Unshown(v) < 0).Chance(0.75f).Cooldown(30);
             Rule(UnshownOutRule + " (walk)", StyleResponse.StepOut(14)).When(v => Update(v) && _pressing && Unshown(v) < 0).Chance(0.75f);
+            // close in, no signature picked, and the walks to an unshown signature's band (asked first) did not go: the Hazy Moon from phase II, the
+            // Peony Wheel in phase III. Never once fresh signatures wait (Fresh), so they take nothing from her long-range signatures
+            Rule(WheelRule, StyleResponse.Ability(AkariFight.PeonyWheelId))
+                .Within(0f, M(190)).When(v => Update(v) && _pressing && v.Phase >= 2 && !Fresh(v)).Chance(0.5f);
+            Rule(MoonRule, StyleResponse.Ability(AkariFight.HazyMoonId))
+                .Within(0f, M(185)).When(v => Update(v) && _pressing && v.Phase >= 1 && !Fresh(v)).Chance(0.5f);
+            // from mid range she closes behind the gust instead of walking in bare
+            Rule(GaleRule, StyleResponse.Ability(AkariFight.SpringGaleId))
+                .Within(M(150), M(320)).When(v => Update(v) && _pressing && !Fresh(v)).Chance(0.35f);
             for (int i = 0; i < Strings.Length; i++)
             {
                 int si = i;
@@ -363,7 +422,7 @@ namespace Kage
         {
             Update(v);
             int now = Now(v), t = Tier(v);
-            if (v.Distance <= M(230) && now >= _evadeReadyAt && v.Chance(EvadeRoll[t]))
+            if (v.Distance <= M(230) && now >= _evadeReadyAt && v.Chance(EvadeRoll[t] * v.Edge))
             {
                 _evadeReadyAt = now + F(EvadeCd[t]);
                 _evadedAt = now;
@@ -406,6 +465,27 @@ namespace Kage
             _readMove = k.move;
             _readFrame = k.moveFrame;
             return _punish;
+        }
+
+        /// <summary>The substitution against the same blow again: one roll for each blow of his (held while the blow is in its first frames).</summary>
+        bool KawarimiRead(StyleView v)
+        {
+            var k = v.Kage;
+            if (k.move != _kawarimiMove || k.moveFrame < _kawarimiFrame) _kawarimiRoll = v.Chance(KawarimiRoll * v.Edge);
+            _kawarimiMove = k.move;
+            _kawarimiFrame = k.moveFrame;
+            return _kawarimiRoll;
+        }
+
+        /// <summary>The cross after her evade: one roll for each dodge (both distances' rules share it).</summary>
+        bool CrossAfterEvadeRead(StyleView v)
+        {
+            if (_crossRolledFor != _evadedAt)
+            {
+                _crossRolledFor = _evadedAt;
+                _crossAfter = v.Chance(CrossAfterEvade[Tier(v)] * v.Edge);
+            }
+            return _crossAfter;
         }
 
         /// <summary>The blow she read is spent, with enough of its recovery left to hit.</summary>
@@ -538,7 +618,7 @@ namespace Kage
             if (now - _guardReadAt >= F(0.75))
             {
                 _guardReadAt = now;
-                _guardRead = v.Chance(0.7f);
+                _guardRead = v.Chance(0.7f * v.Edge);
             }
             return _guardRead && now == _guardReadAt;
         }
@@ -622,13 +702,16 @@ namespace Kage
             return _strPick;
         }
 
-        /// <summary>A guess leans on the guard he is showing: under a standing one, over a crouching one, and a little behind either.</summary>
+        /// <summary>
+        /// A guess leans on the guard he is showing: under a standing one, over a crouching one, and a little behind either. The low guess is
+        /// Ashibari's unguardable sweep, which a crouching guard does not stop either, so it does not give way to one (it did, at .4).
+        /// </summary>
         static float GuessTilt(StyleView v, Guess guess)
         {
             if (!v.KageGuarding) return 1f;
             return guess switch
             {
-                Guess.Low => v.Kage.LowGuard ? 0.4f : 2f,
+                Guess.Low => v.Kage.LowGuard ? 1f : 2f,
                 Guess.Overhead => v.Kage.LowGuard ? 2f : 0.4f,
                 Guess.Cross => 1.4f,
                 _ => 1f,

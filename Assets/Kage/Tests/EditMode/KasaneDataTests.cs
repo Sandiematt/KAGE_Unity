@@ -35,8 +35,8 @@ namespace Kage.Tests
             Assert.AreEqual(rung.damage1, boss.phases[0].damageMul);
             Assert.AreEqual(rung.moveRate2, boss.phases[1].moveRateMul);
             Assert.AreEqual(rung.cooldown2, boss.phases[1].cooldownMul);
-            CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook" }, boss.phases[0].abilities);
-            CollectionAssert.AreEquivalent(boss.phases[0].abilities.Append("ledgerStep"), boss.phases[1].abilities);
+            CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook", "kasane.ledgerSweep" }, boss.phases[0].abilities);
+            CollectionAssert.AreEquivalent(boss.phases[0].abilities.Concat(new[] { "ledgerStep", "kasane.auditSlam" }), boss.phases[1].abilities);
             CollectionAssert.AreEquivalent(boss.phases[1].abilities, d.abilities);
             var cast = AbilityCatalog.Get(KasaneAbilities.Chain).move;
             Assert.IsTrue(cast.contactRequiresHit);
@@ -71,6 +71,26 @@ namespace Kage.Tests
             Assert.AreEqual(26, step.vaultFrom);
             Assert.AreEqual(140f / 115, step.vaultPast, 0.001);
             Assert.AreEqual(6, step.hits.Single().dmg);
+        }
+
+        [Test]
+        public void Ledger_Sweep_and_Audit_Slam_have_readable_tells_and_punish_windows()
+        {
+            RaikonAscendant.RegisterCues();
+            CharacterCatalog.Get(Kasane.Id);
+            var sweep = AbilityCatalog.Get(KasaneAbilities.Sweep).move;
+            Assert.AreEqual(HitLevel.Low, sweep.hits.Single().level);
+            Assert.GreaterOrEqual(sweep.hits[0].from, 16, "readable low tell");
+            Assert.GreaterOrEqual(sweep.total - sweep.hits[0].to, 18, "punishable recovery");
+            Assert.IsTrue(sweep.hits[0].chainWhip);
+
+            var slam = AbilityCatalog.Get(KasaneAbilities.Slam).move;
+            Assert.AreEqual(HitLevel.Overhead, slam.hits.Single().level);
+            Assert.GreaterOrEqual(slam.hits[0].from, 28, "telegraphed heavy overhead");
+            Assert.GreaterOrEqual(slam.total - slam.hits[0].to, 20, "punishable recovery");
+            Assert.Greater(slam.armorTo, slam.armorFrom, "armoured wind-up");
+            Assert.IsNotNull(slam.hazard, "floor shock hazard");
+            Assert.IsTrue(EffectCues.IsRegistered(slam.hazard.strikeCue), slam.hazard.strikeCue);
         }
     }
 }

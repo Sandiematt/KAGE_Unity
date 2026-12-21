@@ -33,8 +33,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// Shiden's two phases: "Vanguard" (Vanguard Break, Brace, Charging Thrust + Hōzōin-ryū Maki-Otoshi and Suriage Sweep) and at 50 %
-        /// "Hold the Line" (aggressive, lieutenant storm wind, spear-shaft lightning arcs, Vanguard Guard + Raikon-trained Vanguard Raijin Arc).
+        /// Vanguard opens with Break, Brace, Charging Thrust, Maki-Otoshi, Sweep, Yielding Point and Gate Splitter.
+        /// Hold the Line adds Vanguard Guard, Raijin Arc, Storm Furrow and Forked Bolt at half health.
         /// </summary>
         public static BossDef Boss()
         {
@@ -44,7 +44,7 @@ namespace Kage
             {
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId,
-                ShidenAbilities.YieldingPointId,
+                ShidenAbilities.YieldingPointId, ShidenAbilities.GateSplitterId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterShiden;
@@ -53,7 +53,7 @@ namespace Kage
             {
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.VanguardGuardId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId,
-                ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId,
+                ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId,
             };
             b.phases[1].wind = LieutenantGust;
             b.phases[1].windRampFrames = WindRampFrames;

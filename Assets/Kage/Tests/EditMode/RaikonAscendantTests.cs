@@ -72,7 +72,7 @@ namespace Kage.Tests
             var d = CharacterCatalog.Get(Raikon.Id);
             CollectionAssert.AreEqual(new[] { "thunderSwing", "stormBreak", "skyfall", "redlineCounter" }, d.abilities.Take(4).ToArray(), "the old slots keep their numbers");
             CollectionAssert.AreEqual(RaikonAscendant.AllIds.ToArray(), d.abilities.Skip(4).ToArray());
-            Assert.AreEqual(23, RaikonAscendant.AllIds.Count(), "fourteen, and the expansion's nine");
+            Assert.AreEqual(27, RaikonAscendant.AllIds.Count(), "fourteen, the expansion's nine and the move set's four");
             foreach (var id in RaikonAscendant.AllIds)
             {
                 var a = AbilityCatalog.Get(id);

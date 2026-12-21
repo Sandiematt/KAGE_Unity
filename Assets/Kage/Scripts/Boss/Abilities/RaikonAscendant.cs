@@ -10,15 +10,17 @@ namespace Kage
     /// Raikon, the Lightning Ascendant: the three-phase boss fight (docs/raikon-ascendant-vfx.md has every frame and the VFX brief). Grounded samurai
     /// martial arts that take on more crimson lightning each phase:
     /// <list type="bullet">
-    /// <item><b>Phase 1, Pure Samurai</b> (100–65 %): Kesa-Giri, Pommel Check → Front Kick, Crimson Flash (iaijutsu), Low Sweep → Rising Cut, Iron Guard
-    /// Counter. No lightning projectiles; only a faint static on the blade.</item>
-    /// <item><b>Phase 2, Storm Blade</b> (65–30 %, opened by Storm Kindling): the phase 1 kit upgraded (Kesa-Giri's third cut lays a delayed floor spark
+    /// <item><b>Phase 1, Pure Samurai</b> (100–80 %, <see cref="Phase2At"/>): Kesa-Giri, Pommel Check → Front Kick, Crimson Flash (iaijutsu), Low Sweep →
+    /// Rising Cut, Iron Guard Counter. No lightning projectiles; only a faint static on the blade.</item>
+    /// <item><b>Phase 2, Storm Blade</b> (80–45 %, opened by Storm Kindling): the phase 1 kit upgraded (Kesa-Giri's third cut lays a delayed floor spark
     /// line; Crimson Flash leaves a trailing arc) plus Raijin Arc, Thunder Step, Sky-Splitter, Static Palm and Tempest Wheel.</item>
-    /// <item><b>Phase 3, Lightning Ascendant</b> (30–0 %, opened by Ascension): everything, plus Blink Flurry, Heavens' Verdict, Ascendant Rush and
-    /// Afterimage Feint; once at 12 % the Final Overload.</item>
+    /// <item><b>Phase 3, Lightning Ascendant</b> (45–0 %, opened by Ascension): everything, plus Blink Flurry, Heavens' Verdict, Ascendant Rush and
+    /// Afterimage Feint; once at 15 % (<see cref="OverloadAt"/>) the Final Overload.</item>
     /// </list>
     /// The expansion (RaikonAscendant.Expansion.cs) adds three moves a phase (Sheathe Cross, Tsuba Press → Overhead Cleave, Whirlwind Feint;
-    /// Fulmination Drag, Arc Anchor, Gale Sever; Tempest Cage, Zenith Guillotine, Mirage Severance), their cross-phase upgrades and nine strings.
+    /// Fulmination Drag, Arc Anchor, Gale Sever; Tempest Cage, Zenith Guillotine, Mirage Severance), their cross-phase upgrades and nine strings. The move
+    /// set (RaikonAscendant.MoveSet.cs) adds four answers to a player's habits: Kabuto-Wari (phase 1, a turtle), Thunderlight Thrust (phase 2, a run away),
+    /// Raijin Coil (phase 2, close quarters) and Thunder Procession (phase 3, the storm called down a lane), and four strings.
     /// <para>
     /// <b>The three-colour telegraph</b> (never mixed): the <i>steel glint</i> (<see cref="SteelCue"/>) marks a strike that can be blocked and parried;
     /// the <i>red eye flash</i> (<see cref="EyeCue"/>) a high-speed iaijutsu or blink that can't be guarded but can be parried
@@ -42,9 +44,9 @@ namespace Kage
         public const string FulminationDragId = "fulminationDrag", ArcAnchorId = "arcAnchor", GaleSeverId = "galeSever";
         public const string TempestCageId = "tempestCage", ZenithGuillotineId = "zenithGuillotine", MirageSeveranceId = "mirageSeverance";
 
-        public static readonly string[] Phase1 = { KesaGiriId, PommelKickId, CrimsonFlashId, LowSweepId, IronGuardId, SheatheCrossId, TsubaPressId, WhirlwindFeintId };
-        public static readonly string[] Phase2Adds = { RaijinArcId, ThunderStepId, SkySplitterId, StaticPalmId, TempestWheelId, FulminationDragId, ArcAnchorId, GaleSeverId };
-        public static readonly string[] Phase3Adds = { BlinkFlurryId, HeavensVerdictId, AscendantRushId, AfterimageFeintId, TempestCageId, ZenithGuillotineId, MirageSeveranceId };
+        public static readonly string[] Phase1 = { KesaGiriId, PommelKickId, CrimsonFlashId, LowSweepId, IronGuardId, SheatheCrossId, TsubaPressId, WhirlwindFeintId, KabutoWariId };
+        public static readonly string[] Phase2Adds = { RaijinArcId, ThunderStepId, SkySplitterId, StaticPalmId, TempestWheelId, FulminationDragId, ArcAnchorId, GaleSeverId, RaikoThrustId, RaijinCoilId };
+        public static readonly string[] Phase3Adds = { BlinkFlurryId, HeavensVerdictId, AscendantRushId, AfterimageFeintId, TempestCageId, ZenithGuillotineId, MirageSeveranceId, ThunderProcessionId };
 
         /// <summary>Every new ability id, in slot order.</summary>
         public static IEnumerable<string> AllIds
@@ -115,13 +117,16 @@ namespace Kage
             Reg(AscendantRushId, AscendantRush, 7.0f, 0f, 1.6f, 0.5f);
             Reg(AfterimageFeintId, AfterimageFeint, FeintCooldown, 0f, 99f, 1f).escapeAfterHits = FeintAfterHits;
             RegisterExpansion();
+            RegisterMoveSet();
 
             // a phase shows off its own kit: its new abilities come up more often than the old ones
             foreach (var id in Phase2Adds) AbilityCatalog.Get(id).weight = Phase2Weight;
             foreach (var id in Phase3Adds) AbilityCatalog.Get(id).weight = Phase3Weight;
             foreach (var id in ExpansionIds) AbilityCatalog.Get(id).weight *= ExpansionWeight;       // the expansion's moves show in a playtest
+            foreach (var id in MoveSetIds) AbilityCatalog.Get(id).weight *= ExpansionWeight;         // and so do the move set's (RaikonAscendant.MoveSet.cs)
             FeatureCloseQuarters();                                                                  // his close abilities come round often (RaikonAscendant.CloseQuarters.cs)
             foreach (var (from, next) in Strings) BossTuning.Current.Chain(Raikon.Id, from, next);
+            foreach (var (from, next) in MoveSetStrings) BossTuning.Current.Chain(Raikon.Id, from, next);
         }
 
         // ---------------------------------------------------------------------------------------------- the boss strings
@@ -268,6 +273,7 @@ namespace Kage
                 .Key(15, Hold(P().Hip(0.08f, -0.06f, -2f).Chest(4f).Head(-6f).Feet(0.36f, -0.24f), 0.46f, 1.6f, 84f))
                 .Key(40, Ready(), Ease.InOutQuad)
                 .Hit(5, 10, Blade, Dmg(9), HitLevel.Mid, new Vector2(1.6f, 5.8f), stun: 30, hitstop: 9, shake: 0.3f, launch: true, radius: BladeRadius)
+                .Cue(0, SteelCue)                               // a blockable follow-up shows the steel like every other (it had no tell at all)
                 .Fx(3, 11, FxKind.TrailBlade).Impulse(6, new Vector2(-1f, -3.5f))
                 .Sword().Fixed();
             LowSweep = new MoveDef("raikon.lowSweep", "Low Sweep", 53)
@@ -283,7 +289,8 @@ namespace Kage
                 .Sword().Fixed();
             LowSweep.onContact = RisingCut;
 
-            // Iron Guard Counter: a vertical blade guard held 0.5 s; one light blow from the front is turned aside and answered with a sharp slash.
+            // Iron Guard Counter: a vertical blade guard held 0.5 s; one light blow from the front is turned aside and answered with a sharp slash. Waited
+            // out, the guard lowers and he stands open 0.37 s (it ended 8 frames after the window: baiting it out won nothing).
             IronGuardSlash = new MoveDef("raikon.ironGuardSlash", "Iron Guard Counter", 30)
                 .Key(3, Raised())
                 .Key(8, Hold(Lunge(), 0.5f, 1.0f, -30f), Ease.OutExpo)
@@ -293,10 +300,11 @@ namespace Kage
                 .Hit(5, 9, Blade, Dmg(11), HitLevel.Mid, new Vector2(4f, 1f), stun: 24, hitstop: 9, shake: 0.3f, radius: BladeRadius)
                 .Cue(0, SteelCue).Fx(4, 10, FxKind.TrailBlade)
                 .Sword().Fixed();
-            IronGuard = new MoveDef("raikon.ironGuard", "Iron Guard", 42)
+            IronGuard = new MoveDef("raikon.ironGuard", "Iron Guard", IronGuardTotal)
                 .Key(4, Hold(P().Hip(-0.03f, -0.12f, -2f).Chest(-2f).Head(-4f).Feet(0.22f, -0.3f), 0.3f, 1.2f, 90f), Ease.OutExpo)
                 .Key(34, Hold(P().Hip(-0.03f, -0.13f, -2f).Chest(-2f).Head(-4f).Feet(0.22f, -0.3f), 0.3f, 1.19f, 92f))
-                .Key(42, Ready(), Ease.InOutQuad)
+                .Key(42, Hold(P().Hip(-0.04f, -0.18f, 4f).Chest(8f).Head(6f).Feet(0.22f, -0.3f), 0.22f, 0.86f, 40f), Ease.OutQuad)
+                .Key(IronGuardTotal, Ready(), Ease.InOutQuad)
                 .Cue(1, SteelCue)
                 .Sword();
             IronGuard.counterFrom = 4;
@@ -344,7 +352,7 @@ namespace Kage
                 .Impulse(18, new Vector2(-7f, 2f)).Impulse(29, new Vector2(4f, 1f)).Impulse(32, new Vector2(-3f, 2f))
                 .Sword().Fixed();
 
-            // Sky-Splitter (anti-air): a 0.3 s crouch with the aura, an electrified rising uppercut off the floor and a thin vertical bolt; 0.65 s landing.
+            // Sky-Splitter (anti-air): a 0.3 s crouch with the aura, an electrified rising uppercut off the floor and a thin vertical bolt; 0.58 s landing.
             SkySplitter = new MoveDef("raikon.skySplitter", "Sky-Splitter", 81)
                 .Key(6, Hold(P().Hip(-0.02f, -0.34f, 2f).Chest(-22f).Head(14f).Feet(0.3f, -0.3f), 0.2f, 0.7f, -150f), Ease.OutQuad)
                 .Key(17, Hold(P().Hip(-0.03f, -0.38f, 2f).Chest(-24f).Head(16f).Feet(0.3f, -0.32f), 0.18f, 0.66f, -154f))
@@ -360,7 +368,8 @@ namespace Kage
                 .Impulse(18, new Vector2(0f, -4f)).Impulse(44, new Vector2(0f, -3f))
                 .Sword().Fixed();
 
-            // Static Palm (unblockable): a 0.42 s crimson-white charge in the free palm, then a guard-breaking thrust with heavy knockback.
+            // Static Palm (unblockable): a 0.42 s crimson-white charge in the free palm, then a thrust no guard stops, with heavy knockback (its posture
+            // weight only tells on a clean hit).
             int palmDmg = Dmg(13);
             StaticPalm = new MoveDef("raikon.staticPalm", "Static Palm", 61)
                 .Key(8, Carry(Base(-0.06f, -0.16f, 6f)).HandN(-0.12f, 1.1f, 0f), Ease.OutQuad)
@@ -420,7 +429,8 @@ namespace Kage
                 .Sword().Fixed();
 
             // Ascendant Rush: 0.35 s stance, then elbow, low sweep, rising lightning kick, air blade cut, heavy slam. A parry on any link (the
-            // rising kick's steel glint marks the easiest) reels him and ends the chain.
+            // rising kick's steel glint marks the easiest) reels him and ends the chain. The low sweep's steel glint shows before it (f25; it fired on its
+            // last active frame) and the slam, an overhead, gets one of its own (f55).
             AscendantRush = new MoveDef("raikon.ascendantRush", "Ascendant Rush", 106)
                 .Key(8, Carry(P().Hip(-0.04f, -0.16f, 2f).Chest(-8f).Head(6f).Feet(0.3f, -0.32f)), Ease.OutQuad)
                 .Key(20, Carry(P().Hip(-0.05f, -0.18f, 4f).Chest(-10f).Head(6f).Feet(0.3f, -0.32f)))
@@ -442,7 +452,7 @@ namespace Kage
                 .Hit(39, 43, FootTip, Dmg(6), HitLevel.Mid, new Vector2(0.8f, 5.2f), stun: 28, hitstop: 7, shake: 0.2f, launch: true, radius: 0.13f)
                 .Hit(48, 56, Blade, Dmg(6), HitLevel.Mid, new Vector2(1f, 1.5f), stun: 26, hitstop: 6, shake: 0.18f, radius: 0.32f)
                 .Hit(62, 67, Blade, Dmg(11), HitLevel.Overhead, new Vector2(4f, 2.5f), stun: 30, hitstop: 12, shake: 0.5f, knockdown: true, heavy: true, radius: BladeRadius)
-                .Cue(6, SteelCue).Cue(33, SteelFootCue).Cue(40, FootArcCue).Cue(48, WheelCue).Cue(54, WheelCue, sound: false).Cue(64, SlamCue)
+                .Cue(6, SteelCue).Cue(25, SteelFootCue).Cue(40, FootArcCue).Cue(48, WheelCue).Cue(54, WheelCue, sound: false).Cue(55, SteelCue).Cue(64, SlamCue)
                 .Fx(29, 33, FxKind.TrailFootN).Fx(38, 43, FxKind.TrailFootN).Fx(46, 57, FxKind.TrailBlade).Fx(61, 67, FxKind.TrailBlade)
                 .Fx(64, 64, FxKind.Dust).Fx(64, 64, FxKind.Shockwave)
                 .Impulse(44, new Vector2(0f, -4f)).Impulse(64, new Vector2(3f, -3f))
@@ -466,6 +476,9 @@ namespace Kage
 
             // ==================================================================== THE EXPANSION (three more moves a phase)
             BuildExpansion(scale);
+
+            // ==================================================================== THE MOVE SET (four answers to a player's habits)
+            BuildMoveSet(scale);
 
             // ==================================================================== PHASE SHIFTS
             // Storm Kindling (into phase 2): the tachi planted in the floor, a zero-damage knockback shockwave, a sky bolt that ignites the blade.
@@ -492,8 +505,8 @@ namespace Kage
                 .Impulse(20, new Vector2(-5f, 7f))
                 .Sword();
 
-            // Final Overload (once, at 12 %): 0.8 s inward pull and a dim screen, twin Raijin Arcs, two sky bolts, a full-arena unblockable iaijutsu
-            // thrust, then he kneels exhausted for 1.5 s.
+            // Final Overload (once, at 15 %, OverloadAt): 0.8 s inward pull and a dim screen, twin Raijin Arcs, two sky bolts, a full-arena unblockable
+            // iaijutsu thrust, then he kneels exhausted for 1.3 s (f134–214) before he stands.
             FinalOverload = new MoveDef("raikon.finalOverload", "Final Overload", 220)
                 .Key(8, Hold(P().Hip(0f, -0.1f, 4f).Chest(14f).Head(-16f).Feet(0.32f, -0.32f), 0.1f, 1.7f, 100f), Ease.OutQuad)
                 .Key(46, Hold(P().Hip(0f, -0.08f, 6f).Chest(16f).Head(-18f).Feet(0.32f, -0.32f), 0.08f, 1.78f, 98f))
@@ -521,6 +534,9 @@ namespace Kage
 
             ChargeBlades();
         }
+
+        /// <summary>Iron Guard's length: the 0.5 s window (f4–34), then the lowered guard he must recover from (f34–56), the bait's punish.</summary>
+        public const int IronGuardTotal = 56;
 
         /// <summary>Frames between two <see cref="BladeChargeCue"/>s on every move of his.</summary>
         public const int BladeChargeStep = 5;
@@ -715,7 +731,8 @@ namespace Kage
         // ---------------------------------------------------------------------------------------------- the boss
         /// <summary>
         /// Raikon's boss data: the JS name and title, and the Lightning Ascendant's phases in place of the JS three (ADR-0008 lets a boss file set its
-        /// own): Pure Samurai, Storm Blade at 65 %, Lightning Ascendant at 30 % and the Final Overload at 12 %.
+        /// own): Pure Samurai, Storm Blade at 80 %, Lightning Ascendant at 45 % and the Final Overload at 15 % (<see cref="Phase2At"/>,
+        /// <see cref="Phase3At"/>, <see cref="OverloadAt"/>).
         /// </summary>
         public static BossDef Boss()
         {

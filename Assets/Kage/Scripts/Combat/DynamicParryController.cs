@@ -354,7 +354,7 @@ namespace Kage
             if (next == null) return false;
             float levelY = next.level switch { HitLevel.Overhead => 1.6f, HitLevel.High => 1.45f, HitLevel.Low => 0.45f, _ => 1.1f };
             y = levelY;
-            if (self.rig != null && next.points != null && next.points.Length > 0 && best.TryLiveStrikeSegment(next.points[0], next, out var sa, out var sb))
+            if (self.rig != null && next.points != null && next.points.Length > 0 && best.TryGuardStrikeSegment(next.points[0], next, out var sa, out var sb))
             {
                 var frame = RootFrame.Of(self.rig.transform);
                 if (frame.Valid)

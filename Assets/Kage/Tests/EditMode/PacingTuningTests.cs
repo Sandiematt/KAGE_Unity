@@ -139,7 +139,13 @@ namespace Kage.Tests
         // akariSweep, akariCross(Evade), akariKawarimi, akariSkyKunai, risingFang); the signature without them still hashes to the old e3b471afcc6dd3d2.
         // 2026-12-13 (owner): Akari's combat is designed without the five war-fan pattern moves, which never reached the code, so the
         // hash is the one from before they were counted.
-        const string DamageHash = "2a584aebe1302153";
+        // The combat swarm (2026-12-21) adds 26 ability lines (akari.hazyMoon/peonyWheel/skywardBloom/springGale, chainthrower.snare,
+        // garan.gateLift/ironReap, hisame.rainLift/thunderFold, husk.slam, ironclad.sunder, kasane.auditSlam/ledgerSweep, kuroe.inkUndertow/
+        // marginStroke, raikon.kabutoWari/raijinCoil/raikoThrust/thunderProcession, sayo.mistSweep/quietPierce, shiden.forkedBolt/gateSplitter,
+        // shieldbearer.bash, tsugumi.backstepToss/glassScissor) and changes two: akari.petalWaltz's closer 47-51:6 -> 47-51:7 (now fixed JS
+        // damage like the rest of her kit) and halfFang 35-38:4,47-50:6 -> 35-39:4,47-51:6 (its lunge reaches the window). Without those, the
+        // signature still hashes to the old 2a584aebe1302153. Utsushi's two new lines are in the utsushi list above.
+        const string DamageHash = "be1026dc1a4f1fb5";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
@@ -150,8 +156,10 @@ namespace Kage.Tests
             {
                 "ability:stolenBlink|stolenBlink|47-50:4",
                 "ability:stolenFang|stolenFang|31-34:4,43-46:7",
+                "ability:utsushi.borrowedCounter|utsushi.borrowedCounter|",
                 "ability:utsushi.borrowedCut|utsushi.borrowedCut|",
                 "ability:utsushi.echoStep|utsushi.echoStep|",
+                "ability:utsushi.mirrorCrescent|utsushi.mirrorCrescent|18-21:4,28-31:6",
             }, utsushi);
             var techniques = lines.Where(line => line.StartsWith("fists|fists.fallingHammer|") ||
                 line.StartsWith("fists|fists.lowHook|") || line.StartsWith("fists|fists.risingPalm|")).ToArray();

@@ -12,10 +12,12 @@ namespace Kage
     /// (<c>garan.clinch</c>): his four SAN-104 slots, upgraded with iron-storm ground cracks, Harite air-compression rings, and chest-scar arcs.</item>
     /// <item><b>Seiken · Gedan Mawashi</b> (<c>garan.gedanCombo</c>): Kyokushin + Sumō pocket combination — heavy Shiko step with a Seiken body
     /// punch, Harite guard slap, and a whipping Gedan Mawashi Geri low shin kick.</item>
-    /// <item><b>Shiko Raijin Stomp</b> (<c>garan.shikoStomp</c>): ceremonial Sumō high leg lift (armoured, storm sparks on his iron suneate)
+    /// <item><b>Shiko Raijin Stomp</b> (<c>garan.shikoStomp</c>): ceremonial Sumō high leg lift (storm sparks on his iron suneate)
     /// into a thunderous stomp that sends a short Raikon-trained delayed floor spark line ahead.</item>
     /// <item><b>Broken Static Palm</b> (<c>garan.brokenPalm</c>, Phase 2): Garan's scarred vanguard version of Raikon's Static Palm — draws
     /// crimson-orange arcs from his burnt chest cuirass into his tekko gauntlet and lunges with a heavy electrified palm shockwave.</item>
+    /// <item>Hammer Drop changes guard height. Gate Lift launches with the rear gauntlet.</item>
+    /// <item>Stormbroken adds Fault Steps at range and Iron Reap's armoured low sweep up close.</item>
     /// </list>
     /// </summary>
     public static class GaranAbilities
@@ -26,8 +28,10 @@ namespace Kage
 
         public const string HammerDropId = "garan.hammerDrop", FaultStepsId = "garan.faultSteps";
         static MoveDef HammerDropMove, FaultStepsMove;
+        public const string GateLiftId = "garan.gateLift", IronReapId = "garan.ironReap";
+        static MoveDef GateLiftMove, IronReapMove;
 
-        public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId };
+        public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId };
 
         // ---- effect cues ----
         public const string ShockCue = "VFX_Anime_Ground_Crack";
@@ -93,7 +97,8 @@ namespace Kage
             {
                 id = ClinchId, move = Clinch(Metres(grab.Range[1]), scale), cooldownFrames = BossTuning.Current.clinchPressure ? BossTuning.Current.clinchCooldown : 0,
                 range = new Vector2(Metres(grab.Range[0]), Metres(grab.Range[1])), chance = ClinchChance,
-                when = (self, opp) => opp != null && (opp.IsGuarding || (BossTuning.Current.clinchPressure && opp.CanBeThrown)),
+                when = (self, opp) => opp != null && opp.CanBeThrown && !opp.Has(CharacterFlags.NoGrab)
+                    && (opp.IsGuarding || BossTuning.Current.clinchPressure),
             });
 
             BuildMartialKit();
@@ -103,6 +108,8 @@ namespace Kage
             Reg(BrokenPalmId, BrokenPalmMove, 9.5f, 0f, 1.75f, 0.22f, whenOpen);
             Reg(HammerDropId, HammerDropMove, 8.0f, 0f, 1.45f, 0.24f, whenOpen);
             Reg(FaultStepsId, FaultStepsMove, 9.8f, 1.55f, 3.85f, 0.28f, whenOpen);
+            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.30f, whenOpen);
+            Reg(IronReapId, IronReapMove, 8.5f, 0f, 1.55f, 0.28f, whenOpen);
             Patterns();
         }
 
@@ -115,7 +122,9 @@ namespace Kage
         {
             var t = SubBossTier.Garan;
             t.Chain(GedanComboId, HammerDropId, ShikoStompId, TsuppariId);
-            t.Chain(HammerDropId, ClinchId, GedanComboId);
+            t.Chain(HammerDropId, ClinchId, GateLiftId, GedanComboId);
+            t.Chain(GateLiftId, IronReapId, ShikoStompId, TsuppariId);
+            t.Chain(IronReapId, BrokenPalmId, FaultStepsId);
             t.Chain(TsuppariId, ClinchId, StormFistId);
             t.Chain(ShikoStompId, BrokenPalmId, StormFistId);
             t.Chain(StormFistId, FaultStepsId, ChargeId, GedanComboId);
@@ -142,6 +151,32 @@ namespace Kage
                 strikeCue = ShikoLineStrikeCue,
             };
 
+            // Sink behind the lead shoulder, then drive up under the ribs with the rear gauntlet.
+            GateLiftMove = new MoveDef(GateLiftId, "Gate Lift", 58)
+                .Key(10, Guard().Hip(-0.08f, -0.38f, 8f).Chest(-22f).HandF(-0.08f, 0.54f).HandN(0.42f, 1.2f), Ease.OutQuad)
+                .Key(18, Guard().Hip(-0.1f, -0.4f, 8f).Chest(-24f).HandF(-0.12f, 0.5f).HandN(0.44f, 1.18f))
+                .Key(23, Guard().Hip(0.14f, -0.18f, -12f).Chest(-18f).Feet(0.48f, -0.34f).HandF(0.9f, 1.04f), Ease.OutExpo)
+                .Key(28, Guard().Hip(0.1f, -0.06f, -6f).Chest(4f).HandF(0.58f, 1.78f), Ease.OutQuad)
+                .Key(58, Guard(), Ease.InOutQuad)
+                .Move(16, 24, 4.2f)
+                .Hit(21, 27, FarFist, Dmg(9), HitLevel.Mid, new Vector2(2.2f, 4.8f),
+                    stun: 24, hitstop: 8, launch: true, heavy: true, radius: 0.18f, postureMul: 0.65f)
+                .Cue(6, ScarChargeCue).Cue(23, SeikenCue)
+                .Fx(21, 27, FxKind.TrailFist).Fx(21, 21, FxKind.Dust).Impulse(23, new Vector2(1.8f, 2.4f));
+
+            // Show the raised shin before the armoured step. The leg stays out after the low sweep.
+            IronReapMove = new MoveDef(IronReapId, "Iron Reap", 64)
+                .Key(10, Guard().Hip(-0.08f, -0.16f, 8f).LegN(84f, -112f, 8f).FootF(-0.22f, 0.14f), Ease.OutQuad)
+                .Key(22, Guard().Hip(-0.1f, -0.24f, 12f).Chest(14f).LegN(76f, -110f, 8f).FootF(-0.24f, 0.14f))
+                .Key(28, Guard().Hip(0.12f, -0.26f, 14f).Chest(16f).LegN(62f, -8f, 22f).FootF(-0.16f, 0.14f), Ease.OutExpo)
+                .Key(38, Guard().Hip(0.1f, -0.24f, 10f).LegN(58f, -12f, 18f).FootF(-0.16f, 0.14f))
+                .Key(64, Guard(), Ease.InOutQuad)
+                .Move(19, 27, 3.2f).Armour(16, 24)
+                .Hit(26, 31, LowShin, Dmg(10), HitLevel.Low, new Vector2(3.4f, 1.2f),
+                    stun: 24, hitstop: 9, knockdown: true, heavy: true, radius: 0.17f, postureMul: 0.65f)
+                .Cue(6, ShikoChargeCue).Cue(16, ScarChargeCue).Cue(27, GedanKickCue)
+                .Fx(25, 32, FxKind.TrailFootN).Impulse(27, new Vector2(2.2f, -1.2f));
+
             // A low shin check, then a conspicuous two-handed lift before the overhead.
             var raised = P().Hip(-0.05f, -0.12f, 8f).Chest(16f).Feet(0.36f, -0.32f).HandN(0.16f, 1.95f).HandF(0.05f, 1.91f);
             var hammer = P().Hip(0.14f, -0.34f, -12f).Chest(-32f).Feet(0.46f, -0.32f).HandN(0.76f, 0.85f).HandF(0.67f, 0.87f);
@@ -153,7 +188,7 @@ namespace Kage
                 .Move(12, 17, 2.2f).Move(39, 45, 3.0f)
                 .Hit(15, 19, LowShin, Dmg(4), HitLevel.Low, new Vector2(0.8f, 0f), radius: 0.17f)
                 .Hit(42, 46, BothFists, Dmg(9), HitLevel.Overhead, new Vector2(3.0f, 1.5f), stun: 24, hitstop: 8, heavy: true, radius: 0.19f)
-                .Cue(16, GedanKickCue).Cue(31, ScarChargeCue).Cue(44, HeavyPalmWaveCue)
+                .Cue(5, ShikoChargeCue).Cue(16, GedanKickCue).Cue(31, ScarChargeCue).Cue(44, HeavyPalmWaveCue)
                 .Fx(14, 20, FxKind.TrailFootN).Fx(41, 47, FxKind.TrailFist).Impulse(44, new Vector2(2f, -2.5f));
 
             // Two planted steps mark consecutive strips of floor, leaving the inside open after the first rupture.
@@ -319,7 +354,9 @@ namespace Kage
         static MoveDef Clinch(float reach, float scale)
         {
             var grab = JsTables.Move("grab");
-            int from = Frames(grab.T[0]);
+            // Ten frames to read the open arms before the original four-frame step and five-frame grab window.
+            const int warning = 10;
+            int from = warning + Frames(grab.T[0]);
             int to = from + Frames(grab.T[1]) - 1;
             int release = to + Frames(ThrowCarry);
             int recovery = Frames(grab.T[2]);
@@ -335,7 +372,8 @@ namespace Kage
                 .Key(to + 20, P().Hip(-0.04f, -0.18f, 10f).Chest(18f).Head(-12f).Feet(0.3f, -0.3f).HandN(-0.08f, 1.96f).HandF(-0.18f, 1.9f), Ease.InOutQuad)
                 .Key(release, P().Hip(-0.06f, -0.36f, -12f).Chest(-44f).Head(20f).Feet(0.26f, -0.3f).HandN(-0.52f, 0.7f).HandF(-0.46f, 0.6f), Ease.InQuad)
                 .Key(release + recovery, Guard(), Ease.InOutQuad)
-                .Move(1, to, 1.6f)
+                .Move(warning + 1, to, 1.6f)
+                .Cue(2, ScarChargeCue).Fx(2, 8, FxKind.Glint)
                 .Armour(0, release)
                 .Cue(release, ClinchSlamCue)
                 .Fx(release, release, FxKind.Dust).Fx(release, release, FxKind.Shockwave);

@@ -102,6 +102,8 @@ namespace Kage
             // ==================================================================== PHASE 1: PURE SAMURAI
             // Sheathe Cross: a backstep that sheathes the blade (dust off the front foot), the scabbard mouth glints, then a fast horizontal draw at f24
             // and the reverse draw at f35 crossing it: an X of pale arcs. It punishes chasing the backstep. Phase 2 leaves the X hanging as a Static Cross.
+            // (The reverse draw used to end pointing behind him, 172°, eased out before its window opened, so it could only hit behind: now the blade is
+            // whipped back over the shoulder at f33 and cuts down in front through f35–38.)
             SheatheCross = Sheathe(false);
             SheatheCrossStorm = Sheathe(true);
 
@@ -248,8 +250,9 @@ namespace Kage
                 .Key(22, Hold(P().Hip(-0.08f, -0.3f, 6f).Chest(-18f).Head(12f).Feet(0.32f, -0.36f), 0.0f, 0.88f, -165f))
                 .Key(26, Hold(Lunge(0.14f, -0.16f, 0.46f, -0.3f), 0.62f, 1.2f, 8f), Ease.OutExpo)
                 .Key(31, Hold(Lunge(0.14f, -0.16f, 0.46f, -0.3f), 0.58f, 1.25f, 20f))
-                .Key(37, Hold(Lunge(0.1f, -0.14f, 0.42f, -0.28f).Chest(-20f), 0.1f, 1.0f, 172f), Ease.OutExpo)
-                .Key(42, Hold(Lunge(0.1f, -0.14f, 0.42f, -0.28f).Chest(-18f), 0.06f, 1.02f, 176f))
+                .Key(33, Hold(Lunge(0.1f, -0.14f, 0.42f, -0.28f).Chest(-14f), 0.12f, 1.34f, 150f), Ease.InOutQuad)       // the blade whipped back over the shoulder
+                .Key(37, Hold(Lunge(0.14f, -0.16f, 0.46f, -0.3f).Chest(-24f), 0.6f, 0.98f, -16f), Ease.OutExpo)          // the reverse draw cuts back down across the first
+                .Key(42, Hold(Lunge(0.14f, -0.16f, 0.46f, -0.3f).Chest(-22f), 0.56f, 0.96f, -24f))
                 .Key(72, Ready(), Ease.InOutQuad)
                 .Move(2, 12, -4.5f).Move(19, 23, 8.4f)
                 .Sheath(8, 23)
@@ -407,7 +410,7 @@ namespace Kage
             // from it (back in, from inside)
             CageSpear = new HazardDef
             {
-                id = "raikon.tempestCage.spear", telegraphFrames = 0, strikeFrames = 32, size = new Vector2(0.55f, 2.4f),
+                id = "raikon.tempestCage.spear", telegraphFrames = 0, strikeFrames = 36, size = new Vector2(0.55f, 2.4f),     // f30–66: through the second chord (f58–64) even at 1x
                 hit = new HitWindow { dmg = Dmg(7), level = HitLevel.Unblockable, kb = new Vector2(3.2f, 1.8f), stun = 20, hitstop = 8, shake = 0.3f },
                 telegraphCue = null, strikeCue = null,
             };

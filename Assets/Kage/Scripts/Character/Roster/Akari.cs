@@ -5,8 +5,8 @@
     /// Crimson Blossom war fans, one in each hand (<see cref="AkariFans"/>). Her numbers start from the JS row (10-data.js <c>akari</c>: health 600,
     /// defence 0.1, damage ×1.05, speed ×1.12, build 1.16, no grab), typed here because the SAN-154 export left her out of the generated tables;
     /// defence, damage, guard and brain are raised above Raikon's (2026-12-06), so the Act II boss is the harder fight.
-    /// Her fight is docs/akari-fans-combat.md (the revised spec): fan normals and strings, twenty-three signatures, six style moves, three phases and the
-    /// Thousand Petal Requiem at 15 % (<see cref="AkariFight"/>), pressed by her style (<see cref="AkariStyle"/>). Her moves still ride the twin
+    /// Her fight is docs/akari-fans-combat.md (the revised spec): fan normals and strings, twenty-three signatures, six style moves, four fan arts, three phases
+    /// and the Thousand Petal Requiem at 15 % (<see cref="AkariFight"/>), pressed by her style (<see cref="AkariStyle"/>). Her moves still ride the twin
     /// family's two-handed rig; her painted fans draw them (<see cref="AkariMotion"/>).
     /// </summary>
     public static class Akari
@@ -52,8 +52,9 @@
         /// <summary>
         /// Her three phases and the Requiem (spec §2): I at full health, II at 66 % (Crimson Petal: the shift, then the dance signatures), III at 33 %
         /// (Demon of Petals: the shift, then the demon's), the Requiem once at 15 %. Pools are cumulative; Lotus Prison is enabled from II (the style's
-        /// guard read throws it) and joins the style's random pool in III. Tempo (speed, cooldown, damage) per phase; her wind-ups are never
-        /// compressed (move rate 1). Each phase's opening clears what she left out and sets its palette.
+        /// guard read throws it, and it is in her signature pool from then). Her fan arts join by phase: Skyward Bloom and Spring Gale in I, the Hazy
+        /// Moon in II, the Peony Wheel in III (AkariFight.FanArts.cs). Tempo (speed, cooldown, damage) per phase; her wind-ups are never compressed
+        /// (move rate 1). Each phase's opening clears what she left out and sets its palette.
         /// </summary>
         public static BossDef Boss()
         {
@@ -63,11 +64,14 @@
             var p1 = new System.Collections.Generic.List<string>(AkariFight.NormalIds);
             p1.AddRange(AkariFight.StyleIds);
             p1.AddRange(AkariFight.PhaseISignatures);
+            p1.AddRange(AkariFight.FanArtsI);
             var p2 = new System.Collections.Generic.List<string>(p1);
             p2.AddRange(AkariFight.PhaseIISignatures);
             p2.Add(AkariFight.LotusBindId);
+            p2.AddRange(AkariFight.FanArtsII);
             var p3 = new System.Collections.Generic.List<string>(p2);
             foreach (var id in AkariFight.PhaseIIISignatures) if (!p3.Contains(id)) p3.Add(id);
+            p3.AddRange(AkariFight.FanArtsIII);
 
             b.phases.Add(new PhaseDef { name = AkariFight.PhaseNames[0], at = 1f, abilities = p1.ToArray(), onEnter = AkariFight.EnterPhase });
             b.phases.Add(new PhaseDef

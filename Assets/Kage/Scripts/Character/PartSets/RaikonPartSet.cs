@@ -62,7 +62,17 @@ namespace Kage
         {
             var d = KageModel.Skeleton("RAIKON");
             RaikonArt.Dress(d);
+            // The forearms, tachi and hands already occupy slots 20–28 over the belt.
+            // Raise them above the hat during cuts while keeping them below the player's rig.
+            d.swordFrontSlots = 10;
             SvgRig.Build(d, SvgRigData.Load(Resource), RaikonArt.Style, TiedAt);
+            // Samurai sode sit on cords over the shoulder joint: dampen their turn relative to the chest so raising
+            // or drawing back an arm lets the sleeve rotate beneath the pauldron without flipping it off the shoulder.
+            for (int i = 0; i < d.parts.Count; i++)
+            {
+                var p = d.parts[i];
+                if (p.name == "SodeN" || p.name == "SodeF") { p.followMin = -22f; p.followMax = 36f; }
+            }
             return d;
         }
     }

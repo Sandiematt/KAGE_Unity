@@ -428,10 +428,14 @@ namespace Kage
 
         /// <summary>Samples the move at a (fractional) frame, blending from the pose the fighter was in.</summary>
         public void Evaluate(RigDef d, float f, Pose start, Pose output)
+            => SamplePoses(d, f, start, output, null, null, 0);
+
+        // The optional second pose is for drawing only. All sweep, reach and contact samples
+        // use the four-argument version, including samples just before a window opens.
+        internal bool SamplePoses(RigDef d, float f, Pose start, Pose output, Pose motion, Pose motionStart, int firstTouched)
         {
             int prevFrame = 0;
             Pose prev = start;
-            bool done = false;
             for (int i = 0; i < keys.Count; i++)
             {
                 var k = keys[i];
@@ -441,13 +445,46 @@ namespace Kage
                     float e = KMath.Apply(k.ease, t);
                     Pose.Blend(d, prev, k.pose, e, output);
                     if (!airborne) StepArc(prev, k.pose, e, output);
-                    done = true;
-                    break;
+                    if (motion == null) return false;
+                    float weight = MotionWeight(f, firstTouched);
+                    if (weight <= 0f) return false;
+                    bool chain = Tuning.Get<MotionFeelTuning>().kineticChain;
+                    if ((!chain || e <= 0f || e >= 1f) && (i != 0 || motionStart == null)) return false;
+                    if (i == 0 && motionStart != null)
+                    {
+                        // Leave a run/dash from the carry on screen. Fade it out even if a
+                        // window opens inside this first blend.
+                        Pose.Blend(d, motionStart, k.pose, e, motion);
+                        StepArc(motionStart, k.pose, e, motion);
+                        if (chain) motion.StaggerBlend(motionStart, k.pose, e, weight);
+                        if (weight < 1f) Pose.Blend(d, output, motion, weight, motion);
+                    }
+                    else
+                    {
+                        motion.CopyFrom(output);
+                        motion.StaggerBlend(prev, k.pose, e, weight);
+                    }
+                    return true;
                 }
                 prevFrame = k.frame;
                 prev = k.pose;
             }
-            if (!done) Pose.Blend(d, prev, prev, 0f, output);
+            Pose.Blend(d, prev, prev, 0f, output);
+            return false;
+        }
+
+        // Frame 'to' stays live until the next whole frame. At high playback rates a
+        // logic step can touch a whole window even when the render sample is past it.
+        float MotionWeight(float f, int firstTouched)
+        {
+            if (airborne || (hits.Count == 0 && !HasProjectile && !isThrow && counterFrom < 0)) return 0f;
+            float distance = 2f;
+            foreach (var hit in hits)
+            {
+                if (firstTouched <= hit.to && f + 1e-4f >= hit.from) return 0f;
+                distance = Mathf.Min(distance, Mathf.Max(hit.from - f, f - (hit.to + 1f)));
+            }
+            return KMath.Smooth01(distance * .5f);
         }
 
         /// <summary>A grounded foot placed further than this between two keys (metres) steps there instead of gliding along the floor.</summary>

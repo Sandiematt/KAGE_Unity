@@ -72,7 +72,8 @@ namespace Kage.Tests
         }
 
         static readonly HashSet<string> Signatures = new(AkariFight.PhaseISignatures.Concat(AkariFight.PhaseIISignatures).Concat(AkariFight.PhaseIIISignatures));
-        static readonly HashSet<string> StyleMoves = new(AkariFight.StyleIds);
+        /// <summary>Her style moves and her fan arts (2026-12-21): designed moves of her kit with their own tells, cues and hanafubuki passes, not plain fan normals.</summary>
+        static readonly HashSet<string> StyleMoves = new(AkariFight.StyleIds.Concat(AkariFight.FanArtIds));
 
         sealed class Usage
         {
@@ -121,7 +122,7 @@ namespace Kage.Tests
         }
 
         static string Report(Usage u, string who) =>
-            $"phase {u.phase + 1} vs {who}: signatures {u.sig} ({u.SigPerMinute:0.0}/min, {u.sigsSeen.Count} kinds), style {u.style}, fan normals {u.normal}; kit share {u.KitShare:P0}\n   "
+            $"phase {u.phase + 1} vs {who}: signatures {u.sig} ({u.SigPerMinute:0.0}/min, {u.sigsSeen.Count} kinds), style and fan arts {u.style}, fan normals {u.normal}; kit share {u.KitShare:P0}\n   "
             + string.Join(", ", u.counts.OrderByDescending(kv => kv.Value).Select(kv => kv.Key.Replace("akari.", "") + " " + kv.Value));
 
         [Test]

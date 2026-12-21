@@ -37,7 +37,7 @@ namespace Kage
             var cleave = katana.cleave; cleave.id = "captain.cleave"; cleave.display = "Captain's Cleave";
             var rush = katana.shadowStep; rush.id = "captain.rush"; rush.display = "Captain's Rush";
             AbilityCatalog.Register(new AbilityDef { id = CleaveId, move = cleave, cooldownFrames = 150, range = new Vector2(0f, 1.6f), chance = 0.5f });
-            AbilityCatalog.Register(new AbilityDef { id = RushId, move = rush, cooldownFrames = 180, range = new Vector2(1.5f, 4f), chance = 0.6f });
+            AbilityCatalog.Register(new AbilityDef { id = RushId, move = rush, cooldownFrames = 180, range = new Vector2(1.5f, 3.1f), chance = 0.6f });
         }
 
         public static BossDef Boss() => new()

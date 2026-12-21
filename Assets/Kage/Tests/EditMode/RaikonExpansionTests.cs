@@ -75,9 +75,10 @@ namespace Kage.Tests
             CollectionAssert.IsSubsetOf(new[] { RaikonAscendant.SheatheCrossId, RaikonAscendant.TsubaPressId, RaikonAscendant.WhirlwindFeintId }, RaikonAscendant.Phase1);
             CollectionAssert.IsSubsetOf(new[] { RaikonAscendant.FulminationDragId, RaikonAscendant.ArcAnchorId, RaikonAscendant.GaleSeverId }, RaikonAscendant.Phase2Adds);
             CollectionAssert.IsSubsetOf(new[] { RaikonAscendant.TempestCageId, RaikonAscendant.ZenithGuillotineId, RaikonAscendant.MirageSeveranceId }, RaikonAscendant.Phase3Adds);
-            Assert.AreEqual(8, RaikonAscendant.Phase1.Length);
-            Assert.AreEqual(8, RaikonAscendant.Phase2Adds.Length);
-            Assert.AreEqual(7, RaikonAscendant.Phase3Adds.Length);
+            // the move set (RaikonAscendant.MoveSet.cs) adds one to phase 1, two to phase 2 and one to phase 3
+            Assert.AreEqual(9, RaikonAscendant.Phase1.Length);
+            Assert.AreEqual(10, RaikonAscendant.Phase2Adds.Length);
+            Assert.AreEqual(8, RaikonAscendant.Phase3Adds.Length);
             Assert.AreEqual(RaikonAscendant.ExpansionWeight, AbilityCatalog.Get(RaikonAscendant.SheatheCrossId).weight, 1e-5f, "featured over phase 1's older moves");
             Assert.AreEqual(RaikonAscendant.Phase2Weight * RaikonAscendant.ExpansionWeight, AbilityCatalog.Get(RaikonAscendant.ArcAnchorId).weight, 1e-5f);
             Assert.AreEqual(RaikonAscendant.Phase3Weight * RaikonAscendant.ExpansionWeight, AbilityCatalog.Get(RaikonAscendant.MirageSeveranceId).weight, 1e-5f);

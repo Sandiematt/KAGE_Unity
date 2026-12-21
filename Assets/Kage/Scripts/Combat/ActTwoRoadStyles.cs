@@ -145,11 +145,11 @@ namespace Kage
         public EchoMimicStyle()
         {
             Rule("a spent blow in reach: the dash cut", StyleResponse.Move(Btn.S, fwd: 1))
-                .Within(0f, 1.9f).When(v => Spent(v.Kage, 10)).Chance(0.65f).Cooldown(50).EveryFrame();
+                .Within(0f, KnifeRange).When(v => Spent(v.Kage, 10)).Chance(0.65f).Cooldown(50).EveryFrame();
             Rule("a spent blow or a retreat at range: the kunai", StyleResponse.Move(Btn.X, dy: -1))
                 .Within(KnifeRange, 7f).When(v => KunaiReady(v) && (Spent(v.Kage) || Withdrawing(v))).Chance(0.6f).Cooldown(70).EveryFrame();
             Rule("too close: back to knife range", StyleResponse.StepOut(16))
-                .Within(0f, 1.3f).When(v => !v.Kage.IsAttacking).Chance(0.55f).Cooldown(45);
+                .Within(0f, 1.3f).When(v => KunaiReady(v) && !v.Kage.IsAttacking).Chance(0.55f).Cooldown(45);
             Rule("a held guard: the throw", StyleResponse.Move(Btn.P, fwd: 1))
                 .Within(0f, 0.82f).When(Throwable).Chance(0.55f).Cooldown(70);
         }
@@ -207,9 +207,11 @@ namespace Kage
             Rule("a spent blow: the haymaker", StyleResponse.Move(Btn.S))
                 .Within(0f, 1.35f).When(v => Spent(v.Kage, 12)).Chance(0.7f).Cooldown(60).EveryFrame();
             Rule("his landing: the quake", StyleResponse.Move(Btn.S, dy: -1))
-                .Within(0f, 1.8f).When(v => !v.Kage.Grounded && v.Kage.state == FState.Air && v.Kage.LogicVelocity.y < 0f).Chance(0.45f).Cooldown(120).EveryFrame();
+                .Within(0f, 1.35f).When(v => !v.Kage.Grounded && v.Kage.state == FState.Air && v.Kage.LogicVelocity.y < 0f).Chance(0.45f).Cooldown(120).EveryFrame();
             Rule("a held guard: the grapple", StyleResponse.Move(Btn.S, fwd: 1))
-                .Within(0f, 1.1f).KageGuarding().Chance(0.6f).Cooldown(80);
+                .Within(0f, 1.1f).When(Throwable).Chance(0.6f).Cooldown(80);
+            Rule("a held guard outside grapple reach: hollow slam", StyleResponse.Ability(HollowHusk.SlamId))
+                .Within(0.95f, 1.5f).KageGuarding().Chance(0.55f).Cooldown(180);
             Rule("his posture failing: walk him down", StyleResponse.String(StyleStep.Walk(1, 10), StyleStep.Press(Btn.S)))
                 .Within(0.9f, 2.2f).KagePostureAtLeast(0.6f).Chance(0.5f).Cooldown(90);
         }

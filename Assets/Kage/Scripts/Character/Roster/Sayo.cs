@@ -20,7 +20,7 @@ namespace Kage
             d.bladeLength = KatanaVisual.KodachiLength;
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(SayoPalette.Mist, SayoPalette.Silver, SayoPalette.Hood);
-            d.abilities.AddRange(SayoAbilities.ExtraIds);
+            d.abilities.AddRange(SayoAbilities.AllExtraIds);
             ActTwoSubBossLadder.Sayo.Apply(d);
             SayoAbilities.Register();
             return d;
@@ -30,10 +30,11 @@ namespace Kage
         {
             SayoAbilities.Register();
             var b = BossDef.FromJs(Id);
-            foreach (var phase in b.phases)
+            for (int i = 0; i < b.phases.Count; i++)
             {
+                var phase = b.phases[i];
                 var ids = new System.Collections.Generic.List<string>(phase.abilities);
-                ids.AddRange(SayoAbilities.ExtraIds);
+                ids.AddRange(i >= 1 ? SayoAbilities.AllExtraIds : SayoAbilities.ExtraIds);
                 phase.abilities = ids.ToArray();
                 phase.onEnter = SubBossAura.EnterSayo;
             }

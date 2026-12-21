@@ -19,6 +19,8 @@ namespace Kage
     /// void-black sumi ink edged in censor gold.</item>
     /// <item><b>Thunder Redaction</b> (<c>kuroe.thunderRedaction</c>, Phase 2): taught by Raikon — Kuroe lifts the ink brush skyward to paint a
     /// tracking Censor Seal under Kage that locks and erupts with a sub-boss crimson-ink lightning bolt.</item>
+    /// <item>Quill Reversal checks close approaches. Margin Stroke reaches farther with a single level thrust.</item>
+    /// <item>Redacted adds Crossed Seal's bolt and wave, and Ink Undertow's two inward floor strikes.</item>
     /// </list>
     /// </summary>
     public static class KuroeAbilities
@@ -32,8 +34,10 @@ namespace Kage
 
         public const string QuillReversalId = "kuroe.quillReversal", CrossedSealId = "kuroe.crossedSeal";
         static MoveDef QuillReversalMove, CrossedSealMove;
+        public const string MarginStrokeId = "kuroe.marginStroke", InkUndertowId = "kuroe.inkUndertow";
+        static MoveDef MarginStrokeMove, InkUndertowMove;
 
-        public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId };
+        public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId, MarginStrokeId, InkUndertowId };
 
         // ---- effect cues (ADR-0007) ----
         public const string SealGlintCue = "VFX_Kage_KuroeSealGlint";
@@ -80,6 +84,8 @@ namespace Kage
             Reg(ThunderRedactionId, ThunderRedactionMove, 8.0f, 2.4f, 7.8f, 0.5f);
             Reg(QuillReversalId, QuillReversalMove, 5.8f, 0.45f, 1.65f, 0.38f);
             Reg(CrossedSealId, CrossedSealMove, 8.6f, 2.5f, 5.2f, 0.36f);
+            Reg(MarginStrokeId, MarginStrokeMove, 6.0f, 1.2f, 2.35f, 0.38f);
+            Reg(InkUndertowId, InkUndertowMove, 9.0f, 1.6f, 4.8f, 0.36f);
             Patterns();
         }
 
@@ -94,7 +100,9 @@ namespace Kage
             t.Chain(SumiBaraiId, BokusekiWaveId, SumiNidanId);
             t.Chain(BokusekiWaveId, ThunderRedactionId, SumiNidanId);
             t.Chain(SumiNidanId, QuillReversalId, ThunderRedactionId, SumiBaraiId);
-            t.Chain(QuillReversalId, BokusekiWaveId, SumiNidanId);
+            t.Chain(QuillReversalId, MarginStrokeId, BokusekiWaveId, SumiNidanId);
+            t.Chain(MarginStrokeId, InkUndertowId, BokusekiWaveId, SumiBaraiId);
+            t.Chain(InkUndertowId, MarginStrokeId, QuillReversalId);
             t.Chain(ThunderRedactionId, CrossedSealId, BokusekiWaveId);
             t.Chain(CrossedSealId, QuillReversalId, SumiBaraiId);
         }
@@ -147,6 +155,32 @@ namespace Kage
             SumiNidanMove = BuildSumiNidan(false);
             SumiNidanStormMove = BuildSumiNidan(true);
 
+            // A level nib and an extended pause distinguish this long thrust from Quill Reversal.
+            MarginStrokeMove = new MoveDef(MarginStrokeId, "Margin Stroke", 54)
+                .Key(8, Hold(GuardBody().Chest(12f), -0.12f, 1.12f, 2f), Ease.OutQuad)
+                .Key(19, Hold(GuardBody().Chest(14f), -0.18f, 1.1f, 2f))
+                .Key(24, Hold(Lunge(), 0.82f, 1.1f, 0f), Ease.OutExpo)
+                .Key(32, Hold(Lunge(), 0.76f, 1.08f, -4f))
+                .Key(54, Stance(), Ease.InOutQuad)
+                .Move(18, 25, 4.6f)
+                .Hit(22, 26, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.2f, 0.4f),
+                    stun: 20, hitstop: 7, radius: 0.14f)
+                .Cue(6, InkSoakCue).Cue(14, SealGlintCue).Cue(23, InkPunishCue)
+                .Fx(21, 27, FxKind.TrailBlade).Impulse(23, new Vector2(2.6f, 0f)).Sword();
+
+            // Draw the outer line first, then rake the ink back toward her feet. Neither mark tracks.
+            InkUndertowMove = new MoveDef(InkUndertowId, "Ink Undertow", 86)
+                .Key(8, Hold(GuardBody(), 0.1f, 1.74f, 108f), Ease.OutQuad)
+                .Key(14, Hold(Lunge(), 0.72f, 0.68f, -28f), Ease.InCubic)
+                .Key(28, Hold(Lunge(), 0.68f, 0.64f, -26f))
+                .Key(36, Hold(GuardBody().Chest(12f), 0.02f, 0.72f, -44f), Ease.OutExpo)
+                .Key(53, Hold(GuardBody(), 0.18f, 1.34f, 62f), Ease.InOutQuad)
+                .Key(86, Stance(), Ease.InOutQuad)
+                .Hazard(14, InkSparkLine, 3.9f).HazardAlso(36, InkSparkLine, 1.7f)
+                .Cue(5, InkSoakCue).Cue(14, InkArcDownCue).Cue(36, InkSweepCue)
+                .Fx(11, 16, FxKind.TrailBlade).Fx(31, 38, FxKind.TrailBlade)
+                .Impulse(36, new Vector2(-2f, 0.6f)).Sword();
+
             // A short pen thrust checks the approach. The low return stroke covers her step away.
             QuillReversalMove = new MoveDef(QuillReversalId, "Quill Reversal", 56)
                 .Key(10, Hold(GuardBody(), 0.16f, 1.16f, 12f))
@@ -157,10 +191,10 @@ namespace Kage
                 .Move(14, 18, 2.5f).Move(33, 42, -2.9f)
                 .Hit(16, 19, new[] { HitPoint.Blade }, Dmg(4), HitLevel.Mid, new Vector2(0.8f, 0f), radius: 0.12f)
                 .Hit(33, 37, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Low, new Vector2(2.1f, 0.3f), radius: 0.15f)
-                .Cue(7, SealGlintCue).Cue(17, InkArcUpCue).Cue(35, InkSweepCue)
+                .Cue(7, SealGlintCue).Cue(17, InkArcUpCue).Cue(25, InkSoakCue).Cue(35, InkSweepCue)
                 .Fx(15, 20, FxKind.TrailBlade).Fx(32, 38, FxKind.TrailBlade).Impulse(35, new Vector2(-1.6f, -0.6f)).Sword();
 
-            // The seal locks to the first position. The later horizontal stroke sends ink across the escape route.
+            // Like Thunder Redaction, the seal follows for 12 frames before locking. The wave covers the escape route.
             CrossedSealMove = new MoveDef(CrossedSealId, "Crossed Seal", 82)
                 .Key(10, Hold(GuardBody(), 0.18f, 1.76f, 85f))
                 .Key(18, Hold(Lunge(), 0.54f, 0.84f, -38f), Ease.InCubic)

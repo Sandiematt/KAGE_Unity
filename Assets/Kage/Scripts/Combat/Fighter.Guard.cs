@@ -115,6 +115,7 @@ namespace Kage
             AddPosture(info.dmg * t.blockPostureFactor * w.postureMul * info.PostureScale * PressureMul(info.attacker), true, info);   // a string of guarded blows weighs more (Fighter.Flow.cs)
             NoteDefended();                                                // a guard opens the weapon's riposte (Fighter.Style.cs)
             TurnAfterBlock(info);                                          // a blow from behind turns the guard round (Fighter.Counter.cs)
+            if (state == FState.Blockstun) BraceBlock(info);
             return true;
         }
     }

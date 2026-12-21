@@ -13,6 +13,18 @@ namespace Kage
     {
         enum StrikeKind { Blade, Fist, Kick, Hilt }
 
+        void PlayFootstep(B foot)
+        {
+            bool run = state == FState.Run;
+            bool heavy = Style?.heavyStep == true;
+            var step = FeelT.Footstep(run, heavy);
+            if (heavy && run) GameFeel.Shake(.025f);
+            CombatAudio?.Play(step.key, SfxKind.Land, step.volume,
+                (heavy ? 1f : 1.18f) + (foot == B.FootF ? .035f : 0f));
+            Vector2 at = new(rig.World(foot, Vector2.zero).x, rig.groundY);
+            Vfx.I?.Dust(at, step.dust, -_gaitDir * facing);
+        }
+
         static StrikeKind KindOf(HitPoint p) => p switch
         {
             HitPoint.Blade or HitPoint.BladeN => StrikeKind.Blade,

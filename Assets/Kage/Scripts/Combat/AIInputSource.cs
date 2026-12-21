@@ -37,8 +37,7 @@ namespace Kage
         {
             if (def == null) return;
             profile = AiProfiles.Get(def.aiProfile);
-            // Akari is authored in Unity and has no generated enemy row for TierOf.
-            _role = Rules.JsTables.AiRole(def.id == Akari.Id ? "boss" : Fighter.TierOf(def) switch
+            _role = Rules.JsTables.AiRole(Fighter.TierOf(def) switch
             {
                 CombatTier.Boss => "boss", CombatTier.Sub => "sub", _ => "regular"
             });

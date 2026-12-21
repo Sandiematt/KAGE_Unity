@@ -7,6 +7,8 @@ namespace Kage
     public static class UtsushiAbilities
     {
         public const string Blink = "stolenBlink", Fang = "stolenFang";
+        public const string Crescent = "utsushi.mirrorCrescent", Counter = "utsushi.borrowedCounter";
+        public const string CounterAnswer = "utsushi.reflectedCut";
         /// <summary>
         /// Its effects (docs/act2-subbosses-vfx.md, "Utsushi" and "Signature pass"): the blink's floor mark, the ghost and the mask it leaves, its arrival,
         /// Stolen Fang's glint and spotlight, and the stolen threads while Borrowed Cut copies.
@@ -15,7 +17,8 @@ namespace Kage
         public const string BlinkArriveCue = "VFX_Kage_StolenBlinkArrive", FangTellCue = "VFX_Kage_StolenFangTell";
         public const string Copy = "utsushi.borrowedCut", Echo = "utsushi.echoStep";
         public static readonly string[] Copies = { Copy, Echo };
-        static bool _registered;
+        public static readonly string[] ExtraIds = { Crescent, Counter };
+        static readonly HitPoint[] BothBlades = { HitPoint.Blade, HitPoint.BladeN };
 
         internal static MoveDef LastStrike(Fighter self)
         {
@@ -42,7 +45,6 @@ namespace Kage
         public static void Register()
         {
             RegisterCues();
-            if (_registered) return;
             var blink = JsTables.BossAbility(Blink);
             int hop = Frames(blink.Windup), cut = hop + 19;
             var step = new MoveDef(Blink, "Stolen Blink", cut + 18)
@@ -68,19 +70,62 @@ namespace Kage
                 .Fx(first - 3, first + 4, FxKind.TrailBlade).Fx(second - 3, second + 4, FxKind.TrailBladeN)
                 .Cue(1, FangTellCue, sound: false).Sword();
             AbilityCatalog.Register(Def(fang.Id, pair));
-            ActTwoSubBossLadder.Utsushi.Chain(Blink, Fang);
+
+            // Mirror Crescent (Phase 1 & 2): a crossing rising-and-falling twin arc that catches jumps and splits a held guard.
+            var crouchTell = Ready().Hip(-0.08f, -0.22f, 8f).Chest(10f)
+                .HandF(0.10f, 0.86f).Blade(-132f).HandN(0.14f, 0.96f).BladeN(-118f);
+            var risingArc = Ready().Chest(-10f).HandF(0.62f, 1.54f).Blade(52f)
+                .HandN(0.18f, 1.50f).BladeN(118f);
+            var fallingArc = Cross().HandF(0.14f, 0.92f).Blade(-110f)
+                .HandN(0.66f, 1.18f).BladeN(-36f);
+            var crescent = new MoveDef(Crescent, "Mirror Crescent", 53)
+                .Key(5, crouchTell, Ease.OutQuad).Key(15, crouchTell)
+                .Key(18, risingArc, Ease.OutExpo).Key(25, risingArc)
+                .Key(28, fallingArc, Ease.OutExpo).Key(32, fallingArc)
+                .Key(53, Ready(), Ease.InOutQuad)
+                .Move(13, 18, 3.6f).Move(24, 28, 2.8f)
+                .Hit(18, 21, new[] { HitPoint.Blade }, 4, HitLevel.Mid, new Vector2(0.6f, 2.2f), stun: 18)
+                .Hit(28, 31, new[] { HitPoint.BladeN }, 6, HitLevel.Overhead, new Vector2(1.3f, 0.4f), heavy: true, postureMul: 1.35f)
+                .Fx(15, 22, FxKind.TrailBlade).Fx(25, 32, FxKind.TrailBladeN)
+                .Cue(1, FangTellCue, sound: false).Sword();
+            Reg(Crescent, crescent, 4.2, 0f, 1.95f, 0.55f);
+
+            // Borrowed Counter (Phase 2): blades crossed before the mask; striking into it triggers Reflected Cut, waiting or throwing beats it.
+            var guardMask = Ready().Hip(-0.05f, -0.15f, 4f).Chest(8f)
+                .HandF(0.28f, 1.38f).Blade(132f).HandN(0.24f, 1.32f).BladeN(48f);
+            var dropOpen = Ready().Hip(-0.02f, -0.10f, 2f).Chest(2f)
+                .HandF(0.14f, 0.94f).Blade(-40f).HandN(0.10f, 0.90f).BladeN(-25f);
+            var reflected = new MoveDef(CounterAnswer, "Reflected Cut", 36)
+                .Key(4, crouchTell).Key(8, crouchTell)
+                .Key(13, Cross().HandN(0.68f, 1.28f).BladeN(-18f), Ease.OutExpo)
+                .Key(17, Cross()).Key(36, Ready(), Ease.InOutQuad)
+                .Move(6, 10, 2.0f)
+                .Hit(9, 15, BothBlades, 8, HitLevel.Mid, new Vector2(2.1f, 0.5f), heavy: true, knockdown: true, radius: 0.14f)
+                .Crit()
+                .Fx(7, 16, FxKind.TrailBlade).Fx(7, 16, FxKind.TrailBladeN)
+                .Cue(0, BlinkArriveCue, sound: false).Sword();
+            var counter = new MoveDef(Counter, "Borrowed Counter", 54)
+                .Key(5, guardMask, Ease.OutQuad).Key(32, guardMask)
+                .Key(40, dropOpen, Ease.OutQuad).Key(54, Ready(), Ease.InOutQuad)
+                .Cue(1, FangTellCue, sound: false).Sword();
+            counter.counterFrom = 6;
+            counter.counterTo = 32;
+            counter.counterFrontOnly = true;
+            counter.counterAnswer = reflected;
+            Reg(Counter, counter, 5.8, 0f, 1.85f, 0.45f);
+
+            ActTwoSubBossLadder.Utsushi.Chain(Blink, Crescent, Fang);
+            ActTwoSubBossLadder.Utsushi.Chain(Crescent, Fang, Blink);
+            ActTwoSubBossLadder.Utsushi.Chain(Fang, Blink, Crescent);
+
             var t = BossTuning.Current;
-            if (t.borrowedFace)
-            {
-                var copy = new MoveDef(Copy, "Borrowed Cut", t.copyWait)
-                    .Key(0, Ready()).Key(t.copyWait, Cross()).Cue(0, FangTellCue, sound: false);
-                var echo = new MoveDef(Echo, "Echo Step", t.echoWait)
-                    .Key(0, Cross()).Key(t.echoWait, Ready()).Move(0, t.echoWait, t.echoSpeed)
-                    .Cue(0, BlinkVanishCue, sound: false).Cue(t.echoWait, BlinkArriveCue, sound: false);
-                CopySlot(copy, t.copyCooldown, t.copyRange);
-                CopySlot(echo, t.echoCooldown, t.echoRange);
-            }
-            _registered = true;
+            var copy = new MoveDef(Copy, "Borrowed Cut", t.copyWait)
+                .Key(0, Ready()).Key(t.copyWait, Cross()).Cue(0, FangTellCue, sound: false);
+            var echo = new MoveDef(Echo, "Echo Step", t.echoWait)
+                .Key(0, Cross()).Key(t.echoWait, Ready()).Move(0, t.echoWait, t.echoSpeed)
+                .Cue(0, BlinkVanishCue, sound: false).Cue(t.echoWait, BlinkArriveCue, sound: false);
+            CopySlot(copy, t.copyCooldown, t.copyRange);
+            CopySlot(echo, t.echoCooldown, t.echoRange);
         }
 
         static void CopySlot(MoveDef tell, int cooldown, float range)
@@ -98,8 +143,9 @@ namespace Kage
                 return;
             }
             float gap = f.opponent.Pos.x - f.Pos.x, dir = Mathf.Sign(gap);
+            float maxClose = Mathf.Max(distance, Metres(360));
             float x = Mathf.Abs(gap) > Metres(260)
-                ? f.Pos.x + dir * Mathf.Min(distance, Mathf.Abs(gap) - Metres(110))
+                ? f.Pos.x + dir * Mathf.Min(maxClose, Mathf.Abs(gap) - Metres(155))
                 : f.opponent.Pos.x + dir * Metres(120);
             float margin = Metres(30);
             f.MarkedBlinkX = Mathf.Clamp(x, f.StageLeft + margin, f.StageRight - margin);

@@ -1,11 +1,11 @@
-"""Bake and verify KAGE's 175-key procedural bank (300 variants).
+"""Bake and verify KAGE's 177-key combat bank (305 variants).
 
     python -m pip install numpy scipy
     python Tools/sfx/combat/generate_all.py
 
 Set OUT_DIR to choose a different destination. Paths in the default bank are
 relative to the Unity project, independent of the current working directory.
-No recordings or Unity installation are needed.
+Melee impacts use the checked-in WAVs in takes/. No Unity installation is needed.
 """
 import os
 from pathlib import Path
@@ -135,7 +135,7 @@ def generate(out_dir=OUT_DIR):
                 print(f"{folder}/{name:<40} {duration:.4f} s  {channels} ch  {peak:.4f} dBFS  "
                       f"peak at {crest * 1000:.2f} ms")
                 total += 1
-    if (len(keys), total) != (175, 300):
+    if (len(keys), total) != (177, 305):
         raise ValueError(f"Incomplete manifest: {len(keys)} keys, {total} clips")
     print(f"Verified {total} WAVs for {len(keys)} keys in {len(BANK)} folders under {out_dir}")
 
