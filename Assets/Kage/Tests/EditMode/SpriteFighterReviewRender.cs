@@ -229,15 +229,7 @@ namespace Kage.Tests
                         _loop.StepHeadless();
                         if (f.move != move) break;
                         if (f.moveFrame < w.from || f.moveFrame > w.to) continue;
-                        Vector2 tip = w.points[0] switch
-                        {
-                            HitPoint.Blade => f.rig.World(B.Sword, f.BladeTipLocal),
-                            HitPoint.Hilt => f.rig.World(B.HandF, f.def.hiltLocal),
-                            HitPoint.Fist => f.rig.World(B.HandN, f.def.fistLocal),
-                            HitPoint.FistF => f.rig.World(B.HandF, f.def.BindLocal(B.Sword)),
-                            HitPoint.FootF => f.rig.World(B.FootF, f.def.footTipLocal),
-                            _ => f.rig.World(B.FootN, f.def.footTipLocal),
-                        } - f.Pos;
+                        Vector2 tip = SpriteFighterTests.Tip(f, w) - f.Pos;
                         if (tip.x * f.facing > far) { far = tip.x * f.facing; lands = tip; }
                         float reach = (f.Sprites.Contact.x - f.Pos.x) * f.facing;
                         if (reach > drawn) { drawn = reach; at = i; }
