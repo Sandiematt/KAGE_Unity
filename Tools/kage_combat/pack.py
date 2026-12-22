@@ -82,12 +82,8 @@ def stance_report(clip, drawings):
     return stance.off(who,clip['id'],found)
 
 
-def sheet(images):
-    """Shelf-pack the crops, tallest first. Returns the sheet and a rect per image from the bottom left."""
-    boxes = [even(im.getbbox()) for im in images]
-    crops = [im.crop(b) for im,b in zip(images,boxes)]
-    area = sum((c.width+GAP)*(c.height+GAP) for c in crops)
-    limit = min(WIDTH, max(max(c.width for c in crops)+2*GAP, int((area*1.1)**.5)))
+def shelves(crops, limit):
+    """Place the crops on shelves no wider than limit, tallest first. Returns their spots and the size of the page."""
     spots, x, y, shelf, wide = {}, GAP, GAP, 0, 0
     for i in sorted(range(len(crops)), key=lambda i:-crops[i].height):
         c = crops[i]
@@ -96,7 +92,16 @@ def sheet(images):
         spots[i] = x, y
         x, shelf = x+c.width+GAP, max(shelf,c.height)
         wide = max(wide,x)
-    width, height = wide, y+shelf+GAP
+    return spots, wide, y+shelf+GAP
+
+
+def sheet(images):
+    """Shelf-pack the crops at the width that wastes least. Returns the sheet and a rect per image from the bottom left."""
+    boxes = [even(im.getbbox()) for im in images]
+    crops = [im.crop(b) for im,b in zip(images,boxes)]
+    narrow = max(c.width for c in crops)+2*GAP
+    pages = [shelves(crops,limit) for limit in range(narrow,WIDTH+1,16)]
+    spots, width, height = min((p for p in pages if p[2]<=WIDTH), key=lambda p:(p[1]*p[2],max(p[1:])))
     page = Image.new('RGBA',(width,height))
     rects = []
     for i,c in enumerate(crops):

@@ -80,6 +80,7 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    | `slung_sample.py` | Weapon on the back or in the hands, bare fists, a giant on a wider canvas, a kneel |
    | `fans_sample.py` | A weapon in each hand, a closed robe with its obi, long hair, and a model of the character's own |
    | `bare_sample.py` | No weapon at all |
+   | `kuroe.py` | A costume of her own: a robe split over each leg, wide sleeves, a ponytail, and a staff that slides through the hands |
 
 2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
 3. **Look.** Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs`, `gear`, `soft` (torso, sleeves, sash, gown, or the older flat robe), `tails` (ponytails, scarves, cloak ties) and `locks`. `dye` maps Kage's paint names to the character's own. `head` also takes a `face` and a `hair` model, and `limbs` a `hand` model for an empty fist.
@@ -94,7 +95,7 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    - The packs have no launch and no get-up. Cut them together with a splice: `source` is a list of (time, FBX, source frame) and `frames` are times on it, 30 a second. Copy the Ironclad's: the backward death for the launch, then the character's own fall played backwards and a crouch-to-stand for the get-up.
    - `Launched` must end on the pose his `Death` has at about 72 % of its length. The game holds it in the air and goes on with the rest of `Death` as he lands. It gives the height, so the strip stays on the deck line (`ground='body'`).
    - `GetUp` must start on the last pose of `Death`, with the same `heel_drop` and `blade`, and settles into Idle.
-7. **Draft.** Render a few clips with `--character <Id> --draft <Clips>`, pack them and look at `Temp/<out>/proof.png` and `proof-faces.png`. Check his stance beside Kage, the silhouette, the grip, the far shoulder, grounded feet, and gaps or plates that cut through each other. Repeat until every clip is right.
+7. **Draft.** Unity empties `Temp` when it starts, so set `KAGE_OUT` to a folder elsewhere if you test in between. Render a few clips with `--character <Id> --draft <Clips>`, pack them and look at `Temp/<out>/proof.png` and `proof-faces.png`. Check his stance beside Kage, the silhouette, the grip, the far shoulder, grounded feet, and gaps or plates that cut through each other. Repeat until every clip is right.
 8. **Render** without `--draft`, a few clips at a time, pack, look again, then pack with `--export`. It prints INCOMPLETE and still exports when only `Launched`, `GetUp` or `Kneel` is missing. It stops when the set is broken.
 9. **Put him in the game.** No scene and no character data names a sprite set. The game loads `Assets/Kage/Resources/Sprites/<game id>.asset`, so a character is a sprite fighter as soon as that asset exists.
    - `python Tools/kage_test.py . SpriteSetBuilder build` imports the sheets and writes the asset of every folder under `Art/Sprites/Roster` whose manifest has a `character` (the `game` field). With the Editor open, Kage > Sprites > Build Roster does the same.
