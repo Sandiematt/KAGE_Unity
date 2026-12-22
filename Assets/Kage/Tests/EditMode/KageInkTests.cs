@@ -95,7 +95,7 @@ namespace Kage.Tests
         {
             var moves = kage.moves.All.ToList();
             if (kage.Style?.riposte != null) moves.Add(kage.Style.riposte);
-            return moves.Distinct().Where(m => m.id != Fighter.Mikazuki).ToList();       // the rage arts leave in SAN-172
+            return moves.Distinct().ToList();
         }
 
         static void Start(Fighter kage, Fighter foe, MoveDef move, float distance = 8f, float facing = 1f)
