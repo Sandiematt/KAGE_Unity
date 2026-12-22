@@ -418,7 +418,13 @@ def carried_at(spec, held, k):
 
 
 def place(held):
-    """Put a weapon in the hand at its aim, or on the bone it hangs from. Armour may have tipped it up to clear the deck."""
+    """Put a weapon in the hand at its aim, or on the bone it hangs from. Armour may have tipped it up to clear the deck.
+
+    A costume may instead set held.world, a world matrix, for a weapon that has left the hand (the Chainthrower's sickle).
+    """
+    if getattr(held,'world',None) is not None:
+        held.socket.matrix_world = held.world
+        return
     unit = rig.matrix_world.to_scale().x
     if held.at=='back':
         sling = held.spec['sling']
