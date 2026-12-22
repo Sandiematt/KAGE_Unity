@@ -68,10 +68,10 @@ CLIPS = {
     'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,2,5,8,12,16,19,22],
                      head='free', ground='body', stance_yaw=[48,45,40,34,26,16,6,-6], bend=dict(Hips=[-6,-14,-30,-46,-58,-40,-16,0]),
                      heel_drop=[0,0,0,0,0,6,12,18],
-                     blade=[12,-4,18,58,98,130,150,164]),
+                     blade=[12,-4,18,58,98,130,150,164], weapon_yaw=[20,30,26,14,0,0,0,0]),
     # Up from the last picture of Death: he sits up, gets a knee under him and rises into his stance with the hammer on his shoulder.
     'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,3,7,11,16,19,22,26,30,34,38],
-                  head='free', ground=['foot']*5+['body']*4+['foot']*2, heel_drop=[17,17,18,19,10,3,0,0,0,0,0], settle=True,
+                  head='free', ground=['foot']*3+['body']*6+['foot']*2, heel_drop=[17,17,18,19,10,3,0,0,0,0,0], settle=True,
                   blade=[172,172,168,152,134,134,142,146,138,104,58], weapon_yaw=[0,0,0,-6,-12,-16,-16,-16,-16,-10,4]),
 }
 

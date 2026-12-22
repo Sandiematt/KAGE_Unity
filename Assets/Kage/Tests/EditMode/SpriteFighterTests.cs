@@ -346,6 +346,8 @@ namespace Kage.Tests
         public void ALaunch_AFall_AndAGetUp_FallBackOnTheDeathClip()
         {
             var (loop, kage, foe) = Fight(OrderIronclad.Id);
+            // an incomplete set: SpriteClips.Missing names both clips
+            foe.DrawFrom(Altered(foe.Sprites.Set, m => m.clips = m.clips.Where(c => c.id != SpriteBridge.Launched && c.id != SpriteBridge.GetUp).ToArray()));
             foe.ReceiveHit(Blow(kage, foe, Launcher));
             Step(loop, 2);
             Assert.AreEqual(FState.Launched, foe.state);
@@ -393,7 +395,7 @@ namespace Kage.Tests
         public void LaunchedGetUpAndKneelClips_AreUsedWhenTheSetHasThem()
         {
             var (loop, kage, foe) = Fight(OrderIronclad.Id);
-            foe.DrawFrom(Altered(foe.Sprites.Set, m => m.clips = m.clips.Concat(new[] { SpriteBridge.Launched, SpriteBridge.GetUp, SpriteBridge.Kneel }.Select(id =>
+            foe.DrawFrom(Altered(foe.Sprites.Set, m => m.clips = m.clips.Concat(new[] { SpriteBridge.Launched, SpriteBridge.GetUp, SpriteBridge.Kneel }.Where(id => m.clips.All(c => c.id != id)).Select(id =>
             {
                 var copy = JsonUtility.FromJson<SpriteClip>(JsonUtility.ToJson(m.clips.First(c => c.id == SpriteClips.HitRecoil)));
                 copy.id = id;
