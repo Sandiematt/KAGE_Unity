@@ -7,7 +7,7 @@ using static Kage.Tests.ProfileAiTestKit;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The Order Runner in a fight (SAN-97): spawned from his catalog entry with the JS stats, the twin set and the agile
+    /// The Order Runner in a fight (SAN-97): spawned from his catalog entry with the JS stats, his own moves and the agile
     /// profile; a stretch resolves him to the real character; a scripted Kage defeats him; a bot fight against him ends in a
     /// knock-out without a softlock. Each fight is disposed before the next is built.
     /// </summary>
@@ -32,7 +32,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HeIsSpawnedFromCharacterDataWithTheTwinSetAndTheJsStats()
+        public void HeIsSpawnedWithHisOwnMovesTwinDaggersAndTheJsStats()
         {
             var foe = Duel().Ronin;
             Assert.AreEqual(Id, foe.FighterId);
@@ -41,6 +41,7 @@ namespace Kage.Tests
             Assert.AreEqual(0.85f, foe.DamageMul, 1e-6);
             Assert.AreEqual(1.12f, foe.SpeedMul, 1e-6);
             Assert.AreEqual("twin", foe.Family.id);
+            Assert.IsInstanceOf<OrderRunnerMoves>(foe.moves);
             Assert.AreEqual("shadow_daggers", foe.WeaponId);
             Assert.IsTrue(foe.rig.FamilyPartCount > 0, "the twin daggers are drawn");
             Assert.IsTrue(foe.rig.BaseSwordHidden, "no katana drawn over them");

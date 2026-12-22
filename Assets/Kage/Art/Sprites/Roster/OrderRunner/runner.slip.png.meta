@@ -1,0 +1,408 @@
+fileFormatVersion: 2
+guid: 51077dcee2a11f94a9a8bda247661054
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: runner.slip_00
+      rect:
+        serializedVersion: 2
+        x: 3184
+        y: 36
+        width: 392
+        height: 360
+      alignment: 9
+      pivot: {x: 0.48979592, y: 0.017222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32936cf6db6cc8a4782ae591fb4bd7d3
+      internalID: -2037748594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_01
+      rect:
+        serializedVersion: 2
+        x: 3580
+        y: 44
+        width: 404
+        height: 352
+      alignment: 9
+      pivot: {x: 0.46287128, y: 0.011931818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d686354e253ff564e8e8bfab5f3cdc7c
+      internalID: 1064089128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_02
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 20
+        width: 388
+        height: 376
+      alignment: 9
+      pivot: {x: 0.44072166, y: 0.016489362}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68abf1ee9ec3dc24ab429e939cc728ae
+      internalID: -1568582524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_03
+      rect:
+        serializedVersion: 2
+        x: 3988
+        y: 44
+        width: 384
+        height: 352
+      alignment: 9
+      pivot: {x: 0.4453125, y: 0.011931818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85afa031904454041ae1baee31e0c6b7
+      internalID: 494800639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_04
+      rect:
+        serializedVersion: 2
+        x: 4376
+        y: 48
+        width: 308
+        height: 348
+      alignment: 9
+      pivot: {x: 0.5, y: 0.017816093}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 851b41dbe8c33b245b45613ad5cd247d
+      internalID: 2119738514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 288
+        height: 392
+      alignment: 9
+      pivot: {x: 0.5347222, y: 0.013265306}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bca3d40c35c66a24595d18dcc121ecd7
+      internalID: 855334329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_06
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 12
+        width: 400
+        height: 384
+      alignment: 9
+      pivot: {x: 0.565, y: 0.0109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a26431ea731d9d4fb6c4a5cfc3465ef
+      internalID: -1032712912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_07
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 20
+        width: 468
+        height: 376
+      alignment: 9
+      pivot: {x: 0.517094, y: 0.013829787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f766c4c6f944f9e43b04848f4c3d07ef
+      internalID: -450301497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_08
+      rect:
+        serializedVersion: 2
+        x: 2256
+        y: 20
+        width: 468
+        height: 376
+      alignment: 9
+      pivot: {x: 0.5106838, y: 0.011170213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84513b400326b5b45bef5c2bc8ff788d
+      internalID: 1799097509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_09
+      rect:
+        serializedVersion: 2
+        x: 2728
+        y: 20
+        width: 452
+        height: 376
+      alignment: 9
+      pivot: {x: 0.5022124, y: 0.008510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 423efdea216f1a941ba056f129b1e535
+      internalID: -1758667103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_10
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 4
+        width: 316
+        height: 392
+      alignment: 9
+      pivot: {x: 0.5537975, y: 0.015816327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ea97c1978163994d803f08d15500f1a
+      internalID: -1467360107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: runner.slip_11
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 16
+        width: 368
+        height: 380
+      alignment: 9
+      pivot: {x: 0.42663044, y: 0.01368421}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5493c63fffc4ed4ab09cffe46c8dde0
+      internalID: 1496823539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 730167a21350a8144927b0f3d5b175dd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      runner.slip_00: -2037748594
+      runner.slip_01: 1064089128
+      runner.slip_02: -1568582524
+      runner.slip_03: 494800639
+      runner.slip_04: 2119738514
+      runner.slip_05: 855334329
+      runner.slip_06: -1032712912
+      runner.slip_07: -450301497
+      runner.slip_08: 1799097509
+      runner.slip_09: -1758667103
+      runner.slip_10: -1467360107
+      runner.slip_11: 1496823539
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
