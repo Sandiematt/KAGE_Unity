@@ -32,13 +32,15 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void She_fights_with_the_temple_staff_on_the_spear_set_and_the_defensive_profile()
+        public void She_fights_with_the_temple_staff_moves_of_her_own_and_the_defensive_profile()
         {
             var d = CharacterCatalog.Get(Id);
             Assert.AreEqual("temple_staff", d.weaponId);
             Assert.AreEqual(WeaponFamilies.Spear, d.family);
             Assert.AreEqual(WeaponFamilies.Spear, WeaponFamilies.FamilyIdOf(d.weaponId), "the JS weapon's family is the spear/staff set");
             Assert.AreEqual("defensive", d.aiProfile);
+            Assert.IsInstanceOf<KuroeMoves>(new MoveSets().For(d), "the spear family gives her only the weapon, the grip and the stance (SAN-183)");
+            Assert.AreEqual(Kuroe.FightRange, d.fightRange, "she stands where the brush reaches");
         }
 
         [Test]
@@ -68,7 +70,7 @@ namespace Kage.Tests
             Assert.IsFalse(b.phases[0].aggressive);
             Assert.AreEqual("Redacted", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.MarginStrokeId, KuroeAbilities.InkUndertowId }, b.phases[1].abilities);
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.InkUndertowId }, b.phases[1].abilities, "Margin Stroke is The Black Line's only");
             Assert.IsTrue(b.phases[1].aggressive, "phase two: the JS aggressive flag");
             Assert.IsNull(b.phases[1].aiProfile, "she stays on the defensive profile");
         }
@@ -115,7 +117,7 @@ namespace Kage.Tests
             var answer = m.counterAnswer;
             Assert.IsNotNull(answer, "the counter is answered by her own punish, not the katana's teleport");
             Assert.IsNotEmpty(answer.hits);
-            Assert.AreEqual(8, answer.hits[0].from, "the punish strikes 0.14 s after the blow");
+            Assert.AreEqual(11, answer.hits[0].from, "the JS 0.14 s (8 frames) is less than a player can answer, so the punish takes 11");
             Assert.IsTrue(answer.hits.All(h => h.level != HitLevel.Unblockable), "blockable (JS unb 0)");
             Assert.IsTrue(answer.hits.Any(h => h.knockdown), "it knocks down (JS kd)");
         }

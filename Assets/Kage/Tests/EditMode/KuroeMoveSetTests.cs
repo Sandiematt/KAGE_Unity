@@ -45,9 +45,9 @@ namespace Kage.Tests
             _boss.Phases.JumpTo(1);
         }
 
-        [TestCase(Kuroe.Id, KuroeAbilities.MarginStrokeId, false, 2.1f, 22, 26, 54, 6, HitLevel.Mid)]
-        [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, true, 3.9f, 36, 62, 86, 4, HitLevel.Mid)]
-        [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, true, 1.7f, 36, 62, 86, 4, HitLevel.Mid)]
+        [TestCase(Kuroe.Id, KuroeAbilities.MarginStrokeId, false, 2.1f, 22, 26, 58, 5, HitLevel.Mid)]
+        [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, true, 3.9f, 36, 63, 86, 4, HitLevel.Mid)]
+        [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, true, 1.7f, 36, 63, 86, 4, HitLevel.Mid)]
         [TestCase(Garan.Id, GaranAbilities.GateLiftId, false, 1.4f, 21, 27, 58, 7, HitLevel.Mid)]
         [TestCase(Garan.Id, GaranAbilities.IronReapId, true, 1.25f, 26, 31, 64, 8, HitLevel.Low)]
         public void Phase_slot_warns_hits_and_recovers(string id, string ability, bool late, float distance,

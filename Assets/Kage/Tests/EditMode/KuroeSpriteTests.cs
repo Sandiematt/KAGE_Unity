@@ -91,6 +91,22 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void HerDodge_IsATurnOfHerOwn_AndNoButtonThrowsWhatNoClipDraws()
+        {
+            _kuroe.StartMove(_kuroe.moves.roll);
+            Step(8);
+            Assert.AreEqual("Roll", _kuroe.Sprites.Clip.id, "not her run");
+
+            Place();
+            _kage.ResetForRound(-.35f, 1f);
+            _kuroe.ResetForRound(.35f, -1f);
+            foreach (var b in new[] { Btn.P, Btn.K, Btn.S, Btn.X })
+                for (int fwd = -1; fwd <= 1; fwd++)
+                    for (int dy = -1; dy <= 1; dy++)
+                        Assert.IsFalse(_kuroe.moves.Select(b, fwd, dy, false, _kuroe)?.isThrow ?? false, $"{b} {fwd} {dy}: the only clip that ever showed a throw of hers was her rising stroke");
+        }
+
+        [Test]
         public void HerScenes_StandHerWithHerBackTurned_AndOnOneKnee()
         {
             var body = _kuroe.Sprites.Body;

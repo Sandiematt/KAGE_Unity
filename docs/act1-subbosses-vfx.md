@@ -57,17 +57,35 @@ No auras, phase bursts, weapon trails or contact effects of their own. All four 
 
 ## 4. Martial Arts Move Tables (60 FPS Frames)
 
-### Kuroe, the Ink Censor (`KuroeAbilities.cs`)
-- **Phase 1 — The Black Line (100 %)**: `censure`, `kuroe.sumiNidan`, `kuroe.sumiBarai`, `kuroe.bokuseki` (Calm wind)
-- **Phase 2 — Redacted (50 %, aggressive)**: + `kuroe.thunderRedaction`, `sumiNidan` upgraded with a delayed floor line (`InkBreeze` wind)
+### Kuroe, the Ink Censor (`KuroeAbilities.cs`, `Combat/Foes/KuroeMoves.cs`)
 
-| Move | Martial Origin | Startup | Active | Total | Notes |
-|---|---|---|---|---|---|
-| `kuroe.censure` | Bōjutsu Cross Guard | f4 | Counter f4–45 → Punish f8–20 | 60 / 41 | Diagonal *Ichimonji* cut on punish |
-| `kuroe.sumiNidan` | Bōjutsu *Kesa-Uchi → Gyaku-Kesa* | f19 | f19–23 down · f34–38 rising | 62 | P2 lays `InkSparkLine` (22f telegraph) |
-| `kuroe.sumiBarai` | Bōjutsu *Ashibarai → Shōmen-Uchi* | f20 | f20–24 Low sweep → on contact `shomenDrop` f14–18 Overhead | 48 / 40 | Teaches low guard |
-| `kuroe.bokuseki` | Bleach Calligraphy Slash Wave | f24 | f24–28 cut + `kuroe.inkWave` projectile f25 | 54 | Mid-range sumi crescent wave |
-| `kuroe.thunderRedaction` | Raikon's *Skyfall* Lineage | — | Tracking `RedactionSeal` f2 (12f follow, 34f strike) | 62 | Phase 2 ranged call |
+Timed and measured from her drawings ([foe-move-sets.md](foe-move-sets.md), SAN-183). She stands about 1.75 m away (`CharacterDef.fightRange`), where the brush reaches Kage and most of his blows don't reach her.
+
+- **Phase 1, The Black Line (100 %)**: `censure`, `kuroe.sumiNidan`, `kuroe.sumiBarai`, `kuroe.bokuseki`, `kuroe.quillReversal`, `kuroe.marginStroke` (calm wind). Single measured strokes, each followed by a pause.
+- **Phase 2, Redacted (50 %, aggressive)**: `kuroe.thunderRedaction`, `kuroe.crossedSeal` and `kuroe.inkUndertow` in place of `kuroe.marginStroke`. `sumiNidan` and her overhead leave a floor line that bursts after 22 frames (`InkBreeze` wind). Her strokes run into each other and change height.
+
+| Ability | Martial origin | Live | Total | Notes |
+|---|---|---|---|---|
+| `kuroe.censure` | Bōjutsu Cross Guard | Counter f14–55, answer f11–15 | 70 / 46 | The staff planted, a palm held out. The answer is a level cut with a step in, a knockdown |
+| `kuroe.sumiNidan` | Bōjutsu *Kesa-Uchi → Gyaku-Kesa* | f19–23 across, f35–39 rising | 62 | Phase 2 lays `InkSparkLine` on f36 |
+| `kuroe.sumiBarai` | Bōjutsu *Ashibarai → Shōmen-Uchi* | f20–24 low, on contact `shomenDrop` f16–20 overhead | 50 / 46 | Teaches low guard |
+| `kuroe.bokuseki` | Calligraphy slash wave | f24–28 cut, `kuroe.inkWave` on f26 | 64 | One full turn, and the ink leaves the brush as it comes round |
+| `kuroe.quillReversal` | Bōjutsu thrust and return | f16–19 thrust, f33–37 low | 60 | Her answer to a Kage who comes close |
+| `kuroe.marginStroke` | Bōjutsu *Tsuki* | f22–26 thrust | 58 | Phase 1. Reaches 2.7 m |
+| `kuroe.thunderRedaction` | Raikon's *Skyfall* lineage | `RedactionSeal` f17, bursts with the slam on f52 | 78 | Phase 2. Follows for 12 frames, then stands for 22 |
+| `kuroe.crossedSeal` | The same, crossed with the wave | Seal f18, `kuroe.inkWave` f49 | 82 | Phase 2. The wave covers the way out |
+| `kuroe.inkUndertow` | Sumi-e floor line | Lines f14 (3.9 m) and f37 (1.7 m), each bursts 22 frames later | 86 | Phase 2. Neither mark follows him |
+
+| Normal move | Button | Live | Total | Notes |
+|---|---|---|---|---|
+| `kuroe.nib` Nib Check | P | f11–14 high | 32 | Quick thrust at the face |
+| `kuroe.strike` Strike Through | S | f16–20 mid | 46 | Level cut from far behind her |
+| `kuroe.dots` Two Dots | S or K + down | f13–16 low, f26–30 high | 52 | Shins, a beat, throat |
+| `kuroe.blot` Blot Out | P + back or down | f26–30 overhead | 64 | Phase 2: `kuroe.blot.wet`, whose ink runs on along the floor |
+| `kuroe.wheel` Clean Margin | K + forward | f20–24 mid | 58 | One full turn that throws Kage back |
+| `kuroe.line` Long Line | S + forward | f19–23 mid | 52 | The lunge |
+| `kuroe.boot` Dismissal | K, or P + forward | f12–15 mid | 36 | Shoves a guard |
+| `kuroe.flourish` Flourish | S + up | f15–20, launches | 48 | Against a jump |
 
 ### Garan, the Stormbroken (`GaranAbilities.cs`)
 - **Phase 1 — Thunderstruck (100 %)**: `stormFist`, `garanTsuppari`, `garan.clinch`, `garan.gedanCombo`, `garan.shikoStomp`
@@ -169,7 +187,7 @@ Each kit's abilities string into follow-ups through `AbilityDef.chain`. The AI t
 
 | Boss | Strings |
 |---|---|
-| Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Thunder Redaction (P2) / Sumi Barai · Thunder Redaction → Bokuseki |
+| Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Quill Reversal / Thunder Redaction (P2) / Sumi Barai · Quill Reversal → Margin Stroke (P1) / Bokuseki / Sumi Nidan · Margin Stroke → Bokuseki / Sumi Barai · Ink Undertow → Crossed Seal / Quill Reversal · Thunder Redaction → Crossed Seal / Bokuseki · Crossed Seal → Quill Reversal / Sumi Barai |
 | Garan | Gedan combo → Shiko Stomp / Tsuppari · Tsuppari → Clinch (into a guard) / Storm Fist · Shiko Stomp → Broken Palm (P2) / Storm Fist · Storm Fist → Charge (P2) / Gedan combo · Broken Palm → Charge / Tsuppari |
 | Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Kasumi Mai / Rain Gust · Kocho → Kasumi Mai / Lightning Cut |
 | Shiden | Maki-Otoshi → Suriage sweep / Vanguard Break · Suriage → Raijin Lance (P2) / Charging Thrust / Maki-Otoshi · Vanguard Break → Maki-Otoshi / Raijin Lance · Raijin Lance → Charging Thrust / Maki-Otoshi · Charging Thrust → Suriage / Maki-Otoshi |

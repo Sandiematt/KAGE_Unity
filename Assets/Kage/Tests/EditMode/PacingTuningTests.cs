@@ -147,7 +147,9 @@ namespace Kage.Tests
         // signature still hashes to the old 2a584aebe1302153. Utsushi's two new lines are in the utsushi list above.
         // SAN-172 (2026-12-22) removes the rage arts, so Mumei's katana|mikazuki| line only; with it put back the signature still hashes to the old
         // be1026dc1a4f1fb5.
-        const string DamageHash = "3be85a6f1d0e7936";
+        // SAN-183 (2026-12-22) retimes Kuroe from her drawings. Her eight lines are listed below instead of hashed, as a sub-boss who gets moves of
+        // his own will have his; with her old eight put back the signature still hashes to the old 3be85a6f1d0e7936.
+        const string DamageHash = "01f8e7e61fe0fa74";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
@@ -181,7 +183,19 @@ namespace Kage.Tests
                 "ability:akari.nightParade|akari.nightParade|26-30:3,35-39:3,62-67:8",
                 "ability:akari.silkReversal|akari.silkReversal|19-24:4,40-45:9",
             }, fans);
-            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans));
+            var kuroe = lines.Where(line => line.StartsWith("ability:kuroe.")).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:kuroe.bokuseki|kuroe.bokuseki|24-28:5",
+                "ability:kuroe.crossedSeal|kuroe.crossedSeal|",
+                "ability:kuroe.inkUndertow|kuroe.inkUndertow|",
+                "ability:kuroe.marginStroke|kuroe.marginStroke|22-26:5",
+                "ability:kuroe.quillReversal|kuroe.quillReversal|16-19:3,33-37:4",
+                "ability:kuroe.sumiBarai|kuroe.sumiBarai|20-24:4",
+                "ability:kuroe.sumiNidan|kuroe.sumiNidan|19-23:4,35-39:5",
+                "ability:kuroe.thunderRedaction|kuroe.thunderRedaction|",
+            }, kuroe);
+            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

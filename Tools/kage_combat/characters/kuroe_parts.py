@@ -432,6 +432,8 @@ class KuroeCostume(ArmorCostume):
                         x, y = x0+(x1-x0)*t, y0+(y1-y0)*t
                 t = min(1,max(0,h/9))
                 return x*t*.8, y*(.35+.4*t)
+            # Over a knee that is bent far forward the cloth falls in towards the shin, or its front hangs like a box.
+            fall = .16+.3*min(1,max(0,(joints[1][0]-7)/9))
             angles = [turned(i) for i in range(COLUMNS)]
             rows = []
             for j in range(ROWS+1):
@@ -443,7 +445,7 @@ class KuroeCostume(ArmorCostume):
                 for a in angles:
                     u, v = cos(a), sin(a)
                     base = wide*deep/sqrt((deep*v)**2+(wide*u)**2)
-                    push = max((x-cx)*u+(y-cy)*v+r-((h-d)*.16 if h>d else (d-h)*1.1) for x,y,d,r in samples)
+                    push = max((x-cx)*u+(y-cy)*v+r-((h-d)*fall if h>d else (d-h)*1.1) for x,y,d,r in samples)
                     reach.append(max(base,push) if j>1 else base+(max(base,push)-base)*.5*j)
                 reach = [max(reach[i],(reach[max(0,i-1)]+reach[min(COLUMNS-1,i+1)])/2) for i in range(COLUMNS)]
                 ring = []
@@ -565,6 +567,13 @@ class KuroeCostume(ArmorCostume):
                 return 'plum' if column in (0,COLUMNS-2,COLUMNS-1) or row>=ROWS-1 else 'robe'
             solid = Solid()
             solid.loft(rings,tone)
+            # A loft closes its ends with one face each, stretched across the whole fold: it shows as dark specks at the hem. Quads round the rim instead.
+            del solid.faces[-2:], solid.colors[-2:]
+            for end,paint in ((0,'plumdark'),(ROWS*2*COLUMNS,'plum')):
+                for i in range(COLUMNS-1):
+                    face = (end+i,end+i+1,end+2*COLUMNS-2-i,end+2*COLUMNS-1-i)
+                    solid.faces.append(face if end else face[::-1])
+                    solid.colors.append(paint)
             self.articulated(side+' robe','Hips',solid)
             for i in (5,10,15,19):
                 self.crease(f'{side} crease {i}',[(sheet[i-1][j],sheet[i][j],sheet[i+1][j]) for j in range(3,ROWS-1)],hip,down,'robedark')

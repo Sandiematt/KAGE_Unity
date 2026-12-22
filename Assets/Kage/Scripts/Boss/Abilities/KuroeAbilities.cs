@@ -21,7 +21,8 @@ namespace Kage
     /// <item>Quill Reversal checks close approaches. Margin Stroke reaches farther with a single level thrust.</item>
     /// <item>Redacted adds Crossed Seal's bolt and wave, and Ink Undertow's two inward floor strikes.</item>
     /// </list>
-    /// Her cues only sound; her hazards and projectile show plain shapes (SAN-173).
+    /// Every blow and cast is timed and measured from its drawing (SAN-183, docs/foe-move-sets.md): the ink leaves the brush on the frame the
+    /// picture lets it go. Her cues only sound; her hazards and projectile show plain shapes (SAN-173).
     /// </summary>
     public static class KuroeAbilities
     {
@@ -61,7 +62,9 @@ namespace Kage
         };
 
         const int CounterAnswerDamage = 12;
-        const int RaiseFrames = 4;
+        // Her clip has two drawings before the staff stands, six of her holding it and two after, and shows each for as long. So the raise and the
+        // drop are a third of the JS stance each.
+        const int RaiseFrames = 14;
         const int DropFrames = 14;
 
         public static MoveDef SumiNidanMove, SumiNidanStormMove, SumiBaraiMove, ShomenDropMove, BokusekiMove, ThunderRedactionMove;
@@ -81,11 +84,12 @@ namespace Kage
             nidan.move.variantFor = f => PhaseOf(f) >= 1 ? SumiNidanStormMove : null;
             Reg(SumiBaraiId, SumiBaraiMove, 6.5f, 0.7f, 2.05f, 0.4f);
             Reg(BokusekiWaveId, BokusekiMove, 6.5f, 2.25f, 6.6f, 0.5f);
-            Reg(ThunderRedactionId, ThunderRedactionMove, 8.0f, 2.4f, 7.8f, 0.5f);
+            // The casts only "Redacted" has come up more often than the strokes she had before
+            Reg(ThunderRedactionId, ThunderRedactionMove, 8.0f, 1.7f, 7.8f, 0.5f).weight = 1.6f;
             Reg(QuillReversalId, QuillReversalMove, 5.8f, 0.45f, 1.65f, 0.38f);
-            Reg(CrossedSealId, CrossedSealMove, 8.6f, 2.5f, 5.2f, 0.36f);
+            Reg(CrossedSealId, CrossedSealMove, 8.6f, 1.9f, 5.2f, 0.42f).weight = 1.6f;
             Reg(MarginStrokeId, MarginStrokeMove, 6.0f, 1.2f, 2.35f, 0.38f);
-            Reg(InkUndertowId, InkUndertowMove, 9.0f, 1.6f, 4.8f, 0.36f);
+            Reg(InkUndertowId, InkUndertowMove, 9.0f, 1.6f, 4.8f, 0.42f).weight = 1.6f;
             Patterns();
         }
 
@@ -101,8 +105,8 @@ namespace Kage
             t.Chain(BokusekiWaveId, ThunderRedactionId, SumiNidanId);
             t.Chain(SumiNidanId, QuillReversalId, ThunderRedactionId, SumiBaraiId);
             t.Chain(QuillReversalId, MarginStrokeId, BokusekiWaveId, SumiNidanId);
-            t.Chain(MarginStrokeId, InkUndertowId, BokusekiWaveId, SumiBaraiId);
-            t.Chain(InkUndertowId, MarginStrokeId, QuillReversalId);
+            t.Chain(MarginStrokeId, BokusekiWaveId, SumiBaraiId);
+            t.Chain(InkUndertowId, CrossedSealId, QuillReversalId);
             t.Chain(ThunderRedactionId, CrossedSealId, BokusekiWaveId);
             t.Chain(CrossedSealId, QuillReversalId, SumiBaraiId);
         }
@@ -156,129 +160,157 @@ namespace Kage
             SumiNidanMove = BuildSumiNidan(false);
             SumiNidanStormMove = BuildSumiNidan(true);
 
-            // A level nib and an extended pause distinguish this long thrust from Quill Reversal.
-            MarginStrokeMove = new MoveDef(MarginStrokeId, "Margin Stroke", 54)
-                .Key(8, Hold(GuardBody().Chest(12f), -0.12f, 1.12f, 2f), Ease.OutQuad)
-                .Key(19, Hold(GuardBody().Chest(14f), -0.18f, 1.1f, 2f))
-                .Key(24, Hold(Lunge(), 0.82f, 1.1f, 0f), Ease.OutExpo)
-                .Key(32, Hold(Lunge(), 0.76f, 1.08f, -4f))
-                .Key(54, Stance(), Ease.InOutQuad)
-                .Move(18, 25, 4.6f)
-                .Hit(22, 26, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.2f, 0.4f),
-                    stun: 20, hitstop: 7, radius: 0.14f)
-                .Cue(6, InkSoakCue).Cue(14, SealGlintCue).Cue(23, InkPunishCue)
+            // Coiled at the hip with a glint, far longer than the Long Line of her normal moves, then the same deep thrust.
+            MarginStrokeMove = new MoveDef(MarginStrokeId, "Margin Stroke", 58)
+                .Key(8, Hold(GuardBody().Chest(8f), -0.24f, 0.94f, 3f), Ease.OutQuad)
+                .Key(20, Hold(GuardBody().Chest(8f), -0.28f, 0.94f, 3f))
+                .Key(23, KuroeMoves.Lunge(0.64f, 0.95f, 3f), Ease.OutExpo)
+                .Key(28, KuroeMoves.Lunge(0.66f, 0.94f, 2f))
+                .Key(36, KuroeMoves.Lunge(0.62f, 0.94f, 2f))
+                .Key(58, Stance(), Ease.InOutQuad)
+                .Travel(18, 23, 0.56f).Travel(36, 50, -0.46f)
+                .Hit(22, 26, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Mid, new Vector2(3.2f, 0.4f),
+                    stun: 20, hitstop: 7, radius: 0.10f)
+                .Vector(StrikeVector.Thrust)
+                .Cue(6, InkSoakCue).Cue(13, SealGlintCue).Cue(23, InkPunishCue)
                 .Fx(21, 27, FxKind.TrailBlade).Impulse(23, new Vector2(2.6f, 0f)).Sword();
 
             // Draw the outer line first, then rake the ink back toward her feet. Neither mark tracks.
             InkUndertowMove = new MoveDef(InkUndertowId, "Ink Undertow", 86)
                 .Key(8, Hold(GuardBody(), 0.1f, 1.74f, 108f), Ease.OutQuad)
-                .Key(14, Hold(Lunge(), 0.72f, 0.68f, -28f), Ease.InCubic)
-                .Key(28, Hold(Lunge(), 0.68f, 0.64f, -26f))
-                .Key(36, Hold(GuardBody().Chest(12f), 0.02f, 0.72f, -44f), Ease.OutExpo)
-                .Key(53, Hold(GuardBody(), 0.18f, 1.34f, 62f), Ease.InOutQuad)
+                .Key(13, Hold(Lunge(0.12f, -0.34f), 0.52f, 0.62f, -14f), Ease.InCubic)
+                .Key(30, Hold(Lunge(0.12f, -0.34f), 0.50f, 0.62f, -14f))
+                .Key(37, Hold(GuardBody(), -0.02f, 1.18f, -32f), Ease.OutExpo)
+                .Key(53, Hold(GuardBody(), 0.18f, 1.10f, 24f), Ease.InOutQuad)
                 .Key(86, Stance(), Ease.InOutQuad)
-                .Hazard(14, InkSparkLine, 3.9f).HazardAlso(36, InkSparkLine, 1.7f)
-                .Cue(5, InkSoakCue).Cue(14, InkArcDownCue).Cue(36, InkSweepCue)
+                .Travel(3, 12, 0.30f).Travel(28, 37, -0.28f)
+                .Hazard(14, InkSparkLine, 3.9f).HazardAlso(37, InkSparkLine, 1.7f)
+                .Cue(5, InkSoakCue).Cue(14, InkArcDownCue).Cue(37, InkSweepCue)
                 .Fx(11, 16, FxKind.TrailBlade).Fx(31, 38, FxKind.TrailBlade)
-                .Impulse(36, new Vector2(-2f, 0.6f)).Sword();
+                .Impulse(37, new Vector2(-2f, 0.6f)).Sword();
 
-            // A short pen thrust checks the approach. The low return stroke covers her step away.
-            QuillReversalMove = new MoveDef(QuillReversalId, "Quill Reversal", 56)
-                .Key(10, Hold(GuardBody(), 0.16f, 1.16f, 12f))
-                .Key(17, Hold(Lunge(), 0.76f, 1.12f, 4f), Ease.OutExpo)
-                .Key(28, Hold(GuardBody().Hip(-0.06f, -0.28f, 6f), 0.14f, 0.84f, 112f), Ease.InOutQuad)
-                .Key(35, Hold(GuardBody().Chest(-24f), 0.56f, 0.65f, -22f), Ease.InCubic)
-                .Key(56, Stance(), Ease.InOutQuad)
-                .Move(14, 18, 2.5f).Move(33, 42, -2.9f)
-                .Hit(16, 19, new[] { HitPoint.Blade }, Dmg(4), HitLevel.Mid, new Vector2(0.8f, 0f), radius: 0.12f)
-                .Hit(33, 37, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Low, new Vector2(2.1f, 0.3f), radius: 0.15f)
-                .Cue(7, SealGlintCue).Cue(17, InkArcUpCue).Cue(25, InkSoakCue).Cue(35, InkSweepCue)
-                .Fx(15, 20, FxKind.TrailBlade).Fx(32, 38, FxKind.TrailBlade).Impulse(35, new Vector2(-1.6f, -0.6f)).Sword();
+            // A thrust checks the approach, the staff wheels over her head, and a low stroke takes the legs of whoever stood up to it.
+            QuillReversalMove = new MoveDef(QuillReversalId, "Quill Reversal", 60)
+                .Key(7, Hold(GuardBody(), -0.18f, 0.96f, 4f), Ease.OutQuad)
+                .Key(14, Hold(GuardBody(), -0.20f, 0.96f, 4f))
+                .Key(17, KuroeMoves.Lunge(0.46f, 0.98f, 4f), Ease.OutExpo)
+                .Key(21, KuroeMoves.Lunge(0.46f, 0.98f, 4f))
+                .Key(27, Hold(GuardBody(), 0.04f, 1.60f, 104f), Ease.InOutQuad)
+                .Key(31, Hold(GuardBody().Hip(-0.02f, -0.24f, 4f), -0.10f, 1.40f, 160f))
+                .Key(34, Hold(P().Hip(0.10f, -0.36f, -8f).Chest(-32f).Head(18f).Feet(0.42f, -0.32f), 0.58f, 0.62f, -18f), Ease.OutExpo)
+                .Key(42, Hold(P().Hip(0.08f, -0.34f, -8f).Chest(-28f).Head(16f).Feet(0.40f, -0.32f), 0.40f, 0.70f, -18f))
+                .Key(60, Stance(), Ease.InOutQuad)
+                .Travel(12, 17, 0.47f).Travel(42, 54, -0.30f)
+                .Hit(16, 19, new[] { HitPoint.Blade }, Dmg(4), HitLevel.Mid, new Vector2(0.8f, 0f), radius: 0.10f)
+                .Vector(StrikeVector.Thrust)
+                .Hit(33, 37, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Low, new Vector2(2.1f, 0.3f), radius: 0.12f)
+                .Vector(StrikeVector.Low)
+                .Cue(7, SealGlintCue).Cue(17, InkArcUpCue).Cue(25, InkSoakCue).Cue(34, InkSweepCue)
+                .Fx(15, 20, FxKind.TrailBlade).Fx(32, 38, FxKind.TrailBlade).Impulse(34, new Vector2(-1.6f, -0.6f)).Sword();
 
             // Like Thunder Redaction, the seal follows for 12 frames before locking. The wave covers the escape route.
             CrossedSealMove = new MoveDef(CrossedSealId, "Crossed Seal", 82)
-                .Key(10, Hold(GuardBody(), 0.18f, 1.76f, 85f))
-                .Key(18, Hold(Lunge(), 0.54f, 0.84f, -38f), Ease.InCubic)
-                .Key(40, Hold(GuardBody(), -0.18f, 1.18f, 158f), Ease.InOutQuad)
-                .Key(50, Hold(Lunge(), 0.68f, 1.08f, 6f), Ease.OutExpo)
+                .Key(10, Hold(GuardBody(), 0.18f, 1.70f, 85f))
+                .Key(18, Hold(Lunge(0.12f, -0.34f), 0.42f, 0.66f, -18f), Ease.InCubic)
+                .Key(26, Hold(Lunge(0.12f, -0.34f), 0.42f, 0.66f, -18f))
+                .Key(40, Hold(GuardBody(), -0.18f, 1.40f, 142f), Ease.InOutQuad)
+                .Key(48, KuroeMoves.Lunge(0.30f, 1.10f, 10f), Ease.OutExpo)
+                .Key(58, KuroeMoves.Lunge(0.30f, 1.10f, 8f))
                 .Key(82, Stance(), Ease.InOutQuad)
-                .HazardOnTarget(16, RedactionSeal)
-                .Throw(50, InkWave, new Vector2(0.7f, 1.05f))
-                .Cue(7, SealGlintCue).Cue(40, InkSoakCue).Cue(50, InkArcUpCue)
-                .Fx(47, 53, FxKind.TrailBlade).Impulse(50, new Vector2(2.2f, 0.4f)).Sword();
+                .HazardOnTarget(18, RedactionSeal)
+                .Throw(49, InkWave, new Vector2(1.7f, 1.25f))
+                .Cue(7, SealGlintCue).Cue(40, InkSoakCue).Cue(49, InkArcUpCue)
+                .Fx(47, 53, FxKind.TrailBlade).Impulse(49, new Vector2(2.2f, 0.4f)).Sword();
 
             // Sumi Barai → Shōmen Drop: Bōjutsu low brush sweep that chains on contact into an overhead calligraphy smash
-            ShomenDropMove = new MoveDef("kuroe.shomenDrop", "Shōmen Ink Smash", 40)
-                .Key(8, Hold(P().Hip(-0.02f, -0.06f, 6f).Chest(14f).Head(-10f).Feet(0.28f, -0.3f), 0.08f, 1.82f, 108f), Ease.OutQuad)
-                .Key(15, Hold(P().Hip(0.14f, -0.34f, -12f).Chest(-38f).Head(20f).Feet(0.46f, -0.32f), 0.68f, 0.72f, -32f), Ease.InCubic)
-                .Key(22, Hold(P().Hip(0.14f, -0.35f, -12f).Chest(-36f).Head(18f).Feet(0.46f, -0.32f), 0.66f, 0.74f, -34f))
-                .Key(40, Stance(), Ease.InOutQuad)
-                .Move(10, 15, 2.2f)
-                .Hit(14, 18, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Overhead, new Vector2(2.8f, 2.2f), stun: 24, hitstop: 8, shake: 0.28f, knockdown: true, heavy: true, radius: 0.14f)
-                .Cue(4, SealGlintCue).Cue(15, InkSlamCue)
-                .Fx(13, 19, FxKind.TrailBlade).Fx(15, 15, FxKind.Dust)
-                .Impulse(15, new Vector2(2.4f, -2.0f))
+            ShomenDropMove = new MoveDef("kuroe.shomenDrop", "Shōmen Ink Smash", 46)
+                .Key(8, KuroeMoves.Raised(), Ease.OutQuad)
+                .Key(14, KuroeMoves.Raised())
+                .Key(17, KuroeMoves.Smashed(), Ease.InCubic)
+                .Key(18, KuroeMoves.Smashed())
+                .Key(20, KuroeMoves.Pressed(), Ease.InCubic)
+                .Key(28, KuroeMoves.Pressed())
+                .Key(46, Stance(), Ease.InOutQuad)
+                .Travel(8, 17, 0.43f).Travel(28, 40, -0.40f)
+                .Hit(16, 20, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Overhead, new Vector2(2.8f, 2.2f), stun: 24, hitstop: 8, shake: 0.28f, knockdown: true, heavy: true, radius: 0.12f)
+                .Vector(StrikeVector.HighOverhead)
+                .Cue(4, SealGlintCue).Cue(17, InkSlamCue)
+                .Fx(15, 21, FxKind.TrailBlade).Fx(17, 17, FxKind.Dust)
+                .Impulse(17, new Vector2(2.4f, -2.0f))
                 .Sword();
 
-            SumiBaraiMove = new MoveDef(SumiBaraiId, "Sumi Barai", 48)
-                .Key(10, Hold(P().Hip(-0.06f, -0.36f, 2f).Chest(-22f).Head(14f).FootN(0.26f, 0.13f).FootF(-0.3f, 0.15f, -25f), -0.08f, 0.72f, 174f), Ease.OutQuad)
-                .Key(19, Hold(P().Hip(-0.08f, -0.38f, 4f).Chest(-24f).Head(16f).FootN(0.26f, 0.13f).FootF(-0.3f, 0.15f, -25f), -0.12f, 0.68f, 176f))
-                .Key(23, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-30f).Head(18f).FootN(0.38f, 0.13f).FootF(-0.3f, 0.15f, -25f), 0.62f, 0.56f, 4f), Ease.OutExpo)
-                .Key(29, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-30f).Head(18f).FootN(0.38f, 0.13f).FootF(-0.3f, 0.15f, -25f), 0.58f, 0.58f, 6f))
-                .Key(48, Stance(), Ease.InOutQuad)
-                .Move(17, 23, 3.2f)
-                .Hit(20, 24, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Low, new Vector2(1.1f, 0f), stun: 22, hitstop: 6, shake: 0.16f, radius: 0.16f)
+            // A turn on the leading foot, then the brush goes round at the ankles
+            SumiBaraiMove = new MoveDef(SumiBaraiId, "Sumi Barai", 50)
+                .Key(8, Hold(P().Hip(-0.04f, -0.20f, 6f).Chest(-6f).Head(6f).Feet(0.28f, -0.32f), -0.16f, 1.16f, -166f), Ease.OutQuad)
+                .Key(18, Hold(P().Hip(-0.04f, -0.24f, 6f).Chest(-10f).Head(8f).Feet(0.28f, -0.32f), -0.18f, 1.10f, -166f))
+                .Key(21, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-34f).Head(19f).Feet(0.42f, -0.32f), 0.53f, 0.69f, -17f), Ease.OutExpo)
+                .Key(27, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-32f).Head(18f).Feet(0.42f, -0.32f), 0.44f, 0.72f, -16f))
+                .Key(50, Stance(), Ease.InOutQuad)
+                .Travel(6, 19, 0.27f).Travel(30, 44, -0.30f)
+                .Hit(20, 24, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Low, new Vector2(1.1f, 0f), stun: 22, hitstop: 6, shake: 0.16f, radius: 0.13f)
+                .Vector(StrikeVector.Low)
                 .Cue(8, SealGlintCue).Cue(21, InkSweepCue)
                 .Fx(19, 25, FxKind.TrailBlade)
                 .Impulse(21, new Vector2(2.0f, -0.6f))
                 .Sword();
             SumiBaraiMove.onContact = ShomenDropMove;
 
-            // Bokuseki Wave: Bleach/Ichimonji horizontal brush slash launching an ink crescent wave
-            BokusekiMove = new MoveDef(BokusekiWaveId, "Bokuseki Wave", 54)
-                .Key(10, Hold(P().Hip(-0.08f, -0.16f, 8f).Chest(12f).Head(-6f).Feet(0.24f, -0.32f), -0.16f, 1.02f, -162f), Ease.OutQuad)
-                .Key(22, Hold(P().Hip(-0.1f, -0.18f, 10f).Chest(14f).Head(-8f).Feet(0.24f, -0.32f), -0.2f, 1.0f, -166f))
-                .Key(26, Hold(Lunge(), 0.64f, 1.08f, 6f), Ease.OutExpo)
-                .Key(33, Hold(Lunge(), 0.6f, 1.14f, 18f))
-                .Key(54, Stance(), Ease.InOutQuad)
-                .Hit(24, 28, new[] { HitPoint.Blade }, Dmg(7), HitLevel.Mid, new Vector2(2.6f, 0.8f), stun: 22, hitstop: 7, shake: 0.22f, radius: 0.14f)
-                .Throw(25, InkWave, new Vector2(0.85f, 0.95f))
-                .Cue(6, InkSoakCue).Cue(14, InkSoakCue, sound: false).Cue(18, SealGlintCue).Cue(25, InkArcDownCue)
-                .Fx(23, 29, FxKind.TrailBlade)
-                .Impulse(25, new Vector2(2.6f, 0.5f))
+            // Bokuseki Wave: one full turn with the staff level, and the ink leaves the brush as it comes round
+            BokusekiMove = new MoveDef(BokusekiWaveId, "Bokuseki Wave", 64)
+                .Key(8, Hold(P().Hip(-0.06f, -0.16f, 8f).Chest(8f).Head(-4f).Feet(0.30f, -0.34f), -0.26f, 1.06f, 178f), Ease.OutQuad)
+                .Key(22, Hold(P().Hip(-0.06f, -0.17f, 8f).Chest(8f).Head(-4f).Feet(0.30f, -0.34f), -0.28f, 1.06f, 180f))
+                .Key(25, Hold(Lunge(), 0.30f, 1.02f, 4f), Ease.OutExpo)
+                .Key(30, Hold(Lunge(), 0.32f, 1.0f, 0f))
+                .Key(42, Hold(GuardBody(), -0.10f, 1.04f, 100f), Ease.OutQuad)
+                .Key(64, Stance(), Ease.InOutQuad)
+                .Travel(6, 24, 0.30f).Travel(36, 58, -0.36f)
+                .Hit(24, 28, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Mid, new Vector2(2.6f, 0.8f), stun: 22, hitstop: 7, shake: 0.22f, radius: 0.12f)
+                .Vector(StrikeVector.Mid)
+                .Throw(26, InkWave, new Vector2(1.9f, 1.2f))
+                .Cue(6, InkSoakCue).Cue(12, InkSoakCue, sound: false).Cue(17, SealGlintCue).Cue(26, InkArcDownCue)
+                .Fx(22, 29, FxKind.TrailBlade)
+                .Impulse(26, new Vector2(2.6f, 0.5f))
                 .Sword();
 
-            // Thunder Redaction (Phase 2): Kuroe calls Raikon's lightning down into an inked censor seal under Kage
-            ThunderRedactionMove = new MoveDef(ThunderRedactionId, "Thunder Redaction", 62)
-                .Key(10, Hold(P().Hip(-0.02f, -0.04f, 4f).Chest(12f).Head(-14f).Feet(0.26f, -0.3f), 0.1f, 1.82f, 96f), Ease.OutQuad)
-                .Key(32, Hold(P().Hip(-0.02f, -0.04f, 6f).Chest(14f).Head(-16f).Feet(0.26f, -0.3f), 0.08f, 1.86f, 94f))
-                .Key(37, Hold(Lunge(0.1f, -0.22f), 0.56f, 0.86f, -34f), Ease.InCubic)
-                .Key(46, Hold(Lunge(0.1f, -0.22f), 0.54f, 0.88f, -36f))
-                .Key(62, Stance(), Ease.InOutQuad)
-                .HazardOnTarget(2, RedactionSeal)
-                .Cue(4, InkSoakCue).Cue(12, InkSoakCue, sound: false).Cue(22, SealGlintCue).Cue(36, InkSlamCue, sound: false)
-                .Impulse(36, new Vector2(2.2f, -2.4f))
+            // Thunder Redaction (Phase 2): the seal opens under Kage once the brush is up, and Raikon's lightning comes down into it with the brush
+            ThunderRedactionMove = new MoveDef(ThunderRedactionId, "Thunder Redaction", 78)
+                .Key(10, Hold(P().Hip(-0.02f, -0.04f, 4f).Chest(12f).Head(-14f).Feet(0.26f, -0.3f), 0.02f, 1.78f, 96f), Ease.OutQuad)
+                .Key(40, Hold(P().Hip(-0.02f, -0.04f, 6f).Chest(14f).Head(-16f).Feet(0.26f, -0.3f), 0.0f, 1.80f, 94f))
+                .Key(45, Hold(Lunge(0.1f, -0.36f), 0.30f, 0.62f, -16f), Ease.InCubic)
+                .Key(58, Hold(Lunge(0.1f, -0.36f), 0.30f, 0.62f, -17f))
+                .Key(78, Stance(), Ease.InOutQuad)
+                .HazardOnTarget(17, RedactionSeal)
+                .Cue(4, InkSoakCue).Cue(12, InkSoakCue, sound: false).Cue(32, SealGlintCue).Cue(45, InkSlamCue, sound: false)
+                .Impulse(45, new Vector2(2.2f, -2.4f))
                 .Sword();
         }
 
         static MoveDef BuildSumiNidan(bool storm)
         {
             var m = new MoveDef(storm ? "kuroe.sumiNidan.storm" : SumiNidanId, "Ichimonji · Nidan", 62)
-                .Key(8, Hold(P().Hip(-0.04f, -0.1f, 6f).Chest(10f).Head(-6f).Feet(0.24f, -0.3f), 0.02f, 1.56f, 132f), Ease.OutQuad)
-                .Key(17, Hold(P().Hip(-0.06f, -0.12f, 8f).Chest(12f).Head(-6f).Feet(0.24f, -0.3f), 0.0f, 1.6f, 136f))
-                .Key(21, Hold(Lunge(), 0.62f, 0.92f, -26f), Ease.OutExpo)
-                .Key(28, Hold(Lunge(), 0.54f, 0.82f, -40f), Ease.InOutQuad)
-                .Key(36, Hold(Lunge(0.14f, -0.1f), 0.6f, 1.44f, 52f), Ease.OutExpo)
-                .Key(43, Hold(Lunge(0.14f, -0.1f), 0.56f, 1.48f, 58f))
+                .Key(8, Hold(P().Hip(-0.04f, -0.1f, 6f).Chest(10f).Head(-6f).Feet(0.24f, -0.3f), -0.12f, 1.50f, 132f), Ease.OutQuad)
+                .Key(17, Hold(P().Hip(-0.06f, -0.12f, 8f).Chest(12f).Head(-6f).Feet(0.24f, -0.3f), -0.14f, 1.54f, 136f))
+                .Key(20, Hold(Lunge(), 0.28f, 0.98f, 2f), Ease.OutExpo)
+                .Key(21, Hold(Lunge(), 0.28f, 0.98f, 2f))
+                .Key(23, Hold(Lunge(), 0.10f, 0.82f, -24f), Ease.InCubic)
+                .Key(28, Hold(Lunge(0.06f), -0.24f, 0.96f, -150f), Ease.OutQuad)
+                .Key(33, Hold(Lunge(0.06f), -0.26f, 0.96f, -154f))
+                .Key(36, Hold(Lunge(0.14f, -0.12f), 0.05f, 1.04f, 11f), Ease.OutExpo)
+                .Key(37, Hold(Lunge(0.14f, -0.12f), 0.05f, 1.04f, 11f))
+                .Key(39, Hold(Lunge(0.10f, -0.08f), 0.10f, 1.22f, 62f), Ease.InCubic)
+                .Key(46, Hold(Lunge(0.10f, -0.08f), 0.08f, 1.26f, 72f))
                 .Key(62, Stance(), Ease.InOutQuad)
-                .Move(16, 21, 2.8f).Move(31, 36, 2.2f)
-                .Hit(19, 23, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Mid, new Vector2(1.4f, 0.3f), stun: 22, hitstop: 6, shake: 0.18f, radius: 0.14f)
-                .Hit(34, 38, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.0f, 1.4f), stun: 24, hitstop: 8, shake: 0.25f, heavy: true, radius: 0.15f)
+                .Travel(6, 19, 0.45f).Travel(28, 35, 0.16f)
+                .Hit(19, 23, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Mid, new Vector2(1.4f, 0.3f), stun: 22, hitstop: 6, shake: 0.18f, radius: 0.12f)
+                .Vector(StrikeVector.Mid)
+                .Hit(35, 39, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Mid, new Vector2(3.0f, 1.4f), stun: 24, hitstop: 8, shake: 0.25f, heavy: true, radius: 0.13f)
+                .Vector(StrikeVector.Upward)
                 .Cue(7, SealGlintCue).Cue(20, InkArcDownCue).Cue(35, InkArcUpCue)
                 .Fx(18, 24, FxKind.TrailBlade).Fx(33, 39, FxKind.TrailBlade)
                 .Impulse(20, new Vector2(2.0f, -1.2f)).Impulse(35, new Vector2(1.8f, 2.0f))
                 .Sword();
-            if (storm) m.HazardAlso(35, InkSparkLine, 1.55f);
+            // the brush throws it off as it comes up, and it bursts a moment later
+            if (storm) m.HazardAlso(36, InkSparkLine, 1.9f);
             return m;
         }
 
@@ -289,7 +321,7 @@ namespace Kage
             int counterTo = RaiseFrames + hold - 1;
             int total = counterTo + 1 + DropFrames;
             var m = new MoveDef("kuroe.censure", "Censure", total)
-                .Key(RaiseFrames, Hold(GuardBody(), 0.3f, 1.36f, 118f), Ease.OutExpo)
+                .Key(RaiseFrames, Hold(GuardBody(), 0.3f, 1.36f, 118f), Ease.OutQuad)
                 .Key(counterTo, Hold(GuardBody().Hip(-0.05f, -0.13f, -2f), 0.3f, 1.35f, 120f))
                 .Key(total, Stance(), Ease.InOutQuad)
                 .Cue(RaiseFrames, SealGlintCue)
@@ -301,25 +333,30 @@ namespace Kage
             return m;
         }
 
-        /// <summary>The punish: the JS delay, then a dashing diagonal Ichimonji ink slash, a knockdown; blockable when the JS says so.</summary>
+        /// <summary>Frames from the caught blow to her answer. The JS gives 8 (0.14 s), a player needs 10 (boss.json's reactionFloor) at the speed of her second phase.</summary>
+        const int AnswerFrames = 11;
+
+        /// <summary>The punish: a beat, then a level Ichimonji cut as she steps in, a knockdown; blockable when the JS says so.</summary>
         static MoveDef Punish(JsBossAbility js)
         {
-            int delay = Frames(js.Punish);
-            int live = 12;
-            int total = delay + 33;
+            int strikes = Mathf.Max(AnswerFrames, Frames(js.Punish)), to = strikes + 4, total = strikes + 35;
             var level = js.Unb == true ? HitLevel.Unblockable : HitLevel.Mid;
             int dmg = Mathf.RoundToInt(CounterAnswerDamage * (float)js.Dmg);
             return new MoveDef("kuroe.censurePunish", "Censure", total)
-                .Key(Mathf.Max(1, delay - 2), Hold(GuardBody().Chest(10f).Head(-8f), 0.14f, 1.56f, 128f), Ease.OutQuad)
-                .Key(delay + 3, Hold(P().Hip(0.2f, -0.18f, -16f).Chest(-28f).Head(16f).Feet(0.5f, -0.32f), 0.72f, 0.98f, -14f), Ease.OutExpo)
-                .Key(delay + live, Hold(P().Hip(0.2f, -0.18f, -16f).Chest(-28f).Head(16f).Feet(0.5f, -0.32f), 0.7f, 0.96f, -18f))
+                .Key(strikes - 5, KuroeMoves.Drawn(), Ease.OutQuad)
+                .Key(strikes - 2, KuroeMoves.Drawn())
+                .Key(strikes + 1, KuroeMoves.Cut(), Ease.OutExpo)
+                .Key(strikes + 2, KuroeMoves.Cut())
+                .Key(to, KuroeMoves.CutThrough(), Ease.InCubic)
+                .Key(to + 8, KuroeMoves.CutThrough())
                 .Key(total, Stance(), Ease.InOutQuad)
-                .Move(delay, delay + 4, 7.0f)
-                .Hit(delay, delay + live, new[] { HitPoint.Blade }, dmg, level, new Vector2(2.6f, 3.4f), stun: 26, hitstop: 9, shake: 0.3f,
-                    knockdown: true, heavy: true, radius: 0.09f)
-                .Cue(delay, InkPunishCue)
-                .Fx(delay - 1, delay + live, FxKind.TrailBlade).Fx(delay, delay + 6, FxKind.AfterImage).Fx(delay, delay, FxKind.Dust)
-                .Impulse(delay, new Vector2(3.0f, -1.5f))
+                .Travel(strikes - 5, strikes, 0.45f)
+                .Hit(strikes, to, new[] { HitPoint.Blade }, dmg, level, new Vector2(2.6f, 3.4f), stun: 26, hitstop: 9, shake: 0.3f,
+                    knockdown: true, heavy: true, radius: 0.10f)
+                .Vector(StrikeVector.Mid)
+                .Cue(strikes, InkPunishCue)
+                .Fx(strikes - 1, to, FxKind.TrailBlade).Fx(strikes - 4, strikes + 2, FxKind.AfterImage).Fx(strikes - 4, strikes - 4, FxKind.Dust)
+                .Impulse(strikes, new Vector2(3.0f, -1.5f))
                 .Sword();
         }
 

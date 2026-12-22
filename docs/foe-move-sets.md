@@ -53,6 +53,20 @@ python Tools/kage_test.py . "FoeMoveSetTests|SpriteFighterTests" moves
 
 Then look at him: `SpriteFighterReviewRender` draws every blow with a red cross where it lands, to `Logs/sprites/<id>-blows.png`.
 
+## A boss or a sub-boss
+
+Kuroe is the worked example: `Scripts/Combat/Foes/KuroeMoves.cs`, `Scripts/Boss/Abilities/KuroeAbilities.cs` and `Tests/EditMode/SubBossMoveSetTests.cs`. Everything above holds. On top of it:
+
+- **Normal moves go in the set, abilities stay in the abilities file.** Keep each ability's id, and its `MoveDef` id, because fight lines, callouts, sounds and clips go by them. Time and measure both from the drawings. Poses they share (the overhead smash, the level cut) are `internal static` in the set.
+- **Which moves come up.** The AI tries an ability first, and a `defensive` profile then prefers its guard, so strings with no gate are rare. Most normal moves come out of the gates: `Recovering` (Kage whiffed), `Down` (he is getting up) and `Airborne`. Give those several strings with different first blows, or one move does everything.
+- **A phase of his own.** `Select` can read `self.Phases.Index` and give a button another move (Kuroe's overhead leaves ink on the floor in her second phase). Override `Book(tuning, phase)` to give each phase its own strings. What makes the second phase harder should be things the player sees: longer strings, a change of height inside them, casts. Attack speed and damage come from `SubBossTier`.
+- **Where he stands.** `CharacterDef.fightRange` is the distance the AI keeps and strikes from. Without it everyone walks up to 1.0 to 1.4 m, and a long weapon is drawn through Kage. Set it for a long weapon only, at least 0.3 m short of the drawn point of his main blow, and give the strings `far` bands to match. With it he also steps back when Kage gets inside, and in a phase that is `aggressive` he opens with strings of his own accord.
+- **Casts.** A clip's strikes are also the moments it casts. `Throw` on the first frames of a strike, from the weapon's drawn point (`projectileFrom` is in metres, not scaled by the body). A hazard starts or bursts on a strike. A move without a blow is not stretched to its hit windows: exposure `e` begins on frame `e x total / exposures`, so the length of the move decides when it casts.
+- **Counter stances.** `counterFrom` waits until the stance is drawn (`strikes[0]`), and `counterTo` ends before the clip's `cancel` exposure. The answer needs a windup like any other blow. Kage reels for 37 frames after a sub-boss catches him, so there is time.
+- **The damage signature.** `PacingTuningTests` holds a hash of every ability's hit windows. Take the sub-boss's lines out of the hash and list them, as for Kuroe.
+
+`FoeMoveSetChecks.Check` plays each ability at the speed of the fastest phase that has it, and fights every phase over all the seeds. Two reports help while you work, both explicit and with `KAGE_FOE=<id>`: `SubBossMoveSetTests.Report_Moves` prints every blow and cast against its drawing without the AI (the quick loop), and `Report_EachPhase` prints attacks, damage and move use a minute per phase. Run the second before you change anything: his abilities are shared, so the old numbers can't be had afterwards.
+
 ## Measure a move from its drawing
 
 The hidden skeleton decides every hit, so its pose has to put the weapon where the picture has it. The check prints both, so the quick way is to write the move, run the check, and move the hands until the gap closes. To start near, read the manifest (`Art/Sprites/Roster/<Id>/<id>_anims.json`). Each clip's `frames` has `Blade_Hilt`, `Blade_Tip` and `contact` per exposure, as parts of the cell.
@@ -82,7 +96,9 @@ Poses are written before the body scale, so divide by `bodyScale`. The Falling H
 | `Reach` | The blow lands where the weapon is drawn: at most 0.45 m past it (the picture slides that far forward), 0.12 m short of it, 0.3 m above or below it | `SpriteBridge.MaxSlide`, `MaxShort`, `MaxHeight` |
 | `Travel` | He has moved as far as his drawing when the blow lands, within 0.5 m | `MaxSlip` |
 | `Windup` | 10 frames before a blow, 14 before an overhead or one that can't be guarded, which also needs a glint. Counted at his own attack speed | `boss.json` normal `reactionFloor`, `ai.json` `overheadTell` |
-| `Used` | The AI plays every attack and ability at least 3 times in 24 fights of 30 s, against a Kage who guards, jumps, attacks and walks | |
+| `Used` | The AI plays every attack and ability at least 3 times in 24 fights of 30 s, against a Kage who guards, jumps, attacks and walks. A boss fights 24 for each phase, and plays each of its abilities 3 times in it | |
+| `Cast` | A projectile leaves the drawn weapon (0.6 m) on a drawn strike. A hazard is laid or bursts on one, and stands still for as long as a windup before it bursts. A counter window is open only while the stance is drawn | `MaxThrow` |
+| `Harder` | Each phase of a boss does more damage a minute than the one before (the move is `phase 2`) | |
 
 A move may break a check for a reason, which you give. An exception he no longer needs fails too.
 
