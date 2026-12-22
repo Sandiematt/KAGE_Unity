@@ -3,9 +3,9 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Low-level pieces the four sub-boss looks (<see cref="CombatLook"/>) share: particle systems the base <see cref="Vfx"/> lacks (alpha
-    /// drops that fall, cold mist that sinks, hard rock chips that tumble) and an oriented compression ring. Each boss builds its own effects
-    /// from these in its own file (Vfx.Kuroe.cs, Vfx.Garan.cs, Vfx.Hisame.cs, Vfx.Shiden.cs).
+    /// Low-level pieces the sub-boss looks (<see cref="CombatLook"/>) and Raikon's Storm Break share: particle systems the base
+    /// <see cref="Vfx"/> lacks (alpha drops that fall, cold mist that sinks, hard rock chips that tumble), an oriented compression ring,
+    /// a razor line and a tinted scorch.
     /// </summary>
     public partial class Vfx
     {
@@ -88,52 +88,11 @@ namespace Kage
             }
         }
 
-        /// <summary>Cheap smooth noise in 0..1 for breaking strokes up (bristle gaps, crack wobble): two sines and a hash.</summary>
-        public static float Noise(float x, float seed)
-        {
-            float s = Mathf.Sin(x * 6.1f + seed * 1.7f) * 0.5f + Mathf.Sin(x * 13.7f + seed * 4.3f) * 0.3f + Mathf.Sin(x * 29.3f + seed * 9.1f) * 0.2f;
-            return Mathf.Clamp01(0.5f + 0.5f * s);
-        }
-
         /// <summary>A stable hash in 0..1 for an index and a seed (per-piece random values that do not change from frame to frame).</summary>
         public static float Hash(int i, float seed)
         {
             float h = Mathf.Sin(i * 127.1f + seed * 311.7f) * 43758.5453f;
             return h - Mathf.Floor(h);
-        }
-
-        /// <summary>
-        /// A filled blob (a triangle fan) round <paramref name="c"/>: centre colour <paramref name="cc"/>, rim colour <paramref name="ce"/>. With
-        /// <paramref name="wobble"/> &gt; 0 the rim is pushed in and out by noise, so ink and water read as liquid rather than a clean disc.
-        /// </summary>
-        public static void Blob(Ribbon rib, Vector2 c, float r, Color cc, Color ce, int seg = 12, float wobble = 0f, float seed = 0f, float sx = 1f, float sy = 1f)
-        {
-            if (r <= 0.0005f) return;
-            Vector2 prev = default;
-            for (int i = 0; i <= seg; i++)
-            {
-                float a = i / (float)seg * Mathf.PI * 2f;
-                float rr = r * (wobble > 0f ? 1f - wobble + 2f * wobble * Noise((i % seg) * 0.37f, seed) : 1f);
-                Vector2 p = c + new Vector2(Mathf.Cos(a) * rr * sx, Mathf.Sin(a) * rr * sy);
-                if (i > 0) rib.AddTriangle(c, prev, p, cc, ce, ce);
-                prev = p;
-            }
-        }
-
-        /// <summary>
-        /// A point on an ellipse round <paramref name="c"/> (radii <paramref name="rx"/>, <paramref name="ry"/>, the whole ellipse turned by
-        /// <paramref name="rot"/> degrees) at <paramref name="th"/> degrees, with its outward normal: the path of every crescent and spiral.
-        /// </summary>
-        public static Vector2 Ell(Vector2 c, float th, float rx, float ry, float rot, out Vector2 n)
-        {
-            float t = th * Mathf.Deg2Rad, r = rot * Mathf.Deg2Rad;
-            float cr = Mathf.Cos(r), sr = Mathf.Sin(r);
-            float ct = Mathf.Cos(t), st = Mathf.Sin(t);
-            Vector2 ln = new(ct * ry, st * rx);
-            ln = ln.sqrMagnitude > 1e-10f ? ln.normalized : Vector2.up;
-            n = new Vector2(ln.x * cr - ln.y * sr, ln.x * sr + ln.y * cr);
-            float lx = ct * rx, ly = st * ry;
-            return c + new Vector2(lx * cr - ly * sr, lx * sr + ly * cr);
         }
 
         /// <summary>

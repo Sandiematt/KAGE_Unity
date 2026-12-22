@@ -9,15 +9,14 @@ namespace Kage
     /// Shiden's abilities (SAN-106 + Hōzōin-ryū sōjutsu martial arts &amp; Raikon's lieutenant lightning, ADR-0008):
     /// <list type="bullet">
     /// <item><b>Vanguard Break</b> (<c>vanguardBreak</c>), <b>Brace</b> (<c>shidenBrace</c>), <b>Hold the Line</b> (<c>vanguardGuard</c>), and
-    /// <b>Charging Thrust</b> (<c>shiden.chargingThrust</c>): his four SAN-106 slots, upgraded with 40:1 Hōzōin-ryū spear pierce streaks and
-    /// violet-crimson lieutenant lightning strikes.</item>
+    /// <b>Charging Thrust</b> (<c>shiden.chargingThrust</c>): his four SAN-106 slots.</item>
     /// <item><b>Maki-Otoshi · Ren-Tsuki</b> (<c>shiden.makiOtoshi</c>): textbook Hōzōin-ryū Omote kata — a winding downward beat of the shaft
     /// to knock down the foe's guard, a snapping probe jab, and a body-weighted piston <i>Ō-Tsuki</i> down the centerline.</item>
-    /// <item><b>Suriage · Ō-Nagi</b> (<c>shiden.sojutsuSweep</c>): classical sōjutsu low shin sweep into a rising diagonal yari fang trailing
-    /// violet-crimson static (echoing Raikon's Low Sweep → Rising Cut &amp; Sky-Splitter).</item>
+    /// <item><b>Suriage · Ō-Nagi</b> (<c>shiden.sojutsuSweep</c>): classical sōjutsu low shin sweep into a rising diagonal yari fang (echoing Raikon's Low Sweep → Rising Cut &amp; Sky-Splitter).</item>
     /// <item><b>Vanguard Raijin Arc</b> (<c>shiden.raijinLance</c>, Phase 2): as Raikon's closest disciple, Shiden raises the Vanguard Yari
-    /// in an armoured lightning call and slashes out a ground-skimming violet-crimson spark wave (an apprentice Raijin Arc).</item>
+    /// in an armoured lightning call and slashes out a ground-skimming wave (an apprentice Raijin Arc).</item>
     /// </list>
+    /// His cues only sound; his shock and wave show plain shapes (SAN-173).
     /// </summary>
     public static class ShidenAbilities
     {
@@ -154,6 +153,7 @@ namespace Kage
                 maxHits = 1,
                 hit = new HitWindow { dmg = Dmg(7), level = HitLevel.Mid, kb = new Vector2(2.8f, 1.8f), stun = 22, hitstop = 7, shake = 0.22f, heavy = true },
                 flightCue = RaijinWaveFlightCue,
+                bodyMesh = ProjectileDef.PlainBody(0.25f, ShidenPalette.Accent, ShidenPalette.Pale),
             };
 
             // Give ground with the point withdrawn, then take it back in a single committed lunge.
@@ -406,54 +406,19 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // The look itself is in Vfx.Shiden.cs (docs/act1-subbosses-vfx.md); his needle trail and piercing impacts come from ShidenLook on every move.
+        // Sound only (SAN-173): the Vanguard Break shock is a hazard and shows the plain telegraph and strike.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(ChargeGlintCue, "boss_shiden_tell_tip", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenGlint(Tip(a, p, 0.95f)));
-            EffectCues.Register(CrackleCue, "boss_shiden_charge_tip", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenCrackle(Tip(a, p, 0.9f), HoldTheLine(a)));
-            EffectCues.Register(ShockCue, "boss_shiden_spear_shock", PlayShock);
-            EffectCues.Register(SpearPierceCue, "boss_shiden_pierce", (Vector2 p, in CueArgs a) => PlayPierce(p, a, false));
-            EffectCues.Register(StormPierceCue, "boss_shiden_storm_pierce", (Vector2 p, in CueArgs a) => PlayPierce(p, a, true));
-            EffectCues.Register(RisingFangCue, "boss_shiden_rising_fang", PlayRisingFang);
-            EffectCues.Register(RaijinWaveFlightCue, "boss_shiden_vanguard_wave", VanguardWaveLook.Play);
-            EffectCues.Register(MakiBeatCue, "boss_shiden_spear_bind", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenBindCross(Tip(a, p, 0.85f), Facing(a)));
-            EffectCues.Register(LowSweepCue, "boss_shiden_low_sweep", (Vector2 p, in CueArgs a) => Vfx.I?.ShidenLowSweep(a.owner != null ? a.owner.Pos : p, Facing(a)));
-        }
-
-        static Vector2 Tip(in CueArgs a, Vector2 fallback, float k)
-            => a.owner != null && a.owner.rig != null ? a.owner.rig.World(B.Sword, a.owner.BladeTipLocal * k) : fallback;
-        static float Facing(in CueArgs a) => a.owner != null ? a.owner.facing : (a.dir.x >= 0f ? 1f : -1f);
-        static bool HoldTheLine(in CueArgs a) => a.owner?.Phases != null && a.owner.Phases.Index >= 1;
-
-        /// <summary>The Vanguard Break shock: strikes march away from him across the hazard.</summary>
-        static void PlayShock(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = Facing(a);
-            float half = Mathf.Max(0.4f, a.size.x * 0.5f);
-            Vector2 g = new(pos.x, 0.02f);
-            v.ShidenStrikeRow(g - Vector2.right * (face * half * 0.8f), g + Vector2.right * (face * half * 0.8f), HoldTheLine(a));
-        }
-
-        static void PlayPierce(Vector2 pos, in CueArgs a, bool storm)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            if (a.owner != null && a.owner.rig != null)
-                v.ShidenMachRelease(Tip(a, pos, 0.25f), Tip(a, pos, 1f), storm || HoldTheLine(a));
-            else
-                v.ShidenMachRelease(pos - Vector2.right * 0.6f, pos + Vector2.right * 0.6f, storm);
-        }
-
-        static void PlayRisingFang(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = Facing(a);
-            Vector2 lo = (a.owner != null ? a.owner.Pos : pos) + new Vector2(face * 0.35f, 0.25f);
-            v.ShidenRisingFang(lo, lo + new Vector2(face * 0.95f, 1.35f), HoldTheLine(a));
+            EffectCues.RegisterSound(ChargeGlintCue, "boss_shiden_tell_tip");
+            EffectCues.RegisterSound(CrackleCue, "boss_shiden_charge_tip");
+            EffectCues.RegisterSound(SpearPierceCue, "boss_shiden_pierce");
+            EffectCues.RegisterSound(StormPierceCue, "boss_shiden_storm_pierce");
+            EffectCues.RegisterSound(RisingFangCue, "boss_shiden_rising_fang");
+            EffectCues.RegisterSound(RaijinWaveFlightCue, "boss_shiden_vanguard_wave");
+            EffectCues.RegisterSound(MakiBeatCue, "boss_shiden_spear_bind");
+            EffectCues.RegisterSound(LowSweepCue, "boss_shiden_low_sweep");
+            EffectCues.Register(ShockCue, "boss_shiden_spear_shock", Hazard.PlayStrike);
         }
     }
 }

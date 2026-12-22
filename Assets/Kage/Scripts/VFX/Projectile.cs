@@ -37,6 +37,21 @@ namespace Kage
         public Vector2[] samples;
         /// <summary>Optional shared mesh for the projectile's body, pointed along +x. The cue ids describe its effects separately.</summary>
         public System.Func<Mesh> bodyMesh;
+
+        /// <summary>
+        /// A <see cref="bodyMesh"/> for a projectile with no art of its own: a flat disc the size of its hit <paramref name="radius"/>, with a
+        /// <paramref name="rim"/> so it reads on dark and bright stages.
+        /// </summary>
+        public static System.Func<Mesh> PlainBody(float radius, Color fill, Color rim)
+        {
+            Vector2[] Circle(float r)
+            {
+                var pts = new Vector2[20];
+                for (int i = 0; i < pts.Length; i++) pts[i] = KMath.Dir(i * 360f / pts.Length) * r;
+                return pts;
+            }
+            return () => MeshKit.PolyMultiShared(new[] { (Circle(radius), rim), (Circle(radius * 0.7f), fill) }, Vector2.zero, "PlainProjectile");
+        }
         /// <summary>Cue ids (<see cref="EffectCues"/>). Flight plays at spawn and rides the projectile; hit at the contact; end where it ends.</summary>
         public string flightCue, hitCue, endCue;
         /// <summary>

@@ -18,7 +18,7 @@ namespace Kage
     }
 
     /// <summary>
-    /// A character's signature combat look (docs/act1-subbosses-vfx.md): its own weapon trails, drawn along the real weapon path for every move it
+    /// A character's signature combat look (docs/act2-subbosses-vfx.md): its own weapon trails, drawn along the real weapon path for every move it
     /// plays, and its own contact effects for a blow that lands or is guarded, in place of the generic <see cref="Vfx.HitBurst"/> and
     /// <see cref="Vfx.BlockBurst"/>. Looked up by character id when a fighter is built (<see cref="Fighter"/>); a character with none keeps the generic look.
     /// </summary>
@@ -46,10 +46,10 @@ namespace Kage
             if (_looks != null) return;
             _looks = new Dictionary<string, CombatLook>
             {
-                [Kuroe.Id] = new KuroeLook(),
-                [Garan.Id] = new GaranLook(),
-                [Hisame.Id] = new HisameLook(),
-                [Shiden.Id] = new ShidenLook(),
+                [Kuroe.Id] = new BareLook(),
+                [Garan.Id] = new BareLook(),
+                [Hisame.Id] = new BareLook(),
+                [Shiden.Id] = new BareLook(),
                 [Raikon.Id] = new RaikonLook(),         // the Act I boss: crimson lightning on every blade path and contact, grown by phase
                 // Act II's sub-bosses stay under Akari (docs/act2-subbosses-vfx.md): one story idea each, in its own costume's colours, small contacts
                 [Tsugumi.Id] = new TsugumiLook(),       // sub-boss I, sealed glass: vial-pink glints, kunai trails and knife arcs, smoke at the step
@@ -69,6 +69,21 @@ namespace Kage
 
         /// <summary>True once the fighter's boss fight is in its second phase (the Raikon-trained escalation of every look).</summary>
         public static bool PhaseTwo(Fighter f) => f != null && f.Phases != null && f.Phases.Index >= 1;
+    }
+
+    /// <summary>
+    /// Nothing of its own: no weapon trail, and a blow that lands or is guarded shows the shared sparks. Act I's four sub-bosses, until they
+    /// get new effects (SAN-173).
+    /// </summary>
+    public sealed class BareLook : CombatLook
+    {
+        sealed class NoTrail : WeaponTrail
+        {
+            public override void Tick(bool emit, Vector2 inner, Vector2 outer) { }
+            public override void Dispose() { }
+        }
+
+        public override WeaponTrail Trail(Fighter f, TrailSlot slot, Transform parent, int order) => new NoTrail();
     }
 
     /// <summary>

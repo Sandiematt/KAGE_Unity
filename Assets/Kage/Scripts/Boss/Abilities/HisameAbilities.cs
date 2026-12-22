@@ -8,14 +8,15 @@ namespace Kage
     /// Hisame's abilities (SAN-105 + Tessenjutsu war-fan martial arts &amp; Raikon's training, ADR-0008):
     /// <list type="bullet">
     /// <item><b>Lightning Cut</b> (<c>lightningCut</c>), <b>Kocho</b> (<c>hisameKocho</c>), and <b>Smoke Bomb</b> (<c>smokeBomb</c>): her three
-    /// SAN-105 slots, upgraded with craft-layered rain-wind crescents, crimson fan arcs, and multi-layered mist bursts.</item>
+    /// SAN-105 slots.</item>
     /// <item><b>Kasumi Fan Dance</b> (<c>hisame.kasumiMai</c>): Tessenjutsu closed-fan wrist snap → Kasumi temple fan slash → a stepping
     /// twin-fan cross-sweep, body upright (a light courier echo of Raikon's Tempest Wheel).</item>
     /// <item><b>Shigure Fan Gust</b> (<c>hisame.rainGust</c>): a nimble spacing step that snaps both Mist Fans open and launches a fast
-    /// rain-wind crescent across mid-range.</item>
-    /// <item><b>Inazuma Mist Step</b> (<c>hisame.inazumaStep</c>, Phase 2): taught by Raikon — an electrified crouch and mist-ghost dash
-    /// through Kage that leaves a delayed rain-and-crimson-lightning slash hanging where she passed (a single-dash Blink Flurry).</item>
+    /// rain gust across mid-range.</item>
+    /// <item><b>Inazuma Mist Step</b> (<c>hisame.inazumaStep</c>, Phase 2): taught by Raikon — a low crouch and a dash
+    /// through Kage that leaves a delayed slash hanging where she passed (a single-dash Blink Flurry).</item>
     /// </list>
+    /// Her cues only sound; her delayed slash and projectiles show plain shapes (SAN-173).
     /// </summary>
     public static class HisameAbilities
     {
@@ -150,6 +151,7 @@ namespace Kage
                 flightCue = RainGustFlightCue,
                 hitCue = RainGustHitCue,
                 endCue = RainGustHitCue,
+                bodyMesh = ProjectileDef.PlainBody(0.24f, HisamePalette.Accent, HisamePalette.Pale),
             };
 
             InazumaDelayedSlash = new HazardDef
@@ -234,7 +236,7 @@ namespace Kage
                 .Fx(13, 18, FxKind.TrailBlade).Fx(25, 31, FxKind.TrailBladeN).Fx(39, 49, FxKind.TrailBlade).Fx(39, 49, FxKind.TrailBladeN)
                 .Impulse(39, new Vector2(-3.0f, 1.6f)).Sword();
 
-            // Shigure Fan Gust: agile step back while snapping both Mist Fans open to send a rain-wind crescent
+            // Shigure Fan Gust: agile step back while snapping both Mist Fans open to send a rain gust
             RainGustMove = new MoveDef(RainGustId, "Shigure Fan Gust", 42)
                 .Key(8, T().Hip(-0.08f, -0.18f, 6f).Chest(10f).Head(-4f).Feet(0.26f, -0.32f).HandN(-0.14f, 1.32f).BladeN(142f).HandF(-0.18f, 1.22f).Blade(156f), Ease.OutQuad)
                 .Key(16, T().Hip(0.08f, -0.14f, -12f).Chest(-20f).Head(10f).Feet(0.36f, -0.28f).HandN(0.64f, 1.14f).BladeN(-4f).HandF(0.58f, 1.06f).Blade(8f), Ease.OutExpo)
@@ -347,6 +349,7 @@ namespace Kage
                 gravityScale = Metres(p.Grav) / -Physics2D.gravity.y,
                 radius = Metres(p.R), lifeFrames = Frames(p.Life), maxHits = 1,
                 flightCue = SmokeBombCue, hitCue = SmokeBurstCue, endCue = SmokeBurstCue,
+                bodyMesh = ProjectileDef.PlainBody(Metres(p.R), HisamePalette.RainLit, HisamePalette.Pale),
             };
         }
 
@@ -365,61 +368,25 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // The look itself is in Vfx.Hisame.cs (docs/act1-subbosses-vfx.md); her fan winds and rain cuts come from HisameLook on every move.
+        // Sound only (SAN-173): the delayed slash is a hazard and shows the plain telegraph and strike.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(KochoGlintCue, "boss_hisame_tell_fan", (Vector2 p, in CueArgs a) => Vfx.I?.HisameGlint(p + Vector2.up * 0.12f, HisamePalette.Accent, 0.85f));
-            EffectCues.Register(CrackleCue, "boss_hisame_mist_static", (Vector2 p, in CueArgs a) => Vfx.I?.HisameCrackle(p));
-            EffectCues.Register(CutGlintCue, "boss_hisame_tell_fan", (Vector2 p, in CueArgs a) => Vfx.I?.HisameGlint(p, GlintRed, 1.1f));
-            EffectCues.Register(SmokeBombCue, "boss_hisame_smoke_lob", SmokeBombLook.Play);
-            EffectCues.Register(SmokeBurstCue, "boss_hisame_mist", (Vector2 p, in CueArgs a) => Vfx.I?.HisameMistScreen(p, 1.05f, Downpour(a)));
-            EffectCues.Register(KochoSmokeCue, "boss_hisame_mist", (Vector2 p, in CueArgs a) => { if (a.owner != null) Vfx.I?.HisameLanding(a.owner.Pos, a.owner.facing); });
-            EffectCues.Register(FanSlashCue, "boss_hisame_fan_cut", (Vector2 p, in CueArgs a) => PlayGust(p, a, false));
-            EffectCues.Register(StormFanSlashCue, "boss_hisame_storm_fan", (Vector2 p, in CueArgs a) => PlayGust(p, a, true));
-            EffectCues.Register(FanWheelCue, "boss_hisame_fan_wheel", PlayFanWheel);
-            EffectCues.Register(RainGhostCue, "boss_hisame_blink_mist", PlayRainGhost);
-            EffectCues.Register(RainGustFlightCue, "boss_hisame_rain_gust", RainGustLook.Play);
-            EffectCues.Register(RainGustHitCue, "boss_hisame_rain_cut", (Vector2 p, in CueArgs a) => Vfx.I?.HisameRainCut(p, a.dir.sqrMagnitude > 0f ? a.dir : Vector2.right, 1.1f, false));
-            EffectCues.Register(InazumaMarkCue, "boss_hisame_tell_fan", (Vector2 p, in CueArgs a) => Vfx.I?.HisameSuspendedRain(p + new Vector2(-0.55f, 0.35f), p + new Vector2(0.55f, 1.4f), a.seconds));
-            EffectCues.Register(InazumaDetonateCue, "boss_hisame_rain_cleave", (Vector2 p, in CueArgs a) => Vfx.I?.HisameRainCleave(p + new Vector2(-0.55f, 0.35f), p + new Vector2(0.55f, 1.4f)));
-            EffectCues.Register(AtemiCue, "boss_hisame_atemi", PlayAtemi);
-        }
-
-        static readonly Color GlintRed = KMath.Hex("#FF4A3C");
-
-        static float Facing(in CueArgs a) => a.owner != null ? a.owner.facing : (a.dir.x >= 0f ? 1f : -1f);
-        static bool Downpour(in CueArgs a) => a.owner?.Phases != null && a.owner.Phases.Index >= 1;
-
-        /// <summary>A fan's gust leaves her at chest height and travels: level for the storm cuts, tilted down for the plain fan slash.</summary>
-        static void PlayGust(Vector2 pos, in CueArgs a, bool storm)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = Facing(a);
-            Vector2 c = a.owner != null ? a.owner.Pos + new Vector2(face * 0.35f, 1.0f) : pos;
-            v.HisameGust(c, face, storm ? -4f : -16f, storm || Downpour(a));
-        }
-
-        static void PlayFanWheel(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            v.HisameVortex(a.owner != null ? a.owner.Pos + Vector2.up * 1.0f : pos, Facing(a), Downpour(a));
-        }
-
-        static void PlayRainGhost(Vector2 pos, in CueArgs a)
-        {
-            if (a.owner?.rig == null) return;
-            Vfx.I?.HisameWaterGhost(a.owner);
-        }
-
-        static void PlayAtemi(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            Vector2 tip = a.owner != null && a.owner.rig != null ? a.owner.rig.World(B.Sword, a.owner.BladeTipLocal * 0.95f) : pos;
-            v.HisameAtemi(tip, Facing(a));
+            EffectCues.RegisterSound(KochoGlintCue, "boss_hisame_tell_fan");
+            EffectCues.RegisterSound(CrackleCue, "boss_hisame_mist_static");
+            EffectCues.RegisterSound(CutGlintCue, "boss_hisame_tell_fan");
+            EffectCues.RegisterSound(SmokeBombCue, "boss_hisame_smoke_lob");
+            EffectCues.RegisterSound(SmokeBurstCue, "boss_hisame_mist");
+            EffectCues.RegisterSound(KochoSmokeCue, "boss_hisame_mist");
+            EffectCues.RegisterSound(FanSlashCue, "boss_hisame_fan_cut");
+            EffectCues.RegisterSound(StormFanSlashCue, "boss_hisame_storm_fan");
+            EffectCues.RegisterSound(FanWheelCue, "boss_hisame_fan_wheel");
+            EffectCues.RegisterSound(RainGhostCue, "boss_hisame_blink_mist");
+            EffectCues.RegisterSound(RainGustFlightCue, "boss_hisame_rain_gust");
+            EffectCues.RegisterSound(RainGustHitCue, "boss_hisame_rain_cut");
+            EffectCues.RegisterSound(AtemiCue, "boss_hisame_atemi");
+            EffectCues.Register(InazumaMarkCue, "boss_hisame_tell_fan", Hazard.PlayTelegraph);
+            EffectCues.Register(InazumaDetonateCue, "boss_hisame_rain_cleave", Hazard.PlayStrike);
         }
     }
 }
