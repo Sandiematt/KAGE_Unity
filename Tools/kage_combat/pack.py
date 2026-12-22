@@ -1,7 +1,8 @@
 """Check Blender output, draw contact strips, then write Unity strips with --export.
 
-python pack.py [--character Kage] [--export] [--name proof] [Clip ...]
+python pack.py [--character Kage] [--export] [--exposures] [--name proof] [Clip ...]
 
+--exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
 KAGE_DEST overrides the export folder. Contact strips go to <out>/<name>.png and <out>/<name>-faces.png. KAGE_OUT as in render.py.
 """
 import json
@@ -51,6 +52,8 @@ if export:
 
 SIZE, GAP, WIDTH = 220, 4, 8192   # proof cell, pixels between drawings (one BC7 block), widest sheet
 order = [[k for k,d in enumerate(c['drawings']) if k==0 or d!=c['drawings'][k-1]] for c in clips]
+if '--exposures' in args:
+    order = [[n for n in row if any(-(-k*len(c['drawings'])//c['frameCount'])==n for k in range(c['frameCount']))] for row,c in zip(order,clips)]
 columns = max(map(len,order))
 proof = Image.new('RGB',(columns*SIZE,len(clips)*SIZE),'#f1dfbf')
 heads = Image.new('RGB',(columns*105,len(clips)*90),'#b9a98e')
