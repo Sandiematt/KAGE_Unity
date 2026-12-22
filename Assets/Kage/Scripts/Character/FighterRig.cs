@@ -998,6 +998,9 @@ namespace Kage
             var block = new MaterialPropertyBlock();
             block.SetTexture(MeshKit.PropMainTex, sprite.texture);
             r.SetPropertyBlock(block);
+            // The ghost may still show this sheet after the fighter is gone.
+            var view = _picture.GetComponentInParent<CombatLab.SpriteFighterView>(true);
+            if (view != null) StageSprites.KeepWhileDrawn(r, view.set);
             var t = _picture.transform;
             r.transform.SetPositionAndRotation(t.position, t.rotation);
             r.transform.localScale = t.lossyScale;

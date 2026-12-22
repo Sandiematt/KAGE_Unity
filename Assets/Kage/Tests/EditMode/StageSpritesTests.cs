@@ -3,6 +3,7 @@ using System.Linq;
 using Kage.CombatLab;
 using Kage.Rules;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Kage.Tests
@@ -131,6 +132,165 @@ namespace Kage.Tests
             Assert.AreSame(kage, sprites.Get("kage"));
             Assert.IsNull(sprites.Get("garan"));
             Assert.IsEmpty(_loads);
+        }
+
+        [Test]
+        public void Prepare_brings_in_every_sheet_before_anyone_draws()
+        {
+            var sheets = SpriteSheetMemory.Sheets(OrderIronclad.Id);
+            var kage = SpriteSheetMemory.Sheets(KageCharacter.Id);
+            Assert.IsNotEmpty(sheets);
+            Assert.IsNotEmpty(kage);
+            sheets.UnionWith(kage);
+            var sprites = new StageSprites();
+            try
+            {
+                sprites.Prepare("act1.stretch4");
+                sprites.Prepare(null);
+                Assert.IsEmpty(SpriteSheetMemory.Resident(sheets), "start cold");
+                sprites.Prepare("act1.stretch4");
+                CollectionAssert.AreEquivalent(sheets, SpriteSheetMemory.Resident(sheets).Keys);
+            }
+            finally { sprites.Prepare(null); }
+        }
+
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator Prepare_finishes_a_partly_prefetched_set()
+        {
+            var sheets = SpriteSheetMemory.Sheets(OrderIronclad.Id);
+            var sprites = new StageSprites();
+            try
+            {
+                sprites.Prepare("act1.stretch4");
+                sprites.Prepare("act1.sub4");
+                var reads = sprites.Prefetch("act1.stretch4");
+                while (reads.MoveNext() && SpriteSheetMemory.Resident(sheets).Count == 0) yield return null;
+                int before = SpriteSheetMemory.Resident(sheets).Count;
+                Assert.Greater(before, 0);
+                Assert.Less(before, sheets.Count, "the read spans more than one frame");
+                sprites.Prepare("act1.stretch4");
+                CollectionAssert.AreEquivalent(sheets, SpriteSheetMemory.Resident(sheets).Keys);
+            }
+            finally { sprites.Prepare(null); }
+        }
+
+        [Test]
+        public void Leaving_the_archive_unloads_its_sheets_and_keeps_Kages_drawing()
+        {
+            var sprites = new StageSprites();
+            try
+            {
+                sprites.Prepare("act1.stretch4");
+                var ironclad = sprites.Get(OrderIronclad.Id);
+                var sheets = SpriteSheetMemory.Sheets(OrderIronclad.Id);
+                var kage = sprites.Get(KageCharacter.Id);
+                var idle = kage.Clips[SpriteClips.Idle];
+                var shared = SpriteSheetMemory.Sheets(KageCharacter.Id);
+                Assert.IsNotEmpty(sheets);
+                CollectionAssert.AreEquivalent(sheets, SpriteSheetMemory.Resident(sheets).Keys);
+                sprites.Prepare("act1.sub4");
+                Assert.IsEmpty(SpriteSheetMemory.Resident(sheets), "every departing texture was unloaded");
+                Assert.IsTrue(ironclad == null, "the old set was unloaded");
+                Assert.AreSame(kage, sprites.Get(KageCharacter.Id));
+                Assert.AreSame(idle, kage.Clips[SpriteClips.Idle]);
+                CollectionAssert.AreEquivalent(shared, SpriteSheetMemory.Resident(shared).Keys);
+            }
+            finally { sprites.Prepare(null); }
+        }
+
+        [Test]
+        public void A_sheet_used_by_a_different_held_set_survives_the_release()
+        {
+            var sprites = new StageSprites();
+            sprites.Prepare("act1.stretch4");
+            var source = sprites.Get(OrderIronclad.Id);
+            var slice = source.Clips[SpriteClips.Idle].sprites[0];
+            string sheet = AssetDatabase.GetAssetPath(slice);
+            var sheets = SpriteSheetMemory.Sheets(OrderIronclad.Id);
+            var shade = Load(HollowShade.Id);
+            shade.sprites[0] = slice;
+            var other = new StageSprites(id => id == HollowShade.Id ? shade : null);
+            try
+            {
+                other.Prepare("prologue.1");
+                sprites.Prepare("act1.sub4");
+                CollectionAssert.AreEquivalent(new[] { sheet }, SpriteSheetMemory.Resident(sheets).Keys);
+                Assert.AreSame(shade, other.Get(HollowTutorial.Id));
+            }
+            finally
+            {
+                other.Prepare(null);
+                // Return ownership of the borrowed sheet to the real set for cleanup.
+                sprites.Prepare("act1.stretch4");
+                sprites.Prepare(null);
+            }
+        }
+
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator Returning_to_the_archive_rebuilds_every_clip_and_draws_again()
+        {
+            var sprites = new StageSprites();
+            var root = new GameObject("Reloaded picture");
+            try
+            {
+                sprites.Prepare("act1.stretch4");
+                var first = sprites.Get(OrderIronclad.Id);
+                var oldIdle = first.Clips[SpriteClips.Idle];
+                var sheets = SpriteSheetMemory.Sheets(OrderIronclad.Id);
+                sprites.Prepare("act1.sub4");
+                Assert.IsEmpty(SpriteSheetMemory.Resident(sheets));
+                var reads = sprites.Prefetch("act1.stretch4");
+                while (reads.MoveNext()) yield return null;
+                CollectionAssert.AreEquivalent(sheets, SpriteSheetMemory.Resident(sheets).Keys, "prefetch alone finished the sheets");
+                sprites.Prepare("act1.stretch4");
+                var set = sprites.Get(OrderIronclad.Id);
+                Assert.AreNotSame(oldIdle, set.Clips[SpriteClips.Idle]);
+                var view = root.AddComponent<SpriteFighterView>();
+                view.set = set;
+                view.body = root.AddComponent<SpriteRenderer>();
+                foreach (var clip in set.Clips.Values)
+                {
+                    Assert.IsTrue(clip.sprites.All(s => s != null && s.texture != null), clip.id);
+                    view.Show(clip, 0f, Vector2.zero, 1f);
+                    Assert.IsTrue(view.body.sprite != null && view.body.sprite.texture != null, clip.id);
+                }
+            }
+            finally { Object.DestroyImmediate(root); sprites.Prepare(null); }
+        }
+
+        [Test]
+        public void A_live_fighter_then_its_last_afterimage_keep_the_sheet_until_both_are_gone()
+        {
+            var sprites = new StageSprites();
+            sprites.Prepare("act1.stretch4");
+            var root = new GameObject("Still drawing");
+            GameObject ghost = null;
+            var mode = Physics2D.simulationMode;
+            try
+            {
+                var fight = new FightBuilder(root.transform, 182, manualClock: true);
+                fight.Context.SpriteFighters = true;
+                fight.Context.StageSprites = sprites;
+                var foe = fight.Spawn(CharacterCatalog.Get(OrderIronclad.Id), 1, new ScriptedInput());
+                var sheet = new[] { AssetDatabase.GetAssetPath(foe.Sprites.Body.sprite) };
+                sprites.Prepare("act1.sub4");
+                Assert.AreEqual(1, SpriteSheetMemory.Resident(sheet).Count);
+                ghost = foe.rig.Snapshot(Color.red, 40, silhouette: true);
+                Object.DestroyImmediate(root);
+                sprites.ReleaseUnused();
+                Assert.AreEqual(1, SpriteSheetMemory.Resident(sheet).Count, "the afterimage outlives the fighter");
+                Object.DestroyImmediate(ghost);
+                sprites.ReleaseUnused();
+                Assert.IsEmpty(SpriteSheetMemory.Resident(sheet), "released without another stage change");
+            }
+            finally
+            {
+                if (ghost != null) Object.DestroyImmediate(ghost);
+                if (root != null) Object.DestroyImmediate(root);
+                sprites.Prepare(null);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = mode;
+            }
         }
 
         [Test]

@@ -68,7 +68,6 @@ namespace Kage
         Vector2 lastMouse;
         bool loading, syncAfterLoad;
         readonly StageSprites sprites = new();
-        AsyncOperation unloading;
 
         /// <summary>A world is being built under the held ink stroke: the screens and input wait for it.</summary>
         public bool Loading { get { return loading; } }
@@ -248,7 +247,6 @@ namespace Kage
                 yield return null;                      // one frame of the covered screen before the long one
                 try { SyncNow(false); }
                 catch (System.Exception e) { Debug.LogException(e); }
-                if (unloading != null && !unloading.isDone) yield return unloading;
                 yield return null;                      // the new screen's first frame draws under the stroke
             }
             finally
@@ -390,7 +388,7 @@ namespace Kage
                 case FlowScreen.Settings:
                     DestroyWorld();
                     // Keep the last stage on the map until a choice tells us which sheets can be reused.
-                    if (scr != FlowScreen.Campaign) PrepareSprites(null);
+                    if (scr != FlowScreen.Campaign) sprites.Prepare(null);
                     break;
                 case FlowScreen.Loadout:
                     if (WorldFitsTableau()) break;
@@ -416,14 +414,8 @@ namespace Kage
         void BuildStageWorld()
         {
             DestroyWorld();
-            PrepareSprites(Controller.StageId);
+            sprites.Prepare(Controller.StageId);
             World = StageWorld.Create(transform, Controller.StageId, Controller.Save, sprites);
-        }
-
-        void PrepareSprites(string stageId)
-        {
-            // Unity can reclaim the sheets as well as the set, and keeps anything a live view still uses.
-            if (sprites.Prepare(stageId)) unloading = Resources.UnloadUnusedAssets();
         }
 
         void EnsureStageWorld()
@@ -482,6 +474,7 @@ namespace Kage
             if (wipe != null) wipe.Finish(false);
             DestroyArmoryWorld();
             DestroyWorld();
+            sprites.Prepare(null);
             GameFeel.paused = false;
             Time.timeScale = 1f;
         }
@@ -506,6 +499,7 @@ namespace Kage
 
         void Update()
         {
+            if (!loading) sprites.ReleaseUnused();     // a pending read may be taking the set back
             // the splash has only its slash sounds: the menu theme waits until it is dismissed
             if (music != null) music.Held = splash != null && splash.Active;
             // the splash takes the first press once the game is loaded (any key, click or button); the menu hears nothing until it is open

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Kage.CombatLab;
 using Kage.Rules;
 using NUnit.Framework;
 using UnityEngine;
@@ -92,10 +91,6 @@ namespace Kage.Tests
             Assert.AreEqual(0, root.transform.childCount, "what was built is put away");
         }
 
-        // Unity's unused-asset walk sees static fields and scene components, but not locals on the stack.
-        static SpriteFighterSet[] allSets;
-        static StageSprites measured;
-
         [UnityTest, Explicit("Run with a graphics device to write Logs/sprite-memory.txt")]
         public System.Collections.IEnumerator Act_I_sprite_memory_and_stage_build_times()
         {
@@ -104,65 +99,70 @@ namespace Kage.Tests
             var warm = GamePreload.Run(GamePreload.Plan(root.transform, save));
             while (warm.MoveNext()) { }
             var stages = GameRules.Chapter("act1").Stages;
+            var roster = SpriteSheetMemory.Roster();
+            Assert.IsNotEmpty(roster);
+            foreach (var entry in roster) Assert.IsNotEmpty(entry.Value, entry.Key);
             string dir = Path.Combine(Application.dataPath, "../Logs");
             Directory.CreateDirectory(dir);
             using var report = new StreamWriter(Path.Combine(dir, "sprite-memory.txt"));
             report.WriteLine($"Unity {Application.unityVersion} | {SystemInfo.graphicsDeviceName} | fresh save, warm splash caches");
             report.WriteLine("Before simulates the old splash with all sets held and lookup at spawn. After uses the stage's async reads.");
-            report.WriteLine("Graphics = Editor graphics driver allocation. Sheets = estimated runtime size of unique resident set textures.");
-            report.WriteLine("Prepare = reads and unused asset collection outside the build. Build = median of three StageWorld.Create calls.");
-            report.WriteLine("Stage\tMode\tGraphics MiB\tSheets MiB\tPrepare ms\tBuild ms\tResident sets");
+            report.WriteLine("Sheets = estimated runtime size of resident sheet textures, counted once by asset path before building.");
+            report.WriteLine("Read includes warming sheets and waiting for the Editor. Longest frame includes the wait until the next update.");
+            report.WriteLine("Peak work = longest prefetch MoveNext. Release = stage handoff. Build = median of three StageWorld.Create calls.");
+            report.WriteLine("Stage\tMode\tSheets\tSheets MiB\tRead ms\tLongest frame ms\tPeak work ms\tRelease ms\tBuild ms\tResident sheets by set");
+            var measured = new StageSprites();
             try
             {
-                allSets = Resources.LoadAll<SpriteFighterSet>("Sprites");
-                foreach (var set in allSets) _ = set.Clips;
-                foreach (var stage in stages) Measure(report, stage.Id, save, "before", 0);
-                allSets = null;
-                measured = new StageSprites();
-                UnityEditor.EditorUtility.UnloadUnusedAssetsImmediate();
+                // Accumulate the whole campaign before the first build, then release it through the same owner.
+                foreach (var stage in GameRules.Stages)
+                {
+                    var reads = measured.Prefetch(stage.Id);
+                    while (reads.MoveNext()) yield return null;
+                }
+                foreach (var stage in stages) Measure(report, stage.Id, save, roster, null, 0, 0, 0, 0);
+                measured.Prepare(null);
                 foreach (var stage in stages)
                 {
                     var clock = System.Diagnostics.Stopwatch.StartNew();
+                    double longest = 0, peak = 0;
                     var reads = measured.Prefetch(stage.Id);
-                    while (reads.MoveNext()) yield return null;
-                    if (measured.Prepare(stage.Id))
+                    while (true)
                     {
-                        var unload = Resources.UnloadUnusedAssets();
-                        while (!unload.isDone) yield return null;
+                        double start = clock.Elapsed.TotalMilliseconds;
+                        bool more = reads.MoveNext();
+                        peak = System.Math.Max(peak, clock.Elapsed.TotalMilliseconds - start);
+                        if (more) yield return null;
+                        longest = System.Math.Max(longest, clock.Elapsed.TotalMilliseconds - start);
+                        if (!more) break;
                     }
-                    Measure(report, stage.Id, save, "after", clock.Elapsed.TotalMilliseconds);
+                    double read = clock.Elapsed.TotalMilliseconds;
+                    clock.Restart();
+                    measured.Prepare(stage.Id);
+                    Measure(report, stage.Id, save, roster, measured, read, longest, peak, clock.Elapsed.TotalMilliseconds);
                 }
             }
-            finally
-            {
-                measured = null;
-                allSets = null;
-                UnityEditor.EditorUtility.UnloadUnusedAssetsImmediate();
-            }
+            finally { measured.Prepare(null); }
         }
 
-        void Measure(StreamWriter report, string id, SaveData save, string mode, double prepare)
+        void Measure(StreamWriter report, string id, SaveData save, Dictionary<string, HashSet<string>> roster,
+            StageSprites measured, double read, double longest, double peak, double release)
         {
+            string mode = measured == null ? "before" : "after";
+            var loaded = SpriteSheetMemory.Resident(roster.Values.SelectMany(paths => paths));
+            double sheets = loaded.Values.Sum(t => Profiler.GetRuntimeMemorySizeLong(t)) / (1024.0 * 1024);
+            string names = string.Join(", ", roster.OrderBy(pair => pair.Key)
+                .Select(pair => $"{pair.Key} {pair.Value.Count(loaded.ContainsKey)}/{pair.Value.Count}"));
             var times = new double[3];
             for (int i = 0; i < times.Length; i++)
             {
                 var clock = System.Diagnostics.Stopwatch.StartNew();
                 var world = StageWorld.Create(root.transform, id, save, measured);
                 times[i] = clock.Elapsed.TotalMilliseconds;
-                try
-                {
-                    if (i != times.Length - 1) continue;
-                    System.Array.Sort(times);
-                    const double mib = 1024 * 1024;
-                    double graphics = Profiler.GetAllocatedMemoryForGraphicsDriver() / mib;
-                    var sets = Resources.FindObjectsOfTypeAll<SpriteFighterSet>().Where(s => s.sprites != null).OrderBy(s => s.name).ToArray();
-                    var textures = sets.SelectMany(s => s.sprites).Where(s => s != null).Select(s => s.texture).Distinct();
-                    double sheets = textures.Sum(t => Profiler.GetRuntimeMemorySizeLong(t)) / mib;
-                    string names = string.Join(", ", sets.Select(s => s.name));
-                    report.WriteLine(System.FormattableString.Invariant($"{id}\t{mode}\t{graphics:F2}\t{sheets:F2}\t{prepare:F1}\t{times[1]:F1}\t{names}"));
-                }
-                finally { Object.DestroyImmediate(world.gameObject); }
+                Object.DestroyImmediate(world.gameObject);
             }
+            System.Array.Sort(times);
+            report.WriteLine(System.FormattableString.Invariant($"{id}\t{mode}\t{loaded.Count}\t{sheets:F2}\t{read:F1}\t{longest:F1}\t{peak:F1}\t{release:F1}\t{times[1]:F1}\t{names}"));
         }
 
         [Test]

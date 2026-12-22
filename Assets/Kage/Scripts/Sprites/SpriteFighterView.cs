@@ -21,6 +21,7 @@ namespace Kage.CombatLab
         MaterialPropertyBlock _block;
         float _flash;
         int _flashFrame;
+        SpriteFighterSet _drawing;
 
         public Dictionary<string, SpriteClip> Clips => set.Clips;
         public SpriteClip this[string id] => set.Clips[id];
@@ -32,6 +33,11 @@ namespace Kage.CombatLab
         /// </summary>
         public void Show(SpriteClip clip, float exposure, Vector2 feet, float facing)
         {
+            if (_drawing != set)
+            {
+                _drawing = set;
+                StageSprites.KeepWhileDrawn(body, set);
+            }
             body.sprite = clip.sprites[clip.At(exposure)];
             transform.position = feet;
             // Scale, not flipX: the flash material reads plain vertices.
