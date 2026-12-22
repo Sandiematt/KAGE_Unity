@@ -1,5 +1,5 @@
 """Hisame, the Rain Courier, Act I's third sub-boss: light and quick, in rain-blue courier clothes, with an iron-ribbed fan
-in each hand.
+in each hand. The clips named twin.* show moves of her own now (HisameMoves); each kept the name it was drawn under.
 
 Her models and her costume code are in hisame_parts.py, which also adds the clip fields open, roll, sway and their off_ twins.
 """
@@ -32,6 +32,22 @@ CLIPS = {
     'Run': dict(source=MAGIC+'Sprint Forward', frames=[1,4,6,9,12,15], period=17, loop=True, cancel=0,
                 blade=[198,196,194,196,198,200], open=0., roll=20, off_blade=[206,208,210,208,206,204], off_open=0., off_roll=20,
                 point=dict(RightArm=(-140,.75),RightForeArm=(-165,.75),LeftArm=(-128,.8),LeftForeArm=(-160,.8)), bend=dict(Spine=8)),
+    # Up on one push with the open fan overhead like a kite, and down into a crouch.
+    'Jump': dict(source=SHIELD+'jump', frames=[3,5,8,12,18,22,25], blade=[-34,-60,-90,-100,-80,-50,-34], open=0., roll=20,
+                 off_blade=[58,80,104,110,100,76,58], off_open=1., off_roll=-24, cancel=1,
+                 point=dict(LeftArm=([0,40,70,76,66,20,0],[0,.5,.8,.8,.7,.3,0]),LeftForeArm=([0,70,96,100,90,50,0],[0,.5,.8,.8,.7,.3,0]))),
+    # Straight back in one hop, both fans thrown open across her like a wet umbrella, and a long settle on her heels.
+    'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,7,10,13,17,22,28,35,42,50],
+                     blade=[-34,-10,14,24,26,20,4,-14,-28,-34], open=[0.,.5,1.,1.,1.,.9,.6,.3,.1,0.], roll=22,
+                     off_blade=[58,50,54,60,62,60,56,56,58,58], off_open=1., off_roll=-22, cancel=8, settle=True,
+                     point=dict(RightArm=([0,-30,-24,-20,-20,-26,-40,0,0,0],[0,.6,.9,.9,.9,.8,.4,0,0,0]),RightForeArm=([0,10,14,16,16,10,0,0,0,0],[0,.6,.9,.9,.9,.8,.4,0,0,0]),
+                                LeftArm=([0,-40,-34,-30,-30,-34,-40,0,0,0],[0,.5,.8,.8,.8,.7,.3,0,0,0]),LeftForeArm=([0,20,30,34,34,28,10,0,0,0],[0,.5,.8,.8,.8,.7,.3,0,0,0]))),
+    # Cornered, she goes out under his arm: down on one shin, both fans folded and trailing.
+    'Roll': dict(source='Great Sword Pack/great sword slide attack', frames=[3,7,11,15,19,24,30,40,54,65],
+                 blade=[-34,120,170,184,186,186,180,150,-20,-34], open=0., roll=22, off_blade=[58,130,176,192,194,194,186,140,70,58], off_open=[1.,.5,0.,0.,0.,0.,0.,.4,.8,1.], off_roll=-22,
+                 cancel=8, settle=True, ground=['foot']*2+['body']*6+['foot']*2,
+                 point=dict(RightArm=([0,-130,-150,-154,-154,-154,-146,-120,0,0],[0,.5,.8,.85,.85,.85,.7,.4,0,0]),RightForeArm=([0,-150,-165,-170,-170,-170,-160,-120,0,0],[0,.5,.8,.85,.85,.85,.7,.4,0,0]),
+                            LeftArm=([0,-120,-136,-140,-140,-140,-134,-110,0,0],[0,.5,.8,.85,.85,.85,.7,.4,0,0]),LeftForeArm=([0,-140,-156,-160,-160,-160,-150,-110,0,0],[0,.5,.8,.85,.85,.85,.7,.4,0,0]))),
     # The leading fan goes out as a shield, the other opens under it.
     'Block': dict(source=SHIELD+'block', frames=[1,5,9,13,18], blade=[-34,-16,-2,4,4], open=[0.,.3,.65,.9,.9], roll=[20,20,18,16,16], weapon_yaw=-10,
                   off_blade=[58,52,46,42,42], off_open=1., off_roll=-16, off_yaw=8, cancel=0, stand=dict(front=17, back=17, reach=.93, flat=True),
@@ -57,25 +73,26 @@ CLIPS = {
                   point=dict(LeftArm=(-58,.8),LeftForeArm=(-14,.8),RightArm=(-78,.85),RightForeArm=(-24,.85)), bend=dict(Neck=[0,8,16,22,24],Spine=[0,4,8,12,12])),
 
     # ---- her abilities ----
-    # Swept off one foot into a turn: a folded jab, an open cut, and both fans round together.
-    'hisame.kasumiMai': dict(source=SHIELD+'slash (4)', frames=[1,9,13,17,18,20,23,24,32,36,40,42,46,50,60,70],
+    # Swept off one foot into a turn: the far fan jabs folded, then cuts open, both at his head, and the near one falls through his
+    # middle. She comes straight up out of the last cut, the far fan held high.
+    'hisame.kasumiMai': dict(source=[(f-1,SHIELD+'slash (4)',f) for f in (1,9,13,17,18,20,23,24,28,32,36,40,42)]+[(56,SHIELD+'idle (4)',1)], frames=[0,8,12,16,17,19,22,23,31,35,39,41,45,49,53,56],
                              blade=[-34,150,170,176,176,170,150,150,130,150,-4,-24,-40,-30,-30,-34], open=[0.,0.,0.,.3,.4,.8,1.,1.,1.,1.,1.,1.,1.,.7,.3,0.], roll=24,
-                             off_blade=[58,110,40,4,0,70,8,-14,110,140,24,4,-10,10,44,58], off_open=[1.,.5,.1,0.,0.,.45,.8,1.,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-24,
+                             off_blade=[58,110,40,4,0,70,8,-14,110,140,130,124,110,92,74,58], off_open=[1.,.5,.1,0.,0.,.45,.8,1.,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-24,
                              point=dict(LeftArm=([0]*6+[-14,-20]+[0]*8,[0]*6+[.85,.85]+[0]*8),LeftForeArm=([0]*6+[-4,-14]+[0]*8,[0]*6+[.9,.9]+[0]*8),
                                         RightArm=([0]*10+[-6,-24,-30]+[0]*3,[0]*10+[.85,.85,.3]+[0]*3),RightForeArm=([0]*10+[2,-16,-30]+[0]*3,[0]*10+[.9,.9,.3]+[0]*3)),
-                             kind='spin', strikes=[3,6,10], cancel=13, blow='both', ground=['foot']*11+['body']*4+['foot']),
+                             kind='spin', strikes=[3,6,10], cancel=13, blow='both', ground=['foot']*11+['body']+['foot']*4),
     # Crouched with both fans folded behind her, then through him.
-    'hisame.lightningCut': dict(moves=['twin.lowSlice'], source=SHIELD+'slash (5)', frames=[1,4,7,10,10,10,10,13,16,19,20,22,25,28,31,37,41],
+    'hisame.lightningCut': dict(source=SHIELD+'slash (5)', frames=[1,4,7,10,10,10,10,13,16,19,20,22,25,28,31,37,41],
                                 blade=[200,202,204,206,206,206,206,190,120,8,0,-20,-34,-38,-36,-34,-34], open=[0.,0.,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,.8,.5,.2,0.], roll=22,
                                 off_blade=[196,198,200,202,202,202,202,180,110,40,32,30,34,42,48,54,58], off_open=[.2,.1,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-22,
                                 point=dict(LeftArm=([0]*8+[60,20,10,0,-20]+[0]*4,[0]*8+[.5,.9,.9,.8,.4]+[0]*4),LeftForeArm=([0]*8+[90,30,24,20,10]+[0]*4,[0]*8+[.5,.9,.9,.8,.4]+[0]*4)),
                                 kind='slash', strikes=[9], cancel=13, blow='both', ground=['body']*13+['foot']*4),
     # She drops under his guard and slides, and the fans open past him.
-    'hisame.inazumaStep': dict(moves=['twin.dashThrough'], source='Great Sword Pack/great sword slide attack', frames=[1,5,9,11,13,17,21,23,29,37,57,65],
+    'hisame.inazumaStep': dict(source='Great Sword Pack/great sword slide attack', frames=[1,3,5,6,7,9,11,13,21,33,50,65],
                                blade=[-34,120,160,170,176,150,-6,-20,-40,-44,-34,-34], open=[0.,0.,0.,0.,.2,.6,1.,1.,.8,.5,.2,0.], roll=22,
                                off_blade=[58,140,170,176,180,140,40,28,40,50,58,58], off_open=[1.,.5,.1,0.,.2,.6,1.,1.,1.,1.,1.,1.], off_roll=-22,
-                               point=dict(RightArm=([0]*5+[20,-14,-20,-30,0,0,0],[0]*5+[.3,.9,.9,.5,0,0,0]),RightForeArm=([0]*5+[30,-4,-12,-30,0,0,0],[0]*5+[.3,.95,.95,.5,0,0,0]),
-                                          LeftArm=([0]*5+[40,10,2,-10,0,0,0],[0]*5+[.3,.9,.9,.5,0,0,0]),LeftForeArm=([0]*5+[50,22,14,0,0,0,0],[0]*5+[.3,.95,.95,.5,0,0,0])),
+                               point=dict(RightArm=([0,-130,-150,-154,-150,20,-14,-20,-30,0,0,0],[0,.6,.85,.85,.8,.3,.9,.9,.5,0,0,0]),RightForeArm=([0,-150,-165,-170,-165,30,-4,-12,-30,0,0,0],[0,.6,.85,.85,.8,.3,.95,.95,.5,0,0,0]),
+                                          LeftArm=([0,-120,-136,-140,-136,40,10,2,-10,0,0,0],[0,.6,.85,.85,.8,.3,.9,.9,.5,0,0,0]),LeftForeArm=([0,-140,-156,-160,-156,50,22,14,0,0,0,0],[0,.6,.85,.85,.8,.3,.95,.95,.5,0,0,0])),
                                kind='slash', strikes=[6], cancel=9, blow='both', ground=['foot']+['body']*9+['foot']*2),
     # A cut at the shin, then away, and the other fan throws the gust from the hop.
     'hisame.partingFan': dict(source='Agile/Standing Dodge Backward', frames=[1,3,5,7,8,10,13,16,19,22,25,40,50],
@@ -85,13 +102,13 @@ CLIPS = {
                                          RightForeArm=([0,30,80,-24,-28,-20,0,0,0,0,0,0,0],[0,.4,.8,1,1,.6,0,0,0,0,0,0,0]),
                                          LeftArm=([0,0,0,0,0,0,40,60,20,-2,-6,0,0],[0,0,0,0,0,.3,.8,.9,1,1,1,0,0]),
                                          LeftForeArm=([0,0,0,0,0,60,110,120,40,0,-4,0,0],[0,0,0,0,0,.3,.8,.9,1,1,1,0,0])),
-                              bend=dict(Spine=[0,8,14,30,32,22,8,0,0,4,6,0,0]), kind='slash', strikes=[3], cancel=11),
+                              bend=dict(Spine=[0,8,14,30,32,22,8,0,0,4,6,0,0]), kind='slash', strikes=[3,9], cancel=11, blow='both'),
     # A dip, and the fan flung up and open from below.
-    'hisame.rainGust': dict(source=MAGIC+'1H Magic Attack 03', frames=[1,9,15,23,29,33,33,37,45,57,69],
+    'hisame.rainGust': dict(moves=['hisame.updraft'], source=MAGIC+'1H Magic Attack 03', frames=[1,9,15,23,29,33,33,37,45,57,69],
                             blade=[-34,-120,-150,-80,10,34,34,40,20,-20,-34], open=[0.,0.,.1,.5,1.,1.,1.,1.,.8,.4,0.], roll=20,
                             off_blade=[58,70,90,130,150,156,156,150,110,70,58], off_open=[1.,.7,.4,.6,1.,1.,1.,1.,1.,1.,1.], off_roll=-22, kind='slash', strikes=[4], cancel=8, ground=['foot']*2+['body']*2+['foot']*7),
     # Both fans scooped from the deck and up.
-    'hisame.rainLift': dict(moves=['twin.fang3','twin.crossSlash','throw','throwWhiff'], source=MAGIC+'2H Magic Attack 02', frames=[1,21,29,34,41,43,47,47,57,65,73,80],
+    'hisame.rainLift': dict(source=MAGIC+'2H Magic Attack 02', frames=[1,21,29,34,41,43,47,47,57,65,73,80],
                             blade=[-34,-80,-110,-90,-4,12,22,22,0,-16,-28,-34], open=[0.,.2,.4,.7,1.,1.,1.,1.,.8,.5,.2,0.], roll=22,
                             off_blade=[58,20,-60,-80,44,64,76,76,70,62,58,58], off_open=[1.,.8,.6,.7,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-22, kind='slash', strikes=[4], cancel=8, blow='both'),
     # One blade of the scissors from above, the other at the shins.
@@ -124,42 +141,33 @@ CLIPS = {
     'hisame.smokeBomb': dict(source=MAGIC+'1H Magic Attack 01', frames=[1,13,18,28,33,37,51,69], blade=[-34,120,140,30,-10,-14,-30,-34], open=0., roll=20,
                              off_blade=[58,40,30,110,130,130,90,58], off_open=[1.,.8,.6,.4,.3,.3,.7,1.], off_roll=-22, kind='slash', strikes=[3], cancel=6),
 
-    # ---- the twin family ----
-    'twin.fang1': dict(source=SHIELD+'slash', frames=[1,8,13,19,21,28,38,46], blade=[-34,100,150,-2,-14,-30,-34,-34], open=[0.,.4,.8,1.,1.,.8,.4,0.], roll=22,
+    # ---- her normal moves ----
+    'twin.fang1': dict(moves=['hisame.cut'], source=SHIELD+'slash', frames=[1,8,13,19,21,28,38,46], blade=[-34,100,150,-2,-14,-30,-34,-34], open=[0.,.4,.8,1.,1.,.8,.4,0.], roll=22,
                        off_blade=[58,60,50,130,140,110,70,58], off_open=[1.,.8,.6,.5,.5,.7,1.,1.], off_roll=-22, kind='slash', strikes=[3], cancel=6),
-    'twin.fang2': dict(source=MAGIC+'1H Magic Attack 02', frames=[3,12,17,21,23,37,49,65], blade=[-34,120,190,2,-6,-20,-30,-34], open=[0.,.4,.8,1.,1.,.7,.3,0.], roll=-20,
+    'twin.fang2': dict(moves=['hisame.backhand'], source=MAGIC+'1H Magic Attack 02', frames=[3,12,17,21,23,37,49,65], blade=[-34,120,190,2,-6,-20,-30,-34], open=[0.,.4,.8,1.,1.,.7,.3,0.], roll=-20,
                        off_blade=[58,40,60,150,160,130,80,58], off_open=[1.,.7,.5,.5,.5,.8,1.,1.], off_roll=-22, kind='slash', strikes=[3], cancel=6),
     # Both fans from overhead, crossing on the way down.
-    'twin.fang4': dict(source=MAGIC+'2H Magic Attack 01', frames=[11,21,31,31,39,42,51,61,76], blade=[-20,90,130,130,-24,-40,-44,-36,-34], open=[.2,.6,1.,1.,1.,1.,.8,.4,0.], roll=22,
+    'twin.fang4': dict(moves=['hisame.shutter'], source=MAGIC+'2H Magic Attack 01', frames=[11,21,31,31,39,42,51,61,76], blade=[-20,90,130,130,-24,-40,-44,-36,-34], open=[.2,.6,1.,1.,1.,1.,.8,.4,0.], roll=22,
                        off_blade=[58,90,112,112,-6,-22,-20,20,58], off_open=1., off_roll=-22, bend=dict(Spine=[0,0,-6,-6,16,22,18,8,0]), kind='slash', strikes=[4], cancel=7, blow='both'),
     # Down from the air, both fans folded to a point.
-    'twin.groundStab': dict(moves=['twin.dive'], source=SHIELD+'attack', frames=[21,29,33,38,41,45,57,69], blade=[80,110,100,-46,-54,-60,-50,-34], open=[.4,.2,0.,0.,0.,0.,0.,0.], roll=20,
+    'twin.groundStab': dict(moves=['hisame.dive'], source=SHIELD+'attack', frames=[21,29,33,38,41,45,57,69], blade=[80,110,100,-46,-54,-60,-50,-34], open=[.4,.2,0.,0.,0.,0.,0.,0.], roll=20,
                             off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['foot']*3+['body']*3+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
-    'twin.lunge': dict(source='Agile/Stabbing', frames=[9,17,21,31,34,49,65], blade=[-20,0,6,2,2,-10,-30], open=0., roll=20,
+    'twin.lunge': dict(moves=['hisame.tap'], source='Agile/Stabbing', frames=[9,17,21,31,34,49,65], blade=[-20,0,6,2,2,-10,-30], open=0., roll=20,
                        off_blade=[58,80,110,166,170,120,64], off_open=[1.,.8,.6,.4,.4,.7,1.], off_roll=-24, kind='thrust', strikes=[3], cancel=5),
-    # The heel of her fist, the folded fan along her arm.
-    'twin.jab': dict(moves=['twin.hook','twin.crouchJab','twin.airJab'], source=SHIELD+'casting (2)', frames=[1,5,7,13,16,24,32], blade=[-34,-30,-26,-20,-20,-28,-34], open=0., roll=20,
-                     off_blade=[58,80,100,92,92,80,58], off_open=[1.,.5,.1,0.,0.,.5,1.], off_roll=-20, point=dict(LeftArm=([0,-60,-80,2,2,-10,0],[0,.7,.9,.9,.9,.5,0]),LeftForeArm=([0,60,80,6,6,0,0],[0,.7,.9,.9,.9,.5,0])),
-                     limb=('LeftHand',.6), kind='palm', strikes=[3], cancel=5),
-    # A knee from the ground, and one from the air.
-    'twin.kick1': dict(moves=['twin.pushKick'], source='Agile/Flying Knee Punch Combo', frames=[1,4,6,10,12,14,16], blade=[-34,-60,-120,-160,-158,-90,-34], open=0., roll=20,
+    # She runs at him and drives her knee in, one fan high behind her.
+    'twin.kick1': dict(moves=['hisame.knee'], source='Agile/Flying Knee Punch Combo', frames=[1,4,6,10,12,14,16], blade=[-34,-60,-120,-160,-158,-90,-34], open=0., roll=20,
                        off_blade=[58,80,100,112,112,84,58], off_open=1., off_roll=-24, limb=('RightLeg',0), kind='kick', strikes=[3], cancel=5,
                        point=dict(RightUpLeg=([0,-50,-30,12,12,-20,0],[0,.3,.6,1,1,.4,0]),RightLeg=([0,-120,-120,-104,-104,-100,0],[0,.3,.6,1,1,.4,0]),
                                   RightArm=([-90,-110,-125,-135,-135,-110,-90],[0,.5,.8,.9,.9,.5,0]),RightForeArm=([-90,-120,-140,-150,-150,-110,-90],[0,.5,.8,.9,.9,.5,0]),
                                   LeftArm=([0,20,60,84,84,30,0],[0,.4,.7,.9,.9,.4,0]),LeftForeArm=([0,50,90,104,104,60,0],[0,.4,.7,.9,.9,.4,0]))),
-    'twin.airKick': dict(moves=['twin.kick2','twin.backKick'], source='Agile/Flying Knee Punch Combo', frames=[14,17,21,27,30,35,41,46], blade=[-34,-60,20,150,150,120,20,-30], open=[0.,.2,.6,1.,1.,.7,.3,0.], roll=22,
-                         off_blade=[58,60,70,150,150,110,70,58], off_open=1., off_roll=-24, limb=('RightLeg',0), kind='kick', strikes=[3], cancel=6,
-                         point=dict(RightUpLeg=([0,0,0,20,20,0,0,0],[0,0,0,1,1,.4,0,0]),RightLeg=([0,0,0,-116,-116,-100,0,0],[0,0,0,1,1,.4,0,0]),
-                                    RightArm=([0,0,0,172,172,150,0,0],[0,0,0,.9,.9,.4,0,0]),RightForeArm=([0,0,0,160,160,140,0,0],[0,0,0,.9,.9,.4,0,0]),
-                                    LeftArm=([0,0,0,128,128,100,0,0],[0,0,0,.9,.9,.4,0,0]),LeftForeArm=([0,0,0,140,140,100,0,0],[0,0,0,.9,.9,.4,0,0]))),
     # She drops low and her heel shoots along the deck.
-    'twin.sweep': dict(source=SHIELD+'attack (3)', frames=[7,11,14,19,21,25,40,49], blade=[-34,60,130,160,160,150,20,-34], open=[0.,0.,0.,0.,0.,0.,0.,0.], roll=22,
+    'twin.sweep': dict(moves=['hisame.slide','hisame.slide.wet'], source=SHIELD+'attack (3)', frames=[7,11,14,19,21,25,40,49], blade=[-34,60,130,160,160,150,20,-34], open=[0.,0.,0.,0.,0.,0.,0.,0.], roll=22,
                        off_blade=[58,80,110,130,130,110,70,58], off_open=1., off_roll=-24, limb=('RightFoot',.7), kind='kick', strikes=[3], cancel=6,
                        ground=['foot']*2+['body']*4+['foot']*2, bend=dict(Spine=[0,-6,-14,-24,-24,-14,0,0]),
                        point=dict(RightUpLeg=([0,0,0,0,-4,-30,0,0],[0,0,0,.95,.95,.5,0,0]),RightLeg=([0,0,0,-62,-58,-50,0,0],[0,0,0,.95,.95,.5,0,0]),
                                   RightArm=([0,0,-140,-150,-150,-120,0,0],[0,0,.6,.8,.8,.4,0,0]),RightForeArm=([0,0,-170,-190,-190,-150,0,0],[0,0,.6,.8,.8,.4,0,0]),
                                   LeftArm=([0,0,60,100,100,60,0,0],[0,0,.6,.8,.8,.4,0,0]),LeftForeArm=([0,0,90,120,120,80,0,0],[0,0,.6,.8,.8,.4,0,0]))),
-    'twin.airSpin': dict(source=SHIELD+'slash (4)', frames=[17,20,23,24,27,31,33,37,41], blade=[160,150,150,150,120,4,-10,-10,-30], open=1., roll=24,
+    'twin.airSpin': dict(moves=['hisame.turn'], source=SHIELD+'slash (4)', frames=[17,20,23,24,27,31,33,37,41], blade=[160,150,150,150,120,4,-10,-10,-30], open=1., roll=24,
                          off_blade=[60,60,8,-10,40,130,150,60,50], off_open=1., off_roll=-24, kind='spin', strikes=[2,5], cancel=7, settle=False, blow='both',
                          point=dict(RightArm=([0,0,150,150,60,6,-4,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),RightForeArm=([0,0,150,150,60,4,-8,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),
                                     LeftArm=([0,0,4,-6,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]),LeftForeArm=([0,0,4,-8,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]))),
