@@ -6,6 +6,10 @@ The picture cuts his weapon off, so the hammer is our own design (the owner left
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing melee '
+# The packs have no launch and no get-up, so those are cut together from these.
+BACKWARD = 'Pro Magic Pack/Standing React Death Backward'
+FALLEN = 'Great Sword Pack/two handed sword death'
+CROUCH = 'Pro Melee Axe Pack/crouch to standing idle'
 
 # Sampled from the picture (sRGB).
 PAINT = dict(
@@ -20,20 +24,20 @@ PAINT = dict(
 FALL = [1,4,7,10,13,19,25,31,37,43,46,49,52,55,58,61]
 CLIPS = {
     'Idle': dict(source=GREAT+'idle', frames=[1,9,17,25,33,41,49,57], blade=[29,29,30,31,31,31,30,29],
-                 loop=True, fps=12, cancel=0, bend=dict(Spine=-12), head_yaw=35, weapon_yaw=16, stand=dict(front=19, back=18, reach=.93)),
+                 loop=True, fps=12, cancel=0, bend=dict(Spine=-12), weapon_yaw=16, stand=dict(front=19, back=18, reach=.93)),
     # Source 1..41 is one cycle of two steps.
     'Walk': dict(source=GREAT+'walk', frames=[1,4,7,10,13,16,19,22,25,28,31,34,38,41],
-                 blade=[29,29,30,31,32,33,34,35,36,37,38,37,35,32], loop=True, fps=12, cancel=0, bend=dict(Spine=-12), head_yaw=35, weapon_yaw=16),
+                 blade=[29,29,30,31,32,33,34,35,36,37,38,37,35,32], loop=True, fps=12, cancel=0, bend=dict(Spine=-12), weapon_yaw=16),
     # Leaning into it with the hammer on his shoulder. 'run' itself backs away; its sibling runs forward.
     'Run': dict(source=GREAT+'run (2)', frames=[1,3,5,7,9,11,13,16,18], blade=[158,160,162,160,158,156,158,160,159],
-                loop=True, cancel=0, weapon_yaw=-16, head_yaw=35),
+                loop=True, cancel=0, weapon_yaw=-16),
     # Heavy overhead. Raised behind the horns, held, then buried in the deck.
     'ironclad.sunder': dict(moves=['cleaver.overhead','cleaver.hew','cleaver.hack','cleaver.stepHack','cleaver.airChop','cleaver.airPlunge'],
-                          source=AXE+'attack downward', head_yaw=[35,34,32,32,32,30,25,23,21,20,20,20,18,22,27], kind='slash',
+                          source=AXE+'attack downward', kind='slash',
                           frames=[8,15,17,17,17,18,21,26,27,28,28,28,34,43,52],
                           blade=[108,146,154,154,154,158,133,-38,-46,-52,-52,-52,-36,0,28], strikes=[7], cancel=12),
     # Wide swing. Low and trailing behind him, held, then over the shoulder and through.
-    'cleaver.slam': dict(moves=['cleaver.sweep','cleaver.lowHack','cleaver.pommel'], source=GREAT+'slash', head_yaw=[28,33,39,39,39,41,36,32,25,20,17,17,17,23,30],
+    'cleaver.slam': dict(moves=['cleaver.sweep','cleaver.lowHack','cleaver.pommel'], source=GREAT+'slash',
                        weapon_yaw=[43,32,-22,-22,-22,-35,-28,-12,-29,-45,-58,-58,-58,-38,10], kind='slash',
                        frames=[6,8,10,10,10,11,19,20,22,24,25,25,25,29,34],
                        blade=[37,140,208,208,208,212,70,10,-30,-45,-45,-45,-45,-26,20], strikes=[7], cancel=12),
@@ -41,33 +45,39 @@ CLIPS = {
     'cleaver.charge': dict(moves=['cleaver.hack2','cleaver.counterHack'], source=AXE+'attack 360 high', kind='spin',
                          frames=[9,14,20,26,30,32,35,38,41,44,47,55,65],
                          bend=dict(RightArm=[-32,0,0,0,0,0,0,0,0,0,0,0,0]),
-                         head_yaw=[35,120,215,290,380,391,395,394,393,392,391,391,390],
+                         head_yaw=[2,87,182,257,347,358,362,362,362,362,362,362,362],
                          weapon_yaw=[-32,-12,34,76,-15,12,84,-24,6,25,36,22,8],
                          blade=[156,178,178,180,2,0,-6,180,186,186,160,110,60], strikes=[4], cancel=10),
     # A boot to the chest, with the hammer hauled back for balance.
-    'cleaver.kick': dict(moves=['cleaver.pushKick','cleaver.lowKick','cleaver.airKick'], source=GREAT+'kick', stance_yaw=[22,22,28,33,36,40,36,30], kind='kick',
+    'cleaver.kick': dict(moves=['cleaver.pushKick','cleaver.lowKick','cleaver.airKick'], source=GREAT+'kick', stance_yaw=[46,46,42,39,37,40,44,50], kind='kick',
                          frames=[15,15,17,19,20,23,31,41],
                          blade=[128,128,128,126,124,112,62,40], strikes=[3], cancel=7,
                          limb=('RightFoot',.8)),
     # Drops behind the hammer head. The game holds the last exposure.
-    'Block': dict(moves=['cleaver.counterGuard'], source=GREAT+'blocking', frames=[1,5,8,11,14,16,16,16], blade=[36,48,55,58,60,60,60,60], cancel=0, stance_yaw=30, weapon_yaw=8, head_yaw=34,
+    'Block': dict(moves=['cleaver.counterGuard'], source=GREAT+'blocking', frames=[1,5,8,11,14,16,16,16], blade=[36,48,55,58,60,60,60,60], cancel=0, weapon_yaw=8,
                        point=dict(RightArm=(-53,.4),RightForeArm=(5,.6)),
                        stand=dict(front=17, back=17, reach=.93, flat=True), bend=dict(Spine=[-10,-8,-6,-4,-4,-4,-4,-4])),
-    'HitRecoil': dict(source=GREAT+'impact', frames=[1,4,7,10,12,12,15,19,23], blade=[34,42,50,54,54,54,48,42,38], cancel=6, settle=True, stance_yaw=26,
+    'HitRecoil': dict(source=GREAT+'impact', frames=[1,4,7,10,12,12,15,19,23], blade=[34,42,50,54,54,54,48,42,38], cancel=6, settle=True, stance_yaw=55, chest_yaw=50,
                       stand=dict(front=12, back=19, reach=.92), bend=dict(Spine=[-6,-20,-26,-22,-16,-16,-10,-4,0])),
     # Folds over the wound, then goes down on his back with the hammer beside him.
-    'Death': dict(source='Great Sword Pack/two handed sword death', frames=FALL, head='free', dies=49,
+    'Death': dict(source=FALLEN, frames=FALL, head='free', dies=49,
                   blade=[34,22,-2,-14,-20,-18,-16,-6,20,80,130,158,170,172,172,172],
                   heel_drop=[0,0,0,0,0,0,0,0,3,17,19,18,18,17,17,17]),
+    # Knocked off his feet: thrown back, then over in the air. It ends on the pose Death holds as he tips over (49),
+    # because the game goes on from there when he lands.
+    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,2,5,8,12,16,19,22],
+                     head='free', ground='body', stance_yaw=[48,45,40,34,26,16,6,-6], bend=dict(Hips=[-6,-14,-30,-46,-58,-40,-16,0]),
+                     heel_drop=[0,0,0,0,0,6,12,18],
+                     blade=[12,-4,18,58,98,130,150,164]),
+    # Up from the last picture of Death: he sits up, gets a knee under him and rises into his stance with the hammer on his shoulder.
+    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,3,7,11,16,19,22,26,30,34,38],
+                  head='free', ground=['foot']*5+['body']*4+['foot']*2, heel_drop=[17,17,18,19,10,3,0,0,0,0,0], settle=True,
+                  blade=[172,172,168,152,134,134,142,146,138,104,58], weapon_yaw=[0,0,0,-6,-12,-16,-16,-16,-16,-10,4]),
 }
 
 CHARACTER = dict(
     id='OrderIronclad',
     size=1.07*1.18,     # against Kage, who is 1.07
-    stance_yaw=30,
-    rate=24,            # half of Kage's sheets, and close enough to him in motion
-    smooth=('Idle','Walk','Run','Death'),       # everything else is stepped, so a blow lands as a pose
-    snap=True,
     game='order_ironclad',
     out='ironclad-render',
     dest='Roster/OrderIronclad',
@@ -81,6 +91,7 @@ CHARACTER = dict(
     head=dict(helmet='kabuto', crest='crest', offset=(0,-1,-.9)),
     throat=True,
     trunk=dict(rows=5, lace=16, waist=(9.5,9), chest=(12,10)),
+    pads=dict(Hips=14, RightLeg=6.6, LeftLeg=6.6),     # the skirt of plates stands out behind him when he lies back
     limbs=dict(boot='boot', thigh=6.5, shin=5.3, sleeve=4.9, forearm=4.4),
     sode=dict(radius=7.45, length=12.5, rows=3, lace=5),
     tassets=dict(count=7, length=14.6, rows=3, lace=4),

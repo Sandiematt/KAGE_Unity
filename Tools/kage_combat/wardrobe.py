@@ -7,9 +7,13 @@ from mathutils import Vector as V
 from cloth import SOFT_PAINT, SoftParts
 from costume import X, Y, Z, smooth
 import parts
-from parts import Solid, mask, radial
+from gown import gown
+from parts import Solid, radial
 
 SIDES = ('Right','Left')
+# How far the body reaches past each joint, mm, for a clip on the 'body' ground. A character's pads override it.
+PADS = dict(Hips=10.5, Spine1=10, Spine2=11, Head=9.5, RightLeg=5, LeftLeg=5, RightForeArm=4.5, LeftForeArm=4.5,
+            RightHand=3, LeftHand=3)
 
 
 def axes(along, reference):
@@ -28,18 +32,23 @@ class ArmorCostume(SoftParts):
         robe = self.soft.get('robe') or {}
         self.coat_length = robe.get('length',self.coat_length)
         self.whorls = robe.get('whorls',False)
-        shoe = getattr(parts,who['limbs']['boot'])()
+        shoe = parts.find(who,who['limbs']['boot'])()
         for side in SIDES:
             self.mount(side+' boot',side+'Foot',shoe)
         head = who['head']
         self.skull = V(head['offset'])
-        face, eyes = mask()
+        face, eyes = parts.find(who,head.get('face','mask'))()
         self.mount('Mask','Head',face.translate(self.skull))
         self.eyes = self.mount('Eyes','Head',eyes.translate(self.skull),0)
         for part in ('helmet','crest'):
             if head.get(part):
-                self.mount(part,'Head',getattr(parts,head[part])().translate(self.skull))
-        if head.get('hair'):
+                self.mount(part,'Head',parts.find(who,head[part])().translate(self.skull))
+        for gear in who.get('gear',()):
+            self.mount(gear['name'],gear['bone'],parts.find(who,gear['model'])().translate(V(gear.get('at',(0,0,0)))))
+        self.knuckles = parts.find(who,who['limbs'].get('hand','fist'))()
+        if isinstance(head.get('hair'),str):
+            self.mount('Hair','Head',parts.find(who,head['hair'])().translate(self.skull))
+        elif head.get('hair'):
             hair = Solid()
             hair.profile(self.skull,X,Y,[(9,7.6,9.7,1),(13,8,9.8,1),(16,6.1,7.5),(17.3,2,3)],
                          lambda i,j: 'hairlit' if j%5==0 else 'hair')
@@ -50,8 +59,10 @@ class ArmorCostume(SoftParts):
         graph = bpy.context.evaluated_depsgraph_get()
         boots = [self.parts[side+' boot'].evaluated_get(graph) for side in SIDES]
         sole = min((boot.matrix_world@v.co).z for boot in boots for v in boot.data.vertices)
+        pads = {**PADS,**self.who.get('pads',{})}
+        body = min(sole,*((self.position(name).z-size)*.001 for name,size in pads.items()))
         calves = [self.position(s+'Leg').lerp(self.position(s+'Foot'),.55) for s in SIDES]
-        return sole, sole, calves
+        return sole, body, calves
 
     def cuirass(self, spec):
         # Transport the cross sections along the spine. Broad chest, narrower belt.
@@ -190,6 +201,10 @@ class ArmorCostume(SoftParts):
         # Keep the hanging cord on the outside of the plates during acceleration.
         normal = out*cos(swing)+up*sin(swing)
         path = [p-travel+normal*max(0,(g-p).dot(normal)+1.8*i/6) for i,(p,g) in enumerate(zip(chain,guide))]
+        # The tassel lies on the deck when he kneels, not in it.
+        sunk = 3.4-(path[-1].z+min(0,(path[-1]-path[-3]).normalized().z)*6.4)
+        if sunk>0:
+            path = [p+Z*(sunk*i/6) for i,p in enumerate(path)]
         drop.cord(smooth(path),.61,'crimson')
         u,v = axes(path[-1]-path[-3],out)
         drop.profile(path[-1],u,v,[(-1.44,1.1,1.1),(-.4,1.54,1.54),(.74,1.4,1.4),(1.1,1,1),(6.4,2.6,2.6)],
@@ -229,18 +244,25 @@ class ArmorCostume(SoftParts):
         turn = (self.rig.matrix_world @ self.bone(bone).matrix).to_quaternion()
         return self.position(bone)+turn@V((0,2.15,.65))
 
+    def clear(self, held):
+        """Tip a weapon up until it rests on the deck. Returns the way its haft points.
+        A yaw around Z cannot change the deck clearance. Test the actual
+        forged vertices, including the outside corners of both striking faces.
+        """
+        height = self.grip(held.side).z
+        direction = 1 if cos(radians(held.aim))>=0 else -1
+        for _ in range(91):
+            s,c = sin(radians(held.aim)),cos(radians(held.aim))
+            if height+min(p.x*s+p.z*c for p in held.solid.vertices)>=.6*self.ink:
+                break
+            held.aim += direction
+        return radial(-radians(held.yaw))*cos(radians(held.aim))+Z*sin(radians(held.aim))
+
     def arms(self):
+        # The haft in each hand, by side. The left one may share the right one's.
+        hafts = {h.side:self.clear(h) for h in self.held if h.at=='hand' and h.solid}
+        blade = hafts.get('Right')
         held = self.grip('Right')
-        if not self.sheathed:
-            # A yaw around Z cannot change the deck clearance. Test the actual
-            # forged vertices, including the outside corners of both striking faces.
-            direction = 1 if cos(radians(self.aim))>=0 else -1
-            for _ in range(91):
-                s,c = sin(radians(self.aim)),cos(radians(self.aim))
-                if held.z+min(p.x*s+p.z*c for p in self.weapon.vertices)>=.6*self.ink:
-                    break
-                self.aim += direction
-        blade = radial(-radians(self.weapon_yaw))*cos(radians(self.aim))+Z*sin(radians(self.aim))
         for side in SIDES:
             if self.who.get('sode'):
                 self.shoulder(side,self.who['sode'])
@@ -256,8 +278,11 @@ class ArmorCostume(SoftParts):
                 top += pad
                 elbow += pad*.63
             hand = self.grip(side)
-            if side=='Left' and not self.sheathed and (hand-held).length<self.who.get('two_hands',12):
-                hand = held+blade*7.25
+            haft = hafts.get(side)
+            if side=='Left' and blade and not haft and (hand-held).length<self.who.get('two_hands',12):
+                # He takes the haft where his hand is nearest to it.
+                near, far = self.held[0].spec.get('hold',(7.25,7.25))
+                hand, haft = held+blade*max(near,min(far,(hand-held).dot(blade))), blade
             sleeve = Solid()
             width = self.who['limbs']['sleeve']
             u,v = axes(elbow-top,self.frame(arm)@Y)
@@ -272,11 +297,31 @@ class ArmorCostume(SoftParts):
                          ((-.13,.63),(.05,1),(.12,1.08),(.19,1.08),(.21,1),(.67,.74),(.69,.78),(.81,.8),(.87,.61))],
                          ['dark','lit','guard','seam','lacquer','seam','sole','dark'],bevel=.58)
             self.articulated(side+' kote',fore,kote)
+            if not haft:
+                self.empty_hand(side,hand,(hand-elbow).normalized())
+                continue
             glove = Solid()
-            u,v = axes(blade,hand-elbow)
+            u,v = axes(haft,hand-elbow)
             glove.profile(hand,u,v,[(-3,2,2),(-2.3,3.2,3),(-1,3.3,3.3),(1.7,3.1,3.3),(2.9,2,2.4)],
                           ['lit','dark','lacquer','dark'],bevel=.63)
-            self.articulated(side+' gauntlet',side+'Hand',glove)
+            self.articulated(side+' gauntlet',side+'Hand',glove).hide_render = False
+            if side+' fist' in self.parts:
+                self.parts[side+' fist'].hide_render = True
+
+    def empty_hand(self, side, hand, along):
+        """The closed fist of a hand that holds nothing."""
+        back = self.frame(side+'Hand')@X*(1 if side=='Left' else -1)
+        back = (back-along*back.dot(along)).normalized()
+        thumb = along.cross(back)*(1 if side=='Left' else -1)
+        size = self.who['limbs'].get('forearm',4.4)/4.4
+        fist = Solid()
+        fist.vertices = [hand+(along*p.x+back*p.y+thumb*p.z)*size for p in self.knuckles.vertices]
+        fist.faces, fist.colors = self.knuckles.faces, self.knuckles.colors
+        for name, solid in ((side+' gauntlet',None),(side+' fist',fist)):
+            if solid:
+                self.articulated(name,side+'Hand',solid)
+            if name in self.parts:
+                self.parts[name].hide_render = solid is None
 
     def step(self, frame, travel, cuffs, draw):
         hip = self.position('Hips')
@@ -314,6 +359,8 @@ class ArmorCostume(SoftParts):
             near = int(cuffs[1].x<cuffs[0].x)
             depth = [(hip.x+(-9 if j==near else 9),)*2 for j in (0,1)]
             self.coat(hip+travel,travel,limbs,depth,near,frame,wind,speed,spin,self.solve,draw)
+        if self.soft.get('gown'):
+            gown(self,self.soft['gown'],frame,travel,wind,speed,spin,draw)
         if draw and self.soft.get('torso'):
             self.torso()
             self.neck()

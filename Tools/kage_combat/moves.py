@@ -1,7 +1,8 @@
 """Kage's move table. Each group lives in its own module.
 
 Clip fields:
-  source   FBX path under the kage_2 folder, without the extension
+  source   FBX path under the kage_2 folder, without the extension. Or a splice: a list of (time, path, source
+           frame), and frames are then times on it, 30 a second (Splice in render.py)
   frames   source frame per exposure (30 fps source). Repeat a number to hold it. 6 to 9 exposures
   blade    projected katana angle in degrees per exposure (0 points forward, 90 up). Omit for empty hands
   kind     slash, thrust, low, spin, kick, palm, burst or none
@@ -21,9 +22,13 @@ Clip fields:
   bend     degrees to turn a limb in the picture plane, by bone. Positive lowers a forward limb, or bows
            the spine. One value, or one per exposure
   dies     source frame at which the glowing eye goes out (armour only)
-  stance_yaw  target pelvis and chest opening in degrees toward the camera, None keeps source rotation
-  head_yaw    optional independent head target in degrees, defaults to stance_yaw
+  stance_yaw  how far the hips turn toward the camera, degrees. chest_yaw and head_yaw do the same. None keeps the
+              source's turn. stance.py has the defaults. chest_yaw follows a stance_yaw given alone
   weapon_yaw  out-of-plane weapon heading in degrees toward the camera
+  off_blade off_yaw  blade and weapon_yaw of the left hand's weapon. They follow the right one's by default
+  carry off_carry    where the weapon is: 'hand', 'back' or 'none'. One value, or one per exposure. By default it is
+              in the hand in a clip with blade, else on the back of a character with a sling, else put away
+  blow     the weapon that lands the hit: main, off, or both for whichever reaches further
   heel_drop   lower both ankles by this many mm in the fall pose before measuring the boots
   moves    more game move IDs this clip would suit (contract.py)
   period   source frames in one cycle of a loop, when the last exposure is not on the cycle's last frame

@@ -2,6 +2,7 @@
 Sections are closed contours. Lacing, trim and facets are part of the surface, so the
 same hull outlines the whole component without inking every stitch.
 """
+import importlib
 from math import sin, cos, tau, pi
 from mathutils import Vector as V
 from costume import X, Y, Z, smooth
@@ -9,6 +10,12 @@ from costume import X, Y, Z, smooth
 
 def radial(a):
     return X*sin(a)-Y*cos(a)
+
+
+def find(who, name):
+    """A model by name: from the fighter's own parts module first, then from this catalogue."""
+    own = importlib.import_module(who['kit']) if who.get('kit') else None
+    return getattr(own,name) if hasattr(own,name) else globals()[name]
 
 
 class Solid:
@@ -98,6 +105,18 @@ def boot():
                           (.1,3.45,4.2,.45),(1.7,3.3,3.8,.1)],
                  ['dark','sole','seam','lacquer','lit','lacquer','dark'],bevel=.63)
     return shoe
+
+
+def fist():
+    """A closed bare hand or glove. +X out of the wrist, +Z the thumb side, +Y the back of the hand."""
+    hand = Solid()
+    hand.profile(V(),Y,Z,[(-2.6,1.9,1.9),(-1.2,2.35,2.6),(.9,2.7,3.2),(2.9,2.75,3.3),(4.1,2.1,2.9)],
+                 ['dark','lacquer','lacquer','lit'],bevel=.66)
+    for i in range(4):
+        z = -2.3+i*1.45
+        hand.cord([V((3.5,1.3,z)),V((4.35,-.1,z)),V((3.7,-1.9,z)),V((1.9,-2.5,z))],[.86,.92,.86,.7],'lacquer',n=8)
+    hand.cord([V((-.6,-1.2,2.5)),V((1.5,-2.5,2.9)),V((3.2,-2.9,1.3))],[.95,.95,.7],'lit',n=8)
+    return hand
 
 
 def mask():

@@ -15,14 +15,16 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import characters
 import contract
+import stance
 
 root = here.parents[1]
 args = sys.argv[1:]
 who = characters.pick(args)
 CLIPS = who['clips']
 frames = Path(os.environ.get('KAGE_OUT') or root/'Temp'/who['out'])
-dest = Path(os.environ.get('KAGE_DEST') or root/'Assets/Kage/Art/Sprites'/who['dest'])
+dest = Path(os.environ.get('KAGE_DEST') or root/'Assets/Kage/Art/Sprites'/who.get('dest',''))
 export = '--export' in args
+assert not export or who.get('dest'), who['id']+' is a sample: it has no dest to export to'
 name = args.pop(args.index('--name')+1) if '--name' in args else 'proof'
 wanted = [a for a in args if not a.startswith('--')] or list(CLIPS)
 missing = [k for k in wanted if not (frames/f'{k}.json').exists()]
@@ -31,9 +33,15 @@ if missing:
 clips = [json.loads((frames/f'{k}.json').read_text()) for k in wanted if k not in missing]
 # mix_sample has no game character, so the contract doesn't apply to it.
 library = dict(id=who['id'],character=who.get('game',''),size=who['size'],clips=clips)
-if export and who.get('game'):
+if who.get('sub_boss'):
+    library['subBoss'] = True
+if who.get('game'):
+    lacks = contract.incomplete(CLIPS,who.get('sub_boss'))
+    print('INCOMPLETE: no '+', '.join(lacks)+' yet. The game uses Death for them.' if lacks else 'Every clip of the contract is there.')
     broken = contract.problems(who)
-    assert not broken, broken
+    assert not broken or not export, broken
+    if broken:
+        print('BROKEN:',*broken,sep='\n  ')
 if export:
     assert not missing and len(clips)==len(CLIPS), 'Export needs every clip.'
     if who.get('game'):
@@ -60,6 +68,15 @@ def even(box):
     """Grow a crop box by a transparent rim to whole BC7 blocks."""
     x0, y0, x1, y1 = box[0]-2, box[1]-2, box[2]+2, box[3]+2
     return max(0,x0), max(0,y0), max(0,x0)+-(-(x1-max(0,x0))//4)*4, max(0,y0)+-(-(y1-max(0,y0))//4)*4
+
+
+def stance_report(clip, drawings):
+    """Average turn toward the camera over the drawings of a clip, next to Kage's."""
+    found = [stance.average(a) for a in zip(*(clip['images'][i]['stance'] for i in drawings))]
+    wanted = stance.KAGE.get(clip['id'])
+    print(f"stance {clip['id']:<18} hips {found[0]:6.1f}  chest {found[1]:6.1f}  head {found[2]:6.1f}"+
+          (f"   Kage {'/'.join(map(str,wanted))}" if wanted else ''))
+    return stance.off(who,clip['id'],found)
 
 
 def sheet(images):
@@ -93,6 +110,13 @@ pixels = 0
 for row,clip in enumerate(clips):
     key, cell = clip['id'], clip['cellWidth']
     pictures = [Image.open(frames/f'{key}_{i:02d}.png').convert('RGBA') for i in range(len(clip['images']))]
+    # The canvas may be wider than the cell. Everything in the manifest counts in cells.
+    canvas = who['canvas']
+    middle, floor = .5-canvas/2, .15-.15*canvas
+    if clip['images'][0].get('stance'):
+        for part, found, wanted in stance_report(clip,clip['drawings']):
+            warn(key,'stands',found,'degrees open at the',part,'and not',wanted)
+            assert not export or not who.get('game'), (key,part,'is not in Kage\'s stance')
     total, count = len(clip['drawings']), clip['frameCount']
     keys = {-(-k*total//count):k for k in range(count)}
     for column,n in enumerate(order[row]):
@@ -107,23 +131,25 @@ for row,clip in enumerate(clips):
         draw.text((x+4,y+2),f'{key} {n}'+(f' [{k}]' if k is not None else '')+(' STRIKE' if strike else ''),
                   '#a01020' if strike else '#442b30' if k is not None else '#9a8a80')
         if strike:
-            cx, cy = x+sample['contact'][0]*SIZE, y+(1-sample['contact'][1])*SIZE
+            cx, cy = x+(sample['contact'][0]-middle)/canvas*SIZE, y+(1-(sample['contact'][1]-floor)/canvas)*SIZE
             draw.ellipse((cx-4,cy-4,cx+4,cy+4),outline='#0070d0',width=2)
             if sample['contact'][0] < who['front']:
                 warn(key,n,'strike contact is not in front of the fighter',sample['contact'])
         size = im.width
-        ex, ey, r = round(sample['eye'][0]*size), round((1-sample['eye'][1])*size), size/512
+        ex, ey = round((sample['eye'][0]-middle)/canvas*size), round((1-(sample['eye'][1]-floor)/canvas)*size)
+        r = size/canvas/512
         close = im.crop(tuple(round(v) for v in (ex-78*r,ey-54*r,ex+27*r,ey+36*r))).resize((105,90),Image.Resampling.LANCZOS)
         heads.paste(close,(column*105,row*90),close)
     for i,(im,sample) in enumerate(zip(pictures,clip['images'])):
         size, box = im.width, im.getbbox()
-        r = size/512
+        r = size/canvas/512
         if not box or min(box[:2])<=0 or max(box[2:])>=size:
             warn(key,i,'touches the cell edge',box)
-        for label in ('Blade_Hilt','Blade_Tip','contact','pivot'):
-            if not all(0<=v<=1 for v in sample[label]):
+        for label in ('Blade_Hilt','Blade_Tip','Off_Hilt','Off_Tip','contact','pivot'):
+            u, v = sample.get(label,(.5,.5))
+            if not (0<=(u-middle)/canvas<=1 and 0<=(v-floor)/canvas<=1):
                 warn(key,i,label,'outside the cell',sample[label])
-        ex, ey = round(sample['eye'][0]*size), round((1-sample['eye'][1])*size)
+        ex, ey = round((sample['eye'][0]-middle)/canvas*size), round((1-(sample['eye'][1]-floor)/canvas)*size)
         n = round(8*r)
         whites = sum(min(im.getpixel((u,v)))>220 for u in range(max(0,ex-n),min(size,ex+n)) for v in range(max(0,ey-n),min(size,ey+n)))
         if whites<4*r*r and sample.get('eyeFacing',True) and 'dies' not in CLIPS[key]:
@@ -133,7 +159,7 @@ for row,clip in enumerate(clips):
         if sample['grounded'] and abs(size-solid[3]-size*.15)>2*r:
             warn(key,i,'ground is off by',round(size-solid[3]-size*.15,1))
     if export:
-        assert pictures[0].width==cell, (key,'is a draft render')
+        assert pictures[0].width==round(cell*canvas), (key,'is a draft render')
         page, rects = sheet(pictures)
         assert max(page.size)<=WIDTH, (key,page.size)
         pixels += page.width*page.height
@@ -142,7 +168,7 @@ for row,clip in enumerate(clips):
             sample.update(rect)
     for sample in clip['images']+clip['frames']:
         sample.pop('eyeFacing',None)
-        sample.pop('eye',None), sample.pop('grounded',None)
+        sample.pop('eye',None), sample.pop('grounded',None), sample.pop('stance',None)
 
 proof.save(frames/f'{name}.png')
 heads.save(frames/f'{name}-faces.png')
