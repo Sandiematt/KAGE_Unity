@@ -44,10 +44,12 @@ namespace Kage.Tests
             Physics2D.simulationMode = _mode;
         }
 
-        /// <summary>Every character with a set, and Kage once with each katana he is drawn with: "kage+shizuka".</summary>
+        /// <summary>
+        /// Every character with a set, and Kage once with each katana he is drawn with: "kage+shizuka". His bare set is Kage with his fists.
+        /// </summary>
         static IEnumerable<string> SpriteCharacters() => Resources.LoadAll<SpriteFighterSet>("Sprites").SelectMany(s => s.name == KageCharacter.Id
             ? new[] { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" }.Select(weapon => s.name + "+" + weapon)
-            : new[] { s.name });
+            : new[] { s.name == SpriteRoster.KageBare ? KageCharacter.Id + "+fists" : s.name });
 
         static CharacterDef Def(string who)
         {

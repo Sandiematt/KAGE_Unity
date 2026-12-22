@@ -10,7 +10,8 @@ namespace Kage.Tests
 {
     /// <summary>
     /// Kage as a sprite fighter (SAN-174, ADR-0015), in fights built from the character catalog by id: with which weapons he is drawn from his
-    /// sprites, which clip each of his moves and states shows, and that nothing of the hidden rig is left beside the drawing. What holds for
+    /// sprites, which clip each of his katana moves and states shows, and that nothing of the hidden rig is left beside the drawing. Empty
+    /// hands, his fists and a broken sword, are <see cref="KageBareHandsTests"/>. What holds for
     /// every sprite fighter (strikes in step with hit windows, reach, an unchanged fight) is in <see cref="SpriteFighterTests"/>.
     /// </summary>
     public class KageSpriteTests
@@ -84,14 +85,14 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------------------------------------- with what
         [Test]
-        public void HisFiveKatanas_ShowHisSprites_AndEveryOtherWeaponTheRig()
+        public void HisFiveKatanasAndFists_ShowHisSprites_AndEveryOtherWeaponTheRig()
         {
             CollectionAssert.IsSubsetOf(Katanas, WeaponFamilies.PlayableWeapons());
             // every weapon of the game, the foes' own too: one he is only lent must not turn into a katana
             foreach (var w in JsTables.AllWeapons.Where(w => WeaponFamilies.FamilyIdOf(w.Id) != null))
             {
                 var (_, kage, _) = Fight(With(w.Id));
-                AssertDrawnBy(kage, Katanas.Contains(w.Id), w.Id);
+                AssertDrawnBy(kage, Katanas.Contains(w.Id) || WeaponFamilies.FamilyIdOf(w.Id) == WeaponFamilies.Fists, w.Id);
             }
         }
 
@@ -103,29 +104,8 @@ namespace Kage.Tests
             {
                 kage.EquipWeapon(weapon);
                 Step(loop, 2);
-                AssertDrawnBy(kage, Katanas.Contains(weapon), weapon);
+                AssertDrawnBy(kage, Katanas.Contains(weapon) || weapon == "fists", weapon);
             }
-        }
-
-        [Test]
-        public void ABrokenSword_ShowsTheRigAtOnce_AndTheNextFightHisSpritesAgain()
-        {
-            var (loop, kage, foe) = Fight(With("kagetsu"), 1.5f);
-            kage.input = new ScriptedInput().Add(60, buttons: "G");
-            Step(loop, 30);
-            Assert.AreEqual(SpriteClips.Block, kage.Sprites.Clip.id);
-            var breaker = new HitWindow { dmg = 5, level = HitLevel.Mid, stun = 20, kb = new Vector2(1f, 0f), sword = true, breaksWeapon = true };
-            Assert.AreEqual(HitResult.Blocked, kage.ReceiveHit(new HitInfo { attacker = foe, w = breaker, dmg = 5, kb = new Vector2(-1f, 0f), contact = kage.Pos + Vector2.up, moveId = "test", window = -1 }));
-            Assert.IsTrue(kage.SwordBroken);
-            AssertDrawnBy(kage, false, "broken");
-            Step(loop, 60);
-            AssertDrawnBy(kage, false, "still broken");
-            kage.EquipWeapon("kagetsu");
-            AssertDrawnBy(kage, false, "a broken katana taken up again");
-            kage.ResetForFight();
-            Place(kage, foe, 3f);
-            Step(loop, 1);
-            AssertDrawnBy(kage, true, "whole again");
         }
 
         // ---------------------------------------------------------------------------------------------- which clip
@@ -391,7 +371,7 @@ namespace Kage.Tests
             float from = kage.Pos.x;
             Step(loop, 80);
             Assert.Greater(kage.Pos.x, from + 3f, "well away from where the rig was last seen");
-            kage.BreakSword();
+            kage.EquipWeapon("mizuchi");       // a weapon the rig draws
             kage.rig.Secondary(1f / 60f, Vector2.zero);
             foreach (var r in kage.rig.scarf.GetComponentsInChildren<Renderer>())
                 Assert.Less(Vector2.Distance(r.bounds.center, kage.Pos + Vector2.up), 1.5f, r.name);

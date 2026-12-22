@@ -20,7 +20,7 @@ namespace Kage.Tests
         const int W = 960, H = 540, Columns = 3;
         const float Apart = 2.2f;
 
-        static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => id != KageCharacter.Id);
+        static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => id != KageCharacter.Id && id != SpriteRoster.KageBare);
 
         RenderTexture _rt;
         Camera _cam;
