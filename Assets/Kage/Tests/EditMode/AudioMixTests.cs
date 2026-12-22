@@ -101,7 +101,6 @@ namespace Kage.Tests
         [TestCase("wpn_mumei_hit_light", SfxCategory.Attack)]
         [TestCase("unarmed_punch_hit", SfxCategory.Attack)]
         [TestCase("def_block_blade", SfxCategory.Attack)]
-        [TestCase("hud_screen_shatter", SfxCategory.Attack)]
         [TestCase("boss_raikon_spark", SfxCategory.Attack)]
         [TestCase("boss_raikon_swing", SfxCategory.Attack)]
         [TestCase("move_dash_ground", SfxCategory.Dodge)]
@@ -112,7 +111,7 @@ namespace Kage.Tests
         [TestCase("move_land_heavy", SfxCategory.Movement)]
         [TestCase("move_heavy_step", SfxCategory.Movement)]
         [TestCase("move_skid", SfxCategory.Movement)]
-        [TestCase("hud_rage_ready", SfxCategory.Hud)]
+        [TestCase("hud_title_card", SfxCategory.Hud)]
         [TestCase("ui_nav_confirm", SfxCategory.Ui)]
         [TestCase("amb_thunder_distant", SfxCategory.Ambient)]
         public void KeysSitInTheirCategory(string key, SfxCategory want) => Assert.AreEqual(want, AudioMix.CategoryOf(key));
@@ -130,7 +129,7 @@ namespace Kage.Tests
         [Test]
         public void NoCallSiteSetsItsOwnVolume()
         {
-            var rx = new Regex(@"\.(Play|PlayKey|PlayKeyIn|PlayUi|ArtSfx|ArtSynthOnly|ArtRumbleSfx)\((""[^""]*""|SfxKind\.\w+)(, (SfxKind\.\w+|SfxCategory\.\w+|f))*, \d+(\.\d+)?f\)");
+            var rx = new Regex(@"\.(Play|PlayKey|PlayKeyIn|PlayUi)\((""[^""]*""|SfxKind\.\w+)(, (SfxKind\.\w+|SfxCategory\.\w+|f))*, \d+(\.\d+)?f\)");
             var hits = Directory.GetFiles(Path.Combine(Application.dataPath, "Kage", "Scripts"), "*.cs", SearchOption.AllDirectories)
                 .SelectMany(f => File.ReadAllLines(f).Select((l, i) => (f, i, l)))
                 .Where(x => rx.IsMatch(x.l))

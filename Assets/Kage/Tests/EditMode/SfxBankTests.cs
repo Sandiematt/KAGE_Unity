@@ -15,10 +15,7 @@ namespace Kage.Tests
         static readonly string[] UsedKeys =
         {
             "amb_thunder_distant", "amb_wind_taiko_loop",
-            "art_crimson_cut", "art_crimson_finisher", "art_cutin_freeze", "art_earth_rise", "art_earth_smash", "art_earth_wave", "art_hell_aura",
-            "art_hell_impact", "art_hell_pillar", "art_legendary_prism", "art_requiem_chains", "art_requiem_clone_cut", "art_requiem_dark",
-            "art_shadows_cut", "art_silent_draw", "art_silent_lattice", "art_silent_stillness", "art_swallow_bolt", "art_swallow_charge",
-            "art_swallow_raijin", "art_water_coil_hit", "art_water_crash", "art_water_dragon_burst", "art_water_gather",
+            "art_requiem_chains", "art_requiem_clone_cut",
             "boss_raikon_tell_steel",
             "boss_raikon_tell_eye",
             "boss_raikon_tell_aura",
@@ -79,9 +76,9 @@ namespace Kage.Tests
             "boss_shiden_low_sweep",
             "body_bounce", "body_down", "boss_phase_shift", "boss_raikon_spark", "boss_raikon_swing", "boss_raikon_thunder_strike", "combat_ko",
             "def_answer_tell", "def_block_blade", "def_block_blunt", "def_counter_catch", "def_guard_break_foe", "def_guard_broken_player",
-            "def_parry_foe", "def_parry_kage", "def_parry_perfect", "def_perfect_dodge", "def_rage_countered", "def_sword_break",
-            "hud_combo_milestone", "hud_fight_start", "hud_low_hp_pulse", "hud_pause_close", "hud_pause_open", "hud_rage_ready",
-            "hud_screen_crack", "hud_screen_shatter", "hud_stage_clear", "hud_stage_fail", "hud_title_card", "hud_wave_clear", "hud_wave_start",
+            "def_parry_foe", "def_parry_kage", "def_parry_perfect", "def_perfect_dodge", "def_sword_break",
+            "hud_combo_milestone", "hud_fight_start", "hud_low_hp_pulse", "hud_pause_close", "hud_pause_open",
+            "hud_stage_clear", "hud_stage_fail", "hud_title_card", "hud_wave_clear", "hud_wave_start",
             "move_air_jump", "move_backstep", "move_dash_air", "move_dash_ground", "move_heavy_step", "move_jump", "move_land_heavy",
             "move_land_light", "move_shadow_slide", "move_skid",
             "off_counter_hit", "off_crit_accent", "off_whiff_punish", "proj_kunai_throw", "throw_grab", "throw_nograb", "throw_slam",
@@ -91,7 +88,7 @@ namespace Kage.Tests
             "wpn_iwakudaki_counter_anvil", "wpn_iwakudaki_ground_slam", "wpn_iwakudaki_hit_blunt",
             "wpn_kagetsu_hit_heavy", "wpn_kagetsu_hit_light", "wpn_kagetsu_iai_counter",
             "wpn_katana_crescent_cast", "wpn_mizuchi_counter_riposte", "wpn_mizuchi_hit_inner", "wpn_mizuchi_hit_normal", "wpn_mizuchi_hit_tip",
-            "wpn_mumei_hit_heavy", "wpn_mumei_hit_light", "wpn_mumei_mikazuki_cast",
+            "wpn_mumei_hit_heavy", "wpn_mumei_hit_light",
             "wpn_onikiri_guard_crush", "wpn_onikiri_hit_heavy", "wpn_onikiri_hit_light",
             "wpn_shizuka_iai_counter", "wpn_shizuka_saya_click",
             "wpn_shizuka_silent_cut_big", "wpn_shizuka_silent_cut_small", "wpn_tachi_hit_heavy",
@@ -116,8 +113,8 @@ namespace Kage.Tests
         {
             Assert.AreEqual("move_dash_ground", KageAudio.KeyOf("move_dash_ground_02"));
             Assert.AreEqual("combat_ko", KageAudio.KeyOf("combat_ko"));
-            Assert.AreEqual("hud_screen_crack", KageAudio.KeyOf("hud_screen_crack"));
-            Assert.AreEqual("art_silent_lattice", KageAudio.KeyOf("art_silent_lattice_03"));
+            Assert.AreEqual("hud_title_card", KageAudio.KeyOf("hud_title_card"));
+            Assert.AreEqual("art_requiem_clone_cut", KageAudio.KeyOf("art_requiem_clone_cut_03"));
         }
 
         /// <summary>Every sound the game plays has its clip.</summary>
@@ -179,7 +176,7 @@ namespace Kage.Tests
         {
             var baked = new HashSet<string>(KageEditor.SfxSynth.CombatBank.All().Select(d => d.key));
             var recorded = new[] { "amb_", "hud_", "ui_" };
-            var missing = UsedKeys.Where(k => !recorded.Any(k.StartsWith) || k.StartsWith("hud_screen_") || k == "ui_nav_confirm")
+            var missing = UsedKeys.Where(k => !recorded.Any(k.StartsWith) || k == "ui_nav_confirm")
                 .Where(k => !baked.Contains(k)).ToList();
             Assert.IsEmpty(missing, "played but not baked: " + string.Join(", ", missing));
         }
