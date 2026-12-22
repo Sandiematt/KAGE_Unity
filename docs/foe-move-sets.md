@@ -76,6 +76,8 @@ Hisame is the third: `HisameMoves.cs`. She lives by stepping out of the way, so 
 - **A cast after a blow.** With more strikes in the clip than hit windows in the move, the last window covers all the strikes that are left, so a cast later in the move is no longer on its own strike. Give the swing that throws a small blow (Parting Fan).
 - **A dive.** `Air(endsOnLanding: false)` plays the rest of the drawing on the floor instead of cutting to the landing.
 
+The Chainthrower is the fourth: `OrderChainthrowerMoves.cs`. His sickle flies on a chain that is drawn into every clip, so the gameplay chain (`MoveDef.Chain` and `ChainWhip` on the hit window) has to lie on the drawn one: its end on the drawn sickle point, and nothing live where no chain is. `OrderChainthrowerSpriteTests` samples both. A character file places the thrown sickle with its `chain` field (`order_chainthrower_parts.py`). Nearer than 1.3 m his forward blow reaps instead of casting.
+
 ## Measure a move from its drawing
 
 The hidden skeleton decides every hit, so its pose has to put the weapon where the picture has it. The check prints both, so the quick way is to write the move, run the check, and move the hands until the gap closes. To start near, read the manifest (`Art/Sprites/Roster/<Id>/<id>_anims.json`). Each clip's `frames` has `Blade_Hilt`, `Blade_Tip` and `contact` per exposure, as parts of the cell.

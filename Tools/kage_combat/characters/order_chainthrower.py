@@ -57,7 +57,7 @@ CLIPS = {
     'Run': dict(BODY['Run'],frames=[2,5,9,12,15,19],period=20,blade=[196,192,190,196,192,190],
                 point=dict(RightArm=(-140,.8),RightForeArm=(-160,.85),LeftArm=(-70,.6),LeftForeArm=(-20,.6))),
     # The loop drawn tight across him: a blow on the guard rings on the links.
-    'Block': dict(BODY['Block'],moves=['chainthrower.guard'],frames=uniq([1,8,15,22,22,22]),
+    'Block': dict(BODY['Block'],moves=[],frames=uniq([1,8,15,22,22,22]),
                   point=dict(RightArm=(-22,.97),RightForeArm=(56,.97),LeftArm=(-64,.95),LeftForeArm=(-14,.95)),
                   chain=[None,None,'taut','taut','taut','taut'],
                   blade=[10,36,62,70,70,70],loop=False,fps=15),
