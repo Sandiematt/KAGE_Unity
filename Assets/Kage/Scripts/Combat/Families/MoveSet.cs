@@ -5,7 +5,7 @@ namespace Kage
     /// <summary>
     /// A weapon family's full move set (ADR-0006): every button on the ground, crouching, forward, back and in the
     /// air, with chains. Families share moves by reference (never by copying a <see cref="MoveDef"/>); Special + Down
-    /// is not here (ADR-0004: rage art, kunai).
+    /// is not here (it throws a kunai, Fighter.Kunai.cs).
     /// </summary>
     public abstract class MoveSet
     {

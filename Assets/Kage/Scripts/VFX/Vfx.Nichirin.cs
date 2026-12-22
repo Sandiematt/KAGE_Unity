@@ -18,7 +18,7 @@ namespace Kage
 
         void SunRibbon(Vector2 centre, float face, float start, float sweep, float radius, float aspect, float life, int blades, float travel = 0.78f)
         {
-            var sun = RageArtLook.Sun;
+            var sun = WeaponLook.Sun;
             var fire = KMath.Hex("#ff6410");
             float span = Mathf.Min(Mathf.Abs(sweep), blades == 2 ? 154 : 248) / Mathf.Abs(sweep);
             Dyn("Nichirin orbit", AddHDR(1.65f), Order + 14, life, false, (rib, u) =>
@@ -99,7 +99,7 @@ namespace Kage
 
         public void SunRush(Vector2 origin, float face, float length)
         {
-            var sun = RageArtLook.Sun;
+            var sun = WeaponLook.Sun;
             Vector2 end = origin + new Vector2(face * length, 1.08f);
             ArtLine(origin + Vector2.up * 0.91f, end, sun.col, sun.hot, 0.22f, 0.078f);
             for (int i = 0; i < 2; i++)
@@ -113,7 +113,7 @@ namespace Kage
         // The blade's landing leaves a travelling seam. Each flare has a separate rise and fall.
         public void SunBreak(Vector2 origin, float face, float length)
         {
-            var sun = RageArtLook.Sun;
+            var sun = WeaponLook.Sun;
             Vector2 root = origin + new Vector2(face * 0.5f, 0.035f);
             Vector2 hit = root + new Vector2(face * 1.34f, 0);
             Star(hit, 0.61f, sun.hot, sun.col, 0.11f, 6, true, Order + 55);

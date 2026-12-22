@@ -88,12 +88,8 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_legendary_weapons_have_a_rage_art_and_Armory_words_of_their_own()
+        public void The_plain_starter_has_its_own_Armory_kanji()
         {
-            Assert.IsTrue(ArmoryText.RageArt("iwakudaki", out var hammerArt, out _));
-            Assert.AreEqual("Earthsplitter", hammerArt);
-            Assert.IsTrue(ArmoryText.RageArt("mumei", out var plainArt, out _));
-            Assert.AreEqual("Thousand Shadows", plainArt);
             Assert.AreEqual("無銘", ArmoryText.Kanji(ArmoryTab.Weapons, "mumei"));
         }
     }

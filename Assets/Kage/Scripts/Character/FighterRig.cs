@@ -739,15 +739,6 @@ namespace Kage
             ApplyTint();
         }
 
-        /// <summary>Sets the flash to exactly <paramref name="amount"/> of <paramref name="c"/>, lower than it was too (a rage art's held foe).</summary>
-        public void SetFlash(Color c, float amount, float decay = 18f)
-        {
-            _flashColor = c;
-            _flash = amount;
-            _flashDecay = decay;
-            ApplyTint();
-        }
-
         public void SetAlpha(float a)
         {
             _alpha = a;

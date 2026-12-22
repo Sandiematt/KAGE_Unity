@@ -7,7 +7,7 @@ namespace Kage
         // Three hooked blades chase one another inwards. The empty centre keeps the contact visible.
         public void EclipseSeal(Vector2 at, float radius, float facing, float life, int hooks = 3)
         {
-            var look = RageArtLook.Reaper;
+            var look = WeaponLook.Reaper;
             Dyn("EclipseSeal", MeshKit.Alpha, Order + 46, life, true, (rib, u) =>
             {
                 float sweep = KMath.Apply(Ease.OutCubic, Mathf.Clamp01(u * 4.5f));
@@ -35,62 +35,6 @@ namespace Kage
                     }
                 }
             });
-        }
-
-        // A dark moon opens above the arena. Only its grazing edge is lit as the shadow crosses.
-        public void RequiemMoon(Vector2 at, float radius, float facing, float life)
-        {
-            var look = RageArtLook.Reaper;
-            Dyn("RequiemMoon", MeshKit.Alpha, 900, life, false, (rib, u) =>
-            {
-                float open = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(u * 3.2f));
-                float close = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.70f, 1f, u));
-                float r = radius * open * (1f - close);
-                Vector2 centre = at + Vector2.up * (open * 0.22f - close * 0.38f);
-                Color rim = Color.Lerp(look.col, look.hot, close);
-                for (int i = 0; i < 64; i++)
-                {
-                    float a = i * Mathf.PI / 32f, b = (i + 1) * Mathf.PI / 32f;
-                    Vector2 da = new(Mathf.Cos(a)*facing, Mathf.Sin(a));
-                    Vector2 db = new(Mathf.Cos(b)*facing, Mathf.Sin(b));
-                    Vector2 pa = centre + da*r, pb = centre + db*r;
-                    Color ink = look.deep.WithA(0.9f * open);
-                    rib.AddTriangle(centre, pa, pb, ink, ink, ink);
-                    float w = 0.015f + 0.12f * (0.5f + 0.5f * Mathf.Cos(a + u*3.5f));
-                    rib.Break();
-                    rib.Add(pa, pa-da*r*w, rim, look.col);
-                    rib.Add(pb, pb-db*r*w, rim, look.col);
-                    if (i % 4 != 0) continue;
-                    float ray = (i % 12 == 0 ? 0.35f : 0.15f) * (0.85f + 0.15f*Mathf.Sin(u*16f+i));
-                    rib.AddTriangle(pa, pb, centre + da*r*(1f+ray), rim, look.col, rim.WithA(0f));
-                }
-            });
-        }
-
-        // Fractured columns rise behind the fighters. Bury the lower
-        // corners so a tipped column stays rooted even on the way down.
-        public void FaultPalisade(Vector2 ground, float span, float height, float life)
-        {
-            var group = new BasaltFx(transform, "FaultPalisade", 10, 940) { life = life };
-            group.draw = (fx, u) =>
-            {
-                for (int k = 0; k < 10; k++)
-                {
-                    int i = k / 2, side = k % 2 == 0 ? -1 : 1;
-                    float t = Mathf.Clamp01((u - .053f*i) * 1.3f);
-                    float rise = KMath.Apply(Ease.OutExpo, Mathf.Min(1, t*3));
-                    float sink = KMath.Smooth01(Mathf.InverseLerp(.52f, 1, t));
-                    float h = height * (.47f + .12f*((i*3)%5)) * rise * (1 - sink);
-                    float w = span * (.139f + .017f*(i%3));
-                    Vector2 foot = ground + Vector2.right * side * span * (.2f + i*.18f);
-                    float angle = -side * (8 + 4*i);
-                    Vector2 axis = KMath.Dir(90 + angle);
-                    var twist = Quaternion.Euler(0, (side > 0 ? 180 : 0) + 21*(i%3), 0);
-                    var turn = Quaternion.AngleAxis(angle, Vector3.forward) * twist;
-                    fx.Place(k, foot + axis * (.37f*h), new Vector3(w, 1.48f*h, w), turn, (1.38f - t) * rise);
-                }
-            };
-            _live.Add(group);
         }
 
         public void BasaltFracture(Vector2 at, Vector2 axis, float size, int count, float life)
@@ -124,7 +68,7 @@ namespace Kage
         public void AnvilWake(Vector2 at, Vector2 dir, float size)
         {
             Vector2 n = new(-dir.y, dir.x);
-            var look = RageArtLook.Earth;
+            var look = WeaponLook.Earth;
             Dyn("AnvilWake", AddHDR(1.55f), Order + 37, 0.24f, true, (rib,u) =>
             {
                 float travel = KMath.Apply(Ease.OutCubic, u);

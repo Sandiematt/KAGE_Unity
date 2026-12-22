@@ -8,7 +8,7 @@ namespace Kage.Tests
     /// <summary>
     /// Back + Weapon is a counter stance for every weapon, as the katana's Mirror Guard is: the spear's Tide Turn, the chain sickle's Reaper's
     /// Snare, the cleaver's Oni Wall and the hammer's Anvil Guard each catch a blow in their window, turn it aside (the attacker reels) and answer
-    /// with their own riposte. And Mumei's rage art is Mikazuki: one giant crescent moon sent down the floor. Headless fights on a manual clock.
+    /// with their own riposte. Headless fights on a manual clock.
     /// </summary>
     public class WeaponCounterTests
     {
@@ -94,26 +94,6 @@ namespace Kage.Tests
             float foeBefore = d.foe.health;
             Run(d, 30);
             Assert.Less(d.foe.health, foeBefore, weaponId + ": the riposte lands on the reeling foe");
-        }
-
-        [Test]
-        public void Mumeis_rage_art_sends_one_giant_crescent_moon()
-        {
-            var d = Fight("mumei", -2.5f, 1.5f);
-            Assert.AreEqual(Fighter.Mikazuki, d.kage.RageArtId);
-            d.kage.meter = 100f;
-            d.kageIn.Add(1, dy: -1, buttons: "X").Add(900);
-            Run(d, 2);
-            Assert.AreEqual(Fighter.Mikazuki, d.kage.move?.id, "the art is the Mikazuki move");
-            Assert.AreEqual(0f, d.kage.meter, 1e-4, "the Rage is spent");
-            Assert.AreEqual(1, d.log.Count(CombatEventType.RageArt), "a RageArt event");
-            Assert.IsFalse(d.kage.HittableBy(new HitWindow { level = HitLevel.Mid }), "untouchable through the cut");
-
-            float before = d.foe.health;
-            Run(d, 90);
-            var hits = d.log.All.Where(e => e.Type == CombatEventType.Hit && e.MoveId == Fighter.Mikazuki).ToList();
-            Assert.AreEqual(1, hits.Count, "the moon struck the foe once");
-            Assert.Less(d.foe.health, before - 20f, "a rage art's damage");
         }
     }
 }

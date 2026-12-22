@@ -11,9 +11,6 @@ namespace Kage
     public static class CrescentCues
     {
         public const string Flight = "VFX_Kage_Crescent", Hit = "VFX_Kage_CrescentHit", Fade = "VFX_Kage_CrescentFade";
-        /// <summary>Mikazuki's giant crescent moon (the plain starter's rage art): the same look at <see cref="MoonScale"/>, and a bigger burst where it strikes.</summary>
-        public const string MoonFlight = "VFX_Kage_MoonCrescent", MoonHit = "VFX_Kage_MoonCrescentHit";
-        public const float MoonScale = 2.2f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register()
@@ -21,23 +18,6 @@ namespace Kage
             EffectCues.Register(Flight, CrescentLook.Play);
             EffectCues.Register(Hit, PlayHit);
             EffectCues.Register(Fade, PlayFade);
-            EffectCues.Register(MoonFlight, PlayMoon);
-            EffectCues.Register(MoonHit, PlayMoonHit);
-        }
-
-        static void PlayMoon(Vector2 pos, in CueArgs a)
-        {
-            var big = a;
-            big.scale = MoonScale;
-            CrescentLook.Play(pos, big);
-            if (a.owner != null) Vfx.I.Ring(pos, 0.3f, 2.2f, 0.12f, a.owner.fxMain, 0.35f, false);
-        }
-
-        static void PlayMoonHit(Vector2 pos, in CueArgs a)
-        {
-            if (a.owner == null) return;
-            Vfx.I.InkBurst(pos, a.owner.fxDark, 1.6f);
-            Vfx.I.Ring(pos, 0.2f, 1.6f, 0.1f, a.owner.fxMain, 0.3f, false);
         }
 
         static void PlayHit(Vector2 pos, in CueArgs a)

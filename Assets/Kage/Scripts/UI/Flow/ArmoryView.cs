@@ -53,7 +53,7 @@ namespace Kage
         public double Pct, PreviewPct;
     }
 
-    /// <summary>The gold box (perks, rage art) or the red box (locked) under the stats.</summary>
+    /// <summary>The gold box (perks) or the red box (locked) under the stats.</summary>
     public sealed class ArmoryBox
     {
         public string Title, Text;
@@ -71,7 +71,7 @@ namespace Kage
 
     /// <summary>
     /// What the Armory shows for a save, a tab and a selection (JS renderArmory), as plain data: the tiles, the selected item's
-    /// tier, level, stats with the next-level preview, perks or rage art, the lock hint and what the Buy / Upgrade and Equip
+    /// tier, level, stats with the next-level preview, perks, the lock hint and what the Buy / Upgrade and Equip
     /// buttons say and whether they work. Every number comes from the rules (<see cref="GameRules"/>); the screen only draws this.
     /// </summary>
     public sealed class ArmoryView
@@ -240,7 +240,7 @@ namespace Kage
             {
                 v.TierLine = tierLabel + (string.IsNullOrEmpty(item.Weapon.Cls) ? "" : " · " + item.Weapon.Cls);
                 v.Lore = item.Weapon.Lore;
-                v.Desc = item.Weapon.Desc;
+                v.Desc = ArmoryText.Desc(item.Weapon);
             }
             else
             {
@@ -257,9 +257,6 @@ namespace Kage
                 stats.Add(WeaponStat("Damage", s.Damage, canUp ? n.Damage - s.Damage : 0));
                 stats.Add(WeaponStat("Speed", s.Speed, canUp ? n.Speed - s.Speed : 0));
                 stats.Add(WeaponStat("Reach", s.Reach, canUp ? n.Reach - s.Reach : 0));
-                string rageName, rageDesc;
-                if (ArmoryText.RageArt(id, out rageName, out rageDesc))
-                    boxes.Add(new ArmoryBox { Title = "RAGE ART · " + rageName, Text = rageDesc });
             }
             else
             {
@@ -347,32 +344,13 @@ namespace Kage
         }
     }
 
-    /// <summary>The Armory's words that are not in the generated tables: perk wording, kanji and the rage-art names (JS UIManager, SPECIALS).</summary>
+    /// <summary>The Armory's words that are not in the generated tables: perk wording and kanji (JS UIManager).</summary>
     public static class ArmoryText
     {
         static readonly Dictionary<string, string> WeaponKanji = new Dictionary<string, string>
         {
             { "mumei", "無銘" }, { "kagetsu", "影月" }, { "tsubame", "燕" }, { "shizuka", "静" }, { "onikiri", "鬼斬" }, { "mizuchi", "蛟" }, { "nichirin", "槍" },
             { "yamigama", "闇鎌" }, { "iwakudaki", "岩砕き" }, { "shinsen", "神閃" },
-        };
-
-        // JS SPECIALS by weapon id (WEAPONS[id].special): the line under a weapon in the Armory
-        static readonly Dictionary<string, string[]> Rage = new Dictionary<string, string[]>
-        {
-            { "fists", new[] { "Shadow Palm", "A burst of ink that hurls the enemy away." } },
-            { "mumei", new[] { "Thousand Shadows", "Kage vanishes into the dark: five cuts from nowhere, then the finisher. Unblockable." } },
-            { "kagetsu", new[] { "Crimson Moon", "A blood moon rises. Three crimson crescent cuts from both sides, then the blade is sheathed and the giant crescent falls through the enemy. Unblockable." } },
-            { "tsubame", new[] { "Thousand Swallows", "Strike from eight directions in a blink, leaving lightning afterimages that all strike at once in a lightning X. Unblockable." } },
-            { "shizuka", new[] { "Silent Moon", "The world goes silent. One unseen draw, a lattice of violet cuts, and they all open as the blade clicks home. Unblockable." } },
-            { "onikiri", new[] { "Hell Splitter", "A demon aura and a flaming leap; the cleaver splits the floor, fire runs along the fissures and lava pillars erupt. Unblockable." } },
-            { "mizuchi", new[] { "Rising Water Dragon", "The arena floods. A giant water dragon bursts from the spear, coils round the enemy and crashes down on them. Unblockable." } },
-            { "nichirin", new[] { "Heavenly Wheel", "Kage lifts the foe in a golden spiral. Twelve spears lock into place, then the wheel slams them into the ground. Unblockable." } },
-            { "yamigama", new[] { "Reaper's Requiem", "Darkness falls and three shadow clones rise: they chain the enemy and cut in turn, then two enormous scythe crescents carve down. Unblockable." } },
-            { "iwakudaki", new[] { "Earthsplitter", "Runes wake and rocks rise; one slam on the enemy cracks the ground open and three golden shockwaves race out. If it kills, the whole screen shatters like glass. Unblockable." } },
-            { "shinsen", new[] { "Final Flow", "Rising, overhead and diagonal cuts from both sides, then one decisive horizontal cut. Unblockable." } },
-            { "raiko_no_tachi", new[] { "Thunder Swing", "A wide arc that sends red lightning racing along the ground. Unblockable." } },
-            { "kagehira_yurei", new[] { "Smoke Step", "Vanish in a puff of smoke, leave an afterimage behind, and strike from behind the enemy. Unblockable." } },
-            { "mugen_no_ha", new[] { "Echo Replication", "A phantom memory-shard copy of Kage replays his most recent landed string on the enemy, harder. Unblockable." } },
         };
 
         public static string Kanji(ArmoryTab tab, string id)
@@ -390,12 +368,12 @@ namespace Kage
             return WeaponKanji.TryGetValue(weaponId ?? "", out k) ? k : null;
         }
 
-        public static bool RageArt(string weaponId, out string name, out string desc)
+        /// <summary>A weapon's description without the JS table's closing "Rage art: ..." words: Kage has no rage arts (SAN-172).</summary>
+        public static string Desc(JsWeapon weapon)
         {
-            string[] r;
-            if (Rage.TryGetValue(weaponId ?? "", out r)) { name = r[0]; desc = r[1]; return true; }
-            name = desc = null;
-            return false;
+            string text = weapon.Desc;
+            int art = text == null ? -1 : text.IndexOf(" Rage art:", StringComparison.Ordinal);
+            return art < 0 ? text : text.Substring(0, art);
         }
 
         static int Pct(double v) { return (int)Math.Floor(v * 100 + 0.5); }

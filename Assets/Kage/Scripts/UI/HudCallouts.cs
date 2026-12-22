@@ -20,8 +20,6 @@ namespace Kage
         GuardBroken,
         Parried,
         Countered,
-        /// <summary>A sub-boss or the boss turned Kage's rage art aside (Fighter.RageArtCounter.cs): PARRIED's red brush, held longer.</summary>
-        RageCountered,
     }
 
     /// <summary>Minimal 3-dot timing state shown under Kage's health/rage panel (Ready / Window / Perfect).</summary>
@@ -93,8 +91,6 @@ namespace Kage
             new(CombatCalloutKind.GuardBroken,  "GUARD BROKEN",  "callout_guard_broken",  52f, H("#D82830"), H("#F0444C"), 0, false, 0.10f, 0.28f, 0.52f),
             new(CombatCalloutKind.Parried,      "PARRIED",       "callout_parried",       42f, H("#E0343C"), H("#F04850"), 0, false, 0.09f, 0.25f, 0.48f),
             new(CombatCalloutKind.Countered,    "COUNTERED",     "callout_parried",       42f, H("#D83240"), H("#F04854"), 0, false, 0.09f, 0.25f, 0.48f),
-            // two brushed lines like GUARD BROKEN, in PARRIED's palette; held long enough to read through the reel (Tools/callout_art/make_rage_countered.py)
-            new(CombatCalloutKind.RageCountered, "RAGE COUNTERED", "callout_rage_countered", 60f, H("#E0343C"), H("#F04850"), 0, false, 0.10f, 0.70f, 0.60f),
         };
 
         public static CombatCalloutSpec Get(CombatCalloutKind kind)

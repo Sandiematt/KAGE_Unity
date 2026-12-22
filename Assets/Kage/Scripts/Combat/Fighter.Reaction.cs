@@ -9,7 +9,6 @@ namespace Kage
         // ---- IHittable ----
         public bool HittableBy(HitWindow w)
         {
-            if (_hidden) return false;
             if (IsBound) return false;          // a lotus bind shelters its captive from every other blow (Fighter.Status.cs)
             switch (state)
             {
@@ -196,11 +195,8 @@ namespace Kage
             }
             _hitPunish = !_hitCounter && ApplyWhiffPunish(ref info);     // caught recovering from a move that touched nothing (Fighter.Flow.cs)
             int chain = rules.comboLimits && (state is FState.Hitstun or FState.Launched or FState.Down) ? _comboHits : 0;
-            // a rage art (the attacker in FState.Ultimate) is a paid, fixed-damage move: its blows count in the combo but are not scaled (owner, 2026-12-13)
-            bool artBlow = info.attacker != null && info.attacker.state == FState.Ultimate;
-            int prior = artBlow ? 0 : chain;
-            if (prior > 0)
-                info.dmg = StyleScale(info.dmg, Mathf.Max(rules.damageFloor, 1f - prior * rules.damageStep));
+            if (chain > 0)
+                info.dmg = StyleScale(info.dmg, Mathf.Max(rules.damageFloor, 1f - chain * rules.damageStep));
             if (rules.comboLimits) _comboHits = chain + 1;
             if (state == FState.Down)
             {
@@ -230,8 +226,7 @@ namespace Kage
             NoteHitTaken();                         // the run of blows taken (Afterimage Feint, Fighter.Ascendant.cs)
             if (resists) { rig.Squash(0.03f); TryEscapeAbility(info); return HitResult.Hit; }
 
-            // The wheel owns a suspended foe until the final downward impulse.
-            if (state == FState.Launched || (!Grounded && _tenrinBind == null) || w.launch || w.knockdown) Launch(info);
+            if (state == FState.Launched || !Grounded || w.launch || w.knockdown) Launch(info);
             else
             {
                 TurnToBlow(info, true);               // a blow from behind: reel facing the blade, not into it (Fighter.Facing.cs)
@@ -240,7 +235,7 @@ namespace Kage
                 int bonus = startup ? rules.counterBonusFrames : _hitCounter ? ParryT.counterStunBonus :
                     _hitPunish ? FlowT.whiffPunishStunBonus : 0;
                 _stun = MatchRecovery(info, ScaleStun(w.stun)) + bonus;
-                if (prior > 0) _stun = Mathf.Min(_stun, Mathf.Max(rules.stunFloor, _stun - prior * rules.stunStep));
+                if (chain > 0) _stun = Mathf.Min(_stun, Mathf.Max(rules.stunFloor, _stun - chain * rules.stunStep));
                 _hurt = w.level == HitLevel.Low || info.zone == HitZone.Legs ? _hurtLow : info.zone == HitZone.Head ? _hurtHigh : _hurtBody;
                 Knock(KnockVelocity(new Vector2(info.kb.x, Mathf.Max(0f, info.kb.y * 0.3f))));
                 TryEscapeAbility(info);               // Afterimage Feint: out of a long combo (Fighter.Ascendant.cs)

@@ -7,7 +7,7 @@ namespace Kage
     /// The JS game's brush banner as plain data (SAN-67; JS <c>Effects.banner</c> / <c>drawBanner</c>, 30-combat.js): an ink band painted
     /// from the left across the screen with ragged bristle edges, a coloured brush stroke along its top and a pale one along its bottom, the
     /// calligraphy glyph on the left, the title in the brush font and a small tracked caption under it. The stage ends (Stretch cleared,
-    /// Fallen), a round, a wave and a rage art all use it. Everything is in the JS canvas's 1280 x 720 pixels, y down from the top-left
+    /// Fallen), a round and a wave all use it. Everything is in the JS canvas's 1280 x 720 pixels, y down from the top-left
     /// corner; <see cref="HudInkBanner"/> draws it.
     /// </summary>
     public static class InkBanner

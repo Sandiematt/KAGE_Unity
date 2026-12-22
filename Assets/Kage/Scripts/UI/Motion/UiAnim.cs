@@ -275,7 +275,7 @@ namespace Kage
             return new UiAnim("pfRipple", 1.6f, delay).Eased(UiEase.EaseInOut).FromTo(UiProp.ScaleX, 1f, 1.06f).FromTo(UiProp.Alpha, .9f, .5f).Repeat(true);
         }
 
-        /// <summary>blink: opacity 1 to .35 and back (period seconds): the boot prompt, Rage ready, the story "more" mark.</summary>
+        /// <summary>blink: opacity 1 to .35 and back (period seconds): the boot prompt, the story "more" mark.</summary>
         public static UiAnim Blink(float period)
         {
             return new UiAnim("blink", period / 2f).Eased(UiEase.EaseInOut).FromTo(UiProp.Alpha, 1f, .35f).Repeat(true);

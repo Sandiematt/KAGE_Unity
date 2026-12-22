@@ -21,7 +21,7 @@ namespace Kage
     /// <see cref="PoisonTickFrames"/> it takes <see cref="PoisonPerTick"/> health and it never takes the last point (it stops at 1).</item>
     /// <item><b>The lotus bind</b> (<see cref="TryBind"/>): a ground-only restraint. The fighter's move is cancelled, it stands in hit-stun with no
     /// sideways motion and no control, and no blow but the binder's own finisher (laid after the release) can touch it. Full Rage breaks it:
-    /// Special (X) while bound releases the fighter, staggers and pushes the binder and starts the rage art. A binder that falls, or a bind
+    /// Special (X) while bound spends the whole meter, releases the fighter and staggers and pushes the binder. A binder that falls, or a bind
     /// that outlives its time, releases it; <see cref="ReleaseBind"/> tells the binder how it ended.</item>
     /// </list>
     /// </summary>
@@ -92,7 +92,7 @@ namespace Kage
 
         /// <summary>
         /// Binds the fighter for <paramref name="frames"/> frames. Only on the ground (an airborne fighter keeps its momentum and evades the bind)
-        /// and only when it can be held (not down, launched, thrown, in a rage art or already bound). <paramref name="ended"/> is told how it
+        /// and only when it can be held (not down, launched, thrown or already bound). <paramref name="ended"/> is told how it
         /// ended: (this fighter, how). True when it took hold.
         /// </summary>
         public bool TryBind(Fighter by, int frames, System.Action<Fighter, BindEnd> ended)
@@ -133,7 +133,7 @@ namespace Kage
                 ReleaseBind(BindEnd.Cancelled);
                 return;
             }
-            bool rage = Has(CharacterFlags.CanRageArt) && meter >= 100f;
+            bool rage = isPlayer && meter >= 100f;
             if (rage && !_bindPrompted)
             {
                 _bindPrompted = true;
@@ -141,6 +141,7 @@ namespace Kage
             }
             if (rage && inp.x)
             {
+                meter = 0f;
                 ReleaseBind(BindEnd.Broken);
                 _stun = 0;
                 SetState(FState.Idle);
@@ -150,7 +151,6 @@ namespace Kage
                     by.rb.linearVelocity = new Vector2(Mathf.Sign(by.Pos.x - Pos.x) * BindBreakPush, by.rb.linearVelocity.y);
                 }
                 inp = default;
-                StartRageArt();
                 return;
             }
             inp = default;
@@ -179,18 +179,10 @@ namespace Kage
         void PetalRainTick(ref FrameInput inp)
         {
             if (opponent == null || !opponent.CastingPetalRain) return;
-            // Read Rage before stripping attack buttons. A failed attempt must never queue a kunai,
-            // a riposte or a combo for the opening. Movement, evasion and guard remain available.
-            bool counter = inp.x && (inp.dy < 0 || (!FairT.rageRequiresDown && input is not AIInputSource)) && RageArtReady;
+            // A press during the rain must never queue a kunai, a riposte or a combo for the opening.
+            // Movement, evasion and guard remain available.
             inp.p = inp.k = inp.s = inp.x = false;
             inp.ability = 0;
-            if (!counter) return;
-
-            inp = default;
-            _stun = 0;
-            rb.linearVelocity = Vector2.zero;
-            SetFacing(opponent.Pos.x - Pos.x, true);
-            StartRageArt();
         }
 
         /// <summary>Apply status effects before any attack input enters the buffer.</summary>

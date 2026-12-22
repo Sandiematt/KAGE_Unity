@@ -7,8 +7,8 @@ using UnityEngine.InputSystem;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The kunai (SAN-88, ADR-0004): Special + Down throws a kunai from a per-fight count; with Rage full
-    /// the same input is the rage art; with none left it does nothing. It is the generic projectile.
+    /// The kunai (SAN-88, ADR-0004): Special + Down throws a kunai from a per-fight count,
+    /// whatever the Rage; with none left it does nothing. It is the generic projectile.
     /// </summary>
     public class KunaiTests
     {
@@ -155,14 +155,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void WithRageFullTheSameInputIsTheRageArtAndNoKunaiIsSpent()
+        public void WithRageFullTheSameInputIsStillAKunaiAndTheRageIsKept()
         {
             var f = Duel(meter: 100f);
             f.KageInput.Add(1, dy: -1, buttons: "X");
-            f.Run(30);
-            Assert.AreEqual(1, f.Events(CombatEventType.RageArt).Count());
-            Assert.AreEqual(5, f.Kage.KunaiCount);
-            Assert.AreEqual(0, f.Ctx.Projectiles.Count);
+            f.RunUntil(() => Kunai(f).Any(), 40);
+            Assert.AreEqual(1, Kunai(f).Count());
+            Assert.AreEqual(4, f.Kage.KunaiCount);
+            Assert.AreEqual(100f, f.Kage.meter);
         }
 
         [Test]

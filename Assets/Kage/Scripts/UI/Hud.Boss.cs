@@ -60,9 +60,8 @@ namespace Kage
         Color _cardAccent;
 
         RectTransform _requiem;
-        Text _requiemHint;
 
-        void ApplyRequiem(int frame, bool full, bool ready)
+        void ApplyRequiem(int frame)
         {
             if (frame < 0)
             {
@@ -71,20 +70,17 @@ namespace Kage
             }
             if (_requiem == null)
             {
-                _requiem = Container("Requiem", Vector2.up, Vector2.zero, new Vector2(460, 86));
+                _requiem = Container("Requiem", Vector2.up, Vector2.zero, new Vector2(460, 60));
                 var blush = Hex("#ffbad1");
                 var ink = Hex("#180b23");
-                Ui.Grad(_requiem, -30, -7, 510, 97, A(ink, .82f), A(ink, 0f), true, A(ink, .65f));
+                Ui.Grad(_requiem, -30, -7, 510, 71, A(ink, .82f), A(ink, 0f), true, A(ink, .65f));
                 Lbl(_requiem, "IV   /   PETAL RAIN", UiFont.Title, 14, blush, 1, 0, 440, 18, TextAnchor.MiddleLeft, 2f);
                 var title = Lbl(_requiem, AkariFight.Requiem.display, UiFont.Mincho, 30, Bone, 0, 17, 460, 42, TextAnchor.MiddleLeft);
                 title.gameObject.AddComponent<Outline>().effectColor = new Color(.12f, .02f, .07f, .8f);
-                _requiemHint = Lbl(_requiem, "", UiFont.Body, 16, Bone, 1, 61, 460, 22, TextAnchor.MiddleLeft);
             }
             _requiem.gameObject.SetActive(true);
             float enter = KMath.Smooth01(frame / 18f);
             _requiem.anchoredPosition = new Vector2(HudLayoutRects.PanelInset - 12f * (1f - enter), -122f);
-            _requiemHint.color = ready ? RageCueGoldHi : Bone;
-            _requiemHint.text = full ? "RAGE ART COUNTER   ·   DOWN + SPECIAL" : "RAGE ART COUNTER   ·   FULL RAGE REQUIRED";
         }
 
         /// <summary>The boss bar, null until <see cref="BindBoss"/>.</summary>

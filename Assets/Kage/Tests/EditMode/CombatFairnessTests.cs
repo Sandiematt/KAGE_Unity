@@ -394,14 +394,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Full_bar_down_special_still_spends_the_art()
+        public void Full_bar_down_special_throws_a_kunai_and_keeps_the_bar()
         {
             Fight();
             hero.meter = 100;
             keys.Add(1, dy: -1, buttons: "X");
             Step();
-            Assert.AreEqual(FState.Ultimate, hero.state);
-            Assert.AreEqual(0, hero.meter);
+            Assert.AreEqual("kunai", hero.move?.id);
+            Assert.AreEqual(100, hero.meter);
         }
 
         [Test]
@@ -455,7 +455,7 @@ namespace Kage.Tests
             ai.passive = false;
             var trace = new System.Text.StringBuilder();
             hero.ctx.Events.Published += e => trace.AppendLine(e.ToLine());
-            hero.meter = 100;
+            hero.meter = 60;
             for (int i = 0; i < 6; i++)
                 keys.Add(10, buttons: "P").Add(15, buttons: "K").Add(24, buttons: "G")
                     .Add(18, 1, buttons: "S").Add(23, -1, dash: true).Add(10, buttons: "X");
@@ -467,7 +467,9 @@ namespace Kage.Tests
                         .Append(f.health).Append('/').Append(f.meter).AppendLine();
             }
             string digest = Hash128.Compute(trace.ToString()).ToString();
-            Assert.AreEqual("baff0fc161eb7151961160529e0f9ab4", digest);
+            // The trace started at a full bar and played a rage art until SAN-172. From 60 it plays none, and the code before the arts were removed
+            // gives this same digest.
+            Assert.AreEqual("ad1921d958ddf26bdea7b8d1646655c7", digest);
         }
 
         [Test]
@@ -481,30 +483,19 @@ namespace Kage.Tests
             hero.meter = 100;
             keys.Add(1, buttons: "X");
             Step();
-            Assert.AreEqual(FState.Ultimate, hero.state);
-        }
-
-        // Owner, 2026-12-14: a full bar spends itself on a plain Special press again (rageRequiresDown off in fairness.json).
-        [Test]
-        public void Full_bar_plain_special_spends_the_art()
-        {
-            Fight();
-            hero.meter = 100;
-            keys.Add(1, buttons: "X");
-            Step();
-            Assert.AreEqual(FState.Ultimate, hero.state);
-            Assert.AreEqual(0, hero.meter);
+            Assert.AreSame(Kit.crescent, hero.move, "a full bar buys the Crescent under the old rules too");
+            Assert.AreEqual(100 - Kit.crescent.meterCost, hero.meter);
         }
 
         [Test]
-        public void Rage_requiring_down_keeps_the_projectile_on_plain_special()
+        public void Full_bar_plain_special_is_the_weapons_own_Special()
         {
-            Tuning.Override(new FairnessTuning { rageRequiresDown = true });
             Fight();
             hero.meter = 100;
             keys.Add(1, buttons: "X");
             Step();
             Assert.AreSame(Kit.crescent, hero.move);
+            Assert.AreEqual(100 - Kit.crescent.meterCost, hero.meter);
         }
 
         [Test]

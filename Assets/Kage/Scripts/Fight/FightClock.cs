@@ -10,7 +10,7 @@ namespace Kage
     /// In the headless harness (<see cref="Manual"/> true) GameFeel forwards here: hitstop of N frames
     /// skips N loop steps, and slow motion at scale s runs a step on s of the frames.
     /// <para>
-    /// The <b>world time scale</b> (SAN-92; Crimson Moon's freeze, SAN-82, reuses it) is counted here too, in play and on a
+    /// The <b>world time scale</b> (SAN-92) is counted here too, in play and on a
     /// manual clock alike: while it is below 1, every fighter, projectile and hazard except the exempt fighter's own runs
     /// slow. One shared accumulator gains <see cref="WorldScale"/> on each frame the loop runs; on the frames it passes 1
     /// (<see cref="WorldRuns"/>) the slowed fighters poll and tick, and hazards count a frame. Physics in between is

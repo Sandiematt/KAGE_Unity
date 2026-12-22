@@ -48,7 +48,7 @@ namespace KageEditor.SfxSynth
     /// <summary>
     /// Every combat sound the campaign plays, rebuilt on the arena game's (E:/PROJECTS/KAGE/KAGE) sound. Keys the arena already had a sound
     /// for play it exactly (a punch is the arena's <c>punch</c>, Kage's parry its <c>parry</c>, a blade's guard its <c>clang</c>). Keys the
-    /// campaign added (the weapons' own swings and cuts, the rage arts, the defence specials, Raikon) layer an ElevenLabs take, prompted as
+    /// campaign added (the weapons' own swings and cuts, the defence specials, Raikon) layer an ElevenLabs take, prompted as
     /// plain foley (isolated sound effect, no voice, no vocals), over the arena sound the browser played on that beat; the take is EQ-matched toward that sound and
     /// both run through the arena's master compressor together, so the whole set comes out of one mixer.
     /// </summary>
@@ -114,7 +114,7 @@ namespace KageEditor.SfxSynth
             Unarmed();
             Defence();
             Weapons();
-            RageArts();
+            Requiem();
             Boss();
             Core();
             Ui();
@@ -210,8 +210,6 @@ namespace KageEditor.SfxSynth
                 A("guardbreak", speed: 0.85), A("impact", gain: 0.4)).Hit(-1.0);
             E("def_perfect_dodge", F, 2, 0.8, "Quick airy whoosh rushing past, rising into a shimmering high glass ring" + Style,
                 A("teleport"), A("whoosh", gain: 0.6)).Over(-1.0);
-            E("def_rage_countered", F, 1, 1.0, "Large glass pane shattering with a deep low boom underneath" + Style,
-                A("impact"), A("clang", pitch: 0.6, gain: 0.8)).Hit(-1.0);
             E("def_sword_break", F, 1, 1.0, "Steel katana blade snapping in two, a sharp metallic crack and tinkling steel fragments falling" + Style,
                 A("clang", pitch: 1.6), A("guardbreak", gain: 0.5)).Hit(-1.0);
             E("off_crit_accent", F, 2, 0.5, "Sharp electric crack, a bright snappy spark discharge" + Style,
@@ -228,8 +226,6 @@ namespace KageEditor.SfxSynth
             E("wpn_mumei_hit_light", F, 3, 0.5, "Sword blade slicing, a sharp clean cut with a bright metallic edge" + Style, A("slash")).Hit().Jitter(0.06);
             E("wpn_mumei_hit_heavy", F, 2, 0.6, "Heavy sword slash impact, a deep punchy cut with a short metallic clang" + Style,
                 A("slash", pitch: 0.85), A("heavy", gain: 0.6)).Hit().Jitter(0.06);
-            E("wpn_mumei_mikazuki_cast", F, 1, 1.2, "Sweeping energy whoosh that rises in pitch and flies off into the distance" + Style,
-                A("heavyswing"), A("charge"));
             E("wpn_katana_crescent_cast", F, 1, 0.8, "Sharp swooshing energy blade launched through air, a bright rising whoosh" + Style, A("heavyswing"));
 
             // Kagetsu: the hot crimson edge.
@@ -288,55 +284,12 @@ namespace KageEditor.SfxSynth
                 A("slash", pitch: 0.8), A("heavy", gain: 0.6)).Hit().Jitter(0.06);
         }
 
-        static void RageArts()
+        static void Requiem()
         {
+            // Yamigama's chain and scythe (Fighter.Legendary.cs, Fighter.Sfx.cs). The folder keeps the name of the arts these came from.
             const string F = "RageArts";
-            E("hud_screen_crack", F, 1, 0.6, "Glass pane cracking, a sharp crisp fracture" + Style, A("guardbreak", gain: 0.6)).Hit(-1.0);
-            E("hud_screen_shatter", F, 1, 1.5, "Glass pane shattering into pieces, a loud bright crash with falling shards" + Style, A("impact")).Hit(0.0);
-            E("art_cutin_freeze", F, 1, 1.0, "Sharp dramatic air whoosh into a deep heavy impact" + Style,
-                A("teleport", speed: 0.55), A("charge"));
-            E("art_legendary_prism", F, 1, 1.5, "Shimmering crystal glass chord with sparkling high chimes" + Style,
-                A("orb", pitch: 1.5), A("parry", gain: 0.4)).Jitter(0.0);
-
-            // Crimson Moon (Kagetsu)
-            E("art_crimson_cut", F, 3, 0.7, "Powerful sweeping sword whoosh with a fiery sizzle" + Style, A("heavyswing")).Jitter(0.08);
-            E("art_crimson_finisher", F, 1, 1.8, "Massive sword slash into a huge explosive boom" + Style, A("impact"), A("slam")).Hit(0.0);
-
-            // Silent Moon (Shizuka)
-            E("art_silent_stillness", F, 1, 1.2, "Soft high crystal glass ring fading out" + Style, A("parry", pitch: 0.6)).Jitter(0.0);
-            E("art_silent_draw", F, 1, 0.8, "Fast blade drawn from a scabbard, a sharp metal scrape and a razor swish" + Style, A("whoosh"));
-            E("art_silent_lattice", F, 3, 0.5, "Crisp tiny blade slice with a glassy ring" + Style, A("slash", pitch: 1.5)).Hit().Jitter(0.08);
-            E("art_silent_fall", F, 1, 1.8, "Many quick blade slices landing at once, then a deep temple bell strike" + Style,
-                A("clang", pitch: 1.8), A("impact", gain: 0.5)).Hit(0.0).Jitter(0.0);
-
-            // Swallow Storm (Tsubame)
-            E("art_swallow_charge", F, 1, 1.0, "Crackling electricity building up, a rising electric hum" + Style, A("charge"), A("thunder", pitch: 1.4, gain: 0.5));
-            E("art_swallow_bolt", F, 3, 0.5, "Fast electric zap slash, a crackling spark streak" + Style, A("swing", pitch: 1.3)).Hit().Jitter(0.06);
-            E("art_swallow_raijin", F, 1, 2.0, "Massive close lightning strike, a sharp thunder crack and a deep boom" + Style, A("thunder")).Hit(0.0);
-
-            // Hell Splitter (Onikiri)
-            E("art_hell_aura", F, 1, 1.2, "Fire igniting, a roaring flame surge" + Style, A("charge"), A("rumble", pitch: 1.3));
-            E("art_hell_impact", F, 1, 1.8, "Massive explosive blade impact with a fire blast" + Style, A("impact"), A("slam")).Hit(0.0);
-            E("art_hell_pillar", F, 2, 1.0, "Pillar of fire erupting from the ground, a roaring flame burst" + Style, A("slam", speed: 1.2)).Hit(-1.0);
-
-            // Water Dragon (Mizuchi)
-            E("art_water_gather", F, 1, 1.2, "Swirling rushing water building up" + Style, A("charge"));
-            E("art_water_dragon_burst", F, 1, 1.6, "Huge wave of water bursting upward, a roaring water rush" + Style, A("whoosh"), A("boss", gain: 0.5));
-            E("art_water_coil_hit", F, 2, 0.6, "Heavy water splash impact" + Style, A("slash", pitch: 0.9)).Hit();
-            E("art_water_crash", F, 1, 1.8, "Giant wave crashing down, a massive water slam" + Style, A("quake")).Hit(0.0);
-
-            // Reaper Requiem (Yamigama)
-            E("art_requiem_dark", F, 1, 1.2, "Deep low dark whoosh, a hollow swelling wind" + Style, A("teleport", speed: 0.6), A("charge"));
             E("art_requiem_chains", F, 1, 0.8, "Heavy metal chains rattling, whipping and snapping tight" + Style, A("chain"));
             E("art_requiem_clone_cut", F, 3, 0.6, "Sharp curved blade slash, a fast dark swish into a crisp cut" + Style, A("slash", pitch: 0.8)).Hit().Jitter(0.06);
-
-            // Earthsplitter (Iwakudaki)
-            E("art_earth_rise", F, 1, 1.5, "Rumbling ground with rocks grinding and lifting" + Style, A("rumble"));
-            E("art_earth_smash", F, 1, 1.8, "Huge ground shattering boom with breaking rock" + Style, A("quake"), A("slam")).Hit(0.0);
-            E("art_earth_wave", F, 2, 1.0, "Rolling rumble of cracking rock moving along the ground" + Style, A("slam", speed: 1.2)).Hit(-1.0);
-
-            // Shadow clones (any art)
-            E("art_shadows_cut", F, 3, 0.5, "Quick dark air swish into a sharp blade cut" + Style, A("slash"), A("teleport", gain: 0.5)).Hit().Jitter(0.06);
         }
 
         static void Boss()

@@ -188,7 +188,7 @@ namespace Kage
                 new[] { "Punch", Keys(GameAction.Punch) },
                 new[] { "Kick", Keys(GameAction.Kick) },
                 new[] { "Katana", Keys(GameAction.Weapon) },
-                new[] { "Shadow art", Keys(GameAction.Special) + "     full meter: ↓ + " + art },
+                new[] { "Shadow art", Keys(GameAction.Special) + "     kunai: ↓ + " + art },
                 new[] { "Guard", Keys(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Keys(GameAction.Dash) },
                 new[] { "Pause", "Esc  ·  P" },
@@ -207,7 +207,7 @@ namespace Kage
                 new[] { "Punch", Buttons(GameAction.Punch) },
                 new[] { "Kick", Buttons(GameAction.Kick) },
                 new[] { "Katana", Buttons(GameAction.Weapon) },
-                new[] { "Shadow art", art + "     full meter: ↓ + " + art },
+                new[] { "Shadow art", art + "     kunai: ↓ + " + art },
                 new[] { "Guard", Buttons(GameAction.Guard) + "     low: ↓ + guard" },
                 new[] { "Dash", Buttons(GameAction.Dash) },
                 new[] { "Pause", "Start" },
@@ -264,7 +264,7 @@ namespace Kage
             {
                 var r = rows[i];
                 Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, LabelW, Pitch - 6, TextAnchor.MiddleLeft);
-                // the keys as caps, then any note after them ("full meter: ↓ + I") in muted text
+                // the keys as caps, then any note after them ("kunai: ↓ + I") in muted text
                 string value = r[1], note = null;
                 if (value.StartsWith(NoteMark)) { note = value.Substring(NoteMark.Length); value = ""; }
                 else

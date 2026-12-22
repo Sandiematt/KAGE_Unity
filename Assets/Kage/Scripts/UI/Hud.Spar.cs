@@ -9,7 +9,7 @@ namespace Kage
         CanvasGroup _sparGroup;
         const float CallWidth = 608f, CallHeight = 94f;
 
-        // The wooden swords have no rage art or kunai. Align the two bars and keep
+        // The wooden swords have no Rage or kunai row. Align the two bars and keep
         // Kage's timing dots directly below his posture strip. Restore the duel layout on reuse.
         static void SetSparPanel(JsPanel p, bool spar)
         {

@@ -22,7 +22,7 @@ namespace Kage
     }
 
     /// <summary>
-    /// A weapon family (ADR-0006): the move set, grip, blade length, rage art and drawing that the equipped weapon
+    /// A weapon family (ADR-0006): the move set, grip, blade length and drawing that the equipped weapon
     /// picks. One file per family in Combat/Families, registered with one line in <see cref="WeaponFamilies"/>.
     /// </summary>
     public sealed class WeaponFamilyDef
@@ -40,8 +40,6 @@ namespace Kage
         public GripPose grip;
         /// <summary>Metres from guard to tip of the reference weapon; the Blade hit points reach bladeLength × weapon reach. 0 = no blade.</summary>
         public float bladeLength;
-        /// <summary>"crimsonMoon" for the katana, <see cref="Fighter.ThousandShadows"/> for every other family.</summary>
-        public string rageArt;
         /// <summary>Draws the weapon; null draws nothing.</summary>
         public IWeaponVisual visual;
 

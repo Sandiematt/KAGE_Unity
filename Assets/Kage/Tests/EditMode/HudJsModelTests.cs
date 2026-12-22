@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The JS-style HUD's view model (SAN-108): which panels each fight type shows, the health bars' eased damage trail, Rage ready, kunai,
+    /// The JS-style HUD's view model (SAN-108): which panels each fight type shows, the health bars' eased damage trail, Rage, kunai,
     /// posture, combo, road progress and wave. The model works on plain <see cref="HudFrame"/> values and <see cref="CombatEvent"/>s,
     /// so these tests drive it with made-up numbers and a recorded stream: no fighter, no scene, no uGUI.
     /// </summary>
@@ -18,7 +18,7 @@ namespace Kage.Tests
         static HudFighterState Kage(float health = 100f, float rage = 0f) => new HudFighterState
         {
             Id = "kage", Name = "Kage", Level = 3, Health = health, MaxHealth = 100f, HealthScale = 1f, Rage = rage,
-            CanRageArt = true, HasKunai = true, Kunai = 5,
+            HasKunai = true, Kunai = 5,
         };
 
         static HudFighterState Foe(string id = "footman", float health = 80f) => new HudFighterState
@@ -251,48 +251,18 @@ namespace Kage.Tests
         // ---------------- rage, kunai, posture, combo ----------------
 
         [Test]
-        public void The_rage_bar_fills_with_rage_and_says_ready_only_when_full()
+        public void The_rage_bar_fills_with_rage_and_empties_as_it_is_spent()
         {
             var f = Duel();
             f.Player.Rage = 50f;
             var m = Run(f);
             Assert.AreEqual(0.5f, m.Player.RageFill, 1e-4f);
-            Assert.IsFalse(m.Player.RageReady);
             f.Player.Rage = 100f;
             m.Tick(Dt, f);
             Assert.AreEqual(1f, m.Player.RageFill, 1e-4f);
-            Assert.IsTrue(m.Player.RageReady, "Rage ready");
-        }
-
-        [Test]
-        public void Rage_ready_pops_when_it_becomes_ready_and_not_again_while_it_stays_ready()
-        {
-            var f = Duel();
-            f.Player.Rage = 99f;
-            var m = Run(f);
-            Assert.AreEqual(0, m.Player.RageReadyCount);
-            f.Player.Rage = 100f;
+            f.Player.Rage = 65f;
             m.Tick(Dt, f);
-            Assert.AreEqual(1, m.Player.RageReadyCount, "one pop");
-            Assert.Greater(m.Player.RageReadyPop, 0f);
-            Step(m, f, 1f);
-            Assert.AreEqual(1, m.Player.RageReadyCount);
-            Assert.AreEqual(0f, m.Player.RageReadyPop, 1e-4f, "the pop is over");
-            f.Player.Rage = 0f;
-            Step(m, f, 0.2f);
-            Assert.IsFalse(m.Player.RageReady, "spent");
-            f.Player.Rage = 100f;
-            m.Tick(Dt, f);
-            Assert.AreEqual(2, m.Player.RageReadyCount, "ready again, pops again");
-        }
-
-        [Test]
-        public void A_fighter_with_no_rage_art_is_never_ready()
-        {
-            var f = Duel();
-            f.Player.Rage = 100f;
-            f.Player.CanRageArt = false;
-            Assert.IsFalse(Run(f).Player.RageReady);
+            Assert.AreEqual(0.65f, m.Player.RageFill, 1e-4f);
         }
 
         [Test]

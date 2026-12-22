@@ -46,7 +46,6 @@ namespace Kage.Tests
             Assert.AreEqual("cutter_blade", foe.WeaponId);
             Assert.AreSame(f.Kage.moves, foe.moves, "the one katana move set, not a copy");
             Assert.IsFalse(foe.isPlayer);
-            Assert.IsFalse(foe.Has(CharacterFlags.CanRageArt));
         }
 
         /// <summary>Frames the foe spends in a move started on the first frame by <paramref name="buttons"/> (nobody to hit).</summary>

@@ -132,24 +132,6 @@ namespace Kage
             }
         }
 
-        /// <summary>A rage art beat (RageArts/*.cs): its recorded sound, or the synthesised one it always played.</summary>
-        internal void ArtSfx(string key, SfxKind fallback) => CombatAudio?.Play(key, fallback);
-
-        /// <summary>
-        /// A rage art's rumble, asked on every few frames of a build-up: the clip (about a second long) plays once a second.
-        /// </summary>
-        internal void ArtRumbleSfx(string key, int frame, SfxKind fallback)
-        {
-            if (frame % 60 == 0) CombatAudio?.Play(key, fallback);
-        }
-
-        /// <summary>A sound only the synthesised set has, kept for a beat the recorded clips already cover (a key's clip stands in for it).</summary>
-        internal void ArtSynthOnly(string coveredBy, SfxKind k)
-        {
-            var audio = CombatAudio;
-            if (audio != null && !audio.Has(coveredBy)) audio.Play(k);
-        }
-
         /// <summary>The weapon's riposte out of a guard or a parry (Fighter.Style.cs TryRiposte): Kagetsu's and Shizuka's iai draws, the spear's tide turn, the hammer's anvil.</summary>
         string RiposteSfxKey => SoundWeapon switch
         {

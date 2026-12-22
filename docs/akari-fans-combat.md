@@ -61,7 +61,9 @@ Each warning fixes both the hit area and Akari’s route. She dives, skims the f
 
 **Thousand Petal Requiem** stays under Kage's health bar while the attack is active. The first gust interrupts his swing and pushes him away for 24 frames without dealing damage. He can then move, guard and dodge. Ordinary attacks, abilities and kunai are discarded until Akari's opening on frame 548.
 
-**[Rage Art is the only counter](../Screenshots/act2-redesign/akari-requiem-counter.mp4).** With full Rage, press **Down + Special** on the ground, even during the opening push, hit-stun or block-stun. Kage spends his meter on his equipped art, Akari drops out of the air and all pending strikes vanish immediately. The phase entry is spent. This six-second EditMode capture shows the interruption and damage without the live cut-in or camera changes.
+> **2026-12-22 (SAN-172):** Kage has no rage arts until they are redesigned, so nothing he presses ends the rain: it plays out to her opening on frame 548 and is answered with movement, guard and dodges. A full Rage bar still breaks the lotus bind.
+
+**[Rage Art was the only counter](../Screenshots/act2-redesign/akari-requiem-counter.mp4).** With full Rage, press **Down + Special** on the ground, even during the opening push, hit-stun or block-stun. Kage spends his meter on his equipped art, Akari drops out of the air and all pending strikes vanish immediately. The phase entry is spent. This six-second EditMode capture shows the interruption and damage without the live cut-in or camera changes.
 
 | Move frames | Action |
 | --- | --- |
@@ -161,7 +163,7 @@ To tune it, use the phase tables at the top of `AkariStyle.cs` (press, rest and 
   - Ground-only; an airborne Kage evades the seal and keeps his momentum.
   - While bound, Kage cannot be hit by anything else.
   - On expiry (2.4 s) the 36 knockdown lands at his position.
-  - Full Rage plus Special breaks it: she reels 1.2 s, is pushed away at 220 px/s, and his rage art starts.
+  - Full Rage plus Special breaks it: she reels 1.2 s, is pushed away at 220 px/s, and the whole bar is spent.
   - The fail-safes (she falls, the phase changes, the burst is cut short) release him without damage.
 - **Returning Bloom:**
   - One wind blade at a time. It flies out to 900 px, or until it hits Kage, a wall or the floor.

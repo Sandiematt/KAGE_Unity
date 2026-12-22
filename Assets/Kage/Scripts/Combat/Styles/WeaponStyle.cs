@@ -9,7 +9,7 @@ namespace Kage
     /// A weapon's attack pattern (docs/weapon-styles.md): the small set of rules that make one weapon fight unlike another on
     /// top of its family's move set (ADR-0006). The family owns the moves, the grip and the drawing; the style owns the feel:
     /// how fast the feet are, how the tempo changes through a string, which traits its blows carry, which buttons it plays
-    /// differently, and its rage art. One <see cref="WeaponStyle"/> per player weapon, registered in <see cref="WeaponStyles"/>;
+    /// differently, and the colours its cuts leave. One <see cref="WeaponStyle"/> per player weapon, registered in <see cref="WeaponStyles"/>;
     /// a weapon without one (every foe weapon) fights exactly as its family does.
     /// <para>
     /// Every field is neutral at its default (a style that sets nothing changes nothing), so a trait is read only where a
@@ -98,17 +98,17 @@ namespace Kage
         public float quakeRadius = 2.4f;
         public int quakeStun = 22;
 
-        /// <summary>A legendary weapon (the rainbow tier): its landed blows and dashes shed prismatic sparks, its art's name and word drift in a rainbow.</summary>
+        /// <summary>A legendary weapon (the rainbow tier): its landed blows and dashes shed prismatic sparks, its strikes have their own effects (Fighter.Legendary.cs).</summary>
         public bool legendary;
 
-        // ---------------- buttons and the rage art ----------------
+        // ---------------- buttons and colours ----------------
         /// <summary>
         /// Builds a move set that plays some buttons differently (Shizuka's iai string over the katana set); null = the family's
         /// set. Called once per fight, like a family's build, with the family's own set to wrap.
         /// </summary>
         public Func<MoveSet, MoveSet> buildMoves;
-        /// <summary>The rage art this weapon plays (Special + Down with full Rage); null = the family's.</summary>
-        public string rageArt;
+        /// <summary>The palette of the weapon's trail and strikes (<see cref="WeaponLook"/>); null = the fighter's own effect colours.</summary>
+        public WeaponLook look;
 
         /// <summary>True when the style changes anything a fight can see: a style that sets nothing is the family exactly.</summary>
         public bool HasMomentum => tempoPerHit > 0f && tempoMax > 0f;

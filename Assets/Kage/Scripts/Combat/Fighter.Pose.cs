@@ -174,7 +174,6 @@ namespace Kage
                     break;
                 case FState.Blockstun: BlendTo(Unarmed(_crouchHeld ? _crouchBlock : _block), sf, 2f); break;
                 case FState.Hitstun:
-                    if (_tenrinBind != null) { _tenrinBind.PoseVictim(_display); break; }
                     int flinch = AkariFight.RainFlinch(this);
                     if (flinch != 0)
                     {
@@ -220,12 +219,6 @@ namespace Kage
                     break;
                 case FState.Victory: BlendTo(_victory, sf, 24f); break;
                 case FState.Intro: _display.CopyFrom(_ref); break;
-                case FState.Ultimate:
-                    if (_cmActive) CrimsonMovePoseOutput(alpha);        // Crimson Moon: Kage in plain sight through the whole art (SAN-82)
-                    else if (_art != null) _art.PoseOutput(_ultFrame + alpha);   // the other weapons' arts: their own pose tracks (Fighter.RageArts.cs)
-                    else if (_ultFrame < 66) BlendTo(_crouch, sf, 6f);
-                    else _display.CopyFrom(_ref);
-                    break;
             }
             bool brace = state == FState.Blockstun && _visualBrace;
             if (_parryCtrl.HasActiveVisual || InParryWindow)
@@ -271,7 +264,6 @@ namespace Kage
             else rig.Apply(_display);
             if (BareRig) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, LogicVelocity);
-            if (_art is TenrinArt tenrin) tenrin.DrawWheel(alpha);
             if (PresentsCombat) UpdateTrails();
         }
 
@@ -513,8 +505,7 @@ namespace Kage
                     }
                 }
             }
-            else if (state == FState.Ultimate && _art != null) { blade = _art.trail; bladeN = _art.trail && Dual; }     // a rage art's own cuts (Fighter.RageArts.cs)
-            bool powered = state == FState.Ultimate;
+            bool powered = false;
             if ((blade || bladeN) && move != null && state == FState.Attack)
                 foreach (var window in move.hits)
                     if ((window.heavy || window.critical || window.launch) && moveFrame >= window.from - 2 && moveFrame <= window.to + 2)

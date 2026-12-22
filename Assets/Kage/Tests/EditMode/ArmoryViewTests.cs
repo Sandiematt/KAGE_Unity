@@ -139,12 +139,19 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void A_weapon_names_its_rage_art()
+        public void No_weapon_describes_a_rage_art()
         {
-            var onikiri = View(MidGame(), ArmoryTab.Weapons, "onikiri");
-            var box = onikiri.Boxes.Single(b => !b.Warn);
-            Assert.AreEqual("RAGE ART · Hell Splitter", box.Title);
-            StringAssert.StartsWith("A demon aura", box.Text);
+            var save = MidGame();
+            foreach (var w in JsTables.AllWeapons) save.owned.weapons[w.Id] = 1;        // the boss weapons too: their JS words named an art
+            foreach (var w in JsTables.AllWeapons)
+            {
+                var v = View(save, ArmoryTab.Weapons, w.Id);
+                Assert.IsFalse(v.Boxes.Any(b => !b.Warn), w.Id + " has no gold box");
+                string desc = ArmoryText.Desc(w);
+                StringAssert.DoesNotContain("rage art", (desc ?? "").ToLowerInvariant(), w.Id);
+                if (!string.IsNullOrEmpty(desc)) StringAssert.EndsWith(".", desc, w.Id + " still ends on a whole sentence");
+            }
+            Assert.AreEqual("Takashi's odachi. Slow, broad father-style arcs that land like a cleaver.", ArmoryText.Desc(JsTables.Weapon("shinsen")));
         }
 
         // ---- the buttons ----

@@ -3,7 +3,13 @@ using UnityEngine;
 
 namespace Kage
 {
-    public enum FState { Intro, Idle, Walk, Crouch, Air, Land, Attack, Hitstun, Blockstun, Launched, Down, Thrown, KO, Victory, Ultimate, Run, Dash, Skid }
+    public enum FState
+    {
+        Intro, Idle, Walk, Crouch, Air, Land, Attack, Hitstun, Blockstun, Launched, Down, Thrown, KO, Victory,
+        /// <summary>The rage arts' state. Nothing enters it since they were removed (SAN-172); it stays because Akari's motion and stances name it.</summary>
+        Ultimate,
+        Run, Dash, Skid
+    }
     /// <summary>What one hit did. <c>Parried</c> (SAN-91) and <c>Dodged</c> (a perfect dodge, SAN-92) are declared by SAN-86 (ADR-0004).</summary>
     public enum HitResult { Whiff, Hit, Blocked, Countered, Parried, Dodged }
 
@@ -16,7 +22,7 @@ namespace Kage
         public HitZone zone;
         public Vector2 contact;
         public bool crit;
-        /// <summary>Move, projectile or rage-art id for the event stream; window = index in the move's hits, -1 when not a window.</summary>
+        /// <summary>Move or projectile id for the event stream; window = index in the move's hits, -1 when not a window.</summary>
         public string moveId;
         public int window;
         /// <summary>What delivered the hit: a fighter's melee window (the default), a projectile or a hazard. The parry reads it (SAN-91).</summary>
@@ -65,7 +71,7 @@ namespace Kage
     /// <summary>
     /// A fighter: Rigidbody2D body (gravity, knockback, launches, bounces), a 60 Hz state machine,
     /// move playback with hit windows, the Guard button with posture and guard-break, throws, juggles, knockdowns,
-    /// kip-ups, a physics ragdoll on K.O., and the Kage-only ultimate.
+    /// kip-ups and a physics ragdoll on K.O.
     /// </summary>
     public partial class Fighter : MonoBehaviour, IHittable
     {
@@ -153,7 +159,6 @@ namespace Kage
         readonly Pose _spinTmp = new();
         Fighter _thrower, _victim;
         float _thrownSpin;
-        bool _hidden;
         WeaponTrail _trailBlade, _trailBladeN, _trailFist, _trailFootN, _trailFootF;
         /// <summary>The character's signature look (<see cref="CombatLook"/>): its own trails and contact effects; null = the generic ones.</summary>
         public CombatLook Look { get; private set; }
@@ -271,7 +276,6 @@ namespace Kage
             _landingLock = _pendingLanding = 0;
             _comboHits = _comboBounces = 0;
             _juggle = 0;
-            _hidden = false;
             rig.SetVisible(true);
             rig.SetAlpha(1f);
             rig.SetSwordFront(false);
@@ -314,7 +318,6 @@ namespace Kage
 
         void SetState(FState s)
         {
-            if ((_cmActive || _art != null) && s != FState.Ultimate) AbortRageArt();     // the art ended early: the world and the camera come back (SAN-82)
             if (s != FState.Launched && s != FState.Down && s != FState.KO) EndPhysicalFall();
             if (s != FState.Attack) { move = null; rig.SetSwordFront(false); }
             _start.CopyFrom(_display);
@@ -431,11 +434,7 @@ namespace Kage
                     }
                     break;
                 case FState.Thrown: break;
-                case FState.Victory:
-                case FState.Ultimate:
-                    if (state == FState.Ultimate) UltimateUpdate();
-                    else rb.linearVelocity = new Vector2(0f, v.y);
-                    break;
+                case FState.Victory: rb.linearVelocity = new Vector2(0f, v.y); break;
             }
 
             StyleTick();             // the weapon style's clocks: momentum, riposte, hook marks, silent cuts, the scabbard (Fighter.Style.cs)
@@ -457,7 +456,6 @@ namespace Kage
 
         void OnDestroy()
         {
-            AbortRageArt();
             _trailBlade?.Dispose(); _trailBladeN?.Dispose(); _trailFist?.Dispose(); _trailFootN?.Dispose(); _trailFootF?.Dispose();
             Ink?.Remove();
         }

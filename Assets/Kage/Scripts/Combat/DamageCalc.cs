@@ -20,8 +20,8 @@ namespace Kage
 
         /// <summary>
         /// Damage of a hit from <paramref name="attacker"/> on <paramref name="target"/>. <paramref name="weaponHit"/>:
-        /// the weapon's damage multiplier counts (every window of the family's move set, blade projectiles and the rage
-        /// art; not throws or kunai). Props have no defence; a null attacker deals the window damage.
+        /// the weapon's damage multiplier counts (every window of the family's move set and blade
+        /// projectiles; not throws or kunai). Props have no defence; a null attacker deals the window damage.
         /// </summary>
         public static int For(Fighter attacker, IHittable target, int windowDmg, bool crit, bool weaponHit, float extraMul = 1f)
         {

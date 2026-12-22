@@ -100,11 +100,6 @@ katana.lunge total=26 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour
   fx 7..12 TrailFist
   fx 3..3 Dust
   chain P->cross
-katana.mikazuki total=50 cancel=999 jumpCancel=-1 invuln=0..30 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=19 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  fx 1..18 ChargeDark
-  fx 17..22 TrailBlade
-  fx 19..19 SlashLine
-  fx 19..19 Dust
 katana.push total=28 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 9..13 pts=FootN r=0.11 dmg=6 lvl=Mid kb=4,0.6 stun=20 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.15 posture=1 crit=False fixed=False
   fx 8..13 TrailFootN

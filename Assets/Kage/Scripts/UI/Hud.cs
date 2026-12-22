@@ -7,7 +7,7 @@ namespace Kage
     /// <summary>
     /// The fight HUD built in code (uGUI). The JS-style panels (Kage's and the foe's, the clock and round pips, the road strip, the boss
     /// bar, the combo counter, the pause button; SAN-108) are in <c>Hud.Panels.cs</c> and <c>Hud.Boss.cs</c>, drawn from the view model
-    /// (<see cref="FightHudModel"/>); this file keeps the rest: the announcer, the technique banner, the rage art's cut-in, the move
+    /// (<see cref="FightHudModel"/>); this file keeps the rest: the announcer, the technique banner, the move
     /// list, floating combat text, the screen flash and the dev arena's text (<c>Hud.StageCard.cs</c> has the title card and the prompt slip).
     /// </summary>
     public partial class Hud : MonoBehaviour
@@ -50,11 +50,10 @@ namespace Kage
             _announce = MakeText("Announce", _root, 132, TextAnchor.MiddleCenter, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1600, 200), true);
             _banner = MakeText("Banner", _root, 46, TextAnchor.MiddleCenter, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, -150), new Vector2(1400, 80), true);
             _hint = MakeText("Hint", _root, 19, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.62f), new Vector2(0f, 0f), new Vector2(380, 54), new Vector2(720, 90), false);
-            _hint.text = "MOVE  A/D   JUMP  W   CROUCH  S   GUARD  " + KeyBindings.Label(GameAction.Guard, InputDeviceKind.Keyboard) + " (+S low)\nPUNCH  J   KICK  K   KATANA  L   SHADOW ART  I   (↓+I at full meter)\nTAB move list   F2 duel/training   F3 AI level   R restart";
+            _hint.text = "MOVE  A/D   JUMP  W   CROUCH  S   GUARD  " + KeyBindings.Label(GameAction.Guard, InputDeviceKind.Keyboard) + " (+S low)\nPUNCH  J   KICK  K   KATANA  L   SHADOW ART  I   KUNAI  ↓+I\nTAB move list   F2 duel/training   F3 AI level   R restart";
             _training = MakeText("Training", _root, 24, TextAnchor.MiddleCenter, KMath.Hex("#F06F6E"), new Vector2(0.5f, 1f), new Vector2(0, -300), new Vector2(900, 34), true);
             _announce.text = _banner.text = "";
 
-            BuildCutIn();
             BuildMoveList();
         }
 
@@ -144,7 +143,7 @@ namespace Kage
                 "  A blow that connects can dash out of its recovery. A whiff can't: PUNISH a foe's whiff\n\n" +
                 "<b><color=#F06F6E>SHADOW ARTS</color></b>\n" +
                 "  I (35% meter) ........ Crimson Crescent (projectile)\n" +
-                "  ↓ + I (100% meter) ... Thousand Shadows\n\n" +
+                "  ↓ + I ................ Kunai\n\n" +
                 "<b><color=#F06F6E>MOVEMENT</color></b>\n" +
                 "  hold → walk, keep holding to run   Shift dash (→ / ← / air)   dash + hold → sprint\n" +
                 "  W / Space jump (tap = short hop), again in the air = double jump   ← walk back\n" +
@@ -222,7 +221,7 @@ namespace Kage
             _rFighter = r;
             var frame = ReadFrame(l, r, timer, showTimer);
             _model.Tick(dt, frame);
-            ApplyRequiem(HudReader.PetalRainFrame(l), frame.Player.Rage >= 100f, frame.RageCue.On);
+            ApplyRequiem(HudReader.PetalRainFrame(l));
             ApplyPanel(_pl, _model.Player, l, dt);
             ApplyPanel(_pr, _model.Foe, r, dt);
             ApplyBoss(_model.Boss, dt);
@@ -231,7 +230,6 @@ namespace Kage
             ApplyPauseButton(_model.Layout == HudLayout.Stretch);
             ApplyCombo(_model.Combo);
             ApplyCallouts(_model.Callouts);
-            ApplyRageCue(_model.RageCue);
             ApplyFightLine(_model.FightLine);
             ApplyMiniBars(_model.MiniBars);
             _mode.enabled = _hint.enabled = _training.enabled = _devText;
@@ -248,9 +246,7 @@ namespace Kage
             }
             else _announce.text = "";
 
-            UpdateCutIn(dt);
             TickInk(dt);
-            TickArtStamp(dt);       // a rage art's finisher word and its grade (Hud.RageArt.cs)
 
             _bannerT += dt;
             if (_bannerT < _bannerDur)

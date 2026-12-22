@@ -20,7 +20,7 @@ namespace Kage
     /// damage and drags the foe in.</item>
     /// <item><b>Iwakudaki</b>, Earthbreaker (legendary): the war hammer's smash string splits the ground, and every smash shakes the floor,
     /// stunning the grounded foes near it.</item>
-    /// <item><b>Mumei</b>, Plain Steel (the common starter): the katana set with no trait at all and the basic rage art, Mikazuki (one giant crescent moon).</item>
+    /// <item><b>Mumei</b>, Plain Steel (the common starter): the katana set with no trait at all.</item>
     /// </list>
     /// Foe weapons have no style: they fight exactly as their family does.
     /// </summary>
@@ -53,9 +53,8 @@ namespace Kage
 
             Add(new WeaponStyle
             {
-                // the plain starter (common): no trait, no trail, the basic rage art. Every other katana is measured against it in feel.
-                weaponId = "mumei", name = "Plain Steel", summary = "The katana and nothing else: every cut is the family's own, the rage art sends one giant crescent moon.",
-                rageArt = Fighter.Mikazuki,
+                // the plain starter (common): no trait, no trail. Every other katana is measured against it in feel.
+                weaponId = "mumei", name = "Plain Steel", summary = "The katana and nothing else: every cut is the family's own.",
             });
 
             Add(new WeaponStyle
@@ -63,7 +62,6 @@ namespace Kage
                 weaponId = "kagetsu", name = "Kenjutsu", summary = "Balanced cuts. Guard or parry, then strike: the Iai Counter cancels the guard.",
                 footwork = Footwork.Crimson,
                 riposteFrames = 45, riposte = KagetsuCounter,          // the JS 0.75 s iai counter window after a block or parry
-                rageArt = Fighter.CrimsonMoon,
             });
 
             Add(new WeaponStyle
@@ -78,7 +76,6 @@ namespace Kage
                 },
                 echoDelay = 18,                                          // JS 0.3 s
                 buildMoves = katana => new ShizukaMoves((KatanaMoves)katana),
-                rageArt = Fighter.SilentMoon,
             });
 
             Add(new WeaponStyle
@@ -88,7 +85,6 @@ namespace Kage
                 tempoPerHit = 0.06f, tempoMax = 0.36f, tempoHoldFrames = 50,
                 dashCancelOnHit = true,
                 postureMul = 0.75f,                                      // many light blows, each a little posture
-                rageArt = Fighter.SwallowStorm,
             });
 
             Add(new WeaponStyle
@@ -98,7 +94,6 @@ namespace Kage
                 armouredSwings = true,
                 guardCrushChip = 0.25f, guardCrushPush = 1.7f,
                 postureMul = 1.35f,
-                rageArt = Fighter.HellSplitter,
             });
 
             Add(new WeaponStyle
@@ -107,7 +102,6 @@ namespace Kage
                 moveMul = 0.96f, footwork = Footwork.Water,
                 tipZone = 0.34f, tipDamage = 1.35f, tipKnockback = 1.45f,
                 innerZone = 0.3f, innerDamage = 0.8f,
-                rageArt = Fighter.WaterDragon,
             });
 
             Add(new WeaponStyle
@@ -115,7 +109,7 @@ namespace Kage
                 weaponId = "nichirin", name = "Sun Wheel", summary = "Cross two cuts, then turn the blade through a full circle. A dash carries the point forward.",
                 footwork = Footwork.Sun,
                 buildMoves = spear => new NichirinMoves((SpearMoves)spear),
-                rageArt = Fighter.Tenrin,
+                look = WeaponLook.Sun,
             });
 
             Add(new WeaponStyle
@@ -124,7 +118,7 @@ namespace Kage
                 footwork = Footwork.Shadow,
                 hookFrames = 90, hookDamage = 1.4f, hookPull = 5.5f,
                 legendary = true,
-                rageArt = Fighter.ReaperRequiem,
+                look = WeaponLook.Reaper,
             });
 
             Add(new WeaponStyle
@@ -140,7 +134,7 @@ namespace Kage
                 quakeRadius = 2.4f, quakeStun = 22,
                 buildMoves = cleaver => new HammerMoves((CleaverMoves)cleaver),
                 legendary = true,
-                rageArt = Fighter.Earthsplitter,
+                look = WeaponLook.Earth,
             });
         }
 

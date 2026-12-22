@@ -26,8 +26,8 @@ answer. Polish timing and cancels so defensive, aggressive and hit-and-run play 
 | A thrown body turned 200° over the carry, upside down. | It tips 90° onto its back over the carry, where the tumble rests. |
 
 **The lock** (`Fighter.FacingLocked`): a move's wind-up and blows (a move with no blows, like a roll, throughout), a dash, the
-air, a reel, a block, a fall, being thrown and the rage art never turn on their own. Only a move's own turn-around frames (a
-vault's landing, a counter's teleport, an art's beats) and the defence's turn to a blow set facing then.
+air, a reel, a block, a fall, and being thrown never turn on their own. Only a move's own turn-around frames (a
+vault's landing, a counter's teleport) and the defence's turn to a blow set facing then.
 
 ## 2. The two-way parry
 
@@ -290,15 +290,13 @@ The switches below are independent unless noted. Times count live simulation fra
   spear Dragon Piercer, chain Iron Whip Lash, cleaver Lunging Meat-Hook Cleave and hammer Meteor Sunder.
 - **Defence and meter.** `neutralRiposte` reserves Iai Counter for neutral Weapon. `riposteCost` sets its Rage cost
   (zero restores free ripostes). `shortShadowStep` ends protection before the first hit frame.
-  `hitOnlyDashCancel` restricts the recovery dash in `flow.json` to clean hits. `rageRequiresDown` leaves plain
-  Special available at full Rage and requires Down + Special for the art. It ships off (owner, 2026-12-14): with
-  full Rage, plain Special starts the art too, as it did before the fairness pass.
+  `hitOnlyDashCancel` restricts the recovery dash in `flow.json` to clean hits.
+  A full bar changes no button: plain Special is the weapon's Special and Down + Special a kunai (the rage arts and
+  `rageRequiresDown` were removed, SAN-172).
 - **Combo limits.** With `comboLimits`, count hits on each victim until recovery, including relaunches and knockdown.
   Each prior hit removes `damageStep` of base damage down to `damageFloor`, and `stunStep` frames of hitstun
   down to `stunFloor`. The launcher counts toward `juggleCap`. At the cap, further hits and bounces wait for
   the fall to finish. `bounceCap` counts across relaunches. The existing ground-hit rules still apply once down.
-  A rage art's blows (the attacker in `FState.Ultimate`) count toward the combo but are never scaled: the art is
-  a paid move with fixed damage (owner, 2026-12-13).
   `wallPush` sets melee recoil speed on a corner hit before mass scaling. Zero disables it.
 - **Timing and criticals.** `adjustStunForSpeed` adds the change in remaining attack ticks to melee hitstun and
   blockstun, preserving frame advantage down to a one-frame stun minimum. `randomCritChance` defaults to zero.

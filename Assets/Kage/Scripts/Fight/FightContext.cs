@@ -34,8 +34,8 @@ namespace Kage
         /// </summary>
         public readonly bool LegacyHits;
         /// <summary>
-        /// The camera and the HUD the fight is shown with, for what a rage art needs from the screen (SAN-82: the camera's override and the
-        /// cut-in band). Null in the headless harness and wherever nothing is shown; the art then only changes the fight.
+        /// The camera and the HUD the fight is shown with (a boss's framing, the call-outs). Null in the headless harness and wherever nothing
+        /// is shown.
         /// </summary>
         public CameraRig Camera;
         public Hud Hud;

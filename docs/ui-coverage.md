@@ -98,7 +98,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | Weapon tiles: the sword | `renderArmory` (`.ar-tile`, `drawWeaponIcon`) | `ArmoryScreen.Tile`, `GearArt` | ported now (the design's renders and the JS drawing of the boss sword) |
 | Helmet tiles: the helmet | `paintIcon` | `ArmoryScreen.Tile`, `GearArt` | ported now (the JS drawing of the 14 helmets the Armory lists, in place of the 兜 glyph) |
 | Armour cards and chips: the armour | `paintIcon`, `startArmorCards` | `ArmoryScreen.Card`, `GearArt` | ported (live Kage on the cards); the JS drawing is also on the results chip and the profile: ported now |
-| Detail panel: rarity, name, lore, description, level, stats with the next-level preview, perks or rage art, lock box | `renderArmory` (`.ar-det`) | `ArmoryScreen.Detail`, `ArmoryView` | ported; fades in when the item changes: ported now |
+| Detail panel: rarity, name, lore, description, level, stats with the next-level preview, perks, lock box | `renderArmory` (`.ar-det`) | `ArmoryScreen.Detail`, `ArmoryView` | ported; fades in when the item changes: ported now |
 | Buy, Upgrade, Equip buttons | `renderArmory` (`.ar-acts`) | `ArmoryScreen.Button`, `ArmoryController` | ported |
 | Armor line and Trophies chips | `armorScreenHTML` (`.al-chips`) | none | removed on purpose (SAN-85, owner: "remove the trophies section completely"): the Armor tab is one list, with an owned Act I reward armour after the shop armours |
 | Items the Armory lists | `renderArmory` | `ArmoryListing`, `ArmoryView.Items` | listed only when implemented in Unity (SAN-108): the table of every weapon, helmet and armour with its class is `docs/armory-items.md` |

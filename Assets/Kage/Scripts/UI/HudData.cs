@@ -33,8 +33,6 @@ namespace Kage
         public float HealthScale;
         /// <summary>Rage (the shadow meter), 0..100.</summary>
         public float Rage;
-        /// <summary>The fighter has a rage art to ready (<see cref="CharacterFlags.CanRageArt"/>): only then can the bar say "Rage ready".</summary>
-        public bool CanRageArt;
         /// <summary>The fighter throws kunai, and how many it has left.</summary>
         public bool HasKunai;
         public int Kunai;
@@ -87,20 +85,8 @@ namespace Kage
         public HudRoadState Road;
         /// <summary>The foes' small bars in a stretch; null or empty = none.</summary>
         public IReadOnlyList<HudMiniBar> MiniBars;
-        /// <summary>The rage art's opening on Kage's target (<see cref="HudReader.RageCue"/>): the cue over a boss that would take the art now.</summary>
-        public HudRageCue RageCue;
         /// <summary>Over the head of the foe saying the current fight line (<see cref="HudReader.FightLineAnchor"/>); off when nobody speaks.</summary>
         public HudSpeakerAnchor Speaker;
-    }
-
-    /// <summary>
-    /// Kage's Rage is full and his target, a boss that reads rage arts, is open to one (<see cref="Fighter.OpenToRageArt"/>): now is the time.
-    /// <see cref="World"/> is the point over its head the cue sits on.
-    /// </summary>
-    public struct HudRageCue
-    {
-        public bool On;
-        public Vector2 World;
     }
 
     /// <summary>What a boss bar needs to know about its boss (from <see cref="BossDef"/> and the character data).</summary>

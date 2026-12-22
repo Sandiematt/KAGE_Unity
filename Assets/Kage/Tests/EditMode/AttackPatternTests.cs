@@ -26,7 +26,7 @@ namespace Kage.Tests
             Tuning.ClearOverrides();
         }
 
-        void Fight(string weapon = "kagetsu", float distance = 0.68f, bool rage = false)
+        void Fight(string weapon = "kagetsu", float distance = 0.68f)
         {
             if (root != null) Object.DestroyImmediate(root);
             events.Clear();
@@ -38,7 +38,6 @@ namespace Kage.Tests
             var enemy = CharacterCatalog.Get("order_footman").Clone();
             enemy.weaponId = weapon;
             enemy.attackRate = 1f;
-            if (rage) enemy.flags |= CharacterFlags.CanRageArt;
             hero = builder.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, keys);
             foe = builder.Spawn(enemy, 1, ai);
             var context = builder.Build();
@@ -94,16 +93,6 @@ namespace Kage.Tests
             hero.AddPosture(hero.PostureMax, foe);
             Step(4);
             Assert.IsTrue(foe.IsAttacking);
-        }
-
-        [Test]
-        public void A_ready_foe_spends_full_rage()
-        {
-            Fight(rage: true);
-            foe.meter = 100f;
-            Assert.IsTrue(foe.RageArtReady);
-            Step(3);
-            Assert.AreEqual(FState.Ultimate, foe.state);
         }
 
         [Test]

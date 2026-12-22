@@ -66,7 +66,6 @@ namespace Kage.Tests
             Assert.AreEqual("twin", f.Kage.Family.id);
             Assert.AreEqual("tsubame", f.Kage.Family.referenceWeapon);
             Assert.AreEqual(GripPose.Dual, f.Kage.Family.grip);
-            Assert.AreEqual(Fighter.ThousandShadows, f.Kage.Family.rageArt);
             Assert.Greater(f.Kage.Family.bladeLength, 0.3f);
             Assert.Less(f.Kage.Family.bladeLength, KatanaMoves.BladeLength, "short blades");
             Assert.IsInstanceOf<TwinMoves>(f.Kage.moves);

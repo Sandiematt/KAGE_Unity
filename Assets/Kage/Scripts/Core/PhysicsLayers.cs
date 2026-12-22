@@ -12,7 +12,7 @@ namespace Kage
         public const int Hurtbox = 12;
         /// <summary>Fighter push colliders: they collide only with each other, so fighters can't overlap.</summary>
         public const int Push = 13;
-        /// <summary>A push collider during pass-through frames (and while down, thrown, KO or in the rage art): collides with nothing.</summary>
+        /// <summary>A push collider during pass-through frames (and while down, thrown or KO): collides with nothing.</summary>
         public const int PushPassThrough = 14;
         /// <summary>Projectile bodies (SAN-75): collide with the ground only.</summary>
         public const int Projectile = 15;

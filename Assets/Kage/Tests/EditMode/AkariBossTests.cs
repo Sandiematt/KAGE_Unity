@@ -430,7 +430,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Petal_rain_title_persists_until_the_counter_and_shows_the_full_meter_command()
+        public void Petal_rain_title_stays_through_the_rain_and_asks_for_nothing_at_full_Rage()
         {
             var input = new ScriptedInput();
             var (loop, ctx, kage, akari) = Fight(kageIn: input);
@@ -453,11 +453,19 @@ namespace Kage.Tests
                 kage.meter = 100f;
                 hud.Tick(kage, akari, 60f, 1, false);
                 Assert.IsTrue(title.isActiveAndEnabled);
-                Assert.IsTrue(go.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t => t.text.Contains("DOWN + SPECIAL")));
+                foreach (var t in go.GetComponentsInChildren<UnityEngine.UI.Text>())
+                {
+                    StringAssert.DoesNotContain("SPECIAL", t.text);
+                    StringAssert.DoesNotContain("RAGE", t.text);
+                }
                 input.Add(1, dy: -1, buttons: "X");
                 Run(loop, 1);
                 hud.Tick(kage, akari, 60f, 1, false);
-                Assert.IsFalse(title.isActiveAndEnabled);
+                Assert.IsTrue(title.isActiveAndEnabled, "the press answers nothing");
+                akari.QueueForcedMove(AkariFight.Tell);
+                Run(loop, 2);
+                hud.Tick(kage, akari, 60f, 1, false);
+                Assert.IsFalse(title.isActiveAndEnabled, "it goes with the rain");
             }
             finally { Object.DestroyImmediate(go); }
         }
@@ -483,12 +491,11 @@ namespace Kage.Tests
             Assert.IsTrue(kage.IsGuarding);
             for (int i = 0; i < 1100 && HudReader.PetalRainFrame(kage) >= 0; i++)
             {
-                kage.meter = 60f;
+                kage.meter = 100f;      // a full bar opens no way out of the lock
                 // Hit-stop pauses input polling too. Never schedule a press beyond the locked frames.
                 if (input.Done) input.Add(1, dy: -1, buttons: "PKSX", ability: 1);
                 loop.StepHeadless();
                 Assert.IsFalse(kage.IsAttacking);
-                Assert.IsNull(kage.ActiveRageArt);
             }
             Assert.AreEqual(548, akari.moveFrame);
             Run(loop, 6);
@@ -498,17 +505,12 @@ namespace Kage.Tests
             Assert.IsTrue(kage.IsAttacking);
         }
 
-        [TestCase(5, false)]
         [TestCase(58, false)]
-        [TestCase(73, false)]
-        [TestCase(486, false)]
         [TestCase(182, false)]
         [TestCase(182, true)]
         [TestCase(330, false)]
-        [TestCase(352, false)]
-        [TestCase(352, true)]
-        [TestCase(456, false)]
-        public void Petal_rain_breaks_to_full_Rage_during_pushback_a_mark_or_stun(int at, bool guard)
+        [TestCase(486, false)]
+        public void Petal_rain_goes_on_through_Special_and_Down_at_full_Rage(int at, bool guard)
         {
             var input = new ScriptedInput();
             var (loop, ctx, kage, akari) = Fight(kageIn: input);
@@ -517,25 +519,19 @@ namespace Kage.Tests
             // A guarded sequence takes more wall-clock ticks than an unguarded one.
             for (int tick = 0; tick < at + 120 && akari.moveFrame < at; tick++) loop.StepHeadless();
             Assert.AreEqual(at, akari.moveFrame);
-            if (at is 58 or 73 or 330 or 486) Assert.IsNotEmpty(ctx.Hazards);
-            else Assert.AreEqual(guard ? FState.Blockstun : FState.Hitstun, kage.state);
             float hp = akari.health;
-            int arts = 0;
-            ctx.Events.Published += e => { if (e.Type == CombatEventType.RageArt && e.Source == kage) arts++; };
+            int kunai = kage.KunaiCount;
             kage.meter = 100f;
-            Assert.IsTrue(HudReader.RageCue(kage).On);
             input.Add(1, dy: -1, buttons: "X");
             // A block freezes both fighters. Check the first tick that actually polls the command.
             for (int i = 0; i < 12 && !input.Done; i++) loop.StepHeadless();
             Assert.IsTrue(input.Done);
-            Assert.AreEqual(1, arts);
-            Assert.AreEqual(0f, kage.meter);
-            Assert.AreEqual(-1, HudReader.PetalRainFrame(kage));
-            Assert.IsFalse(AkariDirector.Of(akari).RequiemActive);
-            Assert.IsFalse(ctx.Hazards.Any(h => h.Alive));
-            Run(loop, 170);
-            Assert.Less(akari.health, hp);
-            Assert.IsEmpty(ctx.Hazards);
+            Run(loop, 2);
+            Assert.AreEqual(100f, kage.meter, "no Rage is spent");
+            Assert.AreEqual(kunai, kage.KunaiCount, "and no kunai leaves a locked hand");
+            Assert.IsFalse(kage.IsAttacking);
+            Assert.Greater(HudReader.PetalRainFrame(kage), at);
+            Assert.AreEqual(hp, akari.health);
         }
 
         [TestCase(58)]

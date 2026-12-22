@@ -6,7 +6,7 @@ namespace Kage
     /// Young Kage (id "young_kage", SAN-158): the player in the Interlude spar, a fixed character (JS <c>SPAR.kage</c>, Logic.youngKage). He
     /// ignores the player's loadout, gear, level and perks: 260 JS health, no defence, damage ×1, no perks, the bokken at level 1, a training
     /// gi and a headband (<see cref="YoungPartSet"/>), and a smaller build (JS build scale 0.86). He is the player (no AI profile) but has
-    /// neither the rage art nor the kunai: a friendly bout with wooden swords.
+    /// no kunai: a friendly bout with wooden swords.
     /// </summary>
     public static class YoungKage
     {

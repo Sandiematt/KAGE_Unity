@@ -56,7 +56,7 @@ namespace Kage
             public bool right;
             public RectTransform root;
             public Vector2 basePos;
-            public Text name, sub, hpValue, rageIcon, rageReady, kunai;
+            public Text name, sub, hpValue, rageIcon, kunai;
             public HudBar chip, fill, posture;
             public Image postureTrack;
             public RawImage portrait;
@@ -66,12 +66,9 @@ namespace Kage
             public GameObject sparCrest;
             public bool spar;
             public Texture2D kagePortrait;
-            public RectTransform rageBarRoot, readyRoot, kunaiRoot;
+            public RectTransform kunaiRoot;
             public HudBar rageFill;
             public GameObject rageRow;
-            public float rageBarW;
-            public ShapeGraphic readyShape;
-            public RadialGlow readyGlow;
             public string shownName, shownSub;
             public HudPortrait cam;
             public int portraitTicks;
@@ -259,26 +256,13 @@ namespace Kage
             p.rageRow = row.gameObject;
             p.rageIcon = Lbl(row, "怒", UiFont.Kanji, 18, Gold, 0f, -1f, 19.2f, 20f, TextAnchor.MiddleCenter, 0f, false);
             float barX = 19.2f + 8.8f, barW = 251f, barH = 8.8f, barY = (18.4f - barH) / 2f;
-            p.rageBarW = barW;
             var bar = Ui.Node(row, "RageBar", barX, barY, barW, barH);
-            p.rageBarRoot = bar;
             Ui.Shape(bar, 0, 0, barW, barH, Slant(barW, barH, 6.4f, true, 0f), A(Gold, 0.35f), null, null, false, "Frame");
             Ui.Shape(bar, 0, 0, barW, barH, Slant(barW, barH, 6.4f, true, 1f), Hex("#140a08"), null, null, false, "Ink");
             p.rageFill = MakeBar(bar, barW, barH, Slant(barW, barH, 6.4f, true, 1f), false);
             p.rageFill.SetColors(Hex("#e8b45a"), Hex("#e8b45a"));
             // five segments: 2 px black dividers at every fifth
             for (int i = 1; i <= 4; i++) Ui.Box(bar, barW * i * 0.2f - 1f, 0f, 2f, barH, A(Color.black, 0.75f), "Seg");
-            // ready pill
-            var pill = Ui.Node(row, "Ready", 0, 0, 100f, 18.4f);
-            pill.pivot = new Vector2(0.5f, 0.5f);
-            p.readyRoot = pill;
-            p.readyGlow = Ui.Glow(pill, 50f, 9.2f, 22f, Color.clear, 1.9f);
-            p.readyGlow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            p.readyGlow.rectTransform.anchoredPosition = new Vector2(50f, -9.2f);
-            p.readyGlow.rectTransform.localScale = new Vector3(2.8f, 0.9f, 1f);
-            p.readyShape = Ui.Shape(pill, 0, 0, 100f, 18.4f, Slant(100f, 18.4f, 4.8f, true, 0f), Hex("#f3d48f"), Hex("#ffeec8"), null, true, "Pill");
-            // Optical center inside the right-slanted Teko pill (+1.2px vertical baseline balance, -1.5px for right slant)
-            p.rageReady = Lbl(pill, "RAGE READY", UiFont.Teko, 15, Hex("#1a0907"), -1.5f, 1.2f, 100f, 18.4f, TextAnchor.MiddleCenter, 2.3f, false);
             // kunai: icon and count at the row's right end
             var k = Ui.Node(row, "Kunai", BodyW * 0.82f - 28f, 0, 28f, 18.4f);
             p.kunaiRoot = k;
@@ -412,29 +396,7 @@ namespace Kage
             if (p.right) return;
             if (p.spar) { ApplyTimingDots(p, v); return; }
             // rage
-            bool ready = v.RageReady;
-            float ragePulse = ready ? Mathf.PingPong(Time.unscaledTime * 1.4f, 1f) : 0f;
-            float pillW = Mathf.Max(70f, p.rageReady.preferredWidth + 2.7f * 10 + 16f);
-            float barW = p.rageBarW - (ready ? pillW + 8.8f : 0f);
-            // the bar's own shapes were built for the full width: scale them with the node
-            p.rageBarRoot.localScale = new Vector3(barW / p.rageBarW, 1f, 1f);
             p.rageFill.SetFill(v.RageFill);
-            Color rageCol = ready ? Color.Lerp(Hex("#e8b45a"), Hex("#ffe39b"), 0.35f + 0.4f * ragePulse) : Hex("#e8b45a");
-            p.rageFill.SetColors(rageCol, Hex("#e8b45a"));
-            p.rageIcon.color = ready ? Color.Lerp(Gold, Hex("#ffe6a8"), ragePulse) : Gold;
-            if (p.readyRoot.gameObject.activeSelf != ready) p.readyRoot.gameObject.SetActive(ready);
-            if (ready)
-            {
-                p.readyRoot.anchoredPosition = new Vector2(19.2f + 8.8f + barW + 8.8f + pillW / 2f, -9.2f);
-                p.readyRoot.sizeDelta = new Vector2(pillW, 18.4f);
-                p.readyGlow.rectTransform.anchoredPosition = new Vector2(pillW * 0.5f, -9.2f);
-                p.readyGlow.color = A(Hex("#ffd98f"), 0.22f + 0.24f * ragePulse);
-                p.readyShape.Set(Slant(pillW, 18.4f, 4.8f, true, 0f), Color.Lerp(Hex("#f3d48f"), Hex("#ffe9b8"), ragePulse * 0.45f), Hex("#ffeec8"), Hex("#ffeec8"), true);
-                p.rageReady.rectTransform.anchoredPosition = new Vector2(-1.5f, -1.2f);
-                p.rageReady.rectTransform.sizeDelta = new Vector2(pillW, 18.4f);
-                float s = Mathf.Lerp(1f, 0.6f, v.RageReadyPop);
-                p.readyRoot.localScale = new Vector3(s, s, 1f);
-            }
             if (p.kunaiRoot.gameObject.activeSelf != v.KunaiShown) p.kunaiRoot.gameObject.SetActive(v.KunaiShown);
             if (v.KunaiShown) { string ks = v.Kunai.ToString(); if (p.kunai.text != ks) p.kunai.text = ks; }
             ApplyTimingDots(p, v);
@@ -805,7 +767,6 @@ namespace Kage
             };
             if (f.HasFoe) f.Foe = HudReader.Fighter(r, _foeName);
             if (f.Layout == HudLayout.Stretch) { HudReader.MiniBars(_stretch, _miniBars); f.MiniBars = _miniBars; }
-            f.RageCue = HudReader.RageCue(l);           // a boss open to the rage art (Hud.RageCue.cs)
             f.Speaker = _model.FightLine.Visible ? HudReader.FightLineAnchor(_lineSpeaker) : default;
             return f;
         }

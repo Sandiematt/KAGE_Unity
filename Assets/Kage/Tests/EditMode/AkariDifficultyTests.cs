@@ -79,7 +79,7 @@ namespace Kage.Tests
                         return o;
                     }
                 }
-                if (self.meter >= 100f && d < 2f && self.RageArtReady) { o.x = true; o.dy = -1; return o; }
+                if (self.meter >= 100f && d < 2f && self.Grounded && self.state is FState.Idle or FState.Walk or FState.Run or FState.Crouch) { o.x = true; return o; }      // a full bar goes on the weapon's Special
                 if (_guard > 0) { _guard--; o.guard = true; o.dy = _low ? -1 : 0; return o; }
                 if (_wait > 0) { _wait--; return o; }
                 if (d > Reach) { _link = 0; o.dx = (int)Mathf.Sign(dx); return o; }

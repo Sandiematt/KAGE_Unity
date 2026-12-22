@@ -569,9 +569,9 @@ namespace Kage
                 return;
             }
             if (LegendaryArmed && w.sword && info.origin == HitOrigin.Melee) LegendaryImpact(info, dir);
-            else if (Style?.rageArt == Tenrin && w.sword && info.origin == HitOrigin.Melee)
+            else if (Style?.look == WeaponLook.Sun && w.sword && info.origin == HitOrigin.Melee)
             {
-                var sun = RageArtLook.Sun;
+                var sun = WeaponLook.Sun;
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, true, sun.col, sun.hot, sun.deep, strong);
             }
             else if (!inked && (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit)))
