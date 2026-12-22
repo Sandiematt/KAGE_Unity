@@ -262,6 +262,7 @@ class ShidenCostume(KuroeCostume):
         hip, q = self.position('Hips'), self.frame('Hips')
         inv = q.inverted()
         high, size, half = 8.3, 13.2, .56
+        most = .95 if (q@Z).z>.35 else .4         # on a man who lies down the plates lie down too
         spots = [inv@(p-hip) for leg in legs.values() for p in leg.vertices]
         skirt = Solid()
         for number in range(5):
@@ -275,7 +276,7 @@ class ShidenCostume(KuroeCostume):
                 turn = (V((p.x,p.y,0)).normalized()).dot(radial(middle)) if radius>.1 else 0
                 if turn<cos(half*.8):
                     continue
-                swing = max(swing,min(.95,atan2(reach+.7,drop+1)))
+                swing = max(swing,min(most,atan2(reach+.7,drop+1)))
             def panel(u, v, r):
                 a = middle+(u-.5)*2*half*(1+.1*v)
                 return hip+q@(radial(a)*(high+r+size*v*sin(swing))-Z*(1.0+size*v*cos(swing)))

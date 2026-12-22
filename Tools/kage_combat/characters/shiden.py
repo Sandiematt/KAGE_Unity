@@ -127,7 +127,7 @@ CLIPS = {
                               chest_yaw={0:20,8:-20,14:20,20:26,24:28,27:22,29:22,34:34,38:40,42:20,44:20,68:42},
                               point=dict(RightArm=({20:-80,24:-70,27:-24,29:-24,34:-60},{16:0,20:.5,24:.8,27:.95,29:.95,34:0}),RightForeArm=({20:-10,24:0,27:0,29:0,34:0},{16:0,20:.5,24:.8,27:.95,29:.95,34:0})),
                               blade={0:84,4:104,8:118,14:-14,16:-22,20:0,24:2,27:2,29:2,34:4,38:3,42:1,44:0,52:20,60:44,68:49},
-                              slide={0:0,8:0,14:27,16:29,20:-8,24:-14,27:21,29:22,34:-10,38:-24,42:28,44:30,52:6,60:0}),
+                              slide={0:0,8:0,14:18,16:20,20:-8,24:-14,27:17,29:18,34:-10,38:-24,42:28,44:30,52:6,60:0}),
     # Low across the shins from behind his hip, and the point torn up out of the same turn.
     'shiden.sojutsuSweep': clip([13,17,21,21,21,29,30,33,45,49,51,57,69,81], source=COMBO3, kind='low', strikes=[5,9], cancel=11,
                                 weapon_yaw=-8, bend=dict(Spine={13:0,21:14,29:22,33:10,45:4,49:-8}), blade={13:100,17:160,21:176,29:-10,30:-14,33:-30,45:10,49:58,51:66,57:70,69:62,81:49},
@@ -135,7 +135,7 @@ CLIPS = {
     # He calls the storm down the raised spear, and cuts it into the ground.
     'shiden.raijinLance': clip([1,5,9,11,11,11,11,17,20,20,20,28,36], source=[(1,ARC,1),(20,ARC,20),(36,AXE+'idle',1)], kind='slash', strikes=[7], cancel=11, weapon_yaw=-8,
                                point=dict(RightArm=({1:0,5:40,9:70,11:76,17:-30,20:-36,25:0},{1:0,5:.7,9:.95,11:.95,17:.9,20:.9,25:0}),RightForeArm=({1:0,5:80,9:86,11:88,17:-20,20:-24,25:0},{1:0,5:.7,9:.95,11:.95,17:.9,20:.9,25:0})),
-                               bend=dict(Spine={1:0,9:-8,11:-10,17:22,20:26,28:6,36:-8}), blade={1:50,5:84,9:92,11:94,17:-14,20:-22,28:16,36:47}, chest_yaw={1:43,9:30,11:30,17:18,20:18,36:43}, slide={1:0,11:0,17:3,20:16,28:2,36:0}),
+                               bend=dict(Spine={1:0,9:-8,11:-10,17:22,20:26,28:6,36:-8}), blade={1:50,5:84,9:92,11:94,17:-14,20:-22,28:16,36:47}, chest_yaw={1:43,9:30,11:30,17:18,20:18,36:43}, slide={1:0,11:0,17:-3,20:9,28:2,36:0}),
     # The great overhead: raised behind the crest, held, and brought down whole.
     'shiden.vanguardBreak': clip([8,13,17,17,17,17,17,17,17,18,25,28,28,28,28,28,34,43,52,60], source=AXE+'melee attack downward', kind='slash', strikes=[10], cancel=17, weapon_yaw=-10, chest_yaw={8:43,17:46,18:44,25:18,28:18,43:34,60:43},
                                  point=dict(RightArm=({18:0,25:-34,28:-58,34:-60},{18:0,25:.9,28:.95,34:.6,43:0}),RightForeArm=({18:0,25:-14,28:-24,34:-20},{18:0,25:.9,28:.95,34:.6,43:0})),
@@ -143,7 +143,7 @@ CLIPS = {
     # The shaft shown over his helmet, then the point straight down the middle.
     'shiden.gateSplitter': clip([61,67,73,75,75,75,83,85,85,94,103,112], moves=['spear.crescentCleave','spear.skewer'], source=AXE+'melee combo attack ver. 2', kind='slash', strikes=[6], cancel=9, weapon_yaw=-10, chest_yaw={61:44,73:30,75:28,83:18,85:18,94:28,112:43},
                                 point=dict(RightArm=({75:0,83:-54,85:-58,94:-60},{75:0,83:.95,85:.95,94:.6,103:0}),RightForeArm=({75:0,83:-22,85:-26,94:-20},{75:0,83:.95,85:.95,94:.6,103:0})),
-                                blade={61:76,67:88,73:98,75:100,83:-7,85:-12,94:0,103:30,112:49}, slide={61:0,75:0,83:5,85:6,94:4,103:0}),
+                                blade={61:76,67:88,73:98,75:100,83:-7,85:-12,94:0,103:30,112:49}, slide={61:0,67:6,73:26,75:30,83:5,85:6,94:4,103:0}),
     # The point dragged through the ankles and planted, then ripped up out of the floor.
     'shiden.stormFurrow': clip([0,4,8,8,14,16,16,16,16,22,25,25,34,46], moves=['spear.sweep'],
                                source=[(0,AXE+'melee attack 360 low',5),(8,AXE+'melee attack 360 low',13),(14,STRING3,23),(16,STRING3,25),(22,AXE+'melee attack backhand',33),(25,AXE+'melee attack backhand',36),(46,AXE+'melee attack backhand',76)],
