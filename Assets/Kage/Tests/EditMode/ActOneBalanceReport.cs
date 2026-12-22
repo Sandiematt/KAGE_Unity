@@ -33,11 +33,13 @@ namespace Kage.Tests
     /// <item><c>KAGE_PLAYER</c>: see <see cref="Players"/>. Default all of <see cref="Usual"/>.</item>
     /// <item><c>KAGE_RAGE</c>: hold (Special at a full bar: the rage art while the game had one), spend (Special as soon as it can be paid), none.</item>
     /// <item><c>KAGE_SEEDS</c> (default 24) and <c>KAGE_SECONDS</c> (default 60, the time to play for).</item>
+    /// <item><c>KAGE_PLAN</c>: several settings for one run, in place of all but the label and the time: "foes|gear|rage|players|seeds;...". They
+    /// are played in this order.</item>
     /// </list>
     /// </summary>
     public class ActOneBalanceReport
     {
-        const int FightSeconds = 150, PhaseSeconds = 40, RoadSeconds = 420, Burst = 120;
+        const int FightSeconds = 240, PhaseSeconds = 40, RoadSeconds = 420, Burst = 120;
 
         // ---------------------------------------------------------------------------------------------- the players
         sealed class Skill
@@ -425,25 +427,34 @@ namespace Kage.Tests
             var done = new HashSet<string>(File.ReadLines(fights).Select(l => string.Join(",", l.Split(',').Take(6))));
 
             var jobs = new List<Job>();
-            foreach (string named in Env("KAGE_FOE", Kuroe.Id).Split(','))
+            string plan = Env("KAGE_PLAN", string.Join("|", Env("KAGE_FOE", Kuroe.Id), Env("KAGE_GEAR", "fresh"), Env("KAGE_RAGE", "hold"), Env("KAGE_PLAYER", Usual), Env("KAGE_SEEDS", "24")));
+            foreach (string settings in plan.Split(';'))
             {
-                string fight = named.Split('@')[0];
-                Assert.IsTrue(StretchData.FromStage(fight) != null || CharacterCatalog.Get(fight) != null, $"'{fight}' is neither a foe nor a road");
-                var phases = new List<int> { -1 };
-                if (named.Contains('@'))
+                var set = settings.Split('|');
+                Assert.AreEqual(5, set.Length, settings);
+                var these = new List<Job>();
+                foreach (string named in set[0].Split(','))
                 {
-                    string which = named.Split('@')[1];
-                    phases = which == "all" ? Enumerable.Range(0, BossCatalog.Get(CharacterCatalog.Get(fight).bossId).phases.Count).ToList() : new List<int> { int.Parse(which) };
+                    string fight = named.Split('@')[0];
+                    Assert.IsTrue(StretchData.FromStage(fight) != null || CharacterCatalog.Get(fight) != null, $"'{fight}' is neither a foe nor a road");
+                    var phases = new List<int> { -1 };
+                    if (named.Contains('@'))
+                    {
+                        string which = named.Split('@')[1];
+                        phases = which == "all" ? Enumerable.Range(0, BossCatalog.Get(CharacterCatalog.Get(fight).bossId).phases.Count).ToList() : new List<int> { int.Parse(which) };
+                    }
+                    foreach (int phase in phases)
+                        foreach (string gear in set[1].Split(','))
+                            foreach (string rage in set[2].Split(','))
+                                foreach (string player in set[3].Split(','))
+                                    for (int seed = 0; seed < int.Parse(set[4]); seed++)
+                                        these.Add(new Job { fight = fight, gear = gear, rage = rage, player = player, seed = seed, phase = phase });
+                    WriteKit(folder, fight);
                 }
-                foreach (int phase in phases)
-                    foreach (string gear in Env("KAGE_GEAR", "fresh").Split(','))
-                        foreach (string player in Env("KAGE_PLAYER", Usual).Split(','))
-                            for (int seed = 0; seed < int.Parse(Env("KAGE_SEEDS", "24")); seed++)
-                                jobs.Add(new Job { fight = fight, gear = gear, rage = Env("KAGE_RAGE", "hold"), player = player, seed = seed, phase = phase });
-                WriteKit(folder, fight);
+                // seed by seed, so a run that stops early has looked at everything equally often
+                jobs.AddRange(these.OrderBy(j => j.seed));
             }
-            // seed by seed, so a run that stops early has looked at everything equally often
-            var left = jobs.OrderBy(j => j.seed).Where(j => !done.Contains(j.Key)).ToList();
+            var left = jobs.Where(j => done.Add(j.Key)).ToList();
             var clock = Stopwatch.StartNew();
             double seconds = double.Parse(Env("KAGE_SECONDS", "60"), CultureInfo.InvariantCulture);
             int played = 0;

@@ -5,7 +5,7 @@
 A folder is a Logs/balance-<label> the fixture wrote. One folder gives its own figures, two give before -> after.
 cost     bars of health Kage loses for each foe he beats; below 1 he usually wins. The number to compare difficulty by.
 won      the foe fell before Kage had lost one bar
-seconds  time to beat, over the fights that ended before the cap (150 s, a road 420 s)
+seconds  time to beat, over the fights that ended before the cap (240 s, a road 420 s)
 +-       standard error of the mean (cost: jackknife over the fights)
 """
 import argparse, csv, math
