@@ -1,6 +1,6 @@
 # ADR-0006: The weapon family contract
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-175, ADR-0015): a foe may name its own move set, which it uses instead of its weapon family's. The families are unchanged.
 - Affects: SAN-70 (builds it), SAN-77 to SAN-82, SAN-84, SAN-87, SAN-69, SAN-93, every foe and boss ticket
 
 ## Context
