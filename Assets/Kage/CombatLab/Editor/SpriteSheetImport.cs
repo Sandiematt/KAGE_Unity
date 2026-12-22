@@ -9,11 +9,13 @@ namespace Kage.CombatLab.Editor
 {
     /// <summary>
     /// Slices the sheets that Tools/kage_combat/pack.py writes, by the manifest beside them, and builds the
-    /// <see cref="SpriteFighterSet"/> assets of the combat sandbox.
+    /// <see cref="SpriteFighterSet"/> assets of the combat sandbox and of the game.
     /// </summary>
     public sealed class SpriteSheetImport : AssetPostprocessor
     {
         public const string KageSheets = "Assets/Kage/Art/Sprites/KageCombat/", Roster = "Assets/Kage/Art/Sprites/Roster/";
+
+        const string Game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
 
         static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(Roster);
 
@@ -71,6 +73,23 @@ namespace Kage.CombatLab.Editor
         {
             string path = Manifest(folder);
             return path == null ? null : JsonUtility.FromJson<SpriteManifest>(File.ReadAllText(path));
+        }
+
+        /// <summary>
+        /// Builds the game's set of every fighter in the roster whose manifest names a character: from then on he is a sprite fighter
+        /// (<see cref="SpriteRoster"/>). Safe to run again. In batch mode: -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildRoster
+        /// </summary>
+        [MenuItem("Kage/Sprites/Build Roster")]
+        public static void BuildRoster()
+        {
+            foreach (string folder in Directory.GetDirectories(Roster))
+            {
+                string at = folder.Replace('\\', '/') + "/", id = Library(at)?.character;
+                if (string.IsNullOrEmpty(id)) continue;
+                if (CharacterCatalog.Get(id) == null) throw new InvalidDataException($"{at} is drawn after {id}, which is not a character");
+                var set = Build(at, Game + id + ".asset");
+                Debug.Log($"Sprite set {id}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
+            }
         }
 
         /// <summary>Imports one folder's sheets if they need it and writes them into the set asset at path.</summary>
