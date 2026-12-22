@@ -14,7 +14,7 @@ Each Act I sub-boss studied under or served **Raikon** and carries a distinct **
 |---|---|---|
 | **Kuroe, the Ink Censor** | Bōjutsu · Shodō Calligraphy | **Sumi Nidan (P2)** lays a delayed floor line (*Kesa-Giri* echo); **Thunder Redaction** lays a tracking seal that strikes (*Heavens' Verdict* / *Skyfall* echo) |
 | **Garan, the Storm Bearer** (Phase 2: *Stormbroken*) | Kyokushin Karate · Sumō | **Shiko Raijin Stomp** sends a short delayed floor line; **Broken Static Palm (P2)** is a heavy lunging palm (*Static Palm* echo) |
-| **Hisame, the Rain Courier** | Tessenjutsu (Iron War Fans) | **Lightning Cut** (*Thunder Swing* first stroke); **Kasumi Fan Dance** ends in a twin-fan cross-sweep (*Tempest Wheel* echo); **Inazuma Mist Step (P2)** dashes through Kage leaving a delayed slash (*Blink Flurry* echo) |
+| **Hisame, the Rain Courier** | Tessenjutsu (Iron War Fans) | **Lightning Cut** (*Thunder Swing* first stroke); **Kasumi Fan Dance** goes right round on one foot (*Tempest Wheel* echo); **Inazuma Mist Step (P2)** dashes through Kage leaving a delayed slash (*Blink Flurry* echo) |
 | **Shiden, the Last Lieutenant** | Hōzōin-ryū Sōjutsu | **Suriage · Ō-Nagi** low sweep into a rising fang (*Low Sweep → Rising Cut* / *Sky-Splitter* echo); **Vanguard Raijin Arc (P2)** launches a ground-skimming wave (*Raijin Arc* echo) |
 
 ---
@@ -120,15 +120,42 @@ Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-
 | `garan.rend` Rend | S + up | f20–26, launches | 60 | f10–26 | Cleaver. Against a jump |
 | `garan.storm` Broken Storm | S in phase 2 | f17–22, f46–50 overhead | 82 | f9–50 | Cleaver. The arc, then the overhead |
 
-### Hisame, the Rain Courier (`HisameAbilities.cs`)
-- **Phase 1 — Rainfall (100 %)**: `lightningCut`, `hisameKocho`, `hisame.kasumiMai`, `hisame.rainGust` (`RainWind`)
-- **Phase 2 — Downpour (50 %, berserk ×0.7 cd)**: + `smokeBomb`, `hisame.inazumaStep` (`DownpourSquall` wind)
+### Hisame, the Rain Courier (`HisameAbilities.cs`, `Combat/Foes/HisameMoves.cs`)
 
-| Move | Martial Origin | Startup | Active | Total | Notes |
-|---|---|---|---|---|---|
-| `hisame.kasumiMai` | Tessenjutsu *Atemi → Kasumi → Cross-sweep* | f14 | f14–17 · f26–30 · f40–48 stepping twin-fan cross-sweep (upright, no spin) | 68 | Light courier cousin of Raikon's *Tempest Wheel*; cues `HisameAtemi` f15 · `HisameFanSlash` f27 · `HisameFanWheel` f41/46 |
-| `hisame.rainGust` | Tessenjutsu Spacing Snap | f15 | Back-step f2–10 + `rainGust.blade` projectile f15 | 42 | Fast mid-range rain gust |
-| `hisame.inazumaStep` | Raikon's *Blink Flurry* Lineage | f25 | Pass-through dash f25–32 + delayed `InazumaDelayedSlash` (22f) | 58 | Phase 2 dash + delayed cut |
+Timed and measured from her drawings ([foe-move-sets.md](foe-move-sets.md), SAN-185). Her fans reach 1.3 to 1.6 m. The far one comes high, at his head or down on it. The near one goes through his middle and at his legs.
+
+She steps out of one attack at a time (`CharacterDef.evadeLimit`): after a hop, a dodge or Kocho she has to strike, or stand and guard. Each of them leaves her open for at least 16 fight frames.
+
+- **Phase 1, Rainfall (100 %)**: `lightningCut`, `hisameKocho`, `hisame.kasumiMai`, `hisame.rainGust`, `hisame.partingFan`, `hisame.rainLift` (`RainWind`). A touch or two, then away. She goes on only after a blow that landed.
+- **Phase 2, Downpour (50 %, berserk: cooldowns x 0.7)**: the same, and `smokeBomb`, `hisame.inazumaStep`, `hisame.rainScissors`, `hisame.thunderFold` (`DownpourSquall`). Her strings run on whether they land or not and change height, and her slide carries on past him, so the next blow comes from behind.
+
+| Ability | Martial origin | Live | Total | Notes |
+|---|---|---|---|---|
+| `lightningCut` | Raikon's *Thunder Swing* | f36–40, both fans | 69 | Armour f0–32. A crouched tell, then straight through him |
+| `hisameKocho` | *Kochō* butterfly step | f40–42 near | 63 | Untouchable f0–28, over his head. Only on a Kage who chases her |
+| `hisame.kasumiMai` | *Atemi → Kasumi*, a full turn | f14–17 far, f26–30 far, f40–45 near | 70 | The far fan jabs shut and then opens, both at his head. The near one falls |
+| `hisame.rainGust` | Fan cast | `rainGust.blade` f17 | 46 | A small step back into a dip |
+| `hisame.partingFan` | Cut and leave | f13–17 near, low; f36–39 far | 62 | Hops back 1.45 m. The gust leaves the far fan on f37 |
+| `hisame.rainLift` | Double scoop | f17–22, both fans | 49 | |
+| `smokeBomb` | Smoke screen | Bomb f14 | 36 | Phase 2 |
+| `hisame.inazumaStep` | Raikon's *Blink Flurry* | f25–32, both fans | 58 | Phase 2. A slide through him. `InazumaDelayedSlash` f25 bursts 22 frames later where he stood |
+| `hisame.rainScissors` | High, then low | f17–20 far, overhead; f36–40 near, low | 62 | Phase 2 |
+| `hisame.thunderFold` | *Atemi*, then the chop | f16–20 near; f38–42 far, overhead | 65 | Phase 2 |
+
+| Normal move | Button | Live | Total | Notes |
+|---|---|---|---|---|
+| `hisame.tap` Folded Tap | P | f12–15 near | 30 | The fan shut, at his throat |
+| `hisame.cut` Rain Cut | S | f13–17 near | 40 | |
+| `hisame.backhand` Turned Leaf | S + back, S after a cut | f13–17 near | 40 | |
+| `hisame.shutter` Shutter | P + back or down | f18–22 overhead, both fans | 54 | |
+| `hisame.knee` Courier's Knee | K, or P + forward | f13–17 | 42 | Runs in 1 m |
+| `hisame.slide` Gutter Slide | S + forward, S or K + down | f14–19 low | 50 | 1.3 m along the deck. A knockdown |
+| `hisame.slide.wet` Downpour Slide | the same in phase 2 | f14–19 low | 54 | Goes on past him |
+| `hisame.turn` Turning Umbrella | K + forward | f13–16 far, f27–31 near | 58 | |
+| `hisame.updraft` Updraft | S + up | f16–21 near, launches | 48 | Against a jump |
+| `hisame.dive` Heron Dive | P, K or S in the air | f16–27 overhead, both fans | 54 | Hangs first, both fans raised |
+| `backflip` Back Step | K + back, and her answer to a blow | | 42 | Untouchable f2–14 |
+| `roll` Slip Under | her answer in a corner | | 40 | Untouchable f2–19 |
 
 ### Shiden, the Last Lieutenant (`ShidenAbilities.cs`)
 - **Phase 1 — Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`

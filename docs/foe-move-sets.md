@@ -69,6 +69,13 @@ Kuroe is the worked example: `Scripts/Combat/Foes/KuroeMoves.cs`, `Scripts/Boss/
 
 Garan is the second one: `GaranMoves.cs`. His cleaver hangs on his back for his fists and feet, and a cut draws it and puts it back within its own clip. Such a cut gets no `chain` and no `Cancel`: cut short, the next clip would show the weapon on his back again. Two swings in a row are one move with a clip of its own (`garan.storm`), and a string goes from a fist into a cut, never the other way.
 
+Hisame is the third: `HisameMoves.cs`. She lives by stepping out of the way, so she has rules of her own:
+
+- **`CharacterDef.evadeLimit`** caps the evasions in a row (a back step, a roll, an ability that starts untouchable). At the limit the AI guards instead, until it has struck or been hit. 0, everybody else's, is no limit.
+- **An evasion of his own.** `roll` and `backflip` are fields of the set: build them after the base constructor has shared the family's. Keep the ids `roll` and `backflip`. `HisameMoveSetTests` measures how long each evasion leaves her open.
+- **A cast after a blow.** With more strikes in the clip than hit windows in the move, the last window covers all the strikes that are left, so a cast later in the move is no longer on its own strike. Give the swing that throws a small blow (Parting Fan).
+- **A dive.** `Air(endsOnLanding: false)` plays the rest of the drawing on the floor instead of cutting to the landing.
+
 ## Measure a move from its drawing
 
 The hidden skeleton decides every hit, so its pose has to put the weapon where the picture has it. The check prints both, so the quick way is to write the move, run the check, and move the hands until the gap closes. To start near, read the manifest (`Art/Sprites/Roster/<Id>/<id>_anims.json`). Each clip's `frames` has `Blade_Hilt`, `Blade_Tip` and `contact` per exposure, as parts of the cell.
