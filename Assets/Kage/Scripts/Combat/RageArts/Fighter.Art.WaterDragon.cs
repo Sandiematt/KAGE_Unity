@@ -9,8 +9,8 @@ namespace Kage
         /// <list type="number">
         /// <item><b>The flood</b> (f0–36): rain falls, a sheet of water spreads over the floor, and water is drawn up off it into the
         /// spear's head; the head glints (f25).</item>
-        /// <item><b>The dragon</b> (f36): it bursts from the spear, flies to the foe (f53) and coils round it twice, a blow each time it
-        /// passes in front, lifting the foe off the floor (f53–87).</item>
+        /// <item><b>The dragon</b> (f36): it bursts from the spear, flies to the foe (f53) and coils round it twice, landing five more
+        /// blows as it lifts the foe off the floor (f53–87).</item>
         /// <item><b>The rise and the dive</b> (f87–108): it climbs high above the foe, the foe carried up with it, and dives.</item>
         /// <item><b>Mizuchi</b> (f108): the dragon crashes down on the foe in a tidal splash and slams it into the floor (MIZUCHI).</item>
         /// </list>
@@ -29,7 +29,7 @@ namespace Kage
 
             public override void Init()
             {
-                total = 140; closeIn = Burst; cutIn = 42; closeSize = 1.9f; exchangeSize = 3.1f;
+                total = 140; closeIn = Burst; cutIn = 42; closeSize = 1.9f; exchangeSize = 2.61f;
                 _m = k.moves as SpearMoves;
                 if (_m == null) { Hold(0, PoseLib.Stance(), 8); return; }
                 int hit = _m.thrust.hits[0].from;
@@ -47,7 +47,7 @@ namespace Kage
                 Vfx.I?.Flood(new Vector2(k.Pos.x, 0f), 7.5f, Look.col, Look.hot, total / 60f + 0.4f);
             }
 
-            public override float CamY(int f) => f >= CoilEnd && f < Crash + 10 ? CamSize(f) * 0.86f : base.CamY(f);
+            public override float CamY(int f) => f >= CoilEnd - 12 && f < Crash ? CamSize(f) * 1.01f : base.CamY(f);
 
             Vector2 Tip => k.rig.World(B.Sword, k.BladeTipLocal);
 
@@ -78,7 +78,7 @@ namespace Kage
                 }
                 _anchor = Live ? tgt.Pos + Vector2.up * 1.05f : new Vector2(AnchorX, 1.05f);
                 Vector2 head = HeadAt(f);
-                _dragon.Push(head, Front(f));
+                if (f <= Crash) _dragon.Push(head, Front(f), _side, launching: f <= Arrive);
                 if (f % 2 == 0) Vfx.I?.Spark(head + Random.insideUnitCircle * 0.12f, Random.insideUnitCircle * 0.8f, Random.value < 0.5f ? look.hot : look.col, 0.03f, 0.4f);
 
                 if (f == Arrive) { Blow(6, new Vector2(0.3f, 0f), stun: 150, hitstop: 3, shake: 0.3f); Vfx.I?.Splash(Chest, new Vector2(_side, 0f), look.col, look.hot, 1f); }
@@ -113,39 +113,32 @@ namespace Kage
             /// <summary>The head's scripted flight (the JS <c>dragonStep</c>): launch, two coils round the foe, the rise, the dive.</summary>
             Vector2 HeadAt(int f)
             {
-                const float R = 1.35f;
                 if (f < Arrive)
                 {
-                    float k0 = KMath.Apply(Ease.OutCubic, (f - Burst) / (float)(Arrive - Burst));
-                    Vector2 to = _anchor + new Vector2(_side * 0.6f, 0.45f);
-                    return Vector2.Lerp(_from, to, k0) + Vector2.up * Mathf.Sin(k0 * Mathf.PI) * 0.55f;
+                    float u = (f - Burst) / (float)(Arrive - Burst);
+                    return Vector2.Lerp(_from, _anchor + Vector2.up * .22f, u)
+                         + Vector2.up * Mathf.Sin(u * Mathf.PI) * .78f;
                 }
                 if (f < CoilEnd)
                 {
-                    float u = (f - Arrive) / (float)(CoilEnd - Arrive), a = u * Mathf.PI * 2f * 1.15f;
-                    return _anchor + new Vector2(Mathf.Cos(a) * R * _side, 0.26f + Mathf.Sin(a) * R * 0.45f + u * 0.8f);
+                    float u = (f - Arrive) / (float)(CoilEnd - Arrive);
+                    float a = CoilAngle(f);
+                    return _anchor + new Vector2(_side * 1.46f * Mathf.Sin(a), .62f - .4f * Mathf.Cos(a) + u * .8f);
                 }
-                Vector2 coilEnd = _anchor + new Vector2(Mathf.Cos(Mathf.PI * 2.3f) * R * _side, 0.26f + Mathf.Sin(Mathf.PI * 2.3f) * R * 0.45f + 0.8f);
+                // Crest to one side so the diving head clears the ascending trail.
                 if (f < Rise)
                 {
-                    float k1 = KMath.Apply(Ease.InOutQuad, (f - CoilEnd) / (float)(Rise - CoilEnd));
-                    return Vector2.Lerp(coilEnd, new Vector2(_anchor.x, _anchor.y + 4.2f), k1);
+                    float u = (f - CoilEnd) / (float)(Rise - CoilEnd);
+                    return _anchor + new Vector2(_side * 1.55f * Mathf.Sin(u * Mathf.PI),
+                        Mathf.Lerp(1.02f, 1.53f, u) + .4f * Mathf.Sin(u * Mathf.PI));
                 }
-                if (f < Crash)
-                {
-                    float k2 = KMath.Apply(Ease.InCubic, (f - Rise) / (float)(Crash - Rise));
-                    return Vector2.Lerp(new Vector2(_anchor.x, _anchor.y + 4.2f), new Vector2(_anchor.x, 0.05f), k2);
-                }
-                return new Vector2(_anchor.x, 0.05f);
+                float dive = Mathf.Clamp01((f - Rise) / (float)(Crash - Rise));
+                return new Vector2(_anchor.x - _side * .42f * Mathf.Sin(dive * Mathf.PI),
+                    Mathf.Lerp(_anchor.y + 1.53f, .05f, dive * dive));
             }
 
-            /// <summary>The coil passes in front of the foe on its near half and behind it on the far half.</summary>
-            bool Front(int f)
-            {
-                if (f < Arrive || f >= CoilEnd) return true;
-                float u = (f - Arrive) / (float)(CoilEnd - Arrive), a = u * Mathf.PI * 2f * 1.15f;
-                return Mathf.Sin(a) < 0.2f;
-            }
+            static float CoilAngle(int f) => (f - Arrive) * 4 * Mathf.PI / (CoilEnd - Arrive);
+            static bool Front(int f) => f < Arrive || f >= CoilEnd || Mathf.Cos(CoilAngle(f)) >= 0;
 
             void TheCrash(RageArtLook look)
             {

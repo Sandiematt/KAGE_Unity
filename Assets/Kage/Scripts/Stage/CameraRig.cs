@@ -35,6 +35,16 @@ namespace Kage
         Fighter _crossing;
         MoveDef _crossingMove;
         int _crossingEnd;
+        Fighter _attackFocus;
+        float _attackHeight, _attackWidth;
+
+        // Requested each frame by attacks that can outrun the normal hip follow.
+        internal void FrameAttack(Fighter attacker, float height, float width)
+        {
+            _attackFocus = attacker;
+            _attackHeight = height;
+            _attackWidth = width;
+        }
 
         // Hold the target near centre while an attacker repeatedly changes sides.
         // The normal duel camera resumes on the first frame of an interruption.
@@ -153,9 +163,43 @@ namespace Kage
         {
             if (_focus != null && lookAhead > 0f) _look = KMath.Damp(_look, _focus.facing * lookAhead, 1.6f, dt);
             Compute(out var c, out var s);
+            var actor = _attackFocus;
+            _attackFocus = null;
+            bool track = actor != null && !useOverride && actor.rig != null;
+            if (track)
+            {
+                // Ease out in anticipation of the vault or dash, keeping the floor visible.
+                s = Mathf.Max(s, Mathf.Max(_attackHeight * .5f, _attackWidth / (2f * cam.aspect)));
+                c.y = Mathf.Max(c.y, s - .55f);
+                if (_attackWidth > 0f) c.x = ClampX(c.x, s * cam.aspect);
+            }
             _pos = KMath.Damp(_pos, c, 6f, dt);
             _size = KMath.Damp(_size, s, 4f, dt);
+            if (track && !actor.Vanished) KeepAttackInView(actor);
             Apply();
+        }
+
+        void KeepAttackInView(Fighter actor)
+        {
+            var rig = actor.rig;
+            Vector2 head = rig.Bone(B.Head).position;
+            Vector2 tip = rig.World(B.Sword, actor.BladeTipLocal);
+            Vector2 cap = rig.World(B.Sword, actor.BladeBaseLocal.normalized * -.5f);
+            Vector2 hip = rig.Bone(B.Hips).position;
+            float high = Mathf.Max(head.y + .72f, Mathf.Max(tip.y, cap.y) + .18f);
+            float left = Mathf.Min(Mathf.Min(hip.x - .96f, head.x - .66f), Mathf.Min(tip.x, cap.x) - .32f);
+            float right = Mathf.Max(Mathf.Max(hip.x + .96f, head.x + .66f), Mathf.Max(tip.x, cap.x) + .32f);
+            if (actor.opponent != null)
+            {
+                left = Mathf.Min(left, actor.opponent.Pos.x - .65f);
+                right = Mathf.Max(right, actor.opponent.Pos.x + .65f);
+            }
+            float zoom = 1f - GameFeel.punch * .6f;
+            float half = Mathf.Max(_size * zoom, Mathf.Max((high + .35f) * .5f, (right - left) / (2f * cam.aspect)));
+            _size = half / zoom;
+            _pos.y = Mathf.Clamp(_pos.y, high - half, half - .35f);
+            float width = half * cam.aspect;
+            _pos.x = ClampX(Mathf.Clamp(_pos.x, right - width, left + width), width);
         }
 
         void Apply()

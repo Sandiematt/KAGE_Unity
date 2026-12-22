@@ -1,0 +1,591 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Kage.CombatLab
+{
+    /// <summary>Kage's controller: input buffer, move flow, physics, hit tests and the training dummy.</summary>
+    public sealed class CombatArena : MonoBehaviour
+    {
+        public TextAsset timing;
+        public Sprite[] sprites;
+        public SpriteRenderer player;
+        public Transform shadow;
+        public BoxCollider2D dummy;
+        public InkImpact effects;
+        public CombatHud hud;
+        public int Hits { get; private set; }
+        public int Frame { get; private set; }
+        public string Move => current?.id;
+
+        static readonly string[] Lights = { "LightCut1", "LightCut2", "LightCut3" };
+        static readonly string[] Palms = { "PalmStrike1", "PalmStrike2", "HighKick" };
+        static readonly string[] Kicks = { "FrontKick", "SpinKick" };
+        // Forward speed given on a strike exposure. Travel in open space is speed / friction.
+        static readonly Dictionary<string, float> Lunges = new() {
+            ["LightCut1"] = 7.5f, ["LightCut2"] = 7, ["LightCut3"] = 8.5f, ["HeavyOverhead"] = 7,
+            ["Thrust"] = 12, ["SlideSlash"] = 14, ["AirDiveSlash"] = 3, ["SpinSlashHigh"] = 6.5f,
+            ["LowSweepSpin"] = 6, ["SwordFlurry"] = 6, ["HighKick"] = 7, ["FrontKick"] = 8.5f, ["SpinKick"] = 7,
+            ["DropKick"] = 10, ["PalmStrike1"] = 6.5f, ["PalmStrike2"] = 7, ["ShadowPalmBurst"] = 4
+        };
+        const float Friction = 13, SlideFriction = 5, RunSpeed = 4.1f, LeapSpeed = 5, DiveSpeed = 22;
+        const float Gravity = 30, JumpSpeed = 9.8f, RollDistance = 3; // A jump peaks 1.6 units up.
+        const float Buffer = .2f, Grace = .1f, ChainIdle = .6f, ComboIdle = 1.5f;
+        // Centers ease apart inside Reach and never close past Core on foot.
+        const float Reach = 1.1f, Core = .85f;
+        const float Stagger = .32f, Telegraph = .5f, SwingTime = .15f, ParryWindow = 4f / 60 + .001f, DeathHold = 1.2f;
+
+        readonly Dictionary<string, CombatClip> clips = new();
+        CombatClip current, idle, run, crouch, jump;
+        // One buffered command, with the modifiers held when it was pressed.
+        Key want;
+        int wantDir;
+        bool wantDown, wantAir, wantRun;
+        float wantTime;
+        // Held keys, read once per frame.
+        bool down, guardHeld, lightHeld;
+        Vector3 rest;
+        int facing = 1, side = -1, moveDir, beat, strikeAt, lightStep, palmStep, kickStep, pressJ, movePress, combo, blows;
+        float x, y, velocity, elapsed, drive, strideTime, loopTime, landTime, chainIdle;
+        float jumpTime, coyote, guardTime, guardAge = 9, comboTime, train, swing, stagger, knockback;
+        Vector2 bladeOffset;
+        float bladeAngle, strikeAngle;
+        bool live, struck;
+
+        bool Grounded => y <= 0 && velocity <= 0;
+        // AirDiveSlash hangs in the air until its strike.
+        bool Falling => !Grounded && (Move != "AirDiveSlash" || live);
+        int Toward => x <= rest.x ? 1 : -1;
+        bool PastStrikes => current.strikes.Length == 0 || Frame > current.strikes[^1];
+        // Recovery that movement and jump may break.
+        bool Cancelable => current != null && Move is not ("Guard" or "PowerUp" or "Death") &&
+            Frame >= current.cancelFrame && PastStrikes;
+        bool CanGuard => Grounded && (current == null || Move is not ("Death" or "PowerUp") &&
+            (current.strikes.Length > 0 ? PastStrikes : Frame >= current.cancelFrame));
+
+        void Awake()
+        {
+            var bank = new Dictionary<string, Sprite>();
+            foreach (var sprite in sprites) bank.Add(sprite.name, sprite);
+            foreach (var clip in JsonUtility.FromJson<CombatLibrary>(timing.text).clips)
+            {
+                clip.sprites = new Sprite[clip.frameCount];
+                for (int i = 0; i < clip.frameCount; i++)
+                    clip.sprites[i] = bank[$"{clip.id}_{i:D2}"];
+                clip.strikes ??= Array.Empty<int>();
+                clips.Add(clip.id, clip);
+            }
+            (idle, run, crouch, jump) = (clips["Idle"], clips["Run"], clips["Crouch"], clips["Jump"]);
+            rest = dummy.transform.position;
+            x = player.transform.position.x;
+            side = -Toward;
+            facing = Toward;
+            Pose();
+        }
+
+        // A stalled editor must not fast-forward the fight.
+        void Update() => Step(Mathf.Min(Time.unscaledDeltaTime, .25f));
+
+        // One game frame: read the keyboard, then move. The check scripts call this with exact frames.
+        void Step(float dt)
+        {
+            var kb = Keyboard.current;
+            int axis = 0;
+            down = guardHeld = lightHeld = false;
+            if (kb != null)
+            {
+                axis = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0);
+                down = kb.sKey.isPressed;
+                guardHeld = kb.fKey.isPressed;
+                lightHeld = kb.jKey.isPressed;
+                // Only one command is buffered, so a later line wins a shared frame. The HUD reads F1.
+                if (kb.fKey.wasPressedThisFrame) Press(Key.F, axis);
+                if (kb.tKey.wasPressedThisFrame) Press(Key.T, axis);
+                if (kb.wKey.wasPressedThisFrame) Press(Key.W, axis);
+                if (kb.oKey.wasPressedThisFrame) Press(Key.O, axis);
+                if (kb.pKey.wasPressedThisFrame) Press(Key.P, axis);
+                if (kb.iKey.wasPressedThisFrame) Press(Key.I, axis);
+                if (kb.kKey.wasPressedThisFrame) Press(Key.K, axis);
+                if (kb.uKey.wasPressedThisFrame) Press(Key.U, axis);
+                if (kb.lKey.wasPressedThisFrame) Press(Key.L, axis);
+                if (kb.jKey.wasPressedThisFrame) Press(Key.J, axis);
+                if (kb.spaceKey.wasPressedThisFrame || kb.leftShiftKey.wasPressedThisFrame ||
+                    kb.rightShiftKey.wasPressedThisFrame) Press(Key.Space, axis);
+            }
+            Tick(dt, axis);
+        }
+
+        void Press(Key key, int axis)
+        {
+            switch (key)
+            {
+                case Key.W: jumpTime = Grace; return;
+                case Key.F: guardTime = SwingTime; guardAge = 0; return;
+                case Key.T:
+                    if (train > 0 || Move == "Death") return;
+                    train = Telegraph;
+                    swing = 0;
+                    Note("INCOMING");
+                    return;
+                case Key.J: pressJ++; break;
+            }
+            want = key;
+            wantTime = Buffer;
+            wantDir = axis;
+            wantDown = down;
+            wantAir = !Grounded;
+            wantRun = current == null && strideTime > .12f;
+        }
+
+        void Tick(float dt, int axis)
+        {
+            float raw = dt, frozen = effects.FreezeRemaining;
+            effects.Advance(dt);
+            dt = Mathf.Max(0, dt - frozen);
+            if (dt == 0) { guardAge += raw; return; }
+            Sway(dt);
+            HoldLight();
+            if (Move == "Guard" && !guardHeld && guardTime <= 0) End();
+            TryStart(axis);
+            // The age of the F press at the moment of contact, whatever the frame rate.
+            if (train > 0 && (train -= dt) <= 0) Incoming(guardAge + train + dt);
+            guardAge += raw;
+            float span = dt; // The loop below uses dt up.
+            // Step exposure by exposure, so a slow frame skips no strike and moves the same distance.
+            for (int i = 0; i < 64 && dt > 0 && effects.FreezeRemaining <= 0; i++)
+            {
+                // The dive holds its strike exposure until the deck.
+                bool diving = Move == "AirDiveSlash" && live && Frame == strikeAt && y > 0;
+                float step = dt;
+                if (current != null && !diving) step = Mathf.Min(dt, Mathf.Max(0, (beat + 1f) / current.fps - elapsed));
+                // Stop at touchdown, so nothing airborne carries on past it.
+                if (Falling)
+                    step = Mathf.Min(step, (velocity + Mathf.Sqrt(velocity * velocity + 2 * Gravity * y)) / Gravity + .0001f);
+                Travel(step, axis);
+                dt -= step;
+                if (diving)
+                {
+                    if (y == 0) TryHit(false);
+                    continue;
+                }
+                if (current == null) continue;
+                elapsed += step;
+                if (elapsed < (beat + 1f) / current.fps - .0001f) continue;
+                elapsed = ++beat / (float)current.fps;
+                Next();
+                TryStart(axis);
+            }
+            Track();
+            // The stroke moves with the lunge. Anything it visibly reaches is a hit.
+            if (current != null) TryHit(false);
+            Pose();
+            effects.Charge(new Vector2(x, y), Move == "PowerUp");
+            if (hud) hud.ShowMove(Move ?? (!Grounded ? "Jump" : down ? "Crouch" : strideTime > 0 ? "Run" : null));
+
+            if (current == null && (chainIdle += span) > ChainIdle) lightStep = palmStep = kickStep = 0;
+            if ((wantTime -= span) <= 0) want = Key.None;
+            jumpTime -= span;
+            guardTime -= span;
+            coyote = Grounded ? Grace : coyote - span;
+            if (comboTime > 0 && (comboTime -= span) <= 0)
+            {
+                combo = 0;
+                if (hud) hud.ShowHits(Hits, 0);
+            }
+        }
+
+        // J still down from the press that started a light cut turns it into the cleave.
+        void HoldLight()
+        {
+            if (!lightHeld || movePress != pressJ || current == null || !current.id.StartsWith("LightCut")) return;
+            if (!live)
+            {
+                if (elapsed >= .2f) Begin("HeavyOverhead", moveDir);
+            }
+            else if (elapsed >= .3f && want == Key.None)
+            {
+                movePress = -1;
+                want = Key.U;
+                wantDir = moveDir;
+                wantTime = Buffer;
+            }
+        }
+
+        string Resolve() => want switch {
+            Key.J => wantAir ? "AirDiveSlash" : wantDown ? "SlideSlash" : Lights[lightStep],
+            Key.U => "HeavyOverhead",
+            Key.K => "Thrust",
+            Key.I => wantDown ? "LowSweepSpin" : "SpinSlashHigh",
+            Key.L => wantAir ? "DropKick" : wantDown ? Kicks[kickStep] : wantRun ? "DropKick" : Palms[palmStep],
+            Key.O => "ShadowPalmBurst",
+            Key.P => "PowerUp",
+            _ => "Roll"
+        };
+
+        bool Ready(string id)
+        {
+            if (!Grounded && !(wantAir && id is "AirDiveSlash" or "DropKick")) return false;
+            if (current == null || Move == "Guard") return true;
+            if (Move == "Death") return false;
+            // The special always flows into its flurry, unless he rolls out.
+            if (Move == "PowerUp") return id == "Roll";
+            // Attacks can be rolled out of before they strike and right after.
+            if (id == "Roll" && current.strikes.Length > 0) return Frame < current.strikes[0] || PastStrikes;
+            return Frame >= current.cancelFrame;
+        }
+
+        // Start whatever the buffer, the jump buffer, the guard key or the stick may start now.
+        void TryStart(int axis)
+        {
+            if (want != Key.None)
+            {
+                string id = Resolve();
+                if (Ready(id))
+                {
+                    int dir = id == "Roll" && wantDir == 0 ? facing : wantDir;
+                    movePress = want == Key.J ? pressJ : -1;
+                    want = Key.None;
+                    Begin(id, dir);
+                }
+            }
+            if (jumpTime > 0 && (Grounded || coyote > 0 && velocity <= 0) &&
+                (current == null || Move == "Guard" || Cancelable))
+            {
+                End();
+                velocity = JumpSpeed;
+                jumpTime = coyote = landTime = 0;
+            }
+            if ((guardHeld || guardTime > 0) && want == Key.None && Move != "Guard" && CanGuard) Begin("Guard", 0);
+            if (axis != 0 && Grounded && Cancelable) End();
+        }
+
+        // dir 0 faces the dummy. A move never turns around after this.
+        void Begin(string id, int dir)
+        {
+            current = clips[id];
+            Frame = beat = 0;
+            elapsed = drive = strideTime = landTime = chainIdle = 0;
+            live = struck = false;
+            moveDir = dir;
+            facing = dir != 0 ? dir : Toward;
+            // Every other move breaks a chain.
+            lightStep = id == "LightCut1" ? 1 : id == "LightCut2" ? 2 : 0;
+            palmStep = id == "PalmStrike1" ? 1 : id == "PalmStrike2" ? 2 : 0;
+            kickStep = id == "FrontKick" ? 1 : 0;
+            if (id == "AirDiveSlash") velocity = 0; // Hang at this height through the anticipation.
+            else if (id == "DropKick")
+            {
+                // Its own arc: airborne through the strike window, then down.
+                float air = Mathf.Max(.35f, (current.activeEndFrame + 1f) / current.fps);
+                velocity = Gravity * air / 2 - y / air;
+            }
+            Pose();
+            Enter();
+        }
+
+        void End()
+        {
+            current = null;
+            Frame = beat = 0;
+            drive = strideTime = 0;
+            live = false;
+        }
+
+        // The next exposure of the current move is due.
+        void Next()
+        {
+            int count = current.frameCount, total = count;
+            if (Move == "Death") total += Mathf.CeilToInt(DeathHold * current.fps);
+            if (Move != "Guard" && beat >= total)
+            {
+                if (Move == "PowerUp") Begin("SwordFlurry", moveDir);
+                else
+                {
+                    if (Move == "Death")
+                    {
+                        blows = 0;
+                        want = Key.None;
+                        jumpTime = guardTime = 0;
+                    }
+                    End();
+                }
+                return;
+            }
+            Frame = Move == "Death" ? Mathf.Min(beat, count - 1) : beat % count;
+            if (Move == "Guard" || beat < count) Enter();
+        }
+
+        // A new exposure is on screen.
+        void Enter()
+        {
+            bool strike = Array.IndexOf(current.strikes, Frame) >= 0;
+            if (strike)
+            {
+                live = true;
+                struck = false;
+                strikeAt = Frame;
+                Strike();
+                if (Lunges.TryGetValue(Move, out float speed)) drive = facing * speed;
+                if (Move == "AirDiveSlash" && y > 0) velocity = -DiveSpeed;
+            }
+            if (beat < current.frameCount - 2)
+            {
+                if (Move == "Roll") effects.Dust(new Vector2(x, 0), facing, .4f);
+                if (Move == "SlideSlash" && live) effects.Dust(new Vector2(x, 0), facing, .7f);
+            }
+            if (!live) return;
+            Track();
+            TryHit(Frame > strikeAt);
+        }
+
+        // Horizontal motion, the vertical arc and body separation over one slice of time.
+        void Travel(float dt, int axis)
+        {
+            float before = x;
+            bool air = !Grounded, falling = Falling, pass = false;
+            loopTime += dt;
+            if (current == null)
+            {
+                bool low = down && !air;
+                if (!low) x += axis * RunSpeed * dt;
+                strideTime = axis != 0 && !low && !air ? strideTime + dt : 0;
+                if (axis != 0) facing = axis;
+                else if (!air) facing = Toward;
+                landTime -= dt;
+            }
+            else
+            {
+                bool travelling = beat < current.frameCount - 2;
+                if (Move == "Roll" && travelling)
+                {
+                    x += facing * RollDistance * current.fps / (current.frameCount - 2) * dt;
+                    pass = true;
+                }
+                else if (Move == "SlideSlash") pass = live && travelling;
+                else if (Move == "DropKick" && air) x += facing * LeapSpeed * dt;
+                // Exact friction integral, so the step is the same at any frame rate.
+                float friction = Move == "SlideSlash" ? SlideFriction : Friction;
+                float slow = Mathf.Exp(-friction * dt);
+                x += drive * (1 - slow) / friction;
+                drive *= slow;
+            }
+            if (falling)
+            {
+                y += velocity * dt - .5f * Gravity * dt * dt;
+                velocity -= Gravity * dt;
+                if (y <= 0 && velocity < 0) Land();
+            }
+            Separate(before, dt, pass);
+            float limit = Mathf.Clamp(effects.view.aspect * effects.view.orthographicSize - 1, 1, 5);
+            x = Mathf.Clamp(x, -limit, limit);
+        }
+
+        void Land()
+        {
+            y = velocity = 0;
+            landTime = current == null ? .13f : 0; // A move lands in its own exposures.
+            effects.Dust(new Vector2(x, 0), facing, Move == "AirDiveSlash" ? 1 : .5f);
+        }
+
+        void Separate(float before, float dt, bool pass)
+        {
+            float offset = x - rest.x;
+            if (pass)
+            {
+                // Rolls and slides go through. Afterwards he stays on the side he reached.
+                side = offset > 0 ? 1 : offset < 0 ? -1 : facing;
+                return;
+            }
+            if (Mathf.Abs(offset) >= Reach && offset * side < 0 && Mathf.Abs(before - rest.x) >= Reach)
+                side = before > rest.x ? 1 : -1; // A long step may not tunnel through the post.
+            float gap = offset * side;
+            if (gap >= Reach) return;
+            gap = Mathf.Max(gap, Mathf.Min((before - rest.x) * side, Core));
+            gap = Mathf.Lerp(Reach, gap, Mathf.Exp(-14 * dt));
+            x = rest.x + side * gap;
+        }
+
+        void Pose()
+        {
+            Sprite shown;
+            if (current != null) shown = current.sprites[Frame];
+            else if (!Grounded)
+            {
+                // Jump strip: 0 crouches, the last two land, the rest run from rising to falling.
+                float fall = Mathf.Clamp01(.5f - velocity / (2 * JumpSpeed));
+                shown = jump.sprites[1 + Mathf.Min((int)(fall * (jump.frameCount - 3)), jump.frameCount - 4)];
+            }
+            else if (down) shown = Loop(crouch, loopTime);
+            else if (strideTime > 0) shown = Loop(run, strideTime);
+            else if (landTime > 0) shown = jump.sprites[jump.frameCount - (landTime > .066f ? 2 : 1)];
+            else shown = Loop(idle, loopTime);
+            player.sprite = shown;
+            player.flipX = facing < 0;
+            player.transform.position = new Vector3(x, y, 0);
+            shadow.position = Vector3.right * x;
+        }
+
+        static Sprite Loop(CombatClip clip, float time) => clip.sprites[(int)(time * clip.fps) % clip.frameCount];
+
+        Vector2 Anchor(float[] uv)
+        {
+            if (uv == null || uv.Length < 2) return new Vector2(x, y + 1.2f);
+            float ppu = current.sprites[Frame].pixelsPerUnit;
+            return new Vector2(x + facing * (uv[0] - current.pivotNormalized[0]) * current.cellWidth / ppu,
+                               y + (uv[1] - current.pivotNormalized[1]) * current.cellHeight / ppu);
+        }
+
+        void Strike()
+        {
+            Exposure frame = current.frames[Frame], windup = current.frames[Mathf.Max(0, Frame - 1)];
+            var kind = current.attackType switch {
+                "thrust" => StrokeKind.Thrust, "low" => StrokeKind.Low, "spin" => StrokeKind.Spin,
+                "kick" => StrokeKind.Kick, "palm" => StrokeKind.Palm, "burst" => StrokeKind.Burst,
+                _ => StrokeKind.Slash
+            };
+            var spec = new StrokeSpec {
+                kind = kind,
+                palette = kind is StrokeKind.Palm or StrokeKind.Burst ? StrokePalette.Shadow :
+                    kind == StrokeKind.Kick || Move.StartsWith("LightCut") || Move == "LowSweepSpin" ?
+                    StrokePalette.Cyan : StrokePalette.Crimson,
+                body = new Vector2(x, y), hilt = Anchor(frame.Blade_Hilt), tip = Anchor(frame.Blade_Tip),
+                contact = Anchor(frame.contact), pivot = Anchor(frame.pivot), windup = Anchor(windup.contact),
+                facing = facing,
+                sweep = Move switch { "FrontKick" => 140, "DropKick" => 170, "SpinKick" => 180, _ => 158 }
+            };
+            effects.Strike(in spec);
+            bladeOffset = spec.tip - spec.body;
+            strikeAngle = Vector2.SignedAngle(Vector2.right, spec.tip - spec.hilt);
+            bladeAngle = 0;
+        }
+
+        // A thrust stays on the blade tip until the sword recoils. Other strokes ride with the body.
+        // A stroke whose move was cancelled stays where it was painted.
+        void Track()
+        {
+            if (!live || !effects.StrokeVisible) return;
+            Vector2 body = new(x, y);
+            if (current.attackType != "thrust")
+            {
+                effects.Follow(effects.Pinned ? body + bladeOffset : body, bladeAngle);
+                return;
+            }
+            if (Frame <= strikeAt + 2)
+            {
+                Exposure frame = current.frames[Frame];
+                Vector2 tip = Anchor(frame.Blade_Tip);
+                bladeOffset = tip - body;
+                bladeAngle = Mathf.DeltaAngle(strikeAngle, Vector2.SignedAngle(Vector2.right, tip - Anchor(frame.Blade_Hilt)));
+            }
+            effects.Follow(body + bladeOffset, bladeAngle);
+        }
+
+        // One hit per strike: the limb or blade sweep while it is live, or the painted stroke.
+        void TryHit(bool wholeStroke)
+        {
+            if (!live || struck) return;
+            bool swinging = Frame <= strikeAt + 1;
+            if (!swinging && !effects.StrokeVisible) return;
+            Physics2D.SyncTransforms(); // The post and stroke both move by Transform.
+            Exposure frame = current.frames[Frame];
+            Vector2 end = Anchor(frame.contact), at = default;
+            bool hit = false;
+            if (swinging && (end.x - x) * facing >= 0)
+            {
+                // Sweep from the hips for a kick, else from the shoulders.
+                float height = Anchor(frame.pivot).y + (current.attackType == "kick" ? 0 : .4f);
+                Vector2 start = new(x, height);
+                var cast = Physics2D.CircleCast(start, .22f, end - start, (end - start).magnitude,
+                    1 << dummy.gameObject.layer);
+                hit = cast.collider == dummy;
+                at = cast.point;
+            }
+            if (!hit && !effects.Touches(dummy, end, wholeStroke, out at)) return;
+            struck = true;
+            Hits++;
+            combo++;
+            comboTime = ComboIdle;
+            knockback = facing;
+            stagger = Stagger;
+            effects.Hit(at);
+            if (hud) hud.ShowHits(Hits, combo);
+        }
+
+        void Sway(float dt)
+        {
+            stagger = Mathf.Max(0, stagger - dt);
+            swing = Mathf.Max(0, swing - dt);
+            // The post kicks away from the impact, then springs back around its base.
+            float recoil = Mathf.Sin((Stagger - stagger) * 30) * stagger * knockback;
+            // Its training strike winds up away from Kage, then whips toward him.
+            float wind = train > 0 ? -16 * (1 - train / Telegraph) : 28 * swing / SwingTime;
+            float lean = -42 * recoil + wind * Toward;
+            // Rock on the edge of the 1.04-unit stand instead of sinking into the deck.
+            float lift = .52f * Mathf.Abs(Mathf.Sin(lean * Mathf.Deg2Rad));
+            dummy.transform.SetPositionAndRotation(rest + Vector3.up * lift, Quaternion.Euler(0, 0, lean));
+        }
+
+        // The dummy's training strike lands. age is how long ago F was pressed.
+        void Incoming(float age)
+        {
+            swing = SwingTime;
+            if (Move is "Death" or "Roll" || Mathf.Abs(x - rest.x) > 2 || y > 1.5f) return;
+            int away = -Toward; // Kage's side of the post.
+            Vector2 clash = new(x - away * .7f, y + 1.35f);
+            bool ready = Move is "Guard" or "Parry" || CanGuard;
+            if (ready && age <= ParryWindow)
+            {
+                Begin("Parry", 0);
+                blows = 0;
+                swing = 0;
+                stagger = Stagger;
+                knockback = -away;
+                effects.Guard(clash, facing, true);
+                Note("PARRY");
+            }
+            else if (ready && (guardHeld || Move == "Guard"))
+            {
+                if (Move != "Guard") Begin("Guard", 0);
+                blows = 0;
+                drive = away * 3;
+                effects.Guard(clash, facing, false);
+                Note("GUARD");
+            }
+            else
+            {
+                bool fell = ++blows >= 3;
+                want = Key.None;
+                jumpTime = 0;
+                velocity = Mathf.Min(velocity, 0);
+                Begin(fell ? "Death" : "Hit", 0);
+                drive = away * 6;
+                effects.Dust(new Vector2(x, 0), -away, .5f);
+                Note(fell ? "DOWN" : "HIT");
+            }
+        }
+
+        void Note(string text)
+        {
+            if (hud) hud.Note(text);
+        }
+
+        // The check scripts start each case from a clean state.
+        void Warp(float at)
+        {
+            effects.Advance(1); // Ends the stroke and any hitstop.
+            End();
+            want = Key.None;
+            x = at;
+            y = velocity = jumpTime = coyote = guardTime = landTime = comboTime = train = swing = stagger = 0;
+            combo = blows = lightStep = palmStep = kickStep = 0;
+            guardAge = 9;
+            down = guardHeld = lightHeld = false;
+            facing = Toward;
+            side = -facing;
+            dummy.transform.SetPositionAndRotation(rest, Quaternion.identity);
+            Physics2D.SyncTransforms();
+            Pose();
+        }
+    }
+}

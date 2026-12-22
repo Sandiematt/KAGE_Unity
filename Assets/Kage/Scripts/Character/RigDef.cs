@@ -50,6 +50,7 @@ namespace Kage
         public Color? rimColor;
         public float glow = 1f;        // HDR multiplier (eyes, blade edge)
         public bool swordLayer;        // moves to the front during sword techniques
+        public bool swordHilt;         // a separate grip that can stay in hand during a draw
         public Vector2? jigglePivot;   // hair spikes: own pivot with spring motion
         public float jiggle;
         /// <summary>
@@ -90,15 +91,21 @@ namespace Kage
 
     public enum HitZone { Head, Body, Legs }
 
+    /// <summary>Adjust individual rendered parts while keeping the gameplay skeleton intact.</summary>
+    public interface IRigidPose
+    {
+        void Bound(PartDef part, MeshRenderer renderer) { }
+        int Order(PartDef part);
+        /// <summary>Update rigid mounts after forward kinematics, including paused frames. Return true to refresh draw order.</summary>
+        bool PoseApplied() => false;
+    }
+
     /// <summary>A drawing-only set of mounts driven from the shared gameplay pose.</summary>
-    public interface IPaintedPose
+    public interface IPaintedPose : IRigidPose
     {
         Transform Mount(PartDef part, out Vector2 paintedPivot);
         bool Tick(float dt, Vector2 velocity);
-        int Order(PartDef part);
         Vector2 ThighTurns { get; }
-        /// <summary>The rig made <paramref name="renderer"/> for <paramref name="part"/>: a painting that skins or swaps its meshes keeps it.</summary>
-        void Bound(PartDef part, MeshRenderer renderer) { }
         /// <summary>
         /// Moves the painting's own soft parts (bone chains skinned into its meshes, Akari's PSB cloth) after the rig's chains, on the
         /// unturned painting: <paramref name="wind"/> already carries the swing gust, <paramref name="groundY"/> is the world floor.
@@ -116,6 +123,7 @@ namespace Kage
     public class RigDef
     {
         public System.Func<FighterRig, IPaintedPose> createPainting;
+        public System.Func<FighterRig, IRigidPose> createRigidPose;
         public string name;
         public readonly Vector2[] pivot = new Vector2[(int)B.COUNT];
         public readonly B[] parent = new B[(int)B.COUNT];

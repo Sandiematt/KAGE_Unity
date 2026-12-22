@@ -69,6 +69,17 @@ namespace Kage
             _eye = null;
         }
 
+        void LateUpdate()
+        {
+            if (_f == null || !_f.IsAttacking || _f.ctx?.Camera == null) return;
+            var m = _f.move;
+            bool dive = m == RaikonAscendant.BlinkFlurry2 || m == RaikonAscendant.BlinkFlurry3 && _f.moveFrame <= 24 ||
+                m == RaikonAscendant.ZenithGuillotine && _f.moveFrame <= 38;
+            bool dash = m == RaikonAscendant.CrimsonFlash || m == RaikonAscendant.CrimsonFlashStorm ||
+                m == RaikonAscendant.TempestCage || m == RaikonAscendant.FinalOverload && _f.moveFrame >= 72;
+            _f.ctx.Camera.FrameAttack(_f, dive ? 6.6f : 0f, dash ? 13f : 0f);
+        }
+
         void Update()
         {
             var v = Vfx.I;

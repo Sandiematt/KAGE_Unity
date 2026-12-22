@@ -25,6 +25,11 @@ namespace Kage.Tests
                 var stage = world.transform.Find("Tenrin");
                 Assert.IsNotNull(stage);
                 var wake = stage.Find("Yari wake").GetComponent<MeshFilter>();
+                var thread = stage.Find("Yari thread").GetComponent<MeshRenderer>();
+                var braid = Resources.Load<Mesh>("Kage/YariThread");
+                Assert.IsNotNull(braid);
+                Assert.AreSame(braid, thread.GetComponent<MeshFilter>().sharedMesh);
+                Assert.AreEqual("Kage/YariSilk", thread.sharedMaterial.shader.name);
                 var mat = stage.Find("Solar wind").GetComponent<MeshRenderer>().sharedMaterial;
                 var points = new System.Collections.Generic.List<Vector3>();
                 int measured = 0;
@@ -68,6 +73,11 @@ namespace Kage.Tests
                     CheckPose();
                     if (k.RageArtFrame is >= 124 and <= 148)
                     {
+                        Assert.IsTrue(thread.enabled);
+                        var coils = stage.GetComponentsInChildren<MeshRenderer>()
+                            .Where(r => r.name == "Sun binding" && r.enabled);
+                        Assert.IsTrue(coils.Any(r => r.sortingOrder < fight.Ronin.rig.baseOrder));
+                        Assert.IsTrue(coils.Any(r => r.sortingOrder > fight.Ronin.rig.baseOrder));
                         Vector4 dial = mat.GetVector("_Wheel");
                         Vector2 hub = new(dial.x, dial.y);
                         foreach (var bone in new[] { B.Head, B.HandF, B.HandN, B.FootF, B.FootN })
@@ -83,6 +93,8 @@ namespace Kage.Tests
                 }
                 Assert.AreEqual(6, passes);
                 Assert.Greater(measured, 230);
+                Assert.IsFalse(stage.GetComponentsInChildren<MeshRenderer>()
+                    .Any(r => r.name == "Sun binding" && r.enabled), "release the binding on impact");
                 Vector4 slam = mat.GetVector("_Wheel");
                 Assert.AreEqual(1, mat.GetVector("_Impact").y, 0.001f, "pillar appears on contact");
                 Assert.Less(slam.y, 0.4f);

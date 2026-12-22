@@ -109,7 +109,9 @@ namespace Kage
             if (Style == null)
             {
                 bool sheathed = attacking && move.Sheathed(moveFrame);
-                if (rig.Sheathed != sheathed) rig.SetSheathed(sheathed);
+                // Sheathe Cross keeps both hands on the grip. Arc Anchor throws the entire sword.
+                rig.SetSheathed(sheathed, sheathed && (move == RaikonAscendant.SheatheCross ||
+                    move == RaikonAscendant.SheatheCrossStorm));
             }
             bool vanish = attacking && move.Vanished(moveFrame);
             if (vanish == _vanished) return;

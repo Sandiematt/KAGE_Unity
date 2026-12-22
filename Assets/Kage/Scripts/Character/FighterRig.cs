@@ -48,6 +48,7 @@ namespace Kage
         MaterialPropertyBlock _mpb;
         Vector3[] _bindLocal;
         IPaintedPose _painting;
+        IRigidPose _rigidPose;
         /// <summary>The painted rig's own drawing pose (an SVG painting cut into a rig, as Akari's), or null for a rig drawn on its bones.</summary>
         public IPaintedPose Painting => _painting;
         internal SoftChains ArmorCape { get; private set; }
@@ -192,6 +193,7 @@ namespace Kage
 
             _baseScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, 1f);
             _painting = d.createPainting?.Invoke(this);
+            _rigidPose = _painting ?? d.createRigidPose?.Invoke(this);
             foreach (var p in d.parts)
             {
                 var rt = new PartRT { def = p };
@@ -239,7 +241,7 @@ namespace Kage
                     _parts.Add(rt);
                     _partByRenderer[rt.main] = rt;
                     if (p.followMax > p.followMin && !p.jigglePivot.HasValue) _followers.Add(rt);
-                    _painting?.Bound(p, rt.main);
+                    _rigidPose?.Bound(p, rt.main);
                     if (p.glow > 1.01f) Glow(rt.main, p.glow);
                     if (p.soft == SoftKind.Hair) _hair.Add(new HairField(multi, d.hairCentre - pivot, trailLength: p.hairTrailLength, templateId: tplId));
                     else if (p.soft == SoftKind.Coat) Cloth(d, p.clothLayer).Bind(multi, tplId);
@@ -364,7 +366,7 @@ namespace Kage
         {
             foreach (var p in _parts)
             {
-                int o = _painting?.Order(p.def) ?? p.def.order;
+                int o = _rigidPose?.Order(p.def) ?? p.def.order;
                 if (p.def.swordLayer && (swordFront || _frontAlways)) o += def.swordFrontSlots * 4;
                 if (_slung && p.family && p.def.bone == B.Sword) o = p.def.order % 4 - 8;
                 p.main.sortingOrder = baseOrder + o * 3 + 2 + Mathf.Clamp(p.def.underSlot, -2, 0);
@@ -516,6 +518,7 @@ namespace Kage
             }
             else if (sw.localScale.y < 0f) sw.localScale = Vector3.one;
             bones[(int)B.Hips].localPosition = _bindLocal[(int)B.Hips] + (Vector3)p.hip;
+            if (_rigidPose != null && _rigidPose.PoseApplied()) ApplyOrders();
         }
 
         void LateUpdate()
@@ -765,7 +768,7 @@ namespace Kage
                 {
                     SheathPart.Saya => true,                           // the scabbard is always worn
                     SheathPart.Hilt => v && Sheathed,                  // the hilt at the saya's mouth: only while the blade is home
-                    _ => v && !Sheathed && (p.family || !_baseSwordHidden),
+                    _ => v && (!Sheathed || (_holdHilt && p.def.swordHilt)) && (p.family || !_baseSwordHidden),
                 };
                 p.main.enabled = on;
                 if (p.rim != null) p.rim.enabled = on;
@@ -774,12 +777,15 @@ namespace Kage
 
         /// <summary>The blade is in its scabbard: the drawn blade is hidden and the hilt shows at the saya's mouth (Shizuka's noto, Silent Moon).</summary>
         public bool Sheathed { get; private set; }
+        bool _holdHilt;
 
         /// <summary>Puts the blade in its scabbard or draws it. A rig with no scabbard parts just hides and shows the blade.</summary>
-        public void SetSheathed(bool sheathed)
+        public void SetSheathed(bool sheathed, bool holdHilt = false)
         {
-            if (Sheathed == sheathed) return;
+            holdHilt &= sheathed;
+            if (Sheathed == sheathed && _holdHilt == holdHilt) return;
             Sheathed = sheathed;
+            _holdHilt = holdHilt;
             SetSwordVisible(SwordVisible);
         }
 

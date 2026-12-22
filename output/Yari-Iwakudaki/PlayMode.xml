@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="98" result="Passed" total="98" passed="98" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:13:10Z" duration="18.262853">
+  <test-suite type="TestSuite" id="2184" name="kage_unity" fullname="kage_unity" runstate="Runnable" testcasecount="1030" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:13:10Z" duration="18.262853" total="98" passed="98" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="3362" name="Kage.Tests.PlayMode.dll" fullname="E:/PROJECTS/KAGE/kage_unity/Logs/MizuchiReview/Library/ScriptAssemblies/Kage.Tests.PlayMode.dll" runstate="Runnable" testcasecount="1030" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:13:10Z" duration="18.241106" total="98" passed="98" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15184" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3363" name="Kage" fullname="Kage" runstate="Runnable" testcasecount="1030" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:13:10Z" duration="18.226725" total="98" passed="98" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="SetUpFixture" id="2825" name="Tests" fullname="Kage.Tests.PlayModeSaveIsolation" classname="Kage.Tests.PlayModeSaveIsolation" runstate="Runnable" testcasecount="1030" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:13:10Z" duration="18.201603" total="98" passed="98" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2275" name="CleaverFamilyFightTests" fullname="Kage.Tests.CleaverFamilyFightTests" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:12:53Z" duration="1.414085" total="40" passed="40" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2281" name="A_broken_cleaver_is_not_drawn_and_comes_back_next_fight" fullname="Kage.Tests.CleaverFamilyFightTests.A_broken_cleaver_is_not_drawn_and_comes_back_next_fight" methodname="A_broken_cleaver_is_not_drawn_and_comes_back_next_fight" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="393750323" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:12:52Z" duration="0.442825" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2316" name="A_light_hit_in_the_overhead_wind_up_does_not_flinch_Kage_but_a_heavy_one_does" fullname="Kage.Tests.CleaverFamilyFightTests.A_light_hit_in_the_overhead_wind_up_does_not_flinch_Kage_but_a_heavy_one_does" methodname="A_light_hit_in_the_overhead_wind_up_does_not_flinch_Kage_but_a_heavy_one_does" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="782210787" result="Passed" start-time="2026-12-21 16:12:52Z" end-time="2026-12-21 16:12:53Z" duration="0.071205" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2301" name="Against_a_downed_foe_down_and_punch_is_the_hew" fullname="Kage.Tests.CleaverFamilyFightTests.Against_a_downed_foe_down_and_punch_is_the_hew" methodname="Against_a_downed_foe_down_and_punch_is_the_hew" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="644124383" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.053769" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2297" name="Each_air_button_starts_its_cleaver_air_move" fullname="Kage.Tests.CleaverFamilyFightTests.Each_air_button_starts_its_cleaver_air_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.028951" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2294" name="Each_air_button_starts_its_cleaver_air_move(&quot;P&quot;,&quot;cleaver.airChop&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_air_button_starts_its_cleaver_air_move(&quot;P&quot;,&quot;cleaver.airChop&quot;)" methodname="Each_air_button_starts_its_cleaver_air_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1358991149" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.009621" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2295" name="Each_air_button_starts_its_cleaver_air_move(&quot;K&quot;,&quot;cleaver.airKick&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_air_button_starts_its_cleaver_air_move(&quot;K&quot;,&quot;cleaver.airKick&quot;)" methodname="Each_air_button_starts_its_cleaver_air_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="12689180" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007282" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2296" name="Each_air_button_starts_its_cleaver_air_move(&quot;S&quot;,&quot;cleaver.airPlunge&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_air_button_starts_its_cleaver_air_move(&quot;S&quot;,&quot;cleaver.airPlunge&quot;)" methodname="Each_air_button_starts_its_cleaver_air_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1157972971" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006990" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2293" name="Each_ground_button_and_direction_starts_its_cleaver_move" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.099232" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2282" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;P&quot;,0,0,&quot;cleaver.hack&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;P&quot;,0,0,&quot;cleaver.hack&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="2046159903" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.016200" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2283" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;P&quot;,1,0,&quot;cleaver.stepHack&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;P&quot;,1,0,&quot;cleaver.stepHack&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="901033129" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007390" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2284" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;P&quot;,0,-1,&quot;cleaver.lowHack&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;P&quot;,0,-1,&quot;cleaver.lowHack&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1873543028" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006687" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2285" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,0,0,&quot;cleaver.kick&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,0,0,&quot;cleaver.kick&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="102187076" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006691" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2286" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,1,0,&quot;cleaver.pushKick&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,1,0,&quot;cleaver.pushKick&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1812641071" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006777" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2287" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,-1,0,&quot;cleaver.pommel&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,-1,0,&quot;cleaver.pommel&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1729305738" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007211" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2288" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,0,-1,&quot;cleaver.lowKick&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;K&quot;,0,-1,&quot;cleaver.lowKick&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="704604217" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006749" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2289" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,0,0,&quot;cleaver.overhead&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,0,0,&quot;cleaver.overhead&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1551124783" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006931" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2290" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,1,0,&quot;cleaver.charge&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,1,0,&quot;cleaver.charge&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1205277916" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007151" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2291" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,0,-1,&quot;cleaver.slam&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,0,-1,&quot;cleaver.slam&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="457841534" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007770" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2292" name="Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,-1,0,&quot;cleaver.counterGuard&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.Each_ground_button_and_direction_starts_its_cleaver_move(&quot;S&quot;,-1,0,&quot;cleaver.counterGuard&quot;)" methodname="Each_ground_button_and_direction_starts_its_cleaver_move" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1362969262" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007005" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2309" name="Every_cleaver_move_is_slower_and_hits_harder_than_the_katana_move_on_the_same_button" fullname="Kage.Tests.CleaverFamilyFightTests.Every_cleaver_move_is_slower_and_hits_harder_than_the_katana_move_on_the_same_button" methodname="Every_cleaver_move_is_slower_and_hits_harder_than_the_katana_move_on_the_same_button" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="845503451" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.013476" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[cleaver against katana:
+P        cleaver.hack        28 f, first hit f10,  9 dmg   |   jab         20 f, f 6,  4 dmg
+P+fwd    cleaver.stepHack    34 f, first hit f11,  9 dmg   |   lunge       26 f, f 8,  6 dmg
+P+down   cleaver.lowHack     28 f, first hit f10,  8 dmg   |   crouchPunch  18 f, f 6,  3 dmg
+K        cleaver.kick        32 f, first hit f12,  8 dmg   |   kick1       26 f, f 9,  6 dmg
+K+fwd    cleaver.pushKick    34 f, first hit f12,  7 dmg   |   push        28 f, f 9,  6 dmg
+K+back   cleaver.pommel      40 f, first hit f14, 11 dmg   |   axe         36 f, f13, 10 dmg
+K+down   cleaver.lowKick     36 f, first hit f12,  7 dmg   |   sweep       32 f, f10,  6 dmg
+S        cleaver.overhead    58 f, first hit f27, 22 dmg   |   cleave      46 f, f18, 12 dmg
+S+fwd    cleaver.charge      50 f, first hit f17, 15 dmg   |   shadowStep  34 f, f 6, 10 dmg
+S+down   cleaver.slam        62 f, first hit f27, 26 dmg   |   lowReap     32 f, f 9,  9 dmg
+S+back   cleaver.sweep       50 f, first hit f22, 16 dmg   |   iai         30 f, f 8,  9 dmg
+air P    cleaver.airChop     36 f, first hit f 9, 10 dmg   |   airPunch    30 f, f 7,  6 dmg
+air K    cleaver.airKick     44 f, first hit f 6,  9 dmg   |   airKick     40 f, f 4,  8 dmg
+air S    cleaver.airPlunge   46 f, first hit f11, 18 dmg   |   airSlash    30 f, f 4,  5 dmg
+cleaver against katana:
+P        cleaver.hack        28 f, first hit f10,  9 dmg   |   jab         20 f, f 6,  4 dmg
+P+fwd    cleaver.stepHack    34 f, first hit f11,  9 dmg   |   lunge       26 f, f 8,  6 dmg
+P+down   cleaver.lowHack     28 f, first hit f10,  8 dmg   |   crouchPunch  18 f, f 6,  3 dmg
+K        cleaver.kick        32 f, first hit f12,  8 dmg   |   kick1       26 f, f 9,  6 dmg
+K+fwd    cleaver.pushKick    34 f, first hit f12,  7 dmg   |   push        28 f, f 9,  6 dmg
+K+back   cleaver.pommel      40 f, first hit f14, 11 dmg   |   axe         36 f, f13, 10 dmg
+K+down   cleaver.lowKick     36 f, first hit f12,  7 dmg   |   sweep       32 f, f10,  6 dmg
+S        cleaver.overhead    58 f, first hit f27, 22 dmg   |   cleave      46 f, f18, 12 dmg
+S+fwd    cleaver.charge      50 f, first hit f17, 15 dmg   |   shadowStep  34 f, f 6, 10 dmg
+S+down   cleaver.slam        62 f, first hit f27, 26 dmg   |   lowReap     32 f, f 9,  9 dmg
+S+back   cleaver.sweep       50 f, first hit f22, 16 dmg   |   iai         30 f, f 8,  9 dmg
+air P    cleaver.airChop     36 f, first hit f 9, 10 dmg   |   airPunch    30 f, f 7,  6 dmg
+air K    cleaver.airKick     44 f, first hit f 6,  9 dmg   |   airKick     40 f, f 4,  8 dmg
+air S    cleaver.airPlunge   46 f, first hit f11, 18 dmg   |   airSlash    30 f, f 4,  5 dmg
+]]></output>
+            </test-case>
+            <test-case id="2313" name="Every_hitting_move_of_the_set_lands_on_the_training_bag" fullname="Kage.Tests.CleaverFamilyFightTests.Every_hitting_move_of_the_set_lands_on_the_training_bag" methodname="Every_hitting_move_of_the_set_lands_on_the_training_bag" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="337378105" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.308121" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[lands on the bag:
+cleaver.hack: high bag at 0.45 m
+cleaver.hack2: high bag at 0.80 m
+cleaver.stepHack: high bag at 0.45 m
+cleaver.lowHack: low bag at 0.80 m
+cleaver.hew: high bag at 0.45 m
+cleaver.kick: high bag at 0.45 m
+cleaver.pushKick: high bag at 0.45 m
+cleaver.lowKick: low bag at 0.45 m
+cleaver.pommel: high bag at 0.45 m
+cleaver.overhead: high bag at 0.45 m
+cleaver.sweep: high bag at 0.45 m
+cleaver.charge: high bag at 0.45 m
+cleaver.slam: high bag at 0.45 m
+cleaver.counterHack: high bag at 0.45 m
+cleaver.airChop: high bag at 1.50 m
+cleaver.airKick: high bag at 1.15 m
+cleaver.airPlunge: high bag at 1.50 m
+lands on the bag:
+cleaver.hack: high bag at 0.45 m
+cleaver.hack2: high bag at 0.80 m
+cleaver.stepHack: high bag at 0.45 m
+cleaver.lowHack: low bag at 0.80 m
+cleaver.hew: high bag at 0.45 m
+cleaver.kick: high bag at 0.45 m
+cleaver.pushKick: high bag at 0.45 m
+cleaver.lowKick: low bag at 0.45 m
+cleaver.pommel: high bag at 0.45 m
+cleaver.overhead: high bag at 0.45 m
+cleaver.sweep: high bag at 0.45 m
+cleaver.charge: high bag at 0.45 m
+cleaver.slam: high bag at 0.45 m
+cleaver.counterHack: high bag at 0.45 m
+cleaver.airChop: high bag at 1.50 m
+cleaver.airKick: high bag at 1.15 m
+cleaver.airPlunge: high bag at 1.50 m
+]]></output>
+            </test-case>
+            <test-case id="2300" name="Every_move_of_the_set_can_be_reached_from_a_button_or_a_chain" fullname="Kage.Tests.CleaverFamilyFightTests.Every_move_of_the_set_can_be_reached_from_a_button_or_a_chain" methodname="Every_move_of_the_set_can_be_reached_from_a_button_or_a_chain" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="2072391086" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.015694" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2299" name="Hacks_chain_into_the_return_cut_the_overhead_and_the_sweep" fullname="Kage.Tests.CleaverFamilyFightTests.Hacks_chain_into_the_return_cut_the_overhead_and_the_sweep" methodname="Hacks_chain_into_the_return_cut_the_overhead_and_the_sweep" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1153564042" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.028616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2303" name="Idle_holds_the_handle_with_both_hands_wider_than_the_katana_grip" fullname="Kage.Tests.CleaverFamilyFightTests.Idle_holds_the_handle_with_both_hands_wider_than_the_katana_grip" methodname="Idle_holds_the_handle_with_both_hands_wider_than_the_katana_grip" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="18960360" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006272" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2276" name="Kage_equips_Onikiri_and_fights_with_the_cleaver_set" fullname="Kage.Tests.CleaverFamilyFightTests.Kage_equips_Onikiri_and_fights_with_the_cleaver_set" methodname="Kage_equips_Onikiri_and_fights_with_the_cleaver_set" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1301409918" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.008824" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2310" name="On_average_the_set_is_clearly_slower_and_clearly_harder_hitting" fullname="Kage.Tests.CleaverFamilyFightTests.On_average_the_set_is_clearly_slower_and_clearly_harder_hitting" methodname="On_average_the_set_is_clearly_slower_and_clearly_harder_hitting" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1174155470" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.012015" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[cleaver / katana: length x1.35, first hit x1.71, damage per window x1.75
+cleaver / katana: length x1.35, first hit x1.71, damage per window x1.75
+]]></output>
+            </test-case>
+            <test-case id="2317" name="Onikiri_level_8_hits_harder_by_the_JS_amount" fullname="Kage.Tests.CleaverFamilyFightTests.Onikiri_level_8_hits_harder_by_the_JS_amount" methodname="Onikiri_level_8_hits_harder_by_the_JS_amount" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="2123970702" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.054497" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2318" name="Onikiri_level_8_plays_its_moves_faster" fullname="Kage.Tests.CleaverFamilyFightTests.Onikiri_level_8_plays_its_moves_faster" methodname="Onikiri_level_8_plays_its_moves_faster" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1592923956" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.016842" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2319" name="Onikiri_level_8_reaches_further_along_the_blade" fullname="Kage.Tests.CleaverFamilyFightTests.Onikiri_level_8_reaches_further_along_the_blade" methodname="Onikiri_level_8_reaches_further_along_the_blade" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1301380342" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.008105" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2302" name="The_body_moves_and_the_throw_are_the_katana_sets_by_reference" fullname="Kage.Tests.CleaverFamilyFightTests.The_body_moves_and_the_throw_are_the_katana_sets_by_reference" methodname="The_body_moves_and_the_throw_are_the_katana_sets_by_reference" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1346541478" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007664" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2279" name="The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.012967" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2277" name="The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace(&quot;raider_cleaver&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace(&quot;raider_cleaver&quot;)" methodname="The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1723546585" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.004962" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2278" name="The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace(&quot;tyrant_cleaver&quot;)" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace(&quot;tyrant_cleaver&quot;)" methodname="The_cleaver_foes_use_the_same_set_and_each_move_id_is_in_the_cleaver_namespace" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="523526347" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.004215" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2280" name="The_cleaver_is_drawn_in_place_of_the_katana_and_the_katana_comes_back" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleaver_is_drawn_in_place_of_the_katana_and_the_katana_comes_back" methodname="The_cleaver_is_drawn_in_place_of_the_katana_and_the_katana_comes_back" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1580336673" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.023684" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2312" name="The_cleaver_reaches_further_than_the_katana_and_stays_below_the_spears_2_25_m" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleaver_reaches_further_than_the_katana_and_stays_below_the_spears_2_25_m" methodname="The_cleaver_reaches_further_than_the_katana_and_stays_below_the_spears_2_25_m" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="610202331" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.035731" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[cleaver move reach (m): cleaver.hack 1.34, cleaver.hack2 1.53, cleaver.stepHack 1.56, cleaver.lowHack 1.60, cleaver.hew 1.37, cleaver.kick 0.67, cleaver.pushKick 0.67, cleaver.lowKick 0.73, cleaver.pommel 0.51, cleaver.overhead 1.29, cleaver.sweep 1.30, cleaver.charge 1.53, cleaver.slam 1.27, cleaver.counterHack 1.34, cleaver.airChop 0.00, cleaver.airKick 0.00, cleaver.airPlunge 0.00
+cleaver move reach (m): cleaver.hack 1.34, cleaver.hack2 1.53, cleaver.stepHack 1.56, cleaver.lowHack 1.60, cleaver.hew 1.37, cleaver.kick 0.67, cleaver.pushKick 0.67, cleaver.lowKick 0.73, cleaver.pommel 0.51, cleaver.overhead 1.29, cleaver.sweep 1.30, cleaver.charge 1.53, cleaver.slam 1.27, cleaver.counterHack 1.34, cleaver.airChop 0.00, cleaver.airKick 0.00, cleaver.airPlunge 0.00
+]]></output>
+            </test-case>
+            <test-case id="2314" name="The_cleavers_edge_is_a_blade_point_and_so_can_clash_while_boots_pommel_and_forearm_never_do" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleavers_edge_is_a_blade_point_and_so_can_clash_while_boots_pommel_and_forearm_never_do" methodname="The_cleavers_edge_is_a_blade_point_and_so_can_clash_while_boots_pommel_and_forearm_never_do" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1777046758" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.005533" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2308" name="The_cleavers_edge_never_digs_into_the_floor_on_the_ground" fullname="Kage.Tests.CleaverFamilyFightTests.The_cleavers_edge_never_digs_into_the_floor_on_the_ground" methodname="The_cleavers_edge_never_digs_into_the_floor_on_the_ground" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1920172869" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.056437" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2315" name="The_heavy_swings_carry_armour_frames_and_the_guard_breaking_posture_as_data" fullname="Kage.Tests.CleaverFamilyFightTests.The_heavy_swings_carry_armour_frames_and_the_guard_breaking_posture_as_data" methodname="The_heavy_swings_carry_armour_frames_and_the_guard_breaking_posture_as_data" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1309597630" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.005085" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2311" name="The_overhead_lands_for_more_than_the_katanas_cleave_on_the_same_foe_and_takes_longer_to_start" fullname="Kage.Tests.CleaverFamilyFightTests.The_overhead_lands_for_more_than_the_katanas_cleave_on_the_same_foe_and_takes_longer_to_start" methodname="The_overhead_lands_for_more_than_the_katanas_cleave_on_the_same_foe_and_takes_longer_to_start" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="64712558" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.030504" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2298" name="The_plain_special_is_not_part_of_the_set_and_does_nothing" fullname="Kage.Tests.CleaverFamilyFightTests.The_plain_special_is_not_part_of_the_set_and_does_nothing" methodname="The_plain_special_is_not_part_of_the_set_and_does_nothing" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="834528675" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.005311" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2307" name="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops" fullname="Kage.Tests.CleaverFamilyFightTests.The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.024078" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2304" name="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops(&quot;S&quot;,0,0)" fullname="Kage.Tests.CleaverFamilyFightTests.The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops(&quot;S&quot;,0,0)" methodname="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="8917600" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.007866" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2305" name="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops(&quot;S&quot;,-1,0)" fullname="Kage.Tests.CleaverFamilyFightTests.The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops(&quot;S&quot;,-1,0)" methodname="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1983936042" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.005719" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2306" name="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops(&quot;S&quot;,0,-1)" fullname="Kage.Tests.CleaverFamilyFightTests.The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops(&quot;S&quot;,0,-1)" methodname="The_rear_hand_stays_on_the_handle_through_the_braced_cleaver_chops" classname="Kage.Tests.CleaverFamilyFightTests" runstate="Runnable" seed="1429448682" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.006920" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="2702" name="NichirinFightTests" fullname="Kage.Tests.NichirinFightTests" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:54Z" duration="0.354584" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="2721" name="Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves" fullname="Kage.Tests.NichirinFightTests.Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:54Z" duration="0.067510" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2719" name="Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves(1)" fullname="Kage.Tests.NichirinFightTests.Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves(1)" methodname="Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="104388526" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:53Z" duration="0.042219" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2720" name="Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves(8)" fullname="Kage.Tests.NichirinFightTests.Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves(8)" methodname="Both_passes_of_the_wheel_land_and_equipping_Mizuchi_restores_its_moves" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="984268682" result="Passed" start-time="2026-12-21 16:12:53Z" end-time="2026-12-21 16:12:54Z" duration="0.017356" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2718" name="Directional_attacks_connect" fullname="Kage.Tests.NichirinFightTests.Directional_attacks_connect" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.078992" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2713" name="Directional_attacks_connect(0,0,False,&quot;nichirin.cut&quot;)" fullname="Kage.Tests.NichirinFightTests.Directional_attacks_connect(0,0,False,&quot;nichirin.cut&quot;)" methodname="Directional_attacks_connect" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="1685333108" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.015420" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2714" name="Directional_attacks_connect(0,-1,False,&quot;nichirin.orbit&quot;)" fullname="Kage.Tests.NichirinFightTests.Directional_attacks_connect(0,-1,False,&quot;nichirin.orbit&quot;)" methodname="Directional_attacks_connect" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="323917417" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.014915" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2715" name="Directional_attacks_connect(0,1,False,&quot;nichirin.rise&quot;)" fullname="Kage.Tests.NichirinFightTests.Directional_attacks_connect(0,1,False,&quot;nichirin.rise&quot;)" methodname="Directional_attacks_connect" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="1657142467" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.014770" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2716" name="Directional_attacks_connect(1,0,False,&quot;nichirin.fall&quot;)" fullname="Kage.Tests.NichirinFightTests.Directional_attacks_connect(1,0,False,&quot;nichirin.fall&quot;)" methodname="Directional_attacks_connect" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="419696331" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.013747" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2717" name="Directional_attacks_connect(0,0,True,&quot;nichirin.rush&quot;)" fullname="Kage.Tests.NichirinFightTests.Directional_attacks_connect(0,0,True,&quot;nichirin.rush&quot;)" methodname="Directional_attacks_connect" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="1586941013" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.015283" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2706" name="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe" fullname="Kage.Tests.NichirinFightTests.Heavenly_Wheel_lifts_locks_and_slams_the_same_foe" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.083627" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2703" name="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe(-0.8f,0.8f)" fullname="Kage.Tests.NichirinFightTests.Heavenly_Wheel_lifts_locks_and_slams_the_same_foe(-0.8f,0.8f)" methodname="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="320674821" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.035204" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2704" name="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe(7.7f,8.3f)" fullname="Kage.Tests.NichirinFightTests.Heavenly_Wheel_lifts_locks_and_slams_the_same_foe(7.7f,8.3f)" methodname="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="1453062569" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.022843" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2705" name="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe(-7.7f,-8.3f)" fullname="Kage.Tests.NichirinFightTests.Heavenly_Wheel_lifts_locks_and_slams_the_same_foe(-7.7f,-8.3f)" methodname="Heavenly_Wheel_lifts_locks_and_slams_the_same_foe" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="1504629119" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.023108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2710" name="Interrupting_the_wheel_releases_the_suspended_fighter" fullname="Kage.Tests.NichirinFightTests.Interrupting_the_wheel_releases_the_suspended_fighter" methodname="Interrupting_the_wheel_releases_the_suspended_fighter" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="369196872" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.022994" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2709" name="Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects" fullname="Kage.Tests.NichirinFightTests.Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.054742" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2707" name="Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects(1)" fullname="Kage.Tests.NichirinFightTests.Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects(1)" methodname="Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="2047999821" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.025351" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2708" name="Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects(-1)" fullname="Kage.Tests.NichirinFightTests.Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects(-1)" methodname="Tenrin_rotates_the_equipped_Yari_once_per_pass_without_effects" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="1559362430" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.027230" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2712" name="The_three_weapon_inputs_link_all_four_impacts_in_a_duel" fullname="Kage.Tests.NichirinFightTests.The_three_weapon_inputs_link_all_four_impacts_in_a_duel" methodname="The_three_weapon_inputs_link_all_four_impacts_in_a_duel" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="2066026767" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.020546" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2711" name="Weapon_string_rotates_through_a_full_turn_and_returns_to_guard" fullname="Kage.Tests.NichirinFightTests.Weapon_string_rotates_through_a_full_turn_and_returns_to_guard" methodname="Weapon_string_rotates_through_a_full_turn_and_returns_to_guard" classname="Kage.Tests.NichirinFightTests" runstate="Runnable" seed="2085615328" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.018905" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2698" name="NichirinWheelVisualTests" fullname="Kage.Tests.NichirinWheelVisualTests" classname="Kage.Tests.NichirinWheelVisualTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:55Z" duration="1.287826" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="2701" name="Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks" fullname="Kage.Tests.NichirinWheelVisualTests.Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks" classname="Kage.Tests.NichirinWheelVisualTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:55Z" duration="1.285872" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2699" name="Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks(1)" fullname="Kage.Tests.NichirinWheelVisualTests.Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks(1)" methodname="Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks" classname="Kage.Tests.NichirinWheelVisualTests" runstate="Runnable" seed="1959431378" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:54Z" duration="0.675922" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2700" name="Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks(-1)" fullname="Kage.Tests.NichirinWheelVisualTests.Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks(-1)" methodname="Tip_trail_and_wheel_agree_with_the_rendered_blade_including_between_ticks" classname="Kage.Tests.NichirinWheelVisualTests" runstate="Runnable" seed="1981998220" result="Passed" start-time="2026-12-21 16:12:54Z" end-time="2026-12-21 16:12:55Z" duration="0.608788" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="3151" name="SunStoneReview" fullname="Kage.Tests.SunStoneReview" classname="Kage.Tests.SunStoneReview" runstate="Explicit" testcasecount="3" result="Passed" start-time="2026-12-21 16:12:55Z" end-time="2026-12-21 16:13:08Z" duration="13.208948" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="_SKIPREASON" value="Render both arts in the shrine with graphics enabled" />
+            </properties>
+            <test-case id="3154" name="Left" fullname="Kage.Tests.SunStoneReview.Left" methodname="Left" classname="Kage.Tests.SunStoneReview" runstate="Runnable" seed="639893085" result="Passed" start-time="2026-12-21 16:12:55Z" end-time="2026-12-21 16:12:57Z" duration="1.956832" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3153" name="Stone" fullname="Kage.Tests.SunStoneReview.Stone" methodname="Stone" classname="Kage.Tests.SunStoneReview" runstate="Runnable" seed="137714211" result="Passed" start-time="2026-12-21 16:12:57Z" end-time="2026-12-21 16:13:02Z" duration="4.642091" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3152" name="Sun" fullname="Kage.Tests.SunStoneReview.Sun" methodname="Sun" classname="Kage.Tests.SunStoneReview" runstate="Runnable" seed="151467964" result="Passed" start-time="2026-12-21 16:13:02Z" end-time="2026-12-21 16:13:08Z" duration="6.605919" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3316" name="WeaponOverhaulTests" fullname="Kage.Tests.WeaponOverhaulTests" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-21 16:13:08Z" end-time="2026-12-21 16:13:09Z" duration="0.537399" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="3321" name="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity" fullname="Kage.Tests.WeaponOverhaulTests.Every_attack_maintains_upright_silhouette_and_valid_limb_integrity" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 16:13:08Z" end-time="2026-12-21 16:13:09Z" duration="0.240789" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="3317" name="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;mizuchi&quot;)" fullname="Kage.Tests.WeaponOverhaulTests.Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;mizuchi&quot;)" methodname="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1926807456" result="Passed" start-time="2026-12-21 16:13:08Z" end-time="2026-12-21 16:13:08Z" duration="0.045441" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3318" name="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;yamigama&quot;)" fullname="Kage.Tests.WeaponOverhaulTests.Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;yamigama&quot;)" methodname="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1409167678" result="Passed" start-time="2026-12-21 16:13:08Z" end-time="2026-12-21 16:13:08Z" duration="0.076156" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3319" name="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;iwakudaki&quot;)" fullname="Kage.Tests.WeaponOverhaulTests.Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;iwakudaki&quot;)" methodname="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="886541129" result="Passed" start-time="2026-12-21 16:13:08Z" end-time="2026-12-21 16:13:08Z" duration="0.074780" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3320" name="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;onikiri&quot;)" fullname="Kage.Tests.WeaponOverhaulTests.Every_attack_maintains_upright_silhouette_and_valid_limb_integrity(&quot;onikiri&quot;)" methodname="Every_attack_maintains_upright_silhouette_and_valid_limb_integrity" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="463404535" result="Passed" start-time="2026-12-21 16:13:08Z" end-time="2026-12-21 16:13:09Z" duration="0.039679" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="3339" name="Foes_parry_Kages_overhauled_weapons_blade_on_blade" fullname="Kage.Tests.WeaponOverhaulTests.Foes_parry_Kages_overhauled_weapons_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.083415" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="3335" name="Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;mizuchi&quot;,&quot;S&quot;,0,0,1.65f,7)" fullname="Kage.Tests.WeaponOverhaulTests.Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;mizuchi&quot;,&quot;S&quot;,0,0,1.65f,7)" methodname="Foes_parry_Kages_overhauled_weapons_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1981517503" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.029130" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3336" name="Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,1,0,1.65f,5)" fullname="Kage.Tests.WeaponOverhaulTests.Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,1,0,1.65f,5)" methodname="Foes_parry_Kages_overhauled_weapons_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="166584767" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.017214" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3337" name="Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;iwakudaki&quot;,&quot;S&quot;,0,0,1.15f,25)" fullname="Kage.Tests.WeaponOverhaulTests.Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;iwakudaki&quot;,&quot;S&quot;,0,0,1.15f,25)" methodname="Foes_parry_Kages_overhauled_weapons_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="983036511" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.018644" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3338" name="Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;onikiri&quot;,&quot;S&quot;,0,0,1.15f,24)" fullname="Kage.Tests.WeaponOverhaulTests.Foes_parry_Kages_overhauled_weapons_blade_on_blade(&quot;onikiri&quot;,&quot;S&quot;,0,0,1.15f,24)" methodname="Foes_parry_Kages_overhauled_weapons_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1525137668" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.015396" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="3324" name="Hammer_executes_all_7_techniques_with_counterbalance_and_ground_shock_impacts" fullname="Kage.Tests.WeaponOverhaulTests.Hammer_executes_all_7_techniques_with_counterbalance_and_ground_shock_impacts" methodname="Hammer_executes_all_7_techniques_with_counterbalance_and_ground_shock_impacts" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1036102384" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.021287" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="3334" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.132740" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="3326" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;mizuchi&quot;,&quot;S&quot;,0,0,1.65f,7)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;mizuchi&quot;,&quot;S&quot;,0,0,1.65f,7)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="153249709" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.020022" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3327" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;mizuchi&quot;,&quot;S&quot;,0,-1,1.55f,8)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;mizuchi&quot;,&quot;S&quot;,0,-1,1.55f,8)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1581393156" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.013631" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3328" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,0,0,0.95f,4)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,0,0,0.95f,4)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1640738015" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.015228" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3329" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,1,0,1.65f,5)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,1,0,1.65f,5)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1758092429" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.015080" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3330" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,0,-1,1.45f,6)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;yamigama&quot;,&quot;S&quot;,0,-1,1.45f,6)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1115815299" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.014911" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3331" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;onikiri&quot;,&quot;P&quot;,0,0,1.15f,8)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;onikiri&quot;,&quot;P&quot;,0,0,1.15f,8)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1963598068" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.013835" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3332" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;onikiri&quot;,&quot;S&quot;,0,0,1.15f,24)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;onikiri&quot;,&quot;S&quot;,0,0,1.15f,24)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="565557331" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.014829" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3333" name="Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;onikiri&quot;,&quot;S&quot;,0,-1,1.15f,24)" fullname="Kage.Tests.WeaponOverhaulTests.Kage_parries_overhauled_weapon_strikes_blade_on_blade(&quot;onikiri&quot;,&quot;S&quot;,0,-1,1.15f,24)" methodname="Kage_parries_overhauled_weapon_strikes_blade_on_blade" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1197232525" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.013918" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="3322" name="Mizuchi_executes_all_7_techniques_with_sliding_shaft_and_linear_gusts" fullname="Kage.Tests.WeaponOverhaulTests.Mizuchi_executes_all_7_techniques_with_sliding_shaft_and_linear_gusts" methodname="Mizuchi_executes_all_7_techniques_with_sliding_shaft_and_linear_gusts" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="1149288745" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.013180" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3325" name="Onikiri_executes_all_7_techniques_and_spawns_spark_drag_cues" fullname="Kage.Tests.WeaponOverhaulTests.Onikiri_executes_all_7_techniques_and_spawns_spark_drag_cues" methodname="Onikiri_executes_all_7_techniques_and_spawns_spark_drag_cues" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="51951399" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.017614" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3323" name="Yamigama_sickle_stays_in_hand_while_chain_curves_in_windup_and_snaps_taut_on_lash" fullname="Kage.Tests.WeaponOverhaulTests.Yamigama_sickle_stays_in_hand_while_chain_curves_in_windup_and_snaps_taut_on_lash" methodname="Yamigama_sickle_stays_in_hand_while_chain_curves_in_windup_and_snaps_taut_on_lash" classname="Kage.Tests.WeaponOverhaulTests" runstate="Runnable" seed="961367483" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.019488" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3340" name="WeaponRageArtTests" fullname="Kage.Tests.WeaponRageArtTests" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:10Z" duration="1.175465" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="3352" name="An_art_cut_short_gives_the_world_and_the_scabbard_back" fullname="Kage.Tests.WeaponRageArtTests.An_art_cut_short_gives_the_world_and_the_scabbard_back" methodname="An_art_cut_short_gives_the_world_and_the_scabbard_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="715045736" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.018799" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="3349" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.179592" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="3343" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;shizuka&quot;,&quot;silentMoon&quot;,10)" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;shizuka&quot;,&quot;silentMoon&quot;,10)" methodname="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="1281006932" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.025410" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3344" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;tsubame&quot;,&quot;swallowStorm&quot;,9)" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;tsubame&quot;,&quot;swallowStorm&quot;,9)" methodname="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="991696278" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.033790" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3345" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;onikiri&quot;,&quot;hellSplitter&quot;,1)" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;onikiri&quot;,&quot;hellSplitter&quot;,1)" methodname="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="191026711" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.025948" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3346" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;mizuchi&quot;,&quot;waterDragon&quot;,7)" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;mizuchi&quot;,&quot;waterDragon&quot;,7)" methodname="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="1315159496" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.028760" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3347" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;nichirin&quot;,&quot;tenrin&quot;,7)" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;nichirin&quot;,&quot;tenrin&quot;,7)" methodname="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="1185669646" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.036279" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3348" name="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;yamigama&quot;,&quot;reaperRequiem&quot;,5)" fullname="Kage.Tests.WeaponRageArtTests.Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back(&quot;yamigama&quot;,&quot;reaperRequiem&quot;,5)" methodname="Each_weapon_plays_its_own_art_on_the_foe_and_gives_the_world_back" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="1387370068" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:09Z" duration="0.025860" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="3342" name="Earthsplitter_lifts_flings_and_clears_the_basalt" fullname="Kage.Tests.WeaponRageArtTests.Earthsplitter_lifts_flings_and_clears_the_basalt" methodname="Earthsplitter_lifts_flings_and_clears_the_basalt" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="343585877" result="Passed" start-time="2026-12-21 16:13:09Z" end-time="2026-12-21 16:13:10Z" duration="0.537356" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3341" name="Mizuchi_wraps_the_foe_and_dissolves_after_the_crash" fullname="Kage.Tests.WeaponRageArtTests.Mizuchi_wraps_the_foe_and_dissolves_after_the_crash" methodname="Mizuchi_wraps_the_foe_and_dissolves_after_the_crash" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="1096316768" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.403277" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3350" name="Silent_Moon_sheathes_draws_past_the_foe_and_the_foe_falls_when_the_blade_clicks_home" fullname="Kage.Tests.WeaponRageArtTests.Silent_Moon_sheathes_draws_past_the_foe_and_the_foe_falls_when_the_blade_clicks_home" methodname="Silent_Moon_sheathes_draws_past_the_foe_and_the_foe_falls_when_the_blade_clicks_home" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="264907652" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.022516" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3351" name="Without_a_foe_the_press_is_spent_and_announces_the_art" fullname="Kage.Tests.WeaponRageArtTests.Without_a_foe_the_press_is_spent_and_announces_the_art" methodname="Without_a_foe_the_press_is_spent_and_announces_the_art" classname="Kage.Tests.WeaponRageArtTests" runstate="Runnable" seed="2138458819" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.009311" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3353" name="WeaponStyleFightTests" fullname="Kage.Tests.WeaponStyleFightTests" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.109549" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="3358" name="A_guarded_blow_opens_the_Iai_Counter" fullname="Kage.Tests.WeaponStyleFightTests.A_guarded_blow_opens_the_Iai_Counter" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.040213" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="3356" name="A_guarded_blow_opens_the_Iai_Counter(&quot;kagetsu&quot;,&quot;kagetsu.iaiCounter&quot;)" fullname="Kage.Tests.WeaponStyleFightTests.A_guarded_blow_opens_the_Iai_Counter(&quot;kagetsu&quot;,&quot;kagetsu.iaiCounter&quot;)" methodname="A_guarded_blow_opens_the_Iai_Counter" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="709264037" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.019959" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3357" name="A_guarded_blow_opens_the_Iai_Counter(&quot;shizuka&quot;,&quot;shizuka.iaiCounter&quot;)" fullname="Kage.Tests.WeaponStyleFightTests.A_guarded_blow_opens_the_Iai_Counter(&quot;shizuka&quot;,&quot;shizuka.iaiCounter&quot;)" methodname="A_guarded_blow_opens_the_Iai_Counter" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="2114382307" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.018794" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="3354" name="Shizuka_plays_the_Weapon_button_as_four_draws_ending_in_the_noto" fullname="Kage.Tests.WeaponStyleFightTests.Shizuka_plays_the_Weapon_button_as_four_draws_ending_in_the_noto" methodname="Shizuka_plays_the_Weapon_button_as_four_draws_ending_in_the_noto" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="1783543174" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.010649" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3361" name="The_cleavers_swing_holds_through_a_light_blow" fullname="Kage.Tests.WeaponStyleFightTests.The_cleavers_swing_holds_through_a_light_blow" methodname="The_cleavers_swing_holds_through_a_light_blow" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="1453903392" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.011097" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3355" name="The_noto_puts_the_blade_in_its_scabbard_and_draws_it_again" fullname="Kage.Tests.WeaponStyleFightTests.The_noto_puts_the_blade_in_its_scabbard_and_draws_it_again" methodname="The_noto_puts_the_blade_in_its_scabbard_and_draws_it_again" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="465055417" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.010314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3360" name="The_twin_blades_build_momentum_on_landed_blows_and_lose_it_when_they_stop" fullname="Kage.Tests.WeaponStyleFightTests.The_twin_blades_build_momentum_on_landed_blows_and_lose_it_when_they_stop" methodname="The_twin_blades_build_momentum_on_landed_blows_and_lose_it_when_they_stop" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="112622470" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.020830" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3359" name="Without_a_guard_the_Weapon_press_is_the_ordinary_draw" fullname="Kage.Tests.WeaponStyleFightTests.Without_a_guard_the_Weapon_press_is_the_ordinary_draw" methodname="Without_a_guard_the_Weapon_press_is_the_ordinary_draw" classname="Kage.Tests.WeaponStyleFightTests" runstate="Runnable" seed="1658388598" result="Passed" start-time="2026-12-21 16:13:10Z" end-time="2026-12-21 16:13:10Z" duration="0.012226" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/sande/AppData/LocalLow/DefaultCompany/kage_unity\TestResults.xml
+Saving results to: C:/Users/sande/AppData/LocalLow/DefaultCompany/kage_unity\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -67,64 +67,57 @@ namespace Kage
             });
         }
 
-        // Mirrored ranks of broken rock rise in sequence. Each has a shaded face and a gold fault.
+        // Fractured columns rise behind the fighters. Bury the lower
+        // corners so a tipped column stays rooted even on the way down.
         public void FaultPalisade(Vector2 ground, float span, float height, float life)
         {
-            var look = RageArtLook.Earth;
-            Color stone = KMath.Hex("#3d333b"), bevel = KMath.Hex("#9e7759");
-            Dyn("FaultPalisade", MeshKit.Alpha, 940, life, false, (rib,u) =>
+            var group = new BasaltFx(transform, "FaultPalisade", 10, 940) { life = life };
+            group.draw = (fx, u) =>
             {
-                for (int side = -1; side <= 1; side += 2)
-                    for (int i = 0; i < 5; i++)
-                    {
-                        float t = Mathf.Clamp01((u - 0.053f*i) * 1.3f);
-                        float rise = KMath.Apply(Ease.OutExpo, Mathf.Min(1f,t*3f));
-                        float sink = Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(0.52f,1f,t));
-                        float h = height * (0.47f + 0.12f*((i*3)%5)) * rise * (1f-sink);
-                        float w = span * 0.045f;
-                        Vector2 foot = ground + Vector2.right * side * span * (0.2f+i*0.18f);
-                        Vector2 toe = foot + Vector2.right * side * w;
-                        Vector2 heel = foot - Vector2.right * side * w;
-                        Vector2 pin = foot + new Vector2(side*(0.11f+0.06f*i)*h,h);
-                        Vector2 ridge = pin - new Vector2(side*w*0.64f, h*0.18f);
-                        rib.AddTriangle(heel,toe,ridge,stone,stone,bevel);
-                        rib.AddTriangle(toe,pin,ridge,bevel,look.hot,stone);
-                        Vector2 vein = Vector2.Lerp(heel,ridge,0.45f) + Vector2.right * side * w * 0.3f;
-                        Strip(rib,heel,vein,0f,1f,w*0.10f,look.col,look.hot,4);
-                        Strip(rib,vein,pin,0f,1f,w*0.09f,look.col,look.hot,4);
-                    }
-            });
+                for (int k = 0; k < 10; k++)
+                {
+                    int i = k / 2, side = k % 2 == 0 ? -1 : 1;
+                    float t = Mathf.Clamp01((u - .053f*i) * 1.3f);
+                    float rise = KMath.Apply(Ease.OutExpo, Mathf.Min(1, t*3));
+                    float sink = KMath.Smooth01(Mathf.InverseLerp(.52f, 1, t));
+                    float h = height * (.47f + .12f*((i*3)%5)) * rise * (1 - sink);
+                    float w = span * (.139f + .017f*(i%3));
+                    Vector2 foot = ground + Vector2.right * side * span * (.2f + i*.18f);
+                    float angle = -side * (8 + 4*i);
+                    Vector2 axis = KMath.Dir(90 + angle);
+                    var twist = Quaternion.Euler(0, (side > 0 ? 180 : 0) + 21*(i%3), 0);
+                    var turn = Quaternion.AngleAxis(angle, Vector3.forward) * twist;
+                    fx.Place(k, foot + axis * (.37f*h), new Vector3(w, 1.48f*h, w), turn, (1.38f - t) * rise);
+                }
+            };
+            _live.Add(group);
         }
 
-        // Front-lit cross-sections of basalt. Each fragment has a dark flank and a narrow molten fault.
         public void BasaltFracture(Vector2 at, Vector2 axis, float size, int count, float life)
         {
             axis.Normalize();
             Vector2 across = new(-axis.y, axis.x);
-            Color rock = KMath.Hex("#3a303b"), bevel = KMath.Hex("#ae8061");
-            var look = RageArtLook.Earth;
-            Dyn("BasaltFracture", MeshKit.Alpha, Order + 43, life, true, (rib, u) =>
+            var group = new BasaltFx(transform, "BasaltFracture", count, Order + 43) { life = life, unscaled = true };
+            group.draw = (fx, u) =>
             {
                 for (int i = 0; i < count; i++)
                 {
-                    float lane = 2f * i / (count - 1) - 1f;
-                    float t = Mathf.Clamp01((u - 0.08f * Mathf.Abs(lane)) * 1.1f);
+                    float lane = 2f * i / Mathf.Max(1, count - 1) - 1;
+                    float t = Mathf.Clamp01((u - .08f * Mathf.Abs(lane)) * 1.1f);
                     float burst = KMath.Apply(Ease.OutCubic, t);
                     Vector2 d = (axis + across * (lane * 1.6f)).normalized;
-                    Vector2 n = new(-d.y, d.x);
                     float stagger = (i * 7 % 5) / 5f;
-                    float length = size * (0.44f + 0.26f * stagger) * burst * (1f - t*t);
-                    float width = size * (0.053f + stagger * 0.047f) * (1f - t);
-                    Vector2 root = at + size * (d * (0.12f + burst * (0.35f + 0.3f * stagger))
-                        + across * lane * 0.12f - Vector2.up * t * t * 0.38f);
-                    Vector2 ridge = root + d * length * 0.67f;
-                    Vector2 tip = root + d * length - n * width * 0.45f;
-                    Color dark = rock.WithA(1f-t*t), lit = bevel.WithA(1f-t*t), gold = look.col.WithA(1f-t);
-                    rib.AddTriangle(root - n*width, root + n*width, ridge, dark, dark, lit);
-                    rib.AddTriangle(root + n*width, tip, ridge, lit, look.hot.WithA(1f-t), gold);
-                    rib.AddTriangle(root - n*width, ridge, tip, dark, gold, dark);
+                    float length = size * (.32f + .31f * stagger) * burst * (1 - t*t);
+                    float width = size * (.12f + stagger * .14f) * (1 - t);
+                    Vector2 root = at + size * (d * (.12f + burst * (.35f + .3f * stagger))
+                        + across * lane * .12f - Vector2.up * t * t * .38f);
+                    float turn = KMath.Ang(d) - 90 + lane * t * 104;
+                    fx.Place(i, root + d * length * .5f, new Vector3(width, length, width),
+                        Quaternion.Euler(t * 92, i * 67 + t * 137, turn), 1.48f - t);
                 }
-            });
+            };
+            _live.Add(group);
+            group.Tick(0);
         }
 
         // Compression fronts trail the flat striking face, then overtake each other and disappear.

@@ -193,6 +193,9 @@ namespace Kage
             if (!road) _shadowE = MakeShadow("FoeShadow", Foe.fxMain);
 
             Fight = fight.Build();
+            // the boss's adaptive score (Raikon, Akari): it reads the fight's events from here on and the stage's state each frame
+            var score = road ? null : BossScores.For(foeDef.bossId);
+            if (score != null && Kind != StageWorldKind.Spar) Music = BossMusic.Create(transform, score, Fight.Events, Foe, Player, _audio);
             Fight.Camera = Cam;
             Fight.Hud = Hud;        // what a rage art moves: the camera's override and the cut-in band (SAN-82)
             Hud.BindEvents(Fight.Events);
@@ -263,6 +266,9 @@ namespace Kage
 
         /// <summary>The boss fight's fight lines (null on a road).</summary>
         public FightLines Lines { get; private set; }
+
+        /// <summary>The boss's adaptive score (<see cref="BossScores"/>); null for a foe without one and on a road.</summary>
+        public BossMusic Music { get; private set; }
 
         /// <summary>A clue's scene opens (SAN-143): its prop's glow goes out and its prompt is gone for the rest of this visit.</summary>
         void OnClueSceneBegan(StoryScene sc)
@@ -445,6 +451,8 @@ namespace Kage
             if (Kind == StageWorldKind.Road) { if (UpdateRoad()) return; }
             else if (UpdateBoss(dt)) return;
             if (phase != Phase.Tableau) Hud.SetDialogue(Story.View(_device.Device), _portraits);
+            // the score follows the stage: the intro from the title card, a scene's arrangement while one is up, the fight after "FIGHT!"
+            if (Music != null) Music.SetStage(phase != Phase.Tableau, _bossBegun, phase == Phase.Scene && Story.SceneRunning, _paused);
 
             UpdatePost();
             UpdateShadows();

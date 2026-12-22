@@ -311,6 +311,7 @@ namespace Kage
             KageAudio.SfxOn = s.SoundLevel() > 0;                       // every effect, recorded or synthesised
             KageAudio.SfxVolume = Loudness(s.SoundLevel());
             StoryVoice.Volume = Loudness(s.VoiceLevel());
+            BossMusic.Volume = Loudness(s.MusicLevel());                 // a boss's score, as the menu theme
             GameFeel.shakeScale = ShakeScale(s.shake);
             GameFeel.reduceFlash = s.reduceFlash;
         }

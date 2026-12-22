@@ -1,0 +1,133 @@
+{
+  "boss": "raikon",
+  "title": "Echo of the Betrayed",
+  "bpm": 92,
+  "beats_per_bar": 4,
+  "key": "D minor",
+  "motif": "Five notes falling D-C-A-F-E, the last one held and unresolved: stated by unison cellos, answered by shakuhachi.",
+  "notes": "One composition, sections in fight order, so every section shares the key, tempo, players and motif. finish.py cuts it at the section lengths below (refined to the beat grid) and bakes the combat and dialogue loops. Section names are the game's MusicSection names in lower case.",
+  "composition_plan": {
+    "positive_global_styles": [
+      "original cinematic orchestral score for a Japanese dark-fantasy action game boss",
+      "instrumental only",
+      "D minor",
+      "92 BPM, 4/4",
+      "deep Japanese taiko ensemble (o-daiko, nagado-daiko, shime-daiko)",
+      "dark orchestral strings, solo cello, contrabasses",
+      "shakuhachi",
+      "metallic percussion: temple bells, kane, tam-tam, struck iron",
+      "powerful acoustic orchestral low end, bass drum and contrabass",
+      "tragic, ancient rage, betrayal and sorrow beneath the aggression",
+      "a recurring five-note descending motif D C A F E, last note held unresolved",
+      "premium high-fidelity mix, wide stereo, clear low end"
+    ],
+    "negative_global_styles": [
+      "vocals", "choir", "spoken word", "lyrics", "humming",
+      "electronic beats", "synthesizer", "EDM", "dubstep", "trap hi-hats", "808",
+      "electric guitar", "rock drum kit",
+      "generic epic trailer music", "braams", "risers",
+      "happy", "major key", "lo-fi"
+    ],
+    "sections": [
+      {
+        "section_name": "intro",
+        "positive_local_styles": [
+          "mysterious, unsettling opening",
+          "sustained low string drones and contrabass pedal on D",
+          "breathy, distant shakuhachi phrases with long silences",
+          "temple bell and tam-tam resonance fading into silence",
+          "distant rolling o-daiko rumbles like far thunder",
+          "cellos hint at the first notes of the motif",
+          "slow crescendo of tension, the taiko pulse emerges only in the last bars"
+        ],
+        "negative_local_styles": ["steady beat from the start", "loud", "fast"],
+        "duration_ms": 36522,
+        "lines": []
+      },
+      {
+        "section_name": "combat",
+        "positive_local_styles": [
+          "main battle theme, heavy and aggressive",
+          "unison cellos and low strings state the five-note motif D C A F E with full force",
+          "driving taiko ostinato locked to 92 BPM",
+          "struck iron and kane accents on the off-beats",
+          "shakuhachi answers each statement of the motif with a sharp cry",
+          "steady groove that can loop, no ending, no fade"
+        ],
+        "negative_local_styles": ["fade out", "ending", "silence", "slowing down"],
+        "duration_ms": 57391,
+        "lines": []
+      },
+      {
+        "section_name": "intense",
+        "positive_local_styles": [
+          "the same motif, intensified: the storm rises",
+          "added o-daiko and shime-daiko layers, denser rhythm at the same 92 BPM",
+          "violins and violas in driving sixteenth-note ostinato",
+          "cello motif an octave higher, more urgent",
+          "heavier metal percussion crashes like lightning",
+          "steady groove that can loop, no ending, no fade"
+        ],
+        "negative_local_styles": ["fade out", "ending", "silence", "tempo change"],
+        "duration_ms": 52174,
+        "lines": []
+      },
+      {
+        "section_name": "dialogue",
+        "positive_local_styles": [
+          "the motif slowed and bare: solo cello plays D C A F E softly, with sorrow",
+          "quiet sustained string chords underneath",
+          "a faint low taiko heartbeat once per bar keeps the tension",
+          "shakuhachi sighs between phrases",
+          "much space and quiet, sits under spoken dialogue",
+          "same key and tempo grid, half-time feel, can loop"
+        ],
+        "negative_local_styles": ["loud", "dense", "fast rhythm", "busy drums", "climax"],
+        "duration_ms": 41739,
+        "lines": []
+      },
+      {
+        "section_name": "final",
+        "positive_local_styles": [
+          "desperate, relentless rendition of the motif",
+          "full string section in tremolo and driving ostinato",
+          "relentless taiko ensemble at full strength, 92 BPM",
+          "cello and shakuhachi in an anguished high register",
+          "tragedy beneath the aggression, a fallen warrior's last stand",
+          "steady groove that can loop, no ending, no fade"
+        ],
+        "negative_local_styles": ["fade out", "ending", "triumphant", "major key"],
+        "duration_ms": 41739,
+        "lines": []
+      },
+      {
+        "section_name": "ultimate",
+        "positive_local_styles": [
+          "overwhelming, thunderous climax",
+          "massive o-daiko barrage, every drum at full force",
+          "string tremolo crescendos and slashing string chords",
+          "clanging iron and tam-tam crashes like lightning strikes",
+          "contrabass and bass drum swells, enormous low end",
+          "the motif blasted fortissimo by the whole ensemble",
+          "same 92 BPM, sustained peak that can loop, no ending"
+        ],
+        "negative_local_styles": ["fade out", "ending", "quiet", "electronic"],
+        "duration_ms": 36522,
+        "lines": []
+      },
+      {
+        "section_name": "defeat",
+        "positive_local_styles": [
+          "lament after the fall of an ancient warrior",
+          "solo shakuhachi plays the motif slowly, then a solo cello answers",
+          "low sustained strings, a final distant o-daiko strike",
+          "the motif finally resolves down to D, sorrowful release",
+          "ends in silence with a fading temple bell"
+        ],
+        "negative_local_styles": ["drums driving", "fast", "triumphant", "loud"],
+        "duration_ms": 31304,
+        "lines": []
+      }
+    ]
+  }
+}

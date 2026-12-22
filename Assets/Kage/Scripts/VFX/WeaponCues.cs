@@ -58,6 +58,7 @@ namespace Kage
             if (Vfx.I == null) return;
             float dir = a.dir.x >= 0f ? 1f : -1f;
             Vector2 at = a.owner != null ? new Vector2(a.owner.Pos.x + dir * 0.92f, 0.02f) : new Vector2(pos.x, 0.02f);
+            Vfx.I.BasaltFracture(at, Vector2.up, .82f, 6, .38f);
             Vfx.I.Dust(at, 1.35f, dir);
             Vfx.I.Dust(at, 1.1f, -dir);
             Vfx.I.Shockwave(at, 1.35f, new Color(1f, 0.75f, 0.25f, 1f));

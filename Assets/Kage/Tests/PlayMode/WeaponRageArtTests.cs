@@ -49,6 +49,97 @@ namespace Kage.Tests
             Assert.Fail("the art never ended");
         }
 
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator Mizuchi_wraps_the_foe_and_dissolves_after_the_crash()
+        {
+            float previous = Time.captureDeltaTime;
+            var effects = new GameObject("Mizuchi test");
+            try
+            {
+                Time.captureDeltaTime = 1f / 60;
+                effects.AddComponent<Vfx>();
+                var f = Duel("mizuchi");
+                f.Ctx.SimulateVisuals = true;
+                Cast(f);
+                int farPasses = 0;
+                bool behind = false;
+                for (int i = 0; i < 200; i++)
+                {
+                    f.Run(1);
+                    yield return null;
+                    int frame = f.Kage.RageArtFrame;
+                    if (frame < 37 || frame > 108) continue;
+                    var head = effects.transform.Find("Mizuchi");
+                    Assert.IsNotNull(head);
+                    var renderer = head.GetComponent<MeshRenderer>();
+                    Assert.IsTrue(renderer.enabled);
+                    if (frame == 37)
+                    {
+                        Assert.IsNotNull(head.GetComponent<MeshFilter>().sharedMesh);
+                        Assert.AreEqual("Kage/MizuchiWater", renderer.sharedMaterial.shader.name);
+                    }
+                    if (frame == 45) Assert.Greater(head.right.x, 0, "the spear tip can be past the target");
+                    bool far = renderer.sortingOrder < f.Ronin.rig.baseOrder;
+                    if (far && !behind) farPasses++;
+                    behind = far;
+                }
+                Assert.AreEqual(2, farPasses);
+                Assert.IsNull(effects.transform.Find("Mizuchi"));
+                Assert.IsNotNull(Resources.Load<Material>("Kage/MizuchiTrail"));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(effects);
+                Time.captureDeltaTime = previous;
+            }
+        }
+
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator Earthsplitter_lifts_flings_and_clears_the_basalt()
+        {
+            float previous = Time.captureDeltaTime;
+            var effects = new GameObject("Earthsplitter test");
+            try
+            {
+                Time.captureDeltaTime = 1f / 60;
+                effects.AddComponent<Vfx>();
+                var f = Duel("iwakudaki");
+                f.Ctx.SimulateVisuals = true;
+                Cast(f);
+                var rock = Resources.Load<Mesh>("Kage/IwakudakiBasalt");
+                Assert.IsNotNull(rock);
+                Vector3 start = default;
+                bool lifted = false, flung = false, fragments = false, columns = false;
+                for (int i = 0; i < 250; i++)
+                {
+                    f.Run(1);
+                    yield return null;
+                    var floating = effects.transform.Find("FloatingRocks");
+                    if (f.Kage.RageArtFrame == 35)
+                    {
+                        Assert.AreEqual(13, floating.childCount);
+                        var first = floating.GetChild(0);
+                        Assert.AreSame(rock, first.GetComponent<MeshFilter>().sharedMesh);
+                        Assert.AreEqual("Kage/IwakudakiStone", first.GetComponent<MeshRenderer>().sharedMaterial.shader.name);
+                        start = first.position;
+                        lifted = start.y > .25f;
+                    }
+                    if (lifted && floating && floating.GetChild(0).position.x < start.x - .15f) flung = true;
+                    fragments |= effects.transform.Find("BasaltFracture") != null;
+                    columns |= effects.transform.Find("FaultPalisade") != null;
+                }
+                Assert.IsTrue(lifted && flung);
+                Assert.IsTrue(fragments && columns);
+                foreach (string group in new[] { "FloatingRocks", "BasaltFracture", "FaultPalisade" })
+                    Assert.IsNull(effects.transform.Find(group), group);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(effects);
+                Time.captureDeltaTime = previous;
+            }
+        }
+
         [TestCase("shizuka", Fighter.SilentMoon, 10)]
         [TestCase("tsubame", Fighter.SwallowStorm, 9)]
         [TestCase("onikiri", Fighter.HellSplitter, 1)]

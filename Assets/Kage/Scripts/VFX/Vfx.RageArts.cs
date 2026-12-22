@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Kage
@@ -15,7 +14,6 @@ namespace Kage
     /// <item><b>Water</b> (Mizuchi): a ribbon body with a head (the dragon), droplets under gravity, a sheet on the floor, falling rain.</item>
     /// <item><b>Shadow</b> (Yamigama): alpha-black bodies with a violet edge, shadow clones, chains, eyes in the dark, ash.</item>
     /// </list>
-    /// Not render-reviewed: this project has no Effekseer runtime and no Godot render (docs/weapon-styles.md, "Not verified").
     /// </summary>
     public partial class Vfx
     {
@@ -294,93 +292,6 @@ namespace Kage
         // =====================================================================================
         //  WATER (Mizuchi)
         // =====================================================================================
-        /// <summary>The water dragon's body: its head's trail, newest first, pushed by the art every frame; <see cref="gone"/> fades it out.</summary>
-        public sealed class DragonBody
-        {
-            public readonly List<Vector2> trail = new();
-            public readonly List<bool> front = new();
-            public float gone;
-            public const int Length = 54;
-
-            public void Push(Vector2 head, bool inFront)
-            {
-                if (gone >= 1f) { if (trail.Count > 0) { trail.RemoveAt(trail.Count - 1); front.RemoveAt(front.Count - 1); } return; }
-                trail.Insert(0, head); front.Insert(0, inFront);
-                if (trail.Count > Length) { trail.RemoveAt(trail.Count - 1); front.RemoveAt(front.Count - 1); }
-            }
-        }
-
-        /// <summary>
-        /// The water dragon: a tapering cel-shaded ribbon along <paramref name="body"/>'s trail (a dark rim, the water body, a light
-        /// belly band, fins), its head pointing along its flight with horns and an open jaw. Spray sheds off it (the art emits it).
-        /// </summary>
-        public void WaterDragon(DragonBody body, Color col, Color hot, Color deep, float life)
-        {
-            Color water = Color.Lerp(col, deep, 0.25f);
-            Dyn("DragonBody", MeshKit.Alpha, Order + 34, life, false, (rib, u) =>
-            {
-                var T = body.trail; int n = T.Count;
-                if (n < 3) return;
-                float fade = 1f - body.gone;
-                for (int layer = 0; layer < 2; layer++)
-                {
-                    rib.Break();
-                    for (int i = 0; i < n; i++)
-                    {
-                        Vector2 a = T[Mathf.Max(0, i - 1)], b = T[Mathf.Min(n - 1, i + 1)];
-                        Vector2 t = (a - b); if (t.sqrMagnitude < 1e-8f) t = Vector2.right;
-                        Vector2 nn = new Vector2(-t.y, t.x).normalized;
-                        float w = (0.3f - 0.23f * Mathf.Pow(i / (float)(n - 1), 0.8f)) + (layer == 0 ? 0.045f : 0f);
-                        Color c = (layer == 0 ? deep.WithA(0.9f) : water.WithA(0.92f)) * new Color(1, 1, 1, fade);
-                        rib.Add(T[i] + nn * w, T[i] - nn * w, c, c);
-                    }
-                }
-                // the head: an open jaw and two horns, along the flight
-                Vector2 h = T[0], back = T[Mathf.Min(3, n - 1)];
-                Vector2 fwd = (h - back).sqrMagnitude > 1e-6f ? (h - back).normalized : Vector2.right;
-                Vector2 up = new(-fwd.y, fwd.x);
-                if (up.y < 0f) up = -up;
-                Vector2 P(float x, float y) => h + fwd * x * 0.011f + up * y * 0.011f;
-                Color dk = deep.WithA(fade), bd = water.WithA(fade), lo = Color.Lerp(water, deep, 0.4f).WithA(fade);
-                rib.AddTriangle(P(48, 2), P(-26, -14), P(-26, 16), dk, dk, dk);
-                rib.AddTriangle(P(44, 0), P(-22, 11), P(18, 15), bd, bd, bd);          // upper jaw
-                rib.AddTriangle(P(36, -8), P(-20, -6), P(0, -18), lo, lo, lo);        // lower jaw, open
-            });
-            Dyn("DragonLight", AddHDR(2.2f), Order + 36, life, false, (rib, u) =>
-            {
-                var T = body.trail; int n = T.Count;
-                if (n < 3) return;
-                float fade = 1f - body.gone;
-                rib.Break();
-                for (int i = 0; i < n; i++)
-                {
-                    Vector2 a = T[Mathf.Max(0, i - 1)], b = T[Mathf.Min(n - 1, i + 1)];
-                    Vector2 t = (a - b); if (t.sqrMagnitude < 1e-8f) t = Vector2.right;
-                    Vector2 nn = new Vector2(-t.y, t.x).normalized;
-                    float w = 0.3f - 0.23f * Mathf.Pow(i / (float)(n - 1), 0.8f);
-                    Vector2 c = T[i] + nn * w * 0.22f;
-                    Color cc = hot.WithA(0.55f * fade * (1f - i / (float)n));
-                    rib.Add(c + nn * w * 0.12f, c - nn * w * 0.12f, cc, cc);            // the belly band
-                }
-                for (int i = 2; i < n - 1; i += 4)
-                {
-                    Vector2 t = (T[i - 1] - T[i + 1]).normalized, nn = new(-t.y, t.x);
-                    float w = 0.3f - 0.23f * Mathf.Pow(i / (float)(n - 1), 0.8f);
-                    Color fc = hot.WithA(0.8f * fade);
-                    rib.AddTriangle(T[i] - nn * w * 0.5f, T[i] - nn * w * 1.15f + t * w * 0.5f, T[i + 1] - nn * w * 0.5f, fc, fc.WithA(0f), fc);   // a fin
-                }
-                Vector2 h = T[0], back = T[Mathf.Min(3, n - 1)];
-                Vector2 fwd = (h - back).sqrMagnitude > 1e-6f ? (h - back).normalized : Vector2.right;
-                Vector2 up = new(-fwd.y, fwd.x);
-                if (up.y < 0f) up = -up;
-                Vector2 P(float x, float y) => h + fwd * x * 0.011f + up * y * 0.011f;
-                Color hc = hot.WithA(fade);
-                rib.AddTriangle(P(-8, 18), P(-46, 40), P(-18, 14), hc, hc.WithA(0.2f), hc);   // horns
-                rib.AddTriangle(P(-14, 14), P(-56, 22), P(-22, 6), hc, hc.WithA(0.2f), hc);
-                rib.AddTriangle(P(9, 11), P(3, 7), P(11, 7), Color.white.WithA(fade), Color.white.WithA(fade), hc);   // the eye
-            });
-        }
-
         /// <summary>A sheet of water over the floor from cx − halfW to cx + halfW: it spreads in, ripples, and drains away.</summary>
         public void Flood(Vector2 c, float halfW, Color col, Color hot, float life)
         {

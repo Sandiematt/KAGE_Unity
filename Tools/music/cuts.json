@@ -1,0 +1,21 @@
+{
+  "_doc": "Where each boss's 2-minute composition (takes/) is cut into the game's sections (seconds; finish.py snaps each edge to the nearest downbeat). Loops get a one-beat seam crossfade. dialogue is two spans joined (the quiet close, then the opening: the piece loops end to start). Read off analyse output on 2026-12-21.",
+  "raikon": {
+    "take": "takes/raikon_take1.mp3",
+    "bpm": 92.2,
+    "intro": [0, 22],
+    "combat": [22, 62],
+    "intense": [62, 104],
+    "dialogue": [[106.2, 116.5], [2, 18]],
+    "defeat": [104, 120]
+  },
+  "akari": {
+    "take": "takes/akari_take1.mp3",
+    "bpm": 108.2,
+    "intro": [0, 36],
+    "combat": [36, 63.5],
+    "intense": [63.5, 107],
+    "dialogue": [[108.2, 115.5], [0.5, 15]],
+    "defeat": [104, 120]
+  }
+}

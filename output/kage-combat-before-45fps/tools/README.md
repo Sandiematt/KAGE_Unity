@@ -1,0 +1,69 @@
+# Kage combat sprites
+
+Open `Assets/Scenes/Prototype.unity` and press Play. F1 shows this list in the game.
+
+| Input | Move |
+| --- | --- |
+| A / D, S, W | Run, crouch, jump |
+| Space or Shift | Roll in the held direction, or forward |
+| F | Guard. Pressed within 4 frames (at 60 fps) of a blow, it parries |
+| J, J, J | LightCut1, LightCut2, LightCut3 |
+| U, or hold J | HeavyOverhead |
+| S + J, also while running | SlideSlash |
+| J in the air | AirDiveSlash |
+| K | Thrust |
+| I, S + I | SpinSlashHigh, LowSweepSpin |
+| L, L, L | PalmStrike1, PalmStrike2, HighKick |
+| S + L, S + L | FrontKick, SpinKick |
+| L in the air or while running | DropKick |
+| O | ShadowPalmBurst |
+| P | PowerUp, then SwordFlurry |
+| T | The dummy strikes back after 0.5 s, to test Guard, Parry, Hit and Death |
+
+Attacks face the held direction, or the dummy when none is held. Three unblocked blows in a row play Death, then Kage stands up again.
+
+## Files
+
+- `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold the 27 clips: source FBX, exposures, blade angles, strikes and cancel frames.
+- `look.py` is shading, ink contour and katana. `dynamics.py` is the costume, hair, face and cloth. `HAORI_TAILS` in `dynamics.py` brings back the coat tails.
+- `render.py` drives Blender. `pack.py` checks the frames, draws contact strips and writes the Unity strips.
+- `textures.py` rebuilds the arena, dummy, shadow and stroke masks.
+
+## Rebuild
+
+Use Blender 5.2, and Python with Pillow and NumPy. The FBX folder is set at the top of `render.py`.
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --draft HighKick Thrust
+python Tools/kage_combat/pack.py --name check HighKick Thrust
+```
+
+`--draft` halves the resolution for pose checks. Look at `Temp/kage-render/check.png`: every exposure in order, the deck line, and the strike contact circled. Then render without `--draft` and without clip names, and pack:
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py
+python Tools/kage_combat/pack.py --export
+```
+
+Each clip writes its own manifest, so separate Blender processes can share the work. In Unity, choose Kage > Combat Lab > Wire Prototype Scene. It reimports what changed, fills the sprite list from the JSON, rebuilds the HUD and saves the scene.
+
+## Poses and timing
+
+The master is Standing Melee Attack Horizontal, the same mesh as Front Facing. The pack clips have no skin and a different rest pose, so `copy_pose` copies posed bones in world space. The skinned and unskinned horizontal slash agree to 0.002 mm.
+
+Cells are 768 px and 5.12 world units wide. Exposures last 1/15 s, or 1/12 s for calm loops. `strikes` lists the exposures that start a stroke, live for that exposure and the next. `cancelFrame` is the first exposure the next move may interrupt. Coordinates run from the bottom left, 0 to 1. `contact` is the blade tip or the striking hand or foot, and `pivot` is the hip.
+
+Jump, AirDiveSlash and DropKick stay near the deck in their strips. Unity physics gives them height. SpinKick turns through `yaw` because its source does not spin.
+
+Two clips use a sibling from the same pack folder. Hit is `impact (3)`, since `impact` barely recoils. Death is `death (2)`, since `death` throws the sword overhead and ends with the legs off the deck.
+
+## Checks
+
+Start a fresh Play session with the Game view focused, then run either file:
+
+```powershell
+unity command script eval --file Tools/kage_combat/play_checks.cs
+```
+
+`play_checks.cs` presses every key binding and writes `Temp/kage-play-checks.txt`. It runs the game in exact 1/60 s frames, so the result doesn't depend on how fast the Editor runs. `range_checks.cs` steps the arena directly through reach, lunges, tunnelling, chains and parries, and writes `Temp/kage-range-checks.txt`.

@@ -76,8 +76,14 @@ namespace Kage
             return 1f;
         }
 
+        /// <summary>
+        /// The ambience's level against a boss's score (<see cref="BossMusic"/>): 1 with no music, lower while the score plays, so the
+        /// ambience's taiko never beats against the score's.
+        /// </summary>
+        public float MusicBed { get; set; } = 1f;
+
         float AmbienceVolume(float duck) =>
-            Mix.Get(SfxCategory.Ambient).level * Mix.TrimOf("amb_wind_taiko_loop") * _ambienceBase * duck;
+            Mix.Get(SfxCategory.Ambient).level * Mix.TrimOf("amb_wind_taiko_loop") * _ambienceBase * duck * Mathf.Clamp01(MusicBed);
 
         void LateUpdate()
         {

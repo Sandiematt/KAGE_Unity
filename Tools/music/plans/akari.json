@@ -1,0 +1,129 @@
+{
+  "boss": "akari",
+  "title": "Dance of the Crimson Blossoms",
+  "bpm": 108,
+  "beats_per_bar": 4,
+  "key": "E minor (miyako-bushi colour: E F A B C)",
+  "motif": "A rising koto figure E-F-A-B-C that turns and floats back down to B, like a petal falling: answered by solo violin.",
+  "notes": "One composition, sections in fight order, so every section shares the key, tempo, players and motif. finish.py cuts it at the section lengths below (refined to the beat grid) and bakes the combat and dialogue loops. Section names are the game's MusicSection names in lower case.",
+  "composition_plan": {
+    "positive_global_styles": [
+      "original cinematic orchestral score for a Japanese dark-fantasy action game boss",
+      "instrumental only",
+      "E minor with Japanese miyako-bushi scale colour (E F A B C)",
+      "108 BPM, 4/4",
+      "koto, shamisen, shakuhachi",
+      "melodic solo violin and lush orchestral strings",
+      "rhythmic taiko drums and light hand percussion",
+      "graceful, elegant, emotional and increasingly dangerous",
+      "a recurring rising koto motif E F A B C that floats back down to B like a falling petal",
+      "a deadly choreographed dance",
+      "premium high-fidelity mix, wide stereo, clear detail"
+    ],
+    "negative_global_styles": [
+      "vocals", "choir", "spoken word", "lyrics", "humming",
+      "electronic beats", "synthesizer", "EDM", "dubstep", "trap hi-hats", "808",
+      "electric guitar", "rock drum kit",
+      "generic epic trailer music", "braams", "risers",
+      "happy", "cute", "lo-fi"
+    ],
+    "sections": [
+      {
+        "section_name": "intro",
+        "positive_local_styles": [
+          "delicate and atmospheric, cherry blossom petals drifting on the wind",
+          "solo koto plays the motif gently, with space between the notes",
+          "airy shakuhachi breath and soft high string harmonics",
+          "a hint of wind chimes",
+          "beautiful but uneasy, something dangerous beneath",
+          "the shamisen and a soft taiko pulse enter in the last bars, the dance about to begin"
+        ],
+        "negative_local_styles": ["loud", "fast", "steady drums from the start"],
+        "duration_ms": 35556,
+        "lines": []
+      },
+      {
+        "section_name": "combat",
+        "positive_local_styles": [
+          "the peaceful motif transformed into a fast, elegant combat dance",
+          "koto and shamisen trade rapid figures of the motif",
+          "solo violin sings the motif above pizzicato and spiccato strings",
+          "taiko and shime-daiko in a precise, choreographed rhythm at 108 BPM",
+          "graceful but deadly, sudden accents like sword cuts",
+          "steady groove that can loop, no ending, no fade"
+        ],
+        "negative_local_styles": ["fade out", "ending", "silence", "slowing down"],
+        "duration_ms": 57778,
+        "lines": []
+      },
+      {
+        "section_name": "intense",
+        "positive_local_styles": [
+          "the dance quickens: faster string runs and layered percussion",
+          "violins in swirling sixteenth-note figures around the motif",
+          "shamisen strikes harder, koto tremolo",
+          "added taiko layers and syncopated accents, same 108 BPM",
+          "more dramatic orchestration, the beauty of the motif kept intact",
+          "steady groove that can loop, no ending, no fade"
+        ],
+        "negative_local_styles": ["fade out", "ending", "silence", "tempo change"],
+        "duration_ms": 53333,
+        "lines": []
+      },
+      {
+        "section_name": "dialogue",
+        "positive_local_styles": [
+          "the motif slowed and intimate: solo koto, then solo violin, softly",
+          "quiet sustained strings underneath",
+          "a light, distant taiko pulse keeps a thread of tension",
+          "shakuhachi breath between phrases, petals in still air",
+          "much space and quiet, sits under spoken dialogue",
+          "same key and tempo grid, half-time feel, can loop"
+        ],
+        "negative_local_styles": ["loud", "dense", "fast rhythm", "busy drums", "climax"],
+        "duration_ms": 40000,
+        "lines": []
+      },
+      {
+        "section_name": "final",
+        "positive_local_styles": [
+          "the demon of petals: fierce, unpredictable and dangerous",
+          "the motif in full strings and solo violin at their most passionate",
+          "relentless taiko ensemble, shamisen slashing accents, 108 BPM",
+          "sudden dynamic swells and cut-offs like feints",
+          "still elegant, still beautiful, now terrifying",
+          "steady groove that can loop, no ending, no fade"
+        ],
+        "negative_local_styles": ["fade out", "ending", "triumphant", "major key"],
+        "duration_ms": 44444,
+        "lines": []
+      },
+      {
+        "section_name": "ultimate",
+        "positive_local_styles": [
+          "a violent storm of cherry blossom petals",
+          "swirling string and koto runs spinning around the motif",
+          "explosive orchestral crescendos and taiko barrages",
+          "solo violin soars with the motif fortissimo above the storm",
+          "same 108 BPM, sustained peak that can loop, no ending"
+        ],
+        "negative_local_styles": ["fade out", "ending", "quiet", "electronic"],
+        "duration_ms": 35556,
+        "lines": []
+      },
+      {
+        "section_name": "defeat",
+        "positive_local_styles": [
+          "the storm stills: the last petals fall",
+          "solo koto plays the motif one final time, slowly",
+          "solo violin answers, tender and sorrowful",
+          "soft sustained strings, no drums",
+          "ends in silence"
+        ],
+        "negative_local_styles": ["drums", "fast", "triumphant", "loud"],
+        "duration_ms": 28889,
+        "lines": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "bpm": 92.213,
+  "beat": 0.6507,
+  "first_downbeat": 23.509,
+  "gain_db": -3.32,
+  "limiter_max_reduction_db": 0.0,
+  "sections": {
+    "intro": {
+      "start": 0.0,
+      "end": 22.0,
+      "rms_db": -29.6,
+      "seconds": 22.0
+    },
+    "combat": {
+      "seam": "top<-post",
+      "start": 23.509,
+      "end": 62.635,
+      "bars": 15.03,
+      "seam_similarity": 0.885,
+      "wrap_step_db": 2.3,
+      "rms_db": -18.9,
+      "seconds": 39.13
+    },
+    "intense": {
+      "seam": "top<-post",
+      "start": 62.635,
+      "end": 101.771,
+      "bars": 15.04,
+      "seam_similarity": 0.878,
+      "wrap_step_db": 2.3,
+      "rms_db": -16.9,
+      "seconds": 39.14
+    },
+    "dialogue": {
+      "spans": [
+        [
+          106.2,
+          116.5
+        ],
+        [
+          2.0,
+          18.0
+        ]
+      ],
+      "seconds": 25.0,
+      "rms_db": -29.6
+    },
+    "defeat": {
+      "start": 104.384,
+      "end": 120.0,
+      "rms_db": -26.6,
+      "seconds": 15.62
+    }
+  }
+}

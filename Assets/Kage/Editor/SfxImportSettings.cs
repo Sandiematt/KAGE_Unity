@@ -17,11 +17,14 @@ namespace KageEditor
         const string Folder = "Assets/Kage/Resources/Audio/SFX/";
         /// <summary>The voiced story and fight lines (StoryVoice.cs, Tools/voice/finish.py): mono Vorbis, kept compressed in memory.</summary>
         const string VoiceFolder = "Assets/Kage/Resources/Audio/Voice/";
+        /// <summary>The bosses' adaptive scores (BossMusic.cs, Tools/music): stereo Vorbis, kept compressed in memory and loaded in the background.</summary>
+        const string MusicFolder = "Assets/Kage/Resources/Audio/Music/";
 
         void OnPreprocessAudio()
         {
             string path = assetPath.Replace('\\', '/');
             if (path.StartsWith(VoiceFolder)) { Voice((AudioImporter)assetImporter); return; }
+            if (path.StartsWith(MusicFolder)) { Music((AudioImporter)assetImporter); return; }
             if (!path.StartsWith(Folder)) return;
             var importer = (AudioImporter)assetImporter;
             importer.forceToMono = true;
@@ -42,6 +45,24 @@ namespace KageEditor
                 s.loadType = AudioClipLoadType.DecompressOnLoad;
                 s.compressionFormat = AudioCompressionFormat.PCM;
             }
+            importer.defaultSampleSettings = s;
+        }
+
+        /// <summary>
+        /// A score's section: stereo, Vorbis at quality 0.8, compressed in memory rather than streamed, so a loop wraps without a gap and a
+        /// section starts on its beat (<see cref="AudioSource.PlayScheduled"/>); its data loads in the background when the fight is built.
+        /// </summary>
+        static void Music(AudioImporter importer)
+        {
+            importer.forceToMono = false;
+            importer.loadInBackground = true;
+            importer.ambisonic = false;
+            var s = importer.defaultSampleSettings;
+            s.preloadAudioData = true;
+            s.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+            s.loadType = AudioClipLoadType.CompressedInMemory;
+            s.compressionFormat = AudioCompressionFormat.Vorbis;
+            s.quality = 0.8f;
             importer.defaultSampleSettings = s;
         }
 

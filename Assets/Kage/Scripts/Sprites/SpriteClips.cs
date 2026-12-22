@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Kage.CombatLab
+{
+    /// <summary>
+    /// The clip IDs of every sprite fighter rendered by Tools/kage_combat (contract.py there holds the same lists).
+    /// Any other clip is an attack. Its ID is the ID of the game move it was made for, and its
+    /// <see cref="SpriteClip.moves"/> name more moves that could show the same picture.
+    /// </summary>
+    public static class SpriteClips
+    {
+        public const string Idle = "Idle", Walk = "Walk", Run = "Run", Block = "Block", HitRecoil = "HitRecoil", Death = "Death";
+        public static readonly string[] Required = { Idle, Walk, Run, Block, HitRecoil, Death };
+        /// <summary>Clips a fighter may have that are not attacks.</summary>
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "Parry", "PowerUp" };
+        public static bool IsAttack(string id) => Array.IndexOf(Required, id) < 0 && Array.IndexOf(Optional, id) < 0;
+
+        /// <summary>Kage's drawn size (characters/kage.py). Every manifest gives its fighter's size on the same scale.</summary>
+        public const float KageSize = 1.07f;
+
+        /// <summary>What breaks the contract: missing clips, attacks with no strike, a move shown by two clips.</summary>
+        public static List<string> Problems(SpriteManifest library)
+        {
+            var found = new List<string>();
+            var ids = new Dictionary<string, SpriteClip>();
+            foreach (var clip in library.clips) ids[clip.id] = clip;
+            foreach (string id in Required) if (!ids.ContainsKey(id)) found.Add(id + " is missing");
+            foreach (string id in new[] { Idle, Walk, Run }) if (ids.TryGetValue(id, out var c) && !c.loop) found.Add(id + " must loop");
+            var shown = new Dictionary<string, string>();
+            foreach (var clip in library.clips)
+            {
+                bool attack = IsAttack(clip.id);
+                if (attack && (clip.strikes == null || clip.strikes.Length == 0)) found.Add(clip.id + " is an attack without a strike");
+                if (clip.travel == null || clip.travel.Length != clip.drawings.Length) found.Add(clip.id + " needs its travel by drawing");
+                var moves = new List<string>(clip.moves ?? Array.Empty<string>());
+                if (attack) moves.Add(clip.id);
+                foreach (string move in moves)
+                    if (!shown.TryAdd(move, clip.id)) found.Add($"{move} is on both {shown[move]} and {clip.id}");
+            }
+            if (library.size <= 0) found.Add("size is missing");
+            return found;
+        }
+    }
+
+    [Serializable] public class SpriteExposure
+    {
+        /// <summary>Cell coordinates from the bottom left, 0 to 1.</summary>
+        public float[] Blade_Hilt, Blade_Tip, contact, pivot;
+    }
+
+    /// <summary>One picture on the clip's sheet, with its own anchors.</summary>
+    [Serializable] public class SpriteDrawing : SpriteExposure
+    {
+        /// <summary>x, y, width and height in pixels from the sheet's bottom left.</summary>
+        public int[] rect;
+        /// <summary>The feet inside rect, 0 to 1. They may lie outside it.</summary>
+        public float[] anchor;
+    }
+
+    [Serializable] public class SpriteClip
+    {
+        /// <summary>attackType: slash, thrust, low, spin, kick, palm, burst or none. weapon: drawn or sheathed.</summary>
+        public string id, fileName, attackType, weapon;
+        /// <summary>cancelFrame is the first exposure the next move may interrupt.</summary>
+        public int cellWidth, cellHeight, frameCount, fps, activeStartFrame, activeEndFrame, cancelFrame;
+        /// <summary>Exposures that start a new stroke. Each is live for that exposure and the next.</summary>
+        public int[] strikes;
+        public bool loop;
+        public float[] pivotNormalized;
+        /// <summary>Exposures time the fight at fps.</summary>
+        public SpriteExposure[] frames;
+        /// <summary>Forward travel of the source's hips by each drawing, and over one loop, in sprite units.</summary>
+        public float[] travel;
+        public float stride;
+        /// <summary>Game move IDs that could show this clip besides its own.</summary>
+        public string[] moves;
+        /// <summary>
+        /// The pictures shown over the clip as indices into images: 45 a second for Kage, 24 for a foe's idle, steps and
+        /// falls, one per exposure where a clip is stepped.
+        /// </summary>
+        public int[] drawings;
+        public SpriteDrawing[] images;
+        [NonSerialized] public Sprite[] sprites;
+
+        /// <summary>A blow of the body, from pivot to contact: a hand or foot strikes, whatever the other hand holds.</summary>
+        public bool Unarmed => attackType is "kick" or "palm" or "burst" or "unarmed";
+
+        /// <summary>The place in drawings at a time counted in exposures.</summary>
+        public int Slot(float exposure) =>
+            Mathf.Clamp((int)(exposure * drawings.Length / frameCount + .001f), 0, drawings.Length - 1);
+        /// <summary>The picture at a time counted in exposures.</summary>
+        public int At(float exposure) => drawings[Slot(exposure)];
+        public bool Live(int frame)
+        {
+            foreach (int strike in strikes)
+                if (frame == strike || frame == strike + 1) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// The time in exposures that matches a frame of a game move, so the drawn blow and the move's hit windows
+        /// cannot drift apart. The windup fills the exposures before the first strike, each window (from and to
+        /// included, as <see cref="Fighter"/> counts it) shows a strike's live exposures and the recovery fills the rest.
+        /// Windows that overlap are one. With more windows than strikes, the closest ones are joined. With more strikes
+        /// than windows, the last window plays all that are left.
+        /// </summary>
+        public float Exposure(MoveDef move, float frame)
+        {
+            // Just under the end, and just under a strike: far enough that Slot never rounds up into it.
+            const float Short = .01f;
+            float last = frameCount - Short;
+            frame = Mathf.Max(0, frame);
+            if (move.hits.Count == 0 || strikes == null || strikes.Length == 0)
+                return Mathf.Min(last, frame * frameCount / Mathf.Max(1, move.total));
+
+            // The windows in order, x to y.
+            Span<Vector2Int> spans = stackalloc Vector2Int[move.hits.Count];
+            int count = 0;
+            foreach (var hit in move.hits)
+            {
+                int i = count++;
+                for (; i > 0 && spans[i - 1].x > hit.from; i--) spans[i] = spans[i - 1];
+                spans[i] = new Vector2Int(hit.from, Mathf.Max(hit.from, hit.to));
+            }
+            int kept = 1;
+            for (int i = 1; i < count; i++)
+                if (spans[i].x > spans[kept - 1].y) spans[kept++] = spans[i];
+                else spans[kept - 1].y = Mathf.Max(spans[kept - 1].y, spans[i].y);
+            for (count = kept; count > strikes.Length; count--)
+            {
+                int near = 0;
+                for (int i = 1; i < count - 1; i++)
+                    if (spans[i + 1].x - spans[i].y < spans[near + 1].x - spans[near].y) near = i;
+                spans[near].y = spans[near + 1].y;
+                for (int i = near + 1; i < count - 1; i++) spans[i] = spans[i + 1];
+            }
+
+            float start = 0, at = 0; // The frame and exposure the last window left off at.
+            for (int i = 0; i < count; i++)
+            {
+                int from = spans[i].x, to = spans[i].y, first = strikes[i], end = i == count - 1 ? strikes.Length - 1 : i;
+                if (frame < from)
+                    return Mathf.Max(0, Mathf.Min(Mathf.Lerp(at, first, (frame - start) / (from - start)), first - Short));
+                int live = 0;
+                for (int s = i; s <= end; s++) live += LiveExposures(s);
+                if (frame < to + 1)
+                {
+                    float into = (frame - from) / (to + 1 - from) * live;
+                    for (int s = i; s <= end; s++)
+                    {
+                        if (into < LiveExposures(s)) return Mathf.Min(last, strikes[s] + into);
+                        into -= LiveExposures(s);
+                    }
+                }
+                start = to + 1;
+                at = strikes[end] + LiveExposures(end);
+            }
+            float done = move.total > start ? (frame - start) / (move.total - start) : 1;
+            return Mathf.Min(last, Mathf.Lerp(at, frameCount, done));
+        }
+
+        // Two, or fewer where the next strike or the end of the clip comes first.
+        int LiveExposures(int s) =>
+            Mathf.Clamp((s + 1 < strikes.Length ? strikes[s + 1] : frameCount) - strikes[s], 0, 2);
+    }
+
+    /// <summary>The manifest. character is the game character he is drawn after. Nothing in the game reads it.</summary>
+    [Serializable] public class SpriteManifest
+    {
+        public string id, character;
+        public float size;
+        public SpriteClip[] clips;
+    }
+}

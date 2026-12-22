@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace Kage.CombatLab.Editor
+{
+    /// <summary>Points Prototype.unity at the current strips and builds its HUD. Safe to run again.</summary>
+    public static class CombatSceneSetup
+    {
+        const string Scene = "Assets/Scenes/Prototype.unity", Root = "Combat HUD";
+        static readonly Color Ink = new(.055f, .05f, .077f, .94f), Cream = new(1, .933f, .79f),
+            Crimson = new(.76f, .16f, .15f), Bright = new(.94f, .38f, .35f), Gold = new(1, .78f, .35f);
+        static Font font;
+
+        [MenuItem("Kage/Combat Lab/Wire Prototype Scene")]
+        static void Menu() => Apply();
+
+        public static string Apply()
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Stop Play mode before wiring the combat scene.");
+            if (scene.path != Scene) throw new InvalidOperationException("Open " + Scene + " first.");
+            var roots = scene.GetRootGameObjects();
+            var arena = roots.Select(r => r.GetComponentInChildren<CombatArena>(true)).FirstOrDefault(a => a)
+                ?? throw new InvalidOperationException("No CombatArena in the scene.");
+            var canvas = roots.FirstOrDefault(r => r.name == "Training HUD")
+                ?? throw new InvalidOperationException("No Training HUD canvas in the scene.");
+
+            // Everything is loaded and checked before the scene changes.
+            var timing = AssetDatabase.LoadAssetAtPath<TextAsset>(CombatImport.Strips + "kage_combat_anims.json")
+                ?? throw new FileNotFoundException(CombatImport.Strips + "kage_combat_anims.json");
+            var clips = JsonUtility.FromJson<CombatLibrary>(timing.text).clips;
+            var sprites = clips.SelectMany(Slices).ToArray();
+
+            var title = canvas.GetComponentInChildren<Text>(true);
+            font = title ? title.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // The old key row and top-right readout are replaced by the new HUD.
+            foreach (var old in canvas.transform.Cast<Transform>()
+                         .Where(t => t.name is "Commands" or "Last strike" or Root).ToArray())
+                Object.DestroyImmediate(old.gameObject);
+            if (!canvas.TryGetComponent(out CombatHud hud)) hud = canvas.AddComponent<CombatHud>();
+            // Fit both sides, so the move list stays above the fighters in a wide, short window.
+            if (canvas.TryGetComponent(out CanvasScaler scaler)) scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            Build(canvas.transform, hud);
+
+            arena.timing = timing;
+            arena.sprites = sprites;
+            arena.hud = hud;
+            // Edit mode shows the resting pose.
+            arena.player.sprite = sprites.First(x => x.name == "Idle_00");
+            EditorUtility.SetDirty(arena.player);
+            EditorUtility.SetDirty(arena);
+            EditorUtility.SetDirty(hud);
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + Scene);
+            string summary = $"Combat scene wired: {clips.Length} clips, {sprites.Length} sprites, {hud.rows.Length} move rows, saved.";
+            Debug.Log(summary);
+            return summary;
+        }
+
+        static Sprite[] Slices(CombatClip clip)
+        {
+            string path = CombatImport.Strips + (string.IsNullOrEmpty(clip.fileName) ? clip.id + ".png" : clip.fileName);
+            var found = Load(path);
+            // A strip imported before the current import rules is imported once more.
+            if (AssetImporter.GetAtPath(path) is TextureImporter importer &&
+                (importer.textureCompression != TextureImporterCompression.CompressedHQ || Wrong(found, clip) != null))
+            {
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+                found = Load(path);
+            }
+            if (Wrong(found, clip) is string problem) throw new InvalidDataException(path + ": " + problem);
+            return Enumerable.Range(0, clip.frameCount).Select(i => found[$"{clip.id}_{i:D2}"]).ToArray();
+        }
+
+        static Dictionary<string, Sprite> Load(string path) =>
+            AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(s => s.name);
+
+        static string Wrong(Dictionary<string, Sprite> found, CombatClip clip)
+        {
+            for (int i = 0; i < clip.frameCount; i++)
+            {
+                string name = $"{clip.id}_{i:D2}";
+                if (!found.TryGetValue(name, out var sprite)) return "missing slice " + name;
+                if (clip.cellWidth > 0 && Mathf.RoundToInt(sprite.rect.width) != clip.cellWidth)
+                    return $"{name} is {sprite.rect.width}px wide, the timing file says {clip.cellWidth}px";
+            }
+            return null;
+        }
+
+        // Positions are in the canvas's 1280x720 reference units. The canvas is never smaller than that.
+        static void Build(Transform canvas, CombatHud hud)
+        {
+            var root = Box(canvas, Root, Vector2.zero, Vector2.zero, Vector2.zero);
+            root.anchorMax = Vector2.one;
+
+            var bar = Box(root, "Bar", new(.5f, 0), new(0, 14), new(1208, 40));
+            Fill(bar, Ink);
+            Fill(Box(bar, "Edge", new(.5f, 1), Vector2.zero, new(1208, 2)), Crimson);
+            Fill(Box(bar, "Accent", new(0, .5f), Vector2.zero, new(5, 40)), Crimson);
+            hud.moveName = Label(Box(bar, "Move name", new(0, .5f), new(20, 0), new(460, 32)), "READY", 18, Cream, TextAnchor.MiddleLeft);
+            hud.hits = Label(Box(bar, "Hits", new(.5f, .5f), Vector2.zero, new(220, 32)), "000 HITS", 18, Cream);
+            var chip = Box(bar, "F1 chip", new(1, .5f), new(-10, -1), new(100, 26));
+            Fill(chip, Crimson);
+            Label(Box(chip, "Text", new(.5f, .5f), Vector2.zero, chip.sizeDelta), "F1  MOVES", 13, Color.white);
+
+            // Right pivot, so the pop grows away from the screen edge.
+            hud.combo = Label(Box(root, "Combo", Vector2.one, new(-32, -43), new(300, 44), new(1, .5f)), "", 28, Gold, TextAnchor.MiddleRight);
+            Shade(hud.combo);
+
+            // Three columns above the fighters' heads: movement and training, sword, kicks and hands.
+            var panel = Box(root, "Moves", new(.5f, 1), new(0, -12), new(732, 218));
+            Fill(panel, new Color(Ink.r, Ink.g, Ink.b, .88f));
+            Fill(Box(panel, "Edge", new(.5f, 1), Vector2.zero, new(732, 2)), Crimson);
+            var next = new float[3];
+            string group = null;
+            hud.rows = new Image[CombatHud.Moves.Length];
+            for (int i = 0; i < hud.rows.Length; i++)
+            {
+                var move = CombatHud.Moves[i];
+                int column = move.group == "Sword" ? 1 : move.group is "Kicks" or "Hands" ? 2 : 0;
+                float x = 14 + column * 236;
+                if (move.group != group)
+                {
+                    group = move.group;
+                    if (next[column] > 0) next[column] += 8;
+                    var head = Box(panel, group, new(0, 1), new(x, -8 - next[column]), new(232, 20));
+                    Label(head, group.ToUpperInvariant(), 13, Bright, TextAnchor.MiddleLeft);
+                    Fill(Box(head, "Rule", new(.5f, 0), Vector2.zero, new(232, 1)), Crimson);
+                    next[column] += 20;
+                }
+                var row = Box(panel, move.name, new(0, 1), new(x, -8 - next[column]), new(232, 19));
+                next[column] += 19;
+                hud.rows[i] = Fill(row, Crimson);
+                hud.rows[i].enabled = false;
+                var key = Box(row, "Key", new(0, .5f), new(2, 0), new(90, 16));
+                Fill(key, Cream);
+                Label(Box(key, "Text", new(.5f, .5f), Vector2.zero, key.sizeDelta), move.key, 11, Ink);
+                Label(Box(row, "Name", new(0, .5f), new(98, 0), new(134, 19)), move.name, 13, Cream, TextAnchor.MiddleLeft);
+            }
+            panel.gameObject.SetActive(false);
+            hud.moves = panel.gameObject;
+
+            // On the deck under the fighters, so it covers neither them nor the move list.
+            hud.note = Label(Box(root, "Note", new(.5f, 0), new(0, 68), new(500, 34), new(.5f, 0)), "", 24, Cream);
+            Shade(hud.note);
+        }
+
+        /// <summary>anchor is also the pivot unless one is given.</summary>
+        static RectTransform Box(Transform parent, string name, Vector2 anchor, Vector2 position, Vector2 size, Vector2? pivot = null)
+        {
+            var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            rect.gameObject.layer = parent.gameObject.layer;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.pivot = pivot ?? anchor;
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+            return rect;
+        }
+
+        static Image Fill(RectTransform rect, Color color)
+        {
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        static Text Label(RectTransform rect, string value, int size, Color color, TextAnchor align = TextAnchor.MiddleCenter)
+        {
+            var text = rect.gameObject.AddComponent<Text>();
+            text.font = font;
+            text.fontSize = size;
+            text.fontStyle = FontStyle.Bold;
+            text.color = color;
+            text.alignment = align;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.raycastTarget = false;
+            text.text = value;
+            return text;
+        }
+
+        static void Shade(Text text)
+        {
+            var outline = text.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(.075f, .041f, .04f, .98f);
+            outline.effectDistance = new Vector2(1.4f, -1.4f);
+        }
+    }
+}

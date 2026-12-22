@@ -1,0 +1,469 @@
+"""Soft parts any costume can wear: kosode, sleeves, sash, hakama, split robe, scarf tails, ponytails and hair.
+
+Kage's whole costume is made of these (dynamics.py). An armoured character mixes them with the plates of
+parts.py through the 'soft', 'tails' and 'locks' fields that wardrobe.py explains. Millimetres.
+"""
+import math
+from mathutils import Vector as V
+from costume import X, Y, Z, Costume, grow, interp, lens, rounded, sample, smooth
+
+
+def lock_weights(p, locks, soft=14):
+    """How far each lock carries a design point: 0 at its root, 1 at its tip, fading off its sides."""
+    out = []
+    for (rx,ry),(tx,ty),half in locks:
+        ax, ay = tx-rx, ty-ry
+        size = math.hypot(ax,ay)
+        t = ((p[0]-rx)*ax+(p[1]-ry)*ay)/size**2
+        off = abs((p[0]-rx)*ay-(p[1]-ry)*ax)/size
+        side = min(1,max(0,2-off/(half*max(0,1.1-t)+soft)))
+        out.append(min(1.05,max(0,t))**1.6*side)
+    total = sum(out)
+    return [w/max(1,total) for w in out]
+
+
+# Paints the soft parts use, sampled from Kage's design. A character overrides or dyes what it wants.
+SOFT_PAINT = dict(
+    seam=(4,3,3), face=(12,11,12), gi=(31,28,29), gidark=(20,18,19), gilight=(46,42,43), skinny=(17,16,17),
+    hak=(36,32,32), hakdark=(25,22,22), crimson=(176,17,35), scarlet=(204,27,43), wine=(122,9,24), deep=(82,5,16),
+    rim=(206,24,42), rimdark=(150,13,30), trim=(212,32,44), silver=(196,202,212), white=(255,255,255))
+
+# Tail fields. at: mm behind and above the root, in the bone frame named by frame. links and step: how many
+# chain links and the length of each. droop, sag, curl: how steeply it hangs at the root, along it and at the
+# tip (0 streams straight back, 2 falls nearly straight). wave: how much it ripples. lift: how far speed
+# raises it. force: steady push back and pull down. widths: links+1 half widths, root to tip. Even cloth that
+# narrows to a point: a bulge in the middle reads as a paddle. paint: lit half, shaded half.
+KAGE_SCARF = [
+    dict(name=f'Scarf tail {j}', frame='Spine2', at=(3.2,.7-j*1.3), links=12, step=3.95-j*.75, phase=j*.5,
+         droop=.10, sag=.20, curl=.42*j, wave=.52, lift=.3, force=(.3,.07), stiff=.24, drag=.76, depth=-8.6+j*.5,
+         widths=([1.5,1.8,2.1,2.35,2.5,2.55,2.5,2.4,2.2,1.9,1.45,.85,.03],
+                 [1.4,1.6,1.85,2.05,2.2,2.25,2.2,2.1,1.9,1.6,1.2,.7,.03])[j],
+         paint=(('scarlet','crimson'),('crimson','wine'))[j]) for j in range(2)]
+
+
+class SoftParts(Costume):
+    """Paint names used here: gi gidark gilight (cloth), trim (bands), crimson scarlet wine deep (sash and
+    tails), hak hakdark (hakama), skinny (gloves), face. dye maps them to a character's own paints.
+    """
+    coat_length = 31.5      # arc of each robe edge from the belt to the hem, mm
+    whorls = False          # the two spirals above Kage's hem
+
+    def torso(self):
+        hips, low, mid, high = (self.frame(n) for n in ('Hips','Spine','Spine1','Spine2'))
+        a, b, c, d, neck = (self.position(n) for n in ('Hips','Spine','Spine1','Spine2','Neck'))
+        # Centre, frame, half width, front, back. The third ring blouses over the sash.
+        stack = [(a+hips@V((0,0,1.5)),hips,6.6,5.3,5.6), (a.lerp(b,.8),low,7.8,6.6,6.6),
+                 (c,mid,7.1,6.0,6.0), (d,high,7.8,6.9,6.7), (d.lerp(neck,.55),high,7.8,5.9,6.3),
+                 (d.lerp(neck,.86),high,5.8,4.0,4.9), (neck.copy(),high,3.4,2.4,2.8)]
+        def at(k, angle, lift=0):
+            i = min(len(stack)-2,int(k))
+            f = k-i
+            (p,q,w,fr,bk),(p2,q2,w2,fr2,bk2) = stack[i], stack[i+1]
+            w, fr, bk = w+(w2-w)*f, fr+(fr2-fr)*f, bk+(bk2-bk)*f
+            c = math.cos(angle)
+            off = V(((w+lift)*math.sin(angle), -((fr if c>0 else bk)+lift)*c, 0))
+            return p.lerp(p2,f)+q.slerp(q2,f)@off
+        n = 24
+        def thin(p, k):
+            p.x = stack[int(k)][0].x+(p.x-stack[int(k)][0].x)*.6
+            return p
+        rings = [[thin(at(k,math.tau*j/n),k) for j in range(n)] for k in range(len(stack))]
+        def tone(i,j):
+            deg = (j+.5)*360/n
+            return 'gidark' if 150<deg<250 else 'gi'
+        self.loft('Gi','Hips',rings,tone,.55)
+        # A V overlap that reads head on, and seams for the side and back views.
+        for label,path,width,edge in (
+                ('Under lapel',[(5.4,40),(4.4,28),(3.2,16),(2.4,6),(1.7,-2),(1.1,-8)],1.0,'gilight'),
+                ('Lapel',[(5.3,-66),(4.6,-60),(3.8,-54),(2.9,-49),(2,-46),(1,-45),(.2,-45)],1.5,'trim'),
+                ('Front edge',[(5.2,-30),(4.4,-24),(3.4,-20),(2.4,-19),(1.4,-19),(.2,-20)],1.9,'trim'),
+                ('Side seam',[(4.6,-104),(3.2,-100),(2,-98),(1,-102),(.1,-106)],.35,'seam'),
+                ('Back seam',[(5.6,180),(4,180),(2.5,180),(1,180),(.1,180)],.35,'seam')):
+            verts, faces, colors = [], [], []
+            for i,(k,deg) in enumerate(path):
+                angle = math.radians(deg)
+                verts += [thin(at(k,angle+s*width/11,1.0 if edge=='trim' else .3),k) for s in (-1,-.45,.55,1)]
+                if i:
+                    for j,paint in enumerate(('seam',edge,'seam')):
+                        v = (i-1)*4+j
+                        faces.append((v,v+1,v+5,v+4))
+                        colors.append(paint)
+            self.surface(label,'Hips',verts,faces,colors)
+        # Cloth folds, drawn on whichever side faces the camera.
+        near = min(a.x,d.x)-6.2
+        up, ahead = self.plane('Spine1')
+        def point(base, f, h):
+            p = base+ahead*f+up*h
+            return (p.y,p.z)
+        waist = a.lerp(b,.8)
+        for k,(base,p0,p1,p2,w) in enumerate((
+                (c,(-3.4,1.6),(-1.6,-1.4),(1.6,-3.0),.42), (d,(-4.0,.4),(-2.8,-2.4),(-.6,-4.4),.36),
+                (waist,(-4.2,-.2),(-1.0,-1.7),(2.8,-.5),.38))):
+            self.flat('Fold '+str(k),'Hips',lens(point(base,*p0),point(base,*p1),point(base,*p2),w),near,'gilight')
+
+    def neck(self):
+        a, b = self.position('Neck'), self.position('Head')+Z*3
+        ring = [math.tau*j/12 for j in range(12)]
+        self.loft('Neck','Hips',self.tube([a,b],[(0,2.3),(1,2.1)],ring,steps=3),lambda i,j:'face',0)
+
+    def fist(self, side, wrist):
+        """A closed glove in one piece, so no sliver of paper shows between fingers."""
+        turn = self.rig.matrix_world.to_3x3()
+        along = (turn@self.bone(side+'Hand').vector).normalized()
+        across = X.cross(along)
+        across = across.normalized() if across.length>.3 else Z.cross(along).normalized()
+        deep = along.cross(across)
+        ring = [math.tau*j/14 for j in range(14)]
+        def part(name, start, axis, shape, line):
+            rings = [[start+axis*t+(across*math.cos(a)*w+deep*math.sin(a)*w*.85) for a in ring]
+                     for t,w in shape]
+            self.loft(side+name,'Hips',rings,lambda i,j:'skinny',line)
+        part(' fist',wrist,along,[(-.3,1.3),(.8,1.75),(2.0,2.15),(3.2,2.15),(4.2,1.75),(4.8,.9)],.55)
+        part(' thumb',wrist+along*1.3-across*1.5-deep*.6,(along*.8-across*.35).normalized(),
+             [(0,.8),(.8,1.0),(1.8,.85),(2.5,.45)],.4)
+
+    def arm(self, side):
+        s, e, w = (self.position(side+n) for n in ('Arm','ForeArm','Hand'))
+        ring = [math.tau*j/16 for j in range(16)]
+        seam = lambda deg: (lambda j: abs((j+.5)*22.5-deg)<12)
+        under = seam(300)
+        # Black under sleeve and glove cuff.
+        self.loft(side+' forearm','Hips',self.tube([s.lerp(e,.5),e,w],
+                  [(0,2.3),(.35,2.2),(.5,2.05),(.7,2.05),(1,1.35)],ring),lambda i,j:'skinny',.55)
+        # The coat sleeve runs past the elbow and ends in a crimson band.
+        self.loft(side+' lower sleeve','Hips',self.tube([s,e,w],
+                  [(.36,2.9),(.5,3.0),(.62,3.0),(.72,3.05)],ring),lambda i,j:'gidark' if under(j) else 'gi',.55)
+        self.loft(side+' cuff','Hips',self.tube([e,w],[(.38,3.1),(.48,3.15)],ring,steps=2),lambda i,j:'trim',.5)
+        # The dark mouth keeps the band a thin rim when the arm points at the camera.
+        self.loft(side+' sleeve mouth','Hips',self.tube([e,w],[(.36,2.6),(.53,2.6)],ring,steps=2),lambda i,j:'gidark',.3)
+        self.loft(side+' wrist','Hips',self.tube([e,w],[(.8,1.75),(1.03,1.7)],ring,steps=3),
+                  lambda i,j:'gidark',.45)
+        self.fist(side,w)
+        # Upper sleeve, down to the elbow.
+        self.loft(side+' sleeve','Hips',self.tube([s,e],
+                  [(-.2,1.2),(-.08,2.7),(.12,3.15),(.45,3.3),(.7,3.3),(.95,3.1),(1.04,2.8)],ring),
+                  lambda i,j:'gidark' if under(j) else 'gi',.58)
+
+    def trousers(self, side, hip, knee, cuff, x):
+        """One slim leg, seen through the splits of the coat."""
+        h, k, c = (V((0,p.y,p.z)) for p in (hip,knee,cuff))
+        thigh, shin = k-h, c-k
+        if shin.length<.5:
+            shin = V((0,0,-.5))
+        length = thigh.length+shin.length
+        # A leg that reaches toward the camera must not turn into a pumpkin.
+        full = min(4.7, 2.6+length*.13)
+        raised = min(1,max(0,(c.z-h.z+14)/10))
+        top, joint = 4.3*(1-.12*raised), min(4.6,full)*(1-.2*raised)
+        def side_of(axis):
+            d = axis.normalized() if axis.length>.3 else V((0,0,-1))
+            return V((0,-d.z,d.y)), abs(d.y)
+        def width(n, hang, s, w):
+            # Gravity: a level leg is bare along the top and the cloth bags underneath.
+            return w*(1-s*n.z*hang*.45)
+        def shape(start, axis, stations):
+            n, hang = side_of(axis)
+            edges = [[start+axis*t+n*s*width(n,hang,s,w) for t,w in stations] for s in (1,-1)]
+            return [(p.y,p.z) for p in edges[0]+edges[1][::-1]]
+        calf = [(0,joint),(.45,full*.95),(.74,full*.86),(.91,full*.74),(1,2.9)]
+        self.cut_cloth(side+' thigh',shape(h,thigh,[(-.04,top),(1,joint)]),x,'hak')
+        self.cut_cloth(side+' calf',shape(k,shin,calf),x,'hak')
+        hang = side_of(thigh)[1]
+        ball = []
+        for i in range(10):
+            a = math.tau*(i+.5)/10
+            r = joint*(1-math.sin(a)*hang*.3)
+            ball.append((k.y+math.cos(a)*r, k.z+math.sin(a)*r))
+        self.cut_cloth(side+' knee',ball,x,'hak')
+        # Long pleats from the waist to the gather: a fold shadow and its ink edge.
+        # A sharply bent knee creases the cloth, so each half then keeps its own.
+        upper = [(h,thigh,.1,top+(joint-top)*.1),(h,thigh,.96,joint)]
+        lower = [(k,shin,.45,full),(k,shin,.74,full*.9),(k,shin,.98,2.9)]
+        bent = thigh.normalized().dot(shin.normalized())<.7
+        runs = [upper,[(k,shin,.12,joint+(full-joint)*.3)]+lower] if bent else [upper+lower]
+        def pleat(run, f):
+            out = []
+            for start,axis,t,w in run:
+                n, hang = side_of(axis)
+                p = start+axis*t+n*f*width(n,hang,1 if f>0 else -1,w)
+                out.append((p.y,p.z))
+            return out
+        # A mesh keeps its point count, so each kind of run has parts of its own.
+        for name,ob in self.parts.items():
+            if name.startswith((side+' shade',side+' pleat')):
+                ob.hide_render = True
+        for r,run in enumerate(runs):
+            if sum(axis.length for _,axis,_,_ in run)/len(run)<5:
+                continue
+            for i,(f,wedge) in enumerate(((-.58,.2),(-.08,.17),(.44,.2))):
+                a, b, edge = pleat(run,f), pleat(run,f+wedge), pleat(run,f+.055)
+                tag = f'{r}{i}-{len(run)}'
+                self.flat(f'{side} shade {tag}','Hips',a+b[::-1],x-.15,'hakdark').hide_render = False
+                self.flat(f'{side} pleat {tag}','Hips',a+edge[::-1],x-.3,'seam').hide_render = False
+
+    def gather(self, side, cuff, foot, knee, depth, folded):
+        """The tied band that closes a leg round the calf, seen from any angle."""
+        axis = foot-cuff
+        axis.x = 0
+        if axis.length<2:
+            axis = cuff-knee
+            axis.x = 0
+        axis = axis.normalized() if axis.length>.3 else V((0,0,-1))
+        n = V((0,-axis.z,axis.y))
+        outline = [cuff+axis*t+n*w for t,w in ((-2.3,2.9),(.9,2.8),(1.6,2.4),(1.6,-2.4),(.9,-2.8),(-2.3,-2.9))]
+        self.cut_cloth(side+' gather',rounded([(p.y,p.z) for p in outline]),depth,'hakdark',.55)
+        # A leg tucked up to the belt keeps some trouser above its band, or the
+        # band floats on the sash like a loose block.
+        up = knee-cuff
+        up.x = 0
+        up = up.normalized() if up.length>.5 else -axis
+        m = V((0,-up.z,up.y))
+        bag = [cuff+up*t+m*w for t,w in ((.8,2.8),(2.6,4.0),(4.6,3.4),(4.6,-3.4),(2.6,-4.0),(.8,-2.8))]
+        for name in (side+' bag ink',side+' bag'):
+            if name in self.parts:
+                self.parts[name].hide_render = not folded
+        if folded:
+            self.cut_cloth(side+' bag',rounded([(p.y,p.z) for p in bag]),depth+.4,'hak',.55)
+        # Seen end on, the band is a disc: it hides the cut top of the shin.
+        flat = foot-cuff
+        flat.x = 0
+        size = 2.9 if flat.length<4 else 1.6
+        ring = [(cuff.y+size*math.cos(a), cuff.z+size*math.sin(a)) for a in (math.tau*i/12 for i in range(12))]
+        self.cut_cloth(side+' gather cap',ring,depth,'hakdark',.55)
+
+    def waist(self, hip):
+        up, ahead = self.plane('Hips')
+        half = [(1.8,4.9),(-1.5,5.5),(-4.5,4.9),(-7,2.6)]
+        outline = [(hip+ahead*w+up*z) for z,w in half]+[(hip-ahead*w+up*z) for z,w in half[::-1]]
+        self.cut_cloth('Hakama waist',[(p.y,p.z) for p in outline],hip.x-2.75,'hak')
+
+    def sash(self, hip):
+        """A flat crimson belt with a square silver buckle at the front."""
+        up, ahead = self.plane('Hips')
+        def yz(f, h):
+            p = hip+ahead*f+up*h
+            return (p.y,p.z)
+        x = hip.x-8.3
+        band = [(-6.3,-2.7),(-6.5,0),(-6.3,2.7),(-2,3.0),(3,2.9),(6.3,2.9),(6.6,0),(6.3,-2.8),(2,-3.0),(-3,-2.9)]
+        self.cut_cloth('Sash',[yz(*p) for p in band],x,'crimson',.55)
+        self.flat('Sash lit','Hips',[yz(*p) for p in ((-6.3,.3),(-2,.6),(3,.5),(6.4,.5),(6.2,2.3),(3,2.3),(-2,2.4),(-6.2,2.1))],
+                  x-.2,'scarlet')
+        for k,(a,b,c,w) in enumerate((((-6.4,.1),(0,.5),(6.5,.2),.26),((-6.2,-1.5),(-1,-2.1),(3,-1.6),.26))):
+            self.flat('Sash wrap '+str(k),'Hips',lens(yz(*a),yz(*b),yz(*c),w),x-.35,'deep')
+        def square(f, h, r, s):
+            return [yz(f-r,h-s),yz(f-r,h+s),yz(f+r,h+s),yz(f+r,h-s)]
+        self.cut_cloth('Buckle',square(4.2,0,2.25,2.75),x-.9,'white',.55)
+        self.flat('Buckle shade','Hips',[yz(1.95,-2.75),yz(1.95,-1.9),yz(5.6,-1.9),yz(5.6,2.75),yz(6.45,2.75),yz(6.45,-2.75)],
+                  x-1.0,'silver')
+        self.flat('Buckle ink','Hips',square(4.2,0,1.3,1.75),x-1.1,'seam')
+        self.flat('Buckle hole','Hips',square(4.2,0,.95,1.4),x-1.2,'scarlet')
+
+    def collar(self, neck, jaw):
+        up, ahead = self.plane('Spine2')
+        low = neck-up*2.2
+        lean = jaw-low
+        high = low+up*max(2.6,lean.dot(up))+ahead*lean.dot(ahead)
+        x = neck.x-8.5
+        def at(base, f, h):
+            p = base+ahead*f+up*h
+            return (p.y,p.z)
+        mid = low.lerp(high,.5)
+        # A close wrap: little wider than the neck, leaning with it.
+        outline = [at(low,-4.1,.5), at(low,-1.8,-.7), at(low,1.4,-1.5), at(low,3.7,-1.3), at(low,4.3,0),
+                   at(mid,3.7,-.1), at(high,3.5,-.3), at(high,3.1,.7), at(high,-.4,.9), at(high,-2.9,.8),
+                   at(high,-3.4,-.4), at(mid,-3.6,-.1)]
+        self.cut_cloth('Collar',rounded(outline),x,'scarlet',.55)
+        belly = [at(mid,-3.4,-.9), at(mid,0,-1.5), at(mid,3.6,-1.3), at(low,4.0,.1), at(low,3.4,-1.1), at(low,1.3,-1.3),
+                 at(low,-1.7,-.5), at(low,-3.8,.5)]
+        self.flat('Collar belly','Neck',belly,x-.15,'crimson')
+        for k,(a,b,c,w) in enumerate((
+                (at(high,-2.4,-.7),at(high,.3,-1.7),at(high,3.0,-1.0),.2),
+                (at(mid,-3.1,-.6),at(mid,0,-1.7),at(mid,3.2,-1.3),.24))):
+            self.flat('Collar fold '+str(k),'Neck',lens(a,b,c,w),x-.32,'deep')
+
+    def tail(self, spec, root, travel, bodies, frame, wind, speed, spin, draw):
+        """A long tail of cloth or hair on its own chain. The fields are listed over KAGE_SCARF."""
+        turn = self.frame(spec['frame'])
+        f, h = spec['at']
+        way = spec.get('way',1)      # -1 streams forward: the head has turned round
+        root = root+turn@V((0,f,h))
+        guide = [root]
+        n = spec['links']
+        for k in range(1,n+1):
+            t = k/n
+            wave = math.sin(frame*.32-6.4*t+spec['phase'])
+            dz = -spec['droop']-spec['sag']*t-spec['curl']*t*t+spec['wave']*wave*(.35+.65*t)+spec['lift']*speed+.18*spin
+            guide.append(guide[-1]+V((0,way,dz)).normalized()*spec['step'])
+        push, fall = spec['force']
+        path = self.solve(spec['name'],guide,V((0,(push+.1*wind)*way,.1*wind-fall)),spec['stiff'],spec['drag'],bodies,1.4)
+        if draw:
+            path = [V((spec['depth'],p.y-travel.y,p.z-travel.z)) for p in path]
+            path, widths = smooth(path), smooth(spec['widths'])
+            self.ribbon(spec['name'],'Neck',path,widths,*spec['paint'],spec.get('line',.6))
+
+    def drape(self, thigh, shin, root, front, split):
+        """Resting line of one coat edge, from the belt down, for the pose of its leg.
+
+        The edge on the side the leg swings to lies on the leg and falls from the knee.
+        The other hangs, and follows the leg only a little.
+        """
+        up, ahead = self.plane('Hips')
+        # Cloth hangs down, unless he is upside down in a roll: then it wraps the body.
+        down = (-up).lerp(-Z,min(1,max(0,(up.z+.1)/.7)))
+        down = down.normalized() if down.length>.2 else -up
+        fore = V((0,down.z,-down.y))
+        def angle(v):
+            return math.atan2(v.dot(fore),v.dot(down))
+        def heading(a):
+            return down*math.cos(a)+fore*math.sin(a)
+        for v in (thigh,shin):
+            v.x = 0
+        # A leg aimed at the camera has no useful angle in the picture.
+        one = angle(thigh)*min(1,thigh.length/9) if thigh.length>.3 else 0
+        two = angle(shin)*min(1,shin.length/9) if shin.length>.3 else 0
+        s = 1 if front else -1
+        n = 10
+        t = min(1,max(0,(s*one+.2)/.4))
+        t = t*t*(3-2*t)
+        # The cloth is cut full enough to fall past a raised knee.
+        step = (self.coat_length+7.5*t*min(1,abs(one)))/n
+        # On the leg: round the outside of the knee, then down.
+        # A straight leg carries the edge down in one line. A bent knee pushes it out.
+        crook = min(1,abs(one-two)/.9)
+        knee = thigh+heading(one+s*math.pi/2)*(4.7+.7*crook)+heading(one)*1.6*crook
+        rest = two*(.65 if s*two>0 else .12)*crook+(one*.75+two*.25)*(1-crook)+s*.05
+        first = knee-root
+        on, off, p, q = [V()], [V()], V(), V()
+        for i in range(n):
+            d = first.normalized() if (i+.5)*step<first.length else heading(rest)
+            p = p+d*step
+            on.append(p)
+            q = q+heading(one*(.42 if split else .16)*(1-.3*i/n)+s*(.03 if split else .09))*step
+            off.append(q)
+        return [a.lerp(b,t) for a,b in zip(off,on)]
+
+    def grounded(self, path, side, floor):
+        """Cloth that reaches the deck gathers there and trails a little way outward."""
+        out = [path[0]]
+        for a,b in zip(path,path[1:]):
+            length, p = (b-a).length, out[-1]+(b-a)
+            if p.z<floor:
+                length *= .4
+                drop = max(-length,min(length,floor-out[-1].z))
+                p = out[-1]+V((0,-side*math.sqrt(max(0,length**2-drop**2)),drop))
+            out.append(p)
+        # Equal steps again, for the chain.
+        run = [0.]
+        for a,b in zip(out,out[1:]):
+            run.append(run[-1]+(b-a).length)
+        even, i = [], 0
+        for k in range(len(out)):
+            want = run[-1]*k/(len(out)-1)
+            while i<len(out)-2 and run[i+1]<want:
+                i += 1
+            even.append(out[i].lerp(out[i+1],min(1,(want-run[i])/max(.001,run[i+1]-run[i]))))
+        return even
+
+    def coat(self, hip, travel, limbs, depth, near, frame, wind, speed, spin, solve, draw):
+        """The split skirt of the haori: one panel over each leg, simulated along both edges."""
+        up, ahead = self.plane('Hips')
+        for j,(top,knee,foot) in enumerate(limbs):
+            close = j==near
+            thigh, shin = knee-hip, foot-knee
+            lean = max(-1,min(1,math.atan2(-thigh.y,-thigh.z if thigh.z<-.1 else .1)/1.05))
+            # Where the panel is sewn to the belt. A leg that swings out takes its panel with it.
+            roots = (1.4+3.9*max(0,lean), -6.0) if close else (6.1, -.6+4.6*min(0,lean))
+            edges = []
+            for front,f in ((True,roots[0]),(False,roots[1])):
+                sewn = hip+ahead*f-up*1.6
+                sewn.x = 0
+                guide = self.drape(thigh.copy(),shin.copy(),sewn-V((0,hip.y,hip.z)),front,front==close)
+                guide = self.grounded([sewn+p for p in guide],1 if front else -1,1.2)
+                flap = math.sin(frame*.27+j*1.3+(0 if front else .8))
+                force = V((0,.05+.1*wind+.42*speed+.2*spin,-.12+.05*flap+.12*speed+.2*spin))
+                edges.append(solve(f'Coat {j}{int(front)}',guide,force,.3,.66,(),1.2,7))
+            if draw:
+                fore, aft = ([V((0,p.y-travel.y,max(1.2,p.z))) for p in smooth(e)] for e in edges)
+                self.panel(('Far','Near')[close],fore,aft,*depth[j],close)
+
+    def panel(self, name, fore, aft, x, low, close):
+        """Paint one coat panel. u runs from the split edge to the outer one, v from belt to hem.
+
+        Depth runs evenly from x at the belt to low at the hem, the same for every layer.
+        """
+        def deep(p, v, layer):
+            return V((x+(low-x)*v+layer,p.y,p.z))
+        split, outer = (fore,aft) if close else (aft,fore)
+        def at(u, v, drop=0):
+            a, b = sample(split,v), sample(outer,v)
+            p = a.lerp(b,u)
+            fall = ((a+b)*.5-(sample(split,max(0,v-.12))+sample(outer,max(0,v-.12)))*.5)
+            fall = fall.normalized() if fall.length>.2 else V((0,0,-1))
+            p = p+fall*(1.5*math.sin(math.pi*min(1,max(0,u)))*v*v+drop)
+            p.z = max(1.2,p.z)
+            return p
+        def wide(v):
+            return max(2.5,(sample(split,v)-sample(outer,v)).length)
+        rows = [i/16 for i in range(17)]
+        def grid(label, u0, u1, end, depth, paint, line=0):
+            # line grows the shape on every side, for the ink behind it.
+            cols, verts, faces = 8, [], []
+            for i,v in enumerate(rows):
+                for k in range(cols+1):
+                    u = u0-line/wide(v)+(u1-u0+2*line/wide(v))*k/cols
+                    p = at(u,v*end,line if i==16 else -line if i==0 else 0)
+                    verts.append(deep(p,v*end,depth))
+                    if i and k:
+                        b = i*(cols+1)+k
+                        faces.append((b-cols-2,b-cols-1,b,b-1))
+            self.surface(f'{name} {label}','Hips',verts,faces,[paint]*len(faces))
+        def line(label, left, right, layer, paint):
+            """A strip between two runs of (u, v)."""
+            self.strip(f'{name} {label}',*[[deep(at(u,v),v,layer) for u,v in run] for run in (left,right)],paint)
+        def along(label, inset, width, v0, v1, layer, paint, side=0):
+            """A line of constant width beside the split edge (side 0) or the outer one."""
+            vs = [v0+(v1-v0)*i/16 for i in range(17)]
+            line(label,*[[(1-mm/wide(v) if side else mm/wide(v), v) for v in vs] for mm in (inset,inset+width)],layer,paint)
+        ink = .6*self.ink
+        # A second layer shows past the split: the dark inner skirt with a fine wine edge.
+        tuck = -min(.3,4.6/wide(1))
+        grid('lining ink',tuck,.2,.955,.75,'seam',ink)
+        grid('lining',tuck,.2,.955,.6,'hakdark')
+        line('lining edge',*[[(tuck+mm/wide(v),v*.955) for v in rows] for mm in (.1,.55)],.48,'wine')
+        grid('ink',0,1,1,.32,'seam',ink)
+        grid('cloth',0,1,1,0,'gi')
+        # Long folds fan out from the belt: a shaded band beside a lit crease.
+        for k,(u,shade) in enumerate(((.36,.13),(.60,.12),(.82,.1))):
+            fan = [.05+.9*i/16 for i in range(17)]
+            line(f'fold {k}',[(u,v) for v in fan],[(u+shade*min(1,v*1.6),v) for v in fan],-.14,'gidark')
+            line(f'crease {k}',[(u,v) for v in fan],
+                 [(u-.34*math.sin(math.pi*i/16)/wide(v),v) for i,v in enumerate(fan)],-.26,'gilight')
+        base, high = 1-1.0/self.coat_length, 1-2.5/self.coat_length
+        band = 1.75 if close else 2.0
+        def level(v):
+            a, b = .45/wide(v), 1-1.15/wide(v)
+            return [(a+(b-a)*i/16,v) for i in range(17)]
+        line('hem',level(high),level(base),-.4,'trim')
+        along('trim',.45,band,0,base,-.4,'trim')
+        along('trim shade',.45+band*.72,band*.28,0,high,-.52,'crimson')
+        along('side trim',1.1,.5,.1,base,-.4,'rim',1)
+        if not self.whorls:
+            return
+        # Two small whorls above the hem, at the corners.
+        for k,u in enumerate((.36,.74)):
+            v = 1-6.2/self.coat_length
+            centre, right, below = at(u,v), at(u+.1,v)-at(u-.1,v), at(u,v+.05)-at(u,v-.05)
+            # They shrink away where the hem lies on the deck.
+            size = 1.95*min(1,wide(v)/11)*min(1,max(.01,(centre.z-1.6)/2.4))
+            right = right.normalized() if right.length>.05 else Y
+            below = below.normalized() if below.length>.05 else -Z
+            pts = [[],[]]
+            for i in range(33):
+                s = i/32
+                a = math.tau*1.45*s+(.4 if k else 2.2)
+                r, w = size*(.16+.84*s), size*.17*(.55+.45*math.sin(math.pi*min(1,s*1.15)))
+                for side,run in ((-1,pts[0]),(1,pts[1])):
+                    reach = math.sin(a)*(r+side*w)
+                    p = centre+right*(math.cos(a)*(1 if k else -1)*(r+side*w))+below*reach
+                    run.append(deep(p,v+reach/self.coat_length,-.6))
+            self.strip(f'{name} whorl {k}',*pts,'trim')

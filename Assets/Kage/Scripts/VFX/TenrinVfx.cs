@@ -24,6 +24,16 @@ namespace Kage
         readonly Ribbon back, front, stone, glint, wake;
         Vector2 centre, radii;
 
+        // One straight braid follows the blade and one per half-turn crosses the
+        // fighter plane. All share the imported mesh. Only the bend samples change.
+        const int HalfTurns = 10;
+        readonly MeshRenderer thread;
+        readonly MeshRenderer[] wraps = new MeshRenderer[HalfTurns];
+        readonly MaterialPropertyBlock silk = new();
+        readonly Vector4[] spine = new Vector4[WakeLength + 1];
+        static readonly int Spine = Shader.PropertyToID("_Spine");
+        static readonly int Weave = Shader.PropertyToID("_Weave");
+
         // The angular spacing is independent of display rate and of the speed of each revolution.
         const int Samples = 72;
         readonly Vector2[] path = new Vector2[Samples];
@@ -57,6 +67,20 @@ namespace Kage
             glint = new Ribbon("Yari light", caster.rig.Bone(B.Sword), MeshKit.Additive, Vfx.Order + 6);
             glint.renderer.transform.localRotation = Quaternion.Euler(0, 0, caster.def.bladeBindAngle);
             owner.meshes.Add(glint.mesh);
+
+            var braid = Resources.Load<Mesh>("Kage/YariThread");
+            var gold = Resources.Load<Material>("Kage/YariGold");
+            MeshRenderer Strand(string name, int order)
+            {
+                var r = MeshKit.MakeRenderer(name, root.transform, braid, gold, order);
+                // The vertex shader bends the unit mesh far outside its import bounds.
+                r.localBounds = new Bounds(new Vector3(2, 2, 2), new Vector3(12, 10, 6));
+                r.enabled = false;
+                return r;
+            }
+            thread = Strand("Yari thread", Vfx.Order + 5);
+            for (int i = 0; i < HalfTurns; i++)
+                wraps[i] = Strand("Sun binding", i % 2 == 0 ? Vfx.Order + 6 : 630);
         }
 
         public void Dispose()
@@ -165,6 +189,8 @@ namespace Kage
             glint.End();
             back.Begin();
             wake.Begin();
+            thread.enabled = false;
+            foreach (var wrap in wraps) wrap.enabled = false;
             if (age < 5) DrawWake(1 - Ramp(age, 0, 5));
             wake.End();
             front.Begin();
@@ -208,6 +234,15 @@ namespace Kage
         const int WakeLength = Samples / 2;
         readonly Vector2[] stroke = new Vector2[WakeLength + 2];
 
+        void Bend(MeshRenderer strand, int intervals, float light, float depth)
+        {
+            if (light <= .001f) return;
+            silk.SetVectorArray(Spine, spine);
+            silk.SetVector(Weave, new Vector4(intervals, sweep * 1.7f, light, depth));
+            strand.SetPropertyBlock(silk);
+            strand.enabled = true;
+        }
+
         void DrawWake(float alpha)
         {
             int count = Mathf.Min(WakeLength, lastSample + 1);
@@ -226,7 +261,7 @@ namespace Kage
                 stroke[i] = Vector2.Lerp(past, rimPoint, peel);
             }
 
-            // Draw a tapered white filament, its soft gold falloff, and two finer split ends.
+            // Fit the braid inside the amber glow and retain the fine split ends.
             for (int layer = -2; layer <= 2; layer++)
             {
                 wake.Break();
@@ -241,8 +276,8 @@ namespace Kage
                     float light = alpha * taper * Mathf.Clamp01(sweep * 1.8f);
                     if (layer == 0)
                     {
-                        var hot = Ivory.WithA(light);
-                        wake.Add(c - n * width, c + n * width, hot, hot);
+                        Vector2 radius = n * (width * 2.1f * alpha);
+                        spine[i] = new Vector4(c.x, c.y, radius.x, radius.y);
                     }
                     else if (Mathf.Abs(layer) == 1)
                     {
@@ -257,6 +292,7 @@ namespace Kage
                     }
                 }
             }
+            Bend(thread, count, alpha, 1);
             // Tiny fragments fly tangent to the arc the tip has just traced.
             for (int i = 2; i < count; i += 2)
             {
@@ -368,7 +404,7 @@ namespace Kage
             }
         }
 
-        // Split the turns at the silhouette tangents. Each half has a soft outside and a narrow white core.
+        // Split the turns at the silhouette tangents. Each half keeps the same amber fringe as the blade.
         void Helix(Vector2 p, float amount, float spread, float locked, float beat)
         {
             float turns = 2.6f + 1.43f * spread - 0.75f * locked;
@@ -376,7 +412,7 @@ namespace Kage
             float length = Mathf.PI * 2 * turns;
             float height = 1.27f + 0.5f * spread - 0.31f * locked;
             float width = 0.56f + 0.14f * spread - 0.16f * locked + 0.046f * beat;
-            for (int i = 0; i < 10; i++)
+            for (int i = 0; i < HalfTurns; i++)
             {
                 float start = i * Mathf.PI - Mathf.Repeat(phase, Tau);
                 if (start >= length || start + Mathf.PI < 0) continue;
@@ -388,7 +424,7 @@ namespace Kage
                     {
                         float a = j * Mathf.PI / 32;
                         float u = (start + a) / length;
-                        if (u < 0 || u > 1) continue;
+                        if (pass != 0 && (u < 0 || u > 1)) continue;
                         float pulse = 0.55f + 0.45f * Mathf.Sin(u * 39 - phase * 2);
                         float fade = amount * Mathf.Clamp01(Mathf.Min(u, 1 - u) * 13);
                         float x = Mathf.Cos(a) * (i % 2 == 0 ? 1 : -1);
@@ -406,13 +442,13 @@ namespace Kage
                         }
                         else if (pass == 0)
                         {
-                            var hot = Ivory.WithA(fade);
+                            Vector2 radiusVector = n * ((.049f + .012f * beat + .006f * pulse) * fade);
+                            spine[j] = new Vector4(c.x, c.y, radiusVector.x, radiusVector.y);
                             if (j % 9 == 1 && i % 2 == 0)
                             {
                                 Vector2 tangent = Perp(n);
                                 Spark(back, c + n * 0.067f, tangent * 0.081f, 0.007f, Gold.WithA(pulse * fade));
                             }
-                            r.Add(c - n * core, c + n * core, hot, hot);
                         }
                         else
                         {
@@ -420,6 +456,8 @@ namespace Kage
                         }
                     }
                 }
+                bool near = i % 2 == 0;
+                Bend(wraps[i], 32, amount * (near ? 1.12f : .64f), near ? 1.6f : 4);
             }
         }
 

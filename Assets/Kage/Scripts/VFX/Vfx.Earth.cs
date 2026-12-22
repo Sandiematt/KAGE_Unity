@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Kage
@@ -109,95 +108,109 @@ namespace Kage
             public void Fling(Vector2 from) => fling?.Invoke(from);
         }
 
-        sealed class RockFx : Fx
+        // Each group owns its transforms. The Tripo mesh and the material are
+        // shared across the levitating stones, fracture spray and final pillars.
+        sealed class BasaltFx : Fx
         {
-            public Ribbon rib;
-            public Vector2[] pos, vel; public float[] rot, spin, size, rise; public int seed;
-            public bool flung; public float flungAt;
-            public Color body, lit, glow;
+            static readonly int Fault = Shader.PropertyToID("_Fault");
+            readonly MaterialPropertyBlock paint = new();
+            readonly MeshRenderer[] rocks;
+            public System.Action<BasaltFx, float> draw;
 
-            public override void Tick(float u)
+            public BasaltFx(Transform parent, string name, int count, int order)
             {
-                float dt = unscaled ? Time.unscaledDeltaTime : Time.deltaTime;
-                rib.Begin();
-                for (int i = 0; i < pos.Length; i++)
+                go = new GameObject(name);
+                go.transform.SetParent(parent, false);
+                var mesh = Resources.Load<Mesh>("Kage/IwakudakiBasalt");
+                var mat = Resources.Load<Material>("Kage/IwakudakiGold");
+                rocks = new MeshRenderer[count];
+                for (int i = 0; i < count; i++)
                 {
+                    rocks[i] = MeshKit.MakeRenderer("Basalt", go.transform, mesh, mat, order);
+                    rocks[i].enabled = false;
+                }
+            }
+
+            public override void Tick(float u) => draw(this, u);
+
+            public void Place(int i, Vector2 centre, Vector3 scale, Quaternion rotation, float heat)
+            {
+                var rock = rocks[i];
+                rock.enabled = scale.y > .005f;
+                if (!rock.enabled) return;
+                // Self-occlusion lives behind the z=0 ink plane. Keep the rear rank
+                // farther away so foreground fragments can pass in front of it.
+                float depth = rock.sortingOrder < FightBuilder.FoeSortOrder ? 5 : 2;
+                rock.transform.SetPositionAndRotation(new Vector3(centre.x, centre.y, depth), rotation);
+                rock.transform.localScale = scale;
+                paint.SetVector(Fault, new Vector4(heat, Mathf.Repeat(i * .618f, 1), 0, 0));
+                rock.SetPropertyBlock(paint);
+            }
+        }
+
+        struct FloatingStone
+        {
+            public Vector2 pos, velocity;
+            public float angle, spin, radius, rise;
+        }
+
+        public Rocks FloatingRocks(Vector2 at, float halfWidth, int n, float life)
+        {
+            var stones = new FloatingStone[n];
+            var group = new BasaltFx(transform, "FloatingRocks", n, FightBuilder.FoeSortOrder - 50) { life = life };
+            float flungAt = -1;
+            for (int i = 0; i < n; i++)
+            {
+                ref var stone = ref stones[i];
+                stone.pos = new Vector2(at.x + Mathf.Lerp(-halfWidth, halfWidth, (i + Random.Range(.1f, .9f)) / n), .05f);
+                stone.radius = Random.Range(.085f, .218f);
+                stone.rise = Random.Range(.6f, 2.2f);
+                stone.angle = Random.Range(0f, 360f);
+                stone.spin = Random.Range(-70f, 70f);
+            }
+            group.draw = (fx, _) =>
+            {
+                float dt = Time.deltaTime;
+                bool flung = flungAt >= 0;
+                float heat = flung ? Mathf.Lerp(.24f, 1.3f, Mathf.Exp(-3 * (fx.t - flungAt))) : .5f + .4f * fx.t;
+                float fade = flung ? Mathf.InverseLerp(1.4f, .9f, fx.t - flungAt) : Mathf.Clamp01(fx.t / .28f);
+                for (int i = 0; i < n; i++)
+                {
+                    ref var s = ref stones[i];
                     if (!flung)
                     {
-                        float target = rise[i];
-                        pos[i].y = Mathf.Lerp(pos[i].y, target + Mathf.Sin(t * 2f + i) * 0.04f, 1f - Mathf.Exp(-2.2f * dt));
+                        float target = s.rise + Mathf.Sin(fx.t * 2 + i) * .04f;
+                        s.pos.y = Mathf.Lerp(s.pos.y, target, 1 - Mathf.Exp(-2.2f * dt));
                     }
                     else
                     {
-                        vel[i].y -= 14f * dt;
-                        pos[i] += vel[i] * dt;
-                        if (pos[i].y < size[i] * 0.6f && vel[i].y < 0f) { pos[i].y = size[i] * 0.6f; vel[i] = new Vector2(vel[i].x * 0.5f, -vel[i].y * 0.25f); }
+                        s.velocity.y -= 14f * dt;
+                        s.pos += s.velocity * dt;
+                        float floor = s.radius * .8f * fade;
+                        if (s.pos.y < floor && s.velocity.y < 0)
+                        {
+                            s.pos.y = floor;
+                            s.velocity = new Vector2(s.velocity.x * .5f, -s.velocity.y * .3f);
+                            s.spin *= .68f;
+                        }
                     }
-                    rot[i] += spin[i] * dt * (flung ? 3f : 1f);
-                    float fade = flung ? Mathf.Clamp01(1f - (t - flungAt - 0.9f) / 0.5f) : Mathf.Clamp01(t / 0.3f);
-                    Draw(i, fade);
+                    s.angle += s.spin * dt * (flung ? 4 : 1);
+                    Vector3 scale = new Vector3(2f, 1.32f + .37f * (i % 4), 1.7f) * (s.radius * fade);
+                    fx.Place(i, s.pos, scale, Quaternion.Euler(37*i, .76f*s.angle, s.angle), heat);
                 }
-                rib.End();
-            }
-
-            void Draw(int i, float fade)
-            {
-                // a seven-sided rock: a dark body, a lit upper face and a gold crack across it
-                const int n = 7;
-                Vector2 c = pos[i];
-                float r = size[i];
-                var pts = new Vector2[n];
-                for (int k = 0; k < n; k++)
-                {
-                    float a = k / (float)n * Mathf.PI * 2f + rot[i];
-                    float rr = r * (0.72f + 0.42f * Mathf.Abs(Mathf.Sin((seed + i * 7 + k) * 12.9898f)));
-                    pts[k] = c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * rr;
-                }
-                Color b = body.WithA(fade), l = lit.WithA(fade), g = glow.WithA(fade * 0.9f);
-                for (int k = 0; k < n; k++) rib.AddTriangle(c, pts[k], pts[(k + 1) % n], b, b, b);
-                rib.AddTriangle(c + new Vector2(0f, r * 0.15f), pts[1], pts[2], l, l, l);
-                Vector2 d = new(Mathf.Cos(rot[i] + 0.6f), Mathf.Sin(rot[i] + 0.6f));
-                Vector2 nrm = new(-d.y, d.x);
-                rib.AddTriangle(c - d * r * 0.5f + nrm * 0.01f, c + d * r * 0.1f - nrm * 0.02f, c + d * r * 0.45f + nrm * 0.012f, g, g, g);
-            }
-
-            public override void Kill() { base.Kill(); }
-        }
-
-        /// <summary><paramref name="n"/> rocks rising off the floor across x ± halfWidth to hang 0.6 to 2.2 m up; returns the handle that flings them.</summary>
-        public Rocks FloatingRocks(Vector2 at, float halfWidth, int n, float life)
-        {
-            var go = new GameObject("FloatingRocks");
-            go.transform.SetParent(transform, false);
-            var rib = new Ribbon("FloatingRocks", go.transform, MeshKit.Alpha, Order + 2);
-            var fx = new RockFx
-            {
-                go = go, rib = rib, life = life, unscaled = false, seed = Random.Range(0, 1000),
-                pos = new Vector2[n], vel = new Vector2[n], rot = new float[n], spin = new float[n], size = new float[n], rise = new float[n],
-                body = Rock, lit = RockLit, glow = Gold,
             };
-            for (int i = 0; i < n; i++)
-            {
-                fx.pos[i] = new Vector2(at.x + Mathf.Lerp(-halfWidth, halfWidth, (i + Random.Range(0.1f, 0.9f)) / n), 0.05f);
-                fx.size[i] = Random.Range(0.09f, 0.22f);
-                fx.rise[i] = Random.Range(0.6f, 2.2f);
-                fx.rot[i] = Random.Range(0f, 6.28f);
-                fx.spin[i] = Random.Range(-1.2f, 1.2f);
-            }
-            _live.Add(fx);
-            fx.Tick(0f);
+            _live.Add(group);
             return new Rocks
             {
                 fling = from =>
                 {
-                    if (fx.flung) return;
-                    fx.flung = true; fx.flungAt = fx.t;
-                    fx.life = fx.t + 1.5f;
+                    if (flungAt >= 0) return;
+                    flungAt = group.t;
+                    group.life = group.t + 1.5f;
                     for (int i = 0; i < n; i++)
                     {
-                        Vector2 away = fx.pos[i] - from;
-                        float side = away.x >= 0f ? 1f : -1f;
-                        fx.vel[i] = new Vector2(side * Random.Range(2f, 6f), Random.Range(2f, 7f));
+                        float side = stones[i].pos.x >= from.x ? 1 : -1;
+                        stones[i].velocity = new Vector2(side * Random.Range(2f, 6f), Random.Range(2f, 7f));
                     }
                 },
             };

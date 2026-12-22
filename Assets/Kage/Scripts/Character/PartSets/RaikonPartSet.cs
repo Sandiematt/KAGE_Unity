@@ -23,9 +23,10 @@ namespace Kage
     /// </para>
     /// <para>
     /// The painting holds the tachi in the near hand; on the shared skeleton the sword hangs from the far hand. So the far arm is the
-    /// sword arm: the painted near sleeve, sode and gauntlet one step darker, closing the painted far fist (the free hand in the
-    /// painting) on the hilt; the near arm keeps the painted sode, sleeve, gauntlet and the painted hand that grips the tachi, which
-    /// closes on the handle behind the far hand in the two-handed stances. The far leg is the near leg one step darker (the painting
+    /// sword arm. The original fists include occluded fingers and a piece of the hilt. Their masks still cut out the surrounding
+    /// clothing. Both hands use the complete Gauntlet tracing, mirrored and shaded on the far side. Its wrist and knuckles
+    /// map to HandF and Sword, or to HandN and the near fist point. <see cref="RaikonArms"/> aligns the six arm pieces
+    /// after posing so the support hand stays behind the lead grip. The far leg is the near leg one step darker (the painting
     /// hides most of the far boot behind the near one). The tachi is cut from the painting onto the Sword bone at the trace's scale
     /// with its grip on the bone's pivot, as SAN-71 placed it, so the hit line ends at the painted tip (<see cref="PaintedBladeLength"/>).
     /// The skeleton, hurt circles, hit points, body scale and stats are unchanged (<see cref="Raikon"/>, ADR-0005).
@@ -65,12 +66,14 @@ namespace Kage
             // The forearms, tachi and hands already occupy slots 20–28 over the belt.
             // Raise them above the hat during cuts while keeping them below the player's rig.
             d.swordFrontSlots = 10;
+            d.createRigidPose = rig => new RaikonArms(rig);
             SvgRig.Build(d, SvgRigData.Load(Resource), RaikonArt.Style, TiedAt);
             // Samurai sode sit on cords over the shoulder joint: dampen their turn relative to the chest so raising
             // or drawing back an arm lets the sleeve rotate beneath the pauldron without flipping it off the shoulder.
             for (int i = 0; i < d.parts.Count; i++)
             {
                 var p = d.parts[i];
+                if (p.name == "Tachi_Hilt") p.swordHilt = true;
                 if (p.name == "SodeN" || p.name == "SodeF") { p.followMin = -22f; p.followMax = 36f; }
             }
             return d;

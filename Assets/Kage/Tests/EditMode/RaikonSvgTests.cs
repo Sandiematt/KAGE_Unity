@@ -256,8 +256,13 @@ namespace Kage.Tests
                 Assert.IsTrue(spec.far, part + " one step darker");
             }
             var hand = data.parts.Single(p => p.name == "HandF");
-            Assert.AreEqual("FistF", hand.region, "the sword hand closes the painted far fist on the hilt");
-            Assert.AreEqual("HandN", data.parts.Single(p => p.name == "HandN").region, "the near hand is the painted hand that grips the tachi");
+            Assert.AreEqual("Gauntlet", hand.region, "the sword hand uses the complete glove, clear of the apron");
+            Assert.IsTrue(hand.far);
+            CollectionAssert.IsSubsetOf(new[] { "Graphite", "Crimson", "Vermilion" },
+                data.regions[hand.region].polys.Select(p => p.tone), "the plate and its lit trim distinguish the far fist");
+            var near = data.parts.Single(p => p.name == "HandN");
+            Assert.AreEqual(hand.region, near.region, "the free glove must not carry a fragment of the hilt");
+            Assert.IsFalse(near.far);
             var rig = Rig();
             Assert.Less(Part(rig, "SodeF").order, Part(rig, "Torso").order, "the far sode is behind the trunk");
             Assert.Less(Part(rig, "ArmF_Upper").order, Part(rig, "SodeF").order + 1);
@@ -397,10 +402,16 @@ namespace Kage.Tests
                     rig.SetSwordFront(attack);
                     Assert.Less(Order("SodeF"), Order("Torso"), "second shoulder emblem over the chest");
                     Assert.Less(Order("ArmF_Upper"), Order("Torso"));
+                    Assert.Greater(Order("Tachi_Hilt"), Order("ArmN_Fore"), "the handle must connect the fists over the bracer");
                     Assert.Greater(Order("Tachi_Hilt"), Order("Rope"), "handle hidden behind the belt");
                     Assert.Greater(Order("Tachi_Blade"), Order("Apron"));
                     Assert.Greater(Order("HandF"), Order("Tachi_Hilt"));
                     Assert.Greater(Order("HandN"), Order("Tachi_Hilt"));
+                    foreach (string sleeve in new[] { "ArmF_Fore", "ArmN_Fore", "SodeN" })
+                    {
+                        Assert.Greater(Order("HandF"), Order(sleeve), "the crossing arm hides the sword fist");
+                        Assert.Greater(Order("HandN"), Order(sleeve), "the rear glove must clear the sleeve");
+                    }
                     if (attack) Assert.Greater(Order("ArmF_Fore"), Order("Hat"), "overhead cut");
                     Assert.Less(rig.Renderers.Max(r => r.sortingOrder), FightBuilder.PlayerSortOrder,
                         "Raikon's weapon and hands must stay behind the player");
@@ -416,14 +427,112 @@ namespace Kage.Tests
             void Check(string name, Vector2 centre)
             {
                 var glove = Part(d, name);
+                // The joint underlay alone can cover the grip while the painted glove is off the handle.
+                var painted = glove.polys.Skip(Data.parts.Single(p => p.name == name).under.Count).ToArray();
                 for (int k = 0; k < 16; k++)
                 {
                     Vector2 q = centre + KMath.Dir(k * 22.5f) * 0.025f;
-                    Assert.IsTrue(glove.polys.Any(p => Inside(p.pts, q)), $"{name} grip sample {k}");
+                    Assert.IsTrue(painted.Any(p => Inside(p.pts, q)), $"{name} grip sample {k}");
                 }
             }
             Check("HandF", d.pivot[(int)B.Sword]);
             Check("HandN", d.pivot[(int)B.HandN] + d.fistLocal);
+        }
+
+        [Test]
+        public void TheGlovesStayApartThroughCutsHiltStrikesAndPalmRecovery()
+        {
+            var go = new GameObject("RaikonGrip");
+            try
+            {
+                var d = Rig();
+                var rig = go.AddComponent<FighterRig>();
+                rig.Build(d, FightBuilder.FoeSortOrder);
+                var tachi = (TachiMoves)new MoveSets().Get(WeaponFamilies.Tachi);
+                var moves = new[] { tachi.cut1, tachi.cut2, tachi.overhead, tachi.pommel, tachi.lowPommel,
+                    tachi.hiltRise, tachi.kick, tachi.pushKick, tachi.lowKick, tachi.heelDrop, tachi.airHilt,
+                    RaikonAscendant.StaticPalm, RaikonAscendant.SkySplitter, RaikonAscendant.LowSweep,
+                    RaikonAscendant.CrimsonFlash, RaikonAscendant.PommelKick, RaikonAscendant.RaijinCoil,
+                    RaikonAscendant.TempestWheel, RaikonAscendant.SheatheCross, RaikonAscendant.BlinkFlurry3 };
+                var parts = rig.Renderers.ToDictionary(r => r.name);
+                Vector2 Point(string name, Vector2 local) =>
+                    go.transform.InverseTransformPoint(parts[name].transform.TransformPoint(local));
+                Vector2 Joint(B bone) => go.transform.InverseTransformPoint(rig.Bone(bone).position);
+                var p = new Pose();
+                foreach (float facing in new[] { -1f, 1f })
+                {
+                    rig.SetFacing(facing);
+                    foreach (var move in moves)
+                    {
+                        var start = PoseLib.Stance();
+                        rig.SetSwordFront(move.swordFront);
+                        for (int i = 0; i <= move.total * 2; i++)
+                        {
+                            float frame = i * .5f;
+                            move.Evaluate(d, frame, start, p);
+                            p.GripSpan(Pose.HeavySpacing, Pose.HeavyPommel);
+                            rig.Apply(p);
+                            Vector2 lead = Point("HandF", d.BindLocal(B.Sword));
+                            Vector2 rear = Point("HandN", d.fistLocal);
+                            string at = $"{move.id} frame {frame} facing {facing}";
+                            Assert.Less(Vector2.Distance(lead, Joint(B.Sword)), .001f, at);
+                            Assert.Greater(Vector2.Distance(lead, rear), .20f, at);
+                            foreach (string side in new[] { "N", "F" })
+                            {
+                                bool near = side == "N";
+                                Vector2 elbow = Point("Arm" + side + "_Upper", d.BindLocal(near ? B.ArmNL : B.ArmFL));
+                                Vector2 wrist = Point("Arm" + side + "_Fore", d.BindLocal(near ? B.HandN : B.HandF));
+                                Assert.Less(Vector2.Distance(elbow, Point("Arm" + side + "_Fore", Vector2.zero)), .001f, at);
+                                Assert.Less(Vector2.Distance(wrist, Point("Hand" + side, Vector2.zero)), .001f, at);
+                            }
+                            Vector2 axis = (Point("Tachi_Blade", d.bladeBaseLocal) - lead).normalized;
+                            Vector2 normal = Vector2.Perpendicular(axis);
+                            if (!p.grip && Vector2.Dot(rear - lead, axis) > .15f)
+                                Assert.Greater(Mathf.Abs(Vector2.Dot(rear - lead, normal)), .14f, at + " fist on edge");
+                            Vector2 eye = Point("Eye", new Vector2(.05f, .145f)) - lead;
+                            if (Vector2.Dot(eye, axis) > .2f && Mathf.Abs(Vector2.Dot(eye, normal)) < .05f)
+                                Assert.Less(parts["Tachi_Blade"].sortingOrder, parts["Eye"].sortingOrder, at + " steel over face");
+                            if (move == tachi.cut1 || move == RaikonAscendant.SkySplitter)
+                            {
+                                Assert.Greater(Vector2.Dot(lead - rear, axis), .20f, at + " rear fist behind guard");
+                                Assert.Less(Mathf.Abs(Vector2.Dot(lead - rear, normal)), .001f, at);
+                            }
+                            if (move == RaikonAscendant.StaticPalm && frame >= 25f && frame <= 29f)
+                            {
+                                Assert.Greater(rear.x - lead.x, .4f, at + " punching arm in front");
+                                Assert.Less(parts["Tachi_Blade"].sortingOrder, parts["ArmN_Fore"].sortingOrder, at);
+                                Vector2 contact = go.transform.InverseTransformPoint(rig.Bone(B.HandN).TransformPoint(d.fistLocal));
+                                Assert.Less(Vector2.Distance(rear, contact), .001f, at + " fist on hit point");
+                            }
+                        }
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void SheathingKeepsTheGripForTheDrawAndHidesItForAThrownBlade()
+        {
+            var go = new GameObject("RaikonSheath");
+            try
+            {
+                var rig = go.AddComponent<FighterRig>();
+                rig.Build(Rig(), FightBuilder.FoeSortOrder);
+                var parts = rig.Renderers.ToDictionary(r => r.name);
+                rig.SetSheathed(true, holdHilt: true);
+                Assert.IsFalse(parts["Tachi_Blade"].enabled);
+                Assert.IsTrue(parts["Tachi_Hilt"].enabled);
+                rig.SetSwordVisible(false);
+                Assert.IsFalse(parts["Tachi_Hilt"].enabled);
+                rig.SetSwordVisible(true);
+                rig.SetSheathed(true);
+                Assert.IsFalse(parts["Tachi_Hilt"].enabled);
+                rig.SetSheathed(false);
+                Assert.IsTrue(parts["Tachi_Hilt"].enabled);
+                Assert.IsTrue(parts["Tachi_Blade"].enabled);
+            }
+            finally { Object.DestroyImmediate(go); }
         }
 
         [Test]

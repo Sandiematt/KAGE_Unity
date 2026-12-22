@@ -84,6 +84,18 @@ The effects are procedural, in `Vfx.RageArts.cs`, built on the effekseer-vfx ski
 
 The weapon styles add smaller cues with the same palettes: each dash leaves its weapon's trail (crimson embers, cyan bolts and afterimages, violet motes, rising flame, kicked-up water, dark puffs), the spear's "TIP" splash, the chain's hook mark and reap burst, the cleaver's guard-crush sparks, the katanas' glint while the Iai Counter is ready, and Shizuka's silent cut.
 
+## Mizuchi's water dragon
+
+The spear launches a horned Tripo head. The attack supplies the position and depth of each turn on the combat clock. `Vfx.Mizuchi.cs` draws the near and far sections separately so each coil passes behind the opponent. The water shader measures distance along the curve to keep the fins and foam at the same scale during the dive. The head dissolves first on impact, then the trail drains toward the floor.
+
+The source is Tripo Studio model `01a2994b-ff76-71e2-b302-06aa01faad93` (HD v3.1, untextured, STL export `01a2994c-43f7-702e-8a28-5727322abc05`). The game uses `Resources/Kage/Mizuchi.fbx` with 17,534 triangles. The neck is the pivot, +X points toward the muzzle, and +Y points toward the horns. The eye markings in `MizuchiHead.shader` use this mesh's local coordinates. Check them if replacing the model.
+
+## Yari's thread and Iwakudaki's basalt
+
+**Heavenly Wheel** uses a single braided cord from Tripo Studio model `01a2995a-da7b-7899-b18d-bb505f6b6c24`. In `Resources/Kage/YariThread.fbx` the braid runs along local X from 0 to 1 with a radius of about 0.052. `TenrinVfx` supplies the blade path and each half-turn of the binding to `YariSilk.shader`. The shader bends the same mesh along each path. The front and rear turns draw on opposite sides of the fighter. Keep the shader's 37 samples in sync with the blade wake length.
+
+**Earthsplitter** uses Tripo Studio model `01a29959-ee7a-7405-b144-618e7940ee7f`. The centred, chipped stone in `Resources/Kage/IwakudakiBasalt.fbx` tumbles during the windup and stretches into the columns on the final blow. The hammer also throws smaller pieces on direct hits and ground impacts. `IwakudakiStone.shader` anchors the gold veins in model space so they turn with each fragment.
+
 ## Review images
 
 `RageArtScreenshots` (PlayMode, needs a GPU: `-testFilter RageArtScreenshots` without `-nographics`) renders an eight-tile sheet per art into `Screenshots/review/weapon-arts/` (`silent_moon_sheet.png`, `thousand_swallows_sheet.png`, `hell_splitter_sheet.png`, `water_dragon_sheet.png`, `reapers_requiem_sheet.png`, and `tiles/`); Crimson Moon's and Thousand Shadows' (now with bare hands) stay in `Screenshots/review/SAN-82/`. The second round adds `earthsplitter_sheet.png`, `earthsplitter_kill_sheet.png` (a foe it kills: the shatter) and `look_iwakudaki.png`, `look_iwakudaki_raised.png`, `look_mumei.png`, `look_kagetsu.png` (close-ups of the weapons in Kage's hands). One round of fixes came from looking at them: a held foe no longer stays white (it can't fade a hit flash while the world is held, so it takes a faint tint of the art), the finisher's flash and rings are smaller, the word sits above the fighters, the lava and water columns keep their colour, and the water dragon carries the foe up instead of dropping it into a fall. The HUD now steps by the fixed capture time when one is set (`Hud.UiDeltaTime`: `Time.unscaledDeltaTime` ignores `Time.captureDeltaTime`), so the cut-in band, the stamp and the glass run at their real length in the sheets; the game never sets a capture time, so nothing changes there. The second round's fixes from the sheets:
@@ -94,8 +106,8 @@ The weapon styles add smaller cues with the same palettes: each dash leaves its 
 
 ## Not verified
 
-- **No independent render review.** This project has no Effekseer runtime and the skill's Godot renderer isn't installed, so none of these effects has the skill's filmstrip review or an independent score. The author looked at the harness sheets above (a plain backdrop, no arena); they have not been seen in a real stage.
-- **PlayMode mostly not run here.** The owner runs PlayMode; `WeaponRageArtTests` and `WeaponStyleFightTests` are new and have not been run, and `RageArtCrimsonMoonTests` / `RageArtThousandShadowsTests` were changed to the per-weapon rule. Only the GPU fixtures were run: `RageArtScreenshots` (every sheet renders) and `GlassScreenTests` (pass).
+- **Independent review remains open.** The original harness sheets used a plain backdrop. The Mizuchi, Yari and Iwakudaki redesigns were reviewed in Unity's shrine arena, including mirrored casts for Mizuchi and Yari.
+- **PlayMode coverage is partial.** The redesigns passed the weapon rage art, spear, cleaver, weapon style, overhaul and Nichirin fight and wheel tests. The original review ran `RageArtScreenshots` and `GlassScreenTests`. These runs did not cover `RageArtCrimsonMoonTests` or `RageArtThousandShadowsTests`.
 - **The shatter in the game** is captured differently from the sheets: `ScreenCapture.CaptureScreenshotIntoRenderTexture` at the end of the frame (the HUD there is a screen overlay), flipped where `SystemInfo.graphicsUVStartsAtTop`. The sheets take the camera's texture instead. The in-game path has not been seen.
 - **EditMode**: 925 tests, 916 pass, 1 skipped; the 8 that fail already failed on the commit before this work (Raikon's Ascendant tests, a stage trophy, the pacing damage hash, a foe's ability slots, a rope sag tolerance), checked by running them on a clean checkout.
 - **Feel numbers are first guesses** (speeds, momentum, armour, sweet spot, hook, the arts' frames): they want the owner's playtest.
