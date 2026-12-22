@@ -1,5 +1,7 @@
 # Weapon styles and rage arts
 
+> **2026-12-22 (SAN-172): the rage arts are removed** until they are redesigned (ADR-0015), with their effects, sounds, HUD and boss reactions. Special + Down throws a kunai at any Rage. The weapon styles, the tiers and the counters below are current. The rage art sections are history: the code they name is gone, except what the weapons' own strikes use (`VFX/Vfx.WeaponStyles.cs`, once `Vfx.RageArts.cs`, `VFX/Vfx.Earth.cs`, `VFX/WeaponLook.cs`).
+
 Each shop weapon now fights its own way and has its own rage art. The owner's brief (2026-11-23): "each weapon should have unique combat styles, attacking patterns ... I should feel the difference between the combat in each weapon", a rage art per weapon "with VFX" and its name on the screen, and Shizuka's art reworked: "he will sheathe the sword ... then he cuts, then moves past him, and then the person falls down."
 
 The second round (same day): "Iwakudaki is not designed yet: design it; Earthsplitter is its rage art: it should hit the opponent and crack the ground, and the entire screen should break like glass after the opponent has been killed, a big animation when triggered"; "make Hell Splitter a little fancier with more VFX"; "the hammer is not displayed properly: there is a gap in the weapon"; and the tiers: "a basic katana with no design as the common and starting weapon; there is only one common, then rare starts with Kagetsu, then epic, and the last two legendary with a rainbow gradient; design the legendary weapons' VFX accordingly".
@@ -10,10 +12,10 @@ Code: `Combat/Styles/` (`WeaponStyle`, `WeaponStyles`, `ShizukaMoves`, `HammerMo
 
 | Tier | Weapons | Notes |
 | --- | --- | --- |
-| Common | **Mumei** (無銘, "unsigned") | the plain starting katana, the only common: free, owned by every save, Kagetsu's steel numbers (x1), no style trait, Mikazuki (one giant crescent moon) |
+| Common | **Mumei** (無銘, "unsigned") | the plain starting katana, the only common: free, owned by every save, Kagetsu's steel numbers (x1), no style trait |
 | Rare | Kagetsu (now sold, 300), Tsubame | |
 | Epic | Shizuka, Onikiri, Mizuchi, Yari | |
-| Legendary | Yamigama, Iwakudaki | the rainbow tier line in the Armory (the legendary helmets' treatment); their arts' names and finisher words drift in a rainbow and their finishers add a prism ring |
+| Legendary | Yamigama, Iwakudaki | the rainbow tier line in the Armory (the legendary helmets' treatment); prismatic sparks on their landed blows |
 
 The JS tables are never edited: Mumei is a Unity row (`JsTables.UnityWeapons`, found by `JsTables.Weapon` like any row, walked through `JsTables.AllWeapons`), and the tiers and Kagetsu's price are a Unity layer (`GameRules.WeaponTiers`, `WeaponPrices`), as the legendary helmets are. A new save starts with Mumei (`GameRules.StarterWeaponId`); an older save keeps its Kagetsu and is given Mumei on load. The catalog's reference Kage (`CharacterCatalog`) still holds Kagetsu, the katana family's x1 weapon, so every fight test, the baseline replay and the dev arena are unchanged. In fights Mumei is Kage's own plain base katana; the Armory images (`ui_w_mumei`, `big_w_mumei`, `icon_w_mumei`) were drawn for Unity in the shop renders' flat style.
 
@@ -31,7 +33,7 @@ A weapon's family (ADR-0006) still owns its moves, grip, blade and drawing. On t
 | Defence | `riposteFrames`, `riposte` | after a guard or a parry, the Weapon button plays the Iai Counter, out of blockstun too |
 | The scabbard | `echoes`, `echoDelay`, `MoveDef.sheathFrom/To` | the blade goes home; a silent cut opens on the foe a beat later |
 | Buttons | `buildMoves` | a move set that plays some buttons differently over the family's (Shizuka) |
-| Rage art | `rageArt` | the weapon's own art; null keeps the family's |
+| Colours | `look` | the palette of the weapon's trail and strikes (Yari, Yamigama, Iwakudaki); null keeps Kage's own |
 
 Each weapon gets one or two traits, chosen so no two weapons win the same way (`WeaponStyleTests.No_two_weapons_win_the_same_way`).
 
@@ -47,9 +49,9 @@ Each weapon gets one or two traits, chosen so no two weapons win the same way (`
 | **Mizuchi** (spear) | Tide Spear | Spacing. The outer third of the reach is the sweet spot; a foe inside the shaft takes less. | Tip (outer 34 % of the blade line): × 1.35 damage, × 1.45 push, a "TIP" splash; inner 30 %: × 0.8 damage. Walk and run × 0.96. Footwork water. |
 | **Yamigama** (chain sickle, legendary) | Reaper Chain | Hook and reap. A blade blow marks the foe; the next one spends the mark. | The mark lasts 90 frames ("HOOKED"); the blow that spends it deals × 1.4 and drags the foe in instead of knocking it away ("REAP"). Footwork shadow; prismatic sparks. |
 | **Iwakudaki** (war hammer, legendary) | Earthbreaker | The slowest and the heaviest. The Weapon button is the hammer's own two-blow string: **Rock Smash** (raised high and held, down into the floor in front, armoured, 30; the head splits the ground and a fissure races 4 m along the floor, a low blow) then **Rising Break** (from low behind up through the foe, 24, throws it). Every smash shakes the floor. | The tremor: the Rock Smash and the cleaver's Ground Slam (Down + Weapon) stun every grounded foe within 2.4 m for 22 frames ("QUAKE"), guarding or not; walk and run × 0.78, dash × 0.8, heavy steps, posture × 1.5. It still fights with the cleaver family underneath (no hammer family yet, ADR-0006). Footwork earth (dust, thrown rock, gold); prismatic sparks. |
-| **Mumei** (katana, common) | Plain Steel | The starter: the katana set exactly, nothing added. | none; Mikazuki (三日月): no cinematic, Kage holds hassō, cuts once and sends one giant crescent moon down the floor (unblockable, 30 damage, through up to three foes) |
+| **Mumei** (katana, common) | Plain Steel | The starter: the katana set exactly, nothing added. | none |
 
-## The rage arts
+## The rage arts (removed, SAN-172)
 
 Special + Down with full Rage, on the ground (ADR-0004). Every art except Thousand Shadows follows Crimson Moon's rules (ADR-0002): the world is held at scale 0 with Kage exempt from the first frame to the finisher, a cut-in band slides across with the art's name and kanji, the arena takes the art's deep colour (`Hud.ArtGrade`), the camera closes in through the rig's override, every blow is unblockable and lands only on the foe the art started on (the floor arts' blows also catch foes standing in them), and **the finisher's word is slammed onto the screen** (`Hud.ArtStamp`: the word in the brush font, the kanji large behind it, the art's name under it). Bare hands and the heavy tachi keep Thousand Shadows. With no foe (the training bag) the press is spent and the art announced, as before.
 
@@ -125,5 +127,5 @@ Every weapon now has a counter stance on Back + Weapon, as the katana's Mirror G
 | Onikiri (cleaver) | Oni Wall (`cleaver.counterGuard`) | Oni Rebuke, a diagonal hack (`cleaver.counterHack`, 14) |
 | Iwakudaki (hammer) | Anvil Guard (`iwakudaki.counterGuard`) | Anvil Rebound, a chopping slam (`iwakudaki.counterSmash`, 15) |
 
-What Back + Weapon did before stays for the legacy (unprofiled) AI only: the spear's Raised Guard, the chain's Cyclone Chain Arc, the cleaver's sweep, the hammer's Rising Anvil (still on Up + Weapon). For the player the Cyclone Chain Arc has no button now. `WeaponCounterTests` (EditMode) fights each stance against a test blow, and Mikazuki against a foe.
+What Back + Weapon did before stays for the legacy (unprofiled) AI only: the spear's Raised Guard, the chain's Cyclone Chain Arc, the cleaver's sweep, the hammer's Rising Anvil (still on Up + Weapon). For the player the Cyclone Chain Arc has no button now. `WeaponCounterTests` (EditMode) fights each stance against a test blow.
 

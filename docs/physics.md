@@ -69,7 +69,7 @@ layer. It follows the old manual push's rules:
   plus its own width), so whenever two boxes touch they overlap more vertically than sideways, and physics
   always separates them sideways: nobody stands on a head or gets bumped upwards.
 - A fighter 1.1 m or more above another passes over it.
-- During a move's pass-through frames (`MoveDef.NoPush`), and while down, thrown, KO or in the rage art,
+- During a move's pass-through frames (`MoveDef.NoPush`), and while down, thrown or KO,
   the box moves to `PushPassThrough` and touches nothing.
 - The push is positional, as before: after a push contact a fighter gets its own horizontal speed back,
   so walking into an idle fighter pushes it at half the walking speed. How the push is shared depends on

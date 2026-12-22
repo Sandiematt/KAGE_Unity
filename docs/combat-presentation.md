@@ -27,12 +27,12 @@ Paths in this table are relative to `Assets/Kage/Scripts/` unless otherwise indi
 | `Combat/Fighter.HitDetection.cs` | Reads confirmed hit direction and weight, selects the struck fighter's vibration, flares the connecting blade and plays impact audio. |
 | `Character/FighterRig.cs` | Offsets mesh leaves and can temporarily hold their painted pose in world space. Restores local transforms before the next pose. |
 | `Character/ScarfRibbon.cs` | Includes the visual offset when drawing scarf vertices and releases scarf meshes owned by temporary afterimages. |
-| `Combat/Fighter.Pose.cs` | Applies visual offsets after posing, samples moving dodge ghosts and enables tip embers around heavy, critical, launcher and rage-art swings. |
+| `Combat/Fighter.Pose.cs` | Applies visual offsets after posing, samples moving dodge ghosts and enables tip embers around heavy, critical and launcher swings. |
 | `VFX/Vfx.cs` | Draws directional hit bursts, graded shock rings, crossed steel, radial posture shards and spline trails with an ink rim. Owns transient impact meshes. |
 | `VFX/SubBoss/CombatLook.cs` | Exposes a short contact flare on additive trail layers. The generic trail now shares the sub-bosses' stroke-separated Catmull–Rom sampler. |
 | `Core/GameFeel.cs` | Adds a damped directional kick, unscaled bloom and vignette pulses, a capped impact frame and shared post-processing for both fight hosts. |
 | `Stage/CameraRig.cs` | Adds the kick to the final camera position after computing normal framing. |
-| `VFX/Vfx.RageArts.cs` | Briefly uses the existing backdrop layer for an impact tint and restores the current rage-art grade. |
+| `VFX/Vfx.WeaponStyles.cs` | Briefly shows a layer behind the fighters for an impact tint. |
 | `Core/KageGame.cs` | Connects the Dev Arena audio service and updates its post-processing. |
 | `UI/Flow/StageWorld.cs` | Connects the campaign fight audio service and the same post-processing. |
 | `Fight/FightContext.cs` | Carries the live fight's audio service. |
