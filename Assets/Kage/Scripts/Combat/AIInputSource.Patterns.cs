@@ -25,7 +25,8 @@ namespace Kage
         bool HasBook(Fighter self)
         {
             if (!UsesPatterns) return false;
-            int phase = self.Phases?.Index ?? 0;
+            // only a set of his own has strings for each phase: a boss on a shared book keeps it, and its cooldowns, through all of them
+            int phase = self.moves is FoeMoves ? self.Phases?.Index ?? 0 : 0;
             if (_bookMoves != self.moves || _bookTuning != T || _bookPhase != phase)
             {
                 _bookMoves = self.moves;

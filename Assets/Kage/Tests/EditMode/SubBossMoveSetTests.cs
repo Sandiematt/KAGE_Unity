@@ -15,6 +15,44 @@ namespace Kage.Tests
     {
         static CharacterDef Her => CharacterCatalog.Get(Kuroe.Id);
 
+        /// <summary>Raikon and Act II's bosses play a shared book. A new phase must not hand it to them afresh, which would clear their cooldowns.</summary>
+        [Test]
+        public void ANewPhase_RenewsTheStringsOfABossWithASetOfHisOwnOnly()
+        {
+            const System.Reflection.BindingFlags Hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var hasBook = typeof(AIInputSource).GetMethod("HasBook", Hidden);
+            var book = typeof(AIInputSource).GetField("_book", Hidden);
+            var mode = Physics2D.simulationMode;
+            int shared = 0;
+            foreach (string id in new[] { Kuroe.Id, Raikon.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id })
+            {
+                var root = new GameObject("Phases of " + id);
+                try
+                {
+                    var builder = new FightBuilder(root.transform, 183, manualClock: true);
+                    builder.AddGround();
+                    var ai = new AIInputSource();
+                    builder.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
+                    var boss = builder.Spawn(CharacterCatalog.Get(id), 1, ai);
+                    builder.Build().Begin();
+                    Assert.IsNotNull(boss.Phases, id);
+                    if (!(bool)hasBook.Invoke(ai, new object[] { boss })) continue;
+                    object first = book.GetValue(ai);
+                    boss.Phases.JumpTo(1);
+                    hasBook.Invoke(ai, new object[] { boss });
+                    if (boss.moves is FoeMoves) Assert.AreNotSame(first, book.GetValue(ai), id);
+                    else { shared++; Assert.AreSame(first, book.GetValue(ai), id); }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(root);
+                    GameFeel.ManualClock = null;
+                    Physics2D.simulationMode = mode;
+                }
+            }
+            Assert.Greater(shared, 0, "bosses on a shared book");
+        }
+
         static void Finds(Action fault, Action mend, string message)
         {
             List<string> found;
