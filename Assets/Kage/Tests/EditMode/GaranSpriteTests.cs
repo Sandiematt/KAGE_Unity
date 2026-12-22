@@ -90,7 +90,7 @@ namespace Kage.Tests
         public void EveryMove_IsNamedByAClip()
         {
             var moves = _garan.moves;
-            // the dash, the back step and the two rises are drawn by his run, his guard and his get-up
+            // the back step and the two rises are drawn by his guard and his get-up, and the dodge by a clip that goes by its name
             foreach (var move in SpriteFighterTests.MovesOf(_garan).Where(m => m != moves.roll && m != moves.backflip && m != moves.getUp && m != moves.getUpFront))
                 Assert.IsNotNull(_garan.Sprites.Set.ForMove(move.id), move.id + " would show the closest clip");
         }
@@ -101,7 +101,7 @@ namespace Kage.Tests
             var clips = _garan.Sprites.Set.Clips.Values.ToList();
             Vector2 hung = Cleaver(_garan.Sprites.Set.Clips[SpriteClips.Idle].frames[0]);
             Assert.Less(hung.y, 0f, "it hangs from its grip");
-            bool Cut(SpriteClip c) => c.id.StartsWith("cleaver.") && !c.id.EndsWith("ick");
+            bool Cut(SpriteClip c) => c.id == "garan.storm" || c.id.StartsWith("cleaver.") && !c.id.EndsWith("ick");
             Assert.AreEqual(6, clips.Count(Cut));
             foreach (var clip in clips)
                 foreach (var e in clip.frames)
@@ -122,9 +122,39 @@ namespace Kage.Tests
             {
                 Assert.Less(Vector2.Angle(hung, Cleaver(clip.frames[0])), 30f, clip.id + " takes it from his back");
                 Assert.Less(Vector2.Angle(hung, Cleaver(clip.frames[^1])), 30f, clip.id + " puts it back");
-                if (clip.attackType == "none") continue;
                 foreach (int strike in clip.strikes)
                     Assert.Greater(clip.frames[strike].Blade_Tip[0], clip.frames[strike].pivot[0] + .4f, clip.id + " cuts before him");
+            }
+        }
+
+        [Test]
+        public void HisDodge_HasAClipOfItsOwn_AndNoButtonThrowsOrJumps()
+        {
+            _garan.StartMove(_garan.moves.roll);
+            Step(8);
+            Assert.AreEqual("Roll", _garan.Sprites.Clip.id, "not his run");
+            Place(.7f);
+            foreach (var b in new[] { Btn.P, Btn.K, Btn.S, Btn.X })
+                for (int fwd = -1; fwd <= 1; fwd++)
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        Assert.IsFalse(_garan.moves.Select(b, fwd, dy, false, _garan)?.isThrow ?? false, $"{b} {fwd} {dy}: his only hold is the clinch");
+                        Assert.IsNull(_garan.moves.Select(b, fwd, dy, true, _garan), $"{b} {fwd} {dy}: no drawing shows him strike in the air");
+                    }
+        }
+
+        /// <summary>His clip also names the plain throw, and a throw drawn by somebody else's clip is timed by that throw. His own never is.</summary>
+        [Test]
+        public void TheClinch_IsTimedByItself()
+        {
+            Place(1f);
+            var clinch = AbilityCatalog.Get(GaranAbilities.ClinchId).move;
+            _garan.StartMove(clinch);
+            for (int i = 0; i < 40; i++)
+            {
+                _loop.StepHeadless();
+                Assert.AreSame(clinch, _garan.move);
+                Assert.AreEqual(_garan.Sprites.Clip.Exposure(clinch, Mathf.Max(_garan.MoveTime, _garan.moveFrame)), _garan.Sprites.Exposure, .3f, "frame " + _garan.moveFrame);
             }
         }
 

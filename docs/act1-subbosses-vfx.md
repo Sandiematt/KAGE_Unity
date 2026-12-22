@@ -87,15 +87,38 @@ Timed and measured from her drawings ([foe-move-sets.md](foe-move-sets.md), SAN-
 | `kuroe.boot` Dismissal | K, or P + forward | f12–15 mid | 36 | Shoves a guard |
 | `kuroe.flourish` Flourish | S + up | f15–20, launches | 48 | Against a jump |
 
-### Garan, the Stormbroken (`GaranAbilities.cs`)
-- **Phase 1 — Thunderstruck (100 %)**: `stormFist`, `garanTsuppari`, `garan.clinch`, `garan.gedanCombo`, `garan.shikoStomp`
-- **Phase 2 — Stormbroken (50 %)**: + `charge`, `garan.brokenPalm` (`EmberGust` wind)
+### Garan, the Stormbroken (`GaranAbilities.cs`, `Combat/Foes/GaranMoves.cs`)
 
-| Move | Martial Origin | Startup | Active | Total | Notes |
+Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-184). His fists reach 1.1 m, his shins 1.3 m and the cleaver 2.3 to 2.5 m. It hangs on his back for fists, feet and holds. Only a cut takes it into his hands, and the same move puts it back, so nothing cancels a cut.
+
+- **Phase 1, Thunderstruck (100 %)**: `stormFist`, `garanTsuppari`, `garan.clinch`, `garan.gedanCombo`, `garan.shikoStomp`, `garan.hammerDrop`, `garan.gateLift` (calm wind). Karate strings and kicks, with one heavy cut at a time.
+- **Phase 2, Stormbroken (50 %)**: the same, and `charge`, `garan.brokenPalm`, `garan.faultSteps`, `garan.ironReap` (`EmberGust` wind). His fists and shins now lead into the cleaver, and his plain Weapon blow becomes two swings on one draw.
+
+| Ability | Martial origin | Live | Total | Armour | Notes |
 |---|---|---|---|---|---|
-| `garan.gedanCombo` | Kyokushin *Seiken → Harite → Gedan Mawashi* | f16 | f16–20 Mid · f28–32 Mid · f42–46 Low shin kick | 72 | Classic knockdown-karate high-low pocket string; cues `GaranSeiken` f17 · `GaranPalmWave` f29 · `GaranGedanKick` f43 |
-| `garan.shikoStomp` | Sumō *Shiko* Leg Lift + Raikon Spark Line | f24 | Stomp f24–28 + `ShikoSparkLine` (f11–24 mark, f24–28 strike) | 68 | Ceremonial leg lift |
-| `garan.brokenPalm` | Raikon's *Static Palm* Lineage | f26 | Armoured f18–26; palm f26–30 (knockdown) | 66 | Phase 2 heavy lunging palm |
+| `stormFist` | Sumō overhead | f45–49 overhead | 91 | f0–46 | The shock bursts with the fists and runs along the floor |
+| `garanTsuppari` | Sumō *Tsuppari* | f29–32, 40–43, 50–53, 60–63 | 100 | f0–70 | Four walking palms |
+| `charge` | Horns first | f36 on, until he meets something | 192 | all of it | Phase 2. Dodged, he runs into the wall and staggers |
+| `garan.clinch` | Sumō hold | grab f14–18, slam f48 | 66 | until the slam | Carried over his head and thrown down behind him |
+| `garan.gedanCombo` | Kyokushin *Seiken → Harite → Gedan Mawashi* | f16–20, f28–32, f42–46 low | 72 | | Left fist, right palm, right shin |
+| `garan.shikoStomp` | Sumō *Shiko* and Raikon's floor line | f24–28 | 68 | f10–24 | `ShikoSparkLine` bursts with the foot |
+| `garan.brokenPalm` | Raikon's *Static Palm* | f26–30 | 66 | f18–26 | Phase 2. A knockdown |
+| `garan.hammerDrop` | Heel, then both fists | f15–19 low, f42–46 overhead | 68 | f28–46 | Changes height |
+| `garan.faultSteps` | Two *Shiko* steps | lines burst on f22 and f49 | 78 | | Phase 2 |
+| `garan.gateLift` | Rear uppercut | f21–27, launches | 58 | | |
+| `garan.ironReap` | *Gedan Mawashi* | f26–31 low | 64 | f16–24 | Phase 2. A knockdown |
+
+| Normal move | Button | Live | Total | Armour | Notes |
+|---|---|---|---|---|---|
+| `garan.seiken` Straight and Rise | P | f12–16, f32–36 launches | 52 | | A straight right, then a left uppercut |
+| `garan.gateKick` Gate Kick | K, or P + forward | f13–17 | 38 | | Shoves a guard |
+| `garan.shin` Shin Cutter | K + down | f13–17 low | 38 | | |
+| `garan.hew` Hew | S + forward, S in phase 1 | f16–20 | 48 | f9–20 | Cleaver. The lunge |
+| `garan.fall` Stormfall | P + back or down | f28–32 overhead | 66 | f10–32 | Cleaver. His heaviest cut |
+| `garan.arc` Wide Arc | K + forward | f18–23 | 54 | f10–23 | Cleaver. Phase 2 strings only |
+| `garan.hamstring` Hamstring | S + down | f15–19 low | 46 | | Cleaver. Phase 2 strings only |
+| `garan.rend` Rend | S + up | f20–26, launches | 60 | f10–26 | Cleaver. Against a jump |
+| `garan.storm` Broken Storm | S in phase 2 | f17–22, f46–50 overhead | 82 | f9–50 | Cleaver. The arc, then the overhead |
 
 ### Hisame, the Rain Courier (`HisameAbilities.cs`)
 - **Phase 1 — Rainfall (100 %)**: `lightningCut`, `hisameKocho`, `hisame.kasumiMai`, `hisame.rainGust` (`RainWind`)

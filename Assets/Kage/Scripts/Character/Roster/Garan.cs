@@ -21,6 +21,7 @@ namespace Kage
             d.bodyScale = BodyScale;
             d.partSet = Id;
             d.family = WeaponFamilies.Cleaver;
+            d.moveSet = GaranMoves.Build;
             d.weaponId = "onikiri";
             d.bladeLength = SubBossBlades.GreatswordLength;
             d.mass = 1.8f;              // the heavy brawler (JS build w 14 at scale 1.18): knockback moves him about half as far as Kage

@@ -24,7 +24,7 @@ namespace Kage.Tests
             var book = typeof(AIInputSource).GetField("_book", Hidden);
             var mode = Physics2D.simulationMode;
             int shared = 0;
-            foreach (string id in new[] { Kuroe.Id, Raikon.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id })
+            foreach (string id in new[] { Kuroe.Id, Garan.Id, Raikon.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id })
             {
                 var root = new GameObject("Phases of " + id);
                 try
@@ -199,6 +199,52 @@ namespace Kage.Tests
             }, "");
             stands.Sort();
             Assert.That(stands[stands.Count / 2], Is.InRange(1.35f, 2.2f), "her usual distance from a Kage who stands still");
+        }
+
+        // ---------------------------------------------------------------------------------------------- Garan
+        [Test]
+        public void Garan_IsAKarateFighterFirst_AndCutsWithTheCleaverOnceBroken()
+        {
+            var him = CharacterCatalog.Get(Garan.Id).Clone();
+            him.abilities.Clear();
+            var played = new[] { new Dictionary<string, int>(), new Dictionary<string, int>() };
+            for (int phase = 0; phase < 2; phase++)
+            {
+                MoveDef last = null;
+                int at = 0;
+                Fight(phase, 7200, (garan, _) =>
+                {
+                    var set = (GaranMoves)garan.moves;
+                    Assert.AreSame(phase == 0 ? set.hew : set.storm, set.Select(Btn.S, 0, 0, false, garan));
+                    var move = garan.IsAttacking ? garan.move : null;
+                    if (move != null && move.hits.Count > 0 && (move != last || garan.moveFrame < at))
+                        played[phase][move.id] = played[phase].TryGetValue(move.id, out int n) ? n + 1 : 1;
+                    last = move;
+                    at = garan.moveFrame;
+                }, her: him);
+            }
+            var moves = (GaranMoves)new MoveSets().For(him);
+            float Cuts(int phase) => moves.Own.Where(m => m.hits[0].sword && played[phase].ContainsKey(m.id)).Sum(m => played[phase][m.id]) / (float)played[phase].Values.Sum();
+            string all = string.Join("\n", played.Select(p => string.Join(", ", p.Select(m => m.Key + " " + m.Value))));
+            Assert.Less(Cuts(0), .5f, "mostly fists and feet\n" + all);
+            Assert.Greater(Cuts(1), .5f, "mostly the cleaver\n" + all);
+            CollectionAssert.DoesNotContain(played[0].Keys, moves.storm.id);
+            CollectionAssert.DoesNotContain(played[0].Keys, moves.arc.id);
+        }
+
+        [Test]
+        public void Garan_NeverBreaksOffACut_SoTheCleaverIsAlwaysPutBack()
+        {
+            var him = CharacterCatalog.Get(Garan.Id);
+            var moves = (GaranMoves)new MoveSets().For(him);
+            foreach (var move in moves.Own.Where(m => m.hits[0].sword))
+            {
+                CollectionAssert.IsEmpty(move.chain, move.id + " leads into another move with the cleaver still in his hands");
+                Assert.Greater(move.cancelFrom, move.total, move.id);
+                Assert.Less(move.jumpCancelFrom, 0, move.id);
+            }
+            foreach (var move in him.abilities.Select(a => AbilityCatalog.Get(a).move))
+                Assert.IsFalse(move.hits.Any(h => h.sword), move.id + ": his abilities are his hands, his feet and his weight");
         }
 
         // ---------------------------------------------------------------------------------------------- balance

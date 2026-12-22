@@ -67,6 +67,8 @@ Kuroe is the worked example: `Scripts/Combat/Foes/KuroeMoves.cs`, `Scripts/Boss/
 
 `FoeMoveSetChecks.Check` plays each ability at the speed of the fastest phase that has it, and fights every phase over all the seeds. Two reports help while you work, both explicit and with `KAGE_FOE=<id>`: `SubBossMoveSetTests.Report_Moves` prints every blow and cast against its drawing without the AI (the quick loop), and `Report_EachPhase` prints attacks, damage and move use a minute per phase. Run the second before you change anything: his abilities are shared, so the old numbers can't be had afterwards.
 
+Garan is the second one: `GaranMoves.cs`. His cleaver hangs on his back for his fists and feet, and a cut draws it and puts it back within its own clip. Such a cut gets no `chain` and no `Cancel`: cut short, the next clip would show the weapon on his back again. Two swings in a row are one move with a clip of its own (`garan.storm`), and a string goes from a fist into a cut, never the other way.
+
 ## Measure a move from its drawing
 
 The hidden skeleton decides every hit, so its pose has to put the weapon where the picture has it. The check prints both, so the quick way is to write the move, run the check, and move the hands until the gap closes. To start near, read the manifest (`Art/Sprites/Roster/<Id>/<id>_anims.json`). Each clip's `frames` has `Blade_Hilt`, `Blade_Tip` and `contact` per exposure, as parts of the cell.

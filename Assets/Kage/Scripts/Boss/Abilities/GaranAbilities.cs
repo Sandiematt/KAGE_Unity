@@ -63,7 +63,7 @@ namespace Kage
         const int Palms = 4;
         const double PalmDmg = 6, LastPalmDmg = 10, PalmGb = 24;
         public const double ChargeTell = 0.6, ChargeWallStun = 1.7;
-        const double ChargeDur = 3.2, ChargeRunPx = 1050, ChargeBackPx = 40;
+        const double ChargeDur = 3.2, ChargeRunPx = 1050;
         const double ChargeDmg = 22, ChargeGb = 120, ChargeStop = 0.6;
         const double ThrowDmg = 16, ThrowCarry = 0.5, ThrowReachPx = 70, ThrowLiftPx = 120;
         const double ThrowVxPx = 360, ThrowVyPx = 380;
@@ -90,7 +90,9 @@ namespace Kage
             RegisterCues();
             AbilityCatalog.Register(Def(StormFistId, StormFist(JsTables.BossAbility(StormFistId), scale), roleWindupBaked: true));
             AbilityCatalog.Register(Def(TsuppariId, Tsuppari(), roleWindupBaked: true));
-            AbilityCatalog.Register(Def(ChargeId, Charge()));
+            var charge = Def(ChargeId, Charge());
+            charge.weight = 1.6f;
+            AbilityCatalog.Register(charge);
             var clinch = JsTables.FightStyle(Garan.Id).Strings;
             JsStyleString grab = null;
             foreach (var s in clinch) if (s.Seq.Length == 1 && s.Seq[0] == "grab") grab = s;
@@ -104,13 +106,14 @@ namespace Kage
 
             BuildMartialKit();
             System.Func<Fighter, Fighter, bool> whenOpen = (self, opp) => BossTuning.Current.clinchPressure || opp == null || !opp.IsGuarding;
-            Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.22f, whenOpen);
-            Reg(ShikoStompId, ShikoStompMove, 10.0f, 0.65f, 2.5f, 0.20f, whenOpen);
-            Reg(BrokenPalmId, BrokenPalmMove, 9.5f, 0f, 1.75f, 0.22f, whenOpen);
-            Reg(HammerDropId, HammerDropMove, 8.0f, 0f, 1.45f, 0.24f, whenOpen);
-            Reg(FaultStepsId, FaultStepsMove, 9.8f, 1.55f, 3.85f, 0.28f, whenOpen);
-            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.30f, whenOpen);
-            Reg(IronReapId, IronReapMove, 8.5f, 0f, 1.55f, 0.28f, whenOpen);
+            // By weight, the blows only "Stormbroken" has come up more often than most of what he had before, and none is so rare that it is never seen.
+            Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.42f, whenOpen).weight = 1.4f;
+            Reg(ShikoStompId, ShikoStompMove, 10.0f, 0.65f, 2.5f, 0.32f, whenOpen);
+            Reg(BrokenPalmId, BrokenPalmMove, 9.0f, 0f, 1.75f, 0.45f, whenOpen).weight = 1.6f;
+            Reg(HammerDropId, HammerDropMove, 8.0f, 0f, 1.45f, 0.46f, whenOpen);
+            Reg(FaultStepsId, FaultStepsMove, 9.0f, 1.45f, 3.85f, 0.45f, whenOpen).weight = 1.6f;
+            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.5f, whenOpen).weight = 2f;
+            Reg(IronReapId, IronReapMove, 8.0f, 0f, 1.55f, 0.45f, whenOpen).weight = 1.6f;
             Patterns();
         }
 
@@ -156,8 +159,8 @@ namespace Kage
             GateLiftMove = new MoveDef(GateLiftId, "Gate Lift", 58)
                 .Key(10, Guard().Hip(-0.08f, -0.38f, 8f).Chest(-22f).HandF(-0.08f, 0.54f).HandN(0.42f, 1.2f), Ease.OutQuad)
                 .Key(18, Guard().Hip(-0.1f, -0.4f, 8f).Chest(-24f).HandF(-0.12f, 0.5f).HandN(0.44f, 1.18f))
-                .Key(23, Guard().Hip(0.14f, -0.18f, -12f).Chest(-18f).Feet(0.48f, -0.34f).HandF(0.9f, 1.04f), Ease.OutExpo)
-                .Key(28, Guard().Hip(0.1f, -0.06f, -6f).Chest(4f).HandF(0.58f, 1.78f), Ease.OutQuad)
+                .Key(21, Guard().Hip(0.14f, -0.18f, -12f).Chest(-18f).Feet(0.48f, -0.34f).HandF(0.62f, 0.89f), Ease.OutExpo).Key(24, Guard().Hip(0.14f, -0.18f, -12f).Chest(-18f).Feet(0.48f, -0.34f).HandF(0.62f, 0.89f))
+                .Key(28, Guard().Hip(0.1f, -0.06f, -6f).Chest(4f).HandF(0.36f, 1.68f), Ease.InCubic)
                 .Key(58, Guard(), Ease.InOutQuad)
                 .Move(16, 24, 4.2f)
                 .Hit(21, 27, FarFist, Dmg(9), HitLevel.Mid, new Vector2(2.2f, 4.8f),
@@ -169,8 +172,8 @@ namespace Kage
             IronReapMove = new MoveDef(IronReapId, "Iron Reap", 64)
                 .Key(10, Guard().Hip(-0.08f, -0.16f, 8f).LegN(84f, -112f, 8f).FootF(-0.22f, 0.14f), Ease.OutQuad)
                 .Key(22, Guard().Hip(-0.1f, -0.24f, 12f).Chest(14f).LegN(76f, -110f, 8f).FootF(-0.24f, 0.14f))
-                .Key(28, Guard().Hip(0.12f, -0.26f, 14f).Chest(16f).LegN(62f, -8f, 22f).FootF(-0.16f, 0.14f), Ease.OutExpo)
-                .Key(38, Guard().Hip(0.1f, -0.24f, 10f).LegN(58f, -12f, 18f).FootF(-0.16f, 0.14f))
+                .Key(27, Guard().Hip(0.22f, -0.16f, 14f).Chest(16f).LegN(66f, -2f, 22f).FootF(-0.12f, 0.14f), Ease.OutExpo)
+                .Key(38, Guard().Hip(0.2f, -0.18f, 10f).LegN(62f, -4f, 18f).FootF(-0.12f, 0.14f))
                 .Key(64, Guard(), Ease.InOutQuad)
                 .Move(19, 27, 3.2f).Armour(16, 24)
                 .Hit(26, 31, LowShin, Dmg(10), HitLevel.Low, new Vector2(3.4f, 1.2f),
@@ -180,13 +183,14 @@ namespace Kage
 
             // A low shin check, then a conspicuous two-handed lift before the overhead.
             var raised = P().Hip(-0.05f, -0.12f, 8f).Chest(16f).Feet(0.36f, -0.32f).HandN(0.16f, 1.95f).HandF(0.05f, 1.91f);
-            var hammer = P().Hip(0.14f, -0.34f, -12f).Chest(-32f).Feet(0.46f, -0.32f).HandN(0.76f, 0.85f).HandF(0.67f, 0.87f);
+            var falling = P().Hip(0.08f, -0.22f, -8f).Chest(-14f).Feet(0.42f, -0.32f).HandN(0.44f, 1.25f).HandF(0.38f, 1.24f);
+            var hammer = P().Hip(0.14f, -0.38f, -12f).Chest(-34f).Feet(0.46f, -0.32f).HandN(0.56f, 0.58f).HandF(0.50f, 0.58f);
             HammerDropMove = new MoveDef(HammerDropId, "Heel Check · Hammer Drop", 68)
                 .Key(8, Guard().LegN(76f, -96f, 12f))
-                .Key(16, Guard().Hip(0.08f, -0.2f, 12f).LegN(62f, -12f, 20f), Ease.OutExpo)
+                .Key(16, Guard().Hip(0.22f, -0.16f, 12f).LegN(66f, -4f, 20f), Ease.OutExpo).Key(19, Guard().Hip(0.22f, -0.16f, 12f).LegN(66f, -4f, 20f))
                 .Key(31, raised, Ease.OutQuad).Key(38, raised)
-                .Key(44, hammer, Ease.InCubic).Key(68, Guard(), Ease.InOutQuad)
-                .Move(12, 17, 2.2f).Move(39, 45, 3.0f)
+                .Key(42, falling, Ease.InCubic).Key(45, hammer, Ease.InCubic).Key(54, hammer).Key(68, Guard(), Ease.InOutQuad)
+                .Move(12, 17, 2.2f).Move(39, 45, 3.0f).Armour(28, 46)
                 .Hit(15, 19, LowShin, Dmg(4), HitLevel.Low, new Vector2(0.8f, 0f), radius: 0.17f)
                 .Hit(42, 46, BothFists, Dmg(9), HitLevel.Overhead, new Vector2(3.0f, 1.5f), stun: 24, hitstop: 8, heavy: true, radius: 0.19f)
                 .Cue(5, ShikoChargeCue).Cue(16, GedanKickCue).Cue(31, ScarChargeCue).Cue(44, HeavyPalmWaveCue)
@@ -207,12 +211,12 @@ namespace Kage
             // Kyokushin + Sumō Inside-Outside Blaster: Seiken body punch -> Harite guard slap -> Gedan Mawashi Geri low shin kick
             GedanComboMove = new MoveDef(GedanComboId, "Seiken · Gedan Mawashi", 72)
                 .Key(8, P().Hip(-0.04f, -0.22f, 6f).Chest(10f).Head(-4f).Feet(0.36f, -0.32f).HandN(0.18f, 1.05f, 30f).HandF(0.32f, 1.18f, 40f), Ease.OutQuad)
-                .Key(16, P().Hip(0.12f, -0.22f, -12f).Chest(-20f).Head(10f).Feet(0.46f, -0.3f).HandF(0.88f, 1.02f, 0f).HandN(0.2f, 1.18f, 30f), Ease.OutExpo)
+                .Key(16, P().Hip(0.12f, -0.22f, -12f).Chest(-20f).Head(10f).Feet(0.46f, -0.3f).HandF(0.66f, 0.93f, 0f).HandN(0.2f, 1.18f, 30f), Ease.OutExpo)
                 .Key(23, P().Hip(0.08f, -0.2f, -6f).Chest(-10f).Head(6f).Feet(0.42f, -0.3f).HandN(0.14f, 1.32f, 60f).HandF(0.38f, 1.1f, 20f), Ease.InOutQuad)
-                .Key(29, P().Hip(0.14f, -0.18f, -14f).Chest(-22f).Head(12f).Feet(0.46f, -0.3f).HandN(0.9f, 1.28f, 85f).HandF(0.22f, 1.08f, 30f), Ease.OutExpo)
+                .Key(29, P().Hip(0.14f, -0.18f, -14f).Chest(-22f).Head(12f).Feet(0.46f, -0.3f).HandN(0.81f, 1.00f, 85f).HandF(0.22f, 1.08f, 30f), Ease.OutExpo)
                 .Key(37, P().Hip(0.04f, -0.18f, 8f).Chest(8f).Head(-4f).LegN(78f, -95f, 10f).FootF(-0.18f, 0.14f).HandN(0.34f, 1.2f, 40f).HandF(0.24f, 1.14f, 40f), Ease.InOutQuad)
-                .Key(43, P().Hip(0.12f, -0.22f, 14f).Chest(14f).Head(-6f).LegN(64f, -8f, 24f).FootF(-0.16f, 0.14f).HandN(0.26f, 1.18f, 35f).HandF(0.2f, 1.12f, 35f), Ease.OutExpo)
-                .Key(49, P().Hip(0.1f, -0.22f, 12f).Chest(12f).Head(-4f).LegN(60f, -12f, 20f).FootF(-0.16f, 0.14f).HandN(0.28f, 1.18f, 35f).HandF(0.2f, 1.12f, 35f))
+                .Key(43, P().Hip(0.24f, -0.16f, 14f).Chest(14f).Head(-6f).LegN(66f, -4f, 24f).FootF(-0.16f, 0.14f).HandN(0.26f, 1.18f, 35f).HandF(0.2f, 1.12f, 35f), Ease.OutExpo)
+                .Key(49, P().Hip(0.22f, -0.18f, 12f).Chest(12f).Head(-4f).LegN(64f, -6f, 20f).FootF(-0.16f, 0.14f).HandN(0.28f, 1.18f, 35f).HandF(0.2f, 1.12f, 35f))
                 .Key(72, Guard(), Ease.InOutQuad)
                 .Move(12, 18, 2.4f).Move(25, 30, 1.5f).Move(39, 44, 1.8f)
                 .Hit(16, 20, FarFist, Dmg(5), HitLevel.Mid, new Vector2(1.1f, 0f), stun: 18, hitstop: 5, shake: 0.14f, radius: 0.16f, postureMul: 0.45f)
@@ -226,10 +230,10 @@ namespace Kage
             ShikoStompMove = new MoveDef(ShikoStompId, "Shiko Raijin Stomp", 68)
                 .Key(10, P().Hip(-0.04f, -0.14f, 14f).Chest(16f).Head(-8f).LegN(128f, -72f, 15f).FootF(-0.2f, 0.14f).HandN(0.32f, 1.34f, 50f).HandF(-0.08f, 1.28f, 40f), Ease.OutQuad)
                 .Key(21, P().Hip(-0.05f, -0.12f, 18f).Chest(20f).Head(-10f).LegN(140f, -64f, 18f).FootF(-0.2f, 0.14f).HandN(0.34f, 1.4f, 55f).HandF(-0.1f, 1.32f, 45f))
-                .Key(25, P().Hip(0.08f, -0.38f, -6f).Chest(-24f).Head(14f).Feet(0.52f, -0.32f).HandN(0.46f, 0.86f, -30f).HandF(0.36f, 0.84f, -30f), Ease.InCubic)
-                .Key(38, P().Hip(0.08f, -0.38f, -6f).Chest(-22f).Head(12f).Feet(0.52f, -0.32f).HandN(0.44f, 0.88f, -30f).HandF(0.34f, 0.86f, -30f))
+                .Key(24, P().Hip(0.08f, -0.38f, -6f).Chest(-24f).Head(14f).Feet(0.34f, -0.36f).HandN(0.46f, 0.86f, -30f).HandF(0.36f, 0.84f, -30f), Ease.InCubic)
+                .Key(38, P().Hip(0.08f, -0.38f, -6f).Chest(-22f).Head(12f).Feet(0.34f, -0.36f).HandN(0.44f, 0.88f, -30f).HandF(0.34f, 0.86f, -30f))
                 .Key(68, Guard(), Ease.InOutQuad)
-                .Move(21, 25, 1.5f)
+                .Move(21, 25, 1.5f).Armour(10, 24)
                 .Hit(24, 28, LowShin, Dmg(8), HitLevel.Mid, new Vector2(2.8f, 1.8f), stun: 22, hitstop: 9, shake: 0.35f, heavy: true, radius: 0.2f, postureMul: 0.6f)
                 .Hazard(11, ShikoSparkLine, 1.55f)
                 .Cue(6, ShikoChargeCue).Cue(13, ShikoChargeCue, sound: false).Cue(19, ShikoChargeCue, sound: false).Cue(25, ShikoStompCue)
@@ -240,8 +244,8 @@ namespace Kage
             BrokenPalmMove = new MoveDef(BrokenPalmId, "Broken Static Palm", 66)
                 .Key(8, P().Hip(-0.08f, -0.22f, 8f).Chest(14f).Head(-6f).Feet(0.34f, -0.34f).HandN(-0.14f, 1.12f, 10f).HandF(0.28f, 1.18f, 50f), Ease.OutQuad)
                 .Key(24, P().Hip(-0.1f, -0.24f, 10f).Chest(16f).Head(-8f).Feet(0.34f, -0.36f).HandN(-0.18f, 1.1f, 10f).HandF(0.26f, 1.18f, 50f))
-                .Key(28, P().Hip(0.18f, -0.2f, -14f).Chest(-28f).Head(14f).Feet(0.5f, -0.32f).HandN(0.94f, 1.18f, -80f).HandF(0.18f, 1.08f, 30f), Ease.OutExpo)
-                .Key(38, P().Hip(0.18f, -0.2f, -14f).Chest(-26f).Head(14f).Feet(0.5f, -0.32f).HandN(0.9f, 1.16f, -80f).HandF(0.18f, 1.08f, 30f))
+                .Key(28, P().Hip(0.18f, -0.2f, -14f).Chest(-28f).Head(14f).Feet(0.5f, -0.32f).HandN(0.75f, 1.03f, -80f).HandF(0.18f, 1.08f, 30f), Ease.OutExpo)
+                .Key(38, P().Hip(0.18f, -0.2f, -14f).Chest(-26f).Head(14f).Feet(0.5f, -0.32f).HandN(0.75f, 1.03f, -80f).HandF(0.18f, 1.08f, 30f))
                 .Key(66, Guard(), Ease.InOutQuad)
                 .Armour(18, 26)
                 .Move(23, 28, 4.0f)
@@ -259,7 +263,7 @@ namespace Kage
             int slam = land - 1;
             int total = land + Frames(StormBreakRecovery);
             var overhead = P().Hip(-0.05f, -0.12f, 8f).Chest(18f).Head(-12f).Feet(0.34f, -0.32f).HandN(0.08f, 2.05f, 80f).HandF(-0.04f, 2.0f, 80f);
-            var down = P().Hip(0.12f, -0.42f, -10f).Chest(-48f).Head(24f).Feet(0.46f, -0.32f).HandN(0.98f, 0.14f, -70f).HandF(0.88f, 0.12f, -70f);
+            var down = P().Hip(0.12f, -0.42f, -10f).Chest(-48f).Head(24f).Feet(0.46f, -0.32f).HandN(0.60f, 0.57f, -70f).HandF(0.52f, 0.56f, -70f);
             double jsSlam = StormBreakDmg * js.Dmg;
             var shock = JsTables.Projectile("shock");
             double runPx = shock.Speed * shock.Life * js.ShockLife;
@@ -279,8 +283,8 @@ namespace Kage
             var m = new MoveDef("garan.stormFist", "Storm Fist", total)
                 .Key(8, overhead, Ease.OutQuad)
                 .Key(land - 4, P().Hip(-0.06f, -0.1f, 10f).Chest(22f).Head(-14f).Feet(0.34f, -0.32f).HandN(0.04f, 2.1f, 80f).HandF(-0.08f, 2.05f, 80f))
-                .Key(land, down, Ease.InCubic)
-                .Key(land + 16, P().Hip(0.12f, -0.42f, -10f).Chest(-46f).Head(22f).Feet(0.46f, -0.32f).HandN(0.96f, 0.16f, -70f).HandF(0.86f, 0.14f, -70f))
+                .Key(slam, down, Ease.InCubic)
+                .Key(land + 16, P().Hip(0.12f, -0.42f, -10f).Chest(-46f).Head(22f).Feet(0.46f, -0.32f).HandN(0.40f, 0.55f, -70f).HandF(0.34f, 0.54f, -70f))
                 .Key(total, Guard(), Ease.InOutQuad)
                 .Hit(slam, slam + 4, BothFists, Dmg(jsSlam), HitLevel.Overhead, new Vector2(3.3f, 4.0f), stun: 30, hitstop: 12, shake: 0.55f,
                     knockdown: true, heavy: true, radius: 0.22f, postureMul: PostureMul(StormBreakGb, jsSlam))
@@ -310,7 +314,7 @@ namespace Kage
                 int at = Frames(TsuppariTell * Windup + i * PalmGap);
                 bool near = i % 2 == 0, last = i == Palms - 1;
                 var thrust = P().Hip(0.12f, -0.2f, -10f).Chest(-22f).Head(10f).Feet(0.44f, -0.3f);
-                thrust = near ? thrust.HandN(0.86f, 1.05f, 90f).HandF(0.2f, 1.12f, 30f) : thrust.HandF(0.84f, 1.05f, 90f).HandN(0.24f, 1.2f, 30f);
+                thrust = near ? thrust.HandN(0.82f, 0.96f, 0f).HandF(0.2f, 1.12f, 30f) : thrust.HandF(0.69f, 0.88f, 0f).HandN(0.24f, 1.2f, 30f);
                 var chamber = P().Hip(0.06f, -0.22f, -6f).Chest(-16f).Head(8f).Feet(0.4f, -0.3f).HandN(0.4f, 1.24f, 60f).HandF(0.34f, 1.18f, 60f);
                 m.Key(at + 2, thrust, Ease.OutExpo).Key(at + 7, chamber, Ease.InOutQuad);
                 double js = last ? jsLast : jsSmall;
@@ -329,13 +333,13 @@ namespace Kage
         {
             int tell = Frames(ChargeTell), total = Frames(ChargeDur);
             var set = P().Hip(-0.08f, -0.24f, 10f).Chest(14f).Head(-8f).Feet(0.3f, -0.4f).HandN(0.14f, 1.0f, 20f).HandF(-0.02f, 0.96f, 20f);
-            var runA = P().Hip(0.12f, -0.22f, -18f).Chest(-34f).Head(26f).FootN(0.5f, 0.18f).FootF(-0.42f, 0.2f).HandN(0.6f, 1.22f, 0f).HandF(0.5f, 1.1f, 0f);
-            var runB = P().Hip(0.12f, -0.18f, -18f).Chest(-34f).Head(26f).FootN(-0.36f, 0.2f).FootF(0.46f, 0.18f).HandN(0.62f, 1.24f, 0f).HandF(0.52f, 1.12f, 0f);
+            var runA = P().Hip(0.12f, -0.22f, -18f).Chest(-34f).Head(26f).FootN(0.5f, 0.18f).FootF(-0.42f, 0.2f).HandN(0.56f, 1.10f, 0f).HandF(0.48f, 1.04f, 0f);
+            var runB = P().Hip(0.12f, -0.18f, -18f).Chest(-34f).Head(26f).FootN(-0.36f, 0.2f).FootF(0.46f, 0.18f).HandN(0.56f, 1.12f, 0f).HandF(0.48f, 1.06f, 0f);
             var m = new MoveDef("garan.charge", "Charge", total)
                 .Key(10, set, Ease.OutQuad)
-                .Key(tell - 1, P().Hip(-0.1f, -0.26f, 12f).Chest(18f).Head(-10f).Feet(0.3f, -0.42f).HandN(0.1f, 0.98f, 20f).HandF(-0.04f, 0.94f, 20f));
-            for (int f = tell + 4, k = 0; f < total; f += 8, k++) m.Key(f, k % 2 == 0 ? runA : runB, Ease.InOutQuad);
-            m.Move(0, tell - 1, -Metres(ChargeBackPx))
+                .Key(tell - 6, P().Hip(-0.1f, -0.26f, 12f).Chest(18f).Head(-10f).Feet(0.3f, -0.42f).HandN(0.1f, 0.98f, 20f).HandF(-0.04f, 0.94f, 20f));
+            for (int f = tell, k = 0; f < total; f += 8, k++) m.Key(f, k % 2 == 0 ? runA : runB, Ease.InOutQuad);
+            m.Travel(tell - 8, tell - 1, .2f)         // he tips forward into the run
                 .Move(tell, total, Metres(ChargeRunPx))
                 .Hit(tell, total, Body, Dmg(ChargeDmg), HitLevel.Mid, new Vector2(5.0f, 3.0f), stun: 34, hitstop: 14, shake: 0.6f,
                     knockdown: true, heavy: true, radius: 0.2f, postureMul: PostureMul(ChargeGb, ChargeDmg))
