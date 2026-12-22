@@ -50,11 +50,12 @@ namespace Kage
 
     /// <summary>
     /// The move sets of one fight (on <see cref="FightContext.MoveSets"/>): each family's set is built the first time a
-    /// fighter of that family needs it, then shared by every fighter of the family.
+    /// fighter of that family needs it, then shared by every fighter of the family. A foe's own set is kept apart (<see cref="Own"/>).
     /// </summary>
     public sealed class MoveSets
     {
         readonly Dictionary<string, MoveSet> _sets = new();
+        readonly Dictionary<(string family, System.Func<MoveSet, MoveSet> build), MoveSet> _own = new();
 
         /// <summary>The set of a registered family; null for an unknown or unregistered one.</summary>
         public MoveSet Get(string familyId)
@@ -82,5 +83,20 @@ namespace Kage
             _sets[key] = s;
             return s;
         }
+
+        /// <summary>
+        /// A character's own set (<see cref="CharacterDef.moveSet"/>), built over his family's once per fight. It is kept by its builder, so
+        /// two characters who name the same builder share it, and nobody else of the family ever gets it.
+        /// </summary>
+        public MoveSet Own(string familyId, System.Func<MoveSet, MoveSet> build)
+        {
+            var family = Get(familyId);
+            if (family == null || build == null) return family;
+            if (!_own.TryGetValue((familyId, build), out var s)) _own[(familyId, build)] = s = build(family);
+            return s;
+        }
+
+        /// <summary>The set a character fights with when he holds his own weapon: his own (<see cref="CharacterDef.moveSet"/>), else his family's.</summary>
+        public MoveSet For(CharacterDef character) => Own(character.family, character.moveSet);
     }
 }

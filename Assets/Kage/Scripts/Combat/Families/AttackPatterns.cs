@@ -46,9 +46,11 @@ namespace Kage
 
     internal static class AttackPatterns
     {
-        static PatternStep Link(Btn button, PatternResult after = Always, PatternGate gate = Any, int wait = 0) =>
+        /// <summary>A step that cancels the blow before it: its button must be one of that move's <see cref="MoveDef.chain"/> keys.</summary>
+        public static PatternStep Link(Btn button, PatternResult after = Always, PatternGate gate = Any, int wait = 0) =>
             new(button, wait: wait, after: after, gate: gate, link: true);
 
+        /// <summary>The book of the fighter's move set: a foe's own (<see cref="FoeMoves.Book"/>), else his family's. Null = none, and the AI keeps its old table.</summary>
         public static AttackPattern[] For(Fighter self, AiTuning tuning)
         {
             var overhead = new PatternStep(P, -1);
@@ -87,6 +89,7 @@ namespace Kage
 
             return self.moves switch
             {
+                FoeMoves own => own.Book(tuning),
                 KatanaMoves => Book(P, P, S, slash, overhead, sweep, slash, kick, new PatternStep(S, gate: Airborne), Link(S)),
                 TachiMoves => Book(S, S, P, kick, overhead, sweep, thrust, slash, new PatternStep(P, gate: Airborne), Link(P)),
                 TwinMoves => Book(S, S, S, slash, jump, sweep, slash, sweep, new PatternStep(S, -1, gate: Airborne)),
