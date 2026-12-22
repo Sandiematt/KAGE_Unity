@@ -66,7 +66,7 @@ The words the tickets, code, tests and docs use. Use these terms. Don't drift to
 ## Moves and hits
 
 - **Move**: one `MoveDef`: pose keys, hit windows, root motion, effect events, chains and cancels. *Avoid:* attack (as a noun for the data), animation.
-- **Move set**: every move a fighter can do with one weapon family.
+- **Move set**: every move a fighter can do with one weapon family. A foe may have an **own move set** instead (`CharacterDef.moveSet`, `FoeMoves`), measured from his drawings; his weapon, grip and stance stay the family's (docs/foe-move-sets.md). *Avoid:* override set, custom family.
 - **Attack pattern** (ADR-0014): a profiled foe's ordered presses for its equipped move set, chosen by distance, level, weight and cooldown. A **step** waits for a beat and may require a hit, a block, a whiff or a target state. Not a weapon style (the player's kit) or a foe style (character-specific rules).
 - **Blockstring**: a sequence that continues against a guard to build guard pressure. A **frame trap** deliberately leaves a short gap to catch the startup of a reply. A **mixup** shares an opener but asks for different answers, such as low guard, standing guard or escaping a throw.
 - **Anti-air**: a rising attack against a jumping opponent. **Wake-up pressure** times an attack to meet the opponent as get-up invulnerability ends; a **meaty** has an active window overlapping that first vulnerable moment.
