@@ -18,10 +18,12 @@ namespace Kage.Tests
         Timing = 2,
         /// <summary>The blow lands where the weapon, fist or boot is drawn.</summary>
         Reach = 4,
+        /// <summary>He has covered about as much ground as his drawing when he strikes, so his feet don't slide.</summary>
+        Travel = 8,
         /// <summary>The windup is long enough to answer.</summary>
-        Windup = 8,
+        Windup = 16,
         /// <summary>The shared AI plays it.</summary>
-        Used = 16,
+        Used = 32,
     }
 
     /// <summary>
@@ -36,6 +38,8 @@ namespace Kage.Tests
         public const float MaxShort = .12f;
         /// <summary>Metres between the height of the blow and of the drawn weapon, each where it reaches furthest.</summary>
         public const float MaxHeight = .3f;
+        /// <summary>Metres he may have moved more or less than his drawing by the time he strikes. A step taken as the picture changes doesn't show.</summary>
+        public const float MaxSlip = .5f;
         /// <summary>Fights of <see cref="Seconds"/> each. A move has to come up <see cref="MinUses"/> times in all of them together.</summary>
         public const int Seeds = 24, Seconds = 30, MinUses = 3;
 
@@ -135,6 +139,7 @@ namespace Kage.Tests
             if (move.airborne) foe.rb.position = foe.transform.position = new Vector2(4f, 9f);     // room to finish before the floor ends it
             foe.StartMove(move);
             int from = move.hits.Min(w => w.from), to = move.hits.Max(w => w.to), early = -1, idle = -1;
+            float moved = float.NaN, travel = 0f;
             var lands = move.hits.ToDictionary(w => w, _ => new Vector2(float.MinValue, 0f));
             var shown = move.hits.ToDictionary(w => w, _ => new Vector2(float.MinValue, 0f));
             for (int i = 0; i < move.total * 3 && (i == 0 || foe.move == move); i++)
@@ -144,6 +149,11 @@ namespace Kage.Tests
                 int f = foe.moveFrame;
                 bool live = move.hits.Any(w => f >= w.from && f <= w.to), strikes = foe.Sprites.Clip.Live((int)foe.Sprites.Exposure);
                 if (live && !strikes && idle < 0) idle = f;
+                if (live && float.IsNaN(moved))
+                {
+                    moved = (foe.Pos.x - 4f) * foe.facing;
+                    travel = (clip.travel[clip.Slot(foe.Sprites.Exposure)] - clip.travel[0]) * foe.Sprites.Scale;
+                }
                 // between two blows the picture may hold the first until the second
                 if (strikes && !live && (f < from || f > to) && early < 0) early = f;
                 foreach (var w in move.hits.Where(w => f >= w.from && f <= w.to))
@@ -157,6 +167,9 @@ namespace Kage.Tests
             }
             if (idle >= 0) Wrong(FoeCheck.Timing, $"its blow is live on frame {idle}, but {clip.id} isn't striking");
             if (early >= 0) Wrong(FoeCheck.Timing, $"{clip.id} strikes on frame {early}, when its blow isn't live ({from} to {to})");
+            if (!move.airborne && Mathf.Abs(moved - travel) > MaxSlip)
+                Wrong(FoeCheck.Travel, $"has moved {moved:0.00} m as it strikes, and its drawing {travel:0.00} m. They may differ by {MaxSlip} m");
+            line += $", moved {moved:0.00} (drawn {travel:0.00})";
             foreach (var w in move.hits)
             {
                 if (lands[w].x == float.MinValue) { Wrong(FoeCheck.Timing, $"its blow on frame {w.from} never came"); continue; }

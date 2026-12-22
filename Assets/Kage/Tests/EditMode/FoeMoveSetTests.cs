@@ -41,13 +41,13 @@ namespace Kage.Tests
                 var first = Spawn(OrderIronclad.Id, 1);
                 var kage = Spawn(KageCharacter.Id, 0, d => { d.weaponId = "onikiri"; d.family = WeaponFamilies.Cleaver; });
                 var second = Spawn(OrderIronclad.Id, 1);
-                var garan = Spawn(OrderIronclad.Id, 1, d => { d.id = "someone_else"; d.moveSet = null; });
+                var plain = Spawn(OrderIronclad.Id, 1, d => { d.id = "someone_else"; d.moveSet = null; });
                 var rearmed = Spawn(OrderIronclad.Id, 1, d => d.weaponId = "mizuchi");
 
                 Assert.IsInstanceOf<OrderIroncladMoves>(first.moves);
                 Assert.AreSame(first.moves, second.moves, "built once a fight");
                 Assert.IsInstanceOf<CleaverMoves>(kage.moves, "Kage with a cleaver");
-                Assert.AreSame(kage.moves, garan.moves, "a foe who names no set");
+                Assert.AreSame(kage.moves, plain.moves, "a foe who names no set");
                 Assert.IsInstanceOf<SpearMoves>(rearmed.moves, "with a spear in his hands he fights as a spearman");
                 first.EquipWeapon("mizuchi");
                 first.EquipWeapon("raider_cleaver");
@@ -95,8 +95,9 @@ namespace Kage.Tests
         [Test] public void ABlowPastItsDrawing_IsFound() => Finds(s => s.ram.Extend(14, .8f).Extend(18, .8f), "ironclad.ram: lands 0.8");
         [Test] public void ABlowShortOfItsDrawing_IsFound() => Finds(s => s.ram.hits[0].bladeTo = .5f, "ironclad.ram: lands 0.5");
         [Test] public void ABlowAtTheWrongHeight_IsFound() => Finds(s => { foreach (var k in s.ram.keys) k.pose.Blade(-22f); }, "below the drawn weapon");
+        [Test] public void ALungeItsDrawingDoesNotMake_IsFound() => Finds(s => s.overhead.Travel(20, 28, .6f), "ironclad.overhead: has moved 0.85 m as it strikes");
         [Test] public void AQuickOverhead_IsFound() => Finds(s => s.overhead.hits[0].from = 9, "ironclad.overhead: winds up for 9 frames, fewer than the 14");
-        [Test] public void AQuickBlow_IsFound() => Finds(s => s.ram.hits[0].from = 7, "ironclad.ram: winds up for 7 frames, fewer than the 10");
+        [Test] public void AQuickBlow_IsFound() => Finds(s => s.kick.hits[0].from = 7, "ironclad.kick: winds up for 7 frames, fewer than the 10");
         [Test] public void AnUnblockableWithoutAGlint_IsFound() => Finds(s => s.spin.hits[0].level = HitLevel.Unblockable, "ironclad.spin: can't be guarded, and nothing glints before it");
 
         [Test]
@@ -118,7 +119,7 @@ namespace Kage.Tests
         sealed class DeadButton : OrderIroncladMoves
         {
             public DeadButton(MoveSet family) : base(family) { }
-            public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self) => base.Select(b, fwd, dy, air, self) is var m && m == spin ? null : m;
+            public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self) => base.Select(b, fwd, dy, air, self) is var m && m == overhead ? null : m;
         }
 
         [Test]
@@ -126,15 +127,15 @@ namespace Kage.Tests
         {
             var def = CharacterCatalog.Get(OrderIronclad.Id).Clone();
             def.moveSet = family => new DeadButton(family);
-            CollectionAssert.AreEqual(new[] { "the shared AI presses S + forward at times, and his set does nothing on it" }, FoeMoveSetChecks.Problems(def, out _, seeds: 0));
+            CollectionAssert.AreEqual(new[] { "the shared AI presses S at times, and his set does nothing on it" }, FoeMoveSetChecks.Problems(def, out _, seeds: 0));
         }
 
         [Test]
         public void AnException_CoversItsMoveOnly_AndMustBeNeeded()
         {
-            var def = Broken(s => s.ram.hits[0].from = 7);
-            CollectionAssert.IsEmpty(FoeMoveSetChecks.Problems(def, out _, allowed: new[] { ("ironclad.ram", FoeCheck.Windup, "a test") }, seeds: 0));
-            var found = FoeMoveSetChecks.Problems(def, out _, allowed: new[] { ("ironclad.ram", FoeCheck.Windup, "a test"), ("ironclad.spin", FoeCheck.Reach, "an old one") }, seeds: 0);
+            var def = Broken(s => s.kick.hits[0].from = 7);
+            CollectionAssert.IsEmpty(FoeMoveSetChecks.Problems(def, out _, allowed: new[] { ("ironclad.kick", FoeCheck.Windup, "a test") }, seeds: 0));
+            var found = FoeMoveSetChecks.Problems(def, out _, allowed: new[] { ("ironclad.kick", FoeCheck.Windup, "a test"), ("ironclad.spin", FoeCheck.Reach, "an old one") }, seeds: 0);
             CollectionAssert.AreEqual(new[] { "ironclad.spin passes Reach now: drop its exception (an old one)" }, found);
         }
 

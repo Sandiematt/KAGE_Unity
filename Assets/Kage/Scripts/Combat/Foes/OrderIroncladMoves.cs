@@ -8,11 +8,11 @@ namespace Kage
     /// He is slow and says what is coming: each blow has a windup of its own shape, he is armoured from the top of a hammer swing until it lands,
     /// and he stands open after it.
     /// <list type="table">
-    /// <item><term>P</term><description>Hammer Ram: the hammer drawn in to his chest, its head rammed straight ahead. His quick opener.</description></item>
+    /// <item><term>P, or S + forward</term><description>Hammer Ram: the hammer drawn in to his chest, its head rammed straight ahead with a long step. His quick opener, and how he closes in.</description></item>
     /// <item><term>K, or P + forward</term><description>Iron Boot: shoves a guard back.</description></item>
     /// <item><term>S</term><description>Falling Hammer: raised behind the horns, then buried in the deck. An overhead, his heaviest blow.</description></item>
     /// <item><term>S or P + down</term><description>Hauling Swing: low behind him, then across at chest height.</description></item>
-    /// <item><term>S + forward</term><description>Wheeling Hammer: turns his back, then one full turn that carries him forward.</description></item>
+    /// <item><term>K + forward</term><description>Wheeling Hammer: turns his back, then one full turn with the hammer level.</description></item>
     /// <item><term>S + up</term><description>Rising Hammer: against a jump.</description></item>
     /// <item><term>S + back</term><description>Iron Wall: braced behind the hammer head. A light blow he catches is answered with the Hauling Swing.</description></item>
     /// </list>
@@ -44,7 +44,7 @@ namespace Kage
                 .Key(14, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(2f).Grip(), Ease.OutExpo)
                 .Key(20, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(1f).Grip())
                 .Key(36, Guard(), Ease.InOutQuad)
-                .Move(9, 14, 2.2f)
+                .Travel(3, 6, .38f).Travel(11, 14, .58f).Travel(23, 33, -.45f)
                 .Hit(14, 18, Hammer, 9, HitLevel.Mid, new Vector2(2.0f, 0.2f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f)
                 .Vector(StrikeVector.Thrust).Segment(0.05f, 1f)
                 .Gust(14, new Vector2(8f, 0.5f), 0.14f)
@@ -66,7 +66,7 @@ namespace Kage
                 .Key(33, Buried(), Ease.InCubic)
                 .Key(44, Buried())
                 .Key(62, Guard(), Ease.InOutQuad)
-                .Move(24, 29, 2.2f)
+                .Travel(2, 7, .25f)
                 .Armour(10, 33)
                 .Hit(29, 33, Hammer, 22, HitLevel.Overhead, new Vector2(1.2f, -3.4f), stun: 32, hitstop: 12, shake: 0.52f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.65f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
@@ -81,7 +81,7 @@ namespace Kage
                 .Key(30, P().Hip(0.12f, -0.18f, -8f).Chest(-24f).Head(12f).Feet(0.42f, -0.28f).HandF(0.00f, 0.80f).Blade(-394f).Grip(), Ease.InCubic)
                 .Key(42, P().Hip(0.12f, -0.20f, -8f).Chest(-26f).Head(12f).Feet(0.42f, -0.28f).HandF(-0.10f, 0.80f).Blade(-420f).Grip())
                 .Key(58, Guard(), Ease.InOutQuad)
-                .Move(20, 27, 2.6f)
+                .Travel(20, 26, .30f).Travel(45, 54, -.25f)
                 .Armour(10, 30)
                 .Hit(26, 30, Hammer, 16, HitLevel.Mid, new Vector2(3.2f, 1.4f), stun: 28, hitstop: 10, shake: 0.38f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.45f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
@@ -95,7 +95,7 @@ namespace Kage
                 .Key(24, P().Hip(0.16f, -0.20f, -8f).Chest(-18f).Head(10f).Feet(0.44f, -0.30f).HandF(0.22f, 0.85f).Blade(0f).Grip(), Ease.InCubic)
                 .Key(36, P().Hip(0.10f, -0.20f, -4f).Chest(-12f).Head(8f).Feet(0.42f, -0.32f).HandF(-0.10f, 0.88f).Blade(180f).Grip(), Ease.OutQuad)
                 .Key(56, Guard(), Ease.InOutQuad)
-                .Move(8, 22, 5.6f)
+                .Travel(3, 10, .38f).Travel(12, 19, .25f).Travel(40, 52, -.30f)
                 .Armour(12, 24)
                 .Hit(20, 24, Hammer, 15, HitLevel.Mid, new Vector2(4.2f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
@@ -109,7 +109,7 @@ namespace Kage
                 .Key(20, P().Hip(0.06f, -0.04f, 4f).Chest(10f).Head(-8f).Feet(0.36f, -0.30f).HandF(0.27f, 1.22f).Blade(79f).EdgeUp().HandN(-0.20f, 0.94f), Ease.InCubic)
                 .Key(30, P().Hip(0.06f, -0.04f, 4f).Chest(10f).Head(-8f).Feet(0.36f, -0.30f).HandF(0.26f, 1.23f).Blade(82f).EdgeUp().HandN(-0.20f, 0.94f))
                 .Key(46, Guard(), Ease.InOutQuad)
-                .Move(13, 17, 1.8f)
+                .Travel(13, 18, .58f).Travel(32, 41, -.40f)
                 .Armour(8, 20)
                 .Hit(16, 21, Hammer, 14, HitLevel.Mid, new Vector2(2.4f, 5.2f), stun: 26, hitstop: 10, shake: 0.34f, launch: true, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.45f)
                 .Vector(StrikeVector.Upward).Segment(0.05f, 1f)
@@ -134,7 +134,7 @@ namespace Kage
 
         /// <summary>
         /// Ironclad Sunder, his ability: the Falling Hammer with a glint at the top. Its frames, damage and posture are as they were on the
-        /// cleaver; the poses are the drawing's.
+        /// cleaver. The poses and the step are the drawing's.
         /// </summary>
         public static MoveDef Sunder() => new MoveDef("ironclad.sunder", "Ironclad Sunder", 58)
             .Key(8, Raised(), Ease.OutQuad)
@@ -143,7 +143,7 @@ namespace Kage
             .Key(33, Buried(), Ease.InCubic)
             .Key(42, Buried())
             .Key(58, Guard(), Ease.InOutQuad)
-            .Move(22, 29, 2.8f)
+            .Travel(2, 7, .30f)
             .Hit(28, 33, Hammer, 15, HitLevel.Overhead, new Vector2(2.4f, -2.4f), stun: 30, hitstop: 10, shake: 0.38f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 2.2f)
             .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
             .Armour(6, 30)
@@ -157,11 +157,11 @@ namespace Kage
             {
                 case Btn.P:
                     return dy < 0 ? swing : fwd > 0 ? kick : ram;
-                case Btn.K: return kick;
+                case Btn.K: return fwd > 0 ? spin : kick;
                 case Btn.S:
                     if (dy > 0) return rise;
                     if (dy < 0) return swing;
-                    return fwd > 0 ? spin : fwd < 0 ? wall : overhead;
+                    return fwd > 0 ? ram : fwd < 0 ? wall : overhead;
                 default: return null;
             }
         }
@@ -176,17 +176,21 @@ namespace Kage
             // the slow blows on their own, each with its whole windup
             new AttackPattern("high", t.high, new PatternStep(Btn.S)),
             new AttackPattern("swing", t.low, new PatternStep(Btn.S, vertical: -1)),
-            new AttackPattern("wheel", Wheel, new PatternStep(Btn.S, 1)),
+            new AttackPattern("wheel", Wheel, new PatternStep(Btn.K, 1)),
+            // a held guard is shoved back, and rammed as it reels
             new AttackPattern("shove", Shove, new PatternStep(Btn.K, gate: PatternGate.Guarding), new PatternStep(Btn.S, 1, wait: t.resetWait)),
             new AttackPattern("wall", Wall, new PatternStep(Btn.S, -1)),
             // answers to what Kage is doing
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish", t.opening, new PatternStep(Btn.P, gate: PatternGate.Recovering), AttackPatterns.Link(Btn.P, PatternResult.Hit)),
-            new AttackPattern("wake", t.wake, new PatternStep(Btn.K, gate: PatternGate.Down)),
+            // the boot on a rising Kage puts nobody down again, so it comes up as often as the two that do
+            new AttackPattern("wake", WakeBoot, new PatternStep(Btn.K, gate: PatternGate.Down)),
+            new AttackPattern("wake wheel", t.wake, new PatternStep(Btn.K, 1, gate: PatternGate.Down)),
             new AttackPattern("wake swing", t.wake, new PatternStep(Btn.S, vertical: -1, gate: PatternGate.Down)),
         };
 
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
-        static readonly AiTuning.PatternBand Wheel = new(1.5f, 1.9f, 110), Shove = new(1.5f, 1.05f, 115, 0.15f), Wall = new(2f, 1.35f, 170, 0.15f);
+        static readonly AiTuning.PatternBand Wheel = new(3f, 1.35f, 90), Shove = new(1.5f, 1.05f, 115, 0.15f), Wall = new(2f, 1.35f, 170, 0.15f),
+            WakeBoot = new(2f, 2f, 40);
     }
 }

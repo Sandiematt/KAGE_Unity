@@ -69,7 +69,7 @@ Poses are written before the body scale, so divide by `bodyScale`. The Falling H
 | --- | --- |
 | Exposures before `strikes[0]` (4 frames each) | The windup. Keep the hit window's start within 7 frames of it, or the picture plays noticeably fast or slow |
 | `strikes[i]` and the exposure after it | One hit window. Each picture shows for half of it, so hold the first pose for half the window, then go to the second (`Ease.InCubic`) |
-| `travel` | How far the feet move forward. Use `Move` for it. Travel that comes back again, a lean, needs none |
+| `travel`, one per drawing, in sprite units (x `unit` / 5.12) | How far he moves. `Travel(11, 14, .58f)` covers 0.58 m on frames 11 to 14, the ones where the picture does, and stops him there. (`Move` takes a speed, and he coasts on after it: 0.4 m from 3.5 m/s.) Much of it comes back in the recovery, so go back too. A drawing that stands still allows a short step while the picture changes, not a lunge |
 | The pose at the top of the swing, until the blow lands | `Armour`, for a heavy |
 | Exposures after the strike | The recovery. A heavy blow leaves at least 20 frames, with no cancel |
 
@@ -80,6 +80,7 @@ Poses are written before the body scale, so divide by `bodyScale`. The Falling H
 | `Drawing` | Every move is named by a clip, and a move that strikes by a clip that strikes | |
 | `Timing` | The drawing strikes exactly while the blow is live | |
 | `Reach` | The blow lands where the weapon is drawn: at most 0.45 m past it (the picture slides that far forward), 0.12 m short of it, 0.3 m above or below it | `SpriteBridge.MaxSlide`, `MaxShort`, `MaxHeight` |
+| `Travel` | He has moved as far as his drawing when the blow lands, within 0.5 m | `MaxSlip` |
 | `Windup` | 10 frames before a blow, 14 before an overhead or one that can't be guarded, which also needs a glint. Counted at his own attack speed | `boss.json` normal `reactionFloor`, `ai.json` `overheadTell` |
 | `Used` | The AI plays every attack and ability at least 3 times in 24 fights of 30 s, against a Kage who guards, jumps, attacks and walks | |
 
@@ -98,8 +99,10 @@ A foe with no sprite set yet: `Check(id, drawn: false)`. It fails once he has on
 - **The hits are right and the picture is off.** The skeleton can't reach past its arm, so a far hand target ends short without a word. Move the hips and chest too.
 - **A move drawn further than it lands.** The picture never slides back. Lengthen the pose, not the slide.
 - **A low blow on a drawing at chest height.** The height check finds it. Change the move, not the level alone.
-- **`Move` during the strike to cover a gap.** It carries the drawing along with the fighter, so the gap stays.
+- **`Travel` to cover a gap.** It carries the drawing along with the fighter, so the gap stays.
+- **A long lunge on a drawing that stands still.** His planted feet slide. Give the lunge to the clip that has the travel: the Ironclad closes in with his ram (0.96 m), not with his spin (0.28 m).
 - **Two blows with the same windup.** Several moves may share a clip, but the player reads the windup. Give the different one its own clip or a glint.
 - **A string whose second step never comes.** The first move has no `chain` for that button, or its cancel frame lies past its end.
+- **Only knock-downs on a rising Kage.** The shared AI spends much of a fight over a Kage it has put down. If every wake string floors him again, he never gets up to fight. The Ironclad's boot comes up as often there as his two hammer blows together.
 - **Air moves.** Add them only with a drawing, and give each its landing frames in `fairness.json`, or he lands on the default.
 - **Changing the family instead.** `MoveFrameDataTests` fails. The family belongs to Kage and Act II.
