@@ -81,14 +81,15 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Ironclad_sunder_and_shieldbearer_bash_have_armour_and_snare_cast_pulls_inward()
+        public void Sunder_has_armour_bash_has_only_the_shield_and_snare_cast_pulls_inward()
         {
             var sunder = AbilityCatalog.Get(OrderIronclad.SunderId).move;
             Assert.GreaterOrEqual(sunder.armorTo, sunder.hits[0].from, "Sunder holds armour into the chop");
             Assert.Greater(sunder.hits[0].postureMul, 1.5f);
 
             var bash = AbilityCatalog.Get(OrderShieldbearer.BashId).move;
-            Assert.GreaterOrEqual(bash.armorTo, bash.hits[0].from, "Shield Bash holds armour into the ram");
+            Assert.AreEqual(-1, bash.armorFrom, "The bash must leave his back open");
+            Assert.IsTrue(CharacterCatalog.Get(OrderShieldbearer.Id).flags.HasFlag(CharacterFlags.FrontalArmour));
             Assert.Greater(bash.hits[0].kb.x, 3.5f, "Shield Bash shoves Kage back to spear spacing");
 
             var snare = AbilityCatalog.Get(OrderChainthrower.SnareId).move;

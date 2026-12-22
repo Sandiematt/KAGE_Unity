@@ -8,7 +8,7 @@ using static Kage.Tests.ProfileAiTestKit;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The Order Shieldbearer in a fight (SAN-98): spawned from his catalog entry with the JS stats, the spear set and his shield flag;
+    /// The Order Shieldbearer in a fight (SAN-98): spawned from his catalog entry with the JS stats, his own spear moves and his shield flag;
     /// Kage's blows from the front hurt him without flinching him, from behind and after a guard-break they flinch him; a stretch
     /// resolves him to the real character; a scripted Kage defeats him; a bot fight against him ends in a knock-out without a softlock.
     /// Each fight is disposed before the next is built.
@@ -41,7 +41,7 @@ namespace Kage.Tests
         };
 
         [Test]
-        public void HeIsSpawnedFromCharacterDataWithTheSpearSetAndTheJsStats()
+        public void HeIsSpawnedWithHisOwnSpearMovesAndTheJsStats()
         {
             var foe = Duel().Ronin;
             Assert.AreEqual(Id, foe.FighterId);
@@ -50,6 +50,7 @@ namespace Kage.Tests
             Assert.AreEqual(1f, foe.DamageMul, 1e-6);
             Assert.AreEqual(1f, foe.SpeedMul, 1e-6);
             Assert.AreEqual("spear", foe.Family.id);
+            Assert.IsInstanceOf<OrderShieldbearerMoves>(foe.moves);
             Assert.AreEqual("sentinel_spear", foe.WeaponId);
             Assert.IsTrue(foe.rig.FamilyPartCount > 0, "the leaf-headed spear is drawn");
             Assert.IsTrue(foe.rig.BaseSwordHidden, "no katana drawn over it");
@@ -87,6 +88,19 @@ namespace Kage.Tests
             for (int i = 0; i < 60; i++) { f.Run(1); stunned |= f.Ronin.state == FState.Hitstun; }
             Assert.GreaterOrEqual(f.Events(CombatEventType.Hit).Count(e => e.Target == f.Ronin), 1, "the jab landed");
             Assert.IsTrue(stunned, "from behind the shield does nothing");
+        }
+
+        [Test]
+        public void ARearHitInterruptsTheShieldBashEvenWhileHeBraces()
+        {
+            var f = Duel(-1.5f, 1.5f);
+            var bash = AbilityCatalog.Get(OrderShieldbearer.BashId).move;
+            f.RoninInput.Add(2).Add(1, ability: 1).Add(60);
+            f.RunUntil(() => f.Ronin.move == bash && f.Ronin.moveFrame >= 10, 40);
+            Assert.AreSame(bash, f.Ronin.move);
+            Assert.That(f.Ronin.moveFrame, Is.InRange(10, bash.hits[0].from - 1));
+            f.Ronin.ReceiveHit(Incoming(f.Kage, 3f * f.Ronin.facing));
+            Assert.AreEqual(FState.Hitstun, f.Ronin.state);
         }
 
         [Test]

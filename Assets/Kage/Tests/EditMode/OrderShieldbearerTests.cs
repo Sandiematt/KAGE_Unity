@@ -30,12 +30,13 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HeUsesTheSpearSetAndTheDefensiveProfile()
+        public void HeUsesHisOwnMovesWithTheSpearAndDefensiveProfile()
         {
             var d = CharacterCatalog.Get(Id);
             Assert.AreEqual("defensive", d.aiProfile);
             Assert.AreEqual("sentinel_spear", d.weaponId);
             Assert.AreEqual("spear", d.family);
+            Assert.IsInstanceOf<OrderShieldbearerMoves>(new MoveSets().For(d));
             Assert.AreEqual(WeaponFamilies.Spear, WeaponFamilies.FamilyIdOf(d.weaponId));
             Assert.AreEqual("defensive", AiProfiles.Get(d.aiProfile).id);
             Assert.AreEqual(1f, d.moveRate, 1e-6, "no slowed attacks: the set as authored");
