@@ -368,29 +368,22 @@ namespace Kage
         static Vector2 SparkDir(in CueArgs a) => a.dir.sqrMagnitude > 0.01f ? a.dir.normalized : Vector2.right;
 
         /// <summary>
-        /// Kage's parry, the metallic clash: crossed steel streaks, a white star and a ring, a burst of gold sparks flying back at the attacker with a
-        /// white spray off his own blade, a gold flash with an impact punch (the frame the camera jolts and the colours split), a "PARRY"
-        /// call-out, a ringing clang over the chime.
+        /// Kage's parry, the metallic clash: the ink's gold flare and sparks with a katana (<see cref="KageInk"/>), else crossed steel streaks, a
+        /// white star and a ring, and gold sparks flying back at the attacker with a white spray off his own blade. With either, a gold flash with
+        /// an impact punch (the frame the camera jolts and the colours split), a "PARRY" call-out and a ringing clang over the chime.
         /// </summary>
         static void PlayParry(Vector2 pos, in CueArgs a)
         {
             var t = ParryT;
             Vector2 toward = SparkDir(a);
             bool perfect = a.scale > 1f;
-            Vfx.I.CrossedSteel(pos, toward, t.sparkTint, Color.white, perfect ? 0.69f : 0.42f);
-            Vfx.I.Star(pos, 0.7f, Color.white, t.sparkTint);
             if (perfect)
             {
-                Vfx.I.Ring(pos, 0.09f, 1.24f, 0.075f, t.sparkTint, 0.28f, true);
-                Vfx.I.Ring(pos, 0.08f, 0.82f, 0.045f, Color.white, 0.17f, true);
                 GameFeel.Kick(toward, 0.12f);
                 GameFeel.ImpactFrame(new Color(0.12f, 0.065f, 0.025f, 0.82f), 2f / 60f);
             }
-            else Vfx.I.Shockwave(pos, 0.7f, t.sparkTint);
-            for (int i = 0; i < t.sparks; i++)
-                Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(toward) + Random.Range(-70f, 70f)) * Random.Range(3.5f, 8f), t.sparkTint, Random.Range(0.025f, 0.05f), Random.Range(0.25f, 0.5f));
-            for (int i = 0; i < t.sparks / 3; i++)
-                Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(-toward) + Random.Range(-45f, 45f)) * Random.Range(2f, 4.5f) + Vector2.up * 1.2f, Color.white, Random.Range(0.02f, 0.04f), Random.Range(0.2f, 0.35f));
+            if (a.owner?.Ink is KageInk ink) ink.Parry(pos);
+            else ParryBurst(pos, toward, perfect);
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));
             var audio = a.owner?.CombatAudio;
@@ -399,6 +392,23 @@ namespace Kage
                 audio.Play(SfxKind.Clang);
                 audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
             }
+        }
+
+        static void ParryBurst(Vector2 pos, Vector2 toward, bool perfect)
+        {
+            var t = ParryT;
+            Vfx.I.CrossedSteel(pos, toward, t.sparkTint, Color.white, perfect ? 0.69f : 0.42f);
+            Vfx.I.Star(pos, 0.7f, Color.white, t.sparkTint);
+            if (perfect)
+            {
+                Vfx.I.Ring(pos, 0.09f, 1.24f, 0.075f, t.sparkTint, 0.28f, true);
+                Vfx.I.Ring(pos, 0.08f, 0.82f, 0.045f, Color.white, 0.17f, true);
+            }
+            else Vfx.I.Shockwave(pos, 0.7f, t.sparkTint);
+            for (int i = 0; i < t.sparks; i++)
+                Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(toward) + Random.Range(-70f, 70f)) * Random.Range(3.5f, 8f), t.sparkTint, Random.Range(0.025f, 0.05f), Random.Range(0.25f, 0.5f));
+            for (int i = 0; i < t.sparks / 3; i++)
+                Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(-toward) + Random.Range(-45f, 45f)) * Random.Range(2f, 4.5f) + Vector2.up * 1.2f, Color.white, Random.Range(0.02f, 0.04f), Random.Range(0.2f, 0.35f));
         }
 
         /// <summary>

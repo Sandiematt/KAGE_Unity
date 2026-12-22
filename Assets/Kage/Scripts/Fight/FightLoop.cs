@@ -131,7 +131,11 @@ namespace Kage
             {
                 // a held frame: nothing of the fight moves, but a parry's clash pose snaps in and holds through hit-stop, as it does on real
                 // time in play (Fighter.PoseHitstopTick; slow-mo skipped frames and fighters with no parry in motion stay untouched)
-                if (wasHitstop && Context != null) foreach (var f in Context.Fighters) if (Live(f)) f.PoseHitstopTick(Time.fixedDeltaTime);
+                if (wasHitstop && Context != null) foreach (var f in Context.Fighters) if (Live(f))
+                {
+                    f.PoseHitstopTick(Time.fixedDeltaTime);
+                    f.Ink?.Hold(Time.fixedDeltaTime);
+                }
                 return false;
             }
             float dt = Time.fixedDeltaTime;
@@ -140,7 +144,7 @@ namespace Kage
             foreach (var f in Context.Fighters) if (Live(f))
             {
                 f.PoseOutput(0f, dt, t);
-                f.Sprites?.Draw(dt * f.WorldTimeScale);
+                f.DrawSprites(dt * f.WorldTimeScale, dt);
             }
             return true;
         }

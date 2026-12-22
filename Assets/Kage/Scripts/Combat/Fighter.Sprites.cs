@@ -9,6 +9,9 @@ namespace Kage
         /// <summary>What draws this fighter from his sprite set; null while his part set does.</summary>
         public SpriteBridge Sprites { get; private set; }
 
+        /// <summary>Kage's strokes and impacts, while he is drawn from his sprites with a katana in hand; null for everyone else and every other weapon.</summary>
+        public KageInk Ink { get; private set; }
+
         /// <summary>The generic weapon trails follow the skeleton's weapon, so they are only for a fighter whose rig is on show.</summary>
         public bool HasWeaponTrails => Sprites == null;
 
@@ -28,7 +31,19 @@ namespace Kage
             }
             if (set != null && Sprites == null) Sprites = new SpriteBridge(this, set);
             rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
+            if (Sprites != null && SpriteRoster.KatanaInHand(this)) Ink ??= new KageInk(this);
+            else { Ink?.Remove(); Ink = null; }
         }
+
+        /// <summary>Draws a sprite fighter as he is now, <paramref name="dt"/> seconds of his own time and <paramref name="real"/> real ones after the last call.</summary>
+        internal void DrawSprites(float dt, float real)
+        {
+            if (Sprites == null) return;
+            Sprites.Draw(dt);
+            Ink?.Draw(dt, real);
+        }
+
+        void OnDisable() => Ink?.Clear();
 
         /// <summary>Where the weapon is seen, 0 at the grip to 1 at the tip: on the drawing of a sprite fighter, else on the rig.</summary>
         internal Vector2 SeenWeapon(float along) =>

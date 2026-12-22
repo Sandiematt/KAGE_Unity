@@ -38,7 +38,7 @@ namespace Kage
                 new("pictures", 400f, () => { Ui.LoadAll(); return null; }),
                 new("sounds", 250f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/SFX")); return null; }),
                 new("voices", 170f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/Voice")); return null; }),
-                new("effects", 60f, () => { AkariAttackEffects.Load(); return Shaders(parent); }),
+                new("effects", 60f, () => { AkariAttackEffects.Load(); KageInk.Load(); return Shaders(parent); }),
             };
             // what Kage can wear and carry, so the loadout and the Armory put it on at once; a few to a step, since each step waits for a frame
             var looks = new List<(ArmoryTab tab, string id)>();

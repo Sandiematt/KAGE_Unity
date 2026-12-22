@@ -111,6 +111,12 @@ namespace Kage
         /// <summary>World position of the part that strikes in the drawing on show: the weapon's head, a boot, a fist.</summary>
         public Vector2 Contact => World(_clip.images[_clip.At(Exposure)].contact);
 
+        /// <summary>Where the drawing stands: the feet of the picture on show, shaken and slid as it is.</summary>
+        internal Vector2 Stands => _view.transform.position;
+
+        /// <summary>The clip and exposure that show the move he is playing at the frame the fight has reached, which may not be drawn yet.</summary>
+        internal (SpriteClip, float) Shows(MoveDef move) => Move(move, 0f);
+
         Vector2 World(float[] uv) => SpriteFighterView.Anchor(_clip, uv, _view.transform.position, _f.rig.facing, Scale);
 
         /// <summary>

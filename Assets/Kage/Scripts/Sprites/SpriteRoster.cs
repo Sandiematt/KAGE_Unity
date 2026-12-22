@@ -49,10 +49,13 @@ namespace Kage
         /// </summary>
         public static SpriteFighterSet For(Fighter f)
         {
-            if (f.CharacterId == KageCharacter.Id && (f.SwordBroken || !KageKatanas.Contains(f.WeaponId))) return null;
+            if (f.CharacterId == KageCharacter.Id && !KatanaInHand(f)) return null;
             // A stage has its sets ready, so a wave arrives without reading any.
             return f.ctx?.StageSprites is StageSprites ready ? ready.Get(f.CharacterId) : Get(f.CharacterId);
         }
+
+        /// <summary>Kage with one of his katanas, whole.</summary>
+        internal static bool KatanaInHand(Fighter f) => f.CharacterId == KageCharacter.Id && !f.SwordBroken && KageKatanas.Contains(f.WeaponId);
 
         /// <summary>The id of the clip that stands in for a move no clip of the character's set names, or null.</summary>
         public static string StandIn(string characterId, string moveId) =>

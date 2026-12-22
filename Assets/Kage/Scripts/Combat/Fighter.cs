@@ -242,6 +242,7 @@ namespace Kage
             if (team == 0) ctx?.Engagement.ResetCoordination();
             if (input is PlayerInputSource playerInput) playerInput.ResetTaps();
             rig?.ClearImpactPose();
+            Ink?.Clear();
             ClearStoryPose();
             StoryFacing = false;
             _dodgeAfterglow = false;
@@ -458,6 +459,7 @@ namespace Kage
         {
             AbortRageArt();
             _trailBlade?.Dispose(); _trailBladeN?.Dispose(); _trailFist?.Dispose(); _trailFootN?.Dispose(); _trailFootF?.Dispose();
+            Ink?.Remove();
         }
     }
 }

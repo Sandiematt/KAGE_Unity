@@ -540,7 +540,7 @@ namespace Kage
             return new Vector2(dir.x * facing, dir.y);
         }
 
-        void PresentHit(IHittable target, in HitInfo info, bool counter)
+        void PresentHit(IHittable target, in HitInfo info, bool counter, bool inked)
         {
             var w = info.w;
             Vector2 dir = ImpactDirection(info, facing);
@@ -574,7 +574,7 @@ namespace Kage
                 var sun = RageArtLook.Sun;
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, true, sun.col, sun.hot, sun.deep, strong);
             }
-            else if (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit))
+            else if (!inked && (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit)))
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, w.sword, fxMain, fxCore, fxDark, strong);
             PlayHitSfx(info, strong, counter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)
         }
@@ -619,6 +619,8 @@ namespace Kage
             var punishOn = res == HitResult.Hit && t is Fighter pf && pf.LastHitPunish ? pf : null;
             if (punishOn != null) info.dmg = punishOn.LastHitDamage;
             var w = info.w;
+            // Kage's katana moves show the ink's impact in place of the generic burst (SAN-180)
+            bool inked = Ink != null && res is HitResult.Hit or HitResult.Blocked && Ink.Contact(info, res == HitResult.Blocked, blockContact);
             if (res == HitResult.Hit)
             {
                 if (t is Fighter victim && FairT.comboLimits && victim.LastHitDamage > 0)
@@ -632,7 +634,7 @@ namespace Kage
                 meter = Mathf.Min(100f, meter + (CombatT.rageDealtBase + info.dmg * CombatT.rageDealtPerDamage) * RageMul);
                 comboCount++;
                 GameFeel.Hitstop(w.hitstop + (info.crit ? 3 : 0) + LegendaryHold(w, info.crit));
-                if (PresentsCombat) PresentHit(t, info, counterOn != null);
+                if (PresentsCombat) PresentHit(t, info, counterOn != null, inked);
             }
             else if (res == HitResult.Blocked)
             {
@@ -644,7 +646,7 @@ namespace Kage
                     if (moves is BokkenMoves && w.sword) BokkenImpact.Play(this, blockContact, -dir, .57f);
                     else
                     {
-                        if (Look == null || !Look.Block(this, blockContact, dir, w)) Vfx.I?.BlockBurst(blockContact, -dir);
+                        if (!inked && (Look == null || !Look.Block(this, blockContact, dir, w))) Vfx.I?.BlockBurst(blockContact, -dir);
                         PlayBlockSfx(info);
                     }
                 }

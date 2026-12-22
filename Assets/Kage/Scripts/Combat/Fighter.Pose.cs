@@ -33,7 +33,7 @@ namespace Kage
             rig?.RestorePainting();
             PoseOutput(Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime), Time.deltaTime, Time.time, real);
             rig?.DrawImpactPose();
-            Sprites?.Draw(Time.deltaTime * _worldApplied);
+            DrawSprites(Time.deltaTime * _worldApplied, real);
             UpdateDodgeAfterimages();
         }
 
