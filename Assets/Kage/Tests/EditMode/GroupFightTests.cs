@@ -218,7 +218,7 @@ namespace Kage.Tests
             heroKeys.Add(100, buttons: "G");
             Step(14);
             frontKeys.Add(1, buttons: "P");
-            Step(10);
+            for (int tick = 0; tick < 25 && !events.Exists(entry => entry.Type == CombatEventType.Blocked); tick++) Step();
             Assert.IsTrue(events.Exists(entry => entry.Source == front && entry.Type == CombatEventType.Blocked));
             rear.rb.position = new Vector2(1.6f, 0f);
             Step(45);

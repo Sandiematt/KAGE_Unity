@@ -104,14 +104,19 @@ namespace Kage
 
         internal override AttackPattern[] Book(AiTuning t) => new[]
         {
+            new AttackPattern("cut", Cut, new PatternStep(Btn.S)),
             new AttackPattern("pressure", t.pressure, new PatternStep(Btn.S), AttackPatterns.Link(Btn.K, PatternResult.Block)),
             new AttackPattern("high", t.high, new PatternStep(Btn.S, vertical: -1)),
             new AttackPattern("thrust", new AiTuning.PatternBand(2f, 2f, 85), new PatternStep(Btn.S, 1)),
             new AttackPattern("guard", new AiTuning.PatternBand(1.5f, 1.35f, 140), new PatternStep(Btn.S, -1)),
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish", t.opening, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
-            new AttackPattern("boot", t.trap, new PatternStep(Btn.K)),
+            new AttackPattern("boot", Shove, new PatternStep(Btn.K, gate: PatternGate.Guarding)),
             new AttackPattern("wake", t.wake, new PatternStep(Btn.K, gate: PatternGate.Down)),
+            new AttackPattern("wake cut", t.wake, new PatternStep(Btn.S, gate: PatternGate.Down)),
         };
+
+        // weight, furthest distance in metres, cooldown in frames. Cuts are his bread and butter, the boot opens a guard.
+        static readonly AiTuning.PatternBand Cut = new(4f, 1.5f, 40), Shove = new(1f, 1.05f, 100);
     }
 }
