@@ -121,6 +121,11 @@ namespace Kage
         public float aiSkill;
         /// <summary>Metres: further from its target than this, the AI holds forward long enough to break into a run instead of walking in short steps. 0 = never.</summary>
         public float runInBeyond;
+        /// <summary>
+        /// Metres: where the AI stands and strikes from when this character's weapon reaches further than the shared melee range
+        /// (<see cref="AiTuning.meleeReach"/>), in place of his profile's preferred range. 0 = the shared one.
+        /// </summary>
+        public float fightRange;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>
         public List<string> abilities = new();
         /// <summary>BossDef id when the character has phases (ADR-0008); else null.</summary>

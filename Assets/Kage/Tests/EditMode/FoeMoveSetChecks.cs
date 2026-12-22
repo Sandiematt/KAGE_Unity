@@ -22,15 +22,23 @@ namespace Kage.Tests
         Travel = 8,
         /// <summary>The windup is long enough to answer.</summary>
         Windup = 16,
-        /// <summary>The shared AI plays it.</summary>
+        /// <summary>The shared AI plays it. A boss plays every ability of a phase in that phase.</summary>
         Used = 32,
+        /// <summary>
+        /// What he lays, throws or waits with belongs to its drawing: a projectile leaves the drawn weapon on a drawn strike, a hazard is laid or bursts
+        /// on one and leaves time to step off it, and a counter window is open only while his stance is drawn.
+        /// </summary>
+        Cast = 64,
+        /// <summary>A boss's later phase does more damage a minute than the one before it. The move is "phase 2".</summary>
+        Harder = 128,
     }
 
     /// <summary>
     /// The reusable test of a foe's own move set (docs/foe-move-sets.md). One line per foe:
     /// <code>FoeMoveSetChecks.Check(OrderIronclad.Id);</code>
     /// It plays every move of his set and his abilities once against his drawings, then lets the shared AI fight a Kage who guards, jumps,
-    /// attacks and walks, over many seeds. Every problem names the move and the number that is wrong.
+    /// attacks and walks, over many seeds. A boss's moves are played in a phase that has them, at his fastest, and he fights every phase over
+    /// all the seeds. Every problem names the move and the number that is wrong.
     /// </summary>
     public static class FoeMoveSetChecks
     {
@@ -42,6 +50,8 @@ namespace Kage.Tests
         public const float MaxSlip = .5f;
         /// <summary>Fights of <see cref="Seconds"/> each. A move has to come up <see cref="MinUses"/> times in all of them together.</summary>
         public const int Seeds = 24, Seconds = 30, MinUses = 3;
+        /// <summary>Metres between the drawn weapon and the place a projectile starts from.</summary>
+        public const float MaxThrow = .6f;
 
         /// <summary>Fails with every problem of the foe's set. An exception that is no longer needed fails too, so the lists stay true.</summary>
         /// <param name="drawn">False for a foe who has no sprite set yet: his drawings aren't checked. Once he has one, this has to go.</param>
@@ -65,7 +75,8 @@ namespace Kage.Tests
             {
                 if (set != null) ring.foe.DrawFrom(set);
                 if (drawn && ring.foe.Sprites == null) { report = ""; return new List<string> { foe.id + " has no sprite set: check him with drawn: false until he has one" }; }
-                foreach (var move in Moves(ring.foe)) Play(ring, move, found, lines);
+                var phases = Phases(ring.foe);
+                foreach (var move in Moves(ring.foe, phases)) Play(ring, move, phases, found, lines);
                 foreach (var (b, fwd, dy) in SharedPresses)
                     if (ring.foe.moves.Select(b, fwd, dy, false, ring.foe) == null)
                         found.Add(("", 0, $"the shared AI presses {b}{(fwd > 0 ? " + forward" : "")}{(dy < 0 ? " + down" : "")} at times, and his set does nothing on it"));
@@ -74,12 +85,28 @@ namespace Kage.Tests
 
             if (seeds > 0)
             {
-                var fights = Fight(foe, seeds);
                 using var ring = new Ring(foe, sprites: false);
-                foreach (var move in Moves(ring.foe).Where(m => m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null))
-                    if (fights.Uses(move.id) < MinUses)
-                        found.Add((move.id, FoeCheck.Used, $"{move.id}: the AI played it {fights.Uses(move.id)} times in {seeds} fights of {Seconds} s, fewer than {MinUses}"));
-                lines.Add(fights.Report());
+                var phases = Phases(ring.foe);
+                bool boss = ring.foe.Phases != null;
+                var fights = phases.Select((_, i) => Fight(foe, seeds, boss ? i : -1)).ToList();
+                foreach (var move in Moves(ring.foe, phases).Where(m => m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null))
+                {
+                    int uses = fights.Sum(f => f.Uses(move.id));
+                    if (uses < MinUses)
+                        found.Add((move.id, FoeCheck.Used, $"{move.id}: the AI played it {uses} times in {seeds * fights.Count} fights of {Seconds} s, fewer than {MinUses}"));
+                }
+                for (int i = 0; boss && i < phases.Count; i++)
+                {
+                    foreach (string ability in Abilities(ring.foe, i))
+                    {
+                        string move = Started(ring.foe, ability, i)?.id;
+                        if (move != null && fights[i].Uses(move) < MinUses)
+                            found.Add((move, FoeCheck.Used, $"{move}: the AI played it {fights[i].Uses(move)} times in {seeds} fights of {Seconds} s in phase {i + 1}, fewer than {MinUses}"));
+                    }
+                    if (i > 0 && fights[i].DamageAMinute <= fights[i - 1].DamageAMinute)
+                        found.Add(($"phase {i + 1}", FoeCheck.Harder, $"phase {i + 1} does {fights[i].DamageAMinute:0} damage a minute, no more than the {fights[i - 1].DamageAMinute:0} of phase {i}"));
+                }
+                for (int i = 0; i < fights.Count; i++) lines.Add((boss ? $"  phase {i + 1}, {ring.foe.Phases.Boss.phases[i].name}\n" : "") + fights[i].Report());
             }
 
             var problems = new List<string>();
@@ -102,49 +129,95 @@ namespace Kage.Tests
         static readonly (Btn b, int fwd, int dy)[] SharedPresses = { (Btn.P, 0, 0), (Btn.P, 0, -1), (Btn.P, 1, 0), (Btn.K, 0, 0), (Btn.S, 0, 0), (Btn.S, 1, 0) };
 
         /// <summary>His own moves and abilities with everything they lead to. The roll, the get-ups and the like are drawn by state.</summary>
-        static List<MoveDef> Moves(Fighter foe)
+        static List<MoveDef> Moves(Fighter foe, List<HashSet<MoveDef>> phases)
         {
             var own = ((FoeMoves)foe.moves).Own.ToHashSet();
-            return SpriteFighterTests.MovesOf(foe).Where(m => own.Contains(m) || !foe.moves.All.Contains(m)).ToList();
+            return SpriteFighterTests.MovesOf(foe).Concat(phases.SelectMany(p => p)).Distinct().Where(m => own.Contains(m) || !foe.moves.All.Contains(m)).ToList();
+        }
+
+        /// <summary>The abilities a boss may use in a phase; without phases, all of them.</summary>
+        static IEnumerable<string> Abilities(Fighter foe, int phase) => foe.Phases?.Boss.phases[phase].abilities ?? foe.Character.abilities.ToArray();
+
+        /// <summary>The move an ability starts in a phase: its own, or the variant it picks there.</summary>
+        static MoveDef Started(Fighter foe, string ability, int phase)
+        {
+            foe.Phases?.JumpTo(phase);
+            var move = foe.AbilityMove(ability);
+            return move?.variantFor?.Invoke(foe) ?? move;
+        }
+
+        /// <summary>What he can play in each of his phases: his own set, that phase's abilities and what follows from either. One set for a foe without phases.</summary>
+        static List<HashSet<MoveDef>> Phases(Fighter foe)
+        {
+            var found = new List<HashSet<MoveDef>>();
+            for (int i = 0; i < Mathf.Max(1, foe.Phases?.Count ?? 1); i++)
+            {
+                var moves = ((FoeMoves)foe.moves).Own.Concat(Abilities(foe, i).Select(a => Started(foe, a, i))).Where(m => m != null).ToList();
+                for (int k = 0; k < moves.Count; k++)
+                    foreach (var next in new[] { moves[k].onContact, moves[k].counterAnswer, moves[k].braceAnswer, moves[k].whiff, moves[k].then })
+                        if (next != null && !moves.Contains(next)) moves.Add(next);
+                found.Add(moves.ToHashSet());
+            }
+            foe.Phases?.JumpTo(0);
+            return found;
         }
 
         // ---------------------------------------------------------------------------------------------- one move
-        static void Play(Ring ring, MoveDef move, List<(string, FoeCheck, string)> found, List<string> lines)
+        static int Floor(HitWindow blow) => blow.level is HitLevel.Overhead or HitLevel.Unblockable || blow.unguardable
+            ? Tuning.Get<AiTuning>().overheadTell : BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor;
+
+        static void Play(Ring ring, MoveDef move, List<HashSet<MoveDef>> phases, List<(string, FoeCheck, string)> found, List<string> lines)
         {
             var foe = ring.foe;
             void Wrong(FoeCheck check, string what) => found.Add((move.id, check, $"{move.id}: {what}"));
+            // the phase that has the move and plays it fastest
+            var has = Enumerable.Range(0, phases.Count).Where(i => phases[i].Contains(move)).DefaultIfEmpty(0).ToList();
+            int phase = foe.Phases == null ? 0 : has.OrderByDescending(i => foe.Phases.Boss.phases[i].moveRateMul).First();
+            void Reset()
+            {
+                foe.ResetForRound(4f, -1f);
+                foe.Phases?.JumpTo(phase);
+            }
+            Reset();
 
             if (move.hits.Count > 0)
             {
                 var first = move.hits.OrderBy(w => w.from).First();
                 float frames = first.from / foe.PlaybackRate;
                 bool sneaky = first.level is HitLevel.Overhead or HitLevel.Unblockable || first.unguardable;
-                int least = sneaky ? Tuning.Get<AiTuning>().overheadTell : BossTuning.Current.modes.First(m => m.id == "normal").reactionFloor;
+                int least = Floor(first);
                 if (frames < least) Wrong(FoeCheck.Windup, $"winds up for {frames:0.#} frames, fewer than the {least} a player needs{(sneaky ? " against an overhead or an unblockable" : "")}");
                 if ((first.level == HitLevel.Unblockable || first.unguardable) && !move.fx.Any(f => f.kind == FxKind.Glint && f.from < first.from) && move.cues.All(c => c.frame >= first.from))
                     Wrong(FoeCheck.Windup, "can't be guarded, and nothing glints before it");
             }
-            string line = $"  {move.id,-20} windup {(move.hits.Count > 0 ? move.hits.Min(w => w.from) : 0),2}, live {string.Join("+", move.hits.Select(w => w.to - w.from + 1)),-5} of {move.total,3}, " +
+            foreach (var (frame, shot) in Shots(move))
+                if (frame / foe.PlaybackRate < Floor(shot.hit)) Wrong(FoeCheck.Windup, $"throws {shot.id} after {frame / foe.PlaybackRate:0.#} frames, fewer than the {Floor(shot.hit)} a player needs");
+            string line = $"  {move.id,-20} {(phases.Count > 1 ? "phase " + string.Join("+", has.Select(i => i + 1)) + ", " : "")}windup {(move.hits.Count > 0 ? move.hits.Min(w => w.from) : 0),2}, live {string.Join("+", move.hits.Select(w => w.to - w.from + 1)),-5} of {move.total,3}, " +
                 $"damage {string.Join("+", move.hits.Select(w => w.dmg)),-5}{(move.armorFrom >= 0 ? $" armour {move.armorFrom}-{move.armorTo}" : "")}";
             if (foe.Sprites == null) { lines.Add(line); return; }
 
             var clip = foe.Sprites.Set.ForMove(move.id);
             if (clip == null) { Wrong(FoeCheck.Drawing, "no clip of his names it"); lines.Add(line + " NO CLIP"); return; }
             line += $" on {clip.id}";
-            if (move.hits.Count == 0) { lines.Add(line); return; }
-            if (clip.strikes.Length == 0) { Wrong(FoeCheck.Drawing, $"strikes, but its clip {clip.id} never does"); lines.Add(line); return; }
+            bool casts = move.HasProjectile && move.projectile != null || move.extraThrows.Count > 0 || move.hazard != null || move.extraHazards.Count > 0;
+            // his guard stands in for a stance, and it is up whenever he holds it
+            bool waits = move.counterFrom >= 0 && clip.strikes.Length > 0;
+            if (move.hits.Count == 0 && !casts && !waits) { lines.Add(line); return; }
+            if (clip.strikes.Length == 0) { Wrong(FoeCheck.Drawing, $"{(move.hits.Count > 0 ? "strikes" : "casts")}, but its clip {clip.id} never does"); lines.Add(line); return; }
 
-            foe.ResetForRound(4f, -1f);
+            Reset();
             foe.BeginFight();
+            var cast = casts || waits ? new Casting(ring, move) : null;
             if (move.airborne) foe.rb.position = foe.transform.position = new Vector2(4f, 9f);     // room to finish before the floor ends it
             foe.StartMove(move);
-            int from = move.hits.Min(w => w.from), to = move.hits.Max(w => w.to), early = -1, idle = -1;
+            int from = move.hits.Count > 0 ? move.hits.Min(w => w.from) : -1, to = move.hits.Count > 0 ? move.hits.Max(w => w.to) : -1, early = -1, idle = -1;
             float moved = float.NaN, travel = 0f;
             var lands = move.hits.ToDictionary(w => w, _ => new Vector2(float.MinValue, 0f));
             var shown = move.hits.ToDictionary(w => w, _ => new Vector2(float.MinValue, 0f));
             for (int i = 0; i < move.total * 3 && (i == 0 || foe.move == move); i++)
             {
                 ring.loop.StepHeadless();
+                cast?.Watch();
                 if (foe.move != move) break;
                 int f = foe.moveFrame;
                 bool live = move.hits.Any(w => f >= w.from && f <= w.to), strikes = foe.Sprites.Clip.Live((int)foe.Sprites.Exposure);
@@ -155,7 +228,7 @@ namespace Kage.Tests
                     travel = (clip.travel[clip.Slot(foe.Sprites.Exposure)] - clip.travel[0]) * foe.Sprites.Scale;
                 }
                 // between two blows the picture may hold the first until the second
-                if (strikes && !live && (f < from || f > to) && early < 0) early = f;
+                if (strikes && !live && from >= 0 && (f < from || f > to) && early < 0) early = f;
                 foreach (var w in move.hits.Where(w => f >= w.from && f <= w.to))
                 {
                     Vector2 hit = SpriteFighterTests.Tip(foe, w) - foe.Pos, picture = foe.Sprites.Contact - foe.Pos;
@@ -165,6 +238,13 @@ namespace Kage.Tests
                     if (picture.x > shown[w].x) shown[w] = picture;
                 }
             }
+            if (cast != null)
+            {
+                cast.Finish();
+                foreach (string what in cast.wrong) Wrong(FoeCheck.Cast, what);
+                line += cast.line;
+            }
+            if (move.hits.Count == 0) { lines.Add(line); return; }
             if (idle >= 0) Wrong(FoeCheck.Timing, $"its blow is live on frame {idle}, but {clip.id} isn't striking");
             if (early >= 0) Wrong(FoeCheck.Timing, $"{clip.id} strikes on frame {early}, when its blow isn't live ({from} to {to})");
             if (!move.airborne && Mathf.Abs(moved - travel) > MaxSlip)
@@ -182,6 +262,82 @@ namespace Kage.Tests
             lines.Add(line);
         }
 
+        static IEnumerable<(int frame, ProjectileDef def)> Shots(MoveDef move)
+        {
+            if (move.HasProjectile && move.projectile != null) yield return (move.projectileFrame, move.projectile);
+            foreach (var shot in move.extraThrows) yield return (shot.frame, shot.def);
+        }
+
+        /// <summary>Follows what a move lays and throws, and its counter window, against the drawing on show.</summary>
+        sealed class Casting
+        {
+            readonly Ring _ring;
+            readonly MoveDef _move;
+            readonly HashSet<Projectile> _thrown = new();
+            readonly Dictionary<Hazard, (int frame, bool drawn, bool struck)> _laid = new();
+            int _early = -1, _late = -1;
+            public readonly List<string> wrong = new();
+            public string line = "";
+
+            public Casting(Ring ring, MoveDef move)
+            {
+                _ring = ring;
+                _move = move;
+                foreach (var h in ring.context.Hazards.ToArray()) h.Kill();
+                _thrown.UnionWith(ring.context.Projectiles);
+            }
+
+            bool Drawn => _ring.foe.move == _move && _ring.foe.Sprites.Clip.Live((int)_ring.foe.Sprites.Exposure);
+
+            public void Watch()
+            {
+                var foe = _ring.foe;
+                foreach (var shot in _ring.context.Projectiles.Where(p => p.Owner == foe && _thrown.Add(p)).ToList())
+                {
+                    if (!Drawn) wrong.Add($"throws {shot.Def.id} on frame {foe.moveFrame}, when its drawing {foe.Sprites.Clip.id} isn't striking");
+                    float gap = Mathf.Min(FromLine(shot.transform.position, foe.Sprites.Weapon(0f), foe.Sprites.Weapon(1f)), Vector2.Distance(shot.transform.position, foe.Sprites.Contact));
+                    line += $", throws on {foe.moveFrame}, {gap:0.00} m from the drawn weapon";
+                    if (gap > MaxThrow) wrong.Add($"throws {shot.Def.id} {gap:0.00} m away from the drawn weapon, more than {MaxThrow} m");
+                }
+                foreach (var h in _ring.context.Hazards.Where(h => h.Owner == foe).ToList())
+                    if (!_laid.TryGetValue(h, out var seen))
+                    {
+                        _laid[h] = (foe.moveFrame, Drawn, false);
+                        int warns = h.TelegraphFrames - h.Def.followFrames;
+                        line += $", {h.Def.id} laid on {foe.moveFrame}, stands {warns} frames before it bursts";
+                        if (!h.Def.noHit && warns < Floor(h.Def.hit)) wrong.Add($"{h.Def.id} stands still for {warns} frames before it bursts, fewer than the {Floor(h.Def.hit)} a player needs");
+                    }
+                    else if (h.Struck && !seen.struck)
+                    {
+                        _laid[h] = (seen.frame, seen.drawn || Drawn, true);
+                        if (Drawn) line += $" (on {foe.moveFrame}, with a strike)";
+                    }
+                if (_move.counterFrom >= 0 && foe.move == _move && foe.Sprites.Clip.strikes.Length > 0)
+                {
+                    var clip = foe.Sprites.Clip;
+                    bool open = foe.moveFrame >= _move.counterFrom && foe.moveFrame <= _move.counterTo;
+                    if (open && _early < 0 && foe.Sprites.Exposure < clip.strikes[0] - .1f) _early = foe.moveFrame;
+                    if (open && _late < 0 && foe.Sprites.Exposure > clip.cancelFrame + .1f) _late = foe.moveFrame;
+                }
+            }
+
+            public void Finish()
+            {
+                foreach (var (hazard, (frame, drawn, _)) in _laid)
+                    if (!drawn) wrong.Add($"lays {hazard.Def.id} on frame {frame}, and it neither starts nor bursts on a strike of its drawing");
+                int due = (_move.hazard != null ? 1 : 0) + _move.extraHazards.Count;
+                if (_laid.Count < due) wrong.Add($"laid {_laid.Count} of its {due} hazards");
+                if (_early >= 0) wrong.Add($"catches a blow on frame {_early}, before its stance is drawn");
+                if (_late >= 0) wrong.Add($"still catches a blow on frame {_late}, when its stance is no longer drawn");
+            }
+
+            static float FromLine(Vector2 p, Vector2 a, Vector2 b)
+            {
+                float t = Mathf.Clamp01(Vector2.Dot(p - a, b - a) / Mathf.Max(1e-4f, (b - a).sqrMagnitude));
+                return Vector2.Distance(p, Vector2.Lerp(a, b, t));
+            }
+        }
+
         // ---------------------------------------------------------------------------------------------- the AI
         /// <summary>What a foe did over many fights.</summary>
         public sealed class Tally
@@ -191,15 +347,16 @@ namespace Kage.Tests
             public float damage;
             public int Uses(string move) => started.TryGetValue(move, out int n) ? n : 0;
             public int Attacks => started.Values.Sum();
-            public string Report() => $"  {Attacks} attacks in {seconds} s, {60f * Attacks / seconds:0.0} a minute. {hits} hits and {blocked} blocked, {60f * damage / seconds:0} damage a minute.\n" +
+            public float DamageAMinute => 60f * damage / seconds;
+            public string Report() => $"  {Attacks} attacks in {seconds} s, {60f * Attacks / seconds:0.0} a minute. {hits} hits and {blocked} blocked, {DamageAMinute:0} damage a minute.\n" +
                 string.Join("\n", started.OrderByDescending(p => p.Value).Select(p => $"  {p.Key,-20} {p.Value,4}  {100f * p.Value / Attacks:0.0} %"));
         }
 
         /// <summary>
         /// The shared AI against a Kage who guards, crouches, jumps, walks, attacks and stands about, a different fight for each seed. The AI's
-        /// level and a boss's phase go round. Neither can fall.
+        /// level and a boss's phase go round, unless one <paramref name="phase"/> is asked for. Neither can fall.
         /// </summary>
-        public static Tally Fight(CharacterDef foe, int seeds = Seeds)
+        public static Tally Fight(CharacterDef foe, int seeds = Seeds, int phase = -1)
         {
             var tally = new Tally { seconds = seeds * Seconds };
             for (int seed = 0; seed < seeds; seed++)
@@ -223,7 +380,7 @@ namespace Kage.Tests
                     }
                 }
                 using var ring = new Ring(foe, sprites: false, seed, kage, new AIInputSource { level = .3f + .3f * (seed % 3) }, 2.4f);
-                if (ring.foe.Phases != null) ring.foe.Phases.JumpTo(seed / 3 % ring.foe.Phases.Count);
+                if (ring.foe.Phases != null) ring.foe.Phases.JumpTo(phase >= 0 ? phase : seed / 3 % ring.foe.Phases.Count);
                 using var log = new CombatEventLog(ring.context.Events);
                 for (int i = 0; i < Seconds * 60; i++)
                 {

@@ -25,6 +25,11 @@ namespace Kage
         /// the moment it is back in its fighting range, instead of walking in short steps. 0 = never.
         /// </summary>
         public float runInBeyond;
+        /// <summary>
+        /// Metres (<see cref="CharacterDef.fightRange"/>): where a profiled AI stands and strikes from, for a weapon that reaches further than the shared
+        /// melee range. 0 = the profile's preferred range and the shared one.
+        /// </summary>
+        public float fightRange;
 
         // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
         public float Level => Scaled ? Mathf.Max(0f, level + skill + Mode.levelOffset) : Mathf.Clamp01(level + skill);
@@ -44,6 +49,7 @@ namespace Kage
             attackRate = def.attackRate;
             skill = def.aiSkill;
             runInBeyond = def.runInBeyond;
+            fightRange = def.fightRange;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs

@@ -25,6 +25,9 @@ namespace Kage
         /// </summary>
         internal abstract AttackPattern[] Book(AiTuning tuning);
 
+        /// <summary>A boss's strings in a phase of his (0 = the first). By default he plays the same ones in every phase.</summary>
+        internal virtual AttackPattern[] Book(AiTuning tuning, int phase) => Book(tuning);
+
         public sealed override IEnumerable<MoveDef> All =>
             Own.Concat(new[] { throwGrab, throwWhiff, roll, backflip, getUp, getUpFront }).Distinct();
     }

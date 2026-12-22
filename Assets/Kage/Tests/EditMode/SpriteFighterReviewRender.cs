@@ -147,8 +147,9 @@ namespace Kage.Tests
 
             var moves = SpriteFighterTests.MovesOf(_foe);
             Blows(_foe, moves, id);
-            // and the abilities that strike with a hazard or a projectile, or wait: three moments of each
-            Sheets(_foe, moves.Where(m => m.hits.Count == 0 && _foe.Character.abilities.Any(a => AbilityCatalog.Get(a).move == m)).ToList(), id);
+            // and what lays a hazard, throws a projectile or waits
+            Sheets(_foe, moves.Where(m => m.hazard != null || m.extraHazards.Count > 0 || m.HasProjectile ||
+                m.hits.Count == 0 && _foe.Character.abilities.Any(a => AbilityCatalog.Get(a).move == m)).ToList(), id);
         }
 
         static CharacterDef With(string weapon)
@@ -232,11 +233,12 @@ namespace Kage.Tests
                         Vector2 tip = SpriteFighterTests.Tip(f, w) - f.Pos;
                         if (tip.x * f.facing > far) { far = tip.x * f.facing; lands = tip; }
                         float reach = (f.Sprites.Contact.x - f.Pos.x) * f.facing;
-                        if (reach > drawn) { drawn = reach; at = i; }
+                        if (reach > drawn) { drawn = reach; at = f.moveFrame; }
                     }
                     if (at < 0) continue;
+                    // by the move's own frame: a blow that lands holds the fight still for a moment
                     Begin(f, move);
-                    Step(at);
+                    Until(() => f.move != move || f.moveFrame >= at);
                     cross.position = f.Pos + lands;
                     _shots.Add(Shot(null, move.id));
                     Debug.Log($"[Blow sheet] {name} {_shots.Count}: {move.id} frame {f.moveFrame}, {f.Sprites.Clip.id} {f.Sprites.Exposure:F1}");
@@ -245,21 +247,50 @@ namespace Kage.Tests
             Object.DestroyImmediate(cross.gameObject);
         }
 
-        /// <summary>Moves without a blow of their own, each at a fifth, two fifths and three fifths of its length.</summary>
+        /// <summary>
+        /// What a move does without the weapon: just after it lays or throws each thing, and as each hazard bursts, with a red frame round the ground a
+        /// hazard strikes. A move that only waits is shown at a fifth, two fifths and three fifths of its length.
+        /// </summary>
         void Sheets(Fighter f, List<MoveDef> moves, string name)
         {
             if (moves.Count == 0) return;
             foreach (var t in _shots) Object.DestroyImmediate(t);
             _shots.Clear();
             foreach (var move in moves)
-                for (int i = 1; i <= 3; i++)
+            {
+                foreach (var h in f.ctx.Hazards.ToArray()) h.Kill();
+                Begin(f, move);
+                var seen = new HashSet<Object>(f.ctx.Projectiles.Concat<Object>(f.ctx.Hazards));
+                var struck = new HashSet<Hazard>();
+                var due = new HashSet<int>();
+                if (move.hazard == null && move.extraHazards.Count == 0 && !move.HasProjectile) due.UnionWith(new[] { 1, 2, 3 }.Select(i => move.total * i / 5));
+                for (int i = 1; i <= move.total + 40; i++)
                 {
-                    Begin(f, move);
-                    Step(move.total * i / 5);
+                    _loop.StepHeadless();
+                    var hazards = f.ctx.Hazards.Where(h => h.Owner == f).ToList();
+                    foreach (Object made in hazards.Concat<Object>(f.ctx.Projectiles.Where(p => p.Owner == f))) if (seen.Add(made)) due.Add(i + 3);
+                    if (hazards.Count(h => h.Struck && struck.Add(h)) > 0) due.Add(i);
+                    if (!due.Contains(i)) continue;
+                    var marks = hazards.Where(h => h != null).Select(h => Frame(h.Centre, h.Def.size, h.Struck ? Color.red : new Color(1f, .6f, .1f))).ToList();
                     _shots.Add(Shot(null, move.id));
-                    Debug.Log($"[Cast sheet] {name} {_shots.Count}: {move.id} frame {f.moveFrame}, {f.Sprites.Clip.id} {f.Sprites.Exposure:F1}");
+                    foreach (var mark in marks) Object.DestroyImmediate(mark);
+                    Debug.Log($"[Cast sheet] {name} {_shots.Count}: {move.id} step {i}, {f.Sprites.Clip.id} {f.Sprites.Exposure:F1}");
                 }
+            }
             Sheet(_shots, Path.Combine(Dir(), name + "-casts.png"));
+        }
+
+        GameObject Frame(Vector2 centre, Vector2 size, Color colour)
+        {
+            var frame = new GameObject("Hazard");
+            frame.transform.SetParent(_root.transform, false);
+            frame.transform.position = centre;
+            foreach (var (x, y, w, h) in new[] { (0f, .5f, .5f, 0f), (0f, -.5f, .5f, 0f), (.5f, 0f, 0f, .5f), (-.5f, 0f, 0f, .5f) })
+            {
+                var at = new Vector2(x * size.x, y * size.y);
+                MeshKit.MakeRenderer("Edge", frame.transform, MeshKit.PolyShared(Bar(w * size.x + .015f, h * size.y + .015f).Select(p => p + at).ToArray(), colour, "Edge"), MeshKit.Alpha, 9000);
+            }
+            return frame;
         }
 
         void Begin(Fighter f, MoveDef move)

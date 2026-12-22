@@ -11,6 +11,7 @@ namespace Kage
         public int BlockContinuations { get; private set; }
 
         MoveSet _bookMoves;
+        int _bookPhase;
         FightRandom _patternRng;
         AiTuning _bookTuning;
         AttackPattern[] _book;
@@ -24,9 +25,11 @@ namespace Kage
         bool HasBook(Fighter self)
         {
             if (!UsesPatterns) return false;
-            if (_bookMoves != self.moves || _bookTuning != T)
+            int phase = self.Phases?.Index ?? 0;
+            if (_bookMoves != self.moves || _bookTuning != T || _bookPhase != phase)
             {
                 _bookMoves = self.moves;
+                _bookPhase = phase;
                 _bookTuning = T;
                 _book = AttackPatterns.For(self, T);
                 _readyAt.Clear();

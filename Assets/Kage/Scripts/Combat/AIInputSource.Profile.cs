@@ -228,7 +228,10 @@ namespace Kage
         }
 
         /// <summary>The distance at which a run-in (<see cref="runInBeyond"/>) stops: the profile's fighting range, a little beyond melee reach.</summary>
-        float PursueStop() => Mathf.Max(T.meleeReach + T.pursueMeleeMargin, Profiled ? profile.preferredRange + T.pursuePreferredMargin : 0f);
+        float PursueStop() => Mathf.Max(T.meleeReach + T.pursueMeleeMargin, Profiled ? PreferredRange + T.pursuePreferredMargin : 0f);
+
+        /// <summary>The distance it likes to fight at: its own (<see cref="fightRange"/>), else its profile's.</summary>
+        float PreferredRange => fightRange > 0f ? fightRange : profile.preferredRange;
 
         // ---------------------------------------------------------------- openings
 
@@ -289,7 +292,7 @@ namespace Kage
             bool oppDown = opp.state == FState.Down;
             bool wallBehind = WallBehind(self, opp);        // = Cornered: a backflip or step back goes into the wall
             float aggr = Aggression(self);
-            float pref = p.preferredRange;
+            float pref = PreferredRange;
 
             if (HasBook(self))
             {
@@ -325,6 +328,16 @@ namespace Kage
                 if (dist > t.shotRange && R() < p.kunaiRate && AnyShotReady(self)) { Shoot(self); return; }
             }
 
+            // A long weapon is no use close in: step back to its range before anything else.
+            if (fightRange > 0f && dist < pref - t.spacingBand && !wallBehind && R() < t.spacingChance)
+            {
+                Enqueue(8 + N(8), -1, 0, Btn.None);
+                return;
+            }
+            // In an aggressive phase a foe who fights at such a range opens with a string before it thinks of its guard.
+            if (fightRange > 0f && aggressive && !opp.InAttackMove && dist <= fightRange + t.attackRangeMargin && R() < aggr && HasBook(self)
+                && PickPattern(self, dist, PatternGate.Any)) return;
+
             // Anticipate pressure between attacks. A defensive foe cannot react to a jab inside the floor.
             if (Scaled && p.id == "defensive" && !opp.InAttackMove && dist <= t.lungeRange
                 && self.PostureFill < t.patternPosture && R() < Rate(p.guardRate + parryRate))
@@ -333,7 +346,7 @@ namespace Kage
                 return;
             }
 
-            if (dist > t.meleeReach + t.attackRangeMargin)
+            if (dist > Mathf.Max(t.meleeReach, fightRange) + t.attackRangeMargin)
             {
                 // out of range: the profile's ways of closing, else walk in to the preferred range and hold there
                 if (p.dashInRate > 0f && dist < t.dashInRange && R() < p.dashInRate)
