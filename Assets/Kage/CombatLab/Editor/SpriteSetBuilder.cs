@@ -19,13 +19,21 @@ namespace Kage.CombatLab.Editor
             Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
         }
 
-        /// <summary>Only Kage's two sets, the game's and the sandbox's: <c>python Tools/kage_test.py . SpriteSetBuilder.KageSets build</c>.</summary>
+        /// <summary>
+        /// Only Kage's sets, the game's two and the sandbox's: <c>python Tools/kage_test.py . SpriteSetBuilder.KageSets build</c>.
+        /// </summary>
         [Test]
         public void KageSets()
         {
-            foreach (string path in new[] { "Assets/Kage/Resources/" + SpriteRoster.Folder + KageCharacter.Id + ".asset", "Assets/Kage/CombatLab/KageCombat.asset" })
+            const string game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
+            foreach (var (folder, path) in new[]
             {
-                var set = SpriteSheetImport.Build(SpriteSheetImport.KageSheets, path);
+                (SpriteSheetImport.KageSheets, game + KageCharacter.Id + ".asset"),
+                (SpriteSheetImport.KageSheets, "Assets/Kage/CombatLab/KageCombat.asset"),
+                (SpriteSheetImport.KageBareSheets, game + SpriteRoster.KageBare + ".asset"),
+            })
+            {
+                var set = SpriteSheetImport.Build(folder, path);
                 Debug.Log($"{path}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
                 Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
             }

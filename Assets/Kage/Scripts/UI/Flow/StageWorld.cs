@@ -119,7 +119,7 @@ namespace Kage
         public static StageWorld Create(Transform parent, string stageId, SaveData save = null)
         {
             var sprites = new StageSprites();
-            sprites.Prepare(stageId);
+            sprites.Prepare(stageId, save);
             return Create(parent, stageId, save, sprites);
         }
 

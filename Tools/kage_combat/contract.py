@@ -10,9 +10,11 @@
   Kneel                 sub-bosses only: beaten, on one knee for the after-scene. It holds its last exposure
   Crouch Jump Roll      optional, and not attacks: a fighter may have them
   BackStep Parry PowerUp
+  IronGuard
   anything else         an attack. Its ID is its own name, or the ID of the game move (MoveDef) it stands for, and
                         it needs a strike
-Any clip may name the game moves its picture suits in moves. A move belongs to one clip only.
+Any clip may name the game moves its picture suits in moves. A move belongs to one clip only. A set may also borrow clips of
+another set, sheets and all, and name its own moves on them (borrow and lender in the character file).
 
 A set can be BROKEN or INCOMPLETE. A broken one can't be shown: it lacks a clip the game always needs, or a clip in it
 is wrong. An incomplete one only lacks Launched, GetUp or a sub-boss's Kneel. It is exported and played, and the game
@@ -26,7 +28,7 @@ LOOPS = ('Idle','Walk','Run')
 REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
-OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp')
+OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard')
 
 
 def is_attack(key):
@@ -54,6 +56,13 @@ def problems(who):
             if move in seen:
                 found.append(f'{move} is on both {seen[move]} and {key}')
             seen[move] = key
+    for key,moves in who.get('borrow',{}).items():
+        if key in clips:
+            found.append(f'{key} is both drawn and borrowed')
+        for move in moves:
+            if move in seen:
+                found.append(f'{move} is on both {seen[move]} and {key}')
+            seen[move] = key
     return found
 
 
@@ -76,6 +85,12 @@ def manifest_problems(library):
                 found.append(f'{move} is on both {shown[move]} and {key}')
             else:
                 shown[move] = key
+    for loan in library.get('borrowed',()):
+        for move in loan['moves']:
+            if move in shown:
+                found.append(f'{move} is on both {shown[move]} and {loan["id"]}')
+            else:
+                shown[move] = loan['id']
     if library.get('size',0)<=0:
         found.append('size is missing')
     return found

@@ -27,7 +27,7 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 
 ## Files
 
-- `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields and what every foe gets by default. A fighter's own models and costume code go in `characters/<snake_case_id>_parts.py`.
+- `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields and what every foe gets by default. A fighter's own models and costume code go in `characters/<snake_case_id>_parts.py`. Kage has two: `kage.py` with his katana and `kage_bare.py` with empty hands.
 - `stance.py` is Kage's stance, the turn toward the camera that every foe shares.
 - `parts.py` is the shared catalogue of solid equipment, in millimetres. `wardrobe.py` mounts it on the skeleton, fits the armour to each pose and runs the tassel chain.
 - `cloth.py` holds the soft parts: kosode, sleeves, sash, split robe, scarf and ponytail tails, and hair locks. Kage takes only the tail ribbons from it; the rest of his costume is drawn by `dynamics.py`.
@@ -106,6 +106,26 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    - `SpriteFighterReviewRender` draws every set in a real fight, to `Logs/sprites`. Look at those pictures too.
    - Commit the sheets, the JSON, the set asset and all their .meta files, and keep a proof sheet as `Screenshots/review/act1-sprites/<Id>.png`: `pack.py --exposures` draws one without the in-betweens.
    - A foe for the Prototype scene also needs wiring like `Ironclad` in `CombatSceneSetup.cs`. The game doesn't.
+
+## Kage's empty hands
+
+With the fists, and after one of his katanas breaks, Kage is drawn by a second set, `kage_bare.asset`, from `characters/kage_bare.py` and `Art/Sprites/KageBare`. He has no weapon there (`weapon=None`), so no drawing of it can show one in his hand. The katana stays in its scabbard at his hip, as on the approved punch and kick clips.
+
+- It borrows those clips. `borrow` names each approved clip and the moves it shows with empty hands, and `lender` the folder it comes from. `pack.py` writes the two names into the manifest. The game takes the timing from the lender's manifest and the sprites from the lender's sheets, so no drawing is in memory twice. A change of `borrow` alone needs only `pack.py --character KageBare --moves` and a build of the sets.
+- The non-attack clips are the approved ones with no `blade`, so they take the same sources and poses, and an attack starts and ends without a pop. `Block` and `Parry` add `point`s that bring both fists up.
+- Its own attacks are the haymaker, the quake fist, the axe handle and the iron guard. `IronGuard` has no blow, so it is one of the optional clips.
+- The cuts of the katana moves are named on empty-handed clips too: when a sword breaks half way through a cut, the hand finishes it.
+- The grapple shows on the shoulder throw's `Throw`. `SpriteBridge` retimes it so that the grab and the release fall on the same pictures.
+- The break swaps the set under the same drawing (`SpriteBridge.Use`), so a run keeps its stride and a guard stays up.
+- `StageSprites` loads it before a stage only when he can be left empty-handed there: fists in the loadout, a stage in `StageSprites.SwordBreakers` (a foe with a `breaksWeapon` blow, none yet), or a dev road, where F7 and F8 work. The dev arena reads it at its start.
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageBare
+python Tools/kage_combat/pack.py --character KageBare --export
+python Tools/kage_test.py . SpriteSetBuilder.KageSets build
+```
+
+Its own sheets take 74 MB as BC7: at 45 drawings a second the loops and falls alone are 56 MB, about what the same clips take on his katana set. Only a fight that can need them loads them.
 
 ## Order Ironclad
 

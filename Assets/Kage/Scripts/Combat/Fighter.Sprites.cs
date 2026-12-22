@@ -23,13 +23,14 @@ namespace Kage
         public void DrawFrom(SpriteFighterSet set)
         {
             if (rig == null || (Sprites == null && set == null)) return;
-            if (Sprites != null && Sprites.Set != set)
+            if (set == null)
             {
                 Sprites.Remove();
                 Sprites = null;
-                if (set == null) rig.ResetSoft();       // his hair, cloth and scarf stood still while nobody saw them
+                rig.ResetSoft();       // his hair, cloth and scarf stood still while nobody saw them
             }
-            if (set != null && Sprites == null) Sprites = new SpriteBridge(this, set);
+            else if (Sprites == null) Sprites = new SpriteBridge(this, set);
+            else Sprites.Use(set);
             rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
             if (Sprites != null && SpriteRoster.KatanaInHand(this)) Ink ??= new KageInk(this);
             else { Ink?.Remove(); Ink = null; }

@@ -14,6 +14,15 @@ namespace Kage
         readonly Func<string, SpriteFighterSet> _load;
         readonly HashSet<SpriteFighterSet> _departing = new();
 
+        /// <summary>
+        /// The stages where something can break Kage's sword, so his empty-handed set comes too: a foe with a
+        /// <see cref="HitWindow.breaksWeapon"/> blow. None has one today. KageBareHandsTests holds this list to the foes' moves.
+        /// </summary>
+        public static readonly HashSet<string> SwordBreakers = new();
+
+        /// <summary>A dev road, where F7 breaks the sword and F8 puts it away for the fists: his empty-handed set always comes.</summary>
+        public bool AnyHands;
+
         // A second world can hold sheets for a wave that has no renderer yet.
         static readonly List<WeakReference<StageSprites>> Owners = new();
         static readonly List<(Renderer renderer, SpriteFighterSet set)> Drawings = new();
@@ -36,7 +45,8 @@ namespace Kage
         public SpriteFighterSet Get(string characterId) =>
             SpriteRoster.SetId(characterId) is string id && _sets.TryGetValue(id, out var set) ? set : null;
 
-        static HashSet<string> Needed(string stageId)
+        /// <summary>Kage's sets are his katana's and, when this stage can leave him empty-handed, his bare one.</summary>
+        HashSet<string> Needed(string stageId, SaveData save)
         {
             var ids = new HashSet<string>();
             if (stageId == null) return ids;
@@ -45,6 +55,8 @@ namespace Kage
 
             // Keep Kage ready for loadout changes. A weapon filter can go here once the loadout is fixed.
             ids.Add(KageCharacter.Id);
+            if (AnyHands || SwordBreakers.Contains(stageId) || WeaponFamilies.FamilyIdOf(save?.equipped?.weapon) == WeaponFamilies.Fists)
+                ids.Add(SpriteRoster.KageBare);
             if (stageId == StretchData.DevFootmenId)
             {
                 foreach (var encounter in StretchData.DevFootmen().Encounters)
@@ -72,9 +84,10 @@ namespace Kage
         const double ReadSeconds = .005;
 
         /// <summary>Start all reads as the ink closes. The outgoing world still owns its drawings.</summary>
-        public IEnumerator Prefetch(string stageId)
+        /// <param name="save">Whose loadout Kage fights with: fists bring his empty-handed set.</param>
+        public IEnumerator Prefetch(string stageId, SaveData save = null)
         {
-            var needed = Needed(stageId);
+            var needed = Needed(stageId, save);
             var pending = new Dictionary<string, ResourceRequest>();
             foreach (string id in needed)
                 if (!_sets.ContainsKey(id) && _load == null)
@@ -113,9 +126,9 @@ namespace Kage
         }
 
         /// <summary>After the old world is gone. Returns true if a set left the roster.</summary>
-        public bool Prepare(string stageId)
+        public bool Prepare(string stageId, SaveData save = null)
         {
-            var needed = Needed(stageId);
+            var needed = Needed(stageId, save);
             foreach (string id in needed)
             {
                 if (!_sets.ContainsKey(id)) Hold(id, _load != null ? _load(id) : SpriteRoster.Get(id));

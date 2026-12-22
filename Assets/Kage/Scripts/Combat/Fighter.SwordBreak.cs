@@ -25,7 +25,7 @@ namespace Kage
             CombatAudio?.Play("def_sword_break", SfxKind.Block);
             rig.SetSwordVisible(false);
             rig.SetSwordFront(false);
-            RefreshSprites();                          // his sprites all hold a whole katana
+            RefreshSprites();                          // Kage goes on with empty hands (SAN-189); a set holds a whole katana
         }
 
         public void RestoreSword()

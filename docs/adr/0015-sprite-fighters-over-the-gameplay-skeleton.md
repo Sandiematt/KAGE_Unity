@@ -17,6 +17,7 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig. Th
 - A move's own frames time its clip: windup before the hit window, strike during it, recovery after. The picture never changes a move's timing.
 - Where a drawn weapon ends short of its hit point, the picture may slide by at most 0.45 m during the strike. A larger gap is fixed in the move or the art.
 - Kage is a sprite fighter only with a katana or bare hands. With any other weapon he is drawn by his part set, so his reach always matches the weapon on screen.
+- Empty-handed, with the fists or a broken katana, he has a second set (SAN-189). It borrows the approved unarmed clips, sheets and all, and holds only what they lack. It takes over on the frame the sword breaks, and it is loaded before a stage only when that stage can leave him empty-handed.
 - Equipped armour and hairstyle keep their stats and perks but do not show on the sprites.
 
 Rejected:

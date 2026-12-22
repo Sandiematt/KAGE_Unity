@@ -241,7 +241,7 @@ namespace Kage
             wipe.BeginHold();
             try
             {
-                var reads = sprites.Prefetch(Controller.StageId);
+                var reads = sprites.Prefetch(Controller.StageId, Controller.Save);
                 while (reads.MoveNext()) yield return null;
                 while (!wipe.Covered) yield return null;
                 yield return null;                      // one frame of the covered screen before the long one
@@ -414,7 +414,7 @@ namespace Kage
         void BuildStageWorld()
         {
             DestroyWorld();
-            sprites.Prepare(Controller.StageId);
+            sprites.Prepare(Controller.StageId, Controller.Save);
             World = StageWorld.Create(transform, Controller.StageId, Controller.Save, sprites);
         }
 

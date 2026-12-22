@@ -62,6 +62,17 @@ namespace Kage
 
         internal void Remove() => MeshKit.DestroySafe(_view.gameObject);
 
+        /// <summary>
+        /// Draws him from another set of his from this moment on, where he is in it: Kage as his sword breaks, or as he takes one up.
+        /// </summary>
+        internal void Use(SpriteFighterSet set)
+        {
+            if (_view.set == set) return;
+            _view.set = set;
+            _clip = null;
+            Draw(0f);
+        }
+
         /// <summary>Shows the fighter as he is now, <paramref name="dt"/> seconds of his own time after the last call.</summary>
         internal void Draw(float dt)
         {
@@ -224,7 +235,19 @@ namespace Kage
             clip ??= Closest(move);
             if (clip == null || clip.id == SpriteClips.Block) return Guard(_clock);
             // moveFrame rounds a time a hair short of a frame up to it, and the hit windows go by moveFrame.
-            return (clip, clip.Exposure(move, Mathf.Max(_f.MoveTime, _f.moveFrame)));
+            float frame = Mathf.Max(_f.MoveTime, _f.moveFrame);
+            // A heavier throw shown by the shoulder throw's drawing takes hold and lets go on the same pictures as it does.
+            if (move.isThrow && moves.throwGrab is MoveDef drawn && drawn != move && Set.ForMove(drawn.id) == clip)
+                return (clip, clip.Exposure(drawn, Retime(frame, move, drawn)));
+            return (clip, clip.Exposure(move, frame));
+        }
+
+        /// <summary>The frame of <paramref name="to"/> at the same point of the grab, the carry or the recovery as <paramref name="frame"/> of <paramref name="from"/>.</summary>
+        static float Retime(float frame, MoveDef from, MoveDef to)
+        {
+            if (frame <= from.grabFrame) return frame * to.grabFrame / Mathf.Max(1, from.grabFrame);
+            if (frame <= from.releaseFrame) return Mathf.Lerp(to.grabFrame, to.releaseFrame, Mathf.InverseLerp(from.grabFrame, from.releaseFrame, frame));
+            return Mathf.Lerp(to.releaseFrame, to.total, Mathf.InverseLerp(from.releaseFrame, from.total, frame));
         }
 
         /// <summary>For a blow no clip names: a kick for a leg, a slash for one from above, else a swing. Null for a move with no blow.</summary>

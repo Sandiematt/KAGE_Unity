@@ -10,7 +10,9 @@ namespace Kage.CombatLab
     public sealed class SpriteFighterSet : ScriptableObject
     {
         public TextAsset timing;
-        /// <summary>The slices, named clip_00 and up.</summary>
+        /// <summary>The manifest of the set whose clips this one borrows (<see cref="SpriteManifest.borrowed"/>); null for most sets.</summary>
+        public TextAsset lender;
+        /// <summary>The slices, named clip_00 and up. Borrowed clips' slices are the lender's own sprites, on its sheets.</summary>
         public Sprite[] sprites;
 
         [NonSerialized] SpriteManifest _library;
@@ -42,6 +44,13 @@ namespace Kage.CombatLab
             return moveId != null && _moves.TryGetValue(moveId, out var clip) ? clip : null;
         }
 
+        /// <summary>Parses the manifest and brings in every sheet now, for a set that must not be read when it is first shown.</summary>
+        internal void ReadAll()
+        {
+            Load();
+            while (ReadNextSheet()) { }
+        }
+
         /// <summary>Drop all parsed references before rebuilding or unloading the sheets.</summary>
         public void Forget()
         {
@@ -57,6 +66,13 @@ namespace Kage.CombatLab
             var bank = new Dictionary<string, Sprite>();
             foreach (var sprite in sprites) bank.Add(sprite.name, sprite);
             _library = JsonUtility.FromJson<SpriteManifest>(timing.text);
+            if (lender != null && _library.borrowed is { Length: > 0 })
+            {
+                var lent = SpriteClips.Borrowed(_library, JsonUtility.FromJson<SpriteManifest>(lender.text));
+                var all = new List<SpriteClip>(_library.clips);
+                all.AddRange(lent);
+                _library.clips = all.ToArray();
+            }
             var clips = new Dictionary<string, SpriteClip>();
             var moves = new Dictionary<string, SpriteClip>();
             foreach (var clip in _library.clips)

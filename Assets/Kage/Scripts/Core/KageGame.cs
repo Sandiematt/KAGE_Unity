@@ -1,3 +1,4 @@
+using Kage.CombatLab;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -56,6 +57,7 @@ namespace Kage
         public KageAudio Audio { get; private set; }
         public CameraRig Cam { get; private set; }
         public Fighter player, enemy;
+        SpriteFighterSet _bare;
         public PunchingBag bag;
         public Mode mode;
         Camera _camera;
@@ -86,8 +88,14 @@ namespace Kage
             var stretchData = TakeStretchRequest();     // F10 (SAN-89, KageGame.Stretch.cs): a road instead of the arena
             if (stretchData != null)
             {
-                fight.Context.StageSprites = _retrySprites ?? new StageSprites();
+                fight.Context.StageSprites = _retrySprites ?? new StageSprites { AnyHands = true };
                 fight.Context.StageSprites.Prepare(stretchData.Id);
+            }
+            else
+            {
+                // F7 breaks his sword and F8 gives him fists at any moment: have his empty-handed drawings in before the duel starts.
+                _bare = SpriteRoster.Get(SpriteRoster.KageBare);
+                if (_bare != null) _bare.ReadAll();
             }
             _retrySprites = null;
 

@@ -25,7 +25,8 @@ namespace Kage.CombatLab.Editor
         static SpriteManifest Read(string folder) =>
             JsonUtility.FromJson<SpriteManifest>(File.ReadAllText(Directory.GetFiles(folder, "*_anims.json").Single()));
 
-        static string[] Folders() => Directory.GetDirectories(SpriteSheetImport.Roster).Append(SpriteSheetImport.KageSheets).ToArray();
+        static string[] Folders() => Directory.GetDirectories(SpriteSheetImport.Roster)
+            .Append(SpriteSheetImport.KageSheets).Append(SpriteSheetImport.KageBareSheets).ToArray();
 
         [Test]
         public void ASetWithoutTheNewClips_IsIncomplete_NotBroken()

@@ -12,7 +12,13 @@ namespace Kage
     {
         public const string Folder = "Sprites/";
 
-        /// <summary>The weapons Kage is drawn with: his katanas. His part set draws him with any other, and bare-handed (SAN-174).</summary>
+        /// <summary>
+        /// Kage's set with empty hands, for the fists and a broken katana (SAN-189). It borrows his unarmed clips from his own set, sheets
+        /// and all.
+        /// </summary>
+        public const string KageBare = "kage_bare";
+
+        /// <summary>The weapons Kage is drawn holding: his katanas. His part set draws him with any other blade, whole or broken (SAN-174).</summary>
         static readonly HashSet<string> KageKatanas = new() { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" };
 
         /// <summary>Whose set draws a character: his own as a rule. Null for the characters who keep their part sets, set or no set.</summary>
@@ -34,10 +40,19 @@ namespace Kage
         /// </summary>
         public static SpriteFighterSet For(Fighter f)
         {
-            if (f.CharacterId == KageCharacter.Id && !KatanaInHand(f)) return null;
-            // A stage has its sets ready, so a wave arrives without reading any.
-            return f.ctx?.StageSprites is StageSprites ready ? ready.Get(f.CharacterId) : Get(f.CharacterId);
+            string id = f.CharacterId;
+            if (id == KageCharacter.Id)
+            {
+                if (EmptyHands(f)) id = KageBare;
+                else if (!KatanaInHand(f)) return null;
+            }
+            // A stage has its sets ready, so a wave arrives, and a sword breaks, without reading any.
+            return f.ctx?.StageSprites is StageSprites ready ? ready.Get(id) : Get(id);
         }
+
+        /// <summary>Kage with nothing in his hands: the fists, or one of his katanas broken.</summary>
+        internal static bool EmptyHands(Fighter f) =>
+            f.CharacterId == KageCharacter.Id && (!f.HasBlade || (f.SwordBroken && KageKatanas.Contains(f.WeaponId)));
 
         /// <summary>Kage with one of his katanas, whole.</summary>
         internal static bool KatanaInHand(Fighter f) => f.CharacterId == KageCharacter.Id && !f.SwordBroken && KageKatanas.Contains(f.WeaponId);

@@ -14,10 +14,13 @@ namespace Kage.CombatLab.Editor
     public sealed class SpriteSheetImport : AssetPostprocessor
     {
         public const string KageSheets = "Assets/Kage/Art/Sprites/KageCombat/", Roster = "Assets/Kage/Art/Sprites/Roster/";
+        /// <summary>Kage with empty hands: the clips his own sheets lack (<see cref="SpriteRoster.KageBare"/>).</summary>
+        public const string KageBareSheets = "Assets/Kage/Art/Sprites/KageBare/";
+        const string Art = "Assets/Kage/Art/Sprites/";
 
         const string Game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
 
-        static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(Roster);
+        static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(KageBareSheets) || path.StartsWith(Roster);
 
         void OnPreprocessTexture()
         {
@@ -90,6 +93,9 @@ namespace Kage.CombatLab.Editor
                 var set = Build(at, Game + id + ".asset");
                 Debug.Log($"Sprite set {id}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
             }
+            // His second set is no character of its own: after his, whose sheets it borrows.
+            var bare = Build(KageBareSheets, Game + SpriteRoster.KageBare + ".asset");
+            Debug.Log($"Sprite set {SpriteRoster.KageBare}: {bare.Clips.Count} clips, {bare.sprites.Length} sprites");
         }
 
         /// <summary>Imports one folder's sheets if they need it and writes them into the set asset at path.</summary>
@@ -98,13 +104,17 @@ namespace Kage.CombatLab.Editor
             string manifest = Manifest(folder) ?? throw new FileNotFoundException("No *_anims.json in " + folder);
             AssetDatabase.ImportAsset(manifest);
             var library = Library(folder);
-            var clips = library.clips;
+            var own = library.clips;
+            // Clips of another set come with that set's own slices: the sheets are not copied.
+            string from = string.IsNullOrEmpty(library.lender) ? null : Art + library.lender + "/";
+            var lent = from == null ? new SpriteClip[0] : SpriteClips.Borrowed(library, Library(from));
+            library.clips = own.Concat(lent).ToArray();
             // Every fighter keeps the clip contract, Kage too.
             if (SpriteClips.Problems(library) is { Count: > 0 } broken)
                 throw new InvalidDataException($"{folder} breaks the clip contract: {string.Join(", ", broken)}");
             if (SpriteClips.Missing(library) is { Count: > 0 } missing)
                 Debug.Log($"INCOMPLETE sprite set {library.id}: no {string.Join(", ", missing)} yet. Death stands in.");
-            var sprites = clips.SelectMany(c => Slices(folder, c)).ToArray();
+            var sprites = own.SelectMany(c => Slices(folder, c)).Concat(lent.SelectMany(c => Slices(from, c))).ToArray();
             var set = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path);
             if (!set)
             {
@@ -113,6 +123,7 @@ namespace Kage.CombatLab.Editor
                 AssetDatabase.CreateAsset(set, path);
             }
             set.timing = AssetDatabase.LoadAssetAtPath<TextAsset>(manifest);
+            set.lender = from == null ? null : AssetDatabase.LoadAssetAtPath<TextAsset>(Manifest(from));
             set.sprites = sprites;
             set.Forget();
             EditorUtility.SetDirty(set);

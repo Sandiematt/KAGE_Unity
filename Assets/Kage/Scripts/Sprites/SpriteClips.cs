@@ -18,7 +18,7 @@ namespace Kage.CombatLab
         /// <summary>Clips every fighter needs too. A set without them is incomplete, not broken (<see cref="Missing"/>).</summary>
         public static readonly string[] Later = { Launched, GetUp };
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp" };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard" };
         public static bool IsAttack(string id) => Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&
             Array.IndexOf(Optional, id) < 0;
 
@@ -34,6 +34,23 @@ namespace Kage.CombatLab
             var found = new List<string>(Later);
             if (library.subBoss) found.Add(Kneel);
             foreach (var clip in library.clips) found.Remove(clip.id);
+            return found;
+        }
+
+        /// <summary>
+        /// The clips <paramref name="library"/> borrows from <paramref name="lender"/>, each naming the moves it shows in the borrowing set.
+        /// Their timing and slice names are the lender's own, so nothing is drawn or packed twice.
+        /// </summary>
+        public static SpriteClip[] Borrowed(SpriteManifest library, SpriteManifest lender)
+        {
+            var found = new SpriteClip[library.borrowed?.Length ?? 0];
+            for (int i = 0; i < found.Length; i++)
+            {
+                var loan = library.borrowed[i];
+                found[i] = Array.Find(lender.clips, c => c.id == loan.id) ??
+                    throw new ArgumentException($"{library.id} borrows {loan.id}, which {lender.id} has not");
+                found[i].moves = loan.moves;
+            }
             return found;
         }
 
@@ -197,5 +214,15 @@ namespace Kage.CombatLab
         public bool subBoss;
         public float size;
         public SpriteClip[] clips;
+        /// <summary>The folder under Art/Sprites of the set that <see cref="borrowed"/> clips come from.</summary>
+        public string lender;
+        public SpriteLoan[] borrowed;
+    }
+
+    /// <summary>A clip taken from another set, and the game moves it shows in this one.</summary>
+    [Serializable] public class SpriteLoan
+    {
+        public string id;
+        public string[] moves;
     }
 }
