@@ -52,6 +52,8 @@ namespace Kage.Tests
             public bool reads;
             /// <summary>He waits for the last moment to guard, which parries. The others guard as soon as they see the blow, and parry only a quick one.</summary>
             public bool parries;
+            /// <summary>He jumps in and strikes from the air; he stands behind his guard between two strings.</summary>
+            public bool jumps, holds;
         }
 
         /// <summary>slash and jab press one button and never defend; masher presses three. The rest press the same three and guard more and more of what they see coming.</summary>
@@ -63,6 +65,9 @@ namespace Kage.Tests
             ["average"] = new() { care = .55f, links = 4 },
             ["careful"] = new() { care = .85f, links = 4, rest = 18, reads = true },
             ["expert"] = new() { care = .96f, beat = 8, links = 4, rest = 10, reads = true, parries = true },
+            // these two are there to be answered: a foe's anti-air and his answer to a guard show up against nobody else
+            ["jumper"] = new() { beat = 9, links = 4, rest = 12, jumps = true },
+            ["turtle"] = new() { care = .55f, links = 4, rest = 8, holds = true },
         };
 
         const string Usual = "slash,masher,average,careful,expert";
@@ -79,7 +84,7 @@ namespace Kage.Tests
             readonly bool _road;
             readonly float _reach;
             readonly Dictionary<Fighter, Blow> _blows = new();
-            int _link, _wait, _guard, _side;
+            int _link, _wait, _guard, _side, _hop, _hold;
             bool _low;
 
             public Player(Skill skill, int seed, string rage, float reach, bool road)
@@ -104,13 +109,20 @@ namespace Kage.Tests
                 bool free = self.Grounded && self.state is FState.Idle or FState.Walk or FState.Run or FState.Crouch;
                 bool open = _skill.care <= 0f || foe.state == FState.Hitstun || (foe.IsAttacking && foe.move != null && !foe.move.Invulnerable(foe.moveFrame));
                 if (_rage != "none" && self.meter >= (_rage == "hold" ? 100f : 35f) && free && open && d < 2f) { o.x = true; return o; }
+                if (_skill.jumps)
+                {
+                    int towards = (int)Mathf.Sign(dx);
+                    if (!self.Grounded) { o.dx = towards; if (d < 1.3f && _hop > 0) { _hop = 0; o.s = true; } return o; }
+                    if (free && d > 1.2f && d < 2.4f) { _hop = 1; o.jump = true; o.dy = 1; o.dx = towards; return o; }
+                }
+                if (_skill.holds && _link == 0 && d < 1.8f && _hold > 0) { _hold--; o.guard = true; return o; }
                 if (_wait > 0) { _wait--; return o; }
                 if (d > _reach) { _link = 0; o.dx = (int)Mathf.Sign(dx); return o; }
                 // someone who defends leaves the wind-ups alone and takes the recoveries
                 if (_skill.care > 0f && _link == 0 && foe.IsAttacking && foe.move != null && foe.moveFrame <= Fighter.LastActiveFrame(foe.move)) return o;
                 switch (_skill.buttons[_link % _skill.buttons.Length]) { case 'P': o.p = true; break; case 'K': o.k = true; break; default: o.s = true; break; }
                 _wait = ++_link >= _skill.links ? _skill.rest : _skill.beat;
-                if (_link >= _skill.links) _link = 0;
+                if (_link >= _skill.links) { _link = 0; _hold = 50; }
                 return o;
             }
 

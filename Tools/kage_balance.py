@@ -1,6 +1,6 @@
 """Puts the figures of ActOneBalanceReport (EditMode, explicit) side by side.
 
-  python Tools/kage_balance.py <folder> [<folder after>] [--fight kuroe,garan] [--attacks] [--waves] [--out report.md]
+  python Tools/kage_balance.py <folder> [<folder after>] [--fight kuroe,garan] [--ladder] [--attacks] [--waves] [--out report.md]
 
 A folder is a Logs/balance-<label> the fixture wrote. One folder gives its own figures, two give before -> after.
 cost     bars of health Kage loses for each foe he beats; below 1 he usually wins. The number to compare difficulty by.
@@ -12,7 +12,7 @@ import argparse, csv, math
 from collections import defaultdict
 from pathlib import Path
 
-PLAYERS = ['slash', 'jab', 'masher', 'average', 'careful', 'expert']
+PLAYERS = ['slash', 'jab', 'masher', 'average', 'careful', 'expert']     # the ladder's; jumper and turtle only provoke answers
 
 
 def rows(folder, name):
@@ -65,6 +65,24 @@ def summary(group):
                 attacks=60 * sum(f('attacks')) / sum(f('seconds')))
 
 
+def ladder(sets):
+    """One line a fight: every player counts the same, so the order of the fights doesn't hang on who was played most."""
+    out = ['| fight | gear | rage | players | fights | won | seconds | cost |', '| --- ' * 8 + '|']
+    groups = defaultdict(lambda: [{} for _ in sets])
+    for i, s in enumerate(sets):
+        for (fight, phase, gear, rage, player), rows_ in s.items(): groups[fight, phase, gear, rage][i][player] = summary(rows_)
+    lines = []
+    for (fight, phase, gear, rage), got in groups.items():
+        both = [p for p in PLAYERS if all(p in g for g in got)]
+        if not both: continue
+        m = [dict(n=sum(g[p]['n'] for p in both), won=mean([g[p]['won'] for p in both]), sec=mean([g[p]['sec'] for p in both if g[p]['over']]),
+                  cost=mean([g[p]['cost'] for p in both]), e=math.sqrt(sum((g[p]['coste'] or 0) ** 2 for p in both)) / len(both)) for g in got]
+        b = m[1] if len(m) > 1 else False
+        lines.append((phase >= 0, gear, rage, m[-1]['cost'], '| ' + ' | '.join([fight + (f' phase {phase + 1}' if phase >= 0 else ''), gear, rage, ', '.join(both)] + [pair(m[0], b, f) for f in (
+            lambda x: str(x['n']), lambda x: f"{100 * x['won']:.0f} %", lambda x: num(x['sec']), lambda x: f"{num(x['cost'], 2)} ±{num(x['e'], 2)}")]) + ' |'))
+    return out + [l[-1] for l in sorted(lines)]
+
+
 def pair(a, b, show): return ' -> '.join(show(x) if x else '-' for x in ((a, b) if b is not False else (a,)))
 
 
@@ -74,7 +92,7 @@ def num(v, digits=0): return '-' if v != v else ('inf' if v == float('inf') else
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('before'); p.add_argument('after', nargs='?')
-    p.add_argument('--fight'); p.add_argument('--attacks', action='store_true'); p.add_argument('--waves', action='store_true'); p.add_argument('--out')
+    p.add_argument('--fight'); p.add_argument('--ladder', action='store_true', help='only the table of every fight, averaged over the players'); p.add_argument('--attacks', action='store_true'); p.add_argument('--waves', action='store_true'); p.add_argument('--out')
     a = p.parse_args()
     only = set(a.fight.split(',')) if a.fight else None
     folders = [a.before] + ([a.after] if a.after else [])
@@ -89,6 +107,7 @@ def main():
             lambda x: str(x['n']), lambda x: f"{100 * x['won']:.0f} %", lambda x: f"{num(x['sec'])} ±{num(x['sece'], 1)}" + ('' if x['over'] == 1 else f" ({100 * x['over']:.0f} % ended)"),
             lambda x: f"{num(x['cost'], 2)} ±{num(x['coste'], 2)}", lambda x: num(x['hits'], 1), lambda x: num(x['blocked'], 1), lambda x: num(x['caught'], 1), lambda x: num(x['guard'], 1),
             lambda x: num(x['evade'], 1), lambda x: num(x['burst'], 2))]) + ' |')
+    if a.ladder: text = ladder([{k: v for k, v in s.items() if not only or k[0] in only} for s in sets])
     if a.attacks:
         for fight in sorted({k[0] for k in keys}):
             for i, folder in enumerate(folders):
@@ -112,7 +131,7 @@ def main():
             for r in rows(folder, 'waves.csv'):
                 if not only or r['fight'] in only: got[i][r['fight'], r['gear'], r['player'], int(r['wave']), r['ids']].append(r)
         text += ['', '| road | gear | player | wave | foes | bars lost | seconds | worst 2 s | at once |', '| --- ' * 9 + '|']
-        for k in sorted({k for g in got for k in g}, key=lambda k: (k[0], k[1], PLAYERS.index(k[2]), k[3])):
+        for k in sorted({k for g in got for k in g}, key=lambda k: (k[0], k[1], (PLAYERS + [k[2]]).index(k[2]), k[3])):
             s = []
             for g in got:
                 w = g.get(k)
