@@ -30,12 +30,13 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HeUsesTheTwinSetAndTheAgileProfile()
+        public void HeUsesHisOwnMovesInTheTwinFamilyAndTheAgileProfile()
         {
             var d = CharacterCatalog.Get(Id);
             Assert.AreEqual("agile", d.aiProfile);
             Assert.AreEqual("shadow_daggers", d.weaponId);
             Assert.AreEqual("twin", d.family);
+            Assert.IsInstanceOf<HollowFlickerMoves>(new MoveSets().For(d));
             Assert.AreEqual(WeaponFamilies.Twin, WeaponFamilies.FamilyIdOf(d.weaponId));
             Assert.AreEqual("agile", AiProfiles.Get(d.aiProfile).id);
             Assert.AreEqual(1f, d.moveRate, 1e-6, "no slowed attacks: the set as authored");
