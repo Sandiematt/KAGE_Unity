@@ -22,9 +22,13 @@ namespace Kage.Tests
 
         /// <summary>
         /// Blows that land more than <see cref="SpriteBridge.MaxSlide"/> beyond the drawn weapon, by character: a gap for the
-        /// move or the art to close. A blow that no longer belongs here fails the test too, so the list stays true. None does now.
+        /// move or the art to close. A blow that no longer belongs here fails the test too, so the list stays true. Kage's two longest
+        /// katanas cut 3 cm too far for the approved SwordFlurry (0.48 m, SAN-174).
         /// </summary>
-        static readonly Dictionary<string, string[]> TooFar = new();
+        static readonly Dictionary<string, string[]> TooFar = new()
+        {
+            ["kage+shinsen"] = new[] { "crownWheel" }, ["kage+mugen_no_ha"] = new[] { "crownWheel" },
+        };
 
         GameObject _root;
         SimulationMode2D _mode;
@@ -40,7 +44,21 @@ namespace Kage.Tests
             Physics2D.simulationMode = _mode;
         }
 
-        static IEnumerable<string> SpriteCharacters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name);
+        /// <summary>Every character with a set, and Kage once with each katana he is drawn with: "kage+shizuka".</summary>
+        static IEnumerable<string> SpriteCharacters() => Resources.LoadAll<SpriteFighterSet>("Sprites").SelectMany(s => s.name == KageCharacter.Id
+            ? new[] { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" }.Select(weapon => s.name + "+" + weapon)
+            : new[] { s.name });
+
+        static CharacterDef Def(string who)
+        {
+            var def = CharacterCatalog.Get(who.Split('+')[0]);
+            if (who.Contains('+'))
+            {
+                def.weaponId = who.Split('+')[1];
+                def.family = WeaponFamilies.FamilyIdOf(def.weaponId);
+            }
+            return def;
+        }
 
         (FightLoop loop, Fighter kage, Fighter foe) Fight(string id, float distance = 3f, bool sprites = true, IInputSource kageInput = null, IInputSource foeInput = null)
         {
@@ -50,7 +68,7 @@ namespace Kage.Tests
             b.Context.SpriteFighters = sprites;
             b.AddGround();
             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, kageInput ?? new ScriptedInput());
-            var foe = b.Spawn(CharacterCatalog.Get(id), 1, foeInput ?? new ScriptedInput());
+            var foe = b.Spawn(Def(id), 1, foeInput ?? new ScriptedInput());
             b.Build().Begin();
             kage.ResetForRound(-distance / 2, 1f);
             foe.ResetForRound(distance / 2, -1f);
@@ -76,6 +94,7 @@ namespace Kage.Tests
         {
             var moves = f.moves.All.ToList();
             foreach (string id in f.Character.abilities) moves.Add(AbilityCatalog.Get(id).move);
+            moves.Add(f.Style?.riposte);
             return moves.Where(m => m != null).Distinct().ToList();
         }
 
@@ -91,13 +110,11 @@ namespace Kage.Tests
         [Test]
         public void TheIronclad_IsDrawnFromHisSet_AndHisRigIsHidden()
         {
-            var (loop, kage, foe) = Fight(OrderIronclad.Id);
+            var (loop, _, foe) = Fight(OrderIronclad.Id);
             Assert.IsNotNull(foe.Sprites, "drawn from a set");
             Assert.IsTrue(foe.Sprites.Body.enabled && foe.Sprites.Body.sprite != null, "a drawing on show");
             Assert.AreEqual(SpriteClips.Idle, foe.Sprites.Clip.id);
             Assert.IsTrue(foe.rig.Renderers.All(r => r.forceRenderingOff), "every part hidden");
-            Assert.IsNull(kage.Sprites, "Kage has no set yet");
-            Assert.IsTrue(kage.rig.Renderers.All(r => !r.forceRenderingOff), "Kage's parts on show");
         }
 
         [Test]
@@ -173,8 +190,10 @@ namespace Kage.Tests
                 var (loop, kage, foe) = Fight(id);
                 var set = foe.Sprites.Set;
                 CollectionAssert.IsEmpty(SpriteClips.Problems(set.Library), id);
-                Assert.AreEqual(id, set.Library.character);
+                Assert.AreEqual(foe.CharacterId, set.Library.character);
                 Assert.AreEqual(set.Clips.Values.Sum(c => c.images.Length), set.sprites.Length, id);
+                // Kage's approved clips have names of their own and list his moves with any katana: KageSpriteTests holds those
+                if (foe.CharacterId == KageCharacter.Id) continue;
                 var known = MovesOf(foe).Select(m => m.id).ToHashSet();
                 foreach (var clip in set.Clips.Values)
                 {
@@ -211,6 +230,8 @@ namespace Kage.Tests
             if (move.airborne) f.rb.position = f.transform.position = new Vector2(4f, 9f);
             f.StartMove(move);
             var shown = new HashSet<int>();
+            var drawn = new HashSet<HitWindow>();
+            int first = move.hits.Min(w => w.from), last = move.hits.Max(w => w.to);
             for (int i = 0; i < move.total + 2; i++)
             {
                 loop.StepHeadless();
@@ -218,11 +239,17 @@ namespace Kage.Tests
                 bool live = move.hits.Any(w => f.moveFrame >= w.from && f.moveFrame <= w.to);
                 var clip = f.Sprites.Clip;
                 Assert.IsTrue(clip.strikes.Length > 0, $"{move.id} is shown by {clip.id}, which strikes nothing");
-                Assert.AreEqual(live, clip.Live((int)f.Sprites.Exposure), $"{move.id} frame {f.moveFrame}: {clip.id} at {f.Sprites.Exposure}");
+                // a clip with fewer strikes than the move has blows, or with no picture between its strikes, holds one from blow to blow
+                bool apart = clip.strikes.Length >= move.hits.Count && clip.strikes.Zip(clip.strikes.Skip(1), (a, b) => b - a).All(d => d > 2);
+                bool held = !live && !apart && f.moveFrame > first && f.moveFrame < last;
+                if (!held) Assert.AreEqual(live, clip.Live((int)f.Sprites.Exposure), $"{move.id} frame {f.moveFrame}: {clip.id} at {f.Sprites.Exposure}");
                 Assert.AreSame(clip.sprites[clip.At(f.Sprites.Exposure)], f.Sprites.Body.sprite);
                 if (live) shown.Add(f.moveFrame);
+                drawn.UnionWith(move.hits.Where(w => f.moveFrame >= w.from && f.moveFrame <= w.to));
             }
-            Assert.AreEqual(move.hits.Sum(w => w.to - w.from + 1), shown.Count, move.id + " played out every live frame");
+            Assert.AreEqual(move.hits.Count, drawn.Count, move.id + " drew every blow");
+            // a quick weapon passes over some frames
+            if (Mathf.Approximately(f.PlaybackRate, 1f)) Assert.AreEqual(move.hits.Sum(w => w.to - w.from + 1), shown.Count, move.id + " played out every live frame");
         }
 
         [TestCaseSource(nameof(SpriteCharacters))]
@@ -230,6 +257,7 @@ namespace Kage.Tests
         {
             var (loop, kage, foe) = Fight(id, 8f);
             var far = new List<string>();
+            var loose = new List<string>();
             var report = new List<string>();
             foreach (var move in MovesOf(foe).Where(m => m.hits.Count > 0))
             {
@@ -253,9 +281,10 @@ namespace Kage.Tests
                 float gap = lands - (drawn - slide);
                 report.Add($"{move.id}: lands {lands:F2}, drawn {drawn - slide:F2}, gap {gap:F2}, slid {slide:F2}");
                 if (gap > SpriteBridge.MaxSlide) far.Add(move.id);
-                else Assert.Less(lands - drawn, .06f, report.Last());
+                else if (lands - drawn >= .06f) loose.Add(report.Last());
             }
             Debug.Log($"[Sprite reach] {id}\n" + string.Join("\n", report));
+            CollectionAssert.IsEmpty(loose, "slid short of the blow");
             CollectionAssert.AreEquivalent(TooFar.TryGetValue(id, out var known) ? known : new string[0], far,
                 $"{id}: blows more than {SpriteBridge.MaxSlide} m beyond the drawn weapon\n" + string.Join("\n", report));
         }
@@ -267,6 +296,7 @@ namespace Kage.Tests
             HitPoint.FootN => f.rig.World(B.FootN, f.def.footTipLocal),
             HitPoint.FootF => f.rig.World(B.FootF, f.def.footTipLocal),
             HitPoint.Fist => f.rig.World(B.HandN, f.def.fistLocal),
+            HitPoint.FistF => f.rig.World(B.HandF, f.def.BindLocal(B.Sword)),
             _ => throw new System.NotSupportedException(point.ToString()),
         };
 
@@ -484,9 +514,8 @@ namespace Kage.Tests
         [Test]
         public void TheGenericWeaponTrails_AreOnlyForARigOnShow()
         {
-            var (loop, kage, foe) = Fight(OrderIronclad.Id);
+            var (loop, _, foe) = Fight(OrderIronclad.Id);
             Assert.IsFalse(foe.HasWeaponTrails);
-            Assert.IsTrue(kage.HasWeaponTrails);
             foe.DrawFrom(null);
             Assert.IsTrue(foe.HasWeaponTrails);
             Assert.IsTrue(foe.rig.Renderers.All(r => !r.forceRenderingOff), "back on his part set");

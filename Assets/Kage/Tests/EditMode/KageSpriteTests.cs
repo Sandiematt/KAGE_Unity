@@ -1,0 +1,476 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Kage.CombatLab;
+using Kage.Rules;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// Kage as a sprite fighter (SAN-174, ADR-0015), in fights built from the character catalog by id: with which weapons he is drawn from his
+    /// sprites, which clip each of his moves and states shows, and that nothing of the hidden rig is left beside the drawing. What holds for
+    /// every sprite fighter (strikes in step with hit windows, reach, an unchanged fight) is in <see cref="SpriteFighterTests"/>.
+    /// </summary>
+    public class KageSpriteTests
+    {
+        static readonly string[] Katanas = { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" };
+
+        GameObject _root;
+        SimulationMode2D _mode;
+
+        [SetUp]
+        public void SetUp() => _mode = Physics2D.simulationMode;
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            GameFeel.ManualClock = null;
+            Physics2D.simulationMode = _mode;
+        }
+
+        static CharacterDef With(string weapon)
+        {
+            var def = CharacterCatalog.Get(KageCharacter.Id);
+            def.weaponId = weapon;
+            def.family = WeaponFamilies.FamilyIdOf(weapon);
+            return def;
+        }
+
+        /// <summary>Kage on the left against a Footman who stands still.</summary>
+        (FightLoop loop, Fighter kage, Fighter foe) Fight(CharacterDef def, float distance = 3f, bool sprites = true, bool realTime = false)
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = new GameObject("Kage sprites");
+            var b = new FightBuilder(_root.transform, 174, manualClock: !realTime);
+            b.Context.SpriteFighters = sprites;
+            b.AddGround();
+            var kage = b.Spawn(def, 0, new ScriptedInput());
+            var foe = b.Spawn(CharacterCatalog.Get("order_footman"), 1, new ScriptedInput());
+            b.Build().Begin();
+            Place(kage, foe, distance);
+            if (!realTime) b.Loop.StepHeadless();
+            return (b.Loop, kage, foe);
+        }
+
+        static void Place(Fighter kage, Fighter foe, float distance)
+        {
+            kage.ResetForRound(-distance / 2, 1f);
+            foe.ResetForRound(distance / 2, -1f);
+            kage.BeginFight();
+            foe.BeginFight();
+        }
+
+        static void Step(FightLoop loop, int frames) { for (int i = 0; i < frames; i++) loop.StepHeadless(); }
+
+        static void StepUntil(FightLoop loop, System.Func<bool> done, string what, int most = 400)
+        {
+            for (int i = 0; i < most; i++)
+            {
+                if (done()) return;
+                loop.StepHeadless();
+            }
+            Assert.Fail("never came: " + what);
+        }
+
+        static void AssertDrawnBy(Fighter f, bool sprites, string what)
+        {
+            Assert.AreEqual(sprites, f.Sprites != null, what);
+            Assert.IsTrue(f.rig.Renderers.All(r => r.forceRenderingOff == sprites), what + ": the rig's parts");
+            if (sprites) Assert.IsTrue(f.Sprites.Body.enabled && f.Sprites.Body.sprite != null, what + ": a drawing on show");
+        }
+
+        // ---------------------------------------------------------------------------------------------- with what
+        [Test]
+        public void HisFiveKatanas_ShowHisSprites_AndEveryOtherWeaponTheRig()
+        {
+            CollectionAssert.IsSubsetOf(Katanas, WeaponFamilies.PlayableWeapons());
+            // every weapon of the game, the foes' own too: one he is only lent must not turn into a katana
+            foreach (var w in JsTables.AllWeapons.Where(w => WeaponFamilies.FamilyIdOf(w.Id) != null))
+            {
+                var (_, kage, _) = Fight(With(w.Id));
+                AssertDrawnBy(kage, Katanas.Contains(w.Id), w.Id);
+            }
+        }
+
+        [Test]
+        public void ChangingHisWeapon_ChangesTheDrawing_BothWays()
+        {
+            var (loop, kage, _) = Fight(With("mumei"));
+            foreach (string weapon in new[] { "mizuchi", "kagetsu", "fists", "shizuka", "tsubame", "mugen_no_ha", "shinsen", "onikiri", "mumei" })
+            {
+                kage.EquipWeapon(weapon);
+                Step(loop, 2);
+                AssertDrawnBy(kage, Katanas.Contains(weapon), weapon);
+            }
+        }
+
+        [Test]
+        public void ABrokenSword_ShowsTheRigAtOnce_AndTheNextFightHisSpritesAgain()
+        {
+            var (loop, kage, foe) = Fight(With("kagetsu"), 1.5f);
+            kage.input = new ScriptedInput().Add(60, buttons: "G");
+            Step(loop, 30);
+            Assert.AreEqual(SpriteClips.Block, kage.Sprites.Clip.id);
+            var breaker = new HitWindow { dmg = 5, level = HitLevel.Mid, stun = 20, kb = new Vector2(1f, 0f), sword = true, breaksWeapon = true };
+            Assert.AreEqual(HitResult.Blocked, kage.ReceiveHit(new HitInfo { attacker = foe, w = breaker, dmg = 5, kb = new Vector2(-1f, 0f), contact = kage.Pos + Vector2.up, moveId = "test", window = -1 }));
+            Assert.IsTrue(kage.SwordBroken);
+            AssertDrawnBy(kage, false, "broken");
+            Step(loop, 60);
+            AssertDrawnBy(kage, false, "still broken");
+            kage.EquipWeapon("kagetsu");
+            AssertDrawnBy(kage, false, "a broken katana taken up again");
+            kage.ResetForFight();
+            Place(kage, foe, 3f);
+            Step(loop, 1);
+            AssertDrawnBy(kage, true, "whole again");
+        }
+
+        // ---------------------------------------------------------------------------------------------- which clip
+        /// <summary>
+        /// The clip of each of his moves. The first group is what the approved clips were made for (their manifest); the second has no clip of
+        /// its own until SAN-176 and shows the closest one.
+        /// </summary>
+        static readonly Dictionary<string, string> ClipOf = new()
+        {
+            ["jab"] = "PalmStrike1", ["lunge"] = "PalmStrike1", ["crossFist"] = "PalmStrike2", ["crouchPunch"] = "PalmStrike2", ["cross"] = "ShadowPalmBurst",
+            ["kick1"] = "HighKick", ["axe"] = "HighKick", ["kick2"] = "SpinKick", ["push"] = "FrontKick", ["airKick"] = "DropKick",
+            ["iai"] = "LightCut1", ["risingMoon"] = "LightCut3", ["cleave"] = "HeavyOverhead", ["tameCut"] = "HeavyOverhead", ["crescent"] = "LightCut2",
+            ["shadowStep"] = "SlideSlash", ["lowReap"] = "LowSweepSpin", ["crownWheel"] = "SwordFlurry", ["counterSlash"] = "Thrust",
+            ["airSlash"] = "AirDiveSlash", ["airCleave"] = "AirDiveSlash", ["counterStance"] = "Block", ["roll"] = "Roll",
+
+            ["uppercut"] = "PalmStrike2", ["airPunch"] = "PalmStrike2", ["groundPound"] = "PalmStrike2", ["sweep"] = "DropKick",
+            ["throw"] = "ShadowPalmBurst", ["throwWhiff"] = "ShadowPalmBurst", ["backflip"] = "Block", ["getUp"] = "Death", ["getUpFront"] = "Death",
+            ["kagetsu.iaiCounter"] = "LightCut1", ["shizuka.iaiCounter"] = "LightCut1",
+            ["shizuka.nukitsuke"] = "LightCut1", ["shizuka.kiriage"] = "LightCut3", ["shizuka.tsuki"] = "Thrust", ["shizuka.noto"] = "SpinSlashHigh",
+        };
+
+        [TestCaseSource(nameof(Katanas))]
+        public void EachOfHisMoves_ShowsItsClip(string weapon)
+        {
+            var (loop, kage, _) = Fight(With(weapon), 8f);
+            var moves = kage.moves.All.ToList();
+            if (kage.Style?.riposte != null) moves.Add(kage.Style.riposte);
+            foreach (var move in moves.Distinct().Where(m => m.id != Fighter.Mikazuki))       // the rage arts leave in SAN-172
+            {
+                Assert.IsTrue(ClipOf.TryGetValue(move.id, out string clip), $"{move.id} has no clip in this list");
+                kage.ResetForRound(-4f, 1f);
+                kage.BeginFight();
+                if (move.airborne) kage.rb.position = kage.transform.position = new Vector2(-4f, 9f);
+                kage.StartMove(move);
+                Step(loop, 2);
+                Assert.AreSame(move, kage.move, move.id);
+                Assert.AreEqual(clip, kage.Sprites.Clip.id, move.id);
+            }
+        }
+
+        [Test]
+        public void HisApprovedClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
+        {
+            var set = SpriteRoster.Get(KageCharacter.Id);
+            Assert.AreEqual(28, set.Clips.Count);
+            Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
+            CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
+        }
+
+        [Test]
+        public void HisButtons_ShowTheirClips()
+        {
+            var (loop, kage, foe) = Fight(With("mumei"), 5f);
+            void Press(string what, string move, string clip, ScriptedInput input)
+            {
+                Place(kage, foe, 5f);
+                kage.input = input;
+                Step(loop, 3);
+                Assert.AreEqual(move, kage.move?.id, what);
+                Assert.AreEqual(clip, kage.Sprites.Clip.id, what);
+            }
+            Press("Weapon", "iai", "LightCut1", new ScriptedInput().Add(3, buttons: "S"));
+            Press("Forward + Weapon", "shadowStep", "SlideSlash", new ScriptedInput().Add(3, fwd: 1, buttons: "S"));
+            Press("Down + Weapon", "crownWheel", "SwordFlurry", new ScriptedInput().Add(3, dy: -1, buttons: "S"));
+            Press("Kick", "kick1", "HighKick", new ScriptedInput().Add(3, buttons: "K"));
+            Press("Punch", "jab", "PalmStrike1", new ScriptedInput().Add(3, buttons: "P"));
+            Press("Special + Down", "kunai", "PalmStrike1", new ScriptedInput().Add(3, dy: -1, buttons: "X"));
+            Press("double tap forward", "roll", "Roll", new ScriptedInput().Add(3, tapFwd: true));
+            Press("double tap back", "backflip", "Block", new ScriptedInput().Add(3, tapBack: true));
+        }
+
+        [Test]
+        public void AJump_FollowsHisRiseAndFall_AndLands()
+        {
+            var (loop, kage, _) = Fight(With("mumei"));
+            kage.input = new ScriptedInput().Add(60, dy: 1);
+            StepUntil(loop, () => kage.state == FState.Air, "the jump", 10);
+            float last = 0f;
+            for (; kage.state == FState.Air; Step(loop, 1))
+            {
+                Assert.AreEqual("Jump", kage.Sprites.Clip.id);
+                Assert.That(kage.Sprites.Exposure, Is.InRange(1f, 4.001f), "neither taking off nor landing");
+                Assert.GreaterOrEqual(kage.Sprites.Exposure, last);
+                last = kage.Sprites.Exposure;
+            }
+            Assert.Greater(last, 3f, "falling at the end");
+            Assert.AreEqual(FState.Land, kage.state);
+            Assert.AreEqual("Jump", kage.Sprites.Clip.id);
+            Assert.GreaterOrEqual(kage.Sprites.Exposure, 5f, "the landing");
+        }
+
+        [Test]
+        public void Run_Crouch_Dashes_AndAParry_HaveTheirDrawings()
+        {
+            var (loop, kage, foe) = Fight(With("mumei"), 8f);
+            kage.input = new ScriptedInput().Add(60, fwd: 1);
+            StepUntil(loop, () => kage.state == FState.Run, "a run", 60);
+            Step(loop, 1);
+            Assert.AreEqual(SpriteClips.Run, kage.Sprites.Clip.id);
+
+            Place(kage, foe, 8f);
+            kage.input = new ScriptedInput().Add(20, dy: -1);
+            Step(loop, 10);
+            Assert.AreEqual("Crouch", kage.Sprites.Clip.id);
+
+            Place(kage, foe, 8f);
+            kage.input = new ScriptedInput().Add(4, fwd: 1, dash: true);
+            Step(loop, 3);
+            Assert.AreEqual(FState.Dash, kage.state);
+            Assert.AreEqual(SpriteClips.Run, kage.Sprites.Clip.id);
+            Place(kage, foe, 4f);
+            Step(loop, 90);                             // the dash's cool-down
+            kage.input = new ScriptedInput().Add(4, fwd: -1, dash: true);
+            Step(loop, 3);
+            Assert.AreEqual(FState.Dash, kage.state);
+            Assert.AreEqual(SpriteClips.Block, kage.Sprites.Clip.id, "straight back behind his guard, not a run in reverse");
+
+            Place(kage, foe, 1.5f);
+            kage.input = new ScriptedInput().Add(90, buttons: "G");
+            Step(loop, 3);
+            var cut = new HitWindow { dmg = 5, level = HitLevel.Mid, stun = 20, kb = new Vector2(1f, 0f), sword = true };
+            Assert.AreEqual(HitResult.Parried, kage.ReceiveHit(new HitInfo { attacker = foe, w = cut, dmg = 5, kb = new Vector2(-1f, 0f), contact = kage.Pos + Vector2.up, moveId = "test", window = -1 }));
+            StepUntil(loop, () => kage.Sprites.Clip.id == "Parry", "the parry", 20);       // the hit-stop holds some frames
+            StepUntil(loop, () => kage.Sprites.Clip.id != "Parry", "its end", 40);
+            Assert.AreEqual(SpriteClips.Block, kage.Sprites.Clip.id, "back behind his guard");
+        }
+
+        [Test]
+        public void Thrown_HeReels_IsTippedOverInTheAir_AndLies()
+        {
+            var (loop, kage, foe) = Fight(With("mumei"), .8f);
+            foe.StartMove(foe.moves.throwGrab);
+            StepUntil(loop, () => kage.state == FState.Thrown, "the throw", 20);
+            Step(loop, 1);
+            Assert.AreEqual(SpriteClips.HitRecoil, kage.Sprites.Clip.id, "caught");
+            StepUntil(loop, () => kage.Pos.y > .6f, "the lift", 40);
+            Assert.AreEqual(SpriteClips.Death, kage.Sprites.Clip.id, "off his feet, not standing on the thrower");
+            float last = 0f;
+            for (; kage.state is FState.Thrown or FState.Launched; Step(loop, 1))
+            {
+                Assert.GreaterOrEqual(kage.Sprites.Exposure, last, "one fall, " + kage.state);
+                last = kage.Sprites.Exposure;
+            }
+            Assert.AreEqual(FState.Down, kage.state);
+            Step(loop, 25);
+            Assert.AreEqual(kage.Sprites.Clip.frameCount - 1, (int)kage.Sprites.Exposure, "lying");
+        }
+
+        [Test]
+        public void TheForwardDodge_IsARoll_OverTheSameGround_AndAsSafe()
+        {
+            var ends = new List<float>();
+            var reach = new HitWindow { dmg = 5, level = HitLevel.Mid };
+            foreach (bool sprites in new[] { false, true })
+            {
+                var (loop, kage, _) = Fight(With("mumei"), 9f, sprites);
+                kage.StartMove(kage.moves.roll);
+                float from = kage.Pos.x;
+                var safe = new List<int>();
+                while (kage.move == kage.moves.roll)
+                {
+                    if (!kage.HittableBy(reach)) safe.Add(kage.moveFrame);
+                    Step(loop, 1);
+                    if (sprites && kage.move == kage.moves.roll) Assert.AreEqual("Roll", kage.Sprites.Clip.id);
+                }
+                CollectionAssert.AreEqual(Enumerable.Range(2, 19), safe, "untouchable from frame 2 to 20");
+                ends.Add(kage.Pos.x - from);
+            }
+            Assert.AreEqual(ends[0], ends[1], 1e-4f);
+            Assert.That(ends[1], Is.InRange(1.6f, 2.1f), "metres");
+        }
+
+        // ---------------------------------------------------------------------------------------------- his gear
+        static IEnumerable<Renderer> OnShow(GameObject root, Fighter besides) => root.GetComponentsInChildren<Renderer>()
+            .Where(r => r.enabled && !r.forceRenderingOff && !r.transform.IsChildOf(besides.transform)
+                        && (besides.rig.scarf == null || !r.transform.IsChildOf(besides.rig.scarf.transform)));
+
+        /// <summary>A rendered frame in play: Unity calls these.</summary>
+        static void RenderedFrame(Fighter f)
+        {
+            foreach (var part in f.GetComponentsInChildren<MonoBehaviour>().Where(b => b is Fighter or ArmorAura))
+                part.GetType().GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(part, null);
+        }
+
+        [Test]
+        public void NothingHeWears_IsLeftBesideTheDrawing()
+        {
+            void Check(string weapon, string armour, string hair)
+            {
+                var def = With(weapon);
+                def.armor = armour;
+                def.hairstyle = hair;
+                var (_, kage, foe) = Fight(def, realTime: true);
+                RenderedFrame(kage);
+                CollectionAssert.AreEqual(new Renderer[] { kage.Sprites.Body }, OnShow(_root, foe), $"{weapon}, {armour}, {hair}");
+                Assert.IsFalse(kage.HasWeaponTrails);
+            }
+            foreach (var armour in JsTables.Armors) Check("mumei", armour.Id, null);
+            foreach (string hair in Hairstyles.Ids) Check("kagetsu", null, hair);
+            foreach (string weapon in Katanas) Check(weapon, "mugen_yoroi", "ash_dragon");
+        }
+
+        [Test]
+        public void HisArmoursLight_ComesAndGoesWithTheRig()
+        {
+            Assume.That(SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null);
+            var def = With("mizuchi");
+            def.armor = "mugen_yoroi";
+            var (_, kage, foe) = Fight(def, realTime: true);
+            bool Light() => OnShow(_root, foe).Any(r => r.name.StartsWith("ArmorAura_"));
+            RenderedFrame(kage);
+            Assert.IsTrue(Light(), "with a spear");
+            kage.EquipWeapon("kagetsu");
+            RenderedFrame(kage);
+            Assert.IsFalse(Light(), "with a katana");
+            kage.EquipWeapon("mizuchi");
+            RenderedFrame(kage);
+            Assert.IsTrue(Light(), "with the spear again");
+        }
+
+        [Test]
+        public void HisScarf_HangsFromHim_WhenTheRigIsShownAgain()
+        {
+            var (loop, kage, _) = Fight(With("kagetsu"), 9f);
+            kage.input = new ScriptedInput().Add(80, fwd: 1);
+            float from = kage.Pos.x;
+            Step(loop, 80);
+            Assert.Greater(kage.Pos.x, from + 3f, "well away from where the rig was last seen");
+            kage.BreakSword();
+            kage.rig.Secondary(1f / 60f, Vector2.zero);
+            foreach (var r in kage.rig.scarf.GetComponentsInChildren<Renderer>())
+                Assert.Less(Vector2.Distance(r.bounds.center, kage.Pos + Vector2.up), 1.5f, r.name);
+        }
+
+        [Test]
+        public void HisGearsStatsAndPerks_StillCount()
+        {
+            var save = GameRules.DefaultSave(false);
+            save.owned.armors["mugen_yoroi"] = 3;
+            save.equipped.armor = "mugen_yoroi";
+            save.equipped.hairstyle = "ash_dragon";
+            string Stats(CharacterDef def, bool sprites)
+            {
+                var (_, kage, _) = Fight(def, sprites: sprites);
+                Assert.AreEqual(sprites, kage.Sprites != null);
+                return $"{kage.maxHealth} {kage.Defense} {kage.DamageMul} {kage.SpeedMul} {kage.StunRes} {kage.DashBonus} {kage.RageMul} {kage.KunaiMul} {kage.BlockRageMul} {kage.KunaiMax}";
+            }
+            string worn = Stats(KageCharacter.Def(save), true);
+            Assert.AreEqual(Stats(KageCharacter.Def(save), false), worn);
+            Assert.AreNotEqual(Stats(KageCharacter.Def(), true), worn, "the armour does something");
+        }
+
+        /// <summary>A rage art today, a kunai once SAN-172 has taken the rage arts out: either way he is himself again afterwards.</summary>
+        [TestCaseSource(nameof(Katanas))]
+        public void SpecialAndDown_AtFullRage_EndsWithHimDrawn(string weapon)
+        {
+            var (loop, kage, _) = Fight(With(weapon), 2f);
+            kage.meter = 100f;
+            kage.input = new ScriptedInput().Add(3, dy: -1, buttons: "X");
+            StepUntil(loop, () => kage.state is FState.Ultimate or FState.Attack, "the art", 10);
+            StepUntil(loop, () => kage.state == FState.Idle, "its end", 900);
+            Step(loop, 2);
+            AssertDrawnBy(kage, true, weapon);
+            Assert.AreEqual(SpriteClips.Idle, kage.Sprites.Clip.id);
+        }
+
+        // ---------------------------------------------------------------------------------------------- outside the fight
+        [Test]
+        public void HisMenuPortraits_KeepThePartSet()
+        {
+            _root = new GameObject("Kage sprites");
+            var box = new GameObject("Card", typeof(RectTransform));
+            box.transform.SetParent(_root.transform, false);
+            ProfileKage card = null;
+            ProfileKage.Ensure(ref card, _root.transform, (RectTransform)box.transform, GameRules.DefaultSave(false), 300, 400);
+            try { AssertDrawnBy(card.Fighter, false, "the profile"); }
+            finally { Object.DestroyImmediate(card.gameObject); }
+
+            // a story portrait shows his hairstyle, which his sprites don't
+            Color32[] Portrait(string hair)
+            {
+                var def = CharacterCatalog.Get(KageCharacter.Id);
+                def.hairstyle = hair;
+                var active = RenderTexture.active;
+                var rt = StoryPortraits.Render(def, 1f);
+                var read = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+                try
+                {
+                    RenderTexture.active = rt;
+                    read.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                    return read.GetPixels32();
+                }
+                finally
+                {
+                    RenderTexture.active = active;
+                    Object.DestroyImmediate(read);
+                    Object.DestroyImmediate(rt);
+                }
+            }
+            Color32[] one = Portrait(null), other = Portrait("ash_dragon");
+            Assert.Greater(one.Count(p => p.a > 128), 5000, "head and shoulders");
+            Assert.Greater(Enumerable.Range(0, one.Length).Count(i => Mathf.Abs(one[i].r - other[i].r) + Mathf.Abs(one[i].a - other[i].a) > 60), 500, "his own head of hair");
+        }
+
+        [Test]
+        public void YoungKage_KeepsHisPartSet_EvenWithAKatana()
+        {
+            foreach (string weapon in new[] { "bokken", "kagetsu" })
+            {
+                var def = YoungKage.Def();
+                def.weaponId = weapon;
+                var (_, young, _) = Fight(def);
+                AssertDrawnBy(young, false, weapon);
+            }
+        }
+
+        [Test]
+        public void AStoryScene_StandsAndTurnsHisDrawing()
+        {
+            var (loop, kage, foe) = Fight(With("mumei"), 3f);
+            kage.input = new ScriptedInput().Add(600, buttons: "S");
+            var script = StoryScript.Parse(@"{
+                ""speakers"": [ { ""id"": ""kage"", ""name"": ""Kage"", ""portrait"": { ""kind"": ""rig"", ""character"": ""kage"" } } ],
+                ""scenes"": [ { ""id"": ""act1.sub1.before"", ""stage"": ""act1.sub1"", ""hook"": ""before"", ""steps"": [
+                    { ""kind"": ""cue"", ""cue"": ""enter"", ""who"": ""kage"", ""x"": -2.2, ""face"": -1 },
+                    { ""kind"": ""line"", ""speaker"": ""kage"", ""text"": ""I'm looking for someone."" },
+                    { ""kind"": ""cue"", ""cue"": ""turn"", ""who"": ""kage"", ""face"": 1 },
+                    { ""kind"": ""line"", ""speaker"": ""kage"", ""text"": ""You'll do."" }
+                ] } ] }");
+            var director = new StoryDirector(loop.Context, script, "act1.sub1", stager: new FightStager(loop.Context, kage));
+            void Play(int frames) { for (int i = 0; i < frames; i++) { director.Update(1f / 60f); loop.StepHeadless(); } }
+            Transform body = kage.Sprites.Body.transform;
+            director.TitleCardDone();
+            Play(40);
+            Assert.AreEqual(SpriteClips.Idle, kage.Sprites.Clip.id, "he stands and talks");
+            Assert.AreEqual(-2.2f, body.position.x, .05f);
+            Assert.Less(body.lossyScale.x, 0f, "his back to the foe");
+            director.Advance(); director.Advance();
+            Play(5);
+            Assert.Greater(body.lossyScale.x, 0f, "he turns");
+            for (int i = 0; i < 4 && director.SceneRunning; i++) { director.Advance(); Play(5); }
+            Assert.AreEqual(StoryDirector.Beat.Play, director.Now);
+            kage.input = new ScriptedInput().Add(20, buttons: "S");
+            Play(3);
+            Assert.AreEqual("LightCut1", kage.Sprites.Clip.id, "and the fight is on");
+        }
+    }
+}
