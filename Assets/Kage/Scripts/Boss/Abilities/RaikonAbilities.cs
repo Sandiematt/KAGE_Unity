@@ -369,7 +369,7 @@ namespace Kage
             EffectCues.Register(BladeChargeCue, "boss_raikon_charge_blade", RaikonAscendant.PlayBladeCharge);
             EffectCues.Register(GlintCue, PlayGlint);
             EffectCues.Register(ThunderWaveCue, ThunderWaveLook.Play);
-            EffectCues.Register(StormBreakCue, "boss_raikon_slam_fissure", GaranAbilities.PlayShock);
+            EffectCues.Register(StormBreakCue, "boss_raikon_slam_fissure", Vfx.PlayStormBreakShock);
             EffectCues.Register(SkyLockCue, PlaySkyLock);
             EffectCues.Register(SkyStrikeCue, PlaySkyStrike);
             EffectCues.Register(RedlineGuardCue, "boss_raikon_redline_guard", PlayRedlineGuard);
