@@ -35,6 +35,9 @@ namespace Kage.Tests
     /// <item><c>KAGE_SEEDS</c> (default 24) and <c>KAGE_SECONDS</c> (default 60, the time to play for).</item>
     /// <item><c>KAGE_PLAN</c>: several settings for one run, in place of all but the label and the time: "foes|gear|rage|players|seeds;...". They
     /// are played in this order.</item>
+    /// <item><c>KAGE_TRY</c>: multiplies numbers for this run only, to see what a change would do before it is made: "hisame:health*1.2,
+    /// garan:damage*0.9,order_shieldbearer:shieldbearer.thrust*0.7". The first part is the foe, the second his health, damage, rate (how fast his
+    /// attacks play), or the damage of one of his own moves or abilities. Give it a label of its own.</item>
     /// </list>
     /// </summary>
     public class ActOneBalanceReport
@@ -438,6 +441,57 @@ namespace Kage.Tests
             if (!File.Exists(waves)) File.WriteAllText(waves, WaveColumns + "\n");
             var done = new HashSet<string>(File.ReadLines(fights).Select(l => string.Join(",", l.Split(',').Take(6))));
 
+            string trial = Env("KAGE_TRY", ""), trialFile = Path.Combine(folder, "try.txt");
+            if (File.Exists(trialFile)) Assert.AreEqual(File.ReadAllText(trialFile), trial, "this label has figures of other numbers");
+            File.WriteAllText(trialFile, trial);
+            var restore = new List<Action>();
+            try { Try(trial, restore); Run(folder, fights, attacks, waves, done); }
+            finally { for (int i = restore.Count - 1; i >= 0; i--) restore[i](); }
+        }
+
+        /// <summary>Changes the catalog's own entries, which everything in the fight reads, and says how to put them back.</summary>
+        static void Try(string trial, List<Action> restore)
+        {
+            // Get gives a copy; the entry itself is private
+            CharacterCatalog.Get(KageCharacter.Id);
+            var entries = (Dictionary<string, CharacterDef>)typeof(CharacterCatalog).GetField("_defs", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            foreach (string change in trial.Split(',').Where(c => c.Length > 0))
+            {
+                var parts = change.Split(':', '*');
+                Assert.AreEqual(3, parts.Length, change);
+                Assert.IsTrue(entries.TryGetValue(parts[0], out var def), change);
+                string what = parts[1];
+                float by = float.Parse(parts[2], CultureInfo.InvariantCulture);
+                float health = def.healthMul, damage = def.damageMul, rate = def.moveRate;
+                if (what == "health") { def.healthMul *= by; restore.Add(() => def.healthMul = health); Assert.AreEqual(health * by, CharacterCatalog.Get(parts[0]).healthMul, 1e-4f, change); }
+                else if (what == "damage") { def.damageMul *= by; restore.Add(() => def.damageMul = damage); }
+                else if (what == "rate") { def.moveRate *= by; restore.Add(() => def.moveRate = rate); }
+                else if (def.abilities.Select(a => AbilityCatalog.Get(a)?.move).FirstOrDefault(m => m != null && m.id == what) is { } move)
+                    foreach (var w in move.hits) { var hit = w; var was = hit.dmg; Scale(hit, by); restore.Add(() => hit.dmg = was); }
+                else
+                {
+                    // by name: the baseline's characters have no set of their own
+                    var field = typeof(CharacterDef).GetField("moveSet");
+                    var build = field?.GetValue(def) as Func<MoveSet, MoveSet>;
+                    Assert.IsNotNull(build, change + ": no such move");
+                    Func<MoveSet, MoveSet> changed = family =>
+                    {
+                        var set = build(family);
+                        var found = set.All.FirstOrDefault(m => m.id == what);
+                        Assert.IsNotNull(found, change + ": no such move");
+                        foreach (var hit in found.hits) Scale(hit, by);
+                        return set;
+                    };
+                    field.SetValue(def, changed);
+                    restore.Add(() => field.SetValue(def, build));
+                }
+            }
+        }
+
+        static void Scale(HitWindow hit, float by) => hit.dmg = Mathf.Max(1, Mathf.RoundToInt(hit.dmg * by));
+
+        static void Run(string folder, string fights, string attacks, string waves, HashSet<string> done)
+        {
             var jobs = new List<Job>();
             string plan = Env("KAGE_PLAN", string.Join("|", Env("KAGE_FOE", Kuroe.Id), Env("KAGE_GEAR", "fresh"), Env("KAGE_RAGE", "hold"), Env("KAGE_PLAYER", Usual), Env("KAGE_SEEDS", "24")));
             foreach (string settings in plan.Split(';'))
