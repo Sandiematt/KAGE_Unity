@@ -33,7 +33,7 @@ STRING2, STRING3, ARC = SHIELD+'attack (2)', SHIELD+'attack (3)', SHIELD+'attack
 COMBO1, COMBO3 = AXE+'melee combo attack ver. 1', AXE+'melee combo attack ver. 3'
 REACH = MAGIC+'Block Start'
 UNDER = [(0,STAB,13),(3,STAB,19),(8,RUN,1),(32,RUN,25)]       # the charge: he coils, then runs behind the point
-CHARGE = [0,3,3,3,3,3,3,3,5]+[8,8,14,14,20,20,26,26]*4+[8,8,14,14]
+CHARGE = [3,3,3,3,3,3,3,3,5]+[8,8,14,14,20,20,26,26]*4+[8,8,14,14]
 
 
 def each(frames, table):
@@ -63,7 +63,7 @@ CLIPS = {
     # Upright, the spear carried steep in both hands.
     'Idle': dict(source=AXE+'idle', frames=[1,10,19,28,37,47], blade=[46,47,48,48,48,47], loop=True, fps=12, rate=16, cancel=0, period=55,
                  weapon_yaw=-14, stand=dict(front=16, back=15, reach=.985), bend=dict(Spine=-11)),
-    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[50,51,52,52,50,51,52,51], loop=True, cancel=0, period=40, rate=19,
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[50,51,52,52,50,51,52,51], loop=True, cancel=0, period=40, rate=17,
                  weapon_yaw=-20, bend=dict(Spine=-10)),
     'Run': dict(source=RUN, frames=[1,4,7,10,13,16,19], blade=[116,118,120,118,116,118,120], loop=True, cancel=0, period=22, rate=20,
                 weapon_yaw=-8, bend=dict(Spine=4)),
@@ -75,8 +75,8 @@ CLIPS = {
     # The shaft stands across him, a hand high and a hand low.
     'Block': dict(moves=['spear.guardRaise'], source=[(0,AXE+'idle',1),(7,AXE+'block idle',1),(20,AXE+'block idle',14)], frames=[0,3,7,10], blade=[56,84,104,104], cancel=0,
                   weapon_yaw=-10, stand=dict(front=18, back=17, reach=.94)),
-    'HitRecoil': dict(source=GREAT+'impact', frames=[1,4,8,12,12,12,16,20,23], blade=[50,62,80,86,86,86,74,58,49], cancel=6, settle=True, stance_yaw=52, chest_yaw=48,
-                      stand=dict(front=12, back=19, reach=.95), bend=dict(Spine=[-6,-20,-26,-18,-18,-18,-10,-4,0])),
+    'HitRecoil': dict(source=GREAT+'impact', frames=[1,8,8,12,12,12,18,18,23], blade=[50,80,80,86,86,86,66,66,49], cancel=6, settle=True, stance_yaw=52, chest_yaw=48,
+                      stand=dict(front=12, back=19, reach=.95), bend=dict(Spine=[-6,-26,-26,-18,-18,-18,-7,-7,0])),
     # He folds over the wound and goes down on his back, the spear along the deck beside him.
     'Death': dict(source=FALLEN, frames=[1,6,11,16,22,28,34,40,46,50,55,61], rate=16, ground=['foot']*9+['body']*3, head='free', dies=49, hands='right',
                   blade=[47,36,24,18,16,18,20,30,70,130,168,174], heel_drop=[0]*7+[1,8,14,14,14]),
@@ -84,7 +84,7 @@ CLIPS = {
     'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,3,7,12,17,22], rate=16,
                      head='free', ground='body', hands='right', stance_yaw=[48,43,34,22,8,-6], bend=dict(Hips=[-6,-20,-44,-58,-30,0]),
                      heel_drop=[0,0,0,0,6,13], blade=[50,44,60,96,112,120]),
-    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,5,10,15,20,26,32,38], rate=18,
+    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,5,10,15,20,26,32,38], rate=15,
                   head='free', ground=['body']*7+['foot'], heel_drop=[14,14,14,6,0,0,0,0], settle=True, hands=['right']*5+['both']*3,
                   blade=[174,170,130,96,88,84,70,52]),
     # Down on one knee, his weight on the planted spear.
@@ -94,17 +94,17 @@ CLIPS = {
 
     # ---- his abilities
     # A step away, sunk over the back leg with the point drawn in, then the whole man behind the spear.
-    'shiden.yieldingPoint': clip([13,17,19,19,19,19,35,37,37,37,47,57,61], moves=['spear.thrust','spear.counterThrust','spear.dashSkewer','spear.lunge'],
+    'shiden.yieldingPoint': clip([13,17,19,19,19,19,35,37,37,37,49,49,61], moves=['spear.thrust','spear.counterThrust','spear.dashSkewer','spear.lunge'],
                                  source=STAB, kind='thrust', strikes=[6], cancel=10, weapon_yaw=-8,
                                  blade={13:46,17:16,19:4,35:0,37:-1,41:0,49:20,57:46,61:49}, slide={13:-6,17:-18,19:-24,35:28,37:30,41:22,49:6,57:0}),
     # Down on his heels behind a low point, and then he runs. The blow lasts as long as the run.
     'shiden.chargingThrust': clip(CHARGE, source=UNDER, kind='thrust', strikes=list(range(9,45,2)), cancel=45, settle=False, weapon_yaw=-8,
                                   point=dict(RightArm=({0:-150,3:-150,5:-120,8:-78,32:-78},{0:0,3:0,5:.5,8:.9,32:.9}),RightForeArm=({0:0,3:0,5:0,8:-4,32:-4},{0:0,3:0,5:.5,8:.95,32:.95})),
                                   bend=dict(Spine={0:0,3:8,5:12,8:16,32:16}), blade={0:40,3:3,5:1,8:0,32:0}, slide={0:-6,3:-24,5:0,8:30,32:30}),
-    'shiden.chargeStop': clip([8,12,12,20,28,36], source=[(0,RUN,10),(8,STAB,41),(28,STAB,50),(36,STAB,59)], kind='thrust', strikes=[1], cancel=4, weapon_yaw=-8,
+    'shiden.chargeStop': clip([8,12,12,22,22,36], source=[(0,RUN,10),(8,STAB,41),(28,STAB,50),(36,STAB,59)], kind='thrust', strikes=[1], cancel=4, weapon_yaw=-8,
                               blade={8:0,12:4,20:16,28:36,36:49}, slide={8:26,12:20,20:8,28:0}),
     # The brace: down on his haunches, the butt behind him and the point at Kage's chest.
-    'shiden.brace': clip([0,4,7,7,7,7,7,7,7,7,7,7,20,30], source=[(0,AXE+'idle',1),(7,BRACED,8),(20,CROUCH,8),(30,CROUCH,18)], kind='none', strikes=[2], cancel=12, settle=True, weapon_yaw=-6,
+    'shiden.brace': clip([4,4,7,7,7,7,7,7,7,7,7,7,20,30], source=[(0,AXE+'idle',1),(7,BRACED,8),(20,CROUCH,8),(30,CROUCH,18)], kind='none', strikes=[2], cancel=12, settle=True, weapon_yaw=-6,
                          stance_yaw=42, point=dict(RightArm=({0:0,4:-110,7:-126,20:-100,30:0},{0:0,4:.7,7:.95,20:.5,30:0}),RightForeArm=({0:0,4:-20,7:-10,20:-30,30:0},{0:0,4:.7,7:.95,20:.5,30:0})),
                          blade={0:50,4:24,7:6,20:40,30:49}, slide={0:0,7:-10,20:0}),
     # What sets it off: he comes up off his haunches along the shaft.
@@ -112,7 +112,7 @@ CLIPS = {
                                bend=dict(Spine={19:14,33:16,36:18,45:8,61:0}), point=dict(RightArm=({19:0,33:-52,36:-52,45:-60,61:0},{19:0,33:.9,36:.9,45:.4,61:0}),RightForeArm=({19:0,33:-8,36:-8,45:0,61:0},{19:0,33:.9,36:.9,45:.4,61:0})),
                                blade={19:0,33:-4,36:-4,45:16,53:40,61:49}, slide={19:-22,33:22,36:23,45:14,53:0}),
     # The counter-guard: tall and still, the shaft planted upright before him.
-    'shiden.holdTheLine': clip([0,6,10,10,10,10,10,18,26], moves=['spear.counterGuard'], source=[(0,AXE+'idle',1),(10,AXE+'block idle',10),(26,AXE+'idle',20)], kind='none', strikes=[1], cancel=7, settle=True,
+    'shiden.holdTheLine': clip([6,6,10,10,10,10,10,18,26], moves=['spear.counterGuard'], source=[(0,AXE+'idle',1),(10,AXE+'block idle',10),(26,AXE+'idle',20)], kind='none', strikes=[1], cancel=7, settle=True,
                                weapon_yaw=-4, stand=dict(front=11, back=11, reach=.99), bend=dict(Spine={0:-11,10:-14,26:-11}),
                                point=dict(RightArm=({0:0,6:-70,10:-62,18:-70,26:0},{0:0,6:.8,10:.95,18:.5,26:0}),RightForeArm=({0:0,6:-20,10:-10,18:-10,26:0},{0:0,6:.8,10:.95,18:.5,26:0})),
                                blade={0:50,6:86,10:90,18:76,26:49}),
@@ -121,7 +121,7 @@ CLIPS = {
                                      point=dict(RightArm=({4:0,9:-14,11:-14,18:0},{4:0,9:.9,11:.9,18:0}),RightForeArm=({4:0,9:-8,11:-8,18:0},{4:0,9:.9,11:.9,18:0})),
                                      blade={0:88,4:10,9:-6,11:-7,19:22,27:47}, slide={0:0,4:-16,9:20,11:20,19:4,27:0}),
     # The shaft is wound over and beats Kage's guard down, a probe slips in after it, and his whole weight follows.
-    'shiden.makiOtoshi': clip([0,8,8,8,14,16,20,24,27,29,38,38,42,44,44,56,56,68],
+    'shiden.makiOtoshi': clip([0,8,8,8,14,16,22,22,27,29,38,38,42,44,44,56,56,68],
                               source=[(0,COMBO1,31),(8,COMBO1,45),(14,COMBO1,53),(16,COMBO1,54),(20,COMBO1,57),(27,COMBO1,62),(29,COMBO1,63),(34,STAB,26),(38,STAB,20),(42,STAB,35),(44,STAB,38),(68,STAB,60)],
                               kind='thrust', strikes=[4,8,12], cancel=15, weapon_yaw=-8,
                               chest_yaw={0:20,8:-20,14:20,20:26,24:28,27:22,29:22,34:34,38:40,42:20,44:20,68:42},
@@ -129,11 +129,11 @@ CLIPS = {
                               blade={0:84,4:104,8:118,14:-14,16:-22,20:0,24:2,27:2,29:2,34:4,38:3,42:1,44:0,52:20,60:44,68:49},
                               slide={0:0,8:0,14:18,16:20,20:-8,24:-14,27:17,29:18,34:-10,38:-24,42:28,44:30,52:6,60:0}),
     # Low across the shins from behind his hip, and the point torn up out of the same turn.
-    'shiden.sojutsuSweep': clip([13,17,21,21,21,29,30,37,45,49,51,51,69,81], source=COMBO3, kind='low', strikes=[5,9], cancel=11,
+    'shiden.sojutsuSweep': clip([17,17,21,21,21,29,30,37,45,49,51,51,69,81], source=COMBO3, kind='low', strikes=[5,9], cancel=11,
                                 weapon_yaw=-8, bend=dict(Spine={13:0,21:14,29:22,33:10,45:4,49:-8}), blade={13:100,17:160,21:176,29:-10,30:-14,33:-30,45:10,49:58,51:66,57:70,69:62,81:49},
                                 slide={13:0,21:0,29:17,30:17,33:8,45:0,49:26,51:27,57:4,69:0}),
     # He calls the storm down the raised spear, and cuts it into the ground.
-    'shiden.raijinLance': clip([1,5,9,11,11,11,11,17,20,20,20,28,36], source=[(1,ARC,1),(20,ARC,20),(36,AXE+'idle',1)], kind='slash', strikes=[7], cancel=11, weapon_yaw=-8,
+    'shiden.raijinLance': clip([5,5,11,11,11,11,11,17,20,20,20,28,36], source=[(1,ARC,1),(20,ARC,20),(36,AXE+'idle',1)], kind='slash', strikes=[7], cancel=11, weapon_yaw=-8,
                                point=dict(RightArm=({1:0,5:40,9:70,11:76,17:-30,20:-36,25:0},{1:0,5:.7,9:.95,11:.95,17:.9,20:.9,25:0}),RightForeArm=({1:0,5:80,9:86,11:88,17:-20,20:-24,25:0},{1:0,5:.7,9:.95,11:.95,17:.9,20:.9,25:0})),
                                bend=dict(Spine={1:0,9:-8,11:-10,17:22,20:26,28:6,36:-8}), blade={1:50,5:84,9:92,11:94,17:-14,20:-22,28:16,36:47}, chest_yaw={1:43,9:30,11:30,17:18,20:18,36:43}, slide={1:0,11:0,17:-3,20:9,28:2,36:0}),
     # The great overhead: raised behind the crest, held, and brought down whole.
@@ -141,43 +141,43 @@ CLIPS = {
                                  point=dict(RightArm=({18:0,25:-34,28:-58,34:-60},{18:0,25:.9,28:.95,34:.6,43:0}),RightForeArm=({18:0,25:-14,28:-24,34:-20},{18:0,25:.9,28:.95,34:.6,43:0})),
                                  bend=dict(Spine={8:0,17:-8,25:20,28:26,43:6,60:0}), blade={8:80,13:110,17:128,18:122,25:-13,28:-20,34:-14,43:20,52:46,60:49}, slide={8:0,17:0,25:-1,28:6,43:0}),
     # The shaft shown over his helmet, then the point straight down the middle.
-    'shiden.gateSplitter': clip([61,67,73,75,75,75,83,85,85,98,98,112], moves=['spear.crescentCleave','spear.skewer'], source=AXE+'melee combo attack ver. 2', kind='slash', strikes=[6], cancel=9, weapon_yaw=-10, chest_yaw={61:44,73:30,75:28,83:18,85:18,94:28,112:43},
+    'shiden.gateSplitter': clip([67,67,73,75,75,75,83,85,85,98,98,112], moves=['spear.crescentCleave','spear.skewer'], source=AXE+'melee combo attack ver. 2', kind='slash', strikes=[6], cancel=9, weapon_yaw=-10, chest_yaw={61:44,73:30,75:28,83:18,85:18,94:28,112:43},
                                 point=dict(RightArm=({75:0,83:-54,85:-58,94:-60},{75:0,83:.95,85:.95,94:.6,103:0}),RightForeArm=({75:0,83:-22,85:-26,94:-20},{75:0,83:.95,85:.95,94:.6,103:0})),
                                 blade={61:76,67:88,73:98,75:100,83:-7,85:-12,94:0,103:30,112:49}, slide={61:0,67:6,73:26,75:30,83:5,85:6,94:4,103:0}),
     # The point dragged through the ankles and planted, then ripped up out of the floor.
-    'shiden.stormFurrow': clip([0,8,8,8,14,16,16,16,16,22,25,25,34,46], moves=['spear.sweep'],
+    'shiden.stormFurrow': clip([0,8,8,8,14,16,16,16,16,22,25,25,25,46], moves=['spear.sweep'],
                                source=[(0,AXE+'melee attack 360 low',5),(8,AXE+'melee attack 360 low',13),(14,STRING3,23),(16,STRING3,25),(22,AXE+'melee attack backhand',33),(25,AXE+'melee attack backhand',36),(46,AXE+'melee attack backhand',76)],
                                kind='low', strikes=[4], cancel=11, weapon_yaw=-8, chest_yaw={0:40,8:30,14:14,16:14,22:16,25:26,46:43},
                                point=dict(RightArm=({8:0,14:-52,16:-56,22:-6,25:46},{8:0,14:.95,16:.95,22:.9,25:.9,34:0}),RightForeArm=({8:0,14:-18,16:-24,22:14,25:60},{8:0,14:.95,16:.95,22:.9,25:.9,34:0})),
                                blade={0:110,4:168,8:190,14:-8,16:-13,22:36,25:62,34:64,46:49}, slide={0:0,8:0,14:15,16:7,22:10,25:8,34:0}),
     # A thrust at the chest, then the point drops to the knee and goes in again.
-    'shiden.forkedBolt': clip([1,8,8,8,13,15,19,22,22,22,27,30,30,44,56], source=[(0,CUT,1),(30,CUT,30),(56,AXE+'idle',1)], kind='thrust', strikes=[4,10], cancel=13, weapon_yaw=-8, chest_yaw={1:43,8:46,13:24,15:24,19:30,22:34,27:18,30:18,56:43},
+    'shiden.forkedBolt': clip([8,8,8,8,13,15,19,22,22,22,27,30,30,44,56], source=[(0,CUT,1),(30,CUT,30),(56,AXE+'idle',1)], kind='thrust', strikes=[4,10], cancel=13, weapon_yaw=-8, chest_yaw={1:43,8:46,13:24,15:24,19:30,22:34,27:18,30:18,56:43},
                               blade={1:20,5:4,8:3,13:1,15:0,19:-4,22:-8,27:-11,30:-12,44:18,56:47}, point=dict(RightArm=({8:0,13:-42,15:-42,19:-70,22:-100,27:-44,30:-46,44:0},{8:0,13:.95,15:.95,19:.6,22:.8,27:.95,30:.95,44:0}),RightForeArm=({8:0,13:-2,15:-2,19:-20,22:-14,27:-14,30:-16,44:0},{8:0,13:.95,15:.95,19:.6,22:.8,27:.95,30:.95,44:0})),
                               slide={1:-6,5:-20,8:-24,13:28,15:30,19:-6,22:-18,27:15,30:16,44:4,56:0}),
 
     # ---- the spear family
     # A snap of the wrists.
-    'spear.jab': clip([9,17,29,33,45,57], moves=['spear.stepPoke'], source='Agile/Stabbing', kind='thrust', strikes=[2], cancel=4, weapon_yaw=-8,
-                      blade={9:40,17:10,29:5,33:5,45:24,57:49}, slide={9:0,17:-10,29:20,33:22,45:4,57:0}),
+    'spear.jab': clip([9,17,29,33,33,51], moves=['spear.stepPoke'], source='Agile/Stabbing', kind='thrust', strikes=[2], cancel=4, weapon_yaw=-8,
+                      blade={9:40,17:10,29:5,33:5,51:42}, slide={9:0,17:-10,29:18,33:19,51:0}),
     # The shin, then the throat.
-    'spear.twinFang': clip([1,1,5,6,12,17,19,27,34], source=[(1,STRING2,1),(19,STRING2,19),(34,AXE+'idle',1)], kind='thrust', strikes=[2,5], cancel=7, weapon_yaw=-8,
+    'spear.twinFang': clip([1,1,5,6,12,17,19,19,34], source=[(1,STRING2,1),(19,STRING2,19),(34,AXE+'idle',1)], kind='thrust', strikes=[2,5], cancel=7, weapon_yaw=-8,
                            bend=dict(Spine={1:0,5:16,6:16,12:2,17:-4}), blade={1:-8,5:-14,6:-14,12:14,17:19,19:20,27:34,34:47}, chest_yaw={1:20,5:30,6:30,12:24,17:16,19:16,34:43}, slide={1:-8,3:-12,5:28,6:30,12:-16,17:24,19:18,27:0}),
     # Over the guard at the throat, or at a jump that comes in low.
     'spear.poke2': clip([19,19,33,36,47,61], source=STAB, kind='thrust', strikes=[2], cancel=4, weapon_yaw=-8, bend=dict(Spine={19:4,33:-12,36:-14,47:-4,61:0}),
                         point=dict(RightArm=({19:0,33:2,36:4,47:-40},{19:0,33:.9,36:.9,47:.3,61:0}),RightForeArm=({19:0,33:24,36:26,47:0},{19:0,33:.9,36:.9,47:.3,61:0})),
                         blade={19:16,33:27,36:29,47:36,61:47}, slide={19:-20,33:16,36:18,47:4,61:0}),
     # Out of a crouch and up into the sky: his answer to a jump.
-    'spear.vault': clip([27,31,31,35,37,49,69], source=AXE+'melee attack backhand', kind='slash', strikes=[3], cancel=5, weapon_yaw=-8,
+    'spear.vault': clip([27,31,31,35,35,49,69], source=AXE+'melee attack backhand', kind='slash', strikes=[3], cancel=5, weapon_yaw=-8,
                         blade={21:30,27:36,31:44,35:58,37:60,49:62,69:49}, slide={21:-6,31:-18,35:28,37:30,49:6,69:0}),
-    'spear.kick': clip([13,19,23,25,31,39], moves=['spear.pushKick'], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[2], cancel=4, limb=('RightFoot',.8), bend=dict(RightLeg={13:0,19:0,23:26,25:10,31:0}), blade={13:50,19:84,23:92,25:92,31:76,39:49}),
-    'spear.lowKick': clip([13,19,23,25,31,39], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[2], cancel=4, limb=('RightFoot',.8), bend=dict(RightUpLeg={13:0,19:10,23:30,25:30,39:0},RightLeg={13:0,19:0,23:24,25:10,31:0}),
+    'spear.kick': clip([19,19,23,25,31,39], moves=['spear.pushKick'], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[2], cancel=4, limb=('RightFoot',.8), bend=dict(RightLeg={13:0,19:0,23:26,25:10,31:0}), blade={13:50,19:84,23:92,25:92,31:76,39:49}),
+    'spear.lowKick': clip([19,19,23,25,31,39], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[2], cancel=4, limb=('RightFoot',.8), bend=dict(RightUpLeg={13:0,19:10,23:30,25:30,39:0},RightLeg={13:0,19:0,23:24,25:10,31:0}),
                           blade={13:50,19:84,23:92,25:92,31:76,39:49}),
     # Down out of the air behind the point.
-    'spear.airDive': clip([14,18,22,25,29,33], moves=['spear.airPoke','spear.airSweep'], source=GREAT+'jump attack', kind='thrust', strikes=[3], cancel=5, settle=False, ground='foot', weapon_yaw=-8,
+    'spear.airDive': clip([18,18,22,25,29,33], moves=['spear.airPoke','spear.airSweep'], source=GREAT+'jump attack', kind='thrust', strikes=[3], cancel=5, settle=False, ground='foot', weapon_yaw=-8,
                           point=dict(RightArm=({18:60,22:70,25:-26,29:-30},{14:0,18:.4,22:.8,25:.95,33:.9}),RightForeArm=({18:60,22:20,25:-36,29:-38},{14:0,18:.4,22:.8,25:.95,33:.9})),
                           blade={14:60,18:20,22:-20,25:-36,29:-40,33:-40}, slide={14:0,22:-10,25:18,29:18}),
     # A fist in Kage's collar, a step through, and he is flung past.
-    'throw': clip([2,8,8,12,18,24,32,40], moves=['throwWhiff'], source=[(0,REACH,4),(7,REACH,15),(9,REACH,16),(18,GREAT+'slash',22),(24,GREAT+'slash',26),(40,AXE+'idle',10)], kind='palm', strikes=[1], cancel=6,
+    'throw': clip([2,8,8,12,18,18,32,40], moves=['throwWhiff'], source=[(0,REACH,4),(7,REACH,15),(9,REACH,16),(18,GREAT+'slash',22),(24,GREAT+'slash',26),(40,AXE+'idle',10)], kind='palm', strikes=[1], cancel=6,
                   limb=('LeftHand',.8), hands='right', blade={2:70,7:120,9:126,18:140,24:130,32:90,40:49}),
 }
 
