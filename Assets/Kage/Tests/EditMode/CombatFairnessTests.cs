@@ -467,7 +467,9 @@ namespace Kage.Tests
                         .Append(f.health).Append('/').Append(f.meter).AppendLine();
             }
             string digest = Hash128.Compute(trace.ToString()).ToString();
-            Assert.AreEqual("baff0fc161eb7151961160529e0f9ab4", digest);
+            // The trace started at a full bar and played a rage art until SAN-172. From 60 it plays none, and the code before the arts were removed
+            // gives this same digest.
+            Assert.AreEqual("ad1921d958ddf26bdea7b8d1646655c7", digest);
         }
 
         [Test]
