@@ -28,7 +28,8 @@ namespace Kage
         int _entry = -1;
         int _parries;
         float _clock, _step, _lastX, _fall, _slide, _slideFacing, _struckAt, _sinceParry = float.MaxValue;
-        bool _fellFromAir;
+        bool _fellFromAir, _tossed;
+        FState _was;
         SpriteClip _clip;
         Vector2 _feet;
 
@@ -77,6 +78,9 @@ namespace Kage
                     _entry = _f.StateEntries;
                     _clock = 0f;
                     _fellFromAir = _f.state == FState.KO && _fall > 0f;
+                    // Let go by a thrower who had him off his feet: he is tipped over already.
+                    _tossed = _f.state == FState.Launched && _was == FState.Thrown && _fall > 0f;
+                    _was = _f.state;
                     _struckAt = _f.transform.position.x;
                 }
                 _clock += dt;
@@ -198,7 +202,8 @@ namespace Kage
                 case FState.Blockstun: return Guard(float.MaxValue);
                 case FState.Hitstun: return Stagger();
                 case FState.Thrown: return _fall > 0f ? Part(Death, _fall) : Once(Set.Clips[SpriteClips.HitRecoil], _clock);
-                case FState.Launched: return Has(Launched, out var launched) ? Once(launched, _clock) : Part(Death, _fall);
+                // A throw's release goes on with its fall: the launch drawing would stand him upright again first.
+                case FState.Launched: return !_tossed && Has(Launched, out var launched) ? Once(launched, _clock) : Part(Death, _fall);
                 case FState.Down or FState.KO: return Part(Death, _fall);
                 case FState.Idle or FState.Crouch when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount: return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(_clock);
@@ -214,7 +219,6 @@ namespace Kage
             if (move == moves.getUp || move == moves.getUpFront)
                 return Has(GetUp, out var rise) ? Part(rise, part) : Part(Death, 1f - part);
             var clip = Set.ForMove(move.id);
-            if (clip == null && SpriteRoster.StandIn(_f.CharacterId, move.id) is string standIn) Has(standIn, out clip);
             if (clip == null && move == moves.roll && !Has("Roll", out clip)) return Steps(Set.Clips[SpriteClips.Run], moved);
             if (clip == null && move == moves.backflip) return Guard(_clock);       // straight back, as a dash back: his guard up, not a run in reverse
             clip ??= Closest(move);

@@ -1,0 +1,684 @@
+fileFormatVersion: 2
+guid: f2e45240b84fd05438b7838e7787c4ec
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GroundPound_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1416
+        width: 432
+        height: 396
+      alignment: 9
+      pivot: {x: 0.662037, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e50b5905d7bd0ab488d6a73a650b34c7
+      internalID: 373771997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_01
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1828
+        width: 420
+        height: 420
+      alignment: 9
+      pivot: {x: 0.68095237, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b5198a4e4220d541a66a47bee115b55
+      internalID: -978868171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_02
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2252
+        width: 412
+        height: 456
+      alignment: 9
+      pivot: {x: 0.69902915, y: 0.0114035085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d235c09c5f187fc46af9cd5631e861fa
+      internalID: 1267110577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3196
+        width: 400
+        height: 492
+      alignment: 9
+      pivot: {x: 0.73, y: 0.012601626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fa4c27de3b377f4a89f3c98cd1f9239
+      internalID: 42745502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_04
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 4200
+        width: 392
+        height: 496
+      alignment: 9
+      pivot: {x: 0.74234694, y: 0.010483871}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46552f55954f0bf4ea695de6f7e0738f
+      internalID: 2001475556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3692
+        width: 388
+        height: 496
+      alignment: 9
+      pivot: {x: 0.7448454, y: 0.006451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6345b1ddb601a154cbe24f6b1386a6b5
+      internalID: -1491888456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4192
+        width: 392
+        height: 504
+      alignment: 9
+      pivot: {x: 0.7244898, y: 0.010317461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d55a1c2ebaee1e740a4cea2aff0eedf8
+      internalID: 1339184829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_07
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 3692
+        width: 376
+        height: 496
+      alignment: 9
+      pivot: {x: 0.7101064, y: 0.008467742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50ad47207ad7f6e419220c200c965ab2
+      internalID: -1922756109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_08
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 3208
+        width: 380
+        height: 480
+      alignment: 9
+      pivot: {x: 0.6, y: 0.006666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbd7560f83d67254dacce440065ec0bd
+      internalID: 1519358432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_09
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 2732
+        width: 348
+        height: 460
+      alignment: 9
+      pivot: {x: 0.56609195, y: 0.009130435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dda3d5a9f70aa4d4ca0d8ff4c5686852
+      internalID: -114873242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_10
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1816
+        width: 332
+        height: 432
+      alignment: 9
+      pivot: {x: 0.52409637, y: 0.014351852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a6752eb94a97ae4799cdef335ebe008
+      internalID: 293612076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_11
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1076
+        width: 324
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5092593, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dff7a149f2492f4cb3bb00f328858bb
+      internalID: 428089666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_12
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1124
+        width: 324
+        height: 288
+      alignment: 9
+      pivot: {x: 0.46604937, y: 0.014583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 896f806622333b446b29a81343697798
+      internalID: 1391465248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_13
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 808
+        width: 320
+        height: 264
+      alignment: 9
+      pivot: {x: 0.44375, y: 0.023484848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d26c502ed595d4a43858db31c648bf18
+      internalID: -1006829385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 264
+        width: 320
+        height: 256
+      alignment: 9
+      pivot: {x: 0.421875, y: 0.02421875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 502f12f8b0589b644b6a63342002d705
+      internalID: 739228796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_15
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 8
+        width: 312
+        height: 252
+      alignment: 9
+      pivot: {x: 0.40064102, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5258e2c4fd2042040aacc67b1fda4de8
+      internalID: -1691238209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 524
+        width: 308
+        height: 260
+      alignment: 9
+      pivot: {x: 0.39935064, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57ab33479303201409bd69bdeecfa659
+      internalID: 46227254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_17
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 264
+        width: 324
+        height: 256
+      alignment: 9
+      pivot: {x: 0.42592594, y: 0.0203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3270f5a2aef0054a9889f082b230bd5
+      internalID: -1448460811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_18
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 320
+        height: 256
+      alignment: 9
+      pivot: {x: 0.41875, y: 0.01640625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70e52e44a2a18944c825f67f3cfa8a61
+      internalID: -662584514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 524
+        width: 320
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.012307692}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f89d364164248947ac5cfe618782524
+      internalID: -852573009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_20
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 788
+        width: 320
+        height: 284
+      alignment: 9
+      pivot: {x: 0.44375, y: 0.011267605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 682338f8ac62d1247890e23c383cb763
+      internalID: -111901164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_21
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1456
+        width: 324
+        height: 356
+      alignment: 9
+      pivot: {x: 0.5123457, y: 0.014606741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 827f4bbcf415ec748954a0f481b56f03
+      internalID: 935495999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_22
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 2260
+        width: 324
+        height: 448
+      alignment: 9
+      pivot: {x: 0.6388889, y: 0.013839286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c08ac8aa92d5d84a8766d168e130774
+      internalID: -1435404184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundPound_23
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2712
+        width: 400
+        height: 480
+      alignment: 9
+      pivot: {x: 0.635, y: 0.00875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9a550b21961f944beb8172c5cec4b0
+      internalID: 1107284187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fa091afa7736ccd47948289b8d2b1a19
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GroundPound_00: 373771997
+      GroundPound_01: -978868171
+      GroundPound_02: 1267110577
+      GroundPound_03: 42745502
+      GroundPound_04: 2001475556
+      GroundPound_05: -1491888456
+      GroundPound_06: 1339184829
+      GroundPound_07: -1922756109
+      GroundPound_08: 1519358432
+      GroundPound_09: -114873242
+      GroundPound_10: 293612076
+      GroundPound_11: 428089666
+      GroundPound_12: 1391465248
+      GroundPound_13: -1006829385
+      GroundPound_14: 739228796
+      GroundPound_15: -1691238209
+      GroundPound_16: 46227254
+      GroundPound_17: -1448460811
+      GroundPound_18: -662584514
+      GroundPound_19: -852573009
+      GroundPound_20: -111901164
+      GroundPound_21: 935495999
+      GroundPound_22: -1435404184
+      GroundPound_23: 1107284187
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

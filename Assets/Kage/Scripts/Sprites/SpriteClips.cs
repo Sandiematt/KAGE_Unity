@@ -18,7 +18,7 @@ namespace Kage.CombatLab
         /// <summary>Clips every fighter needs too. A set without them is incomplete, not broken (<see cref="Missing"/>).</summary>
         public static readonly string[] Later = { Launched, GetUp };
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "Parry", "PowerUp" };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp" };
         public static bool IsAttack(string id) => Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&
             Array.IndexOf(Optional, id) < 0;
 
