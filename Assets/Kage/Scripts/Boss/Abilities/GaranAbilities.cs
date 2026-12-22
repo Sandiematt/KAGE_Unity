@@ -9,16 +9,17 @@ namespace Kage
     /// Garan's abilities (SAN-104 + Karate · Sumō martial combos &amp; Raikon vanguard lightning, ADR-0008):
     /// <list type="bullet">
     /// <item><b>Storm Fist</b> (<c>stormFist</c>), <b>Tsuppari</b> (<c>garanTsuppari</c>), <b>Charge</b> (<c>charge</c>), and <b>Clinch</b>
-    /// (<c>garan.clinch</c>): his four SAN-104 slots, upgraded with iron-storm ground cracks, Harite air-compression rings, and chest-scar arcs.</item>
+    /// (<c>garan.clinch</c>): his four SAN-104 slots.</item>
     /// <item><b>Seiken · Gedan Mawashi</b> (<c>garan.gedanCombo</c>): Kyokushin + Sumō pocket combination — heavy Shiko step with a Seiken body
     /// punch, Harite guard slap, and a whipping Gedan Mawashi Geri low shin kick.</item>
-    /// <item><b>Shiko Raijin Stomp</b> (<c>garan.shikoStomp</c>): ceremonial Sumō high leg lift (storm sparks on his iron suneate)
+    /// <item><b>Shiko Raijin Stomp</b> (<c>garan.shikoStomp</c>): ceremonial Sumō high leg lift
     /// into a thunderous stomp that sends a short Raikon-trained delayed floor spark line ahead.</item>
-    /// <item><b>Broken Static Palm</b> (<c>garan.brokenPalm</c>, Phase 2): Garan's scarred vanguard version of Raikon's Static Palm — draws
-    /// crimson-orange arcs from his burnt chest cuirass into his tekko gauntlet and lunges with a heavy electrified palm shockwave.</item>
+    /// <item><b>Broken Static Palm</b> (<c>garan.brokenPalm</c>, Phase 2): Garan's scarred vanguard version of Raikon's Static Palm — a
+    /// heavy lunging palm.</item>
     /// <item>Hammer Drop changes guard height. Gate Lift launches with the rear gauntlet.</item>
     /// <item>Stormbroken adds Fault Steps at range and Iron Reap's armoured low sweep up close.</item>
     /// </list>
+    /// His cues only sound; his hazards show the plain telegraph and strike (SAN-173).
     /// </summary>
     public static class GaranAbilities
     {
@@ -139,7 +140,7 @@ namespace Kage
         {
             if (GedanComboMove != null) return;
 
-            // Shiko Stomp's floor fissure: the floor cracks along the line during the leg lift and erupts in rock and crimson arcs with the stomp (frames 24..28)
+            // Shiko Stomp's floor fissure: the line is marked during the leg lift and strikes with the stomp (frames 24..28)
             ShikoSparkLine = new HazardDef
             {
                 id = ShikoSparkId,
@@ -221,7 +222,7 @@ namespace Kage
                 .Fx(15, 20, FxKind.TrailFist).Fx(27, 32, FxKind.TrailFist).Fx(41, 47, FxKind.TrailFootN)
                 .Impulse(43, new Vector2(2.4f, -0.8f));
 
-            // Sumō Shiko Raijin Stomp: high ceremonial leg lift with storm sparks, then a stomp that fires the floor spark line on landing
+            // Sumō Shiko Raijin Stomp: high ceremonial leg lift, then a stomp that fires the floor spark line on landing
             ShikoStompMove = new MoveDef(ShikoStompId, "Shiko Raijin Stomp", 68)
                 .Key(10, P().Hip(-0.04f, -0.14f, 14f).Chest(16f).Head(-8f).LegN(128f, -72f, 15f).FootF(-0.2f, 0.14f).HandN(0.32f, 1.34f, 50f).HandF(-0.08f, 1.28f, 40f), Ease.OutQuad)
                 .Key(21, P().Hip(-0.05f, -0.12f, 18f).Chest(20f).Head(-10f).LegN(140f, -64f, 18f).FootF(-0.2f, 0.14f).HandN(0.34f, 1.4f, 55f).HandF(-0.1f, 1.32f, 45f))
@@ -392,93 +393,22 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // The look itself is in Vfx.Garan.cs (docs/act1-subbosses-vfx.md); his iron smears and concussive impacts come from GaranLook on every move.
+        // Sound only (SAN-173): the Storm Fist shock and the Shiko line are hazards and show the plain telegraph and strike.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(ShockCue, "boss_garan_palm_shock", PlayShock);
-            EffectCues.Register(ScarChargeCue, "boss_garan_charge_earth", PlayScarCharge);
-            EffectCues.Register(PalmWaveCue, "boss_garan_palm_wave", (Vector2 p, in CueArgs a) => PlayPalmWave(p, a, false));
-            EffectCues.Register(HeavyPalmWaveCue, "boss_garan_palm_shock", (Vector2 p, in CueArgs a) => PlayPalmWave(p, a, true));
-            EffectCues.Register(ShikoChargeCue, "boss_garan_charge_earth", PlayShikoCharge);
-            EffectCues.Register(ShikoStompCue, "boss_garan_shiko_stomp", PlayShikoStomp);
-            EffectCues.Register(SeikenCue, "boss_garan_seiken", PlaySeiken);
-            EffectCues.Register(GedanKickCue, "boss_garan_gedan", PlayGedanKick);
-            EffectCues.Register(ShikoLineMarkCue, (Vector2 p, in CueArgs a) => Vfx.I?.GaranFissureMark(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f, a.seconds));
-            EffectCues.Register(ShikoLineStrikeCue, "boss_garan_fissure", (Vector2 p, in CueArgs a) => Vfx.I?.GaranFissureStrike(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f));
-            EffectCues.Register(ChargeRushCue, "boss_garan_charge_rush", PlayChargeRush);
-            EffectCues.Register(ClinchSlamCue, "boss_garan_clinch_slam", PlayClinchSlam);
-        }
-
-        static float Facing(in CueArgs a) => a.owner != null ? a.owner.facing : (a.dir.x >= 0f ? 1f : -1f);
-        static bool Stormbroken(in CueArgs a) => a.owner?.Phases != null && a.owner.Phases.Index >= 1;
-        static Vector2 Hand(in CueArgs a, B hand, Vector2 fallback) => a.owner != null && a.owner.rig != null ? a.owner.rig.World(hand, Vector2.zero) : fallback;
-
-        /// <summary>The Storm Fist shock: a fissure races from his fists along the floor across the hazard, rock spouting at its head.</summary>
-        internal static void PlayShock(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = Facing(a);
-            float half = Mathf.Max(0.45f, a.size.x * 0.5f);
-            Vector2 g = new(pos.x, 0.02f);
-            v.GaranGroundSlam(new Vector2(g.x - face * half, g.y), 0.6f, Stormbroken(a));
-            v.GaranFissure(g - Vector2.right * (face * half), g + Vector2.right * (face * half), Mathf.Max(0.18f, a.seconds), Stormbroken(a));
-            GameFeel.Shake(0.28f);
-        }
-
-        static void PlayScarCharge(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            Vector2 chest = a.owner != null ? a.owner.Pos + new Vector2(a.owner.facing * 0.08f, 1.15f) : pos;
-            v.GaranScarCharge(chest, Hand(a, B.HandN, pos), Stormbroken(a));
-        }
-
-        static void PlayPalmWave(Vector2 pos, in CueArgs a, bool heavy) =>
-            Vfx.I?.GaranPalmBlast(Hand(a, B.HandN, pos), Facing(a), heavy, Stormbroken(a));
-
-        static void PlayShikoCharge(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null || a.owner == null || a.owner.rig == null) return;
-            v.GaranShikoCharge(a.owner.rig.World(B.LegNL, Vector2.zero), a.owner.rig.World(B.FootN, Vector2.zero), a.owner.rig.World(B.FootF, Vector2.zero));
-        }
-
-        static void PlayShikoStomp(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            Vector2 at = a.owner != null && a.owner.rig != null ? new Vector2(a.owner.rig.World(B.FootN, Vector2.zero).x, a.owner.Pos.y) : pos;
-            v.GaranGroundSlam(at, 0.8f, true);
-            GameFeel.Shake(0.3f);
-        }
-
-        static void PlaySeiken(Vector2 pos, in CueArgs a) => Vfx.I?.GaranSeiken(Hand(a, B.HandF, pos), Facing(a));
-
-        static void PlayGedanKick(Vector2 pos, in CueArgs a)
-        {
-            float face = Facing(a);
-            Vector2 ground = a.owner != null ? a.owner.Pos + Vector2.right * (face * 0.55f) : pos;
-            Vfx.I?.GaranLowKick(ground, face);
-        }
-
-        static void PlayChargeRush(Vector2 pos, in CueArgs a)
-        {
-            float face = Facing(a);
-            Vector2 origin = a.owner != null ? a.owner.Pos : pos;
-            Vfx.I?.GaranChargeRush(origin, face, Stormbroken(a));
-            GameFeel.Shake(0.22f);
-        }
-
-        static void PlayClinchSlam(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = Facing(a);
-            Vector2 at = a.owner != null ? a.owner.Pos + new Vector2(-face * 0.65f, 0f) : pos;
-            v.GaranGroundSlam(at, 0.55f, Stormbroken(a));
-            GameFeel.Shake(0.32f);
+            EffectCues.RegisterSound(ScarChargeCue, "boss_garan_charge_earth");
+            EffectCues.RegisterSound(PalmWaveCue, "boss_garan_palm_wave");
+            EffectCues.RegisterSound(HeavyPalmWaveCue, "boss_garan_palm_shock");
+            EffectCues.RegisterSound(ShikoChargeCue, "boss_garan_charge_earth");
+            EffectCues.RegisterSound(ShikoStompCue, "boss_garan_shiko_stomp");
+            EffectCues.RegisterSound(SeikenCue, "boss_garan_seiken");
+            EffectCues.RegisterSound(GedanKickCue, "boss_garan_gedan");
+            EffectCues.RegisterSound(ChargeRushCue, "boss_garan_charge_rush");
+            EffectCues.RegisterSound(ClinchSlamCue, "boss_garan_clinch_slam");
+            EffectCues.Register(ShockCue, "boss_garan_palm_shock", Hazard.PlayStrike);
+            EffectCues.Register(ShikoLineMarkCue, Hazard.PlayTelegraph);
+            EffectCues.Register(ShikoLineStrikeCue, "boss_garan_fissure", Hazard.PlayStrike);
         }
     }
 }

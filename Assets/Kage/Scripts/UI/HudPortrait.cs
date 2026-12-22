@@ -45,6 +45,7 @@ namespace Kage
                 _saved.Add((g, g.layer));
                 g.layer = Layer;
             }
+            f.rig.ShowPartsForPortrait(true);
             float face = f.facing >= 0f ? 1f : -1f;
             // JS: the head sits a little below the middle of the medal
             _go.transform.position = new Vector3(head.position.x + face * 0.03f, head.position.y - 0.02f, -10f);
@@ -52,6 +53,7 @@ namespace Kage
             try { _cam.Render(); }
             finally
             {
+                f.rig.ShowPartsForPortrait(false);
                 foreach (var (go, layer) in _saved) if (go != null) go.layer = layer;
                 _saved.Clear();
             }

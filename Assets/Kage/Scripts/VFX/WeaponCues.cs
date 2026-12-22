@@ -41,7 +41,7 @@ namespace Kage
             float dir = a.dir.x >= 0f ? 1f : -1f;
             Vector2 tip = pos;
             if (a.owner != null && a.owner.rig != null)
-                tip = a.owner.rig.World(B.Sword, a.owner.BladeTipLocal);
+                tip = a.owner.Sprites != null ? a.owner.SeenWeapon(1f) : a.owner.rig.World(B.Sword, a.owner.BladeTipLocal);
             Vector2 at = new(tip.x, Mathf.Max(0.04f, Mathf.Min(tip.y, 0.24f)));
             Vfx.I.Dust(new Vector2(at.x, 0.02f), 0.55f, -dir);
             for (int i = 0; i < 6; i++)

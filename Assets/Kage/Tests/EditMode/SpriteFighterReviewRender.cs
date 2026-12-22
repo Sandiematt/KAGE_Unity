@@ -1,0 +1,303 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Kage.CombatLab;
+using Kage.Rules;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// Proof sheets of the sprite fighters (SAN-170): each one faces Kage on a road of the campaign and is drawn standing, walking, guarding,
+    /// striking, struck, launched, lying, rising, knocked out and kneeling, at the fight camera's scale. A second sheet shows every blow on
+    /// the frame its drawn weapon is furthest out, with a red cross where its hit point gets to. Kage has sheets of his own, facing a Footman, with one
+    /// picture against Raikon and one with a spear, which shows his part set. Written to <c>KAGE_REVIEW_DIR</c>, else the project's Logs/sprites.
+    /// </summary>
+    [Explicit("Renders the sprite fighters' proof sheets. Requires a graphics device.")]
+    public class SpriteFighterReviewRender
+    {
+        const int W = 960, H = 540, Columns = 3;
+        const float Apart = 2.2f;
+
+        static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => id != KageCharacter.Id);
+
+        RenderTexture _rt;
+        Camera _cam;
+        CameraRig _rig;
+        FightLoop _loop;
+        Fighter _kage, _foe;
+        float _x;
+
+        readonly List<Texture2D> _shots = new();
+        GameObject _root;
+        SimulationMode2D _mode;
+        RenderTexture _active;
+
+        [SetUp]
+        public void SetUp() { _mode = Physics2D.simulationMode; _active = RenderTexture.active; }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Clear();
+            RenderTexture.active = _active;
+            GameFeel.ManualClock = null;
+            Physics2D.simulationMode = _mode;
+        }
+
+        void Clear()
+        {
+            foreach (var t in _shots) Object.DestroyImmediate(t);
+            _shots.Clear();
+            if (_root != null) Object.DestroyImmediate(_root);
+            if (_rt == null) return;
+            RenderTexture.active = null;
+            _rt.Release();
+            Object.DestroyImmediate(_rt);
+        }
+
+        static string Dir()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("KAGE_REVIEW_DIR");
+            if (string.IsNullOrEmpty(dir)) dir = Path.Combine(Application.dataPath, "..", "Logs", "sprites");
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+
+        /// <summary>The two on a road of the campaign, or in Raikon's arena when he is the foe.</summary>
+        void Stage(CharacterDef kage, CharacterDef foe)
+        {
+            Clear();
+            _root = new GameObject("Sprite review");
+            var world = new GameObject("Stage").transform;
+            world.SetParent(_root.transform, false);
+            _rt = new RenderTexture(W, H, 24) { antiAliasing = 4 };
+            var eye = new GameObject("Eye");
+            eye.transform.SetParent(_root.transform, false);
+            _rig = eye.AddComponent<CameraRig>();
+            _cam = _rig.cam = eye.AddComponent<Camera>();
+            _cam.orthographic = true;
+            _cam.targetTexture = _rt;
+            _cam.aspect = W / (float)H;
+            var fight = new FightBuilder(world, 170, manualClock: true);
+            fight.Context.SpriteFighters = fight.Context.SimulateVisuals = true;
+            if (foe.id == Raikon.Id)
+            {
+                Assert.IsTrue(BossArena.TryBuild(world, _rig, Raikon.Id));
+                _x = 0f;
+            }
+            else
+            {
+                var road = StretchData.FromStage("act1.stretch4");
+                StretchRoad.Build(world, road, fight.Context.Bounds, _rig);
+                _x = (float)road.Encounters[0].X;
+                fight.Context.Bounds.Set(_x - 7f, _x + 7f);
+            }
+            _kage = fight.Spawn(kage, 0, new ScriptedInput());
+            _foe = fight.Spawn(foe, 1, new ScriptedInput());
+            fight.Build().Begin();
+            _loop = fight.Loop;
+        }
+
+        [TestCaseSource(nameof(Characters))]
+        public void Render(string id)
+        {
+            Stage(CharacterCatalog.Get(KageCharacter.Id), CharacterCatalog.Get(id));
+
+            Place(); Step(20); Take(id, "1-idle");
+            Place(); _foe.input = new ScriptedInput().Add(60, fwd: 1); Step(24); Take(id, "2-walk");
+            Place(); _foe.input = new ScriptedInput().Add(60, buttons: "G"); Step(40); Take(id, "3-guard");
+            var ability = AbilityCatalog.Get(_foe.Character.abilities[0]).move;
+            Place(1.7f); _foe.StartMove(ability); Step(ability.hits[0].from - 8); Take(id, "4-windup");
+            Step(8); Take(id, "5-strike");
+            Place(); Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "6-hit");
+            Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true });
+            Step(3); Until(() => _foe.rb.linearVelocity.y <= 0f); Debug.Log($"[Launch] {_foe.state}, feet {_foe.Pos.y:F2} m up"); Take(id, "7-launched");
+            Until(() => _foe.state == FState.Down); Step(25); Take(id, "8-down");
+            Until(() => _foe.move == _foe.moves.getUp); Step(_foe.moves.getUp.total / 2); Take(id, "9-getup");
+            Place(); _foe.health = 1f; Hit(_kage, _foe, new HitWindow { dmg = 9, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 2f), heavy = true });
+            for (int i = 0; i < 200 && _foe.Sprites.Exposure < 10.5f; i++) _loop.StepHeadless();
+            Take(id, "10-ko-falling");
+            Step(200); Debug.Log($"[Knock-out] lies {_foe.Sprites.X - _x - Apart / 2:F2} m from where he stood"); Take(id, "11-ko");
+            _foe.StoryKneel(_kage, true); Step(1); Take(id, "12-kneel");
+            // an afterimage as Vfx.Ghost paints it, a hit's flash half gone, and a body half dissolved
+            Place(); Step(10);
+            var ghost = _foe.rig.Snapshot(Color.white, _foe.rig.baseOrder - 40, silhouette: true);
+            ghost.transform.position += Vector3.right * .5f;
+            foreach (var r in ghost.GetComponentsInChildren<MeshRenderer>())
+            {
+                var block = new MaterialPropertyBlock();
+                r.GetPropertyBlock(block);
+                block.SetVector(MeshKit.PropColor, new Vector4(1f, 1f, 1f, .55f));
+                block.SetColor(MeshKit.PropFlashColor, _foe.fxMain);
+                block.SetFloat(MeshKit.PropFlash, 1f);
+                r.SetPropertyBlock(block);
+            }
+            Take(id, "13-afterimage");
+            Object.DestroyImmediate(ghost);
+            _foe.rig.Flash(Color.white, .95f, 14f); Step(1); Take(id, "14-flash");
+            Step(30); _foe.rig.SetAlpha(.4f); Step(1); Take(id, "15-fading");
+            _foe.rig.SetAlpha(1f);
+            Sheet(_shots, Path.Combine(Dir(), id + "-states.png"));
+
+            Blows(_foe, _foe.moves.All.Concat(_foe.Character.abilities.Select(a => AbilityCatalog.Get(a).move)), id);
+        }
+
+        static CharacterDef With(string weapon)
+        {
+            var def = CharacterCatalog.Get(KageCharacter.Id);
+            def.weaponId = weapon;
+            def.family = WeaponFamilies.FamilyIdOf(weapon);
+            return def;
+        }
+
+        [Test]
+        public void RenderKage()
+        {
+            const string id = "kage";
+            var foe = CharacterCatalog.Get("order_footman");
+            Stage(With("mumei"), foe);
+            void Do(string name, int frames, ScriptedInput input, float apart = Apart) { Place(apart); _kage.input = input; Step(frames); Take(id, name); }
+            Do("01-idle", 20, new ScriptedInput());
+            Do("02-walk", 12, new ScriptedInput().Add(60, fwd: 1), 3.4f);
+            Do("03-run", 40, new ScriptedInput().Add(60, fwd: 1), 5f);
+            Do("04-jump-rising", 6, new ScriptedInput().Add(60, dy: 1));
+            Step(16); Take(id, "05-jump-top");
+            Until(() => _kage.state == FState.Land); Step(1); Take(id, "06-landing");
+            Do("07-crouch", 20, new ScriptedInput().Add(60, dy: -1));
+            Do("08-guard", 20, new ScriptedInput().Add(60, buttons: "G"));
+            foreach (int f in new[] { 4, 9, 14, 22 }) Do($"09-dodge-{f:D2}", f, new ScriptedInput().Add(60, tapFwd: true), 3f);
+            Do("10-back-step", 8, new ScriptedInput().Add(60, tapBack: true));
+            Place(.8f); _kage.StartMove(_kage.moves.throwGrab); Step(20); Take(id, "11-throw");
+            Do("12-kunai", 9, new ScriptedInput().Add(60, dy: -1, buttons: "X"));
+            Place(); Hit(_foe, _kage, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "13-hit");
+            Place(.8f); _foe.StartMove(_foe.moves.throwGrab); Until(() => _kage.state == FState.Thrown); Step(12); Take(id, "14-thrown");
+            Place(); Hit(_foe, _kage, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true });
+            Step(4); Take(id, "15-launched-rising"); Until(() => _kage.rb.linearVelocity.y <= 0f); Take(id, "16-launched-top");
+            Until(() => _kage.state == FState.Down); Step(25); Take(id, "17-down");
+            Until(() => _kage.move == _kage.moves.getUp || _kage.move == _kage.moves.getUpFront); Step(8); Take(id, "18-getup-early"); Step(10); Take(id, "19-getup-late");
+            Place(); _kage.health = 1f; Hit(_foe, _kage, new HitWindow { dmg = 9, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 2f), heavy = true }); Step(200);
+            Debug.Log($"[Knock-out] lies {_kage.Sprites.X - _x + Apart / 2:F2} m from where he stood"); Take(id, "20-ko");
+            Sheet(_shots, Path.Combine(Dir(), "kage-states.png"));
+
+            Clear();
+            Stage(With("kagetsu"), foe);
+            Blows(_kage, _kage.moves.All.Append(_kage.Style.riposte), "kage");
+            Stage(With("shizuka"), foe);
+            Blows(_kage, _kage.moves.All.Where(m => m.id.StartsWith("shizuka.")), "kage-shizuka");
+
+            Stage(With("mumei"), CharacterCatalog.Get(Raikon.Id));
+            Place(2.6f); Step(10); _kage.StartMove(((KatanaMoves)_kage.moves).iai); Step(9); Take(id, "vs-raikon");
+            var geared = With("mizuchi");
+            geared.armor = "mugen_yoroi";
+            Stage(geared, foe);
+            Place(3f); Step(30); Take(id, "with-a-spear");
+            geared = With("shizuka");
+            geared.armor = "mugen_yoroi";
+            geared.hairstyle = "ash_dragon";
+            Stage(geared, foe);
+            Place(3f); Step(30); Take(id, "with-a-katana-in-legendary-gear");
+        }
+
+        /// <summary>A sheet of every blow of a fighter's moves, each on the frame the drawn weapon is furthest out, with a cross where its hit point gets to.</summary>
+        void Blows(Fighter f, IEnumerable<MoveDef> moves, string name)
+        {
+            foreach (var t in _shots) Object.DestroyImmediate(t);
+            _shots.Clear();
+            var cross = new GameObject("Hit point").transform;
+            cross.SetParent(_root.transform, false);
+            MeshKit.MakeRenderer("A", cross, MeshKit.PolyShared(Bar(.12f, .015f), Color.red, "A"), MeshKit.Alpha, 9000);
+            MeshKit.MakeRenderer("B", cross, MeshKit.PolyShared(Bar(.015f, .12f), Color.red, "B"), MeshKit.Alpha, 9000);
+            foreach (var move in moves.Where(m => m != null).Distinct())
+                foreach (var w in move.hits)
+                {
+                    // once through to find how far the skeleton's hit point gets and when the drawn weapon is furthest out, once more to there
+                    float far = float.MinValue, drawn = float.MinValue;
+                    Vector2 lands = default;
+                    int at = -1;
+                    Begin(f, move);
+                    for (int i = 1; i <= move.total; i++)
+                    {
+                        _loop.StepHeadless();
+                        if (f.move != move) break;
+                        if (f.moveFrame < w.from || f.moveFrame > w.to) continue;
+                        Vector2 tip = w.points[0] switch
+                        {
+                            HitPoint.Blade => f.rig.World(B.Sword, f.BladeTipLocal),
+                            HitPoint.Hilt => f.rig.World(B.HandF, f.def.hiltLocal),
+                            HitPoint.Fist => f.rig.World(B.HandN, f.def.fistLocal),
+                            HitPoint.FistF => f.rig.World(B.HandF, f.def.BindLocal(B.Sword)),
+                            HitPoint.FootF => f.rig.World(B.FootF, f.def.footTipLocal),
+                            _ => f.rig.World(B.FootN, f.def.footTipLocal),
+                        } - f.Pos;
+                        if (tip.x * f.facing > far) { far = tip.x * f.facing; lands = tip; }
+                        float reach = (f.Sprites.Contact.x - f.Pos.x) * f.facing;
+                        if (reach > drawn) { drawn = reach; at = i; }
+                    }
+                    if (at < 0) continue;
+                    Begin(f, move);
+                    Step(at);
+                    cross.position = f.Pos + lands;
+                    _shots.Add(Shot(null, move.id));
+                    Debug.Log($"[Blow sheet] {name} {_shots.Count}: {move.id} frame {f.moveFrame}, {f.Sprites.Clip.id} {f.Sprites.Exposure:F1}");
+                }
+            Sheet(_shots, Path.Combine(Dir(), name + "-blows.png"));
+        }
+
+        void Begin(Fighter f, MoveDef move)
+        {
+            Place(3f);
+            if (move.airborne) f.rb.position = f.transform.position = new Vector2(f.Pos.x, 1.1f);
+            f.StartMove(move);
+        }
+
+        void Take(string id, string name) => _shots.Add(Shot(id, name));
+
+        static Vector2[] Bar(float x, float y) => new[] { new Vector2(-x, -y), new Vector2(x, -y), new Vector2(x, y), new Vector2(-x, y) };
+
+        void Place(float apart = Apart)
+        {
+            _kage.ResetForRound(_x - apart / 2, 1f);
+            _foe.ResetForRound(_x + apart / 2, -1f);
+            _kage.input = new ScriptedInput();
+            _foe.input = new ScriptedInput();
+            _kage.BeginFight();
+            _foe.BeginFight();
+        }
+
+        static void Hit(Fighter from, Fighter to, HitWindow w) => to.ReceiveHit(new HitInfo
+        {
+            attacker = from, w = w, dmg = w.dmg, kb = new Vector2(w.kb.x * from.facing, w.kb.y), contact = to.Pos + Vector2.up, moveId = "test", window = -1,
+        });
+
+        void Step(int frames) { for (int i = 0; i < frames; i++) _loop.StepHeadless(); }
+
+        void Until(System.Func<bool> done) { for (int i = 0; i < 400 && !done(); i++) _loop.StepHeadless(); }
+
+        Texture2D Shot(string id, string name)
+        {
+            _rig.useOverride = true;
+            _rig.overrideSize = 1.9f;
+            _rig.overrideCenter = new Vector2(name == "11-ko" ? _foe.Sprites.X : name == "20-ko" ? _kage.Sprites.X : _x, 1.35f);
+            _rig.Snap();
+            _cam.Render();
+            RenderTexture.active = _rt;
+            var shot = new Texture2D(W, H, TextureFormat.RGB24, false);
+            shot.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+            shot.Apply();
+            if (id != null) File.WriteAllBytes(Path.Combine(Dir(), $"{id}-{name}.png"), shot.EncodeToPNG());
+            return shot;
+        }
+
+        static void Sheet(List<Texture2D> shots, string path)
+        {
+            int rows = (shots.Count + Columns - 1) / Columns;
+            var sheet = new Texture2D(Columns * W, rows * H, TextureFormat.RGB24, false);
+            for (int i = 0; i < shots.Count; i++) sheet.SetPixels(i % Columns * W, (rows - 1 - i / Columns) * H, W, H, shots[i].GetPixels());
+            sheet.Apply();
+            File.WriteAllBytes(path, sheet.EncodeToPNG());
+            Object.DestroyImmediate(sheet);
+        }
+    }
+}

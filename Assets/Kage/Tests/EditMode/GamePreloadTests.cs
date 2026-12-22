@@ -1,9 +1,13 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
+using Kage.CombatLab;
 using Kage.Rules;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Profiling;
+using UnityEngine.TestTools;
 
 namespace Kage.Tests
 {
@@ -55,12 +59,17 @@ namespace Kage.Tests
             foreach (string id in Hairstyles.Ids) Assert.IsTrue(names.Contains(id), id);
         }
 
-        [Test]
-        public void The_load_runs_every_step_and_leaves_nothing_behind()
+        void StartEffects()
         {
             // edit mode runs no Awake: the worlds read the effects through Vfx.I
             vfx = new GameObject("VFX");
             typeof(Vfx).GetMethod("Awake", Private).Invoke(vfx.AddComponent<Vfx>(), null);
+        }
+
+        [Test]
+        public void The_load_runs_every_step_and_leaves_nothing_behind()
+        {
+            StartEffects();
             var steps = GamePreload.Plan(root.transform, GameRules.DefaultSave(false));
             float last = 0f;
             var clock = System.Diagnostics.Stopwatch.StartNew();
@@ -70,12 +79,90 @@ namespace Kage.Tests
             {
                 TestContext.WriteLine($"{steps[n++].Name}: {clock.Elapsed.TotalMilliseconds:0} ms");
                 clock.Restart();
+                foreach (var fighter in root.GetComponentsInChildren<Fighter>(true))
+                {
+                    Assert.IsFalse(fighter.ctx.SpriteFighters, steps[n - 1].Name);
+                    Assert.IsNull(fighter.ctx.StageSprites, steps[n - 1].Name);
+                }
                 Assert.Greater(load.Current, last);
                 last = load.Current;
             }
             Assert.AreEqual(1f, last, 1e-3f);
             Assert.AreEqual(steps.Count, n);
             Assert.AreEqual(0, root.transform.childCount, "what was built is put away");
+        }
+
+        // Unity's unused-asset walk sees static fields and scene components, but not locals on the stack.
+        static SpriteFighterSet[] allSets;
+        static StageSprites measured;
+
+        [UnityTest, Explicit("Run with a graphics device to write Logs/sprite-memory.txt")]
+        public System.Collections.IEnumerator Act_I_sprite_memory_and_stage_build_times()
+        {
+            StartEffects();
+            var save = GameRules.DefaultSave(false);
+            var warm = GamePreload.Run(GamePreload.Plan(root.transform, save));
+            while (warm.MoveNext()) { }
+            var stages = GameRules.Chapter("act1").Stages;
+            string dir = Path.Combine(Application.dataPath, "../Logs");
+            Directory.CreateDirectory(dir);
+            using var report = new StreamWriter(Path.Combine(dir, "sprite-memory.txt"));
+            report.WriteLine($"Unity {Application.unityVersion} | {SystemInfo.graphicsDeviceName} | fresh save, warm splash caches");
+            report.WriteLine("Before simulates the old splash with all sets held and lookup at spawn. After uses the stage's async reads.");
+            report.WriteLine("Graphics = Editor graphics driver allocation. Sheets = estimated runtime size of unique resident set textures.");
+            report.WriteLine("Prepare = reads and unused asset collection outside the build. Build = median of three StageWorld.Create calls.");
+            report.WriteLine("Stage\tMode\tGraphics MiB\tSheets MiB\tPrepare ms\tBuild ms\tResident sets");
+            try
+            {
+                allSets = Resources.LoadAll<SpriteFighterSet>("Sprites");
+                foreach (var set in allSets) _ = set.Clips;
+                foreach (var stage in stages) Measure(report, stage.Id, save, "before", 0);
+                allSets = null;
+                measured = new StageSprites();
+                UnityEditor.EditorUtility.UnloadUnusedAssetsImmediate();
+                foreach (var stage in stages)
+                {
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    var reads = measured.Prefetch(stage.Id);
+                    while (reads.MoveNext()) yield return null;
+                    if (measured.Prepare(stage.Id))
+                    {
+                        var unload = Resources.UnloadUnusedAssets();
+                        while (!unload.isDone) yield return null;
+                    }
+                    Measure(report, stage.Id, save, "after", clock.Elapsed.TotalMilliseconds);
+                }
+            }
+            finally
+            {
+                measured = null;
+                allSets = null;
+                UnityEditor.EditorUtility.UnloadUnusedAssetsImmediate();
+            }
+        }
+
+        void Measure(StreamWriter report, string id, SaveData save, string mode, double prepare)
+        {
+            var times = new double[3];
+            for (int i = 0; i < times.Length; i++)
+            {
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                var world = StageWorld.Create(root.transform, id, save, measured);
+                times[i] = clock.Elapsed.TotalMilliseconds;
+                try
+                {
+                    if (i != times.Length - 1) continue;
+                    System.Array.Sort(times);
+                    const double mib = 1024 * 1024;
+                    double graphics = Profiler.GetAllocatedMemoryForGraphicsDriver() / mib;
+                    var sets = Resources.FindObjectsOfTypeAll<SpriteFighterSet>().Where(s => s.sprites != null).OrderBy(s => s.name).ToArray();
+                    var textures = sets.SelectMany(s => s.sprites).Where(s => s != null).Select(s => s.texture).Distinct();
+                    double sheets = textures.Sum(t => Profiler.GetRuntimeMemorySizeLong(t)) / mib;
+                    string names = string.Join(", ", sets.Select(s => s.name));
+                    report.WriteLine(System.FormattableString.Invariant($"{id}\t{mode}\t{graphics:F2}\t{sheets:F2}\t{prepare:F1}\t{times[1]:F1}\t{names}"));
+                }
+                finally { Object.DestroyImmediate(world.gameObject); }
+            }
         }
 
         [Test]

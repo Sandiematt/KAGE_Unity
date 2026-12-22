@@ -67,6 +67,8 @@ namespace Kage
         readonly List<MenuCommand> commands = new List<MenuCommand>();
         Vector2 lastMouse;
         bool loading, syncAfterLoad;
+        readonly StageSprites sprites = new();
+        AsyncOperation unloading;
 
         /// <summary>A world is being built under the held ink stroke: the screens and input wait for it.</summary>
         public bool Loading { get { return loading; } }
@@ -238,14 +240,23 @@ namespace Kage
             if (wipe.Running) wipe.Finish(true);
             KageAudio.PlayUi("ui_ink_wipe");
             wipe.BeginHold();
-            while (!wipe.Covered) yield return null;
-            yield return null;                          // one frame of the covered screen on show before the long one
-            // a build that throws must not leave the game under the stroke with input off: it is logged and the flow carries on
-            try { SyncNow(false); }
-            catch (System.Exception e) { Debug.LogException(e); }
-            yield return null;                          // the new screen's first frame draws under the stroke
-            wipe.Release();
-            loading = false;
+            try
+            {
+                var reads = sprites.Prefetch(Controller.StageId);
+                while (reads.MoveNext()) yield return null;
+                while (!wipe.Covered) yield return null;
+                yield return null;                      // one frame of the covered screen before the long one
+                try { SyncNow(false); }
+                catch (System.Exception e) { Debug.LogException(e); }
+                if (unloading != null && !unloading.isDone) yield return unloading;
+                yield return null;                      // the new screen's first frame draws under the stroke
+            }
+            finally
+            {
+                // A failed read or build must not leave input off under the stroke.
+                if (wipe != null) wipe.Release();
+                loading = false;
+            }
             if (syncAfterLoad) { syncAfterLoad = false; Sync(); }
         }
 
@@ -378,21 +389,21 @@ namespace Kage
                 case FlowScreen.Campaign:
                 case FlowScreen.Settings:
                     DestroyWorld();
+                    // Keep the last stage on the map until a choice tells us which sheets can be reused.
+                    if (scr != FlowScreen.Campaign) PrepareSprites(null);
                     break;
                 case FlowScreen.Loadout:
                     if (WorldFitsTableau()) break;
-                    DestroyWorld();
-                    World = StageWorld.Create(transform, c.StageId, c.Save);
+                    BuildStageWorld();
                     break;
                 case FlowScreen.Stage:
                     // the loadout's tableau begins as it is; a retry, or a fight with no tableau, gets a fresh world
                     if (WorldFitsTableau() || (World != null && World.StageId == c.StageId && worldAttempt == c.Attempt)) break;
-                    DestroyWorld();
-                    World = StageWorld.Create(transform, c.StageId, c.Save);
+                    BuildStageWorld();
                     break;
                 case FlowScreen.Results:
                     // back from the Armory the stage world was put away: stand the fighters up again for the results
-                    if (World == null && c.StageId != null) World = StageWorld.Create(transform, c.StageId, c.Save);
+                    if (World == null && c.StageId != null) BuildStageWorld();
                     break;
                 case FlowScreen.Armory:
                     // the Armory has its own camera and fighters
@@ -400,6 +411,19 @@ namespace Kage
                     if (ArmoryWorld == null) ArmoryWorld = ArmoryWorld.Create(transform);
                     break;
             }
+        }
+
+        void BuildStageWorld()
+        {
+            DestroyWorld();
+            PrepareSprites(Controller.StageId);
+            World = StageWorld.Create(transform, Controller.StageId, Controller.Save, sprites);
+        }
+
+        void PrepareSprites(string stageId)
+        {
+            // Unity can reclaim the sheets as well as the set, and keeps anything a live view still uses.
+            if (sprites.Prepare(stageId)) unloading = Resources.UnloadUnusedAssets();
         }
 
         void EnsureStageWorld()
@@ -411,8 +435,7 @@ namespace Kage
                 return;
             }
             if (World != null && World.StageId == c.StageId && worldAttempt == c.Attempt) return;
-            DestroyWorld();
-            World = StageWorld.Create(transform, c.StageId, c.Save);
+            BuildStageWorld();
             BeginWorld();
         }
 

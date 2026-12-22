@@ -136,9 +136,9 @@ namespace Kage
                         break;
                     case FxKind.Dust: if (Passed(e.from)) Vfx.I?.Dust(Pos, 0.9f, -facing); break;
                     case FxKind.Shockwave: if (Passed(e.from)) { Vfx.I?.Shockwave(Pos + new Vector2(facing * 0.45f, 0.02f), 1.2f, fxMain); GameFeel.Shake(0.18f); } break;
-                    case FxKind.Glint: if (Passed(e.from)) Vfx.I?.Glint(rig.World(B.Sword, def.bladeTipLocal * 0.6f), fxCore); break;
+                    case FxKind.Glint: if (Passed(e.from)) Vfx.I?.Glint(SeenWeapon(0.6f), fxCore); break;
                     case FxKind.SlashLine: if (Passed(e.from)) Vfx.I?.SlashLine(Pos + Vector2.up * 1.05f - Vector2.right * facing * 1.2f, Pos + Vector2.up * 1.05f + Vector2.right * facing * 0.6f, fxMain, fxCore); break;
-                    case FxKind.ChargeDark: if (Touches(e.from, e.to)) Vfx.I?.ChargeDark(rig.World(B.HandF, Vector2.zero), fxMain, fxDark); break;
+                    case FxKind.ChargeDark: if (Touches(e.from, e.to)) Vfx.I?.ChargeDark(SeenWeapon(0f, rig.World(B.HandF, Vector2.zero)), fxMain, fxDark); break;
                 }
             }
 

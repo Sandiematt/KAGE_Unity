@@ -189,7 +189,7 @@ namespace Kage.CombatLab
             Mathf.Clamp((s + 1 < strikes.Length ? strikes[s + 1] : frameCount) - strikes[s], 0, 2);
     }
 
-    /// <summary>The manifest. character is the game character he is drawn after. Nothing in the game reads it.</summary>
+    /// <summary>The manifest. character is the game character he is drawn after, whose fights are drawn from this set.</summary>
     [Serializable] public class SpriteManifest
     {
         public string id, character;

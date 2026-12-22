@@ -257,6 +257,7 @@ namespace Kage
             studio.transform.SetParent(transform, false);
             studio.transform.position = new Vector3(studioX, 0f, 0f);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
+            fight.Context.SpriteFighters = false;
             fight.AddGround();
             // the fight's bounds stand around the studio, not the stage's origin: otherwise he is clamped back to x = 7.6, off his ground
             fight.Context.Bounds.Set(studioX - StageBounds.DefaultHalf, studioX + StageBounds.DefaultHalf);

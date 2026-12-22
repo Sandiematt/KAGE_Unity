@@ -84,6 +84,12 @@ namespace Kage
             var fight = new FightBuilder(transform, fixedSeed != 0 ? fixedSeed : System.Environment.TickCount, manualClock: false);
 
             var stretchData = TakeStretchRequest();     // F10 (SAN-89, KageGame.Stretch.cs): a road instead of the arena
+            if (stretchData != null)
+            {
+                fight.Context.StageSprites = _retrySprites ?? new StageSprites();
+                fight.Context.StageSprites.Prepare(stretchData.Id);
+            }
+            _retrySprites = null;
 
             BuildCamera();
             BuildVolume();
@@ -364,7 +370,7 @@ namespace Kage
             void Place(Transform s, Fighter f)
             {
                 if (f == null || !f.gameObject.activeInHierarchy) return;
-                Vector2 hips = f.rig.Bone(B.Hips).position;
+                Vector2 hips = f.SeenHips;
                 float h = Mathf.Max(0f, hips.y - 0.6f);
                 s.position = new Vector3(hips.x, 0.01f, 0f);
                 float k = Mathf.Clamp(1f - h * 0.35f, 0.35f, 1f);

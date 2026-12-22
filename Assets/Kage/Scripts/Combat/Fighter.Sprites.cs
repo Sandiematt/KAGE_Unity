@@ -1,0 +1,63 @@
+using Kage.CombatLab;
+using UnityEngine;
+
+namespace Kage
+{
+    /// <summary>The fighter's sprite drawing (ADR-0015): a sprite fighter's rig is hidden, and still decides everything.</summary>
+    public partial class Fighter
+    {
+        /// <summary>What draws this fighter from his sprite set; null while his part set does.</summary>
+        public SpriteBridge Sprites { get; private set; }
+
+        /// <summary>The generic weapon trails follow the skeleton's weapon, so they are only for a fighter whose rig is on show.</summary>
+        public bool HasWeaponTrails => Sprites == null;
+
+        /// <summary>Finds the set for the fighter as he is armed now and draws him from it, or by his part set when there is none.</summary>
+        internal void RefreshSprites() =>
+            DrawFrom(ctx != null && ctx.SpriteFighters ? SpriteRoster.For(this) : null);
+
+        /// <summary>Draws the fighter from <paramref name="set"/>, or by his part set when it is null.</summary>
+        public void DrawFrom(SpriteFighterSet set)
+        {
+            if (rig == null || (Sprites == null && set == null)) return;
+            if (Sprites != null && Sprites.Set != set)
+            {
+                Sprites.Remove();
+                Sprites = null;
+                if (set == null) rig.ResetSoft();       // his hair, cloth and scarf stood still while nobody saw them
+            }
+            if (set != null && Sprites == null) Sprites = new SpriteBridge(this, set);
+            rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
+        }
+
+        /// <summary>Where the weapon is seen, 0 at the grip to 1 at the tip: on the drawing of a sprite fighter, else on the rig.</summary>
+        internal Vector2 SeenWeapon(float along) =>
+            SeenWeapon(along, rig.World(B.Sword, def.bladeTipLocal * along));
+
+        /// <summary>A place on the drawn weapon of a sprite fighter, else <paramref name="onRig"/>.</summary>
+        internal Vector2 SeenWeapon(float along, Vector2 onRig) => Sprites != null ? Sprites.Weapon(along) : onRig;
+
+        /// <summary>Where the body is seen, at the height of its hips: what the contact shadow lies under.</summary>
+        public Vector2 SeenHips
+        {
+            get
+            {
+                Vector2 hips = rig.Bone(B.Hips).position;
+                return Sprites != null ? new Vector2(Sprites.X, hips.y) : hips;
+            }
+        }
+
+        // What the bridge reads and nothing else needs.
+        internal int StateEntries => _stateEntries;
+        internal int StunLeft => _stun;
+        internal int LandingFrames => Mathf.Max(1, _landFrames);
+        internal bool InGuardStance => _guardPose;
+
+        /// <summary>How far ahead of the fighter a window's weapon or limb gets, world metres: its hit points, without their radius.</summary>
+        internal float StrikeExtent(MoveDef attack, HitWindow window)
+        {
+            if (!_strikeExtent.TryGetValue(window, out float far)) _strikeExtent[window] = far = MeasureExtent(attack, window);
+            return far;
+        }
+    }
+}

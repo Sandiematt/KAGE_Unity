@@ -12,7 +12,7 @@ namespace Kage
         void TriggerCounter(Fighter attacker)
         {
             if (attacker == null) return;
-            Vfx.I?.Glint(rig.World(B.Sword, def.bladeTipLocal * 0.5f), Color.white);
+            Vfx.I?.Glint(SeenWeapon(0.5f), Color.white);
             Vfx.I?.Ghost(rig, fxMain, 0.35f);
             GameFeel.Hitstop(10);
             GameFeel.Flash(new Color(1f, 1f, 1f, 0.5f), 0.12f);

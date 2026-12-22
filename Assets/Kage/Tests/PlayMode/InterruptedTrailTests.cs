@@ -42,6 +42,7 @@ namespace Kage.Tests
         {
             // A manual fight never builds the trail meshes. Drive the real pose output on a fixed trail clock.
             var builder = new FightBuilder(_root.transform, seed: 61, manualClock: false);
+            builder.Context.SpriteFighters = false;     // a sprite fighter has none of these trails
             var def = CharacterCatalog.Get(id);
             if (moveId == "twin.fang1") def.weaponId = "tsubame";
             var fighter = builder.Spawn(def, 0, 0f, 1f, null);
