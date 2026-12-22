@@ -32,12 +32,13 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HeFightsWithTheKatanaSetAtAMoveRateOfNinetyPercent()
+        public void HeHasHisOwnMovesInTheKatanaFamilyAtAMoveRateOfNinetyPercent()
         {
             var d = CharacterCatalog.Get(Id);
             Assert.AreEqual(0.9f, d.moveRate, 1e-6);
             Assert.AreEqual("cutter_blade", d.weaponId);
             Assert.AreEqual("katana", d.family);
+            Assert.IsInstanceOf<OrderFootmanMoves>(new MoveSets().For(d));
             Assert.AreEqual(WeaponFamilies.Katana, WeaponFamilies.FamilyIdOf(d.weaponId), "the JS weapon's family is the katana");
         }
 

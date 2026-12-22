@@ -703,10 +703,10 @@ namespace Kage.Tests
             Assert.AreEqual(0f, defender.ParryController.Weight, $"{who}: the overlay gone");
         }
 
-        [TestCase("order_footman", "iai")]
-        [TestCase("order_footman", "cleave")]
-        [TestCase("order_footman", "crownWheel")]
-        [TestCase("order_footman", "tameCut")]
+        [TestCase(OrderFootman.Id, "footman.cut")]
+        [TestCase(OrderFootman.Id, "footman.overhead")]
+        [TestCase(OrderFootman.Id, "footman.rise")]
+        [TestCase(OrderFootman.Id, "footman.thrust")]
         [TestCase("order_runner", null)]
         [TestCase("order_shieldbearer", null)]
         [TestCase(OrderIronclad.Id, null)]
@@ -733,9 +733,9 @@ namespace Kage.Tests
         [Test]
         public void An_answer_cancels_the_parry_pose_at_once()
         {
-            float dist = Reach("order_footman", false, "iai", out int window, out float hitTime);
+            float dist = Reach(OrderFootman.Id, false, "footman.cut", out int window, out float hitTime);
             var d = Fight("order_footman", dist);
-            var m = MoveOf(d.foe, "iai");
+            var m = MoveOf(d.foe, "footman.cut");
             using var log = new CombatEventLog(d.ctx.Events);
             var ev = Exchange(d, d.foe, m, window, true, log, out _, hitTime);
             Assert.AreEqual(CombatEventType.Parried, ev?.Type);
@@ -792,7 +792,7 @@ namespace Kage.Tests
 
             // fresh fight: foe starts overhead cleave in front while Kage opens his parry window
             d = Fight("order_footman", 1.5f);
-            d.foe.StartMove(MoveOf(d.foe, "cleave"));
+            d.foe.StartMove(MoveOf(d.foe, "footman.overhead"));
             for (int i = 0; i < 6; i++) d.loop.StepHeadless();
             d.kageIn.next = new FrameInput { guard = true };
             for (int i = 0; i < 4; i++) d.loop.StepHeadless();
@@ -818,7 +818,8 @@ namespace Kage.Tests
             foreach (float cand in new[] { 1.95f, 1.85f, 1.75f, 1.65f, 1.55f, 1.45f, 1.35f })
             {
                 var probe = Fight("order_footman", cand);
-                var cw = MoveOf(probe.foe, "crownWheel");
+                // Supply Kage's two-beat move to the attacker for this specific timing check.
+                var cw = MoveOf(probe.kage, "crownWheel");
                 using var probeLog = new CombatEventLog(probe.ctx.Events);
                 probe.foe.StartMove(cw);
                 for (int i = 0; i < 120 && probe.foe.IsAttacking && probe.foe.move == cw; i++)
@@ -835,7 +836,7 @@ namespace Kage.Tests
             Assert.Greater(dist, 0f, "found a mid-range spacing where Beat 1 whiffs and Beat 2 lunges in");
 
             var d = Fight("order_footman", dist);
-            var m = MoveOf(d.foe, "crownWheel");
+            var m = MoveOf(d.kage, "crownWheel");
             _cues.Clear();
             using var log = new CombatEventLog(d.ctx.Events);
             var ev = Exchange(d, d.foe, m, 1, true, log, out _, hitTime);
@@ -895,11 +896,11 @@ namespace Kage.Tests
         [Test]
         public void A_parry_that_breaks_the_attackers_guard_anchors_GuardBroken_at_the_blade_crossing()
         {
-            float dist = Reach("order_footman", false, "iai", out int window, out float hitTime);
+            float dist = Reach(OrderFootman.Id, false, "footman.cut", out int window, out float hitTime);
             var d = Fight("order_footman", dist);
             d.foe.AddPosture(d.foe.PostureMax * 0.85f, d.kage);
             d.foe.FlushGuardBreak();
-            var m = MoveOf(d.foe, "iai");
+            var m = MoveOf(d.foe, "footman.cut");
             using var log = new CombatEventLog(d.ctx.Events);
             var ev = Exchange(d, d.foe, m, window, true, log, out _, hitTime);
             Assert.AreEqual(CombatEventType.Parried, ev?.Type);

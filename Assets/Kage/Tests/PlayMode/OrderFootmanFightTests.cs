@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The Order Footman in a fight (SAN-69), through the fight harness: he is spawned from his catalog entry, plays the
-    /// katana move set (no copy) at his move rate of 0.9, and Kage can defeat him with scripted input, which throws his
+    /// The Order Footman in a fight (SAN-69), through the fight harness. He is spawned from his catalog entry, plays his
+    /// own cutter moves at his move rate of 0.9, and Kage can defeat him with scripted input, which throws his
     /// ragdoll. Each fight is disposed before the next is built.
     /// </summary>
     public class OrderFootmanFightTests
@@ -44,7 +44,8 @@ namespace Kage.Tests
             Assert.AreEqual(0.9f, foe.PlaybackRate, 1e-3, "cutter_blade is level 1: no weapon speed on top");
             Assert.AreEqual("katana", foe.Family.id);
             Assert.AreEqual("cutter_blade", foe.WeaponId);
-            Assert.AreSame(f.Kage.moves, foe.moves, "the one katana move set, not a copy");
+            Assert.IsInstanceOf<OrderFootmanMoves>(foe.moves);
+            Assert.AreSame(f.Kage.moves.getUp, foe.moves.getUp, "body moves are still shared");
             Assert.IsFalse(foe.isPlayer);
         }
 
@@ -66,13 +67,16 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HisKatanaMovesPlayAtNinetyPercentOfKagesPace()
+        public void HisMovesPlayAtNinetyPercentOfTheirAuthoredPaceAndTakeLongerThanKages()
         {
+            var fullSpeed = Footman().Clone();
+            fullSpeed.moveRate = 1f;
             foreach (var buttons in new[] { "P", "S" })
             {
-                int kage = FramesInMove(CharacterCatalog.Get("ronin"), buttons);   // move rate 1: the katana set as authored
+                int kage = FramesInMove(CharacterCatalog.Get("ronin"), buttons);
+                int authored = FramesInMove(fullSpeed, buttons);
                 int footman = FramesInMove(Footman(), buttons);
-                Assert.AreEqual(kage / 0.9f, footman, 1.5f, $"'{buttons}' took {footman} frames against {kage} at the authored rate");
+                Assert.AreEqual(authored / 0.9f, footman, 1.5f, $"'{buttons}' took {footman} frames against {authored} at the authored rate");
                 Assert.Greater(footman, kage, buttons);
             }
         }
@@ -80,8 +84,8 @@ namespace Kage.Tests
         [Test]
         public void HisDamageIsKagesKatanaDamageTimesZeroPointNine()
         {
-            // an iai cut on a Kage with no defence (damage is rounded once, so a big hit shows the multiplier)
-            float Iai(CharacterDef foe)
+            // The patrol cut and iai both start at 9 damage. Remove defence to isolate the multiplier.
+            float Cut(CharacterDef foe)
             {
                 var kage = CharacterCatalog.Get("kage");
                 kage.defense = 0f;
@@ -96,7 +100,7 @@ namespace Kage.Tests
                 return hit.Damage;
             }
 
-            float ronin = Iai(CharacterCatalog.Get("ronin")), footman = Iai(Footman());
+            float ronin = Cut(CharacterCatalog.Get("ronin")), footman = Cut(Footman());
             Assert.GreaterOrEqual(ronin, 8f, "a heavy hit");
             Assert.AreEqual(0.9f, footman / ronin, 0.06f, $"{footman:0.00} against {ronin:0.00}");
             Assert.Less(footman, ronin);

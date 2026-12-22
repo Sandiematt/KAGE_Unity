@@ -101,7 +101,8 @@ namespace Kage.Tests
         {
             Tuning.Override(new EngagementTuning { attackGapFrames = 1 });
             Step();
-            front.StartMove(((KatanaMoves)front.moves).crownWheel);
+            // Borrow Kage's two-window attack for this coordination check.
+            front.StartMove(((KatanaMoves)hero.moves).crownWheel);
             Step(21);
             Assert.IsTrue(front.InAttackMove);
             rearKeys.Add(1, buttons: "P");

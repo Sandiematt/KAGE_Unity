@@ -36,6 +36,7 @@ namespace Kage.Tests
             keys = new ScriptedInput();
             ai = new AIInputSource { passive = true };
             var enemy = CharacterCatalog.Get("order_footman").Clone();
+            enemy.moveSet = null; // Exercise the selected weapon family's pattern book.
             enemy.weaponId = weapon;
             enemy.attackRate = 1f;
             hero = builder.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, keys);

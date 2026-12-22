@@ -14,12 +14,13 @@ namespace Kage.Tests
     {
         // ---------------------------------------------------------------------------------------------- one line per foe
         [Test] public void OrderIronclad_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(OrderIronclad.Id);
+        [Test] public void OrderFootman_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(OrderFootman.Id);
 
         /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
         [Test]
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
-            var tested = new[] { OrderIronclad.Id, HollowShade.Id, HollowTutorial.Id };
+            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id };
             CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
         }
 
