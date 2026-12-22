@@ -7,7 +7,7 @@ using static Kage.Tests.ProfileAiTestKit;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The Order Ironclad in a fight (SAN-100): spawned from its catalog entry with the JS stats, the cleaver set, the Armour flag and
+    /// The Order Ironclad in a fight (SAN-100): spawned from its catalog entry with the JS stats, moves of its own, the Armour flag and
     /// twice Kage's mass; light hits land without a flinch (from the front and from behind), heavy hits and a guard-break stagger it, and
     /// the same hit pushes it back much less than a Footman; a stretch resolves it to the real character; a bot fight against it ends in
     /// a knock-out without a softlock. Each fight is disposed before the next is built.
@@ -40,7 +40,7 @@ namespace Kage.Tests
         };
 
         [Test]
-        public void ItIsSpawnedFromCharacterDataWithTheCleaverSetAndTheJsStats()
+        public void ItIsSpawnedFromCharacterDataWithItsOwnMovesAndTheJsStats()
         {
             var foe = Duel().Ronin;
             Assert.AreEqual(Id, foe.FighterId);
@@ -49,6 +49,7 @@ namespace Kage.Tests
             Assert.AreEqual(1.15f, foe.DamageMul, 1e-6);
             Assert.AreEqual(0.9f, foe.SpeedMul, 1e-6);
             Assert.AreEqual("cleaver", foe.Family.id);
+            Assert.IsInstanceOf<OrderIroncladMoves>(foe.moves);
             Assert.AreEqual("raider_cleaver", foe.WeaponId);
             // SAN-100 SVG redesign: the cleaver is the painting's, cut onto the Sword bone by the part set; the family draws nothing over it
             Assert.IsTrue(foe.rig.HasOwnPart("Cleaver_Blade"), "the painted cleaver is drawn");

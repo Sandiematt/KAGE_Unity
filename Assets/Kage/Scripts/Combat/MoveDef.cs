@@ -262,6 +262,12 @@ namespace Kage
             return this;
         }
 
+        /// <summary>
+        /// Carries the fighter exactly <paramref name="metres"/> forward over these frames, or back: a drawing's own travel
+        /// (docs/foe-move-sets.md). He stops there, where <see cref="Move"/> lets him coast on.
+        /// </summary>
+        public MoveDef Travel(int from, int to, float metres) => Move(from, to, metres * 60f / (to - from + 1)).Move(to + 1, to + 1, 0f);
+
         public MoveDef Fx(int from, int to, FxKind k)
         {
             fx.Add(new FxEvt { from = from, to = to, kind = k });

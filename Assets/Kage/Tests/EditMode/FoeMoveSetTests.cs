@@ -1,0 +1,160 @@
+using System;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// Foes with a move set of their own (docs/foe-move-sets.md): who gets one, and one <see cref="FoeMoveSetChecks.Check"/> line per foe. The
+    /// second half breaks the Ironclad's set in one way at a time, to show that each check sees its fault.
+    /// </summary>
+    public class FoeMoveSetTests
+    {
+        // ---------------------------------------------------------------------------------------------- one line per foe
+        [Test] public void OrderIronclad_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(OrderIronclad.Id);
+
+        /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
+        [Test]
+        public void EveryFoeWithASetOfHisOwn_HasATestHere()
+        {
+            var tested = new[] { OrderIronclad.Id };
+            CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
+        }
+
+        // ---------------------------------------------------------------------------------------------- who gets which set
+        [Test]
+        public void ASetBelongsToTheCharactersWhoNameIt_AndToNobodyElseOfTheFamily()
+        {
+            var root = new GameObject("Move sets");
+            var mode = Physics2D.simulationMode;
+            try
+            {
+                var fight = new FightBuilder(root.transform, 175, manualClock: true);
+                Fighter Spawn(string id, int team, Action<CharacterDef> change = null)
+                {
+                    var def = CharacterCatalog.Get(id).Clone();
+                    change?.Invoke(def);
+                    return fight.Spawn(def, team, new ScriptedInput());
+                }
+                var first = Spawn(OrderIronclad.Id, 1);
+                var kage = Spawn(KageCharacter.Id, 0, d => { d.weaponId = "onikiri"; d.family = WeaponFamilies.Cleaver; });
+                var second = Spawn(OrderIronclad.Id, 1);
+                var plain = Spawn(OrderIronclad.Id, 1, d => { d.id = "someone_else"; d.moveSet = null; });
+                var rearmed = Spawn(OrderIronclad.Id, 1, d => d.weaponId = "mizuchi");
+
+                Assert.IsInstanceOf<OrderIroncladMoves>(first.moves);
+                Assert.AreSame(first.moves, second.moves, "built once a fight");
+                Assert.IsInstanceOf<CleaverMoves>(kage.moves, "Kage with a cleaver");
+                Assert.AreSame(kage.moves, plain.moves, "a foe who names no set");
+                Assert.IsInstanceOf<SpearMoves>(rearmed.moves, "with a spear in his hands he fights as a spearman");
+                first.EquipWeapon("mizuchi");
+                first.EquipWeapon("raider_cleaver");
+                Assert.AreSame(second.moves, first.moves, "with his own weapon back");
+                Assert.AreSame(kage.moves.getUp, first.moves.getUp, "body moves are shared");
+                Assert.AreEqual(WeaponFamilies.Cleaver, first.Family.id, "his weapon is still the family's");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = mode;
+            }
+        }
+
+        [Test]
+        public void TwoCharactersWithOneBuilder_ShareASet_AndTheirStatsStayTheirOwn()
+        {
+            Func<MoveSet, MoveSet> build = family => new OrderIroncladMoves(family);
+            var one = new CharacterDef { id = "one", family = WeaponFamilies.Cleaver, moveSet = build };
+            var two = new CharacterDef { id = "two", family = WeaponFamilies.Cleaver, moveSet = build, attackRate = .3f };
+            var sets = new MoveSets();
+            Assert.AreSame(sets.For(one), sets.For(two));
+            Assert.AreNotSame(sets.For(one), sets.For(CharacterCatalog.Get(OrderIronclad.Id)), "another builder, another set");
+            Assert.AreNotSame(sets.For(one), new MoveSets().For(one), "and another fight");
+        }
+
+        // ---------------------------------------------------------------------------------------------- the checks see faults
+        static CharacterDef Broken(Action<OrderIroncladMoves> fault)
+        {
+            var def = CharacterCatalog.Get(OrderIronclad.Id).Clone();
+            def.moveSet = family => { var set = new OrderIroncladMoves(family); fault(set); return set; };
+            return def;
+        }
+
+        static void Finds(Action<OrderIroncladMoves> fault, params string[] messages)
+        {
+            var found = FoeMoveSetChecks.Problems(Broken(fault), out _, seeds: 0);
+            foreach (string message in messages) Assert.IsTrue(found.Any(p => p.Contains(message)), $"'{message}' in:\n" + string.Join("\n", found));
+            Assert.AreEqual(messages.Length, found.Count, string.Join("\n", found));
+        }
+
+        [Test] public void AMoveNoClipNames_IsFound() => Finds(s => s.swing.id = "ironclad.forgotten", "ironclad.forgotten: no clip of his names it");
+        [Test] public void ABlowOnAClipThatNeverStrikes_IsFound() => Finds(s => s.spin.id = "ironclad.wall", "ironclad.wall: strikes, but its clip Block never does");
+        [Test] public void ABlowPastItsDrawing_IsFound() => Finds(s => s.ram.Extend(14, .8f).Extend(18, .8f), "ironclad.ram: lands 0.8");
+        [Test] public void ABlowShortOfItsDrawing_IsFound() => Finds(s => s.ram.hits[0].bladeTo = .5f, "ironclad.ram: lands 0.5");
+        [Test] public void ABlowAtTheWrongHeight_IsFound() => Finds(s => { foreach (var k in s.ram.keys) k.pose.Blade(-22f); }, "below the drawn weapon");
+        [Test] public void ALungeItsDrawingDoesNotMake_IsFound() => Finds(s => s.overhead.Travel(20, 28, .6f), "ironclad.overhead: has moved 0.85 m as it strikes");
+        [Test] public void AQuickOverhead_IsFound() => Finds(s => s.overhead.hits[0].from = 9, "ironclad.overhead: winds up for 9 frames, fewer than the 14");
+        [Test] public void AQuickBlow_IsFound() => Finds(s => s.kick.hits[0].from = 7, "ironclad.kick: winds up for 7 frames, fewer than the 10");
+        [Test] public void AnUnblockableWithoutAGlint_IsFound() => Finds(s => s.spin.hits[0].level = HitLevel.Unblockable, "ironclad.spin: can't be guarded, and nothing glints before it");
+
+        [Test]
+        public void ADrawingThatStrikesTooEarly_IsFound()
+        {
+            var set = SpriteFighterTests.Altered(SpriteRoster.Get(OrderIronclad.Id), m => m.clips.First(c => c.id == "cleaver.charge").strikes = new[] { 0 });
+            var found = FoeMoveSetChecks.Problems(CharacterCatalog.Get(OrderIronclad.Id), out _, seeds: 0, set: set);
+            Assert.IsTrue(found.Any(p => p.Contains("ironclad.spin: cleaver.charge strikes on frame")), string.Join("\n", found));
+        }
+
+        [Test]
+        public void AMoveTheAiNeverPlays_IsFound()
+        {
+            // more meter than he can ever have
+            var found = FoeMoveSetChecks.Problems(Broken(s => s.rise.meterCost = 500), out _, seeds: 6);
+            Assert.IsTrue(found.Any(p => p.StartsWith("ironclad.rise: the AI played it 0 times")), string.Join("\n", found));
+        }
+
+        sealed class DeadButton : OrderIroncladMoves
+        {
+            public DeadButton(MoveSet family) : base(family) { }
+            public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self) => base.Select(b, fwd, dy, air, self) is var m && m == overhead ? null : m;
+        }
+
+        [Test]
+        public void AButtonThatDoesNothing_IsFound()
+        {
+            var def = CharacterCatalog.Get(OrderIronclad.Id).Clone();
+            def.moveSet = family => new DeadButton(family);
+            CollectionAssert.AreEqual(new[] { "the shared AI presses S at times, and his set does nothing on it" }, FoeMoveSetChecks.Problems(def, out _, seeds: 0));
+        }
+
+        [Test]
+        public void AnException_CoversItsMoveOnly_AndMustBeNeeded()
+        {
+            var def = Broken(s => s.kick.hits[0].from = 7);
+            CollectionAssert.IsEmpty(FoeMoveSetChecks.Problems(def, out _, allowed: new[] { ("ironclad.kick", FoeCheck.Windup, "a test") }, seeds: 0));
+            var found = FoeMoveSetChecks.Problems(def, out _, allowed: new[] { ("ironclad.kick", FoeCheck.Windup, "a test"), ("ironclad.spin", FoeCheck.Reach, "an old one") }, seeds: 0);
+            CollectionAssert.AreEqual(new[] { "ironclad.spin passes Reach now: drop its exception (an old one)" }, found);
+        }
+
+        [Test]
+        public void AFoeWithNoSet_OrWithDrawingsNobodyLooksAt_IsFound()
+        {
+            StringAssert.Contains("names no move set", FoeMoveSetChecks.Problems(CharacterCatalog.Get(Garan.Id), out _).Single());
+            StringAssert.Contains("has a sprite set now", FoeMoveSetChecks.Problems(CharacterCatalog.Get(OrderIronclad.Id), out _, drawn: false, seeds: 0).Single());
+        }
+
+        // ---------------------------------------------------------------------------------------------- balance
+        [Test, Explicit("Compares a foe's own set with his family's in the same fights. Set KAGE_FOE to his id.")]
+        public void Report_OwnSetAgainstTheFamilys()
+        {
+            string id = Environment.GetEnvironmentVariable("KAGE_FOE") is { Length: > 0 } foe ? foe : OrderIronclad.Id;
+            var own = CharacterCatalog.Get(id);
+            var family = own.Clone();
+            family.moveSet = null;
+            Debug.Log($"[Foe tempo] {id}, his family's set\n{FoeMoveSetChecks.Fight(family).Report()}\n[Foe tempo] {id}, his own\n{FoeMoveSetChecks.Fight(own).Report()}");
+        }
+    }
+}

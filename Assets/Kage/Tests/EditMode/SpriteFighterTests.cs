@@ -212,7 +212,8 @@ namespace Kage.Tests
                 var known = MovesOf(foe).Select(m => m.id).ToHashSet();
                 foreach (var clip in set.Clips.Values)
                 {
-                    if (SpriteClips.IsAttack(clip.id)) Assert.IsTrue(known.Contains(clip.id), $"{clip.id} is not a move of {id}");
+                    // a clip keeps the name of the move it was first drawn for, and may show others now (docs/foe-move-sets.md)
+                    if (SpriteClips.IsAttack(clip.id)) Assert.IsTrue(known.Contains(clip.id) || clip.moves.Length > 0, $"{clip.id} shows no move of {id}");
                     foreach (string move in clip.moves) Assert.IsTrue(known.Contains(move), $"{clip.id} names {move}, which is not a move of {id}");
                 }
             }
@@ -288,7 +289,7 @@ namespace Kage.Tests
                     Assert.That(foe.Sprites.Slide, Is.InRange(0f, SpriteBridge.MaxSlide + 1e-4f), $"{move.id} frame {foe.moveFrame}");
                     foreach (var w in move.hits.Where(w => foe.moveFrame >= w.from && foe.moveFrame <= w.to))
                     {
-                        lands = Mathf.Max(lands, (Tip(foe, w.points[0]).x - foe.Pos.x) * foe.facing);
+                        lands = Mathf.Max(lands, (Tip(foe, w).x - foe.Pos.x) * foe.facing);
                         drawn = Mathf.Max(drawn, (foe.Sprites.Contact.x - foe.Pos.x) * foe.facing);
                         slide = Mathf.Max(slide, foe.Sprites.Slide);
                     }
@@ -304,15 +305,19 @@ namespace Kage.Tests
                 $"{id}: blows more than {SpriteBridge.MaxSlide} m beyond the drawn weapon\n" + string.Join("\n", report));
         }
 
-        static Vector2 Tip(Fighter f, HitPoint point) => point switch
+        /// <summary>Where the furthest point of a live blow is now: the tip of the part of the weapon that hits, or the fist or boot.</summary>
+        internal static Vector2 Tip(Fighter f, HitWindow w) => w.points[0] switch
         {
-            HitPoint.Blade => f.rig.World(B.Sword, f.BladeTipLocal),
+            HitPoint.Blade when w.chainWhip => f.ActiveWeaponTipWorld(w),
+            HitPoint.Blade => f.rig.World(B.Sword, Vector2.Lerp(f.BladeBaseLocal, f.BladeTipLocal, w.bladeTo)),
+            HitPoint.BladeN => f.rig.World(B.HandN, f.NearBladeTipLocal),
             HitPoint.Hilt => f.rig.World(B.HandF, f.def.hiltLocal),
             HitPoint.FootN or HitPoint.ShinN => f.rig.World(B.FootN, f.def.footTipLocal),       // a shin's blow reaches as far as its foot
             HitPoint.FootF => f.rig.World(B.FootF, f.def.footTipLocal),
             HitPoint.Fist => f.rig.World(B.HandN, f.def.fistLocal),
             HitPoint.FistF => f.rig.World(B.HandF, f.def.BindLocal(B.Sword)),
-            _ => throw new System.NotSupportedException(point.ToString()),
+            HitPoint.KneeN => f.rig.World(B.LegNL, Vector2.zero),
+            _ => throw new System.NotSupportedException(w.points[0].ToString()),
         };
 
         // ---------------------------------------------------------------------------------------------- states
@@ -562,7 +567,7 @@ namespace Kage.Tests
         }
 
         /// <summary>A copy of a set with its manifest changed; a clip that is new takes its slices from HitRecoil.</summary>
-        static SpriteFighterSet Altered(SpriteFighterSet set, System.Action<SpriteManifest> change)
+        internal static SpriteFighterSet Altered(SpriteFighterSet set, System.Action<SpriteManifest> change)
         {
             var library = JsonUtility.FromJson<SpriteManifest>(set.timing.text);
             change(library);

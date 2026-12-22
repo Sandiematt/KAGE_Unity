@@ -88,6 +88,12 @@ namespace Kage
         /// </summary>
         public string family = "katana";
         /// <summary>
+        /// This character's own move set in place of the one he shares with everyone who fights with his <see cref="family"/>
+        /// (docs/foe-move-sets.md): takes the family's set, returns his. Null = the family's set. It is his only while he holds a
+        /// weapon of that family; handed another, he fights with that weapon's family like anyone else.
+        /// </summary>
+        public System.Func<MoveSet, MoveSet> moveSet;
+        /// <summary>
         /// A per-character blade length (SAN-107), in metres from the guard to the tip along the drawn blade (Sword-bone units, before the build scale).
         /// 0 (the default) = the family's <see cref="WeaponFamilyDef.bladeLength"/> times the weapon's reach. Set, it replaces both: <c>Fighter.SetBlade</c>
         /// puts the Blade hit points exactly this long, so a character whose painted weapon is not the family's length (Raikon's tachi) hits where it is drawn.

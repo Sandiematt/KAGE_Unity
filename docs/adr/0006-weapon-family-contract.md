@@ -1,6 +1,6 @@
 # ADR-0006: The weapon family contract
 
-- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-175, ADR-0015): a foe may name its own move set, which it uses instead of its weapon family's. The families are unchanged. Amended 2026-12-22 (SAN-172, ADR-0015): the rage arts are removed, so a family has no `rageArt`; what this record says of them is history.
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-175, ADR-0015): a foe may name its own move set, which it uses instead of its weapon family's ([how](../foe-move-sets.md)). The families are unchanged. Amended 2026-12-22 (SAN-172, ADR-0015): the rage arts are removed, so a family has no `rageArt`; what this record says of them is history.
 - Affects: SAN-70 (builds it), SAN-77 to SAN-82, SAN-84, SAN-87, SAN-69, SAN-93, every foe and boss ticket
 
 ## Context

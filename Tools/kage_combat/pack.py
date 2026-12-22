@@ -1,8 +1,10 @@
 """Check Blender output, draw contact strips, then write Unity strips with --export.
 
 python pack.py [--character Kage] [--export] [--exposures] [--name proof] [Clip ...]
+python pack.py --character OrderIronclad --moves
 
 --exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
+--moves only copies each clip's moves list from the character file into the exported manifest. It needs no render.
 KAGE_DEST overrides the export folder. Contact strips go to <out>/<name>.png and <out>/<name>-faces.png. KAGE_OUT as in render.py.
 """
 import json
@@ -26,6 +28,16 @@ frames = Path(os.environ.get('KAGE_OUT') or root/'Temp'/who['out'])
 dest = Path(os.environ.get('KAGE_DEST') or root/'Assets/Kage/Art/Sprites'/who.get('dest',''))
 export = '--export' in args
 assert not export or who.get('dest'), who['id']+' is a sample: it has no dest to export to'
+if '--moves' in args:
+    broken = contract.problems(who)
+    assert not broken, broken
+    path = dest/who['manifest']
+    library = json.loads(path.read_text())
+    for clip in library['clips']:
+        clip['moves'] = list(CLIPS[clip['id']].get('moves',()))
+    path.write_text(json.dumps(library,separators=(',',':')))
+    print('Moves of',len(library['clips']),'clips ->',path)
+    sys.exit()
 name = args.pop(args.index('--name')+1) if '--name' in args else 'proof'
 wanted = [a for a in args if not a.startswith('--')] or list(CLIPS)
 missing = [k for k in wanted if not (frames/f'{k}.json').exists()]

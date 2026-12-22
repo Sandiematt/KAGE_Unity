@@ -192,10 +192,8 @@ namespace Kage.CombatLab.Editor
             var def = CharacterCatalog.Get(OrderIronclad.Id);
             Assert.IsNotNull(def, "OrderIronclad CharacterDef missing");
 
-            var sets = new MoveSets();
-            var familySet = sets.Get(def.family);
             var runtimeMoves = new Dictionary<string, MoveDef>();
-            foreach (var m in familySet.All) runtimeMoves[m.id] = m;
+            foreach (var m in new MoveSets().For(def).All) runtimeMoves[m.id] = m;
             foreach (var abId in def.abilities)
             {
                 var ab = AbilityCatalog.Get(abId);
@@ -205,7 +203,9 @@ namespace Kage.CombatLab.Editor
             var drifts = new List<string>();
             foreach (var clip in ironcladSet.Clips.Values.Where(c => SpriteClips.IsAttack(c.id)))
             {
-                if (!runtimeMoves.TryGetValue(clip.id, out var move))
+                // the first of his moves the clip shows: its own, else the first it names
+                var move = new[] { clip.id }.Concat(clip.moves ?? Array.Empty<string>()).Select(id => runtimeMoves.TryGetValue(id, out var m) ? m : null).FirstOrDefault(m => m != null);
+                if (move == null)
                 {
                     drifts.Add($"{clip.id}: no matching runtime MoveDef");
                     continue;

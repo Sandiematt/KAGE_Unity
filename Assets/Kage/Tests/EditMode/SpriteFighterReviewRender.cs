@@ -108,7 +108,8 @@ namespace Kage.Tests
             Place(); Step(20); Take(id, "1-idle");
             Place(); _foe.input = new ScriptedInput().Add(60, fwd: 1); Step(24); Take(id, "2-walk");
             Place(); _foe.input = new ScriptedInput().Add(60, buttons: "G"); Step(40); Take(id, "3-guard");
-            var ability = _foe.Character.abilities.Select(a => AbilityCatalog.Get(a).move).First(m => m.hits.Count > 0);
+            // a foe with no ability of his own shows the first blow of his set
+            var ability = _foe.Character.abilities.Select(a => AbilityCatalog.Get(a).move).Concat(SpriteFighterTests.MovesOf(_foe)).First(m => m.hits.Count > 0);
             Place(1.7f); _foe.StartMove(ability); Step(ability.hits[0].from - 8); Take(id, "4-windup");
             Step(8); Take(id, "5-strike");
             Place(); Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "6-hit");
