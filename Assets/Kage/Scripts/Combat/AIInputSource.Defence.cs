@@ -82,8 +82,30 @@ namespace Kage
             _parryTry = ParryAttempt = _stance = false;
         }
 
+        // ---- evasions in a row (CharacterDef.evadeLimit); nothing here runs for a fighter without a limit ----
+        int _evasions, _evasionFrame;
+        MoveDef _evasionMove;
+
+        /// <summary>False once it has stepped out of <see cref="evadeLimit"/> attacks without striking since. Always true without a limit.</summary>
+        public bool MayEvade => evadeLimit <= 0 || _evasions < evadeLimit;
+
+        /// <summary>Counts the evasions as they start. A blow of its own that isn't part of one, or being hit, clears the count.</summary>
+        void WatchEvasions(Fighter self)
+        {
+            if (evadeLimit <= 0) return;
+            if (self.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.Down) { _evasions = 0; _evasionMove = null; return; }
+            var m = self.IsAttacking ? self.move : null;
+            bool fresh = m != null && (m != _evasionMove || self.moveFrame < _evasionFrame);
+            _evasionMove = m;
+            _evasionFrame = self.moveFrame;
+            if (!fresh || m == self.moves.getUp || m == self.moves.getUpFront) return;
+            if (m.invulnFrom >= 0) _evasions++;
+            else if (m.hits.Count > 0 || m.HasProjectile) _evasions = 0;
+        }
+
         void Evade(Fighter self, Fighter opp, bool style = false)
         {
+            if (!MayEvade) return;
             bool cornered = Cornered(self, opp);
             if (cornered && ReadsThrow(opp.move)) Enqueue(1, 0, 1, Btn.None, style: style);
             else Backflip(cornered, style);

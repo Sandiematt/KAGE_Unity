@@ -149,7 +149,9 @@ namespace Kage.Tests
         // be1026dc1a4f1fb5.
         // SAN-183 (2026-12-22) retimes Kuroe from her drawings. Her eight lines are listed below instead of hashed, as a sub-boss who gets moves of
         // his own will have his; with her old eight put back the signature still hashes to the old 3be85a6f1d0e7936.
-        const string DamageHash = "01f8e7e61fe0fa74";
+        // SAN-185 (2026-12-23) retimes Hisame from her drawings: her ten lines are listed below too. With her old ten put back the signature still
+        // hashes to the old 01f8e7e61fe0fa74. Changed: kasumiMai 40-48:6 -> 40-45:6, rainScissors 16-20:5 -> 17-20:5, partingFan + 36-39:2.
+        const string DamageHash = "bc2e8684caf202d4";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
@@ -195,7 +197,21 @@ namespace Kage.Tests
                 "ability:kuroe.sumiNidan|kuroe.sumiNidan|19-23:4,35-39:5",
                 "ability:kuroe.thunderRedaction|kuroe.thunderRedaction|",
             }, kuroe);
-            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe));
+            var hisame = lines.Where(line => line.StartsWith("ability:hisame") || line.StartsWith("ability:lightningCut|") || line.StartsWith("ability:smokeBomb|")).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:hisame.inazumaStep|hisame.inazumaStep|25-32:5",
+                "ability:hisame.kasumiMai|hisame.kasumiMai|14-17:3,26-30:4,40-45:6",
+                "ability:hisame.partingFan|hisame.partingFan|13-17:3,36-39:2",
+                "ability:hisame.rainGust|hisame.rainGust|",
+                "ability:hisame.rainLift|hisame.rainLift|17-22:6",
+                "ability:hisame.rainScissors|hisame.rainScissors|17-20:5,36-40:6",
+                "ability:hisame.thunderFold|hisame.thunderFold|16-20:3,38-42:7",
+                "ability:hisameKocho|hisame.kocho|40-42:4",
+                "ability:lightningCut|hisame.lightningCut|36-40:7",
+                "ability:smokeBomb|hisame.smokeBomb|",
+            }, hisame);
+            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

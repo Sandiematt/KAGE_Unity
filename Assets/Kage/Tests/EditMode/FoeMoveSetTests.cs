@@ -17,12 +17,14 @@ namespace Kage.Tests
         [Test] public void OrderFootman_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(OrderFootman.Id);
         [Test] public void Kuroe_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Kuroe.Id);
         [Test] public void Garan_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Garan.Id);
+        [Test] public void Hisame_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Hisame.Id,
+            allowed: ("hisame.kocho", FoeCheck.Travel, "she comes down behind him wherever he stands, so the ground she covers is his distance and not her drawing's"));
 
         /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
         [Test]
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
-            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, HollowFlicker.Id, Kuroe.Id, Garan.Id };
+            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, HollowFlicker.Id, Kuroe.Id, Garan.Id, Hisame.Id };
             CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
         }
 

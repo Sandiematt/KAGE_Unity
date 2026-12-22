@@ -194,7 +194,7 @@ namespace Kage.Tests
             Assert.AreEqual(12, cut.from - glint.frame, "the cut 0.2 s after the glint (JS tw1 held to 0.2 s)");
             Assert.AreEqual(3, cut.to - cut.from + 1, "tw1's 0.05 s");
             Assert.AreEqual(4, cut.dmg, "tw1's 5 JS, x 0.8");
-            Assert.AreEqual(51, m.total, "and tw1's 0.13 s recovery");
+            Assert.AreEqual(63, m.total, "then 20 frames in the open (SAN-185): tw1's 0.13 s was no time to catch her in");
         }
 
         [Test]
@@ -202,8 +202,8 @@ namespace Kage.Tests
         {
             var m = Ability("smokeBomb").move;
             Assert.IsNotNull(m);
-            Assert.AreEqual(30, m.total, "the JS 0.5 s throw");
-            Assert.AreEqual(11, m.projectileFrame, "the bomb leaves at 0.18 s");
+            Assert.AreEqual(36, m.total, "a little longer than the JS 0.5 s throw, to fit her drawing (SAN-185)");
+            Assert.AreEqual(14, m.projectileFrame, "the bomb leaves as her hand is drawn letting go");
             var p = m.projectile;
             Assert.IsNotNull(p, "a thrown projectile (ADR-0007)");
             Assert.AreEqual(380f * Px, p.speed, 1e-4, "JS vx rand(380, 560)");

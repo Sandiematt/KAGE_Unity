@@ -126,6 +126,11 @@ namespace Kage
         /// (<see cref="AiTuning.meleeReach"/>), in place of his profile's preferred range. 0 = the shared one.
         /// </summary>
         public float fightRange;
+        /// <summary>
+        /// How many times in a row the AI may step out of an attack (a back step, a roll, an ability that starts untouchable) before it has to strike:
+        /// after that it guards instead. 0 (the default) = no limit.
+        /// </summary>
+        public int evadeLimit;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>
         public List<string> abilities = new();
         /// <summary>BossDef id when the character has phases (ADR-0008); else null.</summary>

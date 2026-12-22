@@ -113,10 +113,10 @@ namespace Kage
             else if (r < parry + guard + dodge)
             {
                 _plan.Clear(); _curLeft = 0;
-                bool cornered = Cornered(self, opp);
+                bool cornered = Cornered(self, opp) || !MayEvade;
                 if (cornered && lvl != HitLevel.Unblockable && !m.isThrow)
                 {
-                    // the wall is behind: no backflip into it (SAN-130); guard the blow instead (no parry), after the same reaction delay
+                    // the wall is behind, or it has evaded enough (evadeLimit): no backflip into it (SAN-130); guard the blow instead (no parry), after the same reaction delay
                     _parryTry = false;
                     _parryWait = wait;
                     _guardFrames = GuardDuration(opp, ahead, wait);

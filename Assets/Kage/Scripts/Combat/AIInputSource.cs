@@ -30,6 +30,8 @@ namespace Kage
         /// melee range. 0 = the profile's preferred range and the shared one.
         /// </summary>
         public float fightRange;
+        /// <summary>Evasions in a row before it has to strike (<see cref="CharacterDef.evadeLimit"/>); 0 = no limit.</summary>
+        public int evadeLimit;
 
         // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
         public float Level => Scaled ? Mathf.Max(0f, level + skill + Mode.levelOffset) : Mathf.Clamp01(level + skill);
@@ -50,6 +52,7 @@ namespace Kage
             skill = def.aiSkill;
             runInBeyond = def.runInBeyond;
             fightRange = def.fightRange;
+            evadeLimit = def.evadeLimit;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
@@ -92,6 +95,7 @@ namespace Kage
             var opp = self.opponent;
             var o = new FrameInput();
             if (opp == null) { DropPattern(); return o; }
+            WatchEvasions(self);
             WatchOpponent(opp);              // the read: which attacks the opponent keeps starting (AIInputSource.Profile.cs)
             float face = self.facing;
             float dist = Mathf.Abs(opp.Pos.x - self.Pos.x);

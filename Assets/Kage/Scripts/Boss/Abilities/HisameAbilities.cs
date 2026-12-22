@@ -10,13 +10,14 @@ namespace Kage
     /// <item><b>Lightning Cut</b> (<c>lightningCut</c>), <b>Kocho</b> (<c>hisameKocho</c>), and <b>Smoke Bomb</b> (<c>smokeBomb</c>): her three
     /// SAN-105 slots.</item>
     /// <item><b>Kasumi Fan Dance</b> (<c>hisame.kasumiMai</c>): Tessenjutsu closed-fan wrist snap → Kasumi temple fan slash → a stepping
-    /// twin-fan cross-sweep, body upright (a light courier echo of Raikon's Tempest Wheel).</item>
+    /// falling cut of the near fan, body upright (a light courier echo of Raikon's Tempest Wheel).</item>
     /// <item><b>Shigure Fan Gust</b> (<c>hisame.rainGust</c>): a nimble spacing step that snaps both Mist Fans open and launches a fast
     /// rain gust across mid-range.</item>
     /// <item><b>Inazuma Mist Step</b> (<c>hisame.inazumaStep</c>, Phase 2): taught by Raikon — a low crouch and a dash
     /// through Kage that leaves a delayed slash hanging where she passed (a single-dash Blink Flurry).</item>
     /// </list>
-    /// Her cues only sound; her delayed slash and projectiles show plain shapes (SAN-173).
+    /// Every blow and cast is timed and measured from her drawings (SAN-185, docs/foe-move-sets.md): the far fan comes high, the near one through
+    /// his middle or at his legs. Her cues only sound; her delayed slash and projectiles show plain shapes (SAN-173).
     /// </summary>
     public static class HisameAbilities
     {
@@ -61,16 +62,19 @@ namespace Kage
         const double KochoWindup = 0.14, KochoArc = 0.34;
         const double KochoHeightPx = 150, KochoPastPx = 110, KochoRoomPx = 60, KochoMarginPx = 30;
         const double KochoCutStartup = 0.2;
+        /// <summary>After the cut she stands open: the JS 0.13 s was too short to catch her in (SAN-185).</summary>
+        const int KochoRecovery = 20;
         const double ChasedPx = 280, ChasedSpeedPx = 120;
-        const double SmokeThrowTime = 0.5, SmokeReleaseAt = 0.18;
+        // The JS threw it 0.18 s into 0.5 s. Her hand is drawn letting go a little later (SAN-185).
+        const int SmokeTotal = 36, SmokeRelease = 14;
         const double SmokeVyPx = 520, SmokeVxMinPx = 380, SmokeVxMaxPx = 560;
         const double JsGuardMax = 100;
 
-        static readonly Vector2 SmokeFrom = new(0.3f, 1.3f);
+        static readonly Vector2 SmokeFrom = new(0.5f, 1.35f);
 
-        static readonly HitPoint[] Fans = { HitPoint.Blade, HitPoint.BladeN };
-        static readonly HitPoint[] NearFan = { HitPoint.BladeN };
-        static readonly HitPoint[] FarFan = { HitPoint.Blade };
+        static readonly HitPoint[] Fans = { HitPoint.BladeN, HitPoint.Blade, HitPoint.Fist, HitPoint.FistF };
+        static readonly HitPoint[] NearFan = HisameMoves.Near;
+        static readonly HitPoint[] FarFan = HisameMoves.Far;
 
         public static MoveDef KasumiMaiMove, RainGustMove, InazumaStepMove;
         public static ProjectileDef RainGustBlade;
@@ -96,7 +100,8 @@ namespace Kage
             RegisterCues();
             AbilityCatalog.Register(Def(LightningCutId, LightningCut(JsTables.BossAbility(LightningCutId)), roleWindupBaked: true));
             var kocho = Def(KochoId, Kocho(scale), roleWindupBaked: true);
-            kocho.when = Chased;
+            // one evasion at a time (CharacterDef.evadeLimit)
+            kocho.when = (self, kage) => Chased(self, kage) && self.input is not AIInputSource { MayEvade: false };
             AbilityCatalog.Register(kocho);
             AbilityCatalog.Register(Def(SmokeBombId, SmokeBomb()));
 
@@ -113,7 +118,7 @@ namespace Kage
 
         /// <summary>
         /// Hisame's strings (sub-boss III, <see cref="SubBossTier.Hisame"/>): hit-and-run. The fan gust is chased by the dash cuts; the Lightning
-        /// Cut lands her beside Kage for the fan dance, or vanishes behind a smoke bomb; the fan dance's cross-sweep throws her clear for another gust; a
+        /// Cut lands her beside Kage for the fan dance, or vanishes behind a smoke bomb; the fan dance's last cut throws her clear for another gust; a
         /// smoke bomb covers a dash in.
         /// </summary>
         static void Patterns()
@@ -131,10 +136,9 @@ namespace Kage
             t.Chain(ThunderFoldId, PartingFanId, InazumaStepId);
         }
 
-        static Pose T() => new Pose().Dual();
-
-        static Pose Rest() => T().Hip(0f, -0.08f, -4f).Chest(-8f).Head(5f).Feet(0.24f, -0.26f)
-            .HandN(0.44f, 1.01f).BladeN(10f).HandF(0.27f, 0.97f).Blade(34f);
+        static Pose T() => HisameMoves.T();
+        static Pose Rest() => HisameMoves.Rest();
+        static Pose Lean(float hip, float drop, float chest) => HisameMoves.Lean(hip, drop, chest);
 
         static void BuildMartialKit()
         {
@@ -144,6 +148,7 @@ namespace Kage
             {
                 id = RainGustProjectileId,
                 speed = 7.4f,
+                launchVy = -0.7f,      // it leaves the fan at head height and slants down to his chest
                 radius = 0.24f,
                 lifeFrames = 70,
                 maxHits = 1,
@@ -166,97 +171,125 @@ namespace Kage
             };
 
             // The fans scoop together from a deep crouch. One rising contact, even at point blank.
+            var scooped = Lean(0.14f, -0.20f, -16f).HandN(0.67f, 1.31f).BladeN(-4f).HandF(0.60f, 1.16f).Blade(40f);
+            var risen = Lean(0.17f, -0.20f, -16f).HandN(0.68f, 1.32f).BladeN(12f).HandF(0.58f, 1.24f).Blade(56f);
             RainLiftMove = new MoveDef(RainLiftId, "Rain Lift", 49)
                 .Key(10, Rest().Hip(-0.08f, -0.36f, 6f).Chest(-26f).HandN(0.22f, 0.62f).BladeN(-64f).HandF(0.14f, 0.7f).Blade(-82f))
-                .Key(18, Rest().Hip(0.1f, -0.2f, -10f).HandN(0.68f, 0.94f).BladeN(4f).HandF(0.62f, 1.02f).Blade(12f), Ease.InCubic)
-                .Key(23, Rest().Chest(9f).HandN(0.48f, 1.54f).BladeN(54f).HandF(0.42f, 1.66f).Blade(78f), Ease.OutQuad)
+                .Key(14, Rest().Hip(-0.08f, -0.36f, 6f).Chest(-26f).HandN(0.22f, 0.62f).BladeN(-64f).HandF(0.14f, 0.7f).Blade(-82f))
+                .Key(17, scooped, Ease.OutExpo).Key(19, scooped)
+                .Key(22, risen, Ease.InCubic).Key(28, risen)
                 .Key(49, Rest(), Ease.InOutQuad)
-                .Move(14, 20, 3.6f)
-                .Hit(17, 22, Fans, Dmg(8), HitLevel.Mid, new Vector2(1.8f, 2.5f), stun: 23, radius: 0.16f)
+                .Travel(11, 17, 0.38f).Travel(30, 42, -0.3f)
+                .Hit(17, 22, Fans, Dmg(8), HitLevel.Mid, new Vector2(1.8f, 2.5f), stun: 23, radius: 0.12f).Vector(StrikeVector.Upward)
                 .Cue(6, KochoGlintCue).Cue(18, FanWheelCue)
                 .Fx(16, 23, FxKind.TrailBladeN).Fx(16, 23, FxKind.TrailBlade).Impulse(18, new Vector2(0.8f, 2.2f)).Sword();
 
-            // A closed-fan check buys a beat to raise the other fan for the lightning chop.
+            // The near fan, folded, checks his chest. That buys a beat to raise the far one for the lightning chop.
+            var check = Lean(0.08f, -0.20f, -28f).HandN(0.76f, 1.10f).BladeN(0f).HandF(-0.10f, 1.16f).Blade(140f);
+            var chopRaised = Lean(-0.02f, -0.16f, 8f).HandN(0.14f, 1.02f).BladeN(110f).HandF(0.04f, 1.66f).Blade(108f);
+            var chop = Lean(0.08f, -0.24f, -12f).HandN(0.12f, 1.12f).BladeN(110f).HandF(0.66f, 0.88f).Blade(-14f);
+            var chopped = Lean(0.08f, -0.28f, -16f).HandN(0.12f, 1.08f).BladeN(112f).HandF(0.66f, 0.76f).Blade(-28f);
             ThunderFoldMove = new MoveDef(ThunderFoldId, "Thunder Fold", 65)
-                .Key(10, Rest().HandN(0.16f, 1.18f).BladeN(116f).HandF(-0.12f, 1.26f).Blade(140f))
-                .Key(18, Rest().Chest(-18f).HandN(0.68f, 1.08f).BladeN(0f), Ease.OutExpo)
-                .Key(32, Rest().Chest(8f).HandN(0.2f, 0.9f).BladeN(112f).HandF(0.08f, 1.84f).Blade(108f))
-                .Key(40, Rest().Chest(-26f).HandF(0.68f, 1.08f).Blade(-26f), Ease.InCubic)
+                .Key(9, Rest().HandN(0.16f, 1.18f).BladeN(116f).HandF(-0.12f, 1.26f).Blade(140f))
+                .Key(13, Rest().HandN(0.12f, 1.18f).BladeN(80f).HandF(-0.12f, 1.26f).Blade(140f))
+                .Key(16, check, Ease.OutExpo).Key(20, check)
+                .Key(30, chopRaised, Ease.OutQuad).Key(35, chopRaised)
+                .Key(38, chop, Ease.InCubic).Key(39, chop)
+                .Key(42, chopped, Ease.InCubic).Key(48, chopped)
                 .Key(65, Rest(), Ease.InOutQuad)
-                .Move(12, 18, 3.6f).Move(36, 40, 2.4f)
-                .Hit(16, 20, new[] { HitPoint.Fist, HitPoint.BladeN }, Dmg(4), HitLevel.Mid, new Vector2(0.8f, 0f), stun: 16, radius: 0.15f)
-                .Hit(38, 42, new[] { HitPoint.Hilt, HitPoint.Blade }, Dmg(9), HitLevel.Overhead, new Vector2(2.9f, 0.6f), stun: 24, heavy: true, radius: 0.16f)
+                .Travel(11, 16, 0.30f).Travel(33, 38, 0.18f).Travel(50, 60, -0.24f)
+                .Hit(16, 20, NearFan, Dmg(4), HitLevel.Mid, new Vector2(0.8f, 0f), stun: 16, radius: 0.12f).Vector(StrikeVector.Thrust)
+                .Hit(38, 42, FarFan, Dmg(9), HitLevel.Overhead, new Vector2(2.9f, 0.6f), stun: 24, heavy: true, radius: 0.12f).Vector(StrikeVector.HighOverhead)
                 .Cue(5, KochoGlintCue).Cue(17, AtemiCue).Cue(24, CrackleCue).Cue(30, CutGlintCue).Cue(40, StormFanSlashCue)
                 .Fx(15, 21, FxKind.TrailBladeN).Fx(36, 43, FxKind.TrailBlade).Impulse(40, new Vector2(2f, -2f)).Sword();
 
-            // Clip the lead leg, retreat behind the other fan, then release a gust back down the lane.
-            var lowFan = Rest().Hip(0.08f, -0.34f, -8f).Chest(-24f).HandN(0.64f, 0.65f).BladeN(-20f);
-            var folded = Rest().Hip(-0.08f, -0.22f, 6f).HandF(0.12f, 1.34f).Blade(120f);
-            var cast = Rest().Chest(-16f).HandF(0.62f, 1.12f).Blade(2f);
-            PartingFanMove = new MoveDef(PartingFanId, "Parting Fan", 54)
-                .Key(7, Rest().HandN(0.18f, 0.94f).BladeN(118f))
-                .Key(14, lowFan, Ease.OutExpo).Key(27, folded, Ease.OutQuad)
-                .Key(33, cast, Ease.OutExpo).Key(54, Rest(), Ease.InOutQuad)
-                .Move(10, 15, 2.4f).Move(19, 29, -4.2f)
-                .Hit(13, 17, NearFan, Dmg(4), HitLevel.Low, new Vector2(1.3f, 0f), radius: 0.14f)
-                .Throw(33, RainGustBlade, new Vector2(0.58f, 1.05f))
-                .Cue(6, KochoGlintCue).Cue(14, FanSlashCue).Cue(33, FanSlashCue)
-                .Fx(12, 18, FxKind.TrailBladeN).Fx(31, 35, FxKind.TrailBlade)
-                .Impulse(33, new Vector2(-1.6f, 0.7f)).Sword();
+            // The near fan clips the lead leg. She hops off behind it, and the far one cuts the air and throws the gust back down the lane.
+            var lowFan = Lean(0.06f, -0.30f, -18f).HandN(0.52f, 0.76f).BladeN(-28f).HandF(0.24f, 0.96f).Blade(70f);
+            var folded = Rest().Hip(-0.08f, -0.10f, 6f).HandF(0.12f, 1.50f).Blade(120f).HandN(0.16f, 0.92f).BladeN(20f);
+            var cast = Lean(0.10f, -0.08f, -10f).HandF(0.70f, 1.18f).Blade(0f).HandN(-0.10f, 0.96f).BladeN(-20f);
+            var castOut = Lean(0.12f, -0.16f, -14f).HandF(0.74f, 1.00f).Blade(-6f).HandN(-0.10f, 0.90f).BladeN(-28f);
+            PartingFanMove = new MoveDef(PartingFanId, "Parting Fan", 62)
+                .Key(7, Rest().HandN(0.18f, 0.94f).BladeN(118f)).Key(10, Rest().HandN(0.16f, 0.94f).BladeN(118f))
+                .Key(13, lowFan, Ease.OutExpo).Key(17, lowFan)
+                .Key(28, folded, Ease.OutQuad).Key(33, folded)
+                .Key(36, cast, Ease.OutExpo).Key(37, cast).Key(39, castOut, Ease.InCubic).Key(46, castOut)
+                .Key(62, Rest(), Ease.InOutQuad)
+                .Travel(9, 13, 0.10f).Travel(20, 35, -1.45f)
+                .Hit(13, 17, NearFan, Dmg(4), HitLevel.Low, new Vector2(1.3f, 0f), radius: 0.12f).Vector(StrikeVector.Low)
+                .Hit(36, 39, FarFan, Dmg(3), HitLevel.High, new Vector2(1.6f, 0.2f), radius: 0.10f).Vector(StrikeVector.Mid)
+                .Throw(37, RainGustBlade, new Vector2(1.30f, 1.40f))
+                .Cue(6, KochoGlintCue).Cue(14, FanSlashCue).Cue(37, FanSlashCue)
+                .Fx(12, 18, FxKind.TrailBladeN).Fx(35, 40, FxKind.TrailBlade)
+                .Impulse(37, new Vector2(-1.6f, 0.7f)).Sword();
 
-            // The high fan falls first. The second stays tucked at the hip until the delayed low cut.
-            RainScissorsMove = new MoveDef(RainScissorsId, "Rain Scissors", 59)
-                .Key(10, Rest().HandF(0.02f, 1.8f).Blade(104f).HandN(0.12f, 0.82f).BladeN(148f))
-                .Key(18, Rest().Chest(-22f).HandF(0.68f, 1.12f).Blade(-38f), Ease.InCubic)
-                .Key(30, Rest().HandF(0.12f, 1.34f).Blade(120f).HandN(0.12f, 0.72f).BladeN(164f), Ease.InOutQuad)
-                .Key(38, lowFan, Ease.OutExpo).Key(59, Rest(), Ease.InOutQuad)
-                .Move(14, 19, 3.2f).Move(34, 39, 3.4f)
-                .Hit(16, 20, FarFan, Dmg(6), HitLevel.Overhead, new Vector2(1.1f, 0f), radius: 0.14f)
-                .Hit(36, 40, NearFan, Dmg(7), HitLevel.Low, new Vector2(2.7f, 0.6f), stun: 22, radius: 0.15f)
+            // The far fan falls first. The near one stays tucked at the hip until the delayed low cut.
+            var blade1 = Lean(0.11f, -0.20f, -12f).HandF(0.72f, 0.99f).Blade(-18f).HandN(-0.16f, 0.90f).BladeN(150f);
+            var blade1Down = Lean(0.18f, -0.24f, -12f).HandF(0.73f, 0.85f).Blade(-30f).HandN(-0.16f, 0.88f).BladeN(154f);
+            var blade2 = Lean(0.11f, -0.30f, -44f).HandN(0.83f, 0.67f).BladeN(-26f).HandF(0.20f, 1.16f).Blade(60f);
+            var blade2Down = Lean(0.11f, -0.32f, -44f).HandN(0.81f, 0.62f).BladeN(-32f).HandF(0.20f, 1.14f).Blade(64f);
+            RainScissorsMove = new MoveDef(RainScissorsId, "Rain Scissors", 62)
+                .Key(9, Rest().HandF(0.02f, 1.7f).Blade(104f).HandN(0.02f, 0.86f).BladeN(148f)).Key(14, Rest().HandF(0.0f, 1.7f).Blade(108f).HandN(0.02f, 0.86f).BladeN(148f))
+                .Key(17, blade1, Ease.InCubic).Key(18, blade1).Key(20, blade1Down, Ease.InCubic)
+                .Key(30, Rest().HandF(0.16f, 1.30f).Blade(90f).HandN(0.0f, 0.78f).BladeN(166f), Ease.InOutQuad).Key(33, Rest().HandF(0.16f, 1.30f).Blade(90f).HandN(0.0f, 0.78f).BladeN(166f))
+                .Key(36, blade2, Ease.OutExpo).Key(38, blade2).Key(40, blade2Down, Ease.InCubic).Key(46, blade2Down)
+                .Key(62, Rest(), Ease.InOutQuad)
+                .Travel(11, 17, 0.28f).Travel(31, 36, 0.24f).Travel(48, 58, -0.2f)
+                .Hit(17, 20, FarFan, Dmg(6), HitLevel.Overhead, new Vector2(1.1f, 0f), radius: 0.12f).Vector(StrikeVector.HighOverhead)
+                .Hit(36, 40, NearFan, Dmg(7), HitLevel.Low, new Vector2(2.7f, 0.6f), stun: 22, radius: 0.12f).Vector(StrikeVector.Low)
                 .Cue(7, KochoGlintCue).Cue(18, StormFanSlashCue).Cue(38, FanSlashCue)
                 .Fx(15, 21, FxKind.TrailBlade).Fx(35, 41, FxKind.TrailBladeN).Impulse(38, new Vector2(2.1f, -0.6f)).Sword();
 
-            // Tessenjutsu Kasumi Fan Dance: closed-fan atemi -> open-fan Kasumi temple slash -> both fans gathered high, then swept
-            // forward together through Kage on a step-in (a grounded cross-sweep: no whole-body spin)
-            KasumiMaiMove = new MoveDef(KasumiMaiId, "Kasumi Fan Dance", 68)
-                .Key(7, T().Hip(0.02f, -0.14f, -4f).Chest(-10f).Head(6f).Feet(0.28f, -0.26f).HandF(0.18f, 1.18f).Blade(90f).HandN(0.28f, 0.98f).BladeN(20f), Ease.OutQuad)
-                .Key(15, T().Hip(0.1f, -0.12f, -12f).Chest(-20f).Head(10f).Feet(0.38f, -0.24f).HandF(0.62f, 1.16f).Blade(6f).HandN(0.2f, 1.04f).BladeN(50f), Ease.OutExpo)
-                .Key(22, T().Hip(0.06f, -0.14f, -6f).Chest(-10f).Head(6f).Feet(0.34f, -0.26f).HandN(0.12f, 1.38f).BladeN(132f).HandF(0.34f, 0.96f).Blade(-20f), Ease.InOutQuad)
-                .Key(28, T().Hip(0.12f, -0.1f, -14f).Chest(-24f).Head(12f).Feet(0.42f, -0.26f).HandN(0.68f, 1.24f).BladeN(-12f).HandF(0.18f, 1.06f).Blade(70f), Ease.OutExpo)
-                .Key(36, T().Hip(-0.02f, -0.16f, 4f).Chest(4f).Head(-2f).Feet(0.3f, -0.28f).HandN(0.1f, 1.34f).BladeN(140f).HandF(-0.3f, 1.28f).Blade(160f), Ease.InOutQuad)
-                .Key(42, T().Hip(0.1f, -0.14f, -12f).Chest(-22f).Head(10f).Feet(0.4f, -0.26f).HandN(0.66f, 1.16f).BladeN(-6f).HandF(0.6f, 1.04f).Blade(-14f), Ease.OutExpo)
-                .Key(46, T().Hip(0.1f, -0.15f, -12f).Chest(-22f).Head(10f).Feet(0.4f, -0.26f).HandN(0.62f, 1.0f).BladeN(-30f).HandF(0.56f, 0.92f).Blade(-36f))
-                .Key(50, T().Hip(0.06f, -0.16f, -8f).Chest(-12f).Head(6f).Feet(0.36f, -0.28f).HandN(0.5f, 1.06f).BladeN(-20f).HandF(0.42f, 1.0f).Blade(-24f))
-                .Key(68, Rest(), Ease.InOutQuad)
-                .Move(11, 16, 2.8f).Move(24, 29, 2.2f).Move(38, 49, 2.4f)
-                .Hit(14, 17, FarFan, Dmg(4), HitLevel.Mid, new Vector2(0.9f, 0f), stun: 18, hitstop: 4, shake: 0.1f, radius: 0.09f)
-                .Hit(26, 30, NearFan, Dmg(5), HitLevel.Mid, new Vector2(1.2f, 0.3f), stun: 20, hitstop: 5, shake: 0.14f, radius: 0.1f)
-                .Hit(40, 48, Fans, Dmg(7), HitLevel.Mid, new Vector2(3.2f, 1.1f), stun: 24, hitstop: 8, shake: 0.24f, heavy: true, radius: 0.24f)
-                .Cue(15, AtemiCue).Cue(27, FanSlashCue).Cue(41, FanWheelCue).Cue(46, FanWheelCue, sound: false)
-                .Fx(13, 18, FxKind.TrailBlade).Fx(25, 31, FxKind.TrailBladeN).Fx(39, 49, FxKind.TrailBlade).Fx(39, 49, FxKind.TrailBladeN)
+            // Tessenjutsu Kasumi Fan Dance: on one foot and right round, the far fan jabs shut and then opens, both at his head, and the near one
+            // falls through his middle as she comes back to the front.
+            KasumiMaiMove = new MoveDef(KasumiMaiId, "Kasumi Fan Dance", 70)
+                .Key(7, Lean(0.02f, -0.14f, -10f).HandF(0.14f, 1.20f).Blade(80f).HandN(0f, 0.96f).BladeN(150f), Ease.OutQuad)
+                .Key(11, Lean(0.02f, -0.16f, -10f).HandF(0.12f, 1.18f).Blade(60f).HandN(-0.10f, 0.92f).BladeN(160f))
+                .Key(14, Lean(0.08f, -0.12f, -16f).HandF(0.58f, 1.24f).Blade(2f).HandN(-0.20f, 0.92f).BladeN(176f), Ease.OutExpo)
+                .Key(17, Lean(0.08f, -0.12f, -16f).HandF(0.58f, 1.22f).Blade(0f).HandN(-0.26f, 0.94f).BladeN(176f))
+                .Key(23, Lean(0.04f, -0.10f, -4f).HandF(0.22f, 1.22f).Blade(76f).HandN(-0.34f, 1.10f).BladeN(166f), Ease.InOutQuad)
+                .Key(26, Lean(0.08f, -0.06f, -8f).HandF(0.52f, 1.20f).Blade(6f).HandN(-0.36f, 1.30f).BladeN(150f), Ease.OutExpo)
+                .Key(28, Lean(0.08f, -0.06f, -8f).HandF(0.52f, 1.20f).Blade(6f).HandN(-0.36f, 1.34f).BladeN(150f))
+                .Key(30, Lean(0.06f, -0.06f, -8f).HandF(0.50f, 1.16f).Blade(-16f).HandN(-0.36f, 1.36f).BladeN(150f), Ease.InCubic)
+                .Key(37, Lean(-0.02f, -0.14f, 4f).HandN(-0.08f, 1.34f).BladeN(146f).HandF(-0.22f, 1.28f).Blade(140f), Ease.InOutQuad)
+                .Key(40, Lean(0.10f, -0.18f, -16f).HandN(0.62f, 1.00f).BladeN(-4f).HandF(-0.32f, 1.26f).Blade(150f), Ease.OutExpo)
+                .Key(42, Lean(0.10f, -0.18f, -16f).HandN(0.62f, 1.00f).BladeN(-4f).HandF(-0.32f, 1.26f).Blade(150f))
+                .Key(45, Lean(0.10f, -0.28f, -24f).HandN(0.56f, 0.70f).BladeN(-22f).HandF(-0.10f, 1.24f).Blade(130f), Ease.InCubic)
+                .Key(50, Lean(0.10f, -0.28f, -24f).HandN(0.54f, 0.68f).BladeN(-24f).HandF(0.0f, 1.20f).Blade(110f))
+                .Key(70, Rest(), Ease.InOutQuad)
+                .Travel(7, 14, 0.24f).Travel(18, 26, 0.22f).Travel(32, 40, 0.24f)
+                .Hit(14, 17, FarFan, Dmg(4), HitLevel.High, new Vector2(0.9f, 0f), stun: 18, hitstop: 4, shake: 0.1f, radius: 0.09f).Vector(StrikeVector.Thrust)
+                .Hit(26, 30, FarFan, Dmg(5), HitLevel.High, new Vector2(1.2f, 0.3f), stun: 20, hitstop: 5, shake: 0.14f, radius: 0.1f).Vector(StrikeVector.Mid)
+                .Hit(40, 45, NearFan, Dmg(7), HitLevel.Mid, new Vector2(3.2f, 1.1f), stun: 24, hitstop: 8, shake: 0.24f, heavy: true, radius: 0.12f).Vector(StrikeVector.Mid)
+                .Cue(15, AtemiCue).Cue(27, FanSlashCue).Cue(41, FanWheelCue).Cue(44, FanWheelCue, sound: false)
+                .Fx(13, 18, FxKind.TrailBlade).Fx(25, 31, FxKind.TrailBlade).Fx(39, 46, FxKind.TrailBladeN)
                 .Impulse(39, new Vector2(-3.0f, 1.6f)).Sword();
 
-            // Shigure Fan Gust: agile step back while snapping both Mist Fans open to send a rain gust
-            RainGustMove = new MoveDef(RainGustId, "Shigure Fan Gust", 42)
-                .Key(8, T().Hip(-0.08f, -0.18f, 6f).Chest(10f).Head(-4f).Feet(0.26f, -0.32f).HandN(-0.14f, 1.32f).BladeN(142f).HandF(-0.18f, 1.22f).Blade(156f), Ease.OutQuad)
-                .Key(16, T().Hip(0.08f, -0.14f, -12f).Chest(-20f).Head(10f).Feet(0.36f, -0.28f).HandN(0.64f, 1.14f).BladeN(-4f).HandF(0.58f, 1.06f).Blade(8f), Ease.OutExpo)
-                .Key(23, T().Hip(0.06f, -0.14f, -10f).Chest(-18f).Head(8f).Feet(0.34f, -0.28f).HandN(0.6f, 1.12f).BladeN(-8f).HandF(0.54f, 1.04f).Blade(4f))
-                .Key(42, Rest(), Ease.InOutQuad)
-                .Move(2, 10, -2.4f)
-                .Throw(15, RainGustBlade, new Vector2(0.55f, 1.05f))
-                .Cue(6, KochoGlintCue).Cue(15, FanSlashCue)
-                .Fx(14, 19, FxKind.TrailBlade).Fx(14, 19, FxKind.TrailBladeN)
-                .Impulse(15, new Vector2(2.4f, 0.8f)).Sword();
+            // Shigure Fan Gust: a small step back into a dip, and the near fan flung up and open throws the gust
+            RainGustMove = new MoveDef(RainGustId, "Shigure Fan Gust", 46)
+                .Key(9, Lean(-0.06f, -0.30f, -18f).HandN(0.10f, 0.72f).BladeN(-110f).HandF(0.04f, 0.98f).Blade(120f), Ease.OutQuad)
+                .Key(14, Lean(-0.04f, -0.30f, -18f).HandN(0.16f, 0.66f).BladeN(-80f).HandF(-0.16f, 1.0f).Blade(130f))
+                .Key(17, Lean(0.08f, -0.12f, -16f).HandN(0.61f, 1.37f).BladeN(10f).HandF(-0.34f, 1.02f).Blade(150f), Ease.OutExpo)
+                .Key(21, Lean(0.05f, -0.04f, -8f).HandN(0.24f, 1.72f).BladeN(34f).HandF(-0.40f, 1.06f).Blade(156f), Ease.InCubic)
+                .Key(28, Lean(0.05f, -0.04f, -8f).HandN(0.24f, 1.72f).BladeN(38f).HandF(-0.40f, 1.06f).Blade(156f))
+                .Key(46, Rest(), Ease.InOutQuad)
+                .Travel(2, 10, -0.36f)
+                .Throw(17, RainGustBlade, new Vector2(1.30f, 1.50f))
+                .Cue(6, KochoGlintCue).Cue(17, FanSlashCue)
+                .Fx(15, 21, FxKind.TrailBladeN)
+                .Impulse(17, new Vector2(2.4f, 0.8f)).Sword();
 
-            // Inazuma Mist Step (Phase 2): Raikon-trained blink dash leaving a delayed electrified rain-slash
+            // Inazuma Mist Step (Phase 2): a slide that starts slowly enough to see, opens both fans and goes on through him. The delayed
+            // slash hangs where he stood. The hit is short of the fans' full reach at first contact because she is still coming.
             InazumaStepMove = new MoveDef(InazumaStepId, "Inazuma Mist Step", 58)
                 .Key(9, T().Hip(-0.06f, -0.4f, 8f).Chest(-26f).Head(18f).Feet(0.48f, -0.34f).HandN(-0.18f, 0.64f).BladeN(-158f).HandF(-0.24f, 0.7f).Blade(-170f), Ease.OutQuad)
-                .Key(23, T().Hip(-0.08f, -0.44f, 10f).Chest(-30f).Head(22f).Feet(0.5f, -0.34f).HandN(-0.22f, 0.6f).BladeN(-164f).HandF(-0.28f, 0.66f).Blade(-174f))
-                .Key(28, T().Hip(0.16f, -0.28f, -18f).Chest(-36f).Head(22f).Feet(0.52f, -0.3f).HandN(0.66f, 0.9f).BladeN(-4f).HandF(0.6f, 0.98f).Blade(8f), Ease.OutExpo)
-                .Key(36, T().Hip(0.08f, -0.3f, -10f).Chest(-24f).Head(14f).Feet(0.54f, -0.3f).HandN(0.54f, 0.86f).BladeN(-24f).HandF(0.24f, 1.02f).Blade(36f), Ease.OutQuad)
+                .Key(22, T().Hip(-0.08f, -0.44f, 10f).Chest(-30f).Head(22f).Feet(0.5f, -0.34f).HandN(-0.22f, 0.6f).BladeN(-164f).HandF(-0.28f, 0.66f).Blade(-174f))
+                .Key(25, T().Hip(0.05f, -0.40f, -6f).Chest(-14f).Head(8f).Feet(0.50f, -0.32f).HandN(0.44f, 0.80f).BladeN(4f).HandF(0.36f, 1.02f).Blade(48f), Ease.OutExpo)
+                .Key(28, T().Hip(0.05f, -0.40f, -6f).Chest(-14f).Head(8f).Feet(0.50f, -0.32f).HandN(0.44f, 0.80f).BladeN(4f).HandF(0.36f, 1.02f).Blade(48f))
+                .Key(32, T().Hip(0.05f, -0.42f, -8f).Chest(-16f).Head(10f).Feet(0.52f, -0.32f).HandN(0.40f, 0.66f).BladeN(-16f).HandF(0.38f, 0.96f).Blade(34f), Ease.InCubic)
+                .Key(38, T().Hip(0.05f, -0.42f, -8f).Chest(-16f).Head(10f).Feet(0.52f, -0.32f).HandN(0.40f, 0.66f).BladeN(-16f).HandF(0.38f, 0.96f).Blade(34f))
                 .Key(58, Rest(), Ease.InOutQuad)
-                .Move(24, 33, 8.2f)
-                .NoPush(23, 35)
+                .Travel(13, 24, 0.9f).Travel(25, 33, 1.15f)
+                .NoPush(16, 36)
                 .Hit(25, 32, Fans, Dmg(6), HitLevel.Mid, new Vector2(2.2f, 0.8f), stun: 22, hitstop: 7, shake: 0.2f, radius: 0.22f)
                 .HazardOnTarget(25, InazumaDelayedSlash)
                 .Cue(6, CrackleCue).Cue(12, CrackleCue, sound: false).Cue(16, CutGlintCue)
@@ -277,14 +310,17 @@ namespace Kage
                 .HandN(-0.18f, 0.6f).BladeN(-160f).HandF(-0.26f, 0.66f).Blade(-172f);
             var lower = T().Hip(-0.08f, -0.48f, 12f).Chest(-34f).Head(24f).Feet(0.54f, -0.34f)
                 .HandN(-0.24f, 0.56f).BladeN(-165f).HandF(-0.32f, 0.62f).Blade(-176f);
-            var through = T().Hip(0.18f, -0.32f, -20f).Chest(-42f).Head(26f).Feet(0.56f, -0.3f)
-                .HandN(0.68f, 0.62f).BladeN(-9f).HandF(0.62f, 0.69f).Blade(1f);
+            var through = T().Hip(0.11f, -0.40f, -12f).Chest(-24f).Head(15f).Feet(0.56f, -0.3f)
+                .HandN(0.66f, 0.69f).BladeN(8f).HandF(0.45f, 0.98f).Blade(40f);
+            var past = T().Hip(0.08f, -0.40f, -12f).Chest(-24f).Head(15f).Feet(0.58f, -0.3f)
+                .HandN(0.54f, 0.60f).BladeN(0f).HandF(0.46f, 0.94f).Blade(34f);
             var skid = T().Hip(0.08f, -0.36f, -10f).Chest(-30f).Head(18f).Feet(0.6f, -0.32f)
                 .HandN(0.56f, 0.8f).BladeN(-30f).HandF(0.2f, 1.0f).Blade(40f);
             var m = new MoveDef("hisame.lightningCut", "Lightning Cut", total)
                 .Key(10, low, Ease.OutQuad)
                 .Key(tell - 1, lower)
-                .Key(tell + 3, through, Ease.OutExpo)
+                .Key(cut - 1, through, Ease.OutExpo).Key(cut, through)
+                .Key(cut + 3, past, Ease.InCubic)
                 .Key(tell + 14, skid, Ease.OutQuad)
                 .Key(total, Rest(), Ease.InOutQuad)
                 .Move(tell, tell + dash - 1, Metres(js.Dash))
@@ -308,7 +344,7 @@ namespace Kage
             int land = wind + Frames(KochoArc);
             int cut = land + Frames(System.Math.Max(tw1.T[0], KochoCutStartup));
             int active = Frames(tw1.T[1]);
-            int total = cut + active + Frames(tw1.T[2]);
+            int total = cut + active + KochoRecovery;
             var spread = T().Hip(0f, -0.3f, 4f).Chest(-8f).Head(6f).Feet(0.36f, -0.3f)
                 .HandN(0.3f, 1.36f).BladeN(120f).HandF(-0.34f, 1.24f).Blade(160f);
             var air = T().Hip(0f, 0f, 0f).Chest(8f).Head(-4f).LegN(100f, -130f).LegF(84f, -120f)
@@ -318,7 +354,7 @@ namespace Kage
             var raised = T().Hip(0f, -0.14f, -2f).Chest(4f).Head(2f).Feet(0.28f, -0.26f)
                 .HandN(0.16f, 1.32f).BladeN(118f).HandF(0.2f, 1.0f).Blade(40f);
             var strike = T().Hip(0.1f, -0.1f, -10f).Chest(-22f).Head(10f).Feet(0.36f, -0.24f)
-                .HandN(0.64f, 1.16f).BladeN(-6f).HandF(0.24f, 1.08f).Blade(70f);
+                .HandN(0.60f, 1.14f).BladeN(-4f).HandF(-0.10f, 1.02f).Blade(96f);
             return new MoveDef("hisame.kocho", "Kocho", total)
                 .Key(wind, spread, Ease.OutQuad)
                 .Key(wind + 6, air, Ease.OutQuad)
@@ -355,16 +391,15 @@ namespace Kage
 
         static MoveDef SmokeBomb()
         {
-            int total = Frames(SmokeThrowTime), release = Frames(SmokeReleaseAt);
             var back = T().Hip(-0.04f, -0.12f, 6f).Chest(8f).Head(-2f).Feet(0.3f, -0.28f)
                 .HandN(-0.12f, 1.42f).BladeN(150f).HandF(0.3f, 0.92f).Blade(20f);
             var fling = T().Hip(0.08f, -0.12f, -10f).Chest(-18f).Head(8f).Feet(0.36f, -0.26f)
                 .HandN(0.62f, 1.3f).BladeN(30f).HandF(0.22f, 0.96f).Blade(30f);
-            return new MoveDef("hisame.smokeBomb", "Smoke Bomb", total)
-                .Key(release - 3, back, Ease.OutQuad)
-                .Key(release + 2, fling, Ease.OutExpo)
-                .Key(total, Rest(), Ease.InOutQuad)
-                .Throw(release, SmokeBombProjectile(), SmokeFrom);
+            return new MoveDef("hisame.smokeBomb", "Smoke Bomb", SmokeTotal)
+                .Key(SmokeRelease - 6, back, Ease.OutQuad).Key(SmokeRelease - 3, back)
+                .Key(SmokeRelease, fling, Ease.OutExpo).Key(SmokeRelease + 8, fling)
+                .Key(SmokeTotal, Rest(), Ease.InOutQuad)
+                .Throw(SmokeRelease, SmokeBombProjectile(), SmokeFrom);
         }
 
         // ---------------------------------------------------------------------------------------------- cues
