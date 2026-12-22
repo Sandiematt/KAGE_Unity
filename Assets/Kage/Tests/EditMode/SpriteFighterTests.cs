@@ -91,8 +91,8 @@ namespace Kage.Tests
         }
 
         /// <summary>
-        /// Every move a fighter can play: his set's, his abilities' with the variant each phase picks, and those that follow a hit or answer
-        /// a caught blow.
+        /// Every move a fighter can play: his set's, his abilities' with the variant each phase picks, and those that follow a hit, answer
+        /// a caught blow or a grab that takes nobody.
         /// </summary>
         internal static List<MoveDef> MovesOf(Fighter f)
         {
@@ -108,7 +108,7 @@ namespace Kage.Tests
             }
             f.Phases?.JumpTo(0);
             for (int i = 0; i < moves.Count; i++)
-                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer })
+                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer, moves[i].whiff })
                     if (next != null && !moves.Contains(next)) moves.Add(next);
             return moves.Distinct().ToList();
         }
@@ -312,7 +312,7 @@ namespace Kage.Tests
             HitPoint.Blade => f.rig.World(B.Sword, Vector2.Lerp(f.BladeBaseLocal, f.BladeTipLocal, w.bladeTo)),
             HitPoint.BladeN => f.rig.World(B.HandN, f.NearBladeTipLocal),
             HitPoint.Hilt => f.rig.World(B.HandF, f.def.hiltLocal),
-            HitPoint.FootN => f.rig.World(B.FootN, f.def.footTipLocal),
+            HitPoint.FootN or HitPoint.ShinN => f.rig.World(B.FootN, f.def.footTipLocal),       // a shin's blow reaches as far as its foot
             HitPoint.FootF => f.rig.World(B.FootF, f.def.footTipLocal),
             HitPoint.Fist => f.rig.World(B.HandN, f.def.fistLocal),
             HitPoint.FistF => f.rig.World(B.HandF, f.def.BindLocal(B.Sword)),
