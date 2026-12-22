@@ -311,7 +311,7 @@ namespace Kage.Tests
         public void AFoesBlows_AndABrokenSword_PaintNothing()
         {
             var (loop, kage, foe) = Fight("kagetsu", 1.4f);
-            foe.StartMove(foe.moves.All.First(m => m.id == "iai"));        // the same family's cut
+            foe.StartMove(kage.moves.All.First(m => m.id == "iai"));       // Kage's own cut, from a foe
             Step(loop, 40);
             kage.input = new ScriptedInput().Add(60, buttons: "G");
             Step(loop, 30);
