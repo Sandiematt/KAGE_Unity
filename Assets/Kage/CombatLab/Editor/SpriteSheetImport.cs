@@ -76,15 +76,15 @@ namespace Kage.CombatLab.Editor
         }
 
         /// <summary>
-        /// Builds the game's set of every fighter in the roster whose manifest names a character: from then on he is a sprite fighter
+        /// Builds the game's set of Kage and of every fighter in the roster whose manifest names a character: from then on he is a sprite fighter
         /// (<see cref="SpriteRoster"/>). Safe to run again. In batch mode: -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildRoster
         /// </summary>
         [MenuItem("Kage/Sprites/Build Roster")]
         public static void BuildRoster()
         {
-            foreach (string folder in Directory.GetDirectories(Roster))
+            foreach (string folder in Directory.GetDirectories(Roster).Append(KageSheets))
             {
-                string at = folder.Replace('\\', '/') + "/", id = Library(at)?.character;
+                string at = folder.Replace('\\', '/').TrimEnd('/') + "/", id = Library(at)?.character;
                 if (string.IsNullOrEmpty(id)) continue;
                 if (CharacterCatalog.Get(id) == null) throw new InvalidDataException($"{at} is drawn after {id}, which is not a character");
                 var set = Build(at, Game + id + ".asset");
