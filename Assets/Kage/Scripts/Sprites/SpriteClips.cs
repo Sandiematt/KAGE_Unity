@@ -100,8 +100,8 @@ namespace Kage.CombatLab
         /// <summary>Game move IDs that could show this clip besides its own.</summary>
         public string[] moves;
         /// <summary>
-        /// The pictures shown over the clip as indices into images: 45 a second for Kage, 24 for a foe's idle, steps and
-        /// falls, one per exposure where a clip is stepped.
+        /// The pictures shown over the clip as indices into images: 45 a second for Kage and for a foe's idle, steps, falls
+        /// and get-up, one per exposure where a clip is stepped.
         /// </summary>
         public int[] drawings;
         public SpriteDrawing[] images;

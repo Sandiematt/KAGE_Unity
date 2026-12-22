@@ -82,7 +82,7 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    | `bare_sample.py` | No weapon at all |
 
 2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
-3. **Look.** Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs`, `gear`, `soft` (torso, sleeves, sash, gown, or the older flat robe), `tails` (ponytails, scarves, cloak ties) and `locks`. `dye` maps Kage's paint names to the character's own.
+3. **Look.** Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs`, `gear`, `soft` (torso, sleeves, sash, gown, or the older flat robe), `tails` (ponytails, scarves, cloak ties) and `locks`. `dye` maps Kage's paint names to the character's own. `head` also takes a `face` and a `hair` model, and `limbs` a `hand` model for an empty fist.
 4. **Own models.** Put them in `characters/<snake_case_id>_parts.py` as functions that return a `Solid`, and name them in the character file as strings. That file is searched before `parts.py`, so a name there also replaces a shared one. Costume code of his own goes there too: subclass `ArmorCostume` and set `dress=('characters.<snake_case_id>_parts','<Class>')`. Never import the module from the character file, because the packer runs outside Blender.
 5. **Weapons.**
    - `weapon` is the right hand's, `offhand` the left's: a second blade or a shield. `weapon=None` means bare hands, and `Blade_Hilt` and `Blade_Tip` then follow his fist.
