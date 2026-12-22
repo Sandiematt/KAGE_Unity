@@ -30,7 +30,7 @@ def lames(solid, at, rows, ties, hem='lit', wrap=False):
         solid.loft([[point(k/n,v,r) for v,r in section] for k in range(n+int(not wrap))],lambda k,j: ('lacquer','lacquer',lip,lip,'dark','dark','dark')[j],wrap)
         for k in range(ties):
             u = (k+.5)/ties
-            solid.loft([[point(u+s*.1/ties,v,r) for s,r in ((-1,.05),(-1,.62),(1,.62),(1,.05))] for v in (.1,.78)],lambda i,j: 'crimson')
+            solid.loft([[point(u+s*.1/ties,v,r) for s,r in ((-1,.05),(-1,.62),(1,.62),(1,.05))] for v in (.1,.78)],lambda i,j: 'wine')
 
 
 def slab(solid, outline, origin, u, v, thick, paint, edge=None):
@@ -270,12 +270,12 @@ class ShidenCostume(KuroeCostume):
             for p in spots:
                 radius = hypot(p.x,p.y)
                 reach, drop = radius-high, -p.z-1.0
-                if reach<-.4 or drop>size+1 or drop<.5:
+                if reach<-.4 or drop>size+1 or drop<4:
                     continue
                 turn = (V((p.x,p.y,0)).normalized()).dot(radial(middle)) if radius>.1 else 0
-                if turn<cos(half*1.05):
+                if turn<cos(half*.8):
                     continue
-                swing = max(swing,min(1.3,atan2(reach+.7,max(3,drop+1))))
+                swing = max(swing,min(.95,atan2(reach+.7,drop+1)))
             def panel(u, v, r):
                 a = middle+(u-.5)*2*half*(1+.1*v)
                 return hip+q@(radial(a)*(high+r+size*v*sin(swing))-Z*(1.0+size*v*cos(swing)))
@@ -297,6 +297,8 @@ class ShidenCostume(KuroeCostume):
         edge = lambda k: keyed([(.9,112),(2.4,121),(4,131),(5.4,142)],k)[0]
         turn = lambda s,k: 180+s*edge(k)
         thighs = [(self.position(s+a)+travel,self.position(s+b)+travel,r) for s in SIDES for a,b,r in (('UpLeg','Leg',7.6),('Leg','Foot',6.0))]
+        # On a body that lies down the cloth falls to the deck under him.
+        lying = 1-min(1,max(0,(up.z-.05)/.4))
         chains = []
         for c in range(CORDS):
             s = 2*c/(CORDS-1)-1
@@ -308,7 +310,7 @@ class ShidenCostume(KuroeCostume):
             for i in range(LINKS):
                 t = (i+1)/LINKS
                 wave = sin(frame*.25-4.6*t+c*.7)
-                aim = down+out*(.42*(1-t)+.1)+level*(.34+.85*t+.6*speed*t+.16*wave*t)+Z*(.34*speed*t+.2*spin*t)
+                aim = down+out*((.42*(1-t)+.1)*(1-lying))+(back*.5-Z*1.3)*lying+level*(.34+.85*t+.6*speed*t+.16*wave*t)+Z*(.34*speed*t+.2*spin*t)
                 way = way.lerp(aim.normalized(),.7).normalized()
                 guide.append(guide[-1]+way*(long/LINKS))
             force = V((0,.05+.07*wind+.2*speed,-.05+.03*sin(frame*.3+c)))
