@@ -14,7 +14,7 @@ namespace Kage
 
         /// <summary>Finds the set for the fighter as he is armed now and draws him from it, or by his part set when there is none.</summary>
         internal void RefreshSprites() =>
-            DrawFrom(ctx != null && ctx.SpriteFighters ? SpriteRoster.For(this) : null);
+            DrawFrom(ctx != null && ctx.SpriteFighters ? SpriteRoster.ForStage(this) : null);
 
         /// <summary>Draws the fighter from <paramref name="set"/>, or by his part set when it is null.</summary>
         public void DrawFrom(SpriteFighterSet set)

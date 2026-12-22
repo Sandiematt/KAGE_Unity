@@ -52,7 +52,7 @@ namespace Kage
                 steps.Add(new Step(string.Join(" ", some.ConvertAll(l => l.id)), 80f, () =>
                     Stand(parent, some.ConvertAll(l => KageCharacter.Def(ArmoryView.PreviewSave(save, l.tab, l.id))))));
             }
-            // every fighter: a road brings its foes in wave by wave, long after its world is built
+            // Warm the rigs for every wave. Only the chosen stage should bring in sheets.
             foreach (string id in CharacterCatalog.Ids)
             {
                 var def = CharacterCatalog.Get(id);
@@ -114,6 +114,7 @@ namespace Kage
                 vfx.transform.SetParent(go.transform, false);
                 vfx.AddComponent<Vfx>();
                 var fight = new FightBuilder(go.transform, 1, manualClock: false);
+                fight.Context.SpriteFighters = false;
                 foreach (var def in defs) fight.Spawn(def, 1, new ScriptedInput());
             }
             catch { UnityEngine.Object.DestroyImmediate(go); throw; }
@@ -123,7 +124,7 @@ namespace Kage
         /// <summary>A stage's world in its tableau, with the HUD it shows once the fight begins.</summary>
         static Action World(Transform parent, string stageId, SaveData save)
         {
-            var w = StageWorld.Create(parent, stageId, save);
+            var w = StageWorld.Create(parent, stageId, save, sprites: null, spriteFighters: false);
             w.Hud.gameObject.SetActive(true);
             return PutAway(w.gameObject);
         }

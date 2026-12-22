@@ -84,6 +84,12 @@ namespace Kage
             var fight = new FightBuilder(transform, fixedSeed != 0 ? fixedSeed : System.Environment.TickCount, manualClock: false);
 
             var stretchData = TakeStretchRequest();     // F10 (SAN-89, KageGame.Stretch.cs): a road instead of the arena
+            if (stretchData != null)
+            {
+                fight.Context.StageSprites = _retrySprites ?? new StageSprites();
+                fight.Context.StageSprites.Prepare(stretchData.Id);
+            }
+            _retrySprites = null;
 
             BuildCamera();
             BuildVolume();
