@@ -1,0 +1,104 @@
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using NUnit.Framework;
+using UnityEngine;
+using Kage.CombatLab;
+
+namespace Kage.CombatLab.Editor
+{
+    /// <summary>
+    /// The clip contract (<see cref="SpriteClips"/>): a set that can't be shown is broken, one that still waits for its launched,
+    /// get-up or kneel clip is only incomplete.
+    /// </summary>
+    public sealed class SpriteContractTests
+    {
+        static SpriteClip Clip(string id, params int[] strikes) => new() {
+            id = id, frameCount = 4, fps = 15, strikes = strikes, drawings = new[] { 0, 1, 2, 3 }, travel = new float[4],
+            loop = id is SpriteClips.Idle or SpriteClips.Walk or SpriteClips.Run
+        };
+
+        static SpriteManifest Set(bool subBoss, params string[] more) => new() {
+            id = "Test", size = 1, subBoss = subBoss, clips = SpriteClips.Required.Concat(more).Select(id => Clip(id)).ToArray()
+        };
+
+        static SpriteManifest Read(string folder) =>
+            JsonUtility.FromJson<SpriteManifest>(File.ReadAllText(Directory.GetFiles(folder, "*_anims.json").Single()));
+
+        static string[] Folders() => Directory.GetDirectories(SpriteSheetImport.Roster).Append(SpriteSheetImport.KageSheets).ToArray();
+
+        [Test]
+        public void ASetWithoutTheNewClips_IsIncomplete_NotBroken()
+        {
+            var old = Set(false);
+            CollectionAssert.IsEmpty(SpriteClips.Problems(old));
+            CollectionAssert.AreEqual(new[] { "Launched", "GetUp" }, SpriteClips.Missing(old));
+            CollectionAssert.AreEqual(new[] { "GetUp" }, SpriteClips.Missing(Set(false, SpriteClips.Launched)));
+            CollectionAssert.IsEmpty(SpriteClips.Missing(Set(false, SpriteClips.Launched, SpriteClips.GetUp)));
+        }
+
+        [Test]
+        public void OnlyASubBoss_NeedsAKneel()
+        {
+            var boss = Set(true, SpriteClips.Launched, SpriteClips.GetUp);
+            CollectionAssert.IsEmpty(SpriteClips.Problems(boss));
+            CollectionAssert.AreEqual(new[] { "Kneel" }, SpriteClips.Missing(boss));
+            CollectionAssert.IsEmpty(SpriteClips.Missing(Set(true, SpriteClips.Launched, SpriteClips.GetUp, SpriteClips.Kneel)));
+        }
+
+        [Test]
+        public void ASetWithoutABasicClip_OrWithALoopingFall_IsBroken()
+        {
+            var bare = Set(false);
+            bare.clips = bare.clips.Where(c => c.id != SpriteClips.Death).ToArray();
+            CollectionAssert.AreEqual(new[] { "Death is missing" }, SpriteClips.Problems(bare));
+            var loops = Set(false, SpriteClips.Launched);
+            loops.clips.Last().loop = true;
+            CollectionAssert.AreEqual(new[] { "Launched must not loop" }, SpriteClips.Problems(loops));
+        }
+
+        [Test]
+        public void TheNewClips_AreNotAttacks()
+        {
+            foreach (string id in new[] { SpriteClips.Launched, SpriteClips.GetUp, SpriteClips.Kneel })
+                Assert.IsFalse(SpriteClips.IsAttack(id), id);
+            Assert.IsTrue(SpriteClips.IsAttack("cleaver.slam"));
+        }
+
+        [Test]
+        public void TheRenderer_KeepsTheSameLists()
+        {
+            string contract = File.ReadAllText("Tools/kage_combat/contract.py");
+            string[] List(string name) => Regex.Matches(Regex.Match(contract, "^" + name + @" = .*$", RegexOptions.Multiline).Value, "'(\\w+)'")
+                .Select(m => m.Groups[1].Value).ToArray();
+            CollectionAssert.AreEqual(SpriteClips.Required, List("LOOPS").Concat(List("REQUIRED")));
+            CollectionAssert.AreEqual(SpriteClips.Later, List("LATER"));
+            CollectionAssert.AreEqual(new[] { SpriteClips.Kneel }, List("KNEEL"));
+            CollectionAssert.AreEqual(SpriteClips.Optional, List("OPTIONAL"));
+        }
+
+        [Test]
+        public void NoSetInTheProject_IsBroken()
+        {
+            foreach (string folder in Folders())
+            {
+                var library = Read(folder);
+                CollectionAssert.IsEmpty(SpriteClips.Problems(library), library.id + " breaks the clip contract");
+                if (SpriteClips.Missing(library) is { Count: > 0 } missing)
+                    TestContext.WriteLine($"INCOMPLETE {library.id}: {string.Join(", ", missing)}");
+            }
+        }
+
+        [Test]
+        public void OrderIronclad_HasEveryClip_AndMovesAt45DrawingsASecond()
+        {
+            var library = Read(SpriteSheetImport.Roster + "OrderIronclad");
+            CollectionAssert.IsEmpty(SpriteClips.Missing(library));
+            foreach (var clip in library.clips)
+                if (clip.id is SpriteClips.Idle or SpriteClips.Walk or SpriteClips.Run or SpriteClips.Death)
+                    Assert.GreaterOrEqual(clip.drawings.Length, clip.frameCount * 45 / clip.fps, clip.id);
+                else if (SpriteClips.IsAttack(clip.id))
+                    Assert.AreEqual(clip.frameCount, clip.drawings.Length, clip.id + " is stepped");
+        }
+    }
+}

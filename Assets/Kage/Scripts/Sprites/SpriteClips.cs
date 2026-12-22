@@ -13,14 +13,34 @@ namespace Kage.CombatLab
     {
         public const string Idle = "Idle", Walk = "Walk", Run = "Run", Block = "Block", HitRecoil = "HitRecoil", Death = "Death";
         public static readonly string[] Required = { Idle, Walk, Run, Block, HitRecoil, Death };
+        /// <summary>Knocked into the air, up again from the last picture of Death, and a beaten sub-boss on one knee.</summary>
+        public const string Launched = "Launched", GetUp = "GetUp", Kneel = "Kneel";
+        /// <summary>Clips every fighter needs too. A set without them is incomplete, not broken (<see cref="Missing"/>).</summary>
+        public static readonly string[] Later = { Launched, GetUp };
         /// <summary>Clips a fighter may have that are not attacks.</summary>
         public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "Parry", "PowerUp" };
-        public static bool IsAttack(string id) => Array.IndexOf(Required, id) < 0 && Array.IndexOf(Optional, id) < 0;
+        public static bool IsAttack(string id) => Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&
+            Array.IndexOf(Optional, id) < 0;
 
         /// <summary>Kage's drawn size (characters/kage.py). Every manifest gives its fighter's size on the same scale.</summary>
         public const float KageSize = 1.07f;
 
-        /// <summary>What breaks the contract: missing clips, attacks with no strike, a move shown by two clips.</summary>
+        /// <summary>
+        /// The clips an incomplete set still has to get: launched, get-up and a sub-boss's kneel. It plays without them, and
+        /// whoever shows it uses Death instead.
+        /// </summary>
+        public static List<string> Missing(SpriteManifest library)
+        {
+            var found = new List<string>(Later);
+            if (library.subBoss) found.Add(Kneel);
+            foreach (var clip in library.clips) found.Remove(clip.id);
+            return found;
+        }
+
+        /// <summary>
+        /// What breaks the contract, so the set can't be shown: missing clips the game always needs, attacks with no strike, a
+        /// move shown by two clips. <see cref="Missing"/> has the clips a set may still lack.
+        /// </summary>
         public static List<string> Problems(SpriteManifest library)
         {
             var found = new List<string>();
@@ -28,6 +48,7 @@ namespace Kage.CombatLab
             foreach (var clip in library.clips) ids[clip.id] = clip;
             foreach (string id in Required) if (!ids.ContainsKey(id)) found.Add(id + " is missing");
             foreach (string id in new[] { Idle, Walk, Run }) if (ids.TryGetValue(id, out var c) && !c.loop) found.Add(id + " must loop");
+            foreach (string id in new[] { Launched, GetUp, Kneel }) if (ids.TryGetValue(id, out var c) && c.loop) found.Add(id + " must not loop");
             var shown = new Dictionary<string, string>();
             foreach (var clip in library.clips)
             {
@@ -48,6 +69,8 @@ namespace Kage.CombatLab
     {
         /// <summary>Cell coordinates from the bottom left, 0 to 1.</summary>
         public float[] Blade_Hilt, Blade_Tip, contact, pivot;
+        /// <summary>The weapon in the left hand. Empty for a fighter who has none there.</summary>
+        public float[] Off_Hilt, Off_Tip;
     }
 
     /// <summary>One picture on the clip's sheet, with its own anchors.</summary>
@@ -77,8 +100,8 @@ namespace Kage.CombatLab
         /// <summary>Game move IDs that could show this clip besides its own.</summary>
         public string[] moves;
         /// <summary>
-        /// The pictures shown over the clip as indices into images: 45 a second for Kage, 24 for a foe's idle, steps and
-        /// falls, one per exposure where a clip is stepped.
+        /// The pictures shown over the clip as indices into images: 45 a second for Kage and for a foe's idle, steps, falls
+        /// and get-up, one per exposure where a clip is stepped.
         /// </summary>
         public int[] drawings;
         public SpriteDrawing[] images;
@@ -170,6 +193,8 @@ namespace Kage.CombatLab
     [Serializable] public class SpriteManifest
     {
         public string id, character;
+        /// <summary>One of the four sub-bosses, whose set needs a kneel.</summary>
+        public bool subBoss;
         public float size;
         public SpriteClip[] clips;
     }

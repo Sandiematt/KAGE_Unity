@@ -27,39 +27,86 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 
 ## Files
 
-- `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields.
-- `parts.py` builds solid equipment in millimetres. `wardrobe.py` mounts it on the skeleton, fits the armour to each pose and runs the tassel chain.
+- `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields and what every foe gets by default. A fighter's own models and costume code go in `characters/<snake_case_id>_parts.py`.
+- `stance.py` is Kage's stance, the turn toward the camera that every foe shares.
+- `parts.py` is the shared catalogue of solid equipment, in millimetres. `wardrobe.py` mounts it on the skeleton, fits the armour to each pose and runs the tassel chain.
 - `cloth.py` holds the soft parts: kosode, sleeves, sash, split robe, scarf and ponytail tails, and hair locks. Kage takes only the tail ribbons from it; the rest of his costume is drawn by `dynamics.py`.
-- `contract.py` is the clip contract of Kage and every roster fighter: required clips, optional ones, and what counts as an attack. `--export` checks the clip tables and the manifest against it.
+- `gown.py` is a solid robe skirt and obi that go all the way round. It is stretched round both legs, so it holds up in the open stance, in a kick and through a turn. Use it for robes. `cloth.py`'s split `robe` is flat panels.
+- `contract.py` is the clip contract of Kage and every roster fighter: required clips, optional ones, what counts as an attack, and what makes a set broken or only incomplete. `--export` checks the clip tables and the manifest against it.
 - `costume.py` is what every costume shares: chains, outlines, lofts, bone frames.
 - `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 28 clips: source FBX, exposures, blade angles, strikes and cancel frames.
-- `look.py` is shading, ink contour and weapons. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
+- `look.py` is shading, ink contour and how weapons are held or slung. `drawn_katana` is the sword on Kage's approved sheets. His new clips must use it. A foe takes the solid `katana` of `parts.py`. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
 - `render.py` drives Blender. `pack.py` checks the frames, draws contact strips and writes the Unity sheets.
 - `textures.py` rebuilds the arena, dummy, shadow and stroke masks. The strokes themselves are the game's too: `InkImpact.cs` and `StrokeSpec.cs` in `Assets/Kage/Scripts/VFX/Ink`, and their shaders, materials and bristles in `Assets/Kage/Resources/Kage/Ink`. After changing one, look at both: `PrototypeInkRender` and `KageInkReviewRender` take the same moments.
 
-## Permanent rule for Act I and II — 3/4 from side-view reference
+## Kage's stance
 
-Draw every roster fighter, including sub-bosses and mini-bosses, in the same three-quarter fighting view as Kage. Keep the orthographic camera fixed. Use a profile painting for colours, proportions and silhouette. Design the hidden half too. A plate seen edge-on must have a back, a rim and thickness. Never stamp equipment onto an X-depth layer or flip a helmet when the head turns.
+Everyone faces in Kage's plane. The camera is fixed and orthographic. Nobody is turned to a three-quarter view. These are the average degrees toward the camera, measured from Kage's own source animations:
 
-- `stance_yaw` defaults to **28° toward the camera** for Idle, Walk, Run and Block. A character sets the default for those four, and a clip can override it with degrees, a list matching `frames`, or `None` to keep the source. This is an absolute target. The renderer corrects the pelvis and chest separately, blends the spine and compensates the leg sockets to preserve stride and root travel. Kage retains the original hand-posed stance.
-- Attacks use the source turn unless the clip specifies a target. `head_yaw` defaults to the stance target and can key where the fighter looks independently. Use continuous angles through a turn, e.g. 35 to 395. `yaw` still rotates the whole move, including travel. `weapon_yaw` turns the haft toward the camera while `blade` controls elevation. The hilt, tip and painted weapon share the RightHand socket.
-- Build a `Solid` in `parts.py` using closed lofts, profiles, swept cords and curved lames. In the upright bind frame +X is the fighter's left, -Y is forward and +Z is up. Mount rigid pieces once with `Costume.mount` on Head, a Foot or the weapon socket. Use `articulated` for parts spanning joints, such as the cuirass, both sode and the hip panels. Keep their topology constant. Model a weapon along local +X from the grip and set its hilt and tip as (X, Z) in mm.
-- Use the shared two-band cel shader and backface-culled Solidify hull. A .6 mm contour uses the same `.8 × 1.07 / size` correction throughout the wardrobe, about 2.29 px at 768 px. Eye whites and Sumi stay unlit. Ground from the lowest evaluated boot vertex including ink. Adjust a falling pose with `heel_drop` in mm and adjust the hammer at the wrist. Neither horns nor weapons may lift the fighter.
-- Check `proof.png` and `proof-faces.png` before export. Inspect the far shoulder, chest ties, belt and horn separation next to Kage, then scrub the full turn for gaps, intersecting plates and clipped tips. The eye check applies while the mask faces the viewer. Review the rear views visually.
+| Clip | Hips | Chest | Head |
+| --- | --- | --- | --- |
+| Idle | 50 | 43 | 1 |
+| Walk | 3 | 18 | 3 |
+| Run | 2 | 2 | 2 |
+| Block | 68 | 59 | 7 |
 
-## Add a fighter
+Heads stay near profile, while Idle and Block open the body. The table is in `stance.py` and nowhere else, and every foe follows it without asking.
 
-1. Copy `characters/order_ironclad.py` to `characters/<snake_case_id>.py` and give it a new `id`, `out`, `dest` and `manifest`.
-2. Set `size` against Kage's 1.07. The ink width corrects itself, so every fighter has the same line on screen.
-3. Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs` and `weapon`. The helmet, crest, boot and weapon model names refer to functions in `parts.py`. Keeping those names as strings lets the packer load the character outside Blender.
-4. For cloth and hair, add `soft` (torso, sleeves, sash, robe), `tails` (scarves, ponytails, cloak ties) and `locks`. `characters/mix_sample.py` is a working example: plates over a plum robe, with a ponytail. `dye` maps Kage's paint names to the character's own.
-5. Write the clips `contract.py` requires: `Idle`, `Walk`, `Run`, `Block`, `HitRecoil`, `Death`, and attacks named after the game's moves. `Crouch`, `Jump`, `Roll`, `Parry` and `PowerUp` are optional. `--export` refuses a set that breaks it.
-6. Render and pack with `--character <Id>`, and look at `Temp/<out>/proof.png` before `--export`.
-7. In Unity, wire him like `Ironclad` in `CombatSceneSetup.cs`: a `SpriteFighterView` for the sheets and a `HeavyFoe` with his attack table.
+- The renderer turns the pelvis and the chest separately, blends the spine between them and moves the leg sockets back, so the stride and the root travel stay as they were. A loop turns as a whole until its average is right, so it keeps the swing of its hips and shoulders.
+- In every other clip the body keeps the turn of its source and the eyes look at the opponent, 2 degrees from profile. A clip with `head='free'` lets the head follow the source.
+- A clip can override any of the three with `stance_yaw` (hips), `chest_yaw` and `head_yaw`: a number, one value per exposure, or None for the source's own turn. Use continuous angles through a turn, such as 2 to 362. `yaw` turns the whole move with its travel.
+- Attacks should start near the Idle stance and settle back into it. If a source starts turned away, key `stance_yaw` over its first exposures.
+- `weapon_yaw` turns the haft toward the camera, `blade` sets its elevation. Tune them after the stance: they are absolute, not relative to the chest.
+
+`render.py --measure` draws nothing and prints the averages and every exposure, for the source and for the finished pose. `pack.py` prints the averages of the rendered drawings beside Kage's, warns when a part is more than 3 degrees off, and refuses to export it.
+
+## Drawing rules
+
+- Design the hidden half too. A plate seen edge-on needs a back, a rim and thickness. Never stamp equipment onto a flat layer or flip a helmet when the head turns.
+- Build a `Solid` using closed lofts, profiles, swept cords and curved lames. In the upright bind frame +X is the fighter's left, -Y is forward and +Z is up. Mount rigid pieces once with `Costume.mount` on Head, a Foot or a weapon socket, or list them under `gear`. Use `articulated` for parts spanning joints, such as the cuirass, both sode and the hip panels, and keep their topology constant. Model a weapon along local +X from the grip and set its hilt and tip as (X, Z) in mm.
+- Use the shared two-band cel shader and backface-culled Solidify hull. A .6 mm contour uses the same `.8 × 1.07 / size` correction throughout the wardrobe, about 2.29 px at 768 px. Eye whites and Sumi stay unlit.
+- `ground='foot'` puts the lowest boot, with its ink, on the deck. `ground='body'` uses the lowest part of the body instead, for falls and kneels. `pads` in the character file says how far the armour reaches past each joint. Neither horns nor weapons lift the fighter. `heel_drop` lowers the heels in a lying pose, in mm.
+
+## Add a fighter, start to finish
+
+A fighter is only new files, so two people can add fighters at the same time. Don't edit `characters/__init__.py`, `parts.py` or `wardrobe.py` for one character.
+
+1. **Copy a file.** Copy the nearest example in `characters/` to `characters/<snake_case_id>.py` and give it a new `id`, `out`, `dest` (`Roster/<Id>`), `manifest` (`<snake_case_id>_anims.json`) and `game` (the character's id in the game).
+
+   | Example | Shows |
+   | --- | --- |
+   | `order_ironclad.py` | Full armour, two-handed weapon, every clip of the contract |
+   | `mix_sample.py` | Plates over the split robe, long ponytail, hair that bends |
+   | `slung_sample.py` | Weapon on the back or in the hands, bare fists, a giant on a wider canvas, a kneel |
+   | `fans_sample.py` | A weapon in each hand, a closed robe with its obi, long hair, and a model of the character's own |
+   | `bare_sample.py` | No weapon at all |
+
+2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
+3. **Look.** Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs`, `gear`, `soft` (torso, sleeves, sash, gown, or the older flat robe), `tails` (ponytails, scarves, cloak ties) and `locks`. `dye` maps Kage's paint names to the character's own. `head` also takes a `face` and a `hair` model, and `limbs` a `hand` model for an empty fist.
+4. **Own models.** Put them in `characters/<snake_case_id>_parts.py` as functions that return a `Solid`, and name them in the character file as strings. That file is searched before `parts.py`, so a name there also replaces a shared one. Costume code of his own goes there too: subclass `ArmorCostume` and set `dress=('characters.<snake_case_id>_parts','<Class>')`. Never import the module from the character file, because the packer runs outside Blender.
+5. **Weapons.**
+   - `weapon` is the right hand's, `offhand` the left's: a second blade or a shield. `weapon=None` means bare hands, and `Blade_Hilt` and `Blade_Tip` then follow his fist.
+   - A lone weapon is held in both hands when the left one comes within `two_hands` mm (12). `hold=(near, far)` says where along the haft it may grip.
+   - `sling=dict(at, along)` hangs a weapon on the back. A clip without `blade` then carries it there. `carry` sets it by exposure: 'hand', 'back' or 'none'.
+   - `off_blade`, `off_yaw` and `off_carry` do the same for the left hand. The manifest gets `Off_Hilt` and `Off_Tip`. `blow='off'` or `'both'` says which weapon lands the hit.
+6. **Clips.** Write `Idle`, `Walk`, `Run`, `Block`, `HitRecoil`, `Death`, `Launched`, `GetUp`, and `Kneel` for a sub-boss (`sub_boss=True`), then attacks named after the game's moves. Name further moves a picture suits in `moves`. `Crouch`, `Jump`, `Roll`, `Parry` and `PowerUp` are optional.
+   - `Idle`, `Walk`, `Run`, `Death`, `Launched`, `GetUp` and `Kneel` are drawn 45 times a second. Attacks, `Block` and `HitRecoil` are stepped: one drawing per exposure, nothing drawn across a strike.
+   - The packs have no launch and no get-up. Cut them together with a splice: `source` is a list of (time, FBX, source frame) and `frames` are times on it, 30 a second. Copy the Ironclad's: the backward death for the launch, then the character's own fall played backwards and a crouch-to-stand for the get-up.
+   - `Launched` must end on the pose his `Death` has at about 72 % of its length. The game holds it in the air and goes on with the rest of `Death` as he lands. It gives the height, so the strip stays on the deck line (`ground='body'`).
+   - `GetUp` must start on the last pose of `Death`, with the same `heel_drop` and `blade`, and settles into Idle.
+7. **Draft.** Render a few clips with `--character <Id> --draft <Clips>`, pack them and look at `Temp/<out>/proof.png` and `proof-faces.png`. Check his stance beside Kage, the silhouette, the grip, the far shoulder, grounded feet, and gaps or plates that cut through each other. Repeat until every clip is right.
+8. **Render** without `--draft`, a few clips at a time, pack, look again, then pack with `--export`. It prints INCOMPLETE and still exports when only `Launched`, `GetUp` or `Kneel` is missing. It stops when the set is broken.
+9. **Put him in the game.** No scene and no character data names a sprite set. The game loads `Assets/Kage/Resources/Sprites/<game id>.asset`, so a character is a sprite fighter as soon as that asset exists.
+   - `python Tools/kage_test.py . SpriteSetBuilder build` imports the sheets and writes the asset of every folder under `Art/Sprites/Roster` whose manifest has a `character` (the `game` field). With the Editor open, Kage > Sprites > Build Roster does the same.
+   - `SpriteRoster` holds the exceptions: the characters who keep their part sets, the tutorial Hollow who borrows the Shade's set, and the weapons Kage is drawn with. `StageSprites` loads the sets a stage needs. Neither needs a line for an ordinary foe.
+   - Run `SpriteContractTests|SpriteFighterTests|StageSpritesTests`. They pick up every set by themselves, and check that each blow is drawn during its hit window and within .45 m of its hit point.
+   - `SpriteFighterReviewRender` draws every set in a real fight, to `Logs/sprites`. Look at those pictures too.
+   - Commit the sheets, the JSON, the set asset and all their .meta files, and keep a proof sheet as `Screenshots/review/act1-sprites/<Id>.png`: `pack.py --exposures` draws one without the in-betweens.
+   - A foe for the Prototype scene also needs wiring like `Ironclad` in `CombatSceneSetup.cs`. The game doesn't.
 
 ## Order Ironclad
 
-He is 1.18 times Kage's size. `rate=24` draws in-betweens for the clips in `smooth` (Idle, Walk, Run, Death), half of Kage's 45. Every other clip is stepped, and `snap` keeps in-betweens out of a strike at any rate. The picture crops his weapon, so the war hammer is our own design. MixSample carries the alternative solid `cleaver`. Ironclad opens his chest and pelvis 30° and looks slightly farther toward the camera. The spinning sweep samples the full turn in 13 stepped exposures. The tassel follows a moving knot and clears its hinged waist panel.
+He is 1.18 times Kage's size. The picture crops his weapon, so the war hammer is our own design. SlungSample carries the solid `cleaver`. The spinning sweep samples the full turn in 13 stepped exposures. The tassel follows a moving knot and clears its hinged waist panel.
 
 The manifest's `travel` is how far the source's hips moved by each drawing. `HeavyFoe` moves him by it, so planted boots don't slide. A weapon that would go through the floor is tipped up until it rests on it.
 
@@ -79,8 +126,10 @@ He has 24 health and no effects of his own. Every hit flashes him white for two 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character OrderIronclad
 python Tools/kage_combat/pack.py --character OrderIronclad
-# Review Temp/ironclad-render/proof.png, then export and wire the open Prototype scene in Edit Mode.
+# Review Temp/ironclad-render/proof.png, then export and rebuild the set assets, the game's and the sandbox's. This starts Unity in batch mode.
 python Tools/kage_combat/pack.py --character OrderIronclad --export
+python Tools/kage_test.py . SpriteSetBuilder build
+# Only when his attacks or their reach changed: wire the open Prototype scene in Edit Mode.
 unity command script eval 'return Kage.CombatLab.Editor.CombatSceneSetup.Apply();'
 ```
 
@@ -137,4 +186,6 @@ unity command script eval --file Tools/kage_combat/play_checks.cs
 
 ## In Unity
 
-`SpriteClips`, `SpriteFighterSet` and `SpriteFighterView` are in `Assets/Kage/Scripts/Sprites`, so they are part of `Kage.Runtime`. The combat sandbox is still the only user. `SpriteFighterView.Show(clip, move, frame, ...)` plays a clip by a `MoveDef`'s frame: the windup runs up to the first strike exposure at the first hit window, each window shows a strike's live exposures and the recovery fills the rest. `SpritePhaseTests` covers it.
+`SpriteClips`, `SpriteFighterSet` and `SpriteFighterView` are in `Assets/Kage/Scripts/Sprites`, so they are part of `Kage.Runtime`. The game draws a `Fighter` with them through `SpriteBridge`, and the combat sandbox uses the view directly. `SpriteFighterView.Show(clip, move, frame, ...)` plays a clip by a `MoveDef`'s frame: the windup runs up to the first strike exposure at the first hit window, each window shows a strike's live exposures and the recovery fills the rest. `SpritePhaseTests` covers it.
+
+`SpriteClips.Problems` lists what breaks a set and `SpriteClips.Missing` what an incomplete one still has to get. `SpriteSheetImport.Build` refuses a broken set and logs an incomplete one, which plays with Death in place of the missing clips. `SpriteContractTests` checks every set in the project, and that the game and `contract.py` keep the same lists.

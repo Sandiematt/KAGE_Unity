@@ -155,13 +155,14 @@ class Costume:
         self.velocity = V()
         self.turn = 0
         self.tween = None
+        self.drift = []          # sway of a gown (gown.py)
         self.aim = 0             # weapon angle of this drawing, degrees
         self.clip = {}           # move table entry of this drawing
         self.weapon_shift = 0    # mm the weapon moves away from the camera
 
     def snapshot(self):
         """The simulated state after a step, each chain relative to its root."""
-        return dict(velocity=self.velocity.copy(), turn=self.turn,
+        return dict(velocity=self.velocity.copy(), turn=self.turn, drift=self.drift,
                     chains={name:[p-c.p[0] for p in c.p] for name,c in self.chains.items()})
 
     def bone(self, name):

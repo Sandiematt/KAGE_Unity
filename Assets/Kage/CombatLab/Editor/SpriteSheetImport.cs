@@ -102,6 +102,8 @@ namespace Kage.CombatLab.Editor
             // Every fighter keeps the clip contract, Kage too.
             if (SpriteClips.Problems(library) is { Count: > 0 } broken)
                 throw new InvalidDataException($"{folder} breaks the clip contract: {string.Join(", ", broken)}");
+            if (SpriteClips.Missing(library) is { Count: > 0 } missing)
+                Debug.Log($"INCOMPLETE sprite set {library.id}: no {string.Join(", ", missing)} yet. Death stands in.");
             var sprites = clips.SelectMany(c => Slices(folder, c)).ToArray();
             var set = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path);
             if (!set)
