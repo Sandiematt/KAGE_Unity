@@ -90,12 +90,27 @@ namespace Kage.Tests
             Assert.Fail("never came: " + what);
         }
 
-        static List<MoveDef> MovesOf(Fighter f)
+        /// <summary>
+        /// Every move a fighter can play: his set's, his abilities' with the variant each phase picks, and those that follow a hit or answer
+        /// a caught blow.
+        /// </summary>
+        internal static List<MoveDef> MovesOf(Fighter f)
         {
             var moves = f.moves.All.ToList();
             foreach (string id in f.Character.abilities) moves.Add(AbilityCatalog.Get(id).move);
             moves.Add(f.Style?.riposte);
-            return moves.Where(m => m != null).Distinct().ToList();
+            moves.RemoveAll(m => m == null);
+            for (int i = 0; i < (f.Phases?.Count ?? 0); i++)
+            {
+                f.Phases.JumpTo(i);
+                foreach (var move in moves.ToArray())
+                    if (move.variantFor?.Invoke(f) is MoveDef variant) moves.Add(variant);
+            }
+            f.Phases?.JumpTo(0);
+            for (int i = 0; i < moves.Count; i++)
+                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer })
+                    if (next != null && !moves.Contains(next)) moves.Add(next);
+            return moves.Distinct().ToList();
         }
 
         static HitInfo Blow(Fighter from, Fighter to, HitWindow w) => new()

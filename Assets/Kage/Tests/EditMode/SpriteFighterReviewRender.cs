@@ -65,7 +65,7 @@ namespace Kage.Tests
             return dir;
         }
 
-        /// <summary>The two on a road of the campaign, or in Raikon's arena when he is the foe.</summary>
+        /// <summary>The two in the arena of the foe's own stage when he is a boss or a sub-boss, else on a road of the campaign.</summary>
         void Stage(CharacterDef kage, CharacterDef foe)
         {
             Clear();
@@ -82,9 +82,9 @@ namespace Kage.Tests
             _cam.aspect = W / (float)H;
             var fight = new FightBuilder(world, 170, manualClock: true);
             fight.Context.SpriteFighters = fight.Context.SimulateVisuals = true;
-            if (foe.id == Raikon.Id)
+            if (BossArena.StageFor(foe.id) != null)
             {
-                Assert.IsTrue(BossArena.TryBuild(world, _rig, Raikon.Id));
+                Assert.IsTrue(BossArena.TryBuild(world, _rig, foe.id));
                 _x = 0f;
             }
             else
@@ -108,7 +108,7 @@ namespace Kage.Tests
             Place(); Step(20); Take(id, "1-idle");
             Place(); _foe.input = new ScriptedInput().Add(60, fwd: 1); Step(24); Take(id, "2-walk");
             Place(); _foe.input = new ScriptedInput().Add(60, buttons: "G"); Step(40); Take(id, "3-guard");
-            var ability = AbilityCatalog.Get(_foe.Character.abilities[0]).move;
+            var ability = _foe.Character.abilities.Select(a => AbilityCatalog.Get(a).move).First(m => m.hits.Count > 0);
             Place(1.7f); _foe.StartMove(ability); Step(ability.hits[0].from - 8); Take(id, "4-windup");
             Step(8); Take(id, "5-strike");
             Place(); Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "6-hit");
@@ -120,7 +120,7 @@ namespace Kage.Tests
             for (int i = 0; i < 200 && _foe.Sprites.Exposure < 10.5f; i++) _loop.StepHeadless();
             Take(id, "10-ko-falling");
             Step(200); Debug.Log($"[Knock-out] lies {_foe.Sprites.X - _x - Apart / 2:F2} m from where he stood"); Take(id, "11-ko");
-            _foe.StoryKneel(_kage, true); Step(1); Take(id, "12-kneel");
+            _foe.StoryKneel(_kage, true); Step(60); Take(id, "12-kneel");
             // an afterimage as Vfx.Ghost paints it, a hit's flash half gone, and a body half dissolved
             Place(); Step(10);
             var ghost = _foe.rig.Snapshot(Color.white, _foe.rig.baseOrder - 40, silhouette: true);
@@ -139,9 +139,15 @@ namespace Kage.Tests
             _foe.rig.Flash(Color.white, .95f, 14f); Step(1); Take(id, "14-flash");
             Step(30); _foe.rig.SetAlpha(.4f); Step(1); Take(id, "15-fading");
             _foe.rig.SetAlpha(1f);
+            // as a story scene may stand him: his back to Kage
+            Place(); _foe.StoryFacing = true; _foe.SetFacing(1f, true); Step(20); Take(id, "16-back-turned");
+            _foe.StoryFacing = false;
             Sheet(_shots, Path.Combine(Dir(), id + "-states.png"));
 
-            Blows(_foe, _foe.moves.All.Concat(_foe.Character.abilities.Select(a => AbilityCatalog.Get(a).move)), id);
+            var moves = SpriteFighterTests.MovesOf(_foe);
+            Blows(_foe, moves, id);
+            // and the abilities that strike with a hazard or a projectile, or wait: three moments of each
+            Sheets(_foe, moves.Where(m => m.hits.Count == 0 && _foe.Character.abilities.Any(a => AbilityCatalog.Get(a).move == m)).ToList(), id);
         }
 
         static CharacterDef With(string weapon)
@@ -243,6 +249,24 @@ namespace Kage.Tests
                     Debug.Log($"[Blow sheet] {name} {_shots.Count}: {move.id} frame {f.moveFrame}, {f.Sprites.Clip.id} {f.Sprites.Exposure:F1}");
                 }
             Sheet(_shots, Path.Combine(Dir(), name + "-blows.png"));
+            Object.DestroyImmediate(cross.gameObject);
+        }
+
+        /// <summary>Moves without a blow of their own, each at a fifth, two fifths and three fifths of its length.</summary>
+        void Sheets(Fighter f, List<MoveDef> moves, string name)
+        {
+            if (moves.Count == 0) return;
+            foreach (var t in _shots) Object.DestroyImmediate(t);
+            _shots.Clear();
+            foreach (var move in moves)
+                for (int i = 1; i <= 3; i++)
+                {
+                    Begin(f, move);
+                    Step(move.total * i / 5);
+                    _shots.Add(Shot(null, move.id));
+                    Debug.Log($"[Cast sheet] {name} {_shots.Count}: {move.id} frame {f.moveFrame}, {f.Sprites.Clip.id} {f.Sprites.Exposure:F1}");
+                }
+            Sheet(_shots, Path.Combine(Dir(), name + "-casts.png"));
         }
 
         void Begin(Fighter f, MoveDef move)
