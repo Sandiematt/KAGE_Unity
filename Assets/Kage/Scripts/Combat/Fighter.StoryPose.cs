@@ -111,7 +111,8 @@ namespace Kage
             Pose.Blend(def, _storyFrom ?? _storyPose, _storyTmp, u, _display);
             ApplyGrip(_display);
             rig.Apply(_display);
-            rig.Secondary(dt, Vector2.zero);
+            if (BareRig) rig.SecondaryHeadless(dt);
+            else rig.Secondary(dt, Vector2.zero);
             return true;
         }
     }

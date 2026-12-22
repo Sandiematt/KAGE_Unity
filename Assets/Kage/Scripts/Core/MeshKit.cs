@@ -24,7 +24,7 @@ namespace Kage
         public static readonly int PropFlowC = Shader.PropertyToID("_FlowC");
         static readonly int PropSrcBlend = Shader.PropertyToID("_SrcBlend");
         static readonly int PropDstBlend = Shader.PropertyToID("_DstBlend");
-        static readonly int PropMainTex = Shader.PropertyToID("_MainTex");
+        public static readonly int PropMainTex = Shader.PropertyToID("_MainTex");
 
         [StructLayout(LayoutKind.Explicit)]
         struct FloatBits { [FieldOffset(0)] public float f; [FieldOffset(0)] public uint u; }

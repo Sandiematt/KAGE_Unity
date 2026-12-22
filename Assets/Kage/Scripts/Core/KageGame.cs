@@ -364,7 +364,7 @@ namespace Kage
             void Place(Transform s, Fighter f)
             {
                 if (f == null || !f.gameObject.activeInHierarchy) return;
-                Vector2 hips = f.rig.Bone(B.Hips).position;
+                Vector2 hips = f.SeenHips;
                 float h = Mathf.Max(0f, hips.y - 0.6f);
                 s.position = new Vector3(hips.x, 0.01f, 0f);
                 float k = Mathf.Clamp(1f - h * 0.35f, 0.35f, 1f);

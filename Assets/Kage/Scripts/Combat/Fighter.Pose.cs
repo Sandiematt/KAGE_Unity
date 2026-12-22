@@ -33,6 +33,7 @@ namespace Kage
             rig?.RestorePainting();
             PoseOutput(Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime), Time.deltaTime, Time.time, real);
             rig?.DrawImpactPose();
+            Sprites?.Draw(Time.deltaTime * _worldApplied);
             UpdateDodgeAfterimages();
         }
 
@@ -63,6 +64,9 @@ namespace Kage
             if (!_parryCtrl.HasActiveVisual) return;
             PoseOutput(0f, 0f, _lastPoseTime, dt);
         }
+
+        /// <summary>Nobody sees the rig: only what the fight reads of it is kept up to date, not its cloth and hair.</summary>
+        bool BareRig => Sprites != null || (Headless && ctx != null && !ctx.SimulateVisuals);
 
         float _koVyPrev;
 
@@ -107,7 +111,7 @@ namespace Kage
             if (state == FState.KO || FallingPhysically)
             {
                 if (state == FState.KO) KoLandingJolt();
-                if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
+                if (BareRig) rig.SecondaryHeadless(dt);
                 else rig.Secondary(dt, Vector2.zero);
                 FadeTrails();
                 return;
@@ -265,7 +269,7 @@ namespace Kage
                 _restorePose = true;
             }
             else rig.Apply(_display);
-            if (Headless && ctx != null && !ctx.SimulateVisuals) rig.SecondaryHeadless(dt);
+            if (BareRig) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, LogicVelocity);
             if (_art is TenrinArt tenrin) tenrin.DrawWheel(alpha);
             if (PresentsCombat) UpdateTrails();
@@ -492,6 +496,7 @@ namespace Kage
 
         void UpdateTrails()
         {
+            if (!HasWeaponTrails) { FadeTrails(); return; }
             bool blade = false, bladeN = false, fist = false, footN = false, footF = false;
             if (state == FState.Attack && move != null)
             {

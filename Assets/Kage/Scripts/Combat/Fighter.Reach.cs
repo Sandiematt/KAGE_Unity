@@ -6,7 +6,7 @@ namespace Kage
     /// <summary>Horizontal reach for AI decisions only. Hit resolution still uses the live rig and sweeps.</summary>
     public partial class Fighter
     {
-        readonly Dictionary<HitWindow, float> _strikeReach = new();
+        readonly Dictionary<HitWindow, float> _strikeReach = new(), _strikeExtent = new();
 
         float CurrentMoveRate(MoveDef m)
         {
@@ -43,7 +43,9 @@ namespace Kage
 
         // Sample each authored frame once per equipped weapon, in the same root space as the rig.
         // Measuring from the reference pose keeps the cached reach independent of the previous move.
-        float MeasureReach(MoveDef attack, HitWindow window)
+        float MeasureReach(MoveDef attack, HitWindow window) => StrikeExtent(attack, window) + StrikeRadius(window);
+
+        float MeasureExtent(MoveDef attack, HitWindow window)
         {
             if (_strikeFk == null || _strikeFk.def != def) _strikeFk = new PoseFK(def);
             float far = 0f;
@@ -55,7 +57,7 @@ namespace Kage
                 foreach (var point in window.points)
                     far = Mathf.Max(far, ForwardExtent(pose, point, attack, window, frame));
             }
-            return far * Mathf.Abs(transform.localScale.x) + StrikeRadius(window);
+            return far * Mathf.Abs(transform.localScale.x);
         }
 
         float ForwardExtent(PoseFK pose, HitPoint point, MoveDef attack, HitWindow window, int frame)

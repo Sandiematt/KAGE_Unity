@@ -199,6 +199,7 @@ namespace Kage
             moves = (ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets()).Get(fam.id, buttons);
             SetBlade();
             _strikeReach.Clear();
+            _strikeExtent.Clear();
             fam.visual?.Attach(rig, weaponId);
             if (_trailBlade is MotionTrail bladeTrail)
             {
@@ -207,6 +208,7 @@ namespace Kage
                 bladeTrail.SetWeaponLook(look, fxMain, fxCore);
             }
             if (SwordBroken) rig.SetSwordVisible(false);
+            RefreshSprites();
         }
 
         /// <summary>

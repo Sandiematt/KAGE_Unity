@@ -163,6 +163,7 @@ namespace Kage
             studio = new GameObject("Studio");
             studio.transform.SetParent(transform, false);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
+            fight.Context.SpriteFighters = false;
             // Cards can extend well past the combat arena. Give the mannequins a continuous
             // studio floor and matching movement limits across the entire scrollable row.
             float left = 0f, right = 0f;

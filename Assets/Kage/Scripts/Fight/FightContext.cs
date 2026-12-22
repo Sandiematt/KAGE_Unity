@@ -44,6 +44,12 @@ namespace Kage
         public bool FightPaused;
         /// <summary>When false (default for headless manual-clock fights), cosmetic cloth/hair/PSB mesh skinning is skipped in PoseOutput while keeping bones, hurtboxes, facing, and combat physics identical.</summary>
         public bool SimulateVisuals;
+        /// <summary>
+        /// When true (the default for a fight in real time), a character with a sprite set is drawn from it (<see cref="SpriteRoster"/>, ADR-0015).
+        /// Read as each fighter is spawned. Off in the menus' and portraits' studios, which keep the part sets, and in headless fights, which
+        /// show nothing; a test that looks at the drawing turns it on.
+        /// </summary>
+        public bool SpriteFighters;
 
         /// <summary>
         /// The physics scene the fight's bodies live in: the fight loop simulates it and every hit query (melee sweeps,
@@ -61,6 +67,7 @@ namespace Kage
             Random = new FightRandom(seed);
             Clock = new FightClock(manualClock);
             SimulateVisuals = !manualClock;
+            SpriteFighters = !manualClock;
         }
 
         internal void UseOwnScene(UnityEngine.SceneManagement.Scene scene)
