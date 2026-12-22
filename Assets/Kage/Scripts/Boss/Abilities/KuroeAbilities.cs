@@ -10,18 +10,18 @@ namespace Kage
     /// Kuroe's abilities (SAN-103 + Bōjutsu calligraphy ink &amp; Raikon's training, ADR-0008):
     /// <list type="bullet">
     /// <item><b>Censure</b> (<c>censure</c>, slot 1): the JS counter stance ("a brief, weaker Redline Counter whose punish can be blocked"),
-    /// now sealed with a sumi-gold glint and answered by an Ichimonji calligraphy ink slash.</item>
+    /// answered by an Ichimonji cut.</item>
     /// <item><b>Ichimonji · Nidan</b> (<c>kuroe.sumiNidan</c>): Bōjutsu <i>kesa-uchi</i> downward brush cut into a <i>gyaku-kesa</i> rising
-    /// ink slash. In Phase 2 ("Redacted"), the second cut paints a delayed ink-and-crimson-lightning floor line (Raikon's Kesa-Giri lesson).</item>
-    /// <item><b>Sumi Barai</b> (<c>kuroe.sumiBarai</c>): Bōjutsu low ankle sweep that stains the floor with black ink and chains on contact into
+    /// ink slash. In Phase 2 ("Redacted"), the second cut leaves a delayed floor line (Raikon's Kesa-Giri lesson).</item>
+    /// <item><b>Sumi Barai</b> (<c>kuroe.sumiBarai</c>): Bōjutsu low ankle sweep that chains on contact into
     /// a <i>Shōmen-uchi</i> overhead brush smash (echoing Raikon's Low Sweep → Rising Cut).</item>
-    /// <item><b>Bokuseki Wave</b> (<c>kuroe.bokuseki</c>): a horizontal Bleach/Court-Squad calligraphy cut that launches a flying crescent of
-    /// void-black sumi ink edged in censor gold.</item>
-    /// <item><b>Thunder Redaction</b> (<c>kuroe.thunderRedaction</c>, Phase 2): taught by Raikon — Kuroe lifts the ink brush skyward to paint a
-    /// tracking Censor Seal under Kage that locks and erupts with a sub-boss crimson-ink lightning bolt.</item>
+    /// <item><b>Bokuseki Wave</b> (<c>kuroe.bokuseki</c>): a horizontal Bleach/Court-Squad calligraphy cut that launches an ink wave.</item>
+    /// <item><b>Thunder Redaction</b> (<c>kuroe.thunderRedaction</c>, Phase 2): taught by Raikon — Kuroe lifts the ink brush skyward to lay a
+    /// tracking Censor Seal under Kage that locks and then strikes.</item>
     /// <item>Quill Reversal checks close approaches. Margin Stroke reaches farther with a single level thrust.</item>
     /// <item>Redacted adds Crossed Seal's bolt and wave, and Ink Undertow's two inward floor strikes.</item>
     /// </list>
+    /// Her cues only sound; her hazards and projectile show plain shapes (SAN-173).
     /// </summary>
     public static class KuroeAbilities
     {
@@ -150,6 +150,7 @@ namespace Kage
                 flightCue = InkWaveFlightCue,
                 hitCue = InkWaveHitCue,
                 endCue = InkWaveHitCue,
+                bodyMesh = ProjectileDef.PlainBody(0.28f, KuroePalette.InkDeep, KuroePalette.Gold),
             };
 
             SumiNidanMove = BuildSumiNidan(false);
@@ -323,63 +324,23 @@ namespace Kage
         }
 
         // ---------------------------------------------------------------------------------------------- cues
-        // The look itself is in Vfx.Kuroe.cs (docs/act1-subbosses-vfx.md); her brush trail and her impacts come from KuroeLook on every move.
+        // Sound only (SAN-173): the floor line and the seal are hazards and show the plain telegraph and strike.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(SealGlintCue, "boss_kuroe_tell_seal", (Vector2 p, in CueArgs a) => Vfx.I?.KuroeNibGlint(Tip(a, p, 0.95f)));
-            EffectCues.Register(InkArcDownCue, "boss_kuroe_brush_down", (Vector2 p, in CueArgs a) => PlayFling(p, a, true));
-            EffectCues.Register(InkArcUpCue, "boss_kuroe_brush_up", (Vector2 p, in CueArgs a) => PlayFling(p, a, false));
-            EffectCues.Register(InkPunishCue, "boss_kuroe_ink_cut", PlayInkPunish);
-            EffectCues.Register(InkSweepCue, "boss_kuroe_brush_down", PlayInkSweep);
-            EffectCues.Register(InkSlamCue, "boss_kuroe_ink_slam", PlayInkSlam);
-            EffectCues.Register(InkSoakCue, "boss_kuroe_charge_ink", (Vector2 p, in CueArgs a) => Vfx.I?.KuroeInkGather(Tip(a, p, 0.95f), StormPhase(a)));
-            EffectCues.Register(InkWaveFlightCue, "boss_kuroe_ink_wave", InkWaveLook.Play);
-            EffectCues.Register(InkWaveHitCue, "boss_kuroe_ink_splat", (Vector2 p, in CueArgs a) => Vfx.I?.KuroeInkHit(p, a.dir, 1.25f, 0f, false));
-            EffectCues.Register(InkLineMarkCue, "boss_kuroe_tell_seal", (Vector2 p, in CueArgs a) => Vfx.I?.KuroeInkLineMark(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f, a.seconds));
-            EffectCues.Register(InkLineStrikeCue, "boss_kuroe_ink_cut", (Vector2 p, in CueArgs a) => Vfx.I?.KuroeInkLineStrike(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f));
-            EffectCues.Register(RedactionMarkCue, "boss_kuroe_tell_seal", KuroeRedactionMark.Play);
-            EffectCues.Register(RedactionBoltCue, "boss_kuroe_redaction_bolt", (Vector2 p, in CueArgs a) => Vfx.I?.KuroeRedactionStrike(p, Mathf.Max(0.45f, a.size.x * 0.5f)));
-        }
-
-        static Vector2 Tip(in CueArgs a, Vector2 fallback, float k = 0.95f)
-            => a.owner != null && a.owner.rig != null ? a.owner.rig.World(B.Sword, a.owner.BladeTipLocal * k) : fallback;
-
-        static bool StormPhase(in CueArgs a) => PhaseOf(a.owner) >= 1;
-
-        /// <summary>Ink flung off the tip on the cut, along the swing: down-and-forward for the kesa cut, up-and-forward for the rising cut.</summary>
-        static void PlayFling(Vector2 pos, in CueArgs a, bool downward)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = a.owner != null ? a.owner.facing : 1f;
-            v.KuroeInkFling(Tip(a, pos), new Vector2(face, downward ? -0.75f : 0.85f), StormPhase(a));
-        }
-
-        static void PlayInkPunish(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = a.owner != null ? a.owner.facing : 1f;
-            Vector2 c = a.owner != null ? a.owner.Pos + new Vector2(face * 0.4f, 1.0f) : pos;
-            v.KuroeIchimonji(c + new Vector2(-face * 0.7f, 0.7f), c + new Vector2(face * 1.5f, -0.5f), StormPhase(a));
-        }
-
-        static void PlayInkSweep(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            float face = a.owner != null ? a.owner.facing : 1f;
-            Vector2 foot = a.owner != null ? a.owner.Pos : pos;
-            v.KuroeFloorStroke(foot - Vector2.right * (face * 0.35f), foot + Vector2.right * (face * 1.5f));
-        }
-
-        static void PlayInkSlam(Vector2 pos, in CueArgs a)
-        {
-            var v = Vfx.I;
-            if (v == null) return;
-            Vector2 at = new(Tip(a, pos).x, a.owner != null ? a.owner.Pos.y : pos.y);
-            v.KuroeInkSlam(at, 1f, StormPhase(a));
+            EffectCues.RegisterSound(SealGlintCue, "boss_kuroe_tell_seal");
+            EffectCues.RegisterSound(InkArcDownCue, "boss_kuroe_brush_down");
+            EffectCues.RegisterSound(InkArcUpCue, "boss_kuroe_brush_up");
+            EffectCues.RegisterSound(InkPunishCue, "boss_kuroe_ink_cut");
+            EffectCues.RegisterSound(InkSweepCue, "boss_kuroe_brush_down");
+            EffectCues.RegisterSound(InkSlamCue, "boss_kuroe_ink_slam");
+            EffectCues.RegisterSound(InkSoakCue, "boss_kuroe_charge_ink");
+            EffectCues.RegisterSound(InkWaveFlightCue, "boss_kuroe_ink_wave");
+            EffectCues.RegisterSound(InkWaveHitCue, "boss_kuroe_ink_splat");
+            EffectCues.Register(InkLineMarkCue, "boss_kuroe_tell_seal", Hazard.PlayTelegraph);
+            EffectCues.Register(InkLineStrikeCue, "boss_kuroe_ink_cut", Hazard.PlayStrike);
+            EffectCues.Register(RedactionMarkCue, "boss_kuroe_tell_seal", Hazard.PlayTelegraph);
+            EffectCues.Register(RedactionBoltCue, "boss_kuroe_redaction_bolt", Hazard.PlayStrike);
         }
     }
 }
