@@ -7,6 +7,8 @@ python pack.py --character OrderIronclad --moves
 whose moves alone follow the table. Use it to add clips without redrawing approved ones.
 --exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
 --moves only copies each clip's moves list from the character file into the exported manifest. It needs no render.
+A character with borrow shows clips of another set, the lender: the manifest names them and their moves here, and the game
+takes their timing and sheets from the lender's folder. Nothing of them is rendered or packed again.
 KAGE_DEST overrides the export folder. Contact strips go to <out>/<name>.png and <out>/<name>-faces.png. KAGE_OUT as in render.py.
 """
 import json
@@ -31,6 +33,20 @@ dest = Path(os.environ.get('KAGE_DEST') or root/'Assets/Kage/Art/Sprites'/who.ge
 export = '--export' in args
 merge = '--merge' in args
 assert not export or who.get('dest'), who['id']+' is a sample: it has no dest to export to'
+
+
+def lend(library):
+    """Name the clips borrowed from another set, with the moves they show in this one."""
+    if not who.get('borrow'):
+        return
+    lender = next((dest.parent/who['lender']).glob('*_anims.json'))
+    lent = {c['id'] for c in json.loads(lender.read_text())['clips']}
+    missing = [k for k in who['borrow'] if k not in lent]
+    assert not missing, (who['lender'], 'has no', missing)
+    library['lender'] = who['lender']
+    library['borrowed'] = [dict(id=k,moves=list(moves)) for k,moves in who['borrow'].items()]
+
+
 if '--moves' in args:
     broken = contract.problems(who)
     assert not broken, broken
@@ -38,6 +54,7 @@ if '--moves' in args:
     library = json.loads(path.read_text())
     for clip in library['clips']:
         clip['moves'] = list(CLIPS[clip['id']].get('moves',()))
+    lend(library)
     path.write_text(json.dumps(library,separators=(',',':')))
     print('Moves of',len(library['clips']),'clips ->',path)
     sys.exit()
@@ -66,6 +83,7 @@ if export:
             entry['moves'] = list(CLIPS[key].get('moves',()))
         kept.update((c['id'],c) for c in clips)
         library['clips'] = list(kept.values())
+    lend(library)
     if who.get('game'):
         broken = contract.manifest_problems(library)
         assert not broken, broken
