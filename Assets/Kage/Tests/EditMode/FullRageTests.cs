@@ -184,6 +184,17 @@ namespace Kage.Tests
             Assert.AreEqual(0.4f, hud.Model.Player.RageFill, 1e-4f, "and it follows the Rage down");
         }
 
+        [Test]
+        public void A_blow_of_Kages_caught_by_a_counter_stance_still_says_COUNTERED()
+        {
+            Fight("kagetsu", Kuroe.Id);
+            var model = new FightHudModel();
+            model.Tick(1f / 60f, new HudFrame { Layout = HudLayout.Duel, Player = HudReader.Fighter(_kage), Foe = HudReader.Fighter(_foe), HasFoe = true });
+            model.Handle(CombatEvent.HitResolved(10, CombatEventType.Countered, _kage, _foe, null, "katana1", 0, 0f, false, HitLevel.Mid, HitZone.Body,
+                new Vector2(0.5f, 1.1f), Vector2.zero));
+            Assert.AreEqual(CombatCalloutKind.Countered, model.Callouts.LatestKind);
+        }
+
         // ---------------------------------------------------------------- what the legendary weapons shared with the arts
 
         [Test]
