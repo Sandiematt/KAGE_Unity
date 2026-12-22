@@ -481,22 +481,7 @@ namespace Kage.CombatLab
 
         void Strike()
         {
-            SpriteExposure frame = current.frames[Frame], windup = current.frames[Mathf.Max(0, Frame - 1)];
-            var kind = current.attackType switch {
-                "thrust" => StrokeKind.Thrust, "low" => StrokeKind.Low, "spin" => StrokeKind.Spin,
-                "kick" => StrokeKind.Kick, "palm" => StrokeKind.Palm, "burst" => StrokeKind.Burst,
-                _ => StrokeKind.Slash
-            };
-            var spec = new StrokeSpec {
-                kind = kind,
-                palette = kind is StrokeKind.Palm or StrokeKind.Burst ? StrokePalette.Shadow :
-                    kind == StrokeKind.Kick || Move.StartsWith("LightCut") || Move == "LowSweepSpin" ?
-                    StrokePalette.Cyan : StrokePalette.Crimson,
-                body = new Vector2(x, y), hilt = Anchor(frame.Blade_Hilt), tip = Anchor(frame.Blade_Tip),
-                contact = Anchor(frame.contact), pivot = Anchor(frame.pivot), windup = Anchor(windup.contact),
-                facing = facing,
-                sweep = Move switch { "FrontKick" => 140, "DropKick" => 170, "SpinKick" => 180, _ => 158 }
-            };
+            var spec = StrokeSpec.Of(current, Frame, new Vector2(x, y), facing);
             if (Fx) Fx.Strike(in spec);
             bladeOffset = spec.tip - spec.body;
             strikeAngle = Vector2.SignedAngle(Vector2.right, spec.tip - spec.hilt);

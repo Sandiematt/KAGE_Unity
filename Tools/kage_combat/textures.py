@@ -8,7 +8,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
-art = Path(__file__).resolve().parents[2]/'Assets/Kage/CombatLab/Art'
+assets = Path(__file__).resolve().parents[2]/'Assets/Kage'
+art = assets/'CombatLab/Art'
+paint = assets/'Resources/Kage/Ink'  # the game's too
 rng = np.random.default_rng(419)
 rand = rng.uniform
 sin,cos,pi = math.sin,math.cos,math.pi
@@ -18,8 +20,8 @@ def noise(w,h,cols,rows):
     seed = rng.random((rows,cols),dtype=np.float32)
     return np.asarray(Image.fromarray(seed).resize((w,h),Image.Resampling.BICUBIC))-.5
 
-def mask(name,a):
-    Image.fromarray(np.uint8(np.clip(a,0,1)*255)).save(art/(name+'.png'))
+def mask(folder,name,a):
+    Image.fromarray(np.uint8(np.clip(a,0,1)*255)).save(folder/(name+'.png'))
 
 def smooth(points,steps=10):
     # Catmull-Rom through the control points.
@@ -67,8 +69,8 @@ class Brush:
 
 if 'masks' in wanted:
     v,u = np.mgrid[0:1:256j,0:1:512j]
-    mask('Crescent',1-abs(v-.5)*2/(.002+np.sin(np.pi*u)**.65))
-    mask('Bristles',.5+.47*noise(512,256,9,180)+.31*noise(512,256,38,250)
+    mask(art,'Crescent',1-abs(v-.5)*2/(.002+np.sin(np.pi*u)**.65))
+    mask(paint,'Bristles',.5+.47*noise(512,256,9,180)+.31*noise(512,256,38,250)
          +.37*noise(512,256,4,42)+.18*noise(512,256,210,250))
 
 if 'arena' in wanted:

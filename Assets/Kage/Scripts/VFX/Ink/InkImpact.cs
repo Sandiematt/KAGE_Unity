@@ -2,7 +2,10 @@ using UnityEngine;
 
 namespace Kage.CombatLab
 {
-    // Only the effects use geometry. Both fighters are SpriteRenderers.
+    /// <summary>
+    /// Kage's ink: a painted stroke for each strike, and the flares, sparks, splatter and dust of its impacts. The Prototype's
+    /// CombatArena drives it, and so does the game through <see cref="KageInk"/>, which gives it no camera or target of its own.
+    /// </summary>
     public sealed class InkImpact : MonoBehaviour
     {
         public Material ink, radiance;
@@ -11,14 +14,18 @@ namespace Kage.CombatLab
         public SpriteRenderer target;
         /// <summary>Unscaled seconds left of the 60 ms hitstop.</summary>
         public float FreezeRemaining { get; private set; }
-        public bool StrokeVisible => inkFx != null && age < life;
+        public bool StrokeVisible => inkFx != null && live.Visible;
         /// <summary>The live stroke is pinned to the blade tip instead of the body.</summary>
-        public bool Pinned => kind == StrokeKind.Thrust;
+        public bool Pinned => live != null && live.kind == StrokeKind.Thrust;
+
+        /// <summary>Strokes that may be on screen at once: one more takes the oldest one's place. Set it before the first call.</summary>
+        [System.NonSerialized] public int strokes = 1;
+        /// <summary>What the draw orders of the layers over and behind the fighters start from. Set them before the first call.</summary>
+        [System.NonSerialized] public int front, behind;
 
         // Strokes, sparks and dust are built at the first size. The layers scale them about the world
         // origin, on the deck line, so public calls take and return world units.
-        const float Size = CombatArena.Size;
-        static readonly Vector3 Scaled = new(Size, Size, 1);
+        float Size = SpriteClips.KageSize;
 
         // Shader shapes past the stroke kinds, matched in Stroke.hlsl.
         const float Ring = 7, Flat = 8, Puff = 9;
@@ -27,6 +34,7 @@ namespace Kage.CombatLab
         static readonly float[] Holds = { .09f, .15f, .1f, .13f, .095f, .11f, .19f };
         const float Wipe = .05f, PierceLife = .3f, FlashFrames = 3, PunchLife = .4f, Deck = .04f;
         const int Steps = 72, MoteCount = 160, Embers = 22, Strands = 16;
+        static readonly int AgeId = Shader.PropertyToID("_Age");
         enum Mote : byte { None, Spark, Splat, Dust, Speck, Streak }
         // How a slash travels: overhead down, down in front of the face, level across, or rising.
         enum Cut : byte { Fall, Short, Level, Rise }
@@ -37,6 +45,33 @@ namespace Kage.CombatLab
             public Vector2 at, velocity;
             public float age, life, size, gravity, drag;
             public Color color;
+            /// <summary>Thrown by an impact, so it plays through a hitstop.</summary>
+            public bool burst;
+        }
+
+        /// <summary>One painted stroke. The layers behind the body are for the far half of a spin.</summary>
+        sealed class Stroke
+        {
+            public readonly Vector3[] path = new Vector3[(Steps + 1) * 2];
+            public readonly MaterialPropertyBlock block = new();
+            public MeshRenderer rim, core, backRim, backCore;
+            public Mesh ribbon, rear;
+            public StrokeKind kind;
+            public StrokePalette palette;
+            public Vector2 heading = Vector2.right;
+            public float age = 1, life = .27f;
+            public bool Visible => age < life;
+
+            public void Paint()
+            {
+                rim.enabled = core.enabled = Visible;
+                backRim.enabled = backCore.enabled = Visible && kind == StrokeKind.Spin;
+                block.SetFloat(AgeId, age);
+                rim.SetPropertyBlock(block);
+                core.SetPropertyBlock(block);
+                backRim.SetPropertyBlock(block);
+                backCore.SetPropertyBlock(block);
+            }
         }
 
         /// <summary>A fixed pool of quads rebuilt each frame.</summary>
@@ -100,23 +135,22 @@ namespace Kage.CombatLab
             }
         }
 
-        MaterialPropertyBlock stroke, flash, pierce;
-        MeshRenderer rim, core, backRim, backCore, pierceRim, pierceCore;
-        Mesh ribbon, rear, ring;
+        MaterialPropertyBlock flash, pierce;
+        MeshRenderer pierceRim, pierceCore;
+        Mesh ring;
+        Stroke[] painted;
+        Stroke live;
         Batch inkFx, puffs, glowFx, auraInk, auraGlow;
-        readonly Vector3[] path = new Vector3[(Steps + 1) * 2];
         readonly Vector2[] uv = new Vector2[(Steps + 1) * 2];
         readonly int[] triangles = new int[Steps * 6], frontHalf = new int[Steps * 3], backHalf = new int[Steps * 3];
         readonly Particle[] motes = new Particle[MoteCount];
-        int nextMote;
+        int nextMote, nextStroke;
 
-        StrokeKind kind;
-        StrokePalette palette;
-        Vector2 heading = Vector2.right, contact, punch, guardAt, aura;
+        Vector2 contact, punch, guardAt, aura;
         // Serialized, so a recompile in Play mode can't lose where the camera rests.
         [SerializeField, HideInInspector] Vector3 cameraHome;
         [SerializeField, HideInInspector] bool homed;
-        float age = 1, life = .27f, impactAge = 1, pierceAge = 1, punchAge = 1, guardAge = 1, guardSide = 1;
+        float impactAge = 1, pierceAge = 1, punchAge = 1, guardAge = 1, guardSide = 1;
         float charge, held, clock;
         int hitFrame = -10;
         bool parried;
@@ -139,13 +173,13 @@ namespace Kage.CombatLab
             var go = old ? old.gameObject : new GameObject(label, typeof(MeshFilter), typeof(MeshRenderer));
             go.transform.SetParent(transform, false);
             go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-            go.transform.localScale = Scaled;
+            go.transform.localScale = new Vector3(Size, Size, 1);
             var filter = go.GetComponent<MeshFilter>();
             if (filter.sharedMesh && filter.sharedMesh != mesh) Free(filter.sharedMesh);
             filter.sharedMesh = mesh;
             var layer = go.GetComponent<MeshRenderer>();
             layer.sharedMaterial = material;
-            layer.sortingOrder = order;
+            layer.sortingOrder = (order < 10 ? behind : front) + order;
             layer.enabled = false;
             if (shape >= 0)
             {
@@ -166,6 +200,7 @@ namespace Kage.CombatLab
 
         static void Free(Mesh mesh)
         {
+            if (!mesh) return;
             if (Application.isPlaying) Destroy(mesh);
             else DestroyImmediate(mesh);
         }
@@ -181,12 +216,9 @@ namespace Kage.CombatLab
         void Ensure()
         {
             if (inkFx != null) return;
-            stroke = new MaterialPropertyBlock();
             flash = new MaterialPropertyBlock();
             pierce = new MaterialPropertyBlock();
-            if (!homed) (cameraHome, homed) = (view.transform.position, true);
-            ribbon = new Mesh { name = "Stroke" };
-            rear = new Mesh { name = "Stroke behind the body" };
+            if (!homed && view) (cameraHome, homed) = (view.transform.position, true);
             for (int i = 0; i <= Steps; i++)
             {
                 float u = (float)i / Steps;
@@ -202,19 +234,26 @@ namespace Kage.CombatLab
             System.Array.Copy(triangles, 0, backHalf, 0, backHalf.Length);
             System.Array.Copy(triangles, backHalf.Length, frontHalf, 0, frontHalf.Length);
             // Kage sorts at 3 and the post at 2, so order 1 passes behind both.
-            backRim = Layer("Ink edge behind", rear, ink, 0);
-            backCore = Layer("Bloom core behind", rear, radiance, 1);
+            painted = new Stroke[strokes];
+            for (int i = 0; i < strokes; i++)
+            {
+                string label = i == 0 ? "" : " " + (i + 1);
+                var s = painted[i] = new Stroke { ribbon = new Mesh { name = "Stroke" }, rear = new Mesh { name = "Stroke behind the body" } };
+                s.backRim = Layer("Ink edge behind" + label, s.rear, ink, 0);
+                s.backCore = Layer("Bloom core behind" + label, s.rear, radiance, 1);
+                s.rim = Layer("Ink edge" + label, s.ribbon, ink, 10);
+                s.core = Layer("Bloom core" + label, s.ribbon, radiance, 11);
+                s.block.SetTexture("_Bristles", bristles);
+            }
+            live = painted[0];
             auraInk = Pool("Aura ink", ink, 0, Flat);
             auraGlow = Pool("Aura core", radiance, 1, Flat);
-            rim = Layer("Ink edge", ribbon, ink, 10);
-            core = Layer("Bloom core", ribbon, radiance, 11);
             puffs = Pool("Deck dust", ink, 12, Puff);
             inkFx = Pool("Splatter", ink, 12, Flat);
             glowFx = Pool("Sparks and flare", radiance, 13, Flat);
             ring = PierceRing();
             pierceRim = Layer("Pierce ink", ring, ink, 14);
             pierceCore = Layer("Pierce core", ring, radiance, 15);
-            stroke.SetTexture("_Bristles", bristles);
             pierce.SetTexture("_Bristles", bristles);
             pierce.SetFloat("_Shape", Ring);
             pierce.SetFloat("_Hold", .2f);
@@ -222,24 +261,44 @@ namespace Kage.CombatLab
             Clear();
         }
 
-        // Takes everything off the screen and lets the hitstop go.
-        void Clear()
+        /// <summary>Takes everything off the screen and lets the hitstop go.</summary>
+        public void Clear()
         {
+            if (inkFx == null) return;
             FreezeRemaining = charge = held = 0;
-            age = impactAge = pierceAge = punchAge = guardAge = 1;
+            impactAge = pierceAge = punchAge = guardAge = 1;
             hitFrame = -10;
             System.Array.Clear(motes, 0, motes.Length);
-            foreach (var layer in new[] { rim, core, backRim, backCore, pierceRim, pierceCore, inkFx.renderer,
+            foreach (var s in painted)
+            {
+                s.age = 1;
+                foreach (var layer in new[] { s.rim, s.core, s.backRim, s.backCore })
+                    if (layer) layer.enabled = false;
+            }
+            foreach (var layer in new[] { pierceRim, pierceCore, inkFx.renderer,
                          puffs.renderer, glowFx.renderer, auraInk.renderer, auraGlow.renderer })
                 if (layer) layer.enabled = false;
             if (view) view.transform.position = cameraHome;
             Unflash();
         }
 
+        /// <summary>
+        /// Draws everything at this world size of a unit of the first version (<see cref="SpriteClips.KageSize"/> in the Prototype).
+        /// A new size takes what is on screen away.
+        /// </summary>
+        public void Fit(float size)
+        {
+            if (Mathf.Abs(size - Size) < .001f) return;
+            Size = size;
+            if (inkFx == null) return;
+            Clear();
+            foreach (Transform layer in transform) layer.localScale = new Vector3(size, size, 1);
+        }
+
         // Switched off, nothing may hang on the screen or hold the fight.
         void OnDisable()
         {
-            if (inkFx != null) Clear();
+            Clear();
         }
 
         void Unflash()
@@ -253,8 +312,15 @@ namespace Kage.CombatLab
         {
             if (view && homed) view.transform.position = cameraHome;
             if (flash != null) Unflash();
-            foreach (var mesh in new[] { ribbon, rear, ring, inkFx?.mesh, puffs?.mesh, glowFx?.mesh, auraInk?.mesh, auraGlow?.mesh })
-                if (mesh) Destroy(mesh);
+            Free();
+        }
+
+        /// <summary>Lets the meshes go. Only needed where Unity doesn't call OnDestroy, in edit mode.</summary>
+        public void Free()
+        {
+            if (painted == null) return;
+            foreach (var s in painted) { Free(s.ribbon); Free(s.rear); }
+            foreach (var mesh in new[] { ring, inkFx.mesh, puffs.mesh, glowFx.mesh, auraInk.mesh, auraGlow.mesh }) Free(mesh);
         }
 
         // Unit ring seen nearly edge-on: thin along X, tall along Y.
@@ -502,7 +568,7 @@ namespace Kage.CombatLab
             return p > .02f && depth >= 0 && depth <= 1;
         }
 
-        /// <summary>Start a stroke. It replaces the live one.</summary>
+        /// <summary>Start a stroke. It becomes the live one, and with <see cref="strokes"/> at 1 it replaces it.</summary>
         public void Strike(in StrokeSpec world)
         {
             Ensure();
@@ -513,31 +579,40 @@ namespace Kage.CombatLab
             spec.contact /= Size;
             spec.pivot /= Size;
             spec.windup /= Size;
-            kind = spec.kind;
-            palette = spec.palette;
-            heading = Shape(spec, path);
+            live = painted[nextStroke];
+            nextStroke = (nextStroke + 1) % painted.Length;
+            live.kind = spec.kind;
+            live.palette = spec.palette;
+            live.heading = Shape(spec, live.path);
             Vector2 anchor = Pinned ? spec.tip : spec.body;
-            for (int i = 0; i < path.Length; i++) path[i] -= (Vector3)anchor;
-            bool spin = kind == StrokeKind.Spin;
-            Build(ribbon, spin ? frontHalf : triangles);
-            if (spin) Build(rear, backHalf);
-            backRim.enabled = backCore.enabled = spin;
-            life = Lives[(int)kind];
-            stroke.SetFloat("_Shape", (int)kind);
-            stroke.SetFloat("_Palette", (int)palette);
-            stroke.SetFloat("_Hold", Holds[(int)kind]);
-            stroke.SetFloat("_Life", life);
-            age = 0;
+            for (int i = 0; i < live.path.Length; i++) live.path[i] -= (Vector3)anchor;
+            bool spin = live.kind == StrokeKind.Spin;
+            Build(live.ribbon, spin ? frontHalf : triangles);
+            if (spin) Build(live.rear, backHalf);
+            live.life = Lives[(int)live.kind];
+            live.block.SetFloat("_Shape", (int)live.kind);
+            live.block.SetFloat("_Palette", (int)live.palette);
+            live.block.SetFloat("_Hold", Holds[(int)live.kind]);
+            live.block.SetFloat("_Life", live.life);
+            live.age = 0;
             Follow(anchor * Size, 0);
-            Paint();
-            if (kind == StrokeKind.Low) Skim(anchor, spec.facing);
+            live.Paint();
+            if (live.kind == StrokeKind.Low) Skim(anchor, spec.facing);
             if (Pinned) Wisps(spec.tip);
+        }
+
+        /// <summary>Paint the whole of the live stroke at once, for a blow whose hitstop holds it on screen.</summary>
+        public void Complete()
+        {
+            if (!StrokeVisible || live.age >= Wipe) return;
+            live.age = Wipe;
+            live.Paint();
         }
 
         void Build(Mesh mesh, int[] faces)
         {
             mesh.Clear();
-            mesh.vertices = path;
+            mesh.vertices = live.path;
             mesh.uv = uv;
             mesh.triangles = faces;
         }
@@ -548,22 +623,22 @@ namespace Kage.CombatLab
             for (int i = 0; i < 12; i++)
             {
                 float u = .12f + .84f * i / 11;
-                Vector2 low = (Vector2)path[2 * Mathf.RoundToInt(u * Steps) + 1] + anchor;
+                Vector2 low = (Vector2)live.path[2 * Mathf.RoundToInt(u * Steps) + 1] + anchor;
                 Vector2 feet = new(low.x, 0);
                 if (i % 2 == 0) Cloud(feet, facing, .5f, -u * Wipe);
                 Vector2 velocity = new(-facing * Rand(.6f, 3), Rand(.6f, 2.8f));
-                Spawn(Mote.Spark, low, velocity, Rand(.14f, .3f), Rand(.012f, .02f), 11, 2, Tint(palette), -u * Wipe);
+                Spawn(Mote.Spark, low, velocity, Rand(.14f, .3f), Rand(.012f, .02f), 11, 2, Tint(live.palette), -u * Wipe);
             }
         }
 
         // Ink that hangs on the thrust line after the spear has gone.
         void Wisps(Vector2 tip)
         {
-            Vector2 side = Vector2.Perpendicular(heading);
+            Vector2 side = Vector2.Perpendicular(live.heading);
             for (int i = 0; i < 9; i++)
             {
-                Vector2 at = tip - heading * Rand(.2f, 1.7f) + side * Rand(-.22f, .22f);
-                Spawn(Mote.Splat, at, heading * Rand(.2f, 1) + Vector2.up * Rand(-.1f, .5f),
+                Vector2 at = tip - live.heading * Rand(.2f, 1.7f) + side * Rand(-.22f, .22f);
+                Spawn(Mote.Splat, at, live.heading * Rand(.2f, 1) + Vector2.up * Rand(-.1f, .5f),
                     Rand(.26f, .44f), Rand(.018f, .034f), -.6f, 3, new Color(.004f, .002f, .006f, .9f), -.08f);
             }
         }
@@ -573,10 +648,10 @@ namespace Kage.CombatLab
         {
             Ensure();
             var turn = Quaternion.Euler(0, 0, degrees);
-            rim.transform.SetPositionAndRotation(anchor, turn);
-            core.transform.SetPositionAndRotation(anchor, turn);
-            backRim.transform.SetPositionAndRotation(anchor, turn);
-            backCore.transform.SetPositionAndRotation(anchor, turn);
+            live.rim.transform.SetPositionAndRotation(anchor, turn);
+            live.core.transform.SetPositionAndRotation(anchor, turn);
+            live.backRim.transform.SetPositionAndRotation(anchor, turn);
+            live.backCore.transform.SetPositionAndRotation(anchor, turn);
         }
 
         /// <summary>Does any painted part of the live stroke overlap the collider? at is the overlap nearest to near.</summary>
@@ -585,15 +660,15 @@ namespace Kage.CombatLab
             Ensure();
             at = default;
             if (!StrokeVisible) return false;
-            float drawn = whole ? 1 : age / Wipe, best = float.MaxValue;
+            float drawn = whole ? 1 : live.age / Wipe, best = float.MaxValue;
             for (int i = 0; i <= Steps && i <= drawn * Steps; i++)
             {
-                Vector2 a = core.transform.TransformPoint(path[2*i]), b = core.transform.TransformPoint(path[2*i+1]);
+                Vector2 a = live.core.transform.TransformPoint(live.path[2*i]), b = live.core.transform.TransformPoint(live.path[2*i+1]);
                 float u = (float)i / Steps;
                 for (int j = 0; j < 12; j++)
                 {
                     float v = .03f + .94f * j / 11;
-                    if (!Painted(kind, u, v)) continue;
+                    if (!Painted(live.kind, u, v)) continue;
                     Vector2 p = Vector2.Lerp(a, b, v);
                     float distance = (p - near).sqrMagnitude;
                     if (distance >= best || !other.OverlapPoint(p)) continue;
@@ -619,25 +694,25 @@ namespace Kage.CombatLab
             impactAge = 0;
             hitFrame = Time.frameCount;
             FreezeRemaining = .060f;
-            Punch(heading * .14f);
-            Color hot = Tint(palette), dark = new(.004f, .003f, .008f, 1);
+            Punch(live.heading * .14f);
+            Color hot = Tint(live.palette), dark = new(.004f, .003f, .008f, 1);
             for (int i = 0; i < 18; i++)
             {
-                Vector2 spray = (Spoke(Rand(0, 6.283f)) + heading * .8f).normalized;
-                Spawn(Mote.Spark, position, spray * Rand(3.5f, 11), Rand(.14f, .34f), Rand(.014f, .026f), 9, 6, hot);
+                Vector2 spray = (Spoke(Rand(0, 6.283f)) + live.heading * .8f).normalized;
+                Spawn(Mote.Spark, position, spray * Rand(3.5f, 11), Rand(.14f, .34f), Rand(.014f, .026f), 9, 6, hot, burst: true);
             }
             for (int i = 0; i < 16; i++)
             {
-                Vector2 spray = (Spoke(Rand(0, 6.283f)) + heading * .9f).normalized;
-                Spawn(Mote.Splat, position, spray * Rand(1.5f, 7), Rand(.2f, .4f), Rand(.022f, .055f), 8, 5, dark);
+                Vector2 spray = (Spoke(Rand(0, 6.283f)) + live.heading * .9f).normalized;
+                Spawn(Mote.Splat, position, spray * Rand(1.5f, 7), Rand(.2f, .4f), Rand(.022f, .055f), 8, 5, dark, burst: true);
             }
             if (Pinned)
             {
                 pierceAge = 0;
-                var turn = Quaternion.FromToRotation(Vector3.right, heading);
+                var turn = Quaternion.FromToRotation(Vector3.right, live.heading);
                 pierceRim.transform.SetPositionAndRotation(landed, turn);
                 pierceCore.transform.SetPositionAndRotation(landed, turn);
-                pierce.SetFloat("_Palette", (int)palette);
+                pierce.SetFloat("_Palette", (int)live.palette);
                 Pierce();
             }
             Flash();
@@ -655,7 +730,7 @@ namespace Kage.CombatLab
             Color metal = perfect ? new Color(3.4f, 2.1f, .35f) : new Color(2.8f, 2.3f, 1.4f);
             for (int i = 0; i < (perfect ? 24 : 13); i++)
                 Spawn(Mote.Spark, position, Spoke(aim + Rand(-1.25f, 1.25f)) * Rand(3, perfect ? 10 : 7.5f),
-                    Rand(.16f, .34f), Rand(.01f, .018f), 15, 4, metal);
+                    Rand(.16f, .34f), Rand(.01f, .018f), 15, 4, metal, burst: true);
             if (!perfect)
             {
                 FreezeRemaining = Mathf.Max(FreezeRemaining, stop);
@@ -701,10 +776,10 @@ namespace Kage.CombatLab
         }
 
         void Spawn(Mote type, Vector2 at, Vector2 velocity, float time, float size, float gravity, float drag,
-            Color color, float delay = 0)
+            Color color, float delay = 0, bool burst = false)
         {
             motes[nextMote] = new Particle { type = type, at = at, velocity = velocity, life = time, size = size,
-                gravity = gravity, drag = drag, color = color, age = delay };
+                gravity = gravity, drag = drag, color = color, age = delay, burst = burst };
             nextMote = (nextMote + 1) % MoteCount;
         }
 
@@ -715,30 +790,38 @@ namespace Kage.CombatLab
         }
 
         /// <summary>Advance everything by unscaled seconds. The controller calls it once per frame.</summary>
-        public void Advance(float dt)
+        public void Advance(float dt) => Advance(dt, dt);
+
+        /// <summary>
+        /// Advance the strokes and what they shed by <paramref name="dt"/>, and the impacts by <paramref name="real"/>, so a game that
+        /// stops its own clock on a hit holds the stroke while the impact plays.
+        /// </summary>
+        public void Advance(float dt, float real)
         {
             Ensure();
-            FreezeRemaining = Mathf.Max(0, FreezeRemaining - dt);
+            FreezeRemaining = Mathf.Max(0, FreezeRemaining - real);
             clock += dt;
-            if (age < life)
-            {
-                age += dt;
-                Paint();
-            }
+            if (dt > 0)
+                foreach (var s in painted)
+                    if (s.Visible)
+                    {
+                        s.age += dt;
+                        s.Paint();
+                    }
             if (pierceAge < PierceLife)
             {
-                pierceAge += dt;
+                pierceAge += real;
                 Pierce();
             }
             if (punchAge < PunchLife)
             {
-                punchAge += dt;
+                punchAge += real;
                 float swing = punchAge < PunchLife ? Mathf.Cos(punchAge * 52) * Mathf.Exp(-punchAge * 23) : 0;
-                view.transform.position = cameraHome + (Vector3)punch * swing;
+                if (view) view.transform.position = cameraHome + (Vector3)punch * swing;
             }
             if (Time.frameCount - hitFrame <= FlashFrames) Flash();
-            Particles(dt);
-            Flares(dt);
+            Particles(dt, real);
+            Flares(real);
             Aura(dt);
             inkFx.Upload();
             puffs.Upload();
@@ -747,21 +830,10 @@ namespace Kage.CombatLab
             auraGlow.Upload();
         }
 
-        void Paint()
-        {
-            rim.enabled = core.enabled = StrokeVisible;
-            backRim.enabled = backCore.enabled = StrokeVisible && kind == StrokeKind.Spin;
-            stroke.SetFloat("_Age", age);
-            rim.SetPropertyBlock(stroke);
-            core.SetPropertyBlock(stroke);
-            backRim.SetPropertyBlock(stroke);
-            backCore.SetPropertyBlock(stroke);
-        }
-
         void Pierce()
         {
             pierceRim.enabled = pierceCore.enabled = pierceAge < PierceLife;
-            pierce.SetFloat("_Age", Wipe + pierceAge); // The ring lands complete.
+            pierce.SetFloat(AgeId, Wipe + pierceAge); // The ring lands complete.
             pierceRim.SetPropertyBlock(pierce);
             pierceCore.SetPropertyBlock(pierce);
             float size = Size * (.3f + .52f * (1 - Mathf.Exp(-16 * pierceAge)));
@@ -783,12 +855,13 @@ namespace Kage.CombatLab
             target.SetPropertyBlock(flash);
         }
 
-        void Particles(float dt)
+        void Particles(float world, float real)
         {
             for (int i = 0; i < MoteCount; i++)
             {
                 ref Particle m = ref motes[i];
                 if (m.type == Mote.None) continue;
+                float dt = m.burst ? real : world;
                 m.age += dt;
                 if (m.age >= m.life) { m.type = Mote.None; continue; }
                 if (m.age < 0) continue;
@@ -849,8 +922,8 @@ namespace Kage.CombatLab
             if (impactAge < HitLife)
             {
                 float left = 1 - impactAge / HitLife;
-                Flare(contact, heading, .8f * (.3f + .7f * left), .045f * left, Edge(palette, 1),
-                    Color.Lerp(Tint(palette), new Color(3, 3, 3), .7f));
+                Flare(contact, live.heading, .8f * (.3f + .7f * left), .045f * left, Edge(live.palette, 1),
+                    Color.Lerp(Tint(live.palette), new Color(3, 3, 3), .7f));
                 impactAge += dt;
             }
             if (guardAge < GuardLife)

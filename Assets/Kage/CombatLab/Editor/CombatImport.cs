@@ -14,7 +14,7 @@ namespace Kage.CombatLab.Editor
             if (!assetPath.StartsWith(Art)) return;
             var importer = (TextureImporter)assetImporter;
             string id = Path.GetFileNameWithoutExtension(assetPath);
-            bool mask = id == "Crescent" || id == "Bristles";
+            bool mask = id == "Crescent";
             importer.maxTextureSize = 8192;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             // The stage and post shrink about two times on screen. Mips keep their ink edges smooth.

@@ -35,7 +35,7 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 - `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 28 clips: source FBX, exposures, blade angles, strikes and cancel frames.
 - `look.py` is shading, ink contour and weapons. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
 - `render.py` drives Blender. `pack.py` checks the frames, draws contact strips and writes the Unity sheets.
-- `textures.py` rebuilds the arena, dummy, shadow and stroke masks.
+- `textures.py` rebuilds the arena, dummy, shadow and stroke masks. The strokes themselves are the game's too: `InkImpact.cs` and `StrokeSpec.cs` in `Assets/Kage/Scripts/VFX/Ink`, and their shaders, materials and bristles in `Assets/Kage/Resources/Kage/Ink`. After changing one, look at both: `PrototypeInkRender` and `KageInkReviewRender` take the same moments.
 
 ## Permanent rule for Act I and II — 3/4 from side-view reference
 
