@@ -102,6 +102,7 @@ namespace Kage
             var kocho = Def(KochoId, Kocho(scale), roleWindupBaked: true);
             // one evasion at a time (CharacterDef.evadeLimit)
             kocho.when = (self, kage) => Chased(self, kage) && self.input is not AIInputSource { MayEvade: false };
+            kocho.weight = 4f;     // he seldom chases her: when he does, this is her answer
             AbilityCatalog.Register(kocho);
             AbilityCatalog.Register(Def(SmokeBombId, SmokeBomb()));
 

@@ -158,7 +158,7 @@ namespace Kage.Tests
             Assert.Less(_her.health, health, "caught on her heels");
         }
 
-        /// <summary>However hard he presses, she never steps out of two attacks in a row: between two evasions she strikes, or is hit.</summary>
+        /// <summary>However hard he presses, and in half of the fights he presses less, she never steps out of two attacks in a row: between two evasions she strikes, or is hit.</summary>
         [TestCase(0)]
         [TestCase(1)]
         public void SheEvadesOnce_ThenStrikesOrStands(int phase)
@@ -167,7 +167,7 @@ namespace Kage.Tests
             for (int seed = 0; seed < 6; seed++)
             {
                 var press = new ScriptedInput();
-                for (int i = 0; i < 40; i++) press.Add(14, fwd: 1).Add(18, fwd: 1, buttons: i % 3 == 0 ? "S" : "P").Add(14, buttons: "P");
+                for (int i = 0; i < 60; i++) press.Add(14, fwd: 1).Add(18, fwd: 1, buttons: i % 3 == 0 ? "S" : "P").Add(seed % 2 == 0 ? 14 : 60, buttons: "P");
                 Fight(1.6f, new AIInputSource { level = .9f }, press, seed, phase);
                 MoveDef last = null;
                 int at = 0, row = 0;
@@ -187,7 +187,7 @@ namespace Kage.Tests
                     at = _her.moveFrame;
                 }
             }
-            Debug.Log($"[Hisame] phase {phase + 1}: {evasions / 3f:0.0} evasions a minute under constant pressure");
+            Debug.Log($"[Hisame] phase {phase + 1}: {evasions / 3f:0.0} evasions a minute under pressure");
             Assert.GreaterOrEqual(evasions, 9, "she does evade");
             Assert.AreEqual(1, worst, "in a row");
         }

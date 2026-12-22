@@ -267,7 +267,7 @@ namespace Kage
                 new AttackPattern("punish knee", t.opening, new PatternStep(Btn.K, gate: PatternGate.Recovering), new PatternStep(Btn.K, -1, wait: 0)),
                 new AttackPattern("punish turn", t.opening, new PatternStep(Btn.K, 1, gate: PatternGate.Recovering)),
                 new AttackPattern("punish slide", OpeningFar, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
-                new AttackPattern("wake", t.wake, new PatternStep(Btn.S, gate: PatternGate.Down)),
+                new AttackPattern("wake", t.wake, new PatternStep(Btn.S, gate: PatternGate.Down), new PatternStep(Btn.K, -1, wait: 0)),
                 new AttackPattern("wake turn", t.wake, new PatternStep(Btn.K, 1, gate: PatternGate.Down)),
                 new AttackPattern("wake shutter", WakeShutter, new PatternStep(Btn.P, -1, gate: PatternGate.Down)),
             }
@@ -297,7 +297,7 @@ namespace Kage
 
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
         static readonly AiTuning.PatternBand Patter = new(3f, 1.3f, 55), Leaves = new(3f, 1.4f, 60), Knock = new(2f, 1.6f, 80), Umbrella = new(2f, 1.35f, 90),
-            Shutters = new(1.6f, 1.45f, 110), Ebb = new(4f, 1.45f, 110), TouchAndGo = new(3f, 1.4f, 70), Under = new(1.5f, 1.6f, 90),
+            Shutters = new(1.6f, 1.45f, 110), Ebb = new(4f, 1.45f, 110), TouchAndGo = new(5f, 1.4f, 50), Under = new(1.5f, 1.6f, 90),
             Squall = new(3f, 1.3f, 55), Cloudburst = new(4f, 1.4f, 65), Gutter = new(2f, 1.35f, 95), RoofGutter = new(2f, 1.45f, 110),
             KnockOn = new(2f, 1.6f, 80), EbbFlood = new(4f, 1.45f, 100), OpeningFar = new(1f, 4f, 45), WakeShutter = new(0.7f, 2f, 90);
     }
