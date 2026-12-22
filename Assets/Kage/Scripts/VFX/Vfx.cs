@@ -131,7 +131,7 @@ namespace Kage
         {
             // while capturing (review renders, recordings) unscaled effects follow the capture clock, so a frame is a frame; 0 in play
             float dt = Time.deltaTime, ud = Time.captureDeltaTime > 0f ? Time.captureDeltaTime : Time.unscaledDeltaTime;
-            TickSky(ud);           // a rage art's sky behind the fighters (Vfx.RageArts.cs)
+            TickSky();             // an impact frame's tint behind the fighters (Vfx.WeaponStyles.cs)
             for (int i = _live.Count - 1; i >= 0; i--)
             {
                 var f = _live[i];
@@ -627,9 +627,9 @@ namespace Kage
     public class MotionTrail : SampledTrail
     {
         Color _main, _core;
-        RageArtLook _weaponLook;
+        WeaponLook _weaponLook;
 
-        public void SetWeaponLook(RageArtLook look, Color main, Color core)
+        public void SetWeaponLook(WeaponLook look, Color main, Color core)
         {
             _weaponLook = look;
             _main = look?.col ?? main;
@@ -657,7 +657,7 @@ namespace Kage
         {
             var hot = ribs[^1];
             foreach (var ribbon in ribs) ribbon.Break();
-            if (_weaponLook == RageArtLook.Sun)
+            if (_weaponLook == WeaponLook.Sun)
             {
                 // Leave the centre of the wheel open. Taper both ends so a reversal never leaves a square cap.
                 foreach (var s in sections)
@@ -688,19 +688,19 @@ namespace Kage
                 }
                 Color inner = _main.WithA((_blade ? 0.12f : 0.2f) * k);
                 Color outer = Color.Lerp(_main, _core, k * k * k * k).WithA((_blade ? 0.85f : 0.6f) * Mathf.Sqrt(k));
-                float innerEdge = _weaponLook == RageArtLook.Earth ? 0.48f : _weaponLook == RageArtLook.Reaper ? 0.58f : 0f;
+                float innerEdge = _weaponLook == WeaponLook.Earth ? 0.48f : _weaponLook == WeaponLook.Reaper ? 0.58f : 0f;
                 hot.Add(Vector2.Lerp(s.a, s.b, innerEdge), s.b, inner, outer);
             }
             if (_weaponLook == null) return;
             // Light trails break into detached hairlines behind the kama, squared facets behind the maul.
-            int rails = _weaponLook == RageArtLook.Reaper ? 2 : 1;
+            int rails = _weaponLook == WeaponLook.Reaper ? 2 : 1;
             for (int rail = 0; rail < rails; rail++)
             {
                 hot.Break();
                 foreach (var s in sections)
                 {
                     float k = 1f - s.age;
-                    bool maul = _weaponLook == RageArtLook.Earth;
+                    bool maul = _weaponLook == WeaponLook.Earth;
                     float along = maul ? 0.34f + 0.06f*Mathf.Floor(s.along*5f) : 0.22f + 0.18f*rail;
                     Color line = (maul ? _main : _core).WithA(k * 0.64f);
                     hot.Add(Vector2.Lerp(s.a,s.b,along), Vector2.Lerp(s.a,s.b,along + (maul ? 0.035f : 0.018f)), line, line);

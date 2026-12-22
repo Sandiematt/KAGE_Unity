@@ -35,7 +35,7 @@ namespace Kage
                 StrikeVector.Upward => 1f, StrikeVector.HighOverhead => -1f, _ => 0.08f }).normalized;
             if (ReaperBlade)
             {
-                var l = RageArtLook.Reaper;
+                var l = WeaponLook.Reaper;
                 if (w.chainWhip)
                     Vfx.I.EclipseSeal(at, 0.42f * size, facing, 0.21f, 2);
                 else
@@ -46,7 +46,7 @@ namespace Kage
             else
             {
                 Vfx.I.AnvilWake(at, dir, size);
-                if (final || LegendaryHeavy(w)) Vfx.I.Ghost(rig, RageArtLook.Earth.col.WithA(0.2f), 0.15f, -dir * 0.08f);
+                if (final || LegendaryHeavy(w)) Vfx.I.Ghost(rig, WeaponLook.Earth.col.WithA(0.2f), 0.15f, -dir * 0.08f);
             }
         }
 
@@ -59,12 +59,12 @@ namespace Kage
                 Vfx.I?.EclipseSeal(info.contact, size * 0.71f, facing, final ? 0.46f : 0.29f);
                 if (final || info.crit)
                     Vfx.I?.ArtLine(info.contact - dir * size, info.contact + dir * size,
-                        RageArtLook.Reaper.col, RageArtLook.Reaper.hot, 0.28f, 0.045f);
+                        WeaponLook.Reaper.col, WeaponLook.Reaper.hot, 0.28f, 0.045f);
             }
             else
             {
                 Vfx.I?.BasaltFracture(info.contact, dir, size, final ? 9 : 5, final ? 0.48f : 0.32f);
-                Vfx.I?.Star(info.contact, size * 0.46f, RageArtLook.Earth.hot, RageArtLook.Earth.col);
+                Vfx.I?.Star(info.contact, size * 0.46f, WeaponLook.Earth.hot, WeaponLook.Earth.col);
             }
             Vfx.I?.PrismSparks(info.contact, final || info.crit ? 5 : 2, size * 0.65f);
         }

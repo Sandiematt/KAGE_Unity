@@ -80,7 +80,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_plain_starter_carries_no_trait_and_the_basic_art()
+        public void The_plain_starter_carries_no_trait()
         {
             var plain = WeaponStyles.Of("mumei");
             Assert.IsNotNull(plain);
@@ -89,7 +89,7 @@ namespace Kage.Tests
             Assert.AreEqual(1f, plain.moveMul);
             Assert.AreEqual(1f, plain.damageMul);
             Assert.IsNull(plain.buildMoves);
-            Assert.AreEqual(Fighter.Mikazuki, plain.rageArt);
+            Assert.IsNull(plain.look);
             Assert.IsFalse(plain.legendary);
         }
 

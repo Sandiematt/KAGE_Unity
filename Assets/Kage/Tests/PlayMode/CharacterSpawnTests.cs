@@ -38,7 +38,7 @@ namespace Kage.Tests
             Assert.AreEqual(100f, f.Kage.health);
             Assert.AreEqual(1f, f.Kage.Mass);
             Assert.AreEqual(Vector3.one, f.Kage.transform.localScale);
-            Assert.IsTrue(f.Kage.Has(CharacterFlags.CanRageArt));
+            Assert.IsTrue(f.Kage.Has(CharacterFlags.CanThrowKunai));
             Assert.IsTrue(f.Kage.isPlayer);
         }
 
@@ -50,7 +50,7 @@ namespace Kage.Tests
             Assert.AreEqual(100f, f.Ronin.maxHealth);
             Assert.AreEqual(new Vector3(1.04f, 1.04f, 1f), f.Ronin.transform.localScale);
             Assert.AreEqual(Palette.Amber, f.Ronin.fxMain);
-            Assert.IsFalse(f.Ronin.Has(CharacterFlags.CanRageArt));
+            Assert.IsFalse(f.Ronin.Has(CharacterFlags.CanThrowKunai));
             Assert.IsFalse(f.Ronin.isPlayer);
         }
 
@@ -103,21 +103,20 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheRageArtNeedsTheCanRageArtFlag()
+        public void ThrowingAKunaiNeedsTheCanThrowKunaiFlag()
         {
-            bool RageArt(bool addFlag)
+            bool Throws(bool addFlag)
             {
                 using var f = new HeadlessFight(KageMoveScenarios.Seed, Foe.Scripted, kageX: -0.6f, roninX: 0.6f);
-                f.Ronin.meter = 100f;
-                if (addFlag) f.Ronin.Flags |= CharacterFlags.CanRageArt;   // as a boss phase would
+                if (addFlag) f.Ronin.Flags |= CharacterFlags.CanThrowKunai;   // as a boss phase would
                 f.KageInput.Add(600);
                 f.RoninInput.Add(1, dy: -1, buttons: "X").Add(600);
                 f.Run(20);
-                return f.Events(CombatEventType.RageArt).Any(e => e.Source == f.Ronin);
+                return f.Events(CombatEventType.MoveStarted).Any(e => e.Source == f.Ronin && e.MoveId == "kunai");
             }
 
-            Assert.IsFalse(RageArt(false), "the Ronin has no rage art");
-            Assert.IsTrue(RageArt(true), "a flag added at run time gives him one");
+            Assert.IsFalse(Throws(false), "the Ronin has no kunai");
+            Assert.IsTrue(Throws(true), "a flag added at run time gives him them");
         }
     }
 }

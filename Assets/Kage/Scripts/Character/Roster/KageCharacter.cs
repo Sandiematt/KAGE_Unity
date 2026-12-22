@@ -44,7 +44,7 @@ namespace Kage
                 weaponId = weapon,
                 weaponLevel = weaponLevel,
                 aiProfile = null,
-                flags = CharacterFlags.CanRageArt | CharacterFlags.CanThrowKunai,
+                flags = CharacterFlags.CanThrowKunai,
             };
         }
 

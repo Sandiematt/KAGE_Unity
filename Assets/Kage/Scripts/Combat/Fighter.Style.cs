@@ -14,7 +14,7 @@ namespace Kage
     /// after it, <see cref="StyleAfterHit"/> (momentum, hook marks, the cleaver's guard crush).</item>
     /// <item><b>Defence</b>: a guard or a parry opens the riposte (<see cref="NoteDefended"/>, <see cref="TryRiposte"/>); the cleaver's
     /// swings are armoured (<see cref="StyleArmoured"/>, read by the armour check).</item>
-    /// <item><b>The scabbard</b>: Shizuka's sheathed frames (<see cref="MoveDef.sheathFrom"/>, a rage art's) and the silent cuts they leave.</item>
+    /// <item><b>The scabbard</b>: Shizuka's sheathed frames (<see cref="MoveDef.sheathFrom"/>) and the silent cuts they leave.</item>
     /// </list>
     /// </summary>
     public partial class Fighter
@@ -52,17 +52,12 @@ namespace Kage
         /// <summary>Silent cuts waiting to open (their owner's frames).</summary>
         public int PendingSilentCuts => _echoes.Count;
 
-        // ---- the scabbard ----
-        /// <summary>A rage art holds the blade in its scabbard (Silent Moon).</summary>
-        bool _artSheathed;
-
         void ResetStyleState()
         {
             _tempo = 0f; _tempoIdle = 0;
             _riposteLeft = 0;
             _hookLeft = 0; _hookBy = null;
             _echoes.Clear();
-            _artSheathed = false;
             if (rig != null && rig.Sheathed) rig.SetSheathed(false);
         }
 
@@ -187,8 +182,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// After a blow of this fighter's move resolved: momentum, the hook mark, the guard crush. Only a melee window counts (a rage art's
-        /// blow, a projectile's and a hazard's don't).
+        /// After a blow of this fighter's move resolved: momentum, the hook mark, the guard crush. Only a melee window counts (a projectile's
+        /// blow and a hazard's don't).
         /// </summary>
         void StyleAfterHit(IHittable t, in HitInfo info, HitResult res)
         {
@@ -284,10 +279,10 @@ namespace Kage
         // =====================================================================================
         //  THE SCABBARD AND THE SILENT CUT (Shizuka)
         // =====================================================================================
-        /// <summary>Shows the blade in its scabbard while the move or a rage art holds it there; queues the silent cuts as the blade clicks home.</summary>
+        /// <summary>Shows the blade in its scabbard while the move holds it there; queues the silent cuts as the blade clicks home.</summary>
         void SheathStep()
         {
-            bool want = _artSheathed || (state == FState.Attack && move != null && move.Sheathed(moveFrame));
+            bool want = state == FState.Attack && move != null && move.Sheathed(moveFrame);
             if (rig != null && rig.Sheathed != want) rig.SetSheathed(want);
             if (state != FState.Attack || move == null || Style.echoes == null) return;
             foreach (var e in Style.echoes)

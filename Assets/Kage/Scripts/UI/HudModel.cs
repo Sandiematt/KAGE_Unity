@@ -20,10 +20,6 @@ namespace Kage
         /// <summary>1 when the panel was just hit, falling to 0 over <see cref="FightHudModel.HurtSeconds"/> (the JS hurt shake).</summary>
         public float Hurt;
         public float RageFill;
-        public bool RageReady;
-        /// <summary>How many times Rage has become ready, and the pop of the last one (1 falling to 0).</summary>
-        public int RageReadyCount;
-        public float RageReadyPop;
         public bool KunaiShown;
         public int Kunai;
         public float Posture;
@@ -90,7 +86,7 @@ namespace Kage
     /// </summary>
     public sealed class FightHudModel
     {
-        public const float HurtSeconds = 0.32f, BumpSeconds = 0.22f, ReadyPopSeconds = 0.4f, GlitchSeconds = 0.7f, WavePulseSeconds = 1f, ComboFadePerSecond = 4f, TimingPulseSeconds = 0.55f;
+        public const float HurtSeconds = 0.32f, BumpSeconds = 0.22f, GlitchSeconds = 0.7f, WavePulseSeconds = 1f, ComboFadePerSecond = 4f, TimingPulseSeconds = 0.55f;
         const float Low = 0.25f;
 
         public HudLayout Layout { get; private set; }
@@ -100,8 +96,6 @@ namespace Kage
         public readonly HudRoadView Road = new();
         public readonly HudComboView Combo = new();
         public readonly HudCalloutQueue Callouts = new();
-        /// <summary>The cue over a boss that would take the rage art now (HudRageCue.cs).</summary>
-        public readonly HudRageCueView RageCue = new();
         /// <summary>The popup of the fight line a foe is saying (HudFightLine.cs, SAN-140).</summary>
         public readonly HudFightLineView FightLine = new();
         readonly List<HudMiniBar> _mini = new();
@@ -115,7 +109,7 @@ namespace Kage
         readonly HudTrail _pTrail = new(), _fTrail = new(), _bTrail = new();
         HudBossInfo _boss;
         string _foeId;
-        bool _started, _wasReady;
+        bool _started;
 
         /// <summary>Shows the boss bar for this boss in a <see cref="HudLayout.Boss"/> fight. Its <see cref="HudBossInfo.Id"/> is the boss fighter's id (what its events carry).</summary>
         public void BindBoss(HudBossInfo info)
@@ -149,7 +143,6 @@ namespace Kage
             Player.Hurt = Foe.Hurt = Boss.Hurt = Boss.PhaseGlitch = Player.TimingPulse = 0f;
             Player.TimingState = HudTimingState.Ready;
             Callouts.Clear();
-            RageCue.Reset();
             FightLine.Reset();
             if (_boss != null) SetPhase(0);
         }
@@ -195,8 +188,7 @@ namespace Kage
                     {
                         bool hasPos = e.Contact != Vector2.zero;
                         if (e.TargetId == Player.Id) Callouts.Push(CombatCalloutKind.Counter, e.Contact, hasPos);
-                        else if (e.SourceId == Player.Id)       // a boss turning his rage art aside says so (Fighter.RageArtCounter.cs)
-                            Callouts.Push(Fighter.IsRageArtId(e.MoveId) ? CombatCalloutKind.RageCountered : CombatCalloutKind.Countered, e.Contact, hasPos);
+                        else if (e.SourceId == Player.Id) Callouts.Push(CombatCalloutKind.Countered, e.Contact, hasPos);
                     }
                     break;
                 case CombatEventType.Clashed:
@@ -284,7 +276,6 @@ namespace Kage
             UpdateRoad(f);
             UpdateCombo(f.Player.Combo, dt);
             Callouts.Tick(dt);
-            RageCue.Step(dt, f.RageCue);
             FightLine.Step(dt, f.Speaker);
 
             _mini.Clear();
@@ -297,7 +288,6 @@ namespace Kage
             Foe.Hurt = Mathf.Max(0f, Foe.Hurt - dt / HurtSeconds);
             Boss.Hurt = Mathf.Max(0f, Boss.Hurt - dt / HurtSeconds);
             Boss.PhaseGlitch = Mathf.Max(0f, Boss.PhaseGlitch - dt / GlitchSeconds);
-            Player.RageReadyPop = Mathf.Max(0f, Player.RageReadyPop - dt / ReadyPopSeconds);
             Player.TimingPulse = Mathf.Max(0f, Player.TimingPulse - dt / TimingPulseSeconds);
             Road.WavePulse = Mathf.Max(0f, Road.WavePulse - dt / WavePulseSeconds);
             Combo.Bump = Mathf.Max(0f, Combo.Bump - dt / BumpSeconds);
@@ -325,10 +315,6 @@ namespace Kage
             v.PostureBroken = s.GuardBroken;
             if (!isPlayer) return;
             v.RageFill = Mathf.Clamp01(s.Rage / 100f);
-            bool ready = s.CanRageArt && s.Rage >= 100f;
-            if (ready && !_wasReady) { v.RageReadyCount++; v.RageReadyPop = 1f; KageAudio.PlayUi("hud_rage_ready"); }
-            _wasReady = ready;
-            v.RageReady = ready;
             v.KunaiShown = s.HasKunai;
             v.Kunai = s.Kunai;
             v.TimingState = v.TimingPulse > 0f ? HudTimingState.Perfect : s.InTimingWindow ? HudTimingState.Window : HudTimingState.Ready;

@@ -27,7 +27,6 @@ namespace Kage
                 MaxHealth = f.maxHealth,
                 HealthScale = HealthScale,
                 Rage = f.meter,
-                CanRageArt = f.Has(CharacterFlags.CanRageArt),
                 HasKunai = f.Has(CharacterFlags.CanThrowKunai),
                 Kunai = f.KunaiCount,
                 Posture = f.PostureFill,
@@ -83,29 +82,6 @@ namespace Kage
             }
         }
 
-        /// <summary>
-        /// The rage art's opening (Fighter.RageArtCounter.cs): on while <paramref name="kage"/> has a full Rage bar and can act or is finishing a
-        /// move, and his target is a sub-boss or the boss that would take the art now; at the point over its head. Off for a foe that takes the art
-        /// anywhere (it needs no cue) and during the art itself.
-        /// </summary>
-        public static HudRageCue RageCue(Fighter kage)
-        {
-            if (kage == null || !kage.Has(CharacterFlags.CanRageArt) || kage.meter < 100f || kage.health <= 0f || !kage.Grounded) return default;
-            var t = kage.opponent;
-            if (t == null || !t.isActiveAndEnabled || t.health <= 0f) return default;
-            if (t.CastingPetalRain)
-            {
-                if (!kage.RageArtReady) return default;
-            }
-            else
-            {
-                if (!t.CountersRageArts || !t.OpenToRageArt(kage)) return default;
-                if (kage.state is FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory) return default;
-            }
-            float scale = t.Character != null ? t.Character.bodyScale : 1f;
-            return new HudRageCue { On = true, World = t.Pos + Vector2.up * (2.2f * scale) };
-        }
-
         public static int PetalRainFrame(Fighter kage)
         {
             if (kage == null || kage.health <= 0f) return -1;
@@ -114,8 +90,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// The point over <paramref name="speaker"/>'s head that a fight line's popup points at (SAN-140): above the head bone, clear of the
-        /// rage art's cue; off for no fighter or one that is gone.
+        /// The point over <paramref name="speaker"/>'s head that a fight line's popup points at (SAN-140): above the head bone;
+        /// off for no fighter or one that is gone.
         /// </summary>
         public static HudSpeakerAnchor FightLineAnchor(Fighter speaker)
         {

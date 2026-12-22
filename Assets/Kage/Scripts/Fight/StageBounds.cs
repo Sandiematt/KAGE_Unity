@@ -5,7 +5,7 @@ namespace Kage
     /// <summary>
     /// The left and right limit of the floor in a fight (SAN-89), in metres. The dev arena and the duel keep the default of
     /// ±<see cref="DefaultHalf"/>; a stretch session moves it as gates close and open (the road, an encounter's arena). Fighters
-    /// clamp to it (<c>Fighter.ClampStage</c>), and so does what they do with it (teleports, rage arts).
+    /// clamp to it (<c>Fighter.ClampStage</c>), and so does what they do with it (teleports).
     /// </summary>
     public sealed class StageBounds
     {

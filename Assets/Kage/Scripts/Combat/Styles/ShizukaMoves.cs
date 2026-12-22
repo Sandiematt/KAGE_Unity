@@ -102,7 +102,7 @@ namespace Kage
 
         /// <summary>
         /// The Iai Counter (JS <c>szc</c>): the fastest draw in the Armory, straight out of a guard or a parry (the blow lands on frame
-        /// 2), sheathed again at once; it leaves a small silent cut. Shared by every Shizuka (a static move, like the rage arts' tracks).
+        /// 2), sheathed again at once; it leaves a small silent cut. Shared by every Shizuka (a static move).
         /// </summary>
         public static readonly MoveDef Counter = new MoveDef(CounterId, "Iai Counter", 32)
             .Key(2, Sheathed(P().Hip(0.02f, -0.18f, -8f).Chest(-16f).Head(10f).Feet(0.3f, -0.27f)).HandF(0.22f, 0.9f).Blade(-150f), Ease.InQuad)

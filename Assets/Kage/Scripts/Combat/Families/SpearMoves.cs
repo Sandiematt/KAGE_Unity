@@ -37,7 +37,6 @@ namespace Kage
             build = sets => Build((KatanaMoves)sets.Get(WeaponFamilies.Katana)),
             grip = GripPose.Polearm,
             bladeLength = BladeLength,
-            rageArt = Fighter.ThousandShadows,
             visual = new SpearVisual(),
         };
 

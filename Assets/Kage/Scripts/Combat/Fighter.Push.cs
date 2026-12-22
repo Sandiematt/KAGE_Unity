@@ -13,7 +13,7 @@ namespace Kage
     /// <item>A fighter <see cref="PushClearance"/> or more above another passes over it.</item>
     /// <item>The push moves fighters by position: a fighter's own horizontal speed survives the contact
     /// (<see cref="SettlePush"/>), so walking into an idle fighter pushes it at half the walking speed.</item>
-    /// <item>During pass-through frames, and while down, thrown, KO or in the rage art, the box sits on
+    /// <item>During pass-through frames, and while down, thrown or KO, the box sits on
     /// the PushPassThrough layer, which touches nothing.</item>
     /// </list>
     /// Under the legacy switch the box is off and the fight loop's old manual push runs instead.

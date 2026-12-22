@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// The equipped weapon (ADR-0006): its family (move set, grip, blade, rage art, drawing), its level's combat
+    /// The equipped weapon (ADR-0006): its family (move set, grip, blade, drawing), its level's combat
     /// multipliers, and the attack playback rate they give with the character's move rate.
     /// </summary>
     public partial class Fighter
@@ -200,12 +200,7 @@ namespace Kage
             SetBlade();
             _strikeReach.Clear();
             fam.visual?.Attach(rig, weaponId);
-            if (_trailBlade is MotionTrail bladeTrail)
-            {
-                RageArtLook look = Style?.legendary == true || Style?.rageArt == Tenrin
-                    ? RageArtLook.Of(Style.rageArt) : null;
-                bladeTrail.SetWeaponLook(look, fxMain, fxCore);
-            }
+            if (_trailBlade is MotionTrail bladeTrail) bladeTrail.SetWeaponLook(Style?.look, fxMain, fxCore);
             if (SwordBroken) rig.SetSwordVisible(false);
         }
 

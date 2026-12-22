@@ -16,7 +16,7 @@ namespace Kage
     /// Runs on unscaled time so it stays smooth through hit-stop and slow motion.
     /// <para>It frames either <see cref="targets"/> (the duel) or, after <see cref="Frame"/>, a group fight (SAN-83): the
     /// focus fighter (Kage) and the foes engaged on him (<see cref="EngagementManager"/>), each frame, zooming out up to
-    /// <see cref="groupMaxSize"/>. Waiting foes are not framed. The override fields win over both (rage arts, SAN-82).</para>
+    /// <see cref="groupMaxSize"/>. Waiting foes are not framed. The override fields win over both.</para>
     /// </summary>
     [DefaultExecutionOrder(200)]
     public class CameraRig : MonoBehaviour

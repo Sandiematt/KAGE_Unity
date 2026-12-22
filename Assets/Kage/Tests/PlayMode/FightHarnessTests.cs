@@ -141,23 +141,5 @@ namespace Kage.Tests
             var kageMoves = f.Events(CombatEventType.MoveStarted).Where(e => e.SourceId == "kage").Select(e => e.MoveId).ToList();
             CollectionAssert.AreEqual(new[] { "counterStance", "counterSlash" }, kageMoves);
         }
-
-        [Test]
-        public void ThousandShadowsPublishesRageArtThenItsCuts()
-        {
-            // Thousand Shadows is every family's rage art but the katana's (SAN-82): a Kage with bare hands plays it
-            var f = _fight = new HeadlessFight(61, Foe.Scripted, -0.6f, 0.6f, 100f, kageDef: SpearFamilyFightTests.KageWith("fists"));
-            f.RoninInput.Add(400);
-            f.KageInput.Add(1, dy: -1, buttons: "X");
-            f.Run(140);
-
-            var rage = f.Events(CombatEventType.RageArt).Single();
-            Assert.AreEqual("kage", rage.SourceId);
-            Assert.AreEqual(Fighter.ThousandShadows, rage.MoveId);
-            var cuts = f.Events(CombatEventType.Hit).Where(e => e.MoveId == Fighter.ThousandShadows).ToList();
-            Assert.AreEqual(6, cuts.Count, "five cuts and the final blow");
-            Assert.IsTrue(cuts.All(e => e.Frame > rage.Frame));
-            Assert.AreEqual(4f * 5 + 14f, cuts.Sum(e => e.Damage));
-        }
     }
 }

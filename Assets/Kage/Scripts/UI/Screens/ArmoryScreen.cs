@@ -304,7 +304,7 @@ namespace Kage
             return v.Stats.Length * 34f + (v.Stats.Length - 1) * 14f;
         }
 
-        // the gold perks / rage-art box and the red locked box
+        // the gold perks box and the red locked box
         float Box(Transform p, float x, float y, float w, ArmoryBox b, float pad, bool compact = false)
         {
             float icon = compact ? 36f : 40f, titleH = compact ? 18f : 22f, lineH = compact ? 19f : 21f, gap = compact ? 2f : 4f;
@@ -321,7 +321,7 @@ namespace Kage
             Ui.Frame(p, x, y, w, h, 1f, edge);
             var ic = Ui.Node(p, "Icon", x + pad, y + pad, icon, icon);
             Ui.Box(ic, 0, 0, icon, icon, b.Warn ? Ui.Acc : Ui.Gold);
-            string glyph = b.Warn ? "鎖" : b.Title.StartsWith("RAGE") ? "怒" : "護";
+            string glyph = b.Warn ? "鎖" : "護";
             Ui.Label(ic, glyph, UiFont.Mincho, compact ? 20 : 22, b.Warn ? Ui.Bone : Ui.InkOnGold, 0, 0, icon, icon, TextAnchor.MiddleCenter);
             return h;
         }

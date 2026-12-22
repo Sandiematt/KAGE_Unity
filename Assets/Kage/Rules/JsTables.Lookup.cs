@@ -39,7 +39,7 @@ namespace Kage.Rules
         /// <summary>
         /// Unity adds Yari, the golden glaive, and Mumei, the plain
         /// starting katana (owner, 2026-11-23: "a basic katana with no design as the common and starting weapon"). It is a Kagetsu
-        /// with the same base stats and the basic rage art. Yari keeps the original ID for saved loadouts.
+        /// with the same base stats. Yari keeps the original ID for saved loadouts.
         /// </summary>
         public static readonly JsWeapon[] UnityWeapons =
         {

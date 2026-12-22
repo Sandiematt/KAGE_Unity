@@ -105,7 +105,7 @@ namespace Kage
                 .Hit(17, 23, Edge, 14, HitLevel.Overhead, new(3.4f, 2f), stun: 30, hitstop: 9, shake: 0.32f,
                     heavy: true, knockdown: true, postureMul: 1.5f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.1f, 1)
-                .Step(10, f => Vfx.I?.Glint(f.rig.World(B.Sword, f.BladeTipLocal), RageArtLook.Sun.hot))
+                .Step(10, f => Vfx.I?.Glint(f.rig.World(B.Sword, f.BladeTipLocal), WeaponLook.Sun.hot))
                 .Step(13, f => Vfx.I?.SunArc(f.Pos + Vector2.right * (f.facing * 0.45f), f.facing, 1.12f, 138, -173, 1.87f, 1, 0.32f / f.PlaybackRate, 0.48f))
                 .Step(22, f => Vfx.I?.SunBreak(f.Pos, f.facing, 2.05f))
                 .Gust(20, new(7, -10)).Fx(13, 23, FxKind.TrailBlade).Sword();

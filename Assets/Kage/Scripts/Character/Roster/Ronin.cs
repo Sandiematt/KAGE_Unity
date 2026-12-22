@@ -2,7 +2,7 @@ namespace Kage
 {
     /// <summary>
     /// The Ronin (id "ronin", dev only): the dev arena's sparring partner, a recolour of Kage's build with a
-    /// straw hat and mantle. Same health as Kage (JS 232), 4 % larger, Kage's moves, no rage art.
+    /// straw hat and mantle. Same health as Kage (JS 232), 4 % larger, Kage's moves, no kunai.
     /// </summary>
     public static class Ronin
     {

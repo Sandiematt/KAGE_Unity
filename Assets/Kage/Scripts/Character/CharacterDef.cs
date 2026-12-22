@@ -12,7 +12,7 @@ namespace Kage
         Armour = 1,          // light hits don't flinch (Ironclad, Garan, Raikon) — SAN-102
         NoGrab = 2,          // throws fail (Raikon, Shiden) — SAN-102
         FrontalArmour = 4,   // hits from the front don't flinch (Shieldbearer) — SAN-98
-        CanRageArt = 8,      // Special + Down with full Rage (Kage)
+        // 8 was the rage arts' flag (removed, SAN-172)
         CanThrowKunai = 16,  // Special + Down kunai (Kage) — SAN-88
         NonFighter = 32,     // a speaker, never a fighter: a fight refuses to spawn it (the Survivor) — SAN-136
         AshDissolve = 64,    // the Hollow family's end: a knocked-out body dissolves into violet ash (Hollow Ward, Hollow Mimic) — SAN-159

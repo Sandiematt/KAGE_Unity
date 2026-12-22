@@ -36,12 +36,12 @@ namespace Kage.Tests
     {
         public const int Seed = 61;
 
-        /// <summary>The moves the replay must start at least once (every MoveDef in KageMoves, plus the rage art).</summary>
+        /// <summary>The moves the replay must start at least once (every MoveDef in KageMoves).</summary>
         public static readonly string[] AllKageMoves =
         {
             "jab", "cross", "uppercut", "crouchPunch", "lunge", "kick1", "kick2", "axe", "sweep", "push",
             "throwWhiff", "throw", "airKick", "airPunch", "airSlash", "roll", "backflip", "groundPound", "getUp",
-            "iai", "risingMoon", "cleave", "airCleave", "shadowStep", "crownWheel", "tameCut", "counterStance", "counterSlash", "crescent", Fighter.CrimsonMoon,
+            "iai", "risingMoon", "cleave", "airCleave", "shadowStep", "crownWheel", "tameCut", "counterStance", "counterSlash", "crescent",
         };
 
         static readonly (string name, float x, int frames, Action<ScriptedInput> script)[] Moves =
@@ -68,26 +68,22 @@ namespace Kage.Tests
             ("tameCut", 0f, 110, s => s.Add(1, fwd: -1, buttons: "P")),
             ("counterStance", 0f, 90, s => s.Add(1, fwd: -1, buttons: "S")),
             ("crescent", -1.2f, 150, s => s.Add(1, buttons: "X")),
-            ("crimsonMoon", 0f, 160, s => s.Add(1, dy: -1, buttons: "X")),
         };
 
         /// <summary>Kage's offset from the bag or the Ronin: x below is added to these.</summary>
         const float BagKageX = 0.95f, AiKageX = -0.37f, AiRoninX = 0.37f;
         const int BagWait = 4;
 
-        /// <summary>A full bar, but not for the Crescent: a full bar spends itself on the rage art on a plain Special press (Fighter.Attack.cs).</summary>
-        static float MeterFor(string name) => name == "crescent" ? 90f : 100f;
-
         public static IEnumerable<MoveScenario> All()
         {
             foreach (var (name, x, frames, script) in Moves)
                 yield return new MoveScenario
                 {
-                    name = name + "_vs_bag", foe = Foe.Bag, kageX = BagKageX + x, frames = frames, meter = MeterFor(name),
+                    name = name + "_vs_bag", foe = Foe.Bag, kageX = BagKageX + x, frames = frames, meter = 100f,
                     kage = s => script(s.Add(BagWait)),
                 };
             foreach (var (name, x, frames, script) in Moves)
-                yield return new MoveScenario { name = name + "_vs_ai", foe = Foe.Ai, kageX = AiKageX + x, roninX = AiRoninX, frames = frames, kage = script, meter = MeterFor(name) };
+                yield return new MoveScenario { name = name + "_vs_ai", foe = Foe.Ai, kageX = AiKageX + x, roninX = AiRoninX, frames = frames, kage = script, meter = 100f };
 
             // moves that need the Ronin to be (or do) something first
             yield return new MoveScenario

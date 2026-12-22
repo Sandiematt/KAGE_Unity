@@ -37,8 +37,7 @@ namespace Kage
             if (turned) fwd = -fwd;
             int dy = !FairT.queueInputs && inp.dy != 0 ? inp.dy : _bufferDy;
             int f = FairT.queueInputs ? _bufferFwd : fwd != 0 ? fwd : turned ? -_bufferFwd : _bufferFwd;
-            bool rageNow = !FairT.rageRequiresDown && _buffer == Btn.X && Grounded && Has(CharacterFlags.CanRageArt) && meter >= 100f && !(input is AIInputSource);
-            if (_buffer == Btn.X && (dy < 0 || rageNow) && TrySpecialDown()) return true;
+            if (_buffer == Btn.X && dy < 0 && TrySpecialDown()) return true;
             var m = moves.Select(_buffer, f, dy, !Grounded, this);
             if (m == null) { if (FairT.queueInputs) ConsumeBuffer(); return false; }
             m = Armed(m);

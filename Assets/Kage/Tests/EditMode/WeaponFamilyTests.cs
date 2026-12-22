@@ -35,19 +35,17 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Katana_and_fists_are_registered_with_their_reference_weapon_grip_blade_and_rage_art()
+        public void Katana_and_fists_are_registered_with_their_reference_weapon_grip_and_blade()
         {
             var katana = WeaponFamilies.Get("katana");
             Assert.AreEqual("kagetsu", katana.referenceWeapon);
             Assert.AreEqual(GripPose.TwoHand, katana.grip);
             Assert.Greater(katana.bladeLength, 0.6f);
-            Assert.AreEqual("crimsonMoon", katana.rageArt);
 
             var fists = WeaponFamilies.Get("fists");
             Assert.AreEqual("fists", fists.referenceWeapon);
             Assert.AreEqual(GripPose.Fists, fists.grip);
             Assert.AreEqual(0f, fists.bladeLength);
-            Assert.AreEqual(Fighter.ThousandShadows, fists.rageArt);
         }
 
         [Test]
@@ -58,7 +56,6 @@ namespace Kage.Tests
             Assert.AreEqual(GripPose.Dual, twin.grip);
             Assert.Greater(twin.bladeLength, 0f);
             Assert.Less(twin.bladeLength, WeaponFamilies.Get("katana").bladeLength);
-            Assert.AreEqual(Fighter.ThousandShadows, twin.rageArt);
             Assert.IsNotNull(twin.visual);
         }
 
@@ -82,7 +79,6 @@ namespace Kage.Tests
             Assert.IsNotNull(spear);
             Assert.AreEqual("mizuchi", spear.referenceWeapon);
             Assert.AreEqual(GripPose.Polearm, spear.grip);
-            Assert.AreEqual(Fighter.ThousandShadows, spear.rageArt);
             Assert.IsNotNull(spear.visual);
             Assert.Greater(spear.bladeLength, 1.5f * WeaponFamilies.Get("katana").bladeLength, "the spear's line is far longer than the katana's");
         }
@@ -94,7 +90,6 @@ namespace Kage.Tests
             Assert.IsNotNull(cleaver);
             Assert.AreEqual("onikiri", cleaver.referenceWeapon);
             Assert.AreEqual(GripPose.HeavyTwoHand, cleaver.grip);
-            Assert.AreEqual(Fighter.ThousandShadows, cleaver.rageArt);
             Assert.IsNotNull(cleaver.visual);
             Assert.Greater(cleaver.bladeLength, WeaponFamilies.Get("katana").bladeLength, "a cleaver is longer than the katana's blade");
             Assert.Less(cleaver.bladeLength, WeaponFamilies.Get("spear").bladeLength, "the spear keeps the longest line");
@@ -138,7 +133,6 @@ namespace Kage.Tests
             Assert.IsNotNull(tachi);
             Assert.AreEqual("raiko_no_tachi", tachi.referenceWeapon);
             Assert.AreEqual(GripPose.HeavyTwoHand, tachi.grip);
-            Assert.AreEqual(Fighter.ThousandShadows, tachi.rageArt);
             Assert.IsNotNull(tachi.visual);
             Assert.IsInstanceOf<TachiMoves>(new MoveSets().Get("tachi"));
         }
@@ -273,7 +267,6 @@ namespace Kage.Tests
             Assert.IsNotNull(fam);
             Assert.AreEqual("yamigama", fam.referenceWeapon);
             Assert.AreEqual(GripPose.OneHand, fam.grip);
-            Assert.AreEqual(Fighter.ThousandShadows, fam.rageArt);
             Assert.IsInstanceOf<IWeaponVisual>(fam.visual);
             AssertCombat("yamigama", 1, 1, 1, 1);
             AssertCombat("yamigama", 8, 1.56, 1.175, 1.105);

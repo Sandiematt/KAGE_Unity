@@ -145,7 +145,9 @@ namespace Kage.Tests
         // shieldbearer.bash, tsugumi.backstepToss/glassScissor) and changes two: akari.petalWaltz's closer 47-51:6 -> 47-51:7 (now fixed JS
         // damage like the rest of her kit) and halfFang 35-38:4,47-50:6 -> 35-39:4,47-51:6 (its lunge reaches the window). Without those, the
         // signature still hashes to the old 2a584aebe1302153. Utsushi's two new lines are in the utsushi list above.
-        const string DamageHash = "be1026dc1a4f1fb5";
+        // SAN-172 (2026-12-22) removes the rage arts, so Mumei's katana|mikazuki| line only; with it put back the signature still hashes to the old
+        // be1026dc1a4f1fb5.
+        const string DamageHash = "3be85a6f1d0e7936";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

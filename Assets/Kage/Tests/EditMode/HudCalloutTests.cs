@@ -89,10 +89,9 @@ namespace Kage.Tests
             m.Handle(HitEvent(CombatEventType.Blocked, "kage", pt, 0f));
             m.Handle(HitEvent(CombatEventType.Blocked, "ronin", pt, 0f));
             m.Handle(CombatEvent.MoveStarted(12, null, "jab"));
-            m.Handle(CombatEvent.RageArt(14, null, "crimsonMoon"));
             m.Handle(CombatEvent.WaveStarted(16, 1, "e1"));
 
-            Assert.AreEqual(0, m.Callouts.Count, "plain hits, ordinary guards, move starts and rage arts must not trigger callouts");
+            Assert.AreEqual(0, m.Callouts.Count, "plain hits, ordinary guards, move starts and waves must not trigger callouts");
         }
 
         [Test]
@@ -156,30 +155,6 @@ namespace Kage.Tests
                 foreach (char c in spec.Label)
                     Assert.IsTrue(c == ' ' || (c >= 'A' && c <= 'Z'), $"ALL-CAPS English label expected for {kind}: '{spec.Label}'");
             }
-        }
-
-        [Test]
-        public void Every_rage_art_id_reads_as_a_rage_art_and_nothing_else_does()
-        {
-            foreach (var art in new[] { Fighter.CrimsonMoon, Fighter.SilentMoon, Fighter.SwallowStorm, Fighter.HellSplitter, Fighter.WaterDragon,
-                                        Fighter.ReaperRequiem, Fighter.Earthsplitter, Fighter.ThousandShadows, Fighter.Mikazuki })
-                Assert.IsTrue(Fighter.IsRageArtId(art), art);
-            foreach (var other in new[] { "katana1", "kuroe.censurePunish", "", null })
-                Assert.IsFalse(Fighter.IsRageArtId(other), other ?? "null");
-        }
-
-        [Test]
-        public void RAGE_COUNTERED_is_PARRIEDs_red_brush_held_longer_and_its_wordmark_ships()
-        {
-            var rage = CombatCalloutCatalog.Get(CombatCalloutKind.RageCountered);
-            var parried = CombatCalloutCatalog.Get(CombatCalloutKind.Parried);
-            Assert.AreEqual(CombatCalloutKind.RageCountered, rage.Kind, "the spec table lines up with the enum");
-            Assert.AreEqual("callout_rage_countered", rage.SpriteId);
-            Assert.AreEqual(parried.GlowColor, rage.GlowColor, "PARRIED's red glow");
-            Assert.Greater(rage.HoldDuration, parried.HoldDuration, "held long enough to read through Kage's reel");
-            var tex = Resources.Load<Texture2D>("UI/Img/" + rage.SpriteId);
-            Assert.IsNotNull(tex, "the brushed wordmark is in Resources/UI/Img");
-            Assert.Greater(tex.width, tex.height, "a wide wordmark");
         }
     }
 }

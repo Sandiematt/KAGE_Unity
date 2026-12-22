@@ -147,11 +147,9 @@ namespace Kage.Tests
             game.player.meter = 100f;
             yield return Frames(2);
             Assert.AreEqual(2, m.Player.Kunai, "kunai count");
-            Assert.IsTrue(m.Player.RageReady, "Rage ready at a full meter");
             Assert.AreEqual(1f, m.Player.RageFill, 1e-3f);
             game.player.meter = 40f;
             yield return Frames(2);
-            Assert.IsFalse(m.Player.RageReady);
             Assert.AreEqual(0.4f, m.Player.RageFill, 1e-3f);
 
             // health: the bar eases down and its trail waits (the real clock)

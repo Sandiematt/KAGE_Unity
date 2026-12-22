@@ -9,8 +9,8 @@ namespace Kage
     /// <item><b>When it turns on its own.</b> In neutral, towards its target, past a dead zone and not straight back after a turn
     /// (<see cref="CombatFlowTuning.turnDeadZone"/>, <see cref="CombatFlowTuning.turnHoldFrames"/>); and as a new ground attack starts
     /// (<see cref="FaceTargetForAttack"/>), so a chain or a button pressed with the target behind turns between two animations.</item>
-    /// <item><b>The lock.</b> <see cref="FacingLocked"/>: a move's wind-up and blows, a dash, the air, a reel, a block, a fall, a throw and
-    /// the rage art never turn on their own. Only a move's own turn-around frames (a vault's landing, a counter's teleport, an art's beats)
+    /// <item><b>The lock.</b> <see cref="FacingLocked"/>: a move's wind-up and blows, a dash, the air, a reel, a block, a fall, a
+    /// throw never turn on their own. Only a move's own turn-around frames (a vault's landing, a counter's teleport)
     /// and the defence's turn to a blow set facing then.</item>
     /// <item><b>Turning to a blow.</b> A reel or a block from a blow from behind turns the fighter to its attacker as the reel or block
     /// begins (<see cref="TurnToBlow"/>), so it recoils away from the blade instead of into it.</item>
@@ -29,7 +29,7 @@ namespace Kage
 
         /// <summary>
         /// True while nothing turns this fighter on its own: a move's wind-up and blows (a move with no blows, such as a roll, throughout),
-        /// a dash, the air, a reel, a block, a fall, lying, being thrown, the rage art, the intro and the victory.
+        /// a dash, the air, a reel, a block, a fall, lying, being thrown, the intro and the victory.
         /// </summary>
         public bool FacingLocked => StoryFacing || state switch
         {

@@ -197,7 +197,7 @@ namespace Kage
             var score = road ? null : BossScores.For(foeDef.bossId);
             if (score != null && Kind != StageWorldKind.Spar) Music = BossMusic.Create(transform, score, Fight.Events, Foe, Player, _audio);
             Fight.Camera = Cam;
-            Fight.Hud = Hud;        // what a rage art moves: the camera's override and the cut-in band (SAN-82)
+            Fight.Hud = Hud;
             Hud.BindEvents(Fight.Events);
             Hud.SetPlayerLevel(save.level);
             Hud.DevText = false;

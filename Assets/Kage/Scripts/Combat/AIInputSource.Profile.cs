@@ -296,7 +296,6 @@ namespace Kage
                 if ((oppDown || Rising(opp)) && PickPattern(self, dist, PatternGate.Down)) return;
                 if (!oppDown && !Rising(opp))
                 {
-                    if (self.RageArtReady) { Enqueue(1, 0, -1, Btn.X); _comboLeft = 0; return; }
                     if (opp.GuardBroken)
                     {
                         if (!QuickAttack(self, dist)) Enqueue(t.approachFrames, 1, 0, Btn.None);

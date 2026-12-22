@@ -24,7 +24,7 @@ namespace Kage.Tests
     /// spear, chain and cleaver family move sets with martial-arts-authentic 4-phase pacing, sliding spear thrusts, dynamic weighted-chain whip
     /// arcs, ground-impact/spark-drag cues and active ClashGeometry hit segments while keeping katana, fists, twin and tachi byte-for-byte identical;
     /// and the Back + Weapon counters (2026-11-27): <c>spear.counterGuard</c>/<c>counterThrust</c>, <c>chain.counterGuard</c>/<c>counterReap</c> and
-    /// <c>cleaver.counterGuard</c>/<c>counterHack</c> added, plus Mumei's rage art <c>katana.mikazuki</c>. No existing move's frames changed.
+    /// <c>cleaver.counterGuard</c>/<c>counterHack</c> added, plus Mumei's rage art <c>katana.mikazuki</c> (gone again with the rage arts, SAN-172). No existing move's frames changed.
     /// </summary>
     public class MoveFrameDataTests
     {

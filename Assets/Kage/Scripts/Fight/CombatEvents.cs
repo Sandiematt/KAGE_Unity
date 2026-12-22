@@ -18,8 +18,7 @@ namespace Kage
         GuardBroken,      // Target's posture filled (SAN-86)
         PerfectDodged,    // Target perfect-dodged Source's MoveId (SAN-92)
         KnockedOut,       // Target was knocked out; Source landed the last hit
-        RageArt,          // Source started a rage art: MoveId = "crimsonMoon" | "silentMoon" | "swallowStorm" | "hellSplitter" | "waterDragon" | "reaperRequiem" | "thousandShadows"
-        BossPhaseChanged, // Target entered phase Index (Name = JS phase name) (SAN-102)
+        BossPhaseChanged = 11, // Target entered phase Index (Name = JS phase name) (SAN-102). 10 was the rage arts' event (removed, SAN-172)
         WaveStarted,      // Index = wave number in the stretch, Name = encounter id (SAN-89)
         WaveCleared,      // same fields (SAN-89)
         StageCleared,     // Name = stage id
@@ -41,7 +40,7 @@ namespace Kage
         public readonly Fighter Source;          // the actor (attacker); null for stage events
         public readonly Fighter Target;          // the one acted on; null for props and stage events
         public readonly string SourceId, TargetId; // FighterId or prop id ("bag")
-        public readonly string MoveId;           // move, projectile, hazard, ability or rage-art id
+        public readonly string MoveId;           // move, projectile, hazard or ability id
         public readonly int Window;              // index of the hit window in the move; -1 when not a window
         public readonly float Damage;            // health removed from Target after every multiplier, crit and defence
         public readonly float Posture;           // posture added: to Target (Hit, Blocked); the filled bar (GuardBroken) (SAN-86)
@@ -111,9 +110,6 @@ namespace Kage
         /// <summary>The last foe of a stretch wave is down (SAN-89); same fields as <see cref="WaveStarted"/>.</summary>
         public static CombatEvent WaveCleared(int frame, int wave, string encounterId) =>
             new(frame, CombatEventType.WaveCleared, null, null, null, null, null, index: wave, name: encounterId);
-
-        public static CombatEvent RageArt(int frame, Fighter source, string moveId) =>
-            new(frame, CombatEventType.RageArt, source, null, null, null, moveId);
 
         /// <summary>The boss <paramref name="boss"/> entered phase <paramref name="index"/> (0 = the first, published when the fight begins); <paramref name="phaseName"/> is the JS phase name (SAN-102).</summary>
         public static CombatEvent BossPhaseChanged(int frame, Fighter boss, int index, string phaseName) =>

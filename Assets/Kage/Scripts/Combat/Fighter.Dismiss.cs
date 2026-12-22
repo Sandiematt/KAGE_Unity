@@ -13,7 +13,6 @@ namespace Kage
         public void Dismiss()
         {
             if (_ragdoll != null) { _ragdoll.Restore(); _ragdoll = null; }
-            AbortRageArt();
             gameObject.SetActive(false);
         }
     }

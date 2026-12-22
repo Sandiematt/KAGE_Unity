@@ -102,10 +102,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void KageCanUseTheRageArtAndKunaiAndTheRoninCant()
+        public void KageThrowsKunaiAndTheRoninCant()
         {
             var kage = CharacterCatalog.Get("kage");
-            Assert.AreEqual(CharacterFlags.CanRageArt | CharacterFlags.CanThrowKunai, kage.flags);
+            Assert.AreEqual(CharacterFlags.CanThrowKunai, kage.flags);
             Assert.IsTrue(kage.IsPlayer);
             var ronin = CharacterCatalog.Get("ronin");
             Assert.AreEqual(CharacterFlags.None, ronin.flags);

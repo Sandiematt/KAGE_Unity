@@ -25,7 +25,7 @@ namespace Kage
         /// <c>behindPenalty</c> farther and the current target <c>stickiness</c> nearer. Ties: fighter order.</item>
         /// </list>
         /// Move selection, the AI and facing all read <see cref="opponent"/>, so a fighter turns (in neutral) to a new target
-        /// behind it. The target is held while a throw or the rage art holds it. No target leaves <see cref="opponent"/> null.
+        /// behind it. The target is held while a throw holds it. No target leaves <see cref="opponent"/> null.
         /// </summary>
         public void PickTarget()
         {
@@ -65,7 +65,7 @@ namespace Kage
                                     (move.hits.Count > 0 || move.isThrow || move.HasProjectile || move.counterFrom >= 0);
 
         /// <summary>
-        /// Committed to an attack: in an attack move, in the rage art, or with an attack button still buffered (it may start
+        /// Committed to an attack: in an attack move, or with an attack button still buffered (it may start
         /// a move in the next frames). An engaged foe keeps its place while committed.
         /// </summary>
         public bool CommittedToAttack => InAttackMove || state == FState.Ultimate || (_buffer != Btn.None && _bufferAge <= FairT.chainBuffer);

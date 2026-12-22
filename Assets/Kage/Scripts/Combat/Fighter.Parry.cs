@@ -16,7 +16,7 @@ namespace Kage
     /// <see cref="ParryTuning.lockoutFrames"/> frames from that press. A press inside the lockout only guards (it neither
     /// opens a window nor ends the one that is open). A parry doesn't clear it. So a press that parries nothing (too early,
     /// too late) costs the next 0.33 s, and mashing Guard gives at most one window in twenty frames.</item>
-    /// <item><b>What parries.</b> A melee window (or the Thousand Shadows cut) that isn't Unblockable, on a fighter that
+    /// <item><b>What parries.</b> A melee window that isn't Unblockable, on a fighter that
     /// <see cref="IsGuarding"/>. The hit level doesn't matter (the JS game has none): a standing guard parries a low sweep.
     /// A projectile is only blocked unless <see cref="ParryTuning.parryProjectiles"/>; a hazard never is.</item>
     /// <item><b>Defender.</b> No damage, no posture, no blockstun: it keeps its guard and can answer at once. It gains
