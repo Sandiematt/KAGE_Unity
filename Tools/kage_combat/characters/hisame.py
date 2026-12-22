@@ -53,7 +53,7 @@ CLIPS = {
                   off_blade=[-2,0,10,20,34,50,56,58,58], off_open=[0.,0.,0.,0.,0.,.2,.5,.8,1.], off_roll=-22),
     # Down on one knee, her fans folded and lowered.
     'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,8,14,20,27], head='free', settle=False, rate=30, stance_yaw=40, ground=['foot']*2+['body']*3,
-                  blade=[-34,-40,-48,-54,-56], open=0., roll=20, off_blade=[50,24,0,-12,-14], off_open=[1.,.6,.25,0.,0.], off_roll=-20,
+                  blade=[-34,-44,-56,-66,-70], open=0., roll=20, off_blade=[50,-10,-70,-112,-122], off_open=[1.,.6,.25,0.,0.], off_roll=-20,
                   point=dict(LeftArm=(-58,.8),LeftForeArm=(-14,.8),RightArm=(-78,.85),RightForeArm=(-24,.85)), bend=dict(Neck=[0,8,16,22,24],Spine=[0,4,8,12,12])),
 
     # ---- her abilities ----

@@ -81,6 +81,7 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    | `fans_sample.py` | A weapon in each hand, a closed robe with its obi, long hair, and a model of the character's own |
    | `bare_sample.py` | No weapon at all |
    | `kuroe.py` | A costume of her own: a robe split over each leg, wide sleeves, a ponytail, and a staff that slides through the hands |
+   | `hisame.py` | A fan in each hand that folds and opens (`open`, `off_open`), a hood, and a short jacket that drapes over raised thighs |
    | `garan.py` | A brute: bare arms, a fur mantle, a weapon that is drawn from his back and put away again within each cut, blows with different limbs in one clip |
 
 2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
