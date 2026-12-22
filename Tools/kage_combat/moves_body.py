@@ -1,5 +1,8 @@
 """Locomotion, defence and reactions."""
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
+BACKWARD = 'Pro Magic Pack/Standing React Death Backward'
+GUT = 'Pro Melee Axe Pack/standing react large gut'
+CROUCH = 'Pro Melee Axe Pack/crouch to standing idle'
 # 'death (2)': to the knees, then face down. 97 lies flattest. Later frames lift off the deck.
 DEATH = [13, 29, 45, 53, 69, 85, 93, 95, 97]
 ROLL = [3, 15, 23, 29, 34, 38, 43, 54, 63]
@@ -39,4 +42,17 @@ CLIPS = {
     # The blade trails, drops to the knees and comes to rest along the deck.
     'Death': dict(source=SHIELD+'death (2)', frames=DEATH, blade=[35,25,6,-6,-13,-12,-2,1,3],
                   ground=['foot' if f<49 else 'body' for f in DEATH]),
+    # A low slide straight back with the guard up.
+    'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,9,13,17,21,27,33,41],
+                     blade=[42,36,32,30,32,36,40,42], cancel=7, settle=True),
+    # Blown back, folding over the blow, then pitching onto his front. It ends on the drawing Death shows at 72 % (frame
+    # 93.84), because the game goes on from there when he lands.
+    'Launched': dict(source=[(0,BACKWARD,9),(4,BACKWARD,16),(8,GUT,13),(14,SHIELD+'death (2)',93.844)], frames=[0,2,4,6,8,10,12,14],
+                     head='free', ground='body', blade=[34,44,52,40,26,14,4,-.72],
+                     bend=dict(LeftUpLeg=[0,-18,-40,-48,-34,-18,-6,0], RightUpLeg=[0,-8,-24,-34,-28,-14,-4,0],
+                               LeftLeg=[0,14,34,44,36,22,8,0])),
+    # Up from the last picture of Death: the fall run back onto his knees, then a crouch-to-stand into the stance.
+    'GetUp': dict(source=[(0,SHIELD+'death (2)',97),(8,SHIELD+'death (2)',61),(11,CROUCH,1),(16,CROUCH,17)],
+                  frames=[0,2,4,6,9,11,13,16], head='free', ground=['body']*4+['foot']*4, settle=True,
+                  blade=[3,-2,-12,-12,0,20,34,42]),
 }

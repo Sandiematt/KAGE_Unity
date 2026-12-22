@@ -636,12 +636,12 @@ class KageCostume(SoftParts):
             return self.loft(name,'Hips',[[p+Z*lift for p in r] for r in rings],tone,shift)
         if self.sheathed:
             build('Saya',hilt+sheath,.55)
-        if EMPTY_SAYA:
+        if EMPTY_SAYA or self.clip.get('saya'):
             mouthpiece = [(-.2,1.2,.9,'gold'),(1.1,1.25,.95,'gold')]
             if not self.sheathed:
                 build('Saya empty',mouthpiece+sheath,.55)
-            if 'Saya empty' in self.parts:
-                self.parts['Saya empty'].hide_render = self.sheathed
+        if 'Saya empty' in self.parts:
+            self.parts['Saya empty'].hide_render = self.sheathed or not (EMPTY_SAYA or self.clip.get('saya'))
 
     def step(self, frame, travel, cuffs, draw):
         # Use source-space motion, including horizontal displacement removed at render.

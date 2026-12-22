@@ -1,8 +1,10 @@
 """Check Blender output, draw contact strips, then write Unity strips with --export.
 
-python pack.py [--character Kage] [--export] [--exposures] [--name proof] [Clip ...]
+python pack.py [--character Kage] [--export [--merge]] [--exposures] [--name proof] [Clip ...]
 python pack.py --character OrderIronclad --moves
 
+--merge exports the named clips into the manifest that is there. Every other clip keeps its sheet and its entry,
+whose moves alone follow the table. Use it to add clips without redrawing approved ones.
 --exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
 --moves only copies each clip's moves list from the character file into the exported manifest. It needs no render.
 KAGE_DEST overrides the export folder. Contact strips go to <out>/<name>.png and <out>/<name>-faces.png. KAGE_OUT as in render.py.
@@ -27,6 +29,7 @@ CLIPS = who['clips']
 frames = Path(os.environ.get('KAGE_OUT') or root/'Temp'/who['out'])
 dest = Path(os.environ.get('KAGE_DEST') or root/'Assets/Kage/Art/Sprites'/who.get('dest',''))
 export = '--export' in args
+merge = '--merge' in args
 assert not export or who.get('dest'), who['id']+' is a sample: it has no dest to export to'
 if '--moves' in args:
     broken = contract.problems(who)
@@ -56,7 +59,13 @@ if who.get('game'):
     if broken:
         print('BROKEN:',*broken,sep='\n  ')
 if export:
-    assert not missing and len(clips)==len(CLIPS), 'Export needs every clip.'
+    assert not missing and (merge or len(clips)==len(CLIPS)), 'Export needs every clip.'
+    if merge:
+        kept = {c['id']:c for c in json.loads((dest/who['manifest']).read_text())['clips']}
+        for key,entry in kept.items():
+            entry['moves'] = list(CLIPS[key].get('moves',()))
+        kept.update((c['id'],c) for c in clips)
+        library['clips'] = list(kept.values())
     if who.get('game'):
         broken = contract.manifest_problems(library)
         assert not broken, broken

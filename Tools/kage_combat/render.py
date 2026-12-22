@@ -254,7 +254,10 @@ def shaped(spec, grabbed, frame):
         pitch = max(-.18,min(.22,-forward.z*.55))
         target = Quaternion((0,0,1),-math.radians(gaze)) @ Quaternion((1,0,0),pitch)
         rotate_chain(turns,'Head',target @ bind @ turns[bone('Head')].inverted())
-    for name, (degrees, weight) in spec.get('point',{}).items():
+    for name, aimed in spec.get('point',{}).items():
+        degrees, weight = (eased(spec,v,frame) for v in aimed)
+        if not weight:
+            continue
         top = rig.data.bones[bone(name)]
         child = next(c for c in top.children if c.name in rest)
         now = (turns[top.name] @ rest[child.name].translation).normalized()

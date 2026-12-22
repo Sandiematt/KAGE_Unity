@@ -34,7 +34,7 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 - `gown.py` is a solid robe skirt and obi that go all the way round. It is stretched round both legs, so it holds up in the open stance, in a kick and through a turn. Use it for robes. `cloth.py`'s split `robe` is flat panels.
 - `contract.py` is the clip contract of Kage and every roster fighter: required clips, optional ones, what counts as an attack, and what makes a set broken or only incomplete. `--export` checks the clip tables and the manifest against it.
 - `costume.py` is what every costume shares: chains, outlines, lofts, bone frames.
-- `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 28 clips: source FBX, exposures, blade angles, strikes and cancel frames.
+- `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 42 clips: source FBX, exposures, blade angles, strikes and cancel frames.
 - `look.py` is shading, ink contour and how weapons are held or slung. `drawn_katana` is the sword on Kage's approved sheets. His new clips must use it. A foe takes the solid `katana` of `parts.py`. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
 - `render.py` drives Blender. `pack.py` checks the frames, draws contact strips and writes the Unity sheets.
 - `textures.py` rebuilds the arena, dummy, shadow and stroke masks. The strokes themselves are the game's too: `InkImpact.cs` and `StrokeSpec.cs` in `Assets/Kage/Scripts/VFX/Ink`, and their shaders, materials and bristles in `Assets/Kage/Resources/Kage/Ink`. After changing one, look at both: `PrototypeInkRender` and `KageInkReviewRender` take the same moments.
@@ -153,7 +153,17 @@ python Tools/kage_combat/pack.py --name check HighKick Thrust
 python Tools/kage_combat/pack.py --export
 ```
 
-Each clip writes its own manifest, so separate Blender processes can share the work. In Unity, choose Kage > Combat Lab > Wire Prototype Scene. It reimports what changed, fills the sprite list from the JSON, rebuilds the HUD and saves the scene.
+Each clip writes its own manifest, so separate Blender processes can share the work.
+
+His first 28 sheets are approved and must not change by a byte, and a full export packs them again. To add or redraw only some clips, render those and merge them into the manifest that is there, then rebuild his two set assets, the game's and the sandbox's:
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- Kiriage Tsuki
+python Tools/kage_combat/pack.py --export --merge Kiriage Tsuki
+python Tools/kage_test.py . SpriteSetBuilder.KageSets build
+```
+
+`--merge` leaves every other clip's sheet and entry alone, apart from `moves`, which follows the tables, so a new move name on an approved clip needs no redraw. In Unity, choose Kage > Combat Lab > Wire Prototype Scene. It reimports what changed, fills the sprite list from the JSON, rebuilds the HUD and saves the scene.
 
 ## Poses and timing
 
@@ -165,7 +175,14 @@ Kage is drawn 45 times a second (46 in Block, so the loop closes). `rate` in `ch
 
 Cells are 768 px and 5.12 world units wide, with the foot pivot at (0.5, 0.15). `size` in `characters/kage.py` is how large Kage is drawn in the cell, so he grows without losing pixels. `SpriteClips.KageSize` must hold the same number. `CombatArena.Size` is that constant: it scales the dummy, reach, lunges, jumps and effects. After changing it, render, export and wire the scene again. The camera is never scaled. `strikes` lists the exposures that start a stroke, live for that exposure and the next. `cancelFrame` is the first exposure the next move may interrupt. Coordinates run from the bottom left, 0 to 1. `contact` is the blade tip or the striking hand or foot, and `pivot` is the hip. Weapon attacks strike along `Blade_Hilt` to `Blade_Tip`, and kicks, palms and bursts along `pivot` to `contact`.
 
-Each attack's `moves` names the KatanaMoves moves its picture suits. No clip shows the uppercut, sweep, back step, throws, air punch, ground strike or get-ups.
+Each clip's `moves` names the game moves its picture suits. Every move Kage can do with one of his five katanas is named by a clip, apart from the two get-ups, which show `GetUp` by name. `KageSpriteTests` holds the list.
+
+The clips beyond the approved 28 keep the drawn reach inside what the skeleton hits, so no blow is drawn further than it lands. Where a pack has no such motion, the move table builds it:
+
+- A splice cuts sources together: `Throw`, `Nukitsuke`, `Noto`, `Launched` and `GetUp`.
+- `point` aims a limb in the picture plane, and both its numbers may be given per exposure. `Sweep`, `AirPunch`, `Throw`, `Grab` and `Kunai` are posed this way.
+- `saya=True` wears the scabbard, empty while the blade is out, and `carry` 'none' puts the sword in it: Shizuka's two draws.
+- `Launched` ends on Death's drawing at 72 % of its length (source frame 93.84). A thrown fighter is tipped over already, so the game keeps him on `Death` through the release.
 
 Jump, AirDiveSlash and DropKick stay near the deck in their strips. Unity physics gives them height. SpinKick turns through `yaw` because its source does not spin.
 

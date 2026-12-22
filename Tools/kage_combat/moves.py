@@ -18,7 +18,7 @@ Clip fields:
   stand    front and back: how far each ankle is planted from the hips, mm. reach: 1 is a straight leg. flat: both
            soles level on the deck, toes forward
   point    bone: (degrees up from forward, weight) aims that limb in the picture plane. (None, weight) only
-           turns it to face forward, which keeps a sole flat
+           turns it to face forward, which keeps a sole flat. Either number may be a list, one value per exposure
   bend     degrees to turn a limb in the picture plane, by bone. Positive lowers a forward limb, or bows
            the spine. One value, or one per exposure
   dies     source frame at which the glowing eye goes out (armour only)
@@ -30,6 +30,7 @@ Clip fields:
               in the hand in a clip with blade, else on the back of a character with a sling, else put away
   blow     the weapon that lands the hit: main, off, or both for whichever reaches further
   heel_drop   lower both ankles by this many mm in the fall pose before measuring the boots
+  saya     True wears the scabbard while the blade is drawn, for a draw or a sheathing
   moves    more game move IDs this clip would suit (contract.py)
   period   source frames in one cycle of a loop, when the last exposure is not on the cycle's last frame
   rate     drawings per second, in place of the character's

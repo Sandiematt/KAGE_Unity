@@ -9,7 +9,7 @@
   GetUp                 from the last picture of Death to the Idle stance
   Kneel                 sub-bosses only: beaten, on one knee for the after-scene. It holds its last exposure
   Crouch Jump Roll      optional, and not attacks: a fighter may have them
-  Parry PowerUp
+  BackStep Parry PowerUp
   anything else         an attack. Its ID is its own name, or the ID of the game move (MoveDef) it stands for, and
                         it needs a strike
 Any clip may name the game moves its picture suits in moves. A move belongs to one clip only.
@@ -26,7 +26,7 @@ LOOPS = ('Idle','Walk','Run')
 REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
-OPTIONAL = ('Crouch','Jump','Roll','Parry','PowerUp')
+OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp')
 
 
 def is_attack(key):
