@@ -130,8 +130,8 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------------------------------------- which clip
         /// <summary>
-        /// The clip of each of his moves. The first group is what the approved clips were made for (their manifest); the second has no clip of
-        /// its own until SAN-176 and shows the closest one.
+        /// The clip of each of his moves, as the manifest names them. The first group is what the approved clips were made for; the second is
+        /// drawn by the clips of SAN-181, and by the approved spinning slash for Kagetsu's counter.
         /// </summary>
         static readonly Dictionary<string, string> ClipOf = new()
         {
@@ -141,19 +141,41 @@ namespace Kage.Tests
             ["shadowStep"] = "SlideSlash", ["lowReap"] = "LowSweepSpin", ["crownWheel"] = "SwordFlurry", ["counterSlash"] = "Thrust",
             ["airSlash"] = "AirDiveSlash", ["airCleave"] = "AirDiveSlash", ["counterStance"] = "Block", ["roll"] = "Roll",
 
-            ["uppercut"] = "PalmStrike2", ["airPunch"] = "PalmStrike2", ["groundPound"] = "PalmStrike2", ["sweep"] = "DropKick",
-            ["throw"] = "ShadowPalmBurst", ["throwWhiff"] = "ShadowPalmBurst", ["backflip"] = "Block", ["getUp"] = "Death", ["getUpFront"] = "Death",
-            ["kagetsu.iaiCounter"] = "LightCut1", ["shizuka.iaiCounter"] = "LightCut1",
-            ["shizuka.nukitsuke"] = "LightCut1", ["shizuka.kiriage"] = "LightCut3", ["shizuka.tsuki"] = "Thrust", ["shizuka.noto"] = "SpinSlashHigh",
+            ["uppercut"] = "Uppercut", ["airPunch"] = "AirPunch", ["groundPound"] = "GroundPound", ["sweep"] = "Sweep",
+            ["throw"] = "Throw", ["throwWhiff"] = "Grab", ["backflip"] = "BackStep", ["getUp"] = "GetUp", ["getUpFront"] = "GetUp",
+            ["kunai"] = "Kunai", ["kagetsu.iaiCounter"] = "SpinSlashHigh", ["shizuka.iaiCounter"] = "Noto",
+            ["shizuka.nukitsuke"] = "Nukitsuke", ["shizuka.kiriage"] = "Kiriage", ["shizuka.tsuki"] = "Tsuki", ["shizuka.noto"] = "Noto",
         };
+
+        /// <summary>Every move he can do with what is in his hand: the move set's, his style's iai counter and the kunai, which no set holds.</summary>
+        static List<MoveDef> MovesOf(Fighter kage)
+        {
+            var moves = kage.moves.All.ToList();
+            moves.Add(kage.Style?.riposte);
+            moves.Add((MoveDef)typeof(Fighter).GetField("KunaiThrow", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null));
+            return moves.Where(m => m != null).Distinct().ToList();
+        }
+
+        /// <summary>No closest clip, no guard held for a move and no Death run backwards: a drawing of the set names every one (SAN-181).</summary>
+        [TestCaseSource(nameof(Katanas))]
+        public void NoMoveOfAKatana_UsesAFallback(string weapon)
+        {
+            var (_, kage, _) = Fight(With(weapon), 8f);
+            var set = kage.Sprites.Set;
+            foreach (var move in MovesOf(kage))
+            {
+                if (move == kage.moves.getUp || move == kage.moves.getUpFront)
+                    Assert.IsTrue(set.Clips.ContainsKey(SpriteBridge.GetUp), move.id);
+                else Assert.IsNotNull(set.ForMove(move.id), move.id + " has no drawing of its own");
+            }
+            CollectionAssert.IsEmpty(SpriteClips.Missing(set.Library), "a launch and a get-up too");
+        }
 
         [TestCaseSource(nameof(Katanas))]
         public void EachOfHisMoves_ShowsItsClip(string weapon)
         {
             var (loop, kage, _) = Fight(With(weapon), 8f);
-            var moves = kage.moves.All.ToList();
-            if (kage.Style?.riposte != null) moves.Add(kage.Style.riposte);
-            foreach (var move in moves.Distinct())
+            foreach (var move in MovesOf(kage))
             {
                 Assert.IsTrue(ClipOf.TryGetValue(move.id, out string clip), $"{move.id} has no clip in this list");
                 kage.ResetForRound(-4f, 1f);
@@ -167,10 +189,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HisApprovedClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
+        public void HisClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
         {
             var set = SpriteRoster.Get(KageCharacter.Id);
-            Assert.AreEqual(28, set.Clips.Count);
+            Assert.AreEqual(28 + 14, set.Clips.Count, "the approved clips and those of SAN-181");
             Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
             CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
         }
@@ -192,9 +214,9 @@ namespace Kage.Tests
             Press("Down + Weapon", "crownWheel", "SwordFlurry", new ScriptedInput().Add(3, dy: -1, buttons: "S"));
             Press("Kick", "kick1", "HighKick", new ScriptedInput().Add(3, buttons: "K"));
             Press("Punch", "jab", "PalmStrike1", new ScriptedInput().Add(3, buttons: "P"));
-            Press("Special + Down", "kunai", "PalmStrike1", new ScriptedInput().Add(3, dy: -1, buttons: "X"));
+            Press("Special + Down", "kunai", "Kunai", new ScriptedInput().Add(3, dy: -1, buttons: "X"));
             Press("double tap forward", "roll", "Roll", new ScriptedInput().Add(3, tapFwd: true));
-            Press("double tap back", "backflip", "Block", new ScriptedInput().Add(3, tapBack: true));
+            Press("double tap back", "backflip", "BackStep", new ScriptedInput().Add(3, tapBack: true));
         }
 
         [Test]
@@ -272,6 +294,21 @@ namespace Kage.Tests
             Assert.AreEqual(FState.Down, kage.state);
             Step(loop, 25);
             Assert.AreEqual(kage.Sprites.Clip.frameCount - 1, (int)kage.Sprites.Exposure, "lying");
+        }
+
+        [Test]
+        public void Launched_HeIsDrawnBlownBack_ThenLies_AndRises()
+        {
+            var (loop, kage, foe) = Fight(With("mumei"), 3f);
+            var blow = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true };
+            kage.ReceiveHit(new HitInfo { attacker = foe, w = blow, dmg = 1, kb = new Vector2(-2f, 5.5f), contact = kage.Pos + Vector2.up, moveId = "test", window = -1 });
+            Step(loop, 2);
+            Assert.AreEqual(SpriteBridge.Launched, kage.Sprites.Clip.id);
+            StepUntil(loop, () => kage.state == FState.Down, "the floor");
+            Assert.AreEqual(SpriteClips.Death, kage.Sprites.Clip.id, "the last of his fall");
+            StepUntil(loop, () => kage.move != null && (kage.move == kage.moves.getUp || kage.move == kage.moves.getUpFront), "the get-up");
+            Step(loop, 1);
+            Assert.AreEqual(SpriteBridge.GetUp, kage.Sprites.Clip.id);
         }
 
         [Test]
