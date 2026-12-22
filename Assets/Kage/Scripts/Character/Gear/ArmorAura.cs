@@ -57,7 +57,8 @@ namespace Kage
         void LateUpdate()
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
-            if (fighter == null || fighter.rig == null || !fighter.rig.isActiveAndEnabled ||
+            // a sprite fighter's armour is not drawn, and neither is its light
+            if (fighter == null || fighter.rig == null || fighter.Sprites != null || !fighter.rig.isActiveAndEnabled ||
                 fighter.rig.VisibleAlpha <= 0f || fighter.rig.ArmorCape == null)
             {
                 Hide();

@@ -24,6 +24,7 @@ namespace Kage
             {
                 Sprites.Remove();
                 Sprites = null;
+                if (set == null) rig.ResetSoft();       // his hair, cloth and scarf stood still while nobody saw them
             }
             if (set != null && Sprites == null) Sprites = new SpriteBridge(this, set);
             rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
@@ -31,7 +32,10 @@ namespace Kage
 
         /// <summary>Where the weapon is seen, 0 at the grip to 1 at the tip: on the drawing of a sprite fighter, else on the rig.</summary>
         internal Vector2 SeenWeapon(float along) =>
-            Sprites != null ? Sprites.Weapon(along) : rig.World(B.Sword, def.bladeTipLocal * along);
+            SeenWeapon(along, rig.World(B.Sword, def.bladeTipLocal * along));
+
+        /// <summary>A place on the drawn weapon of a sprite fighter, else <paramref name="onRig"/>.</summary>
+        internal Vector2 SeenWeapon(float along, Vector2 onRig) => Sprites != null ? Sprites.Weapon(along) : onRig;
 
         /// <summary>Where the body is seen, at the height of its hips: what the contact shadow lies under.</summary>
         public Vector2 SeenHips
@@ -46,6 +50,7 @@ namespace Kage
         // What the bridge reads and nothing else needs.
         internal int StateEntries => _stateEntries;
         internal int StunLeft => _stun;
+        internal int LandingFrames => Mathf.Max(1, _landFrames);
         internal bool InGuardStance => _guardPose;
 
         /// <summary>How far ahead of the fighter a window's weapon or limb gets, world metres: its hit points, without their radius.</summary>

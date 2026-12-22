@@ -20,12 +20,14 @@ namespace Kage
         // The part of Death that shows a body in the air: tipping over backwards, short of the floor.
         const float TipFrom = .58f, TipTo = .72f, TipSeconds = .3f, DropSeconds = .3f;
         const float KneelAt = .42f;                 // Death's deepest crouch
+        const float LiftedAt = .25f;                // metres off the floor: a thrown fighter is off his feet
 
         readonly Fighter _f;
         readonly SpriteFighterView _view;
         readonly MaterialPropertyBlock _block = new();
         int _entry = -1;
-        float _clock, _step, _lastX, _fall, _slide, _slideFacing, _struckAt;
+        int _parries;
+        float _clock, _step, _lastX, _fall, _slide, _slideFacing, _struckAt, _sinceParry = float.MaxValue;
         bool _fellFromAir;
         SpriteClip _clip;
         Vector2 _feet;
@@ -78,6 +80,8 @@ namespace Kage
                     _struckAt = _f.transform.position.x;
                 }
                 _clock += dt;
+                _sinceParry = _f.ParriesMade > _parries ? 0f : _sinceParry + dt;
+                _parries = _f.ParriesMade;
                 Fall(dt);
                 Vector2 at = Feet();
                 float moved = (at.x - _lastX) * rig.facing;
@@ -132,17 +136,22 @@ namespace Kage
                 foreach (var window in move.hits)
                     if (_f.moveFrame >= window.from && _f.moveFrame <= window.to)
                     {
-                        _slide = Mathf.Clamp(Gap(move, window, _clip, (int)Exposure), 0f, MaxSlide);
+                        float gap = Gap(move, window, _clip, (int)Exposure);
+                        // blows that share one strike of the clip share its slide
+                        if (_clip.strikes.Length < move.hits.Count)
+                            foreach (var other in move.hits) gap = Mathf.Max(gap, Gap(move, other, _clip, (int)Exposure));
+                        _slide = Mathf.Clamp(gap, 0f, MaxSlide);
                         return;
                     }
             _slide = Mathf.MoveTowards(_slide, 0f, SlideBack * dt);
         }
 
-        // One fall from the launch to the floor, as a part of the Death clip, however many states it passes through.
+        // One fall from the launch, or a thrower's lift, to the floor, as a part of the Death clip, however many states it passes through.
         void Fall(float dt)
         {
             switch (_f.state)
             {
+                case FState.Thrown: if (_f.Pos.y > LiftedAt) _fall = TipTo; break;
                 case FState.Launched: _fall = Mathf.Min(TipTo, Mathf.Max(_fall, TipFrom) + dt * (TipTo - TipFrom) / TipSeconds); break;
                 case FState.Down: _fall = Mathf.Min(1f, Mathf.Max(_fall, TipTo) + dt * (1f - TipTo) / DropSeconds); break;
                 case FState.KO: _fall = Mathf.Min(1f, _fall + dt * Death.fps / Death.frameCount); break;
@@ -174,13 +183,18 @@ namespace Kage
             {
                 case FState.Attack when _f.move != null: return Move(_f.move, moved);
                 case FState.Walk: return Steps(Set.Clips[SpriteClips.Walk], moved);
+                case FState.Dash when !_f.Grounded: return Airborne();
+                case FState.Dash when !_f.IsForwardDash: return Guard(_clock);
                 case FState.Run or FState.Dash or FState.Skid: return Steps(Set.Clips[SpriteClips.Run], moved);
-                case FState.Air: return Has("Jump", out var jump) ? Once(jump, _clock) : (Set.Clips[SpriteClips.Run], 0f);
+                case FState.Air: return Airborne();
+                // the jump's last two drawings are the landing
+                case FState.Land when Has("Jump", out var jump): return (jump, jump.frameCount - 2 + Mathf.Min(1f, _clock * 60f / _f.LandingFrames));
                 case FState.Blockstun: return Guard(float.MaxValue);
                 case FState.Hitstun: return Stagger();
-                case FState.Thrown: return Once(Set.Clips[SpriteClips.HitRecoil], _clock);
+                case FState.Thrown: return _fall > 0f ? Part(Death, _fall) : Once(Set.Clips[SpriteClips.HitRecoil], _clock);
                 case FState.Launched: return Has(Launched, out var launched) ? Once(launched, _clock) : Part(Death, _fall);
                 case FState.Down or FState.KO: return Part(Death, _fall);
+                case FState.Idle or FState.Crouch when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount: return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(_clock);
                 case FState.Crouch when Has("Crouch", out var crouch): return Once(crouch, _clock);
                 default: return Once(Set.Clips[SpriteClips.Idle], _clock);
@@ -194,8 +208,9 @@ namespace Kage
             if (move == moves.getUp || move == moves.getUpFront)
                 return Has(GetUp, out var rise) ? Part(rise, part) : Part(Death, 1f - part);
             var clip = Set.ForMove(move.id);
-            if (clip == null && move == moves.roll) Has("Roll", out clip);
-            if (clip == null && (move == moves.roll || move == moves.backflip)) return Steps(Set.Clips[SpriteClips.Run], moved);
+            if (clip == null && SpriteRoster.StandIn(_f.CharacterId, move.id) is string standIn) Has(standIn, out clip);
+            if (clip == null && move == moves.roll && !Has("Roll", out clip)) return Steps(Set.Clips[SpriteClips.Run], moved);
+            if (clip == null && move == moves.backflip) return Guard(_clock);       // straight back, as a dash back: his guard up, not a run in reverse
             clip ??= Closest(move);
             if (clip == null || clip.id == SpriteClips.Block) return Guard(_clock);
             // moveFrame rounds a time a hair short of a frame up to it, and the hit windows go by moveFrame.
@@ -217,6 +232,14 @@ namespace Kage
                 if (any == null || any.attackType == "kick") any = clip;
             }
             return any;
+        }
+
+        // The jump's first drawing takes off and its last two land. The ones between follow him from rising to falling.
+        (SpriteClip, float) Airborne()
+        {
+            if (!Has("Jump", out var jump)) return (Set.Clips[SpriteClips.Run], 0f);
+            float falling = Mathf.Clamp01(.5f - _f.rb.linearVelocity.y / (2f * Tuning.Get<LocomotionTuning>().jumpV));
+            return (jump, 1f + falling * (jump.frameCount - 4));
         }
 
         bool Has(string id, out SpriteClip clip) => Set.Clips.TryGetValue(id, out clip);

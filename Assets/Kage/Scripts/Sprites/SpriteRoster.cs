@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Kage.CombatLab;
 using UnityEngine;
 
@@ -11,14 +12,37 @@ namespace Kage
     {
         public const string Folder = "Sprites/";
 
+        /// <summary>The weapons Kage is drawn with: his katanas. His part set draws him with any other, and bare-handed (SAN-174).</summary>
+        static readonly HashSet<string> KageKatanas = new() { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" };
+
+        /// <summary>
+        /// The closest clip for each of Kage's moves that has none yet. A clip whose manifest names the move goes first, so a new drawing
+        /// replaces its line here by itself. His dodge straight back needs no line: <see cref="SpriteBridge"/> holds the guard for everyone.
+        /// </summary>
+        static readonly Dictionary<string, string> KageStandIns = new()
+        {
+            ["uppercut"] = "PalmStrike2", ["airPunch"] = "PalmStrike2", ["groundPound"] = "PalmStrike2",
+            ["sweep"] = "DropKick",
+            ["throw"] = "ShadowPalmBurst", ["throwWhiff"] = "ShadowPalmBurst",
+            ["kunai"] = "PalmStrike1",
+            ["kagetsu.iaiCounter"] = "LightCut1", ["shizuka.iaiCounter"] = "LightCut1",
+            ["shizuka.nukitsuke"] = "LightCut1", ["shizuka.kiriage"] = "LightCut3", ["shizuka.tsuki"] = "Thrust",
+            ["shizuka.noto"] = "SpinSlashHigh",
+        };
+
         /// <summary>The set of a character, or null when he is drawn by his part set.</summary>
         public static SpriteFighterSet Get(string characterId) =>
             string.IsNullOrEmpty(characterId) ? null : Resources.Load<SpriteFighterSet>(Folder + characterId);
 
         /// <summary>
         /// The set that draws a fighter as he is armed now. <see cref="Fighter.RefreshSprites"/> asks again each time he takes up a weapon,
-        /// so a rule about the weapon in his hands (Kage's: katana or bare hands only) belongs here.
+        /// and when it breaks or is whole again, so a rule about the weapon in his hands belongs here.
         /// </summary>
-        public static SpriteFighterSet For(Fighter f) => Get(f.CharacterId);
+        public static SpriteFighterSet For(Fighter f) =>
+            f.CharacterId == KageCharacter.Id && (f.SwordBroken || !KageKatanas.Contains(f.WeaponId)) ? null : Get(f.CharacterId);
+
+        /// <summary>The id of the clip that stands in for a move no clip of the character's set names, or null.</summary>
+        public static string StandIn(string characterId, string moveId) =>
+            characterId == KageCharacter.Id && KageStandIns.TryGetValue(moveId, out var clip) ? clip : null;
     }
 }
