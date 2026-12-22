@@ -76,16 +76,19 @@ CLIPS = {
     'Run': dict(source=RUN, frames=[1,5,9,13,17,21], loop=True, cancel=0, period=24, bend=dict(Spine=16)),
     # Both forearms up in front of the horns.
     'Block': dict(source=CROSS, frames=[1,3,5,7], cancel=0, stand=dict(front=18, back=17, reach=.93, flat=True), bend=dict(Spine=[4,8,11,11]),
-                  point=dict(RightArm=(14,1),RightForeArm=(46,1),LeftArm=(4,1),LeftForeArm=(68,1))),
+                  point=dict(RightArm=(0,1),RightForeArm=(70,1),LeftArm=(-14,1),LeftForeArm=(74,1))),
     'HitRecoil': dict(source=GUT, frames=[1,6,10,16,16,16,25,36,44], cancel=6, settle=True, stance_yaw=50),
     # Folds, goes down on his knees like a felled tree, and forward on his face with the cleaver on top of him.
-    'Death': dict(source=FALLEN, frames=[1,8,15,15,38,50,50,84,92,97,103,103], head='free', dies=100, ground=['foot']*4+['body']*8,
+    'Death': dict(source=FALLEN, frames=[1,8,15,15,38,50,50,84,92,97,103,103], rate=30, head='free', dies=100, ground=['foot']*4+['body']*8,
                   bend=dict(Neck=[0,0,0,0,0,0,0,-6,-22,-38,-44,-44],RightUpLeg=[0]*8+PRONE,LeftUpLeg=[0]*8+PRONE,RightLeg=[0]*8+FLAT,LeftLeg=[0]*8+[0,-6,-14,-14])),
+    # A stride low under the blow, his shoulder first and his arms in front of his face.
+    'Roll': dict(source='Pro Magic Pack/Crouch Walk Forward', frames=[1,6,11,16,21,26], cancel=5, settle=True, bend=dict(Spine=[10,24,30,30,22,8]),
+                 point=dict(RightArm=(-24,.9),RightForeArm=(40,.95),LeftArm=(-14,.9),LeftForeArm=(52,.95))),
     # Lifted off his feet doubled over the blow. It ends on the pose Death holds as he pitches forward (95).
-    'Launched': dict(source=[(0,GUT,6),(5,GUT,14),(12,GUT,18),(22,FALLEN,95)], frames=[0,4,8,13,18,22], rate=30, head='free', ground='body', stance_yaw=[46,40,32,22,14,8],
+    'Launched': dict(source=[(0,GUT,6),(5,GUT,14),(12,GUT,18),(22,FALLEN,95)], frames=[0,4,8,13,18,22], rate=23, head='free', ground='body', stance_yaw=[46,40,32,22,14,8],
                      bend=dict(Hips=[2,20,44,50,18,0],Neck=[0,-4,-14,-26,-32,-33],RightUpLeg=[0,0,0,0,2,7],LeftUpLeg=[0,0,0,0,2,7],RightLeg=[0,0,0,0,-4,-14],LeftLeg=[0,0,0,0,0,-3])),
     # Pushes himself up off the deck, gets his knees under him and stands.
-    'GetUp': dict(source=[(0,FALLEN,103),(6,FALLEN,97),(12,FALLEN,91),(18,FALLEN,84),(26,CROUCH,1),(40,CROUCH,17)], frames=[0,5,10,15,20,26,33,40], rate=30,
+    'GetUp': dict(source=[(0,FALLEN,103),(6,FALLEN,97),(12,FALLEN,91),(18,FALLEN,84),(26,CROUCH,1),(40,CROUCH,17)], frames=[0,5,10,15,20,26,33,40], rate=23,
                   head='free', ground=['body']*6+['foot']*2, settle=True, bend=dict(Neck=[-44,-40,-32,-14,-4,0,0,0],RightUpLeg=[12,11,6,0,0,0,0,0],LeftUpLeg=[12,11,6,0,0,0,0,0],RightLeg=[-44,-26,-8,0,0,0,0,0],LeftLeg=[-14,-8,-2,0,0,0,0,0])),
     # Down on one knee with both fists on the deck, his head hanging.
     'Kneel': dict(source=[(0,CROUCH,14),(8,CAST,115),(14,CAST,112)], frames=[0,5,10,14], head='free', settle=False, rate=30,
@@ -132,30 +135,45 @@ CLIPS = {
                              bend=dict(RightUpLeg={0:0,5:-90,9:-127,12:STOMP[0],20:0},RightLeg={0:0,5:50,9:66,12:STOMP[1],20:0},RightFoot={9:0,12:106,20:0},
                                        LeftUpLeg={9:0,12:STOMP[2],20:0},LeftLeg={9:0,12:STOMP[3],20:0},LeftFoot={9:0,12:-50,20:0})),
     'garan.gateLift': clip([5,10,10,10,12,15,18,20,20,20,29,29,35,41], source=UPPERCUT, kind='palm', strikes=[5], cancel=9, limb=('LeftHand',.9),
+                           stance_yaw={5:25,10:21,12:36,15:52,18:68,20:74,29:66,35:49,41:48}, chest_yaw={5:13,10:-4,12:20,15:52,18:72,20:78,29:68,35:34,41:42},
                            bend=dict(Spine={10:6,12:12,15:15,18:2,24:0},LeftArm={12:0,15:-25,18:0},LeftForeArm={12:0,15:30,18:0})),
     # The roundhouse, brought down to his shins.
     'garan.ironReap': clip([12,12,21,21,21,25,29,33,33,37,37,42,48,60,60,76], source=ROUNDHOUSE, kind='kick', strikes=[6], cancel=11, limb=('RightFoot',.8),
                            bend=dict(RightUpLeg={17:0,21:6,25:34,29:66,33:62,37:34,42:0})),
 
-    # ---- the cleaver
-    'cleaver.hack': clip([0,4,8,11,15,20,28], moves=['cleaver.stepHack','cleaver.airChop','cleaver.counterHack'], source=[(0,CLEAVE,15),(15,CLEAVE,30),(20,DISARM,22),(28,DISARM,37)],
-                         kind='slash', strikes=[3], cancel=5, settle=False, blade={0:244,4:170,8:130,11:-3,15:-36,20:235,28:244}, carry=IN+['hand']*4+OUT, hands=['right']+['both']*4+['right']*2),
+    # A straight right, then a left from the hip up under the chin.
+    'garan.seiken': clip([0,6,6,10,10,13.5,17,17,22,25,27,27,36,48], source=[(0,CROSS,12),(6,CROSS,24),(10,CROSS,35),(17,UPPERCUT,10),(27,UPPERCUT,20),(48,UPPERCUT,41)],
+                         kind='palm', strikes=[3,8], cancel=11, blows={0:('RightHand',.9),17:('LeftHand',.9)},
+                         stance_yaw={0:46,6:50,10:10,17:21,22:44,25:66,27:72,36:64,48:48}, chest_yaw={0:50,6:70,10:-25,17:-5,22:44,25:70,27:76,36:66,48:42},
+                         bend=dict(Spine={0:4,6:24,10:14,17:6,19:12,22:15,25:2,31:0},LeftArm={19:0,22:-25,25:0},LeftForeArm={19:0,22:30,25:0})),
+
+    # ---- the cleaver: his hand goes over his shoulder for it, and comes down again once it hangs there
+    'cleaver.hack': clip([0,4,8,8,11,15,20,28,38], moves=['garan.hew'], source=[(0,CLEAVE,15),(15,CLEAVE,30),(20,DISARM,22),(28,DISARM,37),(38,DISARM,47)],
+                         kind='slash', strikes=[4], cancel=6, blade={0:244,4:170,8:130,11:-3,15:-36,20:235,28:244}, carry=IN+['hand']*5+OUT+['back'], hands=['right']+['both']*5+['right']*3,
+                         chest_yaw={0:103,4:87,8:36,11:10,15:0,20:33,28:12,38:44}),
     # Both hands on it and level, from behind his hip to right across the front of him.
-    'cleaver.hack2': clip([0,6,8,14,17,17,17,25,32,40], moves=['cleaver.charge'], source=[(0,DISARM,20),(6,WIDE,19),(18,WIDE,31),(25,WIDE,38),(32,DISARM,22),(40,DISARM,37)],
-                          kind='spin', strikes=[3], cancel=6, settle=False, blade={0:244,6:172,8:180,14:12,17:4,25:50,32:235,40:244}, carry=IN+['hand']*7+OUT, hands=['right']+['both']*7+['right']*2),
-    'cleaver.overhead': clip([0,3,5,5,5,5,6.5,8,12,15,15,15,26,33,41], moves=['cleaver.hew','cleaver.airPlunge'], source=[(0,GREAT+'slash',12),(18,GREAT+'slash',30),(26,GREAT+'slash',38),(33,DISARM,22),(41,DISARM,37)],
-                             kind='slash', strikes=[7], cancel=11, settle=False, bend=dict(Spine={5:0,8:22,15:8,26:0},RightArm={6.5:0,8:-13,12:0},LeftArm={6.5:0,8:-13,12:0}), blade={0:244,3:180,5:150,6.5:70,8:0,12:-30,15:-34,18:-24,26:50,33:235,41:244}, carry=IN+['hand']*12+OUT, hands=['right']+['both']*12+['right']*2),
+    'cleaver.hack2': clip([0,6,8,8,14,17,17,25,32,40,50], moves=['garan.arc'], source=[(0,DISARM,20),(6,WIDE,19),(18,WIDE,31),(25,WIDE,38),(32,DISARM,22),(40,DISARM,37),(50,DISARM,47)],
+                          kind='spin', strikes=[4], cancel=7, blade={0:244,6:172,8:180,14:12,17:4,25:50,32:235,40:244}, carry=IN+['hand']*7+OUT+['back'], hands=['right']+['both']*7+['right']*3,
+                          chest_yaw={0:35,6:-95,8:-90,14:-5,17:8,25:33,32:33,40:14,50:44}),
+    'cleaver.overhead': clip([0,3,5,5,5,5,6.5,8,12,15,15,15,26,33,41,51], moves=['garan.fall'], source=[(0,GREAT+'slash',12),(18,GREAT+'slash',30),(26,GREAT+'slash',38),(33,DISARM,22),(41,DISARM,37),(51,DISARM,47)],
+                             kind='slash', strikes=[7], cancel=12, bend=dict(Spine={5:0,8:22,15:8,26:0},RightArm={6.5:0,8:-13,12:0},LeftArm={6.5:0,8:-13,12:0}), blade={0:244,3:180,5:150,6.5:70,8:0,12:-30,15:-34,18:-24,26:50,33:235,41:244}, carry=IN+['hand']*12+OUT+['back'], hands=['right']+['both']*12+['right']*3,
+                             chest_yaw={0:76,3:60,5:29,6.5:0,8:5,12:0,18:0,26:6,33:33,41:14,51:44}),
     # Dragged low behind him, then ripped up through everything in front.
-    'cleaver.slam': clip([0,8,11,11,11,11,17,20,22,23,23,23,29,33,41], moves=['cleaver.sweep','cleaver.pommel'], source=[(0,DISARM,20),(8,CLEAVE,41),(33,CLEAVE,66),(41,DISARM,37)],
-                         kind='slash', strikes=[7], cancel=11, settle=False, blade={0:244,8:212,11:212,17:250,20:375,22:410,23:440,26:470,29:500,33:595,41:600}, roll={0:0,8:180,29:180,33:0},
-                         carry=IN+['hand']*12+OUT, hands=['right']+['both']*11+['right']*3),
-    'cleaver.lowHack': clip([0,6,8,12,15,22,30], source=[(0,DISARM,20),(6,LOW,10),(18,LOW,22),(22,DISARM,22),(30,DISARM,37)], kind='low', strikes=[3], cancel=5, settle=False,
-                            blade={0:244,6:205,8:215,12:-9,15:-5,22:235,30:244}, carry=IN+['hand']*4+OUT, hands=['right']+['both']*4+['right']*2),
-    # The flat of the blade for a wall.
-    'cleaver.counterGuard': clip([0,6,10,10,10,10,10,18,26], source=[(0,DISARM,20),(6,GREAT+'blocking',9),(10,GREAT+'blocking',14),(18,DISARM,22),(26,DISARM,37)], kind='none', strikes=[2], cancel=6, settle=False,
-                                 blade={0:244,6:110,10:88,18:235,26:244}, carry=IN+['hand']*6+OUT, hands=['right']+['both']*6+['right']*2),
-    'cleaver.kick': clip([13,17,17,20,22,22,28,36,45], moves=['cleaver.pushKick','cleaver.airKick'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8)),
-    'cleaver.lowKick': clip([13,17,17,20,22,22,28,36,45], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8), bend=dict(RightUpLeg={16:0,20:36,22:36,36:0})),
+    'cleaver.slam': clip([0,8,11,11,11,17,20,22,23,23,23,29,33,41,51], moves=['garan.rend'], source=[(0,DISARM,20),(8,CLEAVE,41),(33,CLEAVE,66),(41,DISARM,37),(51,DISARM,47)],
+                         kind='slash', strikes=[6], cancel=10, blade={0:244,8:212,11:212,17:250,20:375,22:410,23:440,26:470,29:500,33:595,41:600}, roll={0:0,8:180,29:180,33:0},
+                         carry=IN+['hand']*11+OUT+['back'], hands=['right']+['both']*10+['right']*4,
+                         chest_yaw={0:35,8:-100,11:-100,17:-60,20:0,22:4,23:6,29:92,33:137,41:14,51:44}),
+    'cleaver.lowHack': clip([0,6,8,8,12,15,22,30,40], moves=['garan.hamstring'], source=[(0,DISARM,20),(6,LOW,10),(18,LOW,22),(22,DISARM,22),(30,DISARM,37),(40,DISARM,47)], kind='low', strikes=[4], cancel=6,
+                            blade={0:244,6:205,8:215,12:-9,15:-5,22:235,30:244}, carry=IN+['hand']*5+OUT+['back'], hands=['right']+['both']*5+['right']*3,
+                            chest_yaw={0:35,6:12,8:-9,12:0,15:5,22:33,30:14,40:44}),
+    # The same level cut, carried round and up over his horns, and down on the deck: two swings on one draw.
+    'garan.storm': clip([0,6,8,8,14,17,21,28,28,28,29.5,31,35,38,38,48,55,63,73],
+                        source=[(0,DISARM,20),(6,WIDE,19),(18,WIDE,31),(28,GREAT+'slash',17),(41,GREAT+'slash',30),(48,GREAT+'slash',37),(55,DISARM,22),(63,DISARM,37),(73,DISARM,47)],
+                        kind='slash', strikes=[4,11], cancel=16, bend=dict(Spine={28:0,31:22,38:8,48:0},RightArm={29.5:0,31:-13,35:0},LeftArm={29.5:0,31:-13,35:0}),
+                        blade={0:244,6:172,8:180,14:12,17:4,21:70,28:150,29.5:70,31:0,35:-30,38:-34,48:50,55:235,63:244}, carry=IN+['hand']*15+OUT+['back'], hands=['right']+['both']*15+['right']*3,
+                        chest_yaw={0:35,6:-95,8:-90,14:-5,17:8,21:12,28:29,29.5:0,31:5,35:0,41:0,48:6,55:33,63:14,73:44}),
+    'cleaver.kick': clip([13,17,17,20,22,22,28,36,45], moves=['garan.gateKick'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8)),
+    'cleaver.lowKick': clip([13,17,17,20,22,22,28,36,45], moves=['garan.shin'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8), bend=dict(RightUpLeg={16:0,20:36,22:36,36:0})),
 }
 
 CHARACTER = dict(

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 76df79bcc0a4d4040bebc163af9b3557
+guid: 7b516be179f8a1a4aa0ca9afc883f75a
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -112,111 +112,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: cleaver.counterGuard_00
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 8
-        width: 428
-        height: 568
-      alignment: 9
-      pivot: {x: 0.5619159, y: 0.007658451}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2522d17bae2473b4db4b407709b52be2
-      internalID: 1388131913
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: cleaver.counterGuard_01
+      name: Roll_00
       rect:
         serializedVersion: 2
         x: 4
-        y: 580
-        width: 296
-        height: 700
+        y: 1852
+        width: 548
+        height: 484
       alignment: 9
-      pivot: {x: 0.28885135, y: 0.0062142857}
+      pivot: {x: 0.48813868, y: 0.011053719}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f24dbc07b8070c4cbc116db83cdf5e9
-      internalID: -719135596
+      spriteID: 083e2a8dbc5c7f4478953378899f4895
+      internalID: -1741058384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.counterGuard_02
+      name: Roll_01
       rect:
         serializedVersion: 2
-        x: 304
-        y: 580
-        width: 300
-        height: 700
+        x: 4
+        y: 904
+        width: 568
+        height: 468
       alignment: 9
-      pivot: {x: 0.29833335, y: 0.009071428}
+      pivot: {x: 0.48327464, y: 0.0071581197}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59ed3d35b12449a49a0d93e44c95e5ee
-      internalID: -1732385429
+      spriteID: 78ad38ae5924daf4eb6beb027a7e858e
+      internalID: -153866353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.counterGuard_03
+      name: Roll_02
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 444
+        width: 552
+        height: 456
+      alignment: 9
+      pivot: {x: 0.48641303, y: 0.0073464913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23b9dd8fa3b404642be5c7f4e4abe75c
+      internalID: 1553878292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll_03
       rect:
         serializedVersion: 2
         x: 4
         y: 4
-        width: 480
-        height: 572
+        width: 544
+        height: 436
       alignment: 9
-      pivot: {x: 0.615625, y: 0.009353147}
+      pivot: {x: 0.48069853, y: 0.012270642}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfb57571f16b2e34fb0b41e3a8e097ed
-      internalID: -21102985
+      spriteID: b7ca48e61d99e834fa8c68a337e8651d
+      internalID: 1846309654
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cleaver.counterGuard_04
+      name: Roll_04
       rect:
         serializedVersion: 2
-        x: 608
-        y: 688
-        width: 352
-        height: 592
+        x: 4
+        y: 1376
+        width: 544
+        height: 472
       alignment: 9
-      pivot: {x: 0.53835225, y: 0.007347973}
+      pivot: {x: 0.48805147, y: 0.0134533895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ad5253b7318ce54cab258d24dc08de7
-      internalID: -1046693404
+      spriteID: 948070744d25c6c4d92451c80d906973
+      internalID: -381236384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roll_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2340
+        width: 484
+        height: 604
+      alignment: 9
+      pivot: {x: 0.47417355, y: 0.010513245}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1656a349b5d47b94d89824e158532eac
+      internalID: -207626606
       vertices: []
       indices: 
       edges: []
@@ -225,7 +247,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: bca22b35e41b4f143b83a29f2a652a3c
+    spriteID: 50fcb6b3eab8b884e974a9ac9df1c49b
     internalID: 0
     vertices: []
     indices: 
@@ -235,11 +257,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      cleaver.counterGuard_00: 1388131913
-      cleaver.counterGuard_01: -719135596
-      cleaver.counterGuard_02: -1732385429
-      cleaver.counterGuard_03: -21102985
-      cleaver.counterGuard_04: -1046693404
+      Roll_00: -1741058384
+      Roll_01: -153866353
+      Roll_02: 1553878292
+      Roll_03: 1846309654
+      Roll_04: -381236384
+      Roll_05: -207626606
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

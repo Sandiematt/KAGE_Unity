@@ -116,11 +116,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 1060
+        y: 4
         width: 500
         height: 576
       alignment: 9
-      pivot: {x: 0.623, y: 0.011024306}
+      pivot: {x: 0.625, y: 0.011024306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -137,12 +137,12 @@ TextureImporter:
       name: cleaver.overhead_01
       rect:
         serializedVersion: 2
-        x: 360
-        y: 2228
-        width: 612
+        x: 1676
+        y: 716
+        width: 608
         height: 588
       alignment: 9
-      pivot: {x: 0.70343137, y: 0.00909864}
+      pivot: {x: 0.70641446, y: 0.00909864}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -160,7 +160,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 536
-        y: 2828
+        y: 592
         width: 448
         height: 712
       alignment: 9
@@ -182,7 +182,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 2820
+        y: 584
         width: 528
         height: 720
       alignment: 9
@@ -203,12 +203,12 @@ TextureImporter:
       name: cleaver.overhead_04
       rect:
         serializedVersion: 2
-        x: 4
-        y: 524
-        width: 740
+        x: 992
+        y: 48
+        width: 728
         height: 532
       alignment: 9
-      pivot: {x: 0.20878379, y: 0.008176692}
+      pivot: {x: 0.21222527, y: 0.008176692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: cleaver.overhead_05
       rect:
         serializedVersion: 2
-        x: 4
-        y: 4
-        width: 512
+        x: 1724
+        y: 64
+        width: 624
         height: 516
       alignment: 9
-      pivot: {x: 0.3232422, y: 0.012306201}
+      pivot: {x: 0.26522437, y: 0.012306201}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: cleaver.overhead_06
       rect:
         serializedVersion: 2
-        x: 520
-        y: 4
-        width: 484
+        x: 2352
+        y: 64
+        width: 588
         height: 516
       alignment: 9
-      pivot: {x: 0.321281, y: 0.010368217}
+      pivot: {x: 0.2644558, y: 0.010368217}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,8 +269,8 @@ TextureImporter:
       name: cleaver.overhead_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1640
+        x: 2288
+        y: 724
         width: 524
         height: 580
       alignment: 9
@@ -292,7 +292,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 508
-        y: 1064
+        y: 8
         width: 480
         height: 572
       alignment: 9
@@ -313,12 +313,12 @@ TextureImporter:
       name: cleaver.overhead_09
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2224
-        width: 352
+        x: 1324
+        y: 712
+        width: 348
         height: 592
       alignment: 9
-      pivot: {x: 0.53835225, y: 0.007347973}
+      pivot: {x: 0.53591955, y: 0.007347973}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -327,6 +327,28 @@ TextureImporter:
       bones: []
       spriteID: 89664dc123c88f8469b339ab74059f8f
       internalID: -2090974781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.overhead_10
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 708
+        width: 332
+        height: 596
+      alignment: 9
+      pivot: {x: 0.47138554, y: 0.010654363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecbdb2d3ba76394499b27b3ac3a095f8
+      internalID: -1913844836
       vertices: []
       indices: 
       edges: []
@@ -355,6 +377,7 @@ TextureImporter:
       cleaver.overhead_07: -672295003
       cleaver.overhead_08: 400264376
       cleaver.overhead_09: -2090974781
+      cleaver.overhead_10: -1913844836
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
