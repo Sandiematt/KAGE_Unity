@@ -149,28 +149,29 @@ namespace Kage.CombatLab.Editor
         }
 
         [Test]
-        public void OrderIronclad_EveryCleaverMoveAndTheSunder_StrikeWithTheirHitWindows()
+        public void OrderIronclad_EveryMoveOfHisAndTheSunder_StrikeWithTheirHitWindows()
         {
             var set = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>("Assets/Kage/CombatLab/OrderIronclad.asset");
             Assert.IsNotNull(set, "OrderIronclad.asset");
             var def = CharacterCatalog.Get(OrderIronclad.Id);
             var moves = new Dictionary<string, MoveDef>();
-            foreach (var move in new MoveSets().Get(def.family).All) moves[move.id] = move;
+            foreach (var move in new MoveSets().For(def).All) moves[move.id] = move;
             foreach (var id in def.abilities)
                 if (AbilityCatalog.Get(id)?.move is MoveDef move) moves[move.id] = move;
 
             int checkedMoves = 0;
             foreach (var clip in set.Clips.Values.Where(c => SpriteClips.IsAttack(c.id)))
             {
-                Assert.IsTrue(moves.ContainsKey(clip.id), $"{clip.id} has no MoveDef");
-                foreach (string id in new[] { clip.id }.Concat(clip.moves ?? new string[0]))
+                var shows = new[] { clip.id }.Concat(clip.moves ?? new string[0]).ToList();
+                Assert.IsTrue(shows.Any(moves.ContainsKey), $"{clip.id} shows no move of his");
+                foreach (string id in shows)
                 {
                     if (!moves.TryGetValue(id, out var move)) continue;
                     Follows(clip, move);
                     checkedMoves++;
                 }
             }
-            Assert.Greater(checkedMoves, 8, "moves found for the clips");
+            Assert.AreEqual(7, checkedMoves, "moves found for the clips");
         }
     }
 }

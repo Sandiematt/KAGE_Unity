@@ -5,8 +5,9 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The Order Ironclad (SAN-100): a catalog entry of character data and its own part set on Kage's skeleton, in the cleaver family
-    /// with the heavy profile, the Armour flag and about twice Kage's mass, visibly bulkier than the Footman. How it fights is in
+    /// The Order Ironclad (SAN-100): a catalog entry of character data and its own part set on Kage's skeleton, a cleaver family
+    /// weapon with moves of its own (SAN-175), the heavy profile, the Armour flag and about twice Kage's mass, visibly bulkier than the
+    /// Footman. That its moves match its drawings and the AI plays them all is in <see cref="FoeMoveSetTests"/>; how it fights is in
     /// OrderIroncladFightTests.
     /// </summary>
     public class OrderIroncladTests
@@ -30,15 +31,81 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void ItUsesTheCleaverSetAndTheHeavyProfile()
+        public void ItHoldsACleaverFamilyWeapon_WithMovesOfItsOwn_AndTheHeavyProfile()
         {
             var d = CharacterCatalog.Get(Id);
             Assert.AreEqual("heavy", d.aiProfile);
             Assert.AreEqual("raider_cleaver", d.weaponId);
             Assert.AreEqual("cleaver", d.family);
             Assert.AreEqual(WeaponFamilies.Cleaver, WeaponFamilies.FamilyIdOf(d.weaponId));
+            Assert.IsInstanceOf<OrderIroncladMoves>(new MoveSets().For(d));
             Assert.AreEqual("heavy", AiProfiles.Get(d.aiProfile).id);
             Assert.AreEqual(1f, d.moveRate, 1e-6, "no slowed attacks: the set as authored; the weight is in its frames");
+        }
+
+        static OrderIroncladMoves Moves => (OrderIroncladMoves)new MoveSets().For(CharacterCatalog.Get(Id));
+
+        [Test]
+        public void EveryHammerBlowIsArmouredUntilItLands_AndLeavesItOpenAfterwards()
+        {
+            var m = Moves;
+            foreach (var blow in new[] { m.overhead, m.swing, m.spin, m.rise, AbilityCatalog.Get(OrderIronclad.SunderId).move })
+            {
+                var hit = blow.hits.Single();
+                Assert.IsTrue(hit.heavy, blow.id);
+                Assert.That(blow.armorFrom, Is.InRange(1, hit.from - 1), blow.id + " can be interrupted as it starts");
+                Assert.GreaterOrEqual(blow.armorTo, hit.from, blow.id + " can't once it comes down");
+                Assert.Less(blow.armorTo, hit.to + 1, blow.id + " has no armour after it");
+                Assert.GreaterOrEqual(blow.total - hit.to, 24, blow.id + " can be punished");
+                Assert.IsEmpty(blow.chain, blow.id + " leads nowhere");
+            }
+            Assert.Less(m.ram.hits[0].from, m.rise.hits[0].from, "the ram is his quickest hammer blow");
+            Assert.AreEqual(-1, m.ram.armorFrom);
+        }
+
+        (FightLoop loop, CombatEventLog log, Fighter kage, Fighter foe) Fight(float apart, ScriptedInput kageInput, ScriptedInput foeInput, GameObject root)
+        {
+            var b = new FightBuilder(root.transform, 175, manualClock: true);
+            b.AddGround();
+            var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, kageInput);
+            var foe = b.Spawn(CharacterCatalog.Get(Id), 1, foeInput);
+            var context = b.Build();
+            var log = new CombatEventLog(context.Events);
+            context.Begin();
+            kage.ResetForRound(-apart / 2, 1f);
+            foe.ResetForRound(apart / 2, -1f);
+            kage.BeginFight();
+            foe.BeginFight();
+            return (b.Loop, log, kage, foe);
+        }
+
+        [Test]
+        public void TheRisingHammerCatchesAJump_AndTheWallAnswersALightBlow()
+        {
+            var mode = Physics2D.simulationMode;
+            var root = new GameObject("Ironclad fight");
+            try
+            {
+                var (loop, log, kage, foe) = Fight(1.5f, new ScriptedInput().Add(6).Add(1, dy: 1).Add(60), new ScriptedInput().Add(8).Add(2, dy: 1, buttons: "S").Add(60), root);
+                for (int i = 0; i < 60; i++) loop.StepHeadless();
+                Assert.IsTrue(log.All.Any(e => e.Type == CombatEventType.Hit && e.Target == kage && e.MoveId == "ironclad.rise"), "the jump was hit");
+                log.Dispose();
+                Object.DestroyImmediate(root);
+
+                root = new GameObject("Ironclad fight");
+                (loop, log, kage, foe) = Fight(.7f, new ScriptedInput().Add(8).Add(40, buttons: "P").Add(60), new ScriptedInput().Add(2, fwd: -1, buttons: "S").Add(100), root);
+                for (int i = 0; i < 100; i++) loop.StepHeadless();
+                var started = log.All.Where(e => e.Type == CombatEventType.MoveStarted && e.Source == foe).Select(e => e.MoveId).ToArray();
+                CollectionAssert.AreEqual(new[] { "ironclad.wall", "ironclad.swing" }, started);
+                Assert.AreEqual(foe.maxHealth, foe.health, "the blow was turned aside");
+                log.Dispose();
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = mode;
+            }
         }
 
         [Test]

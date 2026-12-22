@@ -95,7 +95,9 @@ namespace Kage.CombatLab.Editor
             new HeavyFoe.Attack { clip = "ironclad.sunder", weight = 1, push = 9 },
             new HeavyFoe.Attack { clip = "cleaver.slam", weight = 1, push = 8 },
             new HeavyFoe.Attack { clip = "cleaver.charge", weight = .7f, push = 11, around = true },
-            new HeavyFoe.Attack { clip = "cleaver.kick", weight = .8f, push = 7 }
+            new HeavyFoe.Attack { clip = "cleaver.kick", weight = .8f, push = 7 },
+            new HeavyFoe.Attack { clip = "ironclad.ram", weight = 1.2f, push = 6 },
+            new HeavyFoe.Attack { clip = "ironclad.rise", weight = .4f, push = 8 }
         };
 
         // He starts an attack no further out than it lands on a Kage who stands still.

@@ -19,8 +19,8 @@ PAINT = dict(
     steel=(122,111,127), steellit=(163,156,172), steeldark=(83,75,89), redline=(240,52,60), white=(255,255,255))
 
 # Heavy timing: a fast draw back, a held telegraph, the blow, then a held follow-through. strikes/15 s and the
-# length keep to the MoveDefs' first hit and total (OrderIronclad.cs, CleaverMoves.cs), which leaves a windup
-# of .47, .47, .27 and .2 s.
+# length keep to the first hit and total of his moves (OrderIronclad.cs, OrderIroncladMoves.cs), which leaves a windup
+# of .47, .47, .27, .2, .2 and .27 s.
 FALL = [1,4,7,10,13,19,25,31,37,43,46,49,52,55,58,61]
 CLIPS = {
     'Idle': dict(source=GREAT+'idle', frames=[1,9,17,25,33,41,49,57], blade=[29,29,30,31,31,31,30,29],
@@ -32,29 +32,35 @@ CLIPS = {
     'Run': dict(source=GREAT+'run (2)', frames=[1,3,5,7,9,11,13,16,18], blade=[158,160,162,160,158,156,158,160,159],
                 loop=True, cancel=0, weapon_yaw=-16),
     # Heavy overhead. Raised behind the horns, held, then buried in the deck.
-    'ironclad.sunder': dict(moves=['cleaver.overhead','cleaver.hew','cleaver.hack','cleaver.stepHack','cleaver.airChop','cleaver.airPlunge'],
+    'ironclad.sunder': dict(moves=['ironclad.overhead'],
                           source=AXE+'attack downward', kind='slash',
                           frames=[8,15,17,17,17,18,21,26,27,28,28,28,34,43,52],
                           blade=[108,146,154,154,154,158,133,-38,-46,-52,-52,-52,-36,0,28], strikes=[7], cancel=12),
     # Wide swing. Low and trailing behind him, held, then over the shoulder and through.
-    'cleaver.slam': dict(moves=['cleaver.sweep','cleaver.lowHack','cleaver.pommel'], source=GREAT+'slash',
+    'cleaver.slam': dict(moves=['ironclad.swing'], source=GREAT+'slash',
                        weapon_yaw=[43,32,-22,-22,-22,-35,-28,-12,-29,-45,-58,-58,-58,-38,10], kind='slash',
                        frames=[6,8,10,10,10,11,19,20,22,24,25,25,25,29,34],
                        blade=[37,140,208,208,208,212,70,10,-30,-45,-45,-45,-45,-26,20], strikes=[7], cancel=12),
     # Spinning sweep. Coiled away from Kage, then one full turn with the hammer level.
-    'cleaver.charge': dict(moves=['cleaver.hack2','cleaver.counterHack'], source=AXE+'attack 360 high', kind='spin',
+    'cleaver.charge': dict(moves=['ironclad.spin'], source=AXE+'attack 360 high', kind='spin',
                          frames=[9,14,20,26,30,32,35,38,41,44,47,55,65],
                          bend=dict(RightArm=[-32,0,0,0,0,0,0,0,0,0,0,0,0]),
                          head_yaw=[2,87,182,257,347,358,362,362,362,362,362,362,362],
                          weapon_yaw=[-32,-12,34,76,-15,12,84,-24,6,25,36,22,8],
                          blade=[156,178,178,180,2,0,-6,180,186,186,160,110,60], strikes=[4], cancel=10),
     # A boot to the chest, with the hammer hauled back for balance.
-    'cleaver.kick': dict(moves=['cleaver.pushKick','cleaver.lowKick','cleaver.airKick'], source=GREAT+'kick', stance_yaw=[46,46,42,39,37,40,44,50], kind='kick',
+    'cleaver.kick': dict(moves=['ironclad.kick'], source=GREAT+'kick', stance_yaw=[46,46,42,39,37,40,44,50], kind='kick',
                          frames=[15,15,17,19,20,23,31,41],
                          blade=[128,128,128,126,124,112,62,40], strikes=[3], cancel=7,
                          limb=('RightFoot',.8)),
+    # Quick opener. The hammer is drawn in to his chest, then its head is rammed straight ahead.
+    'ironclad.ram': dict(source='Thrust Slash', kind='thrust', frames=[13,19,19,31,31,31,45,67,73],
+                         blade=[24,14,12,4,0,0,8,20,28], strikes=[3], cancel=6),
+    # Against a jump. Low behind him, then up through the air in front to straight overhead.
+    'ironclad.rise': dict(source=AXE+'attack backhand', kind='slash', frames=[12,19,19,20,33,35,35,35,33,32,81],
+                          blade=[10,190,206,208,40,78,86,86,62,44,32], strikes=[4], cancel=9),
     # Drops behind the hammer head. The game holds the last exposure.
-    'Block': dict(moves=['cleaver.counterGuard'], source=GREAT+'blocking', frames=[1,5,8,11,14,16,16,16], blade=[36,48,55,58,60,60,60,60], cancel=0, weapon_yaw=8,
+    'Block': dict(moves=['ironclad.wall'], source=GREAT+'blocking', frames=[1,5,8,11,14,16,16,16], blade=[36,48,55,58,60,60,60,60], cancel=0, weapon_yaw=8,
                        point=dict(RightArm=(-53,.4),RightForeArm=(5,.6)),
                        stand=dict(front=17, back=17, reach=.93, flat=True), bend=dict(Spine=[-10,-8,-6,-4,-4,-4,-4,-4])),
     'HitRecoil': dict(source=GREAT+'impact', frames=[1,4,7,10,12,12,15,19,23], blade=[34,42,50,54,54,54,48,42,38], cancel=6, settle=True, stance_yaw=55, chest_yaw=50,
