@@ -6,9 +6,8 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// Act I sub-boss martial-arts kits, Kuroe's Ichimonji calligraphy ink brush-pen, Raikon's lightning lineage, and sub-boss VFX
-    /// (docs/act1-subbosses-vfx.md): verifies weapon geometry, ability registration, cue registration, phase wind/aura escalation,
-    /// and headless combat execution of the new hazards and projectiles.
+    /// Act I sub-boss martial-arts kits and Raikon's lightning lineage: weapon geometry, ability registration, cue registration, phases and
+    /// wind, and headless combat execution of the hazards and projectiles. What they look like is in <see cref="SubBossStrippedVfxTests"/>.
     /// </summary>
     public class SubBossMartialVfxTests
     {
@@ -135,11 +134,11 @@ namespace Kage.Tests
         [TestCase("garan", SubBossAura.Kind.Garan)]
         [TestCase("hisame", SubBossAura.Kind.Hisame)]
         [TestCase("shiden", SubBossAura.Kind.Shiden)]
-        public void Dropping_to_half_health_escalates_each_sub_boss_aura_to_phase_two_and_ramps_wind(string id, SubBossAura.Kind kind)
+        public void Dropping_to_half_health_takes_each_sub_boss_to_phase_two_and_ramps_wind(string id, SubBossAura.Kind kind)
         {
             var (loop, _, kage, boss) = SpawnBoss(id);
             var aura = boss.GetComponent<SubBossAura>();
-            Assert.IsNotNull(aura, id + " has SubBossAura");
+            Assert.IsNotNull(aura, id + " keeps its phase state");
             Assert.AreEqual(kind, aura.BossKind);
             Assert.AreEqual(0, aura.Level, "phase 1 starts at level 0");
 
@@ -147,7 +146,7 @@ namespace Kage.Tests
             boss.health = boss.maxHealth * 0.49f;
             Run(loop, 60);
             Assert.AreEqual(1, boss.Phases.Index, id + " entered phase 2");
-            Assert.AreEqual(1, aura.Level, id + " escalated aura to Raikon-trained phase 2");
+            Assert.AreEqual(1, aura.Level, id + " phase state reached phase 2");
             Assert.Greater(boss.rig.wind.steady.magnitude, wind0 + 0.3f, id + " phase 2 increased arena wind");
             Assert.AreEqual(boss.rig.wind.steady, kage.rig.wind.steady, "wind applies to Kage's rig as well");
         }

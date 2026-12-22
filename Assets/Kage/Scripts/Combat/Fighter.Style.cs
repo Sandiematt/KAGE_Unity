@@ -88,7 +88,7 @@ namespace Kage
             if (_riposteLeft > 0)
             {
                 _riposteLeft--;
-                if (_riposteLeft % 6 == 5) Vfx.I?.Glint(rig.World(B.Sword, BladeTipLocal * 0.7f), fxCore);     // the tell: the edge catches the light
+                if (_riposteLeft % 6 == 5) Vfx.I?.Glint(SeenWeapon(0.7f, rig.World(B.Sword, BladeTipLocal * 0.7f)), fxCore);     // the tell: the edge catches the light
             }
             if (_hookLeft > 0 && --_hookLeft == 0) _hookBy = null;
             if (_tempo > 0f && ++_tempoIdle > Style.tempoHoldFrames) _tempo = Mathf.Max(0f, _tempo - 0.02f);   // momentum drains a step a frame
@@ -252,7 +252,7 @@ namespace Kage
             _riposteLeft = 0;
             if (opponent != null && opponent.Pos.x != Pos.x) SetFacing(opponent.Pos.x - Pos.x, true);
             StartMove(m);
-            Vector2 glintAt = rig.World(B.Sword, def.bladeTipLocal * 0.5f);
+            Vector2 glintAt = SeenWeapon(0.5f);
             if (PresentsCombat)
             {
                 Vfx.I?.Glint(glintAt, Color.white);

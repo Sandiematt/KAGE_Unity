@@ -171,6 +171,41 @@ namespace Kage
 
         public Transform Bone(B b) => bones[(int)b];
 
+        // ---- a sprite fighter's picture (ADR-0015): the parts stay built and posed, and are not rendered ----
+        SpriteRenderer _picture;
+
+        /// <summary>
+        /// Shows <paramref name="picture"/> in place of every part, or the parts again when it is null. The parts keep their own shown and
+        /// hidden states, so nothing else has to know. Call it again when parts were added by anything but <see cref="AddFamilyPart"/>.
+        /// </summary>
+        internal void DrawAs(SpriteRenderer picture)
+        {
+            _picture = picture;
+            HideParts(picture != null);
+        }
+
+        void HideParts(bool hidden)
+        {
+            foreach (var r in GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = hidden;
+            foreach (var r in _all) if (r != null) r.forceRenderingOff = hidden;       // a ragdoll may have moved some out from under the rig
+            if (scarf != null) foreach (var r in scarf.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = hidden;
+        }
+
+        /// <summary>Puts a sprite fighter's parts on show in place of its picture for one render (the HUD's portrait), and back.</summary>
+        internal void ShowPartsForPortrait(bool parts)
+        {
+            if (_picture == null) return;
+            if (parts) Secondary(1f / 60f, Vector2.zero);       // the hidden parts' rims and soft pieces are not kept up to date
+            _picture.forceRenderingOff = parts;
+            HideParts(!parts);
+        }
+
+        /// <summary>The hit flash (its colour and how much of it) and how solid the fighter is drawn, 0 when it is hidden.</summary>
+        internal (Color colour, float flash, float alpha) Tint => (_flashColor, _flash, VisibleAlpha);
+
+        /// <summary>True while an impact holds the drawing still where it was struck, though the body has moved on.</summary>
+        internal bool PaintingHeld => _paintOffset && _holdPainting;
+
         public void Build(RigDef d, int order)
         {
             def = d;
@@ -373,6 +408,7 @@ namespace Kage
                 if (p.rim != null) p.rim.sortingOrder = baseOrder + (o - o % 4) * 3;
             }
             if (scarf != null) scarf.SetOrder(baseOrder + 3);
+            if (_picture != null) _picture.sortingOrder = baseOrder;
         }
 
         /// <summary>
@@ -831,11 +867,13 @@ namespace Kage
             Transform parent = onSword && _sling != null ? _sling : bones[(int)bone];
             rt.main = MeshKit.MakeRenderer(name, parent, MeshKit.PolyShared(local, color, name), MeshKit.Alpha, 0);
             _all.Add(rt.main);
+            rt.main.forceRenderingOff = _picture != null;
             if (rim)
             {
                 rt.rim = MeshKit.MakeRenderer(name + "_Rim", parent, MeshKit.PolyShared(MeshKit.Grow(local, pd.rimGrow), pd.rimColor.Value, name + "_Rim"), MeshKit.Alpha, 0);
                 _all.Add(rt.rim);
                 _rims.Add(rt.rim.transform);
+                rt.rim.forceRenderingOff = _picture != null;
             }
             _parts.Add(rt);
             _partByRenderer[rt.main] = rt;
@@ -911,6 +949,7 @@ namespace Kage
         public GameObject Snapshot(Color tint, int order, bool silhouette = false)
         {
             var root = new GameObject(name + "_Ghost");
+            if (_picture != null) { SnapshotPicture(root, order); return root; }
             MeshOwner owner = null;
             MaterialPropertyBlock flowMpb = null;
             foreach (var p in _parts)
@@ -941,6 +980,27 @@ namespace Kage
             }
             if (scarf != null) scarf.SnapshotInto(root.transform, order);
             return root;
+        }
+
+        // The drawing on show as a mesh, so the effects that fade and tint a ghost's MeshRenderers work on it as they are.
+        void SnapshotPicture(GameObject root, int order)
+        {
+            var sprite = _picture.sprite;
+            if (!_picture.enabled || sprite == null) return;
+            var points = sprite.vertices;
+            var vertices = new Vector3[points.Length];
+            var colours = new Color[points.Length];
+            for (int i = 0; i < points.Length; i++) { vertices[i] = points[i]; colours[i] = Color.white; }
+            var mesh = new Mesh { name = sprite.name, vertices = vertices, uv = sprite.uv, colors = colours, triangles = System.Array.ConvertAll(sprite.triangles, i => (int)i) };
+            mesh.RecalculateBounds();
+            root.AddComponent<MeshOwner>().meshes.Add(mesh);
+            var r = MeshKit.MakeRenderer(sprite.name, root.transform, mesh, MeshKit.Alpha, order);
+            var block = new MaterialPropertyBlock();
+            block.SetTexture(MeshKit.PropMainTex, sprite.texture);
+            r.SetPropertyBlock(block);
+            var t = _picture.transform;
+            r.transform.SetPositionAndRotation(t.position, t.rotation);
+            r.transform.localScale = t.lossyScale;
         }
 
         public IEnumerable<MeshRenderer> Renderers => _all;

@@ -137,7 +137,11 @@ namespace Kage
             float dt = Time.fixedDeltaTime;
             Context.Physics.Simulate(dt);
             float t = Context.Clock.Frame * dt;
-            foreach (var f in Context.Fighters) if (Live(f)) f.PoseOutput(0f, dt, t);
+            foreach (var f in Context.Fighters) if (Live(f))
+            {
+                f.PoseOutput(0f, dt, t);
+                f.Sprites?.Draw(dt * f.WorldTimeScale);
+            }
             return true;
         }
 

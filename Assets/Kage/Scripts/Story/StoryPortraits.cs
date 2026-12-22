@@ -98,6 +98,7 @@ namespace Kage
                 else
                 {
                     var fight = new FightBuilder(root.transform, 3, manualClock: false);
+                    fight.Context.SpriteFighters = false;
                     fight.Context.Bounds.Set(StudioX - StageBounds.DefaultHalf, StudioX + StageBounds.DefaultHalf);
                     var f = fight.Spawn(def, 0, HeldInput.Instance);
                     f.ResetForRound(StudioX, face);

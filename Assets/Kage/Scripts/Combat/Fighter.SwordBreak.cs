@@ -19,12 +19,13 @@ namespace Kage
             if (SwordBroken || !HasBlade) return;
             SwordBroken = true;
             _strikeReach.Clear();
-            Vector2 mid = rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, def.bladeTipLocal, 0.4f));
+            Vector2 mid = SeenWeapon(0.4f, rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, def.bladeTipLocal, 0.4f)));
             Vfx.I?.BlockBurst(mid, new Vector2(-facing, 0.3f));
             Vfx.I?.Glint(mid, Color.white);
             CombatAudio?.Play("def_sword_break", SfxKind.Block);
             rig.SetSwordVisible(false);
             rig.SetSwordFront(false);
+            RefreshSprites();                          // his sprites all hold a whole katana
         }
 
         public void RestoreSword()
@@ -33,6 +34,7 @@ namespace Kage
             _strikeReach.Clear();
             rig.SetSwordVisible(true);
             Family?.visual?.Attach(rig, WeaponId);     // the family's own drawing (bare hands hide the sword again)
+            RefreshSprites();
         }
 
         /// <summary>The start of a fight (not a round): the full kunai count and the sword back.</summary>

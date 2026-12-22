@@ -7,7 +7,7 @@ namespace Kage.CombatLab
     /// Shows one fighter from a <see cref="SpriteFighterSet"/>. Kage's controller and the
     /// foes' brains say which clip and when. This turns that into a sprite on the deck, world positions of the weapon
     /// and body anchors, and the white flash.
-    /// It lives in Kage.Runtime so the game can use it too. Only the combat sandbox does so far.
+    /// In the game a <see cref="SpriteBridge"/> drives it.
     /// </summary>
     public sealed class SpriteFighterView : MonoBehaviour
     {

@@ -118,15 +118,23 @@ namespace Kage
         /// <summary>Builds the world of a stage, in the tableau phase: Kage (and the boss) stand and wait. Kage is built from <paramref name="save"/>'s loadout (null = a fresh save).</summary>
         public static StageWorld Create(Transform parent, string stageId, SaveData save = null)
         {
+            var sprites = new StageSprites();
+            sprites.Prepare(stageId);
+            return Create(parent, stageId, save, sprites);
+        }
+
+        /// <summary>The flow supplies the prepared sets. Null uses the standalone fighter lookup when sprites are enabled.</summary>
+        public static StageWorld Create(Transform parent, string stageId, SaveData save, StageSprites sprites, bool spriteFighters = true)
+        {
             var go = new GameObject("StageWorld");
             go.transform.SetParent(parent, false);
             var w = go.AddComponent<StageWorld>();
-            try { w.Build(stageId, save ?? GameRules.DefaultSave(false)); }
+            try { w.Build(stageId, save ?? GameRules.DefaultSave(false), sprites, spriteFighters); }
             catch { DestroyImmediate(go); throw; }          // half a world must not stay and run
             return w;
         }
 
-        void Build(string stageId, SaveData save)
+        void Build(string stageId, SaveData save, StageSprites sprites, bool spriteFighters)
         {
             StageId = stageId;
             LoadoutKey = KageCharacter.LoadoutKey(save);
@@ -146,6 +154,8 @@ namespace Kage
             Time.timeScale = 1f;
             transform.position = Vector3.zero;
             var fight = new FightBuilder(transform, Environment.TickCount, manualClock: false);
+            fight.Context.SpriteFighters = spriteFighters;
+            fight.Context.StageSprites = sprites;
 
             BuildCamera();
             BuildVolume();
@@ -825,7 +835,7 @@ namespace Kage
         {
             if (f == null || !f.gameObject.activeInHierarchy) { if (s != null) s.gameObject.SetActive(false); return; }
             s.gameObject.SetActive(true);
-            Vector2 hips = f.rig.Bone(B.Hips).position;
+            Vector2 hips = f.SeenHips;
             float h = Mathf.Max(0f, hips.y - 0.6f);
             s.position = new Vector3(hips.x, 0.01f, 0f);
             float k = Mathf.Clamp(1f - h * 0.35f, 0.35f, 1f);

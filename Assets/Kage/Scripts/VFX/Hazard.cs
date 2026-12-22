@@ -268,7 +268,7 @@ namespace Kage
         }
 
         /// <summary>A pulsing red mark on the floor, as wide as the box, that lasts as long as the telegraph.</summary>
-        static void PlayTelegraph(Vector2 pos, in CueArgs a)
+        internal static void PlayTelegraph(Vector2 pos, in CueArgs a)
         {
             if (a.follow == null) return;
             var mark = new GameObject("TelegraphMark");
@@ -278,7 +278,7 @@ namespace Kage
             look.Init(a.size.x, Mathf.Max(0.05f, a.seconds), a.tint ?? new Color(0.9f, 0.12f, 0.1f));
         }
 
-        static void PlayStrike(Vector2 pos, in CueArgs a)
+        internal static void PlayStrike(Vector2 pos, in CueArgs a)
         {
             Color c = a.tint ?? (a.owner != null ? a.owner.fxMain : Color.white);
             Vfx.I.Shockwave(pos + Vector2.up * 0.03f, Mathf.Max(0.6f, a.size.x * 0.5f), c);
