@@ -236,8 +236,9 @@ namespace Kage
             if (clip == null || clip.id == SpriteClips.Block) return Guard(_clock);
             // moveFrame rounds a time a hair short of a frame up to it, and the hit windows go by moveFrame.
             float frame = Mathf.Max(_f.MoveTime, _f.moveFrame);
-            // A heavier throw shown by the shoulder throw's drawing takes hold and lets go on the same pictures as it does.
-            if (move.isThrow && moves.throwGrab is MoveDef drawn && drawn != move && Set.ForMove(drawn.id) == clip)
+            // A heavier throw shown by the shoulder throw's drawing takes hold and lets go on the same pictures as it does. A throw with a
+            // drawing of its own is timed by itself, though that drawing may stand in for the shoulder throw too (Garan's clinch).
+            if (move.isThrow && clip.id != move.id && moves.throwGrab is MoveDef drawn && drawn != move && Set.ForMove(drawn.id) == clip)
                 return (clip, clip.Exposure(drawn, Retime(frame, move, drawn)));
             return (clip, clip.Exposure(move, frame));
         }
