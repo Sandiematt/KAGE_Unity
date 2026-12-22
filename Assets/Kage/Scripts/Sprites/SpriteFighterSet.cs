@@ -15,6 +15,20 @@ namespace Kage.CombatLab
 
         [NonSerialized] SpriteManifest _library;
         [NonSerialized] Dictionary<string, SpriteClip> _clips, _moves;
+        [NonSerialized] internal readonly HashSet<Texture2D> Sheets = new();
+        [NonSerialized] int _nextSlice;
+
+        // In the Editor a slice can be loaded while its sheet is still on disk.
+        internal bool ReadNextSheet()
+        {
+            while (_nextSlice < sprites.Length)
+            {
+                var sheet = sprites[_nextSlice].texture;
+                _nextSlice++;
+                if (Sheets.Add(sheet)) return true;
+            }
+            return false;
+        }
 
         /// <summary>Drawn size on Kage's scale (<see cref="SpriteClips.KageSize"/>).</summary>
         public float Size { get { Load(); return _library.size > 0 ? _library.size : SpriteClips.KageSize; } }
@@ -28,8 +42,14 @@ namespace Kage.CombatLab
             return moveId != null && _moves.TryGetValue(moveId, out var clip) ? clip : null;
         }
 
-        /// <summary>Read the manifest again on next use: the editor has just rebuilt this set.</summary>
-        public void Forget() => _clips = null;
+        /// <summary>Drop all parsed references before rebuilding or unloading the sheets.</summary>
+        public void Forget()
+        {
+            _library = null;
+            _clips = _moves = null;
+            Sheets.Clear();
+            _nextSlice = 0;
+        }
 
         void Load()
         {
