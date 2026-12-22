@@ -39,7 +39,7 @@ namespace Kage
         /// <summary>A partner farther than this from Kage is put back ahead of him (he outran it).</summary>
         public const float PartnerLeash = 9f;
 
-        /// <summary>The partner's move rate: half speed, so the draw that tells the blow is coming lasts about 16 frames (the tutorial Hollow's own 0.75 gives 11, a window of 8 is hard on a first parry).</summary>
+        /// <summary>The partner's move rate: half speed, so the tutorial Hollow's Still Draw stands frozen for about 28 frames before its blow (at its own 0.75, about 19): long enough for a first parry.</summary>
         public const float PartnerMoveRate = 0.5f;
 
         /// <summary>The partner's health multiplier: the stray hits of a practice cannot knock it out.</summary>

@@ -210,10 +210,12 @@ namespace Kage.Tests
                 // Kage's approved clips have names of their own and list his moves with any katana: KageSpriteTests holds those
                 if (foe.CharacterId == KageCharacter.Id) continue;
                 var known = MovesOf(foe).Select(m => m.id).ToHashSet();
+                // A foe with a set of his own may leave a drawing of his family's move unused: the art stays until it is pruned.
+                var family = new MoveSets().Get(foe.Family.id).All.Select(m => m.id).ToHashSet();
                 foreach (var clip in set.Clips.Values)
                 {
                     // a clip keeps the name of the move it was first drawn for, and may show others now (docs/foe-move-sets.md)
-                    if (SpriteClips.IsAttack(clip.id)) Assert.IsTrue(known.Contains(clip.id) || clip.moves.Length > 0, $"{clip.id} shows no move of {id}");
+                    if (SpriteClips.IsAttack(clip.id)) Assert.IsTrue(known.Contains(clip.id) || family.Contains(clip.id) || clip.moves.Length > 0, $"{clip.id} shows no move of {id}");
                     foreach (string move in clip.moves) Assert.IsTrue(known.Contains(move), $"{clip.id} names {move}, which is not a move of {id}");
                 }
             }

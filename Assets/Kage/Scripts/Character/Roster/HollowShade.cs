@@ -2,8 +2,9 @@ namespace Kage
 {
     /// <summary>
     /// The Hollow Shade (id "hollow_shade", JS ENEMIES entry): a memory echo that fights like the man it remembers. JS stats from
-    /// the generated tables (160 health, defence 0.03, damage 0.85, the cutter blade), the katana family at full move rate with no
-    /// move set of its own (ADR-0006), the regular AI profile. Its look is <see cref="HollowShadePartSet"/> in the shared
+    /// the generated tables (160 health, defence 0.03, damage 0.85, the cutter blade), the regular AI profile. The katana family
+    /// gives it its blade, grip and stance, but it fights with moves of its own (<see cref="HollowShadeMoves"/>), timed from its
+    /// drawings. Its look is <see cref="HollowShadePartSet"/> in the shared
     /// <see cref="HollowPalette"/>.
     /// </summary>
     public static class HollowShade
@@ -16,6 +17,7 @@ namespace Kage
             d.partSet = Id;
             d.colors = new FighterColors(HollowPalette.Glow, HollowPalette.Eye, HollowPalette.VioletDeep);
             d.family = "katana";
+            d.moveSet = HollowShadeMoves.Build;
             return d;
         }
     }
