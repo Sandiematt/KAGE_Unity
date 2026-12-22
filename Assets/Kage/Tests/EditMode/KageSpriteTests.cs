@@ -153,7 +153,7 @@ namespace Kage.Tests
             var (loop, kage, _) = Fight(With(weapon), 8f);
             var moves = kage.moves.All.ToList();
             if (kage.Style?.riposte != null) moves.Add(kage.Style.riposte);
-            foreach (var move in moves.Distinct().Where(m => m.id != Fighter.Mikazuki))       // the rage arts leave in SAN-172
+            foreach (var move in moves.Distinct())
             {
                 Assert.IsTrue(ClipOf.TryGetValue(move.id, out string clip), $"{move.id} has no clip in this list");
                 kage.ResetForRound(-4f, 1f);
@@ -378,14 +378,15 @@ namespace Kage.Tests
             Assert.AreNotEqual(Stats(KageCharacter.Def(), true), worn, "the armour does something");
         }
 
-        /// <summary>A rage art today, a kunai once SAN-172 has taken the rage arts out: either way he is himself again afterwards.</summary>
+        /// <summary>A kunai at any Rage since SAN-172, and he is himself again afterwards.</summary>
         [TestCaseSource(nameof(Katanas))]
         public void SpecialAndDown_AtFullRage_EndsWithHimDrawn(string weapon)
         {
             var (loop, kage, _) = Fight(With(weapon), 2f);
             kage.meter = 100f;
             kage.input = new ScriptedInput().Add(3, dy: -1, buttons: "X");
-            StepUntil(loop, () => kage.state is FState.Ultimate or FState.Attack, "the art", 10);
+            StepUntil(loop, () => kage.state == FState.Attack, "the throw", 10);
+            Assert.AreEqual("kunai", kage.move.id);
             StepUntil(loop, () => kage.state == FState.Idle, "its end", 900);
             Step(loop, 2);
             AssertDrawnBy(kage, true, weapon);
