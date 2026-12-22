@@ -50,6 +50,8 @@ namespace Kage
         /// show nothing; a test that looks at the drawing turns it on.
         /// </summary>
         public bool SpriteFighters;
+        /// <summary>All waves draw from these sets. Standalone fighters can still look up their own.</summary>
+        public StageSprites StageSprites;
 
         /// <summary>
         /// The physics scene the fight's bodies live in: the fight loop simulates it and every hit query (melee sweeps,
