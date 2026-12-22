@@ -29,11 +29,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheyAreSpawnedFromCharacterDataOnTheSharedKatanaSet()
+        public void TheyAreSpawnedFromCharacterDataOnTheShadesOwnSet()
         {
             var sf = Duel("hollow_shade");
             var shade = sf.Ronin;
-            Assert.AreSame(sf.Kage.moves, shade.moves, "the Shade plays the one katana move set");
+            Assert.IsInstanceOf<HollowShadeMoves>(shade.moves, "the Shade plays moves of its own (SAN-188)");
             Assert.AreEqual("hollow_shade", shade.FighterId);
             Assert.AreEqual(160f * 1.4f * 100f / 232f, shade.maxHealth, 1e-3);
             Assert.AreEqual(0.85f, shade.DamageMul, 1e-6);
@@ -41,7 +41,7 @@ namespace Kage.Tests
             var f = Duel("hollow_tutorial");
             Assert.AreEqual(95f * 100f / 232f, f.Ronin.maxHealth, 1e-3);
             Assert.AreEqual(0.3f, f.Ronin.DamageMul, 1e-6);
-            Assert.AreSame(f.Kage.moves, f.Ronin.moves, "the one katana move set, not a copy");
+            Assert.IsInstanceOf<HollowShadeMoves>(f.Ronin.moves, "the tutorial Hollow plays the Shade's");
         }
 
         [Test]
