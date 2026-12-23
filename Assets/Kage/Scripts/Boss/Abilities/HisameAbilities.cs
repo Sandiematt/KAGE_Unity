@@ -312,9 +312,9 @@ namespace Kage
             var lower = T().Hip(-0.08f, -0.48f, 12f).Chest(-34f).Head(24f).Feet(0.54f, -0.34f)
                 .HandN(-0.24f, 0.56f).BladeN(-165f).HandF(-0.32f, 0.62f).Blade(-176f);
             var through = T().Hip(0.11f, -0.40f, -12f).Chest(-24f).Head(15f).Feet(0.56f, -0.3f)
-                .HandN(0.66f, 0.69f).BladeN(8f).HandF(0.45f, 0.98f).Blade(40f);
+                .HandN(0.66f, 0.69f).BladeN(8f).HandF(0.45f, 0.80f).Blade(6f);      // low enough to jump, both fans
             var past = T().Hip(0.08f, -0.40f, -12f).Chest(-24f).Head(15f).Feet(0.58f, -0.3f)
-                .HandN(0.54f, 0.60f).BladeN(0f).HandF(0.46f, 0.94f).Blade(34f);
+                .HandN(0.54f, 0.60f).BladeN(0f).HandF(0.46f, 0.76f).Blade(-2f);
             var skid = T().Hip(0.08f, -0.36f, -10f).Chest(-30f).Head(18f).Feet(0.6f, -0.32f)
                 .HandN(0.56f, 0.8f).BladeN(-30f).HandF(0.2f, 1.0f).Blade(40f);
             var m = new MoveDef("hisame.lightningCut", "Lightning Cut", total)

@@ -31,7 +31,17 @@ namespace Kage
         public const string GateSplitterId = "shiden.gateSplitter", ForkedBoltId = "shiden.forkedBolt";
         static MoveDef GateSplitterMove, ForkedBoltMove;
 
-        public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId, GateSplitterId, ForkedBoltId };
+        /// <summary>
+        /// The acrobatics (the owner's request, 2026-12-23; sources in docs/act1-subbosses-vfx.md): the leaping smash of the wushu spear, a vault over
+        /// his own planted shaft into a thrust, and a wheel of two whole turns.
+        /// </summary>
+        public const string SkyfallId = "shiden.skyfall", VaultId = "shiden.vaultingPoint", WheelId = "shiden.greatWheel";
+        public const string SkyfallShockId = "shiden.skyfall.shock";
+        static MoveDef SkyfallMove, VaultMove, WheelMove;
+        public static HazardDef SkyfallShock;
+
+        public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId, GateSplitterId, ForkedBoltId,
+            SkyfallId, VaultId, WheelId };
 
         // ---- effect cues ----
         public const string ChargeGlintCue = "VFX_Kage_ShidenGlint";
@@ -114,6 +124,10 @@ namespace Kage
             Reg(StormFurrowId, StormFurrowMove, 7.4f, Inside, 4.5f, 0.42f).weight = 1.5f;
             Reg(GateSplitterId, GateSplitterMove, 6.2f, Inside, 2.8f, 0.3f);
             Reg(ForkedBoltId, ForkedBoltMove, 7.2f, Inside, 3.0f, 0.42f).weight = 1.5f;
+            // the leaps come from where he likes to stand, and from further out than anything else of his but the charge
+            Reg(SkyfallId, SkyfallMove, 5.0f, 1.7f, 5.0f, 0.6f).weight = 4f;
+            Reg(VaultId, VaultMove, 6.0f, 1.7f, 5.4f, 0.6f).weight = 4.5f;
+            Reg(WheelId, WheelMove, 7.0f, 0.4f, 2.8f, 0.4f);
             Patterns();
         }
 
@@ -134,6 +148,9 @@ namespace Kage
             t.Chain(YieldingPointId, GateSplitterId, MakiOtoshiId, ChargeId);
             t.Chain(GateSplitterId, ForkedBoltId, SojutsuSweepId);
             t.Chain(ForkedBoltId, GateSplitterId, RaijinLanceId);
+            t.Chain(SkyfallId, WheelId, MakiOtoshiId);
+            t.Chain(VaultId, WheelId, SkyfallId, GateSplitterId);
+            t.Chain(WheelId, VaultId, SkyfallId, YieldingPointId);
         }
 
         public static bool Rushing(Fighter self, Fighter kage)
@@ -159,9 +176,78 @@ namespace Kage
         static Pose Hold(Pose p, float x, float y, float blade) => p.HandF(x, y).Blade(blade).Grip();
         static Pose Ready() => Stance();
 
+        static void BuildAcrobatics()
+        {
+            // Skyfall: he sinks with the point low, goes up, and the whole length of the spear is smashed flat on the deck where Kage stood. The deck
+            // answers round the point. Run under him or step aside; he is a long time getting the spear up again.
+            SkyfallShock = new HazardDef
+            {
+                id = SkyfallShockId,
+                telegraphFrames = 22, withMove = true, endsWithMove = true,
+                strikeFrames = 5,
+                size = new Vector2(2.0f, 0.5f),
+                hit = new HitWindow { dmg = Dmg(5), level = HitLevel.Mid, kb = new Vector2(2.2f, 3.2f), stun = 22, hitstop = 7, shake = 0.28f, knockdown = true, heavy = true },
+                strikeCue = ShockCue,
+            };
+            var sunk = Hold(P().Hip(-0.06f, -0.42f, 4f).Chest(-22f).Head(16f).Feet(0.34f, -0.40f), -0.06f, 0.72f, 14f);
+            var aloft = Hold(P().Hip(0f, -0.02f, 10f).Chest(20f).Head(-12f).LegN(70f, -104f).LegF(10f, -80f), 0.02f, 1.84f, 112f);
+            var smashed = Hold(ShidenMoves.Sunk(), 0.66f, 0.46f, -7f);
+            var flat = Hold(ShidenMoves.Sunk().Hip(0.12f, -0.44f, -10f), 0.66f, 0.42f, -8f);
+            SkyfallMove = new MoveDef(SkyfallId, "Skyfall Smash", 100)
+                .Key(10, sunk, Ease.OutQuad).Key(20, sunk)
+                .Key(28, aloft, Ease.OutQuad).Key(42, aloft)
+                .Key(46, smashed, Ease.InCubic).Key(48, smashed)
+                .Key(50, flat, Ease.InCubic).Key(70, flat)
+                .Key(100, Ready(), Ease.InOutQuad)
+                .Vault(20, 46, -2.0f, 1.7f, 0f, 0.6f)
+                .Hit(46, 50, new[] { HitPoint.Blade }, Dmg(12), HitLevel.Overhead, new Vector2(2.4f, 3.4f), stun: 28, hitstop: 11, shake: 0.45f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.5f)
+                .Vector(StrikeVector.HighOverhead)
+                .Hazard(24, SkyfallShock, 2.0f)
+                .Cue(8, ChargeGlintCue).Cue(24, CrackleCue).Cue(47, MakiBeatCue)
+                .Fx(14, 14, FxKind.Glint).Fx(20, 20, FxKind.Dust).Fx(44, 51, FxKind.TrailBlade).Fx(47, 47, FxKind.Dust).Fx(47, 47, FxKind.Shockwave)
+                .Impulse(47, new Vector2(1.6f, -3.2f)).Sword();
+
+            // Vaulting Point: the butt goes into the deck, he swings up over it, and comes down behind the point.
+            var planted = Hold(P().Hip(0.06f, -0.20f, -8f).Chest(-10f).Head(6f).Feet(0.40f, -0.36f), 0.34f, 1.24f, 74f);
+            var over = Hold(P().Hip(0.02f, 0.02f, -6f).Chest(-10f).Head(8f).LegN(74f, -60f).LegF(40f, -84f), 0.10f, 1.30f, 40f);
+            var drawnIn = Hold(P().Hip(-0.06f, -0.06f, 4f).Chest(6f).Head(-4f).LegN(50f, -70f).LegF(6f, -60f), -0.06f, 1.14f, -4f);
+            var driven = Hold(ShidenMoves.Driven(), 0.80f, 0.92f, -4f);
+            VaultMove = new MoveDef(VaultId, "Vaulting Point", 88)
+                .Key(10, planted, Ease.OutQuad).Key(18, planted)
+                .Key(27, over, Ease.OutQuad).Key(36, drawnIn, Ease.InOutQuad).Key(39, drawnIn)
+                .Key(42, driven, Ease.OutExpo).Key(56, driven)
+                .Key(88, Ready(), Ease.InOutQuad)
+                .Vault(18, 41, -2.15f, 1.15f, 0f, 0.6f)
+                .Hit(42, 46, ShidenMoves.Weight, Dmg(10), HitLevel.Mid, new Vector2(4.2f, 1.6f), stun: 26, hitstop: 9, shake: 0.32f, heavy: true, radius: 0.11f, postureMul: 1.3f)
+                .Vector(StrikeVector.Thrust)
+                .Cue(6, ChargeGlintCue).Cue(20, CrackleCue).Cue(43, StormPierceCue)
+                .Fx(16, 16, FxKind.Glint).Fx(18, 18, FxKind.Dust).Fx(41, 47, FxKind.TrailBlade).Fx(42, 42, FxKind.Dust)
+                .Impulse(43, new Vector2(3.4f, 0.6f)).Sword();
+
+            // Great Wheel: once round at the height of a man's chest, and once at his ankles.
+            var wound = Hold(Ready().Hip(-0.06f, -0.16f, 4f).Chest(6f), 0.06f, 1.02f, 172f);
+            var wide = Hold(ShidenMoves.Driven().Hip(0.12f, -0.16f, -8f).Chest(-14f), 0.66f, 1.02f, 0f);
+            var reaped = Hold(ShidenMoves.Sunk(), 0.60f, 0.57f, -9f);
+            WheelMove = new MoveDef(WheelId, "Great Wheel", 90)
+                .Key(9, wound, Ease.OutQuad).Key(21, wound)
+                .Key(24, wide, Ease.OutExpo).Key(28, wide)
+                .Key(37, wound, Ease.InOutQuad).Key(41, wound)
+                .Key(44, reaped, Ease.OutExpo).Key(58, reaped)
+                .Key(90, Ready(), Ease.InOutQuad)
+                .Travel(16, 24, 0.24f).Travel(34, 44, 0.40f)
+                .Hit(24, 28, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Mid, new Vector2(1.2f, 0f), stun: 26, hitstop: 7, shake: 0.22f, heavy: true, radius: 0.12f)
+                .Vector(StrikeVector.Mid)
+                .Hit(44, 48, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Low, new Vector2(2.6f, 2.0f), stun: 26, hitstop: 9, shake: 0.32f, knockdown: true, heavy: true, radius: 0.13f)
+                .Vector(StrikeVector.Low)
+                .Cue(8, ChargeGlintCue).Cue(25, SpearPierceCue).Cue(45, LowSweepCue)
+                .Fx(22, 29, FxKind.TrailBlade).Fx(42, 49, FxKind.TrailBlade).Fx(24, 24, FxKind.Dust).Fx(44, 44, FxKind.Dust)
+                .Impulse(25, new Vector2(2.0f, 0.3f)).Impulse(45, new Vector2(2.6f, -0.8f)).Sword();
+        }
+
         static void BuildMartialKit()
         {
             if (MakiOtoshiMove != null) return;
+            BuildAcrobatics();
 
             RaijinWave = new ProjectileDef
             {
@@ -306,7 +392,7 @@ namespace Kage
             var hazard = new HazardDef
             {
                 id = ShockId,
-                telegraphFrames = slam - 1, withMove = true,
+                telegraphFrames = slam - 1, withMove = true, endsWithMove = true,
                 strikeFrames = Frames(shock.Life * js.ShockLife),
                 size = new Vector2(Metres(runPx + 2 * shock.R), Metres(2 * shock.R)),
                 hit = new HitWindow
@@ -424,8 +510,8 @@ namespace Kage
             reach = speed * run / 60f;
             var drawn = Hold(P().Hip(-0.14f, -0.34f, -2f).Chest(-16f).Head(14f).FootN(0.4f, 0.13f).FootF(-0.44f, 0.15f, -25f), -0.12f, 0.84f, 2f);
             var deeper = Hold(P().Hip(-0.16f, -0.36f, -2f).Chest(-18f).Head(15f).FootN(0.4f, 0.13f).FootF(-0.46f, 0.15f, -25f), -0.16f, 0.83f, 2f);
-            var runA = Hold(P().Hip(0.18f, -0.26f, -18f).Chest(-30f).Head(20f).FootN(0.5f, 0.18f).FootF(-0.42f, 0.2f), 0.77f, 0.94f, 0f);
-            var runB = Hold(P().Hip(0.18f, -0.22f, -18f).Chest(-30f).Head(20f).FootN(-0.36f, 0.2f).FootF(0.46f, 0.18f), 0.77f, 0.98f, 0f);
+            var runA = Hold(P().Hip(0.18f, -0.26f, -18f).Chest(-30f).Head(20f).FootN(0.5f, 0.18f).FootF(-0.42f, 0.2f), 0.74f, 0.74f, -3f);
+            var runB = Hold(P().Hip(0.18f, -0.22f, -18f).Chest(-30f).Head(20f).FootN(-0.36f, 0.2f).FootF(0.46f, 0.18f), 0.74f, 0.77f, -3f);
             var m = new MoveDef("shiden.chargingThrust", "Charging Thrust", total)
                 .Key(10, drawn, Ease.OutQuad)
                 .Key(tell - 1, deeper);

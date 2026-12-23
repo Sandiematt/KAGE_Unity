@@ -85,8 +85,8 @@ CLIPS = {
     # Crouched with both fans folded behind her, then through him.
     'hisame.lightningCut': dict(source=SHIELD+'slash (5)', frames=[1,4,7,10,10,10,10,13,16,19,20,22,25,28,31,37,41],
                                 blade=[200,202,204,206,206,206,206,190,120,8,0,-20,-34,-38,-36,-34,-34], open=[0.,0.,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,.8,.5,.2,0.], roll=22,
-                                off_blade=[196,198,200,202,202,202,202,180,110,40,32,30,34,42,48,54,58], off_open=[.2,.1,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-22,
-                                point=dict(LeftArm=([0]*8+[60,20,10,0,-20]+[0]*4,[0]*8+[.5,.9,.9,.8,.4]+[0]*4),LeftForeArm=([0]*8+[90,30,24,20,10]+[0]*4,[0]*8+[.5,.9,.9,.8,.4]+[0]*4)),
+                                off_blade=[196,198,200,202,202,202,202,180,110,6,-2,-4,10,30,44,54,58], off_open=[.2,.1,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-22,
+                                point=dict(LeftArm=([0]*8+[60,-26,-32,-34,-34]+[0]*4,[0]*8+[.5,.95,.95,.8,.4]+[0]*4),LeftForeArm=([0]*8+[90,-4,-10,-8,0]+[0]*4,[0]*8+[.5,.95,.95,.8,.4]+[0]*4)),
                                 kind='slash', strikes=[9], cancel=13, blow='both', ground=['body']*13+['foot']*4),
     # She drops under his guard and slides, and the fans open past him.
     'hisame.inazumaStep': dict(source='Great Sword Pack/great sword slide attack', frames=[1,3,5,6,7,9,11,13,21,33,50,65],

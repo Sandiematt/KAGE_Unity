@@ -16,10 +16,15 @@ namespace Kage.Tests
         [Test] public void OrderIronclad_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(OrderIronclad.Id);
         [Test] public void OrderFootman_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(OrderFootman.Id);
         [Test] public void Kuroe_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Kuroe.Id);
-        [Test] public void Garan_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Garan.Id);
+        [Test] public void Garan_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Garan.Id,
+            allowed: ("garan.fallingGate", FoeCheck.Travel, "he comes down in front of Kage wherever he stands, so the ground he covers is his distance and not his drawing's"));
         [Test] public void Hisame_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Hisame.Id,
             allowed: ("hisame.kocho", FoeCheck.Travel, "she comes down behind him wherever he stands, so the ground she covers is his distance and not her drawing's"));
-        [Test] public void Shiden_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Shiden.Id);
+        [Test] public void Shiden_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Shiden.Id, allowed: new[]
+        {
+            ("shiden.skyfall", FoeCheck.Travel, "he comes down a spear's length from Kage wherever he stands"),
+            ("shiden.vaultingPoint", FoeCheck.Travel, "he comes down a spear's length from Kage wherever he stands"),
+        });
 
         /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
         [Test]

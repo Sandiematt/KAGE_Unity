@@ -172,7 +172,7 @@ namespace Kage
 
         static Pose Chambered() => P().Hip(0.02f, -0.07f, 10f).Chest(8f).Head(-4f).LegN(96f, -112f, 10f).FootF(-0.18f, 0.13f).HandF(-0.06f, 1.02f).Blade(88f).Grip();
         static Pose Kicked(float thigh) => P().Hip(0.46f, -0.02f, 17f).Chest(16f).Head(-8f).LegN(thigh, -4f, 14f).FootF(0.02f, 0.13f).HandF(-0.12f, 1.02f).Blade(92f).Grip();
-        static Pose Dived() => Hold(P().Hip(0.05f, 0f, -18f).Chest(-34f).Head(22f).LegN(30f, -50f).LegF(-20f, -50f), 0.48f, 0.94f, -36f);
+        static Pose Dived() => Hold(P().Hip(0.05f, 0f, -18f).Chest(-34f).Head(22f).LegN(30f, -50f).LegF(-20f, -50f), 0.62f, 0.94f, -35f);
 
         static MoveDef Line(string id, string name, int from, int total, float step, int dmg, bool heavy)
         {
