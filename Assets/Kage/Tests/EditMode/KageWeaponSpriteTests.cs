@@ -78,7 +78,8 @@ namespace Kage.Tests
             CollectionAssert.IsEmpty(SpriteClips.Missing(set.Library), "a launch and a get-up too");
             foreach (string state in SpriteClips.Required.Concat(SpriteClips.Later).Concat(new[] { "Crouch", "Jump", "Parry" }))
                 Assert.IsTrue(set.Clips.ContainsKey(state), state);
-            var known = moves.Select(m => m.id).ToHashSet();
+            // SpriteFighterTests plays the family's own moves on the set as well, where his style has others in their place
+            var known = moves.Concat(new MoveSets().Get(kage.Family.id).All).Select(m => m.id).ToHashSet();
             CollectionAssert.IsEmpty(set.Clips.Values.SelectMany(c => c.moves ?? new string[0]).Where(m => !known.Contains(m)), "names of no move of his");
         }
 
