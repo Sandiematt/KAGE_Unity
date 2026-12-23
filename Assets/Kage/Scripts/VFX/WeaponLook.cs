@@ -19,10 +19,10 @@ namespace Kage
         /// <summary>Iwakudaki: gold, a cream-white core, a buried brown-black.</summary>
         public static readonly WeaponLook Earth = new("#ffb51f", "#fff1bf", "#1e1200");
 
-        // Weapon styles with an explicit look take precedence. Weapons without a style use the metal,
+        // Weapon styles with an explicit look take precedence. Every other weapon takes the colour of its metal,
         // engraving or element of their drawing. Keep this out of the impact and damage rules.
-        public static readonly WeaponLook Crimson = new("#ed263d", "#ffe0ad", "#340411");
-        public static readonly WeaponLook Violet = new("#a46bff", "#f0e6ff", "#12052a");
+        static readonly WeaponLook Crimson = new("#ed263d", "#ffe0ad", "#340411");
+        static readonly WeaponLook Violet = new("#a46bff", "#f0e6ff", "#12052a");
         static readonly WeaponLook Steel = new("#b9bdc7", "#f7fbff", "#171520");
         static readonly WeaponLook Storm = new("#38c8ff", "#e6f9ff", "#021626");
         static readonly WeaponLook Water = new("#2f9dff", "#d4f1ff", "#001428");
@@ -33,6 +33,8 @@ namespace Kage
         public static WeaponLook For(string weapon) => WeaponStyles.Of(weapon)?.look ?? (weapon switch
         {
             "mumei" => Steel,
+            "kagetsu" => Crimson,
+            "shizuka" => Violet,
             "tsubame" => Storm,
             "onikiri" => Flame,
             "mizuchi" => Water,
