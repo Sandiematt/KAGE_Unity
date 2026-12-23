@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Text;
 using NUnit.Framework;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Kage.Tests
 {
@@ -15,6 +17,7 @@ namespace Kage.Tests
         const string Foe = "order_footman";
 
         GameObject _root;
+        Scene _world;
         SimulationMode2D _simMode;
         readonly List<string> _registered = new();
 
@@ -26,8 +29,7 @@ namespace Kage.Tests
         {
             foreach (var id in _registered) FoeStyles.Unregister(id);
             _registered.Clear();
-            if (_root != null) Object.DestroyImmediate(_root);
-            _root = null;
+            EndFight();
             GameFeel.ManualClock = null;
             Physics2D.simulationMode = _simMode;
         }
@@ -63,11 +65,23 @@ namespace Kage.Tests
             public readonly List<CombatEvent> events = new();
         }
 
-        Duel Fight(string foeId, ScriptedInput kageIn, float kageX = -1f, float foeX = 1f, int seed = 155)
+        void EndFight()
         {
             if (_root != null) Object.DestroyImmediate(_root);
+            _root = null;
+            if (_world.IsValid()) EditorSceneManager.ClosePreviewScene(_world);
+            _world = default;
+        }
+
+        Duel Fight(string foeId, ScriptedInput kageIn, float kageX = -1f, float foeX = 1f, int seed = 155)
+        {
+            EndFight();
             _root = new GameObject("FoeStyle");
+            // a physics world of its own: the shared one keeps state from earlier fights, and the last digits of a position then differ from run to run
+            _world = EditorSceneManager.NewPreviewScene();
+            SceneManager.MoveGameObjectToScene(_root, _world);
             var b = new FightBuilder(_root.transform, seed, manualClock: true);
+            b.Context.UseOwnScene(_world);
             b.AddGround();
             var ai = new AIInputSource();
             var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, kageIn);

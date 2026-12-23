@@ -289,7 +289,8 @@ namespace Kage
         public void Refresh(float alpha = 0f)
         {
             if (_rig == null || _anchor == null || _renderer == null) return;
-            bool visible = _probe == null || _probe.enabled;
+            // a sprite fighter's chain is in his drawings (ADR-0015): this line would lie over them
+            bool visible = (_probe == null || _probe.enabled) && !(_fighter != null && _fighter.Sprites != null);
             _renderer.enabled = visible;
             if (_sealRenderer != null) _sealRenderer.enabled = visible;
             if (!visible) return;

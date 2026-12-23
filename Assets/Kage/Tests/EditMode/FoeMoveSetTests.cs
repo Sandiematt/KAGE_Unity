@@ -24,7 +24,7 @@ namespace Kage.Tests
         [Test]
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
-            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id };
+            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id };
             CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
         }
 

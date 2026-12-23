@@ -72,7 +72,8 @@ namespace Kage
             SpriteFighters = !manualClock;
         }
 
-        internal void UseOwnScene(UnityEngine.SceneManagement.Scene scene)
+        /// <summary>Call before anything is spawned. Edit-mode tests pass a preview scene here, because a scene with physics of its own can only be created in Play mode.</summary>
+        public void UseOwnScene(UnityEngine.SceneManagement.Scene scene)
         {
             OwnScene = scene;
             Physics = UnityEngine.PhysicsSceneExtensions2D.GetPhysicsScene2D(scene);

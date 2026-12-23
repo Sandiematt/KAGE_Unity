@@ -30,7 +30,7 @@ def lames(solid, at, rows, ties, hem='lit', wrap=False):
         solid.loft([[point(k/n,v,r) for v,r in section] for k in range(n+int(not wrap))],lambda k,j: ('lacquer','lacquer',lip,lip,'dark','dark','dark')[j],wrap)
         for k in range(ties):
             u = (k+.5)/ties
-            solid.loft([[point(u+s*.1/ties,v,r) for s,r in ((-1,.05),(-1,.62),(1,.62),(1,.05))] for v in (.1,.78)],lambda i,j: 'crimson')
+            solid.loft([[point(u+s*.1/ties,v,r) for s,r in ((-1,.05),(-1,.62),(1,.62),(1,.05))] for v in (.1,.78)],lambda i,j: 'wine')
 
 
 def slab(solid, outline, origin, u, v, thick, paint, edge=None):
@@ -49,7 +49,7 @@ def face():
     levels = [-.5,-.1,.7,1.7,2.2,2.75,3.35,3.9,4.4,5.6,6.6,7.8,9.2,11.2,13.4]
     model.loft([[skin(a,z) for a in ANGLES] for z in levels],lambda i,j: 'face')
     # The hoate: cheek to cheek, over the nose, down to a jutting chin.
-    rows = [(4.95,.12),(4.9,.62),(4.2,.66),(3.0,.62),(1.9,.72),(1.0,.95),(.1,1.35),(-.9,1.2),(-1.0,.3)]
+    rows = [(4.5,.12),(4.45,.62),(3.9,.66),(3.0,.62),(1.9,.72),(1.0,.95),(.1,1.35),(-.9,1.2),(-1.0,.3)]
     ring = [-1.62+3.24*i/18 for i in range(19)]
     def spot(a, z, lift):
         # It dips under the eyes and rises to the ears.
@@ -62,8 +62,8 @@ def face():
     eyes = Solid()
     for side in (-1,1):
         for paint, lift, outline in (
-                ('crimson',.05,[(.12,5.7),(.32,7.5),(.74,8.5),(1.46,9.3),(1.32,7.0),(.98,5.45),(.62,4.85),(.3,4.9)]),
-                ('white',.3,[(.2,5.7),(.4,6.85),(.76,7.7),(1.28,8.4),(1.16,6.75),(.88,5.65),(.52,5.2)])):
+                ('crimson',.34,[(.1,5.45),(.36,6.75),(.76,7.5),(1.42,8.05),(1.26,6.1),(.9,4.95),(.52,4.6),(.26,4.8)]),
+                ('white',.62,[(.2,5.45),(.42,6.3),(.78,6.95),(1.24,7.4),(1.1,6.2),(.84,5.4),(.5,5.05)])):
             start = len(eyes.vertices)
             middle = [sum(v)/len(outline) for v in zip(*outline)]
             eyes.vertices += [skin(a*side,z,lift) for a,z in outline+[middle]]
@@ -102,7 +102,7 @@ def helm():
         return (radial(a)*(8.3+4.7*v**1.25+r)+Y*(.2+1.6*v)+Z*(9.6-8.4*v-.9*cos(a)))*HEAD
     lames(model,guard,3,9)
     for side in (-1,1):
-        root = V((side*9.2,-1.5,9.0))*HEAD
+        root = V((side*9.4,-.2,9.2))*HEAD
         along, up = V((side*.42,.55,-.2)).normalized(), V((side*.3,-.1,1)).normalized()
         up = (up-along*up.dot(along)).normalized()
         slab(model,[(-1.3,-2.0),(-1.8,.5),(-1.2,2.1),(1.5,1.9),(1.9,.2),(1.3,-1.9)],root,along,up,.42,'lacquer','lit')
@@ -213,7 +213,7 @@ class ShidenCostume(KuroeCostume):
         self.eyes.hide_render = frame>=self.clip.get('dies',1e9)
         self.eye_facing = (q@Y).x>-.3
         near = -1 if (q@X).x>=0 else 1
-        self.eye = (self.position('Head')+q@(self.skull+skin(.74*near,6.4)))*.001
+        self.eye = (self.position('Head')+q@(self.skull+skin(.8*near,6.1)))*.001
 
     # ---- trunk ----
     def sections(self):
@@ -236,7 +236,7 @@ class ShidenCostume(KuroeCostume):
         # A silver bolt on the breast.
         up = (self.at(3.9,-24,1.2)-self.at(2.6,-24,1.2)).normalized()
         out = (self.at(3.1,-24,2)-self.at(3.1,-24)).normalized()
-        slab(shell,[(a*.62,b*.6) for a,b in BOLT],self.at(2.45,-24,1.35),up.cross(out).normalized(),up,.22,'silver')
+        slab(shell,[(a*.62,b*.6) for a,b in BOLT],self.at(2.45,-24,1.9),up.cross(out).normalized(),up,.22,'silver')
         self.articulated('Do','Spine1',shell)
         # The throat plate hangs from the mask.
         q, neck, head = self.frame('Spine2'), self.position('Neck'), self.position('Head')
@@ -262,6 +262,7 @@ class ShidenCostume(KuroeCostume):
         hip, q = self.position('Hips'), self.frame('Hips')
         inv = q.inverted()
         high, size, half = 8.3, 13.2, .56
+        most = .95 if (q@Z).z>.35 else .4         # on a man who lies down the plates lie down too
         spots = [inv@(p-hip) for leg in legs.values() for p in leg.vertices]
         skirt = Solid()
         for number in range(5):
@@ -270,12 +271,12 @@ class ShidenCostume(KuroeCostume):
             for p in spots:
                 radius = hypot(p.x,p.y)
                 reach, drop = radius-high, -p.z-1.0
-                if reach<-.4 or drop>size+1 or drop<.5:
+                if reach<-.4 or drop>size+1 or drop<4:
                     continue
                 turn = (V((p.x,p.y,0)).normalized()).dot(radial(middle)) if radius>.1 else 0
-                if turn<cos(half*1.05):
+                if turn<cos(half*.8):
                     continue
-                swing = max(swing,min(1.3,atan2(reach+.7,max(3,drop+1))))
+                swing = max(swing,min(most,atan2(reach+.7,drop+1)))
             def panel(u, v, r):
                 a = middle+(u-.5)*2*half*(1+.1*v)
                 return hip+q@(radial(a)*(high+r+size*v*sin(swing))-Z*(1.0+size*v*cos(swing)))
@@ -297,6 +298,8 @@ class ShidenCostume(KuroeCostume):
         edge = lambda k: keyed([(.9,112),(2.4,121),(4,131),(5.4,142)],k)[0]
         turn = lambda s,k: 180+s*edge(k)
         thighs = [(self.position(s+a)+travel,self.position(s+b)+travel,r) for s in SIDES for a,b,r in (('UpLeg','Leg',7.6),('Leg','Foot',6.0))]
+        # On a body that lies down the cloth falls to the deck under him.
+        lying = 1-min(1,max(0,(up.z-.05)/.4))
         chains = []
         for c in range(CORDS):
             s = 2*c/(CORDS-1)-1
@@ -308,7 +311,7 @@ class ShidenCostume(KuroeCostume):
             for i in range(LINKS):
                 t = (i+1)/LINKS
                 wave = sin(frame*.25-4.6*t+c*.7)
-                aim = down+out*(.42*(1-t)+.1)+level*(.34+.85*t+.6*speed*t+.16*wave*t)+Z*(.34*speed*t+.2*spin*t)
+                aim = down+out*((.42*(1-t)+.1)*(1-lying))+(back*.5-Z*1.3)*lying+level*(.34+.85*t+.6*speed*t+.16*wave*t)+Z*(.34*speed*t+.2*spin*t)
                 way = way.lerp(aim.normalized(),.7).normalized()
                 guide.append(guide[-1]+way*(long/LINKS))
             force = V((0,.05+.07*wind+.2*speed,-.05+.03*sin(frame*.3+c)))
@@ -341,6 +344,9 @@ class ShidenCostume(KuroeCostume):
         rows = YOKE+FALLS+1
         for _ in range(2):
             sheet = [sheet[0]]+[[(a+b*2+c)*.25 if j<rows-3 else b for j,(a,b,c) in enumerate(zip(*three))] for three in zip(sheet,sheet[1:],sheet[2:])]+[sheet[-1]]
+        # The trim along both front edges stays narrow where the cloth is pulled wide.
+        for a,b in ((0,1),(-1,-2)):
+            sheet[b] = [p.lerp(q,.42) for p,q in zip(sheet[a],sheet[b])]
         normals, sign = [], 0
         for i in range(COLUMNS):
             a, b = sheet[max(0,i-1)], sheet[min(COLUMNS-1,i+1)]
@@ -399,14 +405,14 @@ class ShidenCostume(KuroeCostume):
                      ['iron','ironlit','crimson','iron','ironlit','iron','ironlit','iron','ironlit','silverdark','iron'],bevel=.6)
         self.articulated(side+' kote',side+'ForeArm',kote)
         # The sode hangs from the shoulder, and a raised arm lifts it.
-        down = (bend*.42-q@Z*.62).normalized()
+        down = (bend*.62-q@Z*.5).normalized()
         normal = out*.92+q@-Y*(.34 if side=='Right' else .1)
         normal = (normal-down*normal.dot(down)).normalized()
         axis = down.cross(normal)
-        base = top+normal*3.1-down*4.6
+        base = top+normal*4.3-down*4.4
         def at(uu, vv, r):
             x = (uu-.5)*2
-            return base+down*(12.8*vv)+axis*(x*(5.6+.5*vv))+normal*(r-1.9*x*x+.9*vv)
+            return base+down*(12.8*vv)+axis*(x*(5.6+.5*vv))+normal*(r-1.5*x*x+1.2*vv)
         plate = Solid()
         lames(plate,at,3,3,'crimson')
         plate.profile(base-down*.3+normal*-.6,axis,normal,[(-.9,5.6,1.0),(.5,5.8,1.2)],['lit'],bevel=.7)
