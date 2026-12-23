@@ -199,6 +199,33 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void From_the_map_the_last_stage_goes_before_the_next_one_is_read()
+        {
+            var sprites = new StageSprites();
+            var road = SpriteSheetMemory.Sheets(OrderIronclad.Id);
+            road.UnionWith(SpriteSheetMemory.Sheets(OrderShieldbearer.Id));
+            var kages = SpriteSheetMemory.Sheets(KageCharacter.Id);
+            var next = SpriteSheetMemory.Sheets(Shiden.Id);
+            try
+            {
+                sprites.Prepare("act1.stretch4");
+                var kage = sprites.Get(KageCharacter.Id);
+                Assert.IsTrue(sprites.ReleaseOthers("act1.sub4"));
+                Assert.IsEmpty(SpriteSheetMemory.Resident(road), "gone before a sheet of the next stage is in");
+                Assert.IsEmpty(SpriteSheetMemory.Resident(next));
+                Assert.AreSame(kage, sprites.Get(KageCharacter.Id));
+                CollectionAssert.AreEquivalent(kages, SpriteSheetMemory.Resident(kages).Keys, "Kage stays");
+                sprites.Prepare("act1.sub4");
+                CollectionAssert.AreEquivalent(next, SpriteSheetMemory.Resident(next).Keys);
+                Assert.AreSame(kage, sprites.Get(KageCharacter.Id));
+                // the same stage again keeps everything
+                Assert.IsFalse(sprites.ReleaseOthers("act1.sub4"));
+                CollectionAssert.AreEquivalent(next, SpriteSheetMemory.Resident(next).Keys);
+            }
+            finally { sprites.Prepare(null); }
+        }
+
+        [Test]
         public void A_sheet_used_by_a_different_held_set_survives_the_release()
         {
             var sprites = new StageSprites();

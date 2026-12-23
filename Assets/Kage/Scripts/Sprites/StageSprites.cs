@@ -136,6 +136,17 @@ namespace Kage
                 var set = _sets[id];
                 while (set != null && set.ReadNextSheet()) { }
             }
+            return Release(needed);
+        }
+
+        /// <summary>
+        /// Lets go of what <paramref name="stageId"/> has no use for, before its own sheets are read, so the two stages are never in memory
+        /// together. Only once the old world is gone: a wave of its could still arrive. Returns true if a set left the roster.
+        /// </summary>
+        public bool ReleaseOthers(string stageId, SaveData save = null) => Release(Needed(stageId, save));
+
+        bool Release(HashSet<string> needed)
+        {
             bool released = false;
             foreach (string id in new List<string>(_sets.Keys))
             {
