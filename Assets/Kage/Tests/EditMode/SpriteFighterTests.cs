@@ -110,7 +110,7 @@ namespace Kage.Tests
             }
             f.Phases?.JumpTo(0);
             for (int i = 0; i < moves.Count; i++)
-                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer, moves[i].whiff })
+                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer, moves[i].braceAnswer, moves[i].whiff })
                     if (next != null && !moves.Contains(next)) moves.Add(next);
             return moves.Distinct().ToList();
         }

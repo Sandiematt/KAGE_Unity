@@ -119,7 +119,7 @@ namespace Kage.Tests
             Assert.Less(Hips(brace), Hips(guard) - .03f, "and he sinks behind it");
         }
 
-        /// <summary>The answer to a rush into his brace is no move of his set or his abilities, so the shared checks of every set don't see it.</summary>
+        /// <summary>The answer to a rush into his brace: the point ends where the blow lands.</summary>
         [Test]
         public void TheBracedThrust_IsDrawnWhereItLands()
         {
