@@ -224,5 +224,65 @@ namespace Kage.Tests
             Move("spin", "shizuka.noto");
             Move("spin-left", "shizuka.noto", facing: -1f);
         }
+
+        /// <summary>His weapons that are not katanas and have a set.</summary>
+        static IEnumerable<string> KageWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key);
+
+        /// <summary>
+        /// The stroke each of his blows leaves with another weapon, two frames after it starts, then one that lands (SAN-197). One sheet a weapon,
+        /// kage_onikiri-ink.png, with the order of its pictures in the log.
+        /// </summary>
+        [TestCaseSource(nameof(KageWeapons))]
+        public void RenderWeapon(string weapon)
+        {
+            const int columns = 4;
+            Stage(weapon);
+            var shots = new List<Texture2D>();
+            var names = new List<string>();
+            void Do(MoveDef move, float apart)
+            {
+                Place(apart, 1f);
+                if (move.airborne) _kage.rb.position = _kage.transform.position = new Vector2(_kage.Pos.x, .9f);
+                int strokes = 0;
+                CueObserver count = (string cue, Vector2 at, in CueArgs a) => { if (cue == KageInk.StrokeCue) strokes++; };
+                EffectCues.Played += count;
+                _kage.StartMove(move);
+                for (int i = 0; i < move.total && strokes == 0; i++) Step(1);
+                EffectCues.Played -= count;
+                Step(2);
+                names.Add($"{shots.Count + 1}: {move.id}{(apart < 3f ? " landing" : "")} ({_kage.Sprites.Clip.id}, {strokes} strokes)");
+                shots.Add(Shot());
+            }
+            var blows = SpriteFighterTests.MovesOf(_kage).Where(m => m.hits.Count > 0 && !m.isThrow).ToList();
+            foreach (var move in blows) Do(move, 4f);
+            foreach (var move in blows.Where(m => !m.airborne).Take(4)) Do(move, 1.4f);
+            int rows = (shots.Count + columns - 1) / columns;
+            var sheet = new Texture2D(columns * W / 2, rows * H / 2, TextureFormat.RGB24, false);
+            for (int i = 0; i < shots.Count; i++)
+            {
+                var pixels = shots[i].GetPixels32(1);        // the half size
+                sheet.SetPixels32(i % columns * W / 2, (rows - 1 - i / columns) * H / 2, W / 2, H / 2, pixels);
+                Object.DestroyImmediate(shots[i]);
+            }
+            string id = SpriteRoster.KageWeapons[weapon];
+            File.WriteAllBytes(Path.Combine(_dir, id + "-ink.png"), sheet.EncodeToPNG());
+            Object.DestroyImmediate(sheet);
+            Debug.Log($"[Ink sheet] {id}\n" + string.Join("\n", names));
+            CollectionAssert.IsEmpty(names.Where(n => n.Contains(" 0 strokes")), "blows that leave no stroke");
+        }
+
+        Texture2D Shot()
+        {
+            _rig.useOverride = true;
+            _rig.overrideSize = 2.15f;
+            _rig.overrideCenter = new Vector2(_x, 1.45f);
+            _rig.Snap();
+            _cam.Render();
+            RenderTexture.active = _rt;
+            var shot = new Texture2D(W, H, TextureFormat.RGB24, true);
+            shot.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+            shot.Apply(true);
+            return shot;
+        }
     }
 }
