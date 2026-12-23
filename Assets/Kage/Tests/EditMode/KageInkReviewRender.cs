@@ -225,11 +225,11 @@ namespace Kage.Tests
             Move("spin-left", "shizuka.noto", facing: -1f);
         }
 
-        /// <summary>His weapons that are not katanas and have a set.</summary>
-        static IEnumerable<string> KageWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key);
+        /// <summary>His approved katana to compare with, then his weapons that are not katanas and have a set.</summary>
+        static IEnumerable<string> KageWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key).Prepend("mumei");
 
         /// <summary>
-        /// The stroke each of his blows leaves with another weapon, two frames after it starts, then one that lands (SAN-197). One sheet a weapon,
+        /// The stroke each of his blows leaves, four frames after it starts, when it is painted whole, then some that land (SAN-197). One sheet a weapon,
         /// kage_onikiri-ink.png, with the order of its pictures in the log.
         /// </summary>
         [TestCaseSource(nameof(KageWeapons))]
@@ -249,7 +249,7 @@ namespace Kage.Tests
                 _kage.StartMove(move);
                 for (int i = 0; i < move.total && strokes == 0; i++) Step(1);
                 EffectCues.Played -= count;
-                Step(2);
+                Step(4);
                 names.Add($"{shots.Count + 1}: {move.id}{(apart < 3f ? " landing" : "")} ({_kage.Sprites.Clip.id}, {strokes} strokes)");
                 shots.Add(Shot());
             }
@@ -264,7 +264,7 @@ namespace Kage.Tests
                 sheet.SetPixels32(i % columns * W / 2, (rows - 1 - i / columns) * H / 2, W / 2, H / 2, pixels);
                 Object.DestroyImmediate(shots[i]);
             }
-            string id = SpriteRoster.KageWeapons[weapon];
+            string id = SpriteRoster.KageWeapons.TryGetValue(weapon, out var set) ? set : "kage";
             File.WriteAllBytes(Path.Combine(_dir, id + "-ink.png"), sheet.EncodeToPNG());
             Object.DestroyImmediate(sheet);
             Debug.Log($"[Ink sheet] {id}\n" + string.Join("\n", names));
