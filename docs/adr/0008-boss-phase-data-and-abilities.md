@@ -1,6 +1,6 @@
 # ADR-0008: Boss phase data and abilities
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-23 (SAN-168, ADR-0015): Act I's four sub-bosses are sprite fighters with no effects of their own (SAN-173), and their moves are being redesigned one by one. The notes below on Kuroe, Garan, Hisame and Shiden are the first version; their current moves are in [act1-subbosses-vfx.md](../act1-subbosses-vfx.md). Phases, ability slots and Raikon are unchanged.
 - Affects: SAN-95 (ability slots), SAN-102 (builds phases), SAN-103 to SAN-107, SAN-108, SAN-109
 
 ## Context

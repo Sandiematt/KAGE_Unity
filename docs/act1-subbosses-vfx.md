@@ -19,9 +19,9 @@ Each Act I sub-boss studied under or served **Raikon** and carries a distinct **
 
 ---
 
-## 2. Kuroe's Weapon Redesign (`SpearVisual.cs`)
+## 2. Kuroe's Weapon on her part set (`SpearVisual.cs`)
 
-`temple_staff` now renders as `Head.InkBrush` — an *Ichimonji*-style giant calligraphy ink brush-pen (`fude` + fountain nib collar) aligned to `SpearMoves.BladeLength`:
+In a fight all four are drawn from sprite sets ([ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)), and her brush-staff is part of the drawings. This section is the staff of her part set, which the menus and portraits still show. `temple_staff` renders there as `Head.InkBrush` — an *Ichimonji*-style giant calligraphy ink brush-pen (`fude` + fountain nib collar) aligned to `SpearMoves.BladeLength`:
 - **Barrel**: Dark ebony lacquer (`#1E1714`) with censor-gold rings (`#C9A45C`), weighted iron/gold end-cap with hanging cord loop, and a wrapped censor paper slip bearing two black redaction bars.
 - **Ferrule & Nib Collar**: Stepped dark iron ferrule (`Spear_PenFerrule`), gold collars, and a split golden fountain-pen nib (`Spear_PenNib` + `Spear_PenSlit`).
 - **Ink-Soaked Brush (`hosaki`)**: Swelling calligraphy belly tapering to a sharp writing point (`Spear_Blade`), saturated front four-fifths in void-black sumi ink (`Spear_BrushInk`, `#050507`), glossy wet sheen (`Spear_BrushSheen`), and a paper-ivory tip glint.
@@ -158,6 +158,9 @@ She steps out of one attack at a time (`CharacterDef.evadeLimit`): after a hop, 
 | `roll` Slip Under | her answer in a corner | | 40 | Untouchable f2–19 |
 
 ### Shiden, the Last Lieutenant (`ShidenAbilities.cs`)
+
+His look is new (a cross-bladed spear, SAN-179). His moves are still the old ones, on the shared spear set; new ones are coming (SAN-186). The cues named below only sound.
+
 - **Phase 1 — Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`
 - **Phase 2 — Hold the Line (50 %, aggressive)**: + `vanguardGuard`, `shiden.raijinLance` (`LieutenantGust` wind)
 

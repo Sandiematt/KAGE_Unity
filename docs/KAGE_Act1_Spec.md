@@ -1,5 +1,7 @@
 # Spec: KAGE in Unity — Prologue and Act I, playable on Unity combat
 
+> **2026-12-23:** a record of its time. Since then the rage arts are removed (SAN-172), and Kage and Act I's foes are drawn from sprites, the foes with moves of their own (SAN-168, [ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)).
+
 > Published as Linear issue [SAN-59](https://linear.app/sandiematt/issue/SAN-59/spec-prologue-and-act-i-playable-on-unity-combat) (project KAGE Unity, label `ready-for-agent`). The Linear issue is the source of truth; this file is a local copy.
 > Source of decisions: the grilling session of 2026-11-17 that produced Migration Plan v3.
 
