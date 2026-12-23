@@ -79,10 +79,12 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("Thunderstruck", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "stormFist", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.HammerDropId, GaranAbilities.GateLiftId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "stormFist", "charge", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId, GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId, GaranAbilities.GateLiftId, GaranAbilities.IronReapId }, b.phases[0].abilities, "his hands and feet");
             Assert.AreEqual("Stormbroken", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at, "the JS threshold");
-            CollectionAssert.AreEquivalent(new[] { "stormFist", "charge", "garanTsuppari", "garan.clinch", GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId, GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId, GaranAbilities.GateLiftId, GaranAbilities.IronReapId }, b.phases[1].abilities, "phase two adds Charge, Broken Static Palm, Fault Steps and Iron Reap");
+            CollectionAssert.AreEquivalent(new[] { GaranAbilities.QuakeId, GaranAbilities.WalkingFaultsId, GaranAbilities.FallingGateId, GaranAbilities.TempestId }, b.phases[1].abilities, "the cleaver and the ground, nothing of the first phase (2026-12-23)");
+            Assert.AreEqual("garan.draw", b.phases[1].enterMove.id, "he draws it as the phase opens");
+            Assert.AreEqual(Garan.CleaverStance, b.phases[1].stance);
             Assert.IsNull(b.phases[1].aiProfile, "he stays on the heavy profile");
             Assert.IsFalse(b.phases[0].aggressive || b.phases[1].aggressive);
         }

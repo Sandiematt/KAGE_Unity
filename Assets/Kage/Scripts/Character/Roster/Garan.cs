@@ -11,6 +11,8 @@ namespace Kage
     {
         public const float BodyScale = 1.35f;
         public const string Id = "garan";
+        /// <summary>His stance clips with the cleaver in his hands ("Idle@storm").</summary>
+        public const string CleaverStance = "storm";
 
         public static Wind EmberGust => Wind.Blowing(new Vector2(-2.0f, 0.22f), 2.3f, 67, 0.75f);
         public const int WindRampFrames = 55;
@@ -37,28 +39,20 @@ namespace Kage
         }
 
         /// <summary>
-        /// Garan's two phases: "Thunderstruck" (Storm Fist, Tsuppari, Clinch + Karate/Sumō combos and Shiko Raijin Stomp) and at 50 %
-        /// "Stormbroken" (adds Charge + Raikon-trained Broken Static Palm, ember wind, and chest-scar to tekko lightning arcs).
+        /// Garan's two phases. "Thunderstruck": his hands, his feet and his weight, the cleaver on his back. At 50 % "Stormbroken": he takes the
+        /// cleaver (<see cref="GaranMoves.draw"/>) and fights with nothing else but his fists in the ground, which knock Kage down (ember wind).
         /// </summary>
         public static BossDef Boss()
         {
             GaranAbilities.Register(BodyScale);
             var b = BossDef.FromJs(Id);
-            b.phases[0].abilities = new[]
-            {
-                GaranAbilities.StormFistId, GaranAbilities.TsuppariId, GaranAbilities.ClinchId,
-                GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId,
-                GaranAbilities.HammerDropId, GaranAbilities.GateLiftId,
-            };
+            b.phases[0].abilities = (string[])GaranAbilities.BareHanded.Clone();
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterGaran;
 
-            b.phases[1].abilities = new[]
-            {
-                GaranAbilities.StormFistId, GaranAbilities.ChargeId, GaranAbilities.TsuppariId, GaranAbilities.ClinchId,
-                GaranAbilities.GedanComboId, GaranAbilities.ShikoStompId, GaranAbilities.BrokenPalmId,
-                GaranAbilities.HammerDropId, GaranAbilities.FaultStepsId, GaranAbilities.GateLiftId, GaranAbilities.IronReapId,
-            };
+            b.phases[1].abilities = (string[])GaranAbilities.Stormbroken.Clone();
+            b.phases[1].stance = CleaverStance;
+            b.phases[1].enterMove = GaranMoves.draw;
             b.phases[1].wind = EmberGust;
             b.phases[1].windRampFrames = WindRampFrames;
             b.phases[1].onEnter = SubBossAura.EnterGaran;
