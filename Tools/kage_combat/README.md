@@ -83,6 +83,7 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    | `kuroe.py` | A costume of her own: a robe split over each leg, wide sleeves, a ponytail, and a staff that slides through the hands |
    | `hisame.py` | A fan in each hand that folds and opens (`open`, `off_open`), a hood, and a short jacket that drapes over raised thighs |
    | `garan.py` | A brute: bare arms, a fur mantle, a weapon that is drawn from his back and put away again within each cut, blows with different limbs in one clip |
+   | `shiden.py` | Laced plates over silk with a haori that trails in two tails, a long spear that slides through both hands, and fields written as {source time: value} (`clip`) |
 
 2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
 3. **Look.** Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs`, `gear`, `soft` (torso, sleeves, sash, gown, or the older flat robe), `tails` (ponytails, scarves, cloak ties) and `locks`. `dye` maps Kage's paint names to the character's own. `head` also takes a `face` and a `hair` model, and `limbs` a `hand` model for an empty fist.
