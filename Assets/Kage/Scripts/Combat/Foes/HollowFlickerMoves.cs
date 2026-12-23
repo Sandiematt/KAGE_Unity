@@ -40,8 +40,8 @@ namespace Kage
             .Key(b, Cross(.61f, .95f, 5f), Ease.OutExpo).Key(b + 2, Cross(.61f, .95f, 5f))
             .Key(b + 4, Cross(.44f, .93f, -15f), Ease.InCubic)
             .Travel(2, a, .25f).Travel(b - 3, b, .07f)
-            .Hit(a, a + 4, Near, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
-            .Hit(b, b + 4, Far, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
+            .Hit(a, a + 4, Near, 4, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
+            .Hit(b, b + 4, Far, 4, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
             .Fx(a - 1, a + 4, FxKind.TrailBladeN).Fx(b - 1, b + 4, FxKind.TrailBlade).Sword();
 
         public HollowFlickerMoves(MoveSet family) : base(family)
@@ -56,14 +56,14 @@ namespace Kage
                 .Key(47, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(54, Up(.35f, 1.46f, 67f))
                 .Key(70, Watch(), Ease.InOutQuad)
                 .Travel(40, 43, .37f).Travel(44, 47, .11f).Travel(54, 66, -.46f)
-                .Hit(43, 47, Far, 3, HitLevel.Mid, new Vector2(.5f, 1.6f), stun: 14, hitstop: 3, shake: .05f, radius: .07f)
+                .Hit(43, 47, Far, 4, HitLevel.Mid, new Vector2(.5f, 1.6f), stun: 14, hitstop: 3, shake: .05f, radius: .07f)
                 .Vector(StrikeVector.Upward).Fx(6, 6, FxKind.Glint).Fx(35, 35, FxKind.Glint).Fx(42, 47, FxKind.TrailBlade);
 
             stab = new MoveDef("flicker.stab", "Pinprick", 25)
                 .Key(5, DrawBack()).Key(9, DrawBack())
                 .Key(11, Point(), Ease.OutExpo).Key(15, Point()).Key(25, Watch(), Ease.InOutQuad)
                 .Travel(7, 11, .25f).Travel(18, 24, -.11f)
-                .Hit(11, 15, Far, 5, HitLevel.High, new Vector2(1.1f, .2f), stun: 14, hitstop: 4, shake: .06f, radius: .07f)
+                .Hit(11, 15, Far, 6, HitLevel.High, new Vector2(1.1f, .2f), stun: 14, hitstop: 4, shake: .06f, radius: .07f)
                 .Vector(StrikeVector.Thrust).Fx(10, 15, FxKind.TrailBlade).Sword();
 
             // Forward S uses the same point from further out. The glint marks the extra wait.
@@ -71,7 +71,7 @@ namespace Kage
                 .Key(6, DrawBack()).Key(12, DrawBack())
                 .Key(15, Point(), Ease.OutExpo).Key(20, Point()).Key(34, Watch(), Ease.InOutQuad)
                 .Travel(11, 15, .45f).Travel(23, 32, -.24f)
-                .Hit(15, 20, Far, 5, HitLevel.Mid, new Vector2(.8f, .6f), stun: 18, hitstop: 4, shake: .08f, radius: .08f)
+                .Hit(15, 20, Far, 7, HitLevel.Mid, new Vector2(.8f, .6f), stun: 18, hitstop: 4, shake: .08f, radius: .08f)
                 .Vector(StrikeVector.Thrust).Fx(7, 7, FxKind.Glint).Fx(11, 15, FxKind.AfterImage)
                 .Fx(14, 20, FxKind.TrailBlade).Sword();
 
@@ -79,7 +79,7 @@ namespace Kage
                 .Key(8, Coil().HandF(-.23f, .74f).Blade(151f).HandN(.06f, .69f).BladeN(7f))
                 .Key(12, Slice(), Ease.OutExpo).Key(16, Slice()).Key(29, Watch(), Ease.InOutQuad)
                 .Travel(2, 12, .27f).Travel(13, 17, .08f).Travel(19, 27, -.42f)
-                .Hit(12, 16, Near, 4, HitLevel.Low, new Vector2(.5f, 2.6f), stun: 18, hitstop: 4, shake: .08f, knockdown: true, otg: true, radius: .07f)
+                .Hit(12, 16, Near, 5, HitLevel.Low, new Vector2(.5f, 2.6f), stun: 18, hitstop: 4, shake: .08f, knockdown: true, otg: true, radius: .07f)
                 .Vector(StrikeVector.Low).Fx(11, 16, FxKind.TrailBladeN).Sword();
 
             kick = new MoveDef("flicker.kick", "Hollow Heel", 28)
@@ -87,7 +87,7 @@ namespace Kage
                     .HandF(-.12f, .94f).Blade(174f).HandN(.22f, 1.12f).BladeN(46f))
                 .Key(12, Push(), Ease.OutExpo).Key(16, Push()).Key(28, Watch(), Ease.InOutQuad)
                 .Travel(1, 4, .19f).Travel(9, 12, .13f).Travel(18, 25, -.40f)
-                .Hit(12, 16, Boot, 3, HitLevel.Mid, new Vector2(3.4f, .5f), stun: 14, hitstop: 4, shake: .08f, radius: .11f)
+                .Hit(12, 16, Boot, 4, HitLevel.Mid, new Vector2(3.4f, .5f), stun: 14, hitstop: 4, shake: .08f, radius: .11f)
                 .Vector(StrikeVector.Thrust).Fx(11, 16, FxKind.TrailFootN);
 
             // Only the retreat evades. It hangs back for a beat, then steps into the point.
@@ -97,14 +97,14 @@ namespace Kage
                 .Key(27, Point(), Ease.OutExpo).Key(32, Point()).Key(45, Watch(), Ease.InOutQuad)
                 .Travel(3, 8, -.45f).Travel(13, 18, .43f).Travel(22, 27, .23f).Travel(36, 43, -.12f)
                 .Invuln(4, 7).Fx(4, 8, FxKind.AfterImage).Fx(19, 19, FxKind.Glint)
-                .Hit(27, 32, Far, 5, HitLevel.Mid, new Vector2(.8f, .6f), stun: 18, hitstop: 4, shake: .08f, radius: .08f)
+                .Hit(27, 32, Far, 6, HitLevel.Mid, new Vector2(.8f, .6f), stun: 18, hitstop: 4, shake: .08f, radius: .08f)
                 .Vector(StrikeVector.Thrust).Fx(26, 32, FxKind.TrailBlade).Sword();
 
             rise = new MoveDef("flicker.rise", "Rising Splinter", 32)
                 .Key(8, Coil()).Key(11, Up(.61f, 1.13f, 22f), Ease.OutExpo).Key(13, Up(.61f, 1.13f, 22f))
                 .Key(16, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(32, Watch(), Ease.InOutQuad)
                 .Travel(8, 11, .37f).Travel(12, 15, .11f).Travel(16, 19, .22f).Travel(22, 30, -.66f)
-                .Hit(11, 16, Far, 6, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
+                .Hit(11, 16, Far, 8, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
                 .Vector(StrikeVector.Upward).Fx(10, 16, FxKind.TrailBlade).Sword();
         }
 
@@ -135,7 +135,10 @@ namespace Kage
             new AttackPattern("rush", new AiTuning.PatternBand(2f, 1.75f, 80), new PatternStep(Btn.S, 1)),
             new AttackPattern("step", new AiTuning.PatternBand(3f, 1.45f, 90), new PatternStep(Btn.K, -1)),
             new AttackPattern("low", t.low, new PatternStep(Btn.S, vertical: -1)),
-            new AttackPattern("heel", new AiTuning.PatternBand(3f, 1.3f, 75), new PatternStep(Btn.K, 1, -1, gate: PatternGate.Guarding)),
+            new AttackPattern("heel", new AiTuning.PatternBand(6f, 1.3f, 75), new PatternStep(Btn.K, 1, -1, gate: PatternGate.Guarding)),
+            // stabs that were guarded are followed by the heel, and so is anyone who stands right against it
+            new AttackPattern("pair heel", new AiTuning.PatternBand(1.5f, 1.4f, 110), new PatternStep(Btn.S), new PatternStep(Btn.K, 1, -1, after: PatternResult.Block)),
+            new AttackPattern("heel off", new AiTuning.PatternBand(1f, 1f, 130), new PatternStep(Btn.K, 1, -1)),
             new AttackPattern("rise", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish pair", t.opening, new PatternStep(Btn.S, gate: PatternGate.Recovering)),
             new AttackPattern("punish echo", t.opening, new PatternStep(Btn.K, gate: PatternGate.Recovering)),
