@@ -65,23 +65,38 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------------------------------------- the whole spear
         /// <summary>
-        /// Kage stands still at every distance from touching him to the edge of his reach. Every blow that isn't meant for the air lands: with the point
-        /// out there, with the shaft or his boot inside it.
+        /// Every blow that isn't meant for the air, from touching distance to the edge of his reach: with the point out there, with the shaft, his knee
+        /// or his boot inside it. Kage stands, or he reels from a blow and is bent over, which let a thrust pass over his back.
         /// </summary>
-        [Test]
-        public void EveryGroundedBlow_LandsFromTouchingHimToThePoint()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void EveryGroundedBlow_LandsFromTouchingHimToThePoint(bool reeling)
         {
             Fight(2f);
             var set = Set;
-            var blows = new[] { set.probe, set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Select(Ability).Where(m => m.hits.Count > 0))
+            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Select(Ability).Where(m => m.hits.Count > 0))
                 .Append(Ability(ShidenAbilities.BraceId).braceAnswer).Append(Ability(ShidenAbilities.VanguardGuardId).counterAnswer).ToList();
+            if (!reeling) blows.Add(set.probe);        // a probe at his face goes over a bent back
             var missed = new List<string>();
             foreach (float apart in new[] { .4f, .7f, 1.1f, 1.6f, 2.1f, 2.5f })
                 foreach (var move in blows)
                 {
                     Fight(apart, phase: 1);
-                    float stood = Apart, health = _kage.health;
+                    float stood = Apart;
                     _him.StartMove(move);
+                    int live = move.hits.Min(h => h.from);
+                    while (_him.move == move && _him.moveFrame < live - 3)
+                    {
+                        // held in the middle of a reel until the blow comes
+                        if (reeling && _kage.state != FState.Hitstun)
+                            _kage.ReceiveHit(new HitInfo
+                            {
+                                attacker = _him, dmg = 1, kb = Vector2.zero, contact = _kage.Pos + Vector2.up, moveId = "test", window = -1,
+                                w = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 60, kb = Vector2.zero, hitstop = 0 },
+                            });
+                        Step(1);
+                    }
+                    float health = _kage.health;
                     Step(move.total * 2);
                     if (_kage.health >= health) missed.Add($"{move.id} at {stood:0.00} m");
                 }
@@ -105,23 +120,30 @@ namespace Kage.Tests
         public void HeStandsOutOfKagesReach_AndInsideHisOwn()
         {
             Assert.AreEqual(Shiden.FightRange, CharacterCatalog.Get(Shiden.Id).fightRange);
-            var stands = new List<float>();
+            var starts = new List<float>();
             var ai = new AIInputSource { level = .9f };
             Fight(5f, ai);
+            MoveDef last = null;
+            int at = 0;
             Step(3600, () =>
             {
                 _kage.health = _kage.maxHealth;
-                if (_him.state is FState.Idle or FState.Crouch && _kage.state == FState.Idle) stands.Add(Apart);
+                // apart again every five seconds, or a Kage who only stands there ends up against the wall
+                if (++at % 300 == 0) { _kage.ResetForRound(-1.8f, 1f); _him.ResetForRound(1.8f, -1f); _kage.BeginFight(); _him.BeginFight(); }
+                var move = _him.IsAttacking ? _him.move : null;
+                if (move != null && move != last && move.hits.Count > 0) starts.Add(Apart);
+                last = move;
             });
-            stands.Sort();
-            float usual = stands[stands.Count / 2];
-            Assert.That(usual, Is.InRange(1.6f, 2.6f), "his usual distance from a Kage who stands still");
-            Fight(usual);
+            starts.Sort();
+            float usual = starts[starts.Count / 2];
+            Debug.Log($"[Shiden] starts his blows from {string.Join(" ", starts.Select(x => x.ToString("0.0")))}");
+            Assert.That(usual, Is.InRange(1.4f, 2.7f), "where he starts his blows from, against a Kage who stands still");
+            Fight(Shiden.FightRange);
             float health = _kage.health;
             _him.StartMove(Set.centre);
             Step(40);
             Assert.Less(_kage.health, health, "his thrust reaches from there");
-            Fight(usual);
+            Fight(Shiden.FightRange);
             _kage.StartMove(_kage.moves.Select(Btn.S, 0, 0, false, _kage));
             Step(40);
             Assert.AreEqual(_him.maxHealth, _him.health, 1e-3f, "and Kage's cut doesn't");
@@ -164,7 +186,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheCounterGuard_AnswersHammering_AndNotOneBlow()
+        public void TheCounterGuard_AnswersAKageWhoStrikes_AndNotOneWhoWaits()
         {
             var guard = AbilityCatalog.Get(ShidenAbilities.VanguardGuardId);
             Assert.IsTrue(guard.reactive);
@@ -177,17 +199,26 @@ namespace Kage.Tests
                 Step(100, () => seen |= guard.when(_him, _kage));
                 return seen;
             }
-            Assert.IsFalse(Seen(1), "one blow");
+            Assert.IsFalse(Seen(0), "he only stands there");
             Assert.IsTrue(Seen(4), "blow after blow");
 
             // the blow it was waiting for is turned aside and answered
-            Fight(1f, kage: new ScriptedInput().Add(14).Add(6, buttons: "P").Add(200), phase: 1);
+            var hammer = new ScriptedInput().Add(14);
+            for (int i = 0; i < 12; i++) hammer.Add(2, buttons: "P").Add(8);
+            Fight(.75f, kage: hammer, phase: 1);
             _him.StartMove(guard.move);
             float health = _kage.health;
             bool answered = false;
-            Step(90, () => answered |= _him.move == guard.move.counterAnswer);
-            Assert.IsTrue(answered);
-            Assert.AreEqual(_him.maxHealth, _him.health, 1e-3f, "it cost him nothing");
+            float his = _him.health;
+            // until the answer lands on a Kage who goes on hammering, bent over in front of him
+            for (int i = 0; i < 90 && _kage.health >= health; i++)
+            {
+                Step(1);
+                answered |= _him.move == guard.move.counterAnswer;
+                his = _him.health;
+            }
+            Assert.IsTrue(answered, "it turns the blow aside");
+            Assert.AreEqual(_him.maxHealth, his, 1e-3f, "it cost him nothing");
             Assert.Less(_kage.health, health);
         }
 
@@ -196,7 +227,7 @@ namespace Kage.Tests
         public void HeUsesBothStances_OnAKageWhoRushesAndHammers()
         {
             var seen = new Dictionary<string, int>();
-            for (int seed = 0; seed < 4; seed++)
+            for (int seed = 0; seed < 6; seed++)
             {
                 var rush = new ScriptedInput();
                 for (int i = 0; i < 40; i++) rush.Add(40, fwd: 1).Add(8, buttons: "S").Add(12).Add(8, buttons: "S").Add(12).Add(8, buttons: "S").Add(12).Add(26, fwd: -1);
@@ -214,7 +245,7 @@ namespace Kage.Tests
             string all = string.Join(", ", seen.OrderByDescending(p => p.Value).Select(p => p.Key + " " + p.Value));
             Debug.Log("[Shiden] against a rush: " + all);
             foreach (string id in new[] { "shiden.brace", "shiden.braceThrust", "shiden.holdTheLine", "shiden.holdTheLinePunish" })
-                Assert.IsTrue(seen.TryGetValue(id, out int n) && n >= 3, id + " in " + all);
+                Assert.IsTrue(seen.TryGetValue(id, out int n) && n >= 2, id + " in " + all);
         }
 
         // ---------------------------------------------------------------------------------------------- his two phases

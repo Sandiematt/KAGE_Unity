@@ -51,6 +51,8 @@ namespace Kage
         // ---- constants of the JS ability code ----
         // His clip shows the brace from its third drawing on (frame 18), and lifts it after ten more of them.
         const int BraceSet = 18;
+        /// <summary>Metres: nearer than this a running Kage is on him before the spear is set.</summary>
+        static readonly Vector2 BraceRange = new(2.3f, 4.6f);
         const int BraceThrustFrom = 12, BraceThrustLive = 8, BraceThrustEnd = 42;
         const double BraceKbPx = 560, BraceUpPx = 160, BraceStun = 0.5;
         const double RushRunPx = 140, RushCutPx = 60;
@@ -64,6 +66,8 @@ namespace Kage
         const double DashPx = 900;
         /// <summary>Metres: he charges from where he usually stands and from anywhere further out. The JS 320 px (2.8 m) is further than he ever is by choice.</summary>
         const float ChargeNear = 2f;
+        /// <summary>Metres: nearer than this Kage is inside the point.</summary>
+        const float Inside = 1.1f;
 
         public const double ChargeRunTime = 1.2;
 
@@ -76,11 +80,15 @@ namespace Kage
         public static void Register(float scale)
         {
             RegisterCues();
-            AbilityCatalog.Register(Def(VanguardBreakId, VanguardBreak(JsTables.BossAbility(VanguardBreakId), scale), roleWindupBaked: true));
-            // The two stances answer what he sees: the brace a Kage who comes at him, the counter-guard one who hammers away.
+            // Whoever watches him walks away from it, so it comes up less often than his points.
+            var slam = Def(VanguardBreakId, VanguardBreak(JsTables.BossAbility(VanguardBreakId), scale), roleWindupBaked: true);
+            slam.weight = 0.6f;
+            AbilityCatalog.Register(slam);
+            // The two stances answer what he sees: the brace a Kage who comes at him, the counter-guard one who strikes at him.
             var brace = Def(BraceId, Brace(JsTables.ShidenBrace, scale), roleWindupBaked: true);
             brace.reactive = true;
             brace.when = Rushing;
+            brace.range = BraceRange;
             AbilityCatalog.Register(brace);
             var guard = Def(VanguardGuardId, HoldTheLine(JsTables.BossAbility(VanguardGuardId)));
             guard.reactive = true;
@@ -96,14 +104,15 @@ namespace Kage
             });
 
             BuildMartialKit();
-            // Each reaches as far as its first blow is drawn, with the step it takes.
-            Reg(MakiOtoshiId, MakiOtoshiMove, 5.5f, 0.5f, 2.7f, 0.45f);
+            // Each reaches as far as its first blow is drawn, with the step it takes. Closer than Inside he has no room for the long ones: there he
+            // sweeps, kicks or steps back until he has it.
+            Reg(MakiOtoshiId, MakiOtoshiMove, 5.5f, Inside, 2.7f, 0.45f);
             Reg(SojutsuSweepId, SojutsuSweepMove, 6.0f, 0.5f, 2.8f, 0.42f);
             Reg(RaijinLanceId, RaijinLanceMove, 6.8f, 1.2f, 6.8f, 0.45f).weight = 1.5f;
-            Reg(YieldingPointId, YieldingPointMove, 5.4f, 0.5f, 3.2f, 0.42f);
-            Reg(StormFurrowId, StormFurrowMove, 7.4f, 0.8f, 4.5f, 0.42f).weight = 1.5f;
-            Reg(GateSplitterId, GateSplitterMove, 6.2f, 0.5f, 2.8f, 0.4f);
-            Reg(ForkedBoltId, ForkedBoltMove, 7.2f, 0.6f, 3.0f, 0.42f).weight = 1.5f;
+            Reg(YieldingPointId, YieldingPointMove, 5.4f, Inside, 3.2f, 0.42f);
+            Reg(StormFurrowId, StormFurrowMove, 7.4f, Inside, 4.5f, 0.42f).weight = 1.5f;
+            Reg(GateSplitterId, GateSplitterMove, 6.2f, Inside, 2.8f, 0.4f);
+            Reg(ForkedBoltId, ForkedBoltMove, 7.2f, Inside, 3.0f, 0.42f).weight = 1.5f;
             Patterns();
         }
 
@@ -140,10 +149,10 @@ namespace Kage
             return first != int.MaxValue && kage.moveFrame < first && kage.facing == toward && Mathf.Sign(vx) == toward && Mathf.Abs(vx) > Metres(RushCutPx);
         }
 
-        /// <summary>Kage swings away in front of him, his second blow or more in a second and a half: the counter-guard's moment.</summary>
+        /// <summary>Kage in front of him has struck a light blow in the last second, and may well strike again: the counter-guard's moment.</summary>
         public static bool Hammering(Fighter self, Fighter kage) =>
-            self != null && kage != null && kage.IsAttacking && kage.LightAttacksWithin(HammerWindow) >= HammerCount && (kage.Pos.x - self.Pos.x) * self.facing > 0f;
-        const int HammerWindow = 90, HammerCount = 2;
+            self != null && kage != null && kage.LightAttacksWithin(HammerWindow) > 0 && (kage.Pos.x - self.Pos.x) * self.facing > 0f;
+        const int HammerWindow = 60;
 
         static Pose P() => new Pose();
         static Pose Hold(Pose p, float x, float y, float blade) => p.HandF(x, y).Blade(blade).Grip();
@@ -173,7 +182,7 @@ namespace Kage
                 .Key(30, ShidenMoves.ThrustEnd()).Key(36, ShidenMoves.ThrustEnd())
                 .Key(58, Ready(), Ease.InOutQuad)
                 .Travel(4, 13, -0.55f).Travel(20, 26, 1.20f)
-                .Hit(26, 30, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.3f, 0.5f), stun: 23, radius: 0.11f)
+                .Hit(26, 30, ShidenMoves.Weight, Dmg(8), HitLevel.Mid, new Vector2(3.3f, 0.5f), stun: 23, radius: 0.11f)
                 .Vector(StrikeVector.Thrust)
                 .Cue(16, ChargeGlintCue).Cue(27, SpearPierceCue)
                 .Fx(25, 31, FxKind.TrailBlade).Fx(20, 20, FxKind.Dust).Impulse(27, new Vector2(3.2f, 0.4f)).Sword();
@@ -214,7 +223,7 @@ namespace Kage
                 .Key(40, knee, Ease.OutExpo).Key(50, knee)
                 .Key(68, Ready(), Ease.InOutQuad)
                 .Travel(12, 18, 0.34f).Travel(30, 40, 0.90f)
-                .Hit(18, 22, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 20, radius: 0.11f)
+                .Hit(18, 22, ShidenMoves.Weight, Dmg(5), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 20, radius: 0.11f)
                 .Vector(StrikeVector.Thrust)
                 .Hit(40, 44, new[] { HitPoint.Blade }, Dmg(9), HitLevel.Low, new Vector2(3.2f, 0.5f), stun: 24, heavy: true, radius: 0.12f)
                 .Vector(StrikeVector.Low)
@@ -236,9 +245,9 @@ namespace Kage
                 .Travel(8, 16, 0.24f).Travel(24, 29, 0.36f).Travel(37, 43, 0.44f)
                 .Hit(16, 20, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Mid, new Vector2(0.7f, -0.4f), stun: 22, hitstop: 5, shake: 0.14f, radius: 0.11f, postureMul: 1.6f)
                 .Vector(StrikeVector.Mid)
-                .Hit(29, 33, new[] { HitPoint.Blade }, Dmg(5), HitLevel.Mid, new Vector2(0.8f, 0f), stun: 22, hitstop: 5, shake: 0.14f, radius: 0.09f)
+                .Hit(29, 33, ShidenMoves.Weight, Dmg(5), HitLevel.Mid, new Vector2(0.8f, 0f), stun: 22, hitstop: 5, shake: 0.14f, radius: 0.09f)
                 .Vector(StrikeVector.Thrust)
-                .Hit(43, 47, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.8f, 1.2f), stun: 26, hitstop: 9, shake: 0.3f, heavy: true, radius: 0.1f)
+                .Hit(43, 47, ShidenMoves.Weight, Dmg(8), HitLevel.Mid, new Vector2(3.8f, 1.2f), stun: 26, hitstop: 9, shake: 0.3f, heavy: true, radius: 0.1f)
                 .Vector(StrikeVector.Thrust)
                 .Cue(6, ChargeGlintCue).Cue(17, MakiBeatCue).Cue(30, SpearPierceCue).Cue(44, StormPierceCue)
                 .Fx(15, 21, FxKind.TrailBlade).Fx(28, 34, FxKind.TrailBlade).Fx(42, 48, FxKind.TrailBlade).Fx(43, 43, FxKind.Dust)
@@ -255,7 +264,7 @@ namespace Kage
                 .Key(35, Hold(Torn(), 0.48f, 1.32f, 57f), Ease.OutExpo).Key(37, Hold(Torn(), 0.48f, 1.32f, 57f))
                 .Key(39, Hold(Torn(), 0.27f, 1.26f, 66f), Ease.InCubic).Key(44, Hold(Torn(), 0.27f, 1.26f, 66f))
                 .Key(60, Ready(), Ease.InOutQuad)
-                .Travel(13, 20, 0.30f).Travel(28, 35, 0.24f)
+                .Travel(13, 20, 0.30f).Travel(26, 35, 0.60f)
                 .Hit(20, 24, new[] { HitPoint.Blade }, Dmg(6), HitLevel.Low, new Vector2(0.8f, 0f), stun: 24, hitstop: 6, shake: 0.16f, radius: 0.13f)
                 .Vector(StrikeVector.Low)
                 .Hit(35, 39, new[] { HitPoint.Blade }, Dmg(8), HitLevel.Mid, new Vector2(3.0f, 2.4f), stun: 26, hitstop: 8, shake: 0.26f, heavy: true, radius: 0.15f)
@@ -352,7 +361,8 @@ namespace Kage
                 .Key(from, thrust, Ease.OutExpo).Key(to, thrust)
                 .Key(BraceThrustEnd, Ready(), Ease.InOutQuad)
                 .Travel(from - 4, from, 0.60f)
-                .Hit(from, to, new[] { HitPoint.Blade }, Dmg(js.Dmg), HitLevel.Mid, new Vector2(Metres(BraceKbPx), Metres(BraceUpPx)), stun: Frames(BraceStun),
+                .Armour(0, from)          // whoever ran onto it doesn't get out by swinging: he is already behind the point
+                .Hit(from, to, ShidenMoves.Weight, Dmg(js.Dmg), HitLevel.Mid, new Vector2(Metres(BraceKbPx), Metres(BraceUpPx)), stun: Frames(BraceStun),
                     hitstop: 10, shake: 0.3f, heavy: true, radius: 0.09f, postureMul: Lean(js.Dmg))
                 .Vector(StrikeVector.Thrust)
                 .Cue(1, ChargeGlintCue).Cue(from + 1, SpearPierceCue)
@@ -393,7 +403,8 @@ namespace Kage
                 .Key(to, Hold(ShidenMoves.Driven(), 0.75f, 0.94f, -7f)).Key(to + 6, Hold(ShidenMoves.Driven(), 0.75f, 0.94f, -7f))
                 .Key(total, Ready(), Ease.InOutQuad)
                 .Travel(from - 5, from, 0.45f)
-                .Hit(from, to, new[] { HitPoint.Blade }, dmg, level, new Vector2(2.8f, 3.2f), stun: 26, hitstop: 9, shake: 0.3f,
+                .Armour(0, from)
+                .Hit(from, to, ShidenMoves.Weight, dmg, level, new Vector2(2.8f, 3.2f), stun: 26, hitstop: 9, shake: 0.3f,
                     knockdown: true, heavy: true, radius: 0.09f)
                 .Vector(StrikeVector.Thrust)
                 .Cue(3, CrackleCue).Cue(from + 1, StormPierceCue)

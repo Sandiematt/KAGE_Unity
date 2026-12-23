@@ -161,7 +161,7 @@ She steps out of one attack at a time (`CharacterDef.evadeLimit`): after a hop, 
 
 Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-186). His point reaches 2.5 to 3.1 m and he stands at 2.1 m (`Shiden.FightRange`), where Kage's sword doesn't reach him. The whole shaft hits, so a Kage inside the point is struck too, or thrown back out by the boot.
 
-He answers what Kage does. A rush sets the brace (`shidenBrace`), and running onto it sets off the thrust. In the second phase the second blow in a second and a half raises the counter-guard (`vanguardGuard`).
+He answers what Kage does. A rush sets the brace (`shidenBrace`), and running onto it sets off the thrust. In the second phase a light blow at him brings up the counter-guard (`vanguardGuard`) against the next one.
 
 - **Phase 1, Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`, `shiden.yieldingPoint`, `shiden.gateSplitter`. The drill, one line at a time. A string goes on only after a blow that landed.
 - **Phase 2, Hold the Line (50 %, aggressive)**: Yielding Point goes: he gives no more ground. `vanguardGuard`, `shiden.raijinLance`, `shiden.stormFurrow` and `shiden.forkedBolt` come (`LieutenantGust` wind). His strings run on through a guard and change height.
@@ -169,8 +169,8 @@ He answers what Kage does. A rush sets the brace (`shidenBrace`), and running on
 | Ability | Martial origin | Live | Total | Notes |
 |---|---|---|---|---|
 | `vanguardBreak` | Overhead | f40–44 overhead | 85 | Armour f0–40. The shock bursts with it, round the point |
-| `shidenBrace` | Set spear | set f18–92 | 126 | Only on a rush. The thrust: f12–20 of 42, always a critical |
-| `vanguardGuard` | Upright shaft | catches f8–55 | 72 | Phase 2, only on a Kage who hammers. The answer: f12–18 of 44, a knockdown |
+| `shidenBrace` | Set spear | set f18–92 | 126 | Only on a run-in from 2.3 to 4.6 m. The thrust: f12–20 of 42, always a critical |
+| `vanguardGuard` | Upright shaft | catches f8–55 | 72 | Phase 2, only on a Kage who has just struck. The answer: f12–18 of 44, a knockdown |
 | `shiden.chargingThrust` | Run behind the point | f35–106 | 131 | From 2 m out |
 | `shiden.makiOtoshi` | Hōzōin-ryū *Maki-Otoshi → Ren-Tsuki* | f16–20, f29–33, f43–47 | 72 | Beats the guard down (`postureMul` 1.6), a probe, his whole weight |
 | `shiden.sojutsuSweep` | *Suriage · Ō-Nagi* | f20–24 low, f35–39 | 60 | Then the point torn up |
@@ -182,10 +182,10 @@ He answers what Kage does. A rush sets the brace (`shidenBrace`), and running on
 
 | Normal move | Button | Live | Total | Notes |
 |---|---|---|---|---|
-| `shiden.probe` Probe | P | f12–15 | 34 | At the face. Opens most strings |
-| `shiden.centre` Centre Line | S | f18–22 | 46 | |
-| `shiden.lunge` Gate Lunge | S + forward | f22–26 | 54 | The same thrust with 1 m of ground |
-| `shiden.fang` Twin Fang | K + down or forward | f12–15 low, f26–30 high | 56 | Shin, then throat |
+| `shiden.probe` Probe | P | f12–15 | 31 | At the face. Opens most strings |
+| `shiden.centre` Centre Line | S | f18–22 | 42 | |
+| `shiden.lunge` Gate Lunge | S + forward | f22–26 | 49 | The same thrust with 1 m of ground |
+| `shiden.fang` Twin Fang | K + down or forward | f12–15 low, f26–30 high | 51 | Shin, then throat |
 | `shiden.reap` Ankle Reap | S + down | f18–23 low | 54 | A wide sweep. A knockdown |
 | `shiden.fell` Felled Banner | P + back or down | f23–27 overhead | 60 | Reaches a Kage who is down |
 | `shiden.boot` Out of the Line | K, or P + forward | f12–16 | 38 | Throws him 2 m back |

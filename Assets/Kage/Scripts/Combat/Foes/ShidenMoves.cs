@@ -28,6 +28,8 @@ namespace Kage
 
         // The whole line, from behind his leading hand to the point: a Kage inside the point stands against the shaft.
         internal static readonly HitPoint[] Spear = { HitPoint.Blade };
+        /// <summary>A thrust with his weight behind it: the leading knee comes with the shaft, so it also meets a Kage who is bent over in front of him.</summary>
+        internal static readonly HitPoint[] Weight = { HitPoint.Blade, HitPoint.KneeN };
         static readonly HitPoint[] Boot = { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN };
 
         static Pose P() => new Pose();
@@ -59,32 +61,32 @@ namespace Kage
         public ShidenMoves(MoveSet family) : base(family)
         {
             // ---------------------------------------------------------------- the point
-            probe = new MoveDef("shiden.probe", "Probe", 34)
+            probe = new MoveDef("shiden.probe", "Probe", 31)
                 .Key(7, Hold(Upright(), -0.02f, 1.14f, 8f), Ease.OutQuad).Key(9, Hold(Upright(), -0.04f, 1.14f, 8f))
                 .Key(12, Hold(Driven().Hip(0.12f, -0.14f, -10f), 0.68f, 1.19f, 5f), Ease.OutExpo)
                 .Key(14, Hold(Driven().Hip(0.12f, -0.14f, -10f), 0.72f, 1.15f, 5f))
                 .Key(17, Hold(Driven().Hip(0.12f, -0.14f, -10f), 0.72f, 1.15f, 5f))
-                .Key(34, Ready(), Ease.InOutQuad)
+                .Key(31, Ready(), Ease.InOutQuad)
                 .Travel(8, 12, .22f)
                 .Hit(12, 15, Spear, 4, HitLevel.High, new Vector2(0.9f, 0f), stun: 18, hitstop: 4, shake: 0.07f, radius: 0.09f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(11, 16, FxKind.TrailBlade).Sword().Cancel(17);
 
-            centre = Line("shiden.centre", "Centre Line", 18, 46, .62f, 7, false);
-            lunge = Line("shiden.lunge", "Gate Lunge", 22, 54, 1.05f, 8, true);
+            centre = Line("shiden.centre", "Centre Line", 18, 42, .62f, 7, false);
+            lunge = Line("shiden.lunge", "Gate Lunge", 22, 49, 1.05f, 8, true);
 
             // the drawing steps in with each point
-            fang = new MoveDef("shiden.fang", "Twin Fang", 56)
+            fang = new MoveDef("shiden.fang", "Twin Fang", 51)
                 .Key(7, Hold(Sunk().Hip(-0.06f, -0.30f, 2f).Chest(-14f), -0.04f, 0.88f, -8f), Ease.OutQuad)
                 .Key(9, Hold(Sunk().Hip(-0.06f, -0.30f, 2f).Chest(-14f), -0.06f, 0.88f, -8f))
                 .Key(12, Hold(Sunk(), 0.69f, 0.71f, -14f), Ease.OutExpo)
                 .Key(16, Hold(Sunk(), 0.77f, 0.76f, -14f))
                 .Key(22, Hold(Upright(), -0.02f, 1.10f, 10f), Ease.InOutQuad)
-                .Key(26, Hold(Driven().Chest(-14f).Head(4f), 0.75f, 1.26f, 19f), Ease.OutExpo)
-                .Key(28, Hold(Driven().Chest(-14f).Head(4f), 0.75f, 1.26f, 19f))
-                .Key(30, Hold(Driven().Chest(-14f).Head(4f), 0.62f, 1.14f, 20f), Ease.InCubic)
-                .Key(35, Hold(Driven().Chest(-14f).Head(4f), 0.50f, 1.10f, 20f))
-                .Key(56, Ready(), Ease.InOutQuad)
+                .Key(26, Hold(Driven().Chest(-14f).Head(4f), 0.75f, 1.05f, 19f), Ease.OutExpo)
+                .Key(28, Hold(Driven().Chest(-14f).Head(4f), 0.75f, 1.05f, 19f))
+                .Key(30, Hold(Driven().Chest(-14f).Head(4f), 0.62f, 0.97f, 20f), Ease.InCubic)
+                .Key(35, Hold(Driven().Chest(-14f).Head(4f), 0.50f, 0.95f, 20f))
+                .Key(51, Ready(), Ease.InOutQuad)
                 .Travel(8, 12, .46f).Travel(18, 26, .62f)
                 .Hit(12, 15, Spear, 4, HitLevel.Low, new Vector2(0.5f, 0f), stun: 22, hitstop: 4, shake: 0.09f, radius: 0.10f)
                 .Vector(StrikeVector.Low)
@@ -137,10 +139,10 @@ namespace Kage
 
             collar = new MoveDef("shiden.collar", "Collar Point", 40)
                 .Key(7, Hold(Upright(), 0.02f, 0.96f, 18f), Ease.OutQuad).Key(10, Hold(Upright(), 0f, 0.96f, 18f))
-                .Key(13, Hold(Driven().Chest(-10f).Head(2f), 0.60f, 1.22f, 27f), Ease.OutExpo)
-                .Key(15, Hold(Driven().Chest(-10f).Head(2f), 0.60f, 1.22f, 27f))
-                .Key(17, Hold(Driven().Chest(-10f).Head(2f), 0.64f, 1.26f, 29f))
-                .Key(21, Hold(Driven().Chest(-10f).Head(2f), 0.62f, 1.26f, 29f))
+                .Key(13, Hold(Driven().Chest(-10f).Head(2f), 0.62f, 1.02f, 27f), Ease.OutExpo)
+                .Key(15, Hold(Driven().Chest(-10f).Head(2f), 0.62f, 1.02f, 27f))
+                .Key(17, Hold(Driven().Chest(-10f).Head(2f), 0.66f, 1.06f, 28f))
+                .Key(21, Hold(Driven().Chest(-10f).Head(2f), 0.64f, 1.06f, 28f))
                 .Key(40, Ready(), Ease.InOutQuad)
                 .Travel(7, 13, .46f).Travel(22, 34, -.30f)
                 .Hit(13, 17, Spear, 5, HitLevel.High, new Vector2(1.8f, 1.2f), stun: 20, hitstop: 5, shake: 0.12f, radius: 0.12f)
@@ -180,7 +182,7 @@ namespace Kage
                 .Key(from + 4, ThrustEnd()).Key(from + 9, ThrustEnd())
                 .Key(total, Ready(), Ease.InOutQuad)
                 .Travel(from - 5, from, step).Travel(from + 12, total - 8, -.30f)
-                .Hit(from, from + 4, Spear, dmg, HitLevel.Mid, new Vector2(heavy ? 3.4f : 2.6f, 0.4f), stun: heavy ? 23 : 21, hitstop: 6, shake: heavy ? 0.18f : 0.14f, heavy: heavy, radius: 0.10f)
+                .Hit(from, from + 4, Weight, dmg, HitLevel.Mid, new Vector2(heavy ? 3.4f : 2.6f, 0.4f), stun: heavy ? 23 : 21, hitstop: 6, shake: heavy ? 0.18f : 0.14f, heavy: heavy, radius: 0.10f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(from - 1, from + 5, FxKind.TrailBlade).Fx(from - 3, from - 3, FxKind.Dust).Sword();
             return heavy ? m : m.Cancel(from + 7);
@@ -262,7 +264,7 @@ namespace Kage
             };
 
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
-        static readonly AiTuning.PatternBand Probe = new(3f, 2.75f, 45), Centre = new(3f, 2.9f, 55), Fangs = new(2f, 2.8f, 80), Lunges = new(2f, 3.3f, 80),
+        static readonly AiTuning.PatternBand Probe = new(3f, 2.75f, 45), Centre = new(3f, 2.9f, 55), Fangs = new(3f, 2.8f, 70), Lunges = new(2f, 3.3f, 80),
             Reap = new(2f, 2.5f, 90), Out = new(8f, 1.3f, 50), Collar = new(2f, 2.4f, 90),
             Drill = new(4f, 2.75f, 60), HighLow = new(3f, 2.9f, 60), FangsOn = new(3f, 2.8f, 70), Feint = new(2f, 2.4f, 90), LungesOn = new(3f, 3.3f, 60),
             Leap = new(2.5f, 3.6f, 150),
