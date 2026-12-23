@@ -39,7 +39,7 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 **Who:** Footmen, Runners, one Shade.
 **New:** the Footman has three cuts, a thrust, a boot and a guard. The Runner fights with two daggers in quick bursts and slips away.
 **Look at:** the Runner's speed. Is he quick but still readable?
-**Weak spots:** the Footman does most of his damage with one plain cut, so he may feel samey. The Runner almost never kicks.
+**Weak spots:** the Footman's plain cut is still his most common attack, though he now thrusts nearly as often. The Runner kicks only now and then, to push you off.
 
 ### Kuroe, the Ink Censor
 **New:** she keeps you at the length of her brush. First half: single strokes with pauses. Second half: longer strings, and ink on the floor that bursts a moment later.
@@ -55,26 +55,26 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 
 ### Garan, the Stormbroken
 **New:** fists and shins, with the cleaver on his back. He draws it for one heavy cut and puts it back. In the second half his punches lead into the cleaver, and one attack is two swings.
-**Look at:** the weight of his blows, and the hold where he lifts you over his head.
+**Look at:** the weight of his blows: each one now hurts less than it did in the old game, so does he still feel heavy? And the hold where he lifts you over his head. If you press only the sword button he starts to guard the next string and strikes back. Mix your attacks and he never does.
 **Weak spots:** in that hold Kage is drawn in front of Garan's hands. The single wide swing and the double swing start the same way, so you learn only after the first whether a second is coming. His back step shows his guard.
 **Swapped:** the overhead, the low cut and the second blow of Hammer Drop use clips that weren't on your list. The stomp's leg lift was added by hand.
 
 ### Road 3: The Burned Registry
 **Who:** Shieldbearers and Flickers join the others, up to four in a wave.
 **New:** the Shieldbearer keeps his shield in front, pokes with the spear and bashes. Get behind him: a hit from there now stops his bash. The Flicker stands still, then cuts two or three times fast, then leaves an opening.
-**Look at:** this road became much harder in automatic fights, mostly because of the Shieldbearer. Is it too much?
-**Weak spots:** a light hit from the front can bounce off the Shieldbearer while he staggers, though his shield is drawn down. The Flicker almost never kicks.
+**Look at:** this road is harder than in the old game, mostly because of the Shieldbearer, who now hits lighter than he first did. Is it still too much?
+**Weak spots:** a light hit from the front can bounce off the Shieldbearer while he staggers, though his shield is drawn down.
 
 ### Hisame, the Rain Courier
 **New:** two iron fans that open and fold. The far fan comes high, the near one low or at the middle. She steps away once, then has to strike or stand still. In the second half she slides past you and attacks from behind.
-**Look at:** can you catch her after a hop? Is she hard to pin down without being annoying?
+**Look at:** can you catch her after a hop? Is she hard to pin down without being annoying? She is meant to be clearly harder than Garan. Is she too hard?
 **Weak spots:** in a few fast drawings a fan or the hood covers her eye. In the high knee a little thigh shows over the jacket.
 **Swapped:** nothing. Her jump over you and her smoke bomb had no planned clip, so those were chosen for her.
 
 ### Road 4: The Ruined Military Archive
 **Who:** everyone, with two Ironclads and the Hollow Husk.
 **New:** the Ironclad rams, kicks, swings and spins his hammer, and guards. The Husk punches, hooks, scoops low and smashes with both fists.
-**Look at:** this is now the hardest road by far. Do the Ironclad's heavy blows leave you enough time? Can you still see the black-clad soldiers clearly in this dark hall?
+**Look at:** this is the hardest road. Do the Ironclad's heavy blows leave you enough time? Can you still see the black-clad soldiers clearly in this dark hall?
 **Weak spots:** as the Ironclad gets up, the hammer crosses his face. His rising blow is one-handed. A standing guard stops all his ordinary blows. In most of the Husk's blows the fist is drawn fully out a few frames before it hurts, and with its arms up the shoulder plate looks like a round disc.
 
 ### Shiden, the Last Lieutenant
@@ -108,7 +108,13 @@ F7 and F8 also work on these test roads, not in the campaign.
 
 ## How hard it is
 
-Automatic fights compared this version with the old one. **TODO (balance, SAN-195 part 2):** replace this paragraph with the tuned result. Before tuning: roads 3 and 4 cost Kage roughly one and a half times as much health as before, the Shieldbearer three times as much, Kuroe and Hisame more, Garan about the same, and Runner and Flicker less.
+Automatic fights compared this version with the old one: six kinds of scripted player, from someone who presses one button to someone who guards well. They show what is harder than what, not how often you will win.
+
+- **Sub-bosses:** Kuroe, Garan and Hisame now get harder in that order. Kuroe and Hisame cost Kage more health than in the old game, Garan about a third less. His second half is no longer a sudden jump. **TODO (Shiden, SAN-186):** where he lands.
+- **Raikon** is unchanged and still the hardest fight by far. Without the rage art he costs about a third more health than before if you used to save a full bar for him.
+- **Roads:** road 1 is easier than in the old game. Roads 3 and 4 are harder, and road 4 is the hardest. Part of that is the missing rage art: it did a quarter to a third of Kage's damage there. **TODO (Chainthrower, SAN-192):** road 2 costs more than road 3 at the moment, because of his new chain.
+- **Single foes:** the Shieldbearer costs about twice as much as in the old game. The Ironclad and the Husk cost a little less, the Runner and the Flicker about half.
+- **One button:** pressing only the sword button still beats most road foes. Garan, Hisame and the Ironclad now notice it.
 
 ## Telling us what to swap
 
