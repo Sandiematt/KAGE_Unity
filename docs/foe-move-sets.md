@@ -101,7 +101,7 @@ Poses are written before the body scale, so divide by `bodyScale`. The Falling H
 
 | From the drawing | In the move |
 | --- | --- |
-| Exposures before `strikes[0]` (4 frames each) | The windup. Keep the hit window's start within 7 frames of it, or the picture plays noticeably fast or slow |
+| Exposures before `strikes[0]` (4 frames each) | The windup. An ordinary foe's is at least 15 frames (`ParryTuning.tellFrames`), so his weapon can flash that long before every blow (`CombatRhythmTests`). Keep the hit window's start within 7 frames of it, or the picture plays noticeably fast or slow |
 | `strikes[i]` and the exposure after it | One hit window. Each picture shows for half of it, so hold the first pose for half the window, then go to the second (`Ease.InCubic`) |
 | `travel`, one per drawing, in sprite units (x `unit` / 5.12) | How far he moves. `Travel(11, 14, .58f)` covers 0.58 m on frames 11 to 14, the ones where the picture does, and stops him there. (`Move` takes a speed, and he coasts on after it: 0.4 m from 3.5 m/s.) Much of it comes back in the recovery, so go back too. A drawing that stands still allows a short step while the picture changes, not a lunge |
 | The pose at the top of the swing, until the blow lands | `Armour`, for a heavy |

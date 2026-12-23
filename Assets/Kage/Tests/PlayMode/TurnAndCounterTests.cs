@@ -225,8 +225,9 @@ namespace Kage.Tests
             f.KageInput.Add(1200, buttons: "G");
             f.Run(2);
             f.Kage.ReceiveHit(Blow(foe, f.Kage));
-            Assert.AreEqual(T.regularStaggerFrames + T.counterGraceFrames, foe.CounterOpenLeft, "a footman is a regular foe");
-            for (int i = 0; i < T.regularStaggerFrames + T.counterGraceFrames; i++) f.Next();
+            int open = T.regularStaggerFrames + T.perfectStaggerBonus + T.counterGraceFrames;
+            Assert.AreEqual(open, foe.CounterOpenLeft, "a footman is a regular foe, and the parry was perfect");
+            for (int i = 0; i < open; i++) f.Next();
             Assert.IsFalse(foe.CounterOpenFor(f.Kage), "closed");
             Assert.AreEqual(HitResult.Hit, foe.ReceiveHit(Blow(f.Kage, foe, 6)));
             Assert.IsFalse(foe.LastHitCounter);

@@ -167,7 +167,7 @@ fists.crouchPunch total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 ar
 fists.fists.airSlam total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 7..30 pts=Fist+FistF r=0.13 dmg=10 lvl=Overhead kb=1.6,-2.2 stun=24 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=8 shake=0.22 posture=1 crit=False fixed=False
   fx 6..14 TrailFist
-fists.fists.fallingHammer total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+fists.fists.fallingHammer total=43 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 18..23 pts=Fist r=0.14 dmg=11 lvl=Overhead kb=1.2,-1.2 stun=24 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=5 shake=0.12 posture=1.45 crit=False fixed=False
   move 12..18 v=1.8,0 setY=False
   fx 12..23 TrailFist
@@ -176,7 +176,8 @@ fists.fists.grapple total=78 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-
 fists.fists.grappleWhiff total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=2..9 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
 fists.fists.haymaker total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=3..22 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 14..20 pts=Fist r=0.14 dmg=15 lvl=Mid kb=3.2,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=10 shake=0.35 posture=1.4 crit=False fixed=False
-  move 9..19 v=2.2,0 setY=False
+  move 6..14 v=1.4666667,0 setY=False
+  move 15..15 v=0,0 setY=False
   fx 12..21 TrailFist
   fx 15..15 Dust
 fists.fists.ironGuard total=36 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=5..26 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
@@ -192,9 +193,10 @@ fists.fists.risingPalm total=32 cancel=999 jumpCancel=16 invuln=-1..-1 noPush=-1
   hit 7..13 pts=Fist r=0.14 dmg=8 lvl=Mid kb=1.2,6.6 stun=28 kd=False launch=True otg=False heavy=True sword=False breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
   move 0..7 v=1.8,0 setY=False
   fx 5..13 TrailFist
-fists.fists.shadowPalm total=40 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=25 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+fists.fists.shadowPalm total=34 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=25 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 12..16 pts=Fist r=0.18 dmg=10 lvl=Mid kb=7,1.4 stun=26 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.3 posture=1.3 crit=False fixed=False
-  move 8..14 v=1.6,0 setY=False
+  move 8..12 v=1.56,0 setY=False
+  move 13..13 v=0,0 setY=False
   fx 1..11 ChargeDark
   fx 11..17 TrailFist
   fx 12..12 Shockwave
@@ -271,101 +273,157 @@ twin.throwWhiff total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 ar
 twin.twin.airJab total=16 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 5..9 pts=Fist r=0.09 dmg=3 lvl=Overhead kb=1,0.4 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
   fx 4..9 TrailFist
-twin.twin.airKick total=28 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 3..18 pts=FootN+ShinN r=0.11 dmg=4 lvl=Overhead kb=2,1.2 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.1 posture=1 crit=False fixed=False
-  fx 3..12 TrailFootN
-twin.twin.airSpin total=24 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=True throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 3..8 pts=Blade+BladeN r=0.07 dmg=3 lvl=Overhead kb=1,0.8 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
-  hit 9..14 pts=Blade+BladeN r=0.07 dmg=3 lvl=Overhead kb=1.6,2 stun=16 kd=True launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
-  fx 3..15 TrailBlade
-  fx 3..15 TrailBladeN
+twin.twin.airKick total=31 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..21 pts=FootN+ShinN r=0.11 dmg=4 lvl=Overhead kb=2,1.2 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.1 posture=1 crit=False fixed=False
+  fx 6..15 TrailFootN
+twin.twin.airSpin total=29 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=True throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..10 pts=Blade+BladeN r=0.07 dmg=3 lvl=Overhead kb=1,0.8 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  hit 14..19 pts=BladeN+Blade r=0.07 dmg=3 lvl=Overhead kb=1.6,2 stun=16 kd=True launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  fx 5..20 TrailBlade
+  fx 5..20 TrailBladeN
 twin.twin.backKick total=24 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 7..11 pts=FootF+ShinF r=0.1 dmg=4 lvl=Mid kb=2.4,0.4 stun=16 kd=True launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.1 posture=1 crit=False fixed=False
+  move 4..7 v=0.75,0 setY=False
+  move 8..8 v=0,0 setY=False
+  move 8..11 v=1.5,0 setY=False
+  move 12..12 v=0,0 setY=False
+  move 14..22 v=-1.0666666,0 setY=False
+  move 23..23 v=0,0 setY=False
   fx 6..12 TrailFootF
-twin.twin.crossSlash total=22 cancel=999 jumpCancel=13 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 6..10 pts=Blade+BladeN r=0.08 dmg=6 lvl=Mid kb=0.5,5.2 stun=24 kd=False launch=True otg=False heavy=True sword=True breaks=False stop=5 shake=0.14 posture=1 crit=False fixed=False
-  move 4..8 v=1.6,0 setY=False
-  fx 5..11 TrailBlade
-  fx 5..11 TrailBladeN
-  fx 8..8 SlashLine
-twin.twin.crouchJab total=14 cancel=7 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..7 pts=Fist r=0.09 dmg=2 lvl=Mid kb=0.6,0 stun=10 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.03 posture=1 crit=False fixed=False
-  fx 3..7 TrailFist
+twin.twin.crossSlash total=24 cancel=999 jumpCancel=15 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade+BladeN r=0.08 dmg=6 lvl=Mid kb=0.5,5.2 stun=24 kd=False launch=True otg=False heavy=True sword=True breaks=False stop=5 shake=0.14 posture=1 crit=False fixed=False
+  move 4..8 v=0.96,0 setY=False
+  move 9..9 v=0,0 setY=False
+  fx 7..13 TrailBlade
+  fx 7..13 TrailBladeN
+  fx 10..10 SlashLine
+twin.twin.crouchJab total=17 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..9 pts=Fist r=0.09 dmg=2 lvl=Mid kb=0.6,0 stun=13 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.03 posture=1 crit=False fixed=False
+  fx 4..9 TrailFist
   chain P->twin.hook
-twin.twin.dashThrough total=26 cancel=999 jumpCancel=-1 invuln=4..10 noPush=3..15 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 5..11 pts=Blade+BladeN r=0.08 dmg=4 lvl=Mid kb=0.8,0.6 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
-  move 4..11 v=12,0 setY=False
-  move 12..15 v=1.2,0 setY=False
-  fx 4..12 AfterImage
-  fx 5..12 TrailBlade
-  fx 5..12 TrailBladeN
-  fx 4..4 Dust
-twin.twin.dive total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 3..26 pts=Blade+BladeN r=0.08 dmg=5 lvl=Overhead kb=0.6,-2 stun=18 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=5 shake=0.14 posture=1 crit=False fixed=False
-  move 2..2 v=1,-13 setY=True
-  fx 2..26 TrailBlade
-  fx 2..26 TrailBladeN
-twin.twin.fang1 total=14 cancel=7 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..8 pts=Blade+BladeN r=0.07 dmg=3 lvl=Mid kb=0.7,0 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.04 posture=1 crit=False fixed=False
-  fx 3..9 TrailBladeN
+twin.twin.dashThrough total=29 cancel=999 jumpCancel=-1 invuln=6..13 noPush=5..18 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..14 pts=Blade+BladeN r=0.08 dmg=4 lvl=Mid kb=0.8,0.6 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  move 3..8 v=4,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..14 v=12,0 setY=False
+  move 15..15 v=0,0 setY=False
+  fx 6..15 AfterImage
+  fx 8..15 TrailBlade
+  fx 8..15 TrailBladeN
+  fx 6..6 Dust
+twin.twin.dive total=31 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 4..27 pts=BladeN+Blade r=0.08 dmg=5 lvl=Overhead kb=0.6,-2 stun=18 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=5 shake=0.14 posture=1 crit=False fixed=False
+  move 3..3 v=1,-13 setY=True
+  fx 3..27 TrailBlade
+  fx 3..27 TrailBladeN
+twin.twin.fang1 total=18 cancel=8 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..9 pts=Blade+BladeN r=0.07 dmg=3 lvl=Mid kb=0.7,0 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.04 posture=1 crit=False fixed=False
+  move 1..5 v=2.87999988,0 setY=False
+  move 6..6 v=0,0 setY=False
+  move 6..9 v=1.05,0 setY=False
+  move 10..10 v=0,0 setY=False
+  move 11..16 v=-3.1,0 setY=False
+  move 17..17 v=0,0 setY=False
+  fx 4..10 TrailBlade
   chain S->twin.fang2
-twin.twin.fang2 total=14 cancel=7 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..8 pts=Blade+BladeN r=0.07 dmg=3 lvl=Mid kb=0.7,0 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.04 posture=1 crit=False fixed=False
-  fx 3..9 TrailBlade
+twin.twin.fang2 total=18 cancel=8 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..9 pts=BladeN+Blade r=0.07 dmg=3 lvl=Mid kb=0.7,0 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.04 posture=1 crit=False fixed=False
+  move 1..5 v=-0.48,0 setY=False
+  move 6..6 v=0,0 setY=False
+  fx 4..10 TrailBladeN
   chain S->twin.fang3
-twin.twin.fang3 total=16 cancel=8 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..9 pts=Blade+BladeN r=0.07 dmg=3 lvl=Mid kb=0.5,1.6 stun=14 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
-  move 2..6 v=1,0 setY=False
-  fx 3..10 TrailBlade
-  fx 3..10 TrailBladeN
+twin.twin.fang3 total=19 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..10 pts=Blade+BladeN r=0.07 dmg=3 lvl=Mid kb=0.5,1.6 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  move 1..5 v=2.63999987,0 setY=False
+  move 6..6 v=0,0 setY=False
+  move 12..17 v=-2.2,0 setY=False
+  move 18..18 v=0,0 setY=False
+  fx 4..11 TrailBlade
+  fx 4..11 TrailBladeN
   chain S->twin.fang4
-twin.twin.fang4 total=24 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 6..11 pts=Blade+BladeN r=0.08 dmg=5 lvl=Overhead kb=1.4,-1 stun=22 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=6 shake=0.14 posture=1 crit=False fixed=False
-  move 5..8 v=2.2,0 setY=False
-  fx 5..12 TrailBlade
-  fx 5..12 TrailBladeN
-  fx 11..11 Dust
+twin.twin.fang4 total=26 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..13 pts=Blade+BladeN r=0.08 dmg=5 lvl=Overhead kb=1.4,-1 stun=22 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=6 shake=0.14 posture=1 crit=False fixed=False
+  move 2..8 v=1.88571429,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..13 v=1.56,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 7..14 TrailBlade
+  fx 7..14 TrailBladeN
+  fx 13..13 Dust
 twin.twin.groundStab total=22 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..13 pts=Blade+BladeN r=0.07 dmg=4 lvl=Mid kb=0.3,0.6 stun=16 kd=False launch=False otg=True heavy=False sword=True breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
+  hit 8..13 pts=BladeN+Blade r=0.07 dmg=4 lvl=Mid kb=0.3,0.6 stun=16 kd=False launch=False otg=True heavy=False sword=True breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
+  move 2..8 v=4.97142839,0 setY=False
+  move 9..9 v=0,0 setY=False
   fx 7..13 TrailBlade
   fx 7..13 TrailBladeN
   fx 10..10 Dust
-twin.twin.hook total=16 cancel=8 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 5..8 pts=FistF r=0.09 dmg=3 lvl=High kb=1,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
-  fx 4..8 TrailFist
+twin.twin.hook total=20 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=FistF r=0.09 dmg=3 lvl=High kb=1,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  move 3..8 v=1.1,0 setY=False
+  move 9..9 v=0,0 setY=False
+  fx 6..12 TrailFist
   chain K->twin.kick2
   chain S->twin.fang3
-twin.twin.jab total=14 cancel=7 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..7 pts=Fist r=0.09 dmg=3 lvl=High kb=0.8,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.04 posture=1 crit=False fixed=False
-  fx 3..7 TrailFist
+twin.twin.jab total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..9 pts=Fist r=0.09 dmg=3 lvl=High kb=0.8,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.04 posture=1 crit=False fixed=False
+  move 1..5 v=0.359999985,0 setY=False
+  move 6..6 v=0,0 setY=False
+  fx 4..9 TrailFist
   chain P->twin.hook
   chain K->twin.kick1
   chain S->twin.fang2
-twin.twin.kick1 total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 6..9 pts=FootN+ShinN r=0.1 dmg=3 lvl=High kb=1,0.2 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
-  fx 5..10 TrailFootN
+twin.twin.kick1 total=19 cancel=10 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..10 pts=FootN+ShinN r=0.1 dmg=3 lvl=High kb=1,0.2 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
+  move 3..6 v=0.75,0 setY=False
+  move 7..7 v=0,0 setY=False
+  move 7..10 v=1.5,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 12..17 v=-1.5999999,0 setY=False
+  move 18..18 v=0,0 setY=False
+  fx 5..11 TrailFootN
   chain K->twin.kick2
   chain S->twin.fang2
-twin.twin.kick2 total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 6..9 pts=FootF+ShinF r=0.1 dmg=3 lvl=Mid kb=1.4,0.3 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
-  fx 5..10 TrailFootF
+twin.twin.kick2 total=21 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=FootF+ShinF r=0.1 dmg=3 lvl=Mid kb=1.4,0.3 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
+  move 1..8 v=3.75,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..12 v=0.9,0 setY=False
+  move 13..13 v=0,0 setY=False
+  move 14..19 v=-5.1,0 setY=False
+  move 20..20 v=0,0 setY=False
+  fx 7..13 TrailFootF
   chain S->twin.fang3
-twin.twin.lowSlice total=20 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 5..9 pts=Blade+BladeN r=0.07 dmg=4 lvl=Low kb=0.5,2.6 stun=18 kd=True launch=False otg=True heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
-  fx 5..10 TrailBlade
-  fx 5..10 TrailBladeN
-  fx 7..7 Dust
-twin.twin.lunge total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 5..9 pts=Blade+BladeN r=0.07 dmg=4 lvl=High kb=1.1,0.2 stun=14 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
-  move 2..8 v=2.6,0 setY=False
-  fx 4..9 TrailBladeN
-  fx 2..2 Dust
+twin.twin.lowSlice total=23 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade+BladeN r=0.07 dmg=4 lvl=Low kb=0.5,2.6 stun=18 kd=True launch=False otg=True heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  move 3..8 v=3.8,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..12 v=1.05,0 setY=False
+  move 13..13 v=0,0 setY=False
+  move 15..21 v=-3.68571424,0 setY=False
+  move 22..22 v=0,0 setY=False
+  fx 8..13 TrailBlade
+  fx 8..13 TrailBladeN
+  fx 10..10 Dust
+twin.twin.lunge total=21 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade+BladeN r=0.07 dmg=4 lvl=High kb=1.1,0.2 stun=14 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
+  move 2..8 v=1.45714283,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..12 v=1.94999993,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 6..12 TrailBladeN
+  fx 3..3 Dust
   chain S->twin.fang2
 twin.twin.pushKick total=20 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 6..10 pts=FootN r=0.11 dmg=3 lvl=Mid kb=3.4,0.5 stun=14 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  move 3..6 v=1.94999993,0 setY=False
+  move 7..7 v=0,0 setY=False
+  move 13..18 v=-1.3,0 setY=False
+  move 19..19 v=0,0 setY=False
   fx 5..10 TrailFootN
 twin.twin.sweep total=22 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 6..10 pts=FootN+ShinN r=0.11 dmg=3 lvl=Low kb=0.6,3 stun=14 kd=True launch=False otg=True heavy=False sword=False breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  move 7..10 v=0.75,0 setY=False
+  move 11..11 v=0,0 setY=False
   fx 5..11 TrailFootN
   fx 8..8 Dust
 spear.backflip total=34 cancel=999 jumpCancel=-1 invuln=2..16 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=True throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
@@ -388,97 +446,136 @@ spear.roll total=30 cancel=999 jumpCancel=-1 invuln=2..20 noPush=2..22 armour=-1
 spear.spear.airDive total=40 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 4..30 pts=Blade r=0.085 dmg=9 lvl=Overhead kb=2,1.6 stun=20 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
   fx 3..30 TrailBlade
-spear.spear.airPoke total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 7..14 pts=Blade r=0.08 dmg=6 lvl=Overhead kb=1.4,0.5 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
-  fx 6..14 TrailBlade
-spear.spear.airSweep total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=True throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..9 pts=Blade r=0.08 dmg=5 lvl=Overhead kb=1.2,1 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
-  hit 11..16 pts=Blade r=0.08 dmg=5 lvl=Overhead kb=1.8,2.5 stun=20 kd=True launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.15 posture=1 crit=False fixed=False
-  fx 3..18 TrailBlade
+spear.spear.airPoke total=31 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..15 pts=Blade r=0.08 dmg=6 lvl=Overhead kb=1.4,0.5 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  fx 7..15 TrailBlade
+spear.spear.airSweep total=36 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=True throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..13 pts=Blade r=0.08 dmg=5 lvl=Overhead kb=1.2,1 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  hit 17..22 pts=Blade r=0.08 dmg=5 lvl=Overhead kb=1.8,2.5 stun=20 kd=True launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.15 posture=1 crit=False fixed=False
+  fx 6..24 TrailBlade
 spear.spear.counterGuard total=34 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=4..24 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 4..4 Glint
-spear.spear.counterThrust total=30 cancel=999 jumpCancel=-1 invuln=0..12 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 2..7 pts=Blade r=0.14 dmg=12 lvl=Unblockable kb=2.8,1.2 stun=30 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.4 posture=1 crit=False fixed=False
-  move 0..4 v=2,0 setY=False
-  fx 0..8 TrailBlade
-  fx 2..2 SlashLine
-spear.spear.crescentCleave total=42 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 12..18 pts=Blade r=0.09 dmg=12 lvl=Overhead kb=3.4,1.4 stun=26 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=8 shake=0.24 posture=1.5 crit=False fixed=False
-  move 10..16 v=3.2,0 setY=False
-  fx 10..19 TrailBlade
-  fx 16..16 Dust
-spear.spear.dashSkewer total=32 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+spear.spear.counterThrust total=31 cancel=999 jumpCancel=-1 invuln=0..13 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 3..8 pts=Blade r=0.14 dmg=12 lvl=Unblockable kb=2.8,1.2 stun=30 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.4 posture=1 crit=False fixed=False
+  move 0..3 v=6.15,0 setY=False
+  move 4..4 v=0,0 setY=False
+  move 11..29 v=-1.29473686,0 setY=False
+  move 30..30 v=0,0 setY=False
+  fx 0..9 TrailBlade
+  fx 3..3 SlashLine
+spear.spear.crescentCleave total=43 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 14..20 pts=Blade r=0.09 dmg=12 lvl=Overhead kb=3.4,1.4 stun=26 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=8 shake=0.24 posture=1.5 crit=False fixed=False
+  move 3..14 v=1.3,0 setY=False
+  move 15..15 v=0,0 setY=False
+  move 15..20 v=0.5,0 setY=False
+  move 21..21 v=0,0 setY=False
+  move 23..41 v=-0.9789474,0 setY=False
+  move 42..42 v=0,0 setY=False
+  fx 12..21 TrailBlade
+  fx 18..18 Dust
+spear.spear.dashSkewer total=32 cancel=20 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 7..14 pts=Blade r=0.08 dmg=10 lvl=Mid kb=2.8,0.5 stun=22 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=7 shake=0.18 posture=1 crit=False fixed=False
-  move 0..9 v=6.4,0 setY=False
+  move 4..7 v=11.1,0 setY=False
+  move 8..8 v=0,0 setY=False
+  move 8..14 v=2.742857,0 setY=False
+  move 15..15 v=0,0 setY=False
   fx 1..14 AfterImage
   fx 6..15 TrailBlade
   fx 6..6 Dust
   chain S->spear.twinFang
 spear.spear.guardRaise total=34 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=5..24 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 4..4 Glint
-spear.spear.jab total=20 cancel=8 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 5..8 pts=Blade r=0.075 dmg=5 lvl=High kb=1,0 stun=13 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
-  fx 4..9 TrailBlade
+spear.spear.jab total=24 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade r=0.075 dmg=5 lvl=High kb=1,0 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
+  move 2..8 v=0.857142866,0 setY=False
+  move 9..9 v=0,0 setY=False
+  fx 6..13 TrailBlade
   chain P->spear.poke2
   chain K->spear.kick
   chain S->spear.thrust
-spear.spear.kick total=26 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 9..13 pts=FootN+ShinN r=0.1 dmg=5 lvl=Mid kb=1.6,0.4 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+spear.spear.kick total=26 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=FootN+ShinN r=0.1 dmg=5 lvl=Mid kb=1.6,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 1..9 v=2.4,0 setY=False
+  move 10..10 v=0,0 setY=False
+  move 15..24 v=-2.16,0 setY=False
+  move 25..25 v=0,0 setY=False
   fx 8..14 TrailFootN
   chain S->spear.thrust
-spear.spear.lowKick total=24 cancel=11 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 7..11 pts=FootN+ShinN r=0.1 dmg=4 lvl=Low kb=0.9,0 stun=14 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
-  fx 6..11 TrailFootN
-spear.spear.lowPoke total=22 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 6..9 pts=Blade r=0.075 dmg=4 lvl=Low kb=0.9,0 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.05 posture=1 crit=False fixed=False
-  fx 5..9 TrailBlade
+spear.spear.lowKick total=25 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=FootN+ShinN r=0.1 dmg=4 lvl=Low kb=0.9,0 stun=14 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
+  fx 7..12 TrailFootN
+spear.spear.lowPoke total=25 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade r=0.075 dmg=4 lvl=Low kb=0.9,0 stun=12 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.05 posture=1 crit=False fixed=False
+  fx 7..12 TrailBlade
   chain P->spear.poke2
-spear.spear.lunge total=42 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 10..20 pts=Blade r=0.085 dmg=12 lvl=Mid kb=4.2,1 stun=28 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=9 shake=0.26 posture=1.55 crit=False fixed=False
-  move 9..20 v=7.4,0 setY=False
-  fx 9..21 AfterImage
-  fx 9..21 TrailBlade
-  fx 9..9 Dust
-spear.spear.poke2 total=24 cancel=11 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 7..11 pts=Blade r=0.075 dmg=5 lvl=High kb=0.9,1.8 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
-  fx 5..12 TrailBlade
+spear.spear.lunge total=43 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 14..21 pts=Blade r=0.085 dmg=12 lvl=Mid kb=4.2,1 stun=28 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=9 shake=0.26 posture=1.55 crit=False fixed=False
+  move 11..14 v=14.1,0 setY=False
+  move 15..15 v=0,0 setY=False
+  move 15..21 v=4.62857151,0 setY=False
+  move 22..22 v=0,0 setY=False
+  move 24..41 v=-1.36666667,0 setY=False
+  move 42..42 v=0,0 setY=False
+  fx 13..22 AfterImage
+  fx 13..22 TrailBlade
+  fx 13..13 Dust
+spear.spear.poke2 total=25 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade r=0.075 dmg=5 lvl=High kb=0.9,1.8 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.08 posture=1 crit=False fixed=False
+  move 5..8 v=6.45000029,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 14..23 v=-2.58,0 setY=False
+  move 24..24 v=0,0 setY=False
+  fx 6..13 TrailBlade
   chain P->spear.thrust
   chain S->spear.sweep
 spear.spear.pushKick total=28 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 9..13 pts=FootN r=0.11 dmg=5 lvl=Mid kb=4,0.6 stun=20 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.15 posture=1 crit=False fixed=False
+  move 1..9 v=2.4,0 setY=False
+  move 10..10 v=0,0 setY=False
+  move 16..26 v=-1.9636364,0 setY=False
+  move 27..27 v=0,0 setY=False
   fx 8..13 TrailFootN
-spear.spear.skewer total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 11..17 pts=Blade r=0.085 dmg=6 lvl=Mid kb=0.4,1 stun=18 kd=False launch=False otg=True heavy=False sword=True breaks=False stop=8 shake=0.2 posture=1 crit=False fixed=False
-  fx 9..17 TrailBlade
-  fx 13..13 Dust
-spear.spear.stepPoke total=26 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..12 pts=Blade r=0.075 dmg=6 lvl=High kb=1.6,0.2 stun=16 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
-  move 3..10 v=3.2,0 setY=False
+spear.spear.skewer total=33 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 14..20 pts=Blade r=0.085 dmg=6 lvl=Mid kb=0.4,1 stun=18 kd=False launch=False otg=True heavy=False sword=True breaks=False stop=8 shake=0.2 posture=1 crit=False fixed=False
+  fx 11..20 TrailBlade
+  fx 16..16 Dust
+spear.spear.stepPoke total=26 cancel=16 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade r=0.075 dmg=6 lvl=High kb=1.6,0.2 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 5..8 v=5.4,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..12 v=0.9,0 setY=False
+  move 13..13 v=0,0 setY=False
   fx 7..12 TrailBlade
   fx 3..3 Dust
   chain S->spear.thrust
-spear.spear.sweep total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 10..17 pts=Blade r=0.085 dmg=8 lvl=Low kb=0.8,3.4 stun=22 kd=True launch=False otg=True heavy=False sword=True breaks=False stop=6 shake=0.16 posture=1 crit=False fixed=False
-  move 9..14 v=1.8,0 setY=False
-  fx 9..18 TrailBlade
-  fx 11..11 Dust
-spear.spear.thrust total=34 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 9..14 pts=Blade r=0.08 dmg=9 lvl=Mid kb=2.4,0.2 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.14 posture=1 crit=False fixed=False
-  move 7..11 v=2.4,0 setY=False
-  fx 8..15 TrailBlade
-  fx 8..8 Dust
+spear.spear.sweep total=39 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 11..18 pts=Blade r=0.085 dmg=8 lvl=Low kb=0.8,3.4 stun=22 kd=True launch=False otg=True heavy=False sword=True breaks=False stop=6 shake=0.16 posture=1 crit=False fixed=False
+  move 1..11 v=0.3272727,0 setY=False
+  move 12..12 v=0,0 setY=False
+  fx 10..19 TrailBlade
+  fx 12..12 Dust
+spear.spear.thrust total=36 cancel=19 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 11..16 pts=Blade r=0.08 dmg=9 lvl=Mid kb=2.4,0.2 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.14 posture=1 crit=False fixed=False
+  move 8..11 v=6.45000029,0 setY=False
+  move 12..12 v=0,0 setY=False
+  move 20..34 v=-1.72,0 setY=False
+  move 35..35 v=0,0 setY=False
+  fx 10..17 TrailBlade
+  fx 10..10 Dust
   chain S->spear.twinFang
-spear.spear.twinFang total=38 cancel=20 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..11 pts=Blade r=0.08 dmg=5 lvl=Low kb=1,0.1 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.09 posture=1 crit=False fixed=False
-  hit 15..20 pts=Blade r=0.08 dmg=6 lvl=High kb=1.8,0.6 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
-  move 6..9 v=1.8,0 setY=False
-  move 13..17 v=2.2,0 setY=False
-  fx 7..21 TrailBlade
+spear.spear.twinFang total=39 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade r=0.08 dmg=5 lvl=Low kb=1,0.1 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.09 posture=1 crit=False fixed=False
+  hit 16..21 pts=Blade r=0.08 dmg=6 lvl=High kb=1.8,0.6 stun=24 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
+  move 5..8 v=5.4,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..21 v=3.23076916,0 setY=False
+  move 22..22 v=0,0 setY=False
+  fx 7..22 TrailBlade
   chain S->spear.crescentCleave
-spear.spear.vault total=40 cancel=999 jumpCancel=18 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..17 pts=Blade r=0.09 dmg=9 lvl=Mid kb=0.5,7.2 stun=30 kd=False launch=True otg=False heavy=True sword=True breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
+spear.spear.vault total=38 cancel=999 jumpCancel=16 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..15 pts=Blade r=0.09 dmg=9 lvl=Mid kb=0.5,7.2 stun=30 kd=False launch=True otg=False heavy=True sword=True breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
   move 6..6 v=1.6,6.2 setY=True
-  fx 6..17 TrailBlade
+  fx 6..15 TrailBlade
   fx 6..6 Dust
 spear.throw total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=True:6..-1/30/12 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
 spear.throwWhiff total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
@@ -608,93 +705,140 @@ cleaver.backflip total=34 cancel=999 jumpCancel=-1 invuln=2..16 noPush=-1..-1 ar
   fx 3..3 Dust
   fx 4..14 AfterImage
 cleaver.cleaver.airChop total=36 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 9..17 pts=Blade r=0.1 dmg=10 lvl=Overhead kb=1.6,0.5 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.14 posture=1 crit=False fixed=False
-  fx 8..17 TrailBlade
+  hit 10..17 pts=Blade r=0.1 dmg=10 lvl=Overhead kb=1.6,0.5 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.14 posture=1 crit=False fixed=False
+  fx 9..17 TrailBlade
 cleaver.cleaver.airKick total=44 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 6..34 pts=FootN+ShinN r=0.11 dmg=9 lvl=Overhead kb=2.6,1.8 stun=22 kd=True launch=False otg=False heavy=False sword=False breaks=False stop=8 shake=0.22 posture=1 crit=False fixed=False
   fx 5..14 TrailFootN
 cleaver.cleaver.airPlunge total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 11..32 pts=Blade r=0.11 dmg=18 lvl=Overhead kb=1.6,-1 stun=28 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.4 posture=1.5 crit=False fixed=False
   fx 9..32 TrailBlade
-cleaver.cleaver.charge total=50 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=6..25 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 17..26 pts=Blade r=0.11 dmg=15 lvl=Mid kb=4.2,1.2 stun=28 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=10 shake=0.34 posture=1.4 crit=False fixed=False
-  move 6..20 v=6.4,0 setY=False
-  fx 6..24 AfterImage
-  fx 16..27 TrailBlade
+cleaver.cleaver.charge total=43 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=6..23 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 17..24 pts=Blade r=0.11 dmg=15 lvl=Mid kb=4.2,1.2 stun=28 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=10 shake=0.34 posture=1.4 crit=False fixed=False
+  move 13..17 v=4.68,0 setY=False
+  move 18..18 v=0,0 setY=False
+  move 18..24 v=5.14285755,0 setY=False
+  move 25..25 v=0,0 setY=False
+  fx 6..23 AfterImage
+  fx 16..25 TrailBlade
   fx 12..12 Dust
 cleaver.cleaver.counterGuard total=34 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=4..24 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 4..4 Glint
-cleaver.cleaver.counterHack total=32 cancel=999 jumpCancel=-1 invuln=0..12 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 3..8 pts=Blade r=0.11 dmg=14 lvl=Unblockable kb=2.2,1 stun=30 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.45 posture=1.4 crit=False fixed=False
-  move 0..4 v=1.8,0 setY=False
-  fx 1..9 TrailBlade
-  fx 4..4 SlashLine
-  fx 5..5 Dust
+cleaver.cleaver.counterHack total=33 cancel=999 jumpCancel=-1 invuln=0..13 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 4..9 pts=Blade r=0.11 dmg=14 lvl=Unblockable kb=2.2,1 stun=30 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.45 posture=1.4 crit=False fixed=False
+  move 1..4 v=1.35,0 setY=False
+  move 5..5 v=0,0 setY=False
+  fx 1..10 TrailBlade
+  fx 5..5 SlashLine
+  fx 6..6 Dust
 cleaver.cleaver.hack total=28 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 10..15 pts=Blade r=0.1 dmg=9 lvl=High kb=1.8,-0.2 stun=19 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=7 shake=0.15 posture=1 crit=False fixed=False
-  move 5..11 v=2.2,0 setY=False
+  move 6..10 v=2.63999987,0 setY=False
+  move 11..11 v=0,0 setY=False
   fx 9..16 TrailBlade
   fx 8..8 Dust
   chain P->cleaver.hack2
   chain K->cleaver.kick
   chain S->cleaver.sweep
-cleaver.cleaver.hack2 total=32 cancel=18 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 11..17 pts=Blade r=0.1 dmg=10 lvl=Mid kb=2.2,0.3 stun=22 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=7 shake=0.18 posture=1 crit=False fixed=False
-  move 8..13 v=2,0 setY=False
-  fx 10..17 TrailBlade
+cleaver.cleaver.hack2 total=31 cancel=17 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..16 pts=Blade r=0.1 dmg=10 lvl=Mid kb=2.2,0.3 stun=22 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=7 shake=0.18 posture=1 crit=False fixed=False
+  move 7..10 v=3.14999986,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 11..16 v=1.5,0 setY=False
+  move 17..17 v=0,0 setY=False
+  move 18..29 v=-1.6500001,0 setY=False
+  move 30..30 v=0,0 setY=False
+  fx 9..16 TrailBlade
   chain P->cleaver.overhead
   chain K->cleaver.pushKick
   chain S->cleaver.overhead
-cleaver.cleaver.hew total=40 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 14..22 pts=Blade r=0.1 dmg=14 lvl=Mid kb=0.4,1 stun=20 kd=False launch=False otg=True heavy=True sword=True breaks=False stop=9 shake=0.3 posture=1 crit=False fixed=False
-  fx 12..22 TrailBlade
-  fx 17..17 Dust
-cleaver.cleaver.kick total=32 cancel=17 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 12..17 pts=FootN+ShinN r=0.1 dmg=8 lvl=Mid kb=1.8,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
-  fx 11..17 TrailFootN
+cleaver.cleaver.hew total=44 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 18..25 pts=Blade r=0.1 dmg=14 lvl=Mid kb=0.4,1 stun=20 kd=False launch=False otg=True heavy=True sword=True breaks=False stop=9 shake=0.3 posture=1 crit=False fixed=False
+  move 6..18 v=1.70769238,0 setY=False
+  move 19..19 v=0,0 setY=False
+  move 19..25 v=0.5142857,0 setY=False
+  move 26..26 v=0,0 setY=False
+  move 28..42 v=-1.32,0 setY=False
+  move 43..43 v=0,0 setY=False
+  fx 15..25 TrailBlade
+  fx 21..21 Dust
+cleaver.cleaver.kick total=30 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..15 pts=FootN+ShinN r=0.1 dmg=8 lvl=Mid kb=1.8,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  move 7..10 v=1.94999993,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 17..28 v=-0.65,0 setY=False
+  move 29..29 v=0,0 setY=False
+  fx 9..15 TrailFootN
   chain S->cleaver.overhead
 cleaver.cleaver.lowHack total=28 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 10..15 pts=Blade r=0.1 dmg=8 lvl=Low kb=1.4,0.2 stun=17 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
-  move 8..12 v=1.4,0 setY=False
+  move 4..10 v=5.74285746,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 17..26 v=-3.60000014,0 setY=False
+  move 27..27 v=0,0 setY=False
   fx 9..15 TrailBlade
   chain P->cleaver.hack2
-cleaver.cleaver.lowKick total=36 cancel=17 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 12..17 pts=FootN+ShinN r=0.1 dmg=7 lvl=Low kb=1,0 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.08 posture=1 crit=False fixed=False
-  fx 11..17 TrailFootN
+cleaver.cleaver.lowKick total=35 cancel=23 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 11..16 pts=FootN+ShinN r=0.1 dmg=7 lvl=Low kb=1,0 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.08 posture=1 crit=False fixed=False
+  move 12..16 v=0.6,0 setY=False
+  move 17..17 v=0,0 setY=False
+  fx 10..16 TrailFootN
 cleaver.cleaver.overhead total=58 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=8..31 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 27..34 pts=Blade r=0.11 dmg=22 lvl=Overhead kb=1.2,-3.4 stun=32 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.52 posture=1.65 crit=False fixed=False
-  move 25..30 v=2.2,0 setY=False
+  move 8..27 v=1.02,0 setY=False
+  move 28..28 v=0,0 setY=False
+  move 28..34 v=0.5142857,0 setY=False
+  move 35..35 v=0,0 setY=False
+  move 37..56 v=-0.99,0 setY=False
+  move 57..57 v=0,0 setY=False
   fx 24..34 TrailBlade
   fx 31..31 Dust
-cleaver.cleaver.pommel total=40 cancel=999 jumpCancel=22 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+cleaver.cleaver.pommel total=39 cancel=999 jumpCancel=22 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 14..20 pts=Hilt r=0.13 dmg=11 lvl=High kb=0.5,5.6 stun=30 kd=False launch=True otg=False heavy=True sword=False breaks=False stop=8 shake=0.22 posture=1 crit=False fixed=False
-  move 8..15 v=1.8,0 setY=False
+  move 4..14 v=1.14545453,0 setY=False
+  move 15..15 v=0,0 setY=False
   fx 13..20 Glint
-cleaver.cleaver.pushKick total=34 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 12..17 pts=FootN r=0.11 dmg=7 lvl=Mid kb=4.2,0.6 stun=22 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.16 posture=1 crit=False fixed=False
-  fx 11..17 TrailFootN
-cleaver.cleaver.slam total=62 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=8..34 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 27..36 pts=Blade r=0.11 dmg=26 lvl=Mid kb=1.8,6.8 stun=34 kd=True launch=True otg=True heavy=True sword=True breaks=False stop=13 shake=0.56 posture=1.85 crit=False fixed=False
-  move 11..22 v=1.4,0 setY=False
-  move 24..32 v=3,0 setY=False
-  fx 25..37 TrailBlade
-  fx 30..30 Shockwave
+cleaver.cleaver.pushKick total=32 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..15 pts=FootN r=0.11 dmg=7 lvl=Mid kb=4.2,0.6 stun=22 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.16 posture=1 crit=False fixed=False
+  move 7..10 v=1.94999993,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 18..30 v=-0.599999964,0 setY=False
+  move 31..31 v=0,0 setY=False
+  fx 9..15 TrailFootN
+cleaver.cleaver.slam total=60 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=8..33 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 27..34 pts=Blade r=0.11 dmg=26 lvl=Mid kb=1.8,6.8 stun=34 kd=True launch=True otg=True heavy=True sword=True breaks=False stop=13 shake=0.56 posture=1.85 crit=False fixed=False
+  move 15..27 v=1.38461542,0 setY=False
+  move 28..28 v=0,0 setY=False
+  move 28..34 v=2.82857156,0 setY=False
+  move 35..35 v=0,0 setY=False
+  move 37..58 v=-1.5545454,0 setY=False
+  move 59..59 v=0,0 setY=False
+  fx 25..35 TrailBlade
+  fx 29..29 Shockwave
   fx 14..14 Dust
   cue 12 VFX_Onikiri_SparkDrag
   cue 16 VFX_Onikiri_SparkDrag
   cue 20 VFX_Onikiri_SparkDrag
   cue 24 VFX_Onikiri_SparkDrag
-cleaver.cleaver.stepHack total=34 cancel=16 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 11..16 pts=Blade r=0.1 dmg=9 lvl=High kb=2,0.2 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=7 shake=0.14 posture=1 crit=False fixed=False
-  move 4..13 v=3,0 setY=False
-  fx 10..16 TrailBlade
+cleaver.cleaver.stepHack total=33 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..15 pts=Blade r=0.1 dmg=9 lvl=High kb=2,0.2 stun=20 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=7 shake=0.14 posture=1 crit=False fixed=False
+  move 6..10 v=3.72,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 11..15 v=2.28,0 setY=False
+  move 16..16 v=0,0 setY=False
+  fx 9..15 TrailBlade
   fx 4..4 Dust
   chain S->cleaver.overhead
-cleaver.cleaver.sweep total=50 cancel=36 jumpCancel=31 invuln=-1..-1 noPush=-1..-1 armour=9..28 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 22..30 pts=Blade r=0.1 dmg=16 lvl=Mid kb=2.4,5.2 stun=28 kd=True launch=True otg=False heavy=True sword=True breaks=False stop=10 shake=0.38 posture=1.45 crit=False fixed=False
-  move 19..27 v=2.6,0 setY=False
-  fx 20..31 TrailBlade
-  fx 20..20 Dust
+cleaver.cleaver.sweep total=47 cancel=33 jumpCancel=28 invuln=-1..-1 noPush=-1..-1 armour=8..25 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 20..27 pts=Blade r=0.1 dmg=16 lvl=Mid kb=2.4,5.2 stun=28 kd=True launch=True otg=False heavy=True sword=True breaks=False stop=10 shake=0.38 posture=1.45 crit=False fixed=False
+  move 7..20 v=1.02857137,0 setY=False
+  move 21..21 v=0,0 setY=False
+  move 21..27 v=3.25714278,0 setY=False
+  move 28..28 v=0,0 setY=False
+  move 34..45 v=-1.25,0 setY=False
+  move 46..46 v=0,0 setY=False
+  fx 18..28 TrailBlade
+  fx 18..18 Dust
   chain S->cleaver.overhead
 cleaver.getUp total=30 cancel=999 jumpCancel=-1 invuln=0..30 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 15..15 Dust
@@ -729,94 +873,142 @@ tachi.roll total=30 cancel=999 jumpCancel=-1 invuln=2..20 noPush=2..22 armour=-1
 tachi.tachi.airCleave total=44 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 10..34 pts=Blade r=0.09 dmg=18 lvl=Overhead kb=2,1.6 stun=22 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=9 shake=0.28 posture=2.6 crit=False fixed=False
   fx 8..34 TrailBlade
-tachi.tachi.airHilt total=32 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 7..13 pts=Hilt r=0.09 dmg=6 lvl=Overhead kb=1.4,0.5 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
-tachi.tachi.airKick total=40 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 4..30 pts=FootN+ShinN r=0.11 dmg=8 lvl=Overhead kb=2.4,1.8 stun=20 kd=True launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
-  fx 3..12 TrailFootN
-tachi.tachi.crownWheel total=56 cancel=40 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 13..18 pts=Blade r=0.08 dmg=10 lvl=Low kb=0.6,0 stun=30 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=8 shake=0.2 posture=2.2 crit=False fixed=False
-  hit 34..39 pts=Blade r=0.09 dmg=18 lvl=Mid kb=3,0.5 stun=26 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=11 shake=0.34 posture=2.4 crit=False fixed=False
-  move 30..36 v=3,0 setY=False
-  fx 11..19 TrailBlade
-  fx 30..40 TrailBlade
-  fx 28..28 Glint
-  fx 13..13 Dust
-  fx 30..30 Dust
+tachi.tachi.airHilt total=35 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..16 pts=Hilt r=0.09 dmg=6 lvl=Overhead kb=1.4,0.5 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+tachi.tachi.airKick total=42 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=True/True sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..32 pts=FootN+ShinN r=0.11 dmg=8 lvl=Overhead kb=2.4,1.8 stun=20 kd=True launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
+  fx 4..14 TrailFootN
+tachi.tachi.crownWheel total=53 cancel=37 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..15 pts=Blade r=0.08 dmg=10 lvl=Low kb=0.6,0 stun=30 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=8 shake=0.2 posture=2.2 crit=False fixed=False
+  hit 31..36 pts=Blade r=0.09 dmg=18 lvl=Mid kb=3,0.5 stun=26 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=11 shake=0.34 posture=2.4 crit=False fixed=False
+  move 2..10 v=3.93333316,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 11..36 v=0.438461542,0 setY=False
+  move 37..37 v=0,0 setY=False
+  move 38..51 v=-1.28571439,0 setY=False
+  move 52..52 v=0,0 setY=False
+  fx 8..16 TrailBlade
+  fx 27..37 TrailBlade
+  fx 25..25 Glint
+  fx 10..10 Dust
+  fx 27..27 Dust
   chain S->tachi.tameCut
-tachi.tachi.cut1 total=48 cancel=23 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 14..20 pts=Blade r=0.09 dmg=16 lvl=Mid kb=3.4,0.5 stun=26 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=10 shake=0.3 posture=2.2 crit=False fixed=False
-  move 12..18 v=1.6,0 setY=False
-  fx 12..22 TrailBlade
-  fx 12..12 Dust
+tachi.tachi.cut1 total=43 cancel=27 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..22 pts=Blade r=0.09 dmg=16 lvl=Mid kb=3.4,0.5 stun=29 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=10 shake=0.3 posture=2.2 crit=False fixed=False
+  move 12..16 v=0.96,0 setY=False
+  move 17..17 v=0,0 setY=False
+  fx 14..24 TrailBlade
+  fx 14..14 Dust
   chain P->tachi.crownWheel
   chain S->tachi.cut2
-tachi.tachi.cut2 total=50 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 14..21 pts=Blade r=0.09 dmg=18 lvl=Mid kb=2.6,0.2 stun=28 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=11 shake=0.34 posture=2.4 crit=False fixed=False
-  move 12..18 v=1.8,0 setY=False
-  fx 12..22 TrailBlade
+tachi.tachi.cut2 total=44 cancel=28 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..23 pts=Blade r=0.09 dmg=18 lvl=Mid kb=2.6,0.2 stun=28 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=11 shake=0.34 posture=2.4 crit=False fixed=False
+  move 4..16 v=1.246154,0 setY=False
+  move 17..17 v=0,0 setY=False
+  move 29..42 v=-1.15714288,0 setY=False
+  move 43..43 v=0,0 setY=False
+  fx 14..24 TrailBlade
   chain P->tachi.tameCut
   chain S->tachi.overhead
 tachi.tachi.groundStab total=36 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 14..21 pts=Blade r=0.09 dmg=10 lvl=Mid kb=0.4,1 stun=20 kd=False launch=False otg=True heavy=False sword=True breaks=False stop=8 shake=0.22 posture=1.6 crit=False fixed=False
+  move 2..14 v=0.9230769,0 setY=False
+  move 15..15 v=0,0 setY=False
+  move 24..34 v=-1.09090912,0 setY=False
+  move 35..35 v=0,0 setY=False
   fx 12..21 TrailBlade
   fx 16..16 Dust
 tachi.tachi.guard total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=6..26 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   fx 5..5 Glint
-tachi.tachi.heelDrop total=38 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 14..17 pts=FootN+ShinN r=0.11 dmg=9 lvl=Overhead kb=1,-1.5 stun=26 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.3 posture=1 crit=False fixed=False
-  fx 10..17 TrailFootN
-  fx 17..17 Dust
-tachi.tachi.hiltRise total=32 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..13 pts=Hilt r=0.11 dmg=7 lvl=Mid kb=0.7,2.6 stun=24 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1 crit=False fixed=False
-  move 2..9 v=1.6,0 setY=False
+tachi.tachi.heelDrop total=35 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..14 pts=FootN+ShinN r=0.11 dmg=9 lvl=Overhead kb=1,-1.5 stun=26 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.3 posture=1 crit=False fixed=False
+  move 7..10 v=0.75,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 11..14 v=1.5,0 setY=False
+  move 15..15 v=0,0 setY=False
+  move 17..33 v=-0.564705849,0 setY=False
+  move 34..34 v=0,0 setY=False
+  fx 7..14 TrailFootN
+  fx 14..14 Dust
+tachi.tachi.hiltRise total=34 cancel=16 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..15 pts=Hilt r=0.11 dmg=7 lvl=Mid kb=0.7,2.6 stun=24 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1 crit=False fixed=False
+  move 6..10 v=2.28,0 setY=False
+  move 11..11 v=0,0 setY=False
   chain S->tachi.overhead
 tachi.tachi.kick total=28 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 10..14 pts=FootN+ShinN r=0.1 dmg=5 lvl=Mid kb=1.6,0.4 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 7..10 v=1.94999993,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 16..26 v=-0.7090909,0 setY=False
+  move 27..27 v=0,0 setY=False
   fx 9..15 TrailFootN
   chain S->tachi.cut1
-tachi.tachi.lowKick total=26 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+tachi.tachi.lowKick total=26 cancel=16 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 8..12 pts=FootN+ShinN r=0.1 dmg=4 lvl=Low kb=0.9,0 stun=14 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.06 posture=1 crit=False fixed=False
+  move 9..12 v=0.75,0 setY=False
+  move 13..13 v=0,0 setY=False
   fx 7..12 TrailFootN
   chain S->tachi.sweep
-tachi.tachi.lowPommel total=24 cancel=10 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 7..10 pts=Hilt r=0.09 dmg=5 lvl=Mid kb=0.8,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.05 posture=1 crit=False fixed=False
+tachi.tachi.lowPommel total=25 cancel=11 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 7..11 pts=Hilt r=0.09 dmg=5 lvl=Mid kb=0.8,0 stun=15 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.05 posture=1 crit=False fixed=False
   chain P->tachi.hiltRise
-tachi.tachi.overhead total=66 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=8..30 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 20..28 pts=Blade r=0.1 dmg=28 lvl=Overhead kb=1.8,-3.2 stun=34 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=14 shake=0.55 posture=3 crit=False fixed=False
-  move 10..20 v=1.5,0 setY=False
-  fx 14..29 TrailBlade
+tachi.tachi.overhead total=54 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=8..29 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 20..27 pts=Blade r=0.1 dmg=28 lvl=Overhead kb=1.8,-3.2 stun=34 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=14 shake=0.55 posture=3 crit=False fixed=False
+  move 4..20 v=1.2,0 setY=False
+  move 21..21 v=0,0 setY=False
+  move 21..27 v=0.7714286,0 setY=False
+  move 28..28 v=0,0 setY=False
+  fx 14..28 TrailBlade
   fx 24..24 Shockwave
   fx 24..24 Dust
-tachi.tachi.pommel total=26 cancel=11 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..11 pts=Hilt r=0.09 dmg=6 lvl=High kb=1.4,0 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.08 posture=1 crit=False fixed=False
+tachi.tachi.pommel total=29 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..14 pts=Hilt r=0.09 dmg=6 lvl=High kb=1.4,0 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.08 posture=1 crit=False fixed=False
+  move 4..10 v=0.5142857,0 setY=False
+  move 11..11 v=0,0 setY=False
   chain P->tachi.hiltRise
   chain K->tachi.kick
   chain S->tachi.cut1
 tachi.tachi.pushKick total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 10..14 pts=FootN r=0.11 dmg=5 lvl=Mid kb=4.2,0.6 stun=20 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.15 posture=1 crit=False fixed=False
+  move 7..10 v=1.94999993,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 17..28 v=-0.65,0 setY=False
+  move 29..29 v=0,0 setY=False
   fx 9..14 TrailFootN
-tachi.tachi.stepPommel total=28 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 8..12 pts=Hilt r=0.09 dmg=7 lvl=High kb=1.8,0.2 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
-  move 3..10 v=3.2,0 setY=False
-  fx 3..3 Dust
+tachi.tachi.stepPommel total=30 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..14 pts=Hilt r=0.09 dmg=7 lvl=High kb=1.8,0.2 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 4..10 v=2.742857,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 11..14 v=1.65,0 setY=False
+  move 15..15 v=0,0 setY=False
+  fx 4..4 Dust
   chain S->tachi.cut1
-tachi.tachi.sweep total=54 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+tachi.tachi.sweep total=44 cancel=29 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
   hit 16..23 pts=Blade r=0.08 dmg=16 lvl=Low kb=0.6,3.4 stun=24 kd=True launch=False otg=True heavy=False sword=True breaks=False stop=8 shake=0.2 posture=2.2 crit=False fixed=False
+  move 3..16 v=5.14285755,0 setY=False
+  move 17..17 v=0,0 setY=False
+  move 17..23 v=0.857142866,0 setY=False
+  move 24..24 v=0,0 setY=False
   fx 13..23 TrailBlade
   fx 17..17 Dust
   chain S->tachi.crownWheel
-tachi.tachi.tameCut total=58 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 35..40 pts=Blade r=0.1 dmg=24 lvl=Overhead kb=2,0.3 stun=30 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=13 shake=0.45 posture=2.6 crit=False fixed=False
-  move 31..36 v=2.6,0 setY=False
-  fx 31..40 TrailBlade
-  fx 27..27 Glint
-  fx 31..31 Dust
-tachi.tachi.thrust total=58 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=7..24 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
-  hit 15..23 pts=Blade r=0.08 dmg=22 lvl=Mid kb=3.8,0.4 stun=30 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.4 posture=2.6 crit=False fixed=False
-  move 11..21 v=5,0 setY=False
-  fx 12..23 AfterImage
-  fx 13..24 TrailBlade
+tachi.tachi.tameCut total=53 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 30..35 pts=Blade r=0.1 dmg=24 lvl=Overhead kb=2,0.3 stun=30 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=13 shake=0.45 posture=2.6 crit=False fixed=False
+  move 26..30 v=2.63999987,0 setY=False
+  move 31..31 v=0,0 setY=False
+  fx 27..35 TrailBlade
+  fx 23..23 Glint
+  fx 27..27 Dust
+tachi.tachi.thrust total=43 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=7..23 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..22 pts=Blade r=0.08 dmg=22 lvl=Mid kb=3.8,0.4 stun=30 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=12 shake=0.4 posture=2.6 crit=False fixed=False
+  move 3..15 v=3.41538477,0 setY=False
+  move 16..16 v=0,0 setY=False
+  move 16..22 v=1.45714283,0 setY=False
+  move 23..23 v=0,0 setY=False
+  move 25..41 v=-1.41176474,0 setY=False
+  move 42..42 v=0,0 setY=False
+  fx 12..22 AfterImage
+  fx 13..23 TrailBlade
   fx 12..12 Dust
 tachi.throw total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=True:6..-1/30/12 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
 tachi.throwWhiff total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0

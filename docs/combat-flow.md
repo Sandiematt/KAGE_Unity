@@ -31,8 +31,9 @@ vault's landing, a counter's teleport) and the defence's turn to a blow set faci
 
 ## 2. The two-way parry
 
-The parry itself is unchanged (SAN-91): Guard pressed at most 8 frames before a melee blow, a 20-frame lockout, no damage, the
-attacker reels and loses posture, Kage's next clean blow is a counter hit.
+The parry (SAN-91): Guard pressed at most 8 frames before a melee blow, a 20-frame lockout, no damage, the attacker reels and loses
+posture, Kage's next clean blow is a counter hit. Since 2026-12-23 precision pays, a foe's string goes on through a parried blow, a parry
+shortens the lockout, and each weapon earns something of its own: [combat-nine-sols.md](combat-nine-sols.md).
 
 **Tiers** (`Fighter.Tier`, `CombatTier`): Player, Regular, **Elite**, Sub, Boss. Sub-boss and boss come from the JS enemy type.
 Elite is new: a regular foe the character data puts in armour or behind a shield (the Ironclad, the Husk, the Shieldbearer).
@@ -51,7 +52,7 @@ designed; the red-eye unguardable hits can still be parried.
 
 **Kage's parry, the metallic clash** (`VFX_Kage_Parry`): crossed steel streaks where the blades met, a white star and a ring, gold
 sparks flying back at the attacker with a white spray off his own blade, a gold flash, an impact punch (the camera jolts and
-the colours split), 12 frames of hit-stop, "PARRY", a ringing clang (`SfxKind.Clang`) over the chime.
+the colours split), 9 frames of hit-stop (13 for a perfect parry, 6 inside a string), "PARRY", a ringing clang (`SfxKind.Clang`) over the chime.
 
 **A foe's parry** (`VFX_Foe_Parry`): crimson steel streaks, a white-and-crimson star and ring, sparks thrown at Kage, a dark red
 flash, a lower, harsher clang (`SfxKind.FoeParry`), a red "PARRIED" over Kage and both fighters flash red. Then:

@@ -41,14 +41,14 @@ namespace Kage
         public OrderChainthrowerMoves(MoveSet family) : base(family)
         {
             // Contacts come from the two strike exposures of each clip (4 frames an exposure), travel from its hip track.
-            cut = new MoveDef("chainthrower.cut", "Reaping Cut", 28)
-                .Key(5, Cocked(), Ease.OutQuad).Key(10, Cocked())
-                .Key(12, Reaped(), Ease.InCubic).Key(15, Reaped())
-                .Key(18, new Pose().Hip(.09f, -.14f, -10f).Chest(-18f).Head(10f).Feet(.38f, -.26f).HandF(.44f, .78f).Blade(-44f).HandN(-.08f, .94f, -10f), Ease.OutQuad)
-                .Key(28, Ready(), Ease.InOutQuad)
-                .Travel(9, 12, .06f).Travel(21, 26, -.05f)
-                .Hit(12, 19, Edge, 3, HitLevel.Mid, new Vector2(1.5f, .2f), stun: 16, hitstop: 5, shake: .1f, radius: .08f)
-                .Vector(StrikeVector.Mid).Fx(11, 18, FxKind.TrailBlade).Sword().Cancel(20);
+            cut = new MoveDef("chainthrower.cut", "Reaping Cut", 31)
+                .Key(6, Cocked(), Ease.OutQuad).Key(12, Cocked())
+                .Key(15, Reaped(), Ease.InCubic).Key(18, Reaped())
+                .Key(21, new Pose().Hip(.09f, -.14f, -10f).Chest(-18f).Head(10f).Feet(.38f, -.26f).HandF(.44f, .78f).Blade(-44f).HandN(-.08f, .94f, -10f), Ease.OutQuad)
+                .Key(31, Ready(), Ease.InOutQuad)
+                .Travel(11, 15, .06f).Travel(24, 29, -.05f)
+                .Hit(15, 22, Edge, 3, HitLevel.Mid, new Vector2(1.5f, .2f), stun: 16, hitstop: 5, shake: .1f, radius: .08f)
+                .Vector(StrikeVector.Mid).Fx(14, 21, FxKind.TrailBlade).Sword().Cancel(23);
 
             chop = new MoveDef("chainthrower.chop", "Hooked Chop", 40)
                 .Key(8, Raised(), Ease.OutQuad).Key(13, Raised())
@@ -60,22 +60,22 @@ namespace Kage
                 .Hit(16, 23, Edge, 8, HitLevel.Overhead, new Vector2(1.2f, -3f), stun: 26, hitstop: 8, shake: .3f, knockdown: true, heavy: true, otg: true, radius: .09f)
                 .Vector(StrikeVector.HighOverhead).Fx(10, 10, FxKind.Glint).Fx(15, 22, FxKind.TrailBlade).Sword();
 
-            rise = new MoveDef("chainthrower.rise", "Rising Hook", 32)
-                .Key(6, Coiled(), Ease.OutQuad).Key(10, Coiled())
-                .Key(12, Hooked(.60f, 1.14f, -6f), Ease.OutExpo).Key(15, Hooked(.60f, 1.14f, -6f))
-                .Key(17, Hooked(.44f, 1.46f, 42f), Ease.InCubic)
-                .Key(32, Ready(), Ease.InOutQuad)
-                .Travel(9, 12, .38f).Travel(13, 16, .12f).Travel(22, 30, -.46f)
-                .Hit(12, 19, Edge, 6, HitLevel.Mid, new Vector2(.4f, 6.4f), stun: 26, hitstop: 6, shake: .18f, launch: true, heavy: true, radius: .09f)
-                .Vector(StrikeVector.Upward).Fx(11, 18, FxKind.TrailBlade).Sword();
+            rise = new MoveDef("chainthrower.rise", "Rising Hook", 35)
+                .Key(8, Coiled(), Ease.OutQuad).Key(12, Coiled())
+                .Key(15, Hooked(.60f, 1.14f, -6f), Ease.OutExpo).Key(18, Hooked(.60f, 1.14f, -6f))
+                .Key(20, Hooked(.44f, 1.46f, 42f), Ease.InCubic)
+                .Key(35, Ready(), Ease.InOutQuad)
+                .Travel(11, 15, .38f).Travel(16, 19, .12f).Travel(25, 33, -.46f)
+                .Hit(15, 22, Edge, 6, HitLevel.Mid, new Vector2(.4f, 6.4f), stun: 26, hitstop: 6, shake: .18f, launch: true, heavy: true, radius: .09f)
+                .Vector(StrikeVector.Upward).Fx(14, 21, FxKind.TrailBlade).Sword();
 
-            shove = new MoveDef("chainthrower.shove", "Shove Kick", 32)
-                .Key(8, new Pose().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f).HandN(.15f, 1.2f).HandF(.15f, .95f).Blade(-180f))
-                .Key(12, Push(), Ease.OutExpo).Key(19, Push())
-                .Key(32, Ready(), Ease.InOutQuad)
-                .Travel(1, 4, .19f).Travel(9, 12, .13f).Travel(22, 30, -.32f)
-                .Hit(12, 19, Boot, 3, HitLevel.Mid, new Vector2(4.2f, .5f), stun: 16, hitstop: 4, shake: .09f, radius: .11f)
-                .Vector(StrikeVector.Thrust).Fx(11, 16, FxKind.TrailFootN);
+            shove = new MoveDef("chainthrower.shove", "Shove Kick", 35)
+                .Key(10, new Pose().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f).HandN(.15f, 1.2f).HandF(.15f, .95f).Blade(-180f))
+                .Key(15, Push(), Ease.OutExpo).Key(22, Push())
+                .Key(35, Ready(), Ease.InOutQuad)
+                .Travel(1, 5, .19f).Travel(11, 15, .13f).Travel(25, 33, -.32f)
+                .Hit(15, 22, Boot, 3, HitLevel.Mid, new Vector2(4.2f, .5f), stun: 16, hitstop: 4, shake: .09f, radius: .11f)
+                .Vector(StrikeVector.Thrust).Fx(14, 19, FxKind.TrailFootN);
 
             // No cancel: after the cast he waits for the sickle, open.
             lash = new MoveDef("chainthrower.lash", "Iron Lash", 56)

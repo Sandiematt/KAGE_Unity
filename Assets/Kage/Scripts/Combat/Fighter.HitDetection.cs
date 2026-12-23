@@ -596,6 +596,13 @@ namespace Kage
             _parryCtrl.ActivateDefender(this);
         }
 
+        /// <summary>The hit-stop of a clean blow: the window's own, more for a critical and a legendary weapon, never past the cap.</summary>
+        int ImpactHold(HitWindow w, bool crit, int extra = 0)
+        {
+            int hold = w.hitstop + (crit ? 3 : 0) + LegendaryHold(w, crit) + extra;
+            return OldRules ? hold : Mathf.Min(Mathf.Max(w.hitstop, CombatT.hitstopCap), hold);
+        }
+
         void OnHitResolved(IHittable t, HitInfo info, HitResult res)
         {
             // a parried blow met the parrier's blade at the blades' crossing, not on its hurt circle: the event (and every call-out anchored
@@ -633,12 +640,13 @@ namespace Kage
                 moveHit = true;
                 meter = Mathf.Min(100f, meter + (CombatT.rageDealtBase + info.dmg * CombatT.rageDealtPerDamage) * RageMul);
                 comboCount++;
-                GameFeel.Hitstop(w.hitstop + (info.crit ? 3 : 0) + LegendaryHold(w, info.crit));
+                GameFeel.Hitstop(ImpactHold(w, info.crit));
                 if (PresentsCombat) PresentHit(t, info, counterOn != null, inked);
             }
             else if (res == HitResult.Blocked)
             {
-                GameFeel.Hitstop(3);
+                var guardT = Tuning.Get<GuardTuning>();
+                GameFeel.Hitstop(w.heavy && !OldRules ? guardT.heavyBlockHitstop : guardT.blockHitstop);
                 if (PresentsCombat)
                 {
                     GameFeel.Shake(0.05f);

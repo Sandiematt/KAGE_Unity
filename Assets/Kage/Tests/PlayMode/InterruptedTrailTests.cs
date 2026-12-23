@@ -33,7 +33,7 @@ namespace Kage.Tests
         }
 
         [TestCase(KageCharacter.Id, "iai", "TrailBlade", FState.KO)]
-        [TestCase(KageCharacter.Id, "twin.fang1", "TrailBladeN", FState.KO)]
+        [TestCase(KageCharacter.Id, "twin.fang1", "TrailBlade", FState.KO)]
         [TestCase(KageCharacter.Id, "jab", "TrailFist", FState.Launched)]
         [TestCase(KageCharacter.Id, "kick1", "TrailFootN", FState.Launched)]
         [TestCase(KageCharacter.Id, "kick2", "TrailFootF", FState.Launched)]

@@ -378,8 +378,8 @@ namespace Kage.Tests
         public void Tsubame_level_8_plays_the_set_faster()
         {
             int authored = FramesInMove(Tsubame(1), "S", "twin.fang1");
-            Assert.AreEqual(14, authored, "14 authored frames at rate 1");
-            Assert.AreEqual(12, FramesInMove(Tsubame(8), "S", "twin.fang1"), "14 frames at x1.175");
+            Assert.AreEqual(18, authored, "18 authored frames at rate 1");
+            Assert.AreEqual(16, FramesInMove(Tsubame(8), "S", "twin.fang1"), "18 frames at x1.175");
         }
 
         [Test]
@@ -396,7 +396,7 @@ namespace Kage.Tests
         [Test]
         public void The_character_move_rate_slows_the_twin_set_too()
         {
-            Assert.AreEqual(28, FramesInMove(Tsubame(1, 0.5f), "S", "twin.fang1"), "14 frames at half rate");
+            Assert.AreEqual(36, FramesInMove(Tsubame(1, 0.5f), "S", "twin.fang1"), "18 frames at half rate");
         }
 
         [Test]

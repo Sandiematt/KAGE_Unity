@@ -154,7 +154,9 @@ namespace Kage.Tests
         // SAN-186 (2026-12-23) retimes Shiden from his drawings: his eleven lines are listed below too. With his old eleven put back the signature
         // still hashes to the old bc2e8684caf202d4. Changed: forkedBolt 40-46:7 -> 40-44:7, makiOtoshi 43-49:6 -> 43-47:6, sojutsuSweep 35-40:6 -> 35-39:6,
         // stormFurrow 16-21:4 -> 19-24:5, yieldingPoint 27-33:6 -> 26-30:6.
-        const string DamageHash = "7d51b84147458ffa";
+        // The drawings pass (2026-12-23, docs/combat-nine-sols.md) moves the windows of the spear, cleaver, twin and tachi families onto their clips. The damage
+        // of every blow is the same, checked line by line against MoveFrameData.txt from before it. The hash holds the frames too, so it was 7d51b84147458ffa.
+        const string DamageHash = "75395a5c059205bc";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()

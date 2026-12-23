@@ -67,13 +67,13 @@ namespace Kage
                 .Hit(20, 25, Edge, 10, HitLevel.Mid, new Vector2(1.6f, 4.5f), stun: 30, hitstop: 12, shake: .4f, knockdown: true, heavy: true, radius: .12f)
                 .Vector(StrikeVector.Thrust).Fx(19, 25, FxKind.TrailBlade).Sword();
 
-            kick = new MoveDef("footman.kick", "Patrol Boot", 32)
-                .Key(8, new Pose().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f).HandN(.15f, 1.2f).HandF(.15f, .95f).Blade(-180f))
-                .Key(12, Push(), Ease.OutExpo).Key(16, Push())
-                .Key(32, Stance(), Ease.InOutQuad)
-                .Travel(1, 4, .20f).Travel(9, 12, .13f).Travel(20, 28, -.41f)
-                .Hit(12, 16, Boot, 6, HitLevel.Mid, new Vector2(4f, .6f), stun: 20, hitstop: 6, shake: .15f, radius: .11f)
-                .Vector(StrikeVector.Thrust).Fx(11, 16, FxKind.TrailFootN);
+            kick = new MoveDef("footman.kick", "Patrol Boot", 35)
+                .Key(10, new Pose().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f).HandN(.15f, 1.2f).HandF(.15f, .95f).Blade(-180f))
+                .Key(15, Push(), Ease.OutExpo).Key(19, Push())
+                .Key(35, Stance(), Ease.InOutQuad)
+                .Travel(1, 5, .20f).Travel(11, 15, .13f).Travel(23, 31, -.41f)
+                .Hit(15, 19, Boot, 6, HitLevel.Mid, new Vector2(4f, .6f), stun: 20, hitstop: 6, shake: .15f, radius: .11f)
+                .Vector(StrikeVector.Thrust).Fx(14, 19, FxKind.TrailFootN);
 
             guard = new MoveDef("footman.guard", "Patrol Guard", 36)
                 .Key(10, Brace()).Key(22, Brace()).Key(36, Stance(), Ease.InOutQuad)

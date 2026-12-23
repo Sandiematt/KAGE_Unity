@@ -40,6 +40,7 @@ namespace Kage
 
         const int NoPress = 9999;
         int _parryLock;
+        bool _relocked;             // the lockout running now is a parry's short one
         int _parryAge = NoPress;
 
         static ParryTuning ParryT => Tuning.Get<ParryTuning>();
@@ -56,8 +57,11 @@ namespace Kage
         /// <summary>The posture the last parry this fighter made took off its attacker (the Parried event's Posture); 0 when it parried nothing.</summary>
         public float LastParryPosture { get; private set; }
 
-        /// <summary>True when this fighter's last parry landed inside the tightest peak frames (&lt;= 3 frames after pressing Guard).</summary>
+        /// <summary>True when this fighter's last parry landed at most <see cref="ParryTuning.perfectFrames"/> frames after pressing Guard.</summary>
         public bool LastParryPerfect { get; private set; }
+
+        /// <summary>True when the last parry turned aside a blow inside a string that went on (<see cref="ParryTuning.stringsGoOn"/>).</summary>
+        public bool LastParryInString { get; private set; }
 
         /// <summary>The parries this fighter has made since the round began.</summary>
         public int ParriesMade { get; private set; }
@@ -117,7 +121,14 @@ namespace Kage
             _parryCtrl.LogicTick(this);
             if (_parryLock > 0) _parryLock--;
             if (_parryAge < NoPress) _parryAge++;
-            if (!press || _parryLock > 0) return;
+            if (!press) return;
+            if (_parryLock > 0)
+            {
+                if (_relocked) _parryLock = ParryT.lockoutFrames;      // mashing after a parry: no window for the rest of the string
+                _relocked = false;
+                return;
+            }
+            _relocked = false;
             _parryAge = 0;
             // A second press can catch the return of the brothers' double cut.
             _parryLock = moves is BokkenMoves ? 12 : ParryT.lockoutFrames;
@@ -126,9 +137,10 @@ namespace Kage
         void ResetParry()
         {
             _parryLock = 0;
+            _relocked = false;
             _parryAge = NoPress;
             LastParryPosture = 0f;
-            LastParryPerfect = false;
+            LastParryPerfect = LastParryInString = false;
             ParriesMade = 0;
             LastParrySolution = default;
             LastParryContact = default;
@@ -157,21 +169,28 @@ namespace Kage
         {
             var t = ParryT;
             var attacker = info.attacker;
-            LastParryPerfect = _parryAge <= 3;
-            _parryAge = NoPress;       // the press is spent; the lockout it started carries on, so parries can't be chained by mashing
+            bool perfect = LastParryPerfect = _parryAge <= t.perfectFrames, old = OldRules;
+            _parryAge = NoPress;       // the press is spent; a shorter lockout follows, so a string can be answered blow by blow but not by mashing
+            int relock = Style is { parryRelock: > 0 } ? Style.parryRelock : t.parryRelockFrames;
+            if (!old && relock < _parryLock) { _parryLock = relock; _relocked = true; }
+            bool goesOn = LastParryInString = info.origin == HitOrigin.Melee && attacker.CarriesOnThrough(info);
             ParriesMade++;
             TurnAfterParry(attacker);                                      // a blow from behind: turn to it, and keep it as the target (Fighter.Counter.cs)
             if (state == FState.Blockstun) SetState(FState.Idle);      // a parry leaves no blockstun: answer at once
             // the contact-matched parry: the blade brought onto the incoming weapon at the point the two meet (ParryContactSolver)
             var sol = _parryCtrl.SolveDefender(this, attacker, info.Strike);
             NoteParryContact(sol);
-            meter = Mathf.Min(100f, meter + t.meterGain * RageMul);
-            if (info.origin == HitOrigin.Melee) LastParryPosture = attacker.GetParried(this, info, sol);
+            perfect &= isPlayer && !old;
+            meter = Mathf.Min(100f, meter + (t.meterGain + (perfect ? t.perfectMeterBonus : 0f)) * RageMul);
+            if (goesOn) LastParryPosture = attacker.ParriedInString(this, info, perfect);
+            else if (info.origin == HitOrigin.Melee) LastParryPosture = attacker.GetParried(this, info, sol, perfect);
+            StyleAfterParry();                                             // the weapon's own reward (Fighter.Style.cs)
             rig?.Impulse(new Vector2(-facing * 7.6f, 2.5f), 1.1f);
             attacker.rig?.Impulse(new Vector2(-attacker.facing * 5.2f, 1.9f), 1.1f);
             bool wood = moves is BokkenMoves && attacker.moves is BokkenMoves && info.w.sword;
             if (wood) GameFeel.Hitstop(LastParryPerfect ? 7 : 4);
-            else GameFeel.Hitstop((isPlayer ? t.playerHitstopFrames : t.foeHitstopFrames) + (LegendaryArmed && LastParryPerfect ? (ReaperBlade ? 1 : 2) : 0));
+            else if (goesOn && !attacker.GuardBroken) GameFeel.Hitstop(t.stringHitstopFrames);
+            else GameFeel.Hitstop((!isPlayer ? t.foeHitstopFrames : old ? ParryTuning.OldHitstop : t.playerHitstopFrames) + (perfect ? t.perfectHitstopBonus : 0) + (LegendaryArmed && LastParryPerfect ? (ReaperBlade ? 1 : 2) : 0));
             NoteDefended();                                                // a parry opens the weapon's riposte (Fighter.Style.cs)
             if (PresentsCombat) GameFeel.Shake(wood ? .14f : t.shake);
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
@@ -234,14 +253,14 @@ namespace Kage
         /// left early from <see cref="ParryTuning.playerRecoverFrames"/> by a guard or a dodge (<see cref="TryStaggerEscape"/>), so the
         /// parrier's answer can be met.
         /// </summary>
-        float GetParried(Fighter by, in HitInfo info) => GetParried(by, info, default);
+        float GetParried(Fighter by, in HitInfo info) => GetParried(by, info, default, false);
 
         /// <summary>
         /// As <see cref="GetParried(Fighter, in HitInfo)"/>, with the parry's solved clash (<paramref name="sol"/>): this fighter's weapon is held
         /// in its impact pose, locked on the parrier's blade, through the hit-stop, then recoils along the clash normal into the reel
         /// (<see cref="DynamicParryController"/>). Frames, pushback and posture are the same either way.
         /// </summary>
-        float GetParried(Fighter by, in HitInfo info, in ParryContactSolution sol)
+        float GetParried(Fighter by, in HitInfo info, in ParryContactSolution sol, bool perfect)
         {
             if (state == FState.KO) return 0f;
             bool lockOn = sol.valid && info.origin == HitOrigin.Melee;
@@ -264,29 +283,60 @@ namespace Kage
                     _parryLockExtension = info.hasStrikeGeometry && info.strikeTime >= 0f && move.id == info.moveId ? move.ExtensionAt(info.strikeTime) * Weapon.reach : BladeExtension;
                 }
             }
-            float taken = GetParriedCore(by, info, sol.valid ? sol.clashWorld : info.contact);
+            float taken = GetParriedCore(by, info, sol.valid ? sol.clashWorld : info.contact, perfect);
             if (lockOn && state == FState.Hitstun) _parryCtrl.BeginAttacker(this, _parryImpact, sol, info.hasStrikeGeometry ? info.strikePoint : HitPoint.Blade);
             return taken;
         }
 
         readonly Pose _parryImpact = new();
 
-        float GetParriedCore(Fighter by, in HitInfo info, Vector2 breakContact)
+        /// <summary>
+        /// True when this fighter's string goes on through a parry of <paramref name="info"/>'s blow: a profiled foe whose move has another blow
+        /// to come. The player's own strings, a scripted fighter's and the legacy AI's end at the first parry, as they always did.
+        /// </summary>
+        bool CarriesOnThrough(in HitInfo info)
+        {
+            if (!ParryT.stringsGoOn || OldRules || isPlayer || info.w == null || state != FState.Attack || move == null || move.id != info.moveId) return false;
+            if (input is not AIInputSource { IsProfiled: true, LegacyReplay: false }) return false;
+            foreach (var w in move.hits) if (w.from > info.w.to) return true;
+            return false;
+        }
+
+        /// <summary>A blow inside this fighter's string was parried and the string goes on: it loses posture and nothing else, unless that breaks its guard.</summary>
+        float ParriedInString(Fighter by, in HitInfo info, bool perfect)
+        {
+            var t = ParryT;
+            rig.Squash(0.04f);
+            rig.Flash(Color.white, 0.35f, 12f);
+            float share = t.PostureShareFor(Tier) * t.stringPostureMul * ParryWeight(by, perfect);
+            return AddPosture(PostureMax * share, true, new HitInfo { attacker = by, moveId = info.moveId, window = info.window, contact = by.LastParryContact });
+        }
+
+        /// <summary>How much more posture a parry by <paramref name="by"/> takes: a perfect one, and the parrying weapon's own weight.</summary>
+        static float ParryWeight(Fighter by, bool perfect) => (perfect ? ParryT.perfectPostureMul : 1f) * (by.Style?.parryPosture ?? 1f);
+
+        /// <summary>
+        /// Kage pressed Guard for this blow a little too early for a parry: the guard still holds, without chip and with half the posture. Only the
+        /// press that opened a window counts, so holding or mashing Guard earns nothing.
+        /// </summary>
+        bool NearParry(in HitInfo info) => isPlayer && !OldRules && info.origin == HitOrigin.Melee && _parryAge > ParryT.windowFrames && _parryAge <= ParryT.nearParryFrames;
+
+        float GetParriedCore(Fighter by, in HitInfo info, Vector2 breakContact, bool perfect)
         {
             var t = ParryT;
             var tier = Tier;
-            int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0);
-            float share = t.PostureShareFor(tier);
+            int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0) + (perfect ? t.perfectStaggerBonus : 0) + (by.Style?.parryStagger ?? 0);
+            float share = t.PostureShareFor(tier) * ParryWeight(by, perfect);
             // Brush the point aside and stay in reach. A last-instant catch buys
             // a longer opening. Both use the solver's blade lock and recoil.
             bool wood = moves is BokkenMoves && by.moves is BokkenMoves && info.w?.sword == true;
             if (wood)
             {
                 bool catchCut = by.move?.counterAnswer != null && by.state == FState.Attack;
-                bool perfect = !catchCut && by.LastParryPerfect;
+                bool clean = !catchCut && by.LastParryPerfect;
                 // Keep the full aerial reel until the jump has come down.
-                if (Grounded) frames = perfect ? 21 : 13;
-                share = perfect ? .22f : .12f;
+                if (Grounded) frames = clean ? 21 : 13;
+                share = clean ? .22f : .12f;
             }
             if (_victim != null) ReleaseVictim(false);
             SetState(FState.Hitstun);
@@ -295,7 +345,7 @@ namespace Kage
             if (tier == CombatTier.Player && t.playerRecoverFrames > 0) _recoverAt = Mathf.Min(_stun, t.playerRecoverFrames);
             float away = Mathf.Sign(Pos.x - by.Pos.x);
             if (away == 0f) away = -facing;
-            Knock(new Vector2(KnockVelocity(new Vector2(away * (wood ? 1.25f : t.pushback), 0f)).x, rb.linearVelocity.y));
+            Knock(new Vector2(KnockVelocity(new Vector2(away * (wood ? 1.25f : t.pushback * (by.Style?.parryPush ?? 1f)), 0f)).x, rb.linearVelocity.y));
             rig.Squash(0.06f);
             rig.Flash(Color.white, wood ? .16f : .5f, 10f);
             float taken = AddPosture(PostureMax * share, true, new HitInfo { attacker = by, moveId = info.moveId, window = info.window, contact = breakContact });
@@ -342,6 +392,36 @@ namespace Kage
             if (_answerTellLeft <= 0 || isPlayer || m == null || m.hits.Count == 0) return;
             _answerTellLeft = 0;
             AttackTell();
+        }
+
+        /// <summary>
+        /// An ordinary foe's tell: his weapon (or the limb that strikes) flashes <see cref="ParryTuning.tellFrames"/> frames before each blow lands,
+        /// gold when a guard or a parry answers it and crimson when only a parry or a dodge does. Shown only: nothing reads it.
+        /// </summary>
+        void BlowTells(MoveDef m, float rate)
+        {
+            if (isPlayer || !PresentsCombat || Vfx.I == null || moves is BokkenMoves || Tier is not (CombatTier.Regular or CombatTier.Elite)) return;
+            foreach (var w in m.hits)
+            {
+                int at = TellFrame(m, w, rate);
+                if (at < 0 || !Passed(at) || moveFrame >= w.from) continue;
+                bool dodge = w.unguardable || w.level == HitLevel.Unblockable;
+                Vector2 where = w.sword ? SeenWeapon(0.8f) : (Vector2)rig.World(w.points[0] switch
+                {
+                    HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN => B.FootN, HitPoint.FootF or HitPoint.ShinF => B.FootF,
+                    HitPoint.FistF or HitPoint.Hilt => B.HandF, _ => B.HandN,
+                }, Vector2.zero);
+                Vfx.I.Glint(where, dodge ? ParryT.foeParryTint : ParryT.tellTint);
+            }
+        }
+
+        /// <summary>The frame of the move on which the tell for a blow shows: <see cref="ParryTuning.tellFrames"/> before it at this playback rate, but after the blow before it; -1 when tells are off.</summary>
+        public static int TellFrame(MoveDef m, HitWindow w, float rate)
+        {
+            int lead = ParryT.tellFrames, free = 0;
+            if (lead <= 0) return -1;
+            foreach (var other in m.hits) if (other.from < w.from) free = Mathf.Max(free, other.to + 1);
+            return Mathf.Max(free, w.from - Mathf.RoundToInt(lead * rate));
         }
 
         internal void AttackTell()

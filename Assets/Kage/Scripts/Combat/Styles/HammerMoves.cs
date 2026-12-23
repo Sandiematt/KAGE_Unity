@@ -30,9 +30,9 @@ namespace Kage
         public const string IronRamId = "iwakudaki.ironRam";
 
         /// <summary>The frame Crushing Overhead Smash meets the floor: fissure spawns, ground cracks, and tremor shakes.</summary>
-        public const int SmashImpact = 29;
+        public const int SmashImpact = 27;
         /// <summary>The frame Meteor Sunder crashes into the floor.</summary>
-        public const int MeteorImpact = 33;
+        public const int MeteorImpact = 31;
         /// <summary>Legacy alias kept for Cleaver Ground Slam reference.</summary>
         public const int SlamImpact = 30;
 
@@ -75,14 +75,15 @@ namespace Kage
             ShareBodyMoves(cleaver);
 
             // 1. Light 1 — Crushing Overhead Smash (High-to-Ground): arched back + lifted lead foot -> brutal vertical slam
-            smash = new MoveDef(SmashId, "Crushing Overhead Smash", 62)
+            smash = new MoveDef(SmashId, "Crushing Overhead Smash", 58)
                 .Key(11, Hold(P().Hip(-0.08f, -0.05f, 8f).Chest(22f).Head(-12f).FootN(0.28f, 0.20f, -14f).FootF(-0.30f, 0.13f), -0.12f, 1.78f, 146f), Ease.OutQuad)
-                .Key(23, Hold(P().Hip(-0.10f, -0.02f, 11f).Chest(26f).Head(-14f).FootN(0.26f, 0.24f, -18f).FootF(-0.31f, 0.13f), -0.16f, 1.84f, 152f), Ease.InOutQuad)
-                .Key(SmashImpact, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.48f, 0.78f, -36f), Ease.InCubic)
+                .Key(22, Hold(P().Hip(-0.10f, -0.02f, 11f).Chest(26f).Head(-14f).FootN(0.26f, 0.24f, -18f).FootF(-0.31f, 0.13f), -0.16f, 1.84f, 152f), Ease.InOutQuad)
+                .Key(25, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.4f, 0.74f, -22f), Ease.InCubic)
+                .Key(31, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.01f, 0.82f, -36f), Ease.Linear)
                 .Key(35, Hold(P().Hip(0.17f, -0.30f, -14f).Chest(-40f).Head(13f).FootN(0.42f, 0.13f).FootF(-0.26f, 0.18f, -28f), 0.47f, 0.72f, -41f), Ease.OutQuad)
-                .Key(42, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.48f, 0.76f, -36f))
-                .Key(62, Guard(), Ease.InOutQuad)
-                .Move(24, 29, 2.0f)
+                .Key(41, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.01f, 0.82f, -36f))
+                .Key(58, Guard(), Ease.InOutQuad)
+                .Travel(11, 25, 0.19f).Travel(26, 31, 0.08f)
                 .Armour(6, 31)
                 .Hit(25, 31, Blade, 30, HitLevel.Overhead, new Vector2(1.0f, -3.6f), stun: 34, hitstop: 14, shake: 0.58f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.9f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.54f, 1f)
@@ -95,27 +96,32 @@ namespace Kage
             rise = new MoveDef(BreakId, "Earth-Scoop Uppercut", 56)
                 .Key(7, Hold(P().Hip(-0.04f, -0.22f, 2f).Chest(-16f).Head(10f).Feet(0.32f, -0.30f), -0.14f, 0.96f, -148f), Ease.OutQuad)
                 .Key(18, Hold(P().Hip(-0.06f, -0.22f, 4f).Chest(-16f).Head(12f).Feet(0.32f, -0.32f), -0.18f, 0.98f, -152f), Ease.InOutQuad)
-                .Key(22, Hold(P().Hip(0.04f, -0.14f, -4f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.14f, 1.16f, -84f), Ease.OutQuad)
-                .Key(25, Hold(P().Hip(0.10f, -0.12f, -6f).Chest(-6f).Head(4f).Feet(0.40f, -0.28f), 0.36f, 1.16f, -20f), Ease.OutQuad)
-                .Key(29, Hold(P().Hip(0.12f, -0.04f, 8f).Chest(16f).Head(-10f).FootN(0.38f, 0.13f).FootF(-0.22f, 0.15f, -14f), 0.34f, 1.64f, 76f), Ease.OutExpo)
+                .Key(22, Hold(P().Hip(0.04f, -0.14f, -4f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.37f, 0.77f, -12f), Ease.OutQuad)
+                .Key(23, Hold(P().Hip(0.04f, -0.14f, -4f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.37f, 0.77f, -12f), Ease.Linear)
+                .Key(24, Hold(P().Hip(0.10f, -0.12f, -6f).Chest(-6f).Head(4f).Feet(0.40f, -0.28f), 0.44f, 1.17f, 13f), Ease.Linear)
+                .Key(25, Hold(P().Hip(0.10f, -0.12f, -6f).Chest(-6f).Head(4f).Feet(0.40f, -0.28f), 0.32f, 1.56f, 51f), Ease.Linear)
+                .Key(26, Hold(P().Hip(0.10f, -0.12f, -6f).Chest(-6f).Head(4f).Feet(0.40f, -0.28f), 0.05f, 1.61f, 72f), Ease.Linear)
+                .Key(29, Hold(P().Hip(0.12f, -0.04f, 8f).Chest(16f).Head(-10f).FootN(0.38f, 0.13f).FootF(-0.22f, 0.15f, -14f), -0.1f, 1.61f, 76f), Ease.Linear)
                 .Key(38, Hold(P().Hip(0.12f, -0.04f, 8f).Chest(18f).Head(-10f).FootN(0.38f, 0.13f).FootF(-0.22f, 0.15f, -14f), 0.32f, 1.66f, 80f))
                 .Key(56, Guard(), Ease.InOutQuad)
-                .Move(19, 27, 2.4f)
+                .Travel(14, 22, 0.27f).Travel(23, 29, 0.33f).Travel(38, 54, -0.57f)
                 .Armour(4, 29)
                 .Hit(22, 29, Blade, 24, HitLevel.Mid, new Vector2(2.2f, 5.8f), stun: 32, hitstop: 12, shake: 0.46f, launch: true, heavy: true, radius: 0.13f, postureMul: 1.75f)
                 .Vector(StrikeVector.Upward).Segment(0.54f, 1f)
                 .Gust(23, new Vector2(8.5f, 8.5f), 0.18f)
-                .Fx(20, 30, FxKind.TrailBlade).Fx(20, 20, FxKind.Dust).Sword().Cancel(34);
+                .Fx(20, 30, FxKind.TrailBlade).Fx(20, 20, FxKind.Dust).Sword().Cancel(37);
 
             // 3. Light 3 — Battering Haymaker (Full-Body Horizontal Finisher): deep hip pivot behind trailing hip -> baseball battering arc
-            haymaker = new MoveDef(HaymakerId, "Battering Haymaker", 60)
+            haymaker = new MoveDef(HaymakerId, "Battering Haymaker", 59)
                 .Key(10, Hold(P().Hip(-0.10f, -0.18f, 10f).Chest(12f).Head(-6f).Feet(0.30f, -0.34f), -0.22f, 1.04f, -168f), Ease.OutQuad)
                 .Key(21, Hold(P().Hip(-0.14f, -0.20f, 12f).Chest(16f).Head(-8f).Feet(0.30f, -0.36f), -0.26f, 1.04f, -174f), Ease.InOutQuad)
-                .Key(26, Hold(P().Hip(0.02f, -0.18f, -4f).Chest(-14f).Head(8f).Feet(0.38f, -0.32f), 0.18f, 1.08f, -84f), Ease.InCubic)
-                .Key(30, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.56f, 1.06f, -4f), Ease.OutExpo)
-                .Key(42, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.56f, 1.04f, -6f))
-                .Key(60, Guard(), Ease.InOutQuad)
-                .Move(21, 30, 3.8f)
+                .Key(25, Hold(P().Hip(0.02f, -0.18f, -4f).Chest(-14f).Head(8f).Feet(0.38f, -0.32f), 0.48f, 0.96f, -2f), Ease.InCubic)
+                .Key(26, Hold(P().Hip(0.02f, -0.18f, -4f).Chest(-14f).Head(8f).Feet(0.38f, -0.32f), 0.48f, 0.96f, -2f), Ease.Linear)
+                .Key(29, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.18f, 0.69f, -8f), Ease.Linear)
+                .Key(32, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.13f, 0.75f, -10f), Ease.Linear)
+                .Key(42, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.13f, 0.75f, -10f))
+                .Key(59, Guard(), Ease.InOutQuad)
+                .Travel(4, 25, 0.38f).Travel(26, 32, 0.18f)
                 .Armour(6, 31)
                 .Hit(25, 32, Blade, 28, HitLevel.Mid, new Vector2(5.4f, 2.2f), stun: 34, hitstop: 14, shake: 0.56f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.95f)
                 .Vector(StrikeVector.Mid).Segment(0.54f, 1f)
@@ -123,13 +129,17 @@ namespace Kage
                 .Fx(23, 33, FxKind.TrailBlade).Fx(23, 23, FxKind.Dust).Sword();
 
             // 4. Heavy / Charged — Meteor Sunder (Stepping Overhead Slam): low back-foot charge -> committed lunge-hop -> vertical crash
-            meteorSunder = new MoveDef(MeteorSunderId, "Meteor Sunder", 66)
+            meteorSunder = new MoveDef(MeteorSunderId, "Meteor Sunder", 63)
                 .Key(12, Hold(P().Hip(-0.10f, -0.26f, 4f).Chest(-8f).Head(8f).FootN(0.28f, 0.13f).FootF(-0.32f, 0.15f, -24f), -0.20f, 0.88f, -148f), Ease.OutQuad)
                 .Key(21, Hold(P().Hip(0.04f, 0.0f, 6f).Chest(20f).Head(-12f).LegN(70f, -100f).LegF(48f, -88f), -0.08f, 1.86f, 144f), Ease.OutQuad)
-                .Key(27, Hold(P().Hip(0.06f, 0.0f, 8f).Chest(22f).Head(-12f).LegN(64f, -94f).LegF(44f, -84f), -0.10f, 1.88f, 150f))
-                .Key(MeteorImpact, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.50f, 0.78f, -36f), Ease.InCubic)
-                .Key(46, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.50f, 0.76f, -36f))
-                .Key(66, Guard(), Ease.InOutQuad)
+                .Key(26, Hold(P().Hip(0.06f, 0.0f, 8f).Chest(22f).Head(-12f).LegN(64f, -94f).LegF(44f, -84f), -0.10f, 1.88f, 150f))
+                .Key(29, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.93f, -8f), Ease.InCubic)
+                .Key(30, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.93f, -8f), Ease.Linear)
+                .Key(31, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.43f, 0.75f, -23f), Ease.Linear)
+                .Key(32, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.29f, 0.68f, -24f), Ease.Linear)
+                .Key(36, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.06f, 0.69f, -25f), Ease.Linear)
+                .Key(45, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.06f, 0.69f, -25f))
+                .Key(63, Guard(), Ease.InOutQuad)
                 .Move(15, 15, 3.8f, 4.4f, true)
                 .Armour(8, 34)
                 .Hit(29, 36, Blade, 32, HitLevel.Overhead, new Vector2(1.8f, -3.8f), stun: 36, hitstop: 14, shake: 0.62f, knockdown: true, otg: true, heavy: true, radius: 0.14f, postureMul: 2.0f)
@@ -139,46 +149,50 @@ namespace Kage
                 .Fx(26, 36, FxKind.TrailBlade).Fx(MeteorImpact, MeteorImpact, FxKind.Shockwave).Fx(MeteorImpact, MeteorImpact, FxKind.Dust).Sword();
 
             // 5. Low Attack — Shin-Breaker Drag: deep crouched horizontal sweep keeping heavy hammer head inches above ground
-            shinBreaker = new MoveDef(ShinBreakerId, "Shin-Breaker Drag", 50)
-                .Key(10, Hold(P().Hip(-0.08f, -0.34f, 4f).Chest(-20f).Head(14f).FootN(0.26f, 0.13f).FootF(-0.32f, 0.15f, -28f), -0.18f, 0.64f, -20f), Ease.OutQuad)
-                .Key(18, Hold(P().Hip(-0.10f, -0.36f, 6f).Chest(-22f).Head(14f).FootN(0.26f, 0.13f).FootF(-0.32f, 0.15f, -28f), -0.22f, 0.60f, -18f), Ease.InOutQuad)
-                .Key(23, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-32f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.32f, 0.15f, -28f), 0.50f, 0.48f, -10f), Ease.OutExpo)
-                .Key(32, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-32f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.32f, 0.15f, -28f), 0.48f, 0.48f, -10f))
-                .Key(50, Guard(), Ease.InOutQuad)
-                .Move(18, 24, 2.2f)
-                .Armour(8, 26)
-                .Hit(20, 27, Blade, 18, HitLevel.Low, new Vector2(2.6f, 2.8f), stun: 28, hitstop: 11, shake: 0.38f, knockdown: true, otg: true, heavy: true, radius: 0.12f, postureMul: 1.6f)
+            shinBreaker = new MoveDef(ShinBreakerId, "Shin-Breaker Drag", 46)
+                .Key(9, Hold(P().Hip(-0.08f, -0.34f, 4f).Chest(-20f).Head(14f).FootN(0.26f, 0.13f).FootF(-0.32f, 0.15f, -28f), -0.18f, 0.64f, -20f), Ease.OutQuad)
+                .Key(15, Hold(P().Hip(-0.10f, -0.36f, 6f).Chest(-22f).Head(14f).FootN(0.26f, 0.13f).FootF(-0.32f, 0.15f, -28f), -0.22f, 0.60f, -18f), Ease.InOutQuad)
+                .Key(18, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-32f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.32f, 0.15f, -28f), 0.41f, 0.47f, -10f), Ease.OutExpo)
+                .Key(25, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-32f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.32f, 0.15f, -28f), 0.36f, 0.56f, -17f), Ease.Linear)
+                .Key(30, Hold(P().Hip(0.10f, -0.38f, -8f).Chest(-32f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.32f, 0.15f, -28f), 0.36f, 0.56f, -17f))
+                .Key(46, Guard(), Ease.InOutQuad)
+                .Travel(5, 18, 0.65f).Travel(28, 44, -0.64f)
+                .Armour(7, 24)
+                .Hit(18, 25, Blade, 18, HitLevel.Low, new Vector2(2.6f, 2.8f), stun: 28, hitstop: 11, shake: 0.38f, knockdown: true, otg: true, heavy: true, radius: 0.12f, postureMul: 1.6f)
                 .Vector(StrikeVector.Low).Segment(0.52f, 1f)
-                .Gust(21, new Vector2(10.0f, -3.5f), 0.18f)
-                .Fx(18, 27, FxKind.TrailBlade).Fx(22, 22, FxKind.Dust).Sword();
+                .Gust(19, new Vector2(10.0f, -3.5f), 0.18f)
+                .Fx(16, 25, FxKind.TrailBlade).Fx(20, 20, FxKind.Dust).Sword();
 
             // 6. Up / Anti-Air — Rising Anvil: explosive vertical upward thrust/uppercut from waist to sky
-            risingAnvil = new MoveDef(RisingAnvilId, "Rising Anvil", 48)
-                .Key(10, Hold(P().Hip(0.02f, -0.32f, -6f).Chest(-24f).Head(14f).FootN(0.32f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.18f, 0.68f, 44f), Ease.OutQuad)
-                .Key(14, Hold(P().Hip(0.06f, -0.14f, 0f).Chest(-2f).Head(0f).FootN(0.36f, 0.13f).FootF(-0.24f, 0.15f, -18f), 0.32f, 1.06f, 52f), Ease.OutQuad)
-                .Key(18, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(14f).Head(-10f).FootN(0.36f, 0.13f).FootF(-0.22f, 0.15f, -14f), 0.34f, 1.56f, 78f), Ease.OutExpo)
-                .Key(26, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(16f).Head(-10f).FootN(0.34f, 0.13f).FootF(-0.24f, 0.15f, -14f), 0.30f, 1.62f, 84f))
-                .Key(48, Guard(), Ease.InOutQuad)
-                .Move(10, 17, 1.6f)
+            risingAnvil = new MoveDef(RisingAnvilId, "Rising Anvil", 42)
+                .Key(11, Hold(P().Hip(0.02f, -0.32f, -6f).Chest(-24f).Head(14f).FootN(0.32f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.18f, 0.68f, 44f), Ease.OutQuad)
+                .Key(14, Hold(P().Hip(0.06f, -0.14f, 0f).Chest(-2f).Head(0f).FootN(0.36f, 0.13f).FootF(-0.24f, 0.15f, -18f), 0.44f, 1.2f, 56f), Ease.OutQuad)
+                .Key(15, Hold(P().Hip(0.06f, -0.14f, 0f).Chest(-2f).Head(0f).FootN(0.36f, 0.13f).FootF(-0.24f, 0.15f, -18f), 0.44f, 1.2f, 56f), Ease.Linear)
+                .Key(18, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(14f).Head(-10f).FootN(0.36f, 0.13f).FootF(-0.22f, 0.15f, -14f), 0.3f, 1.49f, 80f), Ease.Linear)
+                .Key(21, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(14f).Head(-10f).FootN(0.36f, 0.13f).FootF(-0.22f, 0.15f, -14f), 0.29f, 1.51f, 82f), Ease.Linear)
+                .Key(25, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(16f).Head(-10f).FootN(0.34f, 0.13f).FootF(-0.24f, 0.15f, -14f), 0.30f, 1.62f, 84f))
+                .Key(42, Guard(), Ease.InOutQuad)
+                .Travel(11, 14, 0.11f).Travel(15, 21, 0.07f)
                 .Armour(6, 20)
-                .Hit(13, 21, Blade, 20, HitLevel.Mid, new Vector2(0.6f, 7.6f), stun: 32, hitstop: 11, shake: 0.36f, launch: true, heavy: true, radius: 0.12f, postureMul: 1.65f)
+                .Hit(14, 21, Blade, 20, HitLevel.Mid, new Vector2(0.6f, 7.6f), stun: 32, hitstop: 11, shake: 0.36f, launch: true, heavy: true, radius: 0.12f, postureMul: 1.65f)
                 .Vector(StrikeVector.Upward).Segment(0.45f, 1f)
                 .JumpCancel(22)
-                .Gust(14, new Vector2(3.5f, 11.5f), 0.18f)
-                .Fx(11, 22, FxKind.TrailBlade).Fx(13, 13, FxKind.Dust).Sword();
+                .Gust(15, new Vector2(3.5f, 11.5f), 0.18f)
+                .Fx(12, 22, FxKind.TrailBlade).Fx(14, 14, FxKind.Dust).Sword();
 
             // 7. Dash Attack — Iron Ram: forward charge bracing haft diagonally across chest, violently thrusting head forward like a battering ram
             ironRam = new MoveDef(IronRamId, "Iron Ram", 42)
-                .Key(7, Hold(P().Hip(0.08f, -0.22f, -10f).Chest(-20f).Head(14f).Feet(0.40f, -0.32f), 0.14f, 1.04f, 10f), Ease.OutQuad)
-                .Key(13, Hold(P().Hip(0.20f, -0.20f, -16f).Chest(-30f).Head(18f).Feet(0.48f, -0.30f), 0.56f, 1.06f, 6f), Ease.OutExpo)
-                .Key(22, Hold(P().Hip(0.20f, -0.20f, -16f).Chest(-30f).Head(18f).Feet(0.48f, -0.30f), 0.54f, 1.06f, 6f))
+                .Key(9, Hold(P().Hip(0.08f, -0.22f, -10f).Chest(-20f).Head(14f).Feet(0.40f, -0.32f), 0.14f, 1.04f, 10f), Ease.OutQuad)
+                .Key(14, Hold(P().Hip(0.20f, -0.20f, -16f).Chest(-30f).Head(18f).Feet(0.48f, -0.30f), 0.46f, 0.74f, 0f), Ease.OutExpo)
+                .Key(21, Hold(P().Hip(0.20f, -0.20f, -16f).Chest(-30f).Head(18f).Feet(0.48f, -0.30f), 0.21f, 0.76f, 0f), Ease.Linear)
+                .Key(24, Hold(P().Hip(0.20f, -0.20f, -16f).Chest(-30f).Head(18f).Feet(0.48f, -0.30f), 0.21f, 0.76f, 0f))
                 .Key(42, Guard(), Ease.InOutQuad)
-                .Move(0, 14, 6.2f)
-                .Armour(4, 19)
-                .Hit(11, 19, Blade, 19, HitLevel.Mid, new Vector2(5.2f, 1.4f), stun: 30, hitstop: 12, shake: 0.42f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.85f)
+                .Travel(3, 14, 1.14f).Travel(15, 21, 0.41f).Travel(24, 40, -0.39f)
+                .Armour(5, 21)
+                .Hit(14, 21, Blade, 19, HitLevel.Mid, new Vector2(5.2f, 1.4f), stun: 30, hitstop: 12, shake: 0.42f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.85f)
                 .Vector(StrikeVector.Thrust).Segment(0.45f, 1f)
-                .Gust(11, new Vector2(12.0f, 0.8f), 0.18f)
-                .Fx(1, 19, FxKind.AfterImage).Fx(9, 19, FxKind.TrailBlade).Fx(10, 10, FxKind.Dust).Sword();
+                .Gust(14, new Vector2(12.0f, 0.8f), 0.18f)
+                .Fx(1, 21, FxKind.AfterImage).Fx(11, 21, FxKind.TrailBlade).Fx(13, 13, FxKind.Dust).Sword();
 
             // 3-hit Light combo chain on S: Crushing Overhead Smash -> Earth-Scoop Uppercut -> Battering Haymaker
             smash.chain[Btn.S] = rise;
@@ -197,11 +211,13 @@ namespace Kage
 
             // Anvil Rebound: the turned blow's force rolled straight back into a short chopping slam of the head down through the reeling foe
             counterSmash = new MoveDef(CounterSmashId, "Anvil Rebound", 36)
-                .Key(2, Hold(P().Hip(-0.06f, -0.08f, 6f).Chest(14f).Head(-8f).Feet(0.30f, -0.32f), 0.0f, 1.66f, 132f), Ease.OutQuad)
-                .Key(6, Hold(P().Hip(0.14f, -0.24f, -10f).Chest(-32f).Head(16f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.50f, 0.86f, -30f), Ease.InCubic)
-                .Key(16, Hold(P().Hip(0.14f, -0.24f, -10f).Chest(-32f).Head(16f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.48f, 0.84f, -32f))
+                .Key(1, Hold(P().Hip(-0.06f, -0.08f, 6f).Chest(14f).Head(-8f).Feet(0.30f, -0.32f), 0.0f, 1.66f, 132f), Ease.OutQuad)
+                .Key(4, Hold(P().Hip(0.14f, -0.24f, -10f).Chest(-32f).Head(16f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.48f, 0.8f, -6f), Ease.InCubic)
+                .Key(5, Hold(P().Hip(0.14f, -0.24f, -10f).Chest(-32f).Head(16f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.34f, 0.68f, -22f), Ease.Linear)
+                .Key(9, Hold(P().Hip(0.14f, -0.24f, -10f).Chest(-32f).Head(16f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.02f, 0.75f, -29f), Ease.Linear)
+                .Key(16, Hold(P().Hip(0.14f, -0.24f, -10f).Chest(-32f).Head(16f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.02f, 0.75f, -29f))
                 .Key(36, Guard(), Ease.InOutQuad)
-                .Move(0, 5, 1.6f)
+                .Travel(1, 4, 0.11f)
                 .Hit(4, 9, Blade, 15, HitLevel.Unblockable, new Vector2(1.6f, 2.0f), stun: 32, hitstop: 13, shake: 0.55f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.6f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Gust(4, new Vector2(5.5f, -11.5f), 0.2f)

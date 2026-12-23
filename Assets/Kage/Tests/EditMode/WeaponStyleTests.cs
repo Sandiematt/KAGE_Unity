@@ -42,7 +42,7 @@ namespace Kage.Tests
                 Assert.IsFalse(string.IsNullOrEmpty(s.summary), w);
             }
             Assert.AreEqual(Shop.Length, Shop.Select(w => WeaponStyles.Of(w).name).Distinct().Count(), "one name per style");
-            CollectionAssert.AreEquivalent(Shop.Append("mumei"), WeaponStyles.All.Select(s => s.weaponId));
+            CollectionAssert.AreEquivalent(Shop.Append("mumei").Append("raiko_no_tachi"), WeaponStyles.All.Select(s => s.weaponId));
         }
 
         [Test]

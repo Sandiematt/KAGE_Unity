@@ -276,27 +276,39 @@ namespace Kage.Tests
         [Test]
         public void The_near_blade_of_a_twin_pair_clashes_when_the_far_blade_does_not()
         {
-            // twin.fang1 cuts with the near blade (BladeN) level across the front; the far blade is held up behind. The cleaver's
-            // hack crosses only the near one, so a clash here means BladeN samples count as blade samples (ADR-0006, SAN-77).
-            var f = Duel(2.0f, S, P, kageWeapon: "tsubame", foeWeapon: "onikiri", delay: 6);
-            var runs = new List<ClashGeometry.BladeRun>();
-            bool nearCrossed = false, farCrossed = false;
-            for (int i = 0; i < 90 && f.Log.Count(CombatEventType.Clashed) == 0; i++)
-            {
-                f.Run(1);
-                runs.Clear();
-                ClashGeometry.CollectBlades(f.Ctx.Sweeps, runs);
-                foreach (var a in runs.Where(r => r.owner == f.Kage))
-                    foreach (var b in runs.Where(r => r.owner == f.Ronin))
-                        if (ClashGeometry.BladesCross(f.Ctx.Sweeps, a.start, a.end, b.start, b.end, out _))
-                        {
-                            if (f.Ctx.Sweeps[a.start].point == HitPoint.BladeN) nearCrossed = true; else farCrossed = true;
-                        }
-            }
-            Assert.AreEqual(1, f.Log.Count(CombatEventType.Clashed));
-            Assert.IsTrue(nearCrossed, "the near blade crossed the cleaver");
-            Assert.IsFalse(farCrossed, "the far blade didn't");
-            Assert.AreEqual("twin.fang1", TheClash(f).MoveId);
+            // twin.fang2 cuts with the near blade (BladeN) across the front; the far blade is drawn back behind. Where the cleaver's hack crosses
+            // only the near one, a clash means BladeN samples count as blade samples (ADR-0006, SAN-77). Which frame that is follows from the
+            // two moves' data, so it is looked for.
+            HeadlessFight f = null;
+            bool found = false;
+            var tried = new List<string>();
+            for (int start = 1; start <= 14 && !found; start++)
+                foreach (float gap in new[] { 2f, 2.2f, 2.3f, 2.4f, 2.5f })          // the blades meet further out than either reaches a body
+                {
+                    f = Duel(gap, _ => { }, P, kageWeapon: "tsubame", foeWeapon: "onikiri");
+                    var runs = new List<ClashGeometry.BladeRun>();
+                    bool nearCrossed = false, farCrossed = false;
+                    for (int i = 0; i < 40 && f.Log.Count(CombatEventType.Clashed) == 0; i++)
+                    {
+                        if (i == start) f.Kage.StartMove(((TwinMoves)f.Kage.moves).fang2);
+                        f.Run(1);
+                        runs.Clear();
+                        ClashGeometry.CollectBlades(f.Ctx.Sweeps, runs);
+                        foreach (var a in runs.Where(r => r.owner == f.Kage))
+                            foreach (var b in runs.Where(r => r.owner == f.Ronin))
+                                if (ClashGeometry.BladesCross(f.Ctx.Sweeps, a.start, a.end, b.start, b.end, out _))
+                                {
+                                    if (f.Ctx.Sweeps[a.start].point == HitPoint.BladeN) nearCrossed = true; else farCrossed = true;
+                                }
+                    }
+                    if (nearCrossed) tried.Add($"start {start} gap {gap}: far too {farCrossed}, hits {f.Log.Count(CombatEventType.Hit)}");
+                    if (nearCrossed) Assert.AreEqual(1, f.Log.Count(CombatEventType.Clashed), "the near blade crossing is a clash");
+                    if (found = nearCrossed && !farCrossed && f.Log.Count(CombatEventType.Hit) == 0) break;
+                    f.Dispose();              // every duel shares one physics world
+                    _fights.Remove(f);
+                }
+            Assert.IsTrue(found, "the near blade meets the cleaver alone on some frame. " + string.Join("; ", tried));
+            Assert.AreEqual("twin.fang2", TheClash(f).MoveId);
             Assert.AreEqual(0, f.Log.Count(CombatEventType.Hit));
         }
 

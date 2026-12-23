@@ -77,6 +77,12 @@ namespace Kage
         public int hookFrames;
         public float hookDamage = 1f, hookPull;
         /// <summary>
+        /// What a parry earns with this weapon (docs/combat-nine-sols.md): posture taken off the attacker and its push-back (times the tier's), extra
+        /// frames it reels, momentum steps for the twin blades, and a shorter lockout before the next parry (0 = the common one).
+        /// </summary>
+        public float parryPosture = 1f, parryPush = 1f;
+        public int parryStagger, parryTempo, parryRelock;
+        /// <summary>
         /// The riposte (Kagetsu): for <see cref="riposteFrames"/> after this fighter blocks or parries, a Weapon press plays
         /// <see cref="riposte"/> instead of the move it would pick. 0 = no riposte.
         /// </summary>

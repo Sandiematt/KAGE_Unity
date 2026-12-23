@@ -60,11 +60,11 @@ namespace Kage
             m.haymaker = new MoveDef("fists.haymaker", "Iron Haymaker", 46)
                 .Key(4, P().Hip(-0.04f, -0.22f, 4f).Chest(10f).Head(-2f).Feet(0.3f, -0.3f).HandN(-0.1f, 0.95f, 30f).HandF(0.22f, 1.18f, 10f))
                 .Key(11, P().Hip(-0.1f, -0.2f, 12f).Chest(24f).Head(-8f).Feet(0.3f, -0.32f).HandN(-0.52f, 1.12f, 50f).HandF(0.2f, 1.2f, 10f), Ease.OutQuad)
-                .Key(15, P().Hip(0.06f, -0.14f, -6f).Chest(-14f).Head(6f).Feet(0.38f, -0.3f).HandN(0.42f, 1.5f, 10f).HandF(0.12f, 1.15f, 10f), Ease.InCubic)
-                .Key(19, P().Hip(0.16f, -0.16f, -14f).Chest(-34f).Head(16f).Feet(0.46f, -0.3f).HandN(0.8f, 1.0f, -30f).HandF(0.0f, 1.1f, 10f), Ease.OutExpo)
-                .Key(27, P().Hip(0.16f, -0.16f, -14f).Chest(-34f).Head(16f).Feet(0.46f, -0.3f).HandN(0.78f, 0.98f, -30f).HandF(0.0f, 1.1f, 10f))
+                .Key(14, P().Hip(0.06f, -0.14f, -6f).Chest(-14f).Head(6f).Feet(0.38f, -0.3f).HandN(0.58f, 1.3f, 10f).HandF(0.12f, 1.15f, 10f), Ease.InCubic)
+                .Key(20, P().Hip(0.16f, -0.16f, -14f).Chest(-34f).Head(16f).Feet(0.46f, -0.3f).HandN(0.68f, 0.87f, -30f).HandF(0.0f, 1.1f, 10f), Ease.Linear)
+                .Key(27, P().Hip(0.16f, -0.16f, -14f).Chest(-34f).Head(16f).Feet(0.46f, -0.3f).HandN(0.68f, 0.87f, -30f).HandF(0.0f, 1.1f, 10f))
                 .Key(46, Guard(), Ease.InOutQuad)
-                .Move(9, 19, 2.2f)
+                .Travel(6, 14, 0.22f)
                 .Hit(14, 20, Fist, 15, HitLevel.Mid, new Vector2(3.2f, 2.4f), stun: 28, hitstop: 10, shake: 0.35f, knockdown: true, heavy: true, radius: 0.14f, postureMul: 1.4f)
                 .Armour(3, 22)
                 .Fx(12, 21, FxKind.TrailFist).Fx(15, 15, FxKind.Dust);
@@ -101,8 +101,9 @@ namespace Kage
             // Quake Fist: crouched, both fists raised and driven into the ground in front: a low smash that knocks down
             m.quake = new MoveDef("fists.quake", "Quake Fist", 48)
                 .Key(5, P().Hip(0f, -0.32f, 0f).Chest(8f).Head(-6f).FootN(0.28f, 0.13f).FootF(-0.26f, 0.15f, -25f).HandN(0.12f, 1.7f, 60f).HandF(0.02f, 1.62f, 60f))
-                .Key(10, P().Hip(0.08f, -0.46f, -8f).Chest(-40f).Head(20f).FootN(0.36f, 0.13f).FootF(-0.28f, 0.15f, -25f).HandN(0.7f, 0.22f, -40f).HandF(0.6f, 0.2f, -40f), Ease.InCubic)
-                .Key(18, P().Hip(0.08f, -0.46f, -8f).Chest(-40f).Head(20f).FootN(0.36f, 0.13f).FootF(-0.28f, 0.15f, -25f).HandN(0.7f, 0.22f, -40f).HandF(0.6f, 0.2f, -40f))
+                .Key(9, P().Hip(0.24f, -0.46f, -8f).Chest(-40f).Head(20f).FootN(0.36f, 0.13f).FootF(-0.28f, 0.15f, -25f).HandN(0.56f, 0.41f, -40f).HandF(0.48f, 0.38f, -40f), Ease.InCubic)
+                .Key(15, P().Hip(0.24f, -0.46f, -8f).Chest(-40f).Head(20f).FootN(0.36f, 0.13f).FootF(-0.28f, 0.15f, -25f).HandN(0.57f, 0.42f, -40f).HandF(0.49f, 0.39f, -40f), Ease.Linear)
+                .Key(18, P().Hip(0.24f, -0.46f, -8f).Chest(-40f).Head(20f).FootN(0.36f, 0.13f).FootF(-0.28f, 0.15f, -25f).HandN(0.57f, 0.42f, -40f).HandF(0.49f, 0.39f, -40f))
                 .Key(48, Guard(), Ease.InOutQuad)
                 .Hit(9, 15, BothFists, 9, HitLevel.Low, new Vector2(1.4f, 3.6f), stun: 24, hitstop: 8, shake: 0.28f, knockdown: true, otg: true, heavy: true, radius: 0.14f)
                 .Fx(10, 10, FxKind.Dust).Fx(10, 10, FxKind.Shockwave);
@@ -116,12 +117,13 @@ namespace Kage
 
             // ===================== SPECIAL =====================
             // Shadow Palm (25 Rage): the far hand gathers ink, then the palm drives through and hurls the foe away
-            m.shadowPalm = new MoveDef("fists.shadowPalm", "Shadow Palm", 40)
+            m.shadowPalm = new MoveDef("fists.shadowPalm", "Shadow Palm", 34)
                 .Key(8, P().Hip(-0.06f, -0.14f, -2f).Chest(10f).Head(-6f).Feet(0.26f, -0.28f).HandN(0.16f, 1.2f, 10f).HandF(-0.16f, 1.28f, 20f))
-                .Key(12, P().Hip(0.12f, -0.14f, -12f).Chest(-26f).Head(12f).Feet(0.36f, -0.26f).HandN(0.74f, 1.22f, -10f).HandF(0.1f, 0.98f, 10f), Ease.OutExpo)
-                .Key(19, P().Hip(0.12f, -0.14f, -12f).Chest(-26f).Head(12f).Feet(0.36f, -0.26f).HandN(0.72f, 1.22f, -10f).HandF(0.1f, 0.98f, 10f))
-                .Key(40, Guard(), Ease.InOutQuad)
-                .Move(8, 14, 1.6f)
+                .Key(12, P().Hip(0.12f, -0.14f, -12f).Chest(-26f).Head(12f).Feet(0.36f, -0.26f).HandN(0.6f, 1.01f, -10f).HandF(0.1f, 0.98f, 10f), Ease.OutExpo)
+                .Key(16, P().Hip(0.12f, -0.14f, -12f).Chest(-26f).Head(12f).Feet(0.36f, -0.26f).HandN(0.6f, 1.02f, -10f).HandF(0.1f, 0.98f, 10f), Ease.Linear)
+                .Key(18, P().Hip(0.12f, -0.14f, -12f).Chest(-26f).Head(12f).Feet(0.36f, -0.26f).HandN(0.6f, 1.02f, -10f).HandF(0.1f, 0.98f, 10f))
+                .Key(34, Guard(), Ease.InOutQuad)
+                .Travel(8, 12, 0.13f)
                 .Hit(12, 16, Fist, 10, HitLevel.Mid, new Vector2(7.0f, 1.4f), stun: 26, hitstop: 9, shake: 0.3f, knockdown: true, heavy: true, radius: 0.18f, postureMul: 1.3f)
                 .Fx(1, 11, FxKind.ChargeDark).Fx(11, 17, FxKind.TrailFist).Fx(12, 12, FxKind.Shockwave);
             m.shadowPalm.meterCost = 25;
@@ -130,7 +132,8 @@ namespace Kage
             // Axe Handle: the fists clasped overhead and driven down: a spike that bounces the foe off the floor
             m.airSlam = new MoveDef("fists.airSlam", "Axe Handle", 38)
                 .Key(4, P().Hip(0f, 0f, 0f).Chest(8f).Head(-4f).LegN(60f, -90f).LegF(40f, -100f).HandN(0.16f, 1.85f, 60f).HandF(0.06f, 1.78f, 60f))
-                .Key(9, P().Hip(0f, 0f, 0f).Chest(-30f).Head(16f).LegN(60f, -90f).LegF(40f, -100f).HandN(0.62f, 0.8f, -50f).HandF(0.55f, 0.74f, -50f), Ease.OutExpo)
+                .Key(7, P().Hip(0f, 0f, 0f).Chest(-30f).Head(16f).LegN(60f, -90f).LegF(40f, -100f).HandN(0.4f, 1.03f, -50f).HandF(0.32f, 1f, -50f), Ease.OutExpo)
+                .Key(30, P().Hip(0.08f, 0f, 0f).Chest(-30f).Head(16f).LegN(60f, -90f).LegF(40f, -100f).HandN(0.41f, 0.98f, -50f).HandF(0.33f, 0.95f, -50f), Ease.Linear)
                 .Key(38, P().Hip(0f, 0f, 0f).Chest(-24f).Head(12f).LegN(50f, -80f).LegF(30f, -90f).HandN(0.6f, 0.82f, -50f).HandF(0.52f, 0.76f, -50f))
                 .Hit(7, 30, BothFists, 10, HitLevel.Overhead, new Vector2(1.6f, -2.2f), stun: 24, hitstop: 8, shake: 0.22f, knockdown: true, heavy: true, radius: 0.13f)
                 .Fx(6, 14, FxKind.TrailFist).Air();
@@ -146,9 +149,9 @@ namespace Kage
                     stun: tuning.lowStun, radius: tuning.reach)
                 .Fx(tuning.lowWind, tuning.lowTo, FxKind.TrailFist);
             m.fallingHammer = new MoveDef("fists.fallingHammer", "Falling Hammer", tuning.highTotal)
-                .Key(tuning.highWind, m.haymaker.keys[2].pose, Ease.OutQuad)
-                .Key(tuning.highFrom, m.haymaker.keys[3].pose, Ease.InCubic)
-                .Key(tuning.highTo, m.haymaker.keys[4].pose)
+                .Key(tuning.highWind, m.haymaker.keys[1].pose, Ease.OutQuad)
+                .Key(tuning.highFrom, m.haymaker.keys[2].pose, Ease.InCubic)
+                .Key(tuning.highTo, m.haymaker.keys[3].pose)
                 .Key(tuning.highTotal, Guard(), Ease.InOutQuad)
                 .Move(tuning.highWind, tuning.highFrom, tuning.advance)
                 .Hit(tuning.highFrom, tuning.highTo, Fist, tuning.highDamage, HitLevel.Overhead, new Vector2(tuning.push, -tuning.push),

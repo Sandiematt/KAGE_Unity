@@ -36,49 +36,49 @@ namespace Kage
         public OrderRunnerMoves(MoveSet family) : base(family)
         {
             // The same right-hand cut finishes the burst. Only the leading dagger has a live line.
-            cut = new MoveDef("runner.cut", "Passing Cut", 24)
-                .Key(5, Wind(), Ease.OutQuad).Key(9, Wind())
-                .Key(11, Across(.59f, .945f, 5f), Ease.OutExpo).Key(13, Across(.59f, .945f, 5f))
-                .Key(15, Across(.42f, .93f, -15f), Ease.InCubic).Key(24, Ready(), Ease.InOutQuad)
-                .Travel(9, 11, .07f).Travel(18, 22, -.05f)
-                .Hit(11, 15, Far, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
-                .Fx(10, 15, FxKind.TrailBlade).Sword().Cancel(16);
+            cut = new MoveDef("runner.cut", "Passing Cut", 28)
+                .Key(7, Wind(), Ease.OutQuad).Key(12, Wind())
+                .Key(15, Across(.59f, .945f, 5f), Ease.OutExpo).Key(17, Across(.59f, .945f, 5f))
+                .Key(19, Across(.42f, .93f, -15f), Ease.InCubic).Key(28, Ready(), Ease.InOutQuad)
+                .Travel(12, 15, .07f).Travel(22, 26, -.05f)
+                .Hit(15, 19, Far, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
+                .Fx(14, 19, FxKind.TrailBlade).Sword().Cancel(20);
 
-            burst = new MoveDef("runner.burst", "Crossing Fangs", 34)
-                .Key(8, Ready().HandN(.34f, 1.1f).BladeN(58f), Ease.OutQuad)
-                .Key(12, Lead(.54f, 1f, 3f), Ease.OutExpo).Key(14, Lead(.54f, 1f, 3f))
-                .Key(16, Lead(.53f, .92f, -13f), Ease.InCubic)
-                .Key(19, Wind(), Ease.InOutQuad)
-                .Key(22, Across(.59f, .945f, 5f), Ease.OutExpo).Key(24, Across(.59f, .945f, 5f))
-                .Key(26, Across(.42f, .93f, -15f), Ease.InCubic).Key(34, Ready(), Ease.InOutQuad)
-                .Travel(2, 12, .25f).Travel(19, 22, .07f).Travel(28, 33, -.04f)
-                .Hit(12, 16, Near, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
-                .Hit(22, 26, Far, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
-                .Fx(11, 16, FxKind.TrailBladeN).Fx(21, 26, FxKind.TrailBlade).Sword();
+            burst = new MoveDef("runner.burst", "Crossing Fangs", 37)
+                .Key(10, Ready().HandN(.34f, 1.1f).BladeN(58f), Ease.OutQuad)
+                .Key(15, Lead(.54f, 1f, 3f), Ease.OutExpo).Key(17, Lead(.54f, 1f, 3f))
+                .Key(19, Lead(.53f, .92f, -13f), Ease.InCubic)
+                .Key(22, Wind(), Ease.InOutQuad)
+                .Key(25, Across(.59f, .945f, 5f), Ease.OutExpo).Key(27, Across(.59f, .945f, 5f))
+                .Key(29, Across(.42f, .93f, -15f), Ease.InCubic).Key(37, Ready(), Ease.InOutQuad)
+                .Travel(2, 15, .25f).Travel(22, 25, .07f).Travel(31, 36, -.04f)
+                .Hit(15, 19, Near, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
+                .Hit(25, 29, Far, 3, HitLevel.Mid, new Vector2(.7f, 0f), stun: 12, hitstop: 3, shake: .04f, radius: .07f)
+                .Fx(14, 19, FxKind.TrailBladeN).Fx(24, 29, FxKind.TrailBlade).Sword();
 
-            stab = new MoveDef("runner.stab", "Needle Thrust", 26)
-                .Key(5, DrawBack(), Ease.OutQuad).Key(9, DrawBack())
-                .Key(12, Point(), Ease.OutExpo).Key(16, Point()).Key(26, Ready(), Ease.InOutQuad)
-                .Travel(7, 12, .28f).Travel(19, 25, -.13f)
-                .Hit(12, 16, Far, 4, HitLevel.High, new Vector2(1.1f, .2f), stun: 14, hitstop: 4, shake: .06f, radius: .07f)
-                .Vector(StrikeVector.Thrust).Fx(11, 16, FxKind.TrailBlade).Sword().Cancel(17);
+            stab = new MoveDef("runner.stab", "Needle Thrust", 29)
+                .Key(6, DrawBack(), Ease.OutQuad).Key(11, DrawBack())
+                .Key(15, Point(), Ease.OutExpo).Key(19, Point()).Key(29, Ready(), Ease.InOutQuad)
+                .Travel(9, 15, .28f).Travel(22, 28, -.13f)
+                .Hit(15, 19, Far, 4, HitLevel.High, new Vector2(1.1f, .2f), stun: 14, hitstop: 4, shake: .06f, radius: .07f)
+                .Vector(StrikeVector.Thrust).Fx(14, 19, FxKind.TrailBlade).Sword().Cancel(20);
 
-            low = new MoveDef("runner.low", "Ankle Cut", 29)
-                .Key(8, new Pose().Dual().Hip(-.04f, -.30f, -8f).Chest(-22f).Head(14f).Feet(.31f, -.27f)
+            low = new MoveDef("runner.low", "Ankle Cut", 32)
+                .Key(10, new Pose().Dual().Hip(-.04f, -.30f, -8f).Chest(-22f).Head(14f).Feet(.31f, -.27f)
                     .HandF(-.23f, .74f).Blade(151f).HandN(.06f, .69f).BladeN(7f), Ease.OutQuad)
-                .Key(12, Slice(), Ease.OutExpo).Key(16, Slice()).Key(29, Ready(), Ease.InOutQuad)
-                .Travel(2, 12, .28f).Travel(13, 17, .08f).Travel(19, 27, -.43f)
-                .Hit(12, 16, Near, 4, HitLevel.Low, new Vector2(.5f, 2.6f), stun: 18, hitstop: 4, shake: .08f, knockdown: true, otg: true, radius: .07f)
-                .Vector(StrikeVector.Low).Fx(11, 16, FxKind.TrailBladeN).Sword();
+                .Key(15, Slice(), Ease.OutExpo).Key(19, Slice()).Key(32, Ready(), Ease.InOutQuad)
+                .Travel(2, 15, .28f).Travel(16, 20, .08f).Travel(22, 30, -.43f)
+                .Hit(15, 19, Near, 4, HitLevel.Low, new Vector2(.5f, 2.6f), stun: 18, hitstop: 4, shake: .08f, knockdown: true, otg: true, radius: .07f)
+                .Vector(StrikeVector.Low).Fx(14, 19, FxKind.TrailBladeN).Sword();
 
-            rise = new MoveDef("runner.rise", "Sky Hook", 32)
-                .Key(8, new Pose().Dual().Hip(-.04f, -.27f, -4f).Chest(-21f).Head(13f).Feet(.32f, -.28f)
+            rise = new MoveDef("runner.rise", "Sky Hook", 35)
+                .Key(10, new Pose().Dual().Hip(-.04f, -.27f, -4f).Chest(-21f).Head(13f).Feet(.32f, -.28f)
                     .HandF(-.12f, .68f).Blade(222f).HandN(.3f, .98f).BladeN(50f), Ease.OutQuad)
-                .Key(12, Up(.59f, 1.13f, 22f), Ease.OutExpo).Key(14, Up(.59f, 1.13f, 22f))
-                .Key(17, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(32, Ready(), Ease.InOutQuad)
-                .Travel(9, 12, .39f).Travel(13, 16, .12f).Travel(17, 20, .23f).Travel(22, 30, -.70f)
-                .Hit(12, 17, Far, 6, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
-                .Vector(StrikeVector.Upward).Fx(11, 17, FxKind.TrailBlade).Sword();
+                .Key(15, Up(.59f, 1.13f, 22f), Ease.OutExpo).Key(17, Up(.59f, 1.13f, 22f))
+                .Key(20, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(35, Ready(), Ease.InOutQuad)
+                .Travel(11, 15, .39f).Travel(16, 19, .12f).Travel(20, 23, .23f).Travel(25, 33, -.70f)
+                .Hit(15, 20, Far, 6, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
+                .Vector(StrikeVector.Upward).Fx(14, 20, FxKind.TrailBlade).Sword();
 
             // He can be caught on the way in and throughout recovery, even at the wall.
             slip = new MoveDef("runner.slip", "Return Step", 44)
@@ -91,13 +91,13 @@ namespace Kage
                 .Hit(27, 32, Far, 4, HitLevel.Mid, new Vector2(.8f, .6f), stun: 18, hitstop: 4, shake: .08f, radius: .08f)
                 .Vector(StrikeVector.Thrust).Fx(4, 8, FxKind.AfterImage).Fx(26, 32, FxKind.TrailBlade).Sword();
 
-            kick = new MoveDef("runner.kick", "Gate Kick", 28)
-                .Key(8, new Pose().Dual().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f)
+            kick = new MoveDef("runner.kick", "Gate Kick", 31)
+                .Key(10, new Pose().Dual().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f)
                     .HandF(-.12f, .94f).Blade(174f).HandN(.22f, 1.12f).BladeN(46f))
-                .Key(12, Push(), Ease.OutExpo).Key(16, Push()).Key(28, Ready(), Ease.InOutQuad)
-                .Travel(1, 4, .20f).Travel(9, 12, .13f).Travel(18, 25, -.41f)
-                .Hit(12, 16, Boot, 3, HitLevel.Mid, new Vector2(3.4f, .5f), stun: 14, hitstop: 4, shake: .08f, radius: .11f)
-                .Vector(StrikeVector.Thrust).Fx(11, 16, FxKind.TrailFootN);
+                .Key(15, Push(), Ease.OutExpo).Key(19, Push()).Key(31, Ready(), Ease.InOutQuad)
+                .Travel(1, 5, .20f).Travel(11, 15, .13f).Travel(21, 28, -.41f)
+                .Hit(15, 19, Boot, 3, HitLevel.Mid, new Vector2(3.4f, .5f), stun: 14, hitstop: 4, shake: .08f, radius: .11f)
+                .Vector(StrikeVector.Thrust).Fx(14, 19, FxKind.TrailFootN);
 
             guard = new MoveDef("runner.guard", "Crossed Steel", 28)
                 .Key(10, Crossed()).Key(20, Crossed()).Key(28, Ready(), Ease.InOutQuad)

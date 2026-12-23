@@ -19,6 +19,10 @@ namespace Kage
         public bool drainWhileGuarding;
         /// <summary>Frames a guard-broken fighter is helpless. The next hit in them is a guaranteed critical.</summary>
         public int breakFrames = 45;
+        /// <summary>The same for a foe: long enough for the slowest weapon's opener to land after a human reaction (docs/combat-nine-sols.md).</summary>
+        public int foeBreakFrames = 60;
+        /// <summary>Hit-stop on a guarded blow, light and heavy.</summary>
+        public int blockHitstop = 3, heavyBlockHitstop = 6;
         /// <summary>Share of the guarded hit's push-back a guard-broken fighter keeps: it staggers in place, open to the next hit.</summary>
         public float breakPushKept = 0.2f;
         /// <summary>Posture left after a break, as a share of the maximum (JS: the guard refills to 60 of 100).</summary>

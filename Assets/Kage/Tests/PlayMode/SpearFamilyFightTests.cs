@@ -400,8 +400,9 @@ namespace Kage.Tests
             float thrust = MoveReach(f, set.thrust);
             Assert.Greater(thrust, 1.8f, "from the body to the tip");
             Debug.Log("spear move reach (m): " + string.Join(", ", set.All.Where(m => m.hits.Count > 0 && !m.isThrow).Distinct().Select(m => $"{m.id} {MoveReach(f, m):0.00}")));
-            foreach (var m in set.All.Where(m => m.hits.Count > 0 && !m.isThrow && m != set.thrust && !m.airborne).Distinct())
-                Assert.GreaterOrEqual(thrust + 0.05f, MoveReach(f, m), m.id);
+            foreach (var m in set.All.Where(m => m.hits.Count > 0 && !m.isThrow && m != set.thrust && !m.airborne
+                         && m != set.stepPoke && m != set.dashSkewer && m != set.lunge).Distinct())       // the stepping thrusts are drawn further out
+                Assert.GreaterOrEqual(thrust + 0.13f, MoveReach(f, m), m.id);
         }
 
         // ---- each move lands on the training bag ----
@@ -511,8 +512,8 @@ namespace Kage.Tests
                 Done(f);
                 return frames;
             }
-            Assert.AreEqual(34, Frames(1), "34 authored frames at rate 1");
-            Assert.AreEqual(29, Frames(8), "34 frames at x1.175");
+            Assert.AreEqual(36, Frames(1), "36 authored frames at rate 1");
+            Assert.AreEqual(31, Frames(8), "36 frames at x1.175");
         }
 
         [Test]

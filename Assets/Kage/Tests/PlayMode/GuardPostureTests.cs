@@ -40,7 +40,7 @@ namespace Kage.Tests
 
         /// <summary>Kage holds Guard (with Down when <paramref name="low"/>) and settles into the stance; the Ronin stands still.</summary>
         /// <summary>Frames to hold Guard before a hit so it is blocked, not parried: past the parry window (SAN-91).</summary>
-        static int PastParry => Tuning.Get<ParryTuning>().windowFrames + 2;
+        static int PastParry => Tuning.Get<ParryTuning>().nearParryFrames + 2;     // past the near parry too: a plain guard
 
         HeadlessFight Guarding(bool low = false, int hold = 600)
         {

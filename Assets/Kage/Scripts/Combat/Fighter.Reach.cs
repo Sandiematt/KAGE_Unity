@@ -52,7 +52,7 @@ namespace Kage
             for (int frame = window.from; frame <= window.to; frame++)
             {
                 attack.Evaluate(def, frame, _ref, StrikePoseTmp);
-                ApplyGrip(StrikePoseTmp);
+                ApplyGrip(StrikePoseTmp, attack.airborne);
                 var pose = _strikeFk.Solve(StrikePoseTmp);
                 foreach (var point in window.points)
                     far = Mathf.Max(far, ForwardExtent(pose, point, attack, window, frame));

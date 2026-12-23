@@ -293,6 +293,9 @@ namespace Kage
 
         // ------------------------------------------------------------------------------------------------ the blow
 
+        /// <summary>An overhead whose whole blade is lower than this (root metres) as it lands has already fallen past the head.</summary>
+        const float FallenBlade = 1f;
+
         static void StrikeInRoot(in StrikeGeometry s, RootFrame frame, out Vector2 a, out Vector2 b, out Vector2 swing, out float strikeY)
         {
             Vector2 c = frame.ToRoot(s.rawContactWorld);
@@ -316,6 +319,7 @@ namespace Kage
                 };
             strikeY = c.y;
             if (s.strikeVector == StrikeVector.Low || s.level == HitLevel.Low) strikeY = Mathf.Min(strikeY, 0.7f);
+            else if (seg && Mathf.Max(a.y, b.y) < FallenBlade) { }      // it has come all the way down: met where the steel is, not where it fell from
             else if (s.strikeVector == StrikeVector.HighOverhead || s.level == HitLevel.Overhead) strikeY = Mathf.Max(strikeY, HighY + 0.06f);
         }
 

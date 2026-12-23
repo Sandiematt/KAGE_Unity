@@ -74,181 +74,202 @@ namespace Kage
             var m = new SpearMoves(katana);
 
             // ===================== PUNCH BUTTON: SLIDING-GRIP POKES =====================
-            m.jab = new MoveDef("spear.jab", "Quick Poke", 20)
-                .Key(4, Hold(P().Hip(-0.04f, -0.12f, 4f).Chest(4f).Head(-2f).Feet(0.30f, -0.30f), 0.24f, 1.00f, 12f, -0.18f, -0.34f, -0.62f), Ease.OutQuad)
-                .Key(7, Hold(Lunge(0.10f, -0.13f, -10f, -20f, 0.38f, -0.28f), 0.50f, 1.04f, 10f, 0.20f, -0.44f, -0.66f), Ease.OutExpo)
-                .Key(11, Hold(Lunge(0.10f, -0.13f, -10f, -20f, 0.38f, -0.28f), 0.48f, 1.04f, 10f, 0.18f, -0.44f, -0.66f))
-                .Key(15, Hold(Guard(), 0.34f, 1.02f, 14f, 0.04f, -0.40f, -0.62f), Ease.OutQuad)
-                .Key(20, Guard(), Ease.InOutQuad)
-                .Hit(5, 8, Blade, 5, HitLevel.High, new Vector2(1.0f, 0f), stun: 13, hitstop: 4, shake: 0.06f, radius: 0.075f)
-                .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
-                .Gust(5, new Vector2(6.5f, 0.4f), 0.12f)
-                .Fx(4, 9, FxKind.TrailBlade).Sword().Cancel(8);
-
-            m.poke2 = new MoveDef("spear.poke2", "Rising Poke", 24)
-                .Key(4, Hold(LowBody(0.0f, -0.24f, -4f, -18f), 0.22f, 0.80f, 24f, -0.18f, -0.34f, -0.62f), Ease.OutQuad)
-                .Key(8, Hold(P().Hip(0.10f, -0.10f, -6f).Chest(-10f).Head(4f).Feet(0.38f, -0.26f), 0.48f, 1.14f, 34f, 0.22f, -0.44f, -0.66f), Ease.OutExpo)
-                .Key(13, Hold(P().Hip(0.10f, -0.10f, -6f).Chest(-10f).Head(4f).Feet(0.38f, -0.26f), 0.46f, 1.16f, 36f, 0.18f, -0.44f, -0.66f))
+            m.jab = new MoveDef("spear.jab", "Quick Poke", 24)
+                .Key(5, Hold(P().Hip(-0.04f, -0.12f, 4f).Chest(4f).Head(-2f).Feet(0.30f, -0.30f), 0.24f, 1.00f, 12f, -0.18f, -0.34f, -0.62f), Ease.OutQuad)
+                .Key(8, Hold(Lunge(0.10f, -0.13f, -10f, -20f, 0.38f, -0.28f), 0.25f, 1.08f, 9f, 0.2f, -0.44f, -0.66f), Ease.OutExpo)
+                .Key(12, Hold(Lunge(0.10f, -0.13f, -10f, -20f, 0.38f, -0.28f), 0.32f, 1.05f, 9f, 0.2f, -0.44f, -0.66f), Ease.Linear)
+                .Key(15, Hold(Lunge(0.10f, -0.13f, -10f, -20f, 0.38f, -0.28f), 0.32f, 1.05f, 9f, 0.2f, -0.44f, -0.66f))
+                .Key(19, Hold(Guard(), 0.34f, 1.02f, 14f, 0.04f, -0.40f, -0.62f), Ease.OutQuad)
                 .Key(24, Guard(), Ease.InOutQuad)
-                .Hit(7, 11, Blade, 5, HitLevel.High, new Vector2(0.9f, 1.8f), stun: 16, hitstop: 4, shake: 0.08f, radius: 0.075f)
+                .Travel(2, 8, 0.1f)
+                .Hit(8, 12, Blade, 5, HitLevel.High, new Vector2(1.0f, 0f), stun: 16, hitstop: 4, shake: 0.06f, radius: 0.075f)
+                .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
+                .Gust(8, new Vector2(6.5f, 0.4f), 0.12f)
+                .Fx(6, 13, FxKind.TrailBlade).Sword().Cancel(12);
+
+            m.poke2 = new MoveDef("spear.poke2", "Rising Poke", 25)
+                .Key(5, Hold(LowBody(0.0f, -0.24f, -4f, -18f), 0.22f, 0.80f, 24f, -0.18f, -0.34f, -0.62f), Ease.OutQuad)
+                .Key(8, Hold(P().Hip(0.10f, -0.10f, -6f).Chest(-10f).Head(4f).Feet(0.38f, -0.26f), 0.47f, 1.14f, 32f, 0.22f, -0.44f, -0.66f), Ease.OutExpo)
+                .Key(12, Hold(P().Hip(0.10f, -0.10f, -6f).Chest(-10f).Head(4f).Feet(0.38f, -0.26f), 0.54f, 1.19f, 34f, 0.18f, -0.44f, -0.66f), Ease.Linear)
+                .Key(14, Hold(P().Hip(0.10f, -0.10f, -6f).Chest(-10f).Head(4f).Feet(0.38f, -0.26f), 0.54f, 1.19f, 34f, 0.18f, -0.44f, -0.66f))
+                .Key(25, Guard(), Ease.InOutQuad)
+                .Travel(5, 8, 0.43f).Travel(14, 23, -0.43f)
+                .Hit(8, 12, Blade, 5, HitLevel.High, new Vector2(0.9f, 1.8f), stun: 18, hitstop: 4, shake: 0.08f, radius: 0.075f)
                 .Vector(StrikeVector.Upward).Segment(0.26f, 1f)
-                .Gust(7, new Vector2(6.0f, 4.0f), 0.13f)
-                .Fx(5, 12, FxKind.TrailBlade).Sword().Cancel(11);
+                .Gust(8, new Vector2(6.0f, 4.0f), 0.13f)
+                .Fx(6, 13, FxKind.TrailBlade).Sword().Cancel(12);
 
             m.stepPoke = new MoveDef("spear.stepPoke", "Step Poke", 26)
                 .Key(5, Hold(P().Hip(-0.04f, -0.14f, 4f).Chest(4f).Head(-2f).Feet(0.28f, -0.30f), 0.22f, 1.00f, 10f, -0.20f, -0.34f, -0.62f), Ease.OutQuad)
-                .Key(9, Hold(Lunge(0.14f, -0.14f, -12f, -24f, 0.44f, -0.26f), 0.54f, 1.02f, 8f, 0.24f, -0.46f, -0.66f), Ease.OutExpo)
-                .Key(14, Hold(Lunge(0.14f, -0.14f, -12f, -24f, 0.44f, -0.26f), 0.52f, 1.02f, 8f, 0.22f, -0.46f, -0.66f))
+                .Key(8, Hold(Lunge(0.14f, -0.14f, -12f, -24f, 0.44f, -0.26f), 0.62f, 0.87f, 3f, 0.24f, -0.46f, -0.66f), Ease.OutExpo)
+                .Key(12, Hold(Lunge(0.14f, -0.14f, -12f, -24f, 0.44f, -0.26f), 0.69f, 0.86f, 3f, 0.22f, -0.46f, -0.66f), Ease.Linear)
+                .Key(14, Hold(Lunge(0.14f, -0.14f, -12f, -24f, 0.44f, -0.26f), 0.69f, 0.86f, 3f, 0.22f, -0.46f, -0.66f))
                 .Key(26, Guard(), Ease.InOutQuad)
-                .Move(3, 10, 3.2f)
-                .Hit(8, 12, Blade, 6, HitLevel.High, new Vector2(1.6f, 0.2f), stun: 16, hitstop: 5, shake: 0.1f, radius: 0.075f)
+                .Travel(5, 8, 0.36f).Travel(9, 12, 0.06f)
+                .Hit(8, 12, Blade, 6, HitLevel.High, new Vector2(1.6f, 0.2f), stun: 20, hitstop: 5, shake: 0.1f, radius: 0.075f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
                 .Gust(8, new Vector2(8.0f, 0.5f), 0.13f)
-                .Fx(7, 12, FxKind.TrailBlade).Fx(3, 3, FxKind.Dust).Sword().Cancel(12);
+                .Fx(7, 12, FxKind.TrailBlade).Fx(3, 3, FxKind.Dust).Sword().Cancel(16);
 
-            m.lowPoke = new MoveDef("spear.lowPoke", "Low Poke", 22)
-                .Key(4, Hold(Crouch(), 0.20f, 0.72f, -6f, -0.16f, -0.34f, -0.62f), Ease.OutQuad)
-                .Key(7, Hold(LowBody(0.06f, -0.32f, -6f, -24f), 0.50f, 0.64f, -8f, 0.20f, -0.44f, -0.66f), Ease.OutExpo)
-                .Key(11, Hold(LowBody(0.06f, -0.32f, -6f, -24f), 0.48f, 0.64f, -8f, 0.18f, -0.44f, -0.66f))
-                .Key(22, Crouch(), Ease.InOutQuad)
-                .Hit(6, 9, Blade, 4, HitLevel.Low, new Vector2(0.9f, 0f), stun: 12, hitstop: 4, shake: 0.05f, radius: 0.075f)
+            m.lowPoke = new MoveDef("spear.lowPoke", "Low Poke", 25)
+                .Key(5, Hold(Crouch(), 0.20f, 0.72f, -6f, -0.16f, -0.34f, -0.62f), Ease.OutQuad)
+                .Key(8, Hold(LowBody(0.06f, -0.32f, -6f, -24f), 0.51f, 0.53f, -9f, 0.2f, -0.44f, -0.66f).Hip(0.1f, -0.32f, -6f), Ease.OutExpo)
+                .Key(12, Hold(LowBody(0.06f, -0.32f, -6f, -24f), 0.54f, 0.54f, -9f, 0.18f, -0.44f, -0.66f).Hip(0.1f, -0.32f, -6f), Ease.Linear)
+                .Key(14, Hold(LowBody(0.06f, -0.32f, -6f, -24f), 0.54f, 0.54f, -9f, 0.18f, -0.44f, -0.66f).Hip(0.1f, -0.32f, -6f))
+                .Key(25, Crouch(), Ease.InOutQuad)
+                .Hit(8, 12, Blade, 4, HitLevel.Low, new Vector2(0.9f, 0f), stun: 12, hitstop: 4, shake: 0.05f, radius: 0.075f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
-                .Gust(6, new Vector2(6.5f, -0.8f), 0.12f)
-                .Fx(5, 9, FxKind.TrailBlade).Sword().Cancel(9);
+                .Gust(8, new Vector2(6.5f, -0.8f), 0.12f)
+                .Fx(7, 12, FxKind.TrailBlade).Sword().Cancel(12);
 
-            m.skewer = new MoveDef("spear.skewer", "Skewer", 30)
-                .Key(6, Hold(P().Hip(-0.02f, -0.10f, 4f).Chest(10f).Head(-6f).Feet(0.28f, -0.28f), 0.22f, 1.48f, 94f, -0.18f, -0.36f, -0.62f), Ease.OutQuad)
-                .Key(12, Hold(P().Hip(0.12f, -0.22f, -12f).Chest(-32f).Head(16f).Feet(0.38f, -0.28f), 0.54f, 0.88f, -40f, 0.16f, -0.44f, -0.66f), Ease.InCubic)
-                .Key(18, Hold(P().Hip(0.12f, -0.22f, -12f).Chest(-32f).Head(16f).Feet(0.38f, -0.28f), 0.54f, 0.86f, -40f, 0.14f, -0.44f, -0.66f))
-                .Key(30, Guard(), Ease.InOutQuad)
-                .Hit(11, 17, Blade, 6, HitLevel.Mid, new Vector2(0.4f, 1.0f), stun: 18, hitstop: 8, shake: 0.2f, otg: true, radius: 0.085f)
+            m.skewer = new MoveDef("spear.skewer", "Skewer", 33)
+                .Key(8, Hold(P().Hip(-0.02f, -0.10f, 4f).Chest(10f).Head(-6f).Feet(0.28f, -0.28f), 0.22f, 1.48f, 94f, -0.18f, -0.36f, -0.62f), Ease.OutQuad)
+                .Key(14, Hold(P().Hip(0.12f, -0.22f, -12f).Chest(-32f).Head(16f).Feet(0.38f, -0.28f), 0.52f, 0.81f, -29f, 0.16f, -0.44f, -0.66f), Ease.InCubic)
+                .Key(20, Hold(P().Hip(0.12f, -0.22f, -12f).Chest(-32f).Head(16f).Feet(0.38f, -0.28f), 0.61f, 0.67f, -22f, 0.14f, -0.44f, -0.66f), Ease.Linear)
+                .Key(21, Hold(P().Hip(0.12f, -0.22f, -12f).Chest(-32f).Head(16f).Feet(0.38f, -0.28f), 0.61f, 0.67f, -22f, 0.14f, -0.44f, -0.66f))
+                .Key(33, Guard(), Ease.InOutQuad)
+                .Hit(14, 20, Blade, 6, HitLevel.Mid, new Vector2(0.4f, 1.0f), stun: 18, hitstop: 8, shake: 0.2f, otg: true, radius: 0.085f)
                 .Vector(StrikeVector.Thrust).Segment(0.30f, 1f)
-                .Gust(11, new Vector2(5.5f, -7.5f), 0.14f)
-                .Fx(9, 17, FxKind.TrailBlade).Fx(13, 13, FxKind.Dust).Sword();
+                .Gust(14, new Vector2(5.5f, -7.5f), 0.14f)
+                .Fx(11, 20, FxKind.TrailBlade).Fx(16, 16, FxKind.Dust).Sword();
 
             // ===================== KICK BUTTON: MARTIAL KICKS & RISING SERPENT =====================
             m.kick = new MoveDef("spear.kick", "Front Kick", 26)
                 .Key(6, P().Hip(0.02f, -0.07f, 10f).Chest(8f).Head(-4f).LegN(98f, -118f, 10f).FootF(-0.16f, 0.13f).HandF(0.10f, 1.02f).Blade(78f).HandN(0.20f, 1.24f, 10f))
-                .Key(10, P().Hip(0.12f, -0.04f, 18f).Chest(14f).Head(-8f).LegN(104f, -6f, 20f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.04f).Blade(80f).HandN(0.12f, 1.26f, 10f), Ease.OutExpo)
-                .Key(14, P().Hip(0.12f, -0.04f, 18f).Chest(14f).Head(-8f).LegN(102f, -8f, 20f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.04f).Blade(80f).HandN(0.12f, 1.26f, 10f))
+                .Key(9, P().Hip(0.52f, 0.02f, 18f).Chest(14f).Head(-8f).FootN(0.86f, 1.2f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.04f).Blade(80f).HandN(0.12f, 1.26f, 10f), Ease.OutExpo)
+                .Key(13, P().Hip(0.52f, -0.04f, 18f).Chest(14f).Head(-8f).FootN(0.96f, 1.08f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.04f).Blade(80f).HandN(0.12f, 1.26f, 10f), Ease.Linear)
+                .Key(14, P().Hip(0.52f, -0.04f, 18f).Chest(14f).Head(-8f).FootN(0.96f, 1.08f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.04f).Blade(80f).HandN(0.12f, 1.26f, 10f))
                 .Key(26, Guard(), Ease.InOutQuad)
-                .Hit(9, 13, FootN, 5, HitLevel.Mid, new Vector2(1.6f, 0.4f), stun: 16, hitstop: 5, shake: 0.1f, radius: 0.1f)
+                .Travel(1, 9, 0.36f).Travel(15, 24, -0.36f)
+                .Hit(9, 13, FootN, 5, HitLevel.Mid, new Vector2(1.6f, 0.4f), stun: 18, hitstop: 5, shake: 0.1f, radius: 0.1f)
                 .Vector(StrikeVector.Mid)
-                .Fx(8, 14, FxKind.TrailFootN).Cancel(13);
+                .Fx(8, 14, FxKind.TrailFootN).Cancel(14);
 
             m.pushKick = new MoveDef("spear.pushKick", "Push Kick", 28)
                 .Key(6, P().Hip(0f, -0.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-0.2f, 0.13f).HandF(0.12f, 1.0f).Blade(76f).HandN(0.2f, 1.22f, 10f))
-                .Key(10, P().Hip(0.12f, -0.04f, 16f).Chest(16f).Head(-8f).LegN(96f, -4f, 40f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.02f).Blade(78f).HandN(0.1f, 1.24f, 10f), Ease.OutExpo)
-                .Key(14, P().Hip(0.12f, -0.04f, 16f).Chest(16f).Head(-8f).LegN(95f, -5f, 40f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.02f).Blade(78f).HandN(0.1f, 1.24f, 10f))
+                .Key(9, P().Hip(0.52f, 0.02f, 16f).Chest(16f).Head(-8f).FootN(0.86f, 1.2f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.02f).Blade(78f).HandN(0.1f, 1.24f, 10f), Ease.OutExpo)
+                .Key(13, P().Hip(0.52f, -0.04f, 16f).Chest(16f).Head(-8f).FootN(0.95f, 1.08f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.02f).Blade(78f).HandN(0.1f, 1.24f, 10f), Ease.Linear)
+                .Key(14, P().Hip(0.52f, -0.04f, 16f).Chest(16f).Head(-8f).FootN(0.95f, 1.08f, 100f).FootF(-0.14f, 0.13f).HandF(0.08f, 1.02f).Blade(78f).HandN(0.1f, 1.24f, 10f))
                 .Key(28, Guard(), Ease.InOutQuad)
+                .Travel(1, 9, 0.36f).Travel(16, 26, -0.36f)
                 .Hit(9, 13, FootTip, 5, HitLevel.Mid, new Vector2(4.0f, 0.6f), stun: 20, hitstop: 6, shake: 0.15f, radius: 0.11f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(8, 13, FxKind.TrailFootN);
 
-            m.lowKick = new MoveDef("spear.lowKick", "Low Kick", 24)
+            m.lowKick = new MoveDef("spear.lowKick", "Low Kick", 25)
                 .Key(5, P().Hip(0.0f, -0.32f, 4f).Chest(-14f).Head(10f).LegN(80f, -100f, 10f).FootF(-0.26f, 0.15f, -25f).HandF(0.14f, 0.86f).Blade(70f).HandN(0.22f, 1.0f, 10f))
-                .Key(8, P().Hip(0.06f, -0.3f, 8f).Chest(-8f).Head(8f).LegN(92f, -4f, 20f).FootF(-0.26f, 0.15f, -25f).HandF(0.12f, 0.88f).Blade(72f).HandN(0.2f, 1.02f, 10f), Ease.OutExpo)
-                .Key(12, P().Hip(0.06f, -0.3f, 8f).Chest(-8f).Head(8f).LegN(90f, -6f, 20f).FootF(-0.26f, 0.15f, -25f).HandF(0.12f, 0.88f).Blade(72f).HandN(0.2f, 1.02f, 10f))
-                .Key(24, Crouch(), Ease.InOutQuad)
-                .Hit(7, 11, FootN, 4, HitLevel.Low, new Vector2(0.9f, 0f), stun: 14, hitstop: 4, shake: 0.06f, radius: 0.1f)
+                .Key(8, P().Hip(0.3f, -0.3f, 8f).Chest(-8f).Head(8f).FootN(0.81f, 0.06f, 100f).FootF(-0.26f, 0.15f, -25f).HandF(0.12f, 0.88f).Blade(72f).HandN(0.2f, 1.02f, 10f), Ease.OutExpo)
+                .Key(12, P().Hip(0.28f, -0.3f, 8f).Chest(-8f).Head(8f).FootN(0.82f, 0.09f, 100f).FootF(-0.26f, 0.15f, -25f).HandF(0.12f, 0.88f).Blade(72f).HandN(0.2f, 1.02f, 10f), Ease.Linear)
+                .Key(13, P().Hip(0.28f, -0.3f, 8f).Chest(-8f).Head(8f).FootN(0.82f, 0.09f, 100f).FootF(-0.26f, 0.15f, -25f).HandF(0.12f, 0.88f).Blade(72f).HandN(0.2f, 1.02f, 10f))
+                .Key(25, Crouch(), Ease.InOutQuad)
+                .Hit(8, 12, FootN, 4, HitLevel.Low, new Vector2(0.9f, 0f), stun: 14, hitstop: 4, shake: 0.06f, radius: 0.1f)
                 .Vector(StrikeVector.Low)
-                .Fx(6, 11, FxKind.TrailFootN).Cancel(11);
+                .Fx(7, 12, FxKind.TrailFootN).Cancel(12);
 
             // 6. Up / Anti-Air — Rising Serpent: steep 60-degree upward diagonal sliding thrust from back hip to sky
-            m.vault = new MoveDef("spear.vault", "Rising Serpent", 40)
-                .Key(6, Hold(LowBody(-0.04f, -0.28f, -4f, -16f), 0.22f, 0.78f, 60f, -0.22f, -0.34f, -0.60f), Ease.OutQuad)
-                .Key(10, Hold(P().Hip(0.08f, -0.02f, 4f).Chest(10f).Head(-10f).LegN(68f, -98f).LegF(48f, -88f), 0.36f, 1.38f, 60f, 0.28f, -0.44f, -0.66f), Ease.OutExpo)
-                .Key(17, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(12f).Head(-10f).LegN(60f, -90f).LegF(40f, -80f), 0.38f, 1.44f, 60f, 0.24f, -0.44f, -0.66f))
-                .Key(26, Hold(P().Hip(0.04f, -0.10f, 0f).Chest(2f).Head(-2f).Feet(0.32f, -0.30f), 0.34f, 1.18f, 42f, 0.04f, -0.40f, -0.62f), Ease.OutQuad)
-                .Key(40, Guard(), Ease.InOutQuad)
+            m.vault = new MoveDef("spear.vault", "Rising Serpent", 38)
+                .Key(5, Hold(LowBody(-0.04f, -0.28f, -4f, -16f), 0.22f, 0.78f, 60f, -0.22f, -0.34f, -0.60f), Ease.OutQuad)
+                .Key(8, Hold(P().Hip(0.08f, -0.02f, 4f).Chest(10f).Head(-10f).LegN(68f, -98f).LegF(48f, -88f), 0.29f, 1.41f, 60f, 0.28f, -0.44f, -0.66f), Ease.OutExpo)
+                .Key(15, Hold(P().Hip(0.08f, -0.02f, 6f).Chest(12f).Head(-10f).LegN(60f, -90f).LegF(40f, -80f), 0.35f, 1.59f, 62f, 0.24f, -0.44f, -0.66f), Ease.Linear)
+                .Key(24, Hold(P().Hip(0.04f, -0.10f, 0f).Chest(2f).Head(-2f).Feet(0.32f, -0.30f), 0.34f, 1.18f, 42f, 0.04f, -0.40f, -0.62f), Ease.OutQuad)
+                .Key(38, Guard(), Ease.InOutQuad)
                 .Move(6, 6, 1.6f, 6.2f, true)
-                .Hit(8, 17, Blade, 9, HitLevel.Mid, new Vector2(0.5f, 7.2f), stun: 30, hitstop: 7, shake: 0.20f, launch: true, heavy: true, radius: 0.09f)
+                .Hit(8, 15, Blade, 9, HitLevel.Mid, new Vector2(0.5f, 7.2f), stun: 30, hitstop: 7, shake: 0.20f, launch: true, heavy: true, radius: 0.09f)
                 .Vector(StrikeVector.Upward).Segment(0.24f, 1f)
                 .Gust(8, new Vector2(6.0f, 9.0f), 0.16f)
-                .JumpCancel(18)
-                .Fx(6, 17, FxKind.TrailBlade).Fx(6, 6, FxKind.Dust).Sword();
+                .JumpCancel(16)
+                .Fx(6, 15, FxKind.TrailBlade).Fx(6, 6, FxKind.Dust).Sword();
 
             // ===================== WEAPON BUTTON: MIZUCHI'S 7 CORE TECHNIQUES =====================
             // 1. Light 1 — Needle Thrust (Mid Linear): coiled hip pull-back -> fast horizontal sliding-grip chest thrust
-            m.thrust = new MoveDef("spear.thrust", "Needle Thrust", 34)
-                .Key(7, Hold(P().Hip(-0.06f, -0.14f, 6f).Chest(6f).Head(-4f).Feet(0.28f, -0.32f), 0.24f, 1.04f, 6f, -0.24f, -0.34f, -0.60f), Ease.OutQuad)
-                .Key(10, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.60f, 1.08f, 6f, 0.34f, -0.46f, -0.66f), Ease.OutExpo)
-                .Key(15, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.58f, 1.08f, 6f, 0.32f, -0.46f, -0.66f))
-                .Key(22, Hold(P().Hip(0.06f, -0.13f, -6f).Chest(-14f).Head(8f).Feet(0.36f, -0.30f), 0.40f, 1.02f, 12f, 0.08f, -0.42f, -0.64f), Ease.OutQuad)
-                .Key(34, Guard(), Ease.InOutQuad)
-                .Move(7, 11, 2.4f)
-                .Hit(9, 14, Blade, 9, HitLevel.Mid, new Vector2(2.4f, 0.2f), stun: 20, hitstop: 6, shake: 0.14f, radius: 0.08f)
+            m.thrust = new MoveDef("spear.thrust", "Needle Thrust", 36)
+                .Key(8, Hold(P().Hip(-0.06f, -0.14f, 6f).Chest(6f).Head(-4f).Feet(0.28f, -0.32f), 0.24f, 1.04f, 6f, -0.24f, -0.34f, -0.60f), Ease.OutQuad)
+                .Key(11, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.29f, 1.13f, 4f, 0.34f, -0.46f, -0.66f), Ease.OutExpo)
+                .Key(16, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.35f, 1.05f, 3f, 0.32f, -0.46f, -0.66f), Ease.Linear)
+                .Key(17, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.35f, 1.05f, 3f, 0.32f, -0.46f, -0.66f))
+                .Key(24, Hold(P().Hip(0.06f, -0.13f, -6f).Chest(-14f).Head(8f).Feet(0.36f, -0.30f), 0.40f, 1.02f, 12f, 0.08f, -0.42f, -0.64f), Ease.OutQuad)
+                .Key(36, Guard(), Ease.InOutQuad)
+                .Travel(8, 11, 0.43f).Travel(20, 34, -0.43f)
+                .Hit(11, 16, Blade, 9, HitLevel.Mid, new Vector2(2.4f, 0.2f), stun: 20, hitstop: 6, shake: 0.14f, radius: 0.08f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
-                .Gust(9, new Vector2(9.0f, 0.6f), 0.14f)
-                .Fx(8, 15, FxKind.TrailBlade).Fx(8, 8, FxKind.Dust).Sword().Cancel(13);
+                .Gust(11, new Vector2(9.0f, 0.6f), 0.14f)
+                .Fx(10, 17, FxKind.TrailBlade).Fx(10, 10, FxKind.Dust).Sword().Cancel(19);
 
             // 2. Light 2 — Twin Fang Flurry (Low-to-High Double Thrust): fast knee/shin thrust -> rear hand flicks tip up into throat thrust
-            m.twinFang = new MoveDef("spear.twinFang", "Twin Fang Flurry", 38)
+            m.twinFang = new MoveDef("spear.twinFang", "Twin Fang Flurry", 39)
                 .Key(5, Hold(P().Hip(-0.02f, -0.20f, 2f).Chest(-8f).Head(6f).Feet(0.32f, -0.30f), 0.24f, 0.88f, -12f, -0.20f, -0.34f, -0.62f), Ease.OutQuad)
-                .Key(9, Hold(LowBody(0.12f, -0.26f, -10f, -24f), 0.50f, 0.72f, -14f, 0.22f, -0.44f, -0.66f), Ease.OutExpo)
-                .Key(12, Hold(P().Hip(0.04f, -0.18f, -2f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.28f, 0.96f, 20f, -0.14f, -0.36f, -0.62f), Ease.OutQuad)
-                .Key(16, Hold(Lunge(0.14f, -0.10f, -8f, -14f, 0.42f, -0.28f), 0.52f, 1.18f, 22f, 0.26f, -0.46f, -0.66f), Ease.OutExpo)
-                .Key(22, Hold(Lunge(0.14f, -0.10f, -8f, -14f, 0.42f, -0.28f), 0.50f, 1.18f, 22f, 0.22f, -0.46f, -0.66f))
-                .Key(38, Guard(), Ease.InOutQuad)
-                .Move(6, 9, 1.8f).Move(13, 17, 2.2f)
-                .Hit(8, 11, Blade, 5, HitLevel.Low, new Vector2(1.0f, 0.1f), stun: 18, hitstop: 4, shake: 0.09f, radius: 0.08f)
+                .Key(8, Hold(LowBody(0.12f, -0.26f, -10f, -24f), 0.3f, 0.8f, -15f, 0.22f, -0.44f, -0.66f), Ease.OutExpo)
+                .Key(11, Hold(P().Hip(0.08f, -0.18f, -2f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.54f, 0.82f, -15f, 0f, -0.36f, -0.62f), Ease.Linear)
+                .Key(12, Hold(P().Hip(0.04f, -0.18f, -2f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.41f, 0.87f, -8f, 0f, -0.36f, -0.62f), Ease.Linear)
+                .Key(13, Hold(P().Hip(0.04f, -0.18f, -2f).Chest(-10f).Head(6f).Feet(0.36f, -0.30f), 0.41f, 0.87f, -8f, 0f, -0.36f, -0.62f), Ease.OutQuad)
+                .Key(16, Hold(Lunge(0.14f, -0.10f, -8f, -14f, 0.42f, -0.28f), 0.35f, 1f, 21f, 0.26f, -0.46f, -0.66f), Ease.OutExpo)
+                .Key(21, Hold(Lunge(0.14f, -0.10f, -8f, -14f, 0.42f, -0.28f), 0.34f, 0.95f, 22f, 0.22f, -0.46f, -0.66f), Ease.Linear)
+                .Key(23, Hold(Lunge(0.14f, -0.10f, -8f, -14f, 0.42f, -0.28f), 0.34f, 0.95f, 22f, 0.22f, -0.46f, -0.66f))
+                .Key(39, Guard(), Ease.InOutQuad)
+                .Travel(5, 8, 0.36f).Travel(9, 21, 0.7f)
+                .Hit(8, 12, Blade, 5, HitLevel.Low, new Vector2(1.0f, 0.1f), stun: 18, hitstop: 4, shake: 0.09f, radius: 0.08f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
-                .Hit(15, 20, Blade, 6, HitLevel.High, new Vector2(1.8f, 0.6f), stun: 20, hitstop: 5, shake: 0.12f, radius: 0.08f)
+                .Hit(16, 21, Blade, 6, HitLevel.High, new Vector2(1.8f, 0.6f), stun: 24, hitstop: 5, shake: 0.12f, radius: 0.08f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
                 .Gust(8, new Vector2(7.5f, -1.2f), 0.12f)
-                .Gust(15, new Vector2(8.5f, 3.2f), 0.14f)
-                .Fx(7, 21, FxKind.TrailBlade).Sword().Cancel(20);
+                .Gust(16, new Vector2(8.5f, 3.2f), 0.14f)
+                .Fx(7, 22, FxKind.TrailBlade).Sword().Cancel(25);
 
             // 3. Light 3 — Crescent Whip-Cleave (Wide Sweeping Finisher): rear hand vaults shaft high to whip a fast downward diagonal crescent
-            m.crescentCleave = new MoveDef("spear.crescentCleave", "Crescent Whip-Cleave", 42)
-                .Key(9, Hold(P().Hip(-0.04f, -0.06f, 8f).Chest(14f).Head(-8f).Feet(0.28f, -0.32f), 0.18f, 1.54f, 110f, -0.10f, -0.40f, -0.64f), Ease.OutQuad)
-                .Key(13, Hold(P().Hip(0.08f, -0.14f, -6f).Chest(-14f).Head(8f).Feet(0.40f, -0.32f), 0.48f, 1.24f, 26f, 0.12f, -0.42f, -0.64f), Ease.InCubic)
-                .Key(16, Hold(P().Hip(0.16f, -0.26f, -14f).Chest(-28f).Head(16f).Feet(0.46f, -0.32f), 0.48f, 0.76f, -16f, 0.16f, -0.42f, -0.64f), Ease.OutExpo)
-                .Key(24, Hold(P().Hip(0.16f, -0.26f, -14f).Chest(-28f).Head(16f).Feet(0.46f, -0.32f), 0.46f, 0.74f, -18f, 0.12f, -0.42f, -0.64f))
-                .Key(42, Guard(), Ease.InOutQuad)
-                .Move(10, 16, 3.2f)
-                .Hit(12, 18, Blade, 12, HitLevel.Overhead, new Vector2(3.4f, 1.4f), stun: 26, hitstop: 8, shake: 0.24f, knockdown: true, heavy: true, radius: 0.09f, postureMul: 1.5f)
+            m.crescentCleave = new MoveDef("spear.crescentCleave", "Crescent Whip-Cleave", 43)
+                .Key(10, Hold(P().Hip(-0.04f, -0.06f, 8f).Chest(14f).Head(-8f).Feet(0.28f, -0.32f), 0.18f, 1.54f, 110f, -0.10f, -0.40f, -0.64f), Ease.OutQuad)
+                .Key(14, Hold(P().Hip(0.28f, -0.14f, -6f).Chest(-14f).Head(8f).Feet(0.40f, -0.32f), 0.66f, 0.74f, 8f, 0.12f, -0.42f, -0.64f), Ease.InCubic)
+                .Key(15, Hold(P().Hip(0.28f, -0.14f, -6f).Chest(-14f).Head(8f).Feet(0.40f, -0.32f), 0.66f, 0.74f, 8f, 0.12f, -0.42f, -0.64f), Ease.Linear)
+                .Key(17, Hold(P().Hip(0.16f, -0.26f, -14f).Chest(-28f).Head(16f).Feet(0.46f, -0.32f), 0.65f, 0.58f, -13f, 0.16f, -0.42f, -0.64f), Ease.Linear)
+                .Key(20, Hold(P().Hip(0.16f, -0.26f, -14f).Chest(-28f).Head(16f).Feet(0.46f, -0.32f), 0.65f, 0.56f, -17f, 0.16f, -0.42f, -0.64f), Ease.Linear)
+                .Key(26, Hold(P().Hip(0.16f, -0.26f, -14f).Chest(-28f).Head(16f).Feet(0.46f, -0.32f), 0.65f, 0.56f, -17f, 0.16f, -0.42f, -0.64f))
+                .Key(43, Guard(), Ease.InOutQuad)
+                .Travel(3, 14, 0.26f).Travel(15, 20, 0.05f).Travel(23, 41, -0.31f)
+                .Hit(14, 20, Blade, 12, HitLevel.Overhead, new Vector2(3.4f, 1.4f), stun: 26, hitstop: 8, shake: 0.24f, knockdown: true, heavy: true, radius: 0.09f, postureMul: 1.5f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.15f, 1f)
-                .Gust(13, new Vector2(9.5f, -5.5f), 0.18f)
-                .Fx(10, 19, FxKind.TrailBlade).Fx(16, 16, FxKind.Dust).Sword();
+                .Gust(15, new Vector2(9.5f, -5.5f), 0.18f)
+                .Fx(12, 21, FxKind.TrailBlade).Fx(18, 18, FxKind.Dust).Sword();
 
             // 4. Heavy / Charged — Dragon Piercer (Committed Lunge Skewer): low crouched waist brace -> high-velocity max-reach skewer
-            m.lunge = new MoveDef("spear.lunge", "Dragon Piercer", 42)
-                .Key(8, Hold(P().Hip(-0.06f, -0.32f, -4f).Chest(-24f).Head(14f).FootN(0.30f, 0.13f).FootF(-0.30f, 0.15f, -26f), 0.18f, 0.86f, 4f, -0.26f, -0.34f, -0.60f), Ease.OutQuad)
-                .Key(12, Hold(P().Hip(0.18f, -0.24f, -16f).Chest(-28f).Head(18f).Feet(0.48f, -0.32f), 0.58f, 0.96f, 6f, 0.34f, -0.46f, -0.66f), Ease.OutExpo)
-                .Key(22, Hold(P().Hip(0.18f, -0.24f, -16f).Chest(-28f).Head(18f).Feet(0.48f, -0.32f), 0.56f, 0.96f, 6f, 0.32f, -0.46f, -0.66f))
-                .Key(30, Hold(Lunge(0.10f, -0.18f, -8f, -16f, 0.40f, -0.30f), 0.42f, 0.98f, 12f, 0.08f, -0.42f, -0.64f), Ease.OutQuad)
-                .Key(42, Guard(), Ease.InOutQuad)
-                .Move(9, 20, 7.4f)
-                .Hit(10, 20, Blade, 12, HitLevel.Mid, new Vector2(4.2f, 1.0f), stun: 28, hitstop: 9, shake: 0.26f, knockdown: true, heavy: true, radius: 0.085f, postureMul: 1.55f)
+            m.lunge = new MoveDef("spear.lunge", "Dragon Piercer", 43)
+                .Key(11, Hold(P().Hip(-0.06f, -0.32f, -4f).Chest(-24f).Head(14f).FootN(0.30f, 0.13f).FootF(-0.30f, 0.15f, -26f), 0.18f, 0.86f, 4f, -0.26f, -0.34f, -0.60f), Ease.OutQuad)
+                .Key(14, Hold(P().Hip(0.18f, -0.24f, -16f).Chest(-28f).Head(18f).Feet(0.48f, -0.32f), 0.34f, 1f, 1f, 0.34f, -0.46f, -0.66f), Ease.OutExpo)
+                .Key(21, Hold(P().Hip(0.18f, -0.24f, -16f).Chest(-28f).Head(18f).Feet(0.48f, -0.32f), 0.32f, 0.97f, 1f, 0.32f, -0.46f, -0.66f), Ease.Linear)
+                .Key(23, Hold(P().Hip(0.18f, -0.24f, -16f).Chest(-28f).Head(18f).Feet(0.48f, -0.32f), 0.32f, 0.97f, 1f, 0.32f, -0.46f, -0.66f))
+                .Key(31, Hold(Lunge(0.10f, -0.18f, -8f, -16f, 0.40f, -0.30f), 0.42f, 0.98f, 12f, 0.08f, -0.42f, -0.64f), Ease.OutQuad)
+                .Key(43, Guard(), Ease.InOutQuad)
+                .Travel(11, 14, 0.94f).Travel(15, 21, 0.54f).Travel(24, 41, -0.41f)
+                .Hit(14, 21, Blade, 12, HitLevel.Mid, new Vector2(4.2f, 1.0f), stun: 28, hitstop: 9, shake: 0.26f, knockdown: true, heavy: true, radius: 0.085f, postureMul: 1.55f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
-                .Gust(10, new Vector2(12.5f, 0.8f), 0.20f)
-                .Fx(9, 21, FxKind.AfterImage).Fx(9, 21, FxKind.TrailBlade).Fx(9, 9, FxKind.Dust).Sword();
+                .Gust(14, new Vector2(12.5f, 0.8f), 0.20f)
+                .Fx(13, 22, FxKind.AfterImage).Fx(13, 22, FxKind.TrailBlade).Fx(13, 13, FxKind.Dust).Sword();
 
             // 5. Low Attack — Riverbed Sweep: low split lunge sweeping the spearhead horizontally across ankle level
-            m.sweep = new MoveDef("spear.sweep", "Riverbed Sweep", 38)
+            m.sweep = new MoveDef("spear.sweep", "Riverbed Sweep", 39)
                 .Key(8, Hold(P().Hip(-0.04f, -0.34f, -2f).Chest(-22f).Head(14f).FootN(0.26f, 0.13f).FootF(-0.30f, 0.15f, -28f), 0.10f, 0.68f, 168f, -0.10f, -0.36f, -0.62f), Ease.OutQuad)
-                .Key(12, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-28f).Head(16f).FootN(0.38f, 0.13f).FootF(-0.30f, 0.15f, -28f), 0.42f, 0.56f, -6f, 0.08f, -0.36f, -0.64f), Ease.OutExpo)
-                .Key(18, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-28f).Head(16f).FootN(0.38f, 0.13f).FootF(-0.30f, 0.15f, -28f), 0.40f, 0.54f, -5f, 0.06f, -0.36f, -0.64f))
-                .Key(26, Hold(LowBody(0.04f, -0.26f, -6f, -18f), 0.34f, 0.78f, 10f, 0.0f, -0.40f, -0.62f), Ease.OutQuad)
-                .Key(38, Guard(), Ease.InOutQuad)
-                .Move(9, 14, 1.8f)
-                .Hit(10, 17, Blade, 8, HitLevel.Low, new Vector2(0.8f, 3.4f), stun: 22, hitstop: 6, shake: 0.16f, knockdown: true, otg: true, radius: 0.085f)
+                .Key(11, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-28f).Head(16f).FootN(0.38f, 0.13f).FootF(-0.30f, 0.15f, -28f), 0.54f, 0.55f, -9f, 0.08f, -0.36f, -0.64f), Ease.OutExpo)
+                .Key(18, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-28f).Head(16f).FootN(0.38f, 0.13f).FootF(-0.30f, 0.15f, -28f), 0.55f, 0.56f, -7f, 0.06f, -0.36f, -0.64f), Ease.Linear)
+                .Key(19, Hold(P().Hip(0.08f, -0.38f, -8f).Chest(-28f).Head(16f).FootN(0.38f, 0.13f).FootF(-0.30f, 0.15f, -28f), 0.55f, 0.56f, -7f, 0.06f, -0.36f, -0.64f))
+                .Key(27, Hold(LowBody(0.04f, -0.26f, -6f, -18f), 0.34f, 0.78f, 10f, 0.0f, -0.40f, -0.62f), Ease.OutQuad)
+                .Key(39, Guard(), Ease.InOutQuad)
+                .Travel(1, 11, 0.06f)
+                .Hit(11, 18, Blade, 8, HitLevel.Low, new Vector2(0.8f, 3.4f), stun: 22, hitstop: 6, shake: 0.16f, knockdown: true, otg: true, radius: 0.085f)
                 .Vector(StrikeVector.Low).Segment(0.15f, 1f)
-                .Gust(11, new Vector2(9.0f, -2.5f), 0.16f)
-                .Fx(9, 18, FxKind.TrailBlade).Fx(11, 11, FxKind.Dust).Sword();
+                .Gust(12, new Vector2(9.0f, -2.5f), 0.16f)
+                .Fx(10, 19, FxKind.TrailBlade).Fx(12, 12, FxKind.Dust).Sword();
 
             // 7. Dash Attack — Vaulting Skewer: fast forward glide keeping spear point leading the body into a crisp mid-height pierce
             m.dashSkewer = new MoveDef("spear.dashSkewer", "Vaulting Skewer", 32)
-                .Key(5, Hold(P().Hip(0.14f, -0.22f, -16f).Chest(-26f).Head(16f).Feet(0.44f, -0.30f), 0.30f, 0.98f, 4f, -0.18f, -0.36f, -0.62f), Ease.OutQuad)
-                .Key(9, Hold(Lunge(0.18f, -0.18f, -14f, -26f, 0.48f, -0.30f), 0.58f, 1.04f, 4f, 0.30f, -0.46f, -0.66f), Ease.OutExpo)
-                .Key(16, Hold(Lunge(0.18f, -0.18f, -14f, -26f, 0.48f, -0.30f), 0.56f, 1.04f, 4f, 0.26f, -0.46f, -0.66f))
+                .Key(4, Hold(P().Hip(0.14f, -0.22f, -16f).Chest(-26f).Head(16f).Feet(0.44f, -0.30f), 0.30f, 0.98f, 4f, -0.18f, -0.36f, -0.62f), Ease.OutQuad)
+                .Key(7, Hold(Lunge(0.18f, -0.18f, -14f, -26f, 0.48f, -0.30f), 0.56f, 0.86f, 3f, 0.3f, -0.46f, -0.66f), Ease.OutExpo)
+                .Key(14, Hold(Lunge(0.18f, -0.18f, -14f, -26f, 0.48f, -0.30f), 0.66f, 0.83f, 2f, 0.26f, -0.46f, -0.66f), Ease.Linear)
+                .Key(16, Hold(Lunge(0.18f, -0.18f, -14f, -26f, 0.48f, -0.30f), 0.66f, 0.83f, 2f, 0.26f, -0.46f, -0.66f))
                 .Key(32, Guard(), Ease.InOutQuad)
-                .Move(0, 9, 6.4f)
+                .Travel(4, 7, 0.74f).Travel(8, 14, 0.32f)
                 .Hit(7, 14, Blade, 10, HitLevel.Mid, new Vector2(2.8f, 0.5f), stun: 22, hitstop: 7, shake: 0.18f, heavy: true, radius: 0.08f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
                 .Gust(7, new Vector2(10.5f, 0.6f), 0.16f)
-                .Fx(1, 14, FxKind.AfterImage).Fx(6, 15, FxKind.TrailBlade).Fx(6, 6, FxKind.Dust).Sword().Cancel(15);
+                .Fx(1, 14, FxKind.AfterImage).Fx(6, 15, FxKind.TrailBlade).Fx(6, 6, FxKind.Dust).Sword().Cancel(20);
 
             // Raised Guard: shaft braced up across the line of attack; armour frames for the guard
             m.guardRaise = new MoveDef("spear.guardRaise", "Raised Guard", 34)
@@ -269,16 +290,17 @@ namespace Kage
             m.counterGuard.counterTo = 24;
 
             // Tide Riposte: the turned shaft snaps straight back down its own line, a sliding-grip thrust into the reeling body
-            m.counterThrust = new MoveDef("spear.counterThrust", "Tide Riposte", 30)
-                .Key(3, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.60f, 1.08f, 6f, 0.34f, -0.46f, -0.66f), Ease.OutExpo)
-                .Key(10, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.58f, 1.08f, 6f, 0.32f, -0.46f, -0.66f))
-                .Key(18, Hold(P().Hip(0.06f, -0.13f, -6f).Chest(-14f).Head(8f).Feet(0.36f, -0.30f), 0.40f, 1.02f, 12f, 0.08f, -0.42f, -0.64f), Ease.OutQuad)
-                .Key(30, Guard(), Ease.InOutQuad)
-                .Move(0, 4, 2.0f)
-                .Hit(2, 7, Blade, 12, HitLevel.Unblockable, new Vector2(2.8f, 1.2f), stun: 30, hitstop: 12, shake: 0.4f, knockdown: true, heavy: true, radius: 0.14f)
+            m.counterThrust = new MoveDef("spear.counterThrust", "Tide Riposte", 31)
+                .Key(3, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.31f, 1.16f, 3f, 0.34f, -0.46f, -0.66f), Ease.OutExpo)
+                .Key(8, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.32f, 1.17f, 3f, 0.34f, -0.46f, -0.66f), Ease.Linear)
+                .Key(11, Hold(Lunge(0.16f, -0.15f, -12f, -24f, 0.44f, -0.30f), 0.32f, 1.17f, 3f, 0.34f, -0.46f, -0.66f))
+                .Key(19, Hold(P().Hip(0.06f, -0.13f, -6f).Chest(-14f).Head(8f).Feet(0.36f, -0.30f), 0.40f, 1.02f, 12f, 0.08f, -0.42f, -0.64f), Ease.OutQuad)
+                .Key(31, Guard(), Ease.InOutQuad)
+                .Travel(0, 3, 0.41f).Travel(11, 29, -0.41f)
+                .Hit(3, 8, Blade, 12, HitLevel.Unblockable, new Vector2(2.8f, 1.2f), stun: 30, hitstop: 12, shake: 0.4f, knockdown: true, heavy: true, radius: 0.14f)
                 .Vector(StrikeVector.Thrust).Segment(0f, 1f)                   // the whole shaft: a foe caught up close is struck too
-                .Gust(2, new Vector2(9.0f, 0.6f), 0.14f)
-                .Invuln(0, 12).Fx(0, 8, FxKind.TrailBlade).Fx(2, 2, FxKind.SlashLine).Sword();
+                .Gust(3, new Vector2(9.0f, 0.6f), 0.14f)
+                .Invuln(0, 13).Fx(0, 9, FxKind.TrailBlade).Fx(3, 3, FxKind.SlashLine).Sword();
             m.counterGuard.counterAnswer = m.counterThrust;
 
             // chains: Light 1 -> Light 2 -> Light 3 on S, plus P pokes into thrust/sweep
@@ -295,36 +317,42 @@ namespace Kage
             m.lowPoke.chain[Btn.P] = m.poke2;
 
             // ===================== AIR =====================
-            m.airPoke = new MoveDef("spear.airPoke", "Diving Poke", 30)
-                .Key(4, Hold(P().Hip(0f, 0f, 0f).Chest(8f).LegN(60f, -90f).LegF(40f, -100f), 0.22f, 1.32f, 16f, -0.18f, -0.34f, -0.62f))
-                .Key(8, Hold(P().Hip(0f, 0f, -4f).Chest(-14f).Head(8f).LegN(60f, -90f).LegF(40f, -100f), 0.50f, 1.12f, -32f, 0.24f, -0.44f, -0.66f), Ease.OutExpo)
-                .Key(30, Hold(P().Hip(0f, 0f, -2f).Chest(-10f).Head(6f).LegN(50f, -70f).LegF(30f, -80f), 0.44f, 1.10f, -28f, 0.08f, -0.42f, -0.64f))
-                .Hit(7, 14, Blade, 6, HitLevel.Overhead, new Vector2(1.4f, 0.5f), stun: 16, hitstop: 5, shake: 0.1f, radius: 0.08f)
+            m.airPoke = new MoveDef("spear.airPoke", "Diving Poke", 31)
+                .Key(5, Hold(P().Hip(0f, 0f, 0f).Chest(8f).LegN(60f, -90f).LegF(40f, -100f), 0.22f, 1.32f, 16f, -0.18f, -0.34f, -0.62f))
+                .Key(8, Hold(P().Hip(0f, 0f, -4f).Chest(-14f).Head(8f).LegN(60f, -90f).LegF(40f, -100f), 0.51f, 1.14f, -28f, 0.24f, -0.44f, -0.66f), Ease.OutExpo)
+                .Key(15, Hold(P().Hip(0f, 0f, -4f).Chest(-14f).Head(8f).LegN(60f, -90f).LegF(40f, -100f), 0.55f, 1.08f, -32f, 0.24f, -0.44f, -0.66f), Ease.Linear)
+                .Key(31, Hold(P().Hip(0f, 0f, -2f).Chest(-10f).Head(6f).LegN(50f, -70f).LegF(30f, -80f), 0.44f, 1.10f, -28f, 0.08f, -0.42f, -0.64f))
+                .Hit(8, 15, Blade, 6, HitLevel.Overhead, new Vector2(1.4f, 0.5f), stun: 16, hitstop: 5, shake: 0.1f, radius: 0.08f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
-                .Gust(7, new Vector2(7.0f, -4.5f), 0.14f)
-                .Fx(6, 14, FxKind.TrailBlade).Sword().Air();
+                .Gust(8, new Vector2(7.0f, -4.5f), 0.14f)
+                .Fx(7, 15, FxKind.TrailBlade).Sword().Air();
 
             m.airDive = new MoveDef("spear.airDive", "Falling Dragon", 40)
-                .Key(5, Hold(P().Hip(0f, 0f, -8f).Chest(-8f).Head(4f).LegN(80f, -110f).LegF(60f, -100f), 0.34f, 1.28f, -60f, 0.18f, -0.42f, -0.64f), Ease.OutExpo)
+                .Key(4, Hold(P().Hip(0f, 0f, -8f).Chest(-8f).Head(4f).LegN(80f, -110f).LegF(60f, -100f), 0.53f, 1.05f, -57f, 0.18f, -0.42f, -0.64f), Ease.OutExpo)
+                .Key(30, Hold(P().Hip(0.12f, 0f, -8f).Chest(-8f).Head(4f).LegN(80f, -110f).LegF(60f, -100f), 0.57f, 0.94f, -58f, 0.18f, -0.42f, -0.64f), Ease.Linear)
                 .Key(40, Hold(P().Hip(0f, 0f, -8f).Chest(-8f).Head(4f).LegN(78f, -108f).LegF(58f, -98f), 0.34f, 1.28f, -60f, 0.18f, -0.42f, -0.64f))
                 .Hit(4, 30, Blade, 9, HitLevel.Overhead, new Vector2(2.0f, 1.6f), stun: 20, hitstop: 7, shake: 0.2f, knockdown: true, heavy: true, radius: 0.085f)
                 .Vector(StrikeVector.Thrust).Segment(0.28f, 1f)
                 .Gust(5, new Vector2(5.5f, -9.0f), 0.18f)
                 .Fx(3, 30, FxKind.TrailBlade).Sword().Air();
 
-            m.airSweep = new MoveDef("spear.airSweep", "Wave Crest", 30)
-                .Key(3, Hold(P().Hip(0f, 0f, 4f).Chest(8f).Head(-4f).LegN(90f, -120f).LegF(80f, -110f), 0.06f, 1.32f, 142f), Ease.OutQuad)
-                .Key(7, Hold(P().Hip(0f, 0f, -10f).Chest(-16f).Head(8f).LegN(90f, -120f).LegF(80f, -110f), 0.48f, 1.10f, -8f), Ease.OutExpo)
-                .Key(10, Hold(P().Hip(0f, 0f, -10f).Chest(-16f).Head(8f).LegN(90f, -120f).LegF(80f, -110f), 0.42f, 1.00f, -24f))
-                .Key(14, Hold(P().Hip(0f, 0f, -12f).Chest(-20f).Head(10f).LegN(92f, -122f).LegF(82f, -112f), 0.48f, 1.22f, 28f), Ease.OutExpo)
-                .Key(19, Hold(P().Hip(0f, 0f, -8f).Chest(-12f).Head(6f).LegN(92f, -122f).LegF(82f, -112f), 0.42f, 1.24f, 38f))
-                .Key(30, Hold(P().Hip(0f, 0f, 0f).Chest(5f).LegN(40f, -60f).LegF(20f, -50f), 0.30f, 1.00f, -20f))
-                .Hit(4, 9, Blade, 5, HitLevel.Overhead, new Vector2(1.2f, 1.0f), stun: 16, hitstop: 4, shake: 0.08f, radius: 0.08f)
+            m.airSweep = new MoveDef("spear.airSweep", "Wave Crest", 36)
+                .Key(5, Hold(P().Hip(0f, 0f, 4f).Chest(8f).Head(-4f).LegN(90f, -120f).LegF(80f, -110f), 0.06f, 1.32f, 142f), Ease.OutQuad)
+                .Key(8, Hold(P().Hip(0.08f, 0f, -10f).Chest(-16f).Head(8f).LegN(90f, -120f).LegF(80f, -110f), 0.77f, 1.21f, -6f), Ease.OutExpo)
+                .Key(11, Hold(P().Hip(0.16f, 0f, -10f).Chest(-16f).Head(8f).LegN(90f, -120f).LegF(80f, -110f), 0.72f, 0.95f, -24f), Ease.Linear)
+                .Key(13, Hold(P().Hip(0f, 0f, -10f).Chest(-16f).Head(8f).LegN(90f, -120f).LegF(80f, -110f), 0.57f, 0.96f, -26f), Ease.Linear)
+                .Key(14, Hold(P().Hip(0f, 0f, -10f).Chest(-16f).Head(8f).LegN(90f, -120f).LegF(80f, -110f), 0.57f, 0.96f, -26f))
+                .Key(17, Hold(P().Hip(0.08f, 0f, -12f).Chest(-20f).Head(10f).LegN(92f, -122f).LegF(82f, -112f), 0.74f, 1.55f, 26f), Ease.OutExpo)
+                .Key(19, Hold(P().Hip(0.08f, 0f, -12f).Chest(-20f).Head(10f).LegN(92f, -122f).LegF(82f, -112f), 0.68f, 1.63f, 37f), Ease.Linear)
+                .Key(22, Hold(P().Hip(0.12f, 0f, -12f).Chest(-20f).Head(10f).LegN(92f, -122f).LegF(82f, -112f), 0.69f, 1.66f, 39f), Ease.Linear)
+                .Key(25, Hold(P().Hip(0f, 0f, -8f).Chest(-12f).Head(6f).LegN(92f, -122f).LegF(82f, -112f), 0.42f, 1.24f, 38f))
+                .Key(36, Hold(P().Hip(0f, 0f, 0f).Chest(5f).LegN(40f, -60f).LegF(20f, -50f), 0.30f, 1.00f, -20f))
+                .Hit(8, 13, Blade, 5, HitLevel.Overhead, new Vector2(1.2f, 1.0f), stun: 16, hitstop: 4, shake: 0.08f, radius: 0.08f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.15f, 1f)
-                .Hit(11, 16, Blade, 5, HitLevel.Overhead, new Vector2(1.8f, 2.5f), stun: 20, hitstop: 6, shake: 0.15f, knockdown: true, radius: 0.08f)
+                .Hit(17, 22, Blade, 5, HitLevel.Overhead, new Vector2(1.8f, 2.5f), stun: 20, hitstop: 6, shake: 0.15f, knockdown: true, radius: 0.08f)
                 .Vector(StrikeVector.Upward).Segment(0.15f, 1f)
-                .Gust(5, new Vector2(8.0f, -2.5f), 0.14f)
-                .Fx(3, 18, FxKind.TrailBlade).Sword().Air().Normalize();
+                .Gust(9, new Vector2(8.0f, -2.5f), 0.14f)
+                .Fx(6, 24, FxKind.TrailBlade).Sword().Air().Normalize();
 
             return m;
         }

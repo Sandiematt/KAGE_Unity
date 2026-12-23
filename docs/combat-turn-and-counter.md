@@ -24,7 +24,7 @@ guard ignores left and right.
 4. **Counter hit.** A parried fighter is open to a counter hit from its parrier for its stagger plus
    `counterGraceFrames` (12). The parrier's first clean melee blow in that time is a counter hit:
    damage × `counterDamageMul` (1.5), `counterStunBonus` (10) more frames of hit-stun so the next blow links,
-   clean-hit posture × `counterPostureMul` (2), `counterHitstopFrames` (4) more hit-stop, a "COUNTER" call-out, and a
+   clean-hit posture × `counterPostureMul` (2), `counterHitstopFrames` (4) more hit-stop than the blow alone (never past `hitstopCap`, 15), a "COUNTER" call-out, and a
    `CombatEventType.CounterHit` event right after the Hit (Damage = the Hit's). The first blow uses up the opening. Only
    Kage scores counter hits unless `foesCounterHit` is set.
 5. **The warning.** When a foe behind Kage starts an attack in a group fight, a "!" flashes over it, so he knows to

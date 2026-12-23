@@ -41,7 +41,7 @@ namespace Kage
         /// <summary>Rage the parrying fighter gains, × the Rage perk (JS +14).</summary>
         public float meterGain = 14f;
         /// <summary>Hit-stop on a parry, in frames: when Kage parries, and when a foe does (JS 0.2 s and 0.13 s).</summary>
-        public int playerHitstopFrames = 12;
+        public int playerHitstopFrames = 9;
         public int foeHitstopFrames = 8;
         public float shake = 0.35f;
 
@@ -93,6 +93,44 @@ namespace Kage
         public Color foeParryFlashTint = new(0.75f, 0.08f, 0.1f, 0.22f);
         /// <summary>Kage's impact punch (the frame the camera jolts and the colours split). The clang's level is the AudioMix's parry category.</summary>
         public float impactPunch = 0.07f;
+
+        /// <summary>Hit-stop on Kage's parry against the legacy AI, whose fights keep the rules they were recorded with.</summary>
+        public const int OldHitstop = 12;
+
+        // ---- precision, strings and the near parry (docs/combat-nine-sols.md) ----
+        /// <summary>A Guard press at most this many frames before the blow is a perfect parry. Kage's perfect parry earns the bonuses below; a foe's never does.</summary>
+        public int perfectFrames = 3;
+        /// <summary>Posture a perfect parry takes, times the tier's share: one parry fewer breaks an elite, a sub-boss or a boss.</summary>
+        public float perfectPostureMul = 1.5f;
+        /// <summary>Extra frames the attacker reels from a perfect parry, extra Rage and extra hit-stop.</summary>
+        public int perfectStaggerBonus = 8;
+        public float perfectMeterBonus = 6f;
+        public int perfectHitstopBonus = 4;
+        /// <summary>
+        /// A parry shortens the lockout to this many frames from the parry, so the next blow of a string can be answered with a fresh press.
+        /// A press inside those frames is mashing: it brings the whole <see cref="lockoutFrames"/> back.
+        /// </summary>
+        public int parryRelockFrames = 5;
+        /// <summary>
+        /// A profiled foe carries on through a parried blow while its move has another to come: only the last one makes it reel. Every parried
+        /// blow takes posture, and a full bar still stops it at once. False: the first parry ends the move.
+        /// </summary>
+        public bool stringsGoOn = true;
+        /// <summary>The posture a parried blow inside a string takes, times the tier's share.</summary>
+        public float stringPostureMul = 0.6f;
+        /// <summary>Hit-stop on a parry inside a string: short, so the string keeps its beat.</summary>
+        public int stringHitstopFrames = 6;
+        /// <summary>
+        /// The near parry: a press a little too early for a parry (at most this many frames before the blow) still guards it, with no chip and
+        /// this share of the posture. Kage only; 0 turns it off.
+        /// </summary>
+        public int nearParryFrames = 16;
+        public float nearParryPosture = 0.5f;
+
+        // ---- an ordinary foe's tell ----
+        /// <summary>A regular or elite foe's weapon flashes this many frames before each of its blows lands, so one rhythm answers them all. 0: no flash.</summary>
+        public int tellFrames = 15;
+        public Color tellTint = new(1f, 0.93f, 0.72f, 1f);
 
         // ---- the contact-matched parry (ParryContactSolver, DynamicParryController) ----
         /// <summary>Frames (60 a second, on unscaled time so it runs through the hit-stop) the defender takes to bring its arms and blade onto the clash point.</summary>

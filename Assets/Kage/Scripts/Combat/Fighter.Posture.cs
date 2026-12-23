@@ -78,7 +78,7 @@ namespace Kage
             SetState(FState.Hitstun);
             _guardBrokenPose ??= PoseLib.GuardBroken();
             _hurt = _guardBrokenPose;
-            int helpless = ScaleStun(t.breakFrames, BreakStunResist);      // the stunRes perk shortens it (SAN-84)
+            int helpless = ScaleStun(isPlayer || OldRules ? t.breakFrames : t.foeBreakFrames, BreakStunResist);      // the stunRes perk shortens it (SAN-84)
             _stun = helpless;
             _guardBreakLeft = helpless;
             // staggered in place, open to the attacker: most of the block's push-back is cancelled

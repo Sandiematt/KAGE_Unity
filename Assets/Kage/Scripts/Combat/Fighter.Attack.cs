@@ -149,6 +149,8 @@ namespace Kage
             }
             foreach (var c in m.cues) if (Passed(c.frame)) PlayMoveCue(c.cue, c.sound);
 
+            BlowTells(m, rate);                                       // an ordinary foe's weapon flashes ahead of each blow (Fighter.Parry.cs)
+
             // hit windows: pose the rig at this exact logic frame before testing
             bool active = false;
             foreach (var w in m.hits) if (Touches(w.from, w.to)) active = true;

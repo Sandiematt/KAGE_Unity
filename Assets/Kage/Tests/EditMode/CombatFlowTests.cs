@@ -268,7 +268,7 @@ namespace Kage.Tests
             Assert.AreEqual(HitResult.Parried, d.kage.ReceiveHit(Blow(d.foe, d.kage)), $"a {tier} foe's blow is parried");
             Assert.AreEqual(hp, d.kage.health, "no damage");
             Assert.AreEqual(FState.Hitstun, d.foe.state, "the foe reels");
-            Assert.AreEqual(d.foe.PostureMax * ParryT.PostureShareFor(tier), d.foe.Posture, 0.01f, "and loses its tier's share of posture");
+            Assert.AreEqual(d.foe.PostureMax * ParryT.PostureShareFor(tier) * ParryT.perfectPostureMul, d.foe.Posture, 0.01f, "and loses its tier's share of posture, for a perfect parry");
             Assert.IsTrue(d.foe.CounterOpenFor(d.kage), "open to Kage's counter hit");
         }
 

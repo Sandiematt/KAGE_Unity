@@ -18,6 +18,8 @@ namespace Kage
 
         // Wake on the first frame after the threshold. Any attack button allows the early kip-up.
         public int otgCap = 2, wakeFrames = 52, quickWakeFrames = 16;
+        /// <summary>The longest hit-stop of one clean blow, whatever adds to it (a critical, a counter, a legendary weapon): tight, so a string keeps its beat.</summary>
+        public int hitstopCap = 15;
         public float hitstunDecel = 11f, blockstunDecel = 9f, downDecel = 14f;
     }
 }

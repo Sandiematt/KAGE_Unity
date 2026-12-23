@@ -233,7 +233,10 @@ namespace Kage
         /// (<see cref="Pose.HeavySpacing"/>), and a polearm's point never dips below the
         /// floor (a low guard or a sweep tilts the shaft up instead of driving it into the ground).
         /// </summary>
-        void ApplyGrip(Pose p)
+        void ApplyGrip(Pose p) => ApplyGrip(p, state == FState.Attack && move is { airborne: true });
+
+        /// <param name="air">In the air there is no floor to keep the point off: a dive may point below his feet.</param>
+        void ApplyGrip(Pose p, bool air)
         {
             if (!GripHeld)
             {
@@ -254,7 +257,7 @@ namespace Kage
                 float pommel = polearm ? Pose.PolearmPommel : heavy ? Pose.HeavyPommel : Pose.GripPommel;
                 if (p.gripSpacing != spacing || p.gripPommel != pommel) { p.gripSpacing = spacing; p.gripPommel = pommel; p.MarkDirty(); }
             }
-            if ((polearm || (Family != null && Family.keepPointOffFloor)) && p.ik[(int)Limb.ArmF])
+            if (!air && (polearm || (Family != null && Family.keepPointOffFloor)) && p.ik[(int)Limb.ArmF])
             {
                 const float floor = 0.05f;
                 p.Resolve(def);       // bakes the arm angles; the shaft's drawn direction is their sum

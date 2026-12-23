@@ -21,7 +21,7 @@ The JS tables are never edited: Mumei is a Unity row (`JsTables.UnityWeapons`, f
 
 ## The attack pattern system
 
-A weapon's family (ADR-0006) still owns its moves, grip, blade and drawing. On top of it, a **weapon style** (`WeaponStyle`, one per shop weapon in `WeaponStyles`) owns the feel. It is small on purpose: every field is neutral at its default, a weapon with no style (every foe weapon, bare hands, the heavy tachi) fights exactly as its family, and every rule a style adds is read in one file, `Fighter.Style.cs`. Only the player's own equipped weapon takes its style (`Fighter.EquipWeapon`): a foe with no weapon of its own is handed its family's reference weapon (a Footman's "kagetsu") and must keep fighting exactly as its family does.
+A weapon's family (ADR-0006) still owns its moves, grip, blade and drawing. On top of it, a **weapon style** (`WeaponStyle`, one per shop weapon in `WeaponStyles`) owns the feel. It is small on purpose: every field is neutral at its default, a weapon with no style (every foe weapon, Raikon's tachi, bare hands) fights exactly as its family, and every rule a style adds is read in one file, `Fighter.Style.cs`. Only the player's own equipped weapon takes its style (`Fighter.EquipWeapon`): a foe with no weapon of its own is handed its family's reference weapon (a Footman's "kagetsu") and must keep fighting exactly as its family does.
 
 | Part | Fields | What it changes |
 | --- | --- | --- |
@@ -34,8 +34,11 @@ A weapon's family (ADR-0006) still owns its moves, grip, blade and drawing. On t
 | The scabbard | `echoes`, `echoDelay`, `MoveDef.sheathFrom/To` | the blade goes home; a silent cut opens on the foe a beat later |
 | Buttons | `buildMoves` | a move set that plays some buttons differently over the family's (Shizuka) |
 | Colours | `look` | the palette of the weapon's trail and strikes (Yari, Yamigama, Iwakudaki); null keeps Kage's own |
+| Parry | `parryPosture`, `parryPush`, `parryStagger`, `parryTempo`, `parryRelock` | what a parry earns in this weapon's hands ([combat-nine-sols.md](combat-nine-sols.md)) |
 
 Each weapon gets one or two traits, chosen so no two weapons win the same way (`WeaponStyleTests.No_two_weapons_win_the_same_way`).
+
+> **2026-12-23:** the moves below are timed, posed and stepped from their drawings now, and each weapon earns something of its own from a parry: [combat-nine-sols.md](combat-nine-sols.md) has the frames. Where a frame number here differs, that note and the code are right.
 
 ## The six weapons
 
@@ -49,6 +52,7 @@ Each weapon gets one or two traits, chosen so no two weapons win the same way (`
 | **Mizuchi** (spear) | Tide Spear | Spacing. The outer third of the reach is the sweet spot; a foe inside the shaft takes less. | Tip (outer 34 % of the blade line): × 1.35 damage, × 1.45 push, a "TIP" splash; inner 30 %: × 0.8 damage. Walk and run × 0.96. Footwork water. |
 | **Yamigama** (chain sickle, legendary) | Reaper Chain | Hook and reap. A blade blow marks the foe; the next one spends the mark. | The mark lasts 90 frames ("HOOKED"); the blow that spends it deals × 1.4 and drags the foe in instead of knocking it away ("REAP"). Footwork shadow; prismatic sparks. |
 | **Iwakudaki** (war hammer, legendary) | Earthbreaker | The slowest and the heaviest. The Weapon button is the hammer's own two-blow string: **Rock Smash** (raised high and held, down into the floor in front, armoured, 30; the head splits the ground and a fissure races 4 m along the floor, a low blow) then **Rising Break** (from low behind up through the foe, 24, throws it). Every smash shakes the floor. | The tremor: the Rock Smash and the cleaver's Ground Slam (Down + Weapon) stun every grounded foe within 2.4 m for 22 frames ("QUAKE"), guarding or not; walk and run × 0.78, dash × 0.8, heavy steps, posture × 1.5. It still fights with the cleaver family underneath (no hammer family yet, ADR-0006). Footwork earth (dust, thrown rock, gold); prismatic sparks. |
+| **Raikō no Tachi** (heavy tachi) | Thunder Poise | Few cuts, all heavy. Turn a blow aside, then break the guard with one stroke. | A parry takes × 1.25 posture and holds the foe 8 frames longer; walk and run × 0.94, dash × 0.95. The cuts are the family's, with the most posture of any (× 2.2 to 3.0). |
 | **Mumei** (katana, common) | Plain Steel | The starter: the katana set exactly, nothing added. | none |
 
 ## The rage arts (removed, SAN-172)

@@ -230,6 +230,14 @@ namespace Kage
             }
         }
 
+        /// <summary>This fighter parried a blow: the twin blades take the beat up.</summary>
+        void StyleAfterParry()
+        {
+            if (Style == null || !Style.HasMomentum || Style.parryTempo <= 0) return;
+            _tempo = Mathf.Min(Style.tempoMax, _tempo + Style.tempoPerHit * Style.parryTempo);
+            _tempoIdle = 0;
+        }
+
         /// <summary>This fighter guarded or parried a blow: the weapon's riposte is open for its window.</summary>
         void NoteDefended()
         {

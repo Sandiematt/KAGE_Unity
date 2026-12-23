@@ -18,6 +18,10 @@ namespace Kage.Tests
         static ParryTuning T => Tuning.Get<ParryTuning>();
         static GuardTuning G => Tuning.Get<GuardTuning>();
 
+        // these presses land at most ParryTuning.perfectFrames before the blow, so they are perfect parries (docs/combat-nine-sols.md)
+        static float PerfectShare(float share) => share * T.perfectPostureMul;
+        static int PerfectReel(int frames) => frames + T.perfectStaggerBonus;
+
         /// <summary>The loop frame the Ronin presses the kick on.</summary>
         const int RoninPress = 14;
 
@@ -184,7 +188,7 @@ namespace Kage.Tests
             Assert.AreEqual(0f, f.Kage.Posture);
             Assert.AreNotEqual(FState.Blockstun, f.Kage.state);
             Assert.IsTrue(f.Kage.IsGuarding, "he keeps his guard and can answer at once");
-            Assert.AreEqual(T.meterGain, f.Kage.meter - meterBefore, 1e-3f);
+            Assert.AreEqual(T.meterGain + T.perfectMeterBonus, f.Kage.meter - meterBefore, 1e-3f);
             Assert.AreEqual(1, f.Kage.ParriesMade);
         }
 
@@ -196,7 +200,7 @@ namespace Kage.Tests
             var f = Guarding(kageDef: d);
             f.Run(2);
             f.Kage.ReceiveHit(Incoming(f.Ronin));
-            Assert.AreEqual(T.meterGain * 1.2f, f.Kage.meter, 1e-3f);
+            Assert.AreEqual((T.meterGain + T.perfectMeterBonus) * 1.2f, f.Kage.meter, 1e-3f);
         }
 
         // ---------------------------------------------------------------- the attacker
@@ -208,12 +212,12 @@ namespace Kage.Tests
             var f = Kicked(lands - 2, frames: lands + 1);
             var ronin = f.Ronin;
             Assert.AreEqual(FState.Hitstun, ronin.state, "reeling");
-            Assert.AreEqual(ronin.PostureMax * T.regularPostureShare, ronin.Posture, 1e-3f);
+            Assert.AreEqual(ronin.PostureMax * PerfectShare(T.regularPostureShare), ronin.Posture, 1e-3f);
             var e = f.Events(CombatEventType.Parried).Single();
             Assert.AreEqual(ronin.Posture, e.Posture, 1e-3f, "the event's Posture is what the attacker lost");
-            Assert.AreEqual(ronin.PostureMax * T.regularPostureShare, f.Kage.LastParryPosture, 1e-3f);
+            Assert.AreEqual(ronin.PostureMax * PerfectShare(T.regularPostureShare), f.Kage.LastParryPosture, 1e-3f);
 
-            Assert.That(ReelFrames(f, ronin), Is.InRange(T.regularStaggerFrames - 1, T.regularStaggerFrames + 1), "it reels for the role's frames");
+            Assert.That(ReelFrames(f, ronin), Is.InRange(PerfectReel(T.regularStaggerFrames) - 1, PerfectReel(T.regularStaggerFrames) + 1), "it reels for the role's frames");
         }
 
         [Test]
@@ -239,8 +243,8 @@ namespace Kage.Tests
                 var f = Guarding(foeDef: def);
                 f.Run(2);
                 Assert.AreEqual(HitResult.Parried, f.Kage.ReceiveHit(Incoming(f.Ronin)), id);
-                Assert.AreEqual(f.Ronin.PostureMax * share, f.Ronin.Posture, 1e-3f, id + " posture");
-                Assert.That(ReelFrames(f, f.Ronin), Is.InRange(frames - 1, frames + 1), id + " stagger");
+                Assert.AreEqual(f.Ronin.PostureMax * PerfectShare(share), f.Ronin.Posture, 1e-3f, id + " posture");
+                Assert.That(ReelFrames(f, f.Ronin), Is.InRange(PerfectReel(frames) - 1, PerfectReel(frames) + 1), id + " stagger");
                 f.Dispose();
                 _fights.Remove(f);
             }

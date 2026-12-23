@@ -107,12 +107,13 @@ namespace Kage
             SetState(FState.Blockstun);
             _stun = MatchRecovery(info, Mathf.Max(t.minBlockstun, Mathf.RoundToInt(w.stun * t.blockstunFactor)));
             Knock(new Vector2(KnockVelocity(new Vector2(info.kb.x * t.blockPushScale + Mathf.Sign(info.kb.x) * t.blockPushBase, 0f)).x, rb.linearVelocity.y));
-            health = Mathf.Max(Mathf.Max(1f, healthFloor), health - (w.sword ? Mathf.Ceil(info.dmg * t.chipFactor) : 0f));
+            bool near = NearParry(info);                                   // a press just too early for a parry (Fighter.Parry.cs)
+            if (!near) health = Mathf.Max(Mathf.Max(1f, healthFloor), health - (w.sword ? Mathf.Ceil(info.dmg * t.chipFactor) : 0f));
             rig.Flash(new Color(0.85f, 0.9f, 1f), 0.35f);
             rig.Impulse(new Vector2(-facing * (w.heavy ? 4.8f : 2.6f), 1.0f), 1.15f);
             if (w.breaksWeapon) BreakSword();
             meter = Mathf.Min(100f, meter + BlockRageGain(info.dmg));      // blocking builds Rage, more with the blockRage perk (SAN-84)
-            AddPosture(info.dmg * t.blockPostureFactor * w.postureMul * info.PostureScale * PressureMul(info.attacker), true, info);   // a string of guarded blows weighs more (Fighter.Flow.cs)
+            AddPosture(info.dmg * t.blockPostureFactor * w.postureMul * info.PostureScale * PressureMul(info.attacker) * (near ? ParryT.nearParryPosture : 1f), true, info);   // a string of guarded blows weighs more (Fighter.Flow.cs)
             NoteDefended();                                                // a guard opens the weapon's riposte (Fighter.Style.cs)
             TurnAfterBlock(info);                                          // a blow from behind turns the guard round (Fighter.Counter.cs)
             if (state == FState.Blockstun) BraceBlock(info);

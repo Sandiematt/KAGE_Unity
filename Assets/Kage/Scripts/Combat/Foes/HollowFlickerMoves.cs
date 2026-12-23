@@ -46,11 +46,11 @@ namespace Kage
 
         public HollowFlickerMoves(MoveSet family) : base(family)
         {
-            pair = Opening(new MoveDef("flicker.pair", "Split Second", 47), 11, 21)
-                .Key(32, Cross(.44f, .93f, -15f)).Key(47, Watch(), Ease.InOutQuad)
-                .Travel(35, 43, -.05f).Fx(4, 4, FxKind.Glint);
+            pair = Opening(new MoveDef("flicker.pair", "Split Second", 51), 15, 25)
+                .Key(36, Cross(.44f, .93f, -15f)).Key(51, Watch(), Ease.InOutQuad)
+                .Travel(39, 47, -.05f).Fx(4, 4, FxKind.Glint);
 
-            echo = Opening(new MoveDef("flicker.echo", "Third Echo", 70), 14, 24)
+            echo = Opening(new MoveDef("flicker.echo", "Third Echo", 70), 15, 25)
                 .Key(32, Coil(), Ease.InOutQuad).Key(40, Coil())
                 .Key(43, Up(.61f, 1.13f, 22f), Ease.OutExpo).Key(45, Up(.61f, 1.13f, 22f))
                 .Key(47, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(54, Up(.35f, 1.46f, 67f))
@@ -59,12 +59,12 @@ namespace Kage
                 .Hit(43, 47, Far, 4, HitLevel.Mid, new Vector2(.5f, 1.6f), stun: 14, hitstop: 3, shake: .05f, radius: .07f)
                 .Vector(StrikeVector.Upward).Fx(6, 6, FxKind.Glint).Fx(35, 35, FxKind.Glint).Fx(42, 47, FxKind.TrailBlade);
 
-            stab = new MoveDef("flicker.stab", "Pinprick", 25)
-                .Key(5, DrawBack()).Key(9, DrawBack())
-                .Key(11, Point(), Ease.OutExpo).Key(15, Point()).Key(25, Watch(), Ease.InOutQuad)
-                .Travel(7, 11, .25f).Travel(18, 24, -.11f)
-                .Hit(11, 15, Far, 6, HitLevel.High, new Vector2(1.1f, .2f), stun: 14, hitstop: 4, shake: .06f, radius: .07f)
-                .Vector(StrikeVector.Thrust).Fx(10, 15, FxKind.TrailBlade).Sword();
+            stab = new MoveDef("flicker.stab", "Pinprick", 29)
+                .Key(7, DrawBack()).Key(12, DrawBack())
+                .Key(15, Point(), Ease.OutExpo).Key(19, Point()).Key(29, Watch(), Ease.InOutQuad)
+                .Travel(10, 15, .25f).Travel(22, 28, -.11f)
+                .Hit(15, 19, Far, 6, HitLevel.High, new Vector2(1.1f, .2f), stun: 14, hitstop: 4, shake: .06f, radius: .07f)
+                .Vector(StrikeVector.Thrust).Fx(14, 19, FxKind.TrailBlade).Sword();
 
             // Forward S uses the same point from further out. The glint marks the extra wait.
             lunge = new MoveDef("flicker.lunge", "Needle Rush", 34)
@@ -75,20 +75,20 @@ namespace Kage
                 .Vector(StrikeVector.Thrust).Fx(7, 7, FxKind.Glint).Fx(11, 15, FxKind.AfterImage)
                 .Fx(14, 20, FxKind.TrailBlade).Sword();
 
-            low = new MoveDef("flicker.low", "Sever", 29)
-                .Key(8, Coil().HandF(-.23f, .74f).Blade(151f).HandN(.06f, .69f).BladeN(7f))
-                .Key(12, Slice(), Ease.OutExpo).Key(16, Slice()).Key(29, Watch(), Ease.InOutQuad)
-                .Travel(2, 12, .27f).Travel(13, 17, .08f).Travel(19, 27, -.42f)
-                .Hit(12, 16, Near, 5, HitLevel.Low, new Vector2(.5f, 2.6f), stun: 18, hitstop: 4, shake: .08f, knockdown: true, otg: true, radius: .07f)
-                .Vector(StrikeVector.Low).Fx(11, 16, FxKind.TrailBladeN).Sword();
+            low = new MoveDef("flicker.low", "Sever", 32)
+                .Key(10, Coil().HandF(-.23f, .74f).Blade(151f).HandN(.06f, .69f).BladeN(7f))
+                .Key(15, Slice(), Ease.OutExpo).Key(19, Slice()).Key(32, Watch(), Ease.InOutQuad)
+                .Travel(2, 15, .27f).Travel(16, 20, .08f).Travel(22, 30, -.42f)
+                .Hit(15, 19, Near, 5, HitLevel.Low, new Vector2(.5f, 2.6f), stun: 18, hitstop: 4, shake: .08f, knockdown: true, otg: true, radius: .07f)
+                .Vector(StrikeVector.Low).Fx(14, 19, FxKind.TrailBladeN).Sword();
 
-            kick = new MoveDef("flicker.kick", "Hollow Heel", 28)
-                .Key(8, Watch().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f)
+            kick = new MoveDef("flicker.kick", "Hollow Heel", 31)
+                .Key(10, Watch().Hip(0f, -.06f, 8f).Chest(8f).LegN(100f, -120f, 15f).FootF(-.2f, .13f)
                     .HandF(-.12f, .94f).Blade(174f).HandN(.22f, 1.12f).BladeN(46f))
-                .Key(12, Push(), Ease.OutExpo).Key(16, Push()).Key(28, Watch(), Ease.InOutQuad)
-                .Travel(1, 4, .19f).Travel(9, 12, .13f).Travel(18, 25, -.40f)
-                .Hit(12, 16, Boot, 4, HitLevel.Mid, new Vector2(3.4f, .5f), stun: 14, hitstop: 4, shake: .08f, radius: .11f)
-                .Vector(StrikeVector.Thrust).Fx(11, 16, FxKind.TrailFootN);
+                .Key(15, Push(), Ease.OutExpo).Key(19, Push()).Key(31, Watch(), Ease.InOutQuad)
+                .Travel(1, 5, .19f).Travel(11, 15, .13f).Travel(21, 28, -.40f)
+                .Hit(15, 19, Boot, 4, HitLevel.Mid, new Vector2(3.4f, .5f), stun: 14, hitstop: 4, shake: .08f, radius: .11f)
+                .Vector(StrikeVector.Thrust).Fx(14, 19, FxKind.TrailFootN);
 
             // Only the retreat evades. It hangs back for a beat, then steps into the point.
             step = new MoveDef("flicker.step", "Flicker Step", 45)
@@ -100,12 +100,12 @@ namespace Kage
                 .Hit(27, 32, Far, 6, HitLevel.Mid, new Vector2(.8f, .6f), stun: 18, hitstop: 4, shake: .08f, radius: .08f)
                 .Vector(StrikeVector.Thrust).Fx(26, 32, FxKind.TrailBlade).Sword();
 
-            rise = new MoveDef("flicker.rise", "Rising Splinter", 32)
-                .Key(8, Coil()).Key(11, Up(.61f, 1.13f, 22f), Ease.OutExpo).Key(13, Up(.61f, 1.13f, 22f))
-                .Key(16, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(32, Watch(), Ease.InOutQuad)
-                .Travel(8, 11, .37f).Travel(12, 15, .11f).Travel(16, 19, .22f).Travel(22, 30, -.66f)
-                .Hit(11, 16, Far, 8, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
-                .Vector(StrikeVector.Upward).Fx(10, 16, FxKind.TrailBlade).Sword();
+            rise = new MoveDef("flicker.rise", "Rising Splinter", 36)
+                .Key(11, Coil()).Key(15, Up(.61f, 1.13f, 22f), Ease.OutExpo).Key(17, Up(.61f, 1.13f, 22f))
+                .Key(20, Up(.35f, 1.46f, 67f), Ease.InCubic).Key(36, Watch(), Ease.InOutQuad)
+                .Travel(11, 15, .37f).Travel(16, 19, .11f).Travel(20, 23, .22f).Travel(26, 34, -.66f)
+                .Hit(15, 20, Far, 8, HitLevel.Mid, new Vector2(.5f, 5.2f), stun: 24, hitstop: 5, shake: .14f, launch: true, heavy: true, radius: .08f)
+                .Vector(StrikeVector.Upward).Fx(14, 20, FxKind.TrailBlade).Sword();
         }
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)

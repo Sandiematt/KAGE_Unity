@@ -20,6 +20,7 @@ namespace Kage
     /// damage and drags the foe in.</item>
     /// <item><b>Iwakudaki</b>, Earthbreaker (legendary): the war hammer's smash string splits the ground, and every smash shakes the floor,
     /// stunning the grounded foes near it.</item>
+    /// <item><b>Raikō no Tachi</b>, Thunder Poise: few and heavy cuts; a parry takes the most off a foe's guard, and one stroke breaks it.</item>
     /// <item><b>Mumei</b>, Plain Steel (the common starter): the katana set with no trait at all.</item>
     /// </list>
     /// Foe weapons have no style: they fight exactly as their family does.
@@ -85,6 +86,7 @@ namespace Kage
                 tempoPerHit = 0.06f, tempoMax = 0.36f, tempoHoldFrames = 50,
                 dashCancelOnHit = true,
                 postureMul = 0.75f,                                      // many light blows, each a little posture
+                parryTempo = 2, parryRelock = 3, parryPosture = 0.85f,   // a parry takes the beat up: two steps of momentum, and the next parry sooner
             });
 
             Add(new WeaponStyle
@@ -94,6 +96,7 @@ namespace Kage
                 armouredSwings = true,
                 guardCrushChip = 0.25f, guardCrushPush = 1.7f,
                 postureMul = 1.35f,
+                parryPosture = 1.15f, parryStagger = 6, parryPush = 0.7f,  // the parried foe stays under the blade, long enough for the Guillotine
             });
 
             Add(new WeaponStyle
@@ -102,6 +105,7 @@ namespace Kage
                 moveMul = 0.96f, footwork = Footwork.Water,
                 tipZone = 0.34f, tipDamage = 1.35f, tipKnockback = 1.45f,
                 innerZone = 0.3f, innerDamage = 0.8f,
+                parryPush = 1.6f,                                        // a parry sends the foe out to the point, where the sweet spot is
             });
 
             Add(new WeaponStyle
@@ -109,6 +113,7 @@ namespace Kage
                 weaponId = "nichirin", name = "Sun Wheel", summary = "Cross two cuts, then turn the blade through a full circle. A dash carries the point forward.",
                 footwork = Footwork.Sun,
                 buildMoves = spear => new NichirinMoves((SpearMoves)spear),
+                parryRelock = 4, parryStagger = 4,                       // the wheel keeps turning: parry, cut, and ready again
                 look = WeaponLook.Sun,
             });
 
@@ -126,6 +131,7 @@ namespace Kage
                 weaponId = "iwakudaki", name = "Earthbreaker", summary = "The slowest and the heaviest: a crushing three-blow hammer string and Meteor Sunder that split the ground and shake foes standing near.",
                 moveMul = 0.78f, dashMul = 0.8f, footwork = Footwork.Earth, heavyStep = true,
                 postureMul = 1.5f,
+                parryPosture = 1.3f, parryStagger = 10, parryPush = 0.6f,  // the heaviest parry: it opens the foe for the slowest blow
                 quakes = new[]
                 {
                     new QuakeMove { moveId = HammerMoves.SmashId, frame = HammerMoves.SmashImpact, ahead = 0.85f },
@@ -135,6 +141,14 @@ namespace Kage
                 buildMoves = cleaver => new HammerMoves((CleaverMoves)cleaver),
                 legendary = true,
                 look = WeaponLook.Earth,
+            });
+
+            Add(new WeaponStyle
+            {
+                // the family's cuts already carry the most posture of all (HitWindow.postureMul), so the style only sets the feet and the parry
+                weaponId = "raiko_no_tachi", name = "Thunder Poise", summary = "Few cuts, all of them heavy: wait, turn the blow aside, and break the guard with one stroke.",
+                moveMul = 0.94f, dashMul = 0.95f,
+                parryPosture = 1.25f, parryStagger = 8, parryPush = 0.9f,
             });
         }
 

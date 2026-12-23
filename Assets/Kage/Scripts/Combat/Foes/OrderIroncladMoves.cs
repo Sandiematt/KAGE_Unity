@@ -38,26 +38,26 @@ namespace Kage
 
         public OrderIroncladMoves(MoveSet family) : base(family)
         {
-            ram = new MoveDef("ironclad.ram", "Hammer Ram", 36)
+            ram = new MoveDef("ironclad.ram", "Hammer Ram", 37)
                 .Key(6, P().Hip(-0.05f, -0.16f, 4f).Chest(6f).Head(-2f).Feet(0.30f, -0.32f).HandF(-0.22f, 1.00f).Blade(12f).Grip())
-                .Key(11, P().Hip(-0.06f, -0.16f, 5f).Chest(8f).Head(-3f).Feet(0.30f, -0.32f).HandF(-0.26f, 0.98f).Blade(10f).Grip())
-                .Key(14, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(2f).Grip(), Ease.OutExpo)
-                .Key(20, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(1f).Grip())
-                .Key(36, Guard(), Ease.InOutQuad)
-                .Travel(3, 6, .38f).Travel(11, 14, .58f).Travel(23, 33, -.45f)
-                .Hit(14, 18, Hammer, 6, HitLevel.Mid, new Vector2(2.0f, 0.2f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f)
+                .Key(12, P().Hip(-0.06f, -0.16f, 5f).Chest(8f).Head(-3f).Feet(0.30f, -0.32f).HandF(-0.26f, 0.98f).Blade(10f).Grip())
+                .Key(15, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(2f).Grip(), Ease.OutExpo)
+                .Key(21, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(1f).Grip())
+                .Key(37, Guard(), Ease.InOutQuad)
+                .Travel(3, 6, .38f).Travel(12, 15, .58f).Travel(24, 34, -.45f)
+                .Hit(15, 19, Hammer, 6, HitLevel.Mid, new Vector2(2.0f, 0.2f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f)
                 .Vector(StrikeVector.Thrust).Segment(0.05f, 1f)
-                .Gust(14, new Vector2(8f, 0.5f), 0.14f)
-                .Fx(13, 18, FxKind.TrailBlade).Sword().Cancel(20);
+                .Gust(15, new Vector2(8f, 0.5f), 0.14f)
+                .Fx(14, 19, FxKind.TrailBlade).Sword().Cancel(21);
 
-            kick = new MoveDef("ironclad.kick", "Iron Boot", 38)
-                .Key(8, P().Hip(0.02f, -0.07f, 10f).Chest(8f).Head(-4f).LegN(98f, -118f, 10f).FootF(-0.16f, 0.13f).HandF(-0.02f, 1.26f).Blade(126f).Grip())
-                .Key(14, P().Hip(0.26f, 0.04f, 14f).Chest(16f).Head(-8f).LegN(96f, -2f, 10f).FootF(-0.12f, 0.13f).HandF(0.02f, 1.30f).Blade(124f).Grip(), Ease.OutExpo)
-                .Key(19, P().Hip(0.27f, 0.04f, 14f).Chest(16f).Head(-8f).LegN(107f, -2f, 14f).FootF(-0.12f, 0.13f).HandF(0.02f, 1.30f).Blade(122f).Grip())
-                .Key(38, Guard(), Ease.InOutQuad)
-                .Hit(14, 18, Boot, 5, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f, postureMul: 1.5f)
+            kick = new MoveDef("ironclad.kick", "Iron Boot", 39)
+                .Key(9, P().Hip(0.02f, -0.07f, 10f).Chest(8f).Head(-4f).LegN(98f, -118f, 10f).FootF(-0.16f, 0.13f).HandF(-0.02f, 1.26f).Blade(126f).Grip())
+                .Key(15, P().Hip(0.26f, 0.04f, 14f).Chest(16f).Head(-8f).LegN(96f, -2f, 10f).FootF(-0.12f, 0.13f).HandF(0.02f, 1.30f).Blade(124f).Grip(), Ease.OutExpo)
+                .Key(20, P().Hip(0.27f, 0.04f, 14f).Chest(16f).Head(-8f).LegN(107f, -2f, 14f).FootF(-0.12f, 0.13f).HandF(0.02f, 1.30f).Blade(122f).Grip())
+                .Key(39, Guard(), Ease.InOutQuad)
+                .Hit(15, 19, Boot, 5, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f, postureMul: 1.5f)
                 .Vector(StrikeVector.Thrust)
-                .Fx(13, 18, FxKind.TrailFootN);
+                .Fx(14, 19, FxKind.TrailFootN);
 
             overhead = new MoveDef("ironclad.overhead", "Falling Hammer", 62)
                 .Key(12, Raised(), Ease.OutQuad)

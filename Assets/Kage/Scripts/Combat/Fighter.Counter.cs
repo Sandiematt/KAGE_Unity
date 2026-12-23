@@ -157,7 +157,7 @@ namespace Kage
         {
             var t = ParryT;
             CounterHitsLanded++;
-            GameFeel.Hitstop(t.counterHitstopFrames);
+            GameFeel.Hitstop(info.w != null && !OldRules ? ImpactHold(info.w, info.crit, t.counterHitstopFrames) : t.counterHitstopFrames);     // the longest hold wins, so it has to include the blow's own
             if (PresentsCombat)
             {
                 Vector2 dir = ImpactDirection(info, facing);
