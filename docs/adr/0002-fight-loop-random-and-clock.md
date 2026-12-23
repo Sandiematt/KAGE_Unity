@@ -1,6 +1,6 @@
 # ADR-0002: Fight context, fight loop, seeded random source and fight clock
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-172, ADR-0015): the rage arts are removed, so nothing freezes the world (scale 0) at present. The world time scale is unchanged, and the perfect dodge still uses it.
 - Affects: SAN-61 (builds it), SAN-65, SAN-83, SAN-92, SAN-93, SAN-75, every fight-harness test
 
 ## Context

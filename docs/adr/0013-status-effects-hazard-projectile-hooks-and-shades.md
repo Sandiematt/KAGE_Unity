@@ -1,6 +1,6 @@
 # ADR-0013: Status effects, hazard and projectile hooks, and shades
 
-- Status: Accepted (2026-12-05)
+- Status: Accepted (2026-12-05). Amended 2026-12-22 (SAN-172): breaking a bind spends the whole Rage bar and staggers the binder; no rage art follows.
 - Affects: Akari's fight (docs/akari-fans-combat.md). Any later foe that poisons, binds, lays traps or leaves decoys.
 
 ## Context

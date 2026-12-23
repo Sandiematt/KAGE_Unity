@@ -1,6 +1,6 @@
 # ADR-0003: The combat event stream
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-172, ADR-0015): the `RageArt` event is gone with the rage arts. Its number, 10, stays unused, so the other events keep theirs.
 - Affects: SAN-61 (builds it), and every ticket that publishes or reads combat events: SAN-73, SAN-86, SAN-89, SAN-91, SAN-92, SAN-93, SAN-96, SAN-102, SAN-108, all fight-harness tests
 
 ## Context

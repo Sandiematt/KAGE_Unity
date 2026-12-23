@@ -1,6 +1,6 @@
 # ADR-0005: Character data
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-168, ADR-0015): `CanRageArt` is removed (SAN-172). A foe may name his own `moveSet`, `fightRange` and `evadeLimit` ([how](../foe-move-sets.md)). Kage and Act I's foes are drawn from sprite sets; their part sets still carry the skeleton and draw the menus and portraits.
 - Affects: SAN-66 (builds it), SAN-68, SAN-69, SAN-71, SAN-76, SAN-84, SAN-86, SAN-95, SAN-97 to SAN-107, SAN-110
 
 ## Context

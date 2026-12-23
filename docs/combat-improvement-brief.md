@@ -1,5 +1,7 @@
 # Brief: fix the combat system's weak spots and add attack patterns
 
+> **2026-12-23:** a record of its time. Since then the rage arts are removed (SAN-172), and Kage and Act I's foes are drawn from sprites, the foes with moves of their own (SAN-168, [ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)).
+
 You are working on KAGE, a Unity 2D weapon fighter, in `E:\PROJECTS\KAGE\kage_unity`. The combat core is deep (contact-matched
 parry, counters, weapon styles, rage arts, boss phases). Its weak spots are how foes choose and defend, missing combo limits, a few
 dominant player options, and boss kits that are costly to extend. Fix them in the phases below, in order. Stop after each phase and

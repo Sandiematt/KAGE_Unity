@@ -107,7 +107,7 @@ The weight's accent ends when the catch starts the reap, so attention moves to t
 
 The first pass gave each sub-boss hairlines, glints and a few sparks. That left the four fights reading alike and thin next to Act I. This pass gives each of them a **signature set-piece family drawn from their plot**. They fire on their specials, heavy contacts and phase entries. Frequent light hits stay small.
 
-The families are chosen to share nothing with Act I. Act I owns lightning (Garan blue-white, Shiden purple-black, Raikon's lineage), ink and calligraphy seals (Kuroe), and water, droplets, ripples and sinking mist (Hisame). So none of the new pieces use a jagged bolt, a brush stroke or splat, a kanji seal, a droplet, a ripple or a mist puff. Sayo's floor ripple and low mist curls (water and mist, Hisame's) are replaced by kasumi bands.
+The families are chosen to share nothing with Act I. Act I owned these when this was written (its four sub-bosses have shown no effects of their own since SAN-173; Raikon still has his): lightning (Garan blue-white, Shiden purple-black, Raikon's lineage), ink and calligraphy seals (Kuroe), and water, droplets, ripples and sinking mist (Hisame). So none of the new pieces use a jagged bolt, a brush stroke or splat, a kanji seal, a droplet, a ripple or a mist puff. Sayo's floor ripple and low mist curls (water and mist, Hisame's) are replaced by kasumi bands.
 
 | | Tsugumi: sealed glass | Sayo: the screen haze | Utsushi: the stolen role | Kasane: the ledger |
 |---|---|---|---|---|

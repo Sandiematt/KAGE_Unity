@@ -1,5 +1,7 @@
 # KAGE — The Last Betrayal: JS → Unity Migration Plan (v3)
 
+> **2026-12-23:** a record of its time. Since then the rage arts are removed (SAN-172), and Kage and Act I's foes are drawn from sprites, the foes with moves of their own (SAN-168, [ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)).
+
 | | |
 |---|---|
 | **Date** | 2026-11-17 |

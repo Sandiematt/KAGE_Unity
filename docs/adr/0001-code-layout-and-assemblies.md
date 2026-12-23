@@ -1,6 +1,6 @@
 # ADR-0001: Code layout, assemblies and the Fighter file map
 
-- Status: Accepted (2026-11-17, SAN-111)
+- Status: Accepted (2026-11-17, SAN-111). Amended 2026-12-22 (SAN-168, ADR-0015): sprite fighters live in `Scripts/Sprites/`, a foe's own moves in `Combat/Foes/` and Kage's ink in `VFX/Ink/`. The rage arts are gone, and with them `Fighter.RageArt*.cs`, `Combat/RageArts/`, the HUD's cut-in and Rage-ready pill, and the Armory's rage art box; what this record says of them is history.
 - Affects: every ticket; first written by SAN-61, SAN-62, SAN-63, SAN-64
 
 ## Context
