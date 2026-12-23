@@ -72,6 +72,7 @@ Garan is the second one: `GaranMoves.cs`. His cleaver hangs on his back for his 
 Hisame is the third: `HisameMoves.cs`. She lives by stepping out of the way, so she has rules of her own:
 
 - **`CharacterDef.evadeLimit`** caps the evasions in a row (a back step, a roll, an ability that starts untouchable). At the limit the AI guards instead, until it has struck or been hit. 0, everybody else's, is no limit.
+- **`CharacterDef.oneButtonGuard`** is how often he answers one button pressed over and over: after four blows in a row from the same button (`AiTuning.oneButton*`) he meets the next string with his guard up, or with `FoeMoves.OneButtonAnswer` if a stance of his own turns it back (the Ironclad's Iron Wall). A player who mixes his blows gets exactly the same fight without it. 0, the default, is off.
 - **An evasion of his own.** `roll` and `backflip` are fields of the set: build them after the base constructor has shared the family's. Keep the ids `roll` and `backflip`. `HisameMoveSetTests` measures how long each evasion leaves her open.
 - **A cast after a blow.** With more strikes in the clip than hit windows in the move, the last window covers all the strikes that are left, so a cast later in the move is no longer on its own strike. Give the swing that throws a small blow (Parting Fan).
 - **A dive.** `Air(endsOnLanding: false)` plays the rest of the drawing on the floor instead of cutting to the landing.

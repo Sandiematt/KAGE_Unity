@@ -25,6 +25,7 @@ namespace Kage
             d.family = WeaponFamilies.Cleaver;
             d.moveSet = family => new OrderIroncladMoves(family);
             d.flags |= CharacterFlags.Armour;
+            d.oneButtonGuard = 0.6f;
             d.mass = 2f;
             d.abilities = new List<string> { SunderId };
             RegisterAbilities();

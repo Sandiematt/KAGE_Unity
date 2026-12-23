@@ -32,6 +32,8 @@ namespace Kage
         public float fightRange;
         /// <summary>Evasions in a row before it has to strike (<see cref="CharacterDef.evadeLimit"/>); 0 = no limit.</summary>
         public int evadeLimit;
+        /// <summary>How often it meets one button pressed over and over with its guard (<see cref="CharacterDef.oneButtonGuard"/>); 0 = never.</summary>
+        public float oneButtonGuard;
 
         // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
         public float Level => Scaled ? Mathf.Max(0f, level + skill + Mode.levelOffset) : Mathf.Clamp01(level + skill);
@@ -53,6 +55,7 @@ namespace Kage
             runInBeyond = def.runInBeyond;
             fightRange = def.fightRange;
             evadeLimit = def.evadeLimit;
+            oneButtonGuard = def.oneButtonGuard;
             _characterParryRate = def.parryRate;
             parryRate = _characterParryRate > 0f ? _characterParryRate : profile?.parryRate ?? 0f;
             UseStyle(FoeStyles.For(def.id, chapter)); // the character's foe style, if it has one (ADR-0012); Act II road foes get theirs
@@ -137,6 +140,8 @@ namespace Kage
 
             // the style's timed answer to a blow it read: the parry press, a guard or the back step, on the blow's own timing
             if (!passive && !waiting) StyleDefend(self, opp, dist);
+
+            if (!passive && !waiting) MeetOneButton(self, dist);
 
             // a reaction ability (Raikon's Iron Guard vs spam, Sky-Splitter vs a jump) answers the moment its situation holds
             if (!passive && !waiting && !self.Busy && _guardFrames <= 0)
@@ -357,7 +362,9 @@ namespace Kage
 
         void Punish(Fighter self, float dist)
         {
-            if (R() > PunishChance()) return;
+            bool read = _meetsOneButton;
+            _meetsOneButton = false;
+            if (R() > PunishChance() && !read) return;      // one button it has read: the opening after the string is always taken
             QuickAttack(self, dist);
         }
 

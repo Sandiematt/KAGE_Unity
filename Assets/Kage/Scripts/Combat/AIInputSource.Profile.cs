@@ -148,6 +148,7 @@ namespace Kage
         void WatchOpponent(Fighter opp)
         {
             _polls++;
+            if (opp.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.Down) _sameButton = 0;      // a string cut short says nothing
             if (!opp.IsAttacking || opp.move == null) { _seenMove = null; _window = null; _seenMoveFrame = -1; return; }
             bool fresh = opp.move != _seenMove || opp.moveFrame < _seenMoveFrame;
             if (fresh || _seenTarget != opp) _attackSeenAt = _polls;
@@ -155,6 +156,7 @@ namespace Kage
             _seenMove = opp.move;
             _seenMoveFrame = opp.moveFrame;
             if (!fresh || opp.move.hits.Count == 0) return;
+            WatchButton(opp, opp.move);
             _seen.Add((opp.move.id, _polls));
             while (_seen.Count > Mathf.Max(1, T.readHistory)) _seen.RemoveAt(0);
         }

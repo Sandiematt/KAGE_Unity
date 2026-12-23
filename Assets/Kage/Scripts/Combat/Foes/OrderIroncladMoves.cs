@@ -45,7 +45,7 @@ namespace Kage
                 .Key(20, P().Hip(0.12f, -0.20f, -8f).Chest(-22f).Head(12f).Feet(0.44f, -0.34f).HandF(0.21f, 0.78f).Blade(1f).Grip())
                 .Key(36, Guard(), Ease.InOutQuad)
                 .Travel(3, 6, .38f).Travel(11, 14, .58f).Travel(23, 33, -.45f)
-                .Hit(14, 18, Hammer, 9, HitLevel.Mid, new Vector2(2.0f, 0.2f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f)
+                .Hit(14, 18, Hammer, 6, HitLevel.Mid, new Vector2(2.0f, 0.2f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f)
                 .Vector(StrikeVector.Thrust).Segment(0.05f, 1f)
                 .Gust(14, new Vector2(8f, 0.5f), 0.14f)
                 .Fx(13, 18, FxKind.TrailBlade).Sword().Cancel(20);
@@ -55,7 +55,7 @@ namespace Kage
                 .Key(14, P().Hip(0.26f, 0.04f, 14f).Chest(16f).Head(-8f).LegN(96f, -2f, 10f).FootF(-0.12f, 0.13f).HandF(0.02f, 1.30f).Blade(124f).Grip(), Ease.OutExpo)
                 .Key(19, P().Hip(0.27f, 0.04f, 14f).Chest(16f).Head(-8f).LegN(107f, -2f, 14f).FootF(-0.12f, 0.13f).HandF(0.02f, 1.30f).Blade(122f).Grip())
                 .Key(38, Guard(), Ease.InOutQuad)
-                .Hit(14, 18, Boot, 8, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f, postureMul: 1.5f)
+                .Hit(14, 18, Boot, 5, HitLevel.Mid, new Vector2(3.4f, 0.5f), stun: 20, hitstop: 7, shake: 0.14f, radius: 0.10f, postureMul: 1.5f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(13, 18, FxKind.TrailFootN);
 
@@ -68,7 +68,7 @@ namespace Kage
                 .Key(62, Guard(), Ease.InOutQuad)
                 .Travel(2, 7, .25f)
                 .Armour(10, 33)
-                .Hit(29, 33, Hammer, 22, HitLevel.Overhead, new Vector2(1.2f, -3.4f), stun: 32, hitstop: 12, shake: 0.52f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.65f)
+                .Hit(29, 33, Hammer, 15, HitLevel.Overhead, new Vector2(1.2f, -3.4f), stun: 32, hitstop: 12, shake: 0.52f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.65f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Gust(29, new Vector2(5.5f, -11.5f), 0.20f)
                 .Fx(26, 34, FxKind.TrailBlade).Fx(31, 31, FxKind.Dust).Sword();
@@ -83,7 +83,7 @@ namespace Kage
                 .Key(58, Guard(), Ease.InOutQuad)
                 .Travel(20, 26, .30f).Travel(45, 54, -.25f)
                 .Armour(10, 30)
-                .Hit(26, 30, Hammer, 16, HitLevel.Mid, new Vector2(3.2f, 1.4f), stun: 28, hitstop: 10, shake: 0.38f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.45f)
+                .Hit(26, 30, Hammer, 10, HitLevel.Mid, new Vector2(3.2f, 1.4f), stun: 28, hitstop: 10, shake: 0.38f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.45f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
                 .Gust(26, new Vector2(11f, -2f), 0.18f)
                 .Fx(23, 31, FxKind.TrailBlade).Fx(20, 20, FxKind.Dust).Sword();
@@ -97,7 +97,7 @@ namespace Kage
                 .Key(56, Guard(), Ease.InOutQuad)
                 .Travel(3, 10, .38f).Travel(12, 19, .25f).Travel(40, 52, -.30f)
                 .Armour(12, 24)
-                .Hit(20, 24, Hammer, 15, HitLevel.Mid, new Vector2(4.2f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
+                .Hit(20, 24, Hammer, 10, HitLevel.Mid, new Vector2(4.2f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
                 .Gust(20, new Vector2(12f, 1f), 0.18f)
                 .Fx(18, 25, FxKind.TrailBlade).Fx(12, 12, FxKind.Dust).Sword();
@@ -111,7 +111,7 @@ namespace Kage
                 .Key(46, Guard(), Ease.InOutQuad)
                 .Travel(13, 18, .58f).Travel(32, 41, -.40f)
                 .Armour(8, 20)
-                .Hit(16, 21, Hammer, 14, HitLevel.Mid, new Vector2(2.4f, 5.2f), stun: 26, hitstop: 10, shake: 0.34f, launch: true, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.45f)
+                .Hit(16, 21, Hammer, 9, HitLevel.Mid, new Vector2(2.4f, 5.2f), stun: 26, hitstop: 10, shake: 0.34f, launch: true, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.45f)
                 .Vector(StrikeVector.Upward).Segment(0.05f, 1f)
                 .Gust(16, new Vector2(6f, 9f), 0.18f)
                 .Fx(14, 21, FxKind.TrailBlade).Fx(14, 14, FxKind.Dust).Sword();
@@ -144,7 +144,7 @@ namespace Kage
             .Key(42, Buried())
             .Key(58, Guard(), Ease.InOutQuad)
             .Travel(2, 7, .30f)
-            .Hit(28, 33, Hammer, 15, HitLevel.Overhead, new Vector2(2.4f, -2.4f), stun: 30, hitstop: 10, shake: 0.38f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 2.2f)
+            .Hit(28, 33, Hammer, 11, HitLevel.Overhead, new Vector2(2.4f, -2.4f), stun: 30, hitstop: 10, shake: 0.38f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 2.2f)
             .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
             .Armour(6, 30)
             .Gust(28, new Vector2(10.5f, -7.5f), 0.18f)
@@ -167,6 +167,9 @@ namespace Kage
         }
 
         public override IEnumerable<MoveDef> Own => new[] { ram, kick, overhead, swing, spin, rise, wall };
+
+        /// <summary>The Iron Wall: it takes the first cut of the string and swings back.</summary>
+        internal override PatternStep? OneButtonAnswer => new PatternStep(Btn.S, -1);
 
         internal override AttackPattern[] Book(AiTuning t) => new[]
         {

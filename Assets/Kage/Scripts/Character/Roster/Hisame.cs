@@ -25,6 +25,7 @@ namespace Kage
             d.partSet = Id;
             d.family = WeaponFamilies.Twin;
             d.moveSet = HisameMoves.Build;
+            d.oneButtonGuard = 0.6f;
             d.evadeLimit = 1;              // one hop, dodge or Kocho, then she has to strike or stand
             d.mass = 0.85f;                // slight (JS build w 8.8 at scale 0.95): knockback carries her further than Kage
             d.postureMax = 80f / Poise;    // a sub-boss's 80 (Kuroe, Garan), filled 1.15 times as fast: 70

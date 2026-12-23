@@ -82,7 +82,7 @@ namespace Kage
                 .Key(17, Fallen(), Ease.InCubic).Key(24, Fallen())
                 .Key(40, Rest(), Ease.InOutQuad)
                 .Travel(3, 13, .44f).Travel(25, 35, -.40f)
-                .Hit(13, 17, Near, 4, HitLevel.Mid, new Vector2(1.3f, 0.2f), stun: 18, hitstop: 5, shake: 0.09f, radius: 0.09f)
+                .Hit(13, 17, Near, 5, HitLevel.Mid, new Vector2(1.3f, 0.2f), stun: 18, hitstop: 5, shake: 0.09f, radius: 0.09f)
                 .Vector(StrikeVector.Mid)
                 .Fx(12, 18, FxKind.TrailBladeN).Sword().Cancel(18);
 
@@ -92,7 +92,7 @@ namespace Kage
                 .Key(17, LeafEnd(), Ease.InCubic).Key(24, LeafEnd())
                 .Key(40, Rest(), Ease.InOutQuad)
                 .Travel(7, 13, .24f).Travel(26, 36, -.24f)
-                .Hit(13, 17, Near, 4, HitLevel.Mid, new Vector2(1.8f, 0.3f), stun: 19, hitstop: 5, shake: 0.10f, radius: 0.09f)
+                .Hit(13, 17, Near, 5, HitLevel.Mid, new Vector2(1.8f, 0.3f), stun: 19, hitstop: 5, shake: 0.10f, radius: 0.09f)
                 .Vector(StrikeVector.Mid)
                 .Fx(12, 18, FxKind.TrailBladeN).Sword().Cancel(18);
 
@@ -134,9 +134,9 @@ namespace Kage
                 .Key(38, Lean(0.08f, -0.20f, -20f).HandN(0.64f, 1.06f).BladeN(-12f).HandF(-0.40f, 1.08f).Blade(150f))
                 .Key(58, Rest(), Ease.InOutQuad)
                 .Travel(6, 13, .30f).Travel(20, 27, .26f).Travel(40, 52, -.26f)
-                .Hit(13, 16, Far, 4, HitLevel.High, new Vector2(0.6f, 0f), stun: 20, hitstop: 4, shake: 0.08f, radius: 0.10f)
+                .Hit(13, 16, Far, 5, HitLevel.High, new Vector2(0.6f, 0f), stun: 20, hitstop: 4, shake: 0.08f, radius: 0.10f)
                 .Vector(StrikeVector.Mid)
-                .Hit(27, 31, Near, 5, HitLevel.Mid, new Vector2(3.0f, 0.8f), stun: 22, hitstop: 7, shake: 0.16f, heavy: true, radius: 0.10f)
+                .Hit(27, 31, Near, 6, HitLevel.Mid, new Vector2(3.0f, 0.8f), stun: 22, hitstop: 7, shake: 0.16f, heavy: true, radius: 0.10f)
                 .Vector(StrikeVector.Mid)
                 .Fx(12, 17, FxKind.TrailBlade).Fx(26, 32, FxKind.TrailBladeN).Sword();
 

@@ -28,6 +28,12 @@ namespace Kage
         /// <summary>A boss's strings in a phase of his (0 = the first). By default he plays the same ones in every phase.</summary>
         internal virtual AttackPattern[] Book(AiTuning tuning, int phase) => Book(tuning);
 
+        /// <summary>
+        /// The button he answers one button pressed over and over with (<see cref="CharacterDef.oneButtonGuard"/>), for a foe with a stance of his
+        /// own that turns such a string back. Null: he raises his guard.
+        /// </summary>
+        internal virtual PatternStep? OneButtonAnswer => null;
+
         public sealed override IEnumerable<MoveDef> All =>
             Own.Concat(new[] { throwGrab, throwWhiff, roll, backflip, getUp, getUpFront }).Distinct();
     }

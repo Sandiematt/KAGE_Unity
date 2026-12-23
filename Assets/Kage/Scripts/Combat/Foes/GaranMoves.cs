@@ -65,9 +65,9 @@ namespace Kage
                 .Key(36, Fists().Hip(0.08f, -0.06f, -2f).Chest(8f).Head(-6f).HandF(0.40f, 1.58f).HandN(0.14f, 1.10f, 20f), Ease.InCubic)
                 .Key(52, Guard(), Ease.InOutQuad)
                 .Travel(8, 12, .10f).Travel(27, 32, .16f).Travel(40, 48, -.16f)
-                .Hit(12, 16, RightFist, 9, HitLevel.Mid, new Vector2(1.0f, 0f), stun: 22, hitstop: 6, shake: 0.14f, radius: 0.12f)
+                .Hit(12, 16, RightFist, 7, HitLevel.Mid, new Vector2(1.0f, 0f), stun: 22, hitstop: 6, shake: 0.14f, radius: 0.12f)
                 .Vector(StrikeVector.Thrust)
-                .Hit(32, 36, LeftFist, 11, HitLevel.Mid, new Vector2(1.6f, 3.6f), stun: 24, hitstop: 8, shake: 0.24f, launch: true, heavy: true, radius: 0.13f)
+                .Hit(32, 36, LeftFist, 7, HitLevel.Mid, new Vector2(1.6f, 3.6f), stun: 24, hitstop: 8, shake: 0.24f, launch: true, heavy: true, radius: 0.13f)
                 .Vector(StrikeVector.Upward)
                 .Fx(11, 17, FxKind.TrailFist).Fx(31, 36, FxKind.TrailFist).Fx(30, 30, FxKind.Dust).Cancel(40);
 
@@ -78,7 +78,7 @@ namespace Kage
                 .Key(17, Fists().Hip(0.26f, 0f, 14f).Chest(16f).Head(-8f).LegN(96f, -2f, 14f).FootF(-0.08f, 0.13f))
                 .Key(38, Guard(), Ease.InOutQuad)
                 .Travel(5, 12, .38f).Travel(20, 32, -.36f)
-                .Hit(13, 17, Foot, 9, HitLevel.Mid, new Vector2(4.6f, 0.6f), stun: 22, hitstop: 7, shake: 0.18f, radius: 0.12f, postureMul: 1.5f)
+                .Hit(13, 17, Foot, 6, HitLevel.Mid, new Vector2(4.6f, 0.6f), stun: 22, hitstop: 7, shake: 0.18f, radius: 0.12f, postureMul: 1.5f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(12, 17, FxKind.TrailFootN).Cancel(20);
 
@@ -106,7 +106,7 @@ namespace Kage
                 .Key(66, Guard(), Ease.InOutQuad)
                 .Travel(6, 14, .18f).Travel(46, 60, -.20f)
                 .Armour(10, 32)
-                .Hit(28, 32, Cleaver, 22, HitLevel.Overhead, new Vector2(1.8f, -3.0f), stun: 32, hitstop: 12, shake: 0.50f, knockdown: true, heavy: true, otg: true, radius: 0.11f, postureMul: 1.6f)
+                .Hit(28, 32, Cleaver, 15, HitLevel.Overhead, new Vector2(1.8f, -3.0f), stun: 32, hitstop: 12, shake: 0.50f, knockdown: true, heavy: true, otg: true, radius: 0.11f, postureMul: 1.6f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Gust(28, new Vector2(5.5f, -11f), 0.20f)
                 .Fx(26, 33, FxKind.TrailBlade).Fx(30, 30, FxKind.Dust).Sword();
@@ -123,7 +123,7 @@ namespace Kage
                 .Key(48, Guard(), Ease.InOutQuad)
                 .Travel(6, 16, .52f)
                 .Armour(9, 20)
-                .Hit(16, 20, Cleaver, 14, HitLevel.Mid, new Vector2(2.4f, 0.2f), stun: 24, hitstop: 8, shake: 0.22f, heavy: true, radius: 0.10f)
+                .Hit(16, 20, Cleaver, 9, HitLevel.Mid, new Vector2(2.4f, 0.2f), stun: 24, hitstop: 8, shake: 0.22f, heavy: true, radius: 0.10f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
                 .Gust(16, new Vector2(9.5f, -5f), 0.16f)
                 .Fx(14, 21, FxKind.TrailBlade).Fx(12, 12, FxKind.Dust).Sword();
@@ -140,7 +140,7 @@ namespace Kage
                 .Key(54, Guard(), Ease.InOutQuad)
                 .Travel(8, 18, .16f).Travel(34, 46, -.16f)
                 .Armour(10, 23)
-                .Hit(18, 23, Cleaver, 14, HitLevel.Mid, new Vector2(4.6f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
+                .Hit(18, 23, Cleaver, 9, HitLevel.Mid, new Vector2(4.6f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
                 .Gust(18, new Vector2(12f, 1f), 0.18f)
                 .Fx(16, 24, FxKind.TrailBlade).Fx(14, 14, FxKind.Dust).Sword();
@@ -156,7 +156,7 @@ namespace Kage
                 .Key(37, Reach(), Ease.InOutQuad)
                 .Key(46, Guard(), Ease.InOutQuad)
                 .Travel(8, 16, .42f).Travel(28, 40, -.10f)
-                .Hit(15, 19, Cleaver, 9, HitLevel.Low, new Vector2(1.6f, 0.4f), stun: 24, hitstop: 7, shake: 0.20f, knockdown: true, heavy: true, radius: 0.10f)
+                .Hit(15, 19, Cleaver, 6, HitLevel.Low, new Vector2(1.6f, 0.4f), stun: 24, hitstop: 7, shake: 0.20f, knockdown: true, heavy: true, radius: 0.10f)
                 .Vector(StrikeVector.Low).Segment(0.05f, 1f)
                 .Gust(15, new Vector2(9f, -2.5f), 0.15f)
                 .Fx(14, 20, FxKind.TrailBlade).Sword();
@@ -195,9 +195,9 @@ namespace Kage
                 .Key(82, Guard(), Ease.InOutQuad)
                 .Travel(8, 17, .16f).Travel(34, 44, .18f).Travel(62, 76, -.28f)
                 .Armour(9, 50)
-                .Hit(17, 22, Cleaver, 10, HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.28f, heavy: true, radius: 0.11f, postureMul: 1.3f)
+                .Hit(17, 22, Cleaver, 6, HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.28f, heavy: true, radius: 0.11f, postureMul: 1.3f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
-                .Hit(46, 50, Cleaver, 16, HitLevel.Overhead, new Vector2(2.0f, -2.6f), stun: 32, hitstop: 12, shake: 0.48f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.5f)
+                .Hit(46, 50, Cleaver, 10, HitLevel.Overhead, new Vector2(2.0f, -2.6f), stun: 32, hitstop: 12, shake: 0.48f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.5f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Gust(17, new Vector2(12f, 1f), 0.18f).Gust(46, new Vector2(5.5f, -11f), 0.20f)
                 .Fx(15, 23, FxKind.TrailBlade).Fx(44, 51, FxKind.TrailBlade).Fx(48, 48, FxKind.Dust).Sword();
@@ -280,7 +280,7 @@ namespace Kage
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
         static readonly AiTuning.PatternBand Karate = new(3f, 1.3f, 55), Legs = new(2.5f, 1.35f, 70), Fall = new(2f, 1.45f, 110), Hew = new(2f, 1.45f, 95),
             Gate = new(2f, 1.3f, 100, 0.1f), WakeCut = new(0.8f, 2f, 90),
-            Storm = new(3f, 1.45f, 90), FistHew = new(3f, 1.3f, 70), LegArc = new(2f, 1.35f, 90), LegsOn = new(1f, 1.35f, 120),
+            Storm = new(2.5f, 1.45f, 130), FistHew = new(3f, 1.3f, 85), LegArc = new(2f, 1.35f, 110), LegsOn = new(1f, 1.35f, 120),
             LowHigh = new(2f, 1.45f, 110, 0.1f), Arc = new(2.5f, 1.45f, 80);
     }
 }

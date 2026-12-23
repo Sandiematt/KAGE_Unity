@@ -24,6 +24,7 @@ namespace Kage
             d.moveSet = GaranMoves.Build;
             d.weaponId = "onikiri";
             d.bladeLength = SubBossBlades.GreatswordLength;
+            d.oneButtonGuard = 1f;      // the sword button alone used to floor him again and again
             d.mass = 1.8f;              // the heavy brawler (JS build w 14 at scale 1.18): knockback moves him about half as far as Kage
             d.postureMax = 80f;         // a sub-boss's, as Kuroe's (a regular foe 60, Raikon 100)
             d.colors = new FighterColors(GaranPalette.Storm, GaranPalette.Horn, GaranPalette.LacquerDeep);

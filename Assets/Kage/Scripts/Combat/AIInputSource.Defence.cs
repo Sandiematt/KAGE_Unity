@@ -103,6 +103,67 @@ namespace Kage
             else if (m.hits.Count > 0 || m.HasProjectile) _evasions = 0;
         }
 
+        // ---- one button over and over (CharacterDef.oneButtonGuard); nothing here runs or rolls for a fighter without it ----
+        MoveDef _lastBlow;
+        Btn _lastButton;
+        int _sameButton, _lastBlowAt, _nextMeet;
+        bool _meetsOneButton;       // the guard up now, or last up, was raised for it
+
+        /// <summary>
+        /// Its opponent's last <see cref="AiTuning.oneButtonBlows"/> blows, none longer than <see cref="AiTuning.oneButtonGap"/> after the one before,
+        /// all came from the same button. A string that was cut short starts the count again.
+        /// </summary>
+        public bool ReadsOneButton => oneButtonGuard > 0f && _sameButton >= T.oneButtonBlows && _polls - _lastBlowAt <= T.oneButtonGap;
+
+        /// <summary>Counts a blow the opponent has just started.</summary>
+        void WatchButton(Fighter opp, MoveDef m)
+        {
+            if (oneButtonGuard <= 0f) return;
+            bool follows = _polls - _lastBlowAt <= T.oneButtonGap;
+            var button = ButtonOf(opp, follows ? _lastBlow : null, m);
+            _sameButton = button == Btn.None ? 0 : follows && button == _lastButton ? _sameButton + 1 : 1;
+            _lastBlow = m;
+            _lastButton = button;
+            _lastBlowAt = _polls;
+        }
+
+        /// <summary>The button a blow comes from, which anyone who knows the weapon can tell: the next link of the string it follows, else a string's first blow.</summary>
+        static Btn ButtonOf(Fighter opp, MoveDef from, MoveDef m)
+        {
+            if (from != null) foreach (var link in from.chain) if (link.Value == m) return link.Key;
+            foreach (var button in new[] { Btn.P, Btn.K, Btn.S })
+                for (int fwd = -1; fwd <= 1; fwd++)
+                    for (int dy = -1; dy <= 1; dy++)
+                        if (opp.moves.Select(button, fwd, dy, !opp.Grounded, opp) == m) return button;
+            return Btn.None;
+        }
+
+        /// <summary>
+        /// Raises its guard (or takes its own stance, <see cref="FoeMoves.OneButtonAnswer"/>) before the next string of a player it has read, once 
+        /// every <see cref="AiTuning.oneButtonRest"/> frames at most.
+        /// </summary>
+        void MeetOneButton(Fighter self, float dist)
+        {
+            if (!ReadsOneButton || !Profiled || self.Busy || !self.Grounded || _guardFrames > 0 || _polls < _nextMeet ||
+                dist > T.oneButtonReach || self.PostureFill >= T.patternPosture) return;
+            _nextMeet = _polls + T.oneButtonRest;
+            _meetsOneButton = false;
+            if (R() >= oneButtonGuard) return;
+            DropPattern();
+            _plan.Clear();
+            _curLeft = 0;
+            if (self.moves is FoeMoves { OneButtonAnswer: { } answer })
+            {
+                _comboLeft = 0;
+                Enqueue(2, answer.forward, answer.vertical, answer.button);
+            }
+            else
+            {
+                HoldStance(T.holdGuardMax);
+                _meetsOneButton = true;
+            }
+        }
+
         void Evade(Fighter self, Fighter opp, bool style = false)
         {
             if (!MayEvade) return;

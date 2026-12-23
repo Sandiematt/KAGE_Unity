@@ -131,6 +131,11 @@ namespace Kage
         /// after that it guards instead. 0 (the default) = no limit.
         /// </summary>
         public int evadeLimit;
+        /// <summary>
+        /// 0..1: how often the AI meets a player who presses one button over and over with its guard already up, and answers when his string is spent
+        /// (<see cref="AIInputSource.ReadsOneButton"/>). A player who mixes his blows never sees it. 0 (the default) = it doesn't notice.
+        /// </summary>
+        public float oneButtonGuard;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>
         public List<string> abilities = new();
         /// <summary>BossDef id when the character has phases (ADR-0008); else null.</summary>

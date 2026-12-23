@@ -39,6 +39,11 @@ namespace Kage
         public int mashWindowFrames = 240, normalPlay = 6, mashing = 9, recentKept = 8;
         public int guardLead = 10, dodgeLead = 6;
 
+        // One button over and over (CharacterDef.oneButtonGuard): blows in a row from one button, the longest wait between two of them, how close he
+        // has to be, and the frames before the guard may go up for it again.
+        public int oneButtonBlows = 4, oneButtonGap = 75, oneButtonRest = 50;
+        public float oneButtonReach = 1.9f;
+
         public bool attackPatterns = true;
         public float patternPosture = 0.8f, cornerWeight = 2f, postureWeight = 2f, guardReadWeight = 1.8f;
         public int trapWait = 4, resetWait = 9, throwWait = 6, overheadTell = 14, patternTimeout = 100;

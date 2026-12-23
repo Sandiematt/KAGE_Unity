@@ -52,14 +52,14 @@ namespace Kage
         {
             id = Kage.Garan.Id, rank = 2,
             groundSpeed = 1.36f, runInBeyond = 3.0f, skill = 0f,
-            moveRate1 = 1.03f, moveRate2 = 1.07f, damage1 = 1.0f, damage2 = 1.06f, cooldown1 = 1.0f, cooldown2 = 0.9f, phase2Speed = 1.08f,
+            moveRate1 = 1.03f, moveRate2 = 1.05f, damage1 = 1.0f, damage2 = 1.07f, cooldown1 = 1.0f, cooldown2 = 0.9f, phase2Speed = 1.08f,
         };
 
         public static readonly SubBossTier Hisame = new()
         {
             id = Kage.Hisame.Id, rank = 3,
             groundSpeed = 1.3f, runInBeyond = 2.6f, skill = 0.04f,
-            moveRate1 = 1.07f, moveRate2 = 1.11f, damage1 = 1.2f, damage2 = 1.26f, cooldown1 = 0.9f, cooldown2 = 0.8f, phase2Speed = 1.1f,
+            moveRate1 = 1.07f, moveRate2 = 1.11f, damage1 = 1.26f, damage2 = 1.32f, cooldown1 = 0.9f, cooldown2 = 0.8f, phase2Speed = 1.1f,
         };
 
         public static readonly SubBossTier Shiden = new()
