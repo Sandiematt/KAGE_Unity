@@ -16,7 +16,8 @@ namespace Kage
     /// <item><b>Vanguard Raijin Arc</b> (<c>shiden.raijinLance</c>, Phase 2): as Raikon's closest disciple, Shiden raises the Vanguard Yari
     /// in an armoured lightning call and slashes out a ground-skimming wave (an apprentice Raijin Arc).</item>
     /// </list>
-    /// His cues only sound; his shock and wave show plain shapes (SAN-173).
+    /// Timed and measured from his drawings (SAN-186); the poses they share with his normal moves are in <see cref="ShidenMoves"/>. The brace and the
+    /// counter-guard are reactions (<see cref="AbilityDef.reactive"/>): one answers a run-in, the other a blow. His cues only sound; his shock and wave show plain shapes (SAN-173).
     /// </summary>
     public static class ShidenAbilities
     {
@@ -52,7 +53,7 @@ namespace Kage
         // His clip shows the brace from its third drawing on (frame 18), and lifts it after ten more of them.
         const int BraceSet = 18;
         /// <summary>Metres: nearer than this a running Kage is on him before the spear is set.</summary>
-        static readonly Vector2 BraceRange = new(2.3f, 4.6f);
+        static readonly Vector2 BraceRange = new(1.9f, 4.6f);
         const int BraceThrustFrom = 12, BraceThrustLive = 8, BraceThrustEnd = 42;
         const double BraceKbPx = 560, BraceUpPx = 160, BraceStun = 0.5;
         const double RushRunPx = 140, RushCutPx = 60;
@@ -82,9 +83,9 @@ namespace Kage
             RegisterCues();
             // Whoever watches him walks away from it, so it comes up less often than his points.
             var slam = Def(VanguardBreakId, VanguardBreak(JsTables.BossAbility(VanguardBreakId), scale), roleWindupBaked: true);
-            slam.weight = 0.6f;
+            slam.weight = 0.3f;
             AbilityCatalog.Register(slam);
-            // The two stances answer what he sees: the brace a Kage who comes at him, the counter-guard one who strikes at him.
+            // Two stances that answer what he sees: the brace a Kage who runs in, the counter-guard one who strikes at him.
             var brace = Def(BraceId, Brace(JsTables.ShidenBrace, scale), roleWindupBaked: true);
             brace.reactive = true;
             brace.when = Rushing;
@@ -92,7 +93,7 @@ namespace Kage
             AbilityCatalog.Register(brace);
             var guard = Def(VanguardGuardId, HoldTheLine(JsTables.BossAbility(VanguardGuardId)));
             guard.reactive = true;
-            guard.when = Hammering;
+            guard.when = JustStruck;
             AbilityCatalog.Register(guard);
             var charge = JsTables.BossAbility(GaranAbilities.ChargeId);
             var move = ChargingThrust(out float reach);
@@ -106,12 +107,12 @@ namespace Kage
             BuildMartialKit();
             // Each reaches as far as its first blow is drawn, with the step it takes. Closer than Inside he has no room for the long ones: there he
             // sweeps, kicks or steps back until he has it.
-            Reg(MakiOtoshiId, MakiOtoshiMove, 5.5f, Inside, 2.7f, 0.45f);
-            Reg(SojutsuSweepId, SojutsuSweepMove, 6.0f, 0.5f, 2.8f, 0.42f);
+            Reg(MakiOtoshiId, MakiOtoshiMove, 5.5f, Inside, 2.7f, 0.35f);
+            Reg(SojutsuSweepId, SojutsuSweepMove, 6.0f, 0.5f, 2.8f, 0.35f);
             Reg(RaijinLanceId, RaijinLanceMove, 6.8f, 1.2f, 6.8f, 0.45f).weight = 1.5f;
-            Reg(YieldingPointId, YieldingPointMove, 5.4f, Inside, 3.2f, 0.42f);
+            Reg(YieldingPointId, YieldingPointMove, 5.4f, Inside, 3.2f, 0.35f);
             Reg(StormFurrowId, StormFurrowMove, 7.4f, Inside, 4.5f, 0.42f).weight = 1.5f;
-            Reg(GateSplitterId, GateSplitterMove, 6.2f, Inside, 2.8f, 0.4f);
+            Reg(GateSplitterId, GateSplitterMove, 6.2f, Inside, 2.8f, 0.3f);
             Reg(ForkedBoltId, ForkedBoltMove, 7.2f, Inside, 3.0f, 0.42f).weight = 1.5f;
             Patterns();
         }
@@ -150,9 +151,9 @@ namespace Kage
         }
 
         /// <summary>Kage in front of him has struck a light blow in the last second, and may well strike again: the counter-guard's moment.</summary>
-        public static bool Hammering(Fighter self, Fighter kage) =>
-            self != null && kage != null && kage.LightAttacksWithin(HammerWindow) > 0 && (kage.Pos.x - self.Pos.x) * self.facing > 0f;
-        const int HammerWindow = 60;
+        public static bool JustStruck(Fighter self, Fighter kage) =>
+            self != null && kage != null && kage.LightAttacksWithin(StruckWindow) > 0 && (kage.Pos.x - self.Pos.x) * self.facing > 0f;
+        const int StruckWindow = 60;
 
         static Pose P() => new Pose();
         static Pose Hold(Pose p, float x, float y, float blade) => p.HandF(x, y).Blade(blade).Grip();

@@ -144,7 +144,7 @@ namespace Kage.Tests
 
             var br = Ability("shidenBrace");
             Assert.AreEqual(390, br.cooldownFrames, "6.5 s");
-            Assert.AreEqual(2.3f, br.range.x, 1e-4, "a reaction to a run-in (SAN-186): nearer, Kage is on him before the spear is set");
+            Assert.AreEqual(1.9f, br.range.x, 1e-4, "a reaction to a run-in (SAN-186): nearer, Kage is on him before the spear is set");
             Assert.AreEqual(4.6f, br.range.y, 1e-4);
             Assert.AreEqual(0.5f, br.chance, 1e-6);
 

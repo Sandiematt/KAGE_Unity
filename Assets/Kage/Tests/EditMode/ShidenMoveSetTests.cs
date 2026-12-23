@@ -131,7 +131,7 @@ namespace Kage.Tests
                 // apart again every five seconds, or a Kage who only stands there ends up against the wall
                 if (++at % 300 == 0) { _kage.ResetForRound(-1.8f, 1f); _him.ResetForRound(1.8f, -1f); _kage.BeginFight(); _him.BeginFight(); }
                 var move = _him.IsAttacking ? _him.move : null;
-                if (move != null && move != last && move.hits.Count > 0) starts.Add(Apart);
+                if (move != null && move != last && move.hits.Count > 0 && _kage.state == FState.Idle) starts.Add(Apart);
                 last = move;
             });
             starts.Sort();
@@ -230,7 +230,7 @@ namespace Kage.Tests
             for (int seed = 0; seed < 6; seed++)
             {
                 var rush = new ScriptedInput();
-                for (int i = 0; i < 40; i++) rush.Add(40, fwd: 1).Add(8, buttons: "S").Add(12).Add(8, buttons: "S").Add(12).Add(8, buttons: "S").Add(12).Add(26, fwd: -1);
+                for (int i = 0; i < 40; i++) rush.Add(50, fwd: 1).Add(8, buttons: "P").Add(12).Add(8, buttons: "P").Add(12).Add(8, buttons: "S").Add(12).Add(60, fwd: -1);
                 Fight(3f, new AIInputSource { level = .8f }, rush, seed, phase: 1);
                 MoveDef last = null;
                 Step(3000, () =>

@@ -169,7 +169,7 @@ He answers what Kage does. A rush sets the brace (`shidenBrace`), and running on
 | Ability | Martial origin | Live | Total | Notes |
 |---|---|---|---|---|
 | `vanguardBreak` | Overhead | f40–44 overhead | 85 | Armour f0–40. The shock bursts with it, round the point |
-| `shidenBrace` | Set spear | set f18–92 | 126 | Only on a run-in from 2.3 to 4.6 m. The thrust: f12–20 of 42, always a critical |
+| `shidenBrace` | Set spear | set f18–92 | 126 | Only on a run-in from 1.9 to 4.6 m. The thrust: f12–20 of 42, always a critical |
 | `vanguardGuard` | Upright shaft | catches f8–55 | 72 | Phase 2, only on a Kage who has just struck. The answer: f12–18 of 44, a knockdown |
 | `shiden.chargingThrust` | Run behind the point | f35–106 | 131 | From 2 m out |
 | `shiden.makiOtoshi` | Hōzōin-ryū *Maki-Otoshi → Ren-Tsuki* | f16–20, f29–33, f43–47 | 72 | Beats the guard down (`postureMul` 1.6), a probe, his whole weight |

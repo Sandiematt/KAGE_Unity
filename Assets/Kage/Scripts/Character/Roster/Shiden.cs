@@ -40,7 +40,7 @@ namespace Kage
         /// <summary>
         /// Shiden's two phases. "Vanguard": the drill, one line at a time from the edge of his reach. He gives a step to take two (Yielding Point),
         /// and sets the brace for whoever runs at him. At 50 % "Hold the Line": he gives no more ground. Yielding Point is gone, his strings run on
-        /// through a guard and change height, whoever hammers at him runs into the counter-guard, and Raikon's lightning comes down his spear
+        /// through a guard and change height, whoever strikes at him twice runs into the counter-guard, and Raikon's lightning comes down his spear
         /// (Raijin Arc, Storm Furrow, Forked Bolt).
         /// </summary>
         public static BossDef Boss()

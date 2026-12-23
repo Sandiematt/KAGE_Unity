@@ -68,7 +68,7 @@ namespace Kage
                 .Key(17, Hold(Driven().Hip(0.12f, -0.14f, -10f), 0.72f, 1.15f, 5f))
                 .Key(31, Ready(), Ease.InOutQuad)
                 .Travel(8, 12, .22f)
-                .Hit(12, 15, Spear, 4, HitLevel.High, new Vector2(0.9f, 0f), stun: 18, hitstop: 4, shake: 0.07f, radius: 0.09f)
+                .Hit(12, 15, Spear, 5, HitLevel.High, new Vector2(0.9f, 0f), stun: 18, hitstop: 4, shake: 0.07f, radius: 0.09f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(11, 16, FxKind.TrailBlade).Sword().Cancel(17);
 
@@ -88,9 +88,9 @@ namespace Kage
                 .Key(35, Hold(Driven().Chest(-14f).Head(4f), 0.50f, 0.95f, 20f))
                 .Key(51, Ready(), Ease.InOutQuad)
                 .Travel(8, 12, .46f).Travel(18, 26, .62f)
-                .Hit(12, 15, Spear, 4, HitLevel.Low, new Vector2(0.5f, 0f), stun: 22, hitstop: 4, shake: 0.09f, radius: 0.10f)
+                .Hit(12, 15, Spear, 5, HitLevel.Low, new Vector2(0.5f, 0f), stun: 22, hitstop: 4, shake: 0.09f, radius: 0.10f)
                 .Vector(StrikeVector.Low)
-                .Hit(26, 30, Spear, 5, HitLevel.High, new Vector2(2.0f, 0.5f), stun: 22, hitstop: 6, shake: 0.14f, radius: 0.10f)
+                .Hit(26, 30, Spear, 6, HitLevel.High, new Vector2(2.0f, 0.5f), stun: 22, hitstop: 6, shake: 0.14f, radius: 0.10f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(11, 16, FxKind.TrailBlade).Fx(25, 31, FxKind.TrailBlade).Sword().Cancel(32);
 
@@ -218,7 +218,7 @@ namespace Kage
             ? new[]
             {
                 // "Vanguard": one line at a time, from the edge of his reach. What lands is followed up, what is guarded is not.
-                new AttackPattern("probe", Probe, new PatternStep(Btn.P), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
+                new AttackPattern("probe", Probe, new PatternStep(Btn.P), AttackPatterns.Link(Btn.K, PatternResult.Hit)),
                 new AttackPattern("centre", Centre, new PatternStep(Btn.S)),
                 new AttackPattern("fangs", Fangs, new PatternStep(Btn.K, vertical: -1), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
                 new AttackPattern("lunge", Lunges, new PatternStep(Btn.S, 1)),
@@ -264,9 +264,9 @@ namespace Kage
             };
 
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
-        static readonly AiTuning.PatternBand Probe = new(3f, 2.75f, 45), Centre = new(3f, 2.9f, 55), Fangs = new(3f, 2.8f, 70), Lunges = new(2f, 3.3f, 80),
+        static readonly AiTuning.PatternBand Probe = new(4f, 2.75f, 40), Centre = new(2.5f, 2.9f, 60), Fangs = new(4f, 2.8f, 55), Lunges = new(2f, 3.3f, 80),
             Reap = new(2f, 2.5f, 90), Out = new(8f, 1.3f, 50), Collar = new(2f, 2.4f, 90),
-            Drill = new(4f, 2.75f, 60), HighLow = new(3f, 2.9f, 60), FangsOn = new(3f, 2.8f, 70), Feint = new(2f, 2.4f, 90), LungesOn = new(3f, 3.3f, 60),
+            Drill = new(5f, 2.75f, 50), HighLow = new(3f, 2.9f, 60), FangsOn = new(4f, 2.8f, 55), Feint = new(2f, 2.4f, 90), LungesOn = new(3f, 3.3f, 60),
             Leap = new(2.5f, 3.6f, 150),
             // with every string cooling down he holds his distance. The shared AI would walk in on him, and a spear is no use there.
             Measure = new(0.02f, 2.7f, 0),
