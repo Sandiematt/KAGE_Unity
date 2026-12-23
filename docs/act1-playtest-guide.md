@@ -19,11 +19,10 @@ Automatic fights and pictures can't show them. Tick them off as you play.
 
 ## Opening it
 
-1. In Unity Hub choose **Add > Add project from disk** and pick
-   `E:\PROJECTS\KAGE\kage_unity\.claude\worktrees\kage-character-combat-redesign`. Your main folder is untouched and still has the old game.
+1. In Unity Hub open your normal project, `E:\PROJECTS\KAGE\kage_unity`. The new Act I is in `main` now.
 2. Open it with Unity 6000.6.9f1.
 3. Open the scene `Assets/Scenes/KageCampaign.unity` and press Play.
-4. With dev mode on (the default) every stage is unlocked, so you can start anywhere. It is the same save as in your main project, and it loads as before.
+4. With dev mode on (the default) every stage is unlocked, so you can start anywhere. It is the same save as before, and it loads as before.
 
 **Use a katana** (Mumei, Kagetsu, Shizuka, Shinsen or Mugen no Ha). With any other weapon Kage is still drawn the old way. That is intended for now.
 
