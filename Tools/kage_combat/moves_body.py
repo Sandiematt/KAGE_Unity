@@ -26,8 +26,14 @@ CLIPS = {
                  blade=[36,38,39,37,35,33,35,38,39,37,35], loop=True, fps=12, cancel=0),
     'Crouch': dict(source=SHIELD+'crouch idle', frames=[1,10,19,28,37,46,55,64], blade=[24,25,26,27,27,26,25,24],
                    loop=True, fps=12, cancel=0),
-    # Physics gives the height, so the tuck stays on the deck line here.
-    'Jump': dict(source=SHIELD+'jump', frames=[3,5,8,12,18,22,25], blade=[35,42,50,45,38,32,38], cancel=1),
+    # One knee leads over the apex. The rear leg trails, then reaches down before the lead boot.
+    # The last two exposures take the weight and ease into the same planted guard as Idle.
+    'Jump': dict(source=SHIELD+'jump', frames=[3,5,8,12,18,23,28], blade=[35,40,49,39,26,22,42], cancel=1, settle=True,
+                 point=dict(LeftUpLeg=([-32,4,12,-4,-34,-30,-48],[0,.5,.7,.75,.7,.4,.2]),
+                            LeftLeg=([-100,-92,-126,-122,-92,-108,-100],[0,.6,.72,.8,.75,.5,.2]),
+                            RightUpLeg=([-100,-96,-72,-68,-84,-68,-86],[0,.45,.72,.8,.85,.5,.2]),
+                            RightLeg=([-122,-132,-156,-144,-110,-126,-115],[0,.55,.8,.85,.9,.65,.2]),
+                            LeftArm=([-30,-10,-18,-35,-40,-60,-66],[0,.25,.55,.65,.55,.25,0]))),
     'Roll': dict(moves=['roll'], source='Stand To Roll', frames=ROLL, head='free',
                  ground=['natural' if 21<=f<=42 else 'foot' for f in ROLL], cancel=7, settle=True),
     # The sword hand stays low and back. Above 33 degrees the chest hides the blade, so it
