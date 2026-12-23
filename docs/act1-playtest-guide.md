@@ -1,0 +1,115 @@
+# Playing Act I: what is new and what to look at
+
+For the owner, for the first playtest of the redrawn Act I (SAN-168). Pictures of everyone: [Screenshots/review/act1-sprites](../Screenshots/review/act1-sprites/README.md).
+
+Nobody has played this version yet. It was checked with automatic fights and with pictures, not in Play mode. How hard it is and how it feels are for you to judge.
+
+> **TODO before handover:** the lines marked TODO below, once Shiden's moves, the Chainthrower and the balance are finished.
+
+## Opening it
+
+1. In Unity Hub choose **Add > Add project from disk** and pick
+   `E:\PROJECTS\KAGE\kage_unity\.claude\worktrees\kage-character-combat-redesign`. Your main folder is untouched and still has the old game.
+2. Open it with Unity 6000.6.9f1.
+3. Open the scene `Assets/Scenes/KageCampaign.unity` and press Play.
+4. With dev mode on (the default) every stage is unlocked, so you can start anywhere. It is the same save as in your main project, and it loads as before.
+
+**Use a katana** (Mumei, Kagetsu, Shizuka, Shinsen or Mugen no Ha). With any other weapon Kage is still drawn the old way. That is intended for now.
+
+## What changed for every fight
+
+- **Kage** is the Prototype's Kage. His cuts leave ink strokes, and his hits and parries show ink. His damage, speed and move timing are the same as before.
+- **The rage arts are gone.** Down + Special (S + I) always throws a kunai. A full Rage bar does nothing by itself; Rage still pays for the Special and the Iai Counter.
+- **Every foe except Raikon** has a new look and new attacks of his own. His blow should land where you see the weapon.
+- **The four sub-bosses have no special effects.** Dangerous ground shows a plain red mark, and their projectiles are plain discs. New effects come later.
+- **Menus, portraits and the Armory** still show the old drawings. Armour and hairstyles still work, but don't show on the new Kage.
+- **Raikon and everyone who belongs to Act II** are as they were. Act I's foes look new on Act II's roads too.
+
+Questions to keep in mind: does a hit ever feel unfair, because the weapon didn't touch you? Can you see each attack coming? Does any animation look stiff, or like the wrong action?
+
+## Stage by stage
+
+### Prologue: The Ruined Village
+**Who:** the tutorial Hollow, then the Hollow Shade. They look the same; the first is slow and gentle.
+**New:** it stands completely still before it cuts, with a glint just before the blow. Some blows have a second, late one.
+**Look at:** are the guard, parry and dodge lessons still easy to learn?
+**Weak spots:** its rising cut starts much like its still draw. Two of its low cuts share a picture. In high kicks the cape hides part of the blade.
+
+### Road 1: The Outer Districts
+**Who:** Footmen, Runners, one Shade.
+**New:** the Footman has three cuts, a thrust, a boot and a guard. The Runner fights with two daggers in quick bursts and slips away.
+**Look at:** the Runner's speed. Is he quick but still readable?
+**Weak spots:** the Footman does most of his damage with one plain cut, so he may feel samey. The Runner almost never kicks.
+
+### Kuroe, the Ink Censor
+**New:** she keeps you at the length of her brush. First half: single strokes with pauses. Second half: longer strings, and ink on the floor that bursts a moment later.
+**Look at:** the wet ink on the floor. Is the plain red mark clear enough? Does she feel different from every sword fighter?
+**Weak spots:** in her deepest lunges the robe looks a little like a box. Her big spin comes out rarely.
+**Swapped:** Margin Stroke is a spear stab from another pack, because the planned slash wasn't a straight thrust.
+
+### Road 2: Checkpoint Row
+**Who:** Footmen, Runners, and the first Chainthrowers.
+**New:** the Chainthrower throws a sickle on a chain, at chest height or low to catch your feet and drag you in. Close up he hooks and kicks.
+**Look at:** can you judge how far the chain reaches?
+**TODO (Chainthrower):** weak spots and swaps, once SAN-192 is closed.
+
+### Garan, the Stormbroken
+**New:** fists and shins, with the cleaver on his back. He draws it for one heavy cut and puts it back. In the second half his punches lead into the cleaver, and one attack is two swings.
+**Look at:** the weight of his blows, and the hold where he lifts you over his head.
+**Weak spots:** in that hold Kage is drawn in front of Garan's hands. The single wide swing and the double swing start the same way, so you learn only after the first whether a second is coming. His back step shows his guard.
+**Swapped:** the overhead, the low cut and the second blow of Hammer Drop use clips that weren't on your list. The stomp's leg lift was added by hand.
+
+### Road 3: The Burned Registry
+**Who:** Shieldbearers and Flickers join the others, up to four in a wave.
+**New:** the Shieldbearer keeps his shield in front, pokes with the spear and bashes. Get behind him: a hit from there now stops his bash. The Flicker stands still, then cuts two or three times fast, then leaves an opening.
+**Look at:** this road became much harder in automatic fights, mostly because of the Shieldbearer. Is it too much?
+**Weak spots:** a light hit from the front can bounce off the Shieldbearer while he staggers, though his shield is drawn down. The Flicker almost never kicks.
+
+### Hisame, the Rain Courier
+**New:** two iron fans that open and fold. The far fan comes high, the near one low or at the middle. She steps away once, then has to strike or stand still. In the second half she slides past you and attacks from behind.
+**Look at:** can you catch her after a hop? Is she hard to pin down without being annoying?
+**Weak spots:** in a few fast drawings a fan or the hood covers her eye. In the high knee a little thigh shows over the jacket.
+**Swapped:** nothing. Her jump over you and her smoke bomb had no planned clip, so those were chosen for her.
+
+### Road 4: The Ruined Military Archive
+**Who:** everyone, with two Ironclads and the Hollow Husk.
+**New:** the Ironclad rams, kicks, swings and spins his hammer, and guards. The Husk punches, hooks, scoops low and smashes with both fists.
+**Look at:** this is now the hardest road by far. Do the Ironclad's heavy blows leave you enough time? Can you still see the black-clad soldiers clearly in this dark hall?
+**Weak spots:** as the Ironclad gets up, the hammer crosses his face. His rising blow is one-handed. A standing guard stops all his ordinary blows. In most of the Husk's blows the fist is drawn fully out a few frames before it hurts, and with its arms up the shoulder plate looks like a round disc.
+
+### Shiden, the Last Lieutenant
+**New:** his look: laced plates, a horned helmet and a long cross-bladed spear in place of the sword he was drawn with.
+**Weak spots:** his three attacks in the air share one downward stab. His back turns to you in the low sweep. His walk and run have fewer drawings than the other sub-bosses'.
+**Swapped:** his guard is an axe guard, because the planned one was a crouch and looked like his brace.
+**TODO (Shiden's moves, SAN-186):** what is new in how he fights, what to look at. Until then he has his old moves and is the easiest of the four, not the hardest.
+
+### Raikon, The Gate Bridge
+**New:** nothing about him. He is drawn the old way, beside the new Kage.
+**Look at:** do the two styles fit in one picture? Without a rage art he takes longer to beat if you used to save a full bar for him.
+
+## Later, in Act II
+
+Akari's Petal Rain could only be stopped with a rage art. Now nothing you press ends it: move, guard and dodge until it is over. Breaking her lotus hold still costs a full Rage bar.
+
+## Kage with empty hands
+
+No campaign fight can show this today, because nothing breaks his sword there. To see it, open `Assets/Scenes/KageArena.unity`, press Play, and use:
+
+| Key | Does |
+| --- | --- |
+| F7 | breaks his sword, or gives it back |
+| F8 | next weapon; keep pressing until the fists |
+| F10 | the test road and back (Shift + F10: the next road) |
+| F5 | in the duel: the next foe |
+
+F7 and F8 also work on these test roads, not in the campaign.
+
+**Weak spots:** his kicks and the sweep are drawn a little further than they hit. Lying on his front, his scabbard sticks up. At the top of the grapple his hands are away from the man he carries.
+
+## How hard it is
+
+Automatic fights compared this version with the old one. **TODO (balance, SAN-195 part 2):** replace this paragraph with the tuned result. Before tuning: roads 3 and 4 cost Kage roughly one and a half times as much health as before, the Shieldbearer three times as much, Kuroe and Hisame more, Garan about the same, and Runner and Flicker less.
+
+## Telling us what to swap
+
+Say who, and what he was doing ("Garan, the hold", "Shieldbearer, bash"). An animation can be exchanged for another from the same packs. The picture sheets carry the name of every animation, if you want to be exact.
