@@ -4,8 +4,6 @@ For the owner, for the first playtest of the redrawn Act I (SAN-168). Pictures o
 
 Nobody has played this version yet. It was checked with automatic fights and with pictures, not in Play mode. How hard it is and how it feels are for you to judge.
 
-> **TODO before handover:** the lines marked TODO below, once the Chainthrower and the balance are finished.
-
 ## Opening it
 
 1. In Unity Hub choose **Add > Add project from disk** and pick
@@ -50,8 +48,8 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 ### Road 2: Checkpoint Row
 **Who:** Footmen, Runners, and the first Chainthrowers.
 **New:** the Chainthrower throws a sickle on a chain, at chest height or low to catch your feet and drag you in. Close up he hooks and kicks.
-**Look at:** can you judge how far the chain reaches?
-**TODO (Chainthrower):** weak spots and swaps, once SAN-192 is closed.
+**Look at:** can you judge how far the chain reaches? Walk straight at him: can you catch him, or does he spoil the fun by backing away?
+**Weak spots:** he keeps stepping back to the length of his throw, though less than he first did. If you hit him in the middle of a throw, the sickle is back in his hand at once. The wheel he swings before a throw has only three to five drawings, so it may look jumpy.
 
 ### Garan, the Stormbroken
 **New:** fists and shins, with the cleaver on his back. He draws it for one heavy cut and puts it back. In the second half his punches lead into the cleaver, and one attack is two swings.
@@ -108,13 +106,27 @@ F7 and F8 also work on these test roads, not in the campaign.
 
 ## How hard it is
 
-Automatic fights compared this version with the old one: six kinds of scripted player, from someone who presses one button to someone who guards well. They show what is harder than what, not how often you will win.
+Six kinds of scripted player, from someone who presses one button to someone who guards well, fought every fight in this version and in the old game. The numbers below say **how many full health bars Kage loses before the fight is over**. Below 1, he usually wins. They show what is harder than what, not how often you will win: a person moves and learns, a script doesn't.
 
-- **Sub-bosses:** Kuroe, Garan and Hisame now get harder in that order. Kuroe and Hisame cost Kage more health than in the old game, Garan about a third less. His second half is no longer a sudden jump. **TODO (Shiden, SAN-186):** where he lands.
-- **Raikon** is unchanged and still the hardest fight by far. Without the rage art he costs about a third more health than before if you used to save a full bar for him.
-- **Roads:** road 1 is easier than in the old game. Roads 3 and 4 are harder, and road 4 is the hardest. Part of that is the missing rage art: it did a quarter to a third of Kage's damage there. **TODO (Chainthrower, SAN-192):** road 2 costs more than road 3 at the moment, because of his new chain.
-- **Single foes:** the Shieldbearer costs about twice as much as in the old game. The Ironclad and the Husk cost a little less, the Runner and the Flicker about half.
-- **One button:** pressing only the sword button still beats most road foes. Garan, Hisame and the Ironclad now notice it.
+| | Old game | Now |
+| --- | --- | --- |
+| Kuroe | 0.2 | 0.5 |
+| Garan | 1.3 | 0.8 |
+| Hisame | 0.6 | 1.0 |
+| Shiden | 0.3 | 1.0 |
+| Raikon | 3.3 | 4.6 |
+| Road 1 | 3.8 | 2.9 |
+| Road 2 | 4.1 | 3.9 |
+| Road 3 | 2.8 | 4.1 |
+| Road 4 | 4.7 | 5.7 |
+
+This is with the gear Kage has by then. A road counts every wave on it, so no script finishes one on a single health bar, in the old game or now.
+
+- **Sub-bosses** now get harder in their order in the story. In the old game Garan was by far the hardest of the four and Shiden one of the easiest. Hisame and Shiden are close with the gear you have by then; with your starting gear Shiden is much the harder one.
+- **Raikon** is unchanged and still the hardest fight by far. He takes more out of you only because the rage art is gone, and only if you used to save a full bar for it.
+- **Roads** get harder one after the other. Roads 2 and 3 are close. Part of the rise on roads 3 and 4 is the missing rage art, which did a quarter to a third of Kage's damage there.
+- **Single foes, with your starting gear:** the Shieldbearer takes about twice as much health as in the old game. The Ironclad and the Husk take a little less, the Footman, the Runner, the Flicker and the Chainthrower clearly less.
+- **One button:** pressing only the sword button still beats most road foes. Garan, Hisame and the Ironclad notice it and answer, but it can still beat them. Is that all right?
 
 ## Telling us what to swap
 
