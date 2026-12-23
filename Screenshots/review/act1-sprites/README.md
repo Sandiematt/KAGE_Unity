@@ -17,14 +17,14 @@ python Tools/kage_test.py . ActOneGalleryRender gallery
 | Order Footman | The Outer Districts | [every clip](OrderFootman.png) | [blows](OrderFootman-blows.png) | [beside Kage](OrderFootman-beside-Kage.png) |
 | Order Runner | The Outer Districts | [every clip](OrderRunner.png) | [blows](OrderRunner-blows.png) | [beside Kage](OrderRunner-beside-Kage.png) |
 | Kuroe | Kuroe, the Ink Censor | [every clip](Kuroe.png) | [blows](Kuroe-blows.png) | [beside Kage](Kuroe-beside-Kage.png) |
-| Order Chainthrower | Checkpoint Row | none yet | none yet | none yet |
+| Order Chainthrower | Checkpoint Row | [every clip](OrderChainthrower.png) | [blows](OrderChainthrower-blows.png) | [beside Kage](OrderChainthrower-beside-Kage.png) |
 | Garan | Garan, the Stormbroken | [every clip](Garan.png) | [blows](Garan-blows.png) | [beside Kage](Garan-beside-Kage.png) |
 | Order Shieldbearer | The Burned Registry | [every clip](OrderShieldbearer.png) | [blows](OrderShieldbearer-blows.png) | [beside Kage](OrderShieldbearer-beside-Kage.png) |
 | Hollow Flicker | The Burned Registry | [every clip](HollowFlicker.png) | [blows](HollowFlicker-blows.png) | [beside Kage](HollowFlicker-beside-Kage.png) |
 | Hisame | Hisame, the Rain Courier | [every clip](Hisame.png) | [blows](Hisame-blows.png) | [beside Kage](Hisame-beside-Kage.png) |
 | Order Ironclad | The Ruined Military Archive | [every clip](OrderIronclad.png) | [blows](OrderIronclad-blows.png) | [beside Kage](OrderIronclad-beside-Kage.png) |
 | Hollow Husk | The Ruined Military Archive | [every clip](HollowHusk.png) | [blows](HollowHusk-blows.png) | [beside Kage](HollowHusk-beside-Kage.png) |
-| Shiden | Shiden, the Last Lieutenant | none yet | none yet | none yet |
+| Shiden | Shiden, the Last Lieutenant | [every clip](Shiden.png) | [blows](Shiden-blows.png) | [beside Kage](Shiden-beside-Kage.png) |
 
 ## Kage
 
@@ -34,8 +34,10 @@ His 28 approved clips are the Prototype's, unchanged. These show what was added.
 - [Kage bare hands](Kage-bare-hands.png)
 - [Kage new clips in fight](Kage-new-clips-in-fight.png)
 - [Kage new clips](Kage-new-clips.png)
+- [Kage winning pose](Kage-winning-pose.png)
 
 ## Other pictures
 
 - [HollowShade closeup](HollowShade-closeup.png)
+- [Shiden casts](Shiden-casts.png)
 - [pipeline samples](pipeline-samples.png)
