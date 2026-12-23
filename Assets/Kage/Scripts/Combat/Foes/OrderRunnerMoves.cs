@@ -134,7 +134,10 @@ namespace Kage
             new AttackPattern("needle", new AiTuning.PatternBand(2.5f, 1.75f, 62), new PatternStep(Btn.P), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
             new AttackPattern("return", new AiTuning.PatternBand(3f, 1.45f, 105), new PatternStep(Btn.K, -1)),
             new AttackPattern("low", t.low, new PatternStep(Btn.S, vertical: -1)),
-            new AttackPattern("boot", new AiTuning.PatternBand(2f, 1.25f, 85), new PatternStep(Btn.K, 1, -1, gate: PatternGate.Guarding)),
+            new AttackPattern("boot", new AiTuning.PatternBand(6f, 1.25f, 85), new PatternStep(Btn.K, 1, -1, gate: PatternGate.Guarding)),
+            // a guarded cut is followed by the boot, and so is anyone who stands right against him
+            new AttackPattern("cut boot", new AiTuning.PatternBand(1.5f, 1.35f, 110), new PatternStep(Btn.S), new PatternStep(Btn.K, 1, -1, after: PatternResult.Block)),
+            new AttackPattern("boot off", new AiTuning.PatternBand(1.2f, 1.1f, 120), new PatternStep(Btn.K, 1, -1)),
             new AttackPattern("guard", new AiTuning.PatternBand(1.5f, 1.35f, 125), new PatternStep(Btn.S, -1)),
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish", t.opening, new PatternStep(Btn.K, gate: PatternGate.Recovering)),
