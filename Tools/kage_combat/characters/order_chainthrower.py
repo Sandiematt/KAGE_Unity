@@ -67,7 +67,8 @@ CLIPS = {
     # The loop snapped tight as he turns the blow aside.
     'Parry': dict(BODY['Parry'],settle=True,blade=[24,55,35,29,25,-6],chain=[None,'taut','taut','taut',None,None],
                   point=dict(RightArm=(-40,.9),RightForeArm=(28,.95),LeftArm=(-58,.9),LeftForeArm=(-12,.9))),
-    'BackStep': dict(BODY['BackStep'],blade=[-6,6,14,18,14,6,-2,-6]),
+    'BackStep': dict(BODY['BackStep'],blade=[-6,6,14,18,14,6,-2,-6],
+                     point=dict(RightArm=(-58,.95),RightForeArm=(-2,.95),LeftArm=(-72,.85),LeftForeArm=(-20,.85))),
     'Jump': dict(BODY['Jump'],blade=[-6,12,24,28,18,0,-6],
                  point=dict(RightArm=(-60,.6),RightForeArm=(-20,.6))),
     'Roll': dict(source=[(0,SLIDE,21),(6,SLIDE,25),(14,SLIDE,29),(20,CROUCH,4),(28,CROUCH,18)],
