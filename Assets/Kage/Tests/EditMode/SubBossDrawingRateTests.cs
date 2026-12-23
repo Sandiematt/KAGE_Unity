@@ -174,6 +174,8 @@ namespace Kage.Tests
                 // at 45 a second on a screen of 60 frames a drawing stays for one frame or for two, and never for three
                 if (whole < Rate * .99f) slow.Add($"{clip.id}: {whole:0.0} drawings a second");
                 if (slowest < 60f / 2.1f) slow.Add($"{clip.id}: {slowest:0.0} drawings a second at exposure {at}");
+                // nor does a pose freeze: only the pose a clip ends in may stay for an exposure, a fifteenth of a second
+                if (still > .07f) slow.Add($"{clip.id}: one picture for {still:0.000} s");
             }
             return lines;
         }

@@ -71,7 +71,7 @@ namespace Kage.Tests
             for (int phase = 0; phase < _garan.Phases.Count; phase++)
                 foreach (string id in _garan.Phases.Boss.phases[phase].abilities)
                 {
-                    Place();
+                    Place(12f);     // his charge meets nobody
                     _garan.Phases.JumpTo(phase);
                     var move = AbilityCatalog.Get(id).move;
                     move = move.variantFor?.Invoke(_garan) ?? move;
@@ -158,6 +158,7 @@ namespace Kage.Tests
             Step(30);
             Assert.AreEqual("Block@storm", _garan.Sprites.Clip.id);
             // a new round: it is on his back again
+            _garan.input = new ScriptedInput();
             Place();
             Assert.AreEqual("Idle", _garan.Sprites.Clip.id);
         }
@@ -171,17 +172,23 @@ namespace Kage.Tests
             float kage = _kage.health;
             Step(10);
             Assert.AreSame(GaranMoves.draw, _garan.move);
-            for (int i = 0; i < 4; i++)
+            float his = _garan.health;
+            var launcher = new HitWindow { dmg = 4, level = HitLevel.Mid, stun = 24, kb = new Vector2(3f, 5f), launch = true, heavy = true };
+            var cuts = new ScriptedInput();
+            for (int i = 0; i < 3; i++) cuts.Add(1, buttons: "S").Add(9);     // the last is over before he can be touched again
+            _kage.input = cuts;
+            bool cut = false;
+            while (_garan.moveFrame < GaranMoves.draw.invulnTo)
             {
-                _garan.ReceiveHit(new HitInfo
-                {
-                    attacker = _kage, dmg = 4, kb = new Vector2(3f, 5f), contact = _garan.Pos + Vector2.up, moveId = "test", window = -1,
-                    w = new HitWindow { dmg = 4, level = HitLevel.Mid, stun = 24, kb = new Vector2(3f, 5f), launch = true, heavy = true },
-                });
-                Step(10);
                 Assert.AreSame(GaranMoves.draw, _garan.move, "frame " + _garan.moveFrame);
+                Assert.IsFalse(_garan.HittableBy(launcher), "frame " + _garan.moveFrame);
+                cut |= _kage.IsAttacking;
+                Step(1);
             }
-            Step(60);
+            Assert.IsTrue(cut, "Kage did cut at him");
+            Assert.AreEqual(his, _garan.health, "and hit nothing");
+            _kage.ResetForRound(-6f, 1f);
+            Step(90);
             Assert.AreEqual("Idle@storm", _garan.Sprites.Clip.id);
             Assert.AreEqual(kage, _kage.health);
         }

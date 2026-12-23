@@ -191,8 +191,8 @@ namespace Kage
             };
             var sunk = Hold(P().Hip(-0.06f, -0.42f, 4f).Chest(-22f).Head(16f).Feet(0.34f, -0.40f), -0.06f, 0.72f, 14f);
             var aloft = Hold(P().Hip(0f, -0.02f, 10f).Chest(20f).Head(-12f).LegN(70f, -104f).LegF(10f, -80f), 0.02f, 1.84f, 112f);
-            var smashed = Hold(ShidenMoves.Sunk(), 0.66f, 0.46f, -7f);
-            var flat = Hold(ShidenMoves.Sunk().Hip(0.12f, -0.44f, -10f), 0.66f, 0.42f, -8f);
+            var smashed = Hold(ShidenMoves.Sunk(), 0.75f, 0.46f, -7f);
+            var flat = Hold(ShidenMoves.Sunk().Hip(0.12f, -0.44f, -10f), 0.75f, 0.42f, -8f);
             SkyfallMove = new MoveDef(SkyfallId, "Skyfall Smash", 100)
                 .Key(10, sunk, Ease.OutQuad).Key(20, sunk)
                 .Key(28, aloft, Ease.OutQuad).Key(42, aloft)
@@ -501,7 +501,6 @@ namespace Kage
         // ---------------------------------------------------------------------------------------------- the charging thrust
         static MoveDef ChargingThrust(out float reach)
         {
-            var lunge = SpearMoves.Build(KatanaMoves.Build()).lunge.hits[0];
             int tell = Frames(GaranAbilities.ChargeTell * GaranAbilities.Windup);
             int run = Frames(ChargeRunTime);
             int end = tell + run - 1;
@@ -519,8 +518,8 @@ namespace Kage
             m.Key(end, runA)
                 .Key(total, Ready(), Ease.InOutQuad)
                 .Move(tell, end, speed)
-                .Hit(tell, end, new[] { HitPoint.Blade }, lunge.dmg, lunge.level, new Vector2(3.2f, 2.6f), stun: lunge.stun, hitstop: lunge.hitstop,
-                    shake: lunge.shake, knockdown: true, heavy: true, radius: lunge.radius, postureMul: lunge.postureMul)
+                .Hit(tell, end, new[] { HitPoint.Blade }, 12, HitLevel.Mid, new Vector2(3.2f, 2.6f), stun: 28, hitstop: 9,
+                    shake: 0.26f, knockdown: true, heavy: true, radius: 0.085f, postureMul: 1.55f)      // his own: Kage's spear lunge may be retimed
                 .NoPush(tell, end + 2)
                 .Cue(tell - 12, ChargeGlintCue).Cue(tell + 1, SpearPierceCue)
                 .Fx(tell, end, FxKind.AfterImage).Fx(tell, tell, FxKind.Dust).Fx(tell, end, FxKind.TrailBlade).Sword();
