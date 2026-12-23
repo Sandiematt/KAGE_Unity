@@ -212,14 +212,66 @@ namespace Kage.Tests
             for (; kage.state == FState.Air; Step(loop, 1))
             {
                 Assert.AreEqual("Jump", kage.Sprites.Clip.id);
-                Assert.That(kage.Sprites.Exposure, Is.InRange(1f, 4.001f), "neither taking off nor landing");
+                Assert.That(kage.Sprites.Exposure, Is.InRange(1f, 4f + 2f / 3f + .001f), "neither taking off nor landing");
                 Assert.GreaterOrEqual(kage.Sprites.Exposure, last);
                 last = kage.Sprites.Exposure;
             }
-            Assert.Greater(last, 3f, "falling at the end");
+            Assert.AreEqual(14, kage.Sprites.Set.Clips["Jump"].Slot(last), "the final airborne drawing");
             Assert.AreEqual(FState.Land, kage.state);
             Assert.AreEqual("Jump", kage.Sprites.Clip.id);
             Assert.GreaterOrEqual(kage.Sprites.Exposure, 5f, "the landing");
+        }
+
+        [TestCase(5)]
+        [TestCase(60)]
+        public void TheTuckFollowsTheJumpAndTheLandingFinishes(int held)
+        {
+            var (loop, kage, _) = Fight(With("mumei"));
+            kage.input = new ScriptedInput().Add(held, dy: 1).Add(60);
+            StepUntil(loop, () => kage.state == FState.Air, "the jump", 10);
+            var sprites = kage.Sprites;
+            var jump = sprites.Clip;
+            var heights = new List<float>();
+            for (; kage.state == FState.Air; Step(loop, 1))
+            {
+                if (kage.Pos.y < .35f) continue;
+                var drawing = jump.images[jump.At(sprites.Exposure)];
+                heights.Add(SpriteFighterView.Anchor(jump, drawing.pivot, sprites.Body.transform.position, 1, sprites.Scale).y - kage.Pos.y);
+            }
+            Assert.IsNotEmpty(heights);
+            Assert.Less(heights.Max() - heights.Min(), .01f, "hip height relative to the jump arc");
+            int last = -1;
+            for (; kage.state == FState.Land; Step(loop, 1))
+                last = jump.Slot(sprites.Exposure);
+            Assert.AreEqual(jump.drawings.Length - 1, last, "settles into guard");
+        }
+
+        [Test]
+        public void EachDrawClicksHomeOnItsOwnSilentCutClock()
+        {
+            var (_, kage, _) = Fight(With("shizuka"));
+            foreach (var echo in kage.Style.echoes)
+            {
+                var move = kage.moves.All.First(m => m.id == echo.moveId);
+                var clip = kage.Sprites.Set.ForMove(move.id);
+                for (int frame = move.hits.Last().to + 1; frame < move.total; frame++)
+                {
+                    float at = clip.Exposure(move, frame);
+                    Assert.AreEqual(move.Sheathed(frame), at >= 7 && at < 11, $"{move.id} f{frame}");
+                }
+                Assert.AreEqual(7f, clip.Exposure(move, echo.sheathFrame), move.id);
+            }
+        }
+
+        [Test]
+        public void KagetsuCountersFromWakiWithoutTurningHisBack()
+        {
+            var (_, kage, _) = Fight(With("kagetsu"));
+            var move = kage.Style.riposte;
+            var clip = kage.Sprites.Set.ForMove(move.id);
+            Assert.AreEqual(clip.strikes[0] - 1, clip.Exposure(move, 0));
+            Assert.AreEqual(clip.strikes[0], clip.Exposure(move, move.hits[0].from));
+            Assert.AreEqual(clip.frameCount - 1, (int)clip.Exposure(move, move.total - 1));
         }
 
         [Test]
@@ -279,15 +331,25 @@ namespace Kage.Tests
             Assert.AreEqual(kage.Sprites.Clip.frameCount - 1, (int)kage.Sprites.Exposure, "lying");
         }
 
-        [Test]
-        public void Launched_HeIsDrawnBlownBack_ThenLies_AndRises()
+        [TestCase(2.5f)]
+        [TestCase(5.5f)]
+        public void Launched_HeIsDrawnBlownBack_ThenLies_AndRises(float impulse)
         {
             var (loop, kage, foe) = Fight(With("mumei"), 3f);
-            var blow = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true };
-            kage.ReceiveHit(new HitInfo { attacker = foe, w = blow, dmg = 1, kb = new Vector2(-2f, 5.5f), contact = kage.Pos + Vector2.up, moveId = "test", window = -1 });
+            var blow = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, impulse), launch = true, heavy = true };
+            kage.ReceiveHit(new HitInfo { attacker = foe, w = blow, dmg = 1, kb = new Vector2(-2f, impulse), contact = kage.Pos + Vector2.up, moveId = "test", window = -1 });
             Step(loop, 2);
             Assert.AreEqual(SpriteBridge.Launched, kage.Sprites.Clip.id);
-            StepUntil(loop, () => kage.state == FState.Down, "the floor");
+            var launch = kage.Sprites.Clip;
+            float last = 0;
+            StepUntil(loop, () =>
+            {
+                if (kage.state == FState.Down) return true;
+                Assert.GreaterOrEqual(kage.Sprites.Exposure, last);
+                last = kage.Sprites.Exposure;
+                return false;
+            }, "the floor");
+            Assert.AreEqual(launch.frameCount - 1, (int)last, "he reaches the tipping pose even on a short launch");
             Assert.AreEqual(SpriteClips.Death, kage.Sprites.Clip.id, "the last of his fall");
             StepUntil(loop, () => kage.move != null && (kage.move == kage.moves.getUp || kage.move == kage.moves.getUpFront), "the get-up");
             Step(loop, 1);

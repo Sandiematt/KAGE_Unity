@@ -39,10 +39,14 @@ def held(key, table, blade, **more):
 CLIPS = {
     'Idle': dict(source=IDLE, frames=[1,5,9,13,10,6], blade=[100,101,103,104,103,101], loop=True, fps=12, cancel=0,
                  stand=dict(front=24, back=25, reach=.975, flat=True), bend=dict(Spine=2), point=STAND),
-    'Walk': dict(source=MAGIC+'Walk Forward', frames=[1,5,9,13,17,21,25,30], blade=[100,102,103,102,100,102,103,102], loop=True, cancel=0, period=34, point=STAND),
+    # The loose end follows the step half a beat late. His right elbow absorbs the bob of the sickle.
+    'Walk': dict(source=MAGIC+'Walk Forward', frames=[1,5,9,13,17,21,25,30], blade=[108,112,110,104,100,104,110,112], loop=True, cancel=0, period=34,
+                 point=arms(RIGHT,[72,76,78,75,71,68,67,69],.94,[-58,-54,-50,-52,-58,-62,-66,-64],LEFTF,.94),
+                 cast=[19,19,20,19,19,19,20,19], swing=[-100,-94,-84,-78,-82,-92,-102,-106], bow=[-1,-2,-2,0,1,2,2,0]),
     # Bent low, the crescent out behind him and the chain streaming.
-    'Run': dict(source=MAGIC+'Run Forward', frames=[1,4,7,10,13,16,19], blade=[158,160,162,160,158,160,162], loop=True, cancel=0, period=22, bend=dict(Spine=16),
-                roll=1, point=arms(-150,-172,.9,-84,-10,.8)),
+    'Run': dict(source=MAGIC+'Run Forward', frames=[1,4,7,10,13,16,19], blade=[154,160,166,160,154,158,164], loop=True, cancel=0, period=22, bend=dict(Spine=16),
+                roll=1, point=arms(-150,[-170,-176,-180,-176,-170,-174,-178],.9,-84,[-8,-2,4,0,-6,-14,-12],.85),
+                cast=[21,22,21,20,21,22,21], swing=[-122,-128,-124,-116,-112,-118,-124], bow=[3,2,1,2,4,5,4]),
     # The chain drawn tight from the high fist to the low one, the crescent hooked over it.
     'Block': dict(source=[(0,IDLE,1),(6,MAGIC+'Block Idle',1),(30,MAGIC+'Block Idle',30)], frames=[0,3,6,12], blade=[100,92,66,66], cancel=0, taut=[0,.6,1,1],
                   stand=dict(front=24, back=23, reach=.95, flat=True),
@@ -59,7 +63,9 @@ CLIPS = {
                       bend=dict(Spine=[0,-18,-26,-20,-8,2]), point=arms(RIGHT,RIGHTF,[.9,.6,.5,.6,.8,.93],LEFT,LEFTF,[.9,.4,.3,.4,.8,.93])),
     'Crouch': dict(source='Pro Magic Pack/Crouch Idle', frames=[1,8,15,22,29,36], blade=[100,101,102,102,101,100], loop=True, fps=12, cancel=0,
                    point=arms(RIGHT,RIGHTF,.93,-46,-6,.93)),
-    'Jump': dict(source=MAGIC+'Jump', frames=[7,13,19,25,31,37,45], blade=[104,116,122,112,104,108,104], cancel=1, ground='body', air=True, point=arms(RIGHT,RIGHTF,.8,LEFT,LEFTF,.6)),
+    'Jump': dict(BODY['Jump'], blade=[106,116,132,138,125,114,100], air=True,
+                 point=dict(BODY['Jump']['point'], **arms(RIGHT,[74,70,64,58,62,68,74],.95,[-58,-46,-32,-18,-34,-62,-58],LEFTF,.93)),
+                 cast=[19,21,21,20,19,19,19], swing=[-90,-110,-128,-104,-64,-78,-90], bow=[0,3,4,5,4,-2,0]),
     'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,8,12,17,22,28,36,48], blade=[100,92,88,86,88,92,96,100], cancel=6, settle=True,
                      point=arms(RIGHT,RIGHTF,.85,-40,0,.85)),
     # His own fall and rise. The crescent goes down with the hand and lies along his side.
@@ -70,12 +76,12 @@ CLIPS = {
 
     # ---- the sickle, close in
     # Reaping Hook: from behind his ear, level across the chest and round the foe.
-    'chain.reap': clip([11,13,17,17,21,24,24,31,41], source=[(9,SLASH2,9),(25,SLASH2,25),(41,IDLE,5)], kind='slash', strikes=[4], cancel=6, stance_yaw={11:50,17:56,21:28,24:24,41:50}, chest_yaw={11:46,17:58,21:22,24:14,41:43},
+    'chain.reap': clip([11,13,15,17,21,24,27,31,37,41], source=[(9,SLASH2,9),(25,SLASH2,25),(41,IDLE,5)], kind='slash', strikes=[4], cancel=6, stance_yaw={11:50,17:56,21:28,24:24,41:50}, chest_yaw={11:46,17:58,21:22,24:14,41:43},
                        bend=dict(Spine={9:0,17:-6,21:12,24:14,41:2}),
-                       point=arms({9:-170,17:172,21:-8,24:-16,31:-60,41:RIGHT},{9:90,17:128,21:4,24:-6,31:20,41:RIGHTF},.95,{9:LEFT,17:-34,21:-120,24:-130,41:LEFT},{9:LEFTF,17:0,21:-80,24:-90,41:LEFTF},.9),
-                       blade={9:110,17:150,21:6,24:-20,31:30,41:100}),
+                       point=arms({9:190,17:172,21:-8,24:-16,31:-60,41:RIGHT},{9:90,17:128,21:4,24:-6,31:20,41:RIGHTF},.95,{9:LEFT,17:-34,21:-120,24:-130,41:LEFT},{9:LEFTF,17:0,21:-80,24:-90,41:LEFTF},.9),
+                       blade={9:110,17:150,21:6,24:-20,27:-12,31:30,37:88,41:100}),
     # Rising Reap: the hook turned up and torn from the deck through the chin.
-    'chain.reapUp': clip([9,13,17,17,25,29,29,41,55], source=[(9,HOOK3,9),(41,HOOK3,41),(55,IDLE,5)], kind='slash', strikes=[4], cancel=7, roll={9:0,13:1,29:1,41:1,55:0},
+    'chain.reapUp': clip([9,13,15,17,25,29,33,41,49,55], source=[(9,HOOK3,9),(41,HOOK3,41),(55,IDLE,5)], kind='slash', strikes=[4], cancel=7, roll={9:0,13:1,29:1,41:1,55:0},
                          bend=dict(Spine={9:4,17:18,25:0,29:-14,41:-8,55:2}),
                          point=arms({9:-160,17:-138,25:-18,29:46,41:60,55:194},{9:80,17:210,25:384,29:440,41:450,55:434},.95,{9:LEFT,17:-30,25:-110,29:-130,55:LEFT},{9:LEFTF,17:0,25:-60,29:-80,55:LEFTF},.9),
                          blade={9:-240,13:-170,17:-120,25:16,29:72,41:92,55:100}),
@@ -85,39 +91,49 @@ CLIPS = {
                               point=arms({10:170,16:4,22:-24,26:-30,38:-100,46:RIGHT},{10:130,16:10,22:-20,26:-30,38:20,46:RIGHTF},.95,{10:-20,16:-130,26:-150,46:LEFT},{10:0,16:-100,26:-120,46:LEFTF},.9),
                               blade={10:140,16:14,22:-20,26:-30,38:50,46:100}),
     # Shadow Hook Lunge: he runs in under his own blade and hangs the hook in them.
-    'chain.dashHook': clip([0,3,6,6,10,13,13,21,31], source=[(0,MAGIC+'Run Forward',4),(6,MAGIC+'Run Forward',7),(10,CUT,26),(16,CUT,30),(31,IDLE,5)], kind='slash', strikes=[4], cancel=6, stand=dict(front=34, back=33, reach=.97),
+    'chain.dashHook': clip([0,3,5,6,10,13,16,21,26,31], source=[(0,MAGIC+'Run Forward',4),(6,MAGIC+'Run Forward',7),(10,CUT,26),(16,CUT,30),(31,IDLE,5)], kind='slash', strikes=[4], cancel=6, stand=dict(front=34, back=33, reach=.97),
                            stance_yaw={0:30,6:44,10:22,13:20,31:50}, chest_yaw={0:30,6:46,10:14,13:10,31:43}, bend=dict(Spine={0:14,6:10,10:26,13:30,31:2}),
-                           point=arms({0:-160,6:130,10:-6,13:-34,21:-100,31:RIGHT},{0:60,6:110,10:-12,13:-44,21:0,31:RIGHTF},.95,{0:LEFT,6:-50,10:-140,13:-150,31:LEFT},{0:LEFTF,6:-20,10:-120,13:-140,31:LEFTF},.9),
-                           blade={0:110,6:128,10:14,13:-30,21:20,31:100}),
+                           point=arms({0:200,6:130,10:-6,13:-34,21:-100,31:RIGHT},{0:60,6:110,10:-12,13:-44,21:0,31:RIGHTF},.95,{0:LEFT,6:-50,10:-140,13:-150,31:LEFT},{0:LEFTF,6:-20,10:-120,13:-140,31:LEFTF},.9),
+                           blade={0:110,6:128,10:14,13:-30,21:20,31:100},
+                           cast={0:19,13:19,21:16,24:16,31:19}, swing={0:-115,6:-118,13:-128,21:-112,26:-76,31:-90}),
     # Ground Hook: bowed right over, the point through whoever lies there.
-    'chain.groundHook': clip([22,25,28,28,36,40,40,46,55,70], source=AREA, kind='slash', strikes=[4], cancel=7, stance_yaw={22:50,28:46,36:36,46:36,70:50}, chest_yaw={22:46,28:46,36:30,46:30,70:43},
+    'chain.groundHook': clip([22,24,26,28,36,40,43,46,55,62,70], source=AREA, kind='slash', strikes=[4], cancel=7, stance_yaw={22:50,28:46,36:36,46:36,70:50}, chest_yaw={22:46,28:46,36:30,46:30,70:43},
                              point=arms({22:150,28:112,36:-24,40:-52,46:-56,55:-110,70:RIGHT},{22:100,28:96,36:-30,40:-66,46:-70,55:0,70:RIGHTF},.95,{22:LEFT,28:-20,36:-120,46:-130,70:LEFT},{22:LEFTF,28:10,36:-90,46:-100,70:LEFTF},.9),
                              bend=dict(Spine={22:0,28:-10,36:-4,46:-8,70:2}), blade={22:110,28:128,36:10,40:-24,46:-28,55:30,70:100}),
 
     # ---- the chain, from his left fist
     # Iron Whip Lash: one turn of the weight behind his shoulder, then the whole chain in a line.
-    'chain.lash': clip([1,3,5,7,8,12,14,14,20,26,32,38], moves=['chain.cyclone'], source=[(1,CUT,1),(8,CUT,8),(16,CUT,13),(38,IDLE,5)], kind='thrust', strikes=[5], cancel=8,
+    'chain.lash': clip([1,3,5,7,9,12,14,16,20,26,32,38], source=[(1,CUT,1),(8,CUT,8),(16,CUT,13),(38,IDLE,5)], kind='thrust', strikes=[5], cancel=8,
                        stance_yaw={1:50,8:40,12:66,14:68,38:50}, chest_yaw={1:43,8:30,12:70,14:72,38:43}, stand=dict(front=33, back=30, reach=.975), bend=dict(Spine={1:0,8:-8,12:12,14:14,26:6,38:2}),
                        point=dict(arms(RIGHT,RIGHTF,.93,{1:LEFT,3:64,8:84,12:-2,14:-6,20:-30,26:-70,38:LEFT},{1:LEFTF,3:96,8:104,12:2,14:-2,20:0,26:20,38:LEFTF},.97), LeftShoulder=({1:0,12:0,14:0,38:0},{1:0,8:0,12:.9,14:.9,26:.4,38:0})),
-                       blade={1:100,8:112,12:118,14:118,38:100}, cast={1:18,3:26,8:32,12:1.46*M,14:1.46*M,20:44,26:26,32:20,38:19},
-                       swing={1:-90,3:-240,5:-420,7:-585,8:-600,12:-718,14:-720,20:-736,26:-770,32:-802,38:-810}, bow={1:0,3:6,8:8,12:0,14:0,20:-9,26:-7,32:-2,38:0}, whip={1:0,8:0,8.5:1,12:1,14:1,20:1,26:0,38:0}),
+                       blade={1:100,8:112,12:118,14:118,38:100}, cast={1:19,3:22,5:24,7:29,9:40,12:1.46*M,14:1.46*M,16:65,20:42,26:23,32:19,38:19},
+                       swing={1:-90,3:-152,5:-206,7:-256,9:-304,12:-358,14:-362,16:-368,20:-380,26:-420,32:-464,38:-450}, bow={1:0,3:5,7:9,9:8,12:0,14:0,16:-3,20:-10,26:-6,32:2,38:0}, whip=1),
+    # The longer turn has time for a full orbit over the shoulder before the descending cast.
+    'chain.cyclone': clip([1,3,5,7,9,11,13,15,17,20,24,26,30,34,40,46], source=[(1,CUT,1),(15,CUT,8),(24,CUT,13),(46,IDLE,5)],
+                          kind='slash', strikes=[9], cancel=13, stand=dict(front=33, back=30, reach=.975),
+                          stance_yaw={1:50,15:38,20:66,24:68,46:50}, chest_yaw={1:43,15:30,20:70,24:72,46:43},
+                          bend=dict(Spine={1:0,15:-10,20:10,24:18,34:6,46:2}),
+                          point=arms(RIGHT,RIGHTF,.93,{1:LEFT,7:38,15:66,20:6,24:-14,34:-70,46:LEFT},{1:LEFTF,7:80,15:112,20:8,24:-12,34:18,46:LEFTF},.97),
+                          blade={1:100,15:122,24:118,46:100}, cast={1:19,7:25,15:32,17:39,20:1.55*M,24:1.55*M,26:65,30:42,34:26,40:19,46:19},
+                          swing={1:-90,7:-320,13:-534,15:-574,17:-611,20:-701,24:-732,30:-752,34:-778,40:-823,46:-810},
+                          bow={1:0,7:5,15:9,17:10,20:2,24:0,26:-5,30:-10,34:-7,40:3,46:0}, whip=1),
     # Reaper's Pull & Gut-Rend: thrown over the top, hauled home with the foe on it, and the hook torn up to meet them.
-    'chain.pull': clip([1,4,7,7,10,13,13,17,21,24,24,33,42], source=[(1,CUT,1),(7,CUT,8),(13,CUT,13),(17,HOOK3,17),(21,HOOK3,25),(24,HOOK3,29),(28,HOOK3,33),(42,IDLE,5)], kind='slash', strikes=[4,8], cancel=11,
+    'chain.pull': clip([1,4,6,7,10,13,15,17,21,24,27,33,38,42], source=[(1,CUT,1),(7,CUT,8),(13,CUT,13),(17,HOOK3,17),(21,HOOK3,25),(24,HOOK3,29),(28,HOOK3,33),(42,IDLE,5)], kind='slash', strikes=[4,8], cancel=11,
                        stance_yaw={1:50,7:40,10:64,13:66,17:50,21:26,24:20,42:50}, chest_yaw={1:43,7:32,10:68,13:70,17:46,21:18,24:10,42:43}, bend=dict(Spine={1:0,7:-12,10:12,13:12,17:20,21:0,24:-12,33:-6,42:2}),
                        point=dict(arms({1:RIGHT,13:RIGHT,17:-140,21:-16,24:44,33:70,42:194},{1:RIGHTF,13:RIGHTF,17:210,21:386,24:438,33:456,42:434},.95,{1:LEFT,4:110,7:120,10:8,13:-6,17:-120,21:-160,24:-164,33:-120,42:LEFT},{1:LEFTF,4:112,7:118,10:14,13:-2,17:-10,21:-30,24:-40,33:-20,42:LEFTF},.97),
                                   LeftShoulder=({1:0,42:0},{1:0,7:0,10:.9,13:.9,17:0,42:0})),
                        roll={1:0,13:0,17:1,33:1,42:0}, blade={1:-260,7:-252,13:-250,17:-116,21:16,24:70,33:90,42:100},
-                       cast={1:18,4:26,7:30,10:1.5*M,13:1.5*M,17:30,21:18,42:19}, swing={1:-90,4:60,7:128,10:8,13:-4,17:-22,21:-70,24:-88,42:-90}, bow={1:0,4:7,7:10,10:4,13:0,17:-8,21:0,42:0}, whip={1:0,7:0,7.5:1,10:1,13:1,15:0,42:0}),
+                       cast={1:19,4:24,7:31,10:1.5*M,13:1.5*M,15:54,17:28,21:18,42:19}, swing={1:-90,4:-180,7:-248,10:-352,13:-364,15:-378,17:-400,21:-446,24:-468,33:-438,42:-450}, bow={1:0,4:7,7:10,10:4,13:0,17:-8,21:0,42:0}, whip={1:1,15:1,17:0,42:0}),
     # Ankle Snare Lash: sunk to the deck, the weight skimming it.
-    'chain.graveHook': clip([0,3,5,5,9,12,12,17,23,30], source=[(0,CROUCH,9),(3,CROUCH,3),(5,CROUCH,1),(12,CROUCH,3),(30,IDLE,5)], kind='low', strikes=[4], cancel=7,
+    'chain.graveHook': clip([0,2,4,5,9,12,14,17,23,30], source=[(0,CROUCH,9),(3,CROUCH,3),(5,CROUCH,1),(12,CROUCH,3),(30,IDLE,5)], kind='low', strikes=[4], cancel=7,
                             stance_yaw={0:50,5:42,9:66,12:68,30:50}, chest_yaw={0:46,5:36,9:72,12:74,30:43}, bend=dict(Spine={0:6,5:14,9:28,12:30,17:18,30:2}),
                             point=dict(arms(RIGHT,{0:RIGHTF,9:62,12:62,30:RIGHTF},.95,{0:LEFT,3:-150,5:-164,9:-38,12:-42,17:-60,30:LEFT},{0:LEFTF,3:-170,5:-182,9:-26,12:-28,17:-10,30:LEFTF},.97), LeftShoulder=({0:0,30:0},{0:0,5:0,9:.8,12:.8,23:.3,30:0})),
-                            blade={0:100,5:104,9:112,12:114,30:100}, cast={0:19,3:22,5:24,9:1.22*M,12:1.22*M,17:40,23:22,30:19}, swing={0:-90,3:-160,5:-176,9:-366,12:-368,17:-380,23:-430,30:-450}, bow={0:0,5:-7,9:0,12:0,17:8,23:3,30:0}, whip={0:0,5:0,5.5:1,9:1,12:1,17:1,23:0,30:0}),
+                            blade={0:100,5:104,9:112,12:114,30:100}, cast={0:19,3:22,5:24,9:1.22*M,12:1.22*M,17:40,23:22,30:19}, swing={0:-90,3:-160,5:-176,9:-366,12:-368,17:-380,23:-430,30:-450}, bow={0:0,5:-7,9:0,12:0,17:8,23:3,30:0}, whip=1),
     # Crescent Snatch: both arms go up, the hook past the chin and the weight out at the sky.
-    'chain.crescentLift': clip([13,17,20,20,25,28,28,31,36,44], source=[(13,AREA,13),(31,AREA,31),(44,IDLE,5)], kind='slash', strikes=[4], cancel=7, roll={13:0,17:1,31:1,36:1,44:0},
+    'chain.crescentLift': clip([13,16,18,20,25,28,30,31,36,40,44], source=[(13,AREA,13),(31,AREA,31),(44,IDLE,5)], kind='slash', strikes=[4], cancel=7, roll={13:0,17:1,31:1,36:1,44:0},
                                stance_yaw={13:50,20:44,25:52,28:54,44:50}, chest_yaw={13:44,20:38,25:56,28:58,44:43}, bend=dict(Spine={13:6,20:20,25:-6,28:-14,36:-6,44:2}),
                                point=dict(arms({13:-160,20:-128,25:-30,28:64,36:86,44:194},{13:80,20:236,25:370,28:448,36:456,44:434},.95,{13:LEFT,20:-120,25:34,28:44,36:0,44:LEFT},{13:LEFTF,20:-100,25:48,28:52,36:20,44:LEFTF},.97), LeftShoulder=({13:0,44:0},{13:0,20:0,25:.8,28:.8,36:.3,44:0})),
-                               blade={13:-240,17:-150,20:-110,25:14,28:84,36:98,44:100}, cast={13:18,17:19,20:20,25:1.4*M,28:1.4*M,31:50,36:26,44:19}, swing={13:-90,20:-138,25:36,28:54,31:50,36:10,44:-90}, bow={13:0,20:-6,25:0,28:0,31:-8,36:-6,44:0}, whip={13:0,20:0,20.5:1,25:1,28:1,31:1,36:0,44:0}),
+                               blade={13:-240,17:-150,20:-110,25:14,28:84,36:98,44:100}, cast={13:18,17:19,20:20,25:1.4*M,28:1.4*M,31:50,36:26,44:19}, swing={13:-90,20:-138,25:36,28:54,31:50,36:10,44:-90}, bow={13:0,20:-6,25:0,28:0,31:-8,36:-6,44:0}, whip=1),
 
     # ---- fists and boots, the sickle kept up out of the way
     # The leading fist, wrapped in chain.
@@ -141,15 +157,15 @@ CLIPS = {
                          point=dict(arms(RIGHT,RIGHTF,.93,{17:60,21:80,31:-22,33:-28,41:-40},{17:90,21:110,31:-18,33:-24,41:-20},.97), LeftShoulder=(0,{17:0,21:0,31:.9,41:.6}), **TUCKED), blade={17:104,21:110,31:116,41:108}),
     'chain.airKick': held('DropKick',HAND,[104,112,116,122,122,124,118,108,102], air=True, point=arms(RIGHT,RIGHTF,[.8,.6,.5,.5,.5,.5,.5,.8,.9],LEFT,LEFTF,[.5,.3,.2,.2,.2,.2,.3,.7,.9])),
     # Moon Hook: hook and weight come down together.
-    'chain.airReap': clip([19,25,25,31,33,33,37,41], source=AIR, kind='slash', strikes=[3], cancel=5, settle=False, ground='body', air=True, stance_yaw={19:44,25:40,31:50,41:48}, chest_yaw={19:44,25:36,31:52,41:50},
+    'chain.airReap': clip([19,22,25,31,33,35,37,41], source=AIR, kind='slash', strikes=[3], cancel=5, settle=False, ground='body', air=True, stance_yaw={19:44,25:40,31:50,41:48}, chest_yaw={19:44,25:36,31:52,41:50},
                           bend=dict(Spine={19:-4,25:-12,31:14,33:18,41:10}),
-                          point=dict(arms({19:170,25:140,31:-14,33:-40,41:-60},{19:120,25:120,31:-20,33:-50,41:-20},.95,{19:44,25:70,31:-22,33:-28,41:-40},{19:70,25:96,31:-20,33:-26,41:-10},.97), LeftShoulder=(0,{19:0,25:0,31:.9,41:.6}), **TUCKED),
-                          blade={19:110,25:136,31:0,33:-34,41:-10}, cast={19:18,25:24,31:.78*M,33:.78*M,37:36,41:22}, swing={19:-90,22:40,25:120,31:-26,33:-34,37:-50,41:-78}, bow={19:0,25:7,31:0,33:0,37:-7,41:0}, whip={19:0,25:0,25.5:1,31:1,41:1}),
+                          point=dict(arms({19:170,25:140,31:-14,33:-40,41:-60},{19:120,25:120,31:-20,33:-50,41:-20},.95,{19:16,25:32,31:-22,33:-28,41:-40},{19:48,25:56,31:-20,33:-26,41:-10},.97), LeftShoulder=(0,{19:0,25:0,31:.9,41:.6}), **TUCKED),
+                          blade={19:110,25:136,31:0,33:-34,41:-10}, cast={19:18,25:24,31:.78*M,33:.78*M,37:36,41:22}, swing={19:-90,22:-164,25:-244,31:-386,33:-394,37:-410,41:-438}, bow={19:0,25:7,31:0,33:0,37:-7,41:0}, whip=1),
     # Shadow Fall: chain and hook hung straight down under him, and he falls after them.
-    'chain.shadowFall': clip([23,27,31,33,35,35,37,39], source=AIR, kind='thrust', strikes=[2], cancel=6, settle=False, ground='body', air=True, stance_yaw=46, chest_yaw=48, bend=dict(Spine={23:0,31:24,39:26}),
+    'chain.shadowFall': clip([23,27,31,33,34,35,37,39], source=AIR, kind='thrust', strikes=[2], cancel=6, settle=False, ground='body', air=True, stance_yaw=46, chest_yaw=48, bend=dict(Spine={23:0,31:24,39:26}),
                              point=dict(arms({23:-60,27:-20,31:-108,39:-110},{23:20,27:0,31:-96,39:-98},.95,{23:LEFT,27:-10,31:-62,39:-64},{23:LEFTF,27:10,31:-70,39:-72},.95),
                                         RightUpLeg=(-30,.9), RightLeg=(-140,.9), LeftUpLeg=(-14,.9), LeftLeg=(-130,.9)),
-                             blade={23:60,27:20,31:-78,39:-84}, cast={23:18,27:22,31:.93*M,39:.93*M}, swing={23:-90,27:-60,31:-84,39:-86}, bow=0, whip={23:0,27:0,27.5:1,31:1,39:1}),
+                             blade={23:60,27:20,31:-78,39:-84}, cast={23:18,27:22,31:.93*M,39:.93*M}, swing={23:-90,27:-60,31:-84,35:-89,39:-86}, bow={23:0,27:4,31:0,39:0}, whip=1),
 
     # The left hand lets fly past its own chain. The game draws the knife.
     'Kunai': dict(moves=['kunai'], source=IDLE, kind='palm', frames=[1,4,6,8,13], blade=[100,104,106,106,102], strikes=[1], cancel=4, limb=('LeftHand',.27), stand=dict(front=24, back=25, reach=.97, flat=True),

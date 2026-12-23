@@ -18,7 +18,7 @@ namespace Kage
         // Over every fighter and his trails, and behind them all for the far half of a spin. Vfx.Order is above both.
         const int Front = 2600, Behind = 800;
         // Crown Wheel's second beat paints two strokes a few frames apart, and a quick chain starts one before the last has gone.
-        const int Strokes = 3;
+        const int Strokes = 6;
 
         static Material _ink, _radiance;
         static Texture2D _bristles;
@@ -28,8 +28,8 @@ namespace Kage
         int _entry = -1, _next;             // the state entry the strikes are counted in, and the next one to paint
         SpriteClip _clip;                   // of the live stroke, with its strike exposure
         int _strike;
-        Vector2 _tip;                       // a thrust's point from his feet
-        float _bladeAngle, _turn;
+        bool _both;
+        float _exposure;
 
         internal KageInk(Fighter f) => _f = f;
 
@@ -58,6 +58,8 @@ namespace Kage
                 Load();
                 var go = new GameObject("KageInk");
                 go.transform.SetParent(_f.transform.parent, false);
+                // Awake builds the meshes. Give it the materials, draw orders and pool size before it runs.
+                go.SetActive(false);
                 _fx = go.AddComponent<InkImpact>();
                 _fx.ink = _ink;
                 _fx.radiance = _radiance;
@@ -65,6 +67,7 @@ namespace Kage
                 _fx.strokes = Strokes;
                 _fx.front = Front;
                 _fx.behind = Behind;
+                go.SetActive(true);
                 return _fx;
             }
         }
@@ -87,6 +90,8 @@ namespace Kage
             for (; _next < clip.strikes.Length && exposure >= clip.strikes[_next]; _next++)
             {
                 (_clip, _strike) = (clip, clip.strikes[_next]);
+                _exposure = Mathf.Min(exposure, _strike + 1.99f);
+                if (_next + 1 < clip.strikes.Length) _exposure = Mathf.Min(_exposure, clip.strikes[_next + 1] - .01f);
                 EffectCues.Play(StrokeCue, _f.Sprites.Contact, new CueArgs { owner = _f, dir = new Vector2(_f.facing, 0f) });
             }
         }
@@ -96,28 +101,30 @@ namespace Kage
             var sprites = _f.Sprites;
             Fx.Fit(SpriteClips.KageSize * sprites.Scale);
             var spec = StrokeSpec.Of(_clip, _strike, sprites.Stands, _f.rig.facing, sprites.Scale);
-            Fx.Strike(spec);
-            _tip = spec.tip - spec.body;
-            _bladeAngle = Vector2.SignedAngle(Vector2.right, spec.tip - spec.hilt);
-            _turn = 0f;
+            var look = WeaponLook.For(_f.WeaponId);
+            bool main = false, off = false;
+            if (_f.Dual && !_clip.Unarmed)
+                foreach (var e in _f.move.fx)
+                {
+                    main |= e.kind == FxKind.TrailBlade;
+                    off |= e.kind == FxKind.TrailBladeN;
+                }
+            // The rig's near hand need not be the sheet's left hand. A lone cut follows the drawing's contact.
+            var drawing = _clip.images[_clip.At(_strike)];
+            _both = main && off && drawing.Off_Tip is { Length: 2 };
+            bool left = !_clip.Unarmed && drawing.Off_Tip is { Length: 2 } other &&
+                drawing.contact[0] == other[0] && drawing.contact[1] == other[1];
+            if (_both) Fx.BeginSweep(spec, look, _clip, _strike, _exposure, sprites.Scale, true);
+            Fx.BeginSweep(spec, look, _clip, _strike, _exposure, sprites.Scale, !_both && left);
         }
 
-        // The live stroke rides with the body, and a thrust stays on the blade's point while it strikes: the sword recoils sooner here than
-        // in the Prototype, and would swing the stroke up over his face. Once the move is over or cut short, the stroke stays where it was
-        // painted and burns out.
+        // Stop depositing paint on recovery or interruption. Each older stroke fades where it ended.
         void Follow()
         {
             if (_fx == null || !_fx.StrokeVisible || !_f.IsAttacking || _next == 0) return;
             var sprites = _f.Sprites;
-            Vector2 body = sprites.Stands;
-            if (!_fx.Pinned) { _fx.Follow(body, 0f); return; }
-            if (sprites.Clip == _clip && (int)sprites.Exposure <= _strike + 1)
-            {
-                Vector2 tip = sprites.Weapon(1f);
-                _tip = tip - body;
-                _turn = Mathf.DeltaAngle(_bladeAngle, Vector2.SignedAngle(Vector2.right, tip - sprites.Weapon(0f)));
-            }
-            _fx.Follow(body + _tip, _turn);
+            if (sprites.Clip != _clip || sprites.Exposure < _strike || sprites.Exposure >= _strike + 2) return;
+            _fx.Trace(_clip, sprites.Exposure, sprites.Stands, _f.rig.facing, sprites.Scale, _both);
         }
 
         /// <summary>

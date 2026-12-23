@@ -162,9 +162,10 @@ namespace Kage
         /// or a parry the blade comes out of waki in one lunging cut, fast (the blow lands on frame 3) and heavy, a guaranteed critical.
         /// </summary>
         public static readonly MoveDef KagetsuCounter = new MoveDef(KagetsuCounterId, "Iai Counter", 30)
-            .Key(2, Waki(new Pose().Hip(0.02f, -0.18f, -8f).Chest(-14f).Head(10f).Feet(0.3f, -0.27f)).EdgeUp(), Ease.InQuad)
-            .Key(5, new Pose().Hip(0.12f, -0.16f, -14f).Chest(-30f).Head(18f).Feet(0.42f, -0.28f).Grip().HandF(0.56f, 1.06f).Blade(6f).EdgeUp(), Ease.OutExpo)
-            .Key(11, new Pose().Hip(0.12f, -0.16f, -14f).Chest(-30f).Head(18f).Feet(0.42f, -0.24f).Grip().HandF(0.5f, 1.16f).Blade(30f).EdgeUp())
+            .Key(2, Waki(new Pose().Hip(0.02f, -0.18f, -8f).Chest(-14f).Head(10f).Feet(0.3f, -0.27f)).EdgeUp().Hip(-0.06f, -0.18f, -8f).Chest(-2f).HandF(0.34f, 1.5f).Blade(-52f), Ease.InQuad)
+            .Key(4, new Pose().Hip(0.19f, -0.39f, -14f).Chest(-36f).Head(18f).Feet(0.42f, -0.28f).Grip().HandF(0.64f, 0.79f).Blade(18f).EdgeUp(), Ease.InOutQuad)
+            .Key(5, new Pose().Hip(0.14f, -0.2f, -14f).Chest(-33.84f).Head(18f).Feet(0.42f, -0.28f).Grip().HandF(0.56f, 0.93f).Blade(-30f).EdgeUp(), Ease.OutExpo)
+            .Key(11, new Pose().Hip(0.13f, -0.2f, -14f).Chest(-36f).Head(18f).Feet(0.42f, -0.24f).Grip().HandF(0.41f, 1.04f).Blade(-30f).EdgeUp())
             .Key(19, new Pose().Hip(0.06f, -0.14f, -8f).Chest(-16f).Head(9f).Feet(0.32f, -0.25f).Grip().HandF(0.4f, 0.94f).Blade(-28f), Ease.OutCubic)
             .Key(30, Stance(), Ease.InOutQuad)
             .Move(1, 5, 6.4f)

@@ -271,6 +271,48 @@ namespace Kage.Tests
             CollectionAssert.IsEmpty(names.Where(n => n.Contains(" 0 strokes")), "blows that leave no stroke");
         }
 
+        [TestCase("mumei", false)]
+        [TestCase("mumei", true)]
+        [TestCase("yamigama", false)]
+        public void RenderFall(string weapon, bool launched)
+        {
+            Stage(weapon);
+            Place(3f, 1f);
+            if (launched)
+            {
+                var hit = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 2.5f), launch = true, heavy = true };
+                _kage.ReceiveHit(new HitInfo { attacker = _foe, w = hit, dmg = 1, kb = new Vector2(-2f, 2.5f),
+                    contact = _kage.Pos + Vector2.up, moveId = "test", window = -1 });
+            }
+            else _kage.input = new ScriptedInput().Add(60, dy: 1);
+            for (int i = 0; i < 60; i += 2)
+            {
+                Step(2);
+                Take($"{weapon}-{(launched ? "launch" : "jump")}-{i:D2}");
+            }
+        }
+
+        [TestCase("kagetsu", "kagetsu.iaiCounter")]
+        [TestCase("kagetsu", "kick1")]
+        [TestCase("shizuka", "shizuka.noto")]
+        [TestCase("shizuka", "shizuka.iaiCounter")]
+        [TestCase("tsubame", "twin.crossSlash")]
+        [TestCase("yamigama", "chain.pull")]
+        [TestCase("yamigama", "chain.cyclone")]
+        public void RenderSweep(string weapon, string id)
+        {
+            Stage(weapon);
+            Place(4f, 1f);
+            var move = SpriteFighterTests.MovesOf(_kage).First(m => m.id == id);
+            _kage.StartMove(move);
+            for (int i = 0; i < move.total && _kage.move == move; i++)
+            {
+                Step(1);
+                if (_kage.move == move) Take($"{id}-{_kage.moveFrame:D2}");
+            }
+        }
+
+
         Texture2D Shot()
         {
             _rig.useOverride = true;

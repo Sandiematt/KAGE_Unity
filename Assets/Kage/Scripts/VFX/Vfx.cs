@@ -631,6 +631,7 @@ namespace Kage
 
         public void SetWeaponLook(WeaponLook look, Color main, Color core)
         {
+            if (look != _weaponLook) samples.Clear();
             _weaponLook = look;
             _main = look?.col ?? main;
             _core = look?.hot ?? core;
@@ -657,7 +658,7 @@ namespace Kage
         {
             var hot = ribs[^1];
             foreach (var ribbon in ribs) ribbon.Break();
-            if (_weaponLook == WeaponLook.Sun)
+            if (_blade && _weaponLook == WeaponLook.Sun)
             {
                 // Leave the centre of the wheel open. Taper both ends so a reversal never leaves a square cap.
                 foreach (var s in sections)
@@ -691,7 +692,7 @@ namespace Kage
                 float innerEdge = _weaponLook == WeaponLook.Earth ? 0.48f : _weaponLook == WeaponLook.Reaper ? 0.58f : 0f;
                 hot.Add(Vector2.Lerp(s.a, s.b, innerEdge), s.b, inner, outer);
             }
-            if (_weaponLook == null) return;
+            if (!_blade || (_weaponLook != WeaponLook.Reaper && _weaponLook != WeaponLook.Earth)) return;
             // Light trails break into detached hairlines behind the kama, squared facets behind the maul.
             int rails = _weaponLook == WeaponLook.Reaper ? 2 : 1;
             for (int rail = 0; rail < rails; rail++)

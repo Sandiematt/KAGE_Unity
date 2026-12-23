@@ -4,7 +4,8 @@ TEXTURE2D(_Bristles);
 SAMPLER(sampler_Bristles);
 
 CBUFFER_START(UnityPerMaterial)
-float _Age;
+float4 _WeaponBody, _WeaponHot, _WeaponDeep;
+float _Age, _Flow;
 float _Shape;
 float _Palette;
 float _Hold;
@@ -29,9 +30,11 @@ half4 Frag(Varyings i) : SV_Target
 {
     if (_Shape > 7.5 && _Shape < 8.5) return i.color;
     float u = i.uv.x, v = i.uv.y;
-    // Fine bristle hairs, and wider clumps of them.
-    float noise = SAMPLE_TEXTURE2D(_Bristles,sampler_Bristles,frac(float2(u, v * .42 + .17))).r;
-    float clump = SAMPLE_TEXTURE2D(_Bristles,sampler_Bristles,frac(float2(u * .6 + .31, v * .13 + .52))).r;
+    // Carry the bristles towards the moving point even when a drawing is held. The fighter clock
+    // stops on impact. Do not use shader time, which would make his trail swim through hitstop.
+    float strand = u - _Flow * .85;
+    float noise = SAMPLE_TEXTURE2D(_Bristles,sampler_Bristles,frac(float2(strand, v * .42 + .17))).r;
+    float clump = SAMPLE_TEXTURE2D(_Bristles,sampler_Bristles,frac(float2(strand * .6 + .31, v * .13 + .52))).r;
     float jag = noise - .5, tuft = clump - .5;
 
     if (_Shape > 8.5)
@@ -47,9 +50,10 @@ half4 Frag(Varyings i) : SV_Target
         #endif
     }
 
+    bool weapon = _WeaponBody.a > .5;
     bool thrust = _Shape > .5 && _Shape < 1.5, spin = _Shape > 2.5 && _Shape < 3.5;
     bool kick = _Shape > 3.5 && _Shape < 4.5, ring = _Shape > 6.5;
-    bool burst = _Shape > 5.5 && !ring, cone = _Shape > 4.5 && !ring, dark = _Palette > 1.5;
+    bool burst = _Shape > 5.5 && !ring, cone = _Shape > 4.5 && !ring, dark = !weapon && _Palette > 1.5;
     float inside = 0, core = 0, faint = 0;
     // tone runs from the palette hue to the hot centre, deep toward the shaded side.
     float tone = 0, deep = 0;
@@ -96,7 +100,7 @@ half4 Frag(Varyings i) : SV_Target
     {
         // A long point in front, flames licking back off the tail.
         float q = u < .7 ? pow(max(u, 0) / .7, .7) : saturate((1 - u) / .3);
-        float flame = jag * (.12 + .5 * (1 - u)) + (tuft + .42 * sin(u * 29 - _Age * 48 + step(.5, v) * 2.4)) * (1 - u);
+        float flame = jag * (.12 + .5 * (1 - u)) + (tuft + .42 * sin(u * 29 - (weapon ? _Flow : _Age) * 48 + step(.5, v) * 2.4)) * (1 - u);
         float a = abs(v * 2 - 1), r = a / max(.001, q) - flame;
         inside = step(r, .92);
         core = step(r, dark ? .34 : .52);
@@ -116,7 +120,7 @@ half4 Frag(Varyings i) : SV_Target
         float p = spin ? smoothstep(0, .34, x) * (1 - smoothstep(.93, 1.0, x))
                        : pow(max(0, sin(PI * pow(x, _Shape > 3.5 ? 1.3 : _Shape > 1.5 ? 1.55 : 1.5))), _Shape > 1.5 && _Shape < 2.5 ? .55 : .65);
         float t = (.97 - v) / max(.001, .94 * p);
-        float back = spin ? 1 - smoothstep(.44, .6, x) : 0;
+        float back = spin && !weapon ? 1 - smoothstep(.44, .6, x) : 0;
         inside = step(.02, p) * step(0, t + jag * .5 + tuft * .7) * step(t + jag * .5, 1);
         float body = t + jag * .3 + tuft * .25;
         core = step(.13, body) * step(body, lerp(dark ? .4 : kick ? .52 : .64, .34, back));
@@ -127,7 +131,8 @@ half4 Frag(Varyings i) : SV_Target
         if (kick) faint = max(faint, step(abs(body - .7), .035) * step(.4, clump));
     }
 
-    float wipe = step(u, saturate(_Age / .05));
+    // Sprite sweeps already end at today's blade. Reveal the head immediately and let the tail catch up.
+    float wipe = weapon && !cone && !ring ? 1 : step(u, saturate(_Age / .05));
     float dissolve = saturate((_Age - _Hold) / max(.001, _Life - _Hold));
     #if !defined(INK)
         // The light burns out first and leaves ink wisps behind.
@@ -136,10 +141,11 @@ half4 Frag(Varyings i) : SV_Target
     // Eat in from the tail, streak by streak.
     float exposed = step(saturate(dissolve * 1.35 - .35 * u), saturate((noise * .7 + clump * .3 - .2) / .6)) * wipe * inside;
     #if defined(INK)
-        return half4(.003, .001, .006, exposed);
+        return half4(weapon ? _WeaponDeep.rgb : float3(.003, .001, .006), exposed);
     #else
         float3 hue, center, shade;
-        if (_Palette < .5) { hue = float3(.008,.5,1.15); center = float3(.62,2.3,3.1); shade = float3(.002,.09,.42); }
+        if (weapon) { hue = _WeaponBody.rgb * 1.35; center = _WeaponHot.rgb * 2.4; shade = _WeaponDeep.rgb; }
+        else if (_Palette < .5) { hue = float3(.008,.5,1.15); center = float3(.62,2.3,3.1); shade = float3(.002,.09,.42); }
         else if (_Palette < 1.5)
         {
             // Crimson turns to gold toward the leading end.

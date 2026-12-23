@@ -517,10 +517,23 @@ namespace Kage
                 Vector2 inner = ChainBezier(chHand, chCtrl, chWeight, 0.62f);
                 _trailBlade.Tick(true, inner, chWeight);
             }
+            else if (CharacterId == KageCharacter.Id && Dual)
+            {
+                // The painted twin blades keep the same length when an upgrade stretches the hit line.
+                Vector2 tip = def.bladeBaseLocal + BladeDirLocal * TwinMoves.BladeLength;
+                _trailBlade.Tick(blade, rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, tip, .38f)), rig.World(B.Sword, tip));
+            }
             else
                 _trailBlade.Tick(blade, rig.World(B.Sword, Vector2.Lerp(def.bladeBaseLocal, BladeTipLocal, 0.38f)), rig.World(B.Sword, BladeTipLocal * 1.04f));
-            _trailBladeN.Tick(bladeN, rig.World(B.HandN, Vector2.Lerp(NearBladeBaseLocal, NearBladeTipLocal, 0.38f)), rig.World(B.HandN, NearBladeTipLocal + Vector2.right * 0.02f));
+            bool twin = CharacterId == KageCharacter.Id && Dual;
+            Vector2 nearTip = twin ? NearBladeBaseLocal + Vector2.right * TwinMoves.BladeLength : NearBladeTipLocal;
+            _trailBladeN.Tick(bladeN, rig.World(B.HandN, Vector2.Lerp(NearBladeBaseLocal, nearTip, .38f)),
+                rig.World(B.HandN, twin ? nearTip : nearTip + Vector2.right * .02f));
             Vector2 fistC = rig.World(B.HandN, def.fistLocal);
+            if (fist && CharacterId == KageCharacter.Id)
+                foreach (var hit in move.hits)
+                    if (System.Array.IndexOf(hit.points, HitPoint.FistF) >= 0)
+                        fistC = rig.World(B.HandF, def.BindLocal(B.Sword));
             _trailFist.Tick(fist, fistC + Vector2.up * 0.03f, fistC - Vector2.up * 0.03f);
             _trailFootN.Tick(footN, rig.World(B.FootN, def.footTipLocal), rig.World(B.LegNL, new Vector2(0f, -0.12f)));
             _trailFootF.Tick(footF, rig.World(B.FootF, def.footTipLocal), rig.World(B.LegFL, new Vector2(0f, -0.12f)));
