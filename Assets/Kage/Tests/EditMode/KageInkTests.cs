@@ -559,6 +559,19 @@ namespace Kage.Tests
 
         static IEnumerable<string> Equipment() => WeaponFamilies.PlayableWeapons();
 
+        // Distinguish the head from a stray overlap with older ink. A cone leaves the palm,
+        // a thrust ends between its two edges and a cut or kick follows the outer edge.
+        static Vector2 ContactOf(MeshRenderer stroke, string attack)
+        {
+            var v = stroke.GetComponent<MeshFilter>().sharedMesh.vertices;
+            return stroke.transform.TransformPoint(attack switch
+            {
+                "palm" or "burst" => (v[0] + v[1]) * .5f,
+                "thrust" => (v[^2] + v[^1]) * .5f,
+                _ => v[^1]
+            });
+        }
+
         // Inspect the meshes the camera receives, including the second blade, in both directions.
         // Check every live frame, including repeated drawings, slide and fractional playback.
         [TestCaseSource(nameof(Equipment))]
@@ -569,7 +582,7 @@ namespace Kage.Tests
             var look = WeaponLook.For(weapon);
             var block = new MaterialPropertyBlock();
             int count = 0, absent = 0, wrong = 0;
-            float worst = 0, sum = 0, now = 0;
+            float worst = 0, sum = 0, now = 0, worstHead = 0;
             string where = null;
             var moves = SpriteFighterTests.MovesOf(kage).Where(m => m.hits.Count > 0 && !m.isThrow).ToArray();
             var build = typeof(Fighter).GetMethod("BuildTrails", Hidden);
@@ -592,6 +605,8 @@ namespace Kage.Tests
                 if (error > worst) { worst = error; where = label; }
                 if (sprite)
                 {
+                    float head = mesh.Min(r => Vector2.Distance(expected, ContactOf(r, kage.Sprites.Clip.attackType)));
+                    worstHead = Mathf.Max(worstHead, head);
                     nearest.GetPropertyBlock(block);
                     if ((Color)block.GetVector("_WeaponBody") != MeshKit.L(look.col) ||
                         (Color)block.GetVector("_WeaponHot") != MeshKit.L(look.hot) ||
@@ -677,6 +692,7 @@ namespace Kage.Tests
             TestContext.WriteLine(result);
             Assert.Zero(absent, result);
             Assert.Less(worst, .002f, result);
+            Assert.Less(worstHead, .002f, "the moving edge of the sprite stroke");
             Assert.Zero(wrong, result);
         }
 
