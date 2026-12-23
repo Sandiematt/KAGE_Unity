@@ -47,7 +47,7 @@ namespace Kage
                 .Key(18, new Pose().Hip(.09f, -.14f, -10f).Chest(-18f).Head(10f).Feet(.38f, -.26f).HandF(.44f, .78f).Blade(-44f).HandN(-.08f, .94f, -10f), Ease.OutQuad)
                 .Key(28, Ready(), Ease.InOutQuad)
                 .Travel(9, 12, .06f).Travel(21, 26, -.05f)
-                .Hit(12, 19, Edge, 5, HitLevel.Mid, new Vector2(1.5f, .2f), stun: 16, hitstop: 5, shake: .1f, radius: .08f)
+                .Hit(12, 19, Edge, 3, HitLevel.Mid, new Vector2(1.5f, .2f), stun: 16, hitstop: 5, shake: .1f, radius: .08f)
                 .Vector(StrikeVector.Mid).Fx(11, 18, FxKind.TrailBlade).Sword().Cancel(20);
 
             chop = new MoveDef("chainthrower.chop", "Hooked Chop", 40)
@@ -57,7 +57,7 @@ namespace Kage
                 .Key(28, new Pose().Hip(.11f, -.29f, -13f).Chest(-28f).Head(17f).Feet(.40f, -.24f).HandF(.40f, .66f).Blade(-56f).HandN(-.06f, .9f, -10f))
                 .Key(40, Ready(), Ease.InOutQuad)
                 .Travel(12, 16, -.04f)
-                .Hit(16, 23, Edge, 9, HitLevel.Overhead, new Vector2(1.2f, -3f), stun: 26, hitstop: 8, shake: .3f, knockdown: true, heavy: true, otg: true, radius: .09f)
+                .Hit(16, 23, Edge, 8, HitLevel.Overhead, new Vector2(1.2f, -3f), stun: 26, hitstop: 8, shake: .3f, knockdown: true, heavy: true, otg: true, radius: .09f)
                 .Vector(StrikeVector.HighOverhead).Fx(10, 10, FxKind.Glint).Fx(15, 22, FxKind.TrailBlade).Sword();
 
             rise = new MoveDef("chainthrower.rise", "Rising Hook", 32)
@@ -86,7 +86,7 @@ namespace Kage
                 .Chain(8, .45f, 150f).Chain(14, .5f, 100f).Chain(20, 1.65f, 1f, e: Ease.OutExpo).Chain(27, 1.65f, 0f)
                 .Chain(36, .7f, 0f, e: Ease.InQuad).Chain(46, 0f, 0f, e: Ease.OutQuad)
                 .Travel(14, 20, .09f).Travel(40, 48, -.09f)
-                .Hit(20, 27, Edge, 7, HitLevel.Mid, new Vector2(2.4f, .3f), stun: 20, hitstop: 5, shake: .11f, radius: .09f)
+                .Hit(20, 27, Edge, 6, HitLevel.Mid, new Vector2(2.4f, .3f), stun: 20, hitstop: 5, shake: .11f, radius: .09f)
                 .ChainWhip(.55f).Vector(StrikeVector.Mid)
                 .Gust(20, new Vector2(10.5f, 1.2f), .15f).Fx(18, 28, FxKind.TrailBlade).Sword();
 
@@ -123,13 +123,16 @@ namespace Kage
             new AttackPattern("chop", t.high, new PatternStep(Btn.P, 1)),
             new AttackPattern("boot", Shove, new PatternStep(Btn.K)),
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
-            new AttackPattern("punish", t.opening, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
-            new AttackPattern("punish cut", t.opening, new PatternStep(Btn.S, gate: PatternGate.Recovering)),
+            new AttackPattern("punish", FarOpening, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
+            new AttackPattern("punish cut", Opening, new PatternStep(Btn.S, gate: PatternGate.Recovering)),
             new AttackPattern("wake", t.wake, new PatternStep(Btn.P, gate: PatternGate.Down)),
-            new AttackPattern("wake boot", t.wake, new PatternStep(Btn.K, gate: PatternGate.Down)),
+            new AttackPattern("wake boot", WakeBoot, new PatternStep(Btn.K, gate: PatternGate.Down)),
         };
 
-        // weight, furthest distance in metres, cooldown in frames. The lash is his main blow; the others answer a Kage inside it.
-        static readonly AiTuning.PatternBand Lash = new(5f, 2.8f, 32), Cut = new(3f, 1.35f, 30), Shove = new(2f, 1.2f, 70);
+        // weight, furthest distance in metres, cooldown in frames. The lash is his main blow, from where the chain can fly;
+        // the others answer a Kage inside it.
+        static readonly AiTuning.PatternBand Lash = new(5f, 2.8f, 45) { near = CastFrom }, Cut = new(2f, 1.35f, 90), Shove = new(1.5f, 1.2f, 110),
+            Opening = new(.6f, 4f, 90), FarOpening = new(1f, 4f, 40) { near = CastFrom },
+            WakeBoot = new(1f, 2f, 150);
     }
 }

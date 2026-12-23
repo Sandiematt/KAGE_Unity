@@ -14,8 +14,11 @@ namespace Kage
     {
         public const string Id = "order_chainthrower";
         public const string SnareId = "chainthrowerSnare";
-        /// <summary>Metres he strikes from: the length of his lash, less a step (docs/foe-move-sets.md).</summary>
-        public const float FightRange = 1.8f;
+        /// <summary>
+        /// Metres he strikes from (docs/foe-move-sets.md). His lash reaches further, but the AI keeps stepping back to this distance, so the
+        /// longer it is, the more ground he gives to a Kage who walks at him (OrderChainthrowerMoveTests).
+        /// </summary>
+        public const float FightRange = 1.5f;
 
         static readonly HitPoint[] Blade = { HitPoint.Blade };
 
@@ -38,6 +41,7 @@ namespace Kage
             d.family = "chain";
             d.moveSet = family => new OrderChainthrowerMoves(family);
             d.fightRange = FightRange;
+            d.attackRate = 0.8f;        // beside others every touch of his holds Kage for them, so he lets some chances go
             d.abilities = new List<string> { SnareId };
             RegisterAbilities();
             return d;
@@ -73,9 +77,11 @@ namespace Kage
             {
                 id = SnareId,
                 move = snare,
-                cooldownFrames = 240,
+                cooldownFrames = 320,
                 range = new Vector2(1.5f, 3.0f),
                 chance = 0.5f,
+                // not at a Kage another foe has just hit: he could do nothing about it
+                when = (self, opp) => opp == null || opp.state is not (FState.Hitstun or FState.Blockstun or FState.Launched or FState.Thrown),
             });
         }
     }

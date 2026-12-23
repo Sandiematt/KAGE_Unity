@@ -36,7 +36,7 @@ namespace Kage.Tests
         {
             var foe = Duel().Ronin;
             Assert.AreEqual(Id, foe.FighterId);
-            Assert.AreEqual(150f * 1.7f * 100f / 232f, foe.maxHealth, 1e-3);
+            Assert.AreEqual(150f * 1.45f * 100f / 232f, foe.maxHealth, 1e-3);
             Assert.AreEqual(0.04f, foe.Defense, 1e-6);
             Assert.AreEqual(0.85f, foe.DamageMul, 1e-6);
             Assert.AreEqual(1f, foe.SpeedMul, 1e-6);
@@ -50,7 +50,7 @@ namespace Kage.Tests
         [Test]
         public void HeBacksOffWhenKageClosesInAndLashesFromMidRange()
         {
-            // Kage walks at him from 1.4 m: he fights from 1.8 m (fightRange), so he gives ground instead of trading, then throws his chain
+            // Kage walks at him from 1.4 m: he fights from 1.5 m (fightRange), so he gives ground once Kage is inside that instead of trading, then throws his chain
             var f = Duel(-1.2f, 0.2f, Foe.Ai);
             f.KageInput.Add(2400, fwd: 1);
             float foeStart = f.Ronin.Pos.x;

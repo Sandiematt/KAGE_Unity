@@ -19,7 +19,7 @@ namespace Kage.Tests
         /// <summary>The per-foe health multipliers the pacing report (PacingReportTests) tuned. Every other character stays at 1.</summary>
         static readonly Dictionary<string, float> Multipliers = new Dictionary<string, float>
         {
-            { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.75f }, { "order_chainthrower", 1.7f },
+            { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.75f }, { "order_chainthrower", 1.45f },
             { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.25f }, { "hollow_husk", 1.4f },
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             // 2026-12-13 (owner): retuned after the combat-improvement pass moved the pacing report (docs/adr/0010, implementation notes)
