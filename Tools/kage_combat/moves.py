@@ -33,7 +33,11 @@ Clip fields:
   saya     True wears the scabbard while the blade is drawn, for a draw or a sheathing
   moves    more game move IDs this clip would suit (contract.py)
   period   source frames in one cycle of a loop, when the last exposure is not on the cycle's last frame
-  rate     drawings per second, in place of the character's
+  rate     drawings per second, in place of the character's. Never below 45 for a sub-boss
+  calm     0 to 1: how much of the source's sway about its first pose is kept, for a quiet idle
+  pendulum True plays a loop's frames out and back over the same drawings, so a breath out is the breath in reversed.
+           The frames start at the lowest and are written in full, there and back
+  stance   the stance an attack is made in, for a character with stance clips such as Idle@storm: it settles into that idle
   settle   ease into the Idle stance over the last exposure. Attacks do unless it is False
   yaw      degrees to turn the source about the vertical. One value, or one per exposure for a turn
 """

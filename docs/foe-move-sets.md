@@ -67,7 +67,12 @@ Kuroe is the worked example: `Scripts/Combat/Foes/KuroeMoves.cs`, `Scripts/Boss/
 
 `FoeMoveSetChecks.Check` plays each ability at the speed of the fastest phase that has it, and fights every phase over all the seeds. Two reports help while you work, both explicit and with `KAGE_FOE=<id>`: `SubBossMoveSetTests.Report_Moves` prints every blow and cast against its drawing without the AI (the quick loop), and `Report_EachPhase` prints attacks, damage and move use a minute per phase. Run the second before you change anything: his abilities are shared, so the old numbers can't be had afterwards.
 
-Garan is the second one: `GaranMoves.cs`. His cleaver hangs on his back for his fists and feet, and a cut draws it and puts it back within its own clip. Such a cut gets no `chain` and no `Cancel`: cut short, the next clip would show the weapon on his back again. Two swings in a row are one move with a clip of its own (`garan.storm`), and a string goes from a fist into a cut, never the other way.
+Garan is the second one: `GaranMoves.cs`. His two phases are two ways to fight, so `Select` and the abilities of one share nothing with the other. What he adds:
+
+- **A stance for a phase.** `PhaseDef.stance` names it and his set has the clips for it (`Idle@storm`, his steps, guard, stagger and falls with the cleaver in his hands). An attack made in that stance begins and ends in it.
+- **An entry that shows the change.** `PhaseDef.enterMove` is the draw. `PhaseController.InStance` stays false until it begins, so he keeps the old drawings, and `Select` returns nothing for him until then. A test's `JumpTo` takes the stance at once.
+- **A blow that ends in the ground.** The hazard is laid during the windup with `withMove`, so that it bursts with the fist, and `endsWithMove`, so that it never bursts when he is knocked out of the move.
+- **A leap at Kage.** `Vault(from, to, past: -1.55f, ...)` lands him that far in front of where Kage stood. The drawing stays on its spot and the game gives the arc, so the move is excused from `Travel`.
 
 Hisame is the third: `HisameMoves.cs`. She lives by stepping out of the way, so she has rules of her own:
 
@@ -101,7 +106,7 @@ Poses are written before the body scale, so divide by `bodyScale`. The Falling H
 
 | From the drawing | In the move |
 | --- | --- |
-| Exposures before `strikes[0]` (4 frames each) | The windup. An ordinary foe's is at least 15 frames (`ParryTuning.tellFrames`), so his weapon can flash that long before every blow (`CombatRhythmTests`). Keep the hit window's start within 7 frames of it, or the picture plays noticeably fast or slow |
+| Exposures before `strikes[0]` (4 frames each) | The windup. An ordinary foe's is at least 15 frames (`ParryTuning.tellFrames`), so his weapon can flash that long before every blow (`CombatRhythmTests`). (A sub-boss's drawings follow the move's frames, not the other way round: after changing them see "A sub-boss's drawings" in Tools/kage_combat/README.md.) Keep the hit window's start within 7 frames of it, or the picture plays noticeably fast or slow |
 | `strikes[i]` and the exposure after it | One hit window. Each picture shows for half of it, so hold the first pose for half the window, then go to the second (`Ease.InCubic`) |
 | `travel`, one per drawing, in sprite units (x `unit` / 5.12) | How far he moves. `Travel(11, 14, .58f)` covers 0.58 m on frames 11 to 14, the ones where the picture does, and stops him there. (`Move` takes a speed, and he coasts on after it: 0.4 m from 3.5 m/s.) Much of it comes back in the recovery, so go back too. A drawing that stands still allows a short step while the picture changes, not a lunge |
 | The pose at the top of the swing, until the blow lands | `Armour`, for a heavy |

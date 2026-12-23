@@ -254,7 +254,7 @@ namespace Kage.Tests
         {
             var phases = BossCatalog.Get(Shiden.Id).phases;
             CollectionAssert.AreEquivalent(new[] { ShidenAbilities.YieldingPointId }, phases[0].abilities.Except(phases[1].abilities));
-            CollectionAssert.AreEquivalent(new[] { ShidenAbilities.VanguardGuardId, ShidenAbilities.RaijinLanceId, ShidenAbilities.StormFurrowId, ShidenAbilities.ForkedBoltId },
+            CollectionAssert.AreEquivalent(new[] { ShidenAbilities.VanguardGuardId, ShidenAbilities.RaijinLanceId, ShidenAbilities.StormFurrowId, ShidenAbilities.ForkedBoltId, ShidenAbilities.VaultId },
                 phases[1].abilities.Except(phases[0].abilities));
         }
 

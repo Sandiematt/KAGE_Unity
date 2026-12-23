@@ -3,6 +3,7 @@ in each hand. The clips named twin.* show moves of her own now (HisameMoves); ea
 
 Her models and her costume code are in hisame_parts.py, which also adds the clip fields open, roll, sway and their off_ twins.
 """
+from characters import breath
 
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 MAGIC = 'Pro Magic Pack/Standing '
@@ -22,11 +23,11 @@ PAINT = dict(
 
 CLIPS = {
     # One fan spread before her, the other folded low.
-    'Idle': dict(source=SHIELD+'idle (4)', frames=[1,11,20,30,39,49,58,68], period=76, sway=4, rate=27, loop=True, fps=12, cancel=0,
-                 blade=[-34,-34,-33,-32,-31,-32,-33,-34], open=0., roll=20, weapon_yaw=-14,
-                 off_blade=[58,58,57,56,55,56,57,58], off_open=1., off_roll=-24, off_yaw=12,
+    'Idle': dict(source=SHIELD+'idle (4)', frames=breath(1,38), loop=True, pendulum=True, calm=.5, fps=12, cancel=0,
+                 blade=[-34]*32, open=0., roll=20, weapon_yaw=-14,
+                 off_blade=[58]*32, off_open=1., off_roll=-24, off_yaw=12,
                  stand=dict(front=18, back=17, reach=.96, flat=True)),
-    'Walk': dict(rate=30, source=SHIELD+'walk', frames=[1,5,9,13,17,21,25,29], period=33, loop=True, cancel=0,
+    'Walk': dict(source=SHIELD+'walk', frames=[1,5,9,13,17,21,25,29], period=33, loop=True, cancel=0,
                  blade=[-40,-38,-36,-38,-40,-42,-42,-41], open=0., roll=20, off_blade=[44,46,48,46,44,42,42,43], off_open=.8, off_roll=-26, off_yaw=10),
     # Low and fast, both fans folded and trailing behind her.
     'Run': dict(source=MAGIC+'Sprint Forward', frames=[1,4,6,9,12,15], period=17, loop=True, cancel=0,
@@ -57,18 +58,18 @@ CLIPS = {
                       blade=[-34,-50,-70,-78,-78,-78,-60,-44,-34], open=0., roll=20,
                       off_blade=[58,50,34,24,24,24,36,50,58], off_open=[1.,.8,.55,.45,.45,.45,.6,.8,1.], off_roll=-24),
     # Thrown back on her heels, then she goes down on her back, a folded fan in each hand.
-    'Death': dict(rate=30, source=SHIELD+'death', frames=[1,6,12,22,37,42,46,49,53,58,64], head='free', dies=49, ground=['foot']*5+['body']*6,
+    'Death': dict(source=SHIELD+'death', frames=[1,6,12,22,37,42,46,49,53,58,64], head='free', dies=49, ground=['foot']*5+['body']*6,
                   blade=[-30,20,70,110,120,120,130,150,168,176,178], open=[0.,.4,.6,.5,.4,.2,0.,0.,0.,0.,0.], roll=20,
                   off_blade=[58,60,40,20,10,10,14,10,4,0,-2], off_open=[1.,.7,.4,.2,0.,0.,0.,0.,0.,0.,0.], off_roll=-20),
     # It ends on the pose Death holds as she tips over (50).
-    'Launched': dict(source=[(0,SHIELD+'death',6),(6,SHIELD+'death',16),(12,SHIELD+'death',26),(22,SHIELD+'death',50)], frames=[0,4,8,12,16,19,22], rate=30,
+    'Launched': dict(source=[(0,SHIELD+'death',6),(6,SHIELD+'death',16),(12,SHIELD+'death',26),(22,SHIELD+'death',50)], frames=[0,4,8,12,16,19,22], 
                      head='free', ground='body', stance_yaw=[46,40,34,26,16,8,4], bend=dict(Hips=[-6,-18,-40,-54,-38,-16,0]),
                      blade=[0,40,80,110,130,142,150], open=[.4,.7,.7,.5,.2,0.,0.], roll=22, off_blade=[60,50,40,30,20,14,10], off_open=[.8,.6,.4,.2,0.,0.,0.], off_roll=-22),
-    'GetUp': dict(source=[(0,SHIELD+'death',64),(14,SHIELD+'death',44),(21,CROUCH,1),(36,CROUCH,17)], frames=[0,5,10,14,18,22,27,32,36], rate=30,
+    'GetUp': dict(source=[(0,SHIELD+'death',64),(14,SHIELD+'death',44),(21,CROUCH,1),(36,CROUCH,17)], frames=[0,5,10,14,18,22,27,32,36], 
                   head='free', ground=['body']*6+['foot']*3, settle=True, blade=[178,172,150,120,60,0,-20,-30,-34], open=0., roll=20,
                   off_blade=[-2,0,10,20,34,50,56,58,58], off_open=[0.,0.,0.,0.,0.,.2,.5,.8,1.], off_roll=-22),
     # Down on one knee, her fans folded and lowered.
-    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,8,14,20,27], head='free', settle=False, rate=30, stance_yaw=40, ground=['foot']*2+['body']*3,
+    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,8,14,20,27], head='free', settle=False, stance_yaw=40, ground=['foot']*2+['body']*3,
                   blade=[-34,-44,-56,-66,-70], open=0., roll=20, off_blade=[50,-10,-70,-112,-122], off_open=[1.,.6,.25,0.,0.], off_roll=-20,
                   point=dict(LeftArm=(-58,.8),LeftForeArm=(-14,.8),RightArm=(-78,.85),RightForeArm=(-24,.85)), bend=dict(Neck=[0,8,16,22,24],Spine=[0,4,8,12,12])),
 
@@ -84,8 +85,8 @@ CLIPS = {
     # Crouched with both fans folded behind her, then through him.
     'hisame.lightningCut': dict(source=SHIELD+'slash (5)', frames=[1,4,7,10,10,10,10,13,16,19,20,22,25,28,31,37,41],
                                 blade=[200,202,204,206,206,206,206,190,120,8,0,-20,-34,-38,-36,-34,-34], open=[0.,0.,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,.8,.5,.2,0.], roll=22,
-                                off_blade=[196,198,200,202,202,202,202,180,110,40,32,30,34,42,48,54,58], off_open=[.2,.1,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-22,
-                                point=dict(LeftArm=([0]*8+[60,20,10,0,-20]+[0]*4,[0]*8+[.5,.9,.9,.8,.4]+[0]*4),LeftForeArm=([0]*8+[90,30,24,20,10]+[0]*4,[0]*8+[.5,.9,.9,.8,.4]+[0]*4)),
+                                off_blade=[196,198,200,202,202,202,202,180,110,6,-2,-4,10,30,44,54,58], off_open=[.2,.1,0.,0.,0.,0.,0.,.35,.8,1.,1.,1.,1.,1.,1.,1.,1.], off_roll=-22,
+                                point=dict(LeftArm=([0]*8+[60,-26,-32,-34,-34]+[0]*4,[0]*8+[.5,.95,.95,.8,.4]+[0]*4),LeftForeArm=([0]*8+[90,-4,-10,-8,0]+[0]*4,[0]*8+[.5,.95,.95,.8,.4]+[0]*4)),
                                 kind='slash', strikes=[9], cancel=13, blow='both', ground=['body']*13+['foot']*4),
     # She drops under his guard and slides, and the fans open past him.
     'hisame.inazumaStep': dict(source='Great Sword Pack/great sword slide attack', frames=[1,3,5,6,7,9,11,13,21,33,50,65],
@@ -151,7 +152,7 @@ CLIPS = {
                        off_blade=[58,90,112,112,-6,-22,-20,20,58], off_open=1., off_roll=-22, bend=dict(Spine=[0,0,-6,-6,16,22,18,8,0]), kind='slash', strikes=[4], cancel=7, blow='both'),
     # Down from the air, both fans folded to a point.
     'twin.groundStab': dict(moves=['hisame.dive'], source=SHIELD+'attack', frames=[21,29,33,38,41,45,57,69], blade=[80,110,100,-46,-54,-60,-50,-34], open=[.4,.2,0.,0.,0.,0.,0.,0.], roll=20,
-                            off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['foot']*3+['body']*3+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
+                            off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['body']*6+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
     'twin.lunge': dict(moves=['hisame.tap'], source='Agile/Stabbing', frames=[9,17,21,31,34,49,65], blade=[-20,0,6,2,2,-10,-30], open=0., roll=20,
                        off_blade=[58,80,110,166,170,120,64], off_open=[1.,.8,.6,.4,.4,.7,1.], off_roll=-24, kind='thrust', strikes=[3], cancel=5),
     # She runs at him and drives her knee in, one fan high behind her.
@@ -168,7 +169,7 @@ CLIPS = {
                                   RightArm=([0,0,-140,-150,-150,-120,0,0],[0,0,.6,.8,.8,.4,0,0]),RightForeArm=([0,0,-170,-190,-190,-150,0,0],[0,0,.6,.8,.8,.4,0,0]),
                                   LeftArm=([0,0,60,100,100,60,0,0],[0,0,.6,.8,.8,.4,0,0]),LeftForeArm=([0,0,90,120,120,80,0,0],[0,0,.6,.8,.8,.4,0,0]))),
     'twin.airSpin': dict(moves=['hisame.turn'], source=SHIELD+'slash (4)', frames=[17,20,23,24,27,31,33,37,41], blade=[160,150,150,150,120,4,-10,-10,-30], open=1., roll=24,
-                         off_blade=[60,60,8,-10,40,130,150,60,50], off_open=1., off_roll=-24, kind='spin', strikes=[2,5], cancel=7, settle=False, blow='both',
+                         off_blade=[60,60,8,-10,40,130,150,60,50], off_open=1., off_roll=-24, kind='spin', strikes=[2,5], cancel=7, blow='both',
                          point=dict(RightArm=([0,0,150,150,60,6,-4,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),RightForeArm=([0,0,150,150,60,4,-8,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),
                                     LeftArm=([0,0,4,-6,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]),LeftForeArm=([0,0,4,-8,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]))),
 }

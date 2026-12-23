@@ -80,7 +80,7 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-            Assert.AreEqual(11, owners.Count, "eleven abilities, eleven clips");
+            Assert.AreEqual(14, owners.Count, "fourteen abilities, fourteen clips");
         }
 
         [Test]
@@ -97,10 +97,16 @@ namespace Kage.Tests
         [Test]
         public void TheSpear_KeepsOneLength_InEveryDrawing()
         {
+            // the level sweeps go right round him: towards the eye and away
+            var round = new[] { ShidenAbilities.WheelId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.StormFurrowId };
             foreach (var clip in _shiden.Sprites.Set.Clips.Values)
                 for (int i = 0; i < clip.images.Length; i++)
+                    if (round.Contains(clip.id)) Assert.Less(Spear(clip.images[i]).magnitude, .495f, $"{clip.id} {i}: it goes right round him, towards the eye and away");
                     // 62 mm from grip to point on a cell 125.6 mm wide. It turns out of the picture by a few degrees at most.
-                    Assert.That(Spear(clip.images[i]).magnitude, Is.InRange(.46f, .495f), $"{clip.id} {i}");
+                    else Assert.That(Spear(clip.images[i]).magnitude, Is.InRange(.46f, .495f), $"{clip.id} {i}");
+            foreach (var clip in round.Select(id => _shiden.Sprites.Set.Clips[id]))
+                foreach (int strike in clip.strikes)
+                    Assert.That(Spear(clip.frames[strike]).magnitude, Is.InRange(.46f, .495f), clip.id + ": whole again as it strikes");
         }
 
         [Test]

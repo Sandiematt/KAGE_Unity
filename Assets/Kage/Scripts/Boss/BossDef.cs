@@ -48,6 +48,11 @@ namespace Kage
         /// </summary>
         public MoveDef enterMove;
         /// <summary>
+        /// The stance he stands, walks, guards and falls in while the phase lasts, where his sprite set has clips for it ("Idle@storm"): Garan with
+        /// his cleaver drawn. He takes it as <see cref="enterMove"/> begins, which shows the change. Null: the plain clips.
+        /// </summary>
+        public string stance;
+        /// <summary>
         /// The wind on both fighters' rigs while the phase lasts (<see cref="FighterRig.wind"/>), in the boss's own frame: +x is the way he faces when
         /// the phase opens. Ramped in from the last phase's wind over <see cref="windRampFrames"/>. Null keeps the wind as it is.
         /// </summary>

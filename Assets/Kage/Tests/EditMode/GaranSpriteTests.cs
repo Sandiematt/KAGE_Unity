@@ -71,7 +71,7 @@ namespace Kage.Tests
             for (int phase = 0; phase < _garan.Phases.Count; phase++)
                 foreach (string id in _garan.Phases.Boss.phases[phase].abilities)
                 {
-                    Place();
+                    Place(12f);     // his charge meets nobody
                     _garan.Phases.JumpTo(phase);
                     var move = AbilityCatalog.Get(id).move;
                     move = move.variantFor?.Invoke(_garan) ?? move;
@@ -83,7 +83,7 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-            Assert.AreEqual(11, owners.Count, "his abilities");
+            Assert.AreEqual(15, owners.Count, "eleven with his bare hands, four with the cleaver");
         }
 
         [Test]
@@ -96,18 +96,19 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheCleaver_HangsOnHisBack_UntilACutTakesIt()
+        public void TheCleaver_HangsOnHisBack_UntilHeDrawsIt_AndThenStaysInHisHands()
         {
             var clips = _garan.Sprites.Set.Clips.Values.ToList();
             Vector2 hung = Cleaver(_garan.Sprites.Set.Clips[SpriteClips.Idle].frames[0]);
             Assert.Less(hung.y, 0f, "it hangs from its grip");
-            bool Cut(SpriteClip c) => c.id == "garan.storm" || c.id.StartsWith("cleaver.") && !c.id.EndsWith("ick");
-            Assert.AreEqual(6, clips.Count(Cut));
+            bool Armed(SpriteClip c) => SpriteClips.Stance(c.id) == Garan.CleaverStance || c.id == "garan.storm" || c.id.StartsWith("cleaver.") && !c.id.EndsWith("ick") ||
+                GaranAbilities.Stormbroken.Contains(c.id) || c.id == "garan.faultFist";
+            Assert.AreEqual(10 + 6 + 5, clips.Count(Armed), "his stance, his cuts, and the four abilities with the fist in the ground");
             foreach (var clip in clips)
                 foreach (var e in clip.frames)
                     Assert.Greater(Cleaver(e).magnitude, .1f, clip.id + " has lost it");
             // fists, feet, steps and falls: its grip stays at his shoulder, however he bends, and behind him unless he turns his back
-            foreach (var clip in clips.Where(c => !Cut(c)))
+            foreach (var clip in clips.Where(c => !Armed(c) && c.id != GaranMoves.draw.id))
             {
                 Assert.AreEqual("sheathed", clip.weapon, clip.id);
                 foreach (var e in clip.frames)
@@ -117,14 +118,79 @@ namespace Kage.Tests
                     Assert.Less(middle, SpriteClips.IsAttack(clip.id) || clip.id == SpriteBridge.Launched ? .2f : 0f, clip.id + " has it before him");
                 }
             }
-            // a cut begins and ends with it hanging as it does in every other clip, so it never blinks from his back to his hands
-            foreach (var clip in clips.Where(Cut))
+            // once drawn it is never on his back again, and a cut ends as he stands
+            Vector2 held = Cleaver(_garan.Sprites.Set.Clips["Idle@" + Garan.CleaverStance].frames[0]);
+            foreach (var clip in clips.Where(Armed))
             {
-                Assert.Less(Vector2.Angle(hung, Cleaver(clip.frames[0])), 30f, clip.id + " takes it from his back");
-                Assert.Less(Vector2.Angle(hung, Cleaver(clip.frames[^1])), 30f, clip.id + " puts it back");
+                Assert.AreEqual("drawn", clip.weapon, clip.id);
+                if (!SpriteClips.IsAttack(clip.id)) continue;
+                Assert.Less(Vector2.Angle(held, Cleaver(clip.images[clip.drawings[^1]])), 40f, clip.id + " ends in his stance");
+                if (clip.attackType is "palm") continue;
                 foreach (int strike in clip.strikes)
                     Assert.Greater(clip.frames[strike].Blade_Tip[0], clip.frames[strike].pivot[0] + .4f, clip.id + " cuts before him");
             }
+            // the one clip that takes it from his back: hanging there at its beginning, in his hands at its end
+            var draw = _garan.Sprites.Set.ForMove(GaranMoves.draw.id);
+            Assert.Less(Vector2.Angle(hung, Cleaver(draw.frames[0])), 30f, "still on his back");
+            Assert.Less(Vector2.Angle(held, Cleaver(draw.images[draw.drawings[^1]])), 30f, "and then in his hands");
+        }
+
+        /// <summary>
+        /// The whole transition as the owner sees it: struck to half his health, he takes the cleaver from his back before he does anything else, and
+        /// from then on he stands, walks and guards with it.
+        /// </summary>
+        [Test]
+        public void AtHalfHealth_HeDrawsTheCleaver_BeforeAnythingElse_AndKeepsItInEveryState()
+        {
+            Assert.AreEqual("Idle", _garan.Sprites.Clip.id);
+            _garan.health = _garan.maxHealth * .5f;
+            var shown = new List<string>();
+            for (int i = 0; i < GaranMoves.draw.total + 20; i++)
+            {
+                Step(1);
+                if (shown.Count == 0 || shown[^1] != _garan.Sprites.Clip.id) shown.Add(_garan.Sprites.Clip.id);
+            }
+            CollectionAssert.AreEqual(new[] { "Idle", GaranMoves.draw.id, "Idle@storm" }, shown, "never his armed stance before he has it in his hands");
+            Assert.IsTrue(_garan.Phases.InStance);
+            _garan.input = new ScriptedInput().Add(20, fwd: 1).Add(30, buttons: "G");
+            Step(12);
+            Assert.AreEqual("Walk@storm", _garan.Sprites.Clip.id);
+            Step(30);
+            Assert.AreEqual("Block@storm", _garan.Sprites.Clip.id);
+            // a new round: it is on his back again
+            _garan.input = new ScriptedInput();
+            Place();
+            Assert.AreEqual("Idle", _garan.Sprites.Clip.id);
+        }
+
+        /// <summary>A Kage who is quick may cut into the moment. Nothing takes the cleaver, or the phase, away from him.</summary>
+        [Test]
+        public void HeCannotBeStoppedFromDrawingIt_AndItHurtsNobody()
+        {
+            Place(1.2f);
+            _garan.health = _garan.maxHealth * .5f;
+            float kage = _kage.health;
+            Step(10);
+            Assert.AreSame(GaranMoves.draw, _garan.move);
+            float his = _garan.health;
+            var launcher = new HitWindow { dmg = 4, level = HitLevel.Mid, stun = 24, kb = new Vector2(3f, 5f), launch = true, heavy = true };
+            var cuts = new ScriptedInput();
+            for (int i = 0; i < 3; i++) cuts.Add(1, buttons: "S").Add(9);     // the last is over before he can be touched again
+            _kage.input = cuts;
+            bool cut = false;
+            while (_garan.moveFrame < GaranMoves.draw.invulnTo)
+            {
+                Assert.AreSame(GaranMoves.draw, _garan.move, "frame " + _garan.moveFrame);
+                Assert.IsFalse(_garan.HittableBy(launcher), "frame " + _garan.moveFrame);
+                cut |= _kage.IsAttacking;
+                Step(1);
+            }
+            Assert.IsTrue(cut, "Kage did cut at him");
+            Assert.AreEqual(his, _garan.health, "and hit nothing");
+            _kage.ResetForRound(-6f, 1f);
+            Step(90);
+            Assert.AreEqual("Idle@storm", _garan.Sprites.Clip.id);
+            Assert.AreEqual(kage, _kage.health);
         }
 
         [Test]

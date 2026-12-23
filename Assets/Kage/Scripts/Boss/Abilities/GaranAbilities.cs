@@ -14,11 +14,13 @@ namespace Kage
     /// punch, Harite guard slap, and a whipping Gedan Mawashi Geri low shin kick.</item>
     /// <item><b>Shiko Raijin Stomp</b> (<c>garan.shikoStomp</c>): ceremonial Sumō high leg lift
     /// into a thunderous stomp that sends a short Raikon-trained delayed floor spark line ahead.</item>
-    /// <item><b>Broken Static Palm</b> (<c>garan.brokenPalm</c>, Phase 2): Garan's scarred vanguard version of Raikon's Static Palm — a
+    /// <item><b>Broken Static Palm</b> (<c>garan.brokenPalm</c>): Garan's scarred vanguard version of Raikon's Static Palm — a
     /// heavy lunging palm.</item>
-    /// <item>Hammer Drop changes guard height. Gate Lift launches with the rear gauntlet.</item>
-    /// <item>Stormbroken adds Fault Steps at range and Iron Reap's armoured low sweep up close.</item>
+    /// <item>Hammer Drop changes guard height. Gate Lift launches with the rear gauntlet. Fault Steps come from range, Iron Reap sweeps low up close.</item>
     /// </list>
+    /// All of those are his hands and feet, and belong to "Thunderstruck". Once he is "Stormbroken" the cleaver is out and stays out (the owner's
+    /// rework, 2026-12-23), and he has four others: Falling Gate (a leaping cleave that closes the distance), Iron Tempest (two full turns with the
+    /// cleaver), and into the ground Stormfall Quake (both fists) and Walking Faults (a fist and a step, twice). Both of those knock Kage down.
     /// His cues only sound; his hazards show the plain telegraph and strike (SAN-173).
     /// </summary>
     public static class GaranAbilities
@@ -30,9 +32,22 @@ namespace Kage
         public const string HammerDropId = "garan.hammerDrop", FaultStepsId = "garan.faultSteps";
         static MoveDef HammerDropMove, FaultStepsMove;
         public const string GateLiftId = "garan.gateLift", IronReapId = "garan.ironReap";
+        public const string QuakeId = "garan.quake", WalkingFaultsId = "garan.walkingFaults", FallingGateId = "garan.fallingGate", TempestId = "garan.tempest";
+        public const string QuakeShockId = "garan.quake.shock";
+        static MoveDef QuakeMove, WalkingFaultsMove, FallingGateMove, TempestMove;
+        public static HazardDef QuakeShock;
+
+        /// <summary>His hands and feet, for "Thunderstruck" only.</summary>
+        public static readonly string[] BareHanded =
+        {
+            StormFistId, TsuppariId, ChargeId, ClinchId, GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
+        };
+        /// <summary>With the cleaver out, for "Stormbroken" only.</summary>
+        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId };
         static MoveDef GateLiftMove, IronReapMove;
 
-        public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId };
+        public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
+            QuakeId, WalkingFaultsId, FallingGateId, TempestId };
 
         // ---- effect cues ----
         public const string ShockCue = "VFX_Anime_Ground_Crack";
@@ -89,9 +104,11 @@ namespace Kage
         {
             RegisterCues();
             AbilityCatalog.Register(Def(StormFistId, StormFist(JsTables.BossAbility(StormFistId), scale), roleWindupBaked: true));
-            AbilityCatalog.Register(Def(TsuppariId, Tsuppari(), roleWindupBaked: true));
+            var tsuppari = Def(TsuppariId, Tsuppari(), roleWindupBaked: true);
+            tsuppari.weight = 1.5f;     // his own art: of eleven bare-handed abilities the one to be sure of seeing
+            AbilityCatalog.Register(tsuppari);
             var charge = Def(ChargeId, Charge());
-            charge.weight = 1.6f;
+            charge.weight = 1.2f;
             AbilityCatalog.Register(charge);
             var clinch = JsTables.FightStyle(Garan.Id).Strings;
             JsStyleString grab = null;
@@ -106,21 +123,25 @@ namespace Kage
 
             BuildMartialKit();
             System.Func<Fighter, Fighter, bool> whenOpen = (self, opp) => BossTuning.Current.clinchPressure || opp == null || !opp.IsGuarding;
-            // By weight, the blows only "Stormbroken" has come up more often than most of what he had before, and none is so rare that it is never seen.
-            Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.42f, whenOpen).weight = 1.4f;
+            Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.42f, whenOpen).weight = 1.2f;
             Reg(ShikoStompId, ShikoStompMove, 10.0f, 0.65f, 2.5f, 0.32f, whenOpen);
-            Reg(BrokenPalmId, BrokenPalmMove, 9.0f, 0f, 1.75f, 0.45f, whenOpen).weight = 1.6f;
+            Reg(BrokenPalmId, BrokenPalmMove, 9.0f, 0f, 1.75f, 0.45f, whenOpen);
             Reg(HammerDropId, HammerDropMove, 8.0f, 0f, 1.45f, 0.46f, whenOpen);
-            Reg(FaultStepsId, FaultStepsMove, 9.0f, 1.45f, 3.85f, 0.45f, whenOpen).weight = 1.6f;
-            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.5f, whenOpen).weight = 2f;
-            Reg(IronReapId, IronReapMove, 8.0f, 0f, 1.55f, 0.45f, whenOpen).weight = 1.6f;
+            Reg(FaultStepsId, FaultStepsMove, 9.0f, 1.45f, 3.85f, 0.45f, whenOpen).weight = 1.2f;
+            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.5f, whenOpen).weight = 1.2f;
+            Reg(IronReapId, IronReapMove, 8.0f, 0f, 1.55f, 0.45f, whenOpen);
+            Reg(QuakeId, QuakeMove, 7.5f, 0f, 2.2f, 0.4f);
+            Reg(WalkingFaultsId, WalkingFaultsMove, 7.0f, 1.1f, 3.6f, 0.45f).weight = 1.4f;
+            // his way in, now that he no longer charges
+            Reg(FallingGateId, FallingGateMove, 6.0f, 1.5f, 4.8f, 0.55f).weight = 2.4f;
+            Reg(TempestId, TempestMove, 7.0f, 0f, 2.1f, 0.42f);
             Patterns();
         }
 
         /// <summary>
         /// Garan's strings (sub-boss II, <see cref="SubBossTier.Garan"/>): a pressure brawler who walks his strings forward. The karate pocket
         /// combo flows into the Shiko stomp or the palm barrage; a palm barrage that meets a guard turns into the clinch; the stomp sets up the
-        /// Storm Fist overhead or, in Phase 2, the Static Palm; the big blows roll into the Charge once he is Stormbroken.
+        /// Storm Fist overhead or the Static Palm; the big blows roll into the Charge. Stormbroken strings its cuts and quakes only to each other.
         /// </summary>
         static void Patterns()
         {
@@ -134,6 +155,102 @@ namespace Kage
             t.Chain(StormFistId, FaultStepsId, ChargeId, GedanComboId);
             t.Chain(FaultStepsId, ChargeId, HammerDropId);
             t.Chain(BrokenPalmId, ChargeId, TsuppariId);
+            t.Chain(FallingGateId, TempestId, WalkingFaultsId);
+            t.Chain(TempestId, QuakeId, FallingGateId);
+            t.Chain(WalkingFaultsId, FallingGateId, TempestId);
+            t.Chain(QuakeId, WalkingFaultsId, FallingGateId);
+        }
+
+        /// <summary>
+        /// "Stormbroken": the cleaver high, round and down, and the ground itself. Everything here is timed from the drawings, warns before it
+        /// lands and leaves him open after it.
+        /// </summary>
+        static void BuildStormKit()
+        {
+            static Pose Hold(Pose p, float x, float y, float blade) => p.HandF(x, y).Blade(blade).Grip();
+            static Pose Armed() => GaranMoves.Armed();
+
+            // the whole deck round his fists, behind them too: jumped, or left
+            QuakeShock = new HazardDef
+            {
+                id = QuakeShockId,
+                telegraphFrames = 30, withMove = true, endsWithMove = true,
+                strikeFrames = 6,
+                size = new Vector2(3.6f, 0.55f),
+                hit = new HitWindow { dmg = Dmg(9), level = HitLevel.Mid, kb = new Vector2(2.4f, 4.4f), stun = 26, hitstop = 9, shake = 0.4f, knockdown = true, heavy = true },
+                telegraphCue = ShikoLineMarkCue,
+                strikeCue = ShockCue,
+            };
+            var raised = P().Hip(-0.06f, -0.06f, 10f).Chest(22f).Head(-14f).Feet(0.34f, -0.34f).HandN(0.06f, 1.98f, 80f).HandF(-0.06f, 1.94f, 80f);
+            var down = P().Hip(0.12f, -0.44f, -10f).Chest(-48f).Head(24f).Feet(0.46f, -0.34f).HandN(0.58f, 0.40f, -70f).HandF(0.52f, 0.40f, -70f);
+            QuakeMove = new MoveDef(QuakeId, "Stormfall Quake", 92)
+                .Key(12, raised, Ease.OutQuad).Key(38, raised)
+                .Key(42, down, Ease.InCubic).Key(60, down)
+                .Key(92, Armed(), Ease.InOutQuad)
+                .Armour(8, 42)
+                .Hit(42, 46, BothFists, Dmg(12), HitLevel.Overhead, new Vector2(3.0f, 4.2f), stun: 30, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, otg: true, radius: 0.2f, postureMul: 1f)
+                .Vector(StrikeVector.HighOverhead)
+                .Hazard(12, QuakeShock, 0.9f)
+                .Cue(4, ScarChargeCue).Cue(16, ScarChargeCue, sound: false).Cue(28, ScarChargeCue, sound: false)
+                .Fx(10, 36, FxKind.ChargeDark).Fx(34, 34, FxKind.Glint).Fx(40, 47, FxKind.TrailFist).Fx(42, 42, FxKind.Dust).Fx(42, 42, FxKind.Shockwave)
+                .Impulse(42, new Vector2(2.6f, -3.0f));
+
+            // his left fist, a step, and again. Each strip of deck glows before it goes, and the second lies beyond the first.
+            WalkingFaultsMove = new MoveDef(WalkingFaultsId, "Walking Faults", 100)
+                .Key(9, GaranMoves.Cocked(), Ease.OutQuad).Key(21, GaranMoves.Cocked())
+                .Key(25, GaranMoves.Struck(), Ease.InCubic).Key(32, GaranMoves.Struck())
+                .Key(44, GaranMoves.Cocked(), Ease.InOutQuad).Key(52, GaranMoves.Cocked())
+                .Key(56, GaranMoves.Struck(), Ease.InCubic).Key(72, GaranMoves.Struck())
+                .Key(100, Armed(), Ease.InOutQuad)
+                .Travel(14, 24, 0.20f).Travel(36, 54, 0.95f)
+                .Armour(12, 56)
+                .Hit(25, 29, FarFist, Dmg(6), HitLevel.Mid, new Vector2(1.6f, 3.0f), stun: 24, hitstop: 8, shake: 0.3f, knockdown: true, heavy: true, radius: 0.18f)
+                .Vector(StrikeVector.HighOverhead)
+                .Hit(56, 60, FarFist, Dmg(8), HitLevel.Mid, new Vector2(2.8f, 3.8f), stun: 26, hitstop: 10, shake: 0.42f, knockdown: true, heavy: true, radius: 0.18f)
+                .Vector(StrikeVector.HighOverhead)
+                .Hazard(7, GaranMoves.Faultline, 1.75f).HazardAlso(38, GaranMoves.Faultline, 2.5f)
+                .Cue(5, ScarChargeCue).Cue(36, ScarChargeCue, sound: false)
+                .Fx(8, 8, FxKind.Glint).Fx(23, 30, FxKind.TrailFist).Fx(54, 61, FxKind.TrailFist).Fx(25, 25, FxKind.Dust).Fx(56, 56, FxKind.Dust)
+                .Impulse(25, new Vector2(0.8f, -2.2f)).Impulse(56, new Vector2(1.4f, -2.8f));
+
+            // He sinks, leaps to where Kage stood, and comes down with the cleaver. Walk under it, or step back and cut him as he pulls it free.
+            var crouch = Hold(P().Hip(-0.08f, -0.42f, 6f).Chest(-20f).Head(14f).Feet(0.36f, -0.40f), -0.20f, 0.72f, 200f);
+            var above = Hold(P().Hip(0f, -0.04f, 10f).Chest(20f).Head(-10f).LegN(66f, -96f).LegF(14f, -70f), -0.08f, 1.78f, 150f);
+            var falling = Hold(P().Hip(0.12f, -0.46f, -10f).Chest(-40f).Head(20f).Feet(0.46f, -0.34f), 0.40f, 0.26f, -2f);
+            var buried = Hold(P().Hip(0.12f, -0.47f, -10f).Chest(-42f).Head(20f).Feet(0.46f, -0.34f), 0.38f, 0.25f, -3f);
+            FallingGateMove = new MoveDef(FallingGateId, "Falling Gate", 96)
+                .Key(10, crouch, Ease.OutQuad).Key(20, crouch)
+                .Key(28, above, Ease.OutQuad).Key(42, above)
+                .Key(46, falling, Ease.InCubic).Key(48, falling)
+                .Key(50, buried, Ease.InCubic).Key(68, buried)
+                .Key(96, Armed(), Ease.InOutQuad)
+                .Vault(20, 46, -1.55f, 1.5f, 0f, 0.6f)
+                .Armour(10, 46)
+                .Hit(46, 50, new[] { HitPoint.Blade }, Dmg(14), HitLevel.Overhead, new Vector2(2.6f, 3.6f), stun: 30, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1f)
+                .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
+                .Cue(6, ScarChargeCue).Cue(47, HeavyPalmWaveCue)
+                .Fx(16, 16, FxKind.Glint).Fx(20, 20, FxKind.Dust).Fx(44, 51, FxKind.TrailBlade).Fx(48, 48, FxKind.Dust).Fx(48, 48, FxKind.Shockwave)
+                .Impulse(47, new Vector2(1.8f, -3.4f)).Sword();
+
+            // Two whole turns: through the middle, and then at the shins with everything behind it.
+            var coiled = Hold(P().Hip(-0.06f, -0.20f, 6f).Chest(4f).Head(-2f).Feet(0.36f, -0.36f), -0.26f, 1.02f, 180f);
+            var level = Hold(P().Hip(0.10f, -0.18f, -8f).Chest(-18f).Head(12f).Feet(0.42f, -0.34f), 0.36f, 0.66f, 9f);
+            var lowered = Hold(P().Hip(0.10f, -0.36f, -10f).Chest(-30f).Head(18f).Feet(0.46f, -0.34f), 0.42f, 0.56f, -8f);
+            TempestMove = new MoveDef(TempestId, "Iron Tempest", 88)
+                .Key(10, coiled, Ease.OutQuad).Key(21, coiled)
+                .Key(24, level, Ease.OutExpo).Key(28, level)
+                .Key(38, coiled, Ease.InOutQuad).Key(41, coiled)
+                .Key(44, lowered, Ease.OutExpo).Key(58, lowered)
+                .Key(88, Armed(), Ease.InOutQuad)
+                .Travel(18, 24, 0.30f).Travel(36, 44, 0.45f)
+                .Armour(12, 44)
+                .Hit(24, 28, new[] { HitPoint.Blade }, Dmg(7), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.3f, heavy: true, radius: 0.12f, postureMul: 0.6f)
+                .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
+                .Hit(44, 48, new[] { HitPoint.Blade }, Dmg(10), HitLevel.Low, new Vector2(3.6f, 2.6f), stun: 28, hitstop: 11, shake: 0.45f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 0.8f)
+                .Vector(StrikeVector.Low).Segment(0.05f, 1f)
+                .Cue(6, ScarChargeCue).Cue(25, GedanKickCue).Cue(45, HeavyPalmWaveCue)
+                .Fx(22, 29, FxKind.TrailBlade).Fx(42, 49, FxKind.TrailBlade).Fx(24, 24, FxKind.Dust).Fx(44, 44, FxKind.Dust)
+                .Impulse(25, new Vector2(2.2f, 0.4f)).Impulse(45, new Vector2(3.0f, -0.6f)).Sword();
         }
 
         static Pose P() => new Pose();
@@ -142,12 +259,13 @@ namespace Kage
         static void BuildMartialKit()
         {
             if (GedanComboMove != null) return;
+            BuildStormKit();
 
             // Shiko Stomp's floor fissure: the line is marked during the leg lift and strikes with the stomp (frames 24..28)
             ShikoSparkLine = new HazardDef
             {
                 id = ShikoSparkId,
-                telegraphFrames = 13, withMove = true,
+                telegraphFrames = 13, withMove = true, endsWithMove = true,
                 strikeFrames = 4,
                 size = new Vector2(1.55f, 0.5f),
                 hit = new HitWindow { dmg = Dmg(4), level = HitLevel.Mid, kb = new Vector2(1.6f, 2.4f), stun = 18, hitstop = 6, shake = 0.2f, postureMul = 0.5f },
@@ -240,7 +358,7 @@ namespace Kage
                 .Fx(23, 28, FxKind.TrailFootN).Fx(25, 25, FxKind.Dust)
                 .Impulse(25, new Vector2(2.0f, -3.2f));
 
-            // Broken Static Palm (Phase 2): Garan's vanguard inheritance of Raikon's Static Palm
+            // Broken Static Palm: Garan's vanguard inheritance of Raikon's Static Palm
             BrokenPalmMove = new MoveDef(BrokenPalmId, "Broken Static Palm", 66)
                 .Key(8, P().Hip(-0.08f, -0.22f, 8f).Chest(14f).Head(-6f).Feet(0.34f, -0.34f).HandN(-0.14f, 1.12f, 10f).HandF(0.28f, 1.18f, 50f), Ease.OutQuad)
                 .Key(24, P().Hip(-0.1f, -0.24f, 10f).Chest(16f).Head(-8f).Feet(0.34f, -0.36f).HandN(-0.18f, 1.1f, 10f).HandF(0.26f, 1.18f, 50f))
@@ -270,7 +388,7 @@ namespace Kage
             var hazard = new HazardDef
             {
                 id = ShockId,
-                telegraphFrames = slam - 1, withMove = true,
+                telegraphFrames = slam - 1, withMove = true, endsWithMove = true,
                 strikeFrames = Frames(shock.Life * js.ShockLife),
                 size = new Vector2(Metres(runPx + 2 * shock.R), Metres(2 * shock.R)),
                 hit = new HitWindow

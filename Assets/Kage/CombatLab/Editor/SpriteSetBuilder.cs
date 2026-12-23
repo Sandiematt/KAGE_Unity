@@ -21,6 +21,20 @@ namespace Kage.CombatLab.Editor
         }
 
         /// <summary>
+        /// Only the four sub-bosses of Act I: <c>python Tools/kage_test.py . SpriteSetBuilder.SubBossSets build</c>.
+        /// </summary>
+        [Test]
+        public void SubBossSets()
+        {
+            foreach (string name in new[] { "Kuroe", "Garan", "Hisame", "Shiden" })
+            {
+                var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + name + "/", "Assets/Kage/Resources/" + SpriteRoster.Folder + name.ToLowerInvariant() + ".asset");
+                Debug.Log($"{name}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
+                Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
+            }
+        }
+
+        /// <summary>
         /// Only Kage's sets, the game's and the sandbox's: <c>python Tools/kage_test.py . SpriteSetBuilder.KageSets build</c>.
         /// </summary>
         [Test]

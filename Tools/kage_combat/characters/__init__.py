@@ -10,8 +10,9 @@ code of his own. Nobody edits a shared file to add one. FOE below fills in what 
             when something touches the edge
   stance    leave it out for Kage's stance (stance.py). None keeps the source's own turn: only Kage does that
   rate      drawings per second between exposures, or None for stepped timing: one drawing per exposure
-  smooth    the clips that use rate. The others are stepped. None for all of them
-  snap      True draws nothing between a windup, its strike and the exposure after, at any rate
+  smooth    the clips that use rate. The others are stepped. None for all of them, as for Kage and the sub-bosses
+  snap      True draws nothing between a windup, its strike and the exposure after, at any rate. Not for a sub-boss
+  creep     True lets a held pose drift a little instead of standing still (creeping in render.py). A sub-boss's default
   game      id of the game character he is drawn after. His clips must then keep contract.py
   sub_boss  True for Kuroe, Garan, Hisame and Shiden: his set needs a Kneel
   out       render folder under Temp
@@ -29,11 +30,24 @@ Armoured fighters add paint, head, trunk, limbs and armour. wardrobe.py explains
 """
 import importlib
 import re
+from math import cos, tau
 from pathlib import Path
 
 # What every foe has unless he says otherwise. His blows stay stepped, so each lands as a pose.
 FOE = dict(rate=45, smooth=('Idle','Walk','Run','Death','Launched','GetUp','Kneel'), snap=True, canvas=1, sub_boss=False,
            dress=('wardrobe','ArmorCostume'), front=.56, portrait=(.06,-.002,.004), offhand=None)
+
+# A sub-boss is on screen for a whole fight, a duel against Kage's 45 drawings a second: every clip of his moves at that rate too.
+SUB_BOSS = dict(smooth=None, snap=False, creep=True)
+
+
+def breath(first, last, exposures=32):
+    """The frames of a standing idle: from source frame first to last and back in one slow breath, eased as breathing is.
+
+    With pendulum, calm and fps 12 that is 2.7 seconds. An idle is on show before every fight, so it may only breathe.
+    """
+    times = [round(first+(last-first)*(1-cos(tau*k/exposures))/2,2) for k in range(exposures)]
+    return [int(t) if t==int(t) else t for t in times]
 
 
 def load(name):
@@ -42,9 +56,10 @@ def load(name):
     The models need Blender, so the packer never imports them. kit only names their module.
     """
     module = re.sub(r'(?<!^)(?=[A-Z])','_',name).lower()
-    who = {**FOE, **importlib.import_module('characters.'+module).CHARACTER}
-    own = Path(__file__).with_name(module+'_parts.py').exists()
-    return {**who, 'kit':'characters.'+module+'_parts' if own else None}
+    own = importlib.import_module('characters.'+module).CHARACTER
+    who = {**FOE, **(SUB_BOSS if own.get('sub_boss') else {}), **own}
+    kit = Path(__file__).with_name(module+'_parts.py').exists()
+    return {**who, 'kit':'characters.'+module+'_parts' if kit else None}
 
 
 def pick(args):

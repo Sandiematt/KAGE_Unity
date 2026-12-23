@@ -19,8 +19,17 @@ namespace Kage.CombatLab
         public static readonly string[] Later = { Launched, GetUp };
         /// <summary>Clips a fighter may have that are not attacks.</summary>
         public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard" };
-        public static bool IsAttack(string id) => Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&
-            Array.IndexOf(Optional, id) < 0;
+        /// <summary>
+        /// "Idle@storm" is Idle in the stance "storm" (<see cref="SpriteFighterSet.InStance"/>): Garan with the cleaver in his hands. This is the
+        /// clip it stands in for. A plain clip is its own.
+        /// </summary>
+        public static string Base(string id) => id.IndexOf('@') is >= 0 and var at ? id[..at] : id;
+        /// <summary>The stance of a clip, or null.</summary>
+        public static string Stance(string id) => id.IndexOf('@') is >= 0 and var at ? id[(at + 1)..] : null;
+
+        public static bool IsAttack(string id) => !IsState(Base(id));
+        static bool IsState(string id) => !(Array.IndexOf(Required, id) < 0 && Array.IndexOf(Later, id) < 0 && id != Kneel &&
+            Array.IndexOf(Optional, id) < 0);
 
         /// <summary>Kage's drawn size (characters/kage.py). Every manifest gives its fighter's size on the same scale.</summary>
         public const float KageSize = 1.07f;
@@ -64,8 +73,13 @@ namespace Kage.CombatLab
             var ids = new Dictionary<string, SpriteClip>();
             foreach (var clip in library.clips) ids[clip.id] = clip;
             foreach (string id in Required) if (!ids.ContainsKey(id)) found.Add(id + " is missing");
-            foreach (string id in new[] { Idle, Walk, Run }) if (ids.TryGetValue(id, out var c) && !c.loop) found.Add(id + " must loop");
-            foreach (string id in new[] { Launched, GetUp, Kneel }) if (ids.TryGetValue(id, out var c) && c.loop) found.Add(id + " must not loop");
+            foreach (var c in library.clips)
+            {
+                string plain = Base(c.id);
+                if (plain is Idle or Walk or Run && !c.loop) found.Add(c.id + " must loop");
+                if (plain is Launched or GetUp or Kneel && c.loop) found.Add(c.id + " must not loop");
+                if (Stance(c.id) != null && (IsAttack(c.id) || !ids.ContainsKey(plain))) found.Add(c.id + " is a stance of no clip");
+            }
             var shown = new Dictionary<string, string>();
             foreach (var clip in library.clips)
             {
@@ -117,10 +131,15 @@ namespace Kage.CombatLab
         /// <summary>Game move IDs that could show this clip besides its own.</summary>
         public string[] moves;
         /// <summary>
-        /// The pictures shown over the clip as indices into images: 45 a second for Kage and for a foe's idle, steps, falls
+        /// The pictures shown over the clip as indices into images: 45 a second for Kage, for a sub-boss and for a foe's idle, steps, falls
         /// and get-up, one per exposure where a clip is stepped.
         /// </summary>
         public int[] drawings;
+        /// <summary>
+        /// The place in drawings where each exposure begins, and the end. A sub-boss's moves stretch some exposures far beyond a fifteenth of a
+        /// second, and those have more drawings. Empty where they are spread evenly.
+        /// </summary>
+        public int[] starts;
         public SpriteDrawing[] images;
         [NonSerialized] public Sprite[] sprites;
 
@@ -128,8 +147,13 @@ namespace Kage.CombatLab
         public bool Unarmed => attackType is "kick" or "palm" or "burst" or "unarmed";
 
         /// <summary>The place in drawings at a time counted in exposures.</summary>
-        public int Slot(float exposure) =>
-            Mathf.Clamp((int)(exposure * drawings.Length / frameCount + .001f), 0, drawings.Length - 1);
+        public int Slot(float exposure)
+        {
+            if (starts == null || starts.Length <= frameCount)
+                return Mathf.Clamp((int)(exposure * drawings.Length / frameCount + .001f), 0, drawings.Length - 1);
+            int k = Mathf.Clamp((int)exposure, 0, frameCount - 1), from = starts[k], to = starts[k + 1];
+            return Mathf.Clamp(from + (int)((exposure - k) * (to - from) + .001f), from, to - 1);
+        }
         /// <summary>The picture at a time counted in exposures.</summary>
         public int At(float exposure) => drawings[Slot(exposure)];
         public bool Live(int frame)

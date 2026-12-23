@@ -82,7 +82,7 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    | `bare_sample.py` | No weapon at all |
    | `kuroe.py` | A costume of her own: a robe split over each leg, wide sleeves, a ponytail, and a staff that slides through the hands |
    | `hisame.py` | A fan in each hand that folds and opens (`open`, `off_open`), a hood, and a short jacket that drapes over raised thighs |
-   | `garan.py` | A brute: bare arms, a fur mantle, a weapon that is drawn from his back and put away again within each cut, blows with different limbs in one clip |
+   | `garan.py` | A brute: bare arms, a fur mantle, blows with different limbs in one clip, a weapon that hangs on his back until one clip draws it, and a second stance with it in his hands (`Idle@storm`) |
    | `shiden.py` | Laced plates over silk with a haori that trails in two tails, a long spear that slides through both hands, and fields written as {source time: value} (`clip`) |
 
 2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
@@ -94,7 +94,8 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    - `sling=dict(at, along)` hangs a weapon on the back. A clip without `blade` then carries it there. `carry` sets it by exposure: 'hand', 'back' or 'none'.
    - `off_blade`, `off_yaw` and `off_carry` do the same for the left hand. The manifest gets `Off_Hilt` and `Off_Tip`. `blow='off'` or `'both'` says which weapon lands the hit.
 6. **Clips.** Write `Idle`, `Walk`, `Run`, `Block`, `HitRecoil`, `Death`, `Launched`, `GetUp`, and `Kneel` for a sub-boss (`sub_boss=True`), then attacks named after the game's moves. Name further moves a picture suits in `moves`. `Crouch`, `Jump`, `Roll`, `Parry` and `PowerUp` are optional.
-   - `Idle`, `Walk`, `Run`, `Death`, `Launched`, `GetUp` and `Kneel` are drawn 45 times a second. Attacks, `Block` and `HitRecoil` are stepped: one drawing per exposure, nothing drawn across a strike.
+   - A road foe's `Idle`, `Walk`, `Run`, `Death`, `Launched`, `GetUp` and `Kneel` are drawn 45 times a second. His attacks, `Block` and `HitRecoil` are stepped: one drawing per exposure, nothing drawn across a strike.
+   - **A sub-boss is drawn 45 times a second in every clip, as the game plays it.** See [A sub-boss's drawings](#a-sub-bosss-drawings).
    - The packs have no launch and no get-up. Cut them together with a splice: `source` is a list of (time, FBX, source frame) and `frames` are times on it, 30 a second. Copy the Ironclad's: the backward death for the launch, then the character's own fall played backwards and a crouch-to-stand for the get-up.
    - `Launched` must end on the pose his `Death` has at about 72 % of its length. The game holds it in the air and goes on with the rest of `Death` as he lands. It gives the height, so the strip stays on the deck line (`ground='body'`).
    - `GetUp` must start on the last pose of `Death`, with the same `heel_drop` and `blade`, and settles into Idle.
@@ -107,6 +108,31 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    - `SpriteFighterReviewRender` draws every set in a real fight, to `Logs/sprites`. Look at those pictures too.
    - Commit the sheets, the JSON, the set asset and all their .meta files, and keep a proof sheet as `Screenshots/review/act1-sprites/<Id>.png`: `pack.py --exposures` draws one without the in-betweens.
    - A foe for the Prototype scene also needs wiring like `Ironclad` in `CombatSceneSetup.cs`. The game doesn't.
+
+## A sub-boss's drawings
+
+The owner's rule (2026-12-23): a sub-boss runs at 45 drawings a second all the time, like Kage. `sub_boss=True` gives him `smooth=None`, `snap=False` and `creep=True`, so no clip of his is stepped.
+
+- **The clip's own rate is not enough.** The game stretches a clip to its move's frames, and most of all in the recovery: five exposures may have to last 35 frames. Drawn evenly at 45, such a recovery still played at 20 to 30. So the drawings go where the time goes. `played.json` holds his moves, their hit windows and how slowly he plays them. From those `played.py` works out how long each exposure stays on show, and `render.py` draws it as often as that needs. The manifest's `starts` says where each exposure's drawings begin. A set without it spreads them evenly.
+- `fps` in the manifest is still 15 (12 for a calm loop). It is the exposure clock that strikes and cancels count, not the drawing rate.
+- **A held pose creeps.** A windup sinks the last of the way into its pose while it is held, and a blow goes on a little after it has landed, so nothing freezes for a third of a second.
+- **In-betweens cross the strike.** Between a weapon behind him at 180 degrees and one ahead at 0 the renderer passes over his head. Write a level sweep as a turn instead: `blade` near 0 and `weapon_yaw` from 180 to 0, or on to 360 and 720 through a spin.
+- **An idle only breathes.** `breath(first, last)` with `pendulum`, `calm` and `fps=12` plays half a cycle of the source out and back in 2.7 seconds and keeps `calm` of its sway. It is all that moves on the "Prepare for battle" screen. Played as fast as a stride, the same source swung Kuroe's brush 15 cm twice a second.
+- **Another stance** is a clip named `<clip>@<stance>`, such as `Idle@storm`: Garan with the cleaver in his hands. The game shows it instead of the plain clip while the phase asks for that stance (`PhaseDef.stance`). An attack made in a stance says so with `stance`, and settles into that idle.
+- **What it costs.** As BC7 the sheets take 323 MB for Kuroe, 557 MB for Garan (two stances), 257 MB for Hisame and 477 MB for Shiden. Before, each took 84 to 89 MB; Kage's katana set takes 204 MB. Only his stage loads them, behind the loading screen.
+- **In the air, ground the body.** Give the exposures of a leap `ground='body'`. With `'foot'` the drawings in which he tucks his feet up drop his knees through the line.
+
+After a move's frames or a sub-boss's speed changed, write `played.json` again (the first line), then render, pack and build. `--tween` renders every drawing at half size for a look first.
+
+```powershell
+python Tools/kage_test.py . SubBossDrawingRateTests.Write_WhatTheRendererReads played
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character Kuroe
+python Tools/kage_combat/pack.py --character Kuroe --export
+python Tools/kage_test.py . SpriteSetBuilder build
+python Tools/kage_test.py . SubBossDrawingRateTests rate
+```
+
+`SubBossDrawingRateTests` plays every move at his slowest and fails if any exposure is drawn less than 45 times a second, or if an idle does more than breathe.
 
 ## Kage's empty hands
 
@@ -208,7 +234,7 @@ python Tools/kage_test.py . SpriteSetBuilder.KageSets build
 
 The master is Standing Melee Attack Horizontal, the same mesh as Front Facing. The pack clips have no skin and a different rest pose, so `copy_pose` copies posed bones in world space. The skinned and unskinned horizontal slash agree to 0.002 mm.
 
-Kage is drawn 45 times a second (46 in Block, so the loop closes). `rate` in `characters/kage.py` sets it. The fight still runs on exposures: they last 1/15 s, or 1/12 s for calm loops, and strikes, cancels and lunges count them. `render.py` draws the source motion between two exposures along an eased curve, so held poses stay held and are stored once. Where the source would cross other moves (SwordFlurry, loop seams, `blend`), it blends the two poses.
+Kage is drawn 45 times a second (46 in Block, so the loop closes), and so are the sub-bosses. `rate` in `characters/kage.py` sets it. The fight still runs on exposures: they last 1/15 s, or 1/12 s for calm loops, and strikes, cancels and lunges count them. `render.py` draws the source motion between two exposures along an eased curve, so held poses stay held and are stored once. Where the source would cross other moves (SwordFlurry, loop seams, `blend`), it blends the two poses.
 
 `pack.py` crops every drawing and packs one sheet per clip. In the JSON, `images` holds each drawing's rect, foot anchor and blade points, and `drawings` is the play order.
 

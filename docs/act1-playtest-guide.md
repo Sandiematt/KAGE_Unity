@@ -31,6 +31,7 @@ Automatic fights and pictures can't show them. Tick them off as you play.
 - **Kage** is the Prototype's Kage. His cuts leave ink strokes, and his hits and parries show ink. His damage, speed and move timing are the same as before.
 - **The rage arts are gone.** Down + Special (S + I) always throws a kunai. A full Rage bar does nothing by itself; Rage still pays for the Special and the Iai Counter.
 - **Every foe except Raikon** has a new look and new attacks of his own. His blow should land where you see the weapon.
+- **The four sub-bosses move as smoothly as Kage** in every animation, 45 drawings a second. On the "Prepare for battle" screen they stand and breathe.
 - **The four sub-bosses have no special effects.** Dangerous ground shows a plain red mark, and their projectiles are plain discs. New effects come later.
 - **Menus, portraits and the Armory** still show the old drawings. Armour and hairstyles still work, but don't show on the new Kage.
 - **When Kage wins** he flicks his blade clean, slides it into the scabbard and stands still. It is an animation he already had. With empty hands he raises his fists once and lets them sink.
@@ -67,9 +68,9 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 **Weak spots:** he keeps stepping back to the length of his throw, though less than he first did. If you hit him in the middle of a throw, the sickle is back in his hand at once. The wheel he swings before a throw has only three to five drawings, so it may look jumpy.
 
 ### Garan, the Stormbroken
-**New:** fists and shins, with the cleaver on his back. He draws it for one heavy cut and puts it back. In the second half his punches lead into the cleaver, and one attack is two swings.
-**Look at:** the weight of his blows: each one now hurts less than it did in the old game, so does he still feel heavy? And the hold where he lifts you over his head. If you press only the sword button he starts to guard the next string and strikes back. Mix your attacks and he never does.
-**Weak spots:** in that hold Kage is drawn in front of Garan's hands. The single wide swing and the double swing start the same way, so you learn only after the first whether a second is coming. His back step shows his guard.
+**New:** two fights in one. In the first half he uses only his hands and feet, and the cleaver stays on his back. At half health he takes it off his back, roars, and keeps it. From then on every attack is a cut, or a fist into the ground that knocks you off your feet. He leaps at you from a distance and lands behind the blade, and he spins twice with it, high and then low.
+**Look at:** the weight of his blows: each one now hurts less than it did in the old game, so does he still feel heavy? And the hold where he lifts you over his head (first half only). Can you see the ground light up before it breaks, and jump it? Is there time to hit him after the leap and after the big slam? If you press only the sword button he starts to guard the next string and strikes back. Mix your attacks and he never does.
+**Weak spots:** in that hold Kage is drawn in front of Garan's hands. The single wide swing, the double swing and the spin start alike, so you learn only after the first whether a second is coming. His back step shows his guard.
 **Swapped:** the overhead, the low cut and the second blow of Hammer Drop use clips that weren't on your list. The stomp's leg lift was added by hand.
 
 ### Road 3: The Burned Registry
@@ -95,6 +96,7 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 
 - **All the time:** he stands where only the spear reaches. Run at him and he crouches behind the point. Stop, or you run onto it. Get past the point and the shaft hits you, or his boot throws you back out.
 - **First half:** one attack at a time. He goes on only when a blow has landed. Sometimes he steps back to pull you in, then thrusts twice as far.
+- **From a distance:** he sinks, leaps, and smashes the whole spear flat on the ground. In the second half he also vaults over his own spear and comes down thrusting. Close up he may sweep right round twice, first at your chest and then at your ankles.
 - **Second half:** he no longer steps back. His attacks run together, go high and low, and don't stop at your guard. He also calls lightning. Hit him and he may raise the spear upright: that is his counter-guard. Hit it from the front and he strikes back hard. Wait until the spear comes down.
 
 **Look at:**
@@ -102,9 +104,10 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 - Can you see the crouch in time when you run at him?
 - Can you see the upright spear in time in the second half?
 - Do his long strings ever give you a turn?
+- The leap: can you see him sink in time? Does running under him, or hitting him while the spear lies on the ground, feel like the right answer?
 - Pressing only the sword button should no longer work.
 
-**Weak spots:** three of his attacks use the same thrust picture. Only the ground they cover differs. When you stand close, his lightning wave appears behind you and flies off. It can't hurt you there. His back turns to you in the low sweep. His walk and run have fewer drawings than the other sub-bosses'.
+**Weak spots:** three of his attacks use the same thrust picture. Only the ground they cover differs. When you stand close, his lightning wave appears behind you and flies off. It can't hurt you there. His back turns to you in the low sweep.
 **Swapped:** his guard is an axe guard, because the planned one was a crouch and looked like his brace.
 
 ### Raikon, The Gate Bridge

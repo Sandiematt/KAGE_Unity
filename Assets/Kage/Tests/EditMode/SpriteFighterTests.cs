@@ -103,6 +103,7 @@ namespace Kage.Tests
             var moves = f.moves.All.ToList();
             foreach (string id in f.Character.abilities) moves.Add(AbilityCatalog.Get(id).move);
             moves.Add(f.Style?.riposte);
+            if (f.Phases != null) moves.AddRange(f.Phases.Boss.phases.Select(p => p.enterMove));
             moves.RemoveAll(m => m == null);
             for (int i = 0; i < (f.Phases?.Count ?? 0); i++)
             {

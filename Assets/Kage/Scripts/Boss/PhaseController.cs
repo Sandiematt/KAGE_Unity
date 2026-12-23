@@ -29,6 +29,22 @@ namespace Kage
         public int Index { get; private set; }
 
         public PhaseDef Current => Boss.phases[Index];
+
+        /// <summary>
+        /// True once he is in the phase's stance (<see cref="PhaseDef.stance"/>): at once, or from the first frame of the entry move that shows him
+        /// taking it. Until then he has the last phase's drawings, and nothing of the new phase may be played.
+        /// </summary>
+        public bool InStance { get; private set; } = true;
+        MoveDef _stanceMove;
+
+        /// <summary>Draws him in his stance. The entry move waits until he can act, so the stance waits for it.</summary>
+        void TickStance()
+        {
+            if (!InStance && _deferredEntry < 0 && (_f.move == _stanceMove && _f.IsAttacking || _f.ForcedMove != _stanceMove)) InStance = true;
+            if (_f.Sprites == null || !InStance) return;
+            var set = _f.Sprites.Set.InStance(Current.stance);
+            if (set != _f.Sprites.Set) _f.DrawFrom(set);
+        }
         public int Count => Boss.phases.Count;
 
         /// <summary>
@@ -61,7 +77,9 @@ namespace Kage
                 _announced = true;
                 Publish();
             }
+            if (_f.state == FState.KO && SubBossTier.For(Boss.id) != null) { ClearAway(); return; }
             TickWind();
+            TickStance();
             if (_f.health <= 0f || _f.maxHealth <= 0f) return;
             float fraction = _f.health / _f.maxHealth;
             while (Index + 1 < Count && fraction <= Boss.phases[Index + 1].at)
@@ -71,14 +89,30 @@ namespace Kage
                 Apply(next, triggerVisuals: !defer);
                 if (defer)
                 {
+                    WaitForStance(Current.enterMove);
                     _deferredEntry = next;
                     Publish();
                     break;
                 }
                 var enter = Current.enterMove;
+                WaitForStance(enter);
                 if (enter != null) _f.QueueForcedMove(enter);         // a later phase's entry replaces an earlier one still waiting
                 Publish();
             }
+        }
+
+        /// <summary>A beaten sub-boss takes what he threw and laid with him: his wave used to fly on, and could still kill the Kage who had won.</summary>
+        void ClearAway()
+        {
+            if (_f.ctx == null) return;
+            foreach (var h in _f.ctx.Hazards.ToArray()) if (h != null && h.Owner == _f) h.Kill();
+            foreach (var p in _f.ctx.Projectiles.ToArray()) if (p != null && p.Owner == _f) p.Kill();
+        }
+
+        void WaitForStance(MoveDef enter)
+        {
+            _stanceMove = enter;
+            InStance = enter == null || Current.stance == null;
         }
 
         /// <summary>Plays the deferred phase wind, <see cref="PhaseDef.onEnter"/> VFX and <see cref="PhaseDef.enterMove"/> once the phase dialogue ends.</summary>
@@ -145,6 +179,7 @@ namespace Kage
         {
             _deferredEntry = -1;
             Apply(0);
+            TickStance();
             _announced = false;
         }
 
@@ -153,6 +188,7 @@ namespace Kage
         {
             _deferredEntry = -1;
             Apply(UnityEngine.Mathf.Clamp(index, 0, Count - 1));
+            TickStance();
             Publish();
         }
 
@@ -167,6 +203,8 @@ namespace Kage
             Index = index;
             var p = Boss.phases[index];
             var c = _f.Character;
+            _stanceMove = null;
+            InStance = true;
             _f.SetEnabledAbilities(p.abilities);
             _f.SpeedMul = c.speedMul * p.speedMul;
             _f.MoveRate = c.moveRate * p.moveRateMul;

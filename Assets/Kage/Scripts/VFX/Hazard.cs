@@ -16,6 +16,11 @@ namespace Kage
         /// </summary>
         public bool withMove;
         /// <summary>
+        /// The strike is the move's own blow meeting the ground, so it never comes when its owner is knocked out of that move first: struck,
+        /// thrown, or stopped by a parry. Off: once laid, the hazard goes on by itself (a bolt that has been called).
+        /// </summary>
+        public bool endsWithMove;
+        /// <summary>
         /// For this many of the first frames the hazard follows its owner's current target along the floor (SAN-107: Skyfall's mark follows Kage while the
         /// storm gathers, then locks). 0 = it stays where it was laid.
         /// </summary>
@@ -88,6 +93,7 @@ namespace Kage
         readonly List<IHittable> _log = new();
         readonly Dictionary<IHittable, int> _lastHit = new();
         int _strikeAt = -1;
+        MoveDef _laidBy;
         bool _sprung;
 
         /// <summary>
@@ -129,6 +135,7 @@ namespace Kage
         {
             TelegraphFrames = telegraph;
             Ctx = ctx; Owner = owner; Def = def;
+            _laidBy = def.endsWithMove && owner != null ? owner.move : null;
             Centre = ground + new Vector2(0f, def.size.y * 0.5f);
             Phase = telegraph > 0 ? HazardPhase.Telegraph : HazardPhase.Strike;
             ctx.Hazards.Add(this);
@@ -148,6 +155,7 @@ namespace Kage
         {
             if (Phase == HazardPhase.Done) return;
             if (!Ctx.Clock.Advances(Owner)) return;
+            if (_laidBy != null && _strikeAt < 0 && (!Owner.IsAttacking || Owner.move != _laidBy)) { Kill(); return; }
             Age++;
             if (Age <= Def.followFrames && Owner != null && Owner.TryHazardFollowX(out float fx)) MoveTo(fx);
             if (Def.drift != Vector2.zero && Drift()) return;

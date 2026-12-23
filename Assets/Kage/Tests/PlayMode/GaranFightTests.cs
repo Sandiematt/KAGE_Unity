@@ -9,7 +9,7 @@ namespace Kage.Tests
     /// Garan in a fight (SAN-104), through the fight harness: the clinch (armoured, takes a guard on contact and throws; a backflip or a roll
     /// avoids it; his AI clinches only a guard), Storm Fist (the shock area is a hazard: a ground mark through the wind-up, then a strike
     /// with the slam; a jump clears it; the slam crushes a guard), Tsuppari (guarding through the palms breaks posture; a parried first palm
-    /// ends it), the charge (only in phase two; a crush on contact and a skid; dodged, he meets the wall and is staggered) and his two
+    /// ends it), the charge (only in phase one, bare-handed; a crush on contact and a skid; dodged, he meets the wall and is staggered) and his two
     /// phases. Garan is scripted to press his ability slots; Kage is scripted. Only events and public state are read.
     /// </summary>
     public class GaranFightTests
@@ -278,11 +278,10 @@ namespace Kage.Tests
         public void The_charge_crushes_on_contact_and_he_skids_to_a_stop()
         {
             var f = Fight(kageX: -3.0f, garanX: 2.0f);
-            PhaseTwo(f);
             Press(f, ChargeSlot);
             f.KageInput.Add(5000);
             f.RunUntil(() => In(f.Ronin, "garan.charge"), 10);
-            Assert.IsTrue(In(f.Ronin, "garan.charge"), "phase two: the charge is enabled");
+            Assert.IsTrue(In(f.Ronin, "garan.charge"), "phase one: the charge is one of his bare-handed moves");
             bool stopped = false;
             f.RunUntil(() => stopped |= In(f.Ronin, "garan.chargeStop"), 200);
             var hit = From(f, CombatEventType.Hit, "garan.charge").ToList();
@@ -297,7 +296,6 @@ namespace Kage.Tests
         public void A_guarded_charge_breaks_the_guard_and_he_stops_too()
         {
             var f = Fight(kageX: -3.0f, garanX: 2.0f);
-            PhaseTwo(f);
             Press(f, ChargeSlot);
             f.KageInput.Add(5000, buttons: "G");
             bool stopped = false;
@@ -315,7 +313,6 @@ namespace Kage.Tests
             {
                 using var f = new HeadlessFight(Seed, Foe.Scripted, -3.0f, 2.0f, foeDef: GaranDef());
                 f.Kage.maxHealth = f.Kage.health = 1e6f;
-                PhaseTwo(f);
                 Press(f, ChargeSlot);
                 f.KageInput.Add(roll).Add(1, tapFwd: true).Add(5000);
                 bool walled = false;
@@ -334,14 +331,15 @@ namespace Kage.Tests
         // ================================================================ phases and the AI
 
         [Test]
-        public void Phase_two_Stormbroken_opens_at_half_health_and_adds_the_charge()
+        public void Phase_two_Stormbroken_opens_at_half_health_and_he_draws_the_cleaver()
         {
             var f = Fight(Foe.Ai, -1.5f, 1.5f);
             f.KageInput.Add(5000);
             f.Run(3);
             Assert.AreEqual(0, f.Ronin.Phases.Index);
             Assert.IsTrue(f.Ronin.AbilityEnabled("stormFist") && f.Ronin.AbilityEnabled("garanTsuppari") && f.Ronin.AbilityEnabled("garan.clinch"));
-            Assert.IsFalse(f.Ronin.AbilityEnabled("charge"), "phase one has no charge");
+            Assert.IsTrue(f.Ronin.AbilityEnabled("charge"), "with the rest of what he does bare-handed");
+            Assert.IsFalse(f.Ronin.AbilityEnabled(GaranAbilities.FallingGateId), "phase one has no cleaver");
 
             f.Ronin.health = f.Ronin.maxHealth * 0.51f;
             f.Run(2);
@@ -349,8 +347,11 @@ namespace Kage.Tests
             f.Ronin.health = f.Ronin.maxHealth * 0.5f;
             f.Run(2);
             Assert.AreEqual(1, f.Ronin.Phases.Index, "the JS threshold: half health");
-            Assert.IsTrue(f.Ronin.AbilityEnabled("charge"), "the charge is added");
-            Assert.IsTrue(f.Ronin.AbilityEnabled("stormFist") && f.Ronin.AbilityEnabled("garanTsuppari") && f.Ronin.AbilityEnabled("garan.clinch"));
+            foreach (string id in GaranAbilities.BareHanded) Assert.IsFalse(f.Ronin.AbilityEnabled(id), id);
+            foreach (string id in GaranAbilities.Stormbroken) Assert.IsTrue(f.Ronin.AbilityEnabled(id), id);
+            bool drew = false;
+            f.RunUntil(() => drew |= In(f.Ronin, "garan.draw"), 200);
+            Assert.IsTrue(drew, "he takes it off his back");
             Assert.AreEqual(AiProfiles.Get("heavy").id, f.Ai.profile.id, "still the heavy profile");
 
             var names = f.Events(CombatEventType.BossPhaseChanged).Select(e => e.Name).ToArray();
@@ -358,9 +359,10 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void A_scripted_charge_press_in_phase_one_does_nothing()
+        public void A_scripted_charge_press_in_phase_two_does_nothing()
         {
             var f = Fight(kageX: -3.0f, garanX: 2.0f);
+            PhaseTwo(f);
             Press(f, ChargeSlot);
             f.KageInput.Add(5000);
             f.Run(20);

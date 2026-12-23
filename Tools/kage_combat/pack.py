@@ -89,10 +89,16 @@ if export:
         assert not broken, broken
     dest.mkdir(exist_ok=True, parents=True)
 
+
+def first(clip, k):
+    """The place in drawings where an exposure begins."""
+    return clip['starts'][k] if 'starts' in clip else -(-k*len(clip['drawings'])//clip['frameCount'])
+
+
 SIZE, GAP, WIDTH = 220, 4, 8192   # proof cell, pixels between drawings (one BC7 block), widest sheet
 order = [[k for k,d in enumerate(c['drawings']) if k==0 or d!=c['drawings'][k-1]] for c in clips]
 if '--exposures' in args:
-    order = [[n for n in row if any(-(-k*len(c['drawings'])//c['frameCount'])==n for k in range(c['frameCount']))] for row,c in zip(order,clips)]
+    order = [[n for n in row if any(first(c,k)==n for k in range(c['frameCount']))] for row,c in zip(order,clips)]
 columns = max(map(len,order))
 proof = Image.new('RGB',(columns*SIZE,len(clips)*SIZE),'#f1dfbf')
 heads = Image.new('RGB',(columns*105,len(clips)*90),'#b9a98e')
@@ -115,7 +121,7 @@ def even(box):
 def stance_report(clip, drawings):
     """Average turn toward the camera over the drawings of a clip, next to Kage's."""
     found = [stance.average(a) for a in zip(*(clip['images'][i]['stance'] for i in drawings))]
-    wanted = stance.KAGE.get(clip['id'])
+    wanted = stance.KAGE.get(contract.base(clip['id']))
     print(f"stance {clip['id']:<18} hips {found[0]:6.1f}  chest {found[1]:6.1f}  head {found[2]:6.1f}"+
           (f"   Kage {'/'.join(map(str,wanted))}" if wanted else ''))
     return stance.off(who,clip['id'],found)
@@ -164,8 +170,8 @@ for row,clip in enumerate(clips):
         for part, found, wanted in stance_report(clip,clip['drawings']):
             warn(key,'stands',found,'degrees open at the',part,'and not',wanted)
             assert not export or not who.get('game'), (key,part,'is not in Kage\'s stance')
-    total, count = len(clip['drawings']), clip['frameCount']
-    keys = {-(-k*total//count):k for k in range(count)}
+    count = clip['frameCount']
+    keys = {first(clip,k):k for k in range(count)}
     for column,n in enumerate(order[row]):
         i = clip['drawings'][n]
         im, sample = pictures[i], clip['images'][i]

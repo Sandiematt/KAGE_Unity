@@ -1,0 +1,1443 @@
+fileFormatVersion: 2
+guid: abb95250b4eed634595f4265aecbc8cc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Walk@storm_00
+      rect:
+        serializedVersion: 2
+        x: 2884
+        y: 564
+        width: 576
+        height: 552
+      alignment: 9
+      pivot: {x: 0.18315972, y: 0.007880434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c1043e86af9fc54eb6abfc78ccfa132
+      internalID: 1373583692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_01
+      rect:
+        serializedVersion: 2
+        x: 3468
+        y: 1684
+        width: 576
+        height: 556
+      alignment: 9
+      pivot: {x: 0.1814236, y: 0.011420864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a82867137ccc5e42970cbc0fb6bdee1
+      internalID: -1749881020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_02
+      rect:
+        serializedVersion: 2
+        x: 4048
+        y: 1684
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18094406, y: 0.009622302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab47409066ee95c4e88a616d508a8176
+      internalID: -529054969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_03
+      rect:
+        serializedVersion: 2
+        x: 4624
+        y: 1684
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.17744756, y: 0.0060251798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a533128459fcb1439bb531047af52d8
+      internalID: -1925141761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_04
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2244
+        width: 568
+        height: 560
+      alignment: 9
+      pivot: {x: 0.17693663, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 462ca0091813c82489a0e0a2f71f2107
+      internalID: 1252229130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_05
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2244
+        width: 568
+        height: 560
+      alignment: 9
+      pivot: {x: 0.17517605, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7de0a8f9efb5dbf49a8dd3148b6fcafc
+      internalID: 1788776160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_06
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 2244
+        width: 564
+        height: 560
+      alignment: 9
+      pivot: {x: 0.1746454, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f736b0df6f443d40b7cf554c56c11e1
+      internalID: 1774670427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_07
+      rect:
+        serializedVersion: 2
+        x: 1716
+        y: 2244
+        width: 564
+        height: 560
+      alignment: 9
+      pivot: {x: 0.1746454, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a32c36a0280444e878e8bd2138825f
+      internalID: -1472116364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_08
+      rect:
+        serializedVersion: 2
+        x: 2284
+        y: 2244
+        width: 564
+        height: 560
+      alignment: 9
+      pivot: {x: 0.1746454, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb088f632b6babc448d76bf2850a09b9
+      internalID: 1949733080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_09
+      rect:
+        serializedVersion: 2
+        x: 2852
+        y: 2244
+        width: 560
+        height: 560
+      alignment: 9
+      pivot: {x: 0.17589286, y: 0.007767857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4314fe7103561242a44afe5217061b6
+      internalID: 2100393674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_10
+      rect:
+        serializedVersion: 2
+        x: 3416
+        y: 2244
+        width: 568
+        height: 560
+      alignment: 9
+      pivot: {x: 0.18573944, y: 0.005982143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e7e50f57ac32144faf75daa08d2c7c0
+      internalID: 716500892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_11
+      rect:
+        serializedVersion: 2
+        x: 3988
+        y: 2244
+        width: 576
+        height: 560
+      alignment: 9
+      pivot: {x: 0.19878472, y: 0.007767857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0623384120364040b353dc71613a373
+      internalID: 1877022927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_12
+      rect:
+        serializedVersion: 2
+        x: 5200
+        y: 1684
+        width: 588
+        height: 556
+      alignment: 9
+      pivot: {x: 0.21343537, y: 0.0060251798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef0d8a4905c605241be57508a82bed25
+      internalID: 417504329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_13
+      rect:
+        serializedVersion: 2
+        x: 3464
+        y: 564
+        width: 596
+        height: 552
+      alignment: 9
+      pivot: {x: 0.22902684, y: 0.0060688406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c0292b7c39d4545a9d66116c3241bf
+      internalID: 1439442556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_14
+      rect:
+        serializedVersion: 2
+        x: 4064
+        y: 564
+        width: 604
+        height: 552
+      alignment: 9
+      pivot: {x: 0.24586093, y: 0.007880434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99e9058a7844c9147a17646c8cf9618d
+      internalID: 1230835729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_15
+      rect:
+        serializedVersion: 2
+        x: 4672
+        y: 564
+        width: 616
+        height: 552
+      alignment: 9
+      pivot: {x: 0.2573052, y: 0.0060688406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 916377db6fea14e4fabe4ac0072279c5
+      internalID: -1775637208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1120
+        width: 620
+        height: 556
+      alignment: 9
+      pivot: {x: 0.2701613, y: 0.0060251798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dba640f0c582c6049a4f98ae5e4165c6
+      internalID: 1775886957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_17
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 2812
+        width: 620
+        height: 564
+      alignment: 9
+      pivot: {x: 0.2717742, y: 0.0059397165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf2f7a87a8f94f943bbf752d85680ac6
+      internalID: -475349950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_18
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2808
+        width: 620
+        height: 568
+      alignment: 9
+      pivot: {x: 0.2669355, y: 0.0058978875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20676c38d93d0c242b8c74a50b884c68
+      internalID: -980186907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_19
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 2808
+        width: 612
+        height: 568
+      alignment: 9
+      pivot: {x: 0.25735295, y: 0.0058978875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f27fc160d360765429cde45a591ca5fd
+      internalID: -696584111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_20
+      rect:
+        serializedVersion: 2
+        x: 3048
+        y: 2812
+        width: 604
+        height: 564
+      alignment: 9
+      pivot: {x: 0.24751656, y: 0.011258866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc772ff618058df41a35cfd76d06bf5c
+      internalID: -1665617938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_21
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 1120
+        width: 596
+        height: 556
+      alignment: 9
+      pivot: {x: 0.23909396, y: 0.007823741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa9411811cbf4f4c82c90e46bb42330
+      internalID: -2131878598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 588
+        height: 552
+      alignment: 9
+      pivot: {x: 0.2287415, y: 0.009692029}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5865c22d553544949b5320c125ae2796
+      internalID: 627591755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_23
+      rect:
+        serializedVersion: 2
+        x: 2904
+        y: 8
+        width: 584
+        height: 548
+      alignment: 9
+      pivot: {x: 0.21489726, y: 0.009762773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdff7bbe92f1cd6409fb8b31edf67f6a
+      internalID: -614612472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_24
+      rect:
+        serializedVersion: 2
+        x: 5224
+        y: 12
+        width: 572
+        height: 544
+      alignment: 9
+      pivot: {x: 0.20192307, y: 0.0061580883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a98db0722336c4dbcf80383d6bdaa2
+      internalID: 2079612341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_25
+      rect:
+        serializedVersion: 2
+        x: 3492
+        y: 8
+        width: 568
+        height: 548
+      alignment: 9
+      pivot: {x: 0.19454226, y: 0.011587591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26ffa728386f14f4891e69f471e3af7f
+      internalID: 937472654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_26
+      rect:
+        serializedVersion: 2
+        x: 4064
+        y: 8
+        width: 572
+        height: 548
+      alignment: 9
+      pivot: {x: 0.19318181, y: 0.007937957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ecedbf9cda4bd340884951b84dd4cca
+      internalID: 1358972817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_27
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 4
+        width: 572
+        height: 552
+      alignment: 9
+      pivot: {x: 0.19143356, y: 0.011503623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 038830af4fa77994082d3e2504c9f12d
+      internalID: -699653404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_28
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 4
+        width: 572
+        height: 552
+      alignment: 9
+      pivot: {x: 0.18968531, y: 0.007880434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3edeee01eb36fd5479e1079910f1f60c
+      internalID: 393464267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_29
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1120
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18793707, y: 0.011420864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c2bf624cb367a549951b9100dcbb806
+      internalID: 1466718759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_30
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 1120
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18618882, y: 0.009622302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a58302982028fd042bc57ba1a6f7ef7d
+      internalID: -2039164656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_31
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 1120
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18444055, y: 0.0060251798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 868c41efd74401b4b8600b6eaa8980b0
+      internalID: 1483596248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_32
+      rect:
+        serializedVersion: 2
+        x: 4568
+        y: 2244
+        width: 572
+        height: 560
+      alignment: 9
+      pivot: {x: 0.18094406, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32f68b7f54762f84e98c9e733def3323
+      internalID: 1033586535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_33
+      rect:
+        serializedVersion: 2
+        x: 5144
+        y: 2244
+        width: 572
+        height: 560
+      alignment: 9
+      pivot: {x: 0.1791958, y: 0.009553571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d84c38fe5021a244975f9871cdc1b0f
+      internalID: -898043461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_34
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1680
+        width: 572
+        height: 560
+      alignment: 9
+      pivot: {x: 0.1756993, y: 0.007767857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 000e9c05ae624694bb9f23b516d4edce
+      internalID: -799581596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_35
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1680
+        width: 572
+        height: 560
+      alignment: 9
+      pivot: {x: 0.1722028, y: 0.007767857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a395e45170b280d47a2407510b765603
+      internalID: -2126430994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_36
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 1680
+        width: 568
+        height: 560
+      alignment: 9
+      pivot: {x: 0.17165492, y: 0.009553571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e6038e7720df1e4598a4b7df512c1dd
+      internalID: -808601408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_37
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1680
+        width: 568
+        height: 560
+      alignment: 9
+      pivot: {x: 0.16989437, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c01cb85d05dbed84ca88c8eb01e2edc2
+      internalID: 2047521824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_38
+      rect:
+        serializedVersion: 2
+        x: 2956
+        y: 1120
+        width: 568
+        height: 556
+      alignment: 9
+      pivot: {x: 0.16989437, y: 0.007823741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8399c82cba20a494abe286325f605786
+      internalID: -156700036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_39
+      rect:
+        serializedVersion: 2
+        x: 3528
+        y: 1120
+        width: 568
+        height: 556
+      alignment: 9
+      pivot: {x: 0.17165492, y: 0.009622302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07165e30ff028194080cb3c2cb21c092
+      internalID: 366727707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_40
+      rect:
+        serializedVersion: 2
+        x: 4100
+        y: 1120
+        width: 568
+        height: 556
+      alignment: 9
+      pivot: {x: 0.17517605, y: 0.009622302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70fd89494e19f8347b08031e48a2ca99
+      internalID: -458410576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_41
+      rect:
+        serializedVersion: 2
+        x: 4672
+        y: 1120
+        width: 568
+        height: 556
+      alignment: 9
+      pivot: {x: 0.17869718, y: 0.007823741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3e7550905f2d01438bfb1cab4504d61
+      internalID: -649268078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_42
+      rect:
+        serializedVersion: 2
+        x: 2300
+        y: 1680
+        width: 572
+        height: 560
+      alignment: 9
+      pivot: {x: 0.18618882, y: 0.009553571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 384ced61b2afc314a8fd61895af127a0
+      internalID: 2076795323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_43
+      rect:
+        serializedVersion: 2
+        x: 3656
+        y: 2812
+        width: 576
+        height: 564
+      alignment: 9
+      pivot: {x: 0.1970486, y: 0.011258866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea26244ef1ea39a429fb18a6f9e29b6f
+      internalID: -1273086492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_44
+      rect:
+        serializedVersion: 2
+        x: 4236
+        y: 2812
+        width: 580
+        height: 564
+      alignment: 9
+      pivot: {x: 0.20775862, y: 0.0059397165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abf8b444a770db64fb6c05844a7bd749
+      internalID: -118371121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_45
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 2808
+        width: 584
+        height: 568
+      alignment: 9
+      pivot: {x: 0.21489726, y: 0.007658451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e079b1f306ea6c94e9e208caa9f9b879
+      internalID: 1428191706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_46
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 2808
+        width: 588
+        height: 568
+      alignment: 9
+      pivot: {x: 0.22193877, y: 0.0058978875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1de79acd92147e438c9c16f7745b5c0
+      internalID: 1597012187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_47
+      rect:
+        serializedVersion: 2
+        x: 4820
+        y: 2812
+        width: 588
+        height: 564
+      alignment: 9
+      pivot: {x: 0.22193877, y: 0.0059397165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d7d6b2790fe2241b229d2e91906b38
+      internalID: -1786386421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_48
+      rect:
+        serializedVersion: 2
+        x: 2876
+        y: 1680
+        width: 588
+        height: 560
+      alignment: 9
+      pivot: {x: 0.21853742, y: 0.011339285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa94ab46ddc860408fa003b861a45ad
+      internalID: 1791667562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_49
+      rect:
+        serializedVersion: 2
+        x: 4640
+        y: 8
+        width: 580
+        height: 548
+      alignment: 9
+      pivot: {x: 0.21293104, y: 0.007937957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89a485fca1502d44188cbb8890ce8321
+      internalID: 447388918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_50
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 4
+        width: 572
+        height: 552
+      alignment: 9
+      pivot: {x: 0.19667833, y: 0.007880434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4adfa8880ba9b6949818243c831d1b9d
+      internalID: -985519423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_51
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 560
+        width: 568
+        height: 556
+      alignment: 9
+      pivot: {x: 0.19278169, y: 0.009622302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea41155f26bca94f83ed3a51f94c9bb
+      internalID: -435366637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_52
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 560
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18968531, y: 0.0060251798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8197e5f49ddc7546ae5fa2be8225bf7
+      internalID: 806438205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_53
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 560
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18968531, y: 0.0060251798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cabb4e2cc20961243ab0216881e7370b
+      internalID: 852239823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_54
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 560
+        width: 572
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18793707, y: 0.007823741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28506193d23729c4dbc03ec62829a4a0
+      internalID: -224395140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_55
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 560
+        width: 576
+        height: 556
+      alignment: 9
+      pivot: {x: 0.18663195, y: 0.009622302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77df97aea5d87e547a3965f885948eb0
+      internalID: 765482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk@storm_56
+      rect:
+        serializedVersion: 2
+        x: 2324
+        y: 4
+        width: 576
+        height: 552
+      alignment: 9
+      pivot: {x: 0.18489583, y: 0.0060688406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9de70fdb72efe9a40b064b3934c4785f
+      internalID: -1361415871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fcf73ea35aa637a438844fafc4535f8a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Walk@storm_00: 1373583692
+      Walk@storm_01: -1749881020
+      Walk@storm_02: -529054969
+      Walk@storm_03: -1925141761
+      Walk@storm_04: 1252229130
+      Walk@storm_05: 1788776160
+      Walk@storm_06: 1774670427
+      Walk@storm_07: -1472116364
+      Walk@storm_08: 1949733080
+      Walk@storm_09: 2100393674
+      Walk@storm_10: 716500892
+      Walk@storm_11: 1877022927
+      Walk@storm_12: 417504329
+      Walk@storm_13: 1439442556
+      Walk@storm_14: 1230835729
+      Walk@storm_15: -1775637208
+      Walk@storm_16: 1775886957
+      Walk@storm_17: -475349950
+      Walk@storm_18: -980186907
+      Walk@storm_19: -696584111
+      Walk@storm_20: -1665617938
+      Walk@storm_21: -2131878598
+      Walk@storm_22: 627591755
+      Walk@storm_23: -614612472
+      Walk@storm_24: 2079612341
+      Walk@storm_25: 937472654
+      Walk@storm_26: 1358972817
+      Walk@storm_27: -699653404
+      Walk@storm_28: 393464267
+      Walk@storm_29: 1466718759
+      Walk@storm_30: -2039164656
+      Walk@storm_31: 1483596248
+      Walk@storm_32: 1033586535
+      Walk@storm_33: -898043461
+      Walk@storm_34: -799581596
+      Walk@storm_35: -2126430994
+      Walk@storm_36: -808601408
+      Walk@storm_37: 2047521824
+      Walk@storm_38: -156700036
+      Walk@storm_39: 366727707
+      Walk@storm_40: -458410576
+      Walk@storm_41: -649268078
+      Walk@storm_42: 2076795323
+      Walk@storm_43: -1273086492
+      Walk@storm_44: -118371121
+      Walk@storm_45: 1428191706
+      Walk@storm_46: 1597012187
+      Walk@storm_47: -1786386421
+      Walk@storm_48: 1791667562
+      Walk@storm_49: 447388918
+      Walk@storm_50: -985519423
+      Walk@storm_51: -435366637
+      Walk@storm_52: 806438205
+      Walk@storm_53: 852239823
+      Walk@storm_54: -224395140
+      Walk@storm_55: 765482
+      Walk@storm_56: -1361415871
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

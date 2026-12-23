@@ -49,7 +49,8 @@ namespace Kage.Tests
         [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, true, 3.9f, 36, 63, 86, 4, HitLevel.Mid)]
         [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, true, 1.7f, 36, 63, 86, 4, HitLevel.Mid)]
         [TestCase(Garan.Id, GaranAbilities.GateLiftId, false, 1.4f, 21, 27, 58, 7, HitLevel.Mid)]
-        [TestCase(Garan.Id, GaranAbilities.IronReapId, true, 1.25f, 26, 31, 64, 8, HitLevel.Low)]
+        [TestCase(Garan.Id, GaranAbilities.IronReapId, false, 1.25f, 26, 31, 64, 8, HitLevel.Low)]
+        [TestCase(Garan.Id, GaranAbilities.FallingGateId, true, 2.6f, 46, 50, 96, 11, HitLevel.Overhead)]
         public void Phase_slot_warns_hits_and_recovers(string id, string ability, bool late, float distance,
             int first, int last, int total, int damage, HitLevel level)
         {
@@ -98,7 +99,9 @@ namespace Kage.Tests
         [TestCase(Kuroe.Id, KuroeAbilities.MarginStrokeId, 0, 1.9f)]
         [TestCase(Kuroe.Id, KuroeAbilities.InkUndertowId, 1, 3.8f)]
         [TestCase(Garan.Id, GaranAbilities.GateLiftId, 0, 1.2f)]
-        [TestCase(Garan.Id, GaranAbilities.IronReapId, 1, 1.2f)]
+        [TestCase(Garan.Id, GaranAbilities.IronReapId, 0, 1.2f)]
+        [TestCase(Garan.Id, GaranAbilities.FallingGateId, 1, 2.6f)]
+        [TestCase(Garan.Id, GaranAbilities.TempestId, 1, 1.2f)]
         public void Profile_plays_the_move_with_the_full_kit(string id, string ability, int phase, float distance)
         {
             Spawn(id, distance, new AIInputSource { level = 0.8f });

@@ -18,6 +18,8 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig. Th
 - Where a drawn weapon ends short of its hit point, the picture may slide by at most 0.45 m during the strike. A larger gap is fixed in the move or the art.
 - Kage has a sprite set for each kind of weapon (SAN-197): one for his katanas and one for each other weapon he can equip. No drawing shows a weapon he does not hold, so his reach always matches the weapon on screen. A weapon with no set, such as a foe's, leaves him to his part set. A stage loads only the set of the weapon he has equipped, and a weapon's set borrows the clips that show no weapon from his katana's.
 - Empty-handed, with the fists or a broken weapon, he has a second set (SAN-189). It borrows the approved unarmed clips, sheets and all, and holds only what they lack. It takes over on the frame the weapon breaks, and it is loaded before a stage only when that stage can leave him empty-handed.
+- A sub-boss is drawn 45 times a second as the game plays him (2026-12-23). A move stretches its clip, so his drawings are spread by the time each exposure is on show and not evenly (`SpriteClip.starts`).
+- A boss phase may put him in another stance (`PhaseDef.stance`): the same set shows its stance clips in place of the plain ones. Garan draws his cleaver so.
 - Equipped armour and hairstyle keep their stats and perks but do not show on the sprites.
 
 Rejected:
@@ -28,6 +30,6 @@ Rejected:
 ## Consequences
 
 - Two things describe one blow, the pose and the picture, and they can disagree. Tests compare them for every move.
-- A redesigned foe's moves are measured from its drawings, so its hit windows change. A foe may have its own move set instead of its weapon family's (ADR-0006). The shared families stay as they are, because Kage's other weapons and Act II's characters use them.
+- A redesigned foe's moves are measured from its drawings, so its hit windows change. A foe may have its own move set instead of its weapon family's (ADR-0006). The shared families were first left as they were, because Kage's other weapons and Act II's characters use them. Amended 2026-12-23: Kage's weapons are those families, so the twin, spear, cleaver and tachi families are now measured from Kage's drawings too. Raikon, Tsugumi, Utsushi, the Hollow Ward and the Hollow Mimic take the new timing with them.
 - Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai.
 - A character's sheets take tens of megabytes of graphics memory, so they load per stage.

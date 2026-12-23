@@ -86,7 +86,7 @@ namespace Kage.Tests
                 .Concat(HisameAbilities.ExtraIds)
                 .Concat(ShidenAbilities.ExtraIds)
                 .ToArray();
-            Assert.AreEqual(29, allExtra.Length, "21 from the SAN pass, plus two new moves per Act I sub-boss (2026-12-21 combat pass)");
+            Assert.AreEqual(36, allExtra.Length, "21 from the SAN pass, two more per Act I sub-boss (2026-12-21), and Garan's four with the cleaver and Shiden's three acrobatics (2026-12-23)");
             CollectionAssert.AllItemsAreUnique(allExtra);
             foreach (var id in allExtra)
             {
@@ -108,11 +108,18 @@ namespace Kage.Tests
         [TestCase(Kuroe.Id, KuroeAbilities.QuillReversalId, 0, 1.25f)]
         [TestCase(Kuroe.Id, KuroeAbilities.CrossedSealId, 1, 3.8f)]
         [TestCase(Garan.Id, GaranAbilities.HammerDropId, 0, 0.9f)]
-        [TestCase(Garan.Id, GaranAbilities.FaultStepsId, 1, 3.2f)]
+        [TestCase(Garan.Id, GaranAbilities.FaultStepsId, 0, 3.2f)]
+        [TestCase(Garan.Id, GaranAbilities.QuakeId, 1, 1.6f)]
+        [TestCase(Garan.Id, GaranAbilities.WalkingFaultsId, 1, 2.6f)]
+        [TestCase(Garan.Id, GaranAbilities.FallingGateId, 1, 3.6f)]
+        [TestCase(Garan.Id, GaranAbilities.TempestId, 1, 1.4f)]
         [TestCase(Hisame.Id, HisameAbilities.PartingFanId, 0, 0.95f)]
         [TestCase(Hisame.Id, HisameAbilities.RainScissorsId, 1, 1.1f)]
         [TestCase(Shiden.Id, ShidenAbilities.YieldingPointId, 0, 1.6f)]
         [TestCase(Shiden.Id, ShidenAbilities.StormFurrowId, 1, 3.4f)]
+        [TestCase(Shiden.Id, ShidenAbilities.SkyfallId, 0, 3.8f)]
+        [TestCase(Shiden.Id, ShidenAbilities.WheelId, 0, 2.0f)]
+        [TestCase(Shiden.Id, ShidenAbilities.VaultId, 1, 4.2f)]
         public void New_patterns_start_through_their_phase_slot_and_hit_at_combat_distance(string id, string ability, int phase, float distance)
         {
             var (loop, _, kage, boss) = SpawnBoss(id, -distance / 2, distance / 2);

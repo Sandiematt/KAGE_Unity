@@ -39,9 +39,10 @@ namespace Kage
 
         /// <summary>
         /// Shiden's two phases. "Vanguard": the drill, one line at a time from the edge of his reach. He gives a step to take two (Yielding Point),
-        /// and sets the brace for whoever runs at him. At 50 % "Hold the Line": he gives no more ground. Yielding Point is gone, his strings run on
+        /// and sets the brace for whoever runs at him; to a Kage who keeps his distance he comes through the air (Skyfall), and he clears the space round
+        /// him with the Great Wheel. At 50 % "Hold the Line": he gives no more ground. Yielding Point is gone, his strings run on
         /// through a guard and change height, whoever strikes at him twice runs into the counter-guard, and Raikon's lightning comes down his spear
-        /// (Raijin Arc, Storm Furrow, Forked Bolt).
+        /// (Raijin Arc, Storm Furrow, Forked Bolt), and he vaults over it (Vaulting Point).
         /// </summary>
         public static BossDef Boss()
         {
@@ -52,6 +53,7 @@ namespace Kage
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId,
                 ShidenAbilities.YieldingPointId, ShidenAbilities.GateSplitterId,
+                ShidenAbilities.SkyfallId, ShidenAbilities.WheelId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterShiden;
@@ -61,6 +63,7 @@ namespace Kage
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.VanguardGuardId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId,
                 ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId,
+                ShidenAbilities.SkyfallId, ShidenAbilities.WheelId, ShidenAbilities.VaultId,
             };
             b.phases[1].wind = LieutenantGust;
             b.phases[1].windRampFrames = WindRampFrames;

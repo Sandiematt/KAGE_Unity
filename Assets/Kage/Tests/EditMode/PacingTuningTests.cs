@@ -226,22 +226,35 @@ namespace Kage.Tests
                 Assert.GreaterOrEqual(at, 0, now);
                 lines[at] = now.Substring(0, now.LastIndexOf(':') + 1) + before;
             }
+            // Garan's four abilities with the cleaver out are additions (2026-12-23). His eleven bare-handed ones are still in the hash.
+            var garan = lines.Where(line => GaranAbilities.Stormbroken.Any(id => line.StartsWith("ability:" + id + "|"))).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:garan.fallingGate|garan.fallingGate|46-50:11",
+                "ability:garan.quake|garan.quake|42-46:10",
+                "ability:garan.tempest|garan.tempest|24-28:6,44-48:8",
+                "ability:garan.walkingFaults|garan.walkingFaults|25-29:5,56-60:6",
+            }, garan);
+            // Shiden's acrobatics (2026-12-23) add greatWheel, skyfall and vaultingPoint
             var shiden = lines.Where(line => line.StartsWith("ability:shiden") || line.StartsWith("ability:vanguardBreak|") || line.StartsWith("ability:vanguardGuard|")).ToArray();
             CollectionAssert.AreEqual(new[]
             {
                 "ability:shiden.chargingThrust|shiden.chargingThrust|35-106:12",
                 "ability:shiden.forkedBolt|shiden.forkedBolt|18-22:4,40-44:7",
                 "ability:shiden.gateSplitter|shiden.gateSplitter|26-31:9",
+                "ability:shiden.greatWheel|shiden.greatWheel|24-28:5,44-48:6",
                 "ability:shiden.makiOtoshi|shiden.makiOtoshi|16-20:4,29-33:4,43-47:6",
                 "ability:shiden.raijinLance|shiden.raijinLance|28-32:7",
+                "ability:shiden.skyfall|shiden.skyfall|46-50:10",
                 "ability:shiden.sojutsuSweep|shiden.sojutsuSweep|20-24:5,35-39:6",
                 "ability:shiden.stormFurrow|shiden.stormFurrow|19-24:5",
+                "ability:shiden.vaultingPoint|shiden.vaultingPoint|42-46:8",
                 "ability:shiden.yieldingPoint|shiden.yieldingPoint|26-30:6",
                 "ability:shidenBrace|shiden.brace|",
                 "ability:vanguardBreak|shiden.vanguardBreak|40-44:12",
                 "ability:vanguardGuard|shiden.holdTheLine|",
             }, shiden);
-            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame).Except(shiden));
+            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame).Except(garan).Except(shiden));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

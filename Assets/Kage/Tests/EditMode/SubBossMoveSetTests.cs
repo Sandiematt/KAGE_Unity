@@ -202,49 +202,178 @@ namespace Kage.Tests
         }
 
         // ---------------------------------------------------------------------------------------------- Garan
+        /// <summary>
+        /// The owner's rework (2026-12-23): bare hands while the cleaver hangs on his back, and once he has drawn it nothing but cuts and his fists in
+        /// the ground. With his whole kit, against a Kage near and far, by the moves he really starts.
+        /// </summary>
         [Test]
-        public void Garan_IsAKarateFighterFirst_AndCutsWithTheCleaverOnceBroken()
-        {
-            var him = CharacterCatalog.Get(Garan.Id).Clone();
-            him.abilities.Clear();
-            var played = new[] { new Dictionary<string, int>(), new Dictionary<string, int>() };
-            for (int phase = 0; phase < 2; phase++)
-            {
-                MoveDef last = null;
-                int at = 0;
-                Fight(phase, 7200, (garan, _) =>
-                {
-                    var set = (GaranMoves)garan.moves;
-                    Assert.AreSame(phase == 0 ? set.hew : set.storm, set.Select(Btn.S, 0, 0, false, garan));
-                    var move = garan.IsAttacking ? garan.move : null;
-                    if (move != null && move.hits.Count > 0 && (move != last || garan.moveFrame < at))
-                        played[phase][move.id] = played[phase].TryGetValue(move.id, out int n) ? n + 1 : 1;
-                    last = move;
-                    at = garan.moveFrame;
-                }, her: him);
-            }
-            var moves = (GaranMoves)new MoveSets().For(him);
-            float Cuts(int phase) => moves.Own.Where(m => m.hits[0].sword && played[phase].ContainsKey(m.id)).Sum(m => played[phase][m.id]) / (float)played[phase].Values.Sum();
-            string all = string.Join("\n", played.Select(p => string.Join(", ", p.Select(m => m.Key + " " + m.Value))));
-            Assert.Less(Cuts(0), .5f, "mostly fists and feet\n" + all);
-            Assert.Greater(Cuts(1), .5f, "mostly the cleaver\n" + all);
-            CollectionAssert.DoesNotContain(played[0].Keys, moves.storm.id);
-            CollectionAssert.DoesNotContain(played[0].Keys, moves.arc.id);
-        }
-
-        [Test]
-        public void Garan_NeverBreaksOffACut_SoTheCleaverIsAlwaysPutBack()
+        public void Garan_FightsBareHandedFirst_AndThenOnlyWithTheCleaverAndTheGround()
         {
             var him = CharacterCatalog.Get(Garan.Id);
+            var played = new[] { new Dictionary<string, int>(), new Dictionary<string, int>() };
+            for (int phase = 0; phase < 2; phase++)
+                foreach (string kage in new[] { "P", "G", "" })
+                {
+                    MoveDef last = null;
+                    int at = 0;
+                    Fight(phase, 5400, (garan, _) =>
+                    {
+                        var move = garan.IsAttacking ? garan.move : null;
+                        if (move != null && (move != last || garan.moveFrame < at)) played[phase][move.id] = played[phase].TryGetValue(move.id, out int n) ? n + 1 : 1;
+                        last = move;
+                        at = garan.moveFrame;
+                    }, kage, him);
+                }
+            string all = string.Join("\n", played.Select(p => string.Join(", ", p.Select(m => m.Key + " " + m.Value))));
+            Debug.Log("[Garan] by phase\n" + all);
             var moves = (GaranMoves)new MoveSets().For(him);
-            foreach (var move in moves.Own.Where(m => m.hits[0].sword))
+            var body = new[] { moves.roll.id, moves.backflip.id, moves.getUp.id, moves.getUpFront.id };
+            var storm = moves.OwnWithTheCleaver.Select(m => m.id).Concat(GaranAbilities.Stormbroken).ToList();
+            CollectionAssert.IsEmpty(played[1].Keys.Except(storm).Except(body), "a kick, a palm or a hold with the cleaver out\n" + all);
+            CollectionAssert.IsEmpty(played[0].Keys.Intersect(storm), "the cleaver before he has drawn it\n" + all);
+            int ground = Grounded(moves).Sum(m => played[1].TryGetValue(m.id, out int n) ? n : 0), cuts = played[1].Where(p => storm.Contains(p.Key)).Sum(p => p.Value) - ground;
+            Assert.Greater(ground, 5, "the ground\n" + all);
+            Assert.Greater(cuts, ground, "and the cleaver more\n" + all);
+        }
+
+        static MoveDef[] Grounded(GaranMoves moves) =>
+            new[] { moves.faultFist, AbilityCatalog.Get(GaranAbilities.QuakeId).move, AbilityCatalog.Get(GaranAbilities.WalkingFaultsId).move };
+
+        /// <summary>Every button in every direction, and every ability: what each phase could play, whether the AI does or not.</summary>
+        [Test]
+        public void Garan_HasNoUnarmedButtonLeft_OnceHeIsStormbroken()
+        {
+            Fight(1, 2, (garan, _) =>
             {
-                CollectionAssert.IsEmpty(move.chain, move.id + " leads into another move with the cleaver still in his hands");
-                Assert.Greater(move.cancelFrom, move.total, move.id);
-                Assert.Less(move.jumpCancelFrom, 0, move.id);
+                var set = (GaranMoves)garan.moves;
+                Assert.IsTrue(garan.Phases.InStance);
+                foreach (var b in new[] { Btn.P, Btn.K, Btn.S })
+                    for (int fwd = -1; fwd <= 1; fwd++)
+                        for (int dy = -1; dy <= 1; dy++)
+                        {
+                            var move = set.Select(b, fwd, dy, false, garan);
+                            CollectionAssert.Contains(set.OwnWithTheCleaver, move, $"{b} {fwd} {dy}: {move?.id}");
+                            Assert.IsTrue(move == set.faultFist || move.hits.All(h => h.points[0] == HitPoint.Blade), move.id);
+                            foreach (var next in move.chain.Values) CollectionAssert.Contains(set.OwnWithTheCleaver, next, move.id + " leads into " + next.id);
+                        }
+                CollectionAssert.IsEmpty(garan.Phases.Current.abilities.Intersect(GaranAbilities.BareHanded));
+                foreach (string id in garan.Phases.Current.abilities)
+                    CollectionAssert.IsSubsetOf(AbilityCatalog.Get(id).chain, garan.Phases.Current.abilities, id + " strings into something he no longer does");
+            }, her: CharacterCatalog.Get(Garan.Id));
+        }
+
+        /// <summary>Between the blow that breaks him and the cleaver in his hands he has nothing to play: no last kick.</summary>
+        [Test]
+        public void Garan_PlaysNothing_BeforeHeHasDrawnTheCleaver()
+        {
+            var him = CharacterCatalog.Get(Garan.Id);
+            bool broken = false;
+            var after = new List<string>();
+            Fight(0, 900, (garan, _) =>
+            {
+                if (!broken && garan.IsAttacking && garan.move.id != "roll") { garan.health = garan.maxHealth * .4f; broken = true; garan.maxHealth = garan.health / .4f; }
+                else if (broken) garan.health = garan.maxHealth * .4f;
+                if (broken && garan.Phases.Index == 1 && garan.IsAttacking && (after.Count == 0 || after[^1] != garan.move.id)) after.Add(garan.move.id);
+            }, her: him);
+            int drawn = after.IndexOf("garan.draw");
+            Assert.That(drawn, Is.InRange(0, 1), "at most what he was in the middle of comes first: " + string.Join(", ", after));
+        }
+
+        /// <summary>His fists in the ground knock Kage down, through the fight's own launch and knock-down, by the fist and by the ground that breaks.</summary>
+        [TestCase("garan.faultFist", 1.0f)]
+        [TestCase("garan.faultFist", 2.0f)]
+        [TestCase(GaranAbilities.QuakeId, .9f)]
+        [TestCase(GaranAbilities.QuakeId, 2.1f)]
+        [TestCase(GaranAbilities.WalkingFaultsId, 1.1f)]
+        [TestCase(GaranAbilities.WalkingFaultsId, 3.0f)]
+        public void Garans_GroundBlows_KnockKageDown(string id, float apart)
+        {
+            var root = new GameObject("Garan and the ground");
+            var mode = Physics2D.simulationMode;
+            try
+            {
+                var b = new FightBuilder(root.transform, 184, manualClock: true);
+                b.AddGround();
+                var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
+                var garan = b.Spawn(CharacterCatalog.Get(Garan.Id), 1, new ScriptedInput());
+                b.Build().Begin();
+                kage.ResetForRound(-apart / 2, 1f);
+                garan.ResetForRound(apart / 2, -1f);
+                kage.BeginFight();
+                garan.BeginFight();
+                garan.Phases.JumpTo(1);
+                b.Loop.StepHeadless();
+                var move = id == "garan.faultFist" ? ((GaranMoves)garan.moves).faultFist : AbilityCatalog.Get(id).move;
+                garan.StartMove(move);
+                bool launched = false, down = false;
+                float health = kage.health;
+                for (int i = 0; i < move.total + 90; i++)
+                {
+                    b.Loop.StepHeadless();
+                    launched |= kage.state == FState.Launched;
+                    down |= kage.state == FState.Down;
+                }
+                Assert.Less(kage.health, health, "it lands");
+                Assert.IsTrue(launched && down, $"launched {launched}, down {down}");
             }
-            foreach (var move in him.abilities.Select(a => AbilityCatalog.Get(a).move))
-                Assert.IsFalse(move.hits.Any(h => h.sword), move.id + ": his abilities are his hands, his feet and his weight");
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = mode;
+            }
+        }
+
+        // ---------------------------------------------------------------------------------------------- hazards
+        /// <summary>
+        /// A shock is the blow meeting the ground. A sub-boss who is knocked out of the move first (a parry, a launch) never lands that blow, and the
+        /// ground used to break open under Kage all the same.
+        /// </summary>
+        [TestCase(Garan.Id, GaranAbilities.StormFistId)]
+        [TestCase(Garan.Id, GaranAbilities.ShikoStompId)]
+        [TestCase(Garan.Id, GaranAbilities.QuakeId)]
+        [TestCase(Shiden.Id, ShidenAbilities.VanguardBreakId)]
+        [TestCase(Shiden.Id, ShidenAbilities.SkyfallId)]
+        public void AShock_NeverComes_WhenItsOwnerIsKnockedOutOfTheMove(string id, string ability)
+        {
+            var root = new GameObject("A broken move");
+            var mode = Physics2D.simulationMode;
+            try
+            {
+                var b = new FightBuilder(root.transform, 184, manualClock: true);
+                b.AddGround();
+                b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput()).ResetForRound(-1f, 1f);
+                var boss = b.Spawn(CharacterCatalog.Get(id), 1, new ScriptedInput());
+                var context = b.Build();
+                context.Begin();
+                boss.ResetForRound(1f, -1f);
+                boss.BeginFight();
+                b.Loop.StepHeadless();
+                var move = AbilityCatalog.Get(ability).move;
+                foreach (bool broken in new[] { false, true })
+                {
+                    boss.ResetForRound(1f, -1f);
+                    boss.BeginFight();
+                    boss.StartMove(move);
+                    bool laid = false, struck = false;
+                    for (int i = 0; i < move.total + 30; i++)
+                    {
+                        b.Loop.StepHeadless();
+                        var shock = context.Hazards.FirstOrDefault(h => h.Owner == boss);
+                        laid |= shock != null;
+                        struck |= shock != null && shock.Struck;
+                        if (broken && laid && boss.move == move && boss.moveFrame == move.hazardFrame + 4) boss.StartMove(boss.moves.getUp);
+                    }
+                    Assert.IsTrue(laid, "marked");
+                    Assert.AreEqual(!broken, struck, broken ? "nothing behind it" : "with the blow");
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = mode;
+            }
         }
 
         // ---------------------------------------------------------------------------------------------- balance
@@ -260,12 +389,32 @@ namespace Kage.Tests
             }
         }
 
-        [Test, Explicit("Every blow and cast of a foe against its drawing, without the AI: the quick loop while a move is being measured. Set KAGE_FOE to the id.")]
+        [Test, Explicit("Every blow and cast of a foe against its drawing, without the AI: the quick loop while a move is being measured. Set KAGE_FOE to the id, " +
+            "or to several with commas. KAGE_DRAFTS is a folder of manifests (kuroe.json) to measure instead of the exported ones, from drafts nobody has packed yet.")]
         public void Report_Moves()
         {
-            string id = Environment.GetEnvironmentVariable("KAGE_FOE") is { Length: > 0 } foe ? foe.Split(',')[0] : Kuroe.Id;
-            var found = FoeMoveSetChecks.Problems(CharacterCatalog.Get(id), out string report, seeds: 0);
-            Debug.Log(report + "\n" + string.Join("\n", found));
+            string ids = Environment.GetEnvironmentVariable("KAGE_FOE") is { Length: > 0 } foe ? foe : Kuroe.Id;
+            foreach (string id in ids.Split(','))
+            {
+                string draft = Environment.GetEnvironmentVariable("KAGE_DRAFTS") is { Length: > 0 } folder ? System.IO.Path.Combine(folder, id + ".json") : null;
+                var found = FoeMoveSetChecks.Problems(CharacterCatalog.Get(id), out string report, seeds: 0, set: draft == null ? null : Draft(draft));
+                Debug.Log(report + "\n[Foe problems] " + id + "\n" + string.Join("\n", found));
+            }
+        }
+
+        /// <summary>A set with the timing and the points of a manifest, and one white pixel for every drawing.</summary>
+        static Kage.CombatLab.SpriteFighterSet Draft(string manifest)
+        {
+            string json = System.IO.File.ReadAllText(manifest);
+            var set = ScriptableObject.CreateInstance<Kage.CombatLab.SpriteFighterSet>();
+            set.timing = new TextAsset(json);
+            set.sprites = JsonUtility.FromJson<Kage.CombatLab.SpriteManifest>(json).clips.SelectMany(clip => clip.images.Select((_, i) =>
+            {
+                var pixel = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one / 2, 150f);
+                pixel.name = $"{clip.id}_{i:D2}";
+                return pixel;
+            })).ToArray();
+            return set;
         }
     }
 }
