@@ -382,7 +382,7 @@ namespace Kage
                 GameFeel.Kick(toward, 0.12f);
                 GameFeel.ImpactFrame(new Color(0.12f, 0.065f, 0.025f, 0.82f), 2f / 60f);
             }
-            if (a.owner?.Ink is KageInk ink) ink.Parry(pos);
+            if (a.owner?.Ink is KageInk ink && SpriteRoster.KatanaInHand(a.owner)) ink.Parry(pos);
             else ParryBurst(pos, toward, perfect);
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));

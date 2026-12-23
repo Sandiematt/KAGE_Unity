@@ -192,6 +192,40 @@ namespace Kage.Tests
             }
         }
 
+        static IEnumerable<string> OtherWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key);
+
+        /// <summary>The thickest cut and the thickest thrust he paints with a weapon, in metres from edge to edge.</summary>
+        Dictionary<string, float> Thickest(string weapon)
+        {
+            var (loop, kage, foe) = Fight(weapon);
+            var thickest = new Dictionary<string, float> { ["slash"] = 0f, ["thrust"] = 0f };
+            foreach (var move in MovesOf(kage))
+            {
+                Start(kage, foe, move);
+                _played.Clear();
+                for (int i = 0; i < move.total && kage.move == move && Of(Stroke).Count == 0; i++) loop.StepHeadless();
+                string type = kage.Sprites.Clip.attackType;
+                if (Of(Stroke).Count > 0 && thickest.ContainsKey(type))
+                {
+                    var edges = Painted.Last().GetComponent<MeshFilter>().sharedMesh.vertices;
+                    for (int i = 0; i + 1 < edges.Length; i += 2)
+                        thickest[type] = Mathf.Max(thickest[type], Painted.Last().transform.TransformVector(edges[i + 1] - edges[i]).magnitude);
+                }
+                Step(loop, 60);
+            }
+            return thickest;
+        }
+
+        /// <summary>A longer weapon paints a longer stroke, not a thicker one: a spear's thrust once hid him (SAN-197).</summary>
+        [TestCaseSource(nameof(OtherWeapons))]
+        public void HisOtherWeapons_PaintNoThickerThanHisKatana(string weapon)
+        {
+            Draw();
+            var katana = Thickest("mumei");
+            Assert.That(katana.Values, Has.All.GreaterThan(.1f), "the katana paints both");
+            foreach (var (type, width) in Thickest(weapon)) Assert.LessOrEqual(width, katana[type] * 1.1f, type);
+        }
+
         [Test]
         public void AThrust_StaysOnThePoint_UntilTheSwordRecoils()
         {
@@ -279,14 +313,14 @@ namespace Kage.Tests
 
         /// <summary>The generic line some cuts draw across his chest lies nowhere near the drawn blade.</summary>
         [Test]
-        public void ACutWithAStroke_HasNoGenericLineBesideIt([Values("mumei", "onikiri")] string weapon)
+        public void ACutWithAStroke_HasNoGenericLineBesideIt([Values("mumei", "onikiri", "fists")] string weapon)
         {
             var (loop, kage, foe) = Fight(weapon);
             Draw();
             Start(kage, foe, new MoveDef("test", "Test", 20).Hit(4, 8, new[] { HitPoint.Blade }, 1, HitLevel.Mid, Vector2.right).Fx(5, 5, FxKind.SlashLine).Sword());
             int before = Generic();
             Step(loop, 6);
-            Assert.AreEqual(weapon != "mumei", Generic() > before);
+            Assert.AreEqual(weapon == "fists", Generic() > before);
         }
 
         // ---------------------------------------------------------------------------------------------- who has it
@@ -295,8 +329,10 @@ namespace Kage.Tests
         [TestCase("tsubame")]
         [TestCase("yamigama")]
         [TestCase("iwakudaki")]
+        [TestCase("nichirin")]
+        [TestCase("raiko_no_tachi")]
         [TestCase("fists")]
-        public void AnyOtherWeapon_PaintsNothing(string weapon)
+        public void AnyOtherWeapon_PaintsItsStrokes_AndKeepsItsOwnImpacts(string weapon)
         {
             var (loop, kage, foe) = Fight(weapon, 1.4f);
             foreach (var move in MovesOf(kage).Where(m => m.hits.Count > 0))
@@ -304,7 +340,8 @@ namespace Kage.Tests
                 Start(kage, foe, move, 1.4f);
                 Step(loop, move.total);
             }
-            CollectionAssert.IsEmpty(_played.Where(p => p.cue.StartsWith("VFX_Kage_Ink")));
+            Assert.AreEqual(weapon != "fists", Of(Stroke).Count > 0, "strokes");
+            CollectionAssert.IsEmpty(_played.Where(p => p.cue is Hit or Guard));
         }
 
         [Test]

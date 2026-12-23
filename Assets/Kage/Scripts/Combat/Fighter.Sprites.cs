@@ -30,7 +30,11 @@ namespace Kage
                 rig.ResetSoft();       // his hair, cloth and scarf stood still while nobody saw them
             }
             else if (Sprites == null) Sprites = new SpriteBridge(this, set);
-            else Sprites.Use(set);
+            else
+            {
+                if (Sprites.Set != set) Ink?.Clear();       // a stroke of the weapon he put away
+                Sprites.Use(set);
+            }
             rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
             if (Sprites != null && SpriteRoster.WeaponInHand(this)) Ink ??= new KageInk(this);
             else { Ink?.Remove(); Ink = null; }

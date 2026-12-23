@@ -33,6 +33,8 @@ namespace Kage.CombatLab
         static readonly float[] Lives = { .27f, .33f, .3f, .34f, .29f, .31f, .46f };
         static readonly float[] Holds = { .09f, .15f, .1f, .13f, .095f, .11f, .19f };
         const float Wipe = .05f, PierceLife = .3f, FlashFrames = 3, PunchLife = .4f, Deck = .04f;
+        // The drawn length of his katana, which every stroke was painted for.
+        const float Katana = 1.09f;
         const int Steps = 72, MoteCount = 160, Embers = 22, Strands = 16;
         static readonly int AgeId = Shader.PropertyToID("_Age");
         enum Mote : byte { None, Spark, Splat, Dust, Speck, Streak }
@@ -362,6 +364,8 @@ namespace Kage.CombatLab
             float length = blade.magnitude;
             Vector2 axis = length > .05f ? blade / length : forward;
             if (length < .2f) length = 1;
+            // A longer weapon paints a longer stroke, not a thicker one.
+            float heft = Mathf.Min(length, Katana);
             Vector2 center = s.pivot, heading = forward, apex = default, side = default;
             float reach = 1, width = 0, end = 0, turn = 1, span = 0, tuck = 1, a = 0, b = 0, dip = 0;
             Cut cut = Cut.Fall;
@@ -404,7 +408,7 @@ namespace Kage.CombatLab
                     // The blade sweeps the band between hilt and tip around the hips.
                     Vector2 arm = s.tip - center, before = s.windup - center;
                     reach = arm.magnitude + .05f;
-                    width = Mathf.Clamp(reach - (s.hilt - center).magnitude, .6f * length, 1.05f * length) * (heavy ? 1.15f : 1);
+                    width = Mathf.Clamp(reach - (s.hilt - center).magnitude, .6f * length, 1.05f * length) * (heft / length) * (heavy ? 1.15f : 1);
                     end = Angle(arm);
                     float swept = Mathf.DeltaAngle(Angle(before) * Mathf.Rad2Deg, end * Mathf.Rad2Deg);
                     turn = Mathf.Abs(swept) < 8 ? -f : Mathf.Sign(swept);
@@ -438,9 +442,9 @@ namespace Kage.CombatLab
                     width = Mathf.Min(.62f, reach * .34f) * (heavy ? 1.1f : 1);
                     break;
                 case StrokeKind.Thrust:
-                    a = -1.9f * length;
-                    b = .14f * length;
-                    width = (heavy ? .44f : .38f) * length;
+                    a = -length - .9f * heft;
+                    b = .14f * heft;
+                    width = (heavy ? .44f : .38f) * heft;
                     heading = axis;
                     side = Vector2.Perpendicular(axis) * f;
                     apex = s.tip;
