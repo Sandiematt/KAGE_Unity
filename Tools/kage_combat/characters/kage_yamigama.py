@@ -159,7 +159,7 @@ CLIPS = {
     # Moon Hook: hook and weight come down together.
     'chain.airReap': clip([19,22,25,31,33,35,37,41], source=AIR, kind='slash', strikes=[3], cancel=5, settle=False, ground='body', air=True, stance_yaw={19:44,25:40,31:50,41:48}, chest_yaw={19:44,25:36,31:52,41:50},
                           bend=dict(Spine={19:-4,25:-12,31:14,33:18,41:10}),
-                          point=dict(arms({19:170,25:140,31:-14,33:-40,41:-60},{19:120,25:120,31:-20,33:-50,41:-20},.95,{19:44,25:70,31:-22,33:-28,41:-40},{19:70,25:96,31:-20,33:-26,41:-10},.97), LeftShoulder=(0,{19:0,25:0,31:.9,41:.6}), **TUCKED),
+                          point=dict(arms({19:170,25:140,31:-14,33:-40,41:-60},{19:120,25:120,31:-20,33:-50,41:-20},.95,{19:16,25:32,31:-22,33:-28,41:-40},{19:48,25:56,31:-20,33:-26,41:-10},.97), LeftShoulder=(0,{19:0,25:0,31:.9,41:.6}), **TUCKED),
                           blade={19:110,25:136,31:0,33:-34,41:-10}, cast={19:18,25:24,31:.78*M,33:.78*M,37:36,41:22}, swing={19:-90,22:-164,25:-244,31:-386,33:-394,37:-410,41:-438}, bow={19:0,25:7,31:0,33:0,37:-7,41:0}, whip=1),
     # Shadow Fall: chain and hook hung straight down under him, and he falls after them.
     'chain.shadowFall': clip([23,27,31,33,34,35,37,39], source=AIR, kind='thrust', strikes=[2], cancel=6, settle=False, ground='body', air=True, stance_yaw=46, chest_yaw=48, bend=dict(Spine={23:0,31:24,39:26}),
