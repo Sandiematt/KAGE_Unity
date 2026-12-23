@@ -199,7 +199,7 @@ namespace Kage
 
         (SpriteClip, float) Pick(float moved)
         {
-            if (_f.Kneeling) return Has(Kneel, out var kneel) ? Once(kneel, _clock) : Part(Death, KneelAt);
+            if (_f.Kneeling) return Has(Kneel, out var kneel) ? Once(kneel, _f.StorySeconds) : Part(Death, KneelAt);
             switch (_f.state)
             {
                 case FState.Attack when _f.move != null: return Move(_f.move, moved);
