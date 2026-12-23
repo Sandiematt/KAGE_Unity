@@ -323,10 +323,11 @@ namespace Kage.Tests
             .Where(r => r.enabled && !r.forceRenderingOff && !r.transform.IsChildOf(besides.transform)
                         && (besides.rig.scarf == null || !r.transform.IsChildOf(besides.rig.scarf.transform)));
 
-        /// <summary>A rendered frame in play: Unity calls these.</summary>
+        /// <summary>A rendered frame in play: Unity calls these, in their execution order.</summary>
         static void RenderedFrame(Fighter f)
         {
-            foreach (var part in f.GetComponentsInChildren<MonoBehaviour>().Where(b => b is Fighter or ArmorAura))
+            foreach (var part in f.GetComponentsInChildren<MonoBehaviour>().Where(b => b is Fighter or ChainLine or ArmorAura)
+                         .OrderBy(b => b is Fighter ? 0 : b is ChainLine ? 1 : 2))
                 part.GetType().GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(part, null);
         }
 
