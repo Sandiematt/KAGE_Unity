@@ -202,6 +202,7 @@ namespace Kage.CombatLab
                     stroke.path[i * 2 + 1] = (outside - tip) / size;
                 }
                 stroke.ribbon.vertices = stroke.path;
+                stroke.ribbon.RecalculateBounds();
                 stroke.Place(tip, Quaternion.identity);
             }
         }
