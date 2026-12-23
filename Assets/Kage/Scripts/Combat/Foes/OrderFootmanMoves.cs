@@ -64,7 +64,7 @@ namespace Kage
                 .Key(25, new Pose().Hip(.14f, -.17f, -14f).Chest(-30f).Head(16f).Feet(.42f, -.28f).HandF(.425f, .79f).Blade(-9f).Grip(), Ease.InCubic)
                 .Key(48, Stance(), Ease.InOutQuad)
                 .Travel(1, 8, .33f).Travel(17, 20, .44f).Travel(21, 24, .07f).Travel(36, 44, -.75f)
-                .Hit(20, 25, Edge, 12, HitLevel.Mid, new Vector2(1.6f, 4.5f), stun: 30, hitstop: 12, shake: .4f, knockdown: true, heavy: true, radius: .12f)
+                .Hit(20, 25, Edge, 10, HitLevel.Mid, new Vector2(1.6f, 4.5f), stun: 30, hitstop: 12, shake: .4f, knockdown: true, heavy: true, radius: .12f)
                 .Vector(StrikeVector.Thrust).Fx(19, 25, FxKind.TrailBlade).Sword();
 
             kick = new MoveDef("footman.kick", "Patrol Boot", 32)
