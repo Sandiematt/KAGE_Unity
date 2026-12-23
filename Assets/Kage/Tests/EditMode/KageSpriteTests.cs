@@ -84,15 +84,18 @@ namespace Kage.Tests
         }
 
         // ---------------------------------------------------------------------------------------------- with what
+        static bool HasSet(string weapon) => Katanas.Contains(weapon) || WeaponFamilies.FamilyIdOf(weapon) == WeaponFamilies.Fists ||
+            SpriteRoster.KageWeapons.TryGetValue(weapon, out string set) && SpriteRoster.Get(set) != null;
+
         [Test]
-        public void HisFiveKatanasAndFists_ShowHisSprites_AndEveryOtherWeaponTheRig()
+        public void EveryWeaponWithASet_ShowsHisSprites_AndEveryOtherWeaponTheRig()
         {
             CollectionAssert.IsSubsetOf(Katanas, WeaponFamilies.PlayableWeapons());
             // every weapon of the game, the foes' own too: one he is only lent must not turn into a katana
             foreach (var w in JsTables.AllWeapons.Where(w => WeaponFamilies.FamilyIdOf(w.Id) != null))
             {
                 var (_, kage, _) = Fight(With(w.Id));
-                AssertDrawnBy(kage, Katanas.Contains(w.Id) || WeaponFamilies.FamilyIdOf(w.Id) == WeaponFamilies.Fists, w.Id);
+                AssertDrawnBy(kage, HasSet(w.Id), w.Id);
             }
         }
 
@@ -104,7 +107,7 @@ namespace Kage.Tests
             {
                 kage.EquipWeapon(weapon);
                 Step(loop, 2);
-                AssertDrawnBy(kage, Katanas.Contains(weapon) || weapon == "fists", weapon);
+                AssertDrawnBy(kage, HasSet(weapon), weapon);
             }
         }
 

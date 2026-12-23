@@ -9,7 +9,7 @@ namespace Kage
         /// <summary>What draws this fighter from his sprite set; null while his part set does.</summary>
         public SpriteBridge Sprites { get; private set; }
 
-        /// <summary>Kage's strokes and impacts, while he is drawn from his sprites with a katana in hand; null for everyone else and every other weapon.</summary>
+        /// <summary>Kage's strokes and impacts, while he is drawn from his sprites with a weapon in hand; null for everyone else and for empty hands.</summary>
         public KageInk Ink { get; private set; }
 
         /// <summary>The generic weapon trails follow the skeleton's weapon, so they are only for a fighter whose rig is on show.</summary>
@@ -32,7 +32,7 @@ namespace Kage
             else if (Sprites == null) Sprites = new SpriteBridge(this, set);
             else Sprites.Use(set);
             rig.DrawAs(Sprites?.Body);      // again for the same set: a new weapon brings parts of its own to hide
-            if (Sprites != null && SpriteRoster.KatanaInHand(this)) Ink ??= new KageInk(this);
+            if (Sprites != null && SpriteRoster.WeaponInHand(this)) Ink ??= new KageInk(this);
             else { Ink?.Remove(); Ink = null; }
         }
 

@@ -20,7 +20,10 @@ namespace Kage
         /// </summary>
         public static readonly HashSet<string> SwordBreakers = new();
 
-        /// <summary>A dev road, where F7 breaks the sword and F8 puts it away for the fists: his empty-handed set always comes.</summary>
+        /// <summary>
+        /// A dev road, where F7 breaks the sword and F8 goes through every weapon: his empty-handed set always comes, and another weapon's is
+        /// read when he takes it up.
+        /// </summary>
         public bool AnyHands;
 
         // A second world can hold sheets for a wave that has no renderer yet.
@@ -42,10 +45,19 @@ namespace Kage
             Drawings.Add((renderer, set));
         }
 
-        public SpriteFighterSet Get(string characterId) =>
-            SpriteRoster.SetId(characterId) is string id && _sets.TryGetValue(id, out var set) ? set : null;
+        public SpriteFighterSet Get(string characterId)
+        {
+            if (SpriteRoster.SetId(characterId) is not string id) return null;
+            if (_sets.TryGetValue(id, out var set)) return set;
+            if (!AnyHands || !SpriteRoster.IsKages(id)) return null;
+            Read(id);
+            return _sets[id];
+        }
 
-        /// <summary>Kage's sets are his katana's and, when this stage can leave him empty-handed, his bare one.</summary>
+        /// <summary>
+        /// Of Kage's sets only the one of the weapon he has equipped, and his bare one when this stage can leave him empty-handed. With no save
+        /// he has his first katana.
+        /// </summary>
         HashSet<string> Needed(string stageId, SaveData save)
         {
             var ids = new HashSet<string>();
@@ -53,10 +65,9 @@ namespace Kage
             var stage = GameRules.Stage(stageId);
             if (stage != null && (stage.ComingSoon || stage.Kind == StageKind.Spar)) return ids;
 
-            // Keep Kage ready for loadout changes. A weapon filter can go here once the loadout is fixed.
-            ids.Add(KageCharacter.Id);
-            if (AnyHands || SwordBreakers.Contains(stageId) || WeaponFamilies.FamilyIdOf(save?.equipped?.weapon) == WeaponFamilies.Fists)
-                ids.Add(SpriteRoster.KageBare);
+            string weapon = save?.equipped?.weapon;
+            if ((weapon == null ? KageCharacter.Id : SpriteRoster.KageSet(weapon)) is string his) ids.Add(his);
+            if (AnyHands || SwordBreakers.Contains(stageId)) ids.Add(SpriteRoster.KageBare);
             if (stageId == StretchData.DevFootmenId)
             {
                 foreach (var encounter in StretchData.DevFootmen().Encounters)
@@ -129,14 +140,16 @@ namespace Kage
         public bool Prepare(string stageId, SaveData save = null)
         {
             var needed = Needed(stageId, save);
-            foreach (string id in needed)
-            {
-                if (!_sets.ContainsKey(id)) Hold(id, _load != null ? _load(id) : SpriteRoster.Get(id));
-                // Direct builds and interrupted prefetches finish at the same point.
-                var set = _sets[id];
-                while (set != null && set.ReadNextSheet()) { }
-            }
+            foreach (string id in needed) Read(id);
             return Release(needed);
+        }
+
+        void Read(string id)
+        {
+            if (!_sets.ContainsKey(id)) Hold(id, _load != null ? _load(id) : SpriteRoster.Get(id));
+            // Direct builds and interrupted prefetches finish at the same point.
+            var set = _sets[id];
+            while (set != null && set.ReadNextSheet()) { }
         }
 
         /// <summary>

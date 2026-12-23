@@ -128,6 +128,21 @@ python Tools/kage_test.py . SpriteSetBuilder.KageSets build
 
 Its own sheets take 74 MB as BC7: at 45 drawings a second the loops and falls alone are 56 MB, about what the same clips take on his katana set. Only a fight that can need them loads them.
 
+## Kage's other weapons
+
+Each weapon that is not a katana has a set of its own (SAN-197): `characters/kage_<weapon>.py`, its models and paints in `characters/kage_<weapon>_parts.py`, sheets in `Art/Sprites/Kage<Weapon>` and `kage_<weapon>.asset`. `SpriteRoster.KageWeapons` names the set of each weapon. `StageSprites` loads only the one he has equipped.
+
+- `characters/kage_weapons_parts.py` is his own costume holding a solid weapon. Subclass `KageWeaponCostume`, list the paints of the model in `METAL`, and set `HANDS = 'both'` for a two-handed weapon. The left hand then takes the haft within the weapon's `hold=(near, far)`. `slide` runs the haft through his right hand and `hands` frees the left one, per exposure.
+- Leave `stance` out of the character (Kage's own is None), so the axe, great sword and magic packs are turned into his stance.
+- His katana stays in its scabbard at the hip, because the clips a set borrows from `KageCombat` show it there.
+- His strokes of ink follow the drawn weapon. The impacts stay those of the weapon's own look (`WeaponLook`).
+- `KageWeaponSpriteTests` holds each set to every move of its weapon, with the style's own. `SpriteFighterReviewRender.RenderKageWeapon` draws it in a fight.
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageOnikiri --draft Idle Block
+python Tools/kage_combat/pack.py --character KageOnikiri Idle Block
+```
+
 ## Order Ironclad
 
 He is 1.18 times Kage's size. The picture crops his weapon, so the war hammer is our own design. SlungSample carries the solid `cleaver`. The spinning sweep samples the full turn in 13 stepped exposures. The tassel follows a moving knot and clears its hinged waist panel.

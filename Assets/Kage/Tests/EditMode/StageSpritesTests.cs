@@ -74,6 +74,31 @@ namespace Kage.Tests
             }
         }
 
+        /// <summary>One of Kage's weapons at a time: the sheets of the others stay on the disk.</summary>
+        [Test]
+        public void Only_the_equipped_weapons_set_is_held()
+        {
+            var his = new[] { KageCharacter.Id, SpriteRoster.KageBare }.Concat(SpriteRoster.KageWeapons.Values).ToArray();
+            var save = GameRules.DefaultSave(false);
+            var sprites = new StageSprites(Load);
+            foreach (string weapon in WeaponFamilies.PlayableWeapons())
+            {
+                save.equipped.weapon = weapon;
+                sprites.Prepare("act1.sub1", save);
+                string set = SpriteRoster.KageWeapons.TryGetValue(weapon, out string id) ? id : weapon == "fists" ? SpriteRoster.KageBare :
+                    weapon == "kagehira_yurei" ? null : KageCharacter.Id;      // withheld from the player, and drawn by no set yet
+                CollectionAssert.AreEqual(set == null ? new string[0] : new[] { set }, his.Where(h => sprites.Get(h) != null).ToArray(), weapon);
+                sprites.AnyHands = true;
+                Assert.AreEqual("kage_tsubame", sprites.Get("kage_tsubame").name, "a dev road reads what F8 takes up");
+                sprites.AnyHands = false;
+            }
+            save.equipped.weapon = "onikiri";
+            StageSprites.SwordBreakers.Add("act1.sub1");
+            try { sprites.Prepare("act1.sub1", save); }
+            finally { StageSprites.SwordBreakers.Remove("act1.sub1"); }
+            CollectionAssert.AreEquivalent(new[] { "kage_onikiri", SpriteRoster.KageBare }, his.Where(h => sprites.Get(h) != null), "one that can break");
+        }
+
         [Test]
         public void Changing_stage_releases_only_departing_sets_and_the_two_Hollows_share_one()
         {

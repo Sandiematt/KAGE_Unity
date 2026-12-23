@@ -7,7 +7,7 @@ namespace Kage
     /// Kage's katana in ink (SAN-180): the Prototype's strokes and impacts (<see cref="InkImpact"/>), while he is drawn from his sprites with a
     /// katana in hand. Each strike of the drawn clip starts a stroke on the drawn blade, or on the hand or foot that strikes, and his blows that
     /// land or are guarded and his parries show the Prototype's impacts in place of the generic bursts. It only draws: hitstop, shake, flashes
-    /// and sound stay the fight's. Strokes run on the fighter's own time, so a hitstop holds them; impacts run on real time, as the game's
+    /// and sound stay the fight's. His other weapons leave the same strokes, and keep the impacts of their own look (<see cref="WeaponLook"/>). Strokes run on the fighter's own time, so a hitstop holds them; impacts run on real time, as the game's
     /// other contact effects do.
     /// </summary>
     public sealed class KageInk
@@ -131,6 +131,8 @@ namespace Kage
             // The blow is settled before this frame is drawn, and its hitstop holds what the frame shows: the stroke has to be there.
             var (clip, exposure) = _f.Sprites.Shows(move);
             Paint(clip, exposure);
+            // another weapon keeps the impact of its own look: water, stone, embers
+            if (!SpriteRoster.KatanaInHand(_f)) return false;
             EffectCues.Play(guarded ? GuardCue : HitCue, at, new CueArgs { owner = _f, dir = new Vector2(_f.facing, 0f) });
             return true;
         }

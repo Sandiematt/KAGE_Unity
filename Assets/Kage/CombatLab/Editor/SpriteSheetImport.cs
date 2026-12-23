@@ -20,7 +20,14 @@ namespace Kage.CombatLab.Editor
 
         const string Game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
 
-        static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(KageBareSheets) || path.StartsWith(Roster);
+        /// <summary>The sheets of Kage with his other weapons, "kage_onikiri" in KageOnikiri/, and the set each belongs to. Only the ones there are.</summary>
+        public static IEnumerable<(string folder, string id)> KageWeaponSheets => SpriteRoster.KageWeapons.Values
+            .Select(id => (folder: WeaponFolder(id), id)).Where(s => Directory.Exists(s.folder) && Manifest(s.folder) != null);
+
+        static string WeaponFolder(string id) => Art + string.Concat(id.Split('_').Select(w => char.ToUpperInvariant(w[0]) + w[1..])) + "/";
+
+        static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(KageBareSheets) || path.StartsWith(Roster) ||
+            SpriteRoster.KageWeapons.Values.Any(id => path.StartsWith(WeaponFolder(id)));
 
         void OnPreprocessTexture()
         {
@@ -96,6 +103,11 @@ namespace Kage.CombatLab.Editor
             // His second set is no character of its own: after his, whose sheets it borrows.
             var bare = Build(KageBareSheets, Game + SpriteRoster.KageBare + ".asset");
             Debug.Log($"Sprite set {SpriteRoster.KageBare}: {bare.Clips.Count} clips, {bare.sprites.Length} sprites");
+            foreach (var (folder, id) in KageWeaponSheets)
+            {
+                var set = Build(folder, Game + id + ".asset");
+                Debug.Log($"Sprite set {id}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
+            }
         }
 
         /// <summary>Imports one folder's sheets if they need it and writes them into the set asset at path.</summary>

@@ -18,8 +18,32 @@ namespace Kage
         /// </summary>
         public const string KageBare = "kage_bare";
 
-        /// <summary>The weapons Kage is drawn holding: his katanas. His part set draws him with any other blade, whole or broken (SAN-174).</summary>
         static readonly HashSet<string> KageKatanas = new() { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" };
+
+        /// <summary>
+        /// Kage's set for each weapon that is not a katana. Each borrows the clips that show no weapon from his own set. One that is not built
+        /// yet leaves him to his part set.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> KageWeapons = new Dictionary<string, string>
+        {
+            ["tsubame"] = "kage_tsubame", ["onikiri"] = "kage_onikiri", ["iwakudaki"] = "kage_iwakudaki", ["mizuchi"] = "kage_mizuchi",
+            ["nichirin"] = "kage_nichirin", ["yamigama"] = "kage_yamigama", ["raiko_no_tachi"] = "kage_tachi",
+        };
+
+        /// <summary>The set that draws Kage with a weapon whole in his hands. Null for a weapon no set shows: a foe's, or young Kage's bokken.</summary>
+        internal static string KageSet(string weaponId) =>
+            weaponId == null ? null
+            : KageKatanas.Contains(weaponId) ? KageCharacter.Id
+            : KageWeapons.TryGetValue(weaponId, out string id) ? id
+            : WeaponFamilies.FamilyIdOf(weaponId) == WeaponFamilies.Fists ? KageBare : null;
+
+        /// <summary>One of Kage's sets, which a change of weapon can ask for: his katana's, his empty-handed one or another weapon's.</summary>
+        public static bool IsKages(string set)
+        {
+            if (set == KageCharacter.Id || set == KageBare) return true;
+            foreach (string id in KageWeapons.Values) if (id == set) return true;
+            return false;
+        }
 
         /// <summary>Whose set draws a character: his own as a rule. Null for the characters who keep their part sets, set or no set.</summary>
         internal static string SetId(string id) => id switch
@@ -43,18 +67,21 @@ namespace Kage
             string id = f.CharacterId;
             if (id == KageCharacter.Id)
             {
-                if (EmptyHands(f)) id = KageBare;
-                else if (!KatanaInHand(f)) return null;
+                id = EmptyHands(f) ? KageBare : KageSet(f.WeaponId);
+                if (id == null) return null;
             }
             // A stage has its sets ready, so a wave arrives, and a sword breaks, without reading any.
             return f.ctx?.StageSprites is StageSprites ready ? ready.Get(id) : Get(id);
         }
 
-        /// <summary>Kage with nothing in his hands: the fists, or one of his katanas broken.</summary>
+        /// <summary>Kage with nothing in his hands: the fists, or one of his weapons broken.</summary>
         internal static bool EmptyHands(Fighter f) =>
-            f.CharacterId == KageCharacter.Id && (!f.HasBlade || (f.SwordBroken && KageKatanas.Contains(f.WeaponId)));
+            f.CharacterId == KageCharacter.Id && (!f.HasBlade || (f.SwordBroken && KageSet(f.WeaponId) != null));
 
         /// <summary>Kage with one of his katanas, whole.</summary>
         internal static bool KatanaInHand(Fighter f) => f.CharacterId == KageCharacter.Id && !f.SwordBroken && KageKatanas.Contains(f.WeaponId);
+
+        /// <summary>Kage with any weapon he has a drawing for, whole.</summary>
+        internal static bool WeaponInHand(Fighter f) => f.CharacterId == KageCharacter.Id && !EmptyHands(f) && KageSet(f.WeaponId) != null;
     }
 }

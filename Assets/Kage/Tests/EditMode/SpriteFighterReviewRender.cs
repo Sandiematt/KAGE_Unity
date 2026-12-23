@@ -20,7 +20,10 @@ namespace Kage.Tests
         const int W = 960, H = 540, Columns = 3;
         const float Apart = 2.2f;
 
-        static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => id != KageCharacter.Id && id != SpriteRoster.KageBare);
+        static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => !SpriteRoster.IsKages(id));
+
+        /// <summary>His weapons that are not katanas and have a set.</summary>
+        static IEnumerable<string> KageWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key);
 
         RenderTexture _rt;
         Camera _cam;
@@ -158,6 +161,33 @@ namespace Kage.Tests
             def.weaponId = weapon;
             def.family = WeaponFamilies.FamilyIdOf(weapon);
             return def;
+        }
+
+        /// <summary>Kage with a weapon that is no katana: his states, and every blow of his moves with it (kage_onikiri-states.png, -blows.png).</summary>
+        [TestCaseSource(nameof(KageWeapons))]
+        public void RenderKageWeapon(string weapon)
+        {
+            string id = SpriteRoster.KageWeapons[weapon];
+            Stage(With(weapon), CharacterCatalog.Get("order_footman"));
+            void Do(string name, int frames, ScriptedInput input, float apart = Apart) { Place(apart); _kage.input = input; Step(frames); Take(id, name); }
+            Do("01-idle", 20, new ScriptedInput());
+            Do("02-walk", 12, new ScriptedInput().Add(60, fwd: 1), 3.4f);
+            Do("03-run", 40, new ScriptedInput().Add(60, fwd: 1), 5f);
+            Do("04-jump-rising", 6, new ScriptedInput().Add(60, dy: 1));
+            Do("05-crouch", 20, new ScriptedInput().Add(60, dy: -1));
+            Do("06-guard", 20, new ScriptedInput().Add(60, buttons: "G"));
+            Do("07-back-step", 8, new ScriptedInput().Add(60, tapBack: true));
+            Place(); Hit(_foe, _kage, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "08-hit");
+            Place(); Hit(_foe, _kage, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true });
+            Step(4); Take(id, "09-launched"); Until(() => _kage.state == FState.Down); Step(25); Take(id, "10-down");
+            Until(() => _kage.move == _kage.moves.getUp || _kage.move == _kage.moves.getUpFront); Step(12); Take(id, "11-getup");
+            Place(); _kage.health = 1f; Hit(_foe, _kage, new HitWindow { dmg = 9, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 2f), heavy = true }); Step(200);
+            Take(id, "20-ko");
+            Sheet(_shots, Path.Combine(Dir(), id + "-states.png"));
+
+            Clear();
+            Stage(With(weapon), CharacterCatalog.Get("order_footman"));
+            Blows(_kage, SpriteFighterTests.MovesOf(_kage), id);
         }
 
         [Test]

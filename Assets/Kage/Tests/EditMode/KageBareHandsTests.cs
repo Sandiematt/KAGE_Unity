@@ -140,19 +140,19 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void EveryOtherWeapon_KeepsTheRig_BrokenOrWhole()
+        public void EveryOtherWeapon_LeavesHisHandsEmptyToo_WhenItBreaks()
         {
             var (loop, kage, _) = Fight("mizuchi");
-            Assert.IsNull(kage.Sprites, "a spear");
+            Assert.AreSame(SpriteRoster.Get(SpriteRoster.KageWeapons["mizuchi"]), kage.Sprites?.Set, "a spear");
             kage.BreakSword();
             Step(loop, 1);
-            Assert.IsNull(kage.Sprites, "a broken spear");
+            Assert.AreSame(Bare, kage.Sprites.Set, "a broken spear");
             kage.EquipWeapon("fists");
             Assert.AreSame(Bare, kage.Sprites.Set, "his fists");
             kage.EquipWeapon("kagetsu");
             Assert.AreSame(Bare, kage.Sprites.Set, "still the same fight: his katana comes out broken");
-            kage.EquipWeapon("onikiri");
-            Assert.IsNull(kage.Sprites);
+            kage.EquipWeapon("bokken");
+            Assert.IsNull(kage.Sprites, "no set shows young Kage's bokken");
         }
 
         /// <summary>No closest clip, no guard held for a move and no Death run backwards, even for a cut the break caught half way.</summary>

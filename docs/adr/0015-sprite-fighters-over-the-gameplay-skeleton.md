@@ -16,14 +16,14 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig. Th
 - A sprite set is a runtime resource found by character id when the fighter is built. No scene lists them.
 - A move's own frames time its clip: windup before the hit window, strike during it, recovery after. The picture never changes a move's timing.
 - Where a drawn weapon ends short of its hit point, the picture may slide by at most 0.45 m during the strike. A larger gap is fixed in the move or the art.
-- Kage is a sprite fighter only with a katana or bare hands. With any other weapon he is drawn by his part set, so his reach always matches the weapon on screen.
-- Empty-handed, with the fists or a broken katana, he has a second set (SAN-189). It borrows the approved unarmed clips, sheets and all, and holds only what they lack. It takes over on the frame the sword breaks, and it is loaded before a stage only when that stage can leave him empty-handed.
+- Kage has a sprite set for each kind of weapon (SAN-197): one for his katanas and one for each other weapon he can equip. No drawing shows a weapon he does not hold, so his reach always matches the weapon on screen. A weapon with no set, such as a foe's, leaves him to his part set. A stage loads only the set of the weapon he has equipped, and a weapon's set borrows the clips that show no weapon from his katana's.
+- Empty-handed, with the fists or a broken weapon, he has a second set (SAN-189). It borrows the approved unarmed clips, sheets and all, and holds only what they lack. It takes over on the frame the weapon breaks, and it is loaded before a stage only when that stage can leave him empty-handed.
 - Equipped armour and hairstyle keep their stats and perks but do not show on the sprites.
 
 Rejected:
 
 - **Hit shapes read from the sheets.** Every combat system and test reads the skeleton, and a character would hit differently depending on how it is drawn.
-- **Removing the old part sets.** They carry the skeleton and still draw menus, portraits and Kage's other weapons.
+- **Removing the old part sets.** They carry the skeleton and still draw menus and portraits.
 
 ## Consequences
 

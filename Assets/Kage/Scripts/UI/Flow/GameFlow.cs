@@ -197,7 +197,9 @@ namespace Kage
             if (shown == FlowScreen.Loadout && Controller.Screen == FlowScreen.Loadout && World != null
                 && World.CanSwapWeapon(Controller.StageId, Controller.Save))
             {
+                sprites.Prepare(Controller.StageId, Controller.Save);       // the new weapon has drawings of its own
                 World.SwapWeapon(Controller.Save);
+                sprites.ReleaseUnused();
             }
             if (coverBuilds && Application.isPlaying && wipe != null && (splash == null || !splash.Active) && shown.HasValue
                 && FlowLoads.NeedsWorldWork(Controller.Screen, Worlds()))

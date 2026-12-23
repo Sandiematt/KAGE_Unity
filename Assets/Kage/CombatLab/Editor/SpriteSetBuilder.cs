@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -20,7 +21,7 @@ namespace Kage.CombatLab.Editor
         }
 
         /// <summary>
-        /// Only Kage's sets, the game's two and the sandbox's: <c>python Tools/kage_test.py . SpriteSetBuilder.KageSets build</c>.
+        /// Only Kage's sets, the game's and the sandbox's: <c>python Tools/kage_test.py . SpriteSetBuilder.KageSets build</c>.
         /// </summary>
         [Test]
         public void KageSets()
@@ -31,7 +32,7 @@ namespace Kage.CombatLab.Editor
                 (SpriteSheetImport.KageSheets, game + KageCharacter.Id + ".asset"),
                 (SpriteSheetImport.KageSheets, "Assets/Kage/CombatLab/KageCombat.asset"),
                 (SpriteSheetImport.KageBareSheets, game + SpriteRoster.KageBare + ".asset"),
-            })
+            }.Concat(SpriteSheetImport.KageWeaponSheets.Select(s => (s.folder, game + s.id + ".asset"))))
             {
                 var set = SpriteSheetImport.Build(folder, path);
                 Debug.Log($"{path}: {set.Clips.Count} clips, {set.sprites.Length} sprites");
