@@ -194,7 +194,8 @@ namespace Kage.Tests
             Run(hLoop, 40, () => { hKage.health = hKage.maxHealth; delayedSlash |= hCtx.Hazards.Any(h => h.Def == HisameAbilities.InazumaDelayedSlash); });
             Assert.IsTrue(delayedSlash, "Hisame's Inazuma Mist Step left a delayed electrified rain slash");
 
-            var (sLoop, sCtx, sKage, shiden) = SpawnBoss(Shiden.Id, -2.5f, 1.5f);
+            // away from the other two fights, which share the physics world: his wave starts at the point, 2.4 m ahead (SAN-186), and met their Kage
+            var (sLoop, sCtx, sKage, shiden) = SpawnBoss(Shiden.Id, -7f, -2.6f);
             shiden.Phases.JumpTo(1);
             shiden.StartMove(ShidenAbilities.RaijinLanceMove);
             bool raijinWave = false;

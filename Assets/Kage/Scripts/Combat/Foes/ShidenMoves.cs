@@ -72,8 +72,8 @@ namespace Kage
                 .Vector(StrikeVector.Thrust)
                 .Fx(11, 16, FxKind.TrailBlade).Sword().Cancel(17);
 
-            centre = Line("shiden.centre", "Centre Line", 18, 42, .62f, 7, false);
-            lunge = Line("shiden.lunge", "Gate Lunge", 22, 49, 1.05f, 8, true);
+            centre = Line("shiden.centre", "Centre Line", 18, 42, .62f, 8, false);
+            lunge = Line("shiden.lunge", "Gate Lunge", 22, 49, 1.05f, 9, true);
 
             // the drawing steps in with each point
             fang = new MoveDef("shiden.fang", "Twin Fang", 51)
@@ -233,17 +233,17 @@ namespace Kage
                 new AttackPattern("punish probe", t.opening, new PatternStep(Btn.P, gate: PatternGate.Recovering), AttackPatterns.Link(Btn.K, PatternResult.Hit)),
                 new AttackPattern("punish far", OpeningFar, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
                 new AttackPattern("punish close", OpeningClose, new PatternStep(Btn.K, gate: PatternGate.Recovering), new PatternStep(Btn.S, 1, wait: 0, after: PatternResult.Hit)),
-                new AttackPattern("wake", t.wake, new PatternStep(Btn.P, gate: PatternGate.Down)),
-                new AttackPattern("wake centre", t.wake, new PatternStep(Btn.S, gate: PatternGate.Down)),
+                new AttackPattern("wake", Wake, new PatternStep(Btn.P, gate: PatternGate.Down)),
+                new AttackPattern("wake centre", Wake, new PatternStep(Btn.S, gate: PatternGate.Down)),
                 new AttackPattern("wake fell", WakeFell, new PatternStep(Btn.P, -1, gate: PatternGate.Down)),
                 new AttackPattern("measure", Measure, new PatternStep(Btn.None)),
             }
             : new[]
             {
                 // "Hold the Line": the whole drill, guarded or not. Every string changes height, and none of them starts from the same line.
-                new AttackPattern("drill", Drill, new PatternStep(Btn.P), AttackPatterns.Link(Btn.K), AttackPatterns.Link(Btn.S)),
-                new AttackPattern("high and low", HighLow, new PatternStep(Btn.S), AttackPatterns.Link(Btn.S)),
-                new AttackPattern("fangs", FangsOn, new PatternStep(Btn.K, vertical: -1), AttackPatterns.Link(Btn.K)),
+                new AttackPattern("drill", Drill, new PatternStep(Btn.P), AttackPatterns.Link(Btn.K), AttackPatterns.Link(Btn.S), AttackPatterns.Link(Btn.K)),
+                new AttackPattern("high and low", HighLow, new PatternStep(Btn.S), AttackPatterns.Link(Btn.K), AttackPatterns.Link(Btn.K)),
+                new AttackPattern("fangs", FangsOn, new PatternStep(Btn.K, vertical: -1), AttackPatterns.Link(Btn.S), AttackPatterns.Link(Btn.S)),
                 // the probe that comes to nothing, and the banner from overhead
                 new AttackPattern("feint", Feint, new PatternStep(Btn.P), AttackPatterns.Link(Btn.P)),
                 new AttackPattern("lunge", LungesOn, new PatternStep(Btn.S, 1), new PatternStep(Btn.P, wait: 0), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
@@ -255,8 +255,8 @@ namespace Kage
                 new AttackPattern("punish probe", t.opening, new PatternStep(Btn.P, gate: PatternGate.Recovering), AttackPatterns.Link(Btn.K), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
                 new AttackPattern("punish far", OpeningFar, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
                 new AttackPattern("punish close", OpeningClose, new PatternStep(Btn.K, gate: PatternGate.Recovering), AttackPatterns.Link(Btn.S)),
-                new AttackPattern("wake", t.wake, new PatternStep(Btn.P, gate: PatternGate.Down), AttackPatterns.Link(Btn.K)),
-                new AttackPattern("wake fangs", t.wake, new PatternStep(Btn.K, vertical: -1, gate: PatternGate.Down), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
+                new AttackPattern("wake", Wake, new PatternStep(Btn.P, gate: PatternGate.Down), AttackPatterns.Link(Btn.K)),
+                new AttackPattern("wake fangs", Wake, new PatternStep(Btn.K, vertical: -1, gate: PatternGate.Down), AttackPatterns.Link(Btn.S, PatternResult.Hit)),
                 new AttackPattern("wake fell", WakeFell, new PatternStep(Btn.P, -1, gate: PatternGate.Down)),
                 // off the deck and down behind the point
                 new AttackPattern("leap", Leap, new PatternStep(Btn.None, 1, 1), new PatternStep(Btn.S, wait: 4)),
@@ -270,6 +270,6 @@ namespace Kage
             Leap = new(2.5f, 3.6f, 150),
             // with every string cooling down he holds his distance. The shared AI would walk in on him, and a spear is no use there.
             Measure = new(0.02f, 2.7f, 0),
-            OpeningFar = new(1f, 4f, 30), OpeningClose = new(4f, 1.3f, 30), WakeFell = new(0.8f, 2.4f, 90);
+            OpeningFar = new(1f, 4f, 30), OpeningClose = new(4f, 1.3f, 30), Wake = new(1f, 2f, 130), WakeFell = new(0.5f, 2.4f, 150);
     }
 }
