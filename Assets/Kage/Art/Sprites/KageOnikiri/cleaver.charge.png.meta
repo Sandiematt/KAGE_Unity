@@ -1,0 +1,753 @@
+fileFormatVersion: 2
+guid: a3928a000d951cd4fa7c2b2de1f3ea01
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cleaver.charge_00
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 456
+        width: 440
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5772727, y: 0.013181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56159e08bccff0e46badd680e3b4559f
+      internalID: -1393102598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_01
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 456
+        width: 436
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5665138, y: 0.0063636363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a4a10d2d4aacd343b84b21dabaebad4
+      internalID: 2078641630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_02
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 456
+        width: 536
+        height: 440
+      alignment: 9
+      pivot: {x: 0.63619405, y: 0.0063636363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 055a0ae540f9f9b408de1c6e7a7a0d85
+      internalID: -1124763885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_03
+      rect:
+        serializedVersion: 2
+        x: 3236
+        y: 460
+        width: 548
+        height: 436
+      alignment: 9
+      pivot: {x: 0.6770073, y: 0.008715596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8484620e12b83c4cb7531f4db367370
+      internalID: 926082000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_04
+      rect:
+        serializedVersion: 2
+        x: 4256
+        y: 464
+        width: 540
+        height: 432
+      alignment: 9
+      pivot: {x: 0.6925926, y: 0.008796296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed48346f0680d14d88fb30ed5e9c440
+      internalID: -1157993077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_05
+      rect:
+        serializedVersion: 2
+        x: 4800
+        y: 464
+        width: 536
+        height: 432
+      alignment: 9
+      pivot: {x: 0.70149255, y: 0.013425926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f6ac2d232fabc44284763d817cb61e1
+      internalID: -1252001747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_06
+      rect:
+        serializedVersion: 2
+        x: 5340
+        y: 468
+        width: 540
+        height: 428
+      alignment: 9
+      pivot: {x: 0.6962963, y: 0.008878505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20ec4e2d0c93a964dbd800f999295ae5
+      internalID: -137121542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_07
+      rect:
+        serializedVersion: 2
+        x: 5884
+        y: 468
+        width: 540
+        height: 428
+      alignment: 9
+      pivot: {x: 0.6925926, y: 0.008878505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8b239307fd45840b3114dada74b1cf
+      internalID: -11024982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_08
+      rect:
+        serializedVersion: 2
+        x: 6428
+        y: 468
+        width: 536
+        height: 428
+      alignment: 9
+      pivot: {x: 0.6865672, y: 0.008878505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f473d3f237e17d4cbec734260f6f128
+      internalID: -147136128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_09
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 520
+        height: 428
+      alignment: 9
+      pivot: {x: 0.6807692, y: 0.013551402}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ce2d4ee3c6cc2f4eb8a59f04a43b23c
+      internalID: 1374845979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_10
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 12
+        width: 428
+        height: 420
+      alignment: 9
+      pivot: {x: 0.635514, y: 0.009047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3f80411184912c4caf246372c0b4a3c
+      internalID: -1271888131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_11
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 20
+        width: 564
+        height: 412
+      alignment: 9
+      pivot: {x: 0.49113476, y: 0.011650485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46831571687bafd408d6000cf2ab30df
+      internalID: 231920589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_12
+      rect:
+        serializedVersion: 2
+        x: 2068
+        y: 24
+        width: 644
+        height: 408
+      alignment: 9
+      pivot: {x: 0.4068323, y: 0.009313726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879542d560009e449bcab757e6f69b0e
+      internalID: 1285498333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_13
+      rect:
+        serializedVersion: 2
+        x: 2716
+        y: 24
+        width: 632
+        height: 408
+      alignment: 9
+      pivot: {x: 0.4113924, y: 0.014215686}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc4cfbacbe1eb824d8ae5a7d13512612
+      internalID: 396270106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_14
+      rect:
+        serializedVersion: 2
+        x: 3832
+        y: 28
+        width: 620
+        height: 404
+      alignment: 9
+      pivot: {x: 0.41774192, y: 0.006930693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b800e8e1b800a324797b6372a2de8947
+      internalID: -1415583763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_15
+      rect:
+        serializedVersion: 2
+        x: 4456
+        y: 28
+        width: 596
+        height: 404
+      alignment: 9
+      pivot: {x: 0.43120804, y: 0.0118811885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 091536dd1989fa146920265654c3483d
+      internalID: -288337702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_16
+      rect:
+        serializedVersion: 2
+        x: 5056
+        y: 32
+        width: 544
+        height: 400
+      alignment: 9
+      pivot: {x: 0.4595588, y: 0.007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e411fea8748649645ba4338fb78d6523
+      internalID: 1864989523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_17
+      rect:
+        serializedVersion: 2
+        x: 5604
+        y: 32
+        width: 480
+        height: 400
+      alignment: 9
+      pivot: {x: 0.49791667, y: 0.0145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4e9ed7233053ce46b6e0fcf92441790
+      internalID: 302120888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_18
+      rect:
+        serializedVersion: 2
+        x: 6496
+        y: 40
+        width: 432
+        height: 392
+      alignment: 9
+      pivot: {x: 0.5162037, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c69f1adc1583ca49b0476739af722d5
+      internalID: -1663115289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_19
+      rect:
+        serializedVersion: 2
+        x: 6088
+        y: 32
+        width: 404
+        height: 400
+      alignment: 9
+      pivot: {x: 0.5321782, y: 0.0145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e95a1e26bf405741be8b4f08a04ac3b
+      internalID: 865930717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_20
+      rect:
+        serializedVersion: 2
+        x: 3352
+        y: 24
+        width: 476
+        height: 408
+      alignment: 9
+      pivot: {x: 0.5168067, y: 0.006862745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d9e78f0c57dc314d86f26492d274965
+      internalID: -123010077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_21
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 4
+        width: 536
+        height: 428
+      alignment: 9
+      pivot: {x: 0.49440297, y: 0.013551402}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1295401a73c6a8942a5c5926ec43bdf3
+      internalID: -1136280066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_22
+      rect:
+        serializedVersion: 2
+        x: 3788
+        y: 460
+        width: 464
+        height: 436
+      alignment: 9
+      pivot: {x: 0.5883621, y: 0.006422018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e85a294dd402f89429897b87b9feacb6
+      internalID: 2105755474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_23
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 436
+        width: 448
+        height: 460
+      alignment: 9
+      pivot: {x: 0.61160713, y: 0.008260869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7025800c050a74744b8376c2182cd639
+      internalID: 2020286718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_24
+      rect:
+        serializedVersion: 2
+        x: 1880
+        y: 456
+        width: 452
+        height: 440
+      alignment: 9
+      pivot: {x: 0.59513277, y: 0.010909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fae5008b5a058545b5e9aa822ebe382
+      internalID: 322077320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_25
+      rect:
+        serializedVersion: 2
+        x: 2336
+        y: 456
+        width: 448
+        height: 440
+      alignment: 9
+      pivot: {x: 0.58928573, y: 0.010909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c481641676fb6ca4794273263c2bada4
+      internalID: -537643381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cleaver.charge_26
+      rect:
+        serializedVersion: 2
+        x: 2788
+        y: 456
+        width: 444
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5855856, y: 0.010909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da126390064e3849a99aa45d2dab1b7
+      internalID: 554528829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1d1de50b3c9f53445a94f678ff3b07d0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cleaver.charge_00: -1393102598
+      cleaver.charge_01: 2078641630
+      cleaver.charge_02: -1124763885
+      cleaver.charge_03: 926082000
+      cleaver.charge_04: -1157993077
+      cleaver.charge_05: -1252001747
+      cleaver.charge_06: -137121542
+      cleaver.charge_07: -11024982
+      cleaver.charge_08: -147136128
+      cleaver.charge_09: 1374845979
+      cleaver.charge_10: -1271888131
+      cleaver.charge_11: 231920589
+      cleaver.charge_12: 1285498333
+      cleaver.charge_13: 396270106
+      cleaver.charge_14: -1415583763
+      cleaver.charge_15: -288337702
+      cleaver.charge_16: 1864989523
+      cleaver.charge_17: 302120888
+      cleaver.charge_18: -1663115289
+      cleaver.charge_19: 865930717
+      cleaver.charge_20: -123010077
+      cleaver.charge_21: -1136280066
+      cleaver.charge_22: 2105755474
+      cleaver.charge_23: 2020286718
+      cleaver.charge_24: 322077320
+      cleaver.charge_25: -537643381
+      cleaver.charge_26: 554528829
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

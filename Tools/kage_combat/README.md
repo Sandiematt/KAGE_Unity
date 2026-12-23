@@ -133,6 +133,7 @@ Its own sheets take 74 MB as BC7: at 45 drawings a second the loops and falls al
 Each weapon that is not a katana has a set of its own (SAN-197): `characters/kage_<weapon>.py`, its models and paints in `characters/kage_<weapon>_parts.py`, sheets in `Art/Sprites/Kage<Weapon>` and `kage_<weapon>.asset`. `SpriteRoster.KageWeapons` names the set of each weapon. `StageSprites` loads only the one he has equipped.
 
 - `characters/kage_weapons_parts.py` is his own costume holding a solid weapon. Subclass `KageWeaponCostume`, list the paints of the model in `METAL`, and set `HANDS = 'both'` for a two-handed weapon. The left hand then takes the haft within the weapon's `hold=(near, far)`. `slide` runs the haft through his right hand and `hands` frees the left one, per exposure.
+- `characters/kage_heavy.py` and `kage_heavy_parts.py` are what Onikiri, Iwakudaki, Tsubame and the tachi share: `approved` puts a weapon in one of his approved falls or kicks, `arms` eases the arms in and out of the carry, and the clip field `roll` turns the weapon about its haft, so a cut from below leads with its edge. Their costume also keeps the weapon clear of his head and scabbard.
 - Leave `stance` out of the character (Kage's own is None), so the axe, great sword and magic packs are turned into his stance.
 - His katana stays in its scabbard at the hip, because the clips a set borrows from `KageCombat` show it there.
 - His strokes of ink follow the drawn weapon. The impacts stay those of the weapon's own look (`WeaponLook`).
