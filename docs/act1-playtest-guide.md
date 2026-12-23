@@ -37,7 +37,7 @@ Automatic fights and pictures can't show them. Tick them off as you play.
 - **When Kage wins** he flicks his blade clean, slides it into the scabbard and stands still. It is an animation he already had. With empty hands he raises his fists once and lets them sink.
 - **Raikon and everyone who belongs to Act II** are as they were. Act I's foes look new on Act II's roads too.
 
-Two things you may notice on the roads. The **Shieldbearer** waits a lot: if you stand still, he can hold his shield up for ten seconds. He did that in the old game too, but he now attacks a waiting Kage less often. The **Chainthrower** likes his distance: walk at him and he backs up until he stands against the wall. He keeps attacking from there.
+Two things you may notice on the roads. The **Shieldbearer** waits a lot: if you stand still, he can hold his shield up for ten seconds. He did that in the old game too, but he now attacks a waiting Kage less often. The **Chainthrower** likes his distance: walk at him and he steps back while he fights, sometimes as far as the wall. You should still be able to catch him.
 
 Questions to keep in mind: does a hit ever feel unfair, because the weapon didn't touch you? Can you see each attack coming? Does any animation look stiff, or like the wrong action?
 
