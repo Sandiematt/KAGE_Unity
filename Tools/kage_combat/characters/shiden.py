@@ -101,7 +101,7 @@ CLIPS = {
                                  source=STAB, kind='thrust', strikes=[6], cancel=10, weapon_yaw=-8,
                                  blade={13:46,17:16,19:4,35:0,37:-1,41:0,49:20,57:46,61:49}, slide={13:-6,17:-18,19:-24,35:28,37:30,41:22,49:6,57:0}),
     # Down on his heels behind a low point, and then he runs. The blow lasts as long as the run.
-    'shiden.chargingThrust': clip(CHARGE, source=UNDER, kind='thrust', strikes=list(range(9,45,2)), cancel=45, settle=False, weapon_yaw=-8,
+    'shiden.chargingThrust': clip(CHARGE+[17], source=UNDER, kind='thrust', strikes=list(range(9,45,2)), cancel=45, weapon_yaw=-8,    # the last: he met nobody, and pulls up
                                   point=dict(RightArm=({0:-150,3:-150,5:-120,8:-80,32:-80},{0:0,3:0,5:.5,8:.95,32:.95}),RightForeArm=({0:0,3:0,5:-20,8:-46,32:-46},{0:0,3:0,5:.5,8:.95,32:.95})),
                                   # low enough to jump: the point at his hip, and dipping
                                   bend=dict(Spine={0:0,3:8,5:14,8:22,32:22}), blade={0:40,3:3,5:0,8:-3,32:-3}, slide={0:-6,3:-24,5:0,8:32,32:32}),
@@ -192,7 +192,7 @@ CLIPS = {
                               blade={0:46,9:4,12:0,21:0,25:2,27:0,36:-8,39:-8,55:-13,57:-14,66:0,78:34,88:46}, weapon_yaw={0:-14,9:168,12:190,15:214,21:256,25:345,27:364,36:530,39:545,55:712,88:706},
                               slide={0:0,12:-6,25:16,27:18,36:0,55:20,57:21,66:4,74:0}, head_yaw={0:2,9:87,12:130,15:182,21:257,25:347,27:358,31:362,88:362}),
     # Down out of the air behind the point.
-    'spear.airDive': clip([18,18,22,25,29,33], moves=['shiden.fall'], source=GREAT+'jump attack', kind='thrust', strikes=[3], cancel=5, settle=False, ground='foot', weapon_yaw=-8,
+    'spear.airDive': clip([18,18,22,25,29,33], moves=['shiden.fall'], source=GREAT+'jump attack', kind='thrust', strikes=[3], cancel=5, ground='foot', weapon_yaw=-8,
                           point=dict(RightArm=({18:60,22:70,25:-26,29:-30},{14:0,18:.4,22:.8,25:.95,33:.9}),RightForeArm=({18:60,22:20,25:-36,29:-38},{14:0,18:.4,22:.8,25:.95,33:.9})),
                           blade={14:60,18:20,22:-20,25:-36,29:-40,33:-40}, slide={14:0,22:-10,25:18,29:18}),
 }

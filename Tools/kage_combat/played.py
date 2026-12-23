@@ -61,12 +61,15 @@ def stays(him, key, count, strikes, names, stride):
     return found if any(found) else None
 
 
+LONGEST = 2.1  # fight frames one drawing may stay: SubBossDrawingRateTests holds the sheets to it
+
+
 def spread(stays, rate):
     """Drawings for each exposure, rate of them a fight frame. Rounded along the clip and not one by one, so they come evenly."""
     found, time, done = [], 0., 0
     for i, f in enumerate(stays):
         time += f*rate
         up = math.ceil(time-.02) if i==len(stays)-1 else round(time)
-        found.append(max(1,up-done))
+        found.append(max(1,up-done,math.ceil(f/LONGEST-1e-3)))
         done += found[-1]
     return found

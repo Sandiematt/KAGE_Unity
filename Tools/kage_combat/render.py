@@ -448,6 +448,8 @@ def creeping(frames, strikes, loop):
             after = frames[j+1]-a if j+1<len(frames) else 0
             struck = any(i<=s+1 and s<=j for s in strikes)
             into, on = (min(1.2,.3*d) if 0<d<=FAR else 0 for d in (before,after))
+            if struck and not on and a+1.2<=max(frames):
+                on = 1.2    # the next pose lies behind or far off: the blow follows through where it is
             if on and (struck or not into):
                 times[i:j+1] = [a+on*n/held for n in range(held+1)]
             elif into and not struck:
@@ -517,10 +519,16 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     """Pose and dress the fighter. ground is (rule, next rule, fraction). An angle draws the costume."""
     rig.location = (0,0,0)
     update()
+    if spec.get('calm') is not None and 'stands' not in spec:
+        # A quiet idle breathes over feet that stand still: it is centred on the hips of its first pose, and the hips move.
+        copy_pose(shaped(spec,spec['still'],min(spec['frames'])), yaw)
+        update()
+        root = rig.matrix_world @ rig.pose.bones[hips].head
+        spec['stands'] = Vector((root.x,root.y,0))
     copy_pose(body_pose, yaw)
     update()
     root = rig.matrix_world @ rig.pose.bones[hips].head
-    travel = Vector((root.x,root.y,0))
+    travel = spec.get('stands',Vector((root.x,root.y,0)))
     rig.location = -travel
     costume.orient_head(spec.get('head','level')=='level', spec.get('lifts',()))
     update()

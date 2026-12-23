@@ -2,8 +2,9 @@
  "Kuroe": {
   "speed": 1, "walk": 0.02708, "run": 0.09583,
   "moves": {
-   "backflip": [34, []],
    "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
    "kuroe.blot": [64, [[26, 30]]],
    "kuroe.blot.wet": [64, [[26, 30]]],
    "kuroe.bokuseki": [64, [[24, 28]]],
@@ -25,7 +26,6 @@
    "kuroe.sumiNidan.storm": [62, [[19, 23], [35, 39]]],
    "kuroe.thunderRedaction": [78, []],
    "kuroe.wheel": [58, [[20, 24]]],
-   "Roll": [30, []],
    "throw": [46, []],
    "throwWhiff": [30, []]
   }
@@ -33,6 +33,8 @@
  "Garan": {
   "speed": 1.03, "walk": 0.02711, "run": 0.09593,
   "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
    "backflip": [34, []],
    "garan.arc": [54, [[18, 23]]],
    "garan.brokenPalm": [66, [[26, 30]]],
@@ -64,8 +66,6 @@
    "garan.tempest": [88, [[24, 28], [44, 48]]],
    "garan.tsuppari": [100, [[29, 32], [40, 43], [50, 53], [60, 63]]],
    "garan.walkingFaults": [100, [[25, 29], [56, 60]]],
-   "GetUp": [30, []],
-   "Roll": [30, []],
    "throw": [46, []],
    "throwWhiff": [30, []]
   }
@@ -73,8 +73,9 @@
  "Hisame": {
   "speed": 1.07, "walk": 0.03267, "run": 0.11561,
   "moves": {
-   "backflip": [42, []],
    "GetUp": [30, []],
+   "Roll": [40, []],
+   "backflip": [42, []],
    "hisame.backhand": [40, [[13, 17]]],
    "hisame.cut": [40, [[13, 17]]],
    "hisame.dive": [54, [[16, 27]]],
@@ -95,7 +96,6 @@
    "hisame.thunderFold": [65, [[16, 20], [38, 42]]],
    "hisame.turn": [58, [[13, 16], [27, 31]]],
    "hisame.updraft": [48, [[16, 21]]],
-   "Roll": [40, []],
    "throw": [46, []],
    "throwWhiff": [30, []]
   }
@@ -103,9 +103,9 @@
  "Shiden": {
   "speed": 1.1, "walk": 0.03358, "run": 0.11883,
   "moves": {
-   "backflip": [34, []],
    "GetUp": [30, []],
    "Roll": [30, []],
+   "backflip": [34, []],
    "shiden.boot": [38, [[12, 16]]],
    "shiden.brace": [126, []],
    "shiden.braceThrust": [42, [[12, 20]]],

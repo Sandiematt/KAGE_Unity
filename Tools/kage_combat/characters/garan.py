@@ -146,7 +146,7 @@ CLIPS = {
                              bend=dict(Spine={22:0,32:10,36:10,50:0})),
     # A heel to the shin, then both fists from over his head.
     'garan.hammerDrop': clip([0,3,6,6,9,9,12,16,20,20,20,25,27,29,29,38,48],
-                             source=[(0,KICK,10),(6,KICK,16),(9,KICK,19),(12,KICK,26),(20,SLAM,32),(25,SLAM,37),(29,SLAM,41),(48,SLAM,64)],
+                             source=[(0,KICK,10),(6,KICK,16),(9,KICK,19),(12,KICK,26),(20,SLAM,32),(25,SLAM,39),(29,SLAM,41),(48,SLAM,64)],
                              kind='palm', strikes=[4,11], cancel=14, ground=['foot']*11+['body']*5+['foot'], blows={0:('RightFoot',.6),16:[('RightHand',.8),('LeftHand',.8)]},
                              bend=dict(RightUpLeg={3:0,9:40,12:30,16:0},RightArm={20:0,25:-24,29:-10,38:0},LeftArm={20:0,25:-24,29:-10,38:0})),
     'garan.faultSteps': clip([0,3,5,9,9,12,12,12,5,9,9,9,12,12,12,12,12,20,20,30],
@@ -178,7 +178,7 @@ CLIPS = {
 # ---- with the cleaver in his hands ----------------------------------------------------------------------------------
 CLIPS.update({
     # Wide and low, the cleaver out in front of him.
-    'Idle@storm': dict(source=ARMED, frames=breath(1,31), loop=True, pendulum=True, calm=.8, fps=12, cancel=0, blade=[36]*32,
+    'Idle@storm': dict(source=ARMED, frames=breath(1,31), loop=True, pendulum=True, calm=.6, fps=12, cancel=0, blade=[36]*32,
                        stand=dict(front=21, back=20, reach=.93), bend=dict(Spine=6)),
     'Walk@storm': dict(source=GREAT+'walk', frames=[1,7,13,19,25,31,36], loop=True, cancel=0, period=41, blade=[38,40,41,40,38,39,40], bend=dict(Spine=8)),
     # Bent forward, dragging it behind him.
@@ -221,7 +221,7 @@ CUTS = {
     # Two whole turns: through the middle, and then along the deck.
     'garan.tempest': clip([3,9,12,12,15,21,25,27,31,36,39,55,57,57,57,62,69,74,79,83,86,88],
                           source=[(0,ARMED,1),(9,ROUND,14),(27,ROUND,32),(36,SHINS,13),(69,SHINS,46),(88,ARMED,1)], kind='spin', strikes=[6,11], cancel=16,
-                          blade={0:36,9:4,12:0,21:0,25:6,27:2,36:-8,39:-8,55:-10,57:-10,69:4,79:26,88:36}, weapon_yaw={0:0,9:168,12:190,15:214,21:256,25:345,27:372,36:530,39:545,55:720,88:720},
+                          blade={0:36,9:4,12:0,21:0,25:6,27:2,36:-8,39:-8,55:-10,57:-10,69:4,79:26,88:36}, weapon_yaw={0:0,9:168,12:190,15:214,21:256,25:345,27:372,31:475,36:530,39:545,55:720,88:720},
                           head_yaw={0:2,9:87,12:130,15:182,21:257,25:347,27:358,31:362,88:362}),
 
     # ---- the ground
