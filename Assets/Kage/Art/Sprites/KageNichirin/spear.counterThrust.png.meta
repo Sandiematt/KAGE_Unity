@@ -1,0 +1,615 @@
+fileFormatVersion: 2
+guid: f1c6846cd727d6043a9b1c1b750480a1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spear.counterThrust_00
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 1208
+        width: 452
+        height: 440
+      alignment: 9
+      pivot: {x: 0.539823, y: 0.0075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e336cd217b872764898aaa92fb682978
+      internalID: -317813570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_01
+      rect:
+        serializedVersion: 2
+        x: 2512
+        y: 1236
+        width: 600
+        height: 412
+      alignment: 9
+      pivot: {x: 0.41, y: 0.0080097085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20a90f084f8f9141a8a124e76ab4acc
+      internalID: -1672423578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_02
+      rect:
+        serializedVersion: 2
+        x: 1788
+        y: 1228
+        width: 720
+        height: 420
+      alignment: 9
+      pivot: {x: 0.3472222, y: 0.007857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59729914d5f19ff4ab268cbaadcf5701
+      internalID: 1074538228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 792
+        width: 800
+        height: 404
+      alignment: 9
+      pivot: {x: 0.32375, y: 0.013118812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f42f070687f952a4e93394d12e928a42
+      internalID: -2039476913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_04
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 796
+        width: 816
+        height: 400
+      alignment: 9
+      pivot: {x: 0.32843137, y: 0.01575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 144e085e031d4604a82fb9f91a6946ea
+      internalID: 1935441046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_05
+      rect:
+        serializedVersion: 2
+        x: 2324
+        y: 800
+        width: 816
+        height: 396
+      alignment: 9
+      pivot: {x: 0.3272059, y: 0.01590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79b6a3a00de84434fbeb59266d855ad5
+      internalID: 1808294998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 396
+        width: 804
+        height: 392
+      alignment: 9
+      pivot: {x: 0.3221393, y: 0.013520408}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1bb576f0ba666c40bd5da8f08d21155
+      internalID: -1385287817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_07
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 396
+        width: 792
+        height: 392
+      alignment: 9
+      pivot: {x: 0.31439394, y: 0.01607143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e69b470e56d62c840a40a892c27996a8
+      internalID: -1845124697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_08
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 400
+        width: 776
+        height: 388
+      alignment: 9
+      pivot: {x: 0.3079897, y: 0.011082474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 177a820542608a0419a65f030d44a368
+      internalID: 1855794836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_09
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 764
+        height: 388
+      alignment: 9
+      pivot: {x: 0.30104712, y: 0.016237114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 368c68b22fbdb604aba2db18484bb92f
+      internalID: 228570955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_10
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 8
+        width: 752
+        height: 384
+      alignment: 9
+      pivot: {x: 0.29388297, y: 0.011197916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2813319f805bdc048a6b01204e7a0096
+      internalID: 797132862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_11
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 8
+        width: 740
+        height: 384
+      alignment: 9
+      pivot: {x: 0.28783783, y: 0.013802083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d821162ed351194083e9c6f97871a01
+      internalID: 1215011567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_12
+      rect:
+        serializedVersion: 2
+        x: 2272
+        y: 12
+        width: 720
+        height: 380
+      alignment: 9
+      pivot: {x: 0.28055555, y: 0.011315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b532f985046a15748b5a75cd9fcf4de8
+      internalID: 343734422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_13
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 792
+        width: 692
+        height: 404
+      alignment: 9
+      pivot: {x: 0.27890173, y: 0.01559406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9140e32931a16a3459cf203bd52c01eb
+      internalID: -1914946286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_14
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 1220
+        width: 676
+        height: 428
+      alignment: 9
+      pivot: {x: 0.3210059, y: 0.010046729}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b45a7adfceb19074ba9f17d086a5d05d
+      internalID: -434705388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1200
+        width: 644
+        height: 448
+      alignment: 9
+      pivot: {x: 0.3462733, y: 0.0140625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1cbc931b2f9afe49a0c374419b3d836
+      internalID: -139182282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_16
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 1660
+        width: 632
+        height: 460
+      alignment: 9
+      pivot: {x: 0.3528481, y: 0.013695653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7298206ca8d64a34c8532c7c3bcfc97e
+      internalID: -1335151794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_17
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 1660
+        width: 616
+        height: 460
+      alignment: 9
+      pivot: {x: 0.3685065, y: 0.007173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c97eba7f0ba924bbc5f4414f9dfb68
+      internalID: 492390794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_18
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1652
+        width: 612
+        height: 468
+      alignment: 9
+      pivot: {x: 0.37908497, y: 0.013461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39892bae8fab82b49a43e8742f426061
+      internalID: 733756944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_19
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1656
+        width: 612
+        height: 464
+      alignment: 9
+      pivot: {x: 0.38235295, y: 0.007112069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 797ec485a42cb2b47beba6195803ad67
+      internalID: -1652865641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.counterThrust_20
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 1664
+        width: 616
+        height: 456
+      alignment: 9
+      pivot: {x: 0.3814935, y: 0.009429825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf172899de7b56943bba34e8e2d60011
+      internalID: 1178563307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a55be70886d87ae49ad4d2323f697d0c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spear.counterThrust_00: -317813570
+      spear.counterThrust_01: -1672423578
+      spear.counterThrust_02: 1074538228
+      spear.counterThrust_03: -2039476913
+      spear.counterThrust_04: 1935441046
+      spear.counterThrust_05: 1808294998
+      spear.counterThrust_06: -1385287817
+      spear.counterThrust_07: -1845124697
+      spear.counterThrust_08: 1855794836
+      spear.counterThrust_09: 228570955
+      spear.counterThrust_10: 797132862
+      spear.counterThrust_11: 1215011567
+      spear.counterThrust_12: 343734422
+      spear.counterThrust_13: -1914946286
+      spear.counterThrust_14: -434705388
+      spear.counterThrust_15: -139182282
+      spear.counterThrust_16: -1335151794
+      spear.counterThrust_17: 492390794
+      spear.counterThrust_18: 733756944
+      spear.counterThrust_19: -1652865641
+      spear.counterThrust_20: 1178563307
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

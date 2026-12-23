@@ -271,7 +271,7 @@ namespace Kage.Tests
             }
             Assert.AreEqual(move.hits.Count, drawn.Count, move.id + " drew every blow");
             // a quick weapon passes over some frames
-            if (Mathf.Approximately(f.PlaybackRate, 1f)) Assert.AreEqual(move.hits.Sum(w => w.to - w.from + 1), shown.Count, move.id + " played out every live frame");
+            if (Mathf.Approximately(f.PlaybackRate, 1f)) Assert.AreEqual(move.hits.SelectMany(w => Enumerable.Range(w.from, w.to - w.from + 1)).Distinct().Count(), shown.Count, move.id + " played out every live frame");
         }
 
         [TestCaseSource(nameof(SpriteCharacters))]

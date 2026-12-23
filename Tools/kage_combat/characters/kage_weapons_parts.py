@@ -126,6 +126,8 @@ class KageWeaponCostume(KageCostume):
             sheathed, self.sheathed = self.sheathed, True
             super().saya(hip)
             self.sheathed = sheathed
+            # render.py hides the object called Saya while a weapon is in the hand. This one is worn all the time.
+            self.parts['Saya'].name = 'Worn saya'
 
     def step(self, frame, travel, cuffs, draw):
         self.moved, self.both = {}, False

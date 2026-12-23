@@ -323,10 +323,11 @@ namespace Kage.Tests
             .Where(r => r.enabled && !r.forceRenderingOff && !r.transform.IsChildOf(besides.transform)
                         && (besides.rig.scarf == null || !r.transform.IsChildOf(besides.rig.scarf.transform)));
 
-        /// <summary>A rendered frame in play: Unity calls these.</summary>
+        /// <summary>A rendered frame in play: Unity calls these, in their execution order.</summary>
         static void RenderedFrame(Fighter f)
         {
-            foreach (var part in f.GetComponentsInChildren<MonoBehaviour>().Where(b => b is Fighter or ArmorAura))
+            foreach (var part in f.GetComponentsInChildren<MonoBehaviour>().Where(b => b is Fighter or ChainLine or ArmorAura)
+                         .OrderBy(b => b is Fighter ? 0 : b is ChainLine ? 1 : 2))
                 part.GetType().GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(part, null);
         }
 
@@ -346,24 +347,28 @@ namespace Kage.Tests
             foreach (var armour in JsTables.Armors) Check("mumei", armour.Id, null);
             foreach (string hair in Hairstyles.Ids) Check("kagetsu", null, hair);
             foreach (string weapon in Katanas) Check(weapon, "mugen_yoroi", "ash_dragon");
+            foreach (var (weapon, set) in SpriteRoster.KageWeapons)
+                if (SpriteRoster.Get(set) != null) Check(weapon, "mugen_yoroi", "ash_dragon");
         }
 
         [Test]
         public void HisArmoursLight_ComesAndGoesWithTheRig()
         {
             Assume.That(SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null);
-            var def = With("mizuchi");
+            var def = With("bokken");       // no set shows the wooden sword, so the rig draws it for good
             def.armor = "mugen_yoroi";
             var (_, kage, foe) = Fight(def, realTime: true);
+            Assert.IsNull(kage.Sprites, "the rig draws the bokken");
             bool Light() => OnShow(_root, foe).Any(r => r.name.StartsWith("ArmorAura_"));
             RenderedFrame(kage);
-            Assert.IsTrue(Light(), "with a spear");
+            Assert.IsTrue(Light(), "with a wooden sword");
             kage.EquipWeapon("kagetsu");
             RenderedFrame(kage);
             Assert.IsFalse(Light(), "with a katana");
-            kage.EquipWeapon("mizuchi");
+            kage.EquipWeapon("bokken");
             RenderedFrame(kage);
-            Assert.IsTrue(Light(), "with the spear again");
+            Assert.IsNull(kage.Sprites, "the rig draws it again");
+            Assert.IsTrue(Light(), "with the wooden sword again");
         }
 
         [Test]
@@ -374,7 +379,8 @@ namespace Kage.Tests
             float from = kage.Pos.x;
             Step(loop, 80);
             Assert.Greater(kage.Pos.x, from + 3f, "well away from where the rig was last seen");
-            kage.EquipWeapon("mizuchi");       // a weapon the rig draws
+            kage.EquipWeapon("bokken");       // a weapon the rig draws
+            Assert.IsNull(kage.Sprites, "the rig is shown again");
             kage.rig.Secondary(1f / 60f, Vector2.zero);
             foreach (var r in kage.rig.scarf.GetComponentsInChildren<Renderer>())
                 Assert.Less(Vector2.Distance(r.bounds.center, kage.Pos + Vector2.up), 1.5f, r.name);

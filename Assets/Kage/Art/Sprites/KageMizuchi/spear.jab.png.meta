@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 743da67eb10941e4195f931fb0d7f2d9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spear.jab_00
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 1004
+        width: 560
+        height: 516
+      alignment: 9
+      pivot: {x: 0.4875, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e12948adb08ff4bb06a2701300039d
+      internalID: 1102752457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_01
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 472
+        width: 576
+        height: 484
+      alignment: 9
+      pivot: {x: 0.47569445, y: 0.008884298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 265215579ab47bc4bb590e0d091487c6
+      internalID: 1260973324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_02
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 472
+        width: 584
+        height: 484
+      alignment: 9
+      pivot: {x: 0.4708904, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3978a5d0fa6f374f893c6e3c9f1ccc0
+      internalID: 1034719885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_03
+      rect:
+        serializedVersion: 2
+        x: 3096
+        y: 1032
+        width: 580
+        height: 488
+      alignment: 9
+      pivot: {x: 0.47413793, y: 0.008811476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 839bc4facd116f244b7fbd408d6b1eae
+      internalID: 1949708120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_04
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 468
+        width: 636
+        height: 488
+      alignment: 9
+      pivot: {x: 0.46226415, y: 0.008811476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71697b9823970904dad5934fb74d23b6
+      internalID: -975156301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_05
+      rect:
+        serializedVersion: 2
+        x: 2484
+        y: 492
+        width: 748
+        height: 464
+      alignment: 9
+      pivot: {x: 0.43716577, y: 0.013577586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d3ded344fde8a144abc2d79e0ae9a55
+      internalID: 138297086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_06
+      rect:
+        serializedVersion: 2
+        x: 2372
+        y: 8
+        width: 804
+        height: 456
+      alignment: 9
+      pivot: {x: 0.39925373, y: 0.0138157895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf070275a67c92844a0fff936ee1790d
+      internalID: 275140759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_07
+      rect:
+        serializedVersion: 2
+        x: 3180
+        y: 8
+        width: 808
+        height: 456
+      alignment: 9
+      pivot: {x: 0.39727724, y: 0.009429825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 647df094f6da5a044b893e3f4e128ab2
+      internalID: -787052063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_08
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 812
+        height: 460
+      alignment: 9
+      pivot: {x: 0.3953202, y: 0.011521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03675e8300238c345a102b0aecc33ebf
+      internalID: -1142400417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_09
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 4
+        width: 812
+        height: 460
+      alignment: 9
+      pivot: {x: 0.3953202, y: 0.009347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1e2b0b88f53d1a42a02edb8e4ee2087
+      internalID: -1710616498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_10
+      rect:
+        serializedVersion: 2
+        x: 3236
+        y: 492
+        width: 792
+        height: 464
+      alignment: 9
+      pivot: {x: 0.4040404, y: 0.007112069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1abb4ee1c22d59744b9a912b201314a5
+      internalID: -905497369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_11
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 4
+        width: 732
+        height: 460
+      alignment: 9
+      pivot: {x: 0.43579236, y: 0.009347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4589ffd2163712244a72a0e11d55baca
+      internalID: -1417661616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_12
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 488
+        width: 668
+        height: 468
+      alignment: 9
+      pivot: {x: 0.48053893, y: 0.011324787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82d63d0568df97d418d88f7de011034e
+      internalID: -989490235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_13
+      rect:
+        serializedVersion: 2
+        x: 2508
+        y: 1028
+        width: 584
+        height: 492
+      alignment: 9
+      pivot: {x: 0.53253424, y: 0.006707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13ef3748b35ec5c478e07933d161a7eb
+      internalID: -1794511000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_14
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 972
+        width: 492
+        height: 548
+      alignment: 9
+      pivot: {x: 0.61585367, y: 0.007846715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e382f55356981846acf7de61b244c87
+      internalID: 418265036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 960
+        width: 468
+        height: 560
+      alignment: 9
+      pivot: {x: 0.6303419, y: 0.005892857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 787fa4174bf422544ba0033765b83f47
+      internalID: 1287004669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_16
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 980
+        width: 480
+        height: 540
+      alignment: 9
+      pivot: {x: 0.59791666, y: 0.009814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a81962e27e42d8418f26ae9c1280af2
+      internalID: -402884471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.jab_17
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1000
+        width: 484
+        height: 520
+      alignment: 9
+      pivot: {x: 0.57438016, y: 0.008269231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 135d997c5920c964a9deadebce0d5635
+      internalID: -19409082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ad2b6eb2fccf7f844a080f2909c6c86a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spear.jab_00: 1102752457
+      spear.jab_01: 1260973324
+      spear.jab_02: 1034719885
+      spear.jab_03: 1949708120
+      spear.jab_04: -975156301
+      spear.jab_05: 138297086
+      spear.jab_06: 275140759
+      spear.jab_07: -787052063
+      spear.jab_08: -1142400417
+      spear.jab_09: -1710616498
+      spear.jab_10: -905497369
+      spear.jab_11: -1417661616
+      spear.jab_12: -989490235
+      spear.jab_13: -1794511000
+      spear.jab_14: 418265036
+      spear.jab_15: 1287004669
+      spear.jab_16: -402884471
+      spear.jab_17: -19409082
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
