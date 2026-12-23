@@ -48,7 +48,7 @@ namespace Kage
                 .Key(23, P().Hip(0.34f, -0.20f, -12f).Chest(-34f).Head(18f).Feet(0.54f, -0.24f).HandN(1.04f, 0.81f, -5f).HandF(0.24f, 1.30f, 40f))
                 .Key(46, Guard(), Ease.InOutQuad)
                 .Travel(9, 15, 0.12f).Travel(30, 42, -0.12f)
-                .Hit(16, 19, Fist, 5, HitLevel.Mid, new Vector2(1.4f, 0f), stun: 16, hitstop: 5, shake: 0.08f, radius: 0.12f)
+                .Hit(16, 19, Fist, 4, HitLevel.Mid, new Vector2(1.4f, 0f), stun: 16, hitstop: 5, shake: 0.08f, radius: 0.12f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(14, 20, FxKind.TrailFist).Cancel(22);
 
@@ -59,7 +59,7 @@ namespace Kage
                 .Key(39, P().Hip(0.32f, -0.28f, -15f).Chest(-38f).Head(18f).Feet(0.56f, -0.26f).HandN(1.00f, 0.64f, -30f).HandF(-0.36f, 1.00f, 10f), Ease.OutQuad)
                 .Key(48, P().Hip(0.12f, -0.22f, -8f).Chest(-30f).Head(14f).Feet(0.42f, -0.30f).HandN(0.40f, 0.42f, -60f).HandF(-0.10f, 0.80f, 0f), Ease.InOutQuad)
                 .Key(72, Guard(), Ease.InOutQuad)
-                .Hit(30, 34, Fist, 14, HitLevel.Mid, new Vector2(3.4f, 2.0f), stun: 28, hitstop: 10, shake: 0.36f, knockdown: true, heavy: true, radius: 0.14f, postureMul: 1.4f)
+                .Hit(30, 34, Fist, 12, HitLevel.Mid, new Vector2(3.4f, 2.0f), stun: 28, hitstop: 10, shake: 0.36f, knockdown: true, heavy: true, radius: 0.14f, postureMul: 1.4f)
                 .Vector(StrikeVector.Mid)
                 .Armour(8, 34)
                 .Fx(28, 36, FxKind.TrailFist).Fx(31, 31, FxKind.Dust);
@@ -72,7 +72,7 @@ namespace Kage
                 .Key(40, P().Hip(0.10f, -0.14f, -8f).Chest(-22f).Head(11f).Feet(0.40f, -0.30f).HandN(0.56f, 0.86f, -20f).HandF(0.12f, 1.10f, 20f), Ease.InOutQuad)
                 .Key(60, Guard(), Ease.InOutQuad)
                 .Travel(20, 24, 0.10f).Travel(42, 54, -0.10f)
-                .Hit(24, 28, Fist, 9, HitLevel.High, new Vector2(2.6f, 0.4f), stun: 22, hitstop: 8, shake: 0.22f, heavy: true, radius: 0.13f, postureMul: 1.25f)
+                .Hit(24, 28, Fist, 7, HitLevel.High, new Vector2(2.6f, 0.4f), stun: 22, hitstop: 8, shake: 0.22f, heavy: true, radius: 0.13f, postureMul: 1.25f)
                 .Vector(StrikeVector.Mid)
                 .Armour(10, 27)
                 .Fx(22, 29, FxKind.TrailFist);
@@ -85,7 +85,7 @@ namespace Kage
                 .Key(34, P().Hip(0.10f, -0.08f, 0f).Chest(-4f).Head(2f).Feet(0.34f, -0.28f).HandN(0.14f, 1.10f, 10f).HandF(0.36f, 1.20f, 30f), Ease.InOutQuad)
                 .Key(54, Guard(), Ease.InOutQuad)
                 .Travel(11, 15, 0.16f).Travel(36, 48, -0.16f)
-                .Hit(15, 21, FarFist, 8, HitLevel.Mid, new Vector2(1.2f, 6.6f), stun: 28, hitstop: 7, shake: 0.22f, launch: true, heavy: true, radius: 0.15f)
+                .Hit(15, 21, FarFist, 7, HitLevel.Mid, new Vector2(1.2f, 6.6f), stun: 28, hitstop: 7, shake: 0.22f, launch: true, heavy: true, radius: 0.15f)
                 .Vector(StrikeVector.Upward)
                 .Fx(13, 21, FxKind.TrailFist);
 
@@ -96,7 +96,7 @@ namespace Kage
                 .Key(30, P().Hip(0.26f, -0.50f, -9f).Chest(-40f).Head(20f).FootN(0.50f, 0.13f).FootF(-0.24f, 0.15f, -30f).HandN(1.00f, 0.40f, -10f).HandF(0.30f, 0.80f, 20f))
                 .Key(38, P().Hip(0.08f, -0.36f, -5f).Chest(-28f).Head(14f).FootN(0.34f, 0.13f).FootF(-0.28f, 0.15f, -26f).HandN(0.46f, 0.50f, -10f).HandF(0.22f, 0.90f, 20f), Ease.InOutQuad)
                 .Key(56, Guard(), Ease.InOutQuad)
-                .Hit(22, 27, Fist, 9, HitLevel.Low, new Vector2(1.4f, 3.6f), stun: 24, hitstop: 8, shake: 0.26f, knockdown: true, otg: true, heavy: true, radius: 0.14f)
+                .Hit(22, 27, Fist, 6, HitLevel.Low, new Vector2(1.4f, 3.6f), stun: 24, hitstop: 8, shake: 0.26f, knockdown: true, otg: true, heavy: true, radius: 0.14f)
                 .Vector(StrikeVector.Low)
                 .Fx(20, 28, FxKind.TrailFist).Fx(22, 22, FxKind.Dust);
 
@@ -107,7 +107,7 @@ namespace Kage
                 .Key(27, P().Hip(0.26f, -0.04f, 14f).Chest(15f).Head(-8f).LegN(84f, -3f, 14f).FootF(-0.08f, 0.13f).HandN(-0.18f, 1.06f, 10f).HandF(0.12f, 1.30f, 30f))
                 .Key(52, Guard(), Ease.InOutQuad)
                 .Travel(6, 19, 0.45f).Travel(32, 48, -0.45f)
-                .Hit(20, 24, Boot, 6, HitLevel.Mid, new Vector2(4.0f, 0.6f), stun: 20, hitstop: 7, shake: 0.15f, radius: 0.12f, postureMul: 1.5f)
+                .Hit(20, 24, Boot, 5, HitLevel.Mid, new Vector2(4.0f, 0.6f), stun: 20, hitstop: 7, shake: 0.15f, radius: 0.12f, postureMul: 1.5f)
                 .Vector(StrikeVector.Thrust)
                 .Fx(18, 25, FxKind.TrailFootN);
 
@@ -119,7 +119,7 @@ namespace Kage
                 .Key(48, P().Hip(0.10f, -0.14f, -8f).Chest(-20f).Head(10f).Feet(0.40f, -0.30f).HandN(0.44f, 1.04f, 10f).HandF(0.30f, 1.02f, 10f), Ease.InOutQuad)
                 .Key(66, Guard(), Ease.InOutQuad)
                 .Travel(14, 25, 0.45f).Travel(26, 36, 0.40f).Travel(44, 60, -0.30f)
-                .Hit(26, 32, Fist, 8, HitLevel.Mid, new Vector2(3.6f, 1.0f), stun: 22, hitstop: 8, shake: 0.26f, heavy: true, radius: 0.14f, postureMul: 1.3f)
+                .Hit(26, 32, Fist, 7, HitLevel.Mid, new Vector2(3.6f, 1.0f), stun: 22, hitstop: 8, shake: 0.26f, heavy: true, radius: 0.14f, postureMul: 1.3f)
                 .Vector(StrikeVector.Thrust)
                 .Armour(12, 32)
                 .Fx(24, 33, FxKind.TrailFist).Fx(14, 14, FxKind.Dust).Fx(26, 26, FxKind.Dust);
@@ -160,24 +160,27 @@ namespace Kage
             // its two swings are what it does: each alone, and a long stand after it
             new AttackPattern("swing", Swing, new PatternStep(Btn.S)),
             new AttackPattern("hook", Hook, new PatternStep(Btn.K)),
-            new AttackPattern("cuff hook", t.pressure, new PatternStep(Btn.P), AttackPatterns.Link(Btn.K, PatternResult.Hit)),
+            new AttackPattern("cuff hook", Cuff, new PatternStep(Btn.P), AttackPatterns.Link(Btn.K, PatternResult.Hit)),
             // the same swing again and again, each as slow as the last
             new AttackPattern("loop", t.trap, new PatternStep(Btn.S), new PatternStep(Btn.K, wait: LoopWait)),
             new AttackPattern("low", t.low, new PatternStep(Btn.S, vertical: -1)),
             new AttackPattern("shove", Shove, new PatternStep(Btn.K, 1, gate: PatternGate.Guarding)),
+            // whoever stands right against its chest gets the boot, and then the swing it makes room for
+            new AttackPattern("boot and swing", BootSwing, new PatternStep(Btn.K, 1), new PatternStep(Btn.S, wait: LoopWait)),
             new AttackPattern("walk in", WalkIn, new PatternStep(Btn.S, 1)),
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish", t.opening, new PatternStep(Btn.S, gate: PatternGate.Recovering)),
             new AttackPattern("punish hook", t.opening, new PatternStep(Btn.K, gate: PatternGate.Recovering)),
-            new AttackPattern("wake", t.wake, new PatternStep(Btn.P, gate: PatternGate.Down)),
-            new AttackPattern("wake scoop", t.wake, new PatternStep(Btn.S, vertical: -1, gate: PatternGate.Down)),
+            // the cuff puts nobody down again, so a rising Kage gets away from it (docs/foe-move-sets.md)
+            new AttackPattern("wake", WakeCuff, new PatternStep(Btn.P, gate: PatternGate.Down)),
+            new AttackPattern("wake scoop", WakeScoop, new PatternStep(Btn.S, vertical: -1, gate: PatternGate.Down)),
         };
 
         /// <summary>Frames it stands between the two swings of its loop.</summary>
         const int LoopWait = 18;
 
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
-        static readonly AiTuning.PatternBand Swing = new(3.5f, 1.5f, 80), Hook = new(2.5f, 1.35f, 70), Shove = new(5f, 1.35f, 70),
-            WalkIn = new(2f, 2.3f, 120) { near = 1.1f };
+        static readonly AiTuning.PatternBand Swing = new(6f, 1.5f, 50), Cuff = new(1.5f, 1.35f, 80), Hook = new(2f, 1.35f, 80), Shove = new(5f, 1.35f, 70),
+            WalkIn = new(2f, 2.3f, 120) { near = 1.1f }, BootSwing = new(1.6f, 1.1f, 140), WakeCuff = new(1f, 2f, 130), WakeScoop = new(1f, 2f, 130);
     }
 }

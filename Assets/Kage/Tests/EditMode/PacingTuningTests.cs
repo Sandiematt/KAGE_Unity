@@ -20,10 +20,10 @@ namespace Kage.Tests
         static readonly Dictionary<string, float> Multipliers = new Dictionary<string, float>
         {
             { "hollow_shade", 1.4f }, { "order_footman", 1.8f }, { "order_runner", 1.75f }, { "order_chainthrower", 1.7f },
-            { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.35f }, { "hollow_husk", 1.4f },
+            { "order_shieldbearer", 1.35f }, { "hollow_flicker", 2.5f }, { "order_ironclad", 1.25f }, { "hollow_husk", 1.4f },
             { "hollow_ward", 1.35f }, { "hollow_mimic", 1.6f },      // SAN-159, by analogy (the Shieldbearer's guard, the Chainthrower's range); PlayMode pacing report not run
             // 2026-12-13 (owner): retuned after the combat-improvement pass moved the pacing report (docs/adr/0010, implementation notes)
-            { "kuroe", 1.05f }, { "garan", 1.0f }, { "hisame", 1.6f }, { "shiden", 1.75f }, { "raikon", 2.6f },
+            { "kuroe", 1.05f }, { "garan", 1.0f }, { "hisame", 1.74f }, { "shiden", 1.75f }, { "raikon", 2.6f },
             { "tsugumi", 2.40f }, { "sayo", 2.20f }, { "utsushi", 2.80f }, { "kasane", 2.60f },
             { "akari", 4.16f },     // Act II boss, half again Raikon's health (2026-12-06), checked against Raikon in Act2StretchesTests
         };
@@ -211,6 +211,16 @@ namespace Kage.Tests
                 "ability:lightningCut|hisame.lightningCut|36-40:7",
                 "ability:smokeBomb|hisame.smokeBomb|",
             }, hisame);
+            // SAN-195 (2026-12-23) makes three road foes' abilities lighter. Counted with their old damage, so that the hash holds for everything else.
+            foreach (var (now, before) in new[]
+            {
+                ("ability:huskSlam|husk.slam|28-33:11", "14"), ("ability:ironcladSunder|ironclad.sunder|28-33:11", "15"), ("ability:shieldbearerBash|shieldbearer.bash|18-24:6", "9"),
+            })
+            {
+                int at = System.Array.IndexOf(lines, now);
+                Assert.GreaterOrEqual(at, 0, now);
+                lines[at] = now.Substring(0, now.LastIndexOf(':') + 1) + before;
+            }
             var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }

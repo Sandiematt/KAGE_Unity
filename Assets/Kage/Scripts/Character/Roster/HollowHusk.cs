@@ -53,7 +53,7 @@ namespace Kage
                 .Key(48, P().Hip(0.04f, -0.24f, -4f).Chest(-20f).Head(10f).Feet(0.34f, -0.30f).HandN(0.38f, 0.86f, 10f).HandF(0.28f, 0.82f, 10f), Ease.InOutQuad)
                 .Key(60, Guard(), Ease.InOutQuad)
                 .Move(20, 28, 1.4f)
-                .Hit(28, 33, BothFists, 14, HitLevel.Overhead, new Vector2(2.2f, -2.6f), stun: 28, hitstop: 10, shake: 0.38f, knockdown: true, otg: true, heavy: true, radius: 0.16f, postureMul: 1.8f)
+                .Hit(28, 33, BothFists, 11, HitLevel.Overhead, new Vector2(2.2f, -2.6f), stun: 28, hitstop: 10, shake: 0.38f, knockdown: true, otg: true, heavy: true, radius: 0.16f, postureMul: 1.8f)
                 .Vector(StrikeVector.HighOverhead)
                 .Armour(8, 33)
                 .Fx(12, 12, FxKind.Glint).Fx(24, 33, FxKind.TrailFist).Fx(29, 29, FxKind.Shockwave).Fx(29, 29, FxKind.Dust);

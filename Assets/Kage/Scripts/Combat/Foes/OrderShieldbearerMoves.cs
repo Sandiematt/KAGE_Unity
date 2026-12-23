@@ -39,7 +39,7 @@ namespace Kage
                 .Key(16, Level(), Ease.OutExpo).Key(21, Level())
                 .Key(40, Ready(), Ease.InOutQuad)
                 .Travel(1, 8, .33f).Travel(13, 16, .46f).Travel(17, 20, .08f).Travel(29, 37, -.75f)
-                .Hit(16, 21, Point, 9, HitLevel.Mid, new Vector2(2.4f, .2f), stun: 20, hitstop: 6, shake: .14f, radius: .08f)
+                .Hit(16, 21, Point, 6, HitLevel.Mid, new Vector2(2.4f, .2f), stun: 20, hitstop: 6, shake: .14f, radius: .08f)
                 .Vector(StrikeVector.Thrust).Segment(.28f, 1f).Fx(15, 22, FxKind.TrailBlade).Sword();
 
             low = new MoveDef("shieldbearer.low", "Shin Thrust", 38)
@@ -48,7 +48,7 @@ namespace Kage
                 .Key(16, Shin(), Ease.OutExpo).Key(20, Shin())
                 .Key(38, Ready(), Ease.InOutQuad)
                 .Travel(5, 9, .18f).Travel(13, 16, .29f).Travel(28, 36, -.46f)
-                .Hit(16, 20, Point, 5, HitLevel.Low, new Vector2(1f, .1f), stun: 18, hitstop: 4, shake: .09f, otg: true, radius: .08f)
+                .Hit(16, 20, Point, 4, HitLevel.Low, new Vector2(1f, .1f), stun: 18, hitstop: 4, shake: .09f, otg: true, radius: .08f)
                 .Vector(StrikeVector.Thrust).Segment(.28f, 1f).Fx(15, 21, FxKind.TrailBlade).Sword();
 
             cut = new MoveDef("shieldbearer.cut", "Crescent Cut", 48)
@@ -58,7 +58,7 @@ namespace Kage
                 .Key(26, Chop().Hip(.10f, -.18f, -10f).Chest(-24f).HandF(.07f, .82f).Blade(-13f), Ease.InCubic)
                 .Key(48, Ready(), Ease.InOutQuad)
                 .Travel(17, 20, .07f).Travel(36, 43, -.05f)
-                .Hit(20, 26, Point, 12, HitLevel.Overhead, new Vector2(3.4f, 1.4f), stun: 26, hitstop: 8, shake: .24f, knockdown: true, heavy: true, radius: .09f, postureMul: 1.5f)
+                .Hit(20, 26, Point, 7, HitLevel.Overhead, new Vector2(3.4f, 1.4f), stun: 26, hitstop: 8, shake: .24f, knockdown: true, heavy: true, radius: .09f, postureMul: 1.5f)
                 .Vector(StrikeVector.HighOverhead).Segment(.28f, 1f)
                 .Fx(9, 9, FxKind.Glint).Fx(19, 27, FxKind.TrailBlade).Sword();
 
@@ -110,11 +110,13 @@ namespace Kage
 
         internal override AttackPattern[] Book(AiTuning t) => new[]
         {
-            new AttackPattern("point", new AiTuning.PatternBand(3f, 1.85f, 75), new PatternStep(Btn.P)),
+            new AttackPattern("point", new AiTuning.PatternBand(3f, 1.85f, 95), new PatternStep(Btn.P)),
             new AttackPattern("shin", new AiTuning.PatternBand(3f, 1.7f, 70), new PatternStep(Btn.K)),
             new AttackPattern("crescent", new AiTuning.PatternBand(3f, 1.55f, 85), new PatternStep(Btn.S)),
             new AttackPattern("brace", new AiTuning.PatternBand(2f, 1.45f, 120), new PatternStep(Btn.S, -1)),
-            new AttackPattern("check", new AiTuning.PatternBand(3f, 1.1f, 90), new PatternStep(Btn.P, 1, gate: PatternGate.Guarding)),
+            new AttackPattern("check", new AiTuning.PatternBand(6f, 1.1f, 90), new PatternStep(Btn.P, 1, gate: PatternGate.Guarding)),
+            // inside the spear's point he puts the shield in Kage's chest and makes room for it again
+            new AttackPattern("make room", new AiTuning.PatternBand(1.5f, 1.2f, 120), new PatternStep(Btn.P, 1), new PatternStep(Btn.P, wait: t.resetWait)),
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish", t.opening, new PatternStep(Btn.S, gate: PatternGate.Recovering)),
             new AttackPattern("punish low", t.opening, new PatternStep(Btn.K, gate: PatternGate.Recovering)),

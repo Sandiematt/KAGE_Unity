@@ -40,7 +40,7 @@ namespace Kage.Tests
             Assert.AreEqual(1, ab.move.hits.Count);
             var w = ab.move.hits[0];
             Assert.AreEqual(HitLevel.Overhead, w.level);
-            Assert.AreEqual(14, w.dmg);
+            Assert.AreEqual(11, w.dmg);
             Assert.IsTrue(w.heavy && w.knockdown && w.otg);
             Assert.GreaterOrEqual(w.from, 24, "clear overhead wind-up tell");
             Assert.GreaterOrEqual(ab.move.total - w.to, 24, "wide punish window when dodged");

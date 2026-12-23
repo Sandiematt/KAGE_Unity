@@ -53,8 +53,8 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------- registration & frame sanity
 
-        [TestCase(OrderIronclad.Id, OrderIronclad.SunderId, "ironclad.sunder", HitLevel.Overhead, 15, 28, 20)]
-        [TestCase(OrderShieldbearer.Id, OrderShieldbearer.BashId, "shieldbearer.bash", HitLevel.Mid, 9, 18, 20)]
+        [TestCase(OrderIronclad.Id, OrderIronclad.SunderId, "ironclad.sunder", HitLevel.Overhead, 11, 28, 20)]
+        [TestCase(OrderShieldbearer.Id, OrderShieldbearer.BashId, "shieldbearer.bash", HitLevel.Mid, 6, 18, 20)]
         [TestCase(OrderChainthrower.Id, OrderChainthrower.SnareId, "chainthrower.snare", HitLevel.Low, 8, 22, 20)]
         public void Elite_signature_ability_registers_with_tell_and_punish_window(
             string charId, string abilityId, string moveId, HitLevel expectedLevel, int expectedDmg, int minStartup, int minRecovery)

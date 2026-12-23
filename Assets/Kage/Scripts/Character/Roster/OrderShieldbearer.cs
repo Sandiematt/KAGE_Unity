@@ -46,7 +46,7 @@ namespace Kage
                 .Key(18, Ram().Blade(112f), Ease.OutExpo).Key(24, Ram().Blade(108f))
                 .Key(46, Ready(), Ease.InOutQuad)
                 .Travel(15, 18, .12f).Travel(29, 37, -.10f)
-                .Hit(18, 24, ShieldArm, 9, HitLevel.Mid, new Vector2(4.6f, 0.8f), stun: 22, hitstop: 8, shake: 0.24f, heavy: true, radius: 0.16f, postureMul: 2.0f)
+                .Hit(18, 24, ShieldArm, 6, HitLevel.Mid, new Vector2(4.6f, 0.8f), stun: 22, hitstop: 8, shake: 0.24f, heavy: true, radius: 0.16f, postureMul: 2.0f)
                 .Vector(StrikeVector.Mid)
                 .Fx(8, 8, FxKind.Glint).Fx(14, 14, FxKind.Dust).Fx(17, 25, FxKind.TrailFist);
 
@@ -54,9 +54,9 @@ namespace Kage
             {
                 id = BashId,
                 move = bash,
-                cooldownFrames = 270,
+                cooldownFrames = 300,
                 range = new Vector2(0f, 1.35f),
-                chance = 0.5f,
+                chance = 0.45f,
             });
         }
     }
