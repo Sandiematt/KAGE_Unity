@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 8bae79f81a22fb14e86c44ade5ed3a71
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HitRecoil_00
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 12
+        width: 420
+        height: 516
+      alignment: 9
+      pivot: {x: 0.62142855, y: 0.006395349}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5294f325e80cee9419033021821806f3
+      internalID: -1417354078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_01
+      rect:
+        serializedVersion: 2
+        x: 2044
+        y: 12
+        width: 424
+        height: 516
+      alignment: 9
+      pivot: {x: 0.625, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681206fcdc98da64aa66b160c79680a5
+      internalID: 139846229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_02
+      rect:
+        serializedVersion: 2
+        x: 3680
+        y: 16
+        width: 420
+        height: 512
+      alignment: 9
+      pivot: {x: 0.6261905, y: 0.010351563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75abbf31800ffd24387aed96aa4285f6
+      internalID: -1103377634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_03
+      rect:
+        serializedVersion: 2
+        x: 4492
+        y: 24
+        width: 400
+        height: 504
+      alignment: 9
+      pivot: {x: 0.6275, y: 0.010515873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 569e466e448183e4db2b68bc54f89e55
+      internalID: 191954089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_04
+      rect:
+        serializedVersion: 2
+        x: 5280
+        y: 32
+        width: 384
+        height: 496
+      alignment: 9
+      pivot: {x: 0.609375, y: 0.006653226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c5b52b34fe7544f99ccf56a2ed2a62
+      internalID: 1551444304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_05
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 40
+        width: 376
+        height: 488
+      alignment: 9
+      pivot: {x: 0.59042555, y: 0.006762295}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7318fd158bc3f9543a6e35efd57dca14
+      internalID: -1115718471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_06
+      rect:
+        serializedVersion: 2
+        x: 6828
+        y: 52
+        width: 380
+        height: 476
+      alignment: 9
+      pivot: {x: 0.5947368, y: 0.011134454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd4b933751c9de443bfce78da0e68a90
+      internalID: 774884425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_07
+      rect:
+        serializedVersion: 2
+        x: 6440
+        y: 44
+        width: 384
+        height: 484
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65676cd8d6c800a499ce082a6b81867d
+      internalID: -107718016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_08
+      rect:
+        serializedVersion: 2
+        x: 5668
+        y: 36
+        width: 388
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5953608, y: 0.006707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2af56e67c133c648b5844cd3c8f987c
+      internalID: 212499317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_09
+      rect:
+        serializedVersion: 2
+        x: 4896
+        y: 28
+        width: 380
+        height: 500
+      alignment: 9
+      pivot: {x: 0.5842105, y: 0.0066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74accaf5cfea0394caee53b83b44aa52
+      internalID: -1662041960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_10
+      rect:
+        serializedVersion: 2
+        x: 4104
+        y: 20
+        width: 384
+        height: 508
+      alignment: 9
+      pivot: {x: 0.5885417, y: 0.008464567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a3a908e582d04b44a27f97a82792db5
+      internalID: 446892948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_11
+      rect:
+        serializedVersion: 2
+        x: 2472
+        y: 12
+        width: 384
+        height: 516
+      alignment: 9
+      pivot: {x: 0.5885417, y: 0.012209303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98ededcedf2c41447b47859f008e85a6
+      internalID: 1185796435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_12
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 8
+        width: 392
+        height: 520
+      alignment: 9
+      pivot: {x: 0.57653064, y: 0.010192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f4193d73be88c40b4a3b9eae83ffdf
+      internalID: 1942505293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_13
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 8
+        width: 396
+        height: 520
+      alignment: 9
+      pivot: {x: 0.60353535, y: 0.008269231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9806ea6bc5ead64ebff5f74ae435b1e
+      internalID: 1296189547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 408
+        height: 524
+      alignment: 9
+      pivot: {x: 0.61519605, y: 0.0120229}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5d3b908f70a2654eadca451d6f4b209
+      internalID: 1284485666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_15
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 8
+        width: 404
+        height: 520
+      alignment: 9
+      pivot: {x: 0.61633664, y: 0.010192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93351fdab065ddb4f8df1d9cfbcacd8b
+      internalID: 878967930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_16
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 12
+        width: 404
+        height: 516
+      alignment: 9
+      pivot: {x: 0.6113861, y: 0.006395349}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ab7ec296450364aa903f7a3bb602f7
+      internalID: 1241178771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitRecoil_17
+      rect:
+        serializedVersion: 2
+        x: 3268
+        y: 12
+        width: 408
+        height: 516
+      alignment: 9
+      pivot: {x: 0.60294116, y: 0.010271318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2542a7dd9e16de4c926859f580b46bd
+      internalID: 1647097469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 42f9ce53a93668e46875d7a81066ab0d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HitRecoil_00: -1417354078
+      HitRecoil_01: 139846229
+      HitRecoil_02: -1103377634
+      HitRecoil_03: 191954089
+      HitRecoil_04: 1551444304
+      HitRecoil_05: -1115718471
+      HitRecoil_06: 774884425
+      HitRecoil_07: -107718016
+      HitRecoil_08: 212499317
+      HitRecoil_09: -1662041960
+      HitRecoil_10: 446892948
+      HitRecoil_11: 1185796435
+      HitRecoil_12: 1942505293
+      HitRecoil_13: 1296189547
+      HitRecoil_14: 1284485666
+      HitRecoil_15: 878967930
+      HitRecoil_16: 1241178771
+      HitRecoil_17: 1647097469
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

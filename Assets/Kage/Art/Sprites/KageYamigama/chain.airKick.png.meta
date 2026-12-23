@@ -1,0 +1,615 @@
+fileFormatVersion: 2
+guid: 788865f069e454442ae60263575c5eca
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chain.airKick_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1320
+        width: 404
+        height: 520
+      alignment: 9
+      pivot: {x: 0.75, y: 0.006346154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c73f6fb4039c3469808b412d5bbfcb
+      internalID: 109404427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_01
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 416
+        width: 396
+        height: 428
+      alignment: 9
+      pivot: {x: 0.7676768, y: 0.0077102804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5789d9c90d94a0f4a998c4b6e71d786f
+      internalID: -829220811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_02
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 52
+        width: 408
+        height: 360
+      alignment: 9
+      pivot: {x: 0.7916667, y: 0.020277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d40f2434a73f94e49b58dc9044c64419
+      internalID: -2089369806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_03
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 64
+        width: 416
+        height: 348
+      alignment: 9
+      pivot: {x: 0.77884614, y: 0.020977011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5afc37c28193bb54f97614835121c099
+      internalID: -1309582233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 44
+        width: 436
+        height: 368
+      alignment: 9
+      pivot: {x: 0.75, y: 0.044293478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a981a0445aac87f4c9e2283a9a5913a6
+      internalID: -1492426750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_05
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 432
+        width: 504
+        height: 412
+      alignment: 9
+      pivot: {x: 0.6825397, y: 0.07839806}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a592a77fe11644d45a93b4037b1811bd
+      internalID: 1479422034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_06
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 864
+        width: 544
+        height: 452
+      alignment: 9
+      pivot: {x: 0.66360295, y: 0.06482301}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a8dc8659db3e894eb56b2d1ebb4797b
+      internalID: -251716156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_07
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 860
+        width: 552
+        height: 456
+      alignment: 9
+      pivot: {x: 0.6612319, y: 0.046710525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38d33309361dd049909f4edaf1e634a
+      internalID: -278272092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_08
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 848
+        width: 564
+        height: 468
+      alignment: 9
+      pivot: {x: 0.66312057, y: 0.019871796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53cc07f7517574f428c1196e6480e7a6
+      internalID: 712887576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_09
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 1356
+        width: 568
+        height: 484
+      alignment: 9
+      pivot: {x: 0.6672535, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61de77e5028f29b458e97bd727a2c118
+      internalID: 489118645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_10
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 1364
+        width: 552
+        height: 476
+      alignment: 9
+      pivot: {x: 0.67391306, y: 0.011134454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bd97c8e0cc057f4b8a31a112a8b3ac7
+      internalID: -1790812606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_11
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 416
+        width: 512
+        height: 428
+      alignment: 9
+      pivot: {x: 0.6777344, y: 0.049766354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6036853b29acaf94d89a94b37f5e1c26
+      internalID: 608307802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_12
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 76
+        width: 476
+        height: 336
+      alignment: 9
+      pivot: {x: 0.7079832, y: 0.024702381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 533bb916ca517ac4eb5af94d95126c2b
+      internalID: 1401989058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_13
+      rect:
+        serializedVersion: 2
+        x: 2136
+        y: 88
+        width: 412
+        height: 324
+      alignment: 9
+      pivot: {x: 0.684466, y: 0.025617285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d934fe294c613b428957ae46764cdeb
+      internalID: 1796263779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 376
+        height: 408
+      alignment: 9
+      pivot: {x: 0.42819148, y: 0.08897059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72d2b633eeeb7e1409b60dad877da063
+      internalID: 1649256053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_15
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 428
+        width: 412
+        height: 416
+      alignment: 9
+      pivot: {x: 0.46601942, y: 0.07524038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc1f62463418f824a8fc2b330e0766e0
+      internalID: 194790376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_16
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 420
+        width: 440
+        height: 424
+      alignment: 9
+      pivot: {x: 0.48636365, y: 0.014858491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48fd73bfc05364d4da88bd46b78938a7
+      internalID: -1734779254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_17
+      rect:
+        serializedVersion: 2
+        x: 2136
+        y: 868
+        width: 456
+        height: 448
+      alignment: 9
+      pivot: {x: 0.5, y: 0.009598214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed20ef44bdf57434fa2fc7aec106e0b5
+      internalID: -1436606014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_18
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 848
+        width: 456
+        height: 468
+      alignment: 9
+      pivot: {x: 0.5153509, y: 0.013461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3297d1b06a291e4a92714a28d8b38d9
+      internalID: 193345965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_19
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 1348
+        width: 444
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5382883, y: 0.006707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82946d688d3c95944b9ad024585328d3
+      internalID: 705405777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.airKick_20
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1332
+        width: 420
+        height: 508
+      alignment: 9
+      pivot: {x: 0.57857144, y: 0.006496063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1f6a0f49ccdfe4498357380066113e
+      internalID: 1019755894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 42bea44a373eb094b9da483f3c17db88
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chain.airKick_00: 109404427
+      chain.airKick_01: -829220811
+      chain.airKick_02: -2089369806
+      chain.airKick_03: -1309582233
+      chain.airKick_04: -1492426750
+      chain.airKick_05: 1479422034
+      chain.airKick_06: -251716156
+      chain.airKick_07: -278272092
+      chain.airKick_08: 712887576
+      chain.airKick_09: 489118645
+      chain.airKick_10: -1790812606
+      chain.airKick_11: 608307802
+      chain.airKick_12: 1401989058
+      chain.airKick_13: 1796263779
+      chain.airKick_14: 1649256053
+      chain.airKick_15: 194790376
+      chain.airKick_16: -1734779254
+      chain.airKick_17: -1436606014
+      chain.airKick_18: 193345965
+      chain.airKick_19: 705405777
+      chain.airKick_20: 1019755894
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

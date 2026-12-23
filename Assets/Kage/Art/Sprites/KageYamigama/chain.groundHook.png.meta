@@ -1,0 +1,684 @@
+fileFormatVersion: 2
+guid: ecefe8c11ec514046bc882e820644d20
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chain.groundHook_00
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 1796
+        width: 452
+        height: 528
+      alignment: 9
+      pivot: {x: 0.58849555, y: 0.011931818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6350da843e03724e92303ae4f32313f
+      internalID: -633930811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_01
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1792
+        width: 448
+        height: 532
+      alignment: 9
+      pivot: {x: 0.60714287, y: 0.0062030074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a90ce07ae56544f95ffa787b57647d
+      internalID: 594709436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_02
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1780
+        width: 440
+        height: 544
+      alignment: 9
+      pivot: {x: 0.6272727, y: 0.011580883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d605fd544cb2f1e488cd32d245414121
+      internalID: -245677767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1772
+        width: 432
+        height: 552
+      alignment: 9
+      pivot: {x: 0.6458333, y: 0.0059782607}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0266470ea0f3c24a9e71d0ea268d8e5
+      internalID: 1337143056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_04
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 2356
+        width: 440
+        height: 564
+      alignment: 9
+      pivot: {x: 0.64772725, y: 0.005851064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1c28fcef1ab364e9373a3cb89a3743
+      internalID: 1419523861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_05
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 2344
+        width: 448
+        height: 576
+      alignment: 9
+      pivot: {x: 0.65848213, y: 0.007465278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31698eab0e95be54a97ff484c6fc567a
+      internalID: -2037922287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_06
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 2340
+        width: 456
+        height: 580
+      alignment: 9
+      pivot: {x: 0.65570176, y: 0.007413793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd8d0e5f46b17314790b693471e5ad8e
+      internalID: 669662111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_07
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2328
+        width: 464
+        height: 592
+      alignment: 9
+      pivot: {x: 0.6594828, y: 0.008952702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e5a3ae6b3717847824f7c358ee7bc1
+      internalID: 1857504997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_08
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1280
+        width: 520
+        height: 488
+      alignment: 9
+      pivot: {x: 0.5480769, y: 0.006762295}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27cc696f884f7c04986e9bf17de1ac68
+      internalID: 1564303840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_09
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 816
+        width: 520
+        height: 432
+      alignment: 9
+      pivot: {x: 0.49807692, y: 0.007638889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f347ff66876964aa5fe77b9eda8dc2
+      internalID: 2020462106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_10
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 364
+        width: 496
+        height: 396
+      alignment: 9
+      pivot: {x: 0.47580644, y: 0.013383838}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee14aee3d034ab438b6e63e8112d436
+      internalID: 1000928771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_11
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 396
+        width: 464
+        height: 364
+      alignment: 9
+      pivot: {x: 0.47198275, y: 0.009065934}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0159b48b2a99e1d4fa8562ab822e4ae3
+      internalID: 445699721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 456
+        height: 356
+      alignment: 9
+      pivot: {x: 0.46929824, y: 0.020505618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40f562d6494f5c74c93cf41e3d7413ef
+      internalID: -1905132961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_13
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 20
+        width: 452
+        height: 340
+      alignment: 9
+      pivot: {x: 0.4579646, y: 0.015588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae44f9f181889834c9edf304ab04bf06
+      internalID: 583645932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_14
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 28
+        width: 440
+        height: 332
+      alignment: 9
+      pivot: {x: 0.4431818, y: 0.021987952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab61ab9bac6d7cc40a3edf29970ff1af
+      internalID: -583909663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_15
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 16
+        width: 428
+        height: 344
+      alignment: 9
+      pivot: {x: 0.44392523, y: 0.024127906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe6231edcb1e7441ba0452df20a483f
+      internalID: -1105107519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_16
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 400
+        width: 436
+        height: 360
+      alignment: 9
+      pivot: {x: 0.44954127, y: 0.0175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 716e9b087aaf79b48814878becd6c7e0
+      internalID: 1770713802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_17
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 372
+        width: 456
+        height: 388
+      alignment: 9
+      pivot: {x: 0.46929824, y: 0.008505154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0d7fafa62178141a95ac9cd54ddfd6
+      internalID: 872014549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_18
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 816
+        width: 468
+        height: 432
+      alignment: 9
+      pivot: {x: 0.51495725, y: 0.007638889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93adf9a0f86033f4680ab74f07819900
+      internalID: 1851732324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_19
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 780
+        width: 440
+        height: 468
+      alignment: 9
+      pivot: {x: 0.5977273, y: 0.007051282}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17cdc4141227b0e41a1e8dbf6083e418
+      internalID: 752145135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_20
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 764
+        width: 424
+        height: 484
+      alignment: 9
+      pivot: {x: 0.6580189, y: 0.008884298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54001c8cf556821498aa213a916748b5
+      internalID: 970290586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_21
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1260
+        width: 420
+        height: 508
+      alignment: 9
+      pivot: {x: 0.63809526, y: 0.012401575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0db2154545996447bed0138e84fc7d0
+      internalID: 2050064639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1252
+        width: 416
+        height: 516
+      alignment: 9
+      pivot: {x: 0.62259614, y: 0.010271318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5614fdfe62379f54299a403c803f2cdf
+      internalID: 207866557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chain.groundHook_23
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1252
+        width: 412
+        height: 516
+      alignment: 9
+      pivot: {x: 0.60679615, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 930d5944c3cfc874fb681f81957d3324
+      internalID: -427335893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 46c4a586c946f4c49aeccefa1b8a6c7c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chain.groundHook_00: -633930811
+      chain.groundHook_01: 594709436
+      chain.groundHook_02: -245677767
+      chain.groundHook_03: 1337143056
+      chain.groundHook_04: 1419523861
+      chain.groundHook_05: -2037922287
+      chain.groundHook_06: 669662111
+      chain.groundHook_07: 1857504997
+      chain.groundHook_08: 1564303840
+      chain.groundHook_09: 2020462106
+      chain.groundHook_10: 1000928771
+      chain.groundHook_11: 445699721
+      chain.groundHook_12: -1905132961
+      chain.groundHook_13: 583645932
+      chain.groundHook_14: -583909663
+      chain.groundHook_15: -1105107519
+      chain.groundHook_16: 1770713802
+      chain.groundHook_17: 872014549
+      chain.groundHook_18: 1851732324
+      chain.groundHook_19: 752145135
+      chain.groundHook_20: 970290586
+      chain.groundHook_21: 2050064639
+      chain.groundHook_22: 207866557
+      chain.groundHook_23: -427335893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
