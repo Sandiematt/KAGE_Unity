@@ -67,6 +67,23 @@ namespace Kage.CombatLab.Editor
             Assert.IsTrue(SpriteClips.IsAttack("cleaver.slam"));
         }
 
+        /// <summary>"Idle@storm" is no attack and no clip of its own: it stands in for Idle while he is in that stance.</summary>
+        [Test]
+        public void AStanceClip_StandsInForThePlainOne()
+        {
+            Assert.IsFalse(SpriteClips.IsAttack("Idle@storm"));
+            Assert.AreEqual(("Idle", "storm"), (SpriteClips.Base("Idle@storm"), SpriteClips.Stance("Idle@storm")));
+            Assert.AreEqual("Idle", SpriteClips.Base("Idle"));
+            Assert.IsNull(SpriteClips.Stance("Idle"));
+
+            var library = Set(false, "Kneel", "Walk@storm");
+            library.clips.Last().loop = true;
+            CollectionAssert.IsEmpty(SpriteClips.Problems(library));
+            library.clips.Last().loop = false;
+            CollectionAssert.AreEqual(new[] { "Walk@storm must loop" }, SpriteClips.Problems(library));
+            CollectionAssert.AreEqual(new[] { "Roll@storm is a stance of no clip" }, SpriteClips.Problems(Set(false, "Roll@storm")));
+        }
+
         [Test]
         public void TheRenderer_KeepsTheSameLists()
         {

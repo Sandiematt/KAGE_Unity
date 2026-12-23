@@ -15,6 +15,41 @@ namespace Kage.CombatLab
         /// <summary>The slices, named clip_00 and up. Borrowed clips' slices are the lender's own sprites, on its sheets.</summary>
         public Sprite[] sprites;
 
+        [NonSerialized] Dictionary<string, SpriteFighterSet> _stances;
+        /// <summary>The set this one is a stance of (<see cref="InStance"/>); itself for a set of its own.</summary>
+        [NonSerialized] SpriteFighterSet _whole;
+        public SpriteFighterSet Whole => _whole ? _whole : this;
+        /// <summary>The stance it shows; null for the plain set.</summary>
+        public string Stance { get; private set; }
+
+        /// <summary>
+        /// The same sheets with the clips of a stance in place of the plain ones: "Idle@storm" answers to Idle. A set without such clips stays
+        /// as it is, and so does any clip that has no version for the stance.
+        /// </summary>
+        public SpriteFighterSet InStance(string stance)
+        {
+            if (_whole) return Whole.InStance(stance);
+            if (string.IsNullOrEmpty(stance)) return this;
+            Load();
+            _stances ??= new Dictionary<string, SpriteFighterSet>();
+            if (_stances.TryGetValue(stance, out var found) && found) return found;
+            var clips = new Dictionary<string, SpriteClip>(_clips);
+            foreach (var clip in _library.clips)
+                if (SpriteClips.Stance(clip.id) == stance) clips[SpriteClips.Base(clip.id)] = clip;
+            found = CreateInstance<SpriteFighterSet>();
+            found.name = name + "@" + stance;
+            found.hideFlags = HideFlags.HideAndDontSave;
+            found.timing = timing;
+            found.lender = lender;
+            found.sprites = sprites;
+            found._whole = this;
+            found.Stance = stance;
+            found._library = _library;
+            found._clips = clips;
+            found._moves = _moves;
+            return _stances[stance] = found;
+        }
+
         [NonSerialized] SpriteManifest _library;
         [NonSerialized] Dictionary<string, SpriteClip> _clips, _moves;
         [NonSerialized] internal readonly HashSet<Texture2D> Sheets = new();
@@ -54,6 +89,12 @@ namespace Kage.CombatLab
         /// <summary>Drop all parsed references before rebuilding or unloading the sheets.</summary>
         public void Forget()
         {
+            if (_stances != null)
+            {
+                foreach (var stance in _stances.Values)
+                    if (stance) { if (Application.isPlaying) Destroy(stance); else DestroyImmediate(stance); }
+                _stances = null;
+            }
             _library = null;
             _clips = _moves = null;
             Sheets.Clear();

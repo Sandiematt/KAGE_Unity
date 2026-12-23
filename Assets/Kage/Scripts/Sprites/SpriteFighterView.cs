@@ -36,7 +36,7 @@ namespace Kage.CombatLab
             if (_drawing != set)
             {
                 _drawing = set;
-                StageSprites.KeepWhileDrawn(body, set);
+                StageSprites.KeepWhileDrawn(body, set.Whole);
             }
             body.sprite = clip.sprites[clip.At(exposure)];
             transform.position = feet;

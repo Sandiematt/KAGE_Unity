@@ -64,10 +64,10 @@ CLIPS = {
                                 blade=[10,4,4,4,2,2,104,170,-20,-24,-24,2,22], slide=[-8,-18,-18,-18,18,18,22,0,16,16,16,4,0], kind='thrust', strikes=[4,8], cancel=11),
     # A turn on the leading foot, and the brush goes round at the ankles.
     'kuroe.sumiBarai': dict(source=LOW, frames=[8,13,13,13,13,16,32,34,34,40,46,46,61],
-                            blade=[30,196,196,196,196,186,-19,-21,-21,-8,4,4,24], slide=[0,0,0,0,0,0,20,20,20,8,2,0,0], kind='low', strikes=[6], cancel=10),
+                            blade=[30,-16,-16,-16,-16,-6,-19,-21,-21,-8,4,4,24], weapon_yaw=[0,180,180,180,180,172,0,0,0,0,0,0,0], slide=[0,0,0,0,0,0,20,20,20,8,2,0,0], kind='low', strikes=[6], cancel=10),
     # Coiled away from him, then one full turn on the spot with the staff level.
-    'kuroe.bokuseki': dict(moves=['kuroe.wheel'], source=AXE+'melee attack 360 high', frames=[9,14,17,17,20,26,30,32,35,41,47,55,65], blade=[110,176,180,180,180,180,4,0,-6,180,186,110,24],
-                           head_yaw=[2,87,130,130,182,257,347,358,362,362,362,362,362], weapon_yaw=[-32,-12,10,10,34,76,-15,12,84,6,25,22,-10], kind='spin', strikes=[6], cancel=10),
+    'kuroe.bokuseki': dict(moves=['kuroe.wheel'], source=AXE+'melee attack 360 high', frames=[9,14,17,17,20,26,30,32,35,41,47,55,65], blade=[70,4,0,0,0,0,4,0,-6,0,-6,70,24],
+                           head_yaw=[2,87,130,130,182,257,347,358,362,362,362,362,362], weapon_yaw=[148,168,190,190,214,256,345,372,444,546,565,592,710], kind='spin', strikes=[6], cancel=10),
     # The brush raised to the sky, held, and slammed on the deck.
     'kuroe.thunderRedaction': dict(source=MAGIC+'2H Magic Area Attack 01', frames=[19,25,29,33,33,33,33,37,41,43,43,53,61,69], blade=[50,84,94,95,95,95,95,60,-24,-28,-28,-14,10,24],
                                    ground=['foot']*7+['body']*5+['foot']*2, kind='slash', strikes=[8], cancel=12),
@@ -82,8 +82,8 @@ CLIPS = {
                              blade=[80,110,150,120,120,-2,-26,-26,-26,-12,10,24], ground='body', kind='slash', strikes=[5], cancel=9),
     # Down across him, the brush trailed low behind her, and up again.
     'kuroe.sumiNidan': dict(moves=['kuroe.sumiNidan.storm'], source=[(0,GREAT+'slash (2)',8),(20,GREAT+'slash (2)',28),(24,GREAT+'slash (4)',17),(40,GREAT+'slash (4)',33),(62,GREAT+'slash (4)',55)],
-                            frames=[0,8,8,8,13,18,20,26,26,30,33,33,42,42,58], blade=[40,130,130,130,136,0,-26,200,200,10,60,60,70,70,24], kind='slash', strikes=[5,9], cancel=12),
-    'kuroe.censurePunish': dict(moves=['kuroe.strike'], source=AXE+'melee attack horizontal', frames=[10,16,16,28,30,30,52,58,64], blade=[120,170,170,6,-10,-10,-6,12,22], kind='slash', strikes=[3], cancel=6),
+                            frames=[0,8,8,8,13,18,20,26,26,30,33,33,42,42,58], blade=[40,130,130,130,136,0,-26,-20,-20,10,60,60,70,70,24], weapon_yaw=[0,0,0,0,0,0,0,180,180,0,0,0,0,0,0], kind='slash', strikes=[5,9], cancel=12),
+    'kuroe.censurePunish': dict(moves=['kuroe.strike'], source=AXE+'melee attack horizontal', frames=[10,16,16,28,30,30,52,58,64], blade=[60,10,10,6,-10,-10,-6,12,22], weapon_yaw=[180,180,180,0,0,0,0,0,0], kind='slash', strikes=[3], cancel=6),
     # Her counter stance: the staff planted upright and a palm held out.
     'kuroe.censure': dict(source=GREAT+'idle (4)', frames=[1,28,42,42,50,50,58,58,96,111], blade=[24,70,90,90,90,90,90,90,56,24], kind='none', strikes=[2], hands='right', settle=True,
                           stance_yaw=46, point=dict(RightArm=(-128,.85),RightForeArm=(-96,.85),LeftArm=(-14,.9),LeftForeArm=(34,.9)), palm=True, weapon_yaw=0, cancel=8),

@@ -1,9 +1,9 @@
 """Render one fighter's combat strips with Blender 5.2.
 
-blender -b --factory-startup --python-exit-code 1 -P render.py -- [--character Kage] [--draft | --measure] [Clip ...]
+blender -b --factory-startup --python-exit-code 1 -P render.py -- [--character Kage] [--draft | --tween | --measure] [Clip ...]
 
 No clip names renders all of them. --draft halves the resolution and
-draws the exposures only, for pose checks. --measure draws nothing: it prints how far the hips, chest and
+draws the exposures only, for pose checks. --tween halves it too, with every drawing between them. --measure draws nothing: it prints how far the hips, chest and
 head turn toward the camera, in the source and in the finished pose.
 KAGE_OUT overrides the output folder (default <project>/Temp/<out of the character>).
 """
@@ -22,6 +22,7 @@ sys.dont_write_bytecode = True
 import look
 import characters
 import contract
+import played
 import stance
 
 source = Path("D:/SETUP's/kage_2")
@@ -34,6 +35,7 @@ out = Path(os.environ.get('KAGE_OUT') or here.parents[1] / 'Temp' / who['out'])
 out.mkdir(parents=True, exist_ok=True)
 measure = '--measure' in args
 draft = '--draft' in args or measure
+half = draft or '--tween' in args
 wanted = [a for a in args if not a.startswith('--')] or list(CLIPS)
 unknown = [k for k in wanted if k not in CLIPS]
 assert not unknown, f'Unknown clips {unknown}'
@@ -88,9 +90,9 @@ sun.rotation_euler = (-sun.location).to_track_quat('-Z','Y').to_euler()
 sun.data.energy = 3.5
 sun.data.use_shadow = False
 s.render.engine = 'BLENDER_EEVEE'
-s.eevee.taa_render_samples = 8 if draft else 20
+s.eevee.taa_render_samples = 8 if half else 20
 s.render.resolution_x = s.render.resolution_y = round(CELL*CANVAS)
-s.render.resolution_percentage = 50 if draft else 100
+s.render.resolution_percentage = 50 if half else 100
 s.render.film_transparent = True
 s.render.image_settings.color_mode = 'RGBA'
 s.view_settings.view_transform = 'Standard'
@@ -414,17 +416,16 @@ def hips_forward(spec, donor, frame):
     return -(Matrix.Rotation(math.radians(turned(spec,frame)),3,'Z') @ root).y*UNIT
 
 
-def paces(key, count, fps):
+def paces(key, count, stride):
     """Drawings for each exposure of a clip the game stretches, or None to spread them evenly.
 
-    played.json holds how long each exposure of a sub-boss's clip stays on screen, in fight frames, at the slowest a move
-    plays it. SubBossDrawingRateTests writes it. A long recovery gets the drawings it needs to move at his rate too.
+    played.json holds a sub-boss's moves and steps. A long recovery gets the drawings it needs to run at his rate too.
     """
-    stays = PLAYED.get(who['id'],{}).get(key)
-    if draft or not stays or drawing_rate(key,CLIPS[key]) is None:
+    him = PLAYED.get(who['id'])
+    if draft or not him or drawing_rate(key,CLIPS[key]) is None:
         return None
-    assert len(stays)==count, (key,'has other exposures than played.json: write it again (SubBossDrawingRateTests)')
-    return [max(1,math.ceil(f*who['rate']/60-.02)) for f in stays]
+    stays = played.stays(him,key,count,CLIPS[key].get('strikes',[]),CLIPS[key].get('moves',()),stride*1.9/2.98)
+    return stays and played.spread(stays,who['rate']/60)
 
 
 def creeping(frames, strikes, loop):
@@ -453,6 +454,11 @@ def creeping(frames, strikes, loop):
                 times[i:j+1] = [a-into*(1-n/held) for n in range(held+1)]
         i = j+1
     return times
+
+
+def near(angle, other):
+    """An angle, a whole turn on where that is the shorter way: a weapon that has gone right round settles without unwinding."""
+    return angle+360*round((other-angle)/360) if who.get('creep') else angle
 
 
 def limb_point(limb):
@@ -649,7 +655,7 @@ for key in wanted:
     source_at = creeping(frames,strikes,loop)
     clip_time = curve(source_at, frames[0]+(0 if swings else len(span)) if loop else None)
     aims, off_aims = (curve(b, b[0] if loop else None) if b else lambda u: 0 for b in (blade,off_blade))
-    pace = paces(key,count,fps)
+    pace = paces(key,count,-stride.y*UNIT if loop else 0)
     starts = [0,*accumulate(pace)] if pace else None
     total = starts[-1] if pace else math.ceil(count*rate/fps)
     times = [k+j/n for k,n in enumerate(pace) for j in range(n)] if pace else [n*count/total for n in range(total)]
@@ -684,7 +690,7 @@ for key in wanted:
                 body_pose = blend(shaped(spec,taken(spec,donor,a),a),rested[0],t)
                 costume.tween = states[a],rested[1],t
                 high_rule = 'foot'
-                aim, off_aim = (b[k]+(r-b[k])*t if b else 0 for b,r in ((blade,rested[2]),(off_blade,rested[3])))
+                aim, off_aim = (b[k]+(near(r,b[k])-b[k])*t if b else 0 for b,r in ((blade,rested[2]),(off_blade,rested[3])))
             elif len(mark)==3:
                 yaw = turned(spec,a)
                 yaw += (turned(spec,b)-yaw)*t
@@ -704,7 +710,7 @@ for key in wanted:
                 bpy.ops.render.render(write_still=True)
                 print('SHOT',key,n,mark,flush=True)
             images.append(data)
-            if key == 'Idle' and n == 0 and not draft:
+            if key == 'Idle' and n == 0 and not half:
                 # Native close-up for inspecting the ink bevels.
                 cam.data.ortho_scale, cam.location.y, rise = who['portrait']
                 cam.location.z = costume.eye.z + rise

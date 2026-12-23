@@ -1,0 +1,245 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Kage.CombatLab;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// A sub-boss is drawn 45 times a second in every clip, as the game plays it (the owner's rule, 2026-12-23). A clip's own rate is not enough: a move
+    /// stretches its clip to its own frames (<see cref="SpriteClip.Exposure"/>), most of all in the recovery. So each move is played through
+    /// at the slowest speed he has, and every exposure of its clip needs the drawings for the time it is on show. The renderer works out the same times
+    /// from the moves in Tools/kage_combat/played.json, which <see cref="Write_WhatTheRendererReads"/> writes.
+    /// </summary>
+    public class SubBossDrawingRateTests
+    {
+        public const float Rate = 45f;
+        const string Played = "Tools/kage_combat/played.json";
+        static readonly string[] Ids = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
+
+        /// <summary>A sub-boss alone with Kage on an empty floor, without a clock of its own.</summary>
+        sealed class Ring : System.IDisposable
+        {
+            public readonly Fighter him;
+            readonly FightLoop _loop;
+            readonly GameObject _root = new("Drawing rate");
+            readonly SimulationMode2D _mode = Physics2D.simulationMode;
+
+            public Ring(string id)
+            {
+                var b = new FightBuilder(_root.transform, 45, manualClock: true);
+                b.Context.SpriteFighters = true;
+                b.AddGround();
+                var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new ScriptedInput());
+                him = b.Spawn(CharacterCatalog.Get(id), 1, new ScriptedInput());
+                b.Build().Begin();
+                _loop = b.Loop;
+                kage.ResetForRound(-6f, 1f);
+                Place();
+            }
+
+            void Place() { him.ResetForRound(5f, -1f); him.BeginFight(); _loop.StepHeadless(); }
+
+            /// <summary>Metres a frame once he is under way, the slower of forward and back.</summary>
+            public float Pace(FState state, bool back)
+            {
+                Place();
+                him.input = new ScriptedInput().Add(90, fwd: back ? -1 : 1);
+                float last = him.Pos.x, pace = 0f;
+                for (int i = 0; i < 80; i++)
+                {
+                    _loop.StepHeadless();
+                    if (him.state == state) pace = Mathf.Max(pace, Mathf.Abs(him.Pos.x - last));
+                    last = him.Pos.x;
+                }
+                him.input = new ScriptedInput();
+                return pace;
+            }
+
+            public void Dispose()
+            {
+                Object.DestroyImmediate(_root);
+                GameFeel.ManualClock = null;
+                Physics2D.simulationMode = _mode;
+            }
+        }
+
+        /// <summary>Everything he can start, in any phase, with what follows from it.</summary>
+        static List<MoveDef> Moves(Fighter him)
+        {
+            var moves = him.moves.All.Concat(him.Character.abilities.Select(id => AbilityCatalog.Get(id).move)).Concat(him.Phases.Boss.phases.Select(p => p.enterMove))
+                .Where(m => m != null).ToList();
+            for (int phase = 0; phase < him.Phases.Count; phase++)
+            {
+                him.Phases.JumpTo(phase);
+                moves.AddRange(moves.Select(m => m.variantFor?.Invoke(him)).Where(m => m != null).ToList());
+            }
+            for (int i = 0; i < moves.Count; i++)
+                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer, moves[i].braceAnswer, moves[i].whiff, moves[i].then })
+                    if (next != null && !moves.Contains(next)) moves.Add(next);
+            return moves.Distinct().ToList();
+        }
+
+        /// <summary>How fast his moves play in the phase that plays them slowest.</summary>
+        static float Slowest(Fighter him)
+        {
+            float speed = Enumerable.Range(0, him.Phases.Count).Min(i => { him.Phases.JumpTo(i); return him.PlaybackRate; });
+            him.Phases.JumpTo(0);
+            return speed;
+        }
+
+        /// <summary>Metres a frame, the slower of forward and back.</summary>
+        static float Pace(Ring ring, FState state) => new[] { ring.Pace(state, false), ring.Pace(state, true) }.Where(p => p > .001f).DefaultIfEmpty(0f).Min();
+
+        /// <summary>For every clip a move or his steps play: the fight frames each exposure stays on show, at the slowest any of them plays it.</summary>
+        static Dictionary<string, float[]> Stays(Ring ring)
+        {
+            var him = ring.him;
+            var set = him.Sprites.Set;
+            var found = new Dictionary<string, float[]>();
+            float[] Of(SpriteClip clip) => found.TryGetValue(clip.id, out var stay) ? stay : found[clip.id] = new float[clip.frameCount];
+
+            var moves = Moves(him);
+            float speed = Slowest(him);
+            foreach (var move in moves)
+            {
+                bool rise = move == him.moves.getUp || move == him.moves.getUpFront;
+                var clips = rise ? set.Clips.Values.Where(c => SpriteClips.Base(c.id) == SpriteClips.GetUp).ToList()
+                    : move == him.moves.roll ? set.Clips.Values.Where(c => SpriteClips.Base(c.id) == "Roll").ToList()
+                    : new List<SpriteClip> { set.ForMove(move.id) };
+                foreach (var clip in clips.Where(c => c != null))
+                {
+                    const float Step = .05f;
+                    var stay = new float[clip.frameCount];
+                    for (float t = Step / 2; t < move.total; t += Step)
+                        stay[(int)(rise ? t / move.total * (clip.frameCount - .01f) : clip.Exposure(move, t))] += Step / speed;
+                    var most = Of(clip);
+                    for (int i = 0; i < stay.Length; i++) most[i] = Mathf.Max(most[i], stay[i]);
+                }
+            }
+            foreach (var (id, state) in new[] { (SpriteClips.Walk, FState.Walk), (SpriteClips.Run, FState.Run) })
+            {
+                float pace = Pace(ring, state);
+                if (pace <= 0f) continue;
+                foreach (var clip in set.Clips.Values.Where(c => SpriteClips.Base(c.id) == id))
+                {
+                    var stay = Of(clip);
+                    for (int i = 0; i < stay.Length; i++) stay[i] = clip.stride * him.Sprites.Scale / clip.frameCount / pace;
+                }
+            }
+            return found;
+        }
+
+        /// <summary>
+        /// How a clip runs as played: its drawings a second over the whole of it, the slowest exposure, and the longest one picture stays, in seconds.
+        /// </summary>
+        static (float whole, float slowest, int at, float still) Measure(SpriteClip clip, float[] stays)
+        {
+            float slowest = float.MaxValue, still = 0f, run = 0f, all = 0f;
+            int at = 0, last = -1;
+            for (int k = 0; k < clip.frameCount; k++)
+            {
+                // a clip played by the clock lasts as long as it says; one a move plays lasts as long as that
+                float seconds = stays != null ? stays[k] / 60f : 1f / clip.fps;
+                if (seconds <= .0001f) continue;
+                int from = clip.Slot(k), to = k + 1 < clip.frameCount ? clip.Slot(k + 1) : clip.drawings.Length;
+                float rate = (to - from) / seconds;
+                all += seconds;
+                if (rate < slowest) { slowest = rate; at = k; }
+                for (int i = from; i < to; i++)
+                {
+                    run = clip.drawings[i] == last ? run + 1f / rate : 1f / rate;
+                    last = clip.drawings[i];
+                    still = Mathf.Max(still, run);
+                }
+            }
+            return (clip.drawings.Length / all, slowest, at, still);
+        }
+
+        static List<string> Report(string id, out List<string> slow)
+        {
+            var lines = new List<string>();
+            slow = new List<string>();
+            using var ring = new Ring(id);
+            var stays = Stays(ring);
+            foreach (var clip in ring.him.Sprites.Set.Clips.Values)
+            {
+                stays.TryGetValue(clip.id, out var stay);
+                var (whole, slowest, at, still) = Measure(clip, stay);
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0,-28} {1,5:0.0} drawings a second as played, at least {2,5:0.0} (exposure {3} of {4}), one picture up to {5:0.000} s, {6} pictures",
+                    clip.id, whole, slowest, at, clip.frameCount, still, clip.images.Length));
+                // at 45 a second on a screen of 60 frames a drawing stays for one frame or for two, and never for three
+                if (whole < Rate * .99f) slow.Add($"{clip.id}: {whole:0.0} drawings a second");
+                if (slowest < 60f / 2.1f) slow.Add($"{clip.id}: {slowest:0.0} drawings a second at exposure {at}");
+            }
+            return lines;
+        }
+
+        [TestCaseSource(nameof(Ids))]
+        public void EveryClip_IsDrawn45TimesASecond_AsTheGamePlaysIt(string id)
+        {
+            var lines = Report(id, out var slow);
+            Debug.Log($"[Drawing rate] {id}\n" + string.Join("\n", lines));
+            CollectionAssert.IsEmpty(slow, $"{id}: write {Played} again (Write_WhatTheRendererReads), then render and pack these clips");
+        }
+
+        [Test]
+        public void ASlowRecovery_GetsTheDrawingsOfItsOwnExposures()
+        {
+            var clip = new SpriteClip { frameCount = 3, fps = 15, strikes = new[] { 1 }, drawings = new[] { 0, 1, 2, 3, 4, 5, 6, 7 }, starts = new[] { 0, 2, 3, 8 } };
+            Assert.AreEqual(new[] { 0, 1, 2, 3, 5, 7 }, new[] { 0f, .5f, 1f, 2f, 2.4f, 2.99f }.Select(clip.Slot).ToArray());
+            clip.starts = null;
+            Assert.AreEqual(new[] { 0, 2, 5, 7 }, new[] { 0f, 1f, 2f, 2.99f }.Select(clip.Slot).ToArray(), "spread evenly without them");
+        }
+
+        /// <summary>
+        /// Before a fight he stands on the "Prepare for battle" screen and shows nothing but his idle. It used to run a slow source through in half a
+        /// second, so his weapon swung 15 cm twice a second. He breathes: slowly, a few centimetres, his feet where they are.
+        /// </summary>
+        [TestCaseSource(nameof(Ids))]
+        public void HisIdle_OnlyBreathes(string id)
+        {
+            using var ring = new Ring(id);
+            foreach (var clip in ring.him.Sprites.Set.Clips.Values.Where(c => SpriteClips.Base(c.id) == SpriteClips.Idle))
+            {
+                float seconds = clip.frameCount / (float)clip.fps, step = seconds / clip.drawings.Length;
+                Assert.GreaterOrEqual(seconds, 2f, clip.id + ": one breath");
+                Vector2 At(System.Func<SpriteDrawing, float[]> point, int i) => SpriteFighterView.Anchor(clip, point(clip.images[clip.drawings[i % clip.drawings.Length]]), default, 1f, ring.him.Sprites.Scale);
+                foreach (var (name, point, most) in new (string, System.Func<SpriteDrawing, float[]>, float)[]
+                    { ("the weapon's point", d => d.Blade_Tip, .06f), ("his grip", d => d.Blade_Hilt, .05f), ("his hips", d => d.pivot, .02f) })
+                {
+                    var spots = Enumerable.Range(0, clip.drawings.Length + 1).Select(i => At(point, i)).ToList();
+                    float wide = spots.Max(p => p.x) - spots.Min(p => p.x), high = spots.Max(p => p.y) - spots.Min(p => p.y);
+                    float quickest = spots.Zip(spots.Skip(1), (p, q) => Vector2.Distance(p, q)).Max() / step;
+                    Debug.Log($"[Idle] {id} {clip.id}, {name}: {100 * wide:0.0} by {100 * high:0.0} cm, at most {100 * quickest:0} cm a second");
+                    Assert.Less(Mathf.Max(wide, high), most, $"{clip.id}: {name} sways");
+                    Assert.Less(quickest, .15f, $"{clip.id}: {name} jerks (metres a second)");
+                }
+                Assert.IsTrue(clip.travel.All(t => Mathf.Abs(t) < .001f), clip.id + ": his feet stay where they are");
+            }
+        }
+
+        [Test, Explicit("Writes Tools/kage_combat/played.json, which render.py reads. Run it after a move's frames or a sub-boss's speed changed.")]
+        public void Write_WhatTheRendererReads()
+        {
+            static string F(float x) => x.ToString("0.#####", CultureInfo.InvariantCulture);
+            var sets = new List<string>();
+            foreach (string id in Ids)
+            {
+                using var ring = new Ring(id);
+                var him = ring.him;
+                float walk = Pace(ring, FState.Walk), run = Pace(ring, FState.Run);
+                float speed = Slowest(him);
+                // the two rises share a clip: the longer one counts
+                var moves = Moves(him).GroupBy(m => m == him.moves.roll ? "Roll" : m == him.moves.getUp || m == him.moves.getUpFront ? SpriteClips.GetUp : m.id)
+                    .OrderBy(g => g.Key, System.StringComparer.Ordinal).Select(g => (id: g.Key, move: g.OrderByDescending(m => m.total).First()))
+                    .Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
+                sets.Add($" \"{him.Sprites.Set.Library.id}\": {{\n  \"speed\": {F(speed)}, \"walk\": {F(walk)}, \"run\": {F(run)},\n  \"moves\": {{\n{string.Join(",\n", moves)}\n  }}\n }}");
+            }
+            File.WriteAllText(Played, "{\n" + string.Join(",\n", sets) + "\n}\n");
+        }
+    }
+}
