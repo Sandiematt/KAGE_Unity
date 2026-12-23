@@ -166,6 +166,8 @@ He answers what Kage does. A rush sets the brace (`shidenBrace`), and running on
 - **Phase 1, Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`, `shiden.yieldingPoint`, `shiden.gateSplitter`. The drill, one line at a time. A string goes on only after a blow that landed.
 - **Phase 2, Hold the Line (50 %, aggressive)**: Yielding Point goes: he gives no more ground. `vanguardGuard`, `shiden.raijinLance`, `shiden.stormFurrow` and `shiden.forkedBolt` come (`LieutenantGust` wind). His strings run on through a guard and change height.
 
+Both waves start at the drawn point, 2.3 to 2.4 m ahead of him, and fly away from him. A Kage inside the point sees one start behind him, and it can't hit him. They are for a Kage who keeps his distance.
+
 | Ability | Martial origin | Live | Total | Notes |
 |---|---|---|---|---|
 | `vanguardBreak` | Overhead | f40–44 overhead | 85 | Armour f0–40. The shock bursts with it, round the point |
@@ -264,6 +266,6 @@ Each kit's abilities string into follow-ups through `AbilityDef.chain`. The AI t
 | Boss | Strings |
 |---|---|
 | Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Quill Reversal / Thunder Redaction (P2) / Sumi Barai · Quill Reversal → Margin Stroke (P1) / Bokuseki / Sumi Nidan · Margin Stroke → Bokuseki / Sumi Barai · Ink Undertow → Crossed Seal / Quill Reversal · Thunder Redaction → Crossed Seal / Bokuseki · Crossed Seal → Quill Reversal / Sumi Barai |
-| Garan | Gedan combo → Shiko Stomp / Tsuppari · Tsuppari → Clinch (into a guard) / Storm Fist · Shiko Stomp → Broken Palm (P2) / Storm Fist · Storm Fist → Charge (P2) / Gedan combo · Broken Palm → Charge / Tsuppari |
-| Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Kasumi Mai / Rain Gust · Kocho → Kasumi Mai / Lightning Cut |
+| Garan | Gedan combo → Hammer Drop / Shiko Stomp / Tsuppari · Hammer Drop → Clinch / Gate Lift / Gedan combo · Gate Lift → Iron Reap (P2) / Shiko Stomp / Tsuppari · Iron Reap → Broken Palm / Fault Steps · Tsuppari → Clinch / Storm Fist · Shiko Stomp → Broken Palm (P2) / Storm Fist · Storm Fist → Fault Steps (P2) / Charge (P2) / Gedan combo · Fault Steps → Charge / Hammer Drop · Broken Palm → Charge / Tsuppari |
+| Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step (P2) · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Rain Scissors / Kasumi Mai / Rain Gust · Rain Scissors → Parting Fan / Kasumi Mai · Kocho → Parting Fan / Kasumi Mai / Lightning Cut · Parting Fan → Rain Lift / Rain Gust / Lightning Cut · Rain Lift → Thunder Fold (P2) / Rain Gust · Thunder Fold → Parting Fan / Inazuma Step |
 | Shiden | Maki-Otoshi → Suriage / Vanguard Break · Suriage → Storm Furrow (P2) / Raijin Arc (P2) / Charging Thrust / Maki-Otoshi · Storm Furrow → Gate Splitter / Charging Thrust · Vanguard Break → Maki-Otoshi / Raijin Arc (P2) · Raijin Arc → Charging Thrust / Maki-Otoshi · Charging Thrust → Yielding Point (P1) / Suriage / Maki-Otoshi · Yielding Point → Gate Splitter / Maki-Otoshi / Charging Thrust · Gate Splitter → Forked Bolt (P2) / Suriage · Forked Bolt → Gate Splitter / Raijin Arc |

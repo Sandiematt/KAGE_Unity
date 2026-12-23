@@ -4,6 +4,19 @@ For the owner, for the first playtest of the redrawn Act I (SAN-168). Pictures o
 
 Nobody has played this version yet. It was checked with automatic fights and with pictures, not in Play mode. How hard it is and how it feels are for you to judge.
 
+## Only you can check these
+
+Automatic fights and pictures can't show them. Tick them off as you play.
+
+- [ ] Do the blows feel fair and easy to read at full speed?
+- [ ] Do hits have weight? The picture freezes for a moment on a hit, and slows down on the last one.
+- [ ] Is the first wait before a stage short enough? The ink stroke covers it. It is longest for the first stage you open.
+- [ ] Does the game stay smooth on road 4, with four foes at once?
+- [ ] Pause in the middle of an attack, then go on. Retry a fight. Leave to the map and pick another stage. Does everyone still look right?
+- [ ] After each of the four sub-bosses: does he sink onto his knee and talk?
+- [ ] After a win: does Kage put his sword away and stand still? That is new.
+- [ ] Does Raikon, drawn the old way, fit beside the new Kage?
+
 ## Opening it
 
 1. In Unity Hub choose **Add > Add project from disk** and pick
@@ -21,7 +34,10 @@ Nobody has played this version yet. It was checked with automatic fights and wit
 - **Every foe except Raikon** has a new look and new attacks of his own. His blow should land where you see the weapon.
 - **The four sub-bosses have no special effects.** Dangerous ground shows a plain red mark, and their projectiles are plain discs. New effects come later.
 - **Menus, portraits and the Armory** still show the old drawings. Armour and hairstyles still work, but don't show on the new Kage.
+- **When Kage wins** he flicks his blade clean, slides it into the scabbard and stands still. It is an animation he already had. With empty hands he raises his fists once and lets them sink.
 - **Raikon and everyone who belongs to Act II** are as they were. Act I's foes look new on Act II's roads too.
+
+Two things you may notice on the roads. The **Shieldbearer** waits a lot: if you stand still, he can hold his shield up for ten seconds. He did that in the old game too, but he now attacks a waiting Kage less often. The **Chainthrower** likes his distance: walk at him and he backs up until he stands against the wall. He keeps attacking from there.
 
 Questions to keep in mind: does a hit ever feel unfair, because the weapon didn't touch you? Can you see each attack coming? Does any animation look stiff, or like the wrong action?
 
@@ -76,9 +92,20 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 **Weak spots:** as the Ironclad gets up, the hammer crosses his face. His rising blow is one-handed. A standing guard stops all his ordinary blows. In most of the Husk's blows the fist is drawn fully out a few frames before it hurts, and with its arms up the shoulder plate looks like a round disc.
 
 ### Shiden, the Last Lieutenant
-**New:** his look (laced plates, a horned helmet, a long cross-bladed spear) and all his moves. He stands where only the spear reaches. Run at him and he crouches behind the point: stop, or you run onto it. Get inside the point and the shaft or his boot meets you. In the second half he stops stepping back, his strings go on through your guard, and hammering at him raises a counter-guard: stop when the shaft stands upright.
-**Look at:** he should be the hardest of the four and still fair. Can you see the brace and the upright guard in time? Pressing only the sword button should no longer work.
-**Weak spots:** Centre Line, Gate Lunge and Yielding Point share one thrust; only the ground they cover differs. His back turns to you in the low sweep. His walk and run have fewer drawings than the other sub-bosses'.
+**New:** his look (laced plates, a horned helmet, a long cross-bladed spear) and all his moves.
+
+- **All the time:** he stands where only the spear reaches. Run at him and he crouches behind the point. Stop, or you run onto it. Get past the point and the shaft hits you, or his boot throws you back out.
+- **First half:** one attack at a time. He goes on only when a blow has landed. Sometimes he steps back to pull you in, then thrusts twice as far.
+- **Second half:** he no longer steps back. His attacks run together, go high and low, and don't stop at your guard. He also calls lightning. Hit him and he may raise the spear upright: that is his counter-guard. Hit it from the front and he strikes back hard. Wait until the spear comes down.
+
+**Look at:**
+- He should be the hardest of the four, and still fair.
+- Can you see the crouch in time when you run at him?
+- Can you see the upright spear in time in the second half?
+- Do his long strings ever give you a turn?
+- Pressing only the sword button should no longer work.
+
+**Weak spots:** three of his attacks use the same thrust picture. Only the ground they cover differs. When you stand close, his lightning wave appears behind you and flies off. It can't hurt you there. His back turns to you in the low sweep. His walk and run have fewer drawings than the other sub-bosses'.
 **Swapped:** his guard is an axe guard, because the planned one was a crouch and looked like his brace.
 
 ### Raikon, The Gate Bridge

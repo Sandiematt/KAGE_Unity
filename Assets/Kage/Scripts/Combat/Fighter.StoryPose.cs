@@ -20,6 +20,9 @@ namespace Kage
         readonly Pose _storyTmp = new Pose();
         float _storyT;
 
+        /// <summary>Seconds since the story pose began, its full <see cref="StoryBlendSeconds"/> at once when it was taken instantly. The state's own clock runs from the knock-out.</summary>
+        internal float StorySeconds => _storyT;
+
         /// <summary>The story pose the fighter is held in, or null.</summary>
         public Pose StoryPose => _storyPose;
 

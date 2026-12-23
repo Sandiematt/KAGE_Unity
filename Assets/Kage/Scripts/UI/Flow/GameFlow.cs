@@ -241,6 +241,8 @@ namespace Kage
             wipe.BeginHold();
             try
             {
+                // from the map: the last stage's world is gone, and its sheets were only kept in case it was chosen again
+                if (World == null && Controller.StageId != null) sprites.ReleaseOthers(Controller.StageId, Controller.Save);
                 var reads = sprites.Prefetch(Controller.StageId, Controller.Save);
                 while (reads.MoveNext()) yield return null;
                 while (!wipe.Covered) yield return null;
