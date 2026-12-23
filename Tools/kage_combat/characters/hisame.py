@@ -152,7 +152,7 @@ CLIPS = {
                        off_blade=[58,90,112,112,-6,-22,-20,20,58], off_open=1., off_roll=-22, bend=dict(Spine=[0,0,-6,-6,16,22,18,8,0]), kind='slash', strikes=[4], cancel=7, blow='both'),
     # Down from the air, both fans folded to a point.
     'twin.groundStab': dict(moves=['hisame.dive'], source=SHIELD+'attack', frames=[21,29,33,38,41,45,57,69], blade=[80,110,100,-46,-54,-60,-50,-34], open=[.4,.2,0.,0.,0.,0.,0.,0.], roll=20,
-                            off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['foot']*3+['body']*3+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
+                            off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['body']*6+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
     'twin.lunge': dict(moves=['hisame.tap'], source='Agile/Stabbing', frames=[9,17,21,31,34,49,65], blade=[-20,0,6,2,2,-10,-30], open=0., roll=20,
                        off_blade=[58,80,110,166,170,120,64], off_open=[1.,.8,.6,.4,.4,.7,1.], off_roll=-24, kind='thrust', strikes=[3], cancel=5),
     # She runs at him and drives her knee in, one fan high behind her.

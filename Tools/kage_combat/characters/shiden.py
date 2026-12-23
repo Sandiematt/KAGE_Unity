@@ -179,7 +179,7 @@ CLIPS = {
     # The game gives the height.
     'shiden.skyfall': clip([3,8,8,8,8,14,20,25,29,32,35,40,42,42,42,42,42,46,50,55,60,64,68,72,75], source=[(0,AXE+'idle',1),(8,LEAP,22),(30,LEAP,44),(52,LEAP,66),(75,AXE+'idle',1)],
                            kind='slash', strikes=[11], cancel=20, weapon_yaw=-8, blade={0:46,8:14,14:64,20:106,32:112,35:76,40:-6,42:-9,50:-6,60:20,75:46},
-                           ground=['foot']*11+['body']*7+['foot']*7, slide={0:0,8:-8,14:0,32:-6,35:0,40:9,42:10,50:6,60:0},
+                           ground=['foot']*5+['body']*13+['foot']*7, slide={0:0,8:-8,14:0,32:-6,35:0,40:9,42:10,50:6,60:0},
                            point=dict(RightArm=({35:20,40:-40,42:-50,50:-50},{32:0,35:.4,40:.9,42:.9,50:.5,60:0}),RightForeArm=({35:30,40:-12,42:-16,50:-14},{32:0,35:.4,40:.9,42:.9,50:.5,60:0}))),
     # The butt goes into the deck, he swings himself up over it, and comes down behind the point.
     'shiden.vaultingPoint': clip([2,5,6,6,6,11,15,20,24,27,34,36,36,36,40,45,48,51,54,56,58,60],

@@ -104,9 +104,11 @@ namespace Kage
         {
             RegisterCues();
             AbilityCatalog.Register(Def(StormFistId, StormFist(JsTables.BossAbility(StormFistId), scale), roleWindupBaked: true));
-            AbilityCatalog.Register(Def(TsuppariId, Tsuppari(), roleWindupBaked: true));
+            var tsuppari = Def(TsuppariId, Tsuppari(), roleWindupBaked: true);
+            tsuppari.weight = 1.5f;     // his own art: of eleven bare-handed abilities the one to be sure of seeing
+            AbilityCatalog.Register(tsuppari);
             var charge = Def(ChargeId, Charge());
-            charge.weight = 1.6f;
+            charge.weight = 1.2f;
             AbilityCatalog.Register(charge);
             var clinch = JsTables.FightStyle(Garan.Id).Strings;
             JsStyleString grab = null;
@@ -121,13 +123,13 @@ namespace Kage
 
             BuildMartialKit();
             System.Func<Fighter, Fighter, bool> whenOpen = (self, opp) => BossTuning.Current.clinchPressure || opp == null || !opp.IsGuarding;
-            Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.42f, whenOpen).weight = 1.4f;
+            Reg(GedanComboId, GedanComboMove, 9.0f, 0f, 1.65f, 0.42f, whenOpen).weight = 1.2f;
             Reg(ShikoStompId, ShikoStompMove, 10.0f, 0.65f, 2.5f, 0.32f, whenOpen);
-            Reg(BrokenPalmId, BrokenPalmMove, 9.0f, 0f, 1.75f, 0.45f, whenOpen).weight = 1.6f;
+            Reg(BrokenPalmId, BrokenPalmMove, 9.0f, 0f, 1.75f, 0.45f, whenOpen);
             Reg(HammerDropId, HammerDropMove, 8.0f, 0f, 1.45f, 0.46f, whenOpen);
-            Reg(FaultStepsId, FaultStepsMove, 9.0f, 1.45f, 3.85f, 0.45f, whenOpen).weight = 1.6f;
-            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.5f, whenOpen).weight = 2f;
-            Reg(IronReapId, IronReapMove, 8.0f, 0f, 1.55f, 0.45f, whenOpen).weight = 1.6f;
+            Reg(FaultStepsId, FaultStepsMove, 9.0f, 1.45f, 3.85f, 0.45f, whenOpen).weight = 1.2f;
+            Reg(GateLiftId, GateLiftMove, 7.0f, 0f, 1.65f, 0.5f, whenOpen).weight = 1.2f;
+            Reg(IronReapId, IronReapMove, 8.0f, 0f, 1.55f, 0.45f, whenOpen);
             Reg(QuakeId, QuakeMove, 7.5f, 0f, 2.2f, 0.4f);
             Reg(WalkingFaultsId, WalkingFaultsMove, 7.0f, 1.1f, 3.6f, 0.45f).weight = 1.4f;
             // his way in, now that he no longer charges
@@ -186,7 +188,7 @@ namespace Kage
                 .Key(42, down, Ease.InCubic).Key(60, down)
                 .Key(92, Armed(), Ease.InOutQuad)
                 .Armour(8, 42)
-                .Hit(42, 46, BothFists, Dmg(12), HitLevel.Overhead, new Vector2(3.0f, 4.2f), stun: 30, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, otg: true, radius: 0.2f, postureMul: 1.5f)
+                .Hit(42, 46, BothFists, Dmg(12), HitLevel.Overhead, new Vector2(3.0f, 4.2f), stun: 30, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, otg: true, radius: 0.2f, postureMul: 1f)
                 .Vector(StrikeVector.HighOverhead)
                 .Hazard(12, QuakeShock, 0.9f)
                 .Cue(4, ScarChargeCue).Cue(16, ScarChargeCue, sound: false).Cue(28, ScarChargeCue, sound: false)
@@ -224,7 +226,7 @@ namespace Kage
                 .Key(96, Armed(), Ease.InOutQuad)
                 .Vault(20, 46, -1.55f, 1.5f, 0f, 0.6f)
                 .Armour(10, 46)
-                .Hit(46, 50, new[] { HitPoint.Blade }, Dmg(14), HitLevel.Overhead, new Vector2(2.6f, 3.6f), stun: 30, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.6f)
+                .Hit(46, 50, new[] { HitPoint.Blade }, Dmg(14), HitLevel.Overhead, new Vector2(2.6f, 3.6f), stun: 30, hitstop: 12, shake: 0.55f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Cue(6, ScarChargeCue).Cue(47, HeavyPalmWaveCue)
                 .Fx(16, 16, FxKind.Glint).Fx(20, 20, FxKind.Dust).Fx(44, 51, FxKind.TrailBlade).Fx(48, 48, FxKind.Dust).Fx(48, 48, FxKind.Shockwave)
@@ -242,9 +244,9 @@ namespace Kage
                 .Key(88, Armed(), Ease.InOutQuad)
                 .Travel(18, 24, 0.30f).Travel(36, 44, 0.45f)
                 .Armour(12, 44)
-                .Hit(24, 28, new[] { HitPoint.Blade }, Dmg(7), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.3f, heavy: true, radius: 0.12f, postureMul: 1.3f)
+                .Hit(24, 28, new[] { HitPoint.Blade }, Dmg(7), HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.3f, heavy: true, radius: 0.12f, postureMul: 0.6f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
-                .Hit(44, 48, new[] { HitPoint.Blade }, Dmg(10), HitLevel.Low, new Vector2(3.6f, 2.6f), stun: 28, hitstop: 11, shake: 0.45f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 1.4f)
+                .Hit(44, 48, new[] { HitPoint.Blade }, Dmg(10), HitLevel.Low, new Vector2(3.6f, 2.6f), stun: 28, hitstop: 11, shake: 0.45f, knockdown: true, heavy: true, radius: 0.12f, postureMul: 0.8f)
                 .Vector(StrikeVector.Low).Segment(0.05f, 1f)
                 .Cue(6, ScarChargeCue).Cue(25, GedanKickCue).Cue(45, HeavyPalmWaveCue)
                 .Fx(22, 29, FxKind.TrailBlade).Fx(42, 49, FxKind.TrailBlade).Fx(24, 24, FxKind.Dust).Fx(44, 44, FxKind.Dust)

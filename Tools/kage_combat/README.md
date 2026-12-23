@@ -119,6 +119,8 @@ The owner's rule (2026-12-23): a sub-boss runs at 45 drawings a second all the t
 - **In-betweens cross the strike.** Between a weapon behind him at 180 degrees and one ahead at 0 the renderer passes over his head. Write a level sweep as a turn instead: `blade` near 0 and `weapon_yaw` from 180 to 0, or on to 360 and 720 through a spin.
 - **An idle only breathes.** `breath(first, last)` with `pendulum`, `calm` and `fps=12` plays half a cycle of the source out and back in 2.7 seconds and keeps `calm` of its sway. It is all that moves on the "Prepare for battle" screen. Played as fast as a stride, the same source swung Kuroe's brush 15 cm twice a second.
 - **Another stance** is a clip named `<clip>@<stance>`, such as `Idle@storm`: Garan with the cleaver in his hands. The game shows it instead of the plain clip while the phase asks for that stance (`PhaseDef.stance`). An attack made in a stance says so with `stance`, and settles into that idle.
+- **What it costs.** As BC7 the sheets take 323 MB for Kuroe, 557 MB for Garan (two stances), 257 MB for Hisame and 477 MB for Shiden. Before, each took 84 to 89 MB; Kage's katana set takes 204 MB. Only his stage loads them, behind the loading screen.
+- **In the air, ground the body.** Give the exposures of a leap `ground='body'`. With `'foot'` the drawings in which he tucks his feet up drop his knees through the line.
 
 After a move's frames or a sub-boss's speed changed, write `played.json` again (the first line), then render, pack and build. `--tween` renders every drawing at half size for a look first.
 

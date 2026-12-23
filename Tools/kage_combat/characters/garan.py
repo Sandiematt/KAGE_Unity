@@ -217,7 +217,7 @@ CUTS = {
     # He sinks with it behind him, leaps, and the cleaver comes down first. The game gives the height.
     'garan.fallingGate': clip([3,8,8,8,8,14,20,25,29,32,35,40,42,42,42,42,42,46,52,57,62,67,71,75], source=[(0,ARMED,1),(8,LEAP,22),(30,LEAP,44),(52,LEAP,66),(75,ARMED,1)],
                               kind='slash', strikes=[11], cancel=19, blade={0:36,8:200,14:178,20:160,32:146,35:104,40:-2,42:-23,46:-20,57:4,75:36},
-                              ground=['foot']*11+['body']*7+['foot']*6, head='level'),
+                              ground=['foot']*5+['body']*13+['foot']*6, head='level'),
     # Two whole turns: through the middle, and then along the deck.
     'garan.tempest': clip([3,9,12,12,15,21,25,27,31,36,39,55,57,57,57,62,69,74,79,83,86,88],
                           source=[(0,ARMED,1),(9,ROUND,14),(27,ROUND,32),(36,SHINS,13),(69,SHINS,46),(88,ARMED,1)], kind='spin', strikes=[6,11], cancel=16,

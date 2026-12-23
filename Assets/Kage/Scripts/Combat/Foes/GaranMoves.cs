@@ -136,7 +136,7 @@ namespace Kage
                 .Key(66, Armed(), Ease.InOutQuad)
                 .Travel(6, 14, .18f).Travel(46, 60, -.20f)
                 .Armour(10, 32)
-                .Hit(28, 32, Cleaver, 12, HitLevel.Overhead, new Vector2(1.8f, -3.0f), stun: 32, hitstop: 12, shake: 0.50f, knockdown: true, heavy: true, otg: true, radius: 0.11f, postureMul: 1.6f)
+                .Hit(28, 32, Cleaver, 12, HitLevel.Overhead, new Vector2(1.8f, -3.0f), stun: 32, hitstop: 12, shake: 0.50f, knockdown: true, heavy: true, otg: true, radius: 0.11f, postureMul: 1.2f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Gust(28, new Vector2(5.5f, -11f), 0.20f)
                 .Fx(26, 33, FxKind.TrailBlade).Fx(30, 30, FxKind.Dust).Sword();
@@ -166,7 +166,7 @@ namespace Kage
                 .Key(54, Armed(), Ease.InOutQuad)
                 .Travel(8, 18, .16f).Travel(34, 46, -.16f)
                 .Armour(10, 23)
-                .Hit(18, 23, Cleaver, 9, HitLevel.Mid, new Vector2(4.6f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.4f)
+                .Hit(18, 23, Cleaver, 9, HitLevel.Mid, new Vector2(4.6f, 1.2f), stun: 28, hitstop: 10, shake: 0.34f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 0.9f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
                 .Gust(18, new Vector2(12f, 1f), 0.18f)
                 .Fx(16, 24, FxKind.TrailBlade).Fx(14, 14, FxKind.Dust).Sword();
@@ -195,7 +195,7 @@ namespace Kage
                 .Key(60, Armed(), Ease.InOutQuad)
                 .Travel(10, 19, .40f).Travel(38, 52, -.30f)
                 .Armour(10, 26)
-                .Hit(20, 26, Cleaver, 13, HitLevel.Mid, new Vector2(2.0f, 6.0f), stun: 30, hitstop: 11, shake: 0.40f, launch: true, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.5f)
+                .Hit(20, 26, Cleaver, 13, HitLevel.Mid, new Vector2(2.0f, 6.0f), stun: 30, hitstop: 11, shake: 0.40f, launch: true, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1f)
                 .Vector(StrikeVector.Upward).Segment(0.05f, 1f)
                 .Gust(20, new Vector2(8.5f, 10f), 0.20f)
                 .Fx(18, 27, FxKind.TrailBlade).Fx(14, 14, FxKind.Dust).Sword();
@@ -215,9 +215,9 @@ namespace Kage
                 .Key(82, Armed(), Ease.InOutQuad)
                 .Travel(8, 17, .16f).Travel(34, 44, .18f).Travel(62, 76, -.28f)
                 .Armour(9, 50)
-                .Hit(17, 22, Cleaver, 6, HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.28f, heavy: true, radius: 0.11f, postureMul: 1.3f)
+                .Hit(17, 22, Cleaver, 6, HitLevel.Mid, new Vector2(1.0f, 0f), stun: 26, hitstop: 8, shake: 0.28f, heavy: true, radius: 0.11f, postureMul: 0.8f)
                 .Vector(StrikeVector.Mid).Segment(0.05f, 1f)
-                .Hit(46, 50, Cleaver, 10, HitLevel.Overhead, new Vector2(2.0f, -2.6f), stun: 32, hitstop: 12, shake: 0.48f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1.5f)
+                .Hit(46, 50, Cleaver, 10, HitLevel.Overhead, new Vector2(2.0f, -2.6f), stun: 32, hitstop: 12, shake: 0.48f, knockdown: true, heavy: true, radius: 0.11f, postureMul: 1f)
                 .Vector(StrikeVector.HighOverhead).Segment(0.05f, 1f)
                 .Gust(17, new Vector2(12f, 1f), 0.18f).Gust(46, new Vector2(5.5f, -11f), 0.20f)
                 .Fx(15, 23, FxKind.TrailBlade).Fx(44, 51, FxKind.TrailBlade).Fx(48, 48, FxKind.Dust).Sword();
@@ -229,7 +229,7 @@ namespace Kage
                 .Key(64, Armed(), Ease.InOutQuad)
                 .Travel(14, 23, .12f)
                 .Armour(12, 24)
-                .Hit(24, 28, LeftFist, 6, HitLevel.Mid, new Vector2(2.6f, 3.4f), stun: 26, hitstop: 9, shake: 0.36f, knockdown: true, heavy: true, otg: true, radius: 0.18f, postureMul: 1.4f)
+                .Hit(24, 28, LeftFist, 6, HitLevel.Mid, new Vector2(2.6f, 3.4f), stun: 26, hitstop: 9, shake: 0.36f, knockdown: true, heavy: true, otg: true, radius: 0.18f, postureMul: 0.8f)
                 .Vector(StrikeVector.HighOverhead)
                 .Hazard(6, Faultline, 1.75f)
                 .Fx(8, 8, FxKind.Glint).Fx(22, 29, FxKind.TrailFist).Fx(24, 24, FxKind.Dust).Fx(24, 24, FxKind.Shockwave)
