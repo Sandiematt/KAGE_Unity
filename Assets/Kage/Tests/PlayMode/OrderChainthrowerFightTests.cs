@@ -7,8 +7,8 @@ using static Kage.Tests.ProfileAiTestKit;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The Order Chainthrower in a fight (SAN-99): spawned from his catalog entry with the JS stats, the twin set and the agile
-    /// profile; a stretch resolves him to the real character; a scripted Kage defeats him; a bot fight against him ends in a
+    /// The Order Chainthrower in a fight (SAN-99): spawned from his catalog entry with the JS stats, the chain family, moves of his own and the ranged
+    /// profile (SAN-192); a stretch resolves him to the real character; a scripted Kage defeats him; a bot fight against him ends in a
     /// knock-out without a softlock. Each fight is disposed before the next is built.
     /// </summary>
     public class OrderChainthrowerFightTests
@@ -32,7 +32,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void HeIsSpawnedFromCharacterDataWithTheTwinSetAndTheJsStats()
+        public void HeIsSpawnedFromCharacterDataWithTheChainFamilyAndTheJsStats()
         {
             var foe = Duel().Ronin;
             Assert.AreEqual(Id, foe.FighterId);
@@ -50,7 +50,7 @@ namespace Kage.Tests
         [Test]
         public void HeBacksOffWhenKageClosesInAndLashesFromMidRange()
         {
-            // Kage walks at him from 1.4 m: the ranged profile (preferred range 3.7 m) gives ground instead of trading, then throws chain moves
+            // Kage walks at him from 1.4 m: he fights from 1.8 m (fightRange), so he gives ground instead of trading, then throws his chain
             var f = Duel(-1.2f, 0.2f, Foe.Ai);
             f.KageInput.Add(2400, fwd: 1);
             float foeStart = f.Ronin.Pos.x;
@@ -66,8 +66,8 @@ namespace Kage.Tests
             Assert.GreaterOrEqual(away, 3, "in several steps");
             f.KageInput.Add(2400);
             f.Run(2000);
-            var chainMoves = f.Events(CombatEventType.MoveStarted).Where(e => e.Source == f.Ronin && e.MoveId != null && e.MoveId.StartsWith("chain.")).ToList();
-            Assert.IsNotEmpty(chainMoves, "he used the chain set");
+            var chainMoves = f.Events(CombatEventType.MoveStarted).Where(e => e.Source == f.Ronin && e.MoveId != null && e.MoveId.StartsWith("chainthrower.")).ToList();
+            Assert.IsNotEmpty(chainMoves, "he used his own moves");
             Debug.Log("SAN-99 chain moves thrown: " + string.Join(",", chainMoves.Select(e => e.MoveId).Distinct()));
         }
 

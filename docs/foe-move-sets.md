@@ -79,6 +79,13 @@ Hisame is the third: `HisameMoves.cs`. She lives by stepping out of the way, so 
 
 The Chainthrower is the fourth: `OrderChainthrowerMoves.cs`. His sickle flies on a chain that is drawn into every clip, so the gameplay chain (`MoveDef.Chain` and `ChainWhip` on the hit window) has to lie on the drawn one: its end on the drawn sickle point, and nothing live where no chain is. `OrderChainthrowerSpriteTests` samples both. A character file places the thrown sickle with its `chain` field (`order_chainthrower_parts.py`). Nearer than 1.3 m his forward blow reaps instead of casting.
 
+Shiden is the fifth, and the fourth sub-boss: `ShidenMoves.cs`. What he adds:
+
+- **A stance that answers.** His brace and his counter-guard are `reactive` abilities with a `when` (`ShidenAbilities.Rushing`, `JustStruck`), as Raikon's Iron Guard is. The AI asks on every free frame instead of when it next decides, so a rush is met while it is still coming. A reactive ability is never picked as an opener. If Kage never does what it answers, it never shows.
+- **An answer that starts a move of its own** (`counterAnswer`, `braceAnswer`) needs a windup like any other blow, and the check asks for it.
+- **A long weapon at point-blank range.** Leave the hit window on the whole blade line (no `Segment`): it starts behind his leading hand, so whoever stands inside the point is against the shaft. `ShidenMoveSetTests` plays every blow from touching distance to the point.
+- **Poses are objects.** Give each key a pose of its own (`static Pose Driven() => ...`). One pose in a variable, used for two keys, ends up with the last key's hands on both.
+
 ## Measure a move from its drawing
 
 The hidden skeleton decides every hit, so its pose has to put the weapon where the picture has it. The check prints both, so the quick way is to write the move, run the check, and move the hands until the gap closes. To start near, read the manifest (`Art/Sprites/Roster/<Id>/<id>_anims.json`). Each clip's `frames` has `Blade_Hilt`, `Blade_Tip` and `contact` per exposure, as parts of the cell.

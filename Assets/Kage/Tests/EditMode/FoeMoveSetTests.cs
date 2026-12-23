@@ -19,12 +19,13 @@ namespace Kage.Tests
         [Test] public void Garan_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Garan.Id);
         [Test] public void Hisame_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Hisame.Id,
             allowed: ("hisame.kocho", FoeCheck.Travel, "she comes down behind him wherever he stands, so the ground she covers is his distance and not her drawing's"));
+        [Test] public void Shiden_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Shiden.Id);
 
         /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
         [Test]
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
-            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id };
+            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
             CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
         }
 
@@ -147,7 +148,9 @@ namespace Kage.Tests
         [Test]
         public void AFoeWithNoSet_OrWithDrawingsNobodyLooksAt_IsFound()
         {
-            StringAssert.Contains("names no move set", FoeMoveSetChecks.Problems(CharacterCatalog.Get(Shiden.Id), out _).Single());
+            var plain = CharacterCatalog.Get(OrderIronclad.Id).Clone();
+            plain.moveSet = null;
+            StringAssert.Contains("names no move set", FoeMoveSetChecks.Problems(plain, out _).Single());
             StringAssert.Contains("has a sprite set now", FoeMoveSetChecks.Problems(CharacterCatalog.Get(OrderIronclad.Id), out _, drawn: false, seeds: 0).Single());
         }
 

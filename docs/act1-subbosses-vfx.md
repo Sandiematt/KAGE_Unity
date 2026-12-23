@@ -157,18 +157,41 @@ She steps out of one attack at a time (`CharacterDef.evadeLimit`): after a hop, 
 | `backflip` Back Step | K + back, and her answer to a blow | | 42 | Untouchable f2–14 |
 | `roll` Slip Under | her answer in a corner | | 40 | Untouchable f2–19 |
 
-### Shiden, the Last Lieutenant (`ShidenAbilities.cs`)
+### Shiden, the Last Lieutenant (`ShidenAbilities.cs`, `Combat/Foes/ShidenMoves.cs`)
 
-His look is new (a cross-bladed spear, SAN-179). His moves are still the old ones, on the shared spear set; new ones are coming (SAN-186). The cues named below only sound.
+Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-186). His point reaches 2.5 to 3.1 m and he stands at 2.1 m (`Shiden.FightRange`), where Kage's sword doesn't reach him. The whole shaft hits, so a Kage inside the point is struck too, or thrown back out by the boot.
 
-- **Phase 1 — Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`
-- **Phase 2 — Hold the Line (50 %, aggressive)**: + `vanguardGuard`, `shiden.raijinLance` (`LieutenantGust` wind)
+He answers what Kage does. A rush sets the brace (`shidenBrace`), and running onto it sets off the thrust. In the second phase a light blow at him brings up the counter-guard (`vanguardGuard`) against the next one.
 
-| Move | Martial Origin | Startup | Active | Total | Notes |
-|---|---|---|---|---|---|
-| `shiden.makiOtoshi` | Hōzōin-ryū *Maki-Otoshi → Ren-Tsuki* | f16 | f16–20 beat (`postureMul 1.6`) · f29–33 probe · f43–49 piston *Ō-Tsuki* | 72 | Authentic cross-spear bind into centerline thrust; cues `ShidenMakiBeat` f17 · `ShidenSpearPierce` f30 · `ShidenStormPierce` f44 |
-| `shiden.sojutsuSweep` | Sōjutsu *Suriage · Ō-Nagi* | f20 | f20–24 Low sweep · f35–40 rising fang | 60 | Echoes Raikon's *Low Sweep → Rising Cut*; cues `ShidenLowSweep` f21 · `ShidenRisingFang` f36 |
-| `shiden.raijinLance` | Raikon's *Raijin Arc* Lineage | f28 | Armoured f0–26; slash f28–32 + `shiden.raijinWave` ground wave f29 | 60 | Phase 2 disciplined lieutenant ground wave |
+- **Phase 1, Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`, `shiden.yieldingPoint`, `shiden.gateSplitter`. The drill, one line at a time. A string goes on only after a blow that landed.
+- **Phase 2, Hold the Line (50 %, aggressive)**: Yielding Point goes: he gives no more ground. `vanguardGuard`, `shiden.raijinLance`, `shiden.stormFurrow` and `shiden.forkedBolt` come (`LieutenantGust` wind). His strings run on through a guard and change height.
+
+| Ability | Martial origin | Live | Total | Notes |
+|---|---|---|---|---|
+| `vanguardBreak` | Overhead | f40–44 overhead | 85 | Armour f0–40. The shock bursts with it, round the point |
+| `shidenBrace` | Set spear | set f18–92 | 126 | Only on a run-in from 1.9 to 4.6 m. The thrust: f12–20 of 42, always a critical |
+| `vanguardGuard` | Upright shaft | catches f8–55 | 72 | Phase 2, only on a Kage who has just struck. The answer: f12–18 of 44, a knockdown |
+| `shiden.chargingThrust` | Run behind the point | f35–106 | 131 | From 2 m out |
+| `shiden.makiOtoshi` | Hōzōin-ryū *Maki-Otoshi → Ren-Tsuki* | f16–20, f29–33, f43–47 | 72 | Beats the guard down (`postureMul` 1.6), a probe, his whole weight |
+| `shiden.sojutsuSweep` | *Suriage · Ō-Nagi* | f20–24 low, f35–39 | 60 | Then the point torn up |
+| `shiden.yieldingPoint` | *Tsuki* after a step back | f26–30 | 58 | Phase 1. Gives 0.55 m, takes 1.2 m |
+| `shiden.gateSplitter` | Overhead | f26–31 overhead | 58 | No shock |
+| `shiden.raijinLance` | Raikon's *Raijin Arc* | f28–32 | 58 | Phase 2. Armour f0–26. `shiden.raijinWave` leaves the point on f30 |
+| `shiden.stormFurrow` | *Ō-Nagi* into the deck | f19–24 low | 66 | Phase 2. The wave leaves the point on f22 |
+| `shiden.forkedBolt` | *Ren-Tsuki*, chest then knee | f18–22, f40–44 low | 68 | Phase 2. Changes height |
+
+| Normal move | Button | Live | Total | Notes |
+|---|---|---|---|---|
+| `shiden.probe` Probe | P | f12–15 | 31 | At the face. Opens most strings |
+| `shiden.centre` Centre Line | S | f18–22 | 42 | |
+| `shiden.lunge` Gate Lunge | S + forward | f22–26 | 49 | The same thrust with 1 m of ground |
+| `shiden.fang` Twin Fang | K + down or forward | f12–15 low, f26–30 high | 51 | Shin, then throat |
+| `shiden.reap` Ankle Reap | S + down | f18–23 low | 54 | A wide sweep. A knockdown |
+| `shiden.fell` Felled Banner | P + back or down | f23–27 overhead | 60 | Reaches a Kage who is down |
+| `shiden.boot` Out of the Line | K, or P + forward | f12–16 | 38 | Throws him 2 m back |
+| `shiden.collar` Collar Point | P + up | f13–17 high | 40 | Over a guard, or a low jump |
+| `shiden.rise` Rising Serpent | S + up | f14–20, launches | 52 | Against a jump |
+| `shiden.fall` Falling Point | P, K or S in the air | f17–30 overhead | 48 | Phase 2 strings leap into it |
 
 ---
 
@@ -243,4 +266,4 @@ Each kit's abilities string into follow-ups through `AbilityDef.chain`. The AI t
 | Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Quill Reversal / Thunder Redaction (P2) / Sumi Barai · Quill Reversal → Margin Stroke (P1) / Bokuseki / Sumi Nidan · Margin Stroke → Bokuseki / Sumi Barai · Ink Undertow → Crossed Seal / Quill Reversal · Thunder Redaction → Crossed Seal / Bokuseki · Crossed Seal → Quill Reversal / Sumi Barai |
 | Garan | Gedan combo → Shiko Stomp / Tsuppari · Tsuppari → Clinch (into a guard) / Storm Fist · Shiko Stomp → Broken Palm (P2) / Storm Fist · Storm Fist → Charge (P2) / Gedan combo · Broken Palm → Charge / Tsuppari |
 | Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Kasumi Mai / Rain Gust · Kocho → Kasumi Mai / Lightning Cut |
-| Shiden | Maki-Otoshi → Suriage sweep / Vanguard Break · Suriage → Raijin Lance (P2) / Charging Thrust / Maki-Otoshi · Vanguard Break → Maki-Otoshi / Raijin Lance · Raijin Lance → Charging Thrust / Maki-Otoshi · Charging Thrust → Suriage / Maki-Otoshi |
+| Shiden | Maki-Otoshi → Suriage / Vanguard Break · Suriage → Storm Furrow (P2) / Raijin Arc (P2) / Charging Thrust / Maki-Otoshi · Storm Furrow → Gate Splitter / Charging Thrust · Vanguard Break → Maki-Otoshi / Raijin Arc (P2) · Raijin Arc → Charging Thrust / Maki-Otoshi · Charging Thrust → Yielding Point (P1) / Suriage / Maki-Otoshi · Yielding Point → Gate Splitter / Maki-Otoshi / Charging Thrust · Gate Splitter → Forked Bolt (P2) / Suriage · Forked Bolt → Gate Splitter / Raijin Arc |

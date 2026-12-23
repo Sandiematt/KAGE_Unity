@@ -151,7 +151,10 @@ namespace Kage.Tests
         // his own will have his; with her old eight put back the signature still hashes to the old 3be85a6f1d0e7936.
         // SAN-185 (2026-12-23) retimes Hisame from her drawings: her ten lines are listed below too. With her old ten put back the signature still
         // hashes to the old 01f8e7e61fe0fa74. Changed: kasumiMai 40-48:6 -> 40-45:6, rainScissors 16-20:5 -> 17-20:5, partingFan + 36-39:2.
-        const string DamageHash = "bc2e8684caf202d4";
+        // SAN-186 (2026-12-23) retimes Shiden from his drawings: his eleven lines are listed below too. With his old eleven put back the signature
+        // still hashes to the old bc2e8684caf202d4. Changed: forkedBolt 40-46:7 -> 40-44:7, makiOtoshi 43-49:6 -> 43-47:6, sojutsuSweep 35-40:6 -> 35-39:6,
+        // stormFurrow 16-21:4 -> 19-24:5, yieldingPoint 27-33:6 -> 26-30:6.
+        const string DamageHash = "7d51b84147458ffa";
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
@@ -221,7 +224,22 @@ namespace Kage.Tests
                 Assert.GreaterOrEqual(at, 0, now);
                 lines[at] = now.Substring(0, now.LastIndexOf(':') + 1) + before;
             }
-            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame));
+            var shiden = lines.Where(line => line.StartsWith("ability:shiden") || line.StartsWith("ability:vanguardBreak|") || line.StartsWith("ability:vanguardGuard|")).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:shiden.chargingThrust|shiden.chargingThrust|35-106:12",
+                "ability:shiden.forkedBolt|shiden.forkedBolt|18-22:4,40-44:7",
+                "ability:shiden.gateSplitter|shiden.gateSplitter|26-31:9",
+                "ability:shiden.makiOtoshi|shiden.makiOtoshi|16-20:4,29-33:4,43-47:6",
+                "ability:shiden.raijinLance|shiden.raijinLance|28-32:7",
+                "ability:shiden.sojutsuSweep|shiden.sojutsuSweep|20-24:5,35-39:6",
+                "ability:shiden.stormFurrow|shiden.stormFurrow|19-24:5",
+                "ability:shiden.yieldingPoint|shiden.yieldingPoint|26-30:6",
+                "ability:shidenBrace|shiden.brace|",
+                "ability:vanguardBreak|shiden.vanguardBreak|40-44:12",
+                "ability:vanguardGuard|shiden.holdTheLine|",
+            }, shiden);
+            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame).Except(shiden));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

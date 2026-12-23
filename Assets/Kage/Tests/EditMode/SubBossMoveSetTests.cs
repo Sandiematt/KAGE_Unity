@@ -24,7 +24,7 @@ namespace Kage.Tests
             var book = typeof(AIInputSource).GetField("_book", Hidden);
             var mode = Physics2D.simulationMode;
             int shared = 0;
-            foreach (string id in new[] { Kuroe.Id, Garan.Id, Hisame.Id, Raikon.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id })
+            foreach (string id in new[] { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id, Raikon.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id })
             {
                 var root = new GameObject("Phases of " + id);
                 try

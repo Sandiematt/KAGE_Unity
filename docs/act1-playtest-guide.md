@@ -4,7 +4,7 @@ For the owner, for the first playtest of the redrawn Act I (SAN-168). Pictures o
 
 Nobody has played this version yet. It was checked with automatic fights and with pictures, not in Play mode. How hard it is and how it feels are for you to judge.
 
-> **TODO before handover:** the lines marked TODO below, once Shiden's moves, the Chainthrower and the balance are finished.
+> **TODO before handover:** the lines marked TODO below, once the Chainthrower and the balance are finished.
 
 ## Opening it
 
@@ -78,10 +78,10 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 **Weak spots:** as the Ironclad gets up, the hammer crosses his face. His rising blow is one-handed. A standing guard stops all his ordinary blows. In most of the Husk's blows the fist is drawn fully out a few frames before it hurts, and with its arms up the shoulder plate looks like a round disc.
 
 ### Shiden, the Last Lieutenant
-**New:** his look: laced plates, a horned helmet and a long cross-bladed spear in place of the sword he was drawn with.
-**Weak spots:** his three attacks in the air share one downward stab. His back turns to you in the low sweep. His walk and run have fewer drawings than the other sub-bosses'.
+**New:** his look (laced plates, a horned helmet, a long cross-bladed spear) and all his moves. He stands where only the spear reaches. Run at him and he crouches behind the point: stop, or you run onto it. Get inside the point and the shaft or his boot meets you. In the second half he stops stepping back, his strings go on through your guard, and hammering at him raises a counter-guard: stop when the shaft stands upright.
+**Look at:** he should be the hardest of the four and still fair. Can you see the brace and the upright guard in time? Pressing only the sword button should no longer work.
+**Weak spots:** Centre Line, Gate Lunge and Yielding Point share one thrust; only the ground they cover differs. His back turns to you in the low sweep. His walk and run have fewer drawings than the other sub-bosses'.
 **Swapped:** his guard is an axe guard, because the planned one was a crouch and looked like his brace.
-**TODO (Shiden's moves, SAN-186):** what is new in how he fights, what to look at. Until then he has his old moves and is the easiest of the four, not the hardest.
 
 ### Raikon, The Gate Bridge
 **New:** nothing about him. He is drawn the old way, beside the new Kage.

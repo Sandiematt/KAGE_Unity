@@ -80,15 +80,15 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-Assert.AreEqual(11, owners.Count, "eleven abilities, eleven clips");
+            Assert.AreEqual(11, owners.Count, "eleven abilities, eleven clips");
         }
 
         [Test]
         public void EveryMove_IsNamedByAClip()
         {
             var moves = _shiden.moves;
-            // the two rises are his get-up and the dodge goes by its own name
-            foreach (var move in SpriteFighterTests.MovesOf(_shiden).Where(m => m != moves.roll && m != moves.getUp && m != moves.getUpFront))
+            // the two rises are his get-up and the dodge goes by its own name. He has no throw (SAN-186)
+            foreach (var move in SpriteFighterTests.MovesOf(_shiden).Where(m => m != moves.roll && m != moves.getUp && m != moves.getUpFront && m != moves.throwGrab && m != moves.throwWhiff))
                 Assert.IsNotNull(_shiden.Sprites.Set.ForMove(move.id), move.id + " would show the closest clip");
         }
 
@@ -119,7 +119,7 @@ Assert.AreEqual(11, owners.Count, "eleven abilities, eleven clips");
             Assert.Less(Hips(brace), Hips(guard) - .03f, "and he sinks behind it");
         }
 
-        /// <summary>The answer to a rush into his brace is no move of his set or his abilities, so the shared checks of every set don't see it.</summary>
+        /// <summary>The answer to a rush into his brace: the point ends where the blow lands.</summary>
         [Test]
         public void TheBracedThrust_IsDrawnWhereItLands()
         {

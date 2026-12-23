@@ -48,12 +48,13 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void He_fights_with_the_Vanguard_Yari_on_the_spear_set_and_the_boss_profile()
+        public void He_fights_with_the_Vanguard_Yari_a_move_set_of_his_own_and_the_boss_profile()
         {
             var d = Def();
             Assert.AreEqual("vanguard_yari", d.weaponId);
             Assert.AreEqual(WeaponFamilies.Spear, d.family);
             Assert.AreEqual(WeaponFamilies.Spear, WeaponFamilies.FamilyIdOf(d.weaponId), "the JS weapon's family is the spear");
+            Assert.IsInstanceOf<ShidenMoves>(new MoveSets().For(d), "his weapon is the family's, his moves are his own (SAN-186)");
             Assert.AreEqual("boss", d.aiProfile);
             Assert.Greater(d.mass, 1f, "a broad armoured man (JS build w 11.4 at 1.12): heavier than Kage");
             Assert.AreEqual(80f / 0.9f, d.postureMax, 1e-3, "a sub-boss's 80, filling 0.9 times as fast (JS poise 0.9: disciplined)");
@@ -85,8 +86,8 @@ namespace Kage.Tests
             Assert.IsFalse(b.phases[0].aggressive);
             Assert.AreEqual("Hold the Line", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at, "the JS threshold");
-            CollectionAssert.AreEquivalent(new[] { "vanguardBreak", "vanguardGuard", "shidenBrace", ShidenAbilities.ChargeId, ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId, ShidenAbilities.YieldingPointId, ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId }, b.phases[1].abilities,
-                "phase two adds Vanguard Guard, Vanguard Raijin Arc, Storm Furrow and Forked Bolt");
+            CollectionAssert.AreEquivalent(new[] { "vanguardBreak", "vanguardGuard", "shidenBrace", ShidenAbilities.ChargeId, ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId, ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId }, b.phases[1].abilities,
+                "phase two adds Vanguard Guard, Vanguard Raijin Arc, Storm Furrow and Forked Bolt, and gives no more ground: Yielding Point is gone");
             Assert.IsTrue(b.phases[1].aggressive, "and the JS aggressive flag");
             Assert.IsNull(b.phases[1].aiProfile, "he stays on the boss profile");
             Assert.IsFalse(b.phases[0].berserk || b.phases[1].berserk);
@@ -143,8 +144,8 @@ namespace Kage.Tests
 
             var br = Ability("shidenBrace");
             Assert.AreEqual(390, br.cooldownFrames, "6.5 s");
-            Assert.AreEqual(150f * Px, br.range.x, 1e-4);
-            Assert.AreEqual(420f * Px, br.range.y, 1e-4);
+            Assert.AreEqual(1.9f, br.range.x, 1e-4, "a reaction to a run-in (SAN-186): nearer, Kage is on him before the spear is set");
+            Assert.AreEqual(4.6f, br.range.y, 1e-4);
             Assert.AreEqual(0.5f, br.chance, 1e-6);
 
             var vg = Ability("vanguardGuard");
@@ -179,7 +180,7 @@ namespace Kage.Tests
             Assert.AreEqual(Mathf.RoundToInt((float)(shock.Life * 0.5 * 60)), h.strikeFrames, "the JS shockwave's life x the variant's 0.5");
             float run = (float)(shock.Speed * shock.Life * 0.5);
             Assert.AreEqual((run + 2f * (float)shock.R) * Px, h.size.x, 1e-4, "the shockwave's run plus its width");
-            Assert.AreEqual((120f * Scale + run / 2f) * Px, m.hazardAhead, 1e-4, "starting 120 px x his scale in front");
+            Assert.AreEqual(2.45f, m.hazardAhead, 1e-4, "round the spot where the drawn point goes into the deck");
             Assert.AreEqual(Mathf.Max(1, Mathf.RoundToInt((float)(shock.Dmg * 0.7) * 0.8f)), h.hit.dmg, "the JS shock damage x the variant's 0.7, x 0.8");
             Assert.AreNotEqual(HitLevel.Unblockable, h.hit.level);
         }
@@ -189,9 +190,9 @@ namespace Kage.Tests
         {
             var m = Ability("shidenBrace").move;
             Assert.IsNotNull(m);
-            Assert.AreEqual(13, m.braceFrom, "set: 0.22 x 0.98 s");
-            Assert.AreEqual(87, m.braceTo, "held the JS 1.25 s");
-            Assert.AreEqual(121, m.total, "then open the JS 0.55 s");
+            Assert.AreEqual(18, m.braceFrom, "set when his third drawing shows it");
+            Assert.AreEqual(92, m.braceTo, "held the JS 1.25 s");
+            Assert.AreEqual(126, m.total, "then open the JS 0.55 s");
             Assert.AreEqual(215f * Scale * Px, m.braceTrigger, 1e-4, "a rushing Kage within 215 px x his scale sets it off");
             Assert.IsEmpty(m.hits, "the brace itself strikes nothing");
             Assert.AreEqual(-1, m.counterFrom, "and it is not a counter window: it reads a rush, not a blow");
@@ -199,9 +200,9 @@ namespace Kage.Tests
             var t = m.braceAnswer;
             Assert.IsNotNull(t, "the thrust");
             var w = t.hits.Single();
-            Assert.AreEqual(0, w.from);
-            Assert.AreEqual(14, w.to, "live the JS 0.24 s");
-            Assert.AreEqual(30, t.total, "over at the JS 0.5 s");
+            Assert.AreEqual(12, w.from, "he comes up along the shaft first, long enough to see");
+            Assert.AreEqual(20, w.to);
+            Assert.AreEqual(42, t.total);
             Assert.AreEqual(12, w.dmg, "the JS 15, x 0.8");
             Assert.IsTrue(w.critical, "a counter-hit critical (FIGHT_STYLES.shiden.crit)");
             Assert.AreNotEqual(HitLevel.Unblockable, w.level);
@@ -218,7 +219,7 @@ namespace Kage.Tests
             var p = m.counterAnswer;
             Assert.IsNotNull(p, "the punish");
             var w = p.hits.Single();
-            Assert.AreEqual(6, w.from, "the redlineCounter's default 0.1 s delay");
+            Assert.AreEqual(12, w.from, "a windup like any other blow: Kage reels while it comes");
             Assert.AreEqual(9, w.dmg, "the Kage Counter's 12 x the variant's 0.75");
             Assert.AreEqual(HitLevel.Mid, w.level, "JS unb 0: blockable");
         }
@@ -230,7 +231,7 @@ namespace Kage.Tests
             var charge = Kage.Rules.JsTables.BossAbility("charge");
             Assert.AreEqual(Mathf.RoundToInt((float)(charge.Cd * 60)), a.cooldownFrames, "the JS charge's cooldown");
             Assert.AreEqual((float)charge.Chance, a.chance, 1e-6, "and chance");
-            Assert.AreEqual(320f * Px, a.range.x, 1e-4, "from the JS dash thrust's 320 px (FIGHT_STYLES.shiden ['dash', 'weapon'])");
+            Assert.AreEqual(2f, a.range.x, 1e-4, "from where he stands (SAN-186): with the JS 320 px he almost never charged");
 
             var m = a.move;
             var run = m.motions.Single(e => e.vel.x > 0f);

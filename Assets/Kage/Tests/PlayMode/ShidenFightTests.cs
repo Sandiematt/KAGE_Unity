@@ -358,7 +358,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void His_AI_charges_from_across_the_arena_and_braces_up_close()
+        public void His_AI_charges_from_across_the_arena_and_braces_against_a_rush()
         {
             // his kit has nine more things to do from there: the charge comes up in most fights, not in each
             bool charged = false;
@@ -371,13 +371,12 @@ namespace Kage.Tests
             }
             Assert.IsTrue(charged, "the charging thrust from range");
 
-            // ADR-0014's pattern spacing walks him in to 0.82 m on an idle Kage, inside the brace's 1.3 m minimum: test the brace without it
-            Tuning.Override(new AiTuning { attackPatterns = false });
-            var near = Fight(-1.2f, 1.2f, Foe.Ai);
-            near.KageInput.Add(2400);
+            // the brace is a reaction (SAN-186): a Kage who comes at him sets it, one who stands about never does
+            var near = Fight(-1.6f, 1.6f, Foe.Ai);
+            for (int i = 0; i < 40; i++) near.KageInput.Add(34, fwd: 1).Add(26, fwd: -1);
             bool braced = false;
             near.RunUntil(() => braced |= In(near.Ronin, Brace), 2400);
-            Assert.IsTrue(braced, "the brace in its range");
+            Assert.IsTrue(braced, "the brace, as he comes in");
         }
     }
 }
