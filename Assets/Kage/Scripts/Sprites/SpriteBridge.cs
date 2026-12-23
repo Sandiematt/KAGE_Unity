@@ -21,6 +21,9 @@ namespace Kage
         const float TipFrom = .58f, TipTo = .72f, TipSeconds = .3f, DropSeconds = .3f;
         const float KneelAt = .42f;                 // Death's deepest crouch
         const float LiftedAt = .25f;                // metres off the floor: a thrown fighter is off his feet
+        // Kage has won: the part of Noto from the flick that cleans the blade to the last drawing with it in the scabbard (the ones after take
+        // it out again), or with empty hands the whole of IronGuard, his fists up once and down. Slower than in a fight.
+        const float NotoFrom = 5f, NotoTo = 11f, WinExposures = 8f;     // exposures, and exposures a second
 
         readonly Fighter _f;
         readonly SpriteFighterView _view;
@@ -219,6 +222,8 @@ namespace Kage
                 case FState.Idle or FState.Crouch when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount: return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(_clock);
                 case FState.Crouch when Has("Crouch", out var crouch): return Once(crouch, _clock);
+                case FState.Victory when Has("Noto", out var noto): return (noto, Mathf.Min(NotoFrom + _clock * WinExposures, NotoTo - .01f));
+                case FState.Victory when Has("IronGuard", out var salute): return (salute, Mathf.Min(_clock * WinExposures, salute.frameCount - .01f));
                 default: return Once(Set.Clips[SpriteClips.Idle], _clock);
             }
         }

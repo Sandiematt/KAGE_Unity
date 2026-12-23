@@ -490,5 +490,41 @@ namespace Kage.Tests
             Play(3);
             Assert.AreEqual("LightCut1", kage.Sprites.Clip.id, "and the fight is on");
         }
+
+        [TestCase("mumei", false, "Noto", 5f, 10), TestCase("fists", false, "IronGuard", 0f, 7), TestCase("kagetsu", true, "IronGuard", 0f, 7)]
+        public void HavingWon_HeEndsItOnce_AndHoldsTheLastDrawing(string weapon, bool broken, string clip, float from, int held)
+        {
+            var (loop, kage, _) = Fight(With(weapon));
+            if (broken) kage.BreakSword();
+            for (int i = 0; i < 50; i++) loop.StepHeadless();      // the clock starts with the win, not with the state before it
+            kage.Win();
+            loop.StepHeadless();
+            Assert.AreEqual(clip, kage.Sprites.Clip.id);
+            Assert.AreEqual(from, kage.Sprites.Exposure, .3f, "from its first drawing");
+            float last = kage.Sprites.Exposure;
+            for (int i = 0; i < 300; i++)
+            {
+                loop.StepHeadless();
+                Assert.GreaterOrEqual(kage.Sprites.Exposure, last, "it never starts again");
+                last = kage.Sprites.Exposure;
+            }
+            Assert.AreEqual(clip, kage.Sprites.Clip.id);
+            Assert.AreEqual(held, (int)last);
+            var still = kage.Sprites.Body.sprite;
+            loop.StepHeadless();
+            Assert.AreSame(still, kage.Sprites.Body.sprite, "held");
+            if (clip != "Noto") return;
+            // the sword is in its scabbard: his hand is empty in the drawing he stands in
+            Assert.Less(kage.Sprites.Clip.At(last), kage.Sprites.Clip.At(11f), "before the drawings that take it out again");
+        }
+
+        [Test]
+        public void AFoeWithNoDrawingForIt_WinsInHisStance()
+        {
+            var (loop, _, foe) = Fight(With("mumei"));
+            foe.Win();
+            for (int i = 0; i < 30; i++) loop.StepHeadless();
+            Assert.AreEqual(SpriteClips.Idle, foe.Sprites.Clip.id);
+        }
     }
 }

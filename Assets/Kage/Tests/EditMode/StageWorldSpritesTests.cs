@@ -201,6 +201,10 @@ namespace Kage.Tests
             }
             Fell(_world.Foe, false);
             Step(150);
+            _world.Player.Win();
+            Step(90);
+            Assert.AreEqual("Noto", _world.Player.Sprites.Clip.id, "his sword goes home");
+            Assert.AreEqual(10, (int)_world.Player.Sprites.Exposure, "and stays there");
 
             _world.Story.PlayDone(true);
             if (stage.StartsWith("act2")) return;       // no scene after its duels yet
