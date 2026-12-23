@@ -33,7 +33,7 @@ namespace Kage
                 .Key(20, new Pose().Hip(.10f, -.13f, -12f).Chest(-20f).Head(12f).Feet(.36f, -.24f).HandF(.37f, .95f).Blade(-19f).Grip(), Ease.InCubic)
                 .Key(40, Stance(), Ease.InOutQuad)
                 .Travel(13, 16, .065f).Travel(30, 37, -.045f)
-                .Hit(16, 20, Edge, 9, HitLevel.Mid, new Vector2(1.8f, .3f), stun: 18, hitstop: 6, shake: .12f, radius: .07f)
+                .Hit(16, 20, Edge, 8, HitLevel.Mid, new Vector2(1.8f, .3f), stun: 18, hitstop: 6, shake: .12f, radius: .07f)
                 .Vector(StrikeVector.Mid).Fx(15, 20, FxKind.TrailBlade).Sword().Cancel(24);
 
             overhead = new MoveDef("footman.overhead", "Helm Cut", 56)
@@ -105,9 +105,9 @@ namespace Kage
         internal override AttackPattern[] Book(AiTuning t) => new[]
         {
             new AttackPattern("cut", Cut, new PatternStep(Btn.S)),
-            new AttackPattern("pressure", t.pressure, new PatternStep(Btn.S), AttackPatterns.Link(Btn.K, PatternResult.Block)),
-            new AttackPattern("high", t.high, new PatternStep(Btn.S, vertical: -1)),
-            new AttackPattern("thrust", new AiTuning.PatternBand(2f, 2f, 85), new PatternStep(Btn.S, 1)),
+            new AttackPattern("pressure", Press, new PatternStep(Btn.S), AttackPatterns.Link(Btn.K, PatternResult.Block)),
+            new AttackPattern("high", High, new PatternStep(Btn.S, vertical: -1)),
+            new AttackPattern("thrust", new AiTuning.PatternBand(4f, 2f, 65), new PatternStep(Btn.S, 1)),
             new AttackPattern("guard", new AiTuning.PatternBand(1.5f, 1.35f, 140), new PatternStep(Btn.S, -1)),
             new AttackPattern("anti-air", t.antiAir, new PatternStep(Btn.S, vertical: 1, gate: PatternGate.Airborne)),
             new AttackPattern("punish", t.opening, new PatternStep(Btn.S, 1, gate: PatternGate.Recovering)),
@@ -117,6 +117,6 @@ namespace Kage
         };
 
         // weight, furthest distance in metres, cooldown in frames. Cuts are his bread and butter, the boot opens a guard.
-        static readonly AiTuning.PatternBand Cut = new(4f, 1.5f, 40), Shove = new(1f, 1.05f, 100);
+        static readonly AiTuning.PatternBand Cut = new(1.3f, 1.5f, 70), Press = new(1f, 1.35f, 85), High = new(3f, 1.35f, 85), Shove = new(2f, 1.05f, 100);
     }
 }
