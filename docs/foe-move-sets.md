@@ -84,6 +84,7 @@ Shiden is the fifth, and the fourth sub-boss: `ShidenMoves.cs`. What he adds:
 - **A stance that answers.** His brace and his counter-guard are `reactive` abilities with a `when` (`ShidenAbilities.Rushing`, `JustStruck`), as Raikon's Iron Guard is. The AI asks on every free frame instead of when it next decides, so a rush is met while it is still coming. A reactive ability is never picked as an opener. If Kage never does what it answers, it never shows.
 - **An answer that starts a move of its own** (`counterAnswer`, `braceAnswer`) needs a windup like any other blow, and the check asks for it.
 - **A long weapon at point-blank range.** Leave the hit window on the whole blade line (no `Segment`): it starts behind his leading hand, so whoever stands inside the point is against the shaft. `ShidenMoveSetTests` plays every blow from touching distance to the point.
+- **A wave from a long weapon.** It leaves the drawn point, so it starts behind a Kage who stands inside it and flies off (Raijin Arc, Storm Furrow). It never hits him there. Give the ability a range that keeps it for a Kage further out if the wave is meant to be the threat.
 - **Poses are objects.** Give each key a pose of its own (`static Pose Driven() => ...`). One pose in a variable, used for two keys, ends up with the last key's hands on both.
 
 ## Measure a move from its drawing
