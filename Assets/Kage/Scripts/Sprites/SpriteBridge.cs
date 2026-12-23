@@ -32,6 +32,8 @@ namespace Kage
         int _parries;
         float _clock, _step, _lastX, _fall, _slide, _slideFacing, _struckAt, _sinceParry = float.MaxValue;
         bool _fellFromAir, _tossed;
+        float _launchPart, _highest;
+        bool Kage => _f.CharacterId == KageCharacter.Id;
         FState _was;
         SpriteClip _clip;
         Vector2 _feet;
@@ -91,6 +93,8 @@ namespace Kage
                 {
                     _entry = _f.StateEntries;
                     _clock = 0f;
+                    if (_f.state == FState.Launched) _launchPart = 0;
+                    if (_f.state != FState.Air && _f.state != FState.Dash) _highest = 0;
                     _fellFromAir = _f.state == FState.KO && _fall > 0f;
                     // Let go by a thrower who had him off his feet: he is tipped over already.
                     _tossed = _f.state == FState.Launched && _was == FState.Thrown && _fall > 0f;
@@ -105,6 +109,15 @@ namespace Kage
                 float moved = (at.x - _lastX) * rig.facing;
                 _lastX = at.x;
                 (_clip, Exposure) = Pick(moved);
+                if (Kage && _clip.id == "Jump" && _f.state != FState.Land)
+                {
+                    // Each drawing is cropped to put its lowest boot on the deck. In the air that would
+                    // drop his hips as his knees tuck and lift them as he reaches for the ground.
+                    var idle = Set.Clips[SpriteClips.Idle];
+                    float hips = SpriteFighterView.Anchor(idle, idle.images[idle.At(0)].pivot, default, 1, size).y;
+                    float tuck = SpriteFighterView.Anchor(_clip, _clip.images[_clip.At(Exposure)].pivot, default, 1, size).y;
+                    at.y += (hips - tuck) * KMath.Smooth01(Mathf.Clamp01(at.y / .35f));
+                }
                 Slip(dt);
                 _feet = at + new Vector2(_slide * rig.facing, 0f);
             }
@@ -212,12 +225,24 @@ namespace Kage
                 case FState.Run or FState.Dash or FState.Skid: return Steps(Set.Clips[SpriteClips.Run], moved);
                 case FState.Air: return Airborne();
                 // the jump's last two drawings are the landing
-                case FState.Land when Has("Jump", out var jump): return (jump, jump.frameCount - 2 + Mathf.Min(1f, _clock * 60f / _f.LandingFrames));
+                case FState.Land when Has("Jump", out var jump):
+                    float landing = Mathf.Clamp01(_clock * 60f / _f.LandingFrames);
+                    return (jump, jump.frameCount - 2 + landing * (Kage ? 1.99f : 1f));
                 case FState.Blockstun: return Guard(float.MaxValue);
                 case FState.Hitstun: return Stagger();
                 case FState.Thrown: return _fall > 0f ? Part(Death, _fall) : Once(Set.Clips[SpriteClips.HitRecoil], _clock);
                 // A throw's release goes on with its fall: the launch drawing would stand him upright again first.
-                case FState.Launched: return !_tossed && Has(Launched, out var launched) ? Once(launched, _clock) : Part(Death, _fall);
+                case FState.Launched:
+                    if (_tossed || !Has(Launched, out var launched)) return Part(Death, _fall);
+                    if (!Kage) return Once(launched, _clock);
+                    // Launched ends on the drawing that begins the last part of Death. A low launch
+                    // needs to reach that pose sooner. Let a longer one play at its own speed and hold.
+                    float g = Mathf.Max(.01f, -Physics2D.gravity.y * _f.rb.gravityScale);
+                    float vy = _f.rb.linearVelocity.y;
+                    float left = (vy + Mathf.Sqrt(vy * vy + 2 * g * Mathf.Max(0, _f.Pos.y))) / g;
+                    float duration = Mathf.Min(launched.frameCount / (float)launched.fps, _clock + Mathf.Max(0, left - Time.fixedDeltaTime));
+                    _launchPart = Mathf.Max(_launchPart, _clock / Mathf.Max(.001f, duration));
+                    return Part(launched, _launchPart);
                 case FState.Down or FState.KO: return Part(Death, _fall);
                 case FState.Idle or FState.Crouch when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount: return Once(parry, _sinceParry);
                 case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(_clock);
@@ -277,7 +302,23 @@ namespace Kage
         (SpriteClip, float) Airborne()
         {
             if (!Has("Jump", out var jump)) return (Set.Clips[SpriteClips.Run], 0f);
-            float falling = Mathf.Clamp01(.5f - _f.rb.linearVelocity.y / (2f * Tuning.Get<LocomotionTuning>().jumpV));
+            float speed = _f.rb.linearVelocity.y;
+            float falling = Mathf.Clamp01(.5f - speed / (2f * Tuning.Get<LocomotionTuning>().jumpV));
+            if (Kage)
+            {
+                // A tap, a full jump and a second jump all open into the same pre-landing pose.
+                // Velocity alone misses the last poses on a short jump and can spring back on ground contact.
+                float y = Mathf.Max(0, _f.Pos.y);
+                _highest = speed > 0 ? y : Mathf.Max(y, _highest);
+                if (speed <= 0 && _highest > 0)
+                {
+                    // The last airborne sample can be a whole physics step above the deck.
+                    float remaining = Mathf.Max(0f, y + speed * Time.fixedDeltaTime - .025f);
+                    falling = .5f + .5f * Mathf.Sqrt(1f - remaining / _highest);
+                }
+                float last = jump.frameCount - 2 - jump.frameCount / (float)jump.drawings.Length;
+                return (jump, Mathf.Lerp(1f, last, falling));
+            }
             return (jump, 1f + falling * (jump.frameCount - 4));
         }
 

@@ -181,6 +181,10 @@ namespace Kage.CombatLab
             for (int i = 0; i < count; i++)
             {
                 int from = spans[i].x, to = spans[i].y, first = strikes[i], end = i == count - 1 ? strikes.Length - 1 : i;
+                // The counter has only a few frames from guard to contact. Start at waki, after the
+                // turn of the shared spinning cut, and let the lunge take the blade the rest of the way.
+                if (i == 0 && move.id == WeaponStyles.KagetsuCounterId && id == "SpinSlashHigh")
+                    at = first - 1;
                 if (frame < from)
                     return Mathf.Max(0, Mathf.Min(Mathf.Lerp(at, first, (frame - start) / (from - start)), first - Short));
                 int live = 0;
@@ -196,6 +200,18 @@ namespace Kage.CombatLab
                 }
                 start = to + 1;
                 at = strikes[end] + LiveExposures(end);
+            }
+            // Both Shizuka draws use Noto. The sword disappears at exposure 7 and comes back at 11
+            // (carry in moves_sword.py). Time that hold to the move's actual scabbard and silent cut.
+            if (id == "Noto" && move.sheathFrom >= start)
+            {
+                const float home = 7, outAgain = 11;
+                if (frame < move.sheathFrom)
+                    return Mathf.Min(home - Short, Mathf.Lerp(at, home, Mathf.InverseLerp(start, move.sheathFrom, frame)));
+                if (frame < move.sheathTo + 1)
+                    return Mathf.Min(outAgain - Short, Mathf.Lerp(home, outAgain, Mathf.InverseLerp(move.sheathFrom, move.sheathTo + 1, frame)));
+                start = move.sheathTo + 1;
+                at = outAgain;
             }
             float done = move.total > start ? (frame - start) / (move.total - start) : 1;
             return Mathf.Min(last, Mathf.Lerp(at, frameCount, done));
