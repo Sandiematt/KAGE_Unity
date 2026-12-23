@@ -18,6 +18,8 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig. Th
 - Where a drawn weapon ends short of its hit point, the picture may slide by at most 0.45 m during the strike. A larger gap is fixed in the move or the art.
 - Kage has a sprite set for each kind of weapon (SAN-197): one for his katanas and one for each other weapon he can equip. No drawing shows a weapon he does not hold, so his reach always matches the weapon on screen. A weapon with no set, such as a foe's, leaves him to his part set. A stage loads only the set of the weapon he has equipped, and a weapon's set borrows the clips that show no weapon from his katana's.
 - Empty-handed, with the fists or a broken weapon, he has a second set (SAN-189). It borrows the approved unarmed clips, sheets and all, and holds only what they lack. It takes over on the frame the weapon breaks, and it is loaded before a stage only when that stage can leave him empty-handed.
+- A sub-boss is drawn 45 times a second as the game plays him (2026-12-23). A move stretches its clip, so his drawings are spread by the time each exposure is on show and not evenly (`SpriteClip.starts`).
+- A boss phase may put him in another stance (`PhaseDef.stance`): the same set shows its stance clips in place of the plain ones. Garan draws his cleaver so.
 - Equipped armour and hairstyle keep their stats and perks but do not show on the sprites.
 
 Rejected:

@@ -13,7 +13,7 @@ Each Act I sub-boss studied under or served **Raikon** and carries a distinct **
 | Sub-Boss | Martial Art Discipline | Raikon Lineage Pattern |
 |---|---|---|
 | **Kuroe, the Ink Censor** | Bōjutsu · Shodō Calligraphy | **Sumi Nidan (P2)** lays a delayed floor line (*Kesa-Giri* echo); **Thunder Redaction** lays a tracking seal that strikes (*Heavens' Verdict* / *Skyfall* echo) |
-| **Garan, the Storm Bearer** (Phase 2: *Stormbroken*) | Kyokushin Karate · Sumō | **Shiko Raijin Stomp** sends a short delayed floor line; **Broken Static Palm (P2)** is a heavy lunging palm (*Static Palm* echo) |
+| **Garan, the Storm Bearer** (Phase 2: *Stormbroken*) | Kyokushin Karate · Sumō, then the great cleaver | **Shiko Raijin Stomp** sends a short delayed floor line; **Broken Static Palm** is a heavy lunging palm (*Static Palm* echo); **Stormfall Quake (P2)** breaks the whole deck round his fists (*Storm Break* echo) |
 | **Hisame, the Rain Courier** | Tessenjutsu (Iron War Fans) | **Lightning Cut** (*Thunder Swing* first stroke); **Kasumi Fan Dance** goes right round on one foot (*Tempest Wheel* echo); **Inazuma Mist Step (P2)** dashes through Kage leaving a delayed slash (*Blink Flurry* echo) |
 | **Shiden, the Last Lieutenant** | Hōzōin-ryū Sōjutsu | **Suriage · Ō-Nagi** low sweep into a rising fang (*Low Sweep → Rising Cut* / *Sky-Splitter* echo); **Vanguard Raijin Arc (P2)** launches a ground-skimming wave (*Raijin Arc* echo) |
 
@@ -41,9 +41,12 @@ No auras, phase bursts, weapon trails or contact effects of their own. All four 
 | Kuroe | Sumi Nidan's floor line (P2), Ink Undertow's two strikes (`InkSparkLine`) | `boss_kuroe_tell_seal` · `boss_kuroe_ink_cut` |
 | Kuroe | Thunder Redaction's and Crossed Seal's seal (`RedactionSeal`) | `boss_kuroe_tell_seal` · `boss_kuroe_redaction_bolt` |
 | Garan | Storm Fist's shock | none · `boss_garan_palm_shock` |
-| Garan | Shiko Stomp's floor line (`ShikoSparkLine`) | none · `boss_garan_fissure` |
+| Garan | Shiko Stomp's floor line (`ShikoSparkLine`), Faultline Fist's and Walking Faults' (`GaranMoves.Faultline`, P2) | none · `boss_garan_fissure` |
+| Garan | Stormfall Quake's shock (`QuakeShock`, P2) | none · `boss_garan_palm_shock` |
 | Hisame | Inazuma Mist Step's delayed slash (`InazumaDelayedSlash`) | `boss_hisame_tell_fan` · `boss_hisame_rain_cleave` |
-| Shiden | Vanguard Break's shock | none · `boss_shiden_spear_shock` |
+| Shiden | Vanguard Break's and Skyfall Smash's shock | none · `boss_shiden_spear_shock` |
+
+A shock that is a blow meeting the ground (`HazardDef.endsWithMove`: all of Garan's and Shiden's) never comes when its owner is knocked out of the move first.
 
 **Projectiles** show a placeholder disc the size of their hit radius with a pale rim (`ProjectileDef.PlainBody`): Kuroe's ink wave, Hisame's rain gust and smoke bomb, Shiden's Raijin wave.
 
@@ -89,36 +92,47 @@ Timed and measured from her drawings ([foe-move-sets.md](foe-move-sets.md), SAN-
 
 ### Garan, the Stormbroken (`GaranAbilities.cs`, `Combat/Foes/GaranMoves.cs`)
 
-Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-184). His fists reach 1.1 m, his shins 1.3 m and the cleaver 2.3 to 2.5 m. It hangs on his back for fists, feet and holds. Only a cut takes it into his hands, and the same move puts it back, so nothing cancels a cut.
+Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-184). His fists reach 1.1 m, his shins 1.3 m and the cleaver 2.3 to 2.5 m.
 
-- **Phase 1, Thunderstruck (100 %)**: `stormFist`, `garanTsuppari`, `garan.clinch`, `garan.gedanCombo`, `garan.shikoStomp`, `garan.hammerDrop`, `garan.gateLift` (calm wind). Karate strings and kicks, with one heavy cut at a time.
-- **Phase 2, Stormbroken (50 %)**: the same, and `charge`, `garan.brokenPalm`, `garan.faultSteps`, `garan.ironReap` (`EmberGust` wind). His fists and shins now lead into the cleaver, and his plain Weapon blow becomes two swings on one draw.
+- **Phase 1, Thunderstruck (100 %)**: bare hands. The cleaver hangs on his back and stays there. Karate strings, kicks, palms, stomps, the clinch and the charge (calm wind).
+- **The turn (50 %)**: `garan.draw`, 84 frames. His hand goes over his shoulder, he swings the cleaver round in front of him and roars. Nothing hurts him until f60 and nothing stops him. It hurts nobody. He plays nothing between the blow that breaks him and this.
+- **Phase 2, Stormbroken**: the cleaver stays in his hands, in every clip (`PhaseDef.stance`, the clips named `@storm`). Every blow is a cut, or a fist driven into the ground, and the ground blows knock Kage down (the owner's rework, 2026-12-23). No kick, palm, stomp, hold or charge is left (`EmberGust` wind).
 
-| Ability | Martial origin | Live | Total | Armour | Notes |
+| Ability, phase 1 | Martial origin | Live | Total | Armour | Notes |
 |---|---|---|---|---|---|
 | `stormFist` | Sumō overhead | f45–49 overhead | 91 | f0–46 | The shock bursts with the fists and runs along the floor |
 | `garanTsuppari` | Sumō *Tsuppari* | f29–32, 40–43, 50–53, 60–63 | 100 | f0–70 | Four walking palms |
-| `charge` | Horns first | f36 on, until he meets something | 192 | all of it | Phase 2. Dodged, he runs into the wall and staggers |
+| `charge` | Horns first | f36 on, until he meets something | 192 | all of it | Dodged, he runs into the wall and staggers |
 | `garan.clinch` | Sumō hold | grab f14–18, slam f48 | 66 | until the slam | Carried over his head and thrown down behind him |
 | `garan.gedanCombo` | Kyokushin *Seiken → Harite → Gedan Mawashi* | f16–20, f28–32, f42–46 low | 72 | | Left fist, right palm, right shin |
 | `garan.shikoStomp` | Sumō *Shiko* and Raikon's floor line | f24–28 | 68 | f10–24 | `ShikoSparkLine` bursts with the foot |
-| `garan.brokenPalm` | Raikon's *Static Palm* | f26–30 | 66 | f18–26 | Phase 2. A knockdown |
+| `garan.brokenPalm` | Raikon's *Static Palm* | f26–30 | 66 | f18–26 | A knockdown |
 | `garan.hammerDrop` | Heel, then both fists | f15–19 low, f42–46 overhead | 68 | f28–46 | Changes height |
-| `garan.faultSteps` | Two *Shiko* steps | lines burst on f22 and f49 | 78 | | Phase 2 |
+| `garan.faultSteps` | Two *Shiko* steps | lines burst on f22 and f49 | 78 | | |
 | `garan.gateLift` | Rear uppercut | f21–27, launches | 58 | | |
-| `garan.ironReap` | *Gedan Mawashi* | f26–31 low | 64 | f16–24 | Phase 2. A knockdown |
+| `garan.ironReap` | *Gedan Mawashi* | f26–31 low | 64 | f16–24 | A knockdown |
 
-| Normal move | Button | Live | Total | Armour | Notes |
+| Ability, phase 2 | What he does | Live | Total | Armour | Tell and opening |
 |---|---|---|---|---|---|
-| `garan.seiken` Straight and Rise | P | f12–16, f32–36 launches | 52 | | A straight right, then a left uppercut |
-| `garan.gateKick` Gate Kick | K, or P + forward | f13–17 | 38 | | Shoves a guard |
-| `garan.shin` Shin Cutter | K + down | f13–17 low | 38 | | |
-| `garan.hew` Hew | S + forward, S in phase 1 | f16–20 | 48 | f9–20 | Cleaver. The lunge |
-| `garan.fall` Stormfall | P + back or down | f28–32 overhead | 66 | f10–32 | Cleaver. His heaviest cut |
-| `garan.arc` Wide Arc | K + forward | f18–23 | 54 | f10–23 | Cleaver. Phase 2 strings only |
-| `garan.hamstring` Hamstring | S + down | f15–19 low | 46 | | Cleaver. Phase 2 strings only |
-| `garan.rend` Rend | S + up | f20–26, launches | 60 | f10–26 | Cleaver. Against a jump |
-| `garan.storm` Broken Storm | S in phase 2 | f17–22, f46–50 overhead | 82 | f9–50 | Cleaver. The arc, then the overhead |
+| `garan.fallingGate` Falling Gate | Sinks, leaps to where Kage stood and lands behind the cleaver. From 1.5 m out: his way in, now that he no longer charges | f46–50 overhead, a knockdown | 96 | f10–46 | Crouched f10–20 with a glint. Open for 46 frames |
+| `garan.tempest` Iron Tempest | Two whole turns with the cleaver | f24–28 mid, f44–48 low, a knockdown | 88 | f12–44 | Coiled until f21. Open for 40 frames |
+| `garan.quake` Stormfall Quake | Both fists into the deck | f42–46 overhead, the shock f42, both knock down | 92 | f8–42 | Both fists held high f12–38, a glint, the ground marked for 30 frames. Open for 46 |
+| `garan.walkingFaults` Walking Faults | His left fist into the deck, a step, and again | f25–29, f56–60, with a line of ground each, all knock down | 100 | f12–56 | Each strip is marked for 18 frames. Open for 40 |
+
+| Normal move | Phase | Button | Live | Total | Armour | Notes |
+|---|---|---|---|---|---|---|
+| `garan.seiken` Straight and Rise | 1 | P | f12–16, f32–36 launches | 52 | | A straight right, then a left uppercut |
+| `garan.gateKick` Gate Kick | 1 | K, or P + forward | f13–17 | 38 | | Shoves a guard |
+| `garan.shin` Shin Cutter | 1 | K, P or S + down | f13–17 low | 38 | | |
+| `garan.palm` Walking Palm | 1 | S, S + forward | f22–26 | 56 | | The lunge. Shares Broken Palm's drawing |
+| `garan.lift` Rising Gate | 1 | S + up | f20–26, launches | 56 | | Against a jump. Shares Gate Lift's drawing |
+| `garan.faultFist` Faultline Fist | 2 | P, P + forward | f24–28, the ground f24, both knock down | 64 | f12–24 | His left fist into the deck, which breaks open 0.9 to 2.6 m ahead. Open for 35 frames |
+| `garan.hew` Hew | 2 | K, S + forward | f16–20 | 48 | f9–20 | The lunge. Runs on into the arc or the fist |
+| `garan.arc` Wide Arc | 2 | K + forward | f18–23 | 54 | f10–23 | A knockdown |
+| `garan.hamstring` Hamstring | 2 | S or K + down | f15–19 low | 46 | | Runs on into Stormfall |
+| `garan.fall` Stormfall | 2 | P + back or down | f28–32 overhead | 66 | f10–32 | His heaviest cut |
+| `garan.rend` Rend | 2 | S + up | f20–26, launches | 60 | f10–26 | Against a jump |
+| `garan.storm` Broken Storm | 2 | S | f17–22, f46–50 overhead | 82 | f9–50 | The arc, then the overhead |
 
 ### Hisame, the Rain Courier (`HisameAbilities.cs`, `Combat/Foes/HisameMoves.cs`)
 
@@ -163,8 +177,8 @@ Timed and measured from his drawings ([foe-move-sets.md](foe-move-sets.md), SAN-
 
 He answers what Kage does. A rush sets the brace (`shidenBrace`), and running onto it sets off the thrust. In the second phase a light blow at him brings up the counter-guard (`vanguardGuard`) against the next one.
 
-- **Phase 1, Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`, `shiden.yieldingPoint`, `shiden.gateSplitter`. The drill, one line at a time. A string goes on only after a blow that landed.
-- **Phase 2, Hold the Line (50 %, aggressive)**: Yielding Point goes: he gives no more ground. `vanguardGuard`, `shiden.raijinLance`, `shiden.stormFurrow` and `shiden.forkedBolt` come (`LieutenantGust` wind). His strings run on through a guard and change height.
+- **Phase 1, Vanguard (100 %)**: `vanguardBreak`, `shidenBrace`, `shiden.chargingThrust`, `shiden.makiOtoshi`, `shiden.sojutsuSweep`, `shiden.yieldingPoint`, `shiden.gateSplitter`, `shiden.skyfall`, `shiden.greatWheel`. The drill, one line at a time. A string goes on only after a blow that landed.
+- **Phase 2, Hold the Line (50 %, aggressive)**: Yielding Point goes: he gives no more ground. `vanguardGuard`, `shiden.raijinLance`, `shiden.stormFurrow`, `shiden.forkedBolt` and `shiden.vaultingPoint` come (`LieutenantGust` wind). His strings run on through a guard and change height.
 
 Both waves start at the drawn point, 2.3 to 2.4 m ahead of him, and fly away from him. A Kage inside the point sees one start behind him, and it can't hit him. They are for a Kage who keeps his distance.
 
@@ -181,6 +195,17 @@ Both waves start at the drawn point, 2.3 to 2.4 m ahead of him, and fly away fro
 | `shiden.raijinLance` | Raikon's *Raijin Arc* | f28–32 | 58 | Phase 2. Armour f0–26. `shiden.raijinWave` leaves the point on f30 |
 | `shiden.stormFurrow` | *Ō-Nagi* into the deck | f19–24 low | 66 | Phase 2. The wave leaves the point on f22 |
 | `shiden.forkedBolt` | *Ren-Tsuki*, chest then knee | f18–22, f40–44 low | 68 | Phase 2. Changes height |
+| `shiden.skyfall` Skyfall Smash | Wushu *shuāi qiāng*, leaping | f46–50 overhead, the shock f46, both knock down | 100 | From 1.7 to 5 m. He sinks f10–20 with a glint, leaps, and smashes the whole spear flat on the deck 2 m short of where Kage stood. Open for 50 frames |
+| `shiden.vaultingPoint` Vaulting Point | A vault over his own planted shaft into *Tsuki* | f42–46 | 88 | Phase 2. From 1.7 to 5.4 m. The butt goes into the deck f10–18, with a glint. Open for 42 frames |
+| `shiden.greatWheel` Great Wheel | *Ō-Nagi*, two whole turns | f24–28 mid, f44–48 low, a knockdown | 90 | Clears the space round him. Changes height. Open for 42 frames |
+
+**Where the acrobatics come from** (2026-12-23, searched on the web):
+
+- *Skyfall Smash*: the spear smash of wushu, *shuāi qiāng*, thrown flat on the floor and usually done out of a jump ([Wushu Spear Smash](https://www.flashmavi.com/learn/wushu-spear-smash)), and the Wudang spear form's "Perched Eagle Catches Rabbit", a sudden strike down from above ([Wudang Ziwu Qian](https://neidan.discourse.group/t/wudang-ziwu-qian-the-wudang-spear-form/319)).
+- *Great Wheel*: the Hōzōin-ryū, whose cross-bladed spear he carries, is summed up as "thrust like a spear, sweep like a naginata, reap like a sickle" ([Budo Japan](https://budojapan.com/?p=26217)). The first turn sweeps, the second reaps.
+- *Vaulting Point*: no spear school in what was found teaches it. It is a stage and game move, asked for by the owner, and built from the jump and the thrust he already had.
+
+Their drawings use the axe pack's run-jump attack and its two 360-degree cuts, the shield pack's jump and the bayonet stab. No source was missing.
 
 | Normal move | Button | Live | Total | Notes |
 |---|---|---|---|---|
@@ -266,6 +291,6 @@ Each kit's abilities string into follow-ups through `AbilityDef.chain`. The AI t
 | Boss | Strings |
 |---|---|
 | Kuroe | Sumi Barai → Bokuseki / Sumi Nidan · Bokuseki → Thunder Redaction (P2) / Sumi Nidan · Sumi Nidan → Quill Reversal / Thunder Redaction (P2) / Sumi Barai · Quill Reversal → Margin Stroke (P1) / Bokuseki / Sumi Nidan · Margin Stroke → Bokuseki / Sumi Barai · Ink Undertow → Crossed Seal / Quill Reversal · Thunder Redaction → Crossed Seal / Bokuseki · Crossed Seal → Quill Reversal / Sumi Barai |
-| Garan | Gedan combo → Hammer Drop / Shiko Stomp / Tsuppari · Hammer Drop → Clinch / Gate Lift / Gedan combo · Gate Lift → Iron Reap (P2) / Shiko Stomp / Tsuppari · Iron Reap → Broken Palm / Fault Steps · Tsuppari → Clinch / Storm Fist · Shiko Stomp → Broken Palm (P2) / Storm Fist · Storm Fist → Fault Steps (P2) / Charge (P2) / Gedan combo · Fault Steps → Charge / Hammer Drop · Broken Palm → Charge / Tsuppari |
+| Garan | Gedan combo → Hammer Drop / Shiko Stomp / Tsuppari · Hammer Drop → Clinch / Gate Lift / Gedan combo · Gate Lift → Iron Reap / Shiko Stomp / Tsuppari · Iron Reap → Broken Palm / Fault Steps · Tsuppari → Clinch / Storm Fist · Shiko Stomp → Broken Palm / Storm Fist · Storm Fist → Fault Steps / Charge / Gedan combo · Fault Steps → Charge / Hammer Drop · Broken Palm → Charge / Tsuppari. Phase 2: Falling Gate → Tempest / Walking Faults · Tempest → Quake / Falling Gate · Walking Faults → Falling Gate / Tempest · Quake → Walking Faults / Falling Gate |
 | Hisame | Rain Gust → Inazuma Step (P2) / Lightning Cut · Lightning Cut → Kasumi Mai / Smoke Bomb (P2) · Kasumi Mai → Rain Gust / Inazuma Step (P2) · Smoke Bomb → Lightning Cut / Inazuma Step · Inazuma Step → Rain Scissors / Kasumi Mai / Rain Gust · Rain Scissors → Parting Fan / Kasumi Mai · Kocho → Parting Fan / Kasumi Mai / Lightning Cut · Parting Fan → Rain Lift / Rain Gust / Lightning Cut · Rain Lift → Thunder Fold (P2) / Rain Gust · Thunder Fold → Parting Fan / Inazuma Step |
-| Shiden | Maki-Otoshi → Suriage / Vanguard Break · Suriage → Storm Furrow (P2) / Raijin Arc (P2) / Charging Thrust / Maki-Otoshi · Storm Furrow → Gate Splitter / Charging Thrust · Vanguard Break → Maki-Otoshi / Raijin Arc (P2) · Raijin Arc → Charging Thrust / Maki-Otoshi · Charging Thrust → Yielding Point (P1) / Suriage / Maki-Otoshi · Yielding Point → Gate Splitter / Maki-Otoshi / Charging Thrust · Gate Splitter → Forked Bolt (P2) / Suriage · Forked Bolt → Gate Splitter / Raijin Arc |
+| Shiden | Maki-Otoshi → Suriage / Vanguard Break · Suriage → Storm Furrow (P2) / Raijin Arc (P2) / Charging Thrust / Maki-Otoshi · Storm Furrow → Gate Splitter / Charging Thrust · Vanguard Break → Maki-Otoshi / Raijin Arc (P2) · Raijin Arc → Charging Thrust / Maki-Otoshi · Charging Thrust → Yielding Point (P1) / Suriage / Maki-Otoshi · Yielding Point → Gate Splitter / Maki-Otoshi / Charging Thrust · Gate Splitter → Forked Bolt (P2) / Suriage · Forked Bolt → Gate Splitter / Raijin Arc · Skyfall → Great Wheel / Maki-Otoshi · Vaulting Point (P2) → Great Wheel / Skyfall / Gate Splitter · Great Wheel → Vaulting Point (P2) / Skyfall / Yielding Point (P1) |
