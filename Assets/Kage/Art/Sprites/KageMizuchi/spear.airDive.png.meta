@@ -1,0 +1,569 @@
+fileFormatVersion: 2
+guid: 504fc686fe3f31c4fa1486f3a3604f1e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spear.airDive_00
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 1188
+        width: 512
+        height: 676
+      alignment: 9
+      pivot: {x: 0.6308594, y: 0.007840237}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 300da5933fcc8d94185d333f7f4ec960
+      internalID: -580259722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_01
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1184
+        width: 496
+        height: 680
+      alignment: 9
+      pivot: {x: 0.6633065, y: 0.0048529413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7986283b4179d294d8528dcce65b72dc
+      internalID: -1127829944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_02
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1184
+        width: 484
+        height: 680
+      alignment: 9
+      pivot: {x: 0.6714876, y: 0.0077941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6fac3b83b1c6e14b80df5ab458d16b6
+      internalID: -1594561745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_03
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 1204
+        width: 480
+        height: 660
+      alignment: 9
+      pivot: {x: 0.65208334, y: 0.009545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf497c9df62a0548bd23ec104a3a780
+      internalID: 2926189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_04
+      rect:
+        serializedVersion: 2
+        x: 2232
+        y: 32
+        width: 644
+        height: 552
+      alignment: 9
+      pivot: {x: 0.44720498, y: 0.011413043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3028f710b496a414a91068abd43a5738
+      internalID: -1096687517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_05
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 104
+        width: 696
+        height: 480
+      alignment: 9
+      pivot: {x: 0.34051725, y: 0.011041666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea7ad79e0d4d454f998389149a3bfc9
+      internalID: 622323909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_06
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 20
+        width: 560
+        height: 564
+      alignment: 9
+      pivot: {x: 0.35178572, y: 0.17960992}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0550eb60ad495f54bba920ef68462b7d
+      internalID: 2108433059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_07
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 8
+        width: 556
+        height: 576
+      alignment: 9
+      pivot: {x: 0.34532374, y: 0.20538194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeb0bf5ff44834f4e8cfdfc3d6a8f131
+      internalID: -1282425886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_08
+      rect:
+        serializedVersion: 2
+        x: 2548
+        y: 1268
+        width: 552
+        height: 596
+      alignment: 9
+      pivot: {x: 0.3442029, y: 0.23875839}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffacc49159331e14a92b3e8b2b996f43
+      internalID: -1761119978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_09
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 1260
+        width: 552
+        height: 604
+      alignment: 9
+      pivot: {x: 0.34057972, y: 0.2571192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27587ee0b84245e468b1115cc10fef91
+      internalID: -1786332589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_10
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 548
+        height: 580
+      alignment: 9
+      pivot: {x: 0.33759123, y: 0.235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f3219f5c525f644a959dba94dbec16e
+      internalID: -248272407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_11
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 4
+        width: 548
+        height: 580
+      alignment: 9
+      pivot: {x: 0.34124088, y: 0.24534483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 775723b6843324f458f04478e7596786
+      internalID: -1513311228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_12
+      rect:
+        serializedVersion: 2
+        x: 2352
+        y: 596
+        width: 552
+        height: 584
+      alignment: 9
+      pivot: {x: 0.3442029, y: 0.25393835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06158d9fc86ef3840b1e6b844ff423b6
+      internalID: 2056871080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_13
+      rect:
+        serializedVersion: 2
+        x: 2908
+        y: 596
+        width: 556
+        height: 584
+      alignment: 9
+      pivot: {x: 0.352518, y: 0.25907534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0e2dd5390ba014a928961db7046e60
+      internalID: -1873202833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_14
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 592
+        width: 568
+        height: 588
+      alignment: 9
+      pivot: {x: 0.3697183, y: 0.27091837}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f795635a2c70e44bbc1fdd0ea3ab6c5
+      internalID: -928271824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_15
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 592
+        width: 580
+        height: 588
+      alignment: 9
+      pivot: {x: 0.38965517, y: 0.27431974}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d46e5853015994e4887efd9b5a08dca2
+      internalID: 480813420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 588
+        width: 588
+        height: 592
+      alignment: 9
+      pivot: {x: 0.40986395, y: 0.2741554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32d7d1b232123ce47a817e624023955f
+      internalID: -845457261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_17
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 588
+        width: 596
+        height: 592
+      alignment: 9
+      pivot: {x: 0.4295302, y: 0.26908785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f20508e39674374f9c530e897447e01
+      internalID: 1593082621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.airDive_18
+      rect:
+        serializedVersion: 2
+        x: 3104
+        y: 1268
+        width: 596
+        height: 596
+      alignment: 9
+      pivot: {x: 0.44127518, y: 0.26895973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b6a4f1a9a262e940b57b701beef1a7b
+      internalID: -423264241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cec7a1e87d1311c4fba0403d40258bda
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spear.airDive_00: -580259722
+      spear.airDive_01: -1127829944
+      spear.airDive_02: -1594561745
+      spear.airDive_03: 2926189
+      spear.airDive_04: -1096687517
+      spear.airDive_05: 622323909
+      spear.airDive_06: 2108433059
+      spear.airDive_07: -1282425886
+      spear.airDive_08: -1761119978
+      spear.airDive_09: -1786332589
+      spear.airDive_10: -248272407
+      spear.airDive_11: -1513311228
+      spear.airDive_12: 2056871080
+      spear.airDive_13: -1873202833
+      spear.airDive_14: -928271824
+      spear.airDive_15: 480813420
+      spear.airDive_16: -845457261
+      spear.airDive_17: 1593082621
+      spear.airDive_18: -423264241
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
