@@ -202,7 +202,16 @@ namespace Kage
             _strikeReach.Clear();
             _strikeExtent.Clear();
             fam.visual?.Attach(rig, weaponId);
-            if (_trailBlade is MotionTrail bladeTrail) bladeTrail.SetWeaponLook(Style?.look, fxMain, fxCore);
+            if (CharacterId == KageCharacter.Id) Ink?.Clear();
+            var palette = CharacterId == KageCharacter.Id ? WeaponLook.For(weaponId) : Style?.look;
+            if (_trailBlade is MotionTrail bladeTrail) bladeTrail.SetWeaponLook(palette, fxMain, fxCore);
+            if (_trailBladeN is MotionTrail nearTrail) nearTrail.SetWeaponLook(palette, fxMain, fxCore);
+            if (CharacterId == KageCharacter.Id)
+            {
+                if (_trailFist is MotionTrail hand) hand.SetWeaponLook(palette, fxMain, fxCore);
+                if (_trailFootN is MotionTrail nearFoot) nearFoot.SetWeaponLook(palette, fxMain, fxCore);
+                if (_trailFootF is MotionTrail farFoot) farFoot.SetWeaponLook(palette, fxMain, fxCore);
+            }
             if (SwordBroken) rig.SetSwordVisible(false);
             RefreshSprites();
         }

@@ -60,14 +60,14 @@ namespace Kage
             Add(new WeaponStyle
             {
                 weaponId = "kagetsu", name = "Kenjutsu", summary = "Balanced cuts. Guard or parry, then strike: the Iai Counter cancels the guard.",
-                footwork = Footwork.Crimson,
+                footwork = Footwork.Crimson, look = WeaponLook.Crimson,
                 riposteFrames = 45, riposte = KagetsuCounter,          // the JS 0.75 s iai counter window after a block or parry
             });
 
             Add(new WeaponStyle
             {
                 weaponId = "shizuka", name = "Iaijutsu", summary = "Four draws from the scabbard; the last sheathes the blade and the silent cut opens a beat later.",
-                footwork = Footwork.Violet,
+                footwork = Footwork.Violet, look = WeaponLook.Violet,
                 riposteFrames = 45, riposte = ShizukaMoves.Counter,
                 echoes = new[]
                 {

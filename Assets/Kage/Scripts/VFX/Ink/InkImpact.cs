@@ -36,6 +36,7 @@ namespace Kage.CombatLab
         // The drawn length of his katana, which every stroke was painted for.
         const float Katana = 1.09f;
         const int Steps = 72, MoteCount = 160, Embers = 22, Strands = 16;
+        static readonly int FlowId = Shader.PropertyToID("_Flow");
         static readonly int AgeId = Shader.PropertyToID("_Age");
         enum Mote : byte { None, Spark, Splat, Dust, Speck, Streak }
         // How a slash travels: overhead down, down in front of the face, level across, or rising.
@@ -54,6 +55,18 @@ namespace Kage.CombatLab
         /// <summary>One painted stroke. The layers behind the body are for the far half of a spin.</summary>
         sealed class Stroke
         {
+            public readonly Sweep sweep = new();
+            public WeaponLook look;
+            public bool Split => kind == StrokeKind.Spin && look == null;
+
+            public void Place(Vector2 at, Quaternion turn)
+            {
+                rim.transform.SetPositionAndRotation(at, turn);
+                core.transform.SetPositionAndRotation(at, turn);
+                backRim.transform.SetPositionAndRotation(at, turn);
+                backCore.transform.SetPositionAndRotation(at, turn);
+            }
+
             public readonly Vector3[] path = new Vector3[(Steps + 1) * 2];
             public readonly MaterialPropertyBlock block = new();
             public MeshRenderer rim, core, backRim, backCore;
@@ -61,18 +74,135 @@ namespace Kage.CombatLab
             public StrokeKind kind;
             public StrokePalette palette;
             public Vector2 heading = Vector2.right;
-            public float age = 1, life = .27f;
+            public float age = 1, life = .27f, flow;
             public bool Visible => age < life;
 
             public void Paint()
             {
                 rim.enabled = core.enabled = Visible;
-                backRim.enabled = backCore.enabled = Visible && kind == StrokeKind.Spin;
+                backRim.enabled = backCore.enabled = Visible && Split;
                 block.SetFloat(AgeId, age);
+                block.SetFloat(FlowId, flow);
                 rim.SetPropertyBlock(block);
                 core.SetPropertyBlock(block);
                 backRim.SetPropertyBlock(block);
                 backCore.SetPropertyBlock(block);
+            }
+        }
+
+        // A camera can miss drawings at high move rates. Keep the whole sweep through those drawings,
+        // ending at the one actually on screen. Points already painted stay in world space.
+        sealed class Sweep
+        {
+            struct Sample
+            {
+                public Vector2 tip, root;
+                public float distance;
+            }
+
+            readonly Sample[] _points = new Sample[24];
+            int _count, _slot;
+            Vector2 _feet;
+            bool _off;
+
+            public void Begin(SpriteClip clip, int strike, bool off, Vector2 feet)
+            {
+                _off = off;
+                _slot = clip.Slot(Mathf.Max(0, strike - 1)) - 1;
+                _count = 0;
+                _feet = feet;
+            }
+
+            public void Trace(SpriteClip clip, float exposure, Vector2 feet, float facing, float scale, float size, Stroke stroke)
+            {
+                int end = clip.Slot(exposure), first = _slot;
+                Vector2 Anchor(float[] uv, Vector2 at) => SpriteFighterView.Anchor(clip, uv, at, facing, scale);
+                for (int slot = Mathf.Min(first + 1, end); slot <= end; slot++)
+                {
+                    var image = clip.images[clip.drawings[slot]];
+                    Vector2 at = slot == end ? feet : Vector2.Lerp(_feet, feet, (slot - first) / (float)(end - first));
+                    var point = new Sample {
+                        root = Anchor(clip.Unarmed ? image.pivot : _off ? image.Off_Hilt : image.Blade_Hilt, at),
+                        tip = Anchor(clip.Unarmed ? image.contact : _off ? image.Off_Tip : image.Blade_Tip, at)
+                    };
+                    if (_count > 0)
+                    {
+                        var last = _points[_count - 1];
+                        float step = Vector2.Distance(point.tip, last.tip);
+                        point.distance = last.distance + step;
+                        if (step < .004f) { point.distance = last.distance; _points[_count - 1] = point; continue; }
+                    }
+                    if (_count == _points.Length)
+                    {
+                        _count--;
+                        System.Array.Copy(_points, 1, _points, 0, _count);
+                    }
+                    _points[_count++] = point;
+                }
+                _slot = end;
+                _feet = feet;
+                var head = _points[_count - 1];
+                Vector2 tip = head.tip;
+                Vector2 axis = (tip - head.root).normalized;
+                float length = head.distance - _points[0].distance;
+                float reveal = Mathf.Lerp(.32f, 1f, Mathf.Clamp01(stroke.age / Wipe));
+                float into = 1 - Mathf.Exp(-Mathf.Max(0f, stroke.flow - Wipe) / Holds[(int)stroke.kind]);
+                // Draw from the chamber into the blow, then pull the thin tail forward as he follows through.
+                float tail = head.distance - Mathf.Min(length, 4.2f * size) * reveal * (1f - .36f * into);
+                int n = 1;
+                bool thrust = stroke.kind == StrokeKind.Thrust;
+                bool palm = stroke.kind is StrokeKind.Palm or StrokeKind.Burst;
+                for (int i = 0; i <= Steps; i++)
+                {
+                    float u = (float)i / Steps;
+                    Vector2 inside, outside;
+                    if (palm)
+                    {
+                        Vector2 push = new Vector2(facing, Mathf.Clamp(axis.y, -.65f, .65f)).normalized;
+                        Vector2 centre = tip + push * (size * u * (stroke.kind == StrokeKind.Burst ? 1.8f : 1.05f));
+                        Vector2 width = Vector2.Perpendicular(push) * (size * (.06f + .54f * u));
+                        inside = centre - width;
+                        outside = centre + width;
+                    }
+                    else
+                    {
+                        float d = Mathf.Lerp(tail, head.distance, u);
+                        while (n < _count - 1 && _points[n].distance < d) n++;
+                        var a = _points[n - 1];
+                        var b = _points[Mathf.Min(n, _count - 1)];
+                        float t = Mathf.InverseLerp(a.distance, b.distance, d);
+                        Vector2 dir = (b.tip - a.tip).normalized;
+                        // Round the turn through the samples. Clamp the tangents to this interval so
+                        // a sudden change of speed can't throw the point beyond the next drawing.
+                        float span = b.distance - a.distance;
+                        Vector2 incoming = (b.tip - _points[Mathf.Max(0, n - 2)].tip).normalized * span;
+                        Vector2 outgoing = (_points[Mathf.Min(_count - 1, n + 1)].tip - a.tip).normalized * span;
+                        Vector2 p = Vector2.Lerp(a.tip, b.tip, t * t * (3 - 2 * t))
+                            + t * (1 - t) * ((1 - t) * incoming - t * outgoing);
+                        if (thrust)
+                        {
+                            // A long thrust reads along the shaft too, even on a held point.
+                            Vector2 centre = Vector2.Lerp(tip, head.root, (1f - u) * reveal) + (p - tip) * (1f - u) * .45f;
+                            Vector2 side = Vector2.Perpendicular(axis) * (.21f * size);
+                            inside = centre - side;
+                            outside = centre + side;
+                        }
+                        else
+                        {
+                            Vector2 inward = Vector2.Lerp(a.root, b.root, t) - p;
+                            // A near-axial cut would turn the ribbon edge-on.
+                            Vector2 normal = Vector2.Perpendicular(dir);
+                            float side = Vector2.Dot(normal, inward.normalized);
+                            float width = Mathf.Min(inward.magnitude, size * (stroke.kind == StrokeKind.Kick ? .45f : .60f));
+                            outside = p;
+                            inside = p + (inward.normalized + normal * Mathf.Clamp(side * 2f, -.46f, .46f)).normalized * width;
+                        }
+                    }
+                    stroke.path[i * 2] = (inside - tip) / size;
+                    stroke.path[i * 2 + 1] = (outside - tip) / size;
+                }
+                stroke.ribbon.vertices = stroke.path;
+                stroke.Place(tip, Quaternion.identity);
             }
         }
 
@@ -573,7 +703,37 @@ namespace Kage.CombatLab
         }
 
         /// <summary>Start a stroke. It becomes the live one, and with <see cref="strokes"/> at 1 it replaces it.</summary>
-        public void Strike(in StrokeSpec world)
+        public void Strike(in StrokeSpec world) => StartStroke(world, null);
+
+        static void Colour(MaterialPropertyBlock block, WeaponLook look)
+        {
+            block.SetVector("_WeaponBody", look == null ? Color.clear : MeshKit.L(look.col));
+            if (look == null) return;
+            block.SetVector("_WeaponHot", MeshKit.L(look.hot));
+            block.SetVector("_WeaponDeep", MeshKit.L(look.deep));
+        }
+
+        internal void BeginSweep(in StrokeSpec spec, WeaponLook look, SpriteClip clip, int strike, float exposure, float scale, bool off)
+        {
+            StartStroke(spec, look);
+            live.sweep.Begin(clip, strike, off, spec.body);
+            live.sweep.Trace(clip, exposure, spec.body, spec.facing, scale, Size, live);
+            if (live.kind == StrokeKind.Low) Skim(live.core.transform.position / Size, spec.facing);
+        }
+
+        internal void Trace(SpriteClip clip, float exposure, Vector2 feet, float facing, float scale, bool both)
+        {
+            for (int i = 1; i <= (both ? 2 : 1); i++)
+            {
+                var stroke = painted[(nextStroke + painted.Length - i) % painted.Length];
+                stroke.sweep.Trace(clip, exposure, feet, facing, scale, Size, stroke);
+                // A held dive can outlast the ordinary fade. Keep paint at the point until it comes away.
+                stroke.age = Mathf.Min(stroke.age, Holds[(int)stroke.kind]);
+                stroke.Paint();
+            }
+        }
+
+        void StartStroke(in StrokeSpec world, WeaponLook look)
         {
             Ensure();
             StrokeSpec spec = world;
@@ -587,10 +747,14 @@ namespace Kage.CombatLab
             nextStroke = (nextStroke + 1) % painted.Length;
             live.kind = spec.kind;
             live.palette = spec.palette;
-            live.heading = Shape(spec, live.path);
+            live.look = look;
+            Colour(live.block, look);
+            live.heading = look == null ? Shape(spec, live.path) :
+                (Pinned ? spec.tip - spec.hilt : spec.contact - spec.windup).normalized;
             Vector2 anchor = Pinned ? spec.tip : spec.body;
-            for (int i = 0; i < live.path.Length; i++) live.path[i] -= (Vector3)anchor;
-            bool spin = live.kind == StrokeKind.Spin;
+            if (look == null)
+                for (int i = 0; i < live.path.Length; i++) live.path[i] -= (Vector3)anchor;
+            bool spin = live.Split;
             Build(live.ribbon, spin ? frontHalf : triangles);
             if (spin) Build(live.rear, backHalf);
             live.life = Lives[(int)live.kind];
@@ -598,10 +762,10 @@ namespace Kage.CombatLab
             live.block.SetFloat("_Palette", (int)live.palette);
             live.block.SetFloat("_Hold", Holds[(int)live.kind]);
             live.block.SetFloat("_Life", live.life);
-            live.age = 0;
+            live.age = live.flow = 0;
             Follow(anchor * Size, 0);
             live.Paint();
-            if (live.kind == StrokeKind.Low) Skim(anchor, spec.facing);
+            if (look == null && live.kind == StrokeKind.Low) Skim(anchor, spec.facing);
             if (Pinned) Wisps(spec.tip);
         }
 
@@ -631,7 +795,7 @@ namespace Kage.CombatLab
                 Vector2 feet = new(low.x, 0);
                 if (i % 2 == 0) Cloud(feet, facing, .5f, -u * Wipe);
                 Vector2 velocity = new(-facing * Rand(.6f, 3), Rand(.6f, 2.8f));
-                Spawn(Mote.Spark, low, velocity, Rand(.14f, .3f), Rand(.012f, .02f), 11, 2, Tint(live.palette), -u * Wipe);
+                Spawn(Mote.Spark, low, velocity, Rand(.14f, .3f), Rand(.012f, .02f), 11, 2, Hot, -u * Wipe);
             }
         }
 
@@ -651,11 +815,7 @@ namespace Kage.CombatLab
         public void Follow(Vector2 anchor, float degrees)
         {
             Ensure();
-            var turn = Quaternion.Euler(0, 0, degrees);
-            live.rim.transform.SetPositionAndRotation(anchor, turn);
-            live.core.transform.SetPositionAndRotation(anchor, turn);
-            live.backRim.transform.SetPositionAndRotation(anchor, turn);
-            live.backCore.transform.SetPositionAndRotation(anchor, turn);
+            live.Place(anchor, Quaternion.Euler(0, 0, degrees));
         }
 
         /// <summary>Does any painted part of the live stroke overlap the collider? at is the overlap nearest to near.</summary>
@@ -683,6 +843,8 @@ namespace Kage.CombatLab
             return best < float.MaxValue;
         }
 
+        Color Hot => live.look == null ? Tint(live.palette) : MeshKit.L(live.look.hot) * 2f;
+
         static Color Tint(StrokePalette p) => p switch {
             StrokePalette.Cyan => new Color(.5f, 2.2f, 3.2f),
             StrokePalette.Crimson => new Color(3.2f, 1.05f, .12f),
@@ -699,7 +861,7 @@ namespace Kage.CombatLab
             hitFrame = Time.frameCount;
             FreezeRemaining = .060f;
             Punch(live.heading * .14f);
-            Color hot = Tint(live.palette), dark = new(.004f, .003f, .008f, 1);
+            Color hot = Hot, dark = new(.004f, .003f, .008f, 1);
             for (int i = 0; i < 18; i++)
             {
                 Vector2 spray = (Spoke(Rand(0, 6.283f)) + live.heading * .8f).normalized;
@@ -717,6 +879,7 @@ namespace Kage.CombatLab
                 pierceRim.transform.SetPositionAndRotation(landed, turn);
                 pierceCore.transform.SetPositionAndRotation(landed, turn);
                 pierce.SetFloat("_Palette", (int)live.palette);
+                Colour(pierce, live.look);
                 Pierce();
             }
             Flash();
@@ -810,6 +973,7 @@ namespace Kage.CombatLab
                     if (s.Visible)
                     {
                         s.age += dt;
+                        if (s.look != null) s.flow += dt;
                         s.Paint();
                     }
             if (pierceAge < PierceLife)
@@ -927,7 +1091,7 @@ namespace Kage.CombatLab
             {
                 float left = 1 - impactAge / HitLife;
                 Flare(contact, live.heading, .8f * (.3f + .7f * left), .045f * left, Edge(live.palette, 1),
-                    Color.Lerp(Tint(live.palette), new Color(3, 3, 3), .7f));
+                    Color.Lerp(Hot, new Color(3, 3, 3), .7f));
                 impactAge += dt;
             }
             if (guardAge < GuardLife)

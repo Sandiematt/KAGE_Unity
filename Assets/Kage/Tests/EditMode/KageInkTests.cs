@@ -520,5 +520,165 @@ namespace Kage.Tests
             }
             Assert.IsNotNull(Resources.Load<Texture2D>("Kage/Ink/Bristles"));
         }
+
+        [TestCase("kagetsu", "iai")]
+        [TestCase("kagetsu", "kick1")]
+        [TestCase("shizuka", "shizuka.noto")]
+        [TestCase("yamigama", "chain.reap")]
+        public void SweepGrowsThroughTheDrawingsAndStopsOnRecovery(string weapon, string id)
+        {
+            var (loop, kage, foe) = Fight(weapon);
+            Draw();
+            var move = kage.moves.All.First(m => m.id == id);
+            Start(kage, foe, move);
+            StepUntil(loop, () => Painted.Any(), "a live stroke");
+            var layer = Painted.Single();
+            var filter = layer.GetComponent<MeshFilter>();
+            var start = filter.sharedMesh.vertices;
+            var clip = kage.Sprites.Clip;
+            float initial = filter.sharedMesh.bounds.size.magnitude;
+            float biggest = initial;
+            int changes = 0;
+            while (kage.move == move && clip.Live((int)kage.Sprites.Exposure))
+            {
+                var vertices = filter.sharedMesh.vertices;
+                biggest = Mathf.Max(biggest, filter.sharedMesh.bounds.size.magnitude);
+                if (!start.SequenceEqual(vertices)) changes++;
+                start = vertices;
+                var tip = layer.transform.TransformPoint(vertices[^1]);
+                Assert.Less(Vector2.Distance(tip, kage.Sprites.Contact), .002f, "moving front of the stroke");
+                Step(loop, 1);
+            }
+            Assert.Greater(biggest, initial, "the stroke grows from the blade or foot");
+            Assert.GreaterOrEqual(changes, 2, "the mesh itself changes, even before shader erosion");
+            var at = layer.transform.position;
+            Step(loop, 2);
+            Assert.AreEqual(at, layer.transform.position, "recovery leaves the paint behind");
+        }
+
+
+        static IEnumerable<string> Equipment() => WeaponFamilies.PlayableWeapons();
+
+        // Inspect the meshes the camera receives, including the second blade, in both directions.
+        // Check every live frame, including repeated drawings, slide and fractional playback.
+        [TestCaseSource(nameof(Equipment))]
+        public void StrokesTrackEachDrawingAndUseTheEquippedColours(string weapon)
+        {
+            var (loop, kage, foe) = Fight(weapon);
+            Draw();
+            var look = WeaponLook.For(weapon);
+            var block = new MaterialPropertyBlock();
+            int count = 0, absent = 0, wrong = 0;
+            float worst = 0, sum = 0, now = 0;
+            string where = null;
+            var moves = SpriteFighterTests.MovesOf(kage).Where(m => m.hits.Count > 0 && !m.isThrow).ToArray();
+            var build = typeof(Fighter).GetMethod("BuildTrails", Hidden);
+            var update = typeof(Fighter).GetMethod("UpdateTrails", Hidden);
+            if (kage.Sprites == null)
+            {
+                // Kagehira & Yurei still use the part set. Manual fights omit the live trail layer.
+                build.Invoke(kage, new object[] { 100, kage.fxMain, kage.fxCore });
+                kage.EquipWeapon(weapon);
+                SampledTrail.TestClock = () => now;
+            }
+
+            void Record(Vector2 expected, MeshRenderer[] mesh, string label, bool sprite)
+            {
+                if (mesh.Length == 0) { absent++; return; }
+                var nearest = mesh.OrderBy(r => Nearest(r, expected)).First();
+                float error = Nearest(nearest, expected);
+                count++;
+                sum += error;
+                if (error > worst) { worst = error; where = label; }
+                if (sprite)
+                {
+                    nearest.GetPropertyBlock(block);
+                    if ((Color)block.GetVector("_WeaponBody") != MeshKit.L(look.col) ||
+                        (Color)block.GetVector("_WeaponHot") != MeshKit.L(look.hot) ||
+                        (Color)block.GetVector("_WeaponDeep") != MeshKit.L(look.deep)) wrong++;
+                }
+                else
+                {
+                    var colours = nearest.GetComponent<MeshFilter>().sharedMesh.colors;
+                    if (!colours.Any(c => c.WithA(1) == MeshKit.L(look.col))) wrong++;
+                }
+            }
+
+            try
+            {
+                foreach (float facing in new[] { -1f, 1f })
+                foreach (var move in moves)
+                {
+                    Start(kage, foe, move, 12f, facing);
+                    if (move.airborne) kage.rb.position = kage.transform.position = new Vector2(kage.Pos.x, 9f);
+                    now += 1;
+                    int seen = count + absent;
+                    for (int i = 0; i <= move.total * 2 && kage.move == move; i++)
+                    {
+                        loop.StepHeadless();
+                        if (kage.move != move) break;
+                        string label = $"{move.id} f{kage.moveFrame} facing {facing}";
+                        var sprites = kage.Sprites;
+                        if (sprites == null)
+                        {
+                            now += 1f / 60;
+                            update.Invoke(kage, null);
+                            foreach (var fx in move.fx)
+                            {
+                                if (kage.moveFrame < fx.from || kage.moveFrame > fx.to) continue;
+                                Vector2 end;
+                                switch (fx.kind)
+                                {
+                                    case FxKind.TrailBlade:
+                                        end = kage.rig.World(B.Sword, kage.def.bladeBaseLocal + kage.BladeDirLocal * TwinMoves.BladeLength);
+                                        break;
+                                    case FxKind.TrailBladeN:
+                                        end = kage.rig.World(B.HandN, kage.NearBladeBaseLocal + Vector2.right * TwinMoves.BladeLength);
+                                        break;
+                                    case FxKind.TrailFist:
+                                        end = move.hits.Any(h => h.points.Contains(HitPoint.FistF))
+                                            ? kage.rig.World(B.HandF, kage.def.BindLocal(B.Sword)) : kage.rig.World(B.HandN, kage.def.fistLocal);
+                                        break;
+                                    case FxKind.TrailFootN: end = kage.rig.World(B.FootN, kage.def.footTipLocal); break;
+                                    case FxKind.TrailFootF: end = kage.rig.World(B.FootF, kage.def.footTipLocal); break;
+                                    default: continue;
+                                }
+                                var filter = _root.transform.Find(fx.kind.ToString()).GetComponentsInChildren<MeshFilter>().Last();
+                                // A ribbon needs two different samples before there is any area to draw.
+                                if (filter.sharedMesh.vertexCount == 0) continue;
+                                Record(end, new[] { filter.GetComponent<MeshRenderer>() }, label, false);
+                            }
+                            continue;
+                        }
+                        var clip = sprites.Clip;
+                        if (!clip.Live((int)sprites.Exposure)) continue;
+                        if (!kage.HasBlade)
+                        {
+                            Assert.IsNull(kage.Ink, "empty hands have no weapon stroke");
+                            continue;
+                        }
+                        var image = clip.images[clip.At(sprites.Exposure)];
+                        Vector2 World(float[] uv) => SpriteFighterView.Anchor(clip, uv, sprites.Body.transform.position, kage.rig.facing, sprites.Scale);
+                        var mesh = Painted.Where(r => !r.name.Contains("behind")).ToArray();
+                        // A single fang can be in either hand. A crossing or spinning cut sweeps both.
+                        if (!clip.Unarmed && kage.Dual && move.fx.Any(e => e.kind == FxKind.TrailBlade) && move.fx.Any(e => e.kind == FxKind.TrailBladeN))
+                        {
+                            Record(World(image.Blade_Tip), mesh, label + " main", true);
+                            Record(World(image.Off_Tip), mesh, label + " off", true);
+                        }
+                        else Record(World(image.contact), mesh, label, true);
+                    }
+                    if (kage.HasBlade)
+                        Assert.Greater(count + absent, seen, move.id + " never sampled");
+                }
+            }
+            finally { SampledTrail.TestClock = null; }
+            string result = $"{weapon} {moves.Length} moves, {count} samples, mean {sum / Mathf.Max(1, count):F6} m, max {worst:F6} m ({where}), {absent} absent, {wrong} wrong colours";
+            TestContext.WriteLine(result);
+            Assert.Zero(absent, result);
+            Assert.Less(worst, .002f, result);
+            Assert.Zero(wrong, result);
+        }
+
     }
 }
