@@ -1,0 +1,684 @@
+fileFormatVersion: 2
+guid: e330116cb974c724abd9e4ac2cb3a40f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tachi.groundStab_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1376
+        width: 436
+        height: 612
+      alignment: 9
+      pivot: {x: 0.6238532, y: 0.010784314}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24d29a7de54c0624abbed52005f3c890
+      internalID: 1371528550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_01
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1376
+        width: 424
+        height: 612
+      alignment: 9
+      pivot: {x: 0.6179245, y: 0.005882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27e5d841385506045a15a566fb82dbe0
+      internalID: -1475339025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_02
+      rect:
+        serializedVersion: 2
+        x: 2216
+        y: 2092
+        width: 416
+        height: 640
+      alignment: 9
+      pivot: {x: 0.6129808, y: 0.0071875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e8f4236f299c4e4db0fb51cfb12e7d0
+      internalID: -1374797956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_03
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2048
+        width: 404
+        height: 684
+      alignment: 9
+      pivot: {x: 0.6311881, y: 0.008187135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c0e1a27f490b5f4685c9bdadba0c851
+      internalID: -986241511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_04
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 2020
+        width: 408
+        height: 712
+      alignment: 9
+      pivot: {x: 0.6397059, y: 0.0050561796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fe0a8d448144534baf8ec2671d24d64
+      internalID: -115009275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_05
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 2004
+        width: 420
+        height: 728
+      alignment: 9
+      pivot: {x: 0.64047617, y: 0.004945055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96087cf33904bf84f9bfb7507f2df419
+      internalID: -80854614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1992
+        width: 436
+        height: 740
+      alignment: 9
+      pivot: {x: 0.6353211, y: 0.008918919}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 779607b1f5a820a49ac98d5d805a12c6
+      internalID: -180061951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_07
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 2048
+        width: 524
+        height: 684
+      alignment: 9
+      pivot: {x: 0.53625953, y: 0.008187135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7157d02125c6b97428dd5bf02758da67
+      internalID: 1818105993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_08
+      rect:
+        serializedVersion: 2
+        x: 1988
+        y: 944
+        width: 772
+        height: 428
+      alignment: 9
+      pivot: {x: 0.35751295, y: 0.006074766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c31595be5013c4e40aa60880b0fb8b49
+      internalID: 1714585306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_09
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 412
+        width: 712
+        height: 420
+      alignment: 9
+      pivot: {x: 0.36516854, y: 0.008571428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f7f3e68c60120947a9b211bcbf86051
+      internalID: 638709754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_10
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 416
+        width: 696
+        height: 416
+      alignment: 9
+      pivot: {x: 0.3433908, y: 0.011057693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54169fe9e13c6c447af46a83af393e58
+      internalID: 1806091486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_11
+      rect:
+        serializedVersion: 2
+        x: 2056
+        y: 420
+        width: 660
+        height: 412
+      alignment: 9
+      pivot: {x: 0.33030304, y: 0.016019417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14642b190ac9b9c4ca612b5e36bacd46
+      internalID: 684867458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 608
+        height: 404
+      alignment: 9
+      pivot: {x: 0.32894737, y: 0.011386138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32c5987be43fb649bb5c2d54e1dfbdc
+      internalID: -1132005762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_13
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 8
+        width: 560
+        height: 400
+      alignment: 9
+      pivot: {x: 0.33392859, y: 0.0165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b1473104bf33bf4d8595a589341b3fe
+      internalID: -1403489386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_14
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 12
+        width: 520
+        height: 396
+      alignment: 9
+      pivot: {x: 0.3403846, y: 0.014141414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e3315c1e70e8d49b0e144969478913
+      internalID: 1546292871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_15
+      rect:
+        serializedVersion: 2
+        x: 2224
+        y: 20
+        width: 512
+        height: 388
+      alignment: 9
+      pivot: {x: 0.37304688, y: 0.006701031}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f7563dcbb6454246bb52123ba2e45d3
+      internalID: 917580566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_16
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 12
+        width: 516
+        height: 396
+      alignment: 9
+      pivot: {x: 0.3488372, y: 0.016666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a3ce7a8f94f9042a8f7df337b6ba7b
+      internalID: 1587962736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_17
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 416
+        width: 632
+        height: 416
+      alignment: 9
+      pivot: {x: 0.30063292, y: 0.011057693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1f0579b9d187f4ea7ed48ab199ad39
+      internalID: 231779370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_18
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 932
+        width: 696
+        height: 440
+      alignment: 9
+      pivot: {x: 0.3045977, y: 0.010454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0be11b7a242e86541aef781180f174c0
+      internalID: -240498649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_19
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 916
+        width: 668
+        height: 456
+      alignment: 9
+      pivot: {x: 0.33083832, y: 0.012280702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a802896b6ad8e84197e483a4f822e79
+      internalID: 2040516018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_20
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 836
+        width: 608
+        height: 536
+      alignment: 9
+      pivot: {x: 0.38980263, y: 0.006716418}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c839a7afb6629e94da80c5878321de2f
+      internalID: 1933865686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_21
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 1412
+        width: 564
+        height: 576
+      alignment: 9
+      pivot: {x: 0.44148937, y: 0.011458334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc906c06f59b3d409b2ff2a38dcf99a
+      internalID: -29778265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_22
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 1404
+        width: 544
+        height: 584
+      alignment: 9
+      pivot: {x: 0.46139705, y: 0.007876712}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75632f7c62c15574aa984a61f4325c40
+      internalID: -571715416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tachi.groundStab_23
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1400
+        width: 520
+        height: 588
+      alignment: 9
+      pivot: {x: 0.48653847, y: 0.006122449}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0192c0d615420d428ba840e70aeba56
+      internalID: 1893996423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fa35c9ab16316b74b8fd83816038a14f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tachi.groundStab_00: 1371528550
+      tachi.groundStab_01: -1475339025
+      tachi.groundStab_02: -1374797956
+      tachi.groundStab_03: -986241511
+      tachi.groundStab_04: -115009275
+      tachi.groundStab_05: -80854614
+      tachi.groundStab_06: -180061951
+      tachi.groundStab_07: 1818105993
+      tachi.groundStab_08: 1714585306
+      tachi.groundStab_09: 638709754
+      tachi.groundStab_10: 1806091486
+      tachi.groundStab_11: 684867458
+      tachi.groundStab_12: -1132005762
+      tachi.groundStab_13: -1403489386
+      tachi.groundStab_14: 1546292871
+      tachi.groundStab_15: 917580566
+      tachi.groundStab_16: 1587962736
+      tachi.groundStab_17: 231779370
+      tachi.groundStab_18: -240498649
+      tachi.groundStab_19: 2040516018
+      tachi.groundStab_20: 1933865686
+      tachi.groundStab_21: -29778265
+      tachi.groundStab_22: -571715416
+      tachi.groundStab_23: 1893996423
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
