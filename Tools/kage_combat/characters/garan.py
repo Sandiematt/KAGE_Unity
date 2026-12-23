@@ -6,6 +6,7 @@ drawing has his hand on it over his shoulder, still as it hangs there, and its l
 places and never gone, whatever comes before or after. His models and his costume code are in garan_parts.py, which also
 adds the clip fields palm, hands, roll and blows.
 """
+from characters import breath
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/'
@@ -70,7 +71,7 @@ CHARGE = [0,3,3,3,3,3,3,3,6]+[8,11,14,17,20,23,26,29]*4+[8,11,14,17]
 
 CLIPS = {
     # Low, wide and hunched, fists hanging.
-    'Idle': dict(source=AXE+'unarmed idle', frames=[1,11,21,31,41,51], loop=True, fps=12, cancel=0, period=57,
+    'Idle': dict(source=AXE+'unarmed idle', frames=breath(1,29), loop=True, pendulum=True, calm=.4, fps=12, cancel=0,
                  stand=dict(front=20, back=19, reach=.94), bend=dict(Spine=7), point=FISTS),
     'Walk': dict(source=AXE+'unarmed walk forward', frames=[1,7,13,19,24,30,36], loop=True, cancel=0, period=41, bend=dict(Spine=7)),
     'Run': dict(source=RUN, frames=[1,5,9,13,17,21], loop=True, cancel=0, period=24, bend=dict(Spine=16)),
@@ -79,19 +80,19 @@ CLIPS = {
                   point=dict(RightArm=(0,1),RightForeArm=(70,1),LeftArm=(-14,1),LeftForeArm=(74,1))),
     'HitRecoil': dict(source=GUT, frames=[1,6,10,16,16,16,25,36,44], cancel=6, settle=True, stance_yaw=50),
     # Folds, goes down on his knees like a felled tree, and forward on his face with the cleaver on top of him.
-    'Death': dict(source=FALLEN, frames=[1,8,15,15,38,50,50,84,92,97,103,103], rate=30, head='free', dies=100, ground=['foot']*4+['body']*8,
+    'Death': dict(source=FALLEN, frames=[1,8,15,15,38,50,50,84,92,97,103,103], head='free', dies=100, ground=['foot']*4+['body']*8,
                   bend=dict(Neck=[0,0,0,0,0,0,0,-6,-22,-38,-44,-44],RightUpLeg=[0]*8+PRONE,LeftUpLeg=[0]*8+PRONE,RightLeg=[0]*8+FLAT,LeftLeg=[0]*8+[0,-6,-14,-14])),
     # A stride low under the blow, his shoulder first and his arms in front of his face.
     'Roll': dict(source='Pro Magic Pack/Crouch Walk Forward', frames=[1,6,11,16,21,26], cancel=5, settle=True, bend=dict(Spine=[10,24,30,30,22,8]),
                  point=dict(RightArm=(-24,.9),RightForeArm=(40,.95),LeftArm=(-14,.9),LeftForeArm=(52,.95))),
     # Lifted off his feet doubled over the blow. It ends on the pose Death holds as he pitches forward (95).
-    'Launched': dict(source=[(0,GUT,6),(5,GUT,14),(12,GUT,18),(22,FALLEN,95)], frames=[0,4,8,13,18,22], rate=23, head='free', ground='body', stance_yaw=[46,40,32,22,14,8],
+    'Launched': dict(source=[(0,GUT,6),(5,GUT,14),(12,GUT,18),(22,FALLEN,95)], frames=[0,4,8,13,18,22], head='free', ground='body', stance_yaw=[46,40,32,22,14,8],
                      bend=dict(Hips=[2,20,44,50,18,0],Neck=[0,-4,-14,-26,-32,-33],RightUpLeg=[0,0,0,0,2,7],LeftUpLeg=[0,0,0,0,2,7],RightLeg=[0,0,0,0,-4,-14],LeftLeg=[0,0,0,0,0,-3])),
     # Pushes himself up off the deck, gets his knees under him and stands.
-    'GetUp': dict(source=[(0,FALLEN,103),(6,FALLEN,97),(12,FALLEN,91),(18,FALLEN,84),(26,CROUCH,1),(40,CROUCH,17)], frames=[0,5,10,15,20,26,33,40], rate=23,
+    'GetUp': dict(source=[(0,FALLEN,103),(6,FALLEN,97),(12,FALLEN,91),(18,FALLEN,84),(26,CROUCH,1),(40,CROUCH,17)], frames=[0,5,10,15,20,26,33,40], 
                   head='free', ground=['body']*6+['foot']*2, settle=True, bend=dict(Neck=[-44,-40,-32,-14,-4,0,0,0],RightUpLeg=[12,11,6,0,0,0,0,0],LeftUpLeg=[12,11,6,0,0,0,0,0],RightLeg=[-44,-26,-8,0,0,0,0,0],LeftLeg=[-14,-8,-2,0,0,0,0,0])),
     # Down on one knee with both fists on the deck, his head hanging.
-    'Kneel': dict(source=[(0,CROUCH,14),(8,CAST,115),(14,CAST,112)], frames=[0,5,10,14], head='free', settle=False, rate=30,
+    'Kneel': dict(source=[(0,CROUCH,14),(8,CAST,115),(14,CAST,112)], frames=[0,5,10,14], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']+['body']*3, bend=dict(Neck=[0,10,20,24],LeftUpLeg=[0,10,23,24],LeftLeg=[0,-10,-23,-24])),
 
     # ---- fists and feet: the cleaver stays on his back

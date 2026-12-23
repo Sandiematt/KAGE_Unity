@@ -3,6 +3,7 @@ in each hand. The clips named twin.* show moves of her own now (HisameMoves); ea
 
 Her models and her costume code are in hisame_parts.py, which also adds the clip fields open, roll, sway and their off_ twins.
 """
+from characters import breath
 
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 MAGIC = 'Pro Magic Pack/Standing '
@@ -22,11 +23,11 @@ PAINT = dict(
 
 CLIPS = {
     # One fan spread before her, the other folded low.
-    'Idle': dict(source=SHIELD+'idle (4)', frames=[1,11,20,30,39,49,58,68], period=76, sway=4, rate=27, loop=True, fps=12, cancel=0,
-                 blade=[-34,-34,-33,-32,-31,-32,-33,-34], open=0., roll=20, weapon_yaw=-14,
-                 off_blade=[58,58,57,56,55,56,57,58], off_open=1., off_roll=-24, off_yaw=12,
+    'Idle': dict(source=SHIELD+'idle (4)', frames=breath(1,38), loop=True, pendulum=True, calm=.5, fps=12, cancel=0,
+                 blade=[-34]*32, open=0., roll=20, weapon_yaw=-14,
+                 off_blade=[58]*32, off_open=1., off_roll=-24, off_yaw=12,
                  stand=dict(front=18, back=17, reach=.96, flat=True)),
-    'Walk': dict(rate=30, source=SHIELD+'walk', frames=[1,5,9,13,17,21,25,29], period=33, loop=True, cancel=0,
+    'Walk': dict(source=SHIELD+'walk', frames=[1,5,9,13,17,21,25,29], period=33, loop=True, cancel=0,
                  blade=[-40,-38,-36,-38,-40,-42,-42,-41], open=0., roll=20, off_blade=[44,46,48,46,44,42,42,43], off_open=.8, off_roll=-26, off_yaw=10),
     # Low and fast, both fans folded and trailing behind her.
     'Run': dict(source=MAGIC+'Sprint Forward', frames=[1,4,6,9,12,15], period=17, loop=True, cancel=0,
@@ -57,18 +58,18 @@ CLIPS = {
                       blade=[-34,-50,-70,-78,-78,-78,-60,-44,-34], open=0., roll=20,
                       off_blade=[58,50,34,24,24,24,36,50,58], off_open=[1.,.8,.55,.45,.45,.45,.6,.8,1.], off_roll=-24),
     # Thrown back on her heels, then she goes down on her back, a folded fan in each hand.
-    'Death': dict(rate=30, source=SHIELD+'death', frames=[1,6,12,22,37,42,46,49,53,58,64], head='free', dies=49, ground=['foot']*5+['body']*6,
+    'Death': dict(source=SHIELD+'death', frames=[1,6,12,22,37,42,46,49,53,58,64], head='free', dies=49, ground=['foot']*5+['body']*6,
                   blade=[-30,20,70,110,120,120,130,150,168,176,178], open=[0.,.4,.6,.5,.4,.2,0.,0.,0.,0.,0.], roll=20,
                   off_blade=[58,60,40,20,10,10,14,10,4,0,-2], off_open=[1.,.7,.4,.2,0.,0.,0.,0.,0.,0.,0.], off_roll=-20),
     # It ends on the pose Death holds as she tips over (50).
-    'Launched': dict(source=[(0,SHIELD+'death',6),(6,SHIELD+'death',16),(12,SHIELD+'death',26),(22,SHIELD+'death',50)], frames=[0,4,8,12,16,19,22], rate=30,
+    'Launched': dict(source=[(0,SHIELD+'death',6),(6,SHIELD+'death',16),(12,SHIELD+'death',26),(22,SHIELD+'death',50)], frames=[0,4,8,12,16,19,22], 
                      head='free', ground='body', stance_yaw=[46,40,34,26,16,8,4], bend=dict(Hips=[-6,-18,-40,-54,-38,-16,0]),
                      blade=[0,40,80,110,130,142,150], open=[.4,.7,.7,.5,.2,0.,0.], roll=22, off_blade=[60,50,40,30,20,14,10], off_open=[.8,.6,.4,.2,0.,0.,0.], off_roll=-22),
-    'GetUp': dict(source=[(0,SHIELD+'death',64),(14,SHIELD+'death',44),(21,CROUCH,1),(36,CROUCH,17)], frames=[0,5,10,14,18,22,27,32,36], rate=30,
+    'GetUp': dict(source=[(0,SHIELD+'death',64),(14,SHIELD+'death',44),(21,CROUCH,1),(36,CROUCH,17)], frames=[0,5,10,14,18,22,27,32,36], 
                   head='free', ground=['body']*6+['foot']*3, settle=True, blade=[178,172,150,120,60,0,-20,-30,-34], open=0., roll=20,
                   off_blade=[-2,0,10,20,34,50,56,58,58], off_open=[0.,0.,0.,0.,0.,.2,.5,.8,1.], off_roll=-22),
     # Down on one knee, her fans folded and lowered.
-    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,8,14,20,27], head='free', settle=False, rate=30, stance_yaw=40, ground=['foot']*2+['body']*3,
+    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,8,14,20,27], head='free', settle=False, stance_yaw=40, ground=['foot']*2+['body']*3,
                   blade=[-34,-44,-56,-66,-70], open=0., roll=20, off_blade=[50,-10,-70,-112,-122], off_open=[1.,.6,.25,0.,0.], off_roll=-20,
                   point=dict(LeftArm=(-58,.8),LeftForeArm=(-14,.8),RightArm=(-78,.85),RightForeArm=(-24,.85)), bend=dict(Neck=[0,8,16,22,24],Spine=[0,4,8,12,12])),
 

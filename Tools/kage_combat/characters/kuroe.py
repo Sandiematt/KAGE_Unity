@@ -2,6 +2,7 @@
 
 Her models and her costume code are in kuroe_parts.py, which also adds the clip fields slide, hands and palm.
 """
+from characters import breath
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing '
@@ -20,13 +21,14 @@ PAINT = dict(
     ink=(13,11,18), inklit=(62,54,84), ebony=(40,30,29), leg=(33,29,40), legdark=(18,15,22), lacquer=(24,19,24), sole=(52,42,46))
 
 CLIPS = {
-    'Idle': dict(source=AXE+'idle', frames=[1,10,19,28,37,47], blade=[24,25,26,26,26,25], loop=True, fps=12, rate=27, cancel=0, period=55,
+    # She stands and breathes, no more.
+    'Idle': dict(source=AXE+'idle', frames=breath(1,28), blade=[24]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0,
                  weapon_yaw=-22, stand=dict(front=15, back=14, reach=.985), bend=dict(Spine=-10)),
     # Source 1..41 is one cycle of two steps. She comes on with the brush raised.
-    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[52,54,56,55,52,53,56,54], loop=True, cancel=0, period=40, rate=30,
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[52,54,56,55,52,53,56,54], loop=True, cancel=0, period=40, 
                  weapon_yaw=-34, slide=22, bend=dict(Spine=-8)),
     # Bent forward, the staff slung back over her shoulder.
-    'Run': dict(source=AXE+'run forward', frames=[1,4,7,10,13,16,19], blade=[150,152,154,152,150,152,154], loop=True, cancel=0, period=22, rate=30,
+    'Run': dict(source=AXE+'run forward', frames=[1,4,7,10,13,16,19], blade=[150,152,154,152,150,152,154], loop=True, cancel=0, period=22, 
                 weapon_yaw=-8, bend=dict(Spine=6)),
     # She turns past him with the staff held upright.
     'Roll': dict(source=GREAT+'high spin attack', frames=[3,8,13,19,25,30], blade=[80,90,92,92,90,60], hands='right', cancel=6, settle=True),
@@ -35,17 +37,17 @@ CLIPS = {
                   weapon_yaw=-10, stand=dict(front=17, back=15, reach=.95)),
     'HitRecoil': dict(source=MAGIC+'React Large From Front', frames=[1,3,5,7,7,7,12,16,20], blade=[10,0,-10,-14,-14,-14,-4,10,22], cancel=6, settle=True, stance_yaw=50, weapon_yaw=-24),
     # Thrown back on her heels, then her knees go and she lies with the brush flung out beyond her head.
-    'Death': dict(source=BACKWARD, frames=[1,6,13,52,60,66,71,75,78,86,98], blend=[2], head='free', dies=60, hands='right', rate=30,
+    'Death': dict(source=BACKWARD, frames=[1,6,13,52,60,66,71,75,78,86,98], blend=[2], head='free', dies=60, hands='right', 
                   ground=['foot']*4+['body']*7, blade=[24,42,61,36,20,12,60,140,158,173,177], slide=[0]*6+[-8,-18,-22,-24,-22],
                   bend=dict(Neck=[0]*5+[4,8,12,13,14,14])),
     # It ends on the pose Death holds as she tips over (77).
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)], frames=[0,3,7,12,16,19,22], rate=23,
+    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)], frames=[0,3,7,12,16,19,22], 
                      head='free', ground='body', hands='right', stance_yaw=[48,44,36,26,16,8,4], bend=dict(Hips=[-6,-18,-42,-58,-40,-16,0]),
                      blade=[34,28,20,34,100,142,152], slide=[0,0,0,0,-10,-20,-22]),
-    'GetUp': dict(source=[(0,BACKWARD,98),(16,BACKWARD,66),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,6,11,16,20,24,29,34,38], rate=23,
+    'GetUp': dict(source=[(0,BACKWARD,98),(16,BACKWARD,66),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,6,11,16,20,24,29,34,38], 
                   head='free', ground=['body']*6+['foot']*3, settle=True, blade=[177,170,142,16,56,80,74,48,30], slide=[-22,-24,-18,0,0,0,0,0,0], hands=['right']*6+['both']*3),
     # Down on one knee, holding herself up on the staff, her head low.
-    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, rate=23,
+    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']*2+['body']*3, blade=[60,80,88,91,92], point=dict(RightArm=(-38,.9),RightForeArm=(-14,.9)),
                   bend=dict(Neck=[0,8,16,22,24],Spine=[0,3,7,10,10])),
 

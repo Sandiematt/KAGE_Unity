@@ -19,9 +19,9 @@ def fields(who, key, move):
     table = who.get('stance',KAGE)
     if table is None:
         return dict(dict(stance_yaw=None), **move)
-    hips, chest, head = table.get(key,(None,None,None if move.get('head')=='free' else GAZE))
+    hips, chest, head = table.get(key.split('@')[0],(None,None,None if move.get('head')=='free' else GAZE))
     # A loop keeps the swing of its steps, turned as a whole until its average is right.
-    spec = dict(dict(stance_yaw=hips, chest_yaw=chest, head_yaw=head, swing=key in table and bool(move.get('loop'))), **move)
+    spec = dict(dict(stance_yaw=hips, chest_yaw=chest, head_yaw=head, swing=key.split('@')[0] in table and bool(move.get('loop'))), **move)
     if 'stance_yaw' in move and 'chest_yaw' not in move:
         spec['chest_yaw'] = move['stance_yaw']
     return spec
@@ -35,5 +35,5 @@ def average(angles):
 def off(who, key, found):
     """Which of a clip's measured averages miss the table: [(part, measured, wanted)]."""
     table = who.get('stance',KAGE) or KAGE
-    return [(part,round(a,1),b) for part,a,b in zip(('hips','chest','head'),found,table.get(key,()))
+    return [(part,round(a,1),b) for part,a,b in zip(('hips','chest','head'),found,table.get(key.split('@')[0],()))
             if abs((a-b+180)%360-180)>CLOSE]

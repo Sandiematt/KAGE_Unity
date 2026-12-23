@@ -3,6 +3,7 @@ haori that trails behind him, a crest of lightning, and a cross-bladed spear lon
 
 His models and his costume code are in shiden_parts.py. The clip fields slide and hands are Kuroe's (kuroe_parts.py).
 """
+from characters import breath
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing '
@@ -61,11 +62,11 @@ def clip(frames, bend=None, point=None, **fields):
 
 CLIPS = {
     # Upright, the spear carried steep in both hands.
-    'Idle': dict(source=AXE+'idle', frames=[1,10,19,28,37,47], blade=[46,47,48,48,48,47], loop=True, fps=12, rate=16, cancel=0, period=55,
+    'Idle': dict(source=AXE+'idle', frames=breath(1,28), blade=[46]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0,
                  weapon_yaw=-14, stand=dict(front=16, back=15, reach=.985), bend=dict(Spine=-11)),
-    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[50,51,52,52,50,51,52,51], loop=True, cancel=0, period=40, rate=17,
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[50,51,52,52,50,51,52,51], loop=True, cancel=0, period=40, 
                  weapon_yaw=-20, bend=dict(Spine=-10)),
-    'Run': dict(source=RUN, frames=[1,4,7,10,13,16,19], blade=[116,118,120,118,116,118,120], loop=True, cancel=0, period=22, rate=20,
+    'Run': dict(source=RUN, frames=[1,4,7,10,13,16,19], blade=[116,118,120,118,116,118,120], loop=True, cancel=0, period=22, 
                 weapon_yaw=-8, bend=dict(Spine=4)),
     # He ducks under the blow with the spear trailing level behind him.
     'Roll': dict(source=DUCK, frames=[1,6,11,16,21,26], blade=[150,172,176,176,170,110], hands='right', cancel=5, settle=True, bend=dict(Spine=[6,18,24,24,16,4])),
@@ -78,17 +79,17 @@ CLIPS = {
     'HitRecoil': dict(source=GREAT+'impact', frames=[1,8,8,12,12,12,18,18,23], blade=[50,80,80,86,86,86,66,66,49], cancel=6, settle=True, stance_yaw=52, chest_yaw=48,
                       stand=dict(front=12, back=19, reach=.95), bend=dict(Spine=[-6,-26,-26,-18,-18,-18,-7,-7,0])),
     # He folds over the wound and goes down on his back, the spear along the deck beside him.
-    'Death': dict(source=FALLEN, frames=[1,6,11,16,22,28,34,40,46,50,55,61], rate=16, ground=['foot']*9+['body']*3, head='free', dies=49, hands='right',
+    'Death': dict(source=FALLEN, frames=[1,6,11,16,22,28,34,40,46,50,55,61], ground=['foot']*9+['body']*3, head='free', dies=49, hands='right',
                   blade=[47,36,24,18,16,18,20,30,70,130,168,174], heel_drop=[0]*7+[1,8,14,14,14]),
     # It ends on the pose Death holds as he tips over (49).
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,3,7,12,17,22], rate=16,
+    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,3,7,12,17,22], 
                      head='free', ground='body', hands='right', stance_yaw=[48,43,34,22,8,-6], bend=dict(Hips=[-6,-20,-44,-58,-30,0]),
                      heel_drop=[0,0,0,0,6,13], blade=[50,44,60,96,112,120]),
-    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,5,10,15,20,26,32,38], rate=15,
+    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,5,10,15,20,26,32,38], 
                   head='free', ground=['body']*7+['foot'], heel_drop=[14,14,14,6,0,0,0,0], settle=True, hands=['right']*5+['both']*3,
                   blade=[174,170,130,96,88,84,70,52]),
     # Down on one knee, his weight on the planted spear.
-    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, rate=18,
+    'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']*2+['body']*3, blade=[66,80,88,91,92], point=dict(RightArm=(-22,.95),RightForeArm=(-6,.95)),
                   bend=dict(Neck=[0,8,16,22,24],Spine=[0,3,7,10,10])),
 

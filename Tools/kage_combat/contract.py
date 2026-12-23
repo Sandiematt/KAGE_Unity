@@ -13,6 +13,8 @@
   IronGuard
   anything else         an attack. Its ID is its own name, or the ID of the game move (MoveDef) it stands for, and
                         it needs a strike
+  <clip>@<stance>       the same clip in another stance: Garan with the cleaver in his hands (Idle@storm). The game shows it
+                        in place of the plain one while he is in that stance. Never for an attack
 Any clip may name the game moves its picture suits in moves. A move belongs to one clip only. A set may also borrow clips of
 another set, sheets and all, and name its own moves on them (borrow and lender in the character file).
 
@@ -31,7 +33,21 @@ KNEEL = 'Kneel'                     # the same, for sub-bosses
 OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard')
 
 
+def variant(key, stance):
+    return f'{key}@{stance}' if stance else key
+
+
+def base(key):
+    """The clip a stance's version stands in for."""
+    return key.split('@')[0]
+
+
+def stance(key):
+    return key.partition('@')[2]
+
+
 def is_attack(key):
+    key = base(key)
     return key not in REQUIRED and key not in LATER and key != KNEEL and key not in OPTIONAL
 
 
@@ -46,12 +62,14 @@ def problems(who):
     found += [f'{k} is missing' for k in REQUIRED if k not in clips]
     for key,spec in clips.items():
         attack = is_attack(key)
-        if key in LOOPS and not spec.get('loop'):
+        if base(key) in LOOPS and not spec.get('loop'):
             found.append(f'{key} must loop')
-        if key in LATER+(KNEEL,) and spec.get('loop'):
+        if base(key) in LATER+(KNEEL,) and spec.get('loop'):
             found.append(f'{key} must not loop')
         if attack and not spec.get('strikes'):
             found.append(f'{key} is an attack without a strike')
+        if stance(key) and (attack or base(key) not in clips):
+            found.append(f'{key} is a stance of no clip')
         for move in ([key] if attack else [])+list(spec.get('moves',())):
             if move in seen:
                 found.append(f'{move} is on both {seen[move]} and {key}')
@@ -71,12 +89,14 @@ def manifest_problems(library):
     found, shown = [], {}
     ids = {c['id']:c for c in library['clips']}
     found += [f'{k} is missing' for k in REQUIRED if k not in ids]
-    found += [f'{k} must loop' for k in LOOPS if k in ids and not ids[k].get('loop')]
-    found += [f'{k} must not loop' for k in LATER+(KNEEL,) if k in ids and ids[k].get('loop')]
+    found += [f'{k} must loop' for k in ids if base(k) in LOOPS and not ids[k].get('loop')]
+    found += [f'{k} must not loop' for k in ids if base(k) in LATER+(KNEEL,) and ids[k].get('loop')]
     for clip in library['clips']:
         key, attack = clip['id'], is_attack(clip['id'])
         if attack and not clip.get('strikes'):
             found.append(f'{key} is an attack without a strike')
+        if stance(key) and (attack or base(key) not in ids):
+            found.append(f'{key} is a stance of no clip')
         travel = clip.get('travel')
         if travel is None or len(travel)!=len(clip['drawings']):
             found.append(f'{key} needs its travel by drawing')
