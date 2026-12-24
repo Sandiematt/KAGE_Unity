@@ -1,3 +1,4 @@
+using Kage.CombatLab;
 using System.Collections.Generic;
 using Kage.Rules;
 using UnityEngine;
@@ -379,11 +380,7 @@ namespace Kage
             EffectCues.Register(StormMantleCue, "boss_raikon_mantle", PlayMantle);
         }
 
-        static Vector2 Tip(in CueArgs a, Vector2 fallback, float k)
-        {
-            if (a.owner != null && a.owner.rig != null) return a.owner.rig.World(B.Sword, a.owner.BladeTipLocal * k);
-            return fallback;
-        }
+        static Vector2 Tip(in CueArgs a, Vector2 fallback, float k) => RaikonAnchors.Blade(a.owner, k, fallback);
 
         /// <summary>Red sparks gathering on the blade (the JS raikonCrackle), used when <see cref="RaikonStorm"/> is not attached.</summary>
         internal static void PlayLegacyCharge(Vector2 pos, in CueArgs a)
@@ -441,7 +438,7 @@ namespace Kage
         {
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
-            var c = a.owner.Pos + new Vector2(a.owner.facing * 0.5f, 1.1f);
+            var c = RaikonAnchors.Point(a.owner, SpritePoint.Guard, a.owner.Pos + new Vector2(a.owner.facing * 0.5f, 1.1f));
             vfx.Ring(c, 0.5f, 1.15f, 0.07f, StormRed, 0.5f, false, 1.4f);
             vfx.Star(c + Vector2.right * a.owner.facing * 0.55f, 0.55f, Color.white, StormRed);
             for (int i = 0; i < 6; i++)
@@ -455,7 +452,7 @@ namespace Kage
             Sfx(a, "boss_raikon_tell_steel", 0.72f, 0.86f);
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
-            Vector2 guard = Tip(a, pos, 0.35f);
+            Vector2 guard = RaikonAnchors.Point(a.owner, SpritePoint.Guard, Tip(a, pos, 0.35f));
             vfx.Glint(guard, StormRed);
         }
 
@@ -470,7 +467,7 @@ namespace Kage
             }
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
-            Vector2 c = a.owner.Pos + new Vector2(a.owner.facing * 0.35f, 0.9f);
+            Vector2 c = RaikonAnchors.Point(a.owner, SpritePoint.Guard, a.owner.Pos + new Vector2(a.owner.facing * 0.35f, 0.9f));
             vfx.Puff(c, new Vector2(0f, 0.35f), new Color(0.2f, 0.04f, 0.05f, 0.55f), 0.28f, 0.45f);
             for (int i = 0; i < 5; i++)
                 vfx.Spark(c + Random.insideUnitCircle * 0.18f, new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(-0.8f, 0.4f)), StormRed, 0.04f, 0.25f);
@@ -483,7 +480,7 @@ namespace Kage
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
             float face = a.owner.facing;
-            Vector2 c = a.owner.Pos + new Vector2(face * 0.45f, 1.05f);
+            Vector2 c = RaikonAnchors.Now(a.owner)?.Weapon(.6f) ?? a.owner.Pos + new Vector2(face * 0.45f, 1.05f);
             vfx.SlashLine(c - new Vector2(face * 0.7f, -0.45f), c + new Vector2(face * 0.85f, -0.35f), StormRed, Color.white, 0.26f, 0.06f);
         }
 
@@ -492,13 +489,13 @@ namespace Kage
         {
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
-            var c = a.owner.Pos + Vector2.up * 1.1f;
+            var c = RaikonAnchors.Point(a.owner, SpritePoint.Chest, a.owner.Pos + Vector2.up * 1.1f);
             for (int i = 0; i < 10; i++)
             {
                 float ang = i * 36f * Mathf.Deg2Rad;
                 vfx.Spark(c + new Vector2(Mathf.Cos(ang) * 0.5f, Mathf.Sin(ang) * 0.8f), new Vector2(Mathf.Cos(ang) * 0.8f, 0.8f + Mathf.Sin(ang)), i % 2 == 0 ? Color.white : StormRed, 0.055f, 0.5f);
             }
-            vfx.Ring(a.owner.Pos + Vector2.up * 0.05f, 0.4f, 1.3f, 0.05f, StormRed, 0.55f, false, 0.3f);
+            vfx.Ring(RaikonAnchors.Floor(a.owner) + Vector2.up * 0.05f, 0.4f, 1.3f, 0.05f, StormRed, 0.55f, false, 0.3f);
         }
     }
 
@@ -507,7 +504,7 @@ namespace Kage
     {
         Transform _proj;
         float _spark;
-        Vector2 _last;
+        Vector2? _launch;
 
         public static void Play(Vector2 pos, in CueArgs a)
         {
@@ -521,7 +518,11 @@ namespace Kage
             var go = new GameObject("ThunderWaveLook");
             go.transform.SetParent(a.follow, false);
             go.transform.localPosition = Vector3.zero;
-            go.AddComponent<ThunderWaveLook>().Init(a.follow, a.dir.x >= 0f ? 1f : -1f);
+            var wave = go.AddComponent<ThunderWaveLook>();
+            wave.Init(a.follow, a.dir.x >= 0f ? 1f : -1f);
+            // The first spark comes off the sword. The wave itself always rides the projectile.
+            if (a.owner?.CharacterId == Raikon.Id && a.owner.Sprites != null)
+                wave._launch = RaikonAnchors.Blade(a.owner, 1f);
         }
 
         void Init(Transform proj, float dir)
@@ -534,16 +535,18 @@ namespace Kage
             MeshKit.MakeRenderer("Tip", transform, MeshKit.Star(5, 0.34f, 0.07f, Color.white, red), Vfx.I.AddHDR(1.8f), o + 2).transform.localPosition = new Vector3(0.18f * dir, 0.08f, 0f);
         }
 
-        void Update()
+        void Update() => Draw(Time.deltaTime);
+
+        void Draw(float dt)
         {
             if (_proj == null || Vfx.I == null) return;
-            _spark += Time.deltaTime;
+            _spark += dt;
             if (_spark < 0.03f) return;
             _spark = 0f;
-            Vector2 p = _proj.position;
+            Vector2 p = _launch ?? (Vector2)_proj.position;
+            _launch = null;
             Vfx.I.Spark(p + new Vector2(Random.Range(-0.1f, 0.1f), Random.Range(0f, 0.3f)), new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(1f, 2.6f)), Random.value < 0.4f ? Color.white : KMath.Hex("#FF3B2F"), 0.05f, 0.3f);
             if (Random.value < 0.4f) Vfx.I.Puff(p + Vector2.down * 0.2f, new Vector2(0f, 0.3f), new Color(0.2f, 0.05f, 0.05f, 0.5f), 0.16f, 0.4f);
-            _last = p;
         }
     }
 }

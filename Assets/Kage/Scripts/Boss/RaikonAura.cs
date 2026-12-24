@@ -6,7 +6,7 @@ namespace Kage
     /// <summary>
     /// Raikon's standing red aura: on all fight long, round the whole body (docs/raikon-ascendant-vfx.md, "Thunder pass"). Four layers, each with a job:
     /// <list type="number">
-    /// <item><b>The silhouette glow</b>: his own live part meshes (the soft ones shared, so they keep deforming) drawn again behind him in flat additive
+    /// <item><b>The silhouette glow</b>: his drawing's alpha or his live part meshes drawn again behind him in flat additive
     /// red, scaled out from his centre: a tight bright rim, a wider glow that drifts up and sways like heat, and from phase 2 a faint halo. It hugs
     /// whatever pose he strikes.</item>
     /// <item><b>Flame tongues</b> rising off his outline, behind him so only the part outside the body shows: a blood-black rim, a red body, from
@@ -53,6 +53,7 @@ namespace Kage
         bool _hasLast;
 
         GameObject _root;
+        readonly SpriteRenderer[] _pictures = new SpriteRenderer[3];
         readonly List<MeshRenderer> _src = new(), _seen = new();
         readonly List<Transform> _srcT = new();
         readonly List<FlowField> _srcFlow = new();
@@ -107,11 +108,11 @@ namespace Kage
             var v = Vfx.I;
             if (_root == null)
             {
-                for (int l = 0; l < 3; l++) if (_mat[l] != null) Destroy(_mat[l]);           // a new Vfx: the old root went with the old one
-                if (_tRim != null && _tRim.mesh != null) Destroy(_tRim.mesh);
-                if (_tBody != null && _tBody.mesh != null) Destroy(_tBody.mesh);
-                if (_tCore != null && _tCore.mesh != null) Destroy(_tCore.mesh);
-                if (_floor != null && _floor.mesh != null) Destroy(_floor.mesh);
+                for (int l = 0; l < 3; l++) if (_mat[l] != null) MeshKit.DestroySafe(_mat[l]);           // a new Vfx: the old root went with the old one
+                if (_tRim != null && _tRim.mesh != null) MeshKit.DestroySafe(_tRim.mesh);
+                if (_tBody != null && _tBody.mesh != null) MeshKit.DestroySafe(_tBody.mesh);
+                if (_tCore != null && _tCore.mesh != null) MeshKit.DestroySafe(_tCore.mesh);
+                if (_floor != null && _floor.mesh != null) MeshKit.DestroySafe(_floor.mesh);
                 _mpb ??= new MaterialPropertyBlock();
                 _root = new GameObject("RaikonAura");
                 _root.transform.SetParent(v.transform, false);
@@ -130,19 +131,30 @@ namespace Kage
             }
             for (int l = 0; l < 3; l++)
             {
-                foreach (var r in _dst[l]) if (r != null) Destroy(r.gameObject);
+                if (_pictures[l] != null) MeshKit.DestroySafe(_pictures[l].gameObject);
+                _pictures[l] = null;
+                foreach (var r in _dst[l]) if (r != null) MeshKit.DestroySafe(r.gameObject);
                 _dst[l].Clear(); _dstT[l].Clear(); _dstMf[l].Clear();
                 _layerOn[l] = true;
             }
             _src.Clear(); _srcT.Clear(); _srcMf.Clear(); _srcFlow.Clear(); _srcUsesSil.Clear(); _seen.Clear();
+            _builtOrder = int.MinValue;
+            if (_f.Sprites != null)
+            {
+                // The full flash on each material uses just the alpha of the same atlas cell as the fighter.
+                for (int l = 0; l < 3; l++)
+                {
+                    var copy = new GameObject(_mat[l].name, typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+                    copy.transform.SetParent(_root.transform, false);
+                    copy.sharedMaterial = _mat[l];
+                    _pictures[l] = copy;
+                }
+                return;
+            }
             foreach (var r in _f.rig.Renderers)
             {
                 _seen.Add(r);
-                if (r == null || _f.rig.IsEyeRenderer(r)) continue;
-                var mf = r.GetComponent<MeshFilter>();
-                if (mf == null || mf.sharedMesh == null) continue;
-                var sil = _f.rig.SilhouetteMeshOf(r);
-                var flow = _f.rig.FlowOf(r);
+                if (!RaikonAnchors.AuraPart(_f.rig, r, out var mf, out var sil, out var flow)) continue;
                 bool usesSil = sil != null && !ReferenceEquals(sil, mf.sharedMesh);
                 _src.Add(r); _srcT.Add(r.transform); _srcMf.Add(mf); _srcFlow.Add(flow); _srcUsesSil.Add(usesSil);
                 for (int l = 0; l < 3; l++)
@@ -160,7 +172,6 @@ namespace Kage
                     _dst[l].Add(dr); _dstT[l].Add(go.transform); _dstMf[l].Add(dmf);
                 }
             }
-            _builtOrder = int.MinValue;
         }
 
         /// <summary>Whether the rig's parts changed since the copies were built (a weapon's parts swapped, a part dropped): compared with every renderer seen then.</summary>
@@ -181,7 +192,11 @@ namespace Kage
         {
             if (baseOrder == _builtOrder) return;
             _builtOrder = baseOrder;
-            for (int l = 0; l < 3; l++) foreach (var r in _dst[l]) if (r != null) r.sortingOrder = baseOrder + LayerOrder[l];
+            for (int l = 0; l < 3; l++)
+            {
+                if (_pictures[l] != null) _pictures[l].sortingOrder = baseOrder + LayerOrder[l];
+                foreach (var r in _dst[l]) if (r != null) r.sortingOrder = baseOrder + LayerOrder[l];
+            }
             _tRim.renderer.sortingOrder = baseOrder + TongueRimOrder;
             _tBody.renderer.sortingOrder = baseOrder + TongueOrder;
             _tCore.renderer.sortingOrder = baseOrder + TongueCoreOrder;
@@ -193,23 +208,31 @@ namespace Kage
         }
 
         // ------------------------------------------------------------------------------------------------ every frame
-        void LateUpdate()
+        void LateUpdate() => Draw(Time.deltaTime);
+
+        void Draw(float dt)
         {
             var v = Vfx.I;
             if (_f == null || _f.rig == null || v == null) { Hide(); return; }
-            float dt = Time.deltaTime;
+            var body = _f.Sprites?.Body;
             _t += dt;
             bool ko = _f.state == FState.KO || _f.health <= 0f;
             _alive = ko ? Mathf.Max(0f, _alive - dt / 0.8f) : Mathf.Min(1f, _alive + dt / 0.4f);
-            if (_alive <= 0f || !_f.rig.gameObject.activeInHierarchy || _f.Vanished) { Hide(); return; }      // gone from sight (Zenith Guillotine): the aura with him
+            if (_alive <= 0f || _f.Vanished || (body != null ? !body.enabled || !body.gameObject.activeInHierarchy || body.forceRenderingOff : !_f.rig.gameObject.activeInHierarchy))
+            {
+                Hide();
+                _hasLast = false;
+                return;
+            }
 
-            if (_root == null || (_sync -= dt) <= 0f)
+            if (_root == null || (body != null) != (_pictures[0] != null)) Build();
+            else if (body == null && (_sync -= dt) <= 0f)
             {
                 _sync = 0.35f;
-                if (_root == null || SourcesChanged()) Build();
+                if (SourcesChanged()) Build();
             }
             if (!_root.activeSelf) _root.SetActive(true);
-            SetOrders(_f.rig.baseOrder);
+            SetOrders(body != null ? body.sortingOrder : _f.rig.baseOrder);
 
             _flare = Mathf.Max(0f, _flare - dt / 0.22f);
             _surge = Mathf.Max(0f, _surge - dt / 1.3f);
@@ -217,8 +240,8 @@ namespace Kage
             float boost = (1f + 1.2f * _surge + 1.4f * _flare) * _alive;
             float flick = 1f + 0.12f * (Mathf.PerlinNoise(_t * 6f, 0.3f) - 0.5f) * 2f;
 
-            Vector2 c = (_f.rig.World(B.Hips, Vector2.zero) + _f.rig.World(B.Chest, Vector2.zero)) * 0.5f;
-            Vector2 pos = _f.Pos;
+            Vector2 c = (RaikonAnchors.Body(_f, B.Hips) + RaikonAnchors.Body(_f, B.Chest)) * 0.5f;
+            Vector2 pos = _f.Sprites?.Stands ?? _f.Pos;
             if (_f.Grounded || !_hasLast) _groundY = pos.y;
             Vector2 vel = _hasLast && dt > 0f ? (pos - _lastPos) / dt : Vector2.zero;
             _lastPos = pos; _hasLast = true;
@@ -237,6 +260,22 @@ namespace Kage
             {
                 float a = Mathf.Clamp01(alpha[l]), k = LayerHdr[l];
                 bool on = a > 0.004f;
+                if (body != null)
+                {
+                    var copy = _pictures[l];
+                    copy.enabled = on;
+                    if (!on) continue;
+                    if (copy.sprite != body.sprite) copy.sprite = body.sprite;
+                    _mat[l].SetVector(MeshKit.PropColor, new Vector4(k, k, k, a));
+                    var source = body.transform;
+                    Vector3 p = source.position;
+                    // On the deck it grows up from his boots: grown from his middle it lay under them as a bright slab.
+                    var pivot = new Vector2(c.x, Mathf.Lerp(p.y, c.y, (p.y - _groundY) / 0.6f));
+                    Vector2 centre = pivot + ((Vector2)p - pivot) * scale[l] + offset[l];
+                    copy.transform.SetPositionAndRotation(new Vector3(centre.x, centre.y, p.z), source.rotation);
+                    copy.transform.localScale = source.lossyScale * scale[l];
+                    continue;
+                }
                 var dst = _dst[l];
                 if (!on)
                 {
@@ -293,7 +332,7 @@ namespace Kage
                 if (look.arcEvery > 0f && (_arcT -= dt) <= 0f)
                 {
                     _arcT = look.arcEvery * Random.Range(0.6f, 1.4f);
-                    Vector2 a = _f.rig.World(Anchors[Random.Range(0, Anchors.Length)], Vector2.zero), b = _f.rig.World(Anchors[Random.Range(0, Anchors.Length)], Vector2.zero);
+                    Vector2 a = RaikonAnchors.Body(_f, Anchors[Random.Range(0, Anchors.Length)]), b = RaikonAnchors.Body(_f, Anchors[Random.Range(0, Anchors.Length)]);
                     float dd = (b - a).magnitude;
                     if (dd > 0.2f && dd < 0.9f)
                         v.Bolt(a, b, 0.014f, Random.Range(0.08f, 0.13f), new Color(0.75f, 0.03f, 0.08f, 1f), 6, dd * 0.22f, 0, false, Vfx.Order + 46, 0.85f, 0f);
@@ -302,7 +341,7 @@ namespace Kage
             DrawTongues(dt, lean);
             _floor.Begin();
             float lift = Mathf.Clamp01(1f - (pos.y - _groundY) / 2.5f);           // dimmer the higher he leaps
-            Vfx.SoftBlob(_floor, new Vector2(pos.x, _groundY + 0.01f), 0.95f + 0.1f * _level, 0.13f,
+            Vfx.SoftBlob(_floor, new Vector2(RaikonAnchors.Floor(_f).x, _groundY + 0.01f), 0.95f + 0.1f * _level, 0.13f,
                 Vfx.AuraRed.WithA(look.floorA * (1f + 0.15f * Mathf.Sin(_t * 5f)) * boost * lift), 0.1f, 20);
             _floor.End();
         }
@@ -311,7 +350,7 @@ namespace Kage
         Vector2 Outline(Vector2 c, out B bone)
         {
             bone = Anchors[Random.Range(0, Anchors.Length)];
-            Vector2 p = _f.rig.World(bone, Vector2.zero);
+            Vector2 p = RaikonAnchors.Body(_f, bone);
             Vector2 d = p - c;
             d = d.sqrMagnitude > 1e-4f ? d.normalized : Vector2.up;
             return p + d * Random.Range(0.06f, 0.16f);
@@ -325,7 +364,7 @@ namespace Kage
                 Vector2 at = Outline(c, out var bone);
                 _tg[i] = new Tongue
                 {
-                    bone = bone, off = at - _f.rig.World(bone, Vector2.zero), age = 0f, life = Random.Range(0.32f, 0.55f),
+                    bone = bone, off = at - RaikonAnchors.Body(_f, bone), age = 0f, life = Random.Range(0.32f, 0.55f),
                     h = look.tongueH * Random.Range(0.6f, 1.25f) * (1f + 0.5f * _surge), w = Random.Range(0.04f, 0.075f) * (1f + 0.15f * _level),
                     ph = Random.Range(0f, 6.28f), live = true,
                 };
@@ -347,7 +386,7 @@ namespace Kage
                 float head = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.3f));
                 float tail = KMath.Apply(Ease.InQuad, Mathf.Clamp01((u - 0.35f) / 0.65f));
                 if (head - tail < 0.03f) continue;
-                Vector2 root = _f.rig.World(tg.bone, Vector2.zero) + tg.off;
+                Vector2 root = RaikonAnchors.Body(_f, tg.bone) + tg.off;
                 _pts.Clear();
                 const int seg = 6;
                 for (int s = 0; s <= seg; s++)
@@ -365,14 +404,16 @@ namespace Kage
             _tRim.End(); _tBody.End(); _tCore.End();
         }
 
+        void OnDisable() => Hide();
+
         void OnDestroy()
         {
-            if (_root != null) Destroy(_root);
-            for (int l = 0; l < 3; l++) if (_mat[l] != null) Destroy(_mat[l]);
-            if (_tRim != null && _tRim.mesh != null) Destroy(_tRim.mesh);
-            if (_tBody != null && _tBody.mesh != null) Destroy(_tBody.mesh);
-            if (_tCore != null && _tCore.mesh != null) Destroy(_tCore.mesh);
-            if (_floor != null && _floor.mesh != null) Destroy(_floor.mesh);
+            if (_root != null) MeshKit.DestroySafe(_root);
+            for (int l = 0; l < 3; l++) if (_mat[l] != null) MeshKit.DestroySafe(_mat[l]);
+            if (_tRim != null && _tRim.mesh != null) MeshKit.DestroySafe(_tRim.mesh);
+            if (_tBody != null && _tBody.mesh != null) MeshKit.DestroySafe(_tBody.mesh);
+            if (_tCore != null && _tCore.mesh != null) MeshKit.DestroySafe(_tCore.mesh);
+            if (_floor != null && _floor.mesh != null) MeshKit.DestroySafe(_floor.mesh);
         }
     }
 }

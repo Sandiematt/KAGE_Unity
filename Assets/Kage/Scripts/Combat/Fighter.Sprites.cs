@@ -12,8 +12,8 @@ namespace Kage
         /// <summary>Kage's strokes and impacts, while he is drawn from his sprites with a weapon in hand; null for everyone else and for empty hands.</summary>
         public KageInk Ink { get; private set; }
 
-        /// <summary>The generic weapon trails follow the skeleton's weapon, so they are only for a fighter whose rig is on show.</summary>
-        public bool HasWeaponTrails => Sprites == null;
+        /// <summary>A sprite fighter only keeps a trail that its own look draws on the picture.</summary>
+        public bool HasWeaponTrails => Sprites == null || Look?.SpriteTrail == true;
 
         /// <summary>Finds the set for the fighter as he is armed now and draws him from it, or by his part set when there is none.</summary>
         internal void RefreshSprites() =>
@@ -46,6 +46,7 @@ namespace Kage
             WeaponLeftWatch();        // the finisher may have ended since his last frame began (Fighter.Finisher.cs)
             if (Sprites == null) return;
             Sprites.Draw(dt);
+            if (PresentsCombat && HasWeaponTrails) UpdateTrails();
             Ink?.Draw(dt, real);
         }
 

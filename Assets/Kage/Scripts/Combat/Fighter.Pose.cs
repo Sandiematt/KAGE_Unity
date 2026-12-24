@@ -266,7 +266,8 @@ namespace Kage
             else rig.Apply(_display);
             if (BareRig) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, LogicVelocity);
-            if (PresentsCombat) UpdateTrails();
+            // A trail on the picture needs the new drawing, including any slide of this strike.
+            if (PresentsCombat && (Sprites == null || !HasWeaponTrails)) UpdateTrails();
         }
 
         /// <summary>
@@ -506,6 +507,11 @@ namespace Kage
                         case FxKind.TrailFootF: footF = true; break;
                     }
                 }
+            }
+            if (Sprites != null)
+            {
+                _trailBlade.Tick(blade, Sprites.Weapon(0f), Sprites.Weapon(1f));
+                return;
             }
             bool powered = false;
             if ((blade || bladeN) && move != null && state == FState.Attack)

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Kage.CombatLab;
 using UnityEngine;
 
 namespace Kage
@@ -57,13 +57,13 @@ namespace Kage
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void RegisterCues()
         {
-            EffectCues.Register(SteelCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Tip(a, p, 0.9f)));
+            EffectCues.Register(SteelCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Tip(a, p, a.owner?.Sprites != null ? 1f : .9f)));
             EffectCues.Register(SteelHandCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.HandF, p), 0.32f));
-            EffectCues.Register(SteelFootCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.FootN, p), 0.32f));
+            EffectCues.Register(SteelFootCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, RaikonAnchors.LeftKick(a.owner) ? B.FootF : B.FootN, p), 0.32f));
             EffectCues.Register(EyeCue, "boss_raikon_tell_eye", (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p)));
             EffectCues.Register(AuraCue, "boss_raikon_tell_aura", (Vector2 p, in CueArgs a) => { V?.AuraPulse(Chest(a, p)); RaikonAura.Flare(a.owner); });
-            EffectCues.Register(GhostCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.BlinkGhost(a.owner != null ? a.owner.rig : null));
-            EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.Decoy(a.owner != null ? a.owner.rig : null, DecoyPop.telegraphFrames / 60f, Chest(a, p)));
+            EffectCues.Register(GhostCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.BlinkGhost(RaikonAnchors.SnapshotSource(a.owner)));
+            EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.Decoy(RaikonAnchors.SnapshotSource(a.owner), DecoyPop.telegraphFrames / 60f, Chest(a, p)));
             EffectCues.Register(BootStaticCue, "boss_raikon_charge_blade", PlayBootStatic);
             EffectCues.Register(GroundSparkCue, "boss_raikon_spark", PlayGroundSpark);
             EffectCues.Register(PalmChargeCue, "boss_raikon_charge_palm", PlayPalmCharge);
@@ -107,7 +107,9 @@ namespace Kage
         {
             if (V == null || a.owner == null) return;
             int pw = power >= 0 ? power : RaikonStorm.PowerOf(a.owner);
-            ThunderCloud.Gather(a.owner.Pos.x + a.owner.facing * ahead, width, seconds, pw, null, a.owner, 1.2f);
+            float x = a.owner.Pos.x + a.owner.facing * ahead;
+            if (a.owner.Sprites != null) x = ahead != 0 ? Tip(a, a.owner.Pos, 1f).x : Chest(a, a.owner.Pos).x;
+            ThunderCloud.Gather(x, width, seconds, pw, null, a.owner, 1.2f);
         }
 
         /// <summary>Heavens' Verdict's and Final Overload's sky bolt: out of the cloud that gathered over its ring (a quick one if none), at his phase's power.</summary>
@@ -125,8 +127,8 @@ namespace Kage
         {
             var v = V;
             if (v == null || a.owner == null) return;
-            Vector2 tip = Tip(a, pos, 0.95f);
-            v.SlamThunder(new Vector2(tip.x, a.owner.Pos.y), RaikonStorm.PowerOf(a.owner), a.owner.facing);
+            var ground = a.owner.Sprites != null ? RaikonAnchors.Floor(a.owner, true) : new Vector2(Tip(a, pos, 0.95f).x, a.owner.Pos.y);
+            v.SlamThunder(ground, RaikonStorm.PowerOf(a.owner), a.owner.facing);
         }
 
         /// <summary>Ascension's burst: the crimson spiral, and the storm that gathered over him breaking: four bolts round him out of the cloud.</summary>
@@ -135,7 +137,7 @@ namespace Kage
             var v = V;
             if (v == null) return;
             ThunderCloud.PlayStrikeSfx(a.owner, 2);
-            v.SpiralBurst(p + Vector2.up * 1.1f, 2.6f);
+            v.SpiralBurst(RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up * 1.1f), 2.6f);
             float x = a.owner != null ? a.owner.Pos.x : p.x, y = a.owner != null ? a.owner.Pos.y : p.y;
             var cloud = ThunderCloud.Near(x, 2.5f);
             float[] at = { -2.2f, -1.1f, 1.1f, 2.2f };
@@ -170,59 +172,43 @@ namespace Kage
 
         // ---------------------------------------------------------------------------------------------- anchors
         /// <summary>A point on the painted blade at <paramref name="k"/> of its length (1 = the tip).</summary>
-        static Vector2 Tip(in CueArgs a, Vector2 fallback, float k)
+        static Vector2 Tip(in CueArgs a, Vector2 fallback, float k) => RaikonAnchors.Blade(a.owner, k, fallback);
+
+        static Vector2 Bone(in CueArgs a, B bone, Vector2 fallback)
         {
-            if (a.owner != null && a.owner.rig != null) return a.owner.rig.World(B.Sword, a.owner.BladeTipLocal * k);
-            return fallback;
+            RaikonAnchors.Now(a.owner);
+            return RaikonAnchors.Body(a.owner, bone, fallback);
         }
 
-        static Vector2 Bone(in CueArgs a, B bone, Vector2 fallback) => a.owner != null && a.owner.rig != null ? a.owner.rig.World(bone, Vector2.zero) : fallback;
+        static Vector2 Chest(in CueArgs a, Vector2 fallback) => a.owner != null
+            ? RaikonAnchors.Point(a.owner, SpritePoint.Chest, a.owner.Pos + Vector2.up * 1.05f) : fallback;
 
-        static Vector2 Chest(in CueArgs a, Vector2 fallback) => a.owner != null ? a.owner.Pos + Vector2.up * 1.05f : fallback;
-
-        static readonly Dictionary<FighterRig, MeshRenderer> Eyes = new();
-
-        /// <summary>Raikon's glowing eye (the rig part "Eye"), else a point on the head.</summary>
-        public static Vector2 EyePos(Fighter f, Vector2 fallback)
-        {
-            if (f == null || f.rig == null) return fallback;
-            if (!Eyes.TryGetValue(f.rig, out var eye) || eye == null)
-            {
-                eye = null;
-                foreach (var r in f.rig.Renderers) if (r != null && r.name == "Eye") { eye = r; break; }
-                if (Eyes.Count > 8) Eyes.Clear();
-                Eyes[f.rig] = eye;
-            }
-            if (eye != null && eye.enabled) return eye.bounds.center;
-            return f.rig.World(B.Head, new Vector2(0.06f, 0.06f));
-        }
+        public static Vector2 EyePos(Fighter f, Vector2 fallback) => RaikonAnchors.Eye(f, fallback);
 
         // ---------------------------------------------------------------------------------------------- blade static
         /// <summary>One crawling arc between two points on the blade; <paramref name="n"/> of them.</summary>
         public static void BladeArc(Fighter f, int n)
         {
             var v = V;
-            if (v == null || f == null || f.rig == null) return;
-            Vector2 tip = f.BladeTipLocal;
+            if (v == null || f == null || f.rig == null || BladeHidden(f)) return;
             for (int i = 0; i < n; i++)
             {
                 float t0 = Random.Range(0.2f, 0.8f), t1 = Mathf.Clamp01(t0 + Random.Range(0.12f, 0.3f));
-                Vector2 a = f.rig.World(B.Sword, tip * t0), b = f.rig.World(B.Sword, tip * t1);
+                Vector2 a = RaikonAnchors.Blade(f, t0), b = RaikonAnchors.Blade(f, t1);
                 Vector2 n2 = (b - a).sqrMagnitude > 1e-6f ? new Vector2(-(b - a).y, (b - a).x).normalized : Vector2.up;
                 v.Arc(a + n2 * Random.Range(-0.03f, 0.03f), b + n2 * Random.Range(-0.04f, 0.04f), Random.Range(0.07f, 0.12f), 0.013f);
             }
-            v.Spark(f.rig.World(B.Sword, tip * Random.Range(0.4f, 1f)), new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(0.4f, 1.6f)), Vfx.HotWhite, 0.022f, 0.22f);
+            v.Spark(RaikonAnchors.Blade(f, Random.Range(0.4f, 1f)), new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(0.4f, 1.6f)), Vfx.HotWhite, 0.022f, 0.22f);
         }
 
         /// <summary>Phase 1's static: white sparks off the blade, now and then a thin white arc. Never a tell shape, never crimson.</summary>
         public static void BladeStatic(Fighter f)
         {
             var v = V;
-            if (v == null || f == null || f.rig == null) return;
-            Vector2 tip = f.BladeTipLocal;
+            if (v == null || f == null || f.rig == null || BladeHidden(f)) return;
             for (int i = 0; i < 2; i++)
             {
-                Vector2 at = f.rig.World(B.Sword, tip * Random.Range(0.3f, 1f));
+                Vector2 at = RaikonAnchors.Blade(f, Random.Range(0.3f, 1f));
                 v.Spark(at, new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(0.3f, 1.3f)), Vfx.HotWhite, 0.022f, 0.22f);
                 if (i == 0 && Random.value < 0.45f) v.Arc(at, at + Random.insideUnitCircle * 0.16f, 0.07f, 0.011f, Vfx.HotWhite);
             }
@@ -242,8 +228,9 @@ namespace Kage
         }
 
         /// <summary>His move holds the blade sheathed or thrown (<see cref="MoveDef.Sheathed"/>) or him out of sight (<see cref="MoveDef.Vanished"/>) on this frame.</summary>
-        public static bool BladeHidden(Fighter f) =>
-            f != null && f.state == FState.Attack && f.move != null && (f.move.Sheathed(f.moveFrame) || f.move.Vanished(f.moveFrame));
+        public static bool BladeHidden(Fighter f) => f != null &&
+            (f.Vanished || f.IsAttacking && (f.move.Sheathed(f.moveFrame) || f.move.Vanished(f.moveFrame)) ||
+             RaikonAnchors.Now(f) is { } s && RaikonAnchors.InScabbard(s));
 
         /// <summary>
         /// The storm on his blade, by phase: Pure Samurai's white static (<see cref="BladeStatic"/>); Storm Blade's crimson arcs crawling the blade
@@ -251,13 +238,13 @@ namespace Kage
         /// </summary>
         public static void BladeCharge(Fighter f)
         {
-            if (f == null) return;
+            if (f == null || BladeHidden(f)) return;
             int phase = PhaseOf(f);
             if (phase <= 0) { BladeStatic(f); return; }
             BladeArc(f, phase >= 2 ? 2 : 1);
             if (phase >= 2 && V != null && f.rig != null)
             {
-                Vector2 tip = f.rig.World(B.Sword, f.BladeTipLocal);
+                Vector2 tip = RaikonAnchors.Blade(f, 1f);
                 V.Spark(tip, new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(0.2f, 1.8f)), Random.value < 0.5f ? Color.white : Vfx.Crimson, 0.026f, 0.26f);
             }
         }
@@ -267,7 +254,7 @@ namespace Kage
         {
             var v = V;
             if (v == null || a.owner == null || a.owner.rig == null) return;
-            Vector2 n = a.owner.rig.World(B.FootN, Vector2.zero), f = a.owner.rig.World(B.FootF, Vector2.zero);
+            Vector2 n = Bone(a, B.FootN, pos), f = Bone(a, B.FootF, pos);
             v.Arc(n, f + Vector2.up * 0.05f, 0.09f, 0.014f);
             for (int i = 0; i < 2; i++)
                 v.Spark(Vector2.Lerp(n, f, Random.value) + Vector2.up * 0.03f, new Vector2(Random.Range(-1.2f, 1.2f), Random.Range(0.5f, 1.6f)), i == 0 ? Color.white : Vfx.Crimson, 0.022f, 0.2f);
@@ -279,7 +266,8 @@ namespace Kage
             var v = V;
             if (v == null || a.owner == null) return;
             float face = a.owner.facing;
-            Vector2 at = new(Tip(a, pos, 0.9f).x, a.owner.Pos.y + 0.03f);
+            Vector2 at = a.owner.Sprites != null ? RaikonAnchors.Floor(a.owner, true) + Vector2.up * .03f
+                : new Vector2(Tip(a, pos, 0.9f).x, a.owner.Pos.y + 0.03f);
             var metal = new Color(1f, 0.86f, 0.7f, 1f);
             for (int i = 0; i < 9; i++)
                 v.Spark(at + Vector2.right * Random.Range(-0.2f, 0.2f), new Vector2(face * Random.Range(2f, 5.5f), Random.Range(0.3f, 1.8f)), i % 3 == 0 ? Color.white : metal, 0.024f, Random.Range(0.18f, 0.35f));
@@ -303,7 +291,7 @@ namespace Kage
         {
             var v = V;
             if (v == null) return;
-            Vector2 palm = Bone(a, B.HandN, pos);
+            Vector2 palm = RaikonAnchors.Now(a.owner)?.Contact ?? Bone(a, B.HandN, pos);
             float face = a.owner != null ? a.owner.facing : 1f;
             v.Star(palm, 0.7f, Color.white, Vfx.Crimson);
             v.LensStreak(palm + Vector2.right * face * 0.5f, 1.8f, Vfx.Crimson, 0.2f, 0f, 0.03f);
@@ -317,7 +305,7 @@ namespace Kage
         {
             var v = V;
             if (v == null || a.owner == null || a.owner.rig == null) return;
-            Vector2 knee = a.owner.rig.World(B.LegNL, Vector2.zero), foot = a.owner.rig.World(B.FootN, Vector2.zero);
+            Vector2 knee = Bone(a, B.LegNL, pos), foot = a.owner.Sprites?.Contact ?? Bone(a, B.FootN, pos);
             v.Arc(knee, foot, 0.14f, 0.02f);
             v.Arc(foot, foot + Random.insideUnitCircle * 0.35f, 0.1f, 0.014f);
         }
@@ -346,7 +334,8 @@ namespace Kage
             var v = V;
             if (v == null || a.owner == null) return;
             float face = a.owner.facing;
-            Vector2 end = a.owner.Pos + new Vector2(face * 0.5f, 1.0f), start = end - new Vector2(face * (FlashDistance + 0.6f), 0.05f);
+            Vector2 end = RaikonAnchors.Point(a.owner, SpritePoint.Chest, a.owner.Pos + new Vector2(face * 0.5f, 1.0f));
+            Vector2 start = end - new Vector2(face * (FlashDistance + 0.6f), 0.05f);
             v.SlashLine(start, end, Vfx.Crimson, Color.white, 0.32f, 0.035f);
         }
 
@@ -356,7 +345,7 @@ namespace Kage
             if (v == null) return;
             Vector2 c = Chest(a, pos);
             v.Star(c, 1.4f, Color.white, Vfx.Crimson);
-            v.Ring(c + Vector2.down * 1.0f, 0.2f, 3.2f, 0.12f, Vfx.Crimson, 0.5f, false, 0.22f, 2.4f);
+            v.Ring(a.owner?.Sprites != null ? RaikonAnchors.Floor(a.owner) : c + Vector2.down * 1.0f, 0.2f, 3.2f, 0.12f, Vfx.Crimson, 0.5f, false, 0.22f, 2.4f);
             v.Crackle(c, 1.0f, 1.2f, 5);
             OverloadBolts(c, a.owner);
             GameFeel.Flash(new Color(1f, 0.6f, 0.6f, 0.25f), 0.2f);
@@ -415,6 +404,7 @@ namespace Kage
         {
             var v = V;
             if (v == null) return;
+            if (a.owner?.Sprites != null) pos = RaikonAnchors.Floor(a.owner, true);
             v.Star(pos + Vector2.up * 0.3f, 1.0f, Color.white, new Color(0.9f, 0.85f, 0.85f, 1f));
             v.Ring(pos + Vector2.up * 0.03f, 0.1f, 2.8f, 0.12f, new Color(1f, 0.92f, 0.9f, 0.9f), 0.5f, false, 0.2f, 2f);
             v.Ring(pos + Vector2.up * 0.03f, 0.05f, 1.6f, 0.06f, Color.white, 0.3f, false, 0.2f, 1.6f);
@@ -445,13 +435,15 @@ namespace Kage
             m._w = a.size.x > 0f ? a.size.x * 0.5f : 0.6f;
         }
 
-        void Update()
+        void Update() => Draw(Time.deltaTime);
+
+        void Draw(float dt)
         {
             var v = Vfx.I;
-            _t += Time.deltaTime;
-            if (v == null || _t >= _life) { Destroy(gameObject); return; }
+            _t += dt;
+            if (v == null || _t >= _life) { MeshKit.DestroySafe(gameObject); return; }
             float u = _t / _life;
-            _pulse -= Time.deltaTime;
+            _pulse -= dt;
             if (_pulse > 0f) return;
             _pulse = 0.067f;
             Vector2 p = transform.position;

@@ -78,8 +78,9 @@ namespace Kage
         }
 
         /// <summary>The backstep's kick: dust off the front foot rolling the way he came from, and a few low clods.</summary>
-        public void BackstepDust(Vector2 feet, float face)
+        public void BackstepDust(Vector2 feet, float face, bool atBoot = false)
         {
+            if (atBoot) feet -= Vector2.right * face * .25f;
             Dust(feet + Vector2.right * face * 0.25f, 0.75f, face);
             for (int i = 0; i < 3; i++)
                 Emit(_dust, feet + new Vector2(face * Random.Range(0.1f, 0.4f), 0.04f), new Vector2(face * Random.Range(0.6f, 1.6f), Random.Range(0.1f, 0.5f)), Random.Range(0.14f, 0.22f), Random.Range(0.4f, 0.6f), Ash.WithA(0.5f));
@@ -396,8 +397,10 @@ namespace Kage
                 rim = new Ribbon("TetherRim", go.transform, MeshKit.Alpha, Order + 44),
                 tether = new Ribbon("Tether", go.transform, AddHDR(2f), Order + 46),
                 halo = new Ribbon("Halo", go.transform, AddHDR(2.4f), Order + 52),
-                blade = new Ribbon("Blade", go.transform, AddHDR(2f), Order + 53),
+                blade = new Ribbon("Blade", go.transform, MeshKit.Alpha, Order + 53),
+                veins = new Ribbon("Veins", go.transform, AddHDR(2f), Order + 54),
             };
+            go.AddComponent<MeshOwner>().meshes.AddRange(new[] { fx.rim.mesh, fx.tether.mesh, fx.halo.mesh, fx.blade.mesh, fx.veins.mesh });
             _live.Add(fx);
             fx.Tick(0f);
         }
@@ -405,7 +408,7 @@ namespace Kage
         class AnchorFx : Fx
         {
             public Vfx vfx; public Fighter owner; public Transform follow; public System.Func<bool> keep;
-            public Ribbon rim, tether, halo, blade;
+            public Ribbon rim, tether, halo, blade, veins;
             public Vector2 at; public float face, groundY; public int seed;
             float _spin, _restrike;
             int _strike;
@@ -415,10 +418,15 @@ namespace Kage
             public override void Tick(float u)
             {
                 if (owner == null || owner.rig == null || keep == null || !keep()) { t = life; Clear(); return; }
-                float dt = Time.deltaTime;
-                bool flying = follow != null;
+                float dt = Application.isPlaying ? Time.deltaTime : 1f / 60f;
+                var state = RaikonAscendant.StateOf(owner);
+                bool flying = follow != null && !state.anchorEnded;
                 if (flying) at = follow.position;
-                else if (!_planted) { _planted = true; at = new Vector2(at.x, groundY + 0.42f); }
+                else if (!_planted)
+                {
+                    _planted = true;
+                    at = new Vector2(state.anchorEnded ? state.anchorAt.x : at.x, groundY);
+                }
                 _spin += dt * (flying ? 1500f : 0f);
                 _restrike += dt;
                 bool struck = false;
@@ -426,8 +434,11 @@ namespace Kage
 
                 float bladeAng = flying ? _spin : (face > 0f ? 118f : 62f);       // planted: tip in the floor, hilt up and back
                 Vector2 d = KMath.Dir(bladeAng);
-                Vector2 hilt = flying ? at : at + d * 0.45f;
-                Vector2 hand = owner.rig.World(B.HandF, Vector2.zero);
+                float length = owner.Character.bladeLength * owner.Character.bodyScale;
+                Vector2 tip = flying ? at - d * (.38f * length) : at;
+                Vector2 guard = tip + d * length, hilt = guard + d * (.24f * length);
+                RaikonAnchors.Now(owner);
+                Vector2 hand = RaikonAnchors.Body(owner, B.HandF);
 
                 // the tether: a long jagged line re-struck every 3 frames, flickering dim
                 var r = new System.Random(seed * 31 + _strike);
@@ -466,17 +477,63 @@ namespace Kage
                 halo.End();
                 if (!flying && struck && _strike % 3 == 0) vfx.Arc(at + Random.insideUnitCircle * 0.2f, at + d * 0.3f + Random.insideUnitCircle * 0.2f, 0.08f, 0.011f);
 
-                // the blade itself (the rig's is hidden while it is thrown)
+                Tachi(tip, guard, d * length);
+            }
+
+            // The point stays planted. The steel bows away from the straight line to the guard.
+            void Tachi(Vector2 tip, Vector2 guard, Vector2 axis)
+            {
+                Vector2 across = new Vector2(-axis.y, axis.x) * face;
+                Color gold = new(.95f, .68f, .32f), bronze = new(.48f, .23f, .09f);
                 blade.Begin();
-                Vector2 b0 = at - d * 0.5f, b1 = at + d * 0.5f, bn = new(-d.y, d.x);
-                blade.Add(b0 + bn * 0.022f, b0 - bn * 0.022f, Steel, Steel);
-                blade.Add(b1 + bn * 0.008f, b1 - bn * 0.008f, Steel.WithA(0.6f), Steel.WithA(0.6f));
+                veins.Begin();
+                for (int i = 0; i <= 24; i++)
+                {
+                    float k = i / 24f;
+                    Vector2 p = Vector2.Lerp(tip, guard, k) + across * (.17f * k * (1f - k));
+                    float width = Mathf.Min(1f, k * 6f) * (.021f + k * .012f);
+                    blade.Add(p - across * width, p + across * width, BloodBlack, Crimson);
+                    Vector2 vein = p + across * (width * (Hash(i, seed) - .5f));
+                    veins.Add(vein - across * (width * .14f), vein + across * (width * .14f), Crimson, HotWhite);
+                }
+                // A pale cutting edge, red binding over a dark grip, and the round guard seen on edge.
+                blade.Break();
+                for (int i = 0; i <= 24; i++)
+                {
+                    float k = i / 24f;
+                    float width = Mathf.Min(1f, k * 6f) * (.021f + k * .012f);
+                    Vector2 p = Vector2.Lerp(tip, guard, k) + across * (.17f * k * (1f - k));
+                    blade.Add(p + across * width, p + across * (.76f * width), HotWhite, Steel);
+                    if (i % 3 != 1) continue;
+                    Vector2 vein = p + across * (width * (Hash(i, seed) - .5f));
+                    veins.AddTriangle(vein - axis * .009f, vein + axis * .009f, p + across * (i % 2 == 0 ? width : -width) + axis * .05f,
+                        HotWhite, Crimson, Crimson);
+                }
+                void Band(float from, float to, float w, float slant, Color a, Color b)
+                {
+                    Vector2 half = across * w + axis * slant;
+                    blade.Break();
+                    blade.Add(guard + axis * from - half, guard + axis * from + half, a, b);
+                    blade.Add(guard + axis * to - half, guard + axis * to + half, a, b);
+                }
+                Band(0, .25f, .024f, 0, BloodBlack, BloodBlack);
+                for (int i = 0; i < 7; i++) Band(.025f + .03f * i, .044f + .03f * i, .024f, .01f, BloodBlack, Crimson);
+                Band(.238f, .258f, .025f, 0f, bronze, gold);
+                Band(-.05f, 0f, .035f, 0f, bronze, gold);
+                blade.Break();
+                for (int i = 0; i <= 16; i++)
+                {
+                    float angle = Mathf.PI * i / 16;
+                    Vector2 p = guard + across * (.072f * Mathf.Cos(angle)), h = axis * (.028f * Mathf.Sin(angle));
+                    blade.Add(p - h, p + h, gold, bronze);
+                }
                 blade.End();
+                veins.End();
             }
 
             void Clear()
             {
-                rim.Begin(); rim.End(); tether.Begin(); tether.End(); halo.Begin(); halo.End(); blade.Begin(); blade.End();
+                rim.Begin(); rim.End(); tether.Begin(); tether.End(); halo.Begin(); halo.End(); blade.Begin(); blade.End(); veins.Begin(); veins.End();
             }
         }
 
@@ -512,12 +569,12 @@ namespace Kage
         }
 
         /// <summary>The extraction slash: a ring of broken crimson slash arcs round him that re-strikes as it widens, two crossing slice lines, sparks out.</summary>
-        public void RadialSlash(Vector2 ground)
+        public void RadialSlash(Vector2 ground, Vector2? centre = null)
         {
-            Vector2 c = ground + Vector2.up * 1.0f;
+            Vector2 c = centre ?? ground + Vector2.up;
             WheelArcs(c, 1.3f, 0.3f);
-            SlashLine(ground + new Vector2(-1.3f, 0.5f), ground + new Vector2(1.3f, 1.6f), Crimson, Color.white, 0.24f, 0.04f);
-            SlashLine(ground + new Vector2(-1.3f, 1.6f), ground + new Vector2(1.3f, 0.5f), Crimson, Color.white, 0.24f, 0.04f);
+            SlashLine(c + new Vector2(-1.3f, -.5f), c + new Vector2(1.3f, .6f), Crimson, Color.white, 0.24f, 0.04f);
+            SlashLine(c + new Vector2(-1.3f, .6f), c + new Vector2(1.3f, -.5f), Crimson, Color.white, 0.24f, 0.04f);
             Ring(ground + Vector2.up * 0.03f, 0.2f, 1.5f, 0.08f, Crimson, 0.3f, false, 0.25f, 2.2f);
             Crackle(c, 1.1f, 0.6f, 3);
             for (int i = 0; i < 16; i++)
@@ -558,7 +615,7 @@ namespace Kage
             {
                 if (follow == null) { t = life; body.Begin(); body.End(); rim.Begin(); rim.End(); return; }
                 at = follow.position;
-                float dt = Time.deltaTime;
+                float dt = Application.isPlaying ? Time.deltaTime : 1f / 60f;
                 _restrike += dt;
                 if (_restrike >= RestrikeSeconds) { _restrike = 0f; _strike++; }
                 var r = new System.Random(seed * 17 + _strike);
@@ -746,7 +803,8 @@ namespace Kage
                 for (int i = 1; i <= 5; i++) Ghost(rig, Color.Lerp(Crimson, HotWhite, 0.45f), 0.16f + 0.04f * i, new Vector2(0f, 0.55f * i));
             var cam = ViewCam(owner);
             float topY = cam != null ? CloudBaseY(cam) : feet.y + 7f;
-            Vector2 a = feet + Vector2.up * 1.8f, b = new(feet.x, Mathf.Max(a.y + 1f, topY));
+            Vector2 a = RaikonAnchors.Point(owner, CombatLab.SpritePoint.Eyes, feet + Vector2.up * 1.8f);
+            Vector2 b = new(a.x, Mathf.Max(a.y + 1f, topY));
             Dyn("ZenithStreak", AddHDR(2f), Order + 50, 0.22f, false, (rib, u) =>
             {
                 float w = 0.03f * (1f - u);
@@ -761,10 +819,13 @@ namespace Kage
         /// The meteor: a white-hot tapered streak from <paramref name="top"/> down onto <paramref name="ground"/> in 4 frames (white core, crimson body,
         /// blood-black rim), shedding sparks; its tail catches up and it is gone by f10. The landing is the slam's.
         /// </summary>
-        public void Meteor(Vector2 top, Vector2 ground, float life = 0.24f)
+        public void Meteor(Vector2 top, Vector2 ground, float life = 0.24f, Fighter owner = null)
         {
             void Build(Ribbon rib, float u, float wMul, Color col)
             {
+                // Follow the falling tip until the landing. The cloud and the locked mark stay where the move put them.
+                if (owner != null && owner.Sprites != null && owner.IsAttacking && owner.move == RaikonAscendant.ZenithGuillotine && owner.moveFrame <= 38)
+                    ground = RaikonAnchors.Blade(owner, 1f);
                 float k = Mathf.Clamp01(u / 0.3f);
                 Vector2 head = Vector2.Lerp(top, ground, KMath.Apply(Ease.OutQuad, k));       // it is down in 4 frames: the streak reads at once
                 Vector2 tail = Vector2.Lerp(top, head, KMath.Apply(Ease.InQuad, Mathf.Clamp01((u - 0.2f) / 0.8f)));
@@ -801,15 +862,16 @@ namespace Kage
         /// Mirage Severance's split: a double exposure: two offset silhouettes (one hot white, one crimson) with a static seam between them and a thin
         /// shear across the chest. The seam has no white core: white-crimson body crackle is the aura tell's.
         /// </summary>
-        public void MirageSplit(FighterRig rig, Vector2 feet, float face)
+        public void MirageSplit(FighterRig rig, Vector2 feet, float face, Fighter owner = null)
         {
             if (rig != null)
             {
                 Ghost(rig, HotWhite, 0.22f, new Vector2(-0.25f * face, 0f));
                 Ghost(rig, Crimson, 0.22f, new Vector2(0.25f * face, 0f));
             }
-            Bolt(feet + Vector2.up * 1.95f, feet + Vector2.up * 0.05f, 0.014f, 0.16f, Crimson, 10, 0.05f, 0, false, Order + 50, 1f, 0f);
-            Vector2 c = feet + Vector2.up * 1.1f;
+            Vector2 eyes = RaikonAnchors.Point(owner, CombatLab.SpritePoint.Eyes, feet + Vector2.up * 1.95f);
+            Bolt(eyes, feet + Vector2.up * 0.05f, 0.014f, 0.16f, Crimson, 10, 0.05f, 0, false, Order + 50, 1f, 0f);
+            Vector2 c = RaikonAnchors.Point(owner, CombatLab.SpritePoint.Chest, feet + Vector2.up * 1.1f);
             Dyn("MirageShear", AddHDR(1.6f), Order + 51, 0.2f, false, (rib, u) =>
             {
                 float half = 0.9f * KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.3f));
@@ -824,19 +886,19 @@ namespace Kage
         /// <paramref name="dashBy"/> metres in <paramref name="dash"/> seconds (no damage), and breaks into red ash where it stops. No eye trail: that is
         /// the read.
         /// </summary>
-        public void MirageDecoy(FighterRig rig, float hold, Vector2 dashBy, float dash)
+        public void MirageDecoy(FighterRig rig, float hold, Vector2 dashBy, float dash, Vector2 feet = default)
         {
             if (rig == null) return;
             var root = rig.Snapshot(HotWhite, rig.baseOrder - 30);
             root.transform.SetParent(transform, true);
-            var fx = new MirageFx { go = root, rs = root.GetComponentsInChildren<MeshRenderer>(), life = hold + dash, hold = hold, from = root.transform.position, by = dashBy, vfx = this };
+            var fx = new MirageFx { go = root, rs = root.GetComponentsInChildren<MeshRenderer>(), life = hold + dash, hold = hold, from = root.transform.position, by = dashBy, feet = feet, vfx = this };
             _live.Add(fx);
             fx.Tick(0f);
         }
 
         class MirageFx : Fx
         {
-            public MeshRenderer[] rs; public Vfx vfx; public float hold; public Vector3 from; public Vector2 by;
+            public MeshRenderer[] rs; public Vfx vfx; public float hold; public Vector3 from; public Vector2 by, feet;
             readonly MaterialPropertyBlock _mpb = new();
             public override void Tick(float u)
             {
@@ -859,7 +921,7 @@ namespace Kage
             {
                 if (t >= life && vfx != null && go != null)
                 {
-                    Vector2 p = go.transform.position;
+                    Vector2 p = (Vector2)go.transform.position + feet;
                     for (int i = 0; i < 16; i++)
                         Emit(vfx._embers, p + new Vector2(Random.Range(-0.35f, 0.35f), Random.Range(0.2f, 1.9f)), new Vector2(Random.Range(-0.4f, 0.4f), Random.Range(0.3f, 1.1f)), 0.045f, Random.Range(0.5f, 0.9f), i % 3 == 0 ? EyeRed : Crimson);
                     for (int i = 0; i < 6; i++)

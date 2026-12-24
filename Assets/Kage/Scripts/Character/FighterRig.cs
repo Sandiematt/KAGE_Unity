@@ -949,7 +949,7 @@ namespace Kage
         public GameObject Snapshot(Color tint, int order, bool silhouette = false)
         {
             var root = new GameObject(name + "_Ghost");
-            if (_picture != null) { SnapshotPicture(root, order); return root; }
+            if (_picture != null) { SnapshotPicture(root, tint, order, silhouette); return root; }
             MeshOwner owner = null;
             MaterialPropertyBlock flowMpb = null;
             foreach (var p in _parts)
@@ -983,7 +983,7 @@ namespace Kage
         }
 
         // The drawing on show as a mesh, so the effects that fade and tint a ghost's MeshRenderers work on it as they are.
-        void SnapshotPicture(GameObject root, int order)
+        void SnapshotPicture(GameObject root, Color tint, int order, bool silhouette)
         {
             var sprite = _picture.sprite;
             if (!_picture.enabled || sprite == null) return;
@@ -997,10 +997,16 @@ namespace Kage
             var r = MeshKit.MakeRenderer(sprite.name, root.transform, mesh, MeshKit.Alpha, order);
             var block = new MaterialPropertyBlock();
             block.SetTexture(MeshKit.PropMainTex, sprite.texture);
+            if (silhouette)
+            {
+                // A full flash replaces the sheet's colours and leaves its alpha intact.
+                block.SetColor(MeshKit.PropFlashColor, tint);
+                block.SetFloat(MeshKit.PropFlash, 1f);
+            }
             r.SetPropertyBlock(block);
             // The ghost may still show this sheet after the fighter is gone.
             var view = _picture.GetComponentInParent<CombatLab.SpriteFighterView>(true);
-            if (view != null) StageSprites.KeepWhileDrawn(r, view.set);
+            if (view != null) StageSprites.KeepWhileDrawn(r, view.set.Whole);
             var t = _picture.transform;
             r.transform.SetPositionAndRotation(t.position, t.rotation);
             r.transform.localScale = t.lossyScale;

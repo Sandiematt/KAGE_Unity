@@ -170,9 +170,12 @@ namespace Kage
         /// every set drawn without them, and the caller uses what it has: <see cref="Contact"/>, <see cref="Weapon"/> or the skeleton.
         /// <paramref name="hidden"/> when his body is in front of it: the place still holds, but nothing should shine there over the drawing.
         /// </summary>
-        public bool Point(SpritePoint point, out Vector2 at, out bool hidden)
+        public bool Point(SpritePoint point, out Vector2 at, out bool hidden) =>
+            Point(_clip.images[_clip.At(Exposure)], point, out at, out hidden);
+
+        internal bool Point(SpriteExposure image, SpritePoint point, out Vector2 at, out bool hidden)
         {
-            bool has = _clip.images[_clip.At(Exposure)].Point(point, out var uv, out hidden);
+            bool has = image.Point(point, out var uv, out hidden);
             (_uv[0], _uv[1]) = (uv.x, uv.y);
             at = has ? World(_uv) : default;
             return has;

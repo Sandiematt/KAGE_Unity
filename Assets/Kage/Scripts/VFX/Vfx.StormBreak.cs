@@ -26,8 +26,10 @@ namespace Kage
             bool crimson = a.owner?.Phases != null && a.owner.Phases.Index >= 1;
             float half = Mathf.Max(0.45f, a.size.x * 0.5f);
             Vector2 g = new(pos.x, 0.02f);
-            v.StormBreakSlam(new Vector2(g.x - face * half, g.y), 0.6f, crimson);
-            v.StormBreakFissure(g - Vector2.right * (face * half), g + Vector2.right * (face * half), Mathf.Max(0.18f, a.seconds), crimson);
+            var start = a.owner?.CharacterId == Raikon.Id && a.owner.Sprites != null
+                ? RaikonAnchors.Floor(a.owner, true) + Vector2.up * .02f : g - Vector2.right * (face * half);
+            v.StormBreakSlam(start, 0.6f, crimson);
+            v.StormBreakFissure(start, g + Vector2.right * (face * half), Mathf.Max(0.18f, a.seconds), crimson);
             GameFeel.Shake(0.28f);
         }
 

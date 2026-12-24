@@ -135,8 +135,18 @@ namespace Kage
                         for (int k = _movePrev + 1; k <= f; k++)
                             if (k >= e.from && k <= e.to && (k - e.from) % 2 == 0) Vfx.I?.Ghost(rig, fxMain, 0.28f);
                         break;
-                    case FxKind.Dust: if (Passed(e.from)) Vfx.I?.Dust(Pos, 0.9f, -facing); break;
-                    case FxKind.Shockwave: if (Passed(e.from)) { Vfx.I?.Shockwave(Pos + new Vector2(facing * 0.45f, 0.02f), 1.2f, fxMain); GameFeel.Shake(0.18f); } break;
+                    case FxKind.Dust:
+                        if (Passed(e.from)) Vfx.I?.Dust(CharacterId == Raikon.Id && Sprites != null ? RaikonAnchors.Floor(this) : Pos, 0.9f, -facing);
+                        break;
+                    case FxKind.Shockwave:
+                        if (Passed(e.from))
+                        {
+                            Vector2 ground = CharacterId == Raikon.Id && Sprites != null
+                                ? RaikonAnchors.Floor(this, blade: true) : Pos + Vector2.right * facing * 0.45f;
+                            Vfx.I?.Shockwave(ground + Vector2.up * 0.02f, 1.2f, fxMain);
+                            GameFeel.Shake(0.18f);
+                        }
+                        break;
                     case FxKind.Glint: if (Passed(e.from)) Vfx.I?.Glint(SeenWeapon(0.6f), fxCore); break;
                     case FxKind.SlashLine: if (Passed(e.from) && Ink == null) Vfx.I?.SlashLine(Pos + Vector2.up * 1.05f - Vector2.right * facing * 1.2f, Pos + Vector2.up * 1.05f + Vector2.right * facing * 0.6f, fxMain, fxCore); break;
                     case FxKind.ChargeDark: if (Touches(e.from, e.to)) Vfx.I?.ChargeDark(SeenWeapon(0f, rig.World(B.HandF, Vector2.zero)), fxMain, fxDark); break;

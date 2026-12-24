@@ -88,7 +88,7 @@ namespace Kage
             if (w == null || !InCloseRange(f)) return;
             string cue = CloseCueFor(w);
             Vector2 at = f.Pos + Vector2.up * 1.05f;
-            if (f.rig != null && f.TryLiveStrikeSegment(StrikeKind(w, cue), w, out _, out var tip)) at = tip;
+            if (f.rig != null && RaikonAnchors.Strike(f, StrikeKind(w, cue), w, out _, out var tip)) at = tip;
             EffectCues.Play(cue, at, new CueArgs { owner = f, dir = new Vector2(f.facing, 0f), scale = 1f, window = w });
         }
 
@@ -111,10 +111,17 @@ namespace Kage
         static Vfx.StrikeSampler Sampler(Fighter f, HitWindow w, HitPoint kind)
         {
             var m = f.move;
+            var drawing = RaikonAnchors.Now(f);
+            var clip = drawing?.Clip;
+            float face = f.facing;
+            Vector2 last = f.Pos;
             return (out Vector2 a, out Vector2 b) =>
             {
                 a = b = default;
-                return f != null && f.rig != null && f.state == FState.Attack && f.move == m && f.moveFrame <= w.to + 1 && f.TryLiveStrikeSegment(kind, w, out a, out b);
+                if (f == null || f.rig == null || !f.IsAttacking || f.move != m || f.moveFrame > w.to + 1) return false;
+                if (drawing != null && (f.facing != face || drawing.Clip != clip || (f.Pos - last).sqrMagnitude > 1f)) return false;
+                last = f.Pos;
+                return RaikonAnchors.Strike(f, kind, w, out a, out b);
             };
         }
 
@@ -128,13 +135,17 @@ namespace Kage
         static List<(Vector2 inner, Vector2 outer)> LeadOf(Fighter f, HitWindow w, HitPoint kind)
         {
             var lead = new List<(Vector2, Vector2)>();
-            if (!f.TryLiveStrikeSegment(kind, w, out _, out var tipNow)) return lead;
+            if (!RaikonAnchors.Strike(f, kind, w, out _, out var tipNow)) return lead;
             Vector2 next = tipNow, travel = Vector2.zero;
             for (int k = 1; k <= CloseLeadFrames; k++)
             {
-                if (!f.TryPastStrikeSegment(kind, w, k, out var a, out var b)) break;
+                if (!RaikonAnchors.Strike(f, kind, w, out var a, out var b, k)) break;
                 Vector2 step = next - b;
-                if (step.sqrMagnitude < 0.01f * 0.01f) break;                  // held still: the swing starts here
+                if (step.sqrMagnitude < 0.01f * 0.01f)
+                {
+                    if (f.Sprites != null) continue;     // A sheet may hold one drawing for two frames.
+                    break;
+                }
                 if (travel != Vector2.zero && Vector2.Dot(step, travel) < 0f) break;   // turned back: the wind-up
                 travel = step;
                 next = b;
@@ -167,7 +178,7 @@ namespace Kage
             var v = V;
             var f = a.owner; var w = a.window;
             if (v == null || f == null || f.rig == null || w == null) return;
-            if (!f.TryLiveStrikeSegment(StrikeKind(w, CloseRamCue), w, out var root, out var tip)) return;
+            if (!RaikonAnchors.Strike(f, StrikeKind(w, CloseRamCue), w, out var root, out var tip)) return;
             Vector2 face = new(f.facing, 0f), along = tip - root;
             Vector2 dir = along.sqrMagnitude > 1e-6f ? (along.normalized + face).normalized : face;    // the limb's line, leaning into the way he faces
             v.CloseRam(tip, dir, PhaseOf(f), w.heavy ? 1.25f : 1f);

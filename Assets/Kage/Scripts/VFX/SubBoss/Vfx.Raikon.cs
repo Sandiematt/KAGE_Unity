@@ -19,6 +19,8 @@ namespace Kage
     {
         static readonly Color Metal = new(1f, 0.86f, 0.7f, 1f);
 
+        public override bool SpriteTrail => true;
+
         public override WeaponTrail Trail(Fighter f, TrailSlot slot, Transform parent, int order) =>
             slot == TrailSlot.Blade ? new RaikonBladeTrail(parent, order, f) : null;
 
@@ -108,6 +110,28 @@ namespace Kage
                 Vfx.I != null ? Vfx.I.AddHDR(2.0f) : MeshKit.Additive, Vfx.I != null ? Vfx.I.AddHDR(3.0f) : MeshKit.Additive) { }
 
         int Phase => RaikonAscendant.PhaseOf(owner);
+
+        protected override bool SwingAroundGrip => _clip != null;
+
+        CombatLab.SpriteClip _clip;
+        float _facing;
+        Vector2 _feet;
+        int _entry;
+
+        public override void Tick(bool emit, Vector2 a, Vector2 b)
+        {
+            if (owner != null && owner.Sprites is { } s)
+            {
+                bool hidden = !s.Body.enabled || !s.Body.gameObject.activeInHierarchy || s.Body.forceRenderingOff || RaikonAscendant.BladeHidden(owner);
+                // A new clip, turn or blink has no arc joining the two drawings.
+                if (hidden || _clip != s.Clip || _facing != s.Facing || _entry != owner.StateEntries || (owner.Pos - _feet).sqrMagnitude > 1f)
+                    ClearStroke();
+                (_clip, _facing, _entry, _feet) = (s.Clip, s.Facing, owner.StateEntries, owner.Pos);
+                emit &= !hidden;
+            }
+            else if (_clip != null) { _clip = null; ClearStroke(); }
+            base.Tick(emit, a, b);
+        }
 
         protected override void DrawStroke(List<Section> secs, bool live)
         {

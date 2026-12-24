@@ -64,9 +64,9 @@ namespace Kage
 
         void Build(Vfx v)
         {
-            if (_back != null && _back.mesh != null) Destroy(_back.mesh);
-            if (_body != null && _body.mesh != null) Destroy(_body.mesh);
-            if (_glow != null && _glow.mesh != null) Destroy(_glow.mesh);
+            if (_back != null && _back.mesh != null) MeshKit.DestroySafe(_back.mesh);
+            if (_body != null && _body.mesh != null) MeshKit.DestroySafe(_body.mesh);
+            if (_glow != null && _glow.mesh != null) MeshKit.DestroySafe(_glow.mesh);
             _root = new GameObject("RaikonSkyStorm");
             _root.transform.SetParent(v.transform, false);
             _back = new Ribbon("StormBankBack", _root.transform, MeshKit.Alpha, OrderBankBack);
@@ -82,12 +82,13 @@ namespace Kage
             }
         }
 
-        void LateUpdate()
+        void LateUpdate() => Draw(Time.deltaTime);
+
+        void Draw(float dt)
         {
             var v = Vfx.I;
             if (_f == null || v == null) return;
             if (_root == null) Build(v);
-            float dt = Time.deltaTime;
             _t += dt;
             if (_cam == null || !_cam.isActiveAndEnabled) _cam = Vfx.ViewCam(_f);
             var view = Vfx.ViewRect(_cam);
@@ -212,10 +213,10 @@ namespace Kage
 
         void OnDestroy()
         {
-            if (_root != null) Destroy(_root);
-            if (_back != null && _back.mesh != null) Destroy(_back.mesh);
-            if (_body != null && _body.mesh != null) Destroy(_body.mesh);
-            if (_glow != null && _glow.mesh != null) Destroy(_glow.mesh);
+            if (_root != null) MeshKit.DestroySafe(_root);
+            if (_back != null && _back.mesh != null) MeshKit.DestroySafe(_back.mesh);
+            if (_body != null && _body.mesh != null) MeshKit.DestroySafe(_body.mesh);
+            if (_glow != null && _glow.mesh != null) MeshKit.DestroySafe(_glow.mesh);
         }
     }
 }

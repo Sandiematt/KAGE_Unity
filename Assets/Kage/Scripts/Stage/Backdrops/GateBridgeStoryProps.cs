@@ -168,7 +168,7 @@ namespace Kage
                 case StrikeProp:
                 {
                     var s = root.GetComponentInChildren<BridgeStrike>(true);
-                    float x = state == "foe" && foe != null ? foe.Pos.x : 0f;
+                    float x = state == "foe" && foe != null ? RaikonAnchors.Point(foe, CombatLab.SpritePoint.Chest, foe.Pos).x : 0f;
                     s?.StrikeAt(x, instant);
                     if (!instant && Vfx.I != null) EffectCues.Play(RaikonAbilities.SkyStrikeCue, new Vector2(x, 0f), new CueArgs { owner = foe, size = new Vector2(1.2f, 4f) });
                     return true;

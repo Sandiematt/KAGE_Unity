@@ -18,6 +18,7 @@ namespace Kage
     /// calls a bolt down out of a cloud onto the one he hit. None of it uses a tell's shape (the three-colour rule). It draws nothing headless or once he
     /// is knocked out.
     /// </summary>
+    [DefaultExecutionOrder(100)]
     public sealed class RaikonStorm : MonoBehaviour
     {
         Fighter _f;
@@ -25,6 +26,9 @@ namespace Kage
         MotionTrail _eye;
         Vector2 _lastTip, _lastChest;
         bool _hasTip, _hasChest;
+        Vector2 _feet;
+        float _facing;
+        CombatLab.SpriteClip _clip;
         FightContext _subscribed;
 
         /// <summary>The blade static's level (0..2).</summary>
@@ -71,6 +75,7 @@ namespace Kage
 
         void LateUpdate()
         {
+            Draw(Time.deltaTime);
             if (_f == null || !_f.IsAttacking || _f.ctx?.Camera == null) return;
             var m = _f.move;
             bool dive = m == RaikonAscendant.BlinkFlurry2 || m == RaikonAscendant.BlinkFlurry3 && _f.moveFrame <= 24 ||
@@ -80,17 +85,33 @@ namespace Kage
             _f.ctx.Camera.FrameAttack(_f, dive ? 6.6f : 0f, dash ? 13f : 0f);
         }
 
-        void Update()
+        void Draw(float dt)
         {
             var v = Vfx.I;
             if (_f == null || v == null || _f.rig == null) return;
-            if (_f.state == FState.KO || _f.health <= 0f) { DropEye(); return; }
             Subscribe();
-            if (_f.Vanished) { _eye?.Tick(false, Vector2.zero, Vector2.zero); return; }     // Zenith Guillotine: gone from sight, the blade static and the eye trail with him
-            float dt = Time.deltaTime;
+            var s = _f.Sprites;
+            if (_f.state == FState.KO || _f.health <= 0f || _f.Vanished || s != null && (!s.Body.enabled || !s.Body.gameObject.activeInHierarchy || s.Body.forceRenderingOff))
+            {
+                _hasTip = _hasChest = false;
+                DropEye();
+                return;
+            }
+            if (dt <= 0f) return;
+            if (s != null)
+            {
+                if (_facing != s.Facing || (_feet - _f.Pos).sqrMagnitude > 1f)
+                {
+                    _hasTip = _hasChest = false;
+                    DropEye();
+                }
+                if (_clip != s.Clip) _hasTip = false;
+                (_feet, _clip, _facing) = (_f.Pos, s.Clip, s.Facing);
+            }
+            if (RaikonAscendant.BladeHidden(_f)) _hasTip = false;
             _skyHitCd -= dt;
             _next -= dt;
-            if (_next <= 0f)
+            if (_next <= 0f && !RaikonAscendant.BladeHidden(_f))
             {
                 switch (Level)
                 {
@@ -111,7 +132,7 @@ namespace Kage
             if (_bodyNext <= 0f)
             {
                 _bodyNext = Random.Range(0.5f, 0.85f);
-                v.Crackle(_f.Pos + Vector2.up * 1.0f, 0.42f, 0.85f, 1);
+                v.Crackle(RaikonAnchors.Point(_f, CombatLab.SpritePoint.Chest, _f.Pos + Vector2.up * 1.0f), 0.42f, 0.85f, 1);
             }
             _eye ??= new MotionTrail("RaikonEyeTrail", v.transform, 0.22f, Vfx.EyeRed, Color.white, Vfx.Order + 35, false);
             Vector2 eye = RaikonAscendant.EyePos(_f, _f.Pos + Vector2.up * 1.9f);
@@ -127,9 +148,11 @@ namespace Kage
         void Surge(Vfx v)
         {
             int p = Phase;
+            int frame = Application.isPlaying ? Time.frameCount : _f.ctx?.Clock.Frame ?? 0;
             bool attacking = _f.state == FState.Attack && _f.move != null;
             bool blade = false, limb = false;
-            B limbEnd = B.FootN, limbMid = B.LegNL;
+            HitPoint part = default;
+            HitWindow window = null;
             if (attacking)
                 foreach (var w in _f.move.hits)
                 {
@@ -137,16 +160,19 @@ namespace Kage
                     foreach (var hp in w.points)
                     {
                         if (hp == HitPoint.Blade) blade = true;
-                        else if (hp == HitPoint.Fist || hp == HitPoint.Hilt) { limb = true; limbEnd = hp == HitPoint.Fist ? B.HandN : B.HandF; limbMid = hp == HitPoint.Fist ? B.ArmNL : B.ArmFL; }
-                        else if (hp is HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN) { limb = true; limbEnd = B.FootN; limbMid = B.LegNL; }
-                        else if (hp is HitPoint.FootF or HitPoint.ShinF) { limb = true; limbEnd = B.FootF; limbMid = B.LegFL; }
+                        else if (hp is HitPoint.Fist or HitPoint.FistF or HitPoint.Hilt or HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN or HitPoint.FootF or HitPoint.ShinF)
+                        {
+                            limb = true;
+                            part = hp;
+                            window = w;
+                        }
                     }
                 }
 
-            if (blade)
+            if (blade && !RaikonAscendant.BladeHidden(_f))
             {
-                Vector2 tip = _f.rig.World(B.Sword, _f.BladeTipLocal), hilt = _f.rig.World(B.Sword, _f.BladeBaseLocal);
-                bool every = p >= 1 || Time.frameCount % 2 == 0;
+                Vector2 tip = RaikonAnchors.Blade(_f, 1f), hilt = RaikonAnchors.Hilt(_f);
+                bool every = p >= 1 || frame % 2 == 0;
                 if (every)
                     for (int i = 0; i < 1 + (p >= 2 ? 1 : 0); i++)
                     {
@@ -156,7 +182,7 @@ namespace Kage
                 if (_hasTip)
                 {
                     float d = (tip - _lastTip).magnitude;
-                    if (d > 0.12f && (p >= 1 || Time.frameCount % 2 == 0))
+                    if (d > 0.12f && (p >= 1 || frame % 2 == 0))
                         v.Bolt(_lastTip, tip, p == 0 ? 0.012f : 0.018f + 0.006f * p, 0.12f + 0.03f * p, Vfx.Crimson, Mathf.Clamp(Mathf.RoundToInt(d / 0.1f), 3, 8), d * 0.18f, 0,
                             false, Vfx.Order + 50, p == 0 ? 0.6f : 1f, p == 0 ? 0.3f : 1f);
                 }
@@ -167,14 +193,14 @@ namespace Kage
             }
             else _hasTip = false;
 
-            if (limb && (p >= 1 || Time.frameCount % 3 == 0))
+            if (limb && (p >= 1 || frame % 3 == 0))
             {
-                Vector2 a = _f.rig.World(limbMid, Vector2.zero), b = _f.rig.World(limbEnd, Vector2.zero);
+                RaikonAnchors.Limb(_f, part, window, out var a, out var b);
                 v.Arc(a, b, Random.Range(0.07f, 0.11f), p == 0 ? 0.01f : 0.016f);
                 if (p >= 2) v.Arc(b, b + Random.insideUnitCircle * 0.3f, 0.08f, 0.012f);
             }
 
-            Vector2 chest = _f.Pos + Vector2.up * 1.0f;
+            Vector2 chest = RaikonAnchors.Point(_f, CombatLab.SpritePoint.Chest, _f.Pos + Vector2.up * 1.0f);
             if ((attacking || _f.state == FState.Dash) && _hasChest)
             {
                 float d = (chest - _lastChest).magnitude;
@@ -183,7 +209,7 @@ namespace Kage
                     v.Bolt(_lastChest, chest, p == 0 ? 0.014f : 0.022f + 0.006f * p, 0.16f + 0.03f * p, Vfx.Crimson, Mathf.Clamp(Mathf.RoundToInt(d / 0.12f), 3, 10), 0.08f + 0.02f * p,
                         p >= 2 ? 1 : 0, false, Vfx.Order + 49, p == 0 ? 0.7f : 1f, p == 0 ? 0.4f : 1f);
                     if (p >= 1 && _f.Grounded)
-                        v.Spark(new Vector2(_f.Pos.x, 0.04f), new Vector2(-_f.facing * Random.Range(1f, 3f), Random.Range(0.5f, 2f)), Vfx.Crimson, 0.028f, 0.3f);
+                        v.Spark(new Vector2(RaikonAnchors.Floor(_f).x, 0.04f), new Vector2(-_f.facing * Random.Range(1f, 3f), Random.Range(0.5f, 2f)), Vfx.Crimson, 0.028f, 0.3f);
                 }
             }
             _lastChest = chest; _hasChest = true;
@@ -227,6 +253,8 @@ namespace Kage
                 });
             }
         }
+
+        void OnDisable() => DropEye();
 
         void OnDestroy()
         {
