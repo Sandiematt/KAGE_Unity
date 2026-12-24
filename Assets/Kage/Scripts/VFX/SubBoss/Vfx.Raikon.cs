@@ -23,6 +23,24 @@ namespace Kage
         /// <summary>Every blow he throws with Kage in close: its close-quarters effect, in every phase (<see cref="RaikonAscendant.CloseStrike"/>).</summary>
         public override void Strike(Fighter a, HitWindow w) => RaikonAscendant.CloseStrike(a, w);
 
+        public override bool Quake(Fighter f, Vector2 ground)
+        {
+            var v = Vfx.I;
+            if (v == null) return false;
+            v.DeckSplit(ground, f.facing, 0.8f);
+            v.BrokenRing(ground, 1.1f, RaikonAscendant.PhaseOf(f) == 0 ? Vfx.Ash : Vfx.Crimson);
+            v.CelDust(ground, f.facing, 0.9f, 4);
+            v.CelDust(ground, -f.facing, 0.7f, 3);
+            return true;
+        }
+
+        /// <summary>His ordinary cuts can all be blocked: the white glint of that warning, riding the blade.</summary>
+        public override bool Glint(Fighter f)
+        {
+            Vfx.I?.SteelGlint(f.SeenWeapon(1f), on: RaikonAscendant.OnBlade(f));
+            return true;
+        }
+
         public override bool Hit(Fighter a, Vector2 p, Vector2 dir, HitWindow w, bool crit)
         {
             var v = Vfx.I;
@@ -80,9 +98,9 @@ namespace Kage
 
         static readonly CutPath.Style[] Styles =
         {
-            new() { width = 0.15f, thrust = 0.34f, length = 3.6f, life = 0.15f, core = 0.62f, body = Vfx.Crimson, echo = Vfx.Shear },
-            new() { width = 0.2f, thrust = 0.34f, length = 3.8f, life = 0.15f, core = 0.36f, body = Vfx.Crimson, echo = Vfx.Crimson, jag = 0.09f },
-            new() { width = 0.25f, thrust = 0.34f, length = 4f, life = 0.16f, core = 0.34f, body = Vfx.Crimson, echo = Vfx.Crimson, jag = 0.12f },
+            new() { width = 0.15f, thrust = 0.5f, length = 3.6f, life = 0.15f, core = 0.62f, body = Vfx.Crimson, echo = Vfx.Shear },
+            new() { width = 0.2f, thrust = 0.46f, length = 3.8f, life = 0.15f, core = 0.36f, body = Vfx.Crimson, echo = Vfx.Crimson, jag = 0.09f },
+            new() { width = 0.25f, thrust = 0.42f, length = 4f, life = 0.16f, core = 0.34f, body = Vfx.Crimson, echo = Vfx.Crimson, jag = 0.12f },
         };
 
         internal static CutPath.Style StyleOf(int phase) => Styles[Mathf.Clamp(phase, 0, 2)];
@@ -91,9 +109,9 @@ namespace Kage
         readonly Ribbon _ink, _hot;
         readonly Fighter _f;
         readonly CutPath[] _cuts = { new(), new(), new(), new() };
-        readonly float[] _seeds = new float[4];
+        readonly float[] _seeds = new float[4], _grown = new float[4];
         int _live;
-        bool _was;
+        bool _was, _landed, _idle;                          // idle: the blow is over, and what the blade still does in the window is no cut
         float _last = -1f, _flareUntil;
         CombatLab.SpriteClip _clip;
         int _slot, _entry;
@@ -120,6 +138,7 @@ namespace Kage
             _live = (_live + 1) % _cuts.Length;
             Cut.Clear();
             _seeds[_live] = Random.value;
+            _grown[_live] = 0.6f;
         }
 
         public override void Tick(bool emit, Vector2 a, Vector2 b)
@@ -131,7 +150,8 @@ namespace Kage
             if (s != null)
             {
                 bool gone = !s.Body.enabled || !s.Body.gameObject.activeInHierarchy || s.Body.forceRenderingOff;
-                if (gone) foreach (var cut in _cuts) cut.Clear();
+                // Once he has turned round, what is left of an old cut stands behind his back.
+                if (gone || _facing * s.Facing < 0f) foreach (var cut in _cuts) cut.Clear();
                 emit &= !gone && !RaikonAscendant.BladeHidden(_f);
                 // A new clip, a turn or a blink has no swing joining the two drawings. The old cut fades where it is.
                 if (_clip != s.Clip || _facing != s.Facing || _entry != _f.StateEntries || (s.Stands - _stands).sqrMagnitude > 1f) _was = false;
@@ -139,7 +159,7 @@ namespace Kage
             if (emit && dt > 0f)
             {
                 bool start = !_was;
-                if (start) Next(now);
+                if (start) { Next(now); _idle = _landed = false; }
                 if (s != null) Follow(s, now, start);
                 else Put(a, b, now);
                 Shed(dt);
@@ -150,15 +170,58 @@ namespace Kage
 
             var style = StyleOf(RaikonAscendant.PhaseOf(_f));
             float floor = (_f != null && _f.Grounded ? _f.Pos.y : 0f) + 0.03f, flare = Mathf.Clamp01((_flareUntil - Time.unscaledTime) / 0.065f);
+            // Ahead of the blow only a swing that is well under way shows. From the blow on, any cut that belongs to it does.
+            if (emit && !_landed && Hitting(0))
+            {
+                _landed = true;
+                _grown[_live] = 0.25f;
+            }
+            float ahead = emit && Winding() ? 1.3f : 0f;
             _ink.Begin(); _hot.Begin();
-            for (int i = 0; i < _cuts.Length; i++) _cuts[i].Draw(_ink, _hot, now, style, floor, flare, _seeds[i]);
+            for (int i = 0; i < _cuts.Length; i++) _cuts[i].Draw(_ink, _hot, now, style, floor, flare, _seeds[i], i == _live && ahead > 0f ? ahead : _grown[i]);
             _ink.End(); _hot.End();
+        }
+
+        /// <summary>A blade window of his move is still to come on this swing.</summary>
+        bool Winding()
+        {
+            if (_f == null || !_f.IsAttacking) return false;
+            bool ahead = false;
+            foreach (var w in _f.move.hits)
+            {
+                if (_f.moveFrame >= w.from && _f.moveFrame <= w.to + 2) return false;
+                ahead |= w.from > _f.moveFrame && w.from - _f.moveFrame <= 8;
+            }
+            return ahead;
+        }
+
+        /// <summary>A hit window of his move is open, with at least <paramref name="left"/> frames of it to go.</summary>
+        bool Hitting(int left)
+        {
+            if (_f == null || !_f.IsAttacking) return false;
+            foreach (var w in _f.move.hits) if (_f.moveFrame >= w.from && _f.moveFrame <= w.to - left) return true;
+            return false;
         }
 
         void Put(Vector2 grip, Vector2 tip, float time)
         {
+            if (_idle) return;
+            // The blow has landed and the blade has all but stopped: what it does next in the window is getting ready again.
+            bool struck = _f != null && _f.IsAttacking && _landed && !Hitting(5);
+            if (struck && Cut.Count > 1 && (tip - Cut.Tip).sqrMagnitude < 25f * (time - Cut.LastTime) * (time - Cut.LastTime))
+            {
+                Cut.End(time);
+                _idle = true;
+                return;
+            }
             if (Cut.Add(grip, tip, time)) return;
-            // the blade turned back: the next cut starts where this one ended
+            // The blade turned back. The rest of a long sweep is a cut of its own and starts where this one ended. Raising the sword again after a blow is none.
+            if (_f != null && _f.IsAttacking && _f.move.hits.Count > 0 && !Hitting(5) && !Winding())
+            {
+                Cut.End(time);
+                _idle = true;
+                return;
+            }
             var corner = Cut.Tip;
             Next(time);
             Cut.Add(grip, corner, time - 1f / 60f);
@@ -180,16 +243,17 @@ namespace Kage
             if (start)
             {
                 int first = slot;
-                Vector2 next = SpriteAnchor(clip.images[clip.drawings[slot]].Blade_Tip, stands), way = Vector2.zero;
+                Vector2 next = SpriteAnchor(clip.images[clip.drawings[slot]].Blade_Tip, stands), hold = SpriteAnchor(clip.images[clip.drawings[slot]].Blade_Hilt, stands);
+                Vector2 after = next, afterHold = hold;
                 while (first > 0 && slot - first < Lead)
                 {
                     var image = clip.images[clip.drawings[first - 1]];
                     if (s.Point(image, CombatLab.SpritePoint.Guard, out var guard, out _) && s.Point(image, CombatLab.SpritePoint.Scabbard, out var mouth, out _) &&
                         (guard - mouth).sqrMagnitude < .012f * .012f) break;
-                    Vector2 tip = SpriteAnchor(image.Blade_Tip, stands), step = next - tip;
+                    Vector2 tip = SpriteAnchor(image.Blade_Tip, stands), grip = SpriteAnchor(image.Blade_Hilt, stands);
                     // it stands still, or was still drawing back
-                    if (step.sqrMagnitude < .12f * .12f || way != Vector2.zero && Vector2.Dot(step, way) < .25f * step.magnitude * way.magnitude) break;
-                    (next, way) = (tip, step);
+                    if ((next - tip).sqrMagnitude < .12f * .12f || first < slot && !CutPath.SameSwing(grip, tip, hold, next, afterHold, after)) break;
+                    (after, afterHold, next, hold) = (next, hold, tip, grip);
                     first--;
                 }
                 for (int at = first; at <= slot; at++) Place(at, stands, now - (slot - at) * LeadStep);

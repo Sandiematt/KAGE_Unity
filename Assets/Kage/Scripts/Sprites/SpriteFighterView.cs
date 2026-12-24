@@ -28,6 +28,22 @@ namespace Kage.CombatLab
         public bool Flashing => _flash > 0;
 
         /// <summary>
+        /// Keeps the drawing off the screen while everything else about the fighter goes on: a blink has him at one place, then at another, and never on the way. Off unless an effect
+        /// asks for it, and read by effects only.
+        /// </summary>
+        public bool Blinked
+        {
+            get => _blinked;
+            set
+            {
+                if (_blinked == value) return;
+                _blinked = value;
+                body.forceRenderingOff = value;
+            }
+        }
+        bool _blinked;
+
+        /// <summary>
         /// Draw a clip at a time counted in exposures. The manifest decides the drawing, so a stepped clip holds
         /// each exposure and a smooth one moves on in between.
         /// </summary>

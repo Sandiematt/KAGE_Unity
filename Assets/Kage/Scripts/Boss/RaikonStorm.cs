@@ -9,12 +9,12 @@ namespace Kage
     /// <list type="bullet">
     /// <item>Level 0 (Pure Samurai): steel only: a tiny metal spark off the blade now and then. No lightning anywhere.</item>
     /// <item>Level 1 (Storm Blade): crimson arcs crawling along the blade several times a second.</item>
-    /// <item>Level 2 (Lightning Ascendant, Final Overload): denser blade arcs, an arc crawling over the body now and then, and the permanent red eye
-    /// trail (a thin <see cref="MotionTrail"/> behind the eye).</item>
+    /// <item>Level 2 (Lightning Ascendant, Final Overload): denser blade arcs, and the permanent red trail of his eye: a thin flat ribbon that the gale draws back from it even while he
+    /// stands, so the real Raikon is told from a copy of him. Nothing crackles round his body: that is the unblockable tell's.</item>
     /// </list>
     /// On top of that, the thunder pass (docs/raikon-ascendant-vfx.md), all scaled by <see cref="Phase"/>: the standing red aura (<see cref="RaikonAura"/>),
     /// the storm in the backdrop (<see cref="RaikonSkyStorm"/>), from phase 2 lightning along the blade (and down the striking limb) through every active window and a
-    /// lightning streak behind every dash, and thunder on his landed and guarded blows (<see cref="Vfx.ThunderImpact"/>); from phase 3 a heavy blow also
+    /// streak of lightning along every dash, and thunder on his landed and guarded blows (<see cref="Vfx.ThunderImpact"/>); from phase 3 a heavy blow also
     /// calls a bolt down out of a cloud onto the one he hit. None of it uses a tell's shape (the three-colour rule). It draws nothing headless or once he
     /// is knocked out.
     /// </summary>
@@ -22,8 +22,15 @@ namespace Kage
     public sealed class RaikonStorm : MonoBehaviour
     {
         Fighter _f;
-        float _next, _bodyNext, _surgeT, _skyHitCd;
-        MotionTrail _eye;
+        float _next, _surgeT, _skyHitCd, _t;
+        Ribbon _eye;
+        readonly Vector2[] _eyeAt = new Vector2[EyeSteps];
+        readonly float[] _eyeTime = new float[EyeSteps];
+        int _eyeCount;
+        const int EyeSteps = 18;
+        const float EyeLasts = 0.24f, EyeLongest = 1.1f;
+        CombatLab.SpriteFighterView _view;
+        bool _streaking, _dashing;
         Vector2 _lastChest;
         bool _hasChest;
         Vector2 _feet;
@@ -68,9 +75,19 @@ namespace Kage
 
         void DropEye()
         {
-            _eye?.Dispose();
-            _eye = null;
+            _eyeCount = 0;
+            if (_eye == null || _eye.Count == 0) return;
+            _eye.Begin();
+            _eye.End();
         }
+
+        /// <summary>
+        /// The frames of a blink that nothing can hit or touch and no blow comes out of, on which he is nowhere: the way behind his foe of Thunder Step (back in sight for the steel glint on his boot), Afterimage Feint and Mirage Severance. The move slides him
+        /// there, and drawn all the way he ran across the screen. His dashes that cut (Crimson Flash, Blink Flurry, the cage's chords, the Overload) stay in sight: they can be parried.
+        /// </summary>
+        internal static bool Between(Fighter f) => f != null && f.IsAttacking &&
+            (f.move == RaikonAscendant.ThunderStep && f.moveFrame is >= 20 and <= 27 ||
+             f.move == RaikonAscendant.AfterimageFeint && f.moveFrame is >= 4 and <= 11 || f.move == RaikonAscendant.MirageSeverance && f.moveFrame is >= 28 and <= 33);
 
         void LateUpdate()
         {
@@ -90,25 +107,33 @@ namespace Kage
             if (_f == null || v == null || _f.rig == null) return;
             Subscribe();
             var s = _f.Sprites;
-            if (_f.state == FState.KO || _f.health <= 0f || _f.Vanished || s != null && (!s.Body.enabled || !s.Body.gameObject.activeInHierarchy || s.Body.forceRenderingOff))
+            bool between = s != null && Between(_f);
+            if (s != null)
             {
-                _hasChest = false;
+                if (_view == null || _view.body != s.Body) _view = s.Body.GetComponentInParent<CombatLab.SpriteFighterView>(true);
+                if (_view != null) _view.Blinked = between;
+            }
+            if (_f.state == FState.KO || _f.health <= 0f || _f.Vanished || s != null && (!s.Body.enabled || !s.Body.gameObject.activeInHierarchy || s.Body.forceRenderingOff && !between))
+            {
+                _hasChest = _dashing = _streaking = false;
                 DropEye();
                 return;
             }
             if (dt <= 0f) return;
+            _t += dt;
             if (s != null)
             {
                 if (_facing != s.Facing || (_feet - _f.Pos).sqrMagnitude > 1f)
                 {
-                    _hasChest = false;
+                    _hasChest = _dashing = _streaking = false;
                     DropEye();
                 }
                 (_feet, _facing) = (_f.Pos, s.Facing);
             }
             _skyHitCd -= dt;
             _next -= dt;
-            if (_next <= 0f && !RaikonAscendant.BladeHidden(_f))
+            if (between) DropEye();
+            else if (_next <= 0f && !RaikonAscendant.BladeHidden(_f))
             {
                 switch (Level)
                 {
@@ -122,35 +147,65 @@ namespace Kage
             {
                 _surgeT += 1f / 60f;
                 if (_surgeT < 0f) _surgeT = 0f;
-                Surge(v);
+                Surge(v, between);
             }
-            if (Level < 2) return;
-            _bodyNext -= dt;
-            if (_bodyNext <= 0f)
+            if (Level < 2 || between) return;
+            Eye(v);
+        }
+
+        /// <summary>
+        /// The trail of his eye: where it was, carried back on the wind, as one flat red ribbon that runs to a point. Thin and dim, and it never flares: the eye flash is the warning.
+        /// </summary>
+        void Eye(Vfx v)
+        {
+            if (_eye == null || _eye.renderer == null)
             {
-                _bodyNext = Random.Range(0.5f, 0.85f);
-                v.Crackle(RaikonAnchors.Point(_f, CombatLab.SpritePoint.Chest, _f.Pos + Vector2.up * 1.0f), 0.42f, 0.85f, 1);
+                if (_eye != null && _eye.mesh != null) MeshKit.DestroySafe(_eye.mesh);
+                _eye = new Ribbon("RaikonEyeTrail", v.transform, MeshKit.Alpha, Vfx.Order + 35);
             }
-            _eye ??= new MotionTrail("RaikonEyeTrail", v.transform, 0.22f, Vfx.EyeRed, Color.white, Vfx.Order + 35, false);
-            Vector2 eye = RaikonAscendant.EyePos(_f, _f.Pos + Vector2.up * 1.9f);
-            _eye.Tick(true, eye, eye + new Vector2(0f, 0.035f));
+            if (_eyeCount < 2 || _t - _eyeTime[1] > 1f / 70f)          // a place 60 times a second, however fast the screen is
+            {
+                if (_eyeCount == EyeSteps) _eyeCount--;
+                for (int i = _eyeCount; i > 0; i--) (_eyeAt[i], _eyeTime[i]) = (_eyeAt[i - 1], _eyeTime[i - 1]);
+                _eyeCount++;
+            }
+            (_eyeAt[0], _eyeTime[0]) = (RaikonAscendant.EyePos(_f, _f.Pos + Vector2.up * 1.9f), _t);
+            while (_eyeCount > 1 && _t - _eyeTime[_eyeCount - 1] > EyeLasts) _eyeCount--;
+            // on a dash it is a short streak behind the eye, never a line across the stage
+            float along = 0f;
+            for (int i = 1; i < _eyeCount; i++) if ((along += (_eyeAt[i] - _eyeAt[i - 1]).magnitude) > EyeLongest) { _eyeCount = i; break; }
+            _eye.Begin();
+            for (int layer = 0; layer < 2; layer++)
+            {
+                _eye.Break();
+                for (int i = 0; i < _eyeCount; i++)
+                {
+                    float age = _t - _eyeTime[i], left = 1f - age / EyeLasts;
+                    Vector2 p = _eyeAt[i] + new Vector2(-_f.facing * 1.35f * age, 0.35f * age + 0.018f * Mathf.Sin(_eyeTime[i] * 38f) * (1f - left));
+                    float half = 0.017f * left + (layer == 0 ? 0.011f * left : 0f);
+                    _eye.Add(p + Vector2.up * half, p - Vector2.up * half, layer == 0 ? Vfx.BloodBlack : Vfx.EyeRed, layer == 0 ? Vfx.BloodBlack : Vfx.EyeRed);
+                }
+            }
+            _eye.End();
         }
 
         // ------------------------------------------------------------------------------------------------ the thunder on his moves
         /// <summary>
-        /// One 60 Hz step of the thunder on his moves, from phase 2. Through an active blade window an arc along the blade each step and sparks (phase 3: two): the swept
+        /// One 60 Hz step of the thunder on his moves, from phase 2. Through an active blade window an arc along the blade every other step and sparks: the swept
         /// path is the blade's own cut (<see cref="RaikonBladeTrail"/>). Through a limb's window, arcs down the striking limb. Moving faster than a run in
-        /// a move (the iaijutsu, a blink, a dash), a lightning streak behind him; in phase 1 only the air he shears.
+        /// a move (the iaijutsu, a blink, a dash), lightning strung along his way (<see cref="Vfx.DashStreak"/>); in phase 1 only the air he shears. <paramref name="between"/>: he is out of
+        /// sight on a blink, and the streak alone shows where he goes.
         /// </summary>
-        void Surge(Vfx v)
+        void Surge(Vfx v, bool between)
         {
             int p = Phase;
             int frame = Application.isPlaying ? Time.frameCount : _f.ctx?.Clock.Frame ?? 0;
             bool attacking = _f.state == FState.Attack && _f.move != null;
+            _dashing = false;
             bool blade = false, limb = false;
             HitPoint part = default;
             HitWindow window = null;
-            if (attacking)
+            if (attacking && !between)
                 foreach (var w in _f.move.hits)
                 {
                     if (_f.moveFrame < w.from - 1 || _f.moveFrame > w.to + 1 || w.points == null) continue;
@@ -169,7 +224,7 @@ namespace Kage
             if (blade && p >= 1 && !RaikonAscendant.BladeHidden(_f))
             {
                 Vector2 tip = RaikonAnchors.Blade(_f, 1f), hilt = RaikonAnchors.Hilt(_f);
-                for (int i = 0; i < 1 + (p >= 2 ? 1 : 0); i++)
+                if (frame % 2 == 0)
                 {
                     float t0 = Random.Range(0.15f, 0.75f), t1 = Mathf.Clamp01(t0 + Random.Range(0.15f, 0.3f));
                     v.Arc(Vector2.Lerp(hilt, tip, t0), Vector2.Lerp(hilt, tip, t1), Random.Range(0.06f, 0.1f), 0.013f + 0.002f * p);
@@ -189,7 +244,9 @@ namespace Kage
             if ((attacking || _f.state == FState.Dash) && _hasChest)
             {
                 float d = (chest - _lastChest).magnitude;
-                if (d > 0.16f && d < 3f)       // faster than about 10 m/s in a move: an iaijutsu, a blink, a dash
+                // faster than about 10 m/s in a move: an iaijutsu, a blink, a dash. What he slides on after his last blow is none
+                bool spent = attacking && !between && _f.move.hits.Count > 0 && _f.moveFrame > _f.move.hits[^1].to;
+                if (d > 0.16f && d < 3f && (p == 0 || !spent))
                 {
                     if (p == 0)
                     {
@@ -199,13 +256,28 @@ namespace Kage
                         v.ShearLine(_lastChest - way * 1.6f + Vector2.up * y, _lastChest + way * 0.3f + Vector2.up * y, 0.014f, 0.14f);
                     }
                     else
-                        v.Bolt(_lastChest, chest, 0.022f + 0.006f * p, 0.14f + 0.03f * p, Vfx.Crimson, Mathf.Clamp(Mathf.RoundToInt(d / 0.12f), 3, 10), 0.08f + 0.02f * p,
-                            p >= 2 ? 1 : 0, false, Vfx.Order + 49);
+                    {
+                        _dashing = true;
+                        // the drag has its gouge: he slides on for half a second, and a line at his back all that time says nothing
+                        if (!_streaking && _f.move != RaikonAscendant.FulminationDrag && _f.move != RaikonAscendant.FulminationDragStorm)
+                        {
+                            _streaking = true;
+                            v.DashStreak(OnDash, 0.018f + 0.004f * p);
+                        }
+                    }
                     if (p >= 1 && _f.Grounded)
                         v.Spark(new Vector2(RaikonAnchors.Floor(_f).x, 0.04f), new Vector2(-_f.facing * Random.Range(1f, 3f), Random.Range(0.5f, 2f)), Vfx.Crimson, 0.028f, 0.3f);
                 }
             }
             _lastChest = chest; _hasChest = true;
+            if (!_dashing) _streaking = false;
+        }
+
+        // Where the streak of his dash has got to. It is over once he slows down, turns, or is gone.
+        bool OnDash(out Vector2 at)
+        {
+            at = _lastChest;
+            return _dashing && this != null && isActiveAndEnabled;
         }
 
         // ------------------------------------------------------------------------------------------------ thunder on his blows
@@ -232,8 +304,9 @@ namespace Kage
             }
             bool heavy = e.Knockback.magnitude > 4.5f;
             v.ThunderImpact(at, dir, Phase, heavy);
-            // from phase 3 a heavy melee blow calls a bolt down onto the one it hit (art only: no hit window); not on the sky bolts themselves
-            if (Phase >= 2 && heavy && _skyHitCd <= 0f && e.Target != null && _f.move != null && e.MoveId == _f.move.id)
+            // From phase 3 the last blow of a move, if it is heavy, calls a bolt down onto the one it hit (art only: no hit window). Not in the middle of a string, where it hid the next blow,
+            // and not in the moves that bring their own storm.
+            if (Phase >= 2 && heavy && _skyHitCd <= 0f && e.Target != null && _f.move != null && e.MoveId == _f.move.id && !OwnStorm(_f.move) && _f.moveFrame >= _f.move.hits[^1].from)
             {
                 _skyHitCd = 1.4f;
                 float x = e.Target.Pos.x;
@@ -247,11 +320,22 @@ namespace Kage
             }
         }
 
-        void OnDisable() => DropEye();
+        static bool OwnStorm(MoveDef m) => m == RaikonAscendant.HeavensVerdict || m == RaikonAscendant.TempestCage || m == RaikonAscendant.ZenithGuillotine || m == RaikonAscendant.FinalOverload;
+
+        void OnDisable()
+        {
+            _dashing = _streaking = false;
+            DropEye();
+            if (_view != null) _view.Blinked = false;
+        }
 
         void OnDestroy()
         {
-            DropEye();
+            if (_eye != null)
+            {
+                if (_eye.renderer != null) MeshKit.DestroySafe(_eye.renderer.gameObject);
+                MeshKit.DestroySafe(_eye.mesh);
+            }
             if (_subscribed != null) _subscribed.Events.Published -= OnEvent;
             _subscribed = null;
         }

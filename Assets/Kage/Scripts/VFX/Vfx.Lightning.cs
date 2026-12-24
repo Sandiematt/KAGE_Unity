@@ -125,9 +125,10 @@ namespace Kage
             {
                 jag.Strike(Mathf.FloorToInt(u * life / RestrikeSeconds));
                 float e = StrokeEnvelope(u);
-                if (e <= 0.05f) return;
-                float w = width * share * (0.3f + 0.8f * e);
-                c.a *= Mathf.Min(1f, e * 4f) * bright;
+                if (e <= 0.2f) return;                          // it goes out. It never fades to a grey wire
+                float w = Mathf.Max(0.004f, width * share * (0.25f + 0.85f * e));
+                edge *= Mathf.Min(1f, 0.3f + e);
+                c.a *= bright;
                 PolyStrip(rib, jag.main, w * 0.4f + edge, w + edge, c, false);
                 foreach (var f in jag.forks) PolyStrip(rib, f, w * 0.55f + edge, edge * 0.4f, c, false);
             }
@@ -197,27 +198,6 @@ namespace Kage
         }
 
         /// <summary>
-        /// A bolt from the sky onto <paramref name="ground"/>: the stroke (main, return, after-flicker), a short contact star, a ground ellipse that
-        /// opens, sparks thrown up and out, a scorch, and a faint crimson environment flash.
-        /// </summary>
-        public void SkyBolt(Vector2 ground, float height = 7f, float scale = 1f)
-        {
-            Vector2 top = ground + new Vector2(Random.Range(-0.45f, 0.45f), height);
-            Bolt(top, ground, 0.07f * scale, 0.42f, Crimson, 18, height * 0.045f, 3);
-            Star(ground + Vector2.up * 0.25f, 0.85f * scale, Color.white, Crimson, 0.09f, 8, true, Order + 62);
-            Ring(ground + Vector2.up * 0.03f, 0.1f, 1.3f * scale, 0.09f, Crimson, 0.34f, false, 0.2f, 2.2f);
-            Ring(ground + Vector2.up * 0.03f, 0.05f, 0.7f * scale, 0.05f, Color.white, 0.2f, false, 0.2f, 1.6f);
-            for (int i = 0; i < 14; i++)
-            {
-                float ang = Random.Range(25f, 155f);
-                Emit(_sparks, ground + Vector2.up * 0.05f, KMath.Dir(ang) * Random.Range(2.5f, 7.5f) * scale, Random.Range(0.025f, 0.05f), Random.Range(0.3f, 0.6f),
-                    i % 3 == 0 ? Color.white : Crimson);
-            }
-            Scorch(ground, 0.75f * scale);
-            GameFeel.Flash(new Color(1f, 0.55f, 0.55f, 0.14f), 0.12f);
-        }
-
-        /// <summary>
         /// The telegraph of a floor spark line from <paramref name="a"/> to <paramref name="b"/> (on the floor): a dim crimson crack crawling along it,
         /// re-struck every 4 frames, its flicker rising towards the strike, with a spark popping off it now and then. It must never look like the strike.
         /// </summary>
@@ -254,82 +234,6 @@ namespace Kage
             }
             Scorch((a + b) * 0.5f, len * 0.5f + 0.2f, 0.8f);
             GameFeel.Shake(0.22f);
-        }
-
-        /// <summary>
-        /// Three crimson spiral arms sweeping out from <paramref name="c"/> and eroding (head out fast, tail catching it), with a white core in each arm,
-        /// a contact star, a ring and sparks flung along the arms. Not a symmetric starburst: the arms have different reaches.
-        /// </summary>
-        public void SpiralBurst(Vector2 c, float radius = 2.4f, float life = 0.55f)
-        {
-            float spin = Random.Range(0f, 360f);
-            var reach = new[] { Random.Range(0.85f, 1f), Random.Range(0.7f, 0.95f), Random.Range(0.75f, 1f) };
-            void Arms(Ribbon rib, float u, float wMul, Color col)
-            {
-                float head = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.4f));
-                float tail = KMath.Apply(Ease.InCubic, Mathf.Clamp01((u - 0.12f) / 0.88f));
-                for (int k = 0; k < 3; k++)
-                {
-                    rib.Break();
-                    const int seg = 26;
-                    for (int i = 0; i <= seg; i++)
-                    {
-                        float s = Mathf.Lerp(tail, head, i / (float)seg);
-                        float th = (spin + k * 120f + s * 260f) * Mathf.Deg2Rad;
-                        float r = radius * reach[k] * s;
-                        Vector2 p = c + new Vector2(Mathf.Cos(th) * r, Mathf.Sin(th) * r * 0.72f);
-                        Vector2 tng = new(-Mathf.Sin(th), Mathf.Cos(th) * 0.72f);
-                        Vector2 n = new Vector2(-tng.y, tng.x).normalized;
-                        float prof = Mathf.Sin(Mathf.Clamp01((s - tail) / Mathf.Max(0.001f, head - tail)) * Mathf.PI);
-                        float w = 0.11f * wMul * prof * (1f - u * 0.6f) * (0.4f + s);
-                        Color cc = col.WithA(col.a * (1f - u * 0.7f));
-                        rib.Add(p + n * w, p - n * w, cc.WithA(0f), cc);
-                    }
-                }
-            }
-            Dyn("SpiralRim", MeshKit.Alpha, Order + 15, life * 1.3f, false, (rib, u) => Arms(rib, u, 2f, BloodBlack.WithA(0.45f)));
-            Dyn("SpiralBody", AddHDR(2.4f), Order + 22, life, false, (rib, u) => Arms(rib, u, 1f, Crimson));
-            Dyn("SpiralCore", AddHDR(3f), Order + 23, life * 0.7f, false, (rib, u) => Arms(rib, u, 0.3f, Color.white));
-            Star(c, 1.2f, Color.white, Crimson, 0.12f, 10, true, Order + 64);
-            Ring(c, 0.2f, radius * 1.05f, 0.1f, Crimson, 0.45f, false, 0.72f, 2.2f);
-            for (int i = 0; i < 24; i++)
-            {
-                float th = spin + i * 15f;
-                Vector2 d = KMath.Dir(th + 70f);
-                Emit(_sparks, c + KMath.Dir(th) * 0.3f, d * Random.Range(3f, 8f), Random.Range(0.03f, 0.05f), Random.Range(0.35f, 0.7f), i % 3 == 0 ? Color.white : Crimson);
-            }
-            Crackle(c, radius * 0.4f, radius * 0.3f, 4);
-            GameFeel.Shake(0.5f);
-            GameFeel.Flash(new Color(1f, 0.5f, 0.5f, 0.2f), 0.18f);
-        }
-
-        /// <summary>
-        /// A charge's draw-in to <paramref name="c"/> (the inverted time structure: a long inward build before one release): thin streaks whose heads
-        /// run in from <paramref name="radius"/>, and motes pulled to the centre. It dims rather than brightens; the release flash is the caller's.
-        /// </summary>
-        public void InwardStreaks(Vector2 c, float radius = 3.2f, float life = 0.35f, int n = 10)
-        {
-            var ang = new float[n]; var r0 = new float[n]; var len = new float[n];
-            for (int i = 0; i < n; i++) { ang[i] = Random.Range(0f, 360f); r0[i] = radius * Random.Range(0.7f, 1.2f); len[i] = Random.Range(0.4f, 0.9f); }
-            Dyn("Inward", AddHDR(1.8f), Order + 18, life, false, (rib, u) =>
-            {
-                for (int i = 0; i < n; i++)
-                {
-                    Vector2 d = KMath.Dir(ang[i]);
-                    Vector2 nrm = new(-d.y, d.x);
-                    float r = Mathf.Lerp(r0[i], 0.35f, KMath.Apply(Ease.InQuad, u));
-                    Vector2 hd = c + new Vector2(d.x * r, d.y * r * 0.7f), tl = c + new Vector2(d.x * (r + len[i]), d.y * (r + len[i]) * 0.7f);
-                    float w = 0.014f * (0.4f + u);
-                    Color hc = HotWhite.WithA(0.75f * Mathf.Sin(u * Mathf.PI)), tc = Crimson.WithA(0f);
-                    rib.AddTriangle(tl + nrm * w, tl - nrm * w, hd, tc, tc, hc);
-                }
-            });
-            for (int i = 0; i < 4; i++)
-            {
-                Vector2 off = Random.insideUnitCircle.normalized * Random.Range(1.2f, radius);
-                float l = Random.Range(0.25f, 0.4f);
-                Emit(_embers, c + off, -off / l, 0.05f, l, i % 2 == 0 ? HotWhite : Crimson);
-            }
         }
 
         /// <summary>A long thin lens streak through <paramref name="p"/> (aspect &gt; 40:1): it shoots out fast, holds, and thins. The eye tell and the steel glint use it.</summary>
@@ -384,11 +288,12 @@ namespace Kage
 
         /// <summary>
         /// The eye tell: a bright red star on the eye and a long horizontal lens streak. Iaijutsu and blinks only. The flare and its streak are red to their points,
-        /// set off by a black edge; only the middle of the eye is white. It rides <paramref name="on"/>.
+        /// set off by a black edge; only the middle of the eye is white. It rides <paramref name="on"/> and goes out with it; without one it stays where it is.
         /// </summary>
         public void EyeFlash(Vector2 eye, float size = 0.34f, Rider on = null)
         {
             const float Life = 0.24f;
+            bool lost = false;
             void Draw(Ribbon rib, float u, float edge, float share)
             {
                 Color c = edge > 0f ? BloodBlack : EyeRed;
@@ -400,17 +305,22 @@ namespace Kage
             }
             Dyn("EyeFlash", MeshKit.Alpha, Order + 74, Life, true, (rib, u) =>
             {
-                if (on != null && on(out var at)) eye = at;
+                if (on != null && !lost)
+                {
+                    if (on(out var at)) eye = at; else lost = true;
+                }
+                if (lost) return;
                 Draw(rib, u, 0.014f, 1f);
                 Draw(rib, u, 0f, 1f);
             });
             Dyn("EyeFlashGlow", AddHDR(1.5f), Order + 75, Life, true, (rib, u) =>
             {
+                if (lost) return;
                 float close = 1f - Mathf.Clamp01((u - 0.3f) / 0.7f);
                 SoftBlob(rib, eye, size * 1.1f, size * 0.8f, EyeRed.WithA(0.45f * close), 0.05f, 20);
                 Draw(rib, u, 0f, 0.8f);
             });
-            Dyn("EyeFlashCore", AddHDR(2.4f), Order + 76, Life * 0.6f, true, (rib, u) => SoftBlob(rib, eye, 0.034f * (1f - u), 0.028f * (1f - u), Color.white, 0.9f, 10));
+            Dyn("EyeFlashCore", AddHDR(2.4f), Order + 76, Life * 0.6f, true, (rib, u) => { if (!lost) SoftBlob(rib, eye, 0.034f * (1f - u), 0.028f * (1f - u), Color.white, 0.9f, 10); });
         }
 
         /// <summary>
@@ -419,7 +329,7 @@ namespace Kage
         /// </summary>
         public void AuraPulse(Vector2 c, float rx = 0.55f, float ry = 1.0f)
         {
-            Crackle(c, rx, ry, 2, Random.value < 0.4f ? HotWhite : Crimson);
+            Crackle(c, rx, ry, 2);          // crimson with a white core. An arc white all through was a grey wire on a bright stage
             for (int i = 0; i < 3; i++)
             {
                 Vector2 off = new(Random.Range(-1f, 1f) * rx * 1.6f, Random.Range(-1f, 1f) * ry * 1.3f);
@@ -430,32 +340,32 @@ namespace Kage
         }
 
         /// <summary>
-        /// The Tempest Wheel: three broken crescents of unlike length sweeping round <paramref name="c"/> with the blade, level and seen a little from above. The ones
-        /// behind him pass behind him, so his face stays clear. Each has a pointed tail, and the lightning jumps beside it. Not a clean ring.
+        /// One turn of the Tempest Wheel: a crescent of light sweeping round in front of <paramref name="c"/> with the blade, level and seen a little from above, and the other
+        /// half of it passing behind him, so his face stays clear. Both have a pointed tail, and one arc jumps beside them. Not a clean ring. With <paramref name="next"/> it takes the
+        /// place of the turn before it.
         /// </summary>
-        public void WheelArcs(Vector2 c, float radius, float life = 0.22f, float face = 1f)
+        public void WheelArcs(Vector2 c, float radius, float life = 0.13f, float face = 1f, bool next = false)
         {
-            float a0 = Random.Range(-30f, 30f);
             const float Flat = 0.3f;
+            float a0 = Random.Range(-14f, 14f);
+            if (next)
+                foreach (var old in _wheel) old.t = old.life;
+            _wheel.Clear();
             void Build(Ribbon rib, float u, bool behind, float edge, float share, Color col)
             {
-                float turn = 260f * KMath.Apply(Ease.OutQuad, u), eat = KMath.Apply(Ease.InQuad, u);
-                for (int k = 0; k < 3; k++)
+                float go = KMath.Apply(Ease.OutQuad, u), eat = KMath.Apply(Ease.InQuad, u);
+                float head = (behind ? 20f : 215f) + a0 + 125f * Mathf.Min(1f, 0.35f + go), sweep = (behind ? 95f : 130f) * (1f - 0.7f * eat);
+                rib.Break();
+                const int seg = 24;
+                for (int i = 0; i <= seg; i++)
                 {
-                    float sweep = (130f - 28f * k) * (1f - 0.75f * eat), head = 200f + a0 + k * 120f + turn, r = radius * (1f + 0.07f * (k - 1));
-                    rib.Break();
-                    const int seg = 22;
-                    for (int i = 0; i <= seg; i++)
-                    {
-                        float t = i / (float)seg, th = head - sweep * (1f - t);
-                        Vector2 d = KMath.Dir(th);
-                        if (d.y > 0f != behind) { rib.Break(); continue; }
-                        d.x *= face;
-                        float w = 0.05f * share * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.Pow(t, 1.8f) * Mathf.PI)), 0.8f) * (1f - eat) * (behind ? 0.7f : 1f);
-                        w += Mathf.Min(edge, w * 1.5f);
-                        Vector2 p = c + new Vector2(d.x * r, d.y * r * Flat);
-                        rib.Add(p + Vector2.up * w * 0.5f, p + Vector2.down * w, col, col);
-                    }
+                    float t = i / (float)seg;
+                    Vector2 d = KMath.Dir(head - sweep * (1f - t));
+                    d.x *= face;
+                    float w = (behind ? 0.034f : 0.06f) * share * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.Pow(t, 1.8f) * Mathf.PI)), 0.8f) * (1f - eat);
+                    w += Mathf.Min(edge, w * 1.5f);
+                    Vector2 p = c + new Vector2(d.x * radius, d.y * radius * Flat);
+                    rib.Add(p + Vector2.up * w * 0.5f, p + Vector2.down * w, col, col);
                 }
             }
             void Ink(Ribbon rib, float u, bool behind)
@@ -463,69 +373,20 @@ namespace Kage
                 Build(rib, u, behind, 0.018f, 1f, BloodBlack);
                 Build(rib, u, behind, 0f, 1f, Crimson);
             }
-            Dyn("WheelBehind", MeshKit.Alpha, BehindFighters, life, false, (rib, u) => Ink(rib, u, true));
-            Dyn("WheelBody", MeshKit.Alpha, Order + 24, life, false, (rib, u) => Ink(rib, u, false));
-            Dyn("WheelCore", AddHDR(2.6f), Order + 25, life * 0.8f, false, (rib, u) => Build(rib, u * 0.8f, false, 0f, 0.42f, Color.white));
-            for (int k = 0; k < 2; k++)
-            {
-                float th = 215f + a0 + k * 70f;
-                Vector2 At(float deg) { Vector2 d = KMath.Dir(deg); return c + new Vector2(d.x * face * radius * 1.08f, d.y * radius * 1.12f * Flat); }
-                Bolt(At(th), At(th + 48f), 0.017f, life * 0.8f, Crimson, 7, 0.05f, 0, false, Order + 27);
-            }
+            _wheel.Add(Dyn("WheelBehind", MeshKit.Alpha, BehindFighters, life, false, (rib, u) => Ink(rib, u, true)));
+            _wheel.Add(Dyn("WheelBody", MeshKit.Alpha, Order + 24, life, false, (rib, u) => Ink(rib, u, false)));
+            _wheel.Add(Dyn("WheelCore", AddHDR(2.6f), Order + 25, life, false, (rib, u) => Build(rib, u, false, 0f, 0.42f, Color.white)));
+            Vector2 At(float deg) { Vector2 d = KMath.Dir(deg); return c + new Vector2(d.x * face * radius * 1.08f, d.y * radius * 1.12f * Flat); }
+            Bolt(At(255f + a0), At(310f + a0), 0.017f, life * 0.8f, Crimson, 7, 0.05f, 0, false, Order + 27);
         }
+
+        readonly List<DynFx> _wheel = new();
 
         /// <summary>Behind both fighters, in front of the stage and the storm clouds.</summary>
         const int BehindFighters = 700;
 
-        /// <summary>
-        /// A held afterimage decoy (Afterimage Feint): a frozen <see cref="FighterRig.Snapshot"/> (its frozen soft meshes owned by a <see cref="MeshOwner"/>)
-        /// that stands lit crimson-white for <paramref name="hold"/> seconds, flickering, then pops: a star, a ring, sparks and arcs thrown out.
-        /// </summary>
-        public void Decoy(FighterRig rig, float hold, Vector2 popAt)
-        {
-            if (rig == null) return;
-            var root = rig.Snapshot(HotWhite, rig.baseOrder - 30);
-            root.transform.SetParent(transform, true);
-            var fx = new DecoyFx { go = root, rs = root.GetComponentsInChildren<MeshRenderer>(), life = hold, popAt = popAt, vfx = this };
-            _live.Add(fx);
-            fx.Tick(0f);
-        }
-
-        class DecoyFx : Fx
-        {
-            public MeshRenderer[] rs; public Vector2 popAt; public Vfx vfx;
-            readonly MaterialPropertyBlock _mpb = new();
-            public override void Tick(float u)
-            {
-                float a = 0.78f + Random.Range(-0.12f, 0.08f);
-                var col = new Vector4(1f, 1f, 1f, a);
-                var flash = Color.Lerp(HotWhite, Crimson, 0.35f + 0.4f * u);
-                foreach (var r in rs)
-                {
-                    if (r == null) continue;
-                    r.GetPropertyBlock(_mpb);
-                    _mpb.SetVector(MeshKit.PropColor, col);
-                    _mpb.SetColor(MeshKit.PropFlashColor, flash);
-                    _mpb.SetFloat(MeshKit.PropFlash, 0.85f);
-                    r.SetPropertyBlock(_mpb);
-                }
-            }
-            public override void Kill()
-            {
-                if (t >= life && vfx != null)
-                {
-                    vfx.Star(popAt, 0.9f, Color.white, Crimson, 0.12f, 8, true, Order + 64);
-                    vfx.Ring(popAt, 0.1f, 1.2f, 0.08f, Crimson, 0.3f, false, 1f, 2.2f);
-                    vfx.Crackle(popAt, 0.6f, 0.9f, 4);
-                    for (int i = 0; i < 16; i++)
-                        Emit(vfx._sparks, popAt, Random.insideUnitCircle.normalized * Random.Range(2.5f, 6f), 0.035f, Random.Range(0.25f, 0.5f), i % 2 == 0 ? Color.white : Crimson);
-                }
-                base.Kill();
-            }
-        }
-
-        /// <summary>A flat crimson afterimage of <paramref name="rig"/> for blinks and dashes (<see cref="FlatGhost"/>).</summary>
-        public void BlinkGhost(FighterRig rig, float life = 0.2f) { if (rig != null) FlatGhost(rig, life); }
+        /// <summary>A flat crimson afterimage of <paramref name="rig"/> for blinks and dashes (<see cref="DashGhost"/>).</summary>
+        public void BlinkGhost(FighterRig rig, float life = 0.15f) { if (rig != null) DashGhost(rig, life); }
 
         /// <summary>Dims the screen to <paramref name="amount"/> (0..1) of near black, fading back over <paramref name="seconds"/> (Final Overload's draw-in). Not an impact frame.</summary>
         public static void Dim(float amount, float seconds) => GameFeel.Flash(new Color(0.03f, 0f, 0.01f, Mathf.Clamp01(amount)), seconds);

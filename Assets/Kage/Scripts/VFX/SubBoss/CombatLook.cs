@@ -42,6 +42,12 @@ namespace Kage
         /// </summary>
         public virtual void Strike(Fighter attacker, HitWindow w) { }
 
+        /// <summary>A move of <paramref name="f"/>'s shakes the deck at <paramref name="ground"/> (<see cref="FxKind.Shockwave"/>). False: draw the generic <see cref="Vfx.Shockwave"/>.</summary>
+        public virtual bool Quake(Fighter f, Vector2 ground) => false;
+
+        /// <summary>The weapon of <paramref name="f"/> catches the light before a blow (<see cref="FxKind.Glint"/>). False: draw the generic <see cref="Vfx.Glint"/>.</summary>
+        public virtual bool Glint(Fighter f) => false;
+
         static Dictionary<string, CombatLook> _looks;
 
         static void Ensure()

@@ -61,14 +61,14 @@ namespace Kage
             EffectCues.Register(SteelHandCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(Bone(a, B.HandF, p), 0.32f, OnBody(a.owner, B.HandF)));
             EffectCues.Register(SteelFootCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => { var boot = RaikonAnchors.LeftKick(a.owner) ? B.FootF : B.FootN; V?.SteelGlint(Bone(a, boot, p), 0.32f, OnBody(a.owner, boot)); });
             EffectCues.Register(EyeCue, "boss_raikon_tell_eye", (Vector2 p, in CueArgs a) => V?.EyeFlash(EyePos(a.owner, p), on: OnEye(a.owner)));
-            EffectCues.Register(AuraCue, "boss_raikon_tell_aura", (Vector2 p, in CueArgs a) => { V?.AuraPulse(Chest(a, p)); RaikonAura.Flare(a.owner); });
+            EffectCues.Register(AuraCue, "boss_raikon_tell_aura", PlayAura);
             EffectCues.Register(GhostCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.BlinkGhost(RaikonAnchors.SnapshotSource(a.owner)));
-            EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.Decoy(RaikonAnchors.SnapshotSource(a.owner), DecoyPop.telegraphFrames / 60f, Chest(a, p)));
+            EffectCues.Register(DecoyCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => V?.FeintCopy(RaikonAnchors.SnapshotSource(a.owner), DecoyPop.telegraphFrames / 60f, Face(a)));
             EffectCues.Register(BootStaticCue, "boss_raikon_charge_blade", PlayBootStatic);
             EffectCues.Register(GroundSparkCue, "boss_raikon_spark", PlayGroundSpark);
             EffectCues.Register(PalmChargeCue, "boss_raikon_charge_palm", PlayPalmCharge);
             EffectCues.Register(PalmReleaseCue, "boss_raikon_palm_release", PlayPalmRelease);
-            EffectCues.Register(WheelCue, "boss_raikon_arc_wheel", (Vector2 p, in CueArgs a) => V?.WheelArcs(Grip(a, p), 1.15f, face: Face(a)));
+            EffectCues.Register(WheelCue, "boss_raikon_arc_wheel", PlayWheel);
             EffectCues.Register(FootArcCue, "boss_raikon_arc_wheel", PlayFootArc);
             EffectCues.Register(BladeIgniteCue, PlayBladeIgnite);
             EffectCues.Register(BladeArcCue, "boss_raikon_charge_blade", (Vector2 p, in CueArgs a) => BladeArc(a.owner, 1));
@@ -76,7 +76,7 @@ namespace Kage
             EffectCues.Register(BladeChargeCue, "boss_raikon_charge_blade", PlayBladeCharge);
             EffectCues.Register(IaiSliceCue, "boss_raikon_arc_slice", PlayIaiSlice);
             EffectCues.Register(DimCue, "boss_raikon_overload_pull", (Vector2 p, in CueArgs a) => Vfx.Dim(0.35f, 1.1f));
-            EffectCues.Register(InwardCue, "boss_raikon_overload_pull", (Vector2 p, in CueArgs a) => V?.InwardStreaks(Chest(a, p), 3.4f));
+            EffectCues.Register(InwardCue, "boss_raikon_overload_pull", PlayPull);
             EffectCues.Register(ReleaseCue, PlayRelease);
             EffectCues.Register(FinisherCue, "boss_raikon_finisher", PlayFinisher);
             EffectCues.Register(SparkLineMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.SparkLineMark(p - Vector2.right * a.size.x * 0.5f, p + Vector2.right * a.size.x * 0.5f, a.seconds));
@@ -86,16 +86,39 @@ namespace Kage
             EffectCues.Register(VerticalBoltCue, PlayVerticalBolt);
             EffectCues.Register(BoltMarkCue, "boss_raikon_cloud_gather", RaikonBoltMark.Play);
             EffectCues.Register(SkyBoltCue, PlaySkyBolt);
-            EffectCues.Register(SlashMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.SparkLineMark(p + new Vector2(-0.6f, 0.35f), p + new Vector2(0.6f, 1.5f), a.seconds));
+            EffectCues.Register(SlashMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.HeldCut(p + new Vector2(-0.6f, 0.35f), p + new Vector2(0.6f, 1.5f), a.seconds));
             EffectCues.Register(SlashDetonateCue, "boss_raikon_arc_detonate", PlaySlashDetonate);
             EffectCues.Register(PlantShockCue, "boss_raikon_slam_fissure", PlayPlantShock);
             EffectCues.Register(SpiralBurstCue, PlaySpiralBurst);
-            EffectCues.Register(GatherKindleCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 2.6f, KindleGather, 0.45f));
+            EffectCues.Register(GatherKindleCue, "boss_raikon_cloud_gather", PlayGatherKindle);
             EffectCues.Register(GatherAscendCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 3.6f, AscendGather, 0f));
             EffectCues.Register(GatherOverloadCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => GatherOver(a, 5f, OverloadGather, 0f, 3));
             EffectCues.Register(SlamCue, "boss_raikon_slam_fissure", PlaySlam);
             RegisterExpansionCues();
             RegisterCloseQuartersCues();
+        }
+
+        /// <summary>One draw of the Overload's pull. It ends with the release (f48).</summary>
+        static void PlayPull(Vector2 p, in CueArgs a)
+        {
+            var f = a.owner;
+            V?.StormPull(Chest(a, p), f != null ? f.Pos.y : 0f, Face(a), () => f == null || f.move == FinalOverload && f.moveFrame < 47);
+        }
+
+        /// <summary>One pulse of the unblockable warning. Ascension's danger is its burst at f20: after it the cue still plays and sounds, but he no longer wears the warning, for nothing unblockable is to come.</summary>
+        static void PlayAura(Vector2 p, in CueArgs a)
+        {
+            if (a.owner != null && a.owner.move == Ascension && a.owner.moveFrame > 24) return;
+            V?.AuraPulse(Chest(a, p));
+            RaikonAura.Flare(a.owner);
+        }
+
+        /// <summary>Storm Kindling's cloud, over the place where the raised point meets the bolt (<see cref="BladeIgniteCue"/>, f30), and high enough to leave the point free.</summary>
+        static void PlayGatherKindle(Vector2 p, in CueArgs a)
+        {
+            if (V == null || a.owner == null) return;
+            if (!RaikonAnchors.BladeOn(a.owner, 30f, out _, out var tip)) { GatherOver(a, 2.6f, KindleGather, 0.45f); return; }
+            ThunderCloud.Gather(tip.x, 2.6f, KindleGather, RaikonStorm.PowerOf(a.owner), null, a.owner, 1.2f, tip.y + 0.15f);
         }
 
         /// <summary>
@@ -128,44 +151,60 @@ namespace Kage
             var v = V;
             if (v == null || a.owner == null) return;
             var ground = a.owner.Sprites != null ? RaikonAnchors.Floor(a.owner, true) : new Vector2(Tip(a, pos, 0.95f).x, a.owner.Pos.y);
-            v.SlamThunder(ground, RaikonStorm.PowerOf(a.owner), a.owner.facing);
+            v.SlamThunder(ground, RaikonStorm.PowerOf(a.owner), a.owner.facing, bare: a.owner.move == FinalOverload);       // the great strike lands on the same spot
         }
 
-        /// <summary>Ascension's burst: the crimson spiral, and the storm that gathered over him breaking: four bolts round him out of the cloud.</summary>
+        /// <summary>
+        /// Ascension's burst, out of his chest, and only then the storm that gathered over him breaking: four bolts one after the other, the near ones first, all of them behind him, so his
+        /// outline stands against them.
+        /// </summary>
         static void PlaySpiralBurst(Vector2 p, in CueArgs a)
         {
             var v = V;
             if (v == null) return;
             ThunderCloud.PlayStrikeSfx(a.owner, 2);
-            v.SpiralBurst(RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up * 1.1f), 2.6f);
+            v.StormBurst(RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up * 1.1f), 1.85f);
+            GameFeel.Shake(0.5f);
+            GameFeel.Flash(new Color(1f, 0.5f, 0.5f, 0.2f), 0.18f);
             float x = a.owner != null ? a.owner.Pos.x : p.x, y = a.owner != null ? a.owner.Pos.y : p.y;
             var cloud = ThunderCloud.Near(x, 2.5f);
-            float[] at = { -2.2f, -1.1f, 1.1f, 2.2f };
-            for (int i = 0; i < at.Length; i++)
-            {
-                var g = new Vector2(x + at[i] + Random.Range(-0.2f, 0.2f), y);
-                Vector2 top = cloud != null ? cloud.BoltTop(g.x) : g + Vector2.up * 7f;
-                v.After(i * 0.04f, () => { if (Vfx.I != null) Vfx.I.ThunderStrike(g, top, 0.75f, 2, 0.3f); });
-            }
+            StormFall(v, cloud, x, y, new[] { 1.25f, -1.35f, 2.35f, -2.4f }, 0.75f, 2, 0.3f, 0f, 0.04f, 8 / 60f, 4 / 60f);
             if (cloud != null) cloud.Strike(x);
+            v.BackdropFlash(0.2f, 0.36f);
         }
 
-        /// <summary>Final Overload's release: five bolts out of the great cloud that gathered over the pull, round him and out to both walls' sides.</summary>
+        /// <summary>
+        /// Final Overload's release in its order: the one great strike on the point he drives into the deck, ahead of him. When that has gone dark, five lesser bolts walk out to both sides, all behind
+        /// the fighters.
+        /// </summary>
         static void OverloadBolts(Vector2 c, Fighter owner)
         {
             var v = V;
             if (v == null) return;
             float x = owner != null ? owner.Pos.x : c.x, y = owner != null ? owner.Pos.y : 0f;
+            Vector2 point = owner != null && owner.Sprites != null ? RaikonAnchors.Floor(owner, true) : new Vector2(x + (owner != null ? owner.facing : 1f), y);
             var cloud = ThunderCloud.Near(x, 3f);
             ThunderCloud.PlayStrikeSfx(owner, 3);
-            float[] at = { -3.2f, -1.6f, 0.9f, 2.0f, 3.4f };
+            v.ThunderStrike(point, cloud != null ? cloud.BoltTop(point.x) : point + Vector2.up * 7f, 1.5f, 3, 0f);
+            v.BackdropFlash(0.24f, 0.36f);
+            float face = owner != null ? owner.facing : 1f;
+            StormFall(v, cloud, x, y, new[] { -1.5f * face, 2.5f * face, -2.6f * face, 3.5f * face, -3.6f * face }, 0.8f, 3, 0.25f, 0.03f, 0.05f, 11 / 60f, 4 / 60f);
+            if (cloud != null) cloud.Strike(point.x);
+        }
+
+        /// <summary>
+        /// A row of bolts out of <paramref name="cloud"/> round <paramref name="x"/>, behind the fighters, the first after <paramref name="start"/> seconds and one every <paramref name="beat"/>. Their
+        /// shakes keep the times they always had (<paramref name="shakeStart"/>, <paramref name="shakeBeat"/>).
+        /// </summary>
+        static void StormFall(Vfx v, ThunderCloud cloud, float x, float y, float[] at, float scale, int power, float feedback, float shakeStart, float shakeBeat, float start, float beat)
+        {
             for (int i = 0; i < at.Length; i++)
             {
-                var g = new Vector2(x + at[i] + Random.Range(-0.25f, 0.25f), y);
+                var g = new Vector2(x + at[i] + Random.Range(-0.2f, 0.2f), y + 0.05f);
                 Vector2 top = cloud != null ? cloud.BoltTop(g.x) : g + Vector2.up * 7f;
-                v.After(0.03f + i * 0.05f, () => { if (Vfx.I != null) Vfx.I.ThunderStrike(g, top, 0.8f, 3, 0.25f); });
+                v.After(shakeStart + i * shakeBeat, () => { if (Vfx.I != null) Vfx.I.StrikeFeedback(scale, power, feedback); });
+                v.After(start + i * beat, () => { if (Vfx.I != null) Vfx.I.ThunderStrike(g, top, scale, power, 0f, behind: true); });
             }
-            if (cloud != null) cloud.Strike(x);
         }
 
         static Vfx V => Vfx.I;
@@ -192,16 +231,34 @@ namespace Kage
             return a.owner?.Sprites != null ? new Vector2(chest.x, Mathf.Min(chest.y, RaikonAnchors.Hilt(a.owner).y)) : chest;
         }
 
-        // What a warning rides, for as long as the move it was given in goes on.
-        static Vfx.Rider OnBlade(Fighter f)
+        /// <summary>
+        /// The frame the blow lands that a warning given now announces: the first hit window at least 8 frames on, or a nearer one when that is all there is. A boot's
+        /// glint (<paramref name="leg"/>) announces kicks only. <see cref="int.MaxValue"/> when the move has none to come.
+        /// </summary>
+        static int LandsAt(Fighter f, bool leg = false)
+        {
+            int near = int.MaxValue, due = int.MaxValue;
+            if (f == null || f.move == null) return near;
+            foreach (var w in f.move.hits)
+            {
+                if (w.from <= f.moveFrame || leg && CloseCueFor(w) != CloseKickCue) continue;
+                near = Mathf.Min(near, w.from);
+                if (w.from >= f.moveFrame + 8) due = Mathf.Min(due, w.from);
+            }
+            return due < int.MaxValue ? due : near;
+        }
+
+        // What a warning rides until the blow it announces lands, for as long as the move it was given in goes on.
+        internal static Vfx.Rider OnBlade(Fighter f)
         {
             if (f == null) return null;
             var m = f.move;
+            int lands = LandsAt(f);
             float along = f.Sprites != null ? 1f : .9f;
             return (out Vector2 at) =>
             {
                 at = default;
-                if (f == null || f.move != m || BladeHidden(f)) return false;
+                if (f == null || f.move != m || f.moveFrame >= lands || BladeHidden(f)) return false;
                 at = RaikonAnchors.Blade(f, along);
                 return true;
             };
@@ -211,10 +268,11 @@ namespace Kage
         {
             if (f == null) return null;
             var m = f.move;
+            int lands = LandsAt(f, leg: bone is B.FootN or B.FootF);
             return (out Vector2 at) =>
             {
                 at = default;
-                if (f == null || f.move != m || f.Vanished) return false;
+                if (f == null || f.move != m || f.moveFrame >= lands || f.Vanished) return false;
                 RaikonAnchors.Now(f);
                 at = RaikonAnchors.Body(f, bone);
                 return true;
@@ -227,7 +285,7 @@ namespace Kage
             return (out Vector2 at) =>
             {
                 at = default;
-                if (f == null || f.Vanished) return false;
+                if (f == null || f.Vanished || f.Sprites != null && RaikonStorm.Between(f)) return false;
                 at = EyePos(f, default);
                 return true;
             };
@@ -344,12 +402,31 @@ namespace Kage
             Vector2 palm = RaikonAnchors.Now(a.owner)?.Contact ?? Bone(a, B.HandN, pos);
             float face = a.owner != null ? a.owner.facing : 1f;
             // a cone of force out of the palm and three forks through it. No level streak: that is the eye's
-            v.CutFlare(palm, new Vector2(face, 0f), 1.1f, blunt: true);
-            v.ForceBow(palm, new Vector2(face, 0f), 0.85f, 0.55f, Vfx.Crimson, 11 / 60f);
+            // (all of it on fight time, so it holds together in the hit-stop and goes together)
+            v.CutFlare(palm, new Vector2(face, 0f), 1.1f, blunt: true, unscaled: false);
+            v.ForceBow(palm, new Vector2(face, 0f), 0.85f, 0.55f, Vfx.Crimson, 6 / 60f);
             for (int i = -1; i <= 1; i++)
-                v.Bolt(palm, palm + KMath.Dir((face > 0f ? 0f : 180f) + i * 24f + Random.Range(-6f, 6f)) * (i == 0 ? 1.35f : 0.95f), i == 0 ? 0.034f : 0.024f, 0.2f, Vfx.Crimson, 9, 0.09f, i == 0 ? 2 : 1);
+                v.Bolt(palm, palm + KMath.Dir((face > 0f ? 0f : 180f) + i * 24f + Random.Range(-6f, 6f)) * (i == 0 ? 1.35f : 0.95f), i == 0 ? 0.034f : 0.024f, 9 / 60f, Vfx.Crimson, 9, 0.09f, i == 0 ? 2 : 1);
             for (int i = 0; i < 12; i++)
                 v.Spark(palm, KMath.Dir(Random.Range(-35f, 35f) + (face > 0f ? 0f : 180f)) * Random.Range(3f, 8f), i % 3 == 0 ? Color.white : Vfx.Crimson, 0.035f, Random.Range(0.25f, 0.45f));
+        }
+
+        /// <summary>
+        /// One turn of the Tempest Wheel, gone in 5 frames, before the next begins. The drawn sweep goes forward and then backhand, so the second turn runs the other way. By the third the blade is
+        /// on its way back to his guard: it only sheds sparks.
+        /// </summary>
+        static void PlayWheel(Vector2 pos, in CueArgs a)
+        {
+            var v = V;
+            if (v == null) return;
+            bool wheel = a.owner != null && a.owner.move == TempestWheel;
+            if (wheel && a.owner.moveFrame >= 56)
+            {
+                for (int i = 0; i < 6; i++)
+                    v.Spark(Tip(a, pos, Random.Range(0.6f, 1f)), Random.insideUnitCircle * 2.5f + Vector2.up, i % 3 == 0 ? Color.white : Vfx.Crimson, 0.024f, Random.Range(0.16f, 0.28f));
+                return;
+            }
+            v.WheelArcs(Grip(a, pos), 1.15f, 5 / 60f, wheel && a.owner.moveFrame >= 50 ? -Face(a) : Face(a), next: true);
         }
 
         static void PlayFootArc(Vector2 pos, in CueArgs a)
@@ -361,20 +438,21 @@ namespace Kage
             v.Arc(foot, foot + Random.insideUnitCircle * 0.35f, 0.1f, 0.014f);
         }
 
-        /// <summary>Storm Kindling's bolt: from the sky into the planted blade's tip, arcs running down the blade, a star on the point.</summary>
+        /// <summary>Storm Kindling's bolt: from the sky into the raised blade's point, along the blade to the guard, and shards off the point.</summary>
         static void PlayBladeIgnite(Vector2 pos, in CueArgs a)
         {
             var v = V;
             if (v == null) return;
             Vector2 tip = Tip(a, pos, 1f), hilt = Tip(a, pos, 0f);
             Vector2 top = ThunderCloud.StrikeOver(tip.x, tip.y, 1, a.owner, 2.6f);            // out of the cloud that gathered over the planted blade
-            v.Bolt(top, tip, 0.065f, 0.45f, Vfx.Crimson, 18, 0.32f, 3);
-            v.LightPillar(tip, top, 0.4f, 0.45f, new Color(1f, 0.35f, 0.4f, 0.9f));
+            // The raised point is nearly as high as the cloud's base. A bolt squeezed in between was a scribble: it comes from well above him, down onto the point.
+            top = new Vector2(Mathf.Lerp(tip.x, top.x, 0.4f), Mathf.Max(top.y, tip.y) + 2.2f);
+            v.Bolt(top, tip, 0.06f, 0.42f, Vfx.Crimson, 9, 0.13f, 2);
             v.BackdropFlash(0.16f, 0.45f);
-            v.Star(tip, 0.9f, Color.white, Vfx.Crimson);
-            v.Arc(tip, hilt, 0.2f, 0.022f);
-            v.Arc(Vector2.Lerp(tip, hilt, 0.3f), hilt, 0.16f, 0.016f);
-            v.Scorch(new Vector2(tip.x, a.owner != null ? a.owner.Pos.y : tip.y), 0.6f);
+            // it runs on down the blade to the guard, twice, and jumps off the point
+            v.Bolt(tip, hilt, 0.034f, 0.34f, Vfx.Crimson, 8, 0.045f, 0);
+            v.After(0.1f, () => { if (Vfx.I != null) Vfx.I.Bolt(tip, hilt, 0.026f, 0.3f, Vfx.Crimson, 9, 0.06f, 1); });
+            v.CutFlare(tip, tip - hilt, 0.8f, unscaled: false);
             GameFeel.Shake(0.4f);
             GameFeel.Flash(new Color(1f, 0.55f, 0.55f, 0.18f), 0.15f);
         }
@@ -389,10 +467,16 @@ namespace Kage
             Vector2 start = end - new Vector2(face * (FlashDistance + 0.6f), 0.05f);
             if (a.owner.Sprites != null)
             {
-                end.y = a.owner.Sprites.Weapon(0.5f).y;
+                end = a.owner.Sprites.Weapon(0f);           // to the guard: over his chest it looked like a blade through him
                 start.y = end.y - 0.05f;
             }
-            v.AirCut(start, end, 0.05f * face, 0.045f, 0.24f, 0.6f);
+            if (a.owner.move == FinalOverload)
+            {
+                start.x = end.x - face * Mathf.Min(12.6f, face > 0f ? end.x - a.owner.StageLeft : a.owner.StageRight - end.x);          // his run is longer than the flash's
+                v.OverloadSlice(start, end);
+                return;
+            }
+            v.AirCut(start, end, 0.05f * face, 0.045f, 0.18f, 0.6f);
         }
 
         static void PlayRelease(Vector2 pos, in CueArgs a)
@@ -400,9 +484,6 @@ namespace Kage
             var v = V;
             if (v == null) return;
             Vector2 c = Chest(a, pos);
-            v.Star(c, 1.4f, Color.white, Vfx.Crimson);
-            v.Ring(a.owner?.Sprites != null ? RaikonAnchors.Floor(a.owner) : c + Vector2.down * 1.0f, 0.2f, 3.2f, 0.12f, Vfx.Crimson, 0.5f, false, 0.22f, 2.4f);
-            v.Crackle(c, 1.0f, 1.2f, 5);
             OverloadBolts(c, a.owner);
             GameFeel.Flash(new Color(1f, 0.6f, 0.6f, 0.25f), 0.2f);
             GameFeel.Shake(0.55f);
@@ -446,67 +527,66 @@ namespace Kage
         {
             var v = V;
             if (v == null) return;
-            Vector2 lo = pos + new Vector2(-0.6f, 0.35f), hi = pos + new Vector2(0.6f, 1.5f);
-            v.SlashLine(lo, hi, Vfx.Crimson, Color.white, 0.24f, 0.06f);
-            v.Bolt(lo, hi, 0.03f, 0.22f, Vfx.Crimson, 8, 0.1f, 1);
-            v.Star((lo + hi) * 0.5f, 0.6f, Color.white, Vfx.Crimson);
-            for (int i = 0; i < 8; i++)
-                v.Spark((lo + hi) * 0.5f, Random.insideUnitCircle.normalized * Random.Range(2f, 5f), i % 2 == 0 ? Color.white : Vfx.Crimson, 0.03f, 0.3f);
+            v.OpenCut(pos + new Vector2(-0.6f, 0.35f), pos + new Vector2(0.6f, 1.5f));
             GameFeel.Shake(0.2f);
         }
 
-        /// <summary>Storm Kindling's shockwave: no lightning yet (the bolt is the next beat): a flash at the blade's foot, a wide ground ellipse, a dust roll.</summary>
+        /// <summary>Storm Kindling's shockwave: no lightning yet (the bolt is the next beat): the deck splits at the blade's foot, pieces of a wide ring run out along it, stone and dust with them.</summary>
         static void PlayPlantShock(Vector2 pos, in CueArgs a)
         {
             var v = V;
             if (v == null) return;
             if (a.owner?.Sprites != null) pos = RaikonAnchors.Floor(a.owner, true);
-            v.Star(pos + Vector2.up * 0.3f, 1.0f, Color.white, new Color(0.9f, 0.85f, 0.85f, 1f));
-            v.Ring(pos + Vector2.up * 0.03f, 0.1f, 2.8f, 0.12f, new Color(1f, 0.92f, 0.9f, 0.9f), 0.5f, false, 0.2f, 2f);
-            v.Ring(pos + Vector2.up * 0.03f, 0.05f, 1.6f, 0.06f, Color.white, 0.3f, false, 0.2f, 1.6f);
-            v.Dust(pos, 1.8f, 1f);
-            v.Dust(pos, 1.8f, -1f);
+            float face = a.owner != null ? a.owner.facing : 1f;
+            v.DeckSplit(pos, face, 1.4f, 0.8f);
+            v.FloorBurst(pos, face, 1.2f, Vfx.Ash);
+            v.BrokenRing(pos, 2.7f, Vfx.Crimson, 0.4f);
+            v.BrokenRing(pos, 1.5f, Vfx.Ash, 0.3f);
+            v.CelDust(pos, face, 2f, 8);
+            v.CelDust(pos, -face, 2f, 8);
             GameFeel.Shake(0.5f);
         }
     }
 
     /// <summary>
-    /// A sky bolt's ring on the floor (Heavens' Verdict, Final Overload): it rides the hazard (which follows Kage, then locks), pulses every 4 frames
-    /// and tightens as the strike nears, with arcs crawling in it in the last 40 % and sparks in the last 20 %.
+    /// A sky bolt's mark on the floor (Heavens' Verdict, Thunder Procession, Final Overload): it rides the hazard, which follows Kage and then locks, and is gone with it. It only keeps the time: the
+    /// drawing is <see cref="Vfx.BoltMark"/>, one draw call for however many there are.
     /// </summary>
     public sealed class RaikonBoltMark : MonoBehaviour
     {
-        float _t, _life, _pulse, _w;
+        float _t, _life, _half;
+        bool _over;
 
         public static void Play(Vector2 pos, in CueArgs a)
         {
             if (Vfx.I == null) return;
-            // the storm cloud the bolt will fall out of gathers over the ring for the whole telegraph, riding it while it tracks Kage
-            ThunderCloud.Gather(pos.x, 2.4f, Mathf.Max(0.1f, a.seconds), RaikonStorm.PowerOf(a.owner), a.follow, a.owner);
-            if (a.follow == null) { Vfx.I.Ring(pos + Vector2.up * 0.03f, 0.3f, 0.8f, 0.04f, Vfx.Crimson, Mathf.Max(0.2f, a.seconds), false, 0.22f, 1.6f); return; }
+            // the storm cloud the bolt will fall out of gathers over the mark for the whole telegraph, riding it while it tracks Kage
+            ThunderCloud.Gather(pos.x, a.size.x > 0f && a.size.x <= 1f ? 1.7f : 2.4f, Mathf.Max(0.1f, a.seconds), RaikonStorm.PowerOf(a.owner), a.follow, a.owner);
             var go = new GameObject("RaikonBoltMark");
-            go.transform.SetParent(a.follow, false);
+            go.transform.SetParent(a.follow != null ? a.follow : Vfx.I.transform, false);
+            if (a.follow == null) go.transform.position = pos;
             var m = go.AddComponent<RaikonBoltMark>();
             m._life = Mathf.Max(0.1f, a.seconds);
-            m._w = a.size.x > 0f ? a.size.x * 0.5f : 0.6f;
+            m._half = a.size.x > 0f ? a.size.x * 0.5f : 0.6f;
+            Vfx.I.BoltMark(m.Where);
+        }
+
+        bool Where(out Vector2 at, out float half, out float u)
+        {
+            (at, half, u) = (default, _half, Mathf.Clamp01(_t / _life));
+            if (_over || this == null) return false;
+            at = transform.position;
+            return true;
         }
 
         void Update() => Draw(Time.deltaTime);
 
         void Draw(float dt)
         {
-            var v = Vfx.I;
             _t += dt;
-            if (v == null || _t >= _life) { MeshKit.DestroySafe(gameObject); return; }
-            float u = _t / _life;
-            _pulse -= dt;
-            if (_pulse > 0f) return;
-            _pulse = 0.067f;
-            Vector2 p = transform.position;
-            float r = Mathf.Lerp(_w * 1.6f, _w * 0.8f, u);
-            v.Ring(p + Vector2.up * 0.03f, r * 0.85f, r, 0.025f + 0.035f * u, Vfx.Crimson.WithA(0.3f + 0.6f * u), 0.12f, false, 0.22f, 1.3f + u);
-            if (u > 0.6f) v.Crackle(p + Vector2.up * 0.04f, r, r * 0.2f, 1);
-            if (u > 0.8f) v.Spark(p + new Vector2(Random.Range(-r, r), 0.04f), new Vector2(0f, Random.Range(1.5f, 3f)), Color.white, 0.022f, 0.2f);
+            if (_t < _life && Vfx.I != null) return;
+            _over = true;
+            MeshKit.DestroySafe(gameObject);
         }
     }
 }

@@ -48,6 +48,9 @@ namespace Kage
             B.LegNU, B.LegFU, B.LegNL, B.LegFL, B.FootN, B.FootF, B.CoatN, B.CoatF,
         };
 
+        /// <summary>On his sprites the tongues root inside his outline. Off a hand or a boot they stood loose beside him.</summary>
+        static readonly B[] Roots = { B.Head, B.Head, B.Chest, B.Chest, B.Hips, B.Hips, B.ArmNL, B.ArmFL, B.LegNL, B.LegFL };
+
         Fighter _f;
         int _level;
         float _flare, _surge, _t, _alive = 1f, _tongueAcc, _emberAcc, _arcT, _sync;
@@ -455,8 +458,11 @@ namespace Kage
         /// <summary>A point on his outline: a random anchor bone pushed out from his centre.</summary>
         Vector2 OnOutline(Vector2 c, out B bone)
         {
-            bone = Anchors[Random.Range(0, Anchors.Length)];
+            bool drawn = _f.Sprites != null;
+            var from = drawn ? Roots : Anchors;
+            bone = from[Random.Range(0, from.Length)];
             Vector2 p = RaikonAnchors.Body(_f, bone);
+            if (drawn) return p + Random.insideUnitCircle * 0.05f;
             Vector2 d = p - c;
             d = d.sqrMagnitude > 1e-4f ? d.normalized : Vector2.up;
             return p + d * Random.Range(0.06f, 0.16f);

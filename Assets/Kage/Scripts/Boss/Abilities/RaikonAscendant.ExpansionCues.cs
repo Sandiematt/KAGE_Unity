@@ -54,12 +54,12 @@ namespace Kage
             EffectCues.Register(AirConeCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AirCone(Bone(a, B.HandF, p) + Vector2.right * a.owner.facing * (a.owner.Sprites == null ? .1f : 0f), a.owner.facing); });
             EffectCues.Register(RingSparkCue, "boss_raikon_spark", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.RingSpark(Bone(a, B.HandF, p), a.owner.facing); });
             EffectCues.Register(WindSplitCue, "boss_raikon_air_shear", PlayWindSplit);
-            EffectCues.Register(FeintSmearCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(Grip(a, p), a.owner.facing); });
+            EffectCues.Register(FeintSmearCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame - 2, out _, out var tip) ? tip : a.owner.Pos + new Vector2(-a.owner.facing * 1.2f, 1.2f), a.owner.facing); });
             EffectCues.Register(SkidCue, "boss_raikon_ground_scrape", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.Skid(RaikonAnchors.Floor(a.owner, boot: a.owner.moveFrame < 21 ? SpritePoint.FootR : SpritePoint.FootL), a.owner.facing); });
-            EffectCues.Register(NeedleCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(Tip(a, p, a.owner.Sprites != null ? 1f : .9f), a.owner.Sprites != null ? RaikonAnchors.Blade(a.owner, 1f) - RaikonAnchors.Hilt(a.owner) : Vector2.right * a.owner.facing); });
+            EffectCues.Register(NeedleCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(RaikonAnchors.Hilt(a.owner), RaikonAnchors.Blade(a.owner, 1f) - RaikonAnchors.Hilt(a.owner)); });
             // phase 2
-            EffectCues.Register(StaticCrossMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.StaticCrossMark(p + Vector2.up * StaticCrossHeight, a.seconds));
-            EffectCues.Register(StaticCrossSnapCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { V?.StaticCrossSnap(p + Vector2.up * StaticCrossHeight); });
+            EffectCues.Register(StaticCrossMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.StaticCrossMark(p + Vector2.up * StaticCrossHeight, p.y, a.seconds));
+            EffectCues.Register(StaticCrossSnapCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { V?.StaticCrossSnap(p + Vector2.up * StaticCrossHeight, p.y); });
             EffectCues.Register(VeeMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => { float f = Face(a); V?.VeeMark(p - Vector2.right * f * a.size.x * 0.5f, f, a.size.x, a.seconds); });
             EffectCues.Register(VeeStrikeCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { float f = Face(a); V?.VeeStrike(p - Vector2.right * f * a.size.x * 0.5f, f, a.size.x); });
             EffectCues.Register(RoosterCue, "boss_raikon_ground_scrape", PlayRooster);
@@ -77,18 +77,18 @@ namespace Kage
             EffectCues.Register(CrescentEndCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => V?.CrescentEnd(p));
             EffectCues.Register(ResidueCue, "boss_raikon_mark_static", PlayResidue);
             // phase 3
-            EffectCues.Register(HiltSlamCue, "boss_raikon_slam_fissure", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.HiltSlam(a.owner.Sprites != null ? RaikonAnchors.Floor(a.owner, true) : new Vector2(Tip(a, p, 1f).x, a.owner.Pos.y)); });
+            EffectCues.Register(HiltSlamCue, "boss_raikon_slam_fissure", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.HiltSlam(a.owner.Sprites != null ? RaikonAnchors.Floor(a.owner, true) : new Vector2(Tip(a, p, 1f).x, a.owner.Pos.y), a.owner.facing); });
             EffectCues.Register(CageCloudsCue, "boss_raikon_cloud_gather", PlayCageClouds);
             EffectCues.Register(CageCue, PlayCage);
             EffectCues.Register(CageSliceCue, "boss_raikon_arc_slice", PlayCageSlice);
-            EffectCues.Register(CageShatterCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.CageShatter(CageFeet(a.owner)); });
-            EffectCues.Register(ZenithColumnCue, "boss_raikon_mantle", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.ZenithColumn(RaikonAnchors.SnapshotSource(a.owner), a.owner.Sprites?.Stands ?? a.owner.Pos, a.owner); });
+            EffectCues.Register(CageShatterCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { if (a.owner == null || V == null) return; V.BreakCage(); GameFeel.Shake(0.3f); });
+            EffectCues.Register(ZenithColumnCue, "boss_raikon_mantle", PlayZenithRise);
             EffectCues.Register(ZenithRingCue, "boss_raikon_cloud_gather", (Vector2 p, in CueArgs a) => RaikonZenithRing.Play(a.owner, ZenithRingSeconds));
             EffectCues.Register(MeteorCue, PlayMeteor);
-            EffectCues.Register(DischargeCue, "boss_raikon_ground_wave", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.Discharge(RaikonAnchors.Floor(a.owner)); });
+            EffectCues.Register(DischargeCue, "boss_raikon_ground_wave", (Vector2 p, in CueArgs a) => { if (a.owner == null || V == null) return; V.DeckSurge(RaikonAnchors.Floor(a.owner), 4.2f, 0.62f, 0.34f); GameFeel.Shake(0.35f); });
             EffectCues.Register(MirageSplitCue, "boss_raikon_blink", PlayMirageSplit);
-            EffectCues.Register(MirageMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => { float f = Face(a); V?.MirageMark(p + new Vector2(-f * 0.6f, 0.35f), p + new Vector2(f * 0.6f, 1.5f), a.seconds); });
-            EffectCues.Register(MirageBurstCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { V?.MirageBurst(p); });
+            EffectCues.Register(MirageMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => { float f = Face(a); V?.HeldCut(p + new Vector2(-f * 0.6f, 0.35f), p + new Vector2(f * 0.6f, 1.5f), a.seconds); });
+            EffectCues.Register(MirageBurstCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { if (V == null) return; float f = Face(a); V.OpenCut(p + new Vector2(-f * 0.6f, 0.35f), p + new Vector2(f * 0.6f, 1.5f), 1.2f); V.GroundCracks(p, 0.7f, 4, 0.4f); GameFeel.Shake(0.22f); });
         }
 
         static float Face(in CueArgs a) => a.owner != null ? a.owner.facing : a.dir.x < 0f ? -1f : 1f;
@@ -102,18 +102,19 @@ namespace Kage
         {
             if (f == null) return null;
             var m = f.move;
+            int lands = LandsAt(f);
             return (out Vector2 at) =>
             {
                 at = default;
-                if (f == null || f.move != m || f.Vanished) return false;
+                if (f == null || f.move != m || f.moveFrame >= lands || f.Vanished) return false;
                 at = RaikonAnchors.Point(f, SpritePoint.Scabbard, f.Pos + new Vector2(f.facing * 0.18f, 0.92f));
                 return true;
             };
         }
 
         /// <summary>
-        /// Sheathe Cross's draws, along the drawn blade: the first from the scabbard's mouth up to where the point is two frames on, the second from over his shoulder
-        /// down to where it ends. They cross ahead of his chest.
+        /// Sheathe Cross's draws: the air off each along the drawn blade, and with the second the short X where the two cuts met, ahead of him at his target. From phase 2 the X lies on the
+        /// Static Cross that stays there, in its hit area.
         /// </summary>
         static void PlayDrawArc(in CueArgs a, bool reverse)
         {
@@ -121,12 +122,10 @@ namespace Kage
             if (v == null || a.owner == null) return;
             float f = a.owner.facing;
             Vector2 feet = RaikonAnchors.Now(a.owner)?.Stands ?? a.owner.Pos;
-            Vector2 from = reverse ? feet + new Vector2(f * 0.25f, 2.4f) : SayaMouth(a, feet + new Vector2(f * -0.15f, 0.9f));
-            Vector2 to = reverse ? feet + new Vector2(f * 1.65f, 0.6f) : feet + new Vector2(f * 1.7f, 1.9f);
-            if (reverse) from = RaikonAnchors.Point(a.owner, SpritePoint.Eyes, from - Vector2.up * 0.35f) + new Vector2(f * 0.1f, 0.35f);
-            if (RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame + 2, out _, out var tip)) to = tip;
-            to += (to - from) * 0.08f;
-            v.DrawArc(from, to, reverse ? 0.12f * f : -0.12f * f);
+            v.DrawAir(RaikonAnchors.Hilt(a.owner), RaikonAnchors.Blade(a.owner, 1f));
+            if (!reverse) return;
+            bool stays = a.owner.move == SheatheCrossStorm;
+            v.CrossCut(stays ? a.owner.Pos + new Vector2(f * StaticCrossAhead, StaticCrossHeight) : feet + new Vector2(f * 1.35f, 1.25f), f);
         }
 
         /// <summary>The cleave's wind-split, on the line the drawn point comes down.</summary>
@@ -136,7 +135,8 @@ namespace Kage
             if (v == null || a.owner == null) return;
             float x = (RaikonAnchors.Now(a.owner)?.Stands.x ?? a.owner.Pos.x) + a.owner.facing * 1.0f, y = a.owner.Pos.y;
             if (RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame + 3, out _, out var tip)) x = tip.x;       // where the point comes down
-            v.WindSplit(new Vector2(x, y + 2.1f), new Vector2(x, y));
+            int lands = LandsAt(a.owner);
+            v.WindSplit(new Vector2(x, y + 2.1f), new Vector2(x, y), a.owner.facing, lands < int.MaxValue ? (lands - a.owner.moveFrame + 1) / 60f : 3 / 60f);
         }
 
         // ---------------------------------------------------------------------------------------------- phase 2
@@ -215,38 +215,55 @@ namespace Kage
             };
         }
 
-        /// <summary>Four small clouds gather over the spear points while the hilt slam calls them (f16 → the spears at f30).</summary>
+        /// <summary>The storm gathers over both sides of the ring while the hilt slam calls it (f16 → the spears at f30): one small cloud over each pair of spears.</summary>
         static void PlayCageClouds(Vector2 p, in CueArgs a)
         {
             if (V == null || a.owner == null) return;
-            int power = RaikonStorm.PowerOf(a.owner);
-            foreach (var foot in CageFeet(a.owner)) ThunderCloud.Gather(foot.x, 0.55f, 14 / 60f, power, null, a.owner, 1.2f);       // four small pinpoints, one over each spear
+            float c = StateOf(a.owner).cageCentre;
+            for (int side = -1; side <= 1; side += 2) ThunderCloud.Gather(c + side * CageCloudAt, 1.5f, 14 / 60f, RaikonStorm.PowerOf(a.owner), null, a.owner, 1.2f);
         }
 
-        /// <summary>The spears fall out of their clouds onto the ring and stand until the final cross shatters them.</summary>
+        /// <summary>Where the cage's two clouds hang from its centre, metres: over the middle of each pair of spears.</summary>
+        const float CageCloudAt = 1.75f;
+
+        /// <summary>The spears fall out of their clouds onto the ring, one bolt down each side, and stand until the final cross breaks them.</summary>
         static void PlayCage(Vector2 p, in CueArgs a)
         {
             var v = V;
             if (v == null || a.owner == null) return;
             int power = RaikonStorm.PowerOf(a.owner);
             var feet = CageFeet(a.owner);
-            foreach (var foot in feet)
+            float c = StateOf(a.owner).cageCentre;
+            foreach (var _ in feet) ThunderCloud.PlayStrikeSfx(a.owner, power);
+            for (int side = -1; side <= 1; side += 2)
             {
-                Vector2 top = ThunderCloud.StrikeOver(foot.x, foot.y, power, a.owner, 0.8f);
-                v.Bolt(top, foot, 0.05f, 0.28f, Vfx.Crimson, 16, -1f, 1);
+                var foot = feet[side > 0 ? 0 : 3];
+                v.Stroke(ThunderCloud.StrikeOver(c + side * CageCloudAt, foot.y, power, a.owner, 1.5f, playSfx: false), foot + Vector2.up * 2.4f, 0.05f, 1);
+                v.GroundCracks(foot, 0.6f, 4, 0.5f);
             }
-            v.CageSpears(feet, new Vector2(StateOf(a.owner).cageCentre, a.owner.Pos.y), (64 - 30) / 60f);
-            v.BackdropFlash(0.12f, 0.35f);
+            var f = a.owner;
+            int phase = PhaseOf(f);
+            v.Cage(feet, (64 - 30) / 60f, () => f != null && f.health > 0f && PhaseOf(f) == phase);
+            v.BackdropFlash(0.12f, 0.3f);
             GameFeel.Shake(0.4f);
         }
 
-        /// <summary>A chord's slice across the ring: the first rises, the second falls, so the two cross.</summary>
+        /// <summary>A chord's cut across the ring, the way he ran it: the first rises, the second falls, so the two cross.</summary>
         static void PlayCageSlice(Vector2 p, in CueArgs a)
         {
             var v = V;
             if (v == null || a.owner == null) return;
             var c = new Vector2(StateOf(a.owner).cageCentre, a.owner.Pos.y + 1.0f);
-            v.CageSlice(c, CageChordAt + 0.25f, a.owner.moveFrame <= 52 ? 0.18f : -0.18f);
+            var half = new Vector2(Face(a) * (CageChordAt + 0.25f), a.owner.moveFrame <= 52 ? 0.18f : -0.18f);
+            v.AirCut(c - half, c + half, 0f, 0.05f, Vfx.CutSeconds, 0.6f);
+        }
+
+        static void PlayZenithRise(Vector2 p, in CueArgs a)
+        {
+            if (V == null || a.owner == null) return;
+            var cam = Vfx.ViewCam(a.owner);
+            Vector2 feet = a.owner.Sprites?.Stands ?? a.owner.Pos;
+            V.ZenithRise(RaikonAnchors.SnapshotSource(a.owner), feet, cam != null ? Vfx.CloudBaseY(cam) : feet.y + 6f);
         }
 
         /// <summary>Seconds the zenith's ring lives: from the vanish (f14) to the crash (f38).</summary>
@@ -264,15 +281,17 @@ namespace Kage
             v.EyeFlash(new Vector2(x, y));
         }
 
-        /// <summary>The meteor: out of the cloud over the lock, down onto it (he is back in sight on its line).</summary>
+        /// <summary>The fall out of the cloud over the lock: white heat along his sword until he lands (<see cref="Vfx.Meteor"/>). The slam's cue at f38 draws the deck.</summary>
         static void PlayMeteor(Vector2 p, in CueArgs a)
         {
             var v = V;
             if (v == null || a.owner == null) return;
             var s = StateOf(a.owner);
-            var ground = new Vector2(s.zenithX, s.zenithGround);
-            Vector2 top = ThunderCloud.StrikeOver(s.zenithX, s.zenithGround, RaikonStorm.PowerOf(a.owner), a.owner, 2.2f);
-            v.Meteor(top, ground, owner: a.owner);
+            ThunderCloud.StrikeOver(s.zenithX, s.zenithGround, RaikonStorm.PowerOf(a.owner), a.owner, 2.2f);
+            var f = a.owner;
+            bool Falling() => f != null && f.IsAttacking && f.move == ZenithGuillotine && f.moveFrame <= 50 && (f.moveFrame < 36 || !f.Grounded);
+            v.Meteor((out Vector2 at) => { bool on = Falling(); at = on ? RaikonAnchors.Blade(f, 1f) : default; return on; },
+                (out Vector2 at) => { bool on = Falling(); at = on ? RaikonAnchors.Hilt(f) : default; return on; });
         }
 
         /// <summary>The split and the decoy: the decoy holds to f26, dashes in to Kage's near side in 10 frames (no damage), and breaks into ash.</summary>
@@ -282,22 +301,22 @@ namespace Kage
             if (v == null || a.owner == null || a.owner.rig == null) return;
             float face = a.owner.facing;
             var source = RaikonAnchors.SnapshotSource(a.owner);
-            v.MirageSplit(source, a.owner.Sprites?.Stands ?? a.owner.Pos, face, a.owner);
             float to = a.owner.opponent != null ? a.owner.opponent.Pos.x - face * 0.9f : a.owner.Pos.x + face * 2f;
             float by = to - a.owner.Pos.x;
             if (Mathf.Sign(by) != face || Mathf.Abs(by) < 1f) by = face * 1f;
-            v.MirageDecoy(source, 10 / 60f, new Vector2(by, 0f), 10 / 60f, a.owner.Sprites?.Stands ?? default);
+            v.MirageCopy(source, 10 / 60f, face, by, 10 / 60f);
         }
     }
 
     /// <summary>
-    /// Zenith Guillotine's ring under Kage: it follows him along the floor until the lock (f30), then stays; it widens and pulses every 4 frames, with
-    /// arcs crawling in it from halfway and sparks in the last fifth. A storm cloud gathers over it, riding it, out of which the meteor falls.
+    /// Zenith Guillotine's mark under Kage: it follows him along the floor until the lock (f30), then stays, and widens to the crash. A storm cloud gathers over it, riding it, out of which he falls. It keeps
+    /// the time and the place; the drawing is <see cref="Vfx.BoltMark"/>.
     /// </summary>
     public sealed class RaikonZenithRing : MonoBehaviour
     {
         Fighter _owner;
-        float _t, _life, _pulse;
+        float _t, _life;
+        bool _over;
 
         public static void Play(Fighter owner, float seconds)
         {
@@ -309,6 +328,7 @@ namespace Kage
             r._life = Mathf.Max(0.1f, seconds);
             go.transform.position = r.Target();
             ThunderCloud.Gather(go.transform.position.x, 2.2f, r._life * 0.9f, RaikonStorm.PowerOf(owner), go.transform, owner);
+            Vfx.I.BoltMark(r.Where);
         }
 
         Vector2 Target()
@@ -318,23 +338,24 @@ namespace Kage
             return new Vector2(_owner.opponent.Pos.x, s.zenithGround);
         }
 
+        bool Where(out Vector2 at, out float half, out float u)
+        {
+            u = Mathf.Clamp01(_t / _life);
+            (at, half) = (default, Mathf.Lerp(0.55f, 1.15f, u));
+            if (_over || this == null) return false;
+            at = transform.position;
+            return true;
+        }
+
         void Update() => Draw(Time.deltaTime);
 
         void Draw(float dt)
         {
-            var v = Vfx.I;
             _t += dt;
-            if (v == null || _owner == null || _t >= _life) { MeshKit.DestroySafe(gameObject); return; }
-            transform.position = Target();
-            float u = _t / _life;
-            _pulse -= dt;
-            if (_pulse > 0f) return;
-            _pulse = 0.067f;
-            Vector2 p = transform.position;
-            float r = Mathf.Lerp(0.5f, 1.25f, u);
-            v.Ring(p + Vector2.up * 0.03f, r * 0.85f, r, 0.025f + 0.03f * u, Vfx.Crimson.WithA(0.3f + 0.55f * u), 0.12f, false, 0.22f, 1.3f + u);
-            if (u > 0.5f) v.Crackle(p + Vector2.up * 0.04f, r, r * 0.2f, 1);
-            if (u > 0.8f) v.Spark(p + new Vector2(Random.Range(-r, r), 0.04f), new Vector2(0f, Random.Range(1.5f, 3f)), Color.white, 0.022f, 0.2f);
+            // it goes with the move: a phase change or a knock-out leaves no mark behind
+            _over = Vfx.I == null || _owner == null || _t >= _life || !_owner.IsAttacking || _owner.move != RaikonAscendant.ZenithGuillotine;
+            if (_over) MeshKit.DestroySafe(gameObject);
+            else transform.position = Target();
         }
     }
 }

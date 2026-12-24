@@ -55,7 +55,23 @@ namespace Kage
         internal void Clear() { _n = 0; _end = -1f; Travel = 0f; }
         internal void End(float now) { if (Open) _end = now; }
 
-        /// <summary>The next place of the weapon. False, and nothing kept, when the point turned back or off: that is the next cut.</summary>
+        /// <summary>
+        /// Whether a weapon that goes on from (<paramref name="g1"/>, <paramref name="t1"/>) to (<paramref name="g2"/>, <paramref name="t2"/>) is in the same swing as before. The blade's own
+        /// turn says so: a point that comes over the top and drops changes its way sharply and is still one cut. Only a blade that hardly turns goes by the way of its point.
+        /// </summary>
+        internal static bool SameSwing(Vector2 g0, Vector2 t0, Vector2 g1, Vector2 t1, Vector2 g2, Vector2 t2)
+        {
+            Vector2 r0 = t0 - g0, r1 = t1 - g1, r2 = t2 - g2;
+            if (Mathf.Min(r0.magnitude, Mathf.Min(r1.magnitude, r2.magnitude)) > 0.6f)
+            {
+                float before = Vector2.SignedAngle(r0, r1), now = Vector2.SignedAngle(r1, r2);
+                if (Mathf.Abs(before) > 8f && Mathf.Abs(now) > 8f) return before * now > 0f;
+            }
+            Vector2 a = t1 - t0, b = t2 - t1;
+            return Vector2.Dot(a, b) > 0.5f * a.magnitude * b.magnitude;
+        }
+
+        /// <summary>The next place of the weapon. False, and nothing kept, when it turned back: that is the next cut.</summary>
         internal bool Add(Vector2 grip, Vector2 tip, float time)
         {
             if (_n > 0)
@@ -63,11 +79,7 @@ namespace Kage
                 Vector2 step = tip - _s[_n - 1].tip;
                 float far = step.magnitude;
                 if (far < 0.03f) return true;
-                if (_n > 1)
-                {
-                    Vector2 before = _s[_n - 1].tip - _s[_n - 2].tip;
-                    if (Vector2.Dot(step, before) < 0.2f * far * before.magnitude) return false;
-                }
+                if (_n > 1 && !SameSwing(_s[_n - 2].grip, _s[_n - 2].tip, _s[_n - 1].grip, _s[_n - 1].tip, grip, tip)) return false;
                 Travel += far;
             }
             if (_n == MaxSamples)
@@ -161,10 +173,14 @@ namespace Kage
             return true;       // an even number of passes ends in A
         }
 
-        /// <summary>Paints it as it is at <paramref name="now"/>: outline, body and lightning into <paramref name="ink"/> (alpha), the hot edge into <paramref name="hot"/> (additive).</summary>
-        internal void Draw(Ribbon ink, Ribbon hot, float now, in Style style, float floor, float flare = 0f, float seed = 0f)
+        /// <summary>
+        /// Paints it as it is at <paramref name="now"/>: outline, body and lightning into <paramref name="ink"/> (alpha), the hot edge into <paramref name="hot"/> (additive). It grows in with its
+        /// length, from nothing at <paramref name="grown"/> metres to its full width at twice that, so the first drawings of a swing leave no flag on the point.
+        /// </summary>
+        internal void Draw(Ribbon ink, Ribbon hot, float now, in Style style, float floor, float flare = 0f, float seed = 0f, float grown = 0.25f)
         {
-            if (Gone(now, style.life) || !Shape(floor, style.length)) return;
+            float whole = Smooth(grown, grown * 2f, Travel);
+            if (whole <= 0f || Gone(now, style.life) || !Shape(floor, style.length)) return;
             float closed = Open ? 0f : Mathf.Clamp01((now - _end) / 0.06f);
             int first = -1;
             for (int i = 0; i < N; i++)
@@ -183,7 +199,7 @@ namespace Kage
                 float a = Mathf.Max(0f, Age[i]);
                 float tail = Smooth(0f, 0.5f, u - first / (N - 1f) + 0.02f), point = 1f - Smooth(0.8f, 1f, u) * Mathf.Lerp(0.8f, 1f, closed);
                 float tooth = Mathf.Abs(Mathf.Repeat(u * 6.5f + seed, 1f) * 2f - 1f);
-                Width[i] = style.width * Mathf.Lerp(style.thrust, 1f, Smooth(0.15f, 0.7f, side)) * tail * point * Smooth(Slow, Fast, A[i].speed) *
+                Width[i] = whole * style.width * Mathf.Lerp(style.thrust, 1f, Smooth(0.15f, 0.7f, side)) * tail * point * Smooth(Slow, Fast, A[i].speed) *
                     (1f - a * a) * (1f - 0.75f * Smooth(0.25f, 0.9f, a) * tooth);
             }
             if (first < 0 || N - first < 3) return;
@@ -229,6 +245,7 @@ namespace Kage
                 float half = (layer == 0 ? 0.024f : layer == 1 ? 0.013f : 0.005f) * left;
                 for (int i = Mathf.Max(first, N / 3); i < N; i += 3)
                 {
+                    if (Width[i] < 0.02f) { rib.Break(); continue; }
                     float jump = Vfx.Hash(i + strike * 41, seed);
                     float off = (0.02f + jump * style.jag) * (Vfx.Hash(i * 7 + strike, seed) < 0.75f ? -1f : 1.3f);
                     Band(rib, i, off - half, off + half, c, centred: false);
@@ -305,7 +322,7 @@ namespace Kage
         /// The contact of one of his blows: one long shard on along the blow, a short one back and a few broken ones across, none of them alike, so it is never a glint's
         /// four even points. A blunt blow opens wider and shorter. 8 frames, on real time, so it blooms through the hit-stop.
         /// </summary>
-        public void CutFlare(Vector2 p, Vector2 dir, float size, bool blunt = false, float life = 8 / 60f, bool unscaled = true, Color? body = null)
+        public void CutFlare(Vector2 p, Vector2 dir, float size, bool blunt = false, float life = 8 / 60f, bool unscaled = true, Color? body = null, int order = Order + 58)
         {
             float a = dir.sqrMagnitude > 1e-8f ? KMath.Ang(dir) : 0f;
             var shards = new Shard[size > 1f ? 8 : 6];
@@ -317,7 +334,7 @@ namespace Kage
                     angle = a + (i % 2 == 0 ? 1f : -1f) * (blunt ? Random.Range(18f, 62f) : Random.Range(24f, 78f)) + (i % 4 == 3 ? 180f : 0f),
                     reach = Random.Range(0.3f, 0.6f) * size, half = Random.Range(0.03f, 0.05f) * size,
                 };
-            Burst("CutFlare", p, shards, body ?? Crimson, life, unscaled);
+            Burst("CutFlare", p, shards, body ?? Crimson, life, unscaled, order: order);
         }
 
         /// <summary>Stone and steel thrown up where a blow meets the deck: shards in a low fan, leaning the way he faces.</summary>
@@ -350,6 +367,64 @@ namespace Kage
                         if (r < 0.004f) continue;
                         Vector2 c = p + new Vector2(l.x * go, l.y * go + r * 0.7f);
                         SoftBlob(rib, layer == 0 ? c : c + new Vector2(-0.1f, 0.2f) * r, r * (layer == 0 ? 1.15f : 0.8f), r * (layer == 0 ? 0.95f : 0.62f), layer == 0 ? dark : Ash, 0.97f, 12);
+                    }
+            });
+        }
+
+        /// <summary>
+        /// The deck splits where a blow comes down: one crooked fissure running mostly the way he faces with two short branches, black with a dull ember in it that dies first,
+        /// and chips of stone thrown up out of it.
+        /// </summary>
+        public void DeckSplit(Vector2 p, float face, float size, float life = 0.55f)
+        {
+            var cracks = new[]
+            {
+                new Jag(p - new Vector2(face * 0.35f, -0.01f) * size, p + new Vector2(face * 0.95f, 0.03f) * size, 11, 0.022f, 0, Random.Range(1, 1 << 20)),
+                new Jag(p + new Vector2(face * 0.12f, 0f) * size, p + new Vector2(face * 0.5f, -0.1f) * size, 5, 0.014f, 0, Random.Range(1, 1 << 20)),
+                new Jag(p - new Vector2(face * 0.05f, 0f) * size, p + new Vector2(-face * 0.3f, 0.09f) * size, 4, 0.012f, 0, Random.Range(1, 1 << 20)),
+            };
+            foreach (var crack in cracks) crack.Strike(0);
+            var run = new List<Vector2>(12);
+            Dyn("DeckSplit", MeshKit.Alpha, Order - 24, life, false, (rib, u) =>
+            {
+                float open = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.3f + u / 0.12f)), shut = 1f - KMath.Apply(Ease.InQuad, u);
+                for (int layer = 0; layer < 2; layer++)
+                    for (int k = 0; k < cracks.Length; k++)
+                    {
+                        float half = (k == 0 ? 0.03f : 0.018f) * size * (layer == 0 ? shut : 0.4f * (1f - u / 0.45f));
+                        if (half <= 0f) continue;
+                        run.Clear();
+                        int last = Mathf.Max(1, Mathf.CeilToInt(open * (cracks[k].main.Count - 1)));
+                        for (int i = 0; i <= last; i++) run.Add(cracks[k].main[i]);
+                        HardLine(rib, run, half, 0f, layer == 0 ? BloodBlack : Crimson);
+                    }
+            });
+            for (int i = 0; i < 7; i++)
+                Chip(p + new Vector2(face * Random.Range(-0.15f, 0.5f) * size, 0.03f), new Vector2(face * Random.Range(-0.6f, 2.2f), Random.Range(1.8f, 4.2f)) * Mathf.Sqrt(size),
+                    Color.Lerp(Ash, BloodBlack, Random.Range(0.15f, 0.6f)), Random.Range(0.035f, 0.08f) * size, Random.Range(0.4f, 0.65f));
+        }
+
+        /// <summary>A blow's push along the deck: pieces of a ring of unlike length and speed, pointed at both ends, that run out and are eaten. Never a whole circle.</summary>
+        public void BrokenRing(Vector2 p, float radius, Color body, float life = 0.26f)
+        {
+            const int n = 6;
+            var parts = new Vector4[n];              // middle, half span, reach, weight
+            for (int i = 0; i < n; i++) parts[i] = new Vector4(i * 60f + Random.Range(-16f, 16f), Random.Range(9f, 22f), Random.Range(0.72f, 1.08f), Random.Range(0.6f, 1.2f));
+            Dyn("BrokenRing", MeshKit.Alpha, Order - 14, life, false, (rib, u) =>
+            {
+                float go = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.12f + u)), thin = 1f - u * u;
+                for (int layer = 0; layer < 2; layer++)
+                    foreach (var part in parts)
+                    {
+                        rib.Break();
+                        for (int i = 0; i <= 8; i++)
+                        {
+                            float s = i / 4f - 1f;
+                            Vector2 d = KMath.Dir(part.x + s * part.y * (1f - 0.4f * u));
+                            float r = radius * part.z * go, w = 0.05f * part.w * thin * (1f - s * s);
+                            w += layer == 0 ? Mathf.Min(0.014f, w) : 0f;
+                            rib.Add(p + new Vector2(d.x * (r + w), d.y * (r + w) * 0.2f + 0.02f), p + new Vector2(d.x * (r - w), d.y * (r - w) * 0.2f + 0.02f), layer == 0 ? BloodBlack : body, layer == 0 ? BloodBlack : body);
+                        }
                     }
             });
         }
@@ -397,7 +472,7 @@ namespace Kage
         }
 
         /// <summary>A bow of air or force pushed off a blunt blow: open at the back, pointed at both ends, running ahead of it as it thins.</summary>
-        public void ForceBow(Vector2 c, Vector2 dir, float reach, float size, Color body, float life = 9 / 60f)
+        public void ForceBow(Vector2 c, Vector2 dir, float reach, float size, Color body, float life = 7 / 60f)
         {
             Vector2 d = dir.sqrMagnitude > 1e-8f ? dir.normalized : Vector2.right, n = new(-d.y, d.x);
             void Draw(Ribbon rib, float u, float edge, float w, Color col)
@@ -409,7 +484,7 @@ namespace Kage
                 {
                     float s = i / 9f - 1f, th = s * span * Mathf.Deg2Rad;
                     Vector2 o = d * (Mathf.Cos(th) * 0.55f - 0.55f) + n * Mathf.Sin(th);
-                    float half = size * 0.1f * w * (1f - s * s) * (1f - u * u);
+                    float half = size * 0.1f * w * (1f - s * s) * (1f - u);
                     half += Mathf.Min(edge, half * 1.5f);
                     rib.Add(at + o * r + d * half, at + o * r - d * half, col, col);
                 }
@@ -473,28 +548,59 @@ namespace Kage
             Dyn("GougeHot", AddHDR(2.6f), Order - 11, Life, false, (rib, u) => { if (down && xs.Count >= 2) Draw(rib, u * Life, 0.022f, 0f, Glow, 0.6f, Color.white); });
         }
 
-        /// <summary>His outline left behind in flat crimson, going down to blood black (<see cref="FighterRig.Snapshot"/>), moved by <paramref name="offset"/> metres.</summary>
-        public void FlatGhost(FighterRig rig, float life, Vector2 offset = default)
+        /// <summary>
+        /// His outline left behind in flat crimson, darkening a little (<see cref="FighterRig.Snapshot"/>), moved by <paramref name="offset"/> metres. It narrows to a sliver as it goes and is
+        /// gone in <paramref name="life"/> seconds. <paramref name="strength"/> is how solid it starts.
+        /// </summary>
+        public void FlatGhost(FighterRig rig, float life, Vector2 offset = default, float strength = 0.6f)
         {
             var root = rig.Snapshot(Crimson, rig.baseOrder - 40, silhouette: true);
             root.transform.SetParent(transform, true);
             if (offset != Vector2.zero) root.transform.position += (Vector3)offset;
-            var fx = new FlatGhostFx { go = root, rs = root.GetComponentsInChildren<MeshRenderer>(), life = life };
+            var rs = root.GetComponentsInChildren<MeshRenderer>();
+            var fx = new FlatGhostFx { go = root, rs = rs, life = life, strength = strength, rig = rig, at = rs.Length > 0 ? rs[0].transform.position : root.transform.position };
+            fx.size = new Vector3[rs.Length];
+            for (int i = 0; i < rs.Length; i++) fx.size[i] = rs[i].transform.localScale;
             _live.Add(fx);
             fx.Tick(0f);
+        }
+
+        /// <summary>
+        /// One more of the ghosts a dash or a blink leaves every other frame. Only three stand at a time, more than a body's width apart, and each is weaker than the one before it, so every outline
+        /// reads and none covers the foe. The ones that would crowd are not left at all.
+        /// </summary>
+        public void DashGhost(FighterRig rig, float life = 0.15f)
+        {
+            const float Apart = 1.9f;
+            int standing = 0;
+            Vector2 at = rig.transform.position;
+            foreach (var fx in _live)
+                if (fx is FlatGhostFx g && g.rig == rig && g.t < g.life)
+                {
+                    standing++;
+                    if (Mathf.Abs(g.at.x - at.x) < Apart && Mathf.Abs(g.at.y - at.y) < Apart) return;
+                }
+            if (standing < 3) FlatGhost(rig, life, default, 0.62f - 0.14f * standing);
         }
 
         sealed class FlatGhostFx : Fx
         {
             public MeshRenderer[] rs;
+            public Vector3[] size;
+            public FighterRig rig;
+            public Vector2 at;
+            public float strength;
             readonly MaterialPropertyBlock _mpb = new();
             public override void Tick(float u)
             {
-                var alpha = new Vector4(1f, 1f, 1f, 0.75f * (1f - u * u));
-                var tint = Color.Lerp(Crimson, BloodBlack, 0.15f + 0.7f * u);
-                foreach (var r in rs)
+                var alpha = new Vector4(1f, 1f, 1f, strength * (1f - u * u));
+                var tint = Color.Lerp(Crimson, BloodBlack, 0.1f + 0.3f * u);        // darker than this reads as grey on a bright stage
+                float narrow = 1f - 0.55f * u * u;
+                for (int i = 0; i < rs.Length; i++)
                 {
+                    var r = rs[i];
                     if (r == null) continue;
+                    r.transform.localScale = new Vector3(size[i].x * narrow, size[i].y, size[i].z);
                     r.GetPropertyBlock(_mpb);
                     _mpb.SetVector(MeshKit.PropColor, alpha);
                     _mpb.SetColor(MeshKit.PropFlashColor, tint);

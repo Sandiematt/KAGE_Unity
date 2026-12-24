@@ -27,17 +27,27 @@ namespace Kage
         //  PHASE 1: STEEL, AIR SHEAR, DUST, EMBERS
         // =========================================================================================
         /// <summary>
-        /// One of Sheathe Cross's two draws, left in the air along the way the drawn blade went from <paramref name="a"/> to <paramref name="b"/>: a long thin cut with a wide white
-        /// edge (steel, no lightning), a shear of air beside it and a few warm embers off its point. The second crosses the first.
+        /// The air off one of Sheathe Cross's two draws, along the drawn blade from <paramref name="a"/> to <paramref name="b"/>: two needles of shear beside it and a few warm
+        /// embers off its point. The cut itself is the blade's own (<see cref="RaikonBladeTrail"/>).
         /// </summary>
-        public void DrawArc(Vector2 a, Vector2 b, float bow, float life = 0.34f)
+        public void DrawAir(Vector2 a, Vector2 b)
         {
             Vector2 d = (b - a).normalized, n = new(-d.y, d.x);
-            AirCut(a, b, bow, 0.05f, life, 0.68f);
             for (int side = -1; side <= 1; side += 2)
-                ShearLine(Vector2.Lerp(a, b, 0.3f) + n * (0.13f * side + bow), Vector2.Lerp(a, b, 1.12f) + n * (0.09f * side), 0.01f, life * 0.6f);
+                ShearLine(Vector2.Lerp(a, b, 0.55f) + n * (0.12f * side), Vector2.Lerp(a, b, 1.3f) + n * (0.08f * side), 0.011f, 0.14f);
             for (int i = 0; i < 4; i++)
                 Emit(_embers, Vector2.Lerp(a, b, Random.Range(0.8f, 1f)), d * Random.Range(0.4f, 1.4f) + Vector2.down * Random.Range(0f, 0.5f), 0.032f, Random.Range(0.3f, 0.5f), Metal);
+        }
+
+        /// <summary>
+        /// Where Sheathe Cross's two cuts meet at <paramref name="c"/>, ahead of him: a short X, the rising cut first and the falling one two frames after it over it, steel white in a thin crimson
+        /// body, gone in 11 frames. It stays where the cuts met.
+        /// </summary>
+        public void CrossCut(Vector2 c, float face)
+        {
+            Vector2 rise = new(CrossArmA.x * face, CrossArmA.y), fall = new(CrossArmB.x * face, CrossArmB.y);
+            AirCut(c - rise, c + rise, -0.05f * face, 0.045f, 9 / 60f, 0.7f);
+            After(2 / 60f, () => { if (I != null) I.AirCut(c - fall, c + fall, 0.05f * face, 0.05f, 9 / 60f, 0.7f, Order + 42); });
         }
 
         /// <summary>The backstep's kick: dust off the front foot rolling the way he came from, and a few low clods.</summary>
@@ -91,56 +101,39 @@ namespace Kage
         }
 
         /// <summary>
-        /// The cleave's wind-split where the blade comes down: a white needle down the line of the cut, gone in 5 frames, and the air it parts running out along the deck
-        /// both ways as low hooked blades of shear, with flat dust behind them.
+        /// The cleave's wind-split where the blade comes down: three short needles of air torn off beside the falling edge, none of them in line, and as the edge lands the deck
+        /// itself splits, with chips and flat dust both ways (<see cref="DeckSplit"/>).
         /// </summary>
-        public void WindSplit(Vector2 top, Vector2 ground)
+        public void WindSplit(Vector2 top, Vector2 ground, float face, float lands = 3 / 60f)
         {
-            Vector2 down = (ground - top).normalized;
-            float len = (ground - top).magnitude;
-            Dyn("WindSplit", MeshKit.Alpha, Order + 24, 0.11f, false, (rib, u) =>
+            float height = top.y - ground.y;
+            for (int i = 0; i < 3; i++)
             {
-                float from = len * KMath.Apply(Ease.InQuad, u), half = 0.03f * (1f - u);
-                Kite(rib, top, down, from, len, half, BloodBlack, 0.014f * (1f - u), 0.75f);
-                Kite(rib, top, down, from, len, half, Shear, 0f, 0.75f);
-            });
-            Dyn("WindSplitCore", AddHDR(2.4f), Order + 26, 0.08f, false, (rib, u) => Kite(rib, top, down, len * u, len, 0.018f * (1f - u), Color.white, 0f, 0.75f));
-            for (int side = -1; side <= 1; side += 2)
-            {
-                Vector2 way = Vector2.right * side;
-                AirCut(ground + way * 0.12f + Vector2.up * 0.04f, ground + way * 1.05f + Vector2.up * 0.2f, -0.07f * side, 0.03f, 0.22f, 0f, Order + 22, Shear);
-                CelDust(ground + way * 0.1f, side, 1.15f);
+                Vector2 at = new(top.x + face * (0.16f - 0.17f * i), top.y - height * (0.08f + 0.2f * i));
+                ShearLine(at, at + new Vector2(face * Random.Range(0.04f, 0.14f), -height * Random.Range(0.2f, 0.3f)), 0.013f, 0.12f);
             }
+            After(lands, () =>
+            {
+                if (I == null) return;
+                I.DeckSplit(ground, face, 1f);
+                I.CelDust(ground, face, 1.15f);
+                I.CelDust(ground, -face, 0.9f, 4);
+            });
         }
 
         /// <summary>
-        /// Whirlwind Feint's cancelled swing: the front half of a level cut round <paramref name="c"/> in four short pieces of pale air with wide gaps, eaten from
-        /// behind as he drops out of it. Broken from its first frame, with no white edge: it must never read as a cut that lands.
+        /// Whirlwind Feint's cancelled swing: the swing starts behind him at the drawn point <paramref name="tip"/> and is dropped. Three hair-thin needles of air run on a little from there and
+        /// stop behind his back, and a few embers drift off. Nothing of it reaches in front of him: it must never read as a cut that lands.
         /// </summary>
-        public void FeintSmear(Vector2 c, float face, float radius = 1.15f, float life = 0.26f)
+        public void FeintSmear(Vector2 tip, float face)
         {
-            Dyn("FeintSmear", MeshKit.Alpha, Order + 20, life, false, (rib, u) =>
+            for (int i = 0; i < 3; i++)
             {
-                for (int layer = 0; layer < 2; layer++)
-                    for (int k = 0; k < 4; k++)
-                    {
-                        float eat = Mathf.Clamp01(u * 1.9f - k * 0.22f);
-                        float t0 = k * 0.25f + 0.17f * eat, t1 = k * 0.25f + 0.17f;
-                        if (t1 - t0 < 0.02f) continue;
-                        rib.Break();
-                        for (int i = 0; i <= 8; i++)
-                        {
-                            float s = i / 8f;
-                            Vector2 d = KMath.Dir(Mathf.Lerp(185f, 345f, Mathf.Lerp(t0, t1, s) + 0.08f * u));
-                            float w = 0.035f * (1f - 0.18f * k) * Mathf.Sin(s * Mathf.PI) * (1f - eat);
-                            w += layer == 0 ? Mathf.Min(0.012f, w) : 0f;
-                            Vector2 p = c + new Vector2(d.x * radius * face, d.y * radius * 0.32f);
-                            rib.Add(p + Vector2.up * w, p - Vector2.up * w, layer == 0 ? BloodBlack : Shear, layer == 0 ? BloodBlack : Shear);
-                        }
-                    }
-            });
-            for (int i = 0; i < 6; i++)
-                Emit(_embers, c + new Vector2(face * Random.Range(-1f, 0.4f) * radius, -0.25f), new Vector2(-face * Random.Range(0.2f, 0.9f), Random.Range(0.1f, 0.6f)), 0.035f, Random.Range(0.3f, 0.55f), Metal);
+                Vector2 at = tip + new Vector2(face * 0.1f * i, 0.07f - 0.08f * i);
+                ShearLine(at, at + new Vector2(face * (0.62f - 0.15f * i), -0.1f), 0.012f, 0.16f, BehindFighters + 2);
+            }
+            for (int i = 0; i < 5; i++)
+                Emit(_embers, tip + Random.insideUnitCircle * 0.1f, new Vector2(-face * Random.Range(0.2f, 0.9f), Random.Range(0.1f, 0.6f)), 0.032f, Random.Range(0.3f, 0.5f), Metal);
         }
 
         /// <summary>The sidestep's skid: dirt thrown low and back, and a dark streak on the floor that fades.</summary>
@@ -163,19 +156,22 @@ namespace Kage
         }
 
         /// <summary>
-        /// A thrust's needle: it shoots on from the point along <paramref name="dir"/> in 2 frames, holds, and its root runs after its point. One-sided (not the eye tell's
-        /// even streak): white core, crimson body, black edge; three sparks off the end.
+        /// A thrust, seen on the frame it hits: a spearhead of light from the guard at <paramref name="from"/> along the whole blade and on past its point, widest near the front, with two needles
+        /// of air torn off beside it. It is there whole at once, then its root runs after its point, and it is gone in 9 frames. One-sided (not the eye tell's even streak): white core, crimson body, black edge;
+        /// three sparks off the end.
         /// </summary>
-        public void NeedleFlash(Vector2 from, Vector2 dir, float length = 1.25f, float life = 0.17f)
+        public void NeedleFlash(Vector2 from, Vector2 dir, float length = 1.6f, float life = 9 / 60f)
         {
-            Vector2 d = dir.normalized;
+            Vector2 d = dir.normalized, n = new(-d.y, d.x);
             void Draw(Ribbon rib, float u, float edge, float share, Color c)
             {
-                float reach = length * KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.3f + u / 0.15f)), root = reach * KMath.Apply(Ease.InCubic, Mathf.Clamp01((u - 0.2f) / 0.8f));
-                Kite(rib, from, d, root - 0.25f * (1f - u), reach, 0.034f * share * (1f - u * u), c, edge * (1f - u), 0.2f);
+                float reach = length * KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.55f + u / 0.2f)), root = reach * KMath.Apply(Ease.InQuad, Mathf.Clamp01((u - 0.22f) / 0.78f));
+                Kite(rib, from, d, root, reach, 0.085f * share * (1f - u * u), c, edge * (1f - u), 0.66f);
             }
-            Dyn("Needle", MeshKit.Alpha, Order + 56, life, false, (rib, u) => { Draw(rib, u, 0.014f, 1f, BloodBlack); Draw(rib, u, 0f, 1f, Crimson); });
-            Dyn("NeedleCore", AddHDR(2.6f), Order + 57, life * 0.6f, false, (rib, u) => Draw(rib, u * 0.6f, 0f, 0.5f, Color.white));
+            Dyn("Needle", MeshKit.Alpha, Order + 56, life, false, (rib, u) => { Draw(rib, u, 0.018f, 1f, BloodBlack); Draw(rib, u, 0f, 1f, Crimson); });
+            Dyn("NeedleCore", AddHDR(2.6f), Order + 57, life * 0.75f, false, (rib, u) => Draw(rib, u * 0.75f, 0f, 0.56f * (1f - 0.5f * u), Color.white));
+            for (int side = -1; side <= 1; side += 2)
+                ShearLine(from + d * (length * 0.45f) + n * (0.13f * side), from + d * (length * 0.98f) + n * (0.17f * side), 0.012f, 0.12f, Order + 54);
             for (int i = 0; i < 3; i++)
                 Emit(_sparks, from + d * length, d * Random.Range(2.5f, 5f) + Random.insideUnitCircle * 0.6f, 0.025f, 0.2f, i == 0 ? Color.white : Crimson);
         }
@@ -183,13 +179,15 @@ namespace Kage
         // =========================================================================================
         //  PHASE 2: STATIC, GROUND LIGHTNING, TETHERS, WIND BLADES
         // =========================================================================================
-        static readonly Vector2 CrossArmA = new(0.75f, 0.33f), CrossArmB = new(0.75f, -0.35f);
+        // as wide as the Static Cross's hit area (1.2 m)
+        static readonly Vector2 CrossArmA = new(0.56f, 0.4f), CrossArmB = new(0.56f, -0.44f);
 
         /// <summary>
         /// The Static Cross's linger: the X of the two draws stays, dim crimson, re-struck every 4 frames; its flicker and the arcs crawling along its arms
-        /// rise towards the snap. It must never look like the snap.
+        /// rise towards the snap. It must never look like the snap. The X stands behind both fighters: he walks on into it before it snaps, and over him it looked like a blow on himself. The
+        /// warning in front of them lies on the deck, at height <paramref name="deck"/>.
         /// </summary>
-        public void StaticCrossMark(Vector2 c, float seconds)
+        public void StaticCrossMark(Vector2 c, float deck, float seconds)
         {
             if (seconds <= 0f) return;
             var jagA = new Jag(c - CrossArmA, c + CrossArmA, 10, 0.025f, 0, Random.Range(1, 1 << 20));
@@ -203,8 +201,41 @@ namespace Kage
                 PolyStrip(rib, jagA.main, w * 0.2f, w, col.WithA(col.a * flick), false);
                 PolyStrip(rib, jagB.main, w * 0.2f, w, col.WithA(col.a * flick), false);
             }
-            Dyn("StaticCrossRim", MeshKit.Alpha, Order + 38, seconds, false, (rib, u) => Cross(rib, u, 0.05f, BloodBlack, 1.4f));
-            Dyn("StaticCrossMark", AddHDR(2.4f), Order + 40, seconds, false, (rib, u) =>
+            // What says where not to stand, in front of both: a cross of cracks on the deck as wide as the hit area, and a thread of lightning climbing at each end of it, knee-high at first and
+            // chest-high as it is about to snap.
+            const float Half = 0.6f;
+            var cracks = new[]
+            {
+                new Jag(new Vector2(c.x - Half, deck + 0.07f), new Vector2(c.x + Half, deck - 0.02f), 9, 0.018f, 0, Random.Range(1, 1 << 20)),
+                new Jag(new Vector2(c.x - Half, deck - 0.02f), new Vector2(c.x + Half, deck + 0.07f), 9, 0.018f, 0, Random.Range(1, 1 << 20)),
+            };
+            var threads = new[]
+            {
+                new Jag(new Vector2(c.x - Half, deck + 0.02f), new Vector2(c.x - Half, deck + 1.05f), 8, 0.05f, 0, Random.Range(1, 1 << 20)),
+                new Jag(new Vector2(c.x + Half, deck + 0.02f), new Vector2(c.x + Half, deck + 1.05f), 8, 0.05f, 0, Random.Range(1, 1 << 20)),
+            };
+            var run = new List<Vector2>(9);
+            Dyn("StaticCrossDeck", MeshKit.Alpha, Order - 8, seconds, false, (rib, u) =>
+            {
+                int s = Mathf.FloorToInt(u * seconds / 0.067f);
+                float half = Mathf.Lerp(0.013f, 0.026f, u) * (s % 2 == 0 ? 1f : 0.75f);
+                int climbed = Mathf.RoundToInt(Mathf.Lerp(3f, 8f, u));
+                for (int layer = 0; layer < 2; layer++)
+                {
+                    float edge = layer == 0 ? 0.014f : 0f;
+                    Color col = layer == 0 ? BloodBlack : Crimson;
+                    foreach (var crack in cracks) { crack.Strike(s); HardLine(rib, crack.main, half + edge, half + edge, col); }
+                    foreach (var thread in threads)
+                    {
+                        thread.Strike(s);
+                        run.Clear();
+                        for (int i = 0; i <= climbed; i++) run.Add(thread.main[i]);
+                        HardLine(rib, run, half * 0.8f + edge, edge * 0.3f, col);
+                    }
+                }
+            });
+            Dyn("StaticCrossRim", MeshKit.Alpha, BehindFighters, seconds, false, (rib, u) => Cross(rib, u, 0.05f, BloodBlack, 1.4f));
+            Dyn("StaticCrossMark", AddHDR(2.4f), BehindFighters + 1, seconds, false, (rib, u) =>
             {
                 Cross(rib, u, 0.024f, Crimson, 1f);
                 if (u * seconds >= arcAt)
@@ -214,19 +245,31 @@ namespace Kage
                     {
                         Vector2 arm = k == 0 ? CrossArmA : CrossArmB;
                         float t0 = Random.Range(-1f, 0.6f);
-                        Arc(c + arm * t0, c + arm * (t0 + Random.Range(0.25f, 0.45f)) + Random.insideUnitCircle * 0.08f, 0.09f, 0.016f);
+                        Vector2 from = c + arm * t0, to = c + arm * (t0 + Random.Range(0.25f, 0.45f)) + Random.insideUnitCircle * 0.08f;
+                        Bolt(from, to, 0.016f, 0.09f, Crimson, 5, 0.05f, 0, false, BehindFighters + 2);
                     }
                     if (Random.value < 0.5f) Emit(_sparks, c + CrossArmA * Random.Range(-1f, 1f), Random.insideUnitCircle * 1.5f, 0.025f, 0.2f, Crimson);
                 }
             });
         }
 
-        /// <summary>The Static Cross snaps: shards and short arcs out along its four arms, sparks; then embers.</summary>
-        public void StaticCrossSnap(Vector2 c)
+        /// <summary>
+        /// The Static Cross snaps, in front of both fighters: each of its four arms shoots out as a thin tongue split in two, with a hair of lightning in the fork, and all of it is gone in 6 frames.
+        /// The upper arms are the shorter ones and stay under his face; pieces of a ring run out over the deck. Then sparks and embers.
+        /// </summary>
+        public void StaticCrossSnap(Vector2 c, float deck)
         {
-            CutFlare(c, CrossArmA, 1.05f, unscaled: false);
-            foreach (var arm in new[] { CrossArmA, -CrossArmA, CrossArmB, -CrossArmB })
-                Bolt(c, c + arm * Random.Range(1.2f, 1.6f), 0.045f, 0.24f, Crimson, 8, 0.08f, 1);
+            var tongues = new Shard[8];
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 arm = (i < 2 ? CrossArmA : CrossArmB) * (i % 2 == 0 ? 1f : -1f);
+                float angle = KMath.Ang(arm), reach = arm.y > 0f ? 0.58f : 0.84f;
+                tongues[i * 2] = new Shard { angle = angle + Random.Range(5f, 8f), reach = reach * Random.Range(0.95f, 1.1f), half = 0.026f };
+                tongues[i * 2 + 1] = new Shard { angle = angle - Random.Range(5f, 9f), reach = reach * Random.Range(0.68f, 0.82f), half = 0.019f };
+                Bolt(c, c + arm.normalized * (reach * 1.12f), 0.016f, 6 / 60f, Crimson, 6, 0.045f, 0, false, Order + 60);
+            }
+            Burst("StaticCrossSnap", c, tongues, Crimson, 6 / 60f, false, 0.65f, Order + 58);
+            BrokenRing(new Vector2(c.x, deck), 0.75f, Crimson, 9 / 60f);
             for (int i = 0; i < 12; i++)
                 Emit(_sparks, c, Random.insideUnitCircle.normalized * Random.Range(2f, 5f), 0.03f, Random.Range(0.25f, 0.4f), i % 3 == 0 ? Color.white : Crimson);
             for (int i = 0; i < 4; i++)
@@ -475,11 +518,8 @@ namespace Kage
         public void TetherGhosts(FighterRig rig, Vector2 from, Vector2 to)
         {
             if (rig == null) return;
-            for (int i = 1; i <= 5; i++)
-            {
-                float k = i / 6f;
-                FlatGhost(rig, 0.1f + 0.025f * (6 - i), (from - to) * k);
-            }
+            int n = Mathf.Clamp(Mathf.FloorToInt((to - from).magnitude / 1.9f), 1, 3);
+            for (int i = 1; i <= n; i++) FlatGhost(rig, 0.16f - 0.025f * i, (from - to) * (i / (float)n), 0.62f - 0.14f * (i - 1));
             Bolt(from + Vector2.up * 1.0f, to + Vector2.up * 1.0f, 0.03f, 0.16f, Crimson, 14, 0.08f, 0, false, Order + 50, 1f, 0f);
         }
 
@@ -498,8 +538,8 @@ namespace Kage
         public void RadialSlash(Vector2 ground, Vector2? centre = null, float face = 1f)
         {
             Vector2 c = centre ?? ground + Vector2.up;
-            WheelArcs(new Vector2(c.x, Mathf.Lerp(ground.y, c.y, 0.75f)), 1.35f, 0.26f, face);
-            WheelArcs(ground + Vector2.up * 0.16f, 1.6f, 0.2f, face);
+            WheelArcs(new Vector2(c.x, Mathf.Lerp(ground.y, c.y, 0.75f)), 1.35f, 0.17f, face);
+            BrokenRing(ground, 1.55f, Crimson);
             CelDust(ground, 1f, 1.5f, 6);
             CelDust(ground, -1f, 1.5f, 6);
             for (int i = 0; i < 16; i++)
@@ -674,230 +714,14 @@ namespace Kage
         // =========================================================================================
         //  PHASE 3: THE STORM CALLED DOWN
         // =========================================================================================
-        /// <summary>Tempest Cage's hilt slam: a small star and ring at the foot, cracks, dust both ways.</summary>
-        public void HiltSlam(Vector2 p)
+        /// <summary>Tempest Cage's hilt slam: the deck splits under the point, shards and dust go up. The spears, the fall, the copy and the cuts that wait are in Vfx.StormCall.cs.</summary>
+        public void HiltSlam(Vector2 p, float face = 1f)
         {
-            Star(p + Vector2.up * 0.12f, 0.5f, Color.white, Crimson);
-            Ring(p + Vector2.up * 0.03f, 0.1f, 1.2f, 0.06f, Crimson, 0.3f, false, 0.22f, 2f);
-            GroundCracks(p, 0.9f, 5, 0.6f);
-            Dust(p, 1f, 1f);
-            Dust(p, 1f, -1f);
-        }
-
-        /// <summary>
-        /// Tempest Cage's spears standing at <paramref name="feet"/> for <paramref name="seconds"/>: each a jagged crimson-white spear re-struck every 3
-        /// frames over a blood-black rim, and buzzing arcs running round the ring's ellipse between them every 4 frames. The drops out of the clouds are
-        /// the caller's (they need the clouds).
-        /// </summary>
-        public void CageSpears(Vector2[] feet, Vector2 centre, float seconds, float height = 2.2f)
-        {
-            if (feet == null || seconds <= 0f) return;
-            var jags = new Jag[feet.Length];
-            for (int i = 0; i < feet.Length; i++) jags[i] = new Jag(feet[i] + Vector2.up * height, feet[i], 9, 0.08f, 1, Random.Range(1, 1 << 20));
-            void Build(Ribbon rib, float u, float wMul, Color col, float alpha, bool soft)
-            {
-                int s = Mathf.FloorToInt(u * seconds / RestrikeSeconds);
-                float e = (u < 0.06f ? 1f : 0.75f + 0.2f * Mathf.Sin(u * 60f)) * alpha;
-                foreach (var j in jags)
-                {
-                    j.Strike(s);
-                    PolyStrip(rib, j.main, 0.035f * wMul * 0.4f, 0.035f * wMul, col.WithA(col.a * e), soft);
-                    foreach (var f in j.forks) PolyStrip(rib, f, 0.02f * wMul, 0.004f, col.WithA(col.a * e * 0.7f), soft);
-                }
-            }
-            float buzz = 0f;
-            Dyn("CageRim", MeshKit.Alpha, Order + 48, seconds, false, (rib, u) => Build(rib, u, 2.6f, BloodBlack, 0.5f, true));
-            Dyn("CageSpear", AddHDR(2.6f), Order + 54, seconds, false, (rib, u) =>
-            {
-                Build(rib, u, 1.3f, Crimson, 1f, true);
-                if (u * seconds >= buzz)
-                {
-                    buzz += 4f / 60f;
-                    Crackle(centre + Vector2.up * 0.05f, Mathf.Abs(feet[0].x - centre.x), 0.2f, 1);
-                    int i = Random.Range(0, feet.Length), k = (i + 1) % feet.Length;
-                    Arc(feet[i] + Vector2.up * Random.Range(0.1f, 1.2f), feet[k] + Vector2.up * Random.Range(0.1f, 1.2f), 0.08f, 0.012f);
-                }
-            });
-            Dyn("CageCore", AddHDR(3.2f), Order + 55, seconds, false, (rib, u) => Build(rib, u, 0.35f, Color.white, 0.8f, false));
-        }
-
-        /// <summary>The cage breaks: every spear shatters into spark shrapnel and a small star as the final cross passes.</summary>
-        public void CageShatter(Vector2[] feet)
-        {
-            if (feet == null) return;
-            foreach (var f in feet)
-            {
-                Vector2 c = f + Vector2.up * Random.Range(0.7f, 1.3f);
-                Star(c, 0.5f, Color.white, Crimson);
-                for (int i = 0; i < 10; i++)
-                    Emit(_sparks, c + Vector2.up * Random.Range(-0.6f, 0.6f), Random.insideUnitCircle.normalized * Random.Range(2f, 6f) + Vector2.up, Random.Range(0.025f, 0.045f), Random.Range(0.3f, 0.55f), i % 3 == 0 ? Color.white : Crimson);
-            }
-            GameFeel.Shake(0.3f);
-        }
-
-        /// <summary>A chord's slice across the ring: a long thin slice line, tilted by <paramref name="tilt"/> metres so the two chords cross.</summary>
-        public void CageSlice(Vector2 c, float halfWidth, float tilt) => SlashLine(c + new Vector2(-halfWidth, -tilt), c + new Vector2(halfWidth, tilt), Crimson, Color.white, 0.3f, 0.035f);
-
-        /// <summary>Zenith Guillotine's vanish: a column of crimson-white ghosts rising up from him into the storm, and a thin streak up to the cloud base.</summary>
-        public void ZenithColumn(FighterRig rig, Vector2 feet, Fighter owner = null)
-        {
-            if (rig != null)
-                for (int i = 1; i <= 5; i++) Ghost(rig, Color.Lerp(Crimson, HotWhite, 0.45f), 0.16f + 0.04f * i, new Vector2(0f, 0.55f * i));
-            var cam = ViewCam(owner);
-            float topY = cam != null ? CloudBaseY(cam) : feet.y + 7f;
-            Vector2 a = RaikonAnchors.Point(owner, CombatLab.SpritePoint.Eyes, feet + Vector2.up * 1.8f);
-            Vector2 b = new(a.x, Mathf.Max(a.y + 1f, topY));
-            Dyn("ZenithStreak", AddHDR(2f), Order + 50, 0.22f, false, (rib, u) =>
-            {
-                float w = 0.03f * (1f - u);
-                Color c = Color.Lerp(HotWhite, Crimson, u).WithA(1f - u);
-                Vector2 hd = Vector2.Lerp(a, b, KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.4f)));
-                rib.Add(a + Vector2.right * w, a - Vector2.right * w, c, c);
-                rib.Add(hd + Vector2.right * w * 0.3f, hd - Vector2.right * w * 0.3f, c.WithA(0f), c.WithA(0f));
-            });
-        }
-
-        /// <summary>
-        /// The meteor: a white-hot tapered streak from <paramref name="top"/> down onto <paramref name="ground"/> in 4 frames (white core, crimson body,
-        /// blood-black rim), shedding sparks; its tail catches up and it is gone by f10. The landing is the slam's.
-        /// </summary>
-        public void Meteor(Vector2 top, Vector2 ground, float life = 0.24f, Fighter owner = null)
-        {
-            void Build(Ribbon rib, float u, float wMul, Color col)
-            {
-                // Follow the falling tip until the landing. The cloud and the locked mark stay where the move put them.
-                if (owner != null && owner.Sprites != null && owner.IsAttacking && owner.move == RaikonAscendant.ZenithGuillotine && owner.moveFrame <= 38)
-                    ground = RaikonAnchors.Blade(owner, 1f);
-                float k = Mathf.Clamp01(u / 0.3f);
-                Vector2 head = Vector2.Lerp(top, ground, KMath.Apply(Ease.OutQuad, k));       // it is down in 4 frames: the streak reads at once
-                Vector2 tail = Vector2.Lerp(top, head, KMath.Apply(Ease.InQuad, Mathf.Clamp01((u - 0.2f) / 0.8f)));
-                Vector2 d = head - tail;
-                if (d.sqrMagnitude < 1e-6f) return;
-                Vector2 n = new Vector2(-d.y, d.x).normalized;
-                float w = 0.22f * wMul * (1f - 0.6f * u);
-                Color c = col.WithA(col.a * (1f - u));
-                rib.AddTriangle(head + n * w, head - n * w, tail, c, c, c.WithA(0f));
-                rib.AddTriangle(head + n * w, head + (head - tail).normalized * w * 1.2f, head - n * w, c, c, c);
-            }
-            // drawn over the fighters (it is the fall itself, in front of him), the rim just under it
-            Dyn("MeteorRim", MeshKit.Alpha, Order + 66, life, false, (rib, u) => Build(rib, u, 2.2f, BloodBlack.WithA(0.5f)));
-            Dyn("MeteorBody", AddHDR(2.6f), Order + 67, life, false, (rib, u) =>
-            {
-                Build(rib, u, 1f, Crimson);
-                if (u < 0.35f) Emit(_sparks, Vector2.Lerp(top, ground, KMath.Apply(Ease.OutQuad, Mathf.Clamp01(u / 0.3f))), new Vector2(Random.Range(-2f, 2f), Random.Range(0.5f, 2.5f)), 0.035f, 0.3f, Random.value < 0.4f ? Color.white : Crimson);
-            });
-            Dyn("MeteorCore", AddHDR(3.2f), Order + 68, life * 0.8f, false, (rib, u) => Build(rib, u, 0.35f, Color.white));
-        }
-
-        /// <summary>The discharge at the landing: a ring expanding out along the floor to 4 m with the waves, a white inner ring, a crackle and low sparks.</summary>
-        public void Discharge(Vector2 ground)
-        {
-            Ring(ground + Vector2.up * 0.03f, 0.3f, 4.2f, 0.12f, Crimson, 0.55f, false, 0.22f, 2.4f);
-            Ring(ground + Vector2.up * 0.03f, 0.2f, 2.6f, 0.06f, Color.white, 0.3f, false, 0.22f, 2f);
-            Crackle(ground + Vector2.up * 0.05f, 2f, 0.25f, 3);
-            for (int i = 0; i < 16; i++)
-                Emit(_sparks, ground + Vector2.up * 0.05f, new Vector2((i % 2 == 0 ? 1f : -1f) * Random.Range(3f, 7f), Random.Range(0.3f, 1.6f)), 0.03f, Random.Range(0.3f, 0.5f), i % 3 == 0 ? Color.white : Crimson);
-            GameFeel.Shake(0.35f);
-        }
-
-        /// <summary>
-        /// Mirage Severance's split: a double exposure: two offset silhouettes (one hot white, one crimson) with a static seam between them and a thin
-        /// shear across the chest. The seam has no white core: white-crimson body crackle is the aura tell's.
-        /// </summary>
-        public void MirageSplit(FighterRig rig, Vector2 feet, float face, Fighter owner = null)
-        {
-            if (rig != null)
-            {
-                Ghost(rig, HotWhite, 0.22f, new Vector2(-0.25f * face, 0f));
-                Ghost(rig, Crimson, 0.22f, new Vector2(0.25f * face, 0f));
-            }
-            Vector2 eyes = RaikonAnchors.Point(owner, CombatLab.SpritePoint.Eyes, feet + Vector2.up * 1.95f);
-            Bolt(eyes, feet + Vector2.up * 0.05f, 0.014f, 0.16f, Crimson, 10, 0.05f, 0, false, Order + 50, 1f, 0f);
-            Vector2 c = RaikonAnchors.Point(owner, CombatLab.SpritePoint.Chest, feet + Vector2.up * 1.1f);
-            Dyn("MirageShear", AddHDR(1.6f), Order + 51, 0.2f, false, (rib, u) =>
-            {
-                float half = 0.9f * KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.3f));
-                Color col = Shear.WithA(0.6f * (1f - u));
-                rib.AddTriangle(c + new Vector2(-half, 0f), c + new Vector2(0f, 0.008f), c + new Vector2(half, 0f), col.WithA(0f), col, col.WithA(0f));
-                rib.AddTriangle(c + new Vector2(-half, 0f), c + new Vector2(half, 0f), c + new Vector2(0f, -0.008f), col.WithA(0f), col.WithA(0f), col);
-            });
-        }
-
-        /// <summary>
-        /// The mirage decoy: a held, flickering crimson-white snapshot of <paramref name="rig"/> that stands for <paramref name="hold"/> seconds, dashes
-        /// <paramref name="dashBy"/> metres in <paramref name="dash"/> seconds (no damage), and breaks into red ash where it stops. No eye trail: that is
-        /// the read.
-        /// </summary>
-        public void MirageDecoy(FighterRig rig, float hold, Vector2 dashBy, float dash, Vector2 feet = default)
-        {
-            if (rig == null) return;
-            var root = rig.Snapshot(HotWhite, rig.baseOrder - 30);
-            root.transform.SetParent(transform, true);
-            var fx = new MirageFx { go = root, rs = root.GetComponentsInChildren<MeshRenderer>(), life = hold + dash, hold = hold, from = root.transform.position, by = dashBy, feet = feet, vfx = this };
-            _live.Add(fx);
-            fx.Tick(0f);
-        }
-
-        class MirageFx : Fx
-        {
-            public MeshRenderer[] rs; public Vfx vfx; public float hold; public Vector3 from; public Vector2 by, feet;
-            readonly MaterialPropertyBlock _mpb = new();
-            public override void Tick(float u)
-            {
-                float tt = u * life;
-                if (tt > hold) go.transform.position = from + (Vector3)(by * KMath.Apply(Ease.OutExpo, Mathf.Clamp01((tt - hold) / Mathf.Max(0.01f, life - hold))));
-                float a = 0.72f + Random.Range(-0.12f, 0.08f);
-                var col = new Vector4(1f, 1f, 1f, a);
-                var flash = Color.Lerp(HotWhite, Crimson, 0.3f + 0.4f * u);
-                foreach (var r in rs)
-                {
-                    if (r == null) continue;
-                    r.GetPropertyBlock(_mpb);
-                    _mpb.SetVector(MeshKit.PropColor, col);
-                    _mpb.SetColor(MeshKit.PropFlashColor, flash);
-                    _mpb.SetFloat(MeshKit.PropFlash, 0.85f);
-                    r.SetPropertyBlock(_mpb);
-                }
-            }
-            public override void Kill()
-            {
-                if (t >= life && vfx != null && go != null)
-                {
-                    Vector2 p = (Vector2)go.transform.position + feet;
-                    for (int i = 0; i < 16; i++)
-                        Emit(vfx._embers, p + new Vector2(Random.Range(-0.35f, 0.35f), Random.Range(0.2f, 1.9f)), new Vector2(Random.Range(-0.4f, 0.4f), Random.Range(0.3f, 1.1f)), 0.045f, Random.Range(0.5f, 0.9f), i % 3 == 0 ? EyeRed : Crimson);
-                    for (int i = 0; i < 6; i++)
-                        Emit(vfx._dust, p + new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0.3f, 1.7f)), new Vector2(Random.Range(-0.2f, 0.2f), Random.Range(0.2f, 0.6f)), Random.Range(0.2f, 0.32f), Random.Range(0.6f, 0.9f), Ash.WithA(0.5f));
-                }
-                base.Kill();
-            }
-        }
-
-        /// <summary>The mirage slash's mark: a razor-thin white-cored line held where the cut passed, steady, a blood-black residue under it, until it pops.</summary>
-        public void MirageMark(Vector2 a, Vector2 b, float seconds)
-        {
-            if (seconds <= 0f) return;
-            Vector2 d = b - a, n = new Vector2(-d.y, d.x).normalized;
-            void Line(Ribbon rib, float w, Color c)
-            {
-                rib.AddTriangle(a, b + n * w, b - n * w, c.WithA(0f), c, c);
-                rib.AddTriangle(a, (a + b) * 0.5f + n * w, (a + b) * 0.5f - n * w, c.WithA(0f), c, c);
-            }
-            Dyn("MirageMarkRim", MeshKit.Alpha, Order + 40, seconds, false, (rib, u) => Line(rib, 0.05f, BloodBlack.WithA(0.45f)));
-            Dyn("MirageMarkBody", AddHDR(2.4f), Order + 42, seconds, false, (rib, u) => Line(rib, 0.022f, Crimson.WithA(0.75f + Random.Range(-0.1f, 0.1f))));
-            Dyn("MirageMarkCore", AddHDR(3f), Order + 43, seconds, false, (rib, u) => Line(rib, 0.006f, Color.white));
-        }
-
-        /// <summary>The mark pops: a star burst at its middle, sparks out, and a micro-bolt falling onto it; a small scorch.</summary>
-        public void MirageBurst(Vector2 ground)
-        {
-            Vector2 c = ground + Vector2.up * 0.95f;
-            Star(c, 0.8f, Color.white, Crimson, 0.12f, 8, true, Order + 64);
-            for (int i = 0; i < 14; i++)
-                Emit(_sparks, c, Random.insideUnitCircle.normalized * Random.Range(2.5f, 5.5f), 0.032f, Random.Range(0.25f, 0.45f), i % 2 == 0 ? Color.white : Crimson);
-            Bolt(ground + new Vector2(Random.Range(-0.3f, 0.3f), 2.2f), ground + Vector2.up * 0.05f, 0.03f, 0.24f, Crimson, 9, 0.12f, 1);
-            Scorch(ground, 0.35f, 0.6f);
-            GameFeel.Shake(0.22f);
+            DeckSplit(p, face, 0.9f);
+            FloorBurst(p, face, 0.9f, Crimson);
+            GroundCracks(p, 0.9f, 5, 0.5f);
+            CelDust(p, 1f, 1f, 4);
+            CelDust(p, -1f, 1f, 4);
         }
     }
 }

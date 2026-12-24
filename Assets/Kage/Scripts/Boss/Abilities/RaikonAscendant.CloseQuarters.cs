@@ -162,6 +162,9 @@ namespace Kage
             if (v == null || f == null || f.rig == null || w == null) return;
             var kind = StrikeKind(w, CloseCutCue);
             v.CloseCrescent(Sampler(f, w, kind), Vfx.CloseKind.Blade, PhaseOf(f), FloorUnder(f), LeadOf(f, w, kind), shape: f.Sprites == null);       // his drawn blade leaves its own cut
+            // a thrust runs along the blade, where a cut has nothing to show: the spearhead, for the ordinary thrust that has no cue for it
+            if (f.Sprites != null && f.Sprites.Clip.attackType == "thrust" && !f.move.cues.Exists(c => c.cue == NeedleCue))
+                v.NeedleFlash(RaikonAnchors.Hilt(f), RaikonAnchors.Blade(f, 1f) - RaikonAnchors.Hilt(f));
         }
 
         public static void PlayCloseKick(Vector2 pos, in CueArgs a)

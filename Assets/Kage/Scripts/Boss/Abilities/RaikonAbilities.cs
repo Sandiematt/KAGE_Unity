@@ -416,20 +416,13 @@ namespace Kage
             vfx.Star(at + Vector2.up * 0.08f, 0.35f, Color.white, StormRed);
         }
 
-        /// <summary>The bolt that falls on Skyfall's mark: a white-cored red line from the sky, a flash, a shockwave and sparks.</summary>
+        /// <summary>The bolt that falls on Skyfall's mark and in the Gate Bridge's story scenes: the storm's own strike (<see cref="Vfx.ThunderStrike"/>), out of the sky above the view.</summary>
         static void PlaySkyStrike(Vector2 pos, in CueArgs a)
         {
             if (!a.muteSound) ThunderCloud.PlayStrikeSfx(a.owner, RaikonStorm.PowerOf(a.owner));
             var vfx = Vfx.I;
             if (vfx == null) return;
-            var top = pos + new Vector2(0.25f, 6.5f);
-            vfx.SlashLine(top, pos, StormRed, Color.white, 0.32f, 0.16f);
-            vfx.SlashLine(top + new Vector2(-0.5f, -0.5f), pos + new Vector2(0.15f, 0.2f), StormRed, Color.white, 0.22f, 0.08f);
-            vfx.Shockwave(pos + Vector2.up * 0.03f, Mathf.Max(0.8f, a.size.x), StormRed);
-            vfx.Star(pos + Vector2.up * 0.3f, 0.9f, Color.white, StormRed);
-            vfx.Dust(pos, 1.2f, 0f);
-            for (int i = -3; i <= 3; i++)
-                vfx.Spark(pos + new Vector2(i * 0.12f, 0.05f), new Vector2(i * 0.7f, 2.6f + Mathf.Abs(i) * 0.3f), i % 2 == 0 ? Color.white : StormRed, 0.06f, 0.4f);
+            vfx.ThunderStrike(pos, pos + new Vector2(0.4f, 6.5f), Mathf.Clamp(a.size.x, 0.9f, 1.3f), 2, 0f);
             GameFeel.Shake(0.5f);
         }
 
@@ -484,26 +477,25 @@ namespace Kage
             vfx.SlashLine(c - new Vector2(face * 0.7f, -0.45f), c + new Vector2(face * 0.85f, -0.35f), StormRed, Color.white, 0.26f, 0.06f);
         }
 
-        /// <summary>The storm gathering round his body: arcs and embers.</summary>
+        /// <summary>The storm gathering on him in his after-scene: strands climbing out of the deck behind him (<see cref="Vfx.StormMantle"/>).</summary>
         static void PlayMantle(Vector2 pos, in CueArgs a)
         {
             var vfx = Vfx.I;
             if (vfx == null || a.owner == null) return;
-            var c = RaikonAnchors.Point(a.owner, SpritePoint.Chest, a.owner.Pos + Vector2.up * 1.1f);
-            for (int i = 0; i < 10; i++)
-            {
-                float ang = i * 36f * Mathf.Deg2Rad;
-                vfx.Spark(c + new Vector2(Mathf.Cos(ang) * 0.5f, Mathf.Sin(ang) * 0.8f), new Vector2(Mathf.Cos(ang) * 0.8f, 0.8f + Mathf.Sin(ang)), i % 2 == 0 ? Color.white : StormRed, 0.055f, 0.5f);
-            }
-            vfx.Ring(RaikonAnchors.Floor(a.owner) + Vector2.up * 0.05f, 0.4f, 1.3f, 0.05f, StormRed, 0.55f, false, 0.3f);
+            vfx.StormMantle(RaikonAnchors.Floor(a.owner));
         }
     }
 
-    /// <summary>The lightning wave in flight (a flight cue riding the projectile): a low red-and-white streak along the floor with sparks thrown off behind it.</summary>
+    /// <summary>
+    /// The lightning wave in flight (a flight cue riding the projectile): fins of flat crimson lightning running along the deck, or, thrown at chest height, a spearhead of it, with sparks
+    /// thrown off behind.
+    /// </summary>
     public sealed class ThunderWaveLook : MonoBehaviour
     {
         Transform _proj;
-        float _spark;
+        Ribbon _ink, _hot;
+        bool _spear;
+        float _spark, _dir, _low, _seed, _t;
         Vector2? _launch;
 
         public static void Play(Vector2 pos, in CueArgs a)
@@ -519,20 +511,23 @@ namespace Kage
             go.transform.SetParent(a.follow, false);
             go.transform.localPosition = Vector3.zero;
             var wave = go.AddComponent<ThunderWaveLook>();
-            wave.Init(a.follow, a.dir.x >= 0f ? 1f : -1f);
+            wave.Init(a.follow, a.dir.x >= 0f ? 1f : -1f, a.owner != null ? a.owner.Pos.y : 0f);
             // The first spark comes off the sword. The wave itself always rides the projectile.
             if (a.owner?.CharacterId == Raikon.Id && a.owner.Sprites != null)
                 wave._launch = RaikonAnchors.Blade(a.owner, 1f);
         }
 
-        void Init(Transform proj, float dir)
+        void Init(Transform proj, float dir, float deck)
         {
             _proj = proj;
-            int o = Vfx.Order + 30;
-            var red = KMath.Hex("#FF3B2F");
-            MeshKit.MakeRenderer("Flare", transform, MeshKit.Disc(Vector2.zero, 0.3f, red, new Color(red.r, red.g, red.b, 0f), 24, 1.6f, 1.1f), Vfx.I.AddHDR(1.4f), o);
-            MeshKit.MakeRenderer("Core", transform, MeshKit.Disc(Vector2.zero, 0.12f, Color.white, red, 20, 2.4f, 1f), Vfx.I.AddHDR(2.2f), o + 1);
-            MeshKit.MakeRenderer("Tip", transform, MeshKit.Star(5, 0.34f, 0.07f, Color.white, red), Vfx.I.AddHDR(1.8f), o + 2).transform.localPosition = new Vector3(0.18f * dir, 0.08f, 0f);
+            _dir = dir;
+            _spear = proj.position.y - deck > 0.7f;
+            _low = _spear ? 0f : deck - proj.position.y + 0.02f;
+            _seed = Random.Range(0f, 100f);
+            _ink = new Ribbon("WaveInk", transform, MeshKit.Alpha, Vfx.Order + 30);
+            _hot = new Ribbon("WaveHot", transform, Vfx.I.AddHDR(2.6f), Vfx.Order + 31);
+            if (Application.isPlaying) gameObject.AddComponent<MeshOwner>().meshes.AddRange(new[] { _ink.mesh, _hot.mesh });
+            Shape();
         }
 
         void Update() => Draw(Time.deltaTime);
@@ -540,13 +535,63 @@ namespace Kage
         void Draw(float dt)
         {
             if (_proj == null || Vfx.I == null) return;
+            _t += dt;
+            Shape();
             _spark += dt;
             if (_spark < 0.03f) return;
             _spark = 0f;
-            Vector2 p = _launch ?? (Vector2)_proj.position;
+            Vector2 p = _launch ?? (Vector2)_proj.position + new Vector2(0f, _low);
             _launch = null;
-            Vfx.I.Spark(p + new Vector2(Random.Range(-0.1f, 0.1f), Random.Range(0f, 0.3f)), new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(1f, 2.6f)), Random.value < 0.4f ? Color.white : KMath.Hex("#FF3B2F"), 0.05f, 0.3f);
-            if (Random.value < 0.4f) Vfx.I.Puff(p + Vector2.down * 0.2f, new Vector2(0f, 0.3f), new Color(0.2f, 0.05f, 0.05f, 0.5f), 0.16f, 0.4f);
+            Vfx.I.Spark(p + new Vector2(Random.Range(-0.2f, 0.1f) * _dir, Random.Range(0f, 0.2f)), new Vector2(-_dir * Random.Range(0.5f, 2.5f), _spear ? Random.Range(-1f, 1f) : Random.Range(1f, 2.6f)),
+                Random.value < 0.35f ? Color.white : Vfx.Crimson, 0.028f, 0.24f);
+        }
+
+        /// <summary>
+        /// Along the deck: three fins of lightning leaning into the way it runs, the front one tallest, and a streak drawn out along the floor behind them. In the air (the thrust's spear): one long
+        /// spearhead between two short ones. Flat like the rest of his effects, on a new jag every 3 frames.
+        /// </summary>
+        void Shape()
+        {
+            int strike = Mathf.FloorToInt(_t / Vfx.RestrikeSeconds);
+            float Jag(int i) => Vfx.Hash(i + strike * 17, _seed);
+            float open = Mathf.Clamp01(0.4f + _t / 0.08f);
+            _ink.Begin(); _hot.Begin();
+            for (int layer = 0; layer < 3; layer++)
+            {
+                var rib = layer == 2 ? _hot : _ink;
+                Color c = layer == 0 ? Vfx.BloodBlack : layer == 1 ? Vfx.Crimson : Color.white;
+                float edge = layer == 0 ? 0.018f : 0f, share = layer == 2 ? 0.42f : 1f;
+                if (_spear)
+                {
+                    for (int i = -1; i <= 1; i++)
+                    {
+                        float length = (i == 0 ? 0.95f : 0.5f) * open * (0.85f + 0.3f * Jag(i + 1)), y = i * 0.1f;
+                        Vector2 nose = new(_dir * (i == 0 ? 0.42f : 0.12f), y), tail = nose - new Vector2(_dir * length, -y * 0.8f), mid = Vector2.Lerp(nose, tail, 0.32f);
+                        Fin(rib, tail, mid, nose, (i == 0 ? 0.075f : 0.03f) * share, edge, c);
+                    }
+                    continue;
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    float tall = (0.62f - 0.17f * i) * open * (0.75f + 0.5f * Jag(i));
+                    Vector2 foot = new(_dir * (0.16f - 0.26f * i), _low), top = foot + new Vector2(_dir * tall * (0.42f + 0.25f * Jag(i + 5)), tall);
+                    Vector2 mid = Vector2.Lerp(foot, top, 0.45f) + new Vector2(-_dir * (0.07f + 0.07f * Jag(i + 9)), 0f);
+                    Fin(rib, foot, mid, top, (0.085f - 0.018f * i) * share, edge, c);
+                }
+                Vector2 front = new(_dir * 0.3f, _low + 0.015f), back = new(-_dir * 0.95f * open, _low + 0.015f);
+                Fin(rib, back, Vector2.Lerp(back, front, 0.75f), front, 0.032f * share, edge * 0.7f, c);
+            }
+            _ink.End(); _hot.End();
+        }
+
+        // From one point over a bent middle to the other, widest in the middle.
+        static void Fin(Ribbon rib, Vector2 from, Vector2 mid, Vector2 to, float half, float edge, Color c)
+        {
+            Vector2 d = (to - from).normalized, n = new Vector2(-d.y, d.x) * (half + edge);
+            rib.Break();
+            rib.Add(from - d * edge * 1.5f, from - d * edge * 1.5f, c, c);
+            rib.Add(mid + n, mid - n, c, c);
+            rib.Add(to + d * edge * 2f, to + d * edge * 2f, c, c);
         }
     }
 }

@@ -143,11 +143,11 @@ namespace Kage
                         {
                             Vector2 ground = CharacterId == Raikon.Id && Sprites != null
                                 ? RaikonAnchors.Floor(this, blade: true) : Pos + Vector2.right * facing * 0.45f;
-                            Vfx.I?.Shockwave(ground + Vector2.up * 0.02f, 1.2f, fxMain);
+                            if (Look == null || !Look.Quake(this, ground)) Vfx.I?.Shockwave(ground + Vector2.up * 0.02f, 1.2f, fxMain);
                             GameFeel.Shake(0.18f);
                         }
                         break;
-                    case FxKind.Glint: if (Passed(e.from)) Vfx.I?.Glint(SeenWeapon(0.6f), fxCore); break;
+                    case FxKind.Glint: if (Passed(e.from) && (Look == null || !Look.Glint(this))) Vfx.I?.Glint(SeenWeapon(0.6f), fxCore); break;
                     case FxKind.SlashLine: if (Passed(e.from) && Ink == null) Vfx.I?.SlashLine(Pos + Vector2.up * 1.05f - Vector2.right * facing * 1.2f, Pos + Vector2.up * 1.05f + Vector2.right * facing * 0.6f, fxMain, fxCore); break;
                     case FxKind.ChargeDark: if (Touches(e.from, e.to)) Vfx.I?.ChargeDark(SeenWeapon(0f, rig.World(B.HandF, Vector2.zero)), fxMain, fxDark); break;
                 }

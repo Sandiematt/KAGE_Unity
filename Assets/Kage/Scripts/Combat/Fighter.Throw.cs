@@ -134,7 +134,7 @@ namespace Kage
             comboCount++;
             GameFeel.Hitstop(8);
             GameFeel.Shake(0.35f);
-            Vfx.I?.HitBurst(info.contact, Vector2.down, 1.3f, false, fxMain, fxCore, fxDark);
+            if (Look == null || !Look.Quake(this, v.Pos)) Vfx.I?.HitBurst(info.contact, Vector2.down, 1.3f, false, fxMain, fxCore, fxDark);
             CombatAudio?.Play("throw_slam", SfxKind.HitHeavy);
             PublishHit(v, info, HitResult.Hit);
             onHit?.Invoke(this, v, info, HitResult.Hit);

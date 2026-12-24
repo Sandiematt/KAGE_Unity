@@ -43,6 +43,16 @@ Rules: each tell fires 10–20 frames before the active frames it announces; a m
 has; and the ambient storm (blade static, the P3 eye trail) never uses the tell shapes. The static is short, low sparks.
 The eye trail is a thin, dim ribbon that never flares like the eye tell.
 
+**How they are drawn (SAN-210).** The frames they start on and the feints are unchanged.
+- **Steel glint** (`Vfx.SteelGlint`): four hard points of steel white in a black edge, and a short slanted streak. It rides the drawn blade's
+  point, the hand, the boot or the scabbard's mouth (`Vfx.Rider`; `RaikonAscendant.OnBlade`, `OnBody`, `OnScabbard`), and goes out on
+  the frame its blow lands (`LandsAt`: the first hit window at least 8 frames on, else the nearest one to come).
+- **Eye flash** (`Vfx.EyeFlash`): red to the ends of its points and of its long level streak, black round it. White is only the middle of
+  the eye, 0.03 m. It rides his eye, and goes out when he vanishes or is hidden on a blink. The eye in the cloud before Zenith
+  Guillotine's dive has no rider: it stays for its whole life.
+- **Aura** (`RaikonAura.Flare`, `Vfx.AuraPulse`): the line round his drawing turns white and widens to 34 mm, with a hard crimson band
+  outside it, for 13 frames after each pulse. The arcs of a pulse are crimson with a white core.
+
 Two expansion moves bend the second rule on purpose, and say so in their tell column: **Whirlwind Feint** shows a steel
 glint on a wind-up that never lands (the bait) and the eye flash on the thrust that does; **Mirage Severance**'s decoy
 dash does no damage, so it carries no tell, and the read is the eye trail (only the real Raikon keeps it). No new effect
@@ -59,14 +69,17 @@ tell's), or crimson-white body crackle (the aura's) outside its own tell.
 | matter | ash red-grey `(110, 78, 78)` | dust, floor scorch smoke |
 | accent | steel `#D8E4F0` | only on the steel tell and blocks |
 | accent | eye red `#FF1010` | only on the eye tell and the P3 eye trail |
-| air (new) | pale shear `#EEF1F6` at ≤ 70 % alpha | phase 1's blade arcs, air shear and wind blades: steel-adjacent but never a star or a glint |
+| air | pale shear `#EEF1F6`, opaque but thin, in a black edge | phase 1's kicks, needles of torn air, wind blades: steel-adjacent but never a star or a glint |
+| metal | warm `(255, 219, 179)` (`Vfx.Metal`) | sparks and embers of phase 1, steel on steel |
 
 ## Lightning signature (craft §3)
 
 A jagged polyline that does not travel. A main strike, a return stroke and an after-flicker on separate frames. The
 path is re-struck (a new jag) every 3 frames. Ground cracks and crawling arcs are the secondary motion. `Vfx.Bolt` has
 the first three built in: main f0–3, return stroke at 35–45 % of life, after-flicker at 70 %, a white core inside a
-crimson body inside a dark rim. A scorch decal and rising ash do the dissipation.
+crimson body inside a dark rim. A scorch decal and rising ash do the dissipation. Since SAN-210 the three are hard-edged and
+opaque: a stroke gets thinner as it dies and then goes out. It never fades to a grey wire. The other bosses' soft stroke is the
+overload of `Bolt` that takes a rim colour, and it is unchanged. Phase 1 has no lightning anywhere: not on the blade, on a blow or in the sky.
 
 ## Phases
 
@@ -98,13 +111,13 @@ chain at 65 / 82 / 93 / 97 % on a 10 / 6 / 3 / 2 frame beat. His health multipli
 
 **Combat look (2026-11-29).** Before this, only his abilities had his effects: every ordinary blow played the generic
 spark. Now three things put his storm on screen through the whole fight:
-- `RaikonLook` (`VFX/SubBoss/Vfx.Raikon.cs`) gives every contact and guard his own effect, grown by phase. Phase 1 has a
-  white-hot star, warm metal sparks and a crimson cut, with no lightning. Phase 2 adds a crimson fork along the blow and
-  arcs crackling round the contact and along the guard. Phase 3 adds a shock ring, an arc into the floor, and scorch and a
-  shake under heavy blows.
-- `RaikonBladeTrail` draws his blade path in layers: a blood-black sheet, a crimson sheet and a white-hot edge. From
-  phase 2 a re-struck lightning line runs beside it, thicker in phase 3, and arcs come off a fast point.
-- `VFX_Raikon_Blade_Charge` plays every 5 frames through every move of his. Phase 1 gets white static. Phase 2 gets one
+- `RaikonLook` (`VFX/SubBoss/Vfx.Raikon.cs`) gives every contact and guard his own effect, grown by phase. A contact is a
+  burst of hard shards along the blow (`Vfx.CutFlare`, 8 frames) and sparks: warm metal in phase 1, crimson after. Phase 2 adds
+  two forks of lightning on along the blow, and an arc along the guard. Phase 3 adds an arc into the floor, and scorch and a
+  shake under heavy blows. A guard throws two shards out along it (`Vfx.GuardClash`).
+- `RaikonBladeTrail` draws his blade's cut from the drawings themselves (see "Drawn to match him"). From
+  phase 2 a re-struck lightning line runs beside it, and arcs come off a fast point.
+- `VFX_Raikon_Blade_Charge` plays every 5 frames through every move of his. Phase 1 gets a metal spark now and then. Phase 2 gets one
   crimson arc on the blade, and phase 3 gets two plus a spark off the point.
 
 The steel colour stays reserved for the blockable tell, and none of this uses aura shapes.
@@ -133,7 +146,7 @@ play the next / previous ability its current phase enables, newest first, in tha
 | Move | Tell | Startup | Active | Recovery / punish | Notes |
 |---|---|---|---|---|---|
 | Raijin Arc | aura | 27 (0.45 s) raise | f27 slam + ground wave (unblockable, jumpable) | 33 (0.55 s) | |
-| Thunder Step | eye + boot static | 18 (0.3 s) | blink f18–29 (0.18 s, invulnerable, ghosts, flat along the floor) → f31 chambered push kick → f44 horizontal slash | 30 | parrying the kick cancels the slash (the parry reels him) |
+| Thunder Step | eye + boot static | 18 (0.3 s) | blink f18–29 (0.18 s, invulnerable, ghosts, flat along the floor; out of sight f20–27) → f31 chambered push kick → f44 horizontal slash | 30 | parrying the kick cancels the slash (the parry reels him) |
 | Sky-Splitter | aura | 18 (0.3 s) crouch | f18 rising uppercut (hop) + a thin vertical bolt | ~39 (0.65 s) landing | AI: reactive anti-air |
 | Static Palm | aura + palm glow | 25 (0.42 s) | f25 unblockable thrust, heavy knockback, a large posture cost | 32 | |
 | Tempest Wheel | steel | 24 (0.4 s) tell | f24 kick · f34 kick · f44–60 grounded blade sweep, forward then backhand (no body spin) | 30 | |
@@ -158,7 +171,7 @@ play the next / previous ability its current phase enables, newest first, in tha
 | Move | Tell | Startup | Active | Recovery / punish | Notes |
 |---|---|---|---|---|---|
 | Storm Kindling (→P2) | — | invulnerable | f14 zero-damage knockback shockwave · f30 sky bolt ignites the blade | to f84 | wind ramps to Moderate Gust |
-| Ascension (→P3) | — | invulnerable | f20 crimson spiral burst + zero-damage knockback | to f80 | wind ramps to Storm Gale, the red eye trail turns on |
+| Ascension (→P3) | aura f2–18 | invulnerable | f20 crimson burst + zero-damage knockback | to f80 | wind ramps to Storm Gale, the red eye trail turns on |
 | Final Overload | aura, eye | f0–48 pull + dim (invulnerable) | f48 twin waves · bolts f80, f96 · f110 full-arena unblockable thrust | kneels 90 (1.5 s) | once, at 12 % |
 
 ### Cross-phase upgrades
@@ -226,37 +239,37 @@ Frames are 60 FPS from the cue. Each has the skill's three key frames: earliest 
 
 | Effect | Purpose | Earliest readable | Body takes over | Last residue | Avoid |
 |---|---|---|---|---|---|
-| `VFX_Raikon_Sky_Bolt` | hazard strike (Heavens' Verdict, Final Overload, transition 1) | f0: a white line from the sky top to the mark, 0.4 m flash on the floor | f4: the crimson body re-strikes on a new jag; the shock ring opens on the floor; sparks spray up and out | f40: the scorch ellipse cools, ash rises | a bolt that stays white; a straight line |
+| `VFX_Raikon_Sky_Bolt` (`_Mark`) | hazard strike (Heavens' Verdict, Thunder Procession, Final Overload) | mark: a scorched plate as wide as the blow, its rim burning in full from its first frame; crimson fills it from the middle, and when it is full the bolt falls | f0: one crooked bolt, white for 3 frames, splits along the deck into tongues under a low ragged crown; chips fly; f5–7 the return stroke on a new way | f8–12 it goes out from the top down; cracks close | a star at its foot; pieces of a bolt left in the air; circles |
 | `VFX_Raikon_Floor_Spark_Line` | telegraph + strike of a delayed floor line (Kesa-Giri P2, Blink Flurry, Crimson Flash trail, **the cleave's V**) | telegraph: a dim crawling crimson crack along the floor | strike f0: a row of short bolts up from the crack; sparks; a ring at each end | f30: crack glow dies, ash | a bright telegraph that looks like the strike |
 | `VFX_Raikon_Tell_*` | the three tells | f0 | f4 | f16 | tells that read alike |
-| `VFX_Raikon_Blink_Ghost` | blink / dash afterimage | f0 a crimson-white snapshot | it fades and drifts up | f17 gone | ghosts on every frame (every 2nd only) |
-| `VFX_Raikon_Decoy` | Afterimage Feint's decoy | f0 a held white-crimson snapshot | f14 it pops: a star, a ring, sparks out | f30 ash | a decoy that fades before it pops |
+| `VFX_Raikon_Blink_Ghost` | blink / dash afterimage | f0 his outline in flat crimson (`Vfx.DashGhost`) | it goes down to blood black and narrows to a sliver | f9 gone | a red wall: never more than three at a time, 1.9 m apart, each weaker than the last. The cue still fires every 2nd frame; the ones that would crowd are not drawn |
+| `VFX_Raikon_Decoy` | Afterimage Feint's decoy | f0 his exact drawing with the red line round it (`Vfx.FeintCopy`) | f10–14 it slips sideways in rows; f14 it breaks along crooked edges, with thorns of lightning out of its chest | f28 the pieces are crimson, then black, then gone | a flat cut-out; anything that gives it away before f10, but for the eye trail it lacks |
 | `VFX_Raikon_Plant_Shock` | transition 1 shockwave | f0 a flash at the blade's foot | a wide ground ellipse and a dust roll outward | f40 dust | a full-screen white |
 | `VFX_Raikon_Blade_Ignite` | transition 1, the bolt into the tachi | the sky bolt onto the blade tip | arcs crawl down the blade for 0.8 s | the blade static stays on (phase 2 level) | — |
-| `VFX_Raikon_Spiral_Burst` | transition 2 | f0 a flash at the chest | three crimson spiral arms sweep out and erode; a ring; sparks along the arms | f45 ash ring | a symmetric starburst |
-| `VFX_Raikon_Overload_Pull` | Final Overload draw-in | f0 the screen dims (dark veil 35 %) | streaks and motes move inward to him (charges invert the time structure) | the one release flash at the twin arcs | brightening during the pull |
-| `VFX_Raikon_Iai_Slice` | Crimson Flash / Final Overload thrust (**and Tempest Cage's chords**) | a thin slice line across the path, aspect > 40:1, for 8–15 frames | the dark residue line under it | f30 | a thick bar |
-| `VFX_Raikon_Palm_Charge` | Static Palm | crimson-white glow gathering in the palm | release flash + forward shards | sparks | — |
-| `VFX_Raikon_Wheel` | Tempest Wheel blade sweep | a crackling blade circle at chest height | it re-strikes as he turns | sparks | a clean ring (draw broken arcs) |
-| **`VFX_Raikon_Draw_Arc`** (`_Reverse`) | Sheathe Cross's two draws | f0: a pale crescent opens along the draw in 3 frames, white leading edge | f4: the arc's tail erodes; two thin crimson air-shear ribbons peel off and run ahead; the second draw crosses the first into an X | f18: a few red embers drift down from the ends | a lightning arc (phase 1); a closed ring |
+| `VFX_Raikon_Spiral_Burst` | transition 2 | f0 thick tongues jump out of the drawn chest to all sides, behind him (`Vfx.StormBurst`) | f2 they break open from the middle; from f8 four bolts fall one after the other, the near ones first, behind him | burst gone at f7, the last bolt at f32 | arms that stand still (they read as legs); white out to the points; anything across his outline |
+| `VFX_Raikon_Overload_Pull` (`_Dim`, `_Release`) | Final Overload: gather, one great strike, then the rest | f0 the screen dims (dark veil 35 %); hard needles bend in towards him, most from his foe's side, and stop short of his outline (`Vfx.StormPull`) | f48 the needles go out; one great bolt lands on the point he drives into the deck | from f59 five lesser bolts walk out to both sides, behind both fighters | brightening during the pull; two leading shapes at once |
+| `VFX_Raikon_Iai_Slice` | Crimson Flash / Final Overload thrust (**and Tempest Cage's chords**) | a thin slice line across the path up to his guard, aspect > 40:1 | it is eaten from where he started | f11 gone | a thick bar; a line through his own body |
+| `VFX_Raikon_Palm_Charge` (`_Release`) | Static Palm | arcs and sparks gathering in the palm | release: a cone of hard shards, a bow of force and three forks out of the palm | all of it gone together by f9; sparks | a level streak (the eye tell's); a crescent left behind |
+| `VFX_Raikon_Wheel` | Tempest Wheel blade sweep (and Ascendant Rush's air cut) | one crescent of light in front of him at the height of his grip, its other half passing behind him | it sweeps on with the blade; the second turn runs the other way, with the backhand; the third cue only sheds sparks | f5 gone, before the next turn | a ring that stays round his waist; two turns at once |
+| **`VFX_Raikon_Draw_Arc`** (`_Reverse`) | Sheathe Cross's two draws | f0: the blade's own cut, and two needles of torn air beside it | reverse: a short X, steel white in a thin crimson body, where the two cuts met ahead of him | f11 gone; warm embers | a lightning arc (phase 1); any line across his own body |
 | **`VFX_Raikon_Backstep_Dust`** | the backstep's kick | f0 a dust kick off the front foot | dust rolls forward (the way he left) | f30 | — |
-| **`VFX_Raikon_Static_Cross`** (`_Mark`, `_Snap`) | Sheathe Cross P2 | mark f0: the X stays drawn, dim crimson, re-struck every 4 frames | its flicker and crawling arcs rise to the snap at 0.4 s | snap: a white pop, short arcs out along the four arms, a small ring; f20 ash | a mark as bright as the snap |
-| **`VFX_Raikon_Air_Cone`** | the shove's compressed air | f0 pale lines converge on the hilt | they burst forward in a cone and a squashed ring opens at the mouth | f12 gone | a white star (the steel tell's shape) |
-| **`VFX_Raikon_Ring_Spark`** | the shove's contact (only when it connected) | f0 a steel-white ring and warm metal sparks fanned back | sparks droop under gravity | f20 | — |
-| **`VFX_Raikon_Wind_Split`** | the cleave | f0 a tall white-cored vertical line along the drop | the air parts: two pale lines bow outward from it; dust blows sideways; deeper floor cracks | f30 cracks cool | lightning in phase 1 (the cracks glow ember, no bolts) |
-| **`VFX_Raikon_Feint_Smear`** | Whirlwind Feint's cancelled swing | f0 a wide broken half-arc in pale shear | it erodes from both ends; red embers peel off it and drift back | f24 embers only | a full arc that reads as a hit |
+| **`VFX_Raikon_Static_Cross`** (`_Mark`, `_Snap`) | Sheathe Cross P2 | mark f0: in front of both fighters a cross of crimson cracks on the deck, as wide as the hit area (1.2 m), and a thread of lightning climbing at each end of it; the dim X in the air stands behind them | all of it re-struck every 4 frames; the threads climb from knee to chest height by the snap at 0.4 s | snap, in front of both: eight thin split tongues along the four arms, the upper ones short, gone in 6 frames; pieces of a ring on the deck; embers | a mark as bright as the snap; tongues over a face |
+| **`VFX_Raikon_Air_Cone`** | the shove's compressed air | f0 needles of air close on the hilt | they shoot forward in a narrow cone behind one bow of force | f12 gone | a white star (the steel tell's shape) |
+| **`VFX_Raikon_Ring_Spark`** | the shove's contact (only when it connected) | f0 two hard shards along the guard and warm metal sparks fanned back | sparks droop under gravity | f20 | a ring |
+| **`VFX_Raikon_Wind_Split`** | the cleave and Kabuto-Wari | f0 three short needles of air torn off beside the falling edge | as the edge lands the deck splits: one crooked fissure ahead of him with two short branches, chips thrown up, flat dust both ways | f33 the fissure closes | lightning in phase 1; a vertical line over an arc on the deck (it read as an anchor) |
+| **`VFX_Raikon_Feint_Smear`** | Whirlwind Feint's cancelled swing | f0 three hair-thin needles of air at the point behind him | they run on a little and stop behind his back | f10; embers | anything in front of him that reads as a hit |
 | **`VFX_Raikon_Skid`** | the sidestep | f0 dirt thrown low, sideways | a dark skid streak on the floor | f40 the streak fades | — |
-| **`VFX_Raikon_Needle_Flash`** | Whirlwind Feint's thrust | f0 a very thin needle line (> 40:1) shoots forward in 2 frames, white core | it holds 4 frames, thins, crimson body | f14 gone | a thick bar; a horizontal lens streak at the eye height (the eye tell's) |
-| **`VFX_Raikon_Rooster_Tail`** | Fulmination Drag's drag (every 2 frames) | sparks thrown back and up off the dragged tip | a glowing crimson gouge on the floor behind the tip, its dark residue under it; a micro-bolt hops off it every third step | the gouge cools to blood black over 1.1 s | sparks at constant speed |
-| **`VFX_Raikon_Needle_Fan`** | the flick | f0 a star at the tip | seven jagged lightning needles fan upward over 3 frames | f20 sparks fall | a symmetric fan (biased forward) |
+| **`VFX_Raikon_Needle_Flash`** | every thrust: Whirlwind Feint's, Thunderlight Thrust's, and the ordinary `tachi.thrust` (no cue of its own: `PlayCloseCut` draws it) | f0 a spearhead of light, whole on the frame that hits, from the guard along the blade and on past its point | its root runs after its point; two needles of air beside it | f9 gone | a horizontal lens streak at the eye height (the eye tell's) |
+| **`VFX_Raikon_Rooster_Tail`** | Fulmination Drag's drag (every 2 frames) | hard shards and sparks kicked back off the drawn point | the first step starts the gouge (`Vfx.DragGouge`), which then follows the drawn point on every frame: white-hot in the last hand's breadth, crimson behind, black edges; a micro-bolt every third step | each place of the gouge is gone after 0.8 s | a gouge that ends behind the point; a dash line at his back as well |
+| **`VFX_Raikon_Needle_Fan`** | the flick | f0 shards off the point along the cut | seven jagged lightning needles fan upward over 3 frames | f20 sparks fall | a symmetric fan (biased forward) |
 | **`VFX_Raikon_Gouge_Pillar`** (`_Mark`) | Fulmination Drag P3 | mark: the gouge segment glows and crawls | strike f0: a lightning pillar rises from the floor (a light column and a bolt upward), sparks up | f40 scorch, ash | a bolt from the sky (these rise) |
-| **`VFX_Raikon_Anchor_Blade`** | Arc Anchor's thrown tachi and tether | f0 the blade leaves his hand spinning inside a crimson-white buzzsaw halo | a flickering static tether joins his hand to it; on landing: impact sparks, the blade planted and humming | the tether snaps at the blink (ghosts streak along it) or at the recall | a tether bright enough to read as a strike |
-| **`VFX_Raikon_Radial_Slash`** | Arc Anchor's extraction | f0 a ring of broken crimson slash arcs round him | it re-strikes once as it widens; sparks out | f24 | a clean ring |
-| **`VFX_Raikon_Vacuum_Blade`** / **`_Low_Crescent`** / **`_X_Crescent`** | Gale Sever's projectiles | f0 a translucent pale crescent (vertical, low, or crossed) | crimson static crawls on its rim, re-struck every 3 frames; a dust wake skims the floor under it; faint wind streaks at the screen's edges | it dissolves where it ends | an opaque white blade |
+| **`VFX_Raikon_Anchor_Blade`** | Arc Anchor's thrown tachi and tether | f0 the blade leaves his hand spinning, a hooked blade of light on the circle each of its ends cuts | a flickering static tether joins his hand to it; on landing: shards off the deck, dust, the blade planted and humming | the tether snaps at the blink (up to three ghosts along it) or at the recall | a tether bright enough to read as a strike |
+| **`VFX_Raikon_Radial_Slash`** | Arc Anchor's extraction | f0 the blade's own cut round him and one crescent at his waist | pieces of a ring run out over the deck; dust; sparks out | f16 | a clean ring; lines across his body |
+| **`VFX_Raikon_Vacuum_Blade`** / **`_Low_Crescent`** / **`_X_Crescent`** | Gale Sever's projectiles | f0 a thin blade of air (vertical, low, or crossed), pointed at both ends, white along its leading edge, black behind | crimson static jumps ahead of it, re-struck every 3 frames; flat dust under it; faint wind streaks at the screen's edges | it breaks into a few pale shards where it ends | a wide white shape |
 | **`VFX_Raikon_Static_Residue`** | the X-crescent's floor residue | f0 crimson embers ignite along the floor | small arcs crawl on it for 1.2 s | it cools to blood black | a strip so bright it reads as a strike |
-| **`VFX_Raikon_Cage`** | Tempest Cage's spears and perimeter | f16: four small storm clouds gather over the four spear points | f30: four spears fall out of them and stand, re-struck; buzzing arcs run round the ring between them | f64 the spears shatter into spark shrapnel as the second chord passes | spears that only scale and fade |
-| **`VFX_Raikon_Zenith_*`** (column, ring, meteor, discharge) | Zenith Guillotine | f14: a column of ghosts up into the storm | a crackling ring widens under Kage, a cloud over it; f34–38 a white-hot meteor streak down onto the lock | Slam Thunder at f38; the discharge ring expands with the waves at f52 | a ring that keeps following after the lock |
-| **`VFX_Raikon_Mirage_*`** (split, decoy, burst) | Mirage Severance | f16: a double-exposure split: two offset silhouettes with a static seam between them | the decoy holds, dashes in at f26 and dissolves into red ash; the slash line holds razor-thin | f51: it pops into a star burst and a micro-bolt falls on it | a decoy with an eye trail |
+| **`VFX_Raikon_Cage`** | Tempest Cage's spears and perimeter | f16: a cloud gathers over each side of the ring | f30: four spears fall whole in 3 frames and stand, a blade's head in the deck; crooked rungs lace the two of a side into a gate, rails run along the deck; the far side and a row of thin bars stand behind the fighters, the near side in front | f64 every bar breaks into five pieces that tumble away in 17 frames. It breaks at once if he falls or his phase changes | a ring on the floor alone; anything that hides Kage in the middle |
+| **`VFX_Raikon_Zenith_*`** (column, ring, meteor, discharge) | Zenith Guillotine | f14: one straight cut of light up into the storm, two outlines in it, gone in 8 frames | the bolts' burning mark, wider, follows Kage and locks at f30, a cloud over it; from f34 white heat along the falling sword and two needles of air over him, until he lands (`Vfx.Meteor`) | Slam Thunder at f38; at f52 a comb of lightning runs out both ways along the deck (`Vfx.DeckSurge`) | a streak wider than the sword; anything left in the air once he has passed |
+| **`VFX_Raikon_Mirage_*`** (split, mark, burst) | Mirage Severance | f16: a copy of his exact drawing steps out of him, 0.42 m towards Kage (`Vfx.MirageCopy`) | it waits with him, runs in at f26 and breaks into pieces and red ash; f36 the cut hangs hair-thin, thorns creeping out of it (`Vfx.HeldCut`) | f51: the cut opens: one broad wound, its lips part, splinters along its whole length (`Vfx.OpenCut`) | a decoy with an eye trail; a star |
 
 Screen feedback (craft §1.5) rides the hits' own `hitstop` and `shake`. Only the finisher (Final Overload's thrust)
 gets a flash frame. The dim veil is not an impact frame. None of the expansion's effects adds a flash frame.
@@ -271,19 +284,19 @@ the `_Flash` property block) and **ThunderCloud** (the gathered storm cloud). Fr
 
 | Effect | Layers | Active frames | Audio-visual tell cue |
 |---|---|---|---|
-| **Static Cross** (Sheathe Cross P2) | mark: AddHDR 1.6 X ribbon (crimson, alpha 0.25 → 0.6) + crawling `Arc`s every 4 frames (AddHDR 2.4 body, 3.2 core, Alpha blood-black rim) · snap: `Star` 0.6, six short arcs along the arms, a small ring, sparks | mark f35–59 (0.4 s) · snap f59–63 | it rides the two steel glints of the draws; the snap plays `Slash` |
-| **Spark Rooster-Tail** (Fulmination Drag) | sparks (white / crimson, eased: thrown back at 3–7 m/s, gravity) + AddHDR 1.8 gouge segment (crimson, life 0.7 s) over an Alpha blood-black residue (life 1.1 s) + a micro-`Arc` every third step | every 2nd frame f18–34 | the aura pulses f4–34 announce the flick; the drag plays `SwordWhoosh` once at f18 |
-| **Static Tether** (Arc Anchor) | a long re-struck `Bolt`-style ribbon from his far hand to the blade: AddHDR 2.0 crimson body at 35–60 % flicker, no white core (never a strike's value), Alpha rim · the buzzsaw halo: AddHDR 2.4 broken arcs spinning round the blade + a steel blade line | f22 (throw) to f50 (blink) or the recall | the steel glint at f6 tells the throw; the aura f34–46 tells the extraction; the throw plays `Crescent`, the blink `Whoosh` |
-| **Lightning Spears** (Tempest Cage) | four `ThunderCloud.Gather` pinpoints (f16–30) · each spear: a sky `Bolt` out of its cloud at f30, then a held AddHDR 2.6 jagged spear re-struck every 3 frames over an Alpha rim · perimeter: `Crackle` on the ring ellipse (rx 1.9, ry 0.2) every 4 frames · finish: sparks shrapnel and `Star` per spear | clouds f16–30 · spears f30–64 · shatter f64 | aura ×2 (f14, f42); the spears' fall plays `HitHeavy` once, the shatter `Clang` |
-| **Meteor Streak** (Zenith Guillotine) | a tapered AddHDR 3.0 white-hot streak out of the cloud over the lock down to the floor + AddHDR 2.4 crimson body + Alpha rim (×2.2); a pointed white head shedding sparks; the tail catches up | f34–38 (to f44 fade) | the eye in the cloud at f24 tells the crash; the landing plays `Thud` with `VFX_Raikon_Slam_Thunder` |
-| **Mirage Split** (Mirage Severance) | two Snapshot ghosts offset ±0.25 m (one hot white, one crimson) + a vertical static seam (`Arc`, no white core) + a thin horizontal shear streak · the decoy: a held Snapshot that slides in f26–36 then breaks into embers and Alpha ash puffs | split f16–22 · decoy f16–36 · ash to f60 | eye ×2 (f10, f20, flickering); the real keeps the dim eye trail, the decoy has none; the dash plays `Whoosh` |
-| Draw arcs + air shear (Sheathe Cross) | AddHDR 1.6 pale crescent + AddHDR 2.6 white edge + Alpha blood-black underlay; two AddHDR 1.8 crimson shear ribbons; embers | f24–40 and f35–51 | steel f12 (scabbard mouth) and f22 (hilt); each draw plays `SwordWhoosh` |
-| Air cone, ring spark, wind-split (Tsuba Press) | AddHDR 1.6 pale cone lines + a squashed ring · steel ring + warm metal sparks · AddHDR 2.6 white line, pale parting lines, dust, extra `GroundCracks` | f14–26 · cleave f0–20 · f29–60 | steel f3 (hilt), the cleave's steel at its f12; the ring spark plays `Clang` |
-| Feint smear, skid, needle flash (Whirlwind Feint) | AddHDR 1.4 broken half-arc + embers · dust + an Alpha skid streak · AddHDR 2.8 needle line + a 3-point tip spark | f15–39 · f15–55 · f29–43 | steel f2 (bait), eye f15; the thrust plays `Slash` |
-| Needle fan, gouge pillars (Fulmination Drag) | seven thin `Bolt`s fanned upward, `Star` · per pillar: `LightPillar` + an upward `Bolt` + `Scorch` | f40–60 · f43 / f49 / f55 | aura pulses; the pillars ride their own glowing gouge marks |
-| Radial slash (Arc Anchor) | `WheelArcs` 1.3 m + two crossing `SlashLine`s + ring + sparks | f52–70 | aura f34–46 |
-| Vacuum blade, low crescent, X-crescent, residue (Gale Sever) | Alpha pale translucent crescent + AddHDR 2.2 crimson rim arcs re-struck every 3 frames + dust wake; screen-edge streaks (AddHDR 1.4, 0.25 s) · residue: AddHDR 1.6 ember strip + crawling arcs, Alpha cool-down | f20–60 · f38–84 · f54–100 · residue f54–126 | eye f4 / f24 (/ f40 in P3); each crescent plays `Crescent` |
-| Zenith column, ring, discharge | ghosts rising into the storm + a thin AddHDR streak to the cloud base · a following crackle ring (rings + `Crackle`, widening) that locks at f30 · a floor ring expanding to 4 m with the waves | f14–20 · f14–38 · f52–80 | eye f4 and in the cloud f24; aura f40 / f46 |
+| **Static Cross** (Sheathe Cross P2) | mark: cracks and threads in Alpha over the fighters' feet (`Vfx.Order` − 8), the X and its arcs behind both fighters (order 700) · snap: `Burst` of eight shards and four thin `Bolt`s (`Vfx.Order` + 58), `BrokenRing`, sparks | mark f35–59 (0.4 s) · snap f59–63 | it rides the two steel glints of the draws; the snap plays `Slash` |
+| **Spark Rooster-Tail** (Fulmination Drag) | a `Burst` of three shards + a micro-`Arc` every third step · one `DragGouge` for the whole drag: Alpha blood-black edge and crimson body, AddHDR 2.6 heat at the point, three sparks a frame | shards every 2nd frame f18–34 · gouge f18–35, cooled 0.8 s later | the aura pulses f4–34 announce the flick; the drag plays `SwordWhoosh` once at f18 |
+| **Static Tether** (Arc Anchor) | a long re-struck `Bolt`-style ribbon from his far hand to the blade: AddHDR 2.0 crimson body at 35–60 % flicker, no white core (never a strike's value), Alpha rim · the halo: two hooked AddHDR 2.4 blades on the circles the point and the pommel cut | f22 (throw) to f50 (blink) or the recall | the steel glint at f6 tells the throw; the aura f34–46 tells the extraction; the throw plays `Crescent`, the blink `Whoosh` |
+| **Lightning Spears** (Tempest Cage) | two `ThunderCloud`s · one `Stroke` down each side at f30 · `Vfx.Cage`: front half Alpha + AddHDR 2.8 with the bolts (`Vfx.StrokeOrder`), back half Alpha at order 700 · the chords: an `AirCut` each, 8 frames · break: the same meshes in pieces, sparks | clouds f16–30 · spears f30–64 · break f64–81 | aura ×2 (f14, f42); the spears' fall plays `HitHeavy` once, the shatter `Clang` |
+| **Meteor Streak** (Zenith Guillotine) | `Vfx.Meteor`: one kite along the drawn sword from its point past the guard, 14 cm wide, and two thin needles of air; Alpha + AddHDR 2.8 at order 700, behind him | f34 until he lands (at most f50) | the eye in the cloud at f24 tells the crash; the landing plays `Thud` with `VFX_Raikon_Slam_Thunder` |
+| **Mirage Split** (Mirage Severance) | `Vfx.StandIn`: his drawing cut into 120 pieces with crooked edges, whole until it breaks, and one mesh of eight shifted copies for the red line: two draw calls, nothing allocated after it is made | copy f16–36 · pieces f36–50 | eye ×2 (f10, f20, flickering); the real keeps the dim eye trail, the decoy has none; the dash plays `Whoosh` |
+| Draws (Sheathe Cross) | the blade's cut (`RaikonBladeTrail`) + `ShearLine` ×2 + embers · `CrossCut`: two `AirCut`s, the second 2 frames after the first | f24–33 and f35–46 | steel f12 (scabbard mouth) and f22 (hilt); each draw plays `SwordWhoosh` |
+| Air cone, ring spark, wind-split (Tsuba Press) | Alpha needles + `ForceBow` · `GuardClash` + warm metal sparks · `ShearLine` ×3, then `DeckSplit` and `CelDust` on the landing | f14–26 · cleave f0–20 · f29–64 | steel f3 (hilt), the cleave's steel at its f12; the ring spark plays `Clang` |
+| Feint smear, skid, needle flash (Whirlwind Feint) | `ShearLine` ×3 behind him + embers · `CelDust` + an Alpha skid streak · Alpha spearhead, AddHDR 2.6 core, `ShearLine` ×2 | f15–25 · f15–55 · f29–38 | steel f2 (bait), eye f15; the thrust plays `Slash` |
+| Needle fan, gouge pillars (Fulmination Drag) | seven thin `Bolt`s fanned upward, `CutFlare` · per pillar: `LightPillar` + an upward `Bolt` + `Scorch` | f40–60 · f43 / f49 / f55 | aura pulses; the pillars ride their own glowing gouge marks |
+| Radial slash (Arc Anchor) | `WheelArcs` 1.35 m (10 frames) + `BrokenRing` + `CelDust` + sparks | f52–68 | aura f34–46 |
+| Vacuum blade, low crescent, X-crescent, residue (Gale Sever) | Alpha black edge and pale blade, AddHDR 2.4 leading edge, Alpha crimson static re-struck every 3 frames + `CelDust`; screen-edge streaks (AddHDR 1.4, 0.25 s) · residue: AddHDR 1.6 ember strip + crawling arcs, Alpha cool-down | f20–60 · f38–84 · f54–100 · residue f54–126 | eye f4 / f24 (/ f40 in P3); each crescent plays `Crescent` |
+| Zenith column, ring, discharge | `AirCut` + `FlatGhost` ×2 + `CelDust` · `Vfx.BoltMark`, 0.55 to 1.15 m to each side · `DeckSurge` 4.2 m | f14–23 · f14–38 · f52–72 | eye f4 and in the cloud f24; aura f40 / f46 |
 
 ## Thunder pass (2026-11-24)
 
@@ -298,7 +311,7 @@ procedural `Vfx`, no Effekseer runtime.
 |---|---|---|
 | Standing red aura | `RaikonAura` (Boss/) | always on, round the whole body; says "boss" at a glance |
 | Storm cloud | `ThunderCloud` (VFX/) | the anticipation of every bolt from above: it gathers, then the bolt falls out of its base |
-| Thunder strike | `Vfx.ThunderStrike` (Vfx.Thunder.cs) | a sky bolt with a light column, a branch, a re-strike, running ground cracks and the backdrop lit |
+| Thunder strike | `Vfx.ThunderStrike` (Vfx.Thunder.cs) | a sky bolt, its splash along the deck, cracks, and the backdrop lit |
 | Backdrop storm | `RaikonSkyStorm` (Boss/) | a storm bank across the sky, sheet lightning, far bolts behind the city, near strikes on the roofs |
 | Thunder on his moves | `RaikonStorm.Surge` | lightning along the blade (and the swept path behind its tip) through every active window, down the striking limb, a streak behind every dash |
 | Thunder on his blows | `Vfx.ThunderImpact`, `RaikonStorm.OnEvent` | arcs out of each landed blow; from phase 3 a heavy blow calls a bolt down from a cloud onto the one he hit |
@@ -313,12 +326,12 @@ reads the same in phase 3.
 
 | | Phase 1 | Phase 2 | Phase 3 | Final Overload |
 |---|---|---|---|---|
-| Aura | smoulders: a rim, a glow, small tongues | burns: adds a halo, dark arcs over the body | blazes: tall tongues with a white-hot root | hotter still |
-| Blade in a window | a thin arc every other frame | an arc every frame, sparks, the swept bolt | two arcs every frame, a thicker swept bolt | as phase 3 |
-| Landed blow | 2 arcs, a star | adds a ring | adds a crackle; heavy blows call a bolt | as phase 3 |
-| Slam | cracks only | cracks and 2 bolts | cracks, 4 bolts, a ring | 6 bolts |
-| Sky strike | (none in phase 1) | adds a branch | adds a re-strike | more forks |
-| Backdrop | a distant storm, a flash every 3.5–7 s | rolls in, 1.8–3.6 s, crawlers | breaks over the roofs, 0.8–1.9 s, near strikes | 0.45–1.1 s |
+| Aura | smoulders: a 14 mm line, a faint glow, small tongues | burns: a 19 mm line, dark arcs over the body | blazes: 23 mm, tall tongues with a white-hot root | hotter still, 26 mm |
+| Blade in a window | its cut and metal sparks, no arc | an arc every other frame, sparks | as phase 2, thicker | as phase 3 |
+| Landed blow | shards and metal sparks, no arc | adds forks along the blow | a third fork; a heavy blow that ends a move calls a bolt | as phase 3 |
+| Slam | cracks only | cracks, 2 thorns ahead of him and 1 behind | 3 ahead, 1 behind | 4 ahead, 1 behind |
+| Sky strike | (none in phase 1) | a bolt with 3 forks | 4 forks, more tongues, longer cracks | 5 forks |
+| Backdrop | the dark bank alone, no flash and no bolt | rolls in, 1.8–3.6 s, crawlers | breaks over the roofs, 0.8–1.9 s, near strikes | 0.45–1.1 s |
 | Strings | followed 45 %, 14-frame beat | 70 %, 9 frames | 85 %, 5 frames | 92 %, 3 frames |
 
 ### Effect briefs
@@ -327,12 +340,12 @@ Frames are 60 FPS from the cue. Each has the skill's three key frames.
 
 | Effect | Purpose | Earliest readable | Body takes over | Last residue | Avoid |
 |---|---|---|---|---|---|
-| Red aura (`RaikonAura`) | boss presence, all fight | — (always on) | a red silhouette rim that hugs every pose, a heat-glow that sways up, tongues licking off the outline | embers rising off him, a red glow on the floor | a solid red blob over his body (it draws behind him); white arcs (the tell's) |
+| Red aura (`RaikonAura`) | boss presence, all fight | — (always on) | a crimson line of one width all round his drawing, a faint glow outside it, flat flame tongues off the outline | embers rising off him, a red glow on the floor | a line thicker at his hat than at his feet, or under his boots; a solid red blob over his body (it draws behind him); white arcs (the tell's) |
 | Aura flare (on `VFX_Raikon_Tell_Aura`) | makes the unblockable tell louder | f0: the rim turns white-hot | f4: tongues burst taller and faster | f13: back to red | a flare on blockable moves |
-| Storm cloud (`ThunderCloud`) | the anticipation of a bolt from above | f0: puffs drift in from wide, faint | f(gather)·0.5: a lumpy dark band near the top of the view, lit red from below, flickering inside, arcs crawling between puffs | after the strike: the puffs swell, drift apart and thin over 0.9 s | a cloud so bright it reads as the strike; a clean oval |
-| Thunder strike (`Vfx.ThunderStrike`) | the strike out of the cloud | f0: the white core line from the cloud base, a light column, a star on the floor | f3: the branch lands beside it; cracks run out; rings open; sparks spray up | f40: the scorch cools, ash rises, cracks fade to blood-black | a straight line; a bolt that starts off-screen with no cloud |
-| Slam thunder | a slam that hits like thunder | f0: a star at the blade's foot; cracks white-hot | f4: cracks crimson; bolts erupt ahead of him | f30: the cracks' residue | a symmetric burst (the bolts go mostly forward) |
-| Backdrop storm | a thunderstorm behind the fight | — | the bank churning; a far bolt forking behind the city, which stands black against it | the bank's glow dying | bolts in front of the fighters; flashing the fighters themselves |
+| Storm cloud (`ThunderCloud`) | the anticipation of a bolt from above | f0: flat dark streaks run in from both sides | f(gather)·0.5: five of them lie over each other just inside the top of the view, pointed at both ends like the painted clouds; crimson stands in the underside and grows, a vein of lightning shows inside | on the strike the underside flares white at the bolt's root; then the streaks draw out to lines, one after the other, over 0.9 s | a round light inside it (it read as a moon); a soft puff; a dome |
+| Thunder strike (`Vfx.ThunderStrike`) | the strike out of the cloud | f0: the whole bolt, white, and the white splash at its foot | f3: a dip; f5: the return stroke on a new way; the splash is crimson tongues along the deck | f8–12: out from the top down; f16 the tongues are eaten; the cracks close | a star; a straight line; a second bolt beside the first; pieces that hang |
+| Slam thunder | a slam that hits like thunder | f0: shards and white-hot cracks at the blade's foot | f1–4: crooked thorns tear out of the cracks ahead of him, leaning the way he faces | f14 gone; the cracks close | upright poles of lightning; a symmetric burst |
+| Backdrop storm (`RaikonSkyStorm`) | a thunderstorm behind the fight | — | two flat ragged layers hang from the top of the view and part over the moon; a flash stands behind the near one, so it hangs black against the lit far one; a pale far bolt forks behind the city | the light sinks back to the edge | soft lit ovals; bolts in front of the fighters; flashing the fighters themselves |
 
 Value layering throughout: a white core (bolt cores, crack heads, tongue roots in phase 3), the crimson or aura-red body,
 and a dark side (blood-black bolt rims, tongue rims and crack residue; the cloud's dark backing). The persistent aura's arcs
@@ -367,34 +380,29 @@ own effects only.
 
 | Effect | Purpose | Earliest readable | Body takes over | Last residue | Avoid |
 |---|---|---|---|---|---|
-| `VFX_Raikon_Close_Cut` (blade windows) | frequent directional slash, every close cut | f0: the crescent is already open along the swing that led in (the last 6 frames of the blade's path), with a white-hot leading edge | while the window runs it rides the real blade (45 % → 112 % of its length), thick at the head like a comet, dense crimson at the rim and feathered toward the hand; at the window's end it holds 4 frames and its head draws to a point | f4–14 it erodes from the tail and cools to dark crimson; the blood-black underlay lasts 6 frames longer; embers drift | a sticker crescent in front of the camera; covering Kage; a white blob |
-| `VFX_Raikon_Close_Kick` (foot, shin, knee windows) | frequent kick | f0: a thin white edge on the toe's track, the lead-in swing already drawn | a pale air crescent (≤ 70 % alpha) follows the shin's sweep (a straight push kick draws a streak along its path instead); the toe throws a squashed pressure front at the end; a low kick kicks up ash dust | dust settles; the band erodes like the cut's | the cut's crimson body (the kick must read as air) |
-| `VFX_Raikon_Close_Ram` (hilt, fist, palm, elbow) | frequent blunt strike | f0: a 4-frame six-point white flash on the striking point | a squashed crimson pressure front opens ahead of the blow, with a faster white one inside it and a blood-black backing behind it; five blunt wedges punch out in a ±22° cone; sparks fan along the blow | a blood-black puff drifts back; embers | a four-point star (the steel tell's); a full ring |
+| `VFX_Raikon_Close_Cut` (blade windows) | frequent directional slash, every close cut | f0: his drawn blade's own cut (`RaikonBladeTrail`), whole on the frame that hits; this cue adds what it sheds | sparks off the edge every other frame, from phase 2 with an arc | sparks snap on past the point when the window ends | a second crescent beside the blade's own |
+| `VFX_Raikon_Close_Kick` (foot, shin, knee windows) | frequent kick | f0: a short sharp streak on the drawn boot's own path, the lead-in already in it | it follows the boot, at most 0.95 m long: pale air in phase 1, crimson after; a low kick kicks up flat dust | each place on it is gone 7 frames after the boot passed | a grey shape left standing when the leg is back |
+| `VFX_Raikon_Close_Ram` (hilt, fist, palm, elbow) | frequent blunt strike | f0: five hard shards punch out of the striking point in a ±30° cone | one bow of force runs ahead of them; sparks go along the blow | f8 gone | a four-point star (the steel tell's); a full ring |
 
 Phase ramp (`RaikonAscendant.PhaseOf`; Final Overload draws as phase 3):
 
 | | Phase 1 | Phase 2 | Phase 3 |
 |---|---|---|---|
-| Cut | crimson crescent, white edge, pale cut-air ticks, warm metal embers, a thin white static tick on the rim every other step | plus a crimson arc running the rim every step and a jagged rim line re-struck every 3 frames; an arc snaps on past the point | plus a thicker rim line, a forked bolt on along the swing, a shock ring at the point and an arc into the floor |
-| Kick | pale air crescent, toe pressure front, dust | plus boot static crawling the shin | plus an arc into the floor under a low kick |
-| Ram | pressure fronts, wedges, warm metal sparks | plus two arcs forking ahead, crimson sparks | plus a bolt along the blow and a shock ring |
+| Cut | the blade's cut, mostly white edge; metal sparks | plus lightning beside the edge and crimson arcs off it | plus a forked bolt on along the swing and an arc into the floor |
+| Kick | pale streak, dust | crimson streak, plus boot static | plus an arc into the floor under a low kick |
+| Ram | pale shards and bow, warm metal sparks | crimson, plus two arcs forking ahead | plus a bolt along the blow |
 
-Palette roles: core is white / hot pink-white (the leading edge and the contact flash, 2–5 frames). Body is storm crimson
-(the cut, the ram's front) or pale shear at no more than 70 % (the kick's air). Dark is blood black, alpha-blended (the
-underlay, the backing, the residue puff). Matter is warm metal sparks and embers (phase 1) and ash dust (the kick). Nothing
-uses the steel colour, a four-point star, a horizontal lens streak or crackle round his body, so the three tells stay
-unmixed.
+Palette roles: core is white, body is storm crimson or, in phase 1, pale shear, dark is a blood-black outline. Matter is warm metal
+sparks (phase 1) and flat ash dust. Nothing uses the steel colour, a four-point star, a horizontal lens streak or crackle round his
+body, so the three tells stay unmixed.
 
-Geometry: each sample's band runs across the tip's own track, not along the blade. On a swing that runs from the rim in toward the
-hand; on a thrust it is a streak centred on the track. A fast swing is filled in 8° polar steps round the hand, so the rim
-stays an arc. The 6 frames of swing before the window come from the move's posed path (`Fighter.TryPastStrikeSegment`),
-walking back until the part stops or turns back: an eased blow such as Kesa-Giri's has done about 80 % of its arc before
-its first active frame, and a push kick nearly all of its travel.
+Geometry: the cut and the kick are a `CutPath` each (see "Drawn to match him"). A leg's window follows the drawn boot
+(`RaikonAnchors.Boot`), not the drawing's contact point: that one is the sword's point again as soon as the kick is over, and
+it drew half a circle round him. The frames before the window come from the drawings too, walking back until the part stops
+or turns back.
 
-Layers: the cut and kick are one live `CloseCrescentFx` each. It has four ribbons: an Alpha blood-black underlay (Order +16),
-an AddHDR 2.2 body (2.0 for the kick, +22), an AddHDR 3.2 edge (+24) and an AddHDR 2.8 rim line (+26). It samples
-`Fighter.TryLiveStrikeSegment` each frame while its window runs; it stops after 0.4 s, 2.6 m of path or 96 samples.
-The ram is `PressureArc` ×3 (one Alpha backing, two AddHDR fronts) plus `Shards`, sparks, embers and a puff. It runs on
+Layers: one live `CloseCrescentFx` with two ribbons, Alpha (Order +22) and AddHDR 2.6 (+24). It stops after 0.4 s or 2.6 m of
+path. For a drawn blade it draws no shape, because the blade leaves its own cut. The ram is a `Burst` and a `ForceBow`. All of it runs on
 fight time, so it freezes with the fighters in hit-stop, like the trail. It adds no sound: the strike-onset swing
 (`boss_raikon_swing`) already plays on the same frame.
 
@@ -443,8 +451,110 @@ Against a Kage who never attacks, guards or jumps, the worst case, the test figh
 phase 2's 16 in 31 s and phase 3's 23 in 56 s. A phase with `showWholeKit` off behaves as before: the reactions stay
 reactions.
 
+## Drawn to match him (SAN-210, 2026-12-24)
+
+His sprites are flat, sharp and cel-shaded with a strong ink line. The old effects beside them were soft, grey and detached. This
+pass redrew phases 1 and 2, the pieces every phase shares and his ordinary attacks. Cues, frames, hit areas, damage, shakes and
+sounds did not change.
+
+**The rules of the style**
+- Three flat values with hard edges: a white-hot core, a crimson body, a blood-black outline. Phase 1's body may be pale shear,
+  warm metal or ash.
+- A shape gets narrower as it dies, splits, or is eaten from its tail. It does not fade to grey glass.
+- Everything takes its place from the drawing on show (`RaikonAnchors`), and rides it for as long as it belongs to him.
+- Short: contacts 8 frames, cuts 9 frames behind the blade, kicks 7, ghosts 9.
+
+**The blade's cut** (`CutPath`, `RaikonBladeTrail`; `VFX/SubBoss/Vfx.RaikonCut.cs`, `Vfx.Raikon.cs`)
+- It goes through every drawing of the swing: up to five from before the trail window, and any a slow screen skipped. Between two
+  drawings the blade turns round the grip, then the whole path is rounded, so it has no corners. A level cut bows towards the viewer.
+- It is 0.15 / 0.2 / 0.25 m wide by phase. In phase 1 most of it is white edge.
+- Each place ages from the moment the blade passed it, and the tail goes first.
+- Before a blow only a swing well under way shows (1.3 m of path), so the first drawings leave no flag on the point.
+- `CutPath.SameSwing` decides whether the blade is still in one swing, by its own turn: over the top and down is one cut. When it turns
+  back after the blow has landed, nothing more is drawn. The rest of a long sweep (Tempest Wheel) is a new cut.
+- Two ribbons in all, where the old trail had three. No allocation once it is made.
+
+**Pieces to build with** (`Vfx.RaikonCut.cs`)
+
+| Piece | What it is |
+|---|---|
+| `CutFlare` | a contact: one long shard along the blow, a short one back, broken ones across |
+| `Burst`, `Kite` | shards that shoot out in 2 frames, then their roots run after their points |
+| `AirCut`, `ShearLine` | a cut left in the air; a needle of torn air |
+| `ForceBow` | the push of a blunt blow, 7 frames |
+| `GuardClash` | his blow stopped on a guard |
+| `DeckSplit`, `BrokenRing`, `FloorBurst`, `CelDust` | the deck: a crooked fissure with chips, pieces of a ring, shards of stone, flat round dust |
+| `DragGouge` | the gouge under a dragged point |
+| `DashGhost`, `FlatGhost` | afterimages: at most three, 1.9 m apart, gone in 9 frames |
+
+**Hooks on `CombatLook`.** Two generic pieces of `Fighter.Attack.cs` now ask the fighter's look first. A look that answers false,
+as every other character's does, keeps the generic effect.
+- `Quake(f, ground)` for `FxKind.Shockwave`: `DeckSplit`, `BrokenRing` and dust in place of the circles.
+- `Glint(f)` for `FxKind.Glint` (`tachi.crownWheel`, `tachi.tameCut`): the steel glint on the blade, a true warning, since both blows
+  can be blocked.
+
+**The aura** (`RaikonAura.Outline`) is one mesh of twelve copies of his drawing's cell, each shifted the same distance another way,
+so the line has one width all round. A copy is cut off at the deck. The line and the glow are one draw call each; the old one had three.
+Its tongues root inside his outline.
+
+**A dash** leaves a line of lightning from phase 2 (`Vfx.DashStreak`): each place on it lasts 4 frames, so it dies from its start. In
+phase 1 the air tears in pale needles instead. Fulmination Drag has none, because its gouge says it.
+
+**A blink** hides his drawing on the way (`RaikonStorm.Between`, `SpriteFighterView.Blinked`): Thunder Step f20–27, all inside its
+invulnerable frames, so that he is back for the steel glint on his boot at f28. Only the ghosts and the streak show where he went.
+
+**The wave and the spear** (`ThunderWaveLook`: Raijin Arc, Thunderlight Thrust, and the waves of phase 3) are three fins of lightning
+running along the deck, or in the air a long spearhead between two short ones, re-struck every 3 frames.
+
+**The Static Cross and its hit area.** The hazard is laid 1.0 m ahead of where he stands on the second cut (f35) and stays there. He then
+walks about a metre on, so he stands in it when it snaps. The picture is on the hit area.
+
+**Seen in** the filmstrips of `RaikonVfxReviewRender` on the Gate Bridge and on a bright stage, two rounds.
+
+## The storm, drawn to match him (SAN-211, 2026-12-24)
+
+The same style for phase 3, the two phase shifts, the Final Overload, the clouds, the sky and the story scenes. The code is in
+`VFX/SubBoss/Vfx.StormCall.cs`, `VFX/Vfx.Thunder.cs`, `VFX/ThunderCloud.cs`, `Boss/RaikonSkyStorm.cs` and `Boss/RaikonStorm.cs`. Cues, frames,
+hazards, hit areas, damage, shakes, hit-stop and sounds did not change, and there is no new shader.
+
+**One shape leads.** Loud is contrast and rhythm, not more at once. The Overload is gather, one great strike, then the rest. Bolts that only
+dress a scene (Ascension's four, the Overload's five) fall behind both fighters (order 700), so his outline and the warnings read on every frame.
+
+**Nothing hangs.** A bolt lives 12 frames and goes out from the top down in one piece. A cut across the stage lives 8 (`Vfx.CutSeconds`). What
+rides him ends with the thing it belongs to: the pull with the release, the heat on the sword with the landing, the mark with its hazard, the
+cage with his fall or a phase change.
+
+**A mark says where and when.** `Vfx.BoltMark` has the width of the blow from its first frame and fills until it falls. It has its own black edge, so it
+reads on the dark deck and on a bright stage. `RaikonBoltMark` and `RaikonZenithRing` only keep its time and place.
+
+**The warning ends with the danger.** Ascension's aura cue plays on at f30–66, but nothing unblockable comes after the burst (f20–23). Past f24 the cue
+still sounds and the picture is not drawn (`RaikonAscendant.PlayAura`).
+
+**A copy that fools** (`Vfx.StandIn`) shows his exact drawing in its own colours. The real Raikon is told by the trail of his eye. It is one flat ribbon
+(`RaikonStorm.Eye`) that the gale draws back from the eye even while he stands, at most 1.1 m long, so a dash never pulls it across the stage.
+The standing storm no longer crackles round his body: that is the aura warning's shape.
+
+**Blinks out of sight** (`SpriteFighterView.Blinked`, set by `RaikonStorm.Between`): Afterimage Feint f4–11 and Mirage Severance f28–33, beside Thunder
+Step. The move slides him there, so he used to run across the screen. The switch hides the drawing and, with it, the aura, the blade's trail and the
+eye. It is off by default and no gameplay code reads it. The dashes that cut stay in sight, because they can be parried.
+
+**A bolt on a heavy blow** comes only after the last blow of a move, and not in the moves that bring their own storm. In the middle of
+Ascendant Rush it hid the next blow.
+
+**The story scenes** on the Gate Bridge (`GateBridgeStoryProps`): `VFX_Raikon_Sky_Strike` is the storm's own strike, out of the sky above the view.
+`VFX_Raikon_Storm_Mantle` is five crooked strands that climb out of the deck behind him and a low surge along it (`Vfx.StormMantle`).
+
+**Cost.** Everything drawn at the bolts' order shares two draw calls, all marks one. A cloud has one instead of three, and the sky bank one instead of
+three. Final Overload at 1080p, first round of this pass, before → after: draw median 5.07 → 4.49 ms, 95 % 6.53 → 5.19, worst 14.2 → 6.95; moving
+the effects 1.57 → 1.35 ms median, 3.81 → 2.31 at 95 %. The second round was not measured.
+
 ## Not verified
 
+- The second round of SAN-211 was written after its films were seen, and only its bare shapes were previewed: bolts going out from the top, Ascension's
+  burst, the 8-frame cuts, the heat on the falling sword, the dash streak, the pull's end, the length of the eye trail and both story cues.
+- The last changes of SAN-210 were written after the last films were seen: the Static Cross's mark and snap, the turns of the
+  Tempest Wheel, the length of the dash line, the palm's burst, the eye flash that goes out with him, and Thunder Step out of sight on
+  its blink.
 - The close-quarters set (2026-12-01) was rendered in edit mode, not independently reviewed. `RaikonCloseQuartersReviewRender`
   (an explicit EditMode fixture) plays Kesa-Giri, Pommel Check → Front Kick and Tsuba Press → Overhead Cleave against a
   guarding Kage 1 m off, in each phase. It writes one row per blow and one column per frame (+0, 2, 4, 7, 10, 14, 19, 25) to
