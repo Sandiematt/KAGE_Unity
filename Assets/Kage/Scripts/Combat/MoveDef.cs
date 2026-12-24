@@ -8,7 +8,7 @@ namespace Kage
     /// <summary>True mechanical strike trajectory for two-way contact-matched parry solving (<see cref="ParryContactSolver"/>).</summary>
     public enum StrikeVector { Auto, HighOverhead, Mid, Low, Thrust, Upward }
     /// <summary><c>BladeN</c> is the second blade of the twin family, held in the near hand (clash-eligible like <c>Blade</c>).</summary>
-    public enum HitPoint { Fist, Hilt, FootN, FootF, ShinN, ShinF, KneeN, Blade, FistF, BladeN }
+    public enum HitPoint { Fist, Hilt, FootN, FootF, ShinN, ShinF, KneeN, Blade, FistF, BladeN, Head }
     public enum FxKind { TrailBlade, TrailFist, TrailFootN, TrailFootF, Dust, AfterImage, ChargeDark, Shockwave, Glint, SlashLine, TrailBladeN }
 
     public class PoseKey
@@ -95,6 +95,8 @@ namespace Kage
         public readonly List<MotionEvt> motions = new();
         public readonly List<FxEvt> fx = new();
         public readonly Dictionary<Btn, MoveDef> chain = new();
+        /// <summary>The links Kage was taught over his family's (KageArts.cs); null for a move with none.</summary>
+        internal HashSet<Btn> taught;
         public int cancelFrom = 999;
         public int jumpCancelFrom = -1;     // on hit, jump may cancel recovery from this frame (launchers)
         public int invulnFrom = -1, invulnTo = -1;

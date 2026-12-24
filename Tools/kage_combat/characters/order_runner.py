@@ -4,6 +4,7 @@ from characters.order_uniform import uniform
 from moves_body import BACKWARD, CROUCH, CLIPS as BODY
 from moves_sword import CLIPS as SWORD
 from moves_unarmed import CLIPS as HAND
+from falls import falls
 
 DAGGER = dict(model='dagger',hilt=(4,0),tip=(24,0))
 DODGE = BODY['BackStep']['source']
@@ -46,21 +47,8 @@ CLIPS = {
                      off_blade=[28,17,8,6,13,21,27,28]),
     'Roll': dict(BODY['Roll'],ground=['foot']*2+['body']*6+['foot'],tuck=(25,46),
                  blade=[164,183,195,155,90,16,7,158,164],off_blade=[28,32,27,117,167,199,184,32,28]),
-    'Death': dict(source=BACKWARD,frames=[1,6,13,52,59,65,70,74,77,85,98],blend=[2],
-                  ground=['foot']*4+['body']*7,head='free',dies=77,
-                  bend=dict(Head=[0]*6+[10,25,26,23,20],Spine=[0]*9+[5,8]),
-                  heel_drop=[0]*9+[5,7],blade=[164,157,165,122,116,112,137,160,186,184,186],
-                  off_blade=[28,36,46,38,25,15,40,54,48,17,10]),
-    # Match both blades as well as the body at Death exposures 8 and 10.
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)],
-                     frames=[0,4,8,12,17,22],ground='body',head='free',dies=22,
-                     bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,12,26]),
-                     blade=[164,142,124,131,152,186],off_blade=[28,36,61,85,67,48]),
-    'GetUp': dict(source=[(0,BACKWARD,98),(12,BACKWARD,74),(18,CROUCH,1),(35,CROUCH,18)],
-                  moves=['getUp','getUpFront'],frames=[0,5,10,14,18,24,30,35],wake=17,
-                  ground=['body']*5+['foot']*3,head='free',settle=True,heel_drop=[7,5,0,0,0,0,0,0],
-                  bend=dict(Head=[20,23,26,10,0,0,0,0],Spine=[8,5,0,0,0,0,0,0]),
-                  blade=[186,184,165,137,146,174,172,164],off_blade=[10,17,48,54,23,14,20,28]),
+    # Straight over backwards and flat on his back, a blade in each hand (falls.py). No finisher is played on him.
+    **{k:v for k,v in falls(blade=(164,184), off_blade=(28,4), getup=dict(moves=['getUp','getUpFront'],wake=4), death=dict(dies=84)).items() if k!='KnockOutLoser'},
 
     'runner.cut': dict(SWORD['LightCut1'],moves=[],frames=[14,18,20,29,30,49,68],
                        blade=[165,171,178,5,-15,-20,164],off_blade=[29,48,69,135,144,148,28],

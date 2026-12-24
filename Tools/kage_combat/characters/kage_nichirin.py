@@ -4,6 +4,7 @@ glaive turns round his hands and he turns with it, so every blow is an arc and e
 Its model is in kage_nichirin_parts.py. The clip fields slide, hands and air are read by kage_weapons_parts.py and kage_mizuchi_parts.py.
 """
 from characters.kage import CHARACTER as KAGE
+from characters.kage_heavy import techniques
 from characters.kage_mizuchi import AIR, AXE, CLIPS as SPEAR, CROUCH, CUT, GREAT, TUCKED, clip
 from characters.kage_yari import pillar
 from moves_body import CLIPS as BODY, laid
@@ -166,6 +167,9 @@ CLIPS['FinisherYariPillar'] = pillar(SPEAR, tip=79)
 # The other knockout finishers are drawn with empty hands, as the throw is.
 BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
            'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
+
+# His own three kicks (KageArts.cs), the glaive riding along in his right hand
+CLIPS.update(techniques([-10,50,110,155,170,174,172,168,150,110,60,10,-22], [0,60,120,160,170,172,172,172,168,150,100,30,-22], [-4,50,100,126,138,138,134,126,100,40,-22], weapon_yaw=-10))
 
 CHARACTER = dict(BASE, id='KageNichirin', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-nichirin-render', dest='KageNichirin',
                  manifest='kage_nichirin_anims.json', dress=('characters.kage_nichirin_parts','Nichirin'),

@@ -129,6 +129,12 @@ namespace Kage.Tests
             ["kunai"] = "Kunai", ["kagetsu.iaiCounter"] = "SpinSlashHigh", ["shizuka.iaiCounter"] = "Noto",
             ["shizuka.nukitsuke"] = "Nukitsuke", ["shizuka.kiriage"] = "Kiriage", ["shizuka.tsuki"] = "Tsuki", ["shizuka.noto"] = "Noto",
 
+            // his own techniques (KageArts.cs)
+            ["kage.compassHeel"] = "CompassHeel", ["kage.returningHeel"] = "ReturningHeel", ["kage.turningKick"] = "TurningSideKick",
+            ["kage.quadFist"] = "QuadFist", ["kage.hookPunch"] = "HookPunch", ["kage.bearClaw"] = "BearClaw", ["kage.risingKnee"] = "RisingKnee",
+            ["kage.swallowRun"] = "SwallowRun", ["kage.leapingWheel"] = "LeapingWheel", ["kage.crossCut"] = "CrossCut", ["kage.deepLunge"] = "DeepLunge",
+            ["kage.stormWheel"] = "StormWheel", ["kage.fallingStar"] = "FallingStar",
+
             // the knockout finishers are moves of their own (Finishers.cs), shown by the clips of the same name
             [SpriteClips.FinisherLegCombo] = SpriteClips.FinisherLegCombo, [SpriteClips.FinisherSpinKick] = SpriteClips.FinisherSpinKick, [SpriteClips.FinisherKnockoutBlow] = SpriteClips.FinisherKnockoutBlow,
             [SpriteClips.FinisherPunchBarrage] = SpriteClips.FinisherPunchBarrage, [SpriteClips.FinisherBladeCut] = SpriteClips.FinisherBladeCut,
@@ -179,7 +185,7 @@ namespace Kage.Tests
         public void HisClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
         {
             var set = SpriteRoster.Get(KageCharacter.Id);
-            Assert.AreEqual(28 + 14 + 5, set.Clips.Count, "the approved clips, those of SAN-181 and the five knockout finishers");
+            Assert.AreEqual(28 + 14 + 5 + 13, set.Clips.Count, "the approved clips, those of SAN-181, the five knockout finishers and his own techniques");
             Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
             CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
         }
@@ -201,6 +207,8 @@ namespace Kage.Tests
             Press("Down + Weapon", "crownWheel", "SwordFlurry", new ScriptedInput().Add(3, dy: -1, buttons: "S"));
             Press("Kick", "kick1", "HighKick", new ScriptedInput().Add(3, buttons: "K"));
             Press("Punch", "jab", "PalmStrike1", new ScriptedInput().Add(3, buttons: "P"));
+            Press("Up + Kick", "kage.compassHeel", "CompassHeel", new ScriptedInput().Add(3, dy: 1, buttons: "K"));
+            Press("Up + Weapon", "kage.leapingWheel", "LeapingWheel", new ScriptedInput().Add(3, dy: 1, buttons: "S"));
             Press("Special + Down", "kunai", "Kunai", new ScriptedInput().Add(3, dy: -1, buttons: "X"));
             Press("double tap forward", "roll", "Roll", new ScriptedInput().Add(3, tapFwd: true));
             Press("double tap back", "backflip", "BackStep", new ScriptedInput().Add(3, tapBack: true));

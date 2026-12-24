@@ -116,12 +116,17 @@ namespace Kage
             var bg = _moveListPanel.AddComponent<Image>();
             bg.color = new Color(0.04f, 0.01f, 0.02f, 0.86f);
             bg.raycastTarget = false;
-            Place(bg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -20), new Vector2(1180, 760));
-            _moveList = MakeText("List", _moveListPanel.transform, 21, TextAnchor.UpperLeft, new Color(1f, 0.93f, 0.9f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(1100, 720), false);
+            Place(bg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(1240, 1010));
+            _moveList = MakeText("List", _moveListPanel.transform, 18, TextAnchor.UpperLeft, new Color(1f, 0.93f, 0.9f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(1180, 980), false);
             _moveList.horizontalOverflow = HorizontalWrapMode.Wrap;
             _moveList.supportRichText = true;
-            _moveList.text =
-                "<size=34><b><color=#F06F6E>KAGE</color>  —  TECHNIQUES</b></size>\n\n" +
+            _moveList.text = MoveListText;
+            _moveListPanel.SetActive(false);
+        }
+
+        /// <summary>The move list of the fight (Tab or F1): the katana's, with what Kage does with any weapon marked.</summary>
+        public const string MoveListText =
+                "<size=30><b><color=#F06F6E>KAGE</color>  —  TECHNIQUES</b></size>\n\n" +
                 "<b><color=#F06F6E>FISTS</color></b>\n" +
                 "  J · J · J ............ Jab → Pommel Strike → Rising Fist (launcher)\n" +
                 "  ↓ + J ................ Low Jab          → + J (far) .... Stepping Punch\n" +
@@ -129,12 +134,23 @@ namespace Kage
                 "<b><color=#F06F6E>KICKS</color></b>\n" +
                 "  K · K · K ............ Roundhouse → Switch Kick → Axe Kick (overhead, knockdown)\n" +
                 "  ↓ + K ................ Leg Sweep (low, knockdown)   → + K .... Push Kick\n" +
-                "  ← + K ................ Axe Kick         air K .......... Flying Kick\n\n" +
+                "  ← + K ................ Axe Kick         air K .......... Flying Kick\n" +
+                "  ↑ + K · K ............ Compass Heel → Returning Heel (knockdown)   any weapon; ducks under a high blow\n" +
+                "  Dash, K .............. Turning Side Kick (sends the foe flying)   any weapon; then L goes after it\n\n" +
                 "<b><color=#F06F6E>KATANA</color></b>\n" +
                 "  L · L · L ............ Iai Draw → Rising Moon (launcher) → Kage Cleave (overhead)\n" +
                 "  → + L ................ Shadow Step (dash through)   S / ↓ + L .... Crown Wheel (low → mid)\n" +
                 "  ← + L ................ Mirror Guard (parry → Kage Counter)   ← + J .. Poised Fang (held overhead)\n" +
-                "  air L ................ Crescent Cut                 air ↓ + L .... Kage Cleave from a jump\n\n" +
+                "  air L ................ Crescent Cut                 air ↓ + L .... Kage Cleave from a jump\n" +
+                "  Dash, L .............. Swallow Run (two cuts on the run)   ↑ + L .... Leaping Wheel (overhead, over lows)\n\n" +
+                "<b><color=#F06F6E>STRINGS</color></b>  (the hands' strings work with bare fists too)\n" +
+                "  Dash, J .............. Four Gates (four fists)      ↑ + J .... Rising Knee → fist into the ground (bare fists: Falling Hammer)\n" +
+                "  K · J ................ Crescent Hook, then J Bear Claw (overhead) or L Deep Lunge\n" +
+                "  Dash, J · J / K / L .. Four Gates → Bear Claw / Turning Side Kick / Crossing Cuts\n" +
+                "  → + J · L ............ Stepping Punch → Crossing Cuts, then L Deep Lunge, J Storm Wheel or K Turning Side Kick\n" +
+                "  L · J · J ............ Iai Draw → Crown Wheel → Storm Wheel (three cuts)   L · K .... Iai Draw → Turning Side Kick\n" +
+                "  J · J · J · K ........ Rising Fist → Rising Knee (after the launched foe)   L · L · K does the same\n" +
+                "  Dash, K · L .......... Turning Side Kick → Falling Star (a leap after the foe)   K · K · K · J .. Ground Strike\n\n" +
                 "<b><color=#F06F6E>GUARD</color></b>  (O or B · gamepad RB / RT)\n" +
                 "  hold O ............... Guard: blocks high and mid hits; overheads too   O + ↓ .. Low guard: blocks lows, not overheads\n" +
                 "  Guarding fills POSTURE; a full bar breaks the guard (helpless, next hit is a CRITICAL). It drains after a second.\n" +
@@ -150,8 +166,6 @@ namespace Kage
                 "  →→ Shadow Slide (passes through)   ←← Back Step\n" +
                 "  When knocked down press any button for a quick kip-up.\n" +
                 "  Mixing J / K / L chains is allowed: J→K, J→L, K→L, J·J→K …";
-            _moveListPanel.SetActive(false);
-        }
 
         public void ToggleMoveList() => _moveListPanel.SetActive(!_moveListPanel.activeSelf);
 

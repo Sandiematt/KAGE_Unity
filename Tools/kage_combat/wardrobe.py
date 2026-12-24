@@ -60,6 +60,8 @@ class ArmorCostume(SoftParts):
         boots = [self.parts[side+' boot'].evaluated_get(graph) for side in SIDES]
         sole = min((boot.matrix_world@v.co).z for boot in boots for v in boot.data.vertices)
         pads = {**PADS,**self.who.get('pads',{})}
+        if getattr(self,'falls',False):
+            pads.update(self.who.get('lying',{}))      # what he lies on: a mane, a mantle, the back of a helmet
         body = min(sole,*((self.position(name).z-size)*.001 for name,size in pads.items()))
         calves = [self.position(s+'Leg').lerp(self.position(s+'Foot'),.55) for s in SIDES]
         return sole, body, calves

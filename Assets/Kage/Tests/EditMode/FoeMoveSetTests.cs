@@ -58,12 +58,13 @@ namespace Kage.Tests
                 Assert.IsInstanceOf<OrderIroncladMoves>(first.moves);
                 Assert.AreSame(first.moves, second.moves, "built once a fight");
                 Assert.IsInstanceOf<CleaverMoves>(kage.moves, "Kage with a cleaver");
-                Assert.AreSame(kage.moves, plain.moves, "a foe who names no set");
+                Assert.IsInstanceOf<CleaverMoves>(plain.moves, "a foe who names no set has the family's");
+                Assert.AreNotSame(kage.moves, plain.moves, "and none of what Kage adds to his (KageArts)");
                 Assert.IsInstanceOf<SpearMoves>(rearmed.moves, "with a spear in his hands he fights as a spearman");
                 first.EquipWeapon("mizuchi");
                 first.EquipWeapon("raider_cleaver");
                 Assert.AreSame(second.moves, first.moves, "with his own weapon back");
-                Assert.AreSame(kage.moves.getUp, first.moves.getUp, "body moves are shared");
+                Assert.AreSame(plain.moves.getUp, first.moves.getUp, "body moves are shared");
                 Assert.AreEqual(WeaponFamilies.Cleaver, first.Family.id, "his weapon is still the family's");
             }
             finally

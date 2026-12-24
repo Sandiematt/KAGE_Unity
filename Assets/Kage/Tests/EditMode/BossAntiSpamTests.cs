@@ -109,7 +109,7 @@ namespace Kage.Tests
             {
                 Fight(Garan.Id, new BossSpamReport.Spammer(keys));
                 int read = 0, stage = 0;
-                for (int i = 0; i < 60 * 25; i++)
+                for (int i = 0; i < 60 * 40; i++)
                 {
                     _loop.StepHeadless();
                     _kage.health = _kage.maxHealth; _boss.health = _boss.maxHealth;

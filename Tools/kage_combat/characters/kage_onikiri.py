@@ -3,7 +3,7 @@
 Blade angles run as one swing. A cut from above goes from his shoulder (158) down to about -40 and is hauled back up. One from below starts at
 -202, the same place on the shoulder, and comes round underneath, so that it ends at 158 again.
 """
-from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand
+from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand, techniques
 from moves_body import laid
 
 CARRY = dict(RightArm=(-72,.9), RightForeArm=(24,.9))       # the blade on his near shoulder, both fists on the handle before his chest
@@ -73,6 +73,9 @@ CLIPS = {
     'cleaver.airPlunge': dict(source=AXE+'melee run jump attack', kind='slash', frames=[40,46,49,52,55,56,61,70,85,97], strikes=[3], cancel=6,
                               blade=[165,150,140,-30,-52,-52,-50,-30,30,130]),
 }
+# His own three kicks (KageArts.cs), the weapon riding along in his right hand
+CLIPS.update(techniques([160,166,172,178,182,184,184,182,176,168,162,158,157], [162,168,174,178,180,180,178,176,172,168,164,160,157], [160,166,172,178,180,180,178,174,168,162,158]))
+
 
 CHARACTER = dict(BASE, id='KageOnikiri', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.5, out='kage-onikiri-render', dest='KageOnikiri',
                  manifest='kage_onikiri_anims.json', dress=('characters.kage_onikiri_parts','Onikiri'),

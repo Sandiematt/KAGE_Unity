@@ -3,7 +3,7 @@
 He waits with the point high (56). A cut goes back over his shoulder and down, and comes to rest at 56 again. A level cut turns through weapon_yaw
 instead: 124 at 180 degrees is the same line as 56 at none, and roll turns the edge with it.
 """
-from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand
+from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand, techniques
 from moves_body import laid
 
 CARRY = dict(RightArm=(-74,.9), RightForeArm=(-2,.9))
@@ -86,6 +86,9 @@ CLIPS = {
     'tachi.airCleave': dict(source=GREAT+'jump attack', kind='slash', frames=[17,23,29,33,35,37,45,59], strikes=[3], cancel=5,
                             blade=[84,116,132,-42,-57,-58,-10,40], bend=dict(Spine=[0,-6,-10,10,18,20,10,0])),
 }
+# His own three kicks (KageArts.cs), the weapon riding along in his right hand
+CLIPS.update(techniques([90,126,146,162,170,174,172,168,150,120,92,70,57], [80,110,144,164,172,174,174,172,168,158,120,80,58], [84,116,140,154,158,158,156,148,120,84,60]))
+
 
 CHARACTER = dict(BASE, id='KageTachi', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.75, out='kage-tachi-render',
                  dest='KageTachi', manifest='kage_tachi_anims.json', dress=('characters.kage_tachi_parts','Tachi'),

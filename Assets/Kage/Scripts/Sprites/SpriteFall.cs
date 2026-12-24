@@ -4,8 +4,9 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// One fall of Kage's as his drawings show it, from the blow or a thrower's lift to the deck, however many states it passes through
-    /// (<see cref="SpriteBridge"/>). It goes the way the game's body goes: over backwards and onto his back, never back again.
+    /// One fall of a sprite fighter as his drawings show it, Kage's and every foe's, from the blow or a thrower's lift to the deck, however many
+    /// states it passes through (<see cref="SpriteBridge"/>). It goes the way the game's body goes: straight over backwards and flat onto his back,
+    /// never back again. Kage's drawings are in moves_body.py, the foes' in falls.py, on the same exposures.
     /// <list type="bullet">
     /// <item><b>In the air</b> the clip Launched is his lean, from upright to level. It is spread over the flight he has left, so it neither
     /// freezes in a long one nor is cut short in a low one, and a juggle takes it up again from where it is. His drawn hips follow the arc of
@@ -14,13 +15,15 @@ namespace Kage
     /// <item><b>The deck</b> starts the landing, the part of Death from <see cref="Lands"/> on: his shoulders slam down, then his hips, and his
     /// legs fall after them until calves and heels lie on the deck. A bounce plays it on, so he does not wait for the last time he touches it.</item>
     /// <item><b>Knocked out</b>, his body is a loose ragdoll. He is drawn at its hips all the way, in the air and as it slides.</item>
+    /// <item><b>Felled</b> by a finisher that does not throw him (<see cref="Fighter.Topples"/>), he goes over stiff on his heels where he stands:
+    /// the clip <see cref="SpriteClips.KnockOutLoser"/>, turned about his heels and not about his hips.</item>
     /// <item><b>From behind</b> he falls the way he is thrown too: the drawing whips round to the blow, and stays turned until he is up.</item>
     /// </list>
     /// </summary>
-    sealed class KageFall
+    sealed class SpriteFall
     {
-        /// <summary>The part of Death at which his shoulders are about to land (LANDS in moves_body.py). Launched ends on this drawing.</summary>
-        const float Lands = .648f;
+        /// <summary>The part of Death at which his shoulders are about to land (LANDS in moves_body.py, for the foes too). Launched ends on this drawing.</summary>
+        internal const float Lands = .648f;
         const float Juggled = .83f;             // a body struck again in the air folds round the new blow: no further over than this
         const float LiftedAt = .25f;            // metres off the deck: a thrown fighter is off his feet
         const float OnDeck = .12f;              // a thrower lets go of him this low: slammed down, not thrown up
@@ -31,10 +34,11 @@ namespace Kage
         float _tip, _tipFrom, _along, _landing, _clock, _hipsFrom, _up, _facingThen;
         Vector2 _gap, _hips;            // from the ragdoll's hips to where they were drawn as it took over; where they were drawn last
         float _feet;                    // height of the drawing's deck line when it was drawn last
-        bool _landed, _turned, _dropping;
+        bool _landed, _turned, _dropping, _felled;
+        float _stoodAt;                 // world x of his feet as he was felled
         FState _was;
 
-        internal KageFall(Fighter f) => _f = f;
+        internal SpriteFall(Fighter f) => _f = f;
 
         /// <summary>True while he falls or lies: this decides the picture and its place.</summary>
         internal bool On { get; private set; }
@@ -64,6 +68,7 @@ namespace Kage
                     if (_f.Bounced || (_clock > .05f && _f.Pos.y < .03f && _f.rb.linearVelocity.y < .1f)) _landed = true;
                     if (!_landed) Fly(Left(_f.Pos.y, _f.rb.linearVelocity.y, _f.rb.gravityScale) - Time.fixedDeltaTime);
                     break;
+                case FState.KO when _felled: break;
                 case FState.KO when Body is { } hips:
                     float high = hips.position.y - Lying, rise = hips.linearVelocity.y;
                     if (rise < -1.5f) _dropping = true;
@@ -90,7 +95,7 @@ namespace Kage
             bool falling = On;
             _clock = _along = 0f;
             _gap = Vector2.zero;
-            _dropping = false;
+            _dropping = _felled = false;
             switch (_f.state)
             {
                 case FState.Launched:
@@ -105,11 +110,17 @@ namespace Kage
                     if (!falling) Begin(false);
                     _landed = true;
                     break;
+                case FState.KO when !falling && _f.Topples:
+                    Begin(false);
+                    _felled = true;
+                    _stoodAt = _f.transform.position.x;
+                    break;
                 case FState.KO:
                     var hips = Body;
                     if (!falling) Begin(hips != null && hips.linearVelocity.x * _f.rig.facing > .5f);
                     _tipFrom = _tip;
-                    if (hips != null) _gap = _landed ? new Vector2(_hips.x - hips.position.x, _feet) : _hips - hips.position;
+                    // no further off than the drawing can have been: a body put elsewhere and struck down there is not drawn where it was before
+                    if (hips != null) _gap = Vector2.ClampMagnitude(_landed ? new Vector2(_hips.x - hips.position.x, _feet) : _hips - hips.position, .7f);
                     else _landed = true;
                     break;
                 default:
@@ -155,6 +166,7 @@ namespace Kage
         /// <summary>The picture of the fall as it is now, and where its deck line goes. <paramref name="size"/> is world metres of a sheet unit.</summary>
         internal (SpriteClip clip, float exposure, Vector2 feet) Picture(SpriteFighterSet set, float size)
         {
+            if (_felled && set.Clips.TryGetValue(SpriteClips.KnockOutLoser, out var topple)) return Topple(topple, size);
             var death = set.Clips[SpriteClips.Death];
             SpriteClip clip = death;
             float part = _landed ? Mathf.Lerp(Lands, 1f, _landing) : _tip * Lands;
@@ -194,6 +206,27 @@ namespace Kage
             else at.y *= 1f - _landing;
             at.y = Mathf.Max(0f, at.y);
             return (clip, exposure, at);
+        }
+
+        /// <summary>
+        /// Felled where he stands. A drawing is centred on his hips, but a stiff body goes over on its heels: his hips go back as far as he leans, short of
+        /// the end of the stage.
+        /// </summary>
+        (SpriteClip, float, Vector2) Topple(SpriteClip clip, float size)
+        {
+            float exposure = Mathf.Min(_clock * clip.fps, clip.frameCount - .01f);
+            float over = Mathf.Sin(Mathf.Clamp(Leans(clip, exposure) - Leans(clip, 0f), 0f, 90f) * Mathf.Deg2Rad);
+            float x = _stoodAt - _f.rig.facing * Hips(clip, 0f, size) * over;
+            if (_f.ctx?.Bounds is { } stage) x = Mathf.Clamp(x, Mathf.Min(_stoodAt, stage.Left + .5f), Mathf.Max(_stoodAt, stage.Right - .5f));
+            _landed = exposure >= clip.frameCount - 7;       // the last seven exposures are the landing, as in Death
+            return (clip, exposure, new Vector2(x, 0f));
+        }
+
+        /// <summary>Degrees he leans over backwards in a picture, from his hips to his neck; 0 for a clip whose manifest has no neck.</summary>
+        static float Leans(SpriteClip clip, float exposure)
+        {
+            var image = clip.images[clip.At(exposure)];
+            return image.neck is { Length: 2 } neck ? Mathf.Atan2(image.pivot[0] - neck[0], neck[1] - image.pivot[1]) * Mathf.Rad2Deg : 0f;
         }
 
         /// <summary>Metres from the deck line of a picture up to his hips in it. 0 for a set whose sheets are not there.</summary>

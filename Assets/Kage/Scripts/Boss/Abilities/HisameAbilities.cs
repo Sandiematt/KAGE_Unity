@@ -30,7 +30,8 @@ namespace Kage
         public const string RainLiftId = "hisame.rainLift", ThunderFoldId = "hisame.thunderFold";
         static MoveDef RainLiftMove, ThunderFoldMove;
 
-        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId, RainLiftId, ThunderFoldId, SquallId };
+        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId, RainLiftId, ThunderFoldId, SquallId,
+            CloseQuarters.Patter, CloseQuarters.EavesElbow };
         /// <summary>Her shove (<see cref="PushAway"/>): both fans gathered shut, pushed into him and snapped open.</summary>
         public const string SquallId = "hisame.squall";
         static MoveDef SquallMove;
@@ -118,6 +119,7 @@ namespace Kage
             Reg(RainLiftId, RainLiftMove, 5.4f, 0.3f, 1.45f, 0.4f);
             Reg(ThunderFoldId, ThunderFoldMove, 7.2f, 0.4f, 1.5f, 0.42f);
             PushAway.Reg(SquallId, SquallMove, 1.3f);
+            CloseQuarters.RegisterHisame();
             Patterns();
         }
 

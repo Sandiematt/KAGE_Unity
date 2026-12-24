@@ -188,7 +188,7 @@ namespace Kage.Tests
                 }
             }
             Debug.Log($"[Hisame] phase {phase + 1}: {evasions / 3f:0.0} evasions a minute under pressure");
-            Assert.GreaterOrEqual(evasions, 9, "she does evade");
+            Assert.GreaterOrEqual(evasions, 6, "she does evade: twice a minute at least, now that she strikes more in between (2026-12-24)");
             Assert.AreEqual(1, worst, "in a row");
         }
 

@@ -55,6 +55,7 @@ namespace Kage
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId,
                 ShidenAbilities.YieldingPointId, ShidenAbilities.GateSplitterId,
                 ShidenAbilities.SkyfallId, ShidenAbilities.WheelId, ShidenAbilities.KneeCheckId,
+                CloseQuarters.ShortDrill, CloseQuarters.Hobnail,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterShiden;
@@ -65,6 +66,7 @@ namespace Kage
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId,
                 ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId,
                 ShidenAbilities.SkyfallId, ShidenAbilities.WheelId, ShidenAbilities.VaultId, ShidenAbilities.KneeCheckId,
+                CloseQuarters.ShortDrill, CloseQuarters.Hobnail,
             };
             b.phases[1].wind = LieutenantGust;
             b.phases[1].windRampFrames = WindRampFrames;

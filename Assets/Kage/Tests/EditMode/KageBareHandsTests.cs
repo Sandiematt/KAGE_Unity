@@ -34,6 +34,9 @@ namespace Kage.Tests
             ["fists.haymaker"] = "Haymaker", ["fists.fallingHammer"] = "Haymaker", ["fists.grapple"] = "Throw", ["fists.grappleWhiff"] = "Grab",
             ["fists.quake"] = "Quake", ["fists.ironGuard"] = "IronGuard", ["fists.shadowPalm"] = "ShadowPalmBurst",
             ["fists.airSlam"] = "AirSlam", ["fists.lowHook"] = "PalmStrike2", ["fists.risingPalm"] = "Uppercut",
+            // his own techniques (KageArts.cs)
+            ["kage.compassHeel"] = "CompassHeel", ["kage.returningHeel"] = "ReturningHeel", ["kage.turningKick"] = "TurningSideKick",
+            ["kage.quadFist"] = "QuadFist", ["kage.hookPunch"] = "HookPunch", ["kage.bearClaw"] = "BearClaw", ["kage.risingKnee"] = "RisingKnee",
         };
 
         GameObject _root;
@@ -328,7 +331,7 @@ namespace Kage.Tests
             CollectionAssert.AreEquivalent(new[]
             {
                 "HighKick", "FrontKick", "SpinKick", "DropKick", "PalmStrike1", "PalmStrike2", "ShadowPalmBurst", "Uppercut", "Sweep",
-                "AirPunch", "GroundPound", "Throw", "Grab", "Roll",
+                "AirPunch", "GroundPound", "Throw", "Grab", "Roll", "QuadFist", "CompassHeel", "ReturningHeel", "TurningSideKick", "HookPunch", "BearClaw", "RisingKnee",
                 SpriteClips.FinisherLegCombo, SpriteClips.FinisherSpinKick, SpriteClips.FinisherKnockoutBlow, SpriteClips.FinisherPunchBarrage,
             }, lent);
             // a sheet of the bare folder for a clip he already has would be the same drawings twice

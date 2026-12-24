@@ -4,6 +4,8 @@ haori that trails behind him, a crest of lightning, and a cross-bladed spear lon
 His models and his costume code are in shiden_parts.py. The clip fields slide and hands are Kuroe's (kuroe_parts.py).
 """
 from characters import breath
+import closeup
+from falls import falls, impaled
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing '
@@ -80,17 +82,11 @@ CLIPS = {
                   weapon_yaw=-10, stand=dict(front=18, back=17, reach=.94)),
     'HitRecoil': dict(source=GREAT+'impact', frames=[1,8,8,12,12,12,18,18,23], blade=[50,80,80,86,86,86,66,66,49], cancel=6, settle=True, stance_yaw=52, chest_yaw=48,
                       stand=dict(front=12, back=19, reach=.95), bend=dict(Spine=[-6,-26,-26,-18,-18,-18,-7,-7,0])),
-    # He folds over the wound and goes down on his back, the spear along the deck beside him.
-    'Death': dict(source=FALLEN, frames=[1,6,11,16,22,28,34,40,46,50,55,61], ground=['foot']*9+['body']*3, head='free', dies=49, hands='right',
-                  blade=[47,36,24,18,16,18,20,30,70,130,168,174], heel_drop=[0]*7+[1,8,14,14,14]),
-    # It ends on the pose Death holds as he tips over (49).
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,3,7,12,17,22], 
-                     head='free', ground='body', hands='right', stance_yaw=[48,43,34,22,8,-6], bend=dict(Hips=[-6,-20,-44,-58,-30,0]),
-                     heel_drop=[0,0,0,0,6,13], blade=[50,44,60,96,112,120]),
-    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,5,10,15,20,26,32,38], 
-                  head='free', ground=['body']*7+['foot'], heel_drop=[14,14,14,6,0,0,0,0], settle=True, hands=['right']*5+['both']*3,
-                  blade=[174,170,130,96,88,84,70,52]),
+    # Straight over backwards and flat on his back, the spear along his side (falls.py).
+    **falls(blade=(46,3), weapon_yaw=(-14,12), hands='right', getup=dict(hands=['right']*6+['both']*4), death=dict(dies=84), loser=dict(dies=28)),
     # Down on one knee, his weight on the planted spear.
+    # Kage's spear or yari through its head: down on both knees, hanging on the shaft (falls.py).
+    'Impaled': impaled(blade=(46,-10), weapon_yaw=(-14,-8), hands='right', dies=57),
     'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']*2+['body']*3, blade=[66,80,88,91,92], point=dict(RightArm=(-22,.95),RightForeArm=(-6,.95)),
                   bend=dict(Neck=[0,8,16,22,24],Spine=[0,3,7,10,10])),
@@ -178,6 +174,8 @@ CLIPS = {
     # goes out through it.
     'shiden.kneeCheck': clip([13,17,19,19,21,23,25,25,31,37,43], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[4], cancel=8, limb=('RightFoot',.8), weapon_yaw=-8, hands='right',
                              blade={13:50,17:88,19:104,23:112,25:112,31:90,37:62,43:49}, bend=dict(Spine={13:0,19:-8,23:-14,25:-14,31:-6,43:0},RightUpLeg={13:0,17:20,19:34,23:14,25:12,31:0},RightLeg={13:0,17:-30,19:-40,23:16,25:18,31:0})),
+    # Chest to chest: closeup.py.
+    **closeup.shiden(),
     # ---- the acrobatics
     # He sinks with the point low, goes up with the spear over his crest, and smashes the whole length of it flat on the deck.
     # The game gives the height.
@@ -200,12 +198,6 @@ CLIPS = {
                           point=dict(RightArm=({18:60,22:70,25:-26,29:-30},{14:0,18:.4,22:.8,25:.95,33:.9}),RightForeArm=({18:60,22:20,25:-36,29:-38},{14:0,18:.4,22:.8,25:.95,33:.9})),
                           blade={14:60,18:20,22:-20,25:-36,29:-40,33:-40}, slide={14:0,22:-10,25:18,29:18}),
 }
-# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and he drops onto his back. The boxers'
-# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                          ground=['foot']*7+['body']*7, blend=[10], hands='right',
-                          blade=[47,52,56,50,40,30,24,20,24,40,90,140,168,174], heel_drop=[0]*10+[4,10,14,14])
-
 CHARACTER = dict(
     id='Shiden',
     size=1.07*1.28,     # against Kage, who is 1.07

@@ -80,7 +80,7 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-            Assert.AreEqual(11, owners.Count, "ten abilities and her shove, eleven clips");
+            Assert.AreEqual(13, owners.Count, "ten abilities, her shove and the two for close range, thirteen clips");
         }
 
         [Test]
@@ -95,7 +95,8 @@ namespace Kage.Tests
                         Assert.IsTrue(hilt is { Length: 2 } && tip is { Length: 2 }, $"{clip.id} {i}: no fan in her {hand} hand");
                         // a fan is 25 mm from grip to rim on a cell 130 mm wide, and turns out of the picture by a few degrees at most
                         float length = Vector2.Distance(new Vector2(hilt[0], hilt[1]), new Vector2(tip[0], tip[1]));
-                        Assert.That(length, Is.InRange(.17f, .2f), $"{clip.id} {i}: her {hand} fan");
+                        // but she goes right round in the close-range elbow, the fans with her
+                        Assert.That(length, Is.InRange(clip.id == CloseQuarters.EavesElbow ? .05f : .17f, .2f), $"{clip.id} {i}: her {hand} fan");
                     }
                 }
         }

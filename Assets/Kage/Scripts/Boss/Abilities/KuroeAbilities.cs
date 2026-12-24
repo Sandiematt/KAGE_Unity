@@ -41,7 +41,8 @@ namespace Kage
         public const string HaftShoveId = "kuroe.haftShove";
         static MoveDef HaftShoveMove;
 
-        public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId, MarginStrokeId, InkUndertowId, HaftShoveId };
+        public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId, MarginStrokeId, InkUndertowId, HaftShoveId,
+            CloseQuarters.StampSeal, CloseQuarters.ShortStrokes };
 
         // ---- effect cues (ADR-0007) ----
         public const string SealGlintCue = "VFX_Kage_KuroeSealGlint";
@@ -94,6 +95,7 @@ namespace Kage
             Reg(MarginStrokeId, MarginStrokeMove, 6.0f, 1.2f, 2.35f, 0.38f);
             Reg(InkUndertowId, InkUndertowMove, 9.0f, 1.6f, 4.8f, 0.42f).weight = 1.6f;
             PushAway.Reg(HaftShoveId, HaftShoveMove, 1.2f);
+            CloseQuarters.RegisterKuroe();
             Patterns();
         }
 

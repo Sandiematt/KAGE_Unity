@@ -5,6 +5,7 @@ His models and his silk are in kage_mizuchi_parts.py. slide and hands are read b
 """
 from characters.kage import CHARACTER as KAGE
 from characters.kage_finishers import join, pose, span
+from characters.kage_heavy import techniques
 from characters.shiden import clip as timed
 from moves_body import CLIPS as BODY, laid
 
@@ -230,6 +231,9 @@ CLIPS['FinisherSpearImpale'] = finisher(CLIPS)
 # The other knockout finishers are drawn with empty hands, as the throw is: a sub-boss gets the punches where his set has no FinisherSpearImpale.
 BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
            'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
+
+# His own three kicks (KageArts.cs), the weapon riding along in his right hand
+CLIPS.update(techniques([66,92,128,158,170,174,172,168,150,120,94,70,53], [70,96,136,162,170,172,172,172,168,158,126,86,54], [60,84,108,128,138,138,134,126,106,80,53], weapon_yaw=SIDE))
 
 CHARACTER = dict(BASE, id='KageMizuchi', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-mizuchi-render', dest='KageMizuchi',
                  manifest='kage_mizuchi_anims.json', dress=('characters.kage_mizuchi_parts','Mizuchi'),

@@ -267,7 +267,7 @@ namespace Kage
         static readonly AiTuning.PatternBand Probe = new(4f, 2.75f, 40), Centre = new(2.5f, 2.9f, 60), Fangs = new(4f, 2.8f, 55), Lunges = new(2f, 3.3f, 80),
             Reap = new(2f, 2.5f, 90), Out = new(8f, 1.3f, 50), Collar = new(2f, 2.4f, 90),
             Drill = new(5f, 2.75f, 50), HighLow = new(3f, 2.9f, 60), FangsOn = new(4f, 2.8f, 55), Feint = new(2f, 2.4f, 90), LungesOn = new(3f, 3.3f, 60),
-            Leap = new(2.5f, 3.6f, 150),
+            Leap = new(4.5f, 3.6f, 150),
             // with every string cooling down he holds his distance. The shared AI would walk in on him, and a spear is no use there.
             Measure = new(0.02f, 2.7f, 0),
             OpeningFar = new(1f, 4f, 30), OpeningClose = new(4f, 1.3f, 30), Wake = new(1f, 2f, 130), WakeFell = new(0.5f, 2.4f, 150);

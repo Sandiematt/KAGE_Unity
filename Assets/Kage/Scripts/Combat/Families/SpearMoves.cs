@@ -360,6 +360,7 @@ namespace Kage
         /// <summary>Picks a technique from button + direction (relative to facing) + context.</summary>
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
+            if (Taught(b, fwd, dy, air, self) is MoveDef taught) return taught;
             if (air) return b switch { Btn.P => airPoke, Btn.K => airDive, Btn.S => airSweep, _ => null };
             if (self != null && self.IsForwardDash && b is Btn.S or Btn.P) return dashSkewer;
             Fighter opp = self != null ? self.opponent : null;
@@ -386,12 +387,12 @@ namespace Kage
             return null;
         }
 
-        public override IEnumerable<MoveDef> All => new[]
+        public override IEnumerable<MoveDef> All => WithArts(new[]
         {
             jab, poke2, stepPoke, lowPoke, skewer, kick, pushKick, lowKick, vault,
             thrust, twinFang, crescentCleave, lunge, sweep, guardRaise, dashSkewer, counterGuard, counterThrust,
             airPoke, airDive, airSweep,
             throwGrab, throwWhiff, roll, backflip, getUp, getUpFront,
-        };
+        });
     }
 }

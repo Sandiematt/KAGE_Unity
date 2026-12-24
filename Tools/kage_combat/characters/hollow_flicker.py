@@ -4,6 +4,7 @@ from characters.hollow_parts import PAINT
 from moves_body import BACKWARD, CROUCH, CLIPS as BODY
 from moves_sword import CLIPS as SWORD
 from moves_unarmed import CLIPS as HAND
+from falls import falls
 
 DAGGER = dict(model='fang',hilt=(4,0),tip=(24,0))
 STAB = 'Agile/Stabbing'
@@ -87,21 +88,8 @@ CLIPS = {
                      off_blade=[8,17,8,6,13,21,27,8]),
     'Roll': dict(BODY['Roll'],ground=['foot']*2+['body']*6+['foot'],tuck=True,
                  blade=[202,183,195,155,90,16,7,158,202],off_blade=[8,32,27,117,167,199,184,32,8]),
-    'Death': dict(source=BACKWARD,frames=[1,6,13,52,59,65,70,74,77,85,98],blend=[2],
-                  ground=['foot']*4+['body']*7,head='free',dies=77,
-                  bend=dict(Head=[0]*6+[10,25,26,23,20],Spine=[0]*9+[5,8]),
-                  heel_drop=[0]*9+[5,7],blade=[202,167,165,122,116,112,137,160,186,184,186],
-                  off_blade=[8,36,46,38,25,15,40,54,48,42,39]),
-    # Join Death at exposure 8 (77), then reverse the last fall from exposure 10 (98).
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)],
-                     frames=[0,4,8,12,17,22],ground='body',head='free',dies=22,cloth_offset=77-22,
-                     bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,12,26]),
-                     blade=[202,142,124,131,152,186],off_blade=[8,36,61,85,67,48]),
-    'GetUp': dict(source=[(0,BACKWARD,98),(12,BACKWARD,74),(18,CROUCH,1),(35,CROUCH,18)],
-                  moves=['getUp','getUpFront'],frames=[0,5,10,14,18,24,30,35],wake=17,cloth_offset=98,
-                  ground=['body']*5+['foot']*3,head='free',settle=True,heel_drop=[7,5,0,0,0,0,0,0],
-                  bend=dict(Head=[20,23,26,10,0,0,0,0],Spine=[8,5,0,0,0,0,0,0]),
-                  blade=[186,184,165,137,146,174,184,202],off_blade=[39,42,48,54,23,14,20,8]),
+    # Straight over backwards and flat on its back, a blade in each hand (falls.py).
+    **falls(blade=(202,184), off_blade=(8,4), getup=dict(moves=['getUp','getUpFront'],wake=4), death=dict(dies=84), loser=dict(dies=28)),
 
     'flicker.pair': burst(False),
     'flicker.echo': burst(True),
@@ -131,12 +119,6 @@ CLIPS = {
                          blade=[202,212,222,22,67,91,153,202],off_blade=[8,38,50,150,163,155,32,8],
                          strikes=[3],cancel=8),
 }
-
-# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
-# the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                              ground=['foot']*7+['body']*7, blend=[10],
-                              blade=[202,184,166,146,126,116,120,134,150,166,178,184,186,186], off_blade=[8,28,42,40,32,24,22,30,40,48,46,42,40,39])
 
 CHARACTER = dict(
     id='HollowFlicker',game='hollow_flicker',size=1.07*.94,clips=CLIPS,

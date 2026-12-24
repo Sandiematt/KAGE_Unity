@@ -343,6 +343,7 @@ namespace Kage
         /// <summary>Picks a technique from button + direction (relative to facing) + context.</summary>
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
+            if (Taught(b, fwd, dy, air, self) is MoveDef taught) return taught;
             if (air) return b switch { Btn.P => airHilt, Btn.K => airKick, Btn.S => airCleave, _ => null };
             Fighter opp = self.opponent;
             float dist = opp != null ? Mathf.Abs(opp.transform.position.x - self.transform.position.x) : 99f;
@@ -386,7 +387,7 @@ namespace Kage
                     throwGrab, throwWhiff, roll, backflip, getUp, getUpFront,
                 };
                 list.AddRange(_abilities.Values);
-                return list;
+                return WithArts(list);
             }
         }
     }

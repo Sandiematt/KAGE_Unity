@@ -67,6 +67,8 @@ namespace Kage
         Sparks = 1 << 14,
         /// <summary>The deck torn open as his weapon comes out of it: earth and stones thrown up.</summary>
         Debris = 1 << 15,
+        /// <summary>A cut made a breath ago opens as the blade clicks home: crimson lines across the foe, and the ring of the guard on the scabbard.</summary>
+        Severed = 1 << 16,
     }
 
     /// <summary>One blow of a finisher beyond its frame: how the held foe takes it, what it sets off, and how far it shoves the foe.</summary>
@@ -78,11 +80,14 @@ namespace Kage
         public float push;
         /// <summary>It lands with a boot or a knee: that sound and those sparks, in a weapon's finisher too.</summary>
         public bool kick;
+        /// <summary>It lands with a fist: the same, for a fist.</summary>
+        public bool fist;
         /// <summary>Frames of hit-stop; the knock-out has its own (<see cref="FinisherDef.knockOutHitstop"/>).</summary>
         public int hitstop;
 
-        public FinisherBlow(FinisherReaction reaction, FinisherCue cues = FinisherCue.None, float push = 0f, bool kick = false, int hitstop = 6)
+        public FinisherBlow(FinisherReaction reaction, FinisherCue cues = FinisherCue.None, float push = 0f, bool kick = false, int hitstop = 6, bool fist = false)
         {
+            this.fist = fist;
             this.reaction = reaction;
             this.cues = cues;
             this.push = push;
@@ -159,6 +164,8 @@ namespace Kage
         public int knockOut;
         /// <summary>The knock-out's push, metres a second: x away from Kage, y up.</summary>
         public Vector2 launch;
+        /// <summary>It is let go of with next to no push: the foe does not fly but goes over where it stands (<see cref="SpriteClips.KnockOutLoser"/>).</summary>
+        public bool Fells => !impale && launch.sqrMagnitude is > .01f and < 4f;
         /// <summary>Metres from Kage's feet to the foe's where the first blow lands.</summary>
         public float reach;
         /// <summary>A cut of the blade rather than a fist or a boot: the sparks and sounds of a sword.</summary>
@@ -460,11 +467,50 @@ namespace Kage
                 display = "Hundred Fists", total = 148, blows = new[] { 16, 36, 56, 76, 104 }, knockOut = 104, launch = new Vector2(2.4f, 6f), reach = .8f,
                 rig = () => FinisherRigs.Katana(k => new[] { (k.jab, 16), (k.crossFist, 36), (k.jab, 56), (k.crossFist, 76), (k.uppercut, 104) }),
             },
+            // The katana's: four fists, the heel of the Meia Lua de Compasso round through its head, a turn into the side kick that shoves it off, the
+            // other heel as it staggers back into it, and he comes up out of that one low, his hand on the hilt. One breath, one draw, straight
+            // through the foe: he slides out behind it, flicks the blade clean and puts it away. As it clicks home the foe goes over. 5.1 seconds.
             [SpriteClips.FinisherBladeCut] = new Spec
             {
-                display = "Severing Draw", total = 132, blows = new[] { 16, 32, 52, 88 }, knockOut = 112, pause = 6, launch = new Vector2(1.2f, 3f),
-                reach = 1.3f, blade = true, weapon = FinisherWeapon.Katana,
-                rig = () => FinisherRigs.Katana(k => new[] { (k.risingMoon, 16), (k.cleave, 32), (k.iai, 52), (k.crescent, 88) }),
+                display = "Still Water, Drawn Moon", total = 308, blows = new[] { 12, 24, 36, 48, 88, 132, 176, 216 }, knockOut = 276, pause = 15,
+                launch = new Vector2(.5f, .4f), reach = .72f, blade = true, knockOutHitstop = 8, weapon = FinisherWeapon.Katana,
+                blowFx = new[]
+                {
+                    new FinisherBlow(FinisherReaction.Stagger, hitstop: 3, fist: true),
+                    new FinisherBlow(FinisherReaction.Stagger, hitstop: 3, fist: true),
+                    new FinisherBlow(FinisherReaction.Stagger, hitstop: 4, fist: true),
+                    new FinisherBlow(FinisherReaction.Stagger, FinisherCue.Sparks | FinisherCue.Dust, push: .3f, hitstop: 8, fist: true),
+                    new FinisherBlow(FinisherReaction.Stagger, FinisherCue.Sparks, push: .15f, kick: true, hitstop: 9),
+                    new FinisherBlow(FinisherReaction.PopUp, FinisherCue.Sparks | FinisherCue.Dust, push: .75f, kick: true, hitstop: 10),
+                    new FinisherBlow(FinisherReaction.Stagger, FinisherCue.Sparks | FinisherCue.ImpactBurst, push: .35f, kick: true, hitstop: 12),
+                    new FinisherBlow(FinisherReaction.Stagger, FinisherCue.SlashLine | FinisherCue.InkSmear | FinisherCue.Sparks, hitstop: 10),
+                },
+                beats = new[]
+                {
+                    new FinisherBeat(74, FinisherCue.Whoosh),                                   // his hand to the deck, the heel coming round
+                    new FinisherBeat(116, FinisherCue.WindTrail | FinisherCue.Whoosh),            // the turn into the side kick
+                    new FinisherBeat(160, FinisherCue.Whoosh | FinisherCue.Dust),
+                    new FinisherBeat(202, FinisherCue.SlowMo),                                   // low, his thumb on the guard
+                    new FinisherBeat(213, FinisherCue.Whoosh | FinisherCue.Dust),                 // the draw
+                    new FinisherBeat(250, FinisherCue.Whoosh),                                   // the blade flicked clean
+                    new FinisherBeat(276, FinisherCue.Severed),                                  // it clicks home, and the cut opens
+                },
+                gaps = new[]
+                {
+                    new FinisherSpot(12, .72f), new FinisherSpot(48, .7f), new FinisherSpot(60, 1f, ease: Ease.OutCubic), new FinisherSpot(80, 1.12f),
+                    new FinisherSpot(88, 1.12f), new FinisherSpot(120, 1.05f), new FinisherSpot(132, 1.02f), new FinisherSpot(142, 1.75f, ease: Ease.OutCubic),
+                    new FinisherSpot(168, 1.15f), new FinisherSpot(176, 1.12f), new FinisherSpot(188, 1.5f, ease: Ease.OutCubic), new FinisherSpot(204, 1.6f),
+                },
+                // on the deck all the way: through the foe on his knees, and past it
+                arc = new[]
+                {
+                    new FinisherSpot(208, 1.6f), new FinisherSpot(213, 1.45f, ease: Ease.InQuad), new FinisherSpot(216, .55f, ease: Ease.Linear),
+                    new FinisherSpot(221, -1.0f, ease: Ease.Linear), new FinisherSpot(244, -2.0f, ease: Ease.OutCubic),
+                },
+                rig = () => FinisherRigs.Katana(k => new[]
+                {
+                    (k.jab, 12), (k.crossFist, 24), (k.jab, 36), (k.crossFist, 48), (k.kick2, 88), (k.kick1, 132), (k.kick2, 176), (k.iai, 216),
+                }),
             },
             // The reference spear combo, at 60 frames a second: the stomp, the low-to-high flourish, four blows, the pole vault, and the spear
             // driven through the foe from above. He kicks off the shaft and lands without it. 5.6 seconds.
@@ -614,7 +660,7 @@ namespace Kage
             [SpriteClips.FinisherChainExecution] = new Spec
             {
                 display = "Hanging Moon", total = FinisherRigs.ChainTotal, blows = new[] { 20, 56, 88, 124, 204 }, knockOut = 228, pause = 6,
-                launch = new Vector2(.6f, 3f), reach = 2f, blade = true, knockOutHitstop = 10, weapon = FinisherWeapon.Chain,
+                launch = new Vector2(.6f, .4f), reach = 2f, blade = true, knockOutHitstop = 10, weapon = FinisherWeapon.Chain,
                 blowFx = new[]
                 {
                     new FinisherBlow(FinisherReaction.Stagger, FinisherCue.ChainYank, push: -1f),

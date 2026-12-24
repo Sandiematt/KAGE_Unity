@@ -41,7 +41,7 @@ namespace Kage
         public static HazardDef SkyfallShock;
 
         public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId, GateSplitterId, ForkedBoltId,
-            SkyfallId, VaultId, WheelId, KneeCheckId };
+            SkyfallId, VaultId, WheelId, KneeCheckId, CloseQuarters.ShortDrill, CloseQuarters.Hobnail };
         /// <summary>His shove (<see cref="PushAway"/>): the knee, and the boot out through it, against a Kage who has slipped inside the point.</summary>
         public const string KneeCheckId = "shiden.kneeCheck";
         static MoveDef KneeCheckMove;
@@ -132,6 +132,7 @@ namespace Kage
             Reg(VaultId, VaultMove, 6.0f, 1.7f, 5.4f, 0.6f).weight = 4.5f;
             Reg(WheelId, WheelMove, 7.0f, 0.4f, 2.8f, 0.4f);
             PushAway.Reg(KneeCheckId, KneeCheckMove, 1.5f, cooldown: 8.0);      // seldom, and light: at the end of it Kage stands where the spear is at its best
+            CloseQuarters.RegisterShiden();
             Patterns();
         }
 

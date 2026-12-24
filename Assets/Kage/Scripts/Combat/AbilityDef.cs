@@ -43,6 +43,11 @@ namespace Kage
         /// </summary>
         public bool pushAway;
         /// <summary>
+        /// A close-range attack of a sub-boss (CloseQuarters.cs): elbows, knees, the short end of the weapon. The AI asks these first when Kage stands inside
+        /// <see cref="AiTuning.insideReach"/>, and nowhere else (AIInputSource.Pressure.cs). A shove makes room; these keep the fight where it is.
+        /// </summary>
+        public bool inside;
+        /// <summary>
         /// An escape (Raikon's Afterimage Feint): once the fighter has taken this many blows in a row (<see cref="Fighter.HitsTakenInARow"/>), it starts the
         /// ability itself on its next frame, out of the hit-stun or through its armour (Fighter.Ascendant.cs). The AI never picks it in neutral. 0: not an escape.
         /// </summary>

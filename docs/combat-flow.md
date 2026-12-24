@@ -149,6 +149,40 @@ is built to meet. Bare-handed (a broken sword) Back+P stays the jab; the fists k
 `MoveDef.profiledOnly`: a legacy AI (the Ronin) never picks them, by Back+P or a chain, so its fights replay as before; a profiled
 katana or tachi foe opens with Back+P now and then at mid range and chains into both on hits.
 
+## 2c-2. Kage's own techniques (2026-12-24)
+
+Code: `Combat/Families/KageArts.cs`, `MoveSets.Kage`. Tests: `Tests/EditMode/KageArtsTests.cs`.
+
+The owner asked for more combat moves from the takes in `D:\SETUP's\kage_2`. Thirteen of them are Kage's own: he fights with a copy of each weapon
+family's set that has them in it, so a foe of the family has neither the moves nor the links. No move he had was replaced or timed anew. All of them are
+`profiledOnly`, so a legacy AI never picks one.
+
+| Move | Weapons | Input | Startup / active / recovery | Damage | What it is for |
+| --- | --- | --- | --- | --- | --- |
+| **Compass Heel** (`kage.compassHeel`) | every | Up + K | 15 / 5 / 22 | 9, High | his head and chest are at knee height through the turn, so a high blow passes over him; opens the strings below |
+| **Returning Heel** (`kage.returningHeel`) | every | Up + K, K | 14 / 5 / 27 | 11, High, knockdown | the end of the Compass: takes the foe off its feet |
+| **Turning Side Kick** (`kage.turningKick`) | every | Dash + K; S K; Four Gates K; Crossing Cuts K; with another weapon the end of its kicks (K K, or K K K with the twin blades and the chain sickle) | 11 / 5 / 25 | 10, Mid, knockdown | sends the foe flying: into a wall, or out to where the weapon's own chase (S) finds it |
+| **Four Gates** (`kage.quadFist`) | katana, fists | Dash + P | 5 / 5+5+5+6 / 23 | 3+3+3+7 | the way in: a string of its own that may end in P, K or S |
+| **Crescent Hook** (`kage.hookPunch`) | katana, fists | K P; K K P; Up + K P | 8 / 5 / 20 | 8, High | turns a kick string back into the hands or the blade |
+| **Bear Claw** (`kage.bearClaw`) | katana, fists | Hook P; Four Gates P | 15 / 6 / 29 | 13, Overhead, knockdown | the heavy end of a hand string; steps in .8 m, breaks a low guard, no cancel |
+| **Rising Knee** (`kage.risingKnee`) | katana, fists | Up + P (the fists' is Falling Hammer); P P P K; S S K | 7 / 6 up, 7 down / 23 | 6+8, the second on the floor too | up after a launched foe and down with it; clears a low blow |
+| **Swallow Run** (`kage.swallowRun`) | katana | Dash + S | 5 / 5+6 / 23 | 5+10 | two cuts over 1.6 m of ground; into Leaping Wheel (S) or the Compass (K) |
+| **Leaping Wheel** (`kage.leapingWheel`) | katana | Up + S; Swallow Run S | 22 / 6 / 28 | 14, Overhead, knockdown | jumps a low blow and lands with the blade; stays down on his knee if it misses |
+| **Crossing Cuts** (`kage.crossCut`) | katana | Forward + P S; Down + P S; Four Gates S | 8 / 5+5 / 21 | 5+7 | the middle of the sword strings: S, P and K all lead on from it |
+| **Deep Lunge** (`kage.deepLunge`) | katana | Crossing Cuts S; Hook S; Up + K S | 11 / 5 / 25 | 12, thrust | the longest reach of any katana move; ends a string that has pushed the foe out |
+| **Storm Wheel** (`kage.stormWheel`) | katana | S P P; Crossing Cuts P | 6 / 5+5+5 / 25 | 5+5+9, the last lifts | three cuts and a turn between them: the most damage in one press, and the longest to be caught in |
+| **Falling Star** (`kage.fallingStar`) | katana | Turning Side Kick S | 25 / 6 / 27 | 14, Overhead, hits a floored foe | a stride and a leap that comes down on the foe the kick threw, up to 3.7 m away |
+
+- **Free presses only.** Up is Up alone (with a direction the press is the family's), and a dash press is one out of a forward dash on the ground. Forward + Punch in reach
+  of a foe that can be thrown is still the throw. Every other press does what it did (`NoOtherPress_DoesAnythingElseThanItDid`).
+- **The chase** after the Turning Side Kick is Falling Star with a katana, Dragon Piercer with a spear, Lunging Meat-Hook Cleave with a cleaver or hammer, Lightning Thrust with the
+  tachi, Swallow Pass with the twin blades and Iron Whip Lash with the chain sickle.
+- **K, K, K, P** is new too: after the Axe Kick the Ground Strike finds the foe on the floor.
+- **Bare hands.** A link into a cut is the blow of the hands that does its work (`KageArts.BareHanded`): Crossing Cuts are Four Gates, Deep Lunge and Storm Wheel the Bear Claw, Falling
+  Star the Rising Knee.
+- **Mixing pays.** No link leads back into its own move, the strongest end of each string is on another button than its first blow, and a foe that reads one button or one
+  string still reads these (`AIInputSource.Defence.cs` knows the links from the move data). A miss leaves him open for longer the more the blow does.
+
 ## 2d. Profiled attack patterns (ADR-0014)
 
 `attackPatterns` in `Resources/Tuning/ai.json` is on. Turn it off before building the fight for the old shared table,
@@ -198,6 +232,7 @@ The frame snapshot adds only the three fists techniques. Each group is the move 
 
 - **Attack token.** Up to `maxAttackers` foes can stay engaged. The first attack or ability press in fighter order takes the token before any fighter ticks. Another foe's denied press never enters its buffer. The holder can continue its own string. `attackGapFrames` (12) starts on a press and restarts on a hit or block. It counts advancing frames, not hit-stop. The partner must also wait out pending blows, including later windows, automatic links and live shots. Recoveries may overlap.
 - **Waiting and answering.** A waiting AI covers a reachable, guardable blow at its level. A clean hit, not chip, gives the waiter priority for the next free place or the farthest uncommitted foe's place. It never interrupts a committed attack. The AI has `answerFrames` (90) from the hit to recover, close distance and press a reachable quick attack through ordinary input. A newer hit on another waiter takes priority.
+- **Turns and places (2026-12-24).** The token used to go to whoever was spawned first, and the waves name the mini-boss last, so on the road he began 0 to 10 attacks a minute and stood still for half the fight. Now the foe who struck last leaves the token to a free partner within `turnReach` (2.6 m) for `turnFrames` (50). A mini-boss counts `miniBossLead` (2.5 m) nearer when places are given out. Who has waited `waitLimit` (140) frames takes the place of the foe who has had his for the longest, at least `placeFrames` (110). A mini-boss yields his turn and his place only to another mini-boss. An engaged foe without the token used to get no input at all; now he prowls (`AIInputSource.Prowl`).
 - **Pincer.** A confirmed block gives one engaged AI partner on the other side of the same target `pincerFrames` (48) to answer, subject to the same token and gap. The partner uses the same punch, weapon or forward weapon reach check as a whiff punish. Losing the flank, losing a participant, changing targets or interrupting the pair cancels the handoff. Blocking the finish does not start another pincer.
 
 `GroupFightTests` exercises these rules with seed 438. Playtest the gap and both answer windows in the F6 arena. This phase adds no family moves or snapshot entries.
@@ -253,6 +288,24 @@ Phase 5 changes no `MoveFrameData.txt` line or expected damage hash (`3db5e1165a
 ability:utsushi.borrowedCut|utsushi.borrowedCut|
 ability:utsushi.echoStep|utsushi.echoStep|
 ```
+
+## 2f. Pressing on, and fighting inside (2026-12-24)
+
+The owner: "the mini bosses rarely attack they are just standing still most of the time", and "add close up fight combacts for all sub bosses". It is for Act I alone: the owner wants Act II left as it is, so its sub-bosses, the Mimic, the Ward and every foe on its roads fight as before (`AIInputSource.IsOfActTwo`). Numbers in `Resources/Tuning/ai.json`, code in `AIInputSource.Pressure.cs`. The bosses, the Ronin and a foe with an `attackRate` under 0.5 (the tutorial Hollow) keep the old ways, and `pressOn: false` gives them back to everybody.
+
+What `FoePressureReport` found, and what was done about it:
+
+| Cause | Now |
+| --- | --- |
+| A pause to think after every walking step, so a foe came a step at a time and took more than six seconds from the other end of the stage | No pause after a step. He walks up in one go, and runs from beyond `runInFrom` (2.8 m) |
+| A defensive foe (Kuroe, the Shieldbearer) held a guard of 42 frames against a Kage who did nothing, again and again, for up to 9 seconds | Without a blow of Kage's in the last `threatFrames` (100) the guard is short (18 frames) and rare (`calmGuard`) |
+| "Hold his range", "idle step" and the pause of a held-back attack were frames without input | He shifts his feet (`Shift`) and stands for fewer than `standMax` (14) frames, one time in five |
+| Nothing made a foe strike | **Patience**: after 46 (easy) to 24 (hard) free frames without a blow he presses on, a heavy foe 1.15 times later. Never into a blow that is on its way, never past the cooldown of a string, and never with an aggression of 0 |
+| On the road, the turn and the places | Phase 4 above |
+
+**Inside.** Within `insideReach` (1.12 m) of a Kage on his feet a sub-boss of Act I first asks for one of his close-range attacks (`AbilityDef.inside`, [foe-move-sets.md](foe-move-sets.md#chest-to-chest)), with a chance of `insideChance` on the stage's curve, and only then for anything else. Not at a Kage who lies, gets up or would still reel when it lands, and not when a blow on its way would land first. The same one twice running weighs `insideRepeat`. The shoves stay his answer to crowding and to a read player. Hisame, who lives by stepping out of things (`evadeLimit`), keeps to that while Kage is striking at her and she has her step left, and her patience does not run out then either.
+
+`FoePressureTests` holds the limits: nobody stands still for more than 1.2 seconds at a time, everybody begins at least 28 attacks a minute against a Kage who stands there, the first blow comes within 4.5 seconds from nine metres off, on the road every mini-boss gets his turn, and Act II's fights are the same blow for blow with all of it switched off. `CloseQuartersTests` holds the attacks. To measure, run `FoePressureReport` (explicit): it writes `Logs/pressure-*.txt` and `.csv`, and `AsTheyWere` the same fights with the old brain.
 
 ## 3. Cancels, punishes and pressure
 

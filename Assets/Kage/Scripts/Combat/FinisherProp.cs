@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Kage
@@ -28,11 +29,32 @@ namespace Kage
         /// <summary>The shaft's angle from the deck, degrees, toward the foe from Kage's side.</summary>
         public float Angle { get; }
 
+        /// <summary>A piece of the weapon: its outline in the weapon's own frame, and the mesh above the head it runs through and the one below.</summary>
+        sealed class Piece
+        {
+            public string name;
+            public Vector2[] outline;
+            public Color colour;
+            public MeshFilter above, below;
+        }
+
+        readonly List<Piece> _pieces;
+        readonly float _tip, _scale;
+        Vector2 _hidden = new(-1f, -1f);        // metres up the shaft from the point: where it comes out of the head, and where it goes in
+        /// <summary>Metres up the shaft from its point where it comes out of the head it was driven through, and where it goes in; negative: it goes through none.</summary>
+        public Vector2 Inside => _hidden;
+
+        /// <summary>World x of the shaft at the height <paramref name="y"/>.</summary>
+        public float AlongX(float y) => Mathf.LerpUnclamped(Point.x, Butt.x, Mathf.Approximately(Point.y, Butt.y) ? 0f : (y - Point.y) / (Butt.y - Point.y));
+
         /// <summary>The blood of the foe it went through, gone with it; null for a weapon that stands in the deck alone.</summary>
         public FinisherBlood Blood { get; private set; }
 
-        FinisherProp(GameObject root, string weapon, Vector2 point, Vector2 butt, float angle)
+        FinisherProp(GameObject root, string weapon, Vector2 point, Vector2 butt, float angle, List<Piece> pieces, float tip, float scale)
         {
+            _pieces = pieces;
+            _tip = tip;
+            _scale = scale;
             Root = root;
             WeaponId = weapon;
             Point = point;
@@ -85,21 +107,73 @@ namespace Kage
             shaft.transform.localScale = new Vector3(scale, side > 0f ? -girth : girth, 1f);
             float length = tip;
             var block = new MaterialPropertyBlock();
+            var pieces = new List<Piece>();
+            // each piece twice: the length above a head it is driven through, and the length that has come out below it. Whole until there is one
+            MeshRenderer Add(string name, Vector2[] outline, Color colour, int at)
+            {
+                var r = MeshKit.MakeRenderer(name, shaft.transform, MeshKit.Poly(outline, colour, name), MeshKit.Alpha, at);
+                var out_ = MeshKit.MakeRenderer(name + "_Out", shaft.transform, new Mesh { name = name + "_Out" }, MeshKit.Alpha, at);
+                pieces.Add(new Piece { name = name, outline = outline, colour = colour, above = r.GetComponent<MeshFilter>(), below = out_.GetComponent<MeshFilter>() });
+                return r;
+            }
             SpearVisual.DrawFor(weaponId, (name, pts, color, role, sub, rim, glow) =>
             {
                 foreach (var p in pts) length = Mathf.Max(length, tip - p.x);
                 int at = order + sub * 2 + 1;
-                if (rim) MeshKit.MakeRenderer(name + "_Rim", shaft.transform, MeshKit.Poly(MeshKit.Grow(pts, .003f), KMath.Hex("#050304"), name + "_Rim"), MeshKit.Alpha, at - 1);
-                var r = MeshKit.MakeRenderer(name, shaft.transform, MeshKit.Poly(pts, color, name), MeshKit.Alpha, at);
+                if (rim) Add(name + "_Rim", MeshKit.Grow(pts, .003f), KMath.Hex("#050304"), at - 1);
+                var r = Add(name, pts, color, at);
                 if (glow > 1.01f)
                 {
                     block.Clear();
                     block.SetVector(MeshKit.PropColor, new Vector4(glow, glow, glow, 1f));
                     r.SetPropertyBlock(block);
+                    pieces[^1].below.GetComponent<MeshRenderer>().SetPropertyBlock(block);
                 }
             });
             Vector2 butt = point + Vector2.down * depth - down * (length * scale);
-            return new FinisherProp(root, weaponId, point, butt, angle);
+            return new FinisherProp(root, weaponId, point + Vector2.down * depth, butt, angle, pieces, tip, scale);
+        }
+
+        /// <summary>
+        /// The shaft runs through a head: it goes in at the crown and comes out under the jaw, and what is inside the skull is not seen. Called again as the
+        /// head sinks on it.
+        /// </summary>
+        internal void Through(Vector2 skull, Vector2 crown)
+        {
+            if (Root == null) return;
+            Vector2 up = (Butt - Point).normalized, middle = (skull + crown) / 2f;
+            float at = Vector2.Dot(middle - Point, up), half = Mathf.Max(.09f, Vector2.Distance(skull, crown) * HeadHalf);
+            var hidden = new Vector2(at - half, at + half);
+            if ((hidden - _hidden).sqrMagnitude < 1e-5f) return;
+            _hidden = hidden;
+            foreach (var p in _pieces)
+            {
+                Swap(p.above, Cut(p.outline, _tip - hidden.y / _scale, false), p);
+                Swap(p.below, Cut(p.outline, _tip - hidden.x / _scale, true), p);
+            }
+
+            static void Swap(MeshFilter filter, Vector2[] outline, Piece p)
+            {
+                if (filter.sharedMesh != null) MeshKit.DestroySafe(filter.sharedMesh);
+                filter.sharedMesh = outline.Length < 3 ? new Mesh { name = p.name } : MeshKit.Poly(outline, p.colour, p.name);
+            }
+        }
+
+        /// <summary>How far the head hides the shaft to either side of its middle, against its height from the foot of the skull to the crown.</summary>
+        const float HeadHalf = .56f;
+
+        /// <summary>The part of an outline on one side of a line across the shaft: toward the point (x above <paramref name="x"/>) or toward the butt.</summary>
+        static Vector2[] Cut(Vector2[] outline, float x, bool toward)
+        {
+            var kept = new List<Vector2>();
+            bool In(Vector2 p) => toward ? p.x >= x : p.x <= x;
+            for (int i = 0; i < outline.Length; i++)
+            {
+                Vector2 a = outline[i], b = outline[(i + 1) % outline.Length];
+                if (In(a)) kept.Add(a);
+                if (In(a) != In(b)) kept.Add(Vector2.Lerp(a, b, (x - a.x) / (b.x - a.x)));
+            }
+            return kept.ToArray();
         }
 
         /// <summary>

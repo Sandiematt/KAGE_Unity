@@ -27,7 +27,9 @@ namespace Kage.Tests
     /// <c>cleaver.counterGuard</c>/<c>counterHack</c> added, plus Mumei's rage art <c>katana.mikazuki</c> (gone again with the rage arts, SAN-172). No existing move's frames changed;
     /// and the drawings pass (2026-12-23, docs/combat-nine-sols.md): the spear, cleaver, twin and tachi families and two fists moves are timed and stepped from
     /// their clips (62 of the 194 moves: windows, lengths, cancels, root motion, and the stun of nine links that would have stopped being combos). No katana
-    /// or chain move and no blow's damage changed.
+    /// or chain move and no blow's damage changed;
+    /// and Kage's own techniques (2026-12-24, KageArts.cs): the lines <c>kage:</c> at the end, what his copy of each family adds to it and the moves it links on
+    /// from. No line of a family changed.
     /// </summary>
     public class MoveFrameDataTests
     {
@@ -66,7 +68,22 @@ namespace Kage.Tests
                 foreach (var m in set.All.Where(x => x != null).Distinct().OrderBy(x => x.id, System.StringComparer.Ordinal))
                     Write(sb, fam, m);
             }
+            // what Kage's own copy of each family adds or links differently (KageArts.cs). Anything else in it is the family's, frame for frame
+            foreach (var fam in Families)
+            {
+                var sets = new MoveSets();
+                var theirs = sets.Get(fam).All.Where(x => x != null).Distinct().ToDictionary(x => x.id, x => Text(fam, x));
+                foreach (var m in sets.Kage.Get(fam).All.Where(x => x != null).Distinct().OrderBy(x => x.id, System.StringComparer.Ordinal))
+                    if (!theirs.TryGetValue(m.id, out string same) || same != Text(fam, m)) Write(sb, "kage:" + fam, m);
+            }
             return sb.ToString().Replace("\r\n", "\n");
+        }
+
+        static string Text(string fam, MoveDef m)
+        {
+            var sb = new StringBuilder();
+            Write(sb, fam, m);
+            return sb.ToString();
         }
 
         static void Write(StringBuilder sb, string fam, MoveDef m)

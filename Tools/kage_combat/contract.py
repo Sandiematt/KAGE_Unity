@@ -13,6 +13,8 @@
   IronGuard
   KnockOutLoser         a fighter knocked out by one of Kage's finishers, falling onto his back. It holds its last exposure.
                         A set without it falls with Death
+  Impaled               a sub-boss driven down onto both knees by the spear or yari Kage leaves in its head. It holds its last exposure.
+                        A set without it takes Kneel
   anything else         an attack. Its ID is its own name, or the ID of the game move (MoveDef) it stands for, and
                         it needs a strike
   <clip>@<stance>       the same clip in another stance: Garan with the cleaver in his hands (Idle@storm). The game shows it
@@ -35,8 +37,8 @@ LOOPS = ('Idle','Walk','Run')
 REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
-FALLS = LATER+(KNEEL,'KnockOutLoser')  # never loop
-OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser')
+FALLS = LATER+(KNEEL,'KnockOutLoser','Impaled')  # never loop
+OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser','Impaled')
 
 
 def variant(key, stance):

@@ -4,6 +4,7 @@ from characters.hollow_parts import PAINT
 from moves_body import CLIPS as BODY
 from moves_sword import CLIPS as SWORD
 from moves_unarmed import CLIPS as HAND
+from falls import falls
 
 FALL = 'Pro Magic Pack/Standing React Death Backward'
 RISE = 'Pro Melee Axe Pack/crouch to standing idle'
@@ -19,20 +20,8 @@ CLIPS = {
                   point=dict(RightArm=(-77,.88),RightForeArm=(-9,.95)),
                   blade=[25,39,49,55,59,61],loop=False,fps=15),
     'HitRecoil': dict(BODY['HitRecoil'],blade=[10,18,24,29,20,12]),
-    # The landing resumes Death at 8/11. Both splices use the exact poses at the joins.
-    'Death': dict(source=FALL,frames=[1,6,13,52,59,65,70,74,77,85,98],blend=[2],
-                  ground=['foot']*4+['body']*7,head='free',dies=77,
-                  bend=dict(Head=[0]*6+[10,25,26,23,20],Spine=[0]*9+[5,8]),
-                  heel_drop=[0]*9+[5,7],blade=[5,-6,21,32,23,16,-6,-12,3,0,0]),
-    'Launched': dict(source=[(0,FALL,9),(5,FALL,16),(12,FALL,26),(22,FALL,77)],
-                     frames=[0,4,8,12,17,22],ground='body',head='free',
-                     bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,12,26]),
-                     blade=[12,20,28,22,4,3]),
-    'GetUp': dict(source=[(0,FALL,98),(12,FALL,74),(18,RISE,1),(35,RISE,18)],
-                  moves=['getUp','getUpFront'],frames=[0,5,10,14,18,24,30,35],
-                  ground=['body']*5+['foot']*3,head='free',settle=True,heel_drop=[7,5,0,0,0,0,0,0],
-                  bend=dict(Head=[20,23,26,10,0,0,0,0],Spine=[8,5,0,0,0,0,0,0]),
-                  blade=[0,0,3,-6,19,25,18,11]),
+    # Straight over backwards and flat on its back, the blade beside it (falls.py).
+    **falls(blade=(9,1), getup=dict(moves=['getUp','getUpFront']), death=dict(dies=84), loser=dict(dies=28)),
 
     # One exposure per four game frames. Keep a recovery pose between separate hits.
     # Kage's horizontal draw, diagonal cut and rising backhand (anti-air).
@@ -103,12 +92,6 @@ CLIPS = {
     'throw': dict(HAND['ShadowPalmBurst'],moves=['throwWhiff'],frames=[8,34,40,40,40,42,42,42,60,70],
                   kind='palm',strikes=[2],cancel=8,shove=True),
 }
-
-# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
-# the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                              ground=['foot']*7+['body']*7, blend=[10],
-                              blade=[9,-4,16,28,24,16,6,-2,-6,-8,-4,0,0,0])
 
 CHARACTER = dict(
     id='HollowShade', game='hollow_shade', size=1.07, clips=CLIPS,

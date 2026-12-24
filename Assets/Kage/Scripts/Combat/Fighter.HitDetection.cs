@@ -27,6 +27,7 @@ namespace Kage
                 case HitPoint.ShinN: into.Add(rig.World(B.LegNL, ShinLocal)); break;
                 case HitPoint.ShinF: into.Add(rig.World(B.LegFL, ShinLocal)); break;
                 case HitPoint.KneeN: into.Add(rig.World(B.LegNL, Vector2.zero)); break;
+                case HitPoint.Head: into.Add(rig.World(B.Head, BrowLocal)); break;
                 case HitPoint.Blade:
                 {
                     if (w != null && w.chainWhip && TryChainWhipWorld(0f, out var chHand, out var chWeight, out var chCtrl, out float chExt) && chExt > 0.04f)
@@ -61,6 +62,22 @@ namespace Kage
                     for (int i = 1; i <= 5; i++) into.Add(rig.World(B.HandN, Vector2.Lerp(NearBladeBaseLocal, NearBladeTipLocal, i / 5f)));
                     if (Character != null && Character.armStrikes) ArmLine(B.ArmNL, B.HandN, into);
                     break;
+            }
+        }
+
+        Vector2 _brow;
+        RigDef _browOf;
+        /// <summary>The brow, on the head bone: the front of the head's hurt circle, a little above its middle. What a headbutt lands with.</summary>
+        public Vector2 BrowLocal
+        {
+            get
+            {
+                if (_browOf == def) return _brow;
+                _browOf = def;
+                _brow = new Vector2(.1f, .06f);
+                foreach (var h in def.hurt)
+                    if (h.bone == B.Head) { _brow = h.local + new Vector2(h.radius * .8f, h.radius * .35f); break; }
+                return _brow;
             }
         }
 
@@ -334,6 +351,7 @@ namespace Kage
                 case HitPoint.Fist: a = rig.World(B.ArmNL, Vector2.zero); b = rig.World(B.HandN, def.fistLocal); break;
                 case HitPoint.FistF: a = rig.World(B.ArmFL, Vector2.zero); b = rig.World(B.HandF, def.BindLocal(B.Sword)); break;
                 case HitPoint.Hilt: a = rig.World(B.ArmFL, Vector2.zero); b = rig.World(B.HandF, def.hiltLocal); break;
+                case HitPoint.Head: a = rig.World(B.Neck, Vector2.zero); b = rig.World(B.Head, BrowLocal); break;
                 case HitPoint.FootF:
                 case HitPoint.ShinF: a = rig.World(B.LegFL, Vector2.zero); b = rig.World(B.FootF, def.footTipLocal); break;
                 default: a = rig.World(B.LegNL, Vector2.zero); b = rig.World(B.FootN, def.footTipLocal); break;      // FootN, ShinN, KneeN
@@ -387,6 +405,7 @@ namespace Kage
                 case HitPoint.Fist: la = k.pos[(int)B.ArmNL]; lb = k.Point(B.HandN, def.fistLocal); break;
                 case HitPoint.FistF: la = k.pos[(int)B.ArmFL]; lb = k.Point(B.HandF, def.BindLocal(B.Sword)); break;
                 case HitPoint.Hilt: la = k.pos[(int)B.ArmFL]; lb = k.Point(B.HandF, def.hiltLocal); break;
+                case HitPoint.Head: la = k.pos[(int)B.Neck]; lb = k.Point(B.Head, BrowLocal); break;
                 case HitPoint.FootF:
                 case HitPoint.ShinF: la = k.pos[(int)B.LegFL]; lb = k.Point(B.FootF, def.footTipLocal); break;
                 default: la = k.pos[(int)B.LegNL]; lb = k.Point(B.FootN, def.footTipLocal); break;

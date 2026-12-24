@@ -80,7 +80,7 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-            Assert.AreEqual(15, owners.Count, "fourteen abilities and his shove, fifteen clips");
+            Assert.AreEqual(17, owners.Count, "fourteen abilities, his shove and the two for close range, seventeen clips");
         }
 
         [Test]

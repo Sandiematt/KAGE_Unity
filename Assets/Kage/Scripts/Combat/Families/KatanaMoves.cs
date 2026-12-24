@@ -472,6 +472,7 @@ namespace Kage
         /// <summary>Picks a technique from button + direction (relative to facing) + context.</summary>
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
+            if (Taught(b, fwd, dy, air, self) is MoveDef taught) return taught;
             Fighter opp = self.opponent;
             float dist = opp != null ? Mathf.Abs(opp.transform.position.x - self.transform.position.x) : 99f;
             bool oppDown = opp != null && opp.state == FState.Down;
@@ -503,14 +504,14 @@ namespace Kage
         }
 
         /// <summary>Bare-handed (sword broken, or the fists family) the Pommel Strike becomes the far-fist cross, and Back + P's Poised Fang the jab.</summary>
-        public override MoveDef BareHanded(MoveDef m) => m == cross ? crossFist : m == tameCut ? jab : null;
+        public override MoveDef BareHanded(MoveDef m) => m == cross ? crossFist : m == tameCut ? jab : arts?.BareHanded(m);
 
-        public override IEnumerable<MoveDef> All => new[]
+        public override IEnumerable<MoveDef> All => WithArts(new[]
         {
             jab, cross, crossFist, uppercut, crouchPunch, lunge, kick1, kick2, axeKick, sweep, pushKick,
             throwGrab, throwWhiff, airKick, airPunch, airSlash, roll, backflip, groundPound, getUp, getUpFront,
             iai, risingMoon, cleave, airCleave, shadowStep, lowReap, counterStance, counterSlash, crescent,
             crownWheel, tameCut,
-        };
+        });
     }
 }

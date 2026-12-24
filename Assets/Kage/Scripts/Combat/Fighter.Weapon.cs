@@ -198,6 +198,8 @@ namespace Kage
             var buttons = (weaponId == "iwakudaki" || weaponId == "nichirin") && input is AIInputSource ai && ai.UsesPatterns ? WeaponStyles.Of(weaponId) : Style;
             if (weaponId == "bokken") buttons = BokkenMoves.Buttons;
             var sets = ctx != null ? ctx.MoveSets : _ownSets ??= new MoveSets();
+            // Kage fights with a copy of the family's set that has his own techniques in it (KageArts.cs); the practice sword is the brothers' form alone
+            if (CharacterId == KageCharacter.Id && weaponId != "bokken" && !MoveSet.LegacyAi(this)) sets = sets.Kage;
             moves = Character?.moveSet != null && fam.id == Character.family ? sets.For(Character) : sets.Get(fam.id, buttons);
             SetBlade();
             _strikeReach.Clear();

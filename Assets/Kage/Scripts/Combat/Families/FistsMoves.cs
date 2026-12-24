@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static Kage.PoseLib;
 
@@ -209,6 +210,6 @@ namespace Kage
             _k.jab, _k.crossFist, _k.uppercut, _k.crouchPunch, _k.lunge, _k.kick1, _k.kick2, _k.axeKick, _k.sweep, _k.pushKick,
             haymaker, grapple, grappleWhiff, quake, ironGuard, shadowPalm, lowHook, fallingHammer, risingPalm,
             throwGrab, throwWhiff, _k.airKick, _k.airPunch, airSlam, roll, backflip, _k.groundPound, getUp, getUpFront,
-        };
+        }.Concat(_k.arts?.Bare ?? Enumerable.Empty<MoveDef>());
     }
 }

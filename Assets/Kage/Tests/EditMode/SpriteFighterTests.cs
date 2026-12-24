@@ -324,6 +324,7 @@ namespace Kage.Tests
             HitPoint.Fist => f.rig.World(B.HandN, f.def.fistLocal),
             HitPoint.FistF => f.rig.World(B.HandF, f.def.BindLocal(B.Sword)),
             HitPoint.KneeN => f.rig.World(B.LegNL, Vector2.zero),
+            HitPoint.Head => f.rig.World(B.Head, f.BrowLocal),
             _ => throw new System.NotSupportedException(w.points[0].ToString()),
         };
 
@@ -379,11 +380,17 @@ namespace Kage.Tests
             // an incomplete set: SpriteClips.Missing names both clips
             foe.DrawFrom(Altered(foe.Sprites.Set, m => m.clips = m.clips.Where(c => c.id != SpriteBridge.Launched && c.id != SpriteBridge.GetUp).ToArray()));
             foe.ReceiveHit(Blow(kage, foe, Launcher));
-            Step(loop, 2);
-            Assert.AreEqual(FState.Launched, foe.state);
-            Assert.AreEqual(SpriteClips.Death, foe.Sprites.Clip.id);
-            float share = foe.Sprites.Exposure / foe.Sprites.Clip.frameCount;
-            Assert.That(share, Is.InRange(.5f, .75f), "tipping over in the air: not on his feet, not lying");
+            float before = 0f;
+            for (int i = 0; i < 30 && foe.state != FState.Down; i++)
+            {
+                Step(loop, 1);
+                if (foe.state != FState.Launched) continue;
+                Assert.AreEqual(SpriteClips.Death, foe.Sprites.Clip.id);
+                float share = foe.Sprites.Exposure / foe.Sprites.Clip.frameCount;
+                Assert.GreaterOrEqual(share, before - 1e-3f, "further over with every picture");
+                before = share;
+            }
+            Assert.That(before, Is.GreaterThan(.3f), "tipping over in the air");
 
             StepUntil(loop, () => foe.state == FState.Down, "the floor");
             Step(loop, 25);
@@ -402,14 +409,15 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void AKnockOut_PlaysTheWholeDeath_AndAStoryKneelRaisesHim()
+        public void AKnockOut_ThrowsHimOver_AndAStoryKneelRaisesHim()
         {
             var (loop, kage, foe) = Fight(OrderIronclad.Id);
             foe.health = 1f;
             foe.ReceiveHit(Blow(kage, foe, new HitWindow { dmg = 30, level = HitLevel.Mid, stun = 12, kb = new Vector2(2.6f, 2.2f), heavy = true }));
             Assert.AreEqual(FState.KO, foe.state);
-            StepUntil(loop, () => foe.Sprites.Clip.id == SpriteClips.Death, "the death", 8);       // the knock-out's slow motion holds some frames
+            StepUntil(loop, () => foe.Sprites.Clip.id == SpriteBridge.Launched, "off his feet", 8);       // the knock-out's slow motion holds some frames
             Assert.Less(foe.Sprites.Exposure, 3f, "from the start");
+            StepUntil(loop, () => foe.Sprites.Clip.id == SpriteClips.Death, "the deck", 240);
             Step(loop, 240);
             Assert.AreEqual(foe.Sprites.Clip.frameCount - 1, (int)foe.Sprites.Exposure, "held on the floor");
             Assert.AreEqual(0f, foe.Sprites.Body.transform.position.y, .03f);
@@ -565,7 +573,8 @@ namespace Kage.Tests
                 for (int i = 0; i < 1500; i++)
                 {
                     loop.StepHeadless();
-                    Vector2 tip = foe.rig.World(B.Sword, foe.BladeTipLocal);
+                    // knocked out, his skeleton is a loose ragdoll that nothing in the fight reads: it starts from the squash of the last blow, which only a rig on show plays
+                    Vector2 tip = foe.state == FState.KO ? default : foe.rig.World(B.Sword, foe.BladeTipLocal);
                     log.Add($"{i} {foe.state} {foe.move?.id} {foe.moveFrame} {foe.health:F2} {foe.Pos.x:F2} {tip.x:F2},{tip.y:F2} | {kage.state} {kage.move?.id} {kage.health:F2} {kage.Pos.x:F2}");
                 }
                 return log;

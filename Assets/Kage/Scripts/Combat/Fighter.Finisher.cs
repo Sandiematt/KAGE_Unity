@@ -27,8 +27,8 @@ namespace Kage
         public const float RiseSeconds = .55f;
         /// <summary>Seconds an impaled foe takes to slump onto its knee on the shaft.</summary>
         public const float ImpaleSlumpSeconds = .5f;
-        /// <summary>Metres to either side of a foe's feet a weapon driven straight down still goes through its body.</summary>
-        const float ThroughBody = .22f;
+        /// <summary>Frames before the knock-out at which he begins to come down on the foe's head and not on its feet, and by which he does.</summary>
+        const float AimsFrom = 34f, AimsBy = 12f;
 
         static readonly Color InkBlack = new(.03f, .025f, .035f, 1f), InkEdge = new(.95f, .93f, .9f, 1f), Crimson = KMath.Hex("#c8102e"),
             CrimsonHot = KMath.Hex("#ff8a8a"), DustColour = new(.62f, .57f, .5f, 1f), SparkHot = KMath.Hex("#fff1c4"), SparkGold = KMath.Hex("#ffb52e"),
@@ -58,6 +58,7 @@ namespace Kage
         bool _impaled;
         float _impaleT;
         Pose _impaleFrom, _impaleTo;
+        Vector2? _impaleHead;           // metres forward of its feet and up: its head as the weapon goes through it
 
         /// <summary>The finisher this fighter is playing, or null.</summary>
         public FinisherDef Finisher => _finisher;
@@ -67,6 +68,11 @@ namespace Kage
         public bool Pinned => _finishedBy != null;
         /// <summary>True when the last knock-out was a finisher's: a sprite foe falls with <see cref="SpriteClips.KnockOutLoser"/>.</summary>
         public bool FinisherKO { get; private set; }
+        /// <summary>
+        /// It was felled where it stood: the finisher ended with next to no push (<see cref="FinisherDef.Fells"/>), so its drawing goes over stiff on its heels
+        /// (SpriteFall.cs) instead of flying.
+        /// </summary>
+        public bool Topples { get; private set; }
         /// <summary>How the last blow of the finisher holding it left this foe.</summary>
         public FinisherReaction HeldAs => _heldAs;
         /// <summary>How it was left before it got up (<see cref="FinisherReaction.Rise"/>): off its knee or off its back.</summary>
@@ -120,7 +126,7 @@ namespace Kage
         /// </summary>
         bool TryBeginFinisher(in HitInfo info)
         {
-            FinisherKO = false;
+            FinisherKO = Topples = false;
             var kage = info.attacker;
             if (kage == null || kage == this || isPlayer || !kage.FinishersOn || !kage.CanFinish || Pinned) return false;
             if (state is FState.Thrown || Mathf.Abs(kage.Pos.x - Pos.x) > Finishers.MaxDistance) return false;
@@ -136,7 +142,7 @@ namespace Kage
         /// <summary>This foe is held for <paramref name="kage"/>'s finisher: on its feet on the deck, out of any fall, throw or move of its own.</summary>
         void HoldFor(Fighter kage, FinisherDef def)
         {
-            FinisherKO = false;
+            FinisherKO = Topples = false;
             if (_victim != null) ReleaseVictim(false);
             _finishedBy = kage;
             controlEnabled = false;
@@ -163,6 +169,7 @@ namespace Kage
             _finisherBlow = 0;
             _finisherBeat = 0;
             _finisherFlying = _finisherLanded = false;
+            foe._impaleHead = null;
             LeaveYari();
             FaceFinished(foe);
             if (!PresentsCombat) return;
@@ -329,7 +336,8 @@ namespace Kage
             if (shown != null && shown.Flying(_moveTime))
             {
                 var at = FinisherDef.At(shown.arc, _moveTime);       // where he is by the end of this step, as the vaults have it (Fighter.MoveHooks.cs)
-                float x = foeX - facing * at.gap;
+                float x = foeX - facing * (at.gap + (shown.impale && foe != null ? foe.HeadLead(shown) * KMath.Smooth01(
+                    Mathf.InverseLerp(shown.knockOut - AimsFrom, shown.knockOut - AimsBy, _moveTime)) : 0f));
                 if (!_finisherFlying)
                 {
                     _finisherDeck = Mathf.Clamp(Pos.y, 0f, .02f);
@@ -445,6 +453,7 @@ namespace Kage
             FinisherKO = true;
             health = 0f;
             Vector2 launch = def.launch.sqrMagnitude > .01f ? def.launch : new Vector2(2f, 3f);
+            Topples = completed && def.Fells;
             var info = new HitInfo
             {
                 attacker = by, moveId = def.id, window = -1, contact = at,
@@ -455,28 +464,79 @@ namespace Kage
             FinisherKO = true;
         }
 
-        /// <summary>The spear driven through this foe into the deck: knocked out where it stands, no fall, slumping onto its knee on the shaft.</summary>
+        /// <summary>
+        /// This foe's head as a weapon is driven down through it, metres forward of its feet and up: as its drawing has it (the clip Impaled), else as its
+        /// skeleton hangs on the shaft.
+        /// </summary>
+        Vector2 ImpaleHead
+        {
+            get
+            {
+                if (_impaleHead is { } known) return known;
+                Vector2 head;
+                if (Sprites?.ImpaledHead is { } drawn) head = drawn;
+                else if (rig != null && def != null)
+                {
+                    // where the pose it hangs in has its head: put on, measured and taken off again
+                    InitPoses();
+                    rig.Apply(ImpaledPoseOf());
+                    Vector2 at = rig.World(B.Head, new Vector2(0f, .12f));
+                    head = new Vector2((at.x - Pos.x) * facing, at.y - Pos.y);
+                    rig.Apply(_display);
+                }
+                else head = new Vector2(.2f, 1.2f);
+                _impaleHead = head;
+                return head;
+            }
+        }
+
+        /// <summary>
+        /// Metres further off than its flight says Kage comes down for <paramref name="by"/> to go through this foe's head: a head hangs forward of the
+        /// feet, toward him, and a shaft that leans comes down behind it.
+        /// </summary>
+        float HeadLead(FinisherDef by)
+        {
+            var head = ImpaleHead;
+            return by.pillar != null ? head.x : head.x - LeansOver(head.y);
+        }
+
+        /// <summary>Metres the point of a leaning spear is behind where it goes through a head <paramref name="up"/> metres off the deck.</summary>
+        static float LeansOver(float up) => up / Mathf.Tan(FinisherProp.Lean * Mathf.Deg2Rad);
+
+        static Pose ImpaledPoseOf()
+        {
+            var pose = PoseLib.Stance();
+            pose.Hip(.02f, -.46f, -8f).Chest(-40f).Neck(14f).Head(32f).FootN(.38f, .13f).FootF(-.3f, .15f, -60f).ArmN(-12f, -26f).ArmF(-18f, -22f);
+            return pose;
+        }
+
+        /// <summary>
+        /// The spear or yari driven down through this foe's head into the deck: in at the crown, out under the jaw. It is knocked out where it stands, no
+        /// fall, and hangs on the shaft as its knees give.
+        /// </summary>
         void Impale(Fighter by, HitInfo info, float side)
         {
             _prop?.Remove();
             int body = rig != null ? rig.baseOrder : FightBuilder.FoeSortOrder, order = body + FinisherProp.AboveFoe;
-            if (by != null && by._finisherShown?.pillar != null)
-            {
-                // straight down, as the drawing drives it: it stands where the point went in, and is let go of there
-                // (his drawing has let go of it by now: his fists are still where the shaft is)
-                float stands = by.Pos.x + by.facing * by.AheadOf(by._finisherMove, 0f);
-                stands = Mathf.Clamp(stands, Pos.x - ThroughBody, Pos.x + ThroughBody);
-                _prop = FinisherProp.Stand(by.WeaponId, transform.parent, new Vector2(stands, 0f), by.facing, by.Sprites != null, order, FinisherProp.SlamDepth);
-            }
-            else _prop = FinisherProp.Plant(by?.WeaponId, transform.parent, new Vector2(Pos.x, 0f), -side, order);
-            _prop.Bleed(Mathf.Clamp(info.contact.y, Pos.y + .7f, Pos.y + 1.2f), side, body, order);
+            var head = ImpaleHead;
+            float over = Pos.x + facing * head.x;
+            // the yari straight down, as the drawing drives it (his drawing has let go of it by now: his fists are still where the shaft is); a spear
+            // leaning back to where he came from
+            _prop = by != null && by._finisherShown?.pillar != null
+                ? FinisherProp.Stand(by.WeaponId, transform.parent, new Vector2(over, 0f), by.facing, by.Sprites != null, order, FinisherProp.SlamDepth)
+                : FinisherProp.Plant(by?.WeaponId, transform.parent, new Vector2(over + side * LeansOver(head.y), 0f), -side, order);
+            // through it from the first picture on: the hit-stop holds that one
+            Vector2 half = Sprites?.ImpaledSkull is { } skull ? (skull.crown - skull.skull) / 2f : new Vector2(0f, .12f);
+            Vector2 middle = new(over, Pos.y + head.y);
+            half.x *= facing;
+            _prop.Through(middle - half, middle + half);
+            _prop.Bleed(Pos.y + head.y - .12f, side, body, order);
             by?.LeaveWeaponIn(this);
             _impaled = true;
             _impaleT = 0f;
             InitPoses();
             _impaleFrom = _display.Clone();
-            _impaleTo = PoseLib.Stance();
-            _impaleTo.Hip(.02f, -.46f, -8f).Chest(-40f).Neck(14f).Head(32f).FootN(.38f, .13f).FootF(-.3f, .15f, -60f).ArmN(-12f, -26f).ArmF(-18f, -22f);
+            _impaleTo = ImpaledPoseOf();
             rb.linearVelocity = Vector2.zero;
             rb.position = new Vector2(rb.position.x, Mathf.Clamp(rb.position.y, 0f, .02f));
             KnockOutAs(info, pinned: true);
@@ -494,6 +554,9 @@ namespace Kage
             rig.Apply(_display);
             if (BareRig) rig.SecondaryHeadless(dt);
             else rig.Secondary(dt, Vector2.zero);
+            // the shaft goes on through its head as it sinks
+            if (Sprites?.Head is { } drawn) _prop?.Through(drawn.skull, drawn.crown);
+            else if (Sprites == null) _prop?.Through(rig.World(B.Head, Vector2.zero), rig.World(B.Head, new Vector2(0f, .24f)));
             FadeTrails();
             return true;
         }
@@ -545,7 +608,7 @@ namespace Kage
             if (!PresentsCombat || by == null) return;
             GameFeel.Hitstop(last ? def.knockOutHitstop : blow.hitstop);
             GameFeel.Shake(last ? .28f : .1f + .007f * blow.hitstop);
-            bool kick = blow.kick || (def.kick && !def.blade), blade = def.blade && !kick;
+            bool kick = blow.kick || (def.kick && !def.blade), blade = def.blade && !kick && !blow.fist;
             Vfx.I?.HitBurst(at, away, last ? 1.4f : 1f, blade, by.fxMain, by.fxCore, by.fxDark, last);
             // the blow's sound is the weapon in Kage's hands, or his boot
             string key = blade ? by.BladeHitKey(last) : kick ? (last || blow.hitstop > 7 ? "unarmed_kick_heavy" : "unarmed_kick_hit") : last ? "unarmed_punch_heavy" : "unarmed_punch_hit";
@@ -623,6 +686,21 @@ namespace Kage
                 GameFeel.Shake(.22f);
                 audio?.Play("wpn_iwakudaki_ground_slam", SfxKind.HitHeavy, .7f, 1.25f);
             }
+            if (has(FinisherCue.Severed))
+            {
+                // three lines through it, one after the other as it looks, and the two halves of the blow in the air
+                for (int i = 0; i < 3; i++)
+                {
+                    Vector2 d = KMath.Dir(new[] { 14f, -9f, 38f }[i]) * 1.5f;
+                    vfx?.SlashLine(at - d, at + d, Crimson, CrimsonHot, .3f + .06f * i, .11f - .02f * i);
+                }
+                for (int i = 0; i < 18; i++)
+                    vfx?.Spark(at, KMath.Dir(Random.Range(0f, 360f)) * Random.Range(2f, 6f), i % 2 == 0 ? Crimson : CrimsonHot, Random.Range(.03f, .055f), Random.Range(.25f, .5f));
+                vfx?.InkBurst(at, InkBlack, .7f);
+                GameFeel.Punch(.18f);
+                GameFeel.ImpactFrame(new Color(1f, .95f, .93f, .5f), 2f / 60f);
+                audio?.Play("kind_clang", SfxKind.Clang, .8f, 1.35f);
+            }
             if (has(FinisherCue.WindTrail))
             {
                 Vector2 c = Pos + Vector2.up * 1.15f + toward * .2f;
@@ -690,6 +768,7 @@ namespace Kage
             _prop?.Remove();
             _prop = null;
             _impaled = false;
+            _impaleHead = null;
             _impaleFrom = _impaleTo = null;
         }
 
@@ -709,7 +788,7 @@ namespace Kage
             _heldFrames = 0;
             _shoveFrame = -1;
             ReleaseImpale();
-            FinisherKO = false;
+            FinisherKO = Topples = false;
         }
     }
 }

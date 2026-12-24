@@ -50,6 +50,7 @@ namespace Kage
                 HisameAbilities.LightningCutId, HisameAbilities.KochoId,
                 HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId,
                 HisameAbilities.PartingFanId, HisameAbilities.RainLiftId, HisameAbilities.SquallId,
+                CloseQuarters.Patter, CloseQuarters.EavesElbow,
             };
             b.phases[0].wind = RainWind;
             b.phases[0].onEnter = SubBossAura.EnterHisame;
@@ -59,6 +60,7 @@ namespace Kage
                 HisameAbilities.LightningCutId, HisameAbilities.SmokeBombId, HisameAbilities.KochoId,
                 HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.InazumaStepId,
                 HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId, HisameAbilities.RainLiftId, HisameAbilities.ThunderFoldId, HisameAbilities.SquallId,
+                CloseQuarters.Patter, CloseQuarters.EavesElbow,
             };
             b.phases[1].wind = DownpourSquall;
             b.phases[1].windRampFrames = WindRampFrames;

@@ -53,7 +53,8 @@ CANVAS = who.get('canvas',1)
 WARMUP = 14    # source frames simulated before the first exposure
 UNIT = 5.12/scale      # world units per metre
 # The clips whose manifest says where his neck is: from the hips to it is the lean of his body, which a fall may only turn one way.
-FALLS = ('Death','Launched','GetUp','KnockOutLoser')
+# Impaled is no fall, but his weapon comes to rest on the deck in it too, and the game puts Kage's through his head: its manifest says where that is.
+FALLS = ('Death','Launched','GetUp','KnockOutLoser','Impaled')
 FAR = 40       # a longer jump in the source crosses other moves, so blend the two poses instead
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -634,7 +635,8 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     limb = spec['limbs'][exposure] if spec.get('limbs') else spec.get('limb')
     turned_to = {p.name: (rig.matrix_world @ p.matrix).to_quaternion() for p in rig.pose.bones}
     data = dict(sourceFrame=round(frame,2),eye=uv(costume.eye),
-                eyeFacing=getattr(costume,'eye_facing',True),neck=uv(rig.matrix_world @ rig.pose.bones['mixamorig:Neck'].head),pivot=uv(rig.matrix_world @ rig.pose.bones[hips].head),
+                eyeFacing=getattr(costume,'eye_facing',True),neck=uv(rig.matrix_world @ rig.pose.bones['mixamorig:Neck'].head),
+                head=[c for n in ('Head','HeadTop_End') for c in uv(rig.matrix_world @ rig.pose.bones['mixamorig:'+n].head)],pivot=uv(rig.matrix_world @ rig.pose.bones[hips].head),
                 grounded=ground[0]==ground[1]=='foot',Blade_Hilt=main[0],Blade_Tip=main[1],
                 contact=uv(limb_point(limb)) if limb else end, root=-travel.y*UNIT,
                 stance=[round(v,2) for v in headings(turned_to)])
@@ -864,8 +866,10 @@ for key in wanted:
     exposures = [images[drawings[starts[k] if pace else min(total-1,math.ceil(k*total/count-1e-6))]] for k in range(count)]
     for data in images:
         data.pop('root',None)
-        if key not in FALLS:
+        if contract.base(key) not in FALLS:
             data.pop('neck',None)
+        if contract.base(key)!='Impaled':
+            data.pop('head',None)
     entry = dict(id=key,fileName=key+'.png',source=spec['source'] if isinstance(spec['source'],str) else ' + '.join(dict.fromkeys(p for _,p,_ in spec['source'])),cellWidth=CELL,cellHeight=CELL,frameCount=count,
                  fps=fps,loop=loop,pivotNormalized=[.5,.15],attackType=spec.get('kind','none'),
                  weapon='sheathed' if costume.sheathed else 'drawn',strikes=strikes,

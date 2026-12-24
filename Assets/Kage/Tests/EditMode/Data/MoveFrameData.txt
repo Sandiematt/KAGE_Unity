@@ -1012,3 +1012,440 @@ tachi.tachi.thrust total=43 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1
   fx 12..12 Dust
 tachi.throw total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=True:6..-1/30/12 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
 tachi.throwWhiff total=30 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+kage:katana.axe total=36 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 13..16 pts=FootN+ShinN r=0.11 dmg=10 lvl=Overhead kb=1,-1.5 stun=26 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1 crit=False fixed=False
+  fx 9..16 TrailFootN
+  fx 16..16 Dust
+  chain P->groundPound
+kage:katana.crouchPunch total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..9 pts=Fist r=0.09 dmg=3 lvl=Mid kb=0.8,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.05 posture=1 crit=False fixed=False
+  fx 5..9 TrailFist
+  chain P->uppercut
+  chain S->kage.crossCut
+kage:katana.crownWheel total=44 cancel=31 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..14 pts=Blade r=0.08 dmg=6 lvl=Low kb=0.6,0 stun=22 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  hit 26..30 pts=Blade r=0.09 dmg=9 lvl=Mid kb=2.2,0.4 stun=24 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=8 shake=0.22 posture=1.25 crit=False fixed=False
+  move 22..28 v=3.4,0 setY=False
+  fx 8..15 TrailBlade
+  fx 23..31 TrailBlade
+  fx 22..22 Glint
+  fx 10..10 Dust
+  fx 22..22 Dust
+  chain P->kage.stormWheel
+  chain S->tameCut
+kage:katana.iai total=30 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Blade r=0.07 dmg=9 lvl=Mid kb=1.8,0.3 stun=18 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  fx 6..14 TrailBlade
+  chain P->crownWheel
+  chain K->kage.turningKick
+  chain S->risingMoon
+kage:katana.kage.bearClaw total=50 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..21 pts=Fist r=0.15 dmg=13 lvl=Overhead kb=1.6,-2.4 stun=30 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=11 shake=0.4 posture=1.45 crit=False fixed=False
+  move 5..15 v=4.36363649,0 setY=False
+  move 16..16 v=0,0 setY=False
+  fx 13..22 TrailFist
+  fx 16..16 Dust
+kage:katana.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain P->kage.hookPunch
+  chain K->kage.returningHeel
+  chain S->kage.deepLunge
+kage:katana.kage.crossCut total=45 cancel=29 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=Blade r=0.08 dmg=5 lvl=Mid kb=0.6,0 stun=22 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.09 posture=1 crit=False fixed=False
+  hit 20..24 pts=Blade r=0.08 dmg=7 lvl=Mid kb=1.4,0.6 stun=24 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=6 shake=0.16 posture=1 crit=False fixed=False
+  move 5..10 v=1.80000007,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 15..21 v=1.54285717,0 setY=False
+  move 22..22 v=0,0 setY=False
+  fx 7..14 TrailBlade
+  fx 18..26 TrailBlade
+  chain P->kage.stormWheel
+  chain K->kage.turningKick
+  chain S->kage.deepLunge
+kage:katana.kage.deepLunge total=41 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=Blade r=0.08 dmg=12 lvl=Mid kb=3.8,0.4 stun=26 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 7..12 v=6.5,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 9..17 TrailBlade
+  fx 12..12 Dust
+kage:katana.kage.fallingStar total=58 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 26..31 pts=Blade r=0.11 dmg=14 lvl=Overhead kb=2,2.6 stun=30 kd=True launch=False otg=True heavy=True sword=True breaks=False stop=11 shake=0.44 posture=1.4 crit=False fixed=False
+  move 1..7 v=4.285714,0 setY=False
+  move 8..8 v=0,0 setY=False
+  move 8..8 v=2.4,5 setY=True
+  fx 12..32 TrailBlade
+  fx 8..8 Dust
+  fx 28..28 Dust
+  fx 28..28 Shockwave
+kage:katana.kage.hookPunch total=33 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=Fist r=0.12 dmg=8 lvl=High kb=1.2,0.2 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.2 crit=False fixed=False
+  move 2..9 v=3.75,0 setY=False
+  move 10..10 v=0,0 setY=False
+  fx 7..14 TrailFist
+  chain P->kage.bearClaw
+  chain S->kage.deepLunge
+kage:katana.kage.leapingWheel total=56 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 23..28 pts=Blade r=0.09 dmg=14 lvl=Overhead kb=1.8,-2.6 stun=30 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=10 shake=0.4 posture=1.35 crit=False fixed=False
+  move 4..8 v=3,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..9 v=2.6,4.6 setY=True
+  fx 6..29 TrailBlade
+  fx 9..9 Dust
+  fx 27..27 Dust
+kage:katana.kage.quadFist total=62 cancel=41 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..10 pts=FistF r=0.1 dmg=3 lvl=High kb=0.5,0 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  hit 15..19 pts=Fist r=0.1 dmg=3 lvl=High kb=0.5,0 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  hit 24..28 pts=FistF r=0.1 dmg=3 lvl=High kb=0.5,0 stun=20 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
+  hit 34..39 pts=Fist r=0.12 dmg=7 lvl=Mid kb=2.6,0.3 stun=24 kd=False launch=False otg=False heavy=True sword=False breaks=False stop=8 shake=0.2 posture=1.3 crit=False fixed=False
+  move 1..6 v=5,0 setY=False
+  move 7..7 v=0,0 setY=False
+  move 11..15 v=1.2,0 setY=False
+  move 16..16 v=0,0 setY=False
+  move 20..24 v=1.2,0 setY=False
+  move 25..25 v=0,0 setY=False
+  move 29..34 v=2,0 setY=False
+  move 35..35 v=0,0 setY=False
+  fx 5..11 TrailFist
+  fx 14..20 TrailFist
+  fx 23..29 TrailFist
+  fx 33..40 TrailFist
+  fx 2..2 Dust
+  chain P->kage.bearClaw
+  chain K->kage.turningKick
+  chain S->kage.crossCut
+kage:katana.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:katana.kage.risingKnee total=60 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..13 pts=KneeN r=0.17 dmg=6 lvl=Mid kb=1,3.2 stun=32 kd=False launch=False otg=False heavy=True sword=False breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
+  hit 31..37 pts=Fist r=0.28 dmg=8 lvl=Mid kb=1.2,3 stun=28 kd=True launch=False otg=True heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.2 crit=False fixed=False
+  move 5..5 v=2.6,6.2 setY=True
+  fx 6..14 TrailFootN
+  fx 5..5 Dust
+  fx 28..34 TrailFist
+  fx 32..32 Dust
+  fx 32..32 Shockwave
+kage:katana.kage.stormWheel total=67 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 7..11 pts=Blade r=0.08 dmg=5 lvl=Mid kb=0.6,0.2 stun=26 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.1 posture=1 crit=False fixed=False
+  hit 23..27 pts=Blade r=0.08 dmg=5 lvl=Mid kb=1.2,0 stun=26 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=5 shake=0.12 posture=1 crit=False fixed=False
+  hit 38..42 pts=Blade r=0.09 dmg=9 lvl=Mid kb=2.4,4.2 stun=30 kd=True launch=False otg=False heavy=True sword=True breaks=False stop=10 shake=0.36 posture=1.3 crit=False fixed=False
+  move 2..8 v=1.02857137,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 15..23 v=1.66666663,0 setY=False
+  move 24..24 v=0,0 setY=False
+  move 27..37 v=3.5454545,0 setY=False
+  move 38..38 v=0,0 setY=False
+  fx 5..13 TrailBlade
+  fx 21..29 TrailBlade
+  fx 35..46 TrailBlade
+  fx 20..20 Dust
+  fx 34..34 Dust
+kage:katana.kage.swallowRun total=51 cancel=33 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..10 pts=Blade r=0.08 dmg=5 lvl=Mid kb=1.2,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=True breaks=False stop=4 shake=0.1 posture=1 crit=False fixed=False
+  hit 23..28 pts=Blade r=0.09 dmg=10 lvl=Mid kb=2.4,0.3 stun=26 kd=False launch=False otg=False heavy=True sword=True breaks=False stop=8 shake=0.24 posture=1.25 crit=False fixed=False
+  move 1..6 v=4.2,0 setY=False
+  move 7..7 v=0,0 setY=False
+  move 9..23 v=4.8,0 setY=False
+  move 24..24 v=0,0 setY=False
+  move 26..36 v=2.18181825,0 setY=False
+  move 37..37 v=0,0 setY=False
+  fx 4..12 TrailBlade
+  fx 20..29 TrailBlade
+  fx 1..1 Dust
+  fx 12..12 Dust
+  chain K->kage.compassHeel
+  chain S->kage.leapingWheel
+kage:katana.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->kage.fallingStar
+kage:katana.kick1 total=26 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=FootN+ShinN r=0.1 dmg=6 lvl=High kb=1.6,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  fx 8..14 TrailFootN
+  chain P->kage.hookPunch
+  chain K->kick2
+  chain S->iai
+kage:katana.kick2 total=26 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=FootF+ShinF r=0.1 dmg=6 lvl=Mid kb=2.2,0.3 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  fx 8..14 TrailFootF
+  chain P->kage.hookPunch
+  chain K->axe
+  chain S->tameCut
+kage:katana.lunge total=26 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Fist r=0.09 dmg=6 lvl=High kb=1.8,0.2 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 3..10 v=3.2,0 setY=False
+  fx 7..12 TrailFist
+  fx 3..3 Dust
+  chain P->cross
+  chain S->kage.crossCut
+kage:katana.risingMoon total=32 cancel=12 jumpCancel=14 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=True norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 5..10 pts=Blade r=0.09 dmg=8 lvl=Mid kb=0.4,7.2 stun=30 kd=False launch=True otg=False heavy=True sword=True breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
+  move 1..7 v=2.4,0 setY=False
+  fx 4..13 TrailBlade
+  chain P->tameCut
+  chain K->kage.risingKnee
+  chain S->cleave
+kage:katana.uppercut total=30 cancel=16 jumpCancel=15 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..13 pts=Fist r=0.12 dmg=7 lvl=Mid kb=0.5,6.4 stun=30 kd=False launch=True otg=False heavy=True sword=False breaks=False stop=7 shake=0.22 posture=1 crit=False fixed=False
+  move 2..9 v=1.8,0 setY=False
+  fx 8..14 TrailFist
+  chain K->kage.risingKnee
+kage:fists.axe total=36 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 13..16 pts=FootN+ShinN r=0.11 dmg=10 lvl=Overhead kb=1,-1.5 stun=26 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1 crit=False fixed=False
+  fx 9..16 TrailFootN
+  fx 16..16 Dust
+  chain P->groundPound
+kage:fists.crouchPunch total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..9 pts=Fist r=0.09 dmg=3 lvl=Mid kb=0.8,0 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=4 shake=0.05 posture=1 crit=False fixed=False
+  fx 5..9 TrailFist
+  chain P->uppercut
+  chain S->kage.crossCut
+kage:fists.kage.bearClaw total=50 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..21 pts=Fist r=0.15 dmg=13 lvl=Overhead kb=1.6,-2.4 stun=30 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=11 shake=0.4 posture=1.45 crit=False fixed=False
+  move 5..15 v=4.36363649,0 setY=False
+  move 16..16 v=0,0 setY=False
+  fx 13..22 TrailFist
+  fx 16..16 Dust
+kage:fists.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain P->kage.hookPunch
+  chain K->kage.returningHeel
+  chain S->kage.deepLunge
+kage:fists.kage.hookPunch total=33 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=Fist r=0.12 dmg=8 lvl=High kb=1.2,0.2 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.2 crit=False fixed=False
+  move 2..9 v=3.75,0 setY=False
+  move 10..10 v=0,0 setY=False
+  fx 7..14 TrailFist
+  chain P->kage.bearClaw
+  chain S->kage.deepLunge
+kage:fists.kage.quadFist total=62 cancel=41 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..10 pts=FistF r=0.1 dmg=3 lvl=High kb=0.5,0 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  hit 15..19 pts=Fist r=0.1 dmg=3 lvl=High kb=0.5,0 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.05 posture=1 crit=False fixed=False
+  hit 24..28 pts=FistF r=0.1 dmg=3 lvl=High kb=0.5,0 stun=20 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
+  hit 34..39 pts=Fist r=0.12 dmg=7 lvl=Mid kb=2.6,0.3 stun=24 kd=False launch=False otg=False heavy=True sword=False breaks=False stop=8 shake=0.2 posture=1.3 crit=False fixed=False
+  move 1..6 v=5,0 setY=False
+  move 7..7 v=0,0 setY=False
+  move 11..15 v=1.2,0 setY=False
+  move 16..16 v=0,0 setY=False
+  move 20..24 v=1.2,0 setY=False
+  move 25..25 v=0,0 setY=False
+  move 29..34 v=2,0 setY=False
+  move 35..35 v=0,0 setY=False
+  fx 5..11 TrailFist
+  fx 14..20 TrailFist
+  fx 23..29 TrailFist
+  fx 33..40 TrailFist
+  fx 2..2 Dust
+  chain P->kage.bearClaw
+  chain K->kage.turningKick
+  chain S->kage.crossCut
+kage:fists.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:fists.kage.risingKnee total=60 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..13 pts=KneeN r=0.17 dmg=6 lvl=Mid kb=1,3.2 stun=32 kd=False launch=False otg=False heavy=True sword=False breaks=False stop=7 shake=0.2 posture=1 crit=False fixed=False
+  hit 31..37 pts=Fist r=0.28 dmg=8 lvl=Mid kb=1.2,3 stun=28 kd=True launch=False otg=True heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.2 crit=False fixed=False
+  move 5..5 v=2.6,6.2 setY=True
+  fx 6..14 TrailFootN
+  fx 5..5 Dust
+  fx 28..34 TrailFist
+  fx 32..32 Dust
+  fx 32..32 Shockwave
+kage:fists.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->kage.fallingStar
+kage:fists.kick1 total=26 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=FootN+ShinN r=0.1 dmg=6 lvl=High kb=1.6,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  fx 8..14 TrailFootN
+  chain P->kage.hookPunch
+  chain K->kick2
+  chain S->iai
+kage:fists.kick2 total=26 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=FootF+ShinF r=0.1 dmg=6 lvl=Mid kb=2.2,0.3 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  fx 8..14 TrailFootF
+  chain P->kage.hookPunch
+  chain K->axe
+  chain S->tameCut
+kage:fists.lunge total=26 cancel=12 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=Fist r=0.09 dmg=6 lvl=High kb=1.8,0.2 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 3..10 v=3.2,0 setY=False
+  fx 7..12 TrailFist
+  fx 3..3 Dust
+  chain P->cross
+  chain S->kage.crossCut
+kage:fists.uppercut total=30 cancel=16 jumpCancel=15 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..13 pts=Fist r=0.12 dmg=7 lvl=Mid kb=0.5,6.4 stun=30 kd=False launch=True otg=False heavy=True sword=False breaks=False stop=7 shake=0.22 posture=1 crit=False fixed=False
+  move 2..9 v=1.8,0 setY=False
+  fx 8..14 TrailFist
+  chain K->kage.risingKnee
+kage:twin.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain K->kage.returningHeel
+kage:twin.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:twin.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->twin.dashThrough
+kage:twin.twin.kick2 total=21 cancel=13 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 8..12 pts=FootF+ShinF r=0.1 dmg=3 lvl=Mid kb=1.4,0.3 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
+  move 1..8 v=3.75,0 setY=False
+  move 9..9 v=0,0 setY=False
+  move 9..12 v=0.9,0 setY=False
+  move 13..13 v=0,0 setY=False
+  move 14..19 v=-5.1,0 setY=False
+  move 20..20 v=0,0 setY=False
+  fx 7..13 TrailFootF
+  chain K->kage.turningKick
+  chain S->twin.fang3
+kage:spear.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain K->kage.returningHeel
+kage:spear.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:spear.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->spear.lunge
+kage:spear.spear.kick total=26 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 9..13 pts=FootN+ShinN r=0.1 dmg=5 lvl=Mid kb=1.6,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 1..9 v=2.4,0 setY=False
+  move 10..10 v=0,0 setY=False
+  move 15..24 v=-2.16,0 setY=False
+  move 25..25 v=0,0 setY=False
+  fx 8..14 TrailFootN
+  chain K->kage.turningKick
+  chain S->spear.thrust
+kage:chain.chain.kick2 total=18 cancel=9 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 6..9 pts=FootF+ShinF r=0.1 dmg=4 lvl=Mid kb=1.4,0.3 stun=12 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=3 shake=0.06 posture=1 crit=False fixed=False
+  fx 5..10 TrailFootF
+  chain K->kage.turningKick
+  chain S->chain.reapUp
+kage:chain.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain K->kage.returningHeel
+kage:chain.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:chain.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->chain.lash
+kage:cleaver.cleaver.kick total=30 cancel=15 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..15 pts=FootN+ShinN r=0.1 dmg=8 lvl=Mid kb=1.8,0.4 stun=18 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=6 shake=0.12 posture=1 crit=False fixed=False
+  move 7..10 v=1.94999993,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 17..28 v=-0.65,0 setY=False
+  move 29..29 v=0,0 setY=False
+  fx 9..15 TrailFootN
+  chain K->kage.turningKick
+  chain S->cleaver.overhead
+kage:cleaver.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain K->kage.returningHeel
+kage:cleaver.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:cleaver.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->cleaver.charge
+kage:tachi.kage.compassHeel total=42 cancel=25 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 16..20 pts=FootN+ShinN r=0.11 dmg=9 lvl=High kb=1.4,0.4 stun=26 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=7 shake=0.18 posture=1.15 crit=False fixed=False
+  move 3..13 v=1.63636374,0 setY=False
+  move 14..14 v=0,0 setY=False
+  fx 12..21 TrailFootN
+  fx 12..12 Dust
+  chain K->kage.returningHeel
+kage:tachi.kage.returningHeel total=46 cancel=999 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 15..19 pts=FootF+ShinF r=0.11 dmg=11 lvl=High kb=3.4,2.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.28 posture=1.3 crit=False fixed=False
+  move 2..12 v=1.90909088,0 setY=False
+  move 13..13 v=0,0 setY=False
+  fx 11..20 TrailFootF
+  fx 11..11 Dust
+kage:tachi.kage.turningKick total=41 cancel=24 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 12..16 pts=FootN+ShinN r=0.12 dmg=10 lvl=Mid kb=7.2,3.4 stun=28 kd=True launch=False otg=False heavy=True sword=False breaks=False stop=9 shake=0.32 posture=1.25 crit=False fixed=False
+  move 1..9 v=3.6,0 setY=False
+  move 10..12 v=1.6,0 setY=False
+  fx 9..17 TrailFootN
+  fx 2..2 Dust
+  fx 12..12 Shockwave
+  chain S->tachi.thrust
+kage:tachi.tachi.kick total=28 cancel=14 jumpCancel=-1 invuln=-1..-1 noPush=-1..-1 armour=-1..-1 counter=-1..-1 gravOff=-1..-1 air=False/False sword=False norm=False throw=False:0..-1/0/0 meter=0 proj=-1 hazard=-1 vault=-1..-1 brace=-1..-1 wallStagger=0
+  hit 10..14 pts=FootN+ShinN r=0.1 dmg=5 lvl=Mid kb=1.6,0.4 stun=16 kd=False launch=False otg=False heavy=False sword=False breaks=False stop=5 shake=0.1 posture=1 crit=False fixed=False
+  move 7..10 v=1.94999993,0 setY=False
+  move 11..11 v=0,0 setY=False
+  move 16..26 v=-0.7090909,0 setY=False
+  move 27..27 v=0,0 setY=False
+  fx 9..15 TrailFootN
+  chain K->kage.turningKick
+  chain S->tachi.cut1

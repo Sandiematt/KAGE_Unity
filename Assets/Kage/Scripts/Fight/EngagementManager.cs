@@ -11,11 +11,12 @@ namespace Kage
     /// <para>The rules, in order, each frame:</para>
     /// <list type="number">
     /// <item>An engaged foe that is knocked out, gone (inactive) or has no target leaves its place.</item>
-    /// <item>Free places go to the waiting foes nearest to their targets (ties: fighter order). So when an engaged foe is
+    /// <item>Free places go to the waiting foes nearest to their targets, a mini-boss counted <see cref="EngagementTuning.miniBossLead"/> nearer (ties: fighter order). So when an engaged foe is
     /// defeated, the nearest waiting foe takes its place on the next frame.</item>
     /// <item>The engaged foe farthest from its target gives its place to the nearest waiting foe when that one is
     /// <see cref="EngagementTuning.swapMargin"/> nearer, but only while it is not committed to an attack
     /// (<see cref="Fighter.CommittedToAttack"/>).</item>
+    /// <item>A foe who has waited too long takes the place of the one who has had his the longest (<see cref="EngagementTuning.waitLimit"/>).</item>
     /// </list>
     /// A foe that isn't engaged can't attack: its attack buttons are dropped at the input phase
     /// (<see cref="Fighter.PollInput"/>), whatever drives it. Together with rule 3 this means every foe in an attack move is
@@ -25,8 +26,8 @@ namespace Kage
     public sealed class EngagementManager
     {
         readonly List<Fighter> _engaged = new();
-        Fighter _token, _answer, _opener, _target;
-        int _gap, _answerLeft;
+        Fighter _token, _answer, _opener, _target, _last;
+        int _gap, _answerLeft, _turn;
         bool _pincerFinish;
         internal bool Coordinated { get; private set; }
 
@@ -47,7 +48,21 @@ namespace Kage
             if (!IsEngaged(f)) return false;
             if (!Coordinated) return true;
             if (_answer != null && IsEngaged(_answer) && _answer.input is AIInputSource { passive: false } && f != _answer) return false;
-            return _token == null || _token == f;
+            return _token == null ? !LeavesTheTurn(f) : _token == f;
+        }
+
+        /// <summary>The rules for turns and places hold among foes who press on (AIInputSource.Pressure.cs): not in Act II, and not for a foe driven some other way.</summary>
+        static bool Shares(Fighter f) => f != null && f.input is AIInputSource { passive: false, PressesOn: true };
+        static bool MiniBoss(Fighter f) => Shares(f) && Finishers.TierOf(f) == FinisherTier.MiniBoss;
+
+        /// <summary><paramref name="f"/> struck last, and a partner beside Kage is free to go now (<see cref="EngagementTuning.turnFrames"/>). A mini-boss yields only to another.</summary>
+        bool LeavesTheTurn(Fighter f)
+        {
+            if (f != _last || _turn <= 0 || !Shares(f)) return false;
+            float reach = Tuning.Get<EngagementTuning>().turnReach;
+            foreach (var partner in _engaged)
+                if (partner != f && (MiniBoss(partner) || !MiniBoss(f)) && !partner.Busy && partner.Grounded && partner.opponent == f.opponent && Distance(partner) <= reach && Shares(partner)) return true;
+            return false;
         }
 
         internal bool TryAttack(Fighter fighter)
@@ -72,8 +87,9 @@ namespace Kage
         internal void ResetCoordination()
         {
             Coordinated = _pincerFinish = false;
-            _token = null;
-            _gap = 0;
+            _token = _last = null;
+            _gap = _turn = 0;
+            _here.Clear();
             ClearAnswer();
         }
 
@@ -159,10 +175,12 @@ namespace Kage
             if (_token == null)
                 foreach (var fighter in _engaged)
                     if (fighter.PendingBlow) { _token = fighter; break; }
-            if (_token == null) return;
+            if (_token == null) { if (_turn > 0) _turn--; return; }
             if (_gap > 0) _gap--;
             if (_gap <= 0 && (!InFight(_token) || !fighters.Contains(_token) || !Outstanding(_token)))
             {
+                _last = _token;
+                _turn = tuning.turnFrames;
                 _token = null;
                 _pincerFinish = false;
             }
@@ -200,10 +218,37 @@ namespace Kage
             {
                 var e = _engaged[i];
                 if (e.CommittedToAttack || e == _answer || e == _opener || (Coordinated && e.PendingBlow)) continue;
-                float d = Distance(e);
+                float d = Rank(e);
                 if (d > farDist) { farDist = d; far = i; }
             }
-            if (far >= 0 && (promote || farDist - Distance(near) > Tuning.Get<EngagementTuning>().swapMargin)) _engaged[far] = near;
+            if (far >= 0 && (promote || farDist - Rank(near) > Tuning.Get<EngagementTuning>().swapMargin)) _engaged[far] = near;
+            Rotate(fighters);
+        }
+
+        readonly Dictionary<Fighter, int> _here = new();      // frames he has had his place, or, below zero, waited for one
+
+        /// <summary>
+        /// Everyone gets his turn: who has waited <see cref="EngagementTuning.waitLimit"/> frames takes the place of the foe who has had his the longest, unless
+        /// that one is in the middle of something. A mini-boss gives his up only to another.
+        /// </summary>
+        void Rotate(List<Fighter> fighters)
+        {
+            var t = Tuning.Get<EngagementTuning>();
+            if (!Coordinated || t.waitLimit <= 0) { _here.Clear(); return; }
+            Fighter waits = null, had = null;
+            int longest = -t.waitLimit, most = t.placeFrames;
+            foreach (var f in fighters)
+            {
+                if (!Limits(f) || !InFight(f) || !Shares(f)) continue;
+                _here.TryGetValue(f, out int n);
+                n = IsEngaged(f) ? Mathf.Max(n, 0) + 1 : Mathf.Min(n, 0) - 1;
+                _here[f] = n;
+                if (n <= longest) { longest = n; waits = f; }
+            }
+            if (waits == null) return;
+            foreach (var f in _engaged)
+                if (_here.TryGetValue(f, out int n) && n >= most && (MiniBoss(waits) || !MiniBoss(f)) && f != _answer && f != _opener && !f.CommittedToAttack && !f.PendingBlow) { most = n; had = f; }
+            if (had != null) _engaged[_engaged.IndexOf(had)] = waits;
         }
 
         Fighter NearestWaiting(List<Fighter> fighters)
@@ -213,7 +258,7 @@ namespace Kage
             foreach (var f in fighters)
             {
                 if (!Limits(f) || !InFight(f) || _engaged.Contains(f)) continue;
-                float d = Distance(f);
+                float d = Rank(f);
                 if (d < bestDist) { bestDist = d; best = f; }
             }
             return best;
@@ -221,6 +266,9 @@ namespace Kage
 
         /// <summary>Taking part: built, active, not knocked out, with a target.</summary>
         static bool InFight(Fighter f) => f != null && f.isActiveAndEnabled && f.rb != null && f.state != FState.KO && f.opponent != null;
+
+        /// <summary>His distance as places are given out: a mini-boss counts nearer than he is (<see cref="EngagementTuning.miniBossLead"/>).</summary>
+        static float Rank(Fighter f) => Distance(f) - (MiniBoss(f) ? Tuning.Get<EngagementTuning>().miniBossLead : 0f);
 
         /// <summary>Horizontal distance from a foe to its target.</summary>
         public static float Distance(Fighter f) => Mathf.Abs(f.opponent.Pos.x - f.Pos.x);

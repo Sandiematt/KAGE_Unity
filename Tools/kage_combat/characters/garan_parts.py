@@ -277,6 +277,18 @@ class GaranCostume(ArmorCostume):
     def sling_clear(self):
         """Swing the end of the slung cleaver up until it is off the deck. On a man lying face down it lies along his back."""
         q = self.frame('Spine2')
+        if self.falls:
+            # In a fall the deck pushes it up along his back, and it never swings out from him: from one drawing to the next that was a leap of three metres. On
+            # his back it lies under him, level with the deck. It comes level with him: only as he does.
+            give = int(75*max(0,min(1,(-(q@Y).z-.35)/.55)))
+            level = lambda way: abs(self.hang(way)[1](V((1,0,0))).z)+abs(way)*.002
+            at, turn = self.hang(min(range(-give,give+1),key=level) if give else -8*max(0,(q@Y).z))
+            lift = .6*self.ink-min((at+turn(p)).z for p in self.corners)
+            held = self.held[0]
+            if lift>0:
+                sling = held.spec['sling']
+                held.spec = {**held.spec,'sling':{**sling,'at':tuple(V(sling['at'])+q.inverted()@V((0,0,lift)))}}
+            return
         base = -8*max(0,(q@Y).z)
         for tilt in range(0,110,3):
             for way in ((base+tilt,) if (q@Z).z>.45 else (base+tilt,base-tilt)):

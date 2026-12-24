@@ -3,6 +3,8 @@
 Her models and her costume code are in kuroe_parts.py, which also adds the clip fields slide, hands and palm.
 """
 from characters import breath
+import closeup
+from falls import falls, impaled
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing '
@@ -37,17 +39,11 @@ CLIPS = {
     'Block': dict(source=[(0,AXE+'idle',1),(7,AXE+'block idle',1),(20,AXE+'block idle',14)], frames=[0,2,4,7,10], blade=[34,56,78,98,98], cancel=0,
                   weapon_yaw=-10, stand=dict(front=17, back=15, reach=.95)),
     'HitRecoil': dict(source=MAGIC+'React Large From Front', frames=[1,3,5,7,7,7,12,16,20], blade=[10,0,-10,-14,-14,-14,-4,10,22], cancel=6, settle=True, stance_yaw=50, weapon_yaw=-24),
-    # Thrown back on her heels, then her knees go and she lies with the brush flung out beyond her head.
-    'Death': dict(source=BACKWARD, frames=[1,6,13,52,60,66,71,75,78,86,98], blend=[2], head='free', dies=60, hands='right', 
-                  ground=['foot']*4+['body']*7, blade=[24,46,68,88,112,138,156,166,172,176,177], slide=[0]*4+[-4,-10,-18,-26,-29,-27,-22],
-                  bend=dict(Neck=[0]*5+[4,8,12,13,14,14])),
-    # It ends on the pose Death holds as she tips over (77).
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)], frames=[0,3,7,12,16,19,22], 
-                     head='free', ground='body', hands='right', stance_yaw=[48,44,36,26,16,8,4], bend=dict(Hips=[-6,-18,-42,-58,-40,-16,0]),
-                     blade=[30,54,84,116,146,158,158], slide=[0,-4,-10,-16,-22,-26,-29]),
-    'GetUp': dict(source=[(0,BACKWARD,98),(16,BACKWARD,66),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,6,11,16,20,24,29,34,38], 
-                  head='free', ground=['body']*6+['foot']*3, settle=True, blade=[177,172,158,134,112,96,82,54,30], slide=[-22,-22,-18,-12,-6,0,0,0,0], hands=['right']*6+['both']*3),
+    # Straight over backwards and flat on her back, the brush along her side (falls.py).
+    **falls(blade=(24,3), weapon_yaw=(-22,10), slide=(0,-12), hands='right', getup=dict(hands=['right']*6+['both']*4), death=dict(dies=84), loser=dict(dies=28)),
     # Down on one knee, holding herself up on the staff, her head low.
+    # Kage's spear or yari through its head: down on both knees, hanging on the shaft (falls.py).
+    'Impaled': impaled(blade=(24,-12), weapon_yaw=(-22,-10), slide=(0,-8), hands='right', dies=57),
     'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']*2+['body']*3, blade=[60,80,88,91,92], point=dict(RightArm=(-38,.9),RightForeArm=(-14,.9)),
                   bend=dict(Neck=[0,8,16,22,24],Spine=[0,3,7,10,10])),
@@ -99,14 +95,10 @@ CLIPS = {
                                        LeftArm=([-60,-84,-96,-96,6,8,8,-20,-60,-60],[0,.7,.9,.9,.95,.95,.95,.7,.3,0]),
                                        LeftForeArm=([10,50,66,66,10,12,12,14,10,10],[0,.7,.9,.9,.95,.95,.95,.7,.3,0])),
                             bend=dict(Spine=[0,-6,-10,-10,12,14,14,8,2,0])),
+    # Chest to chest: closeup.py.
+    **closeup.kuroe(),
     'spear.kick': dict(moves=['kuroe.boot'], source=AXE+'melee attack kick ver. 2', frames=[13,19,19,23,25,27,31,35,39], blade=[40,80,80,96,96,92,60,40,24], kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8)),
 }
-# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and she drops onto her back. The boxers'
-# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                          ground=['foot']*7+['body']*7, blend=[10], hands='right',
-                          blade=[24,34,44,40,30,24,20,16,20,60,120,160,172,177], slide=[0]*9+[-8,-14,-20,-22,-22])
-
 CHARACTER = dict(
     id='Kuroe',
     size=1.07*1.21,     # against Kage, who is 1.07

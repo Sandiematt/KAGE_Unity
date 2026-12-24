@@ -45,6 +45,7 @@ namespace Kage
         public void Configure(CharacterDef def)
         {
             if (def == null) return;
+            _actTwo = IsOfActTwo(def.id, chapter);
             profile = AiProfiles.Get(def.aiProfile);
             _role = Rules.JsTables.AiRole(Fighter.TierOf(def) switch
             {
@@ -106,6 +107,7 @@ namespace Kage
             var group = self.ctx?.Engagement;
             bool waiting = group != null && !group.MayAttack(self);
             WatchRest(opp, dist);
+            WatchPatience(self, opp);        // how long since his last blow (AIInputSource.Pressure.cs)
             WatchRoom(self, opp, dist);      // how long he has been crowded (AIInputSource.Defence.cs)
             StyleWatch(self, opp, dist, waiting);    // a foe style's reader watches Kage and reads each new attack (AIInputSource.Style.cs)
             CheckPattern(self, waiting);
@@ -178,6 +180,7 @@ namespace Kage
             if (waiting)
             {
                 if (!group.IsEngaged(self)) return WaitTurn(self, opp, dist, o);
+                if (Eager) return Prowl(self, opp, dist, o);
                 _waited = true;
                 return o;
             }
@@ -243,13 +246,15 @@ namespace Kage
                 else if (Profiled && !self.Busy && SharedPresses && PunishOpening(self, opp, dist)) { }
                 else if (--_think <= 0 && !self.Busy)
                 {
+                    _why = "decided";
                     // the foe style's rules first (ADR-0012); when none fires, the shared AI decides as it always has
-                    if (!StyleRules(self, opp, dist, everyFrame: false))
+                    // chest to chest a foe with attacks for it fights there before anything else (AIInputSource.Pressure.cs)
+                    if (!FightInside(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false))
                     {
                         if (Profiled) DecideProfiled(self, opp, dist); else Decide(self, opp, dist);
-                        Restrain(dist);
+                        Restrain(self, opp, dist);
                     }
-                    _think = Mathf.RoundToInt(Mathf.Lerp(16f, 5f, Level) * ThinkMul) + N(6);
+                    _think = ThinkAgain();
                 }
             }
             if (_curLeft > 0)
@@ -298,13 +303,13 @@ namespace Kage
             bool wallBehind = WallBehind(self, opp);
             if (dist < t.waitDistance - t.retreatInside && !wallBehind) Enqueue(t.stepFrames, -1, 0, Btn.None);
             else if (dist > t.waitDistance + t.approachBeyond) Enqueue(t.stepFrames, 1, 0, Btn.None);
-            else if (R() < t.circleChance)
+            else if (R() < (Eager ? T.waitCircle : t.circleChance))      // one who presses on paces up and down
             {
                 int dir = R() < 0.5f ? 1 : -1;
                 if (dir < 0 && wallBehind) dir = 1;
                 Enqueue(_rng.Range(t.circleStepMin, t.circleStepMax + 1), dir, 0, Btn.None);
             }
-            else Enqueue(_rng.Range(t.holdMin, t.holdMax + 1), 0, 0, Btn.None);
+            else Enqueue(_rng.Range(t.holdMin, (Eager ? t.holdMin + 6 : t.holdMax) + 1), 0, 0, Btn.None);
         }
 
         /// <summary>
@@ -354,7 +359,7 @@ namespace Kage
         /// A character with an attack rate under 1 throws only that share of the attacks <see cref="Decide"/> picked: the rest
         /// of the plan becomes a short approach (when far) or a pause.
         /// </summary>
-        void Restrain(float dist)
+        void Restrain(Fighter self, Fighter opp, float dist)
         {
             if (attackRate >= 1f || (_plan.Count == 0 && _pattern == null)) return;
             bool attacks = _pattern != null;
@@ -362,8 +367,20 @@ namespace Kage
             if (!attacks || R() < attackRate) return;
             DropPattern();
             _plan.Clear();
+            if (Eager && dist <= T.meleeReach) { Shift(dist, PreferredRange, WallBehind(self, opp)); return; }
+            _why = "held back";
             Enqueue(dist > T.meleeReach ? 10 + N(12) : 30 + N(30), dist > T.meleeReach ? 1 : 0, 0, Btn.None);
         }
+
+        string _why = "";
+        /// <summary>What he is at on this frame, in a word or two, for the reports (FoePressureReport): it changes nothing.</summary>
+        public string Doing =>
+            _waited ? "waits his turn" :
+            _polls < _whiffUntil ? "open after a miss" :
+            _chainSlot > 0 ? "beat of a string" :
+            _guardFrames > 0 ? (_meetsOneButton ? "guards a spammer" : _stance ? "guard stance" : "guards a blow") :
+            _pattern != null ? (_step == 0 ? "begins a string" : "between two blows") :
+            _curLeft > 0 || _plan.Count > 0 ? ((_curLeft > 0 ? _cur.style : _plan.Peek().style) ? "style: " + LastStyleRule : _why) : "thinks";
 
         void Punish(Fighter self, float dist)
         {

@@ -19,6 +19,22 @@ namespace Kage
         /// Large, so places don't change hands as foes shuffle; a foe knocked far away is replaced by one standing close.
         /// </summary>
         public float swapMargin = 1.5f;
+        /// <summary>
+        /// A mini-boss counts this much nearer when places are given out, metres: the waves name him last, so he comes in furthest off and used to spend
+        /// the fight waiting behind the footmen he came with.
+        /// </summary>
+        public float miniBossLead = 2.5f;
+        /// <summary>
+        /// Who waits this many frames for a place takes it from the foe who has had his the longest, and at least <see cref="placeFrames"/>. Four mini-bosses used to
+        /// come, and two of them watched.
+        /// </summary>
+        public int waitLimit = 140, placeFrames = 110;
+        /// <summary>
+        /// Frames the foe who struck last leaves the turn to a partner who stands within <see cref="turnReach"/> metres of Kage and is free. Without it the
+        /// turn went to whoever was spawned first, over and over.
+        /// </summary>
+        public int turnFrames = 50;
+        public float turnReach = 2.6f;
 
         /// <summary>How far from the target a waiting foe stays. JS waitRing 360 px.</summary>
         public float waitDistance = 3.1f;

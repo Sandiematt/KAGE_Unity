@@ -7,6 +7,8 @@ He fights with his fists and feet while the cleaver hangs on his back. As his se
 adds the clip fields palm, hands, roll and blows.
 """
 from characters import breath
+import closeup
+from falls import falls, impaled
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/'
@@ -97,19 +99,14 @@ CLIPS = {
     'Block': dict(source=CROSS, frames=[1,3,5,7], cancel=0, stand=dict(front=18, back=17, reach=.93, flat=True), bend=dict(Spine=[4,8,11,11]),
                   point=dict(RightArm=(0,1),RightForeArm=(70,1),LeftArm=(-14,1),LeftForeArm=(74,1))),
     'HitRecoil': dict(source=GUT, frames=[1,6,10,16,16,16,25,36,44], cancel=6, settle=True, stance_yaw=50),
-    # Folds, goes down on his knees like a felled tree, and forward on his face with the cleaver on top of him.
-    'Death': dict(source=FALLEN, frames=[1,8,15,15,38,50,50,84,92,97,103,103], head='free', dies=100, ground=['foot']*4+['body']*8,
-                  bend=dict(Neck=[0,0,0,0,0,0,0,-6,-22,-38,-44,-44],RightUpLeg=[0]*8+PRONE,LeftUpLeg=[0]*8+PRONE,RightLeg=[0]*8+FLAT,LeftLeg=[0]*8+[0,-6,-14,-14])),
+    # Over backwards and flat onto his back, the cleaver under him (falls.py).
+    **falls(tilt=4, nod=9, sag=11),
     # A stride low under the blow, his shoulder first and his arms in front of his face.
     'Roll': dict(source='Pro Magic Pack/Crouch Walk Forward', frames=[1,6,11,16,21,26], cancel=5, enter=True, settle=True, bend=dict(Spine=[10,24,30,30,22,8]),
                  point=dict(RightArm=(-24,.9),RightForeArm=(40,.95),LeftArm=(-14,.9),LeftForeArm=(52,.95))),
-    # Lifted off his feet doubled over the blow. It ends on the pose Death holds as he pitches forward (95).
-    'Launched': dict(source=[(0,GUT,6),(5,GUT,14),(12,GUT,18),(22,FALLEN,95)], frames=[0,4,8,13,18,22], head='free', ground='body', stance_yaw=[46,40,32,22,14,8],
-                     bend=dict(Hips=[2,20,44,50,18,0],Neck=[0,-4,-14,-26,-32,-33],RightUpLeg=[0,0,0,0,2,7],LeftUpLeg=[0,0,0,0,2,7],RightLeg=[0,0,0,0,-4,-14],LeftLeg=[0,0,0,0,0,-3])),
-    # Pushes himself up off the deck, gets his knees under him and stands.
-    'GetUp': dict(source=[(0,FALLEN,103),(6,FALLEN,97),(12,FALLEN,91),(18,FALLEN,84),(26,CROUCH,1),(40,CROUCH,17)], frames=[0,5,10,15,20,26,33,40], 
-                  head='free', ground=['body']*6+['foot']*2, settle=True, bend=dict(Neck=[-44,-40,-32,-14,-4,0,0,0],RightUpLeg=[12,11,6,0,0,0,0,0],LeftUpLeg=[12,11,6,0,0,0,0,0],RightLeg=[-44,-26,-8,0,0,0,0,0],LeftLeg=[-14,-8,-2,0,0,0,0,0])),
     # Down on one knee with both fists on the deck, his head hanging.
+    # Kage's spear or yari through its head: down on both knees, hanging on the shaft (falls.py).
+    'Impaled': impaled(dies=57),
     'Kneel': dict(source=[(0,CROUCH,14),(8,CAST,115),(14,CAST,112)], frames=[0,5,10,14], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']+['body']*3, bend=dict(Neck=[0,10,20,24],LeftUpLeg=[0,10,23,24],LeftLeg=[0,-10,-23,-24])),
 
@@ -171,6 +168,8 @@ CLIPS = {
                            stance_yaw={0:46,8:34,16:16,20:14,34:40,46:48}, chest_yaw={0:50,8:66,16:4,20:0,34:36,46:50}, bend=dict(Spine={0:6,8:-6,16:20,20:24,34:12,46:6}),
                            point=dict(RightArm=({0:-104,8:-124,16:-6,20:-4,34:-70,46:-104},{0:.8,8:.95,16:.98,20:.98,34:.7,46:.9}),RightForeArm=({0:-52,8:44,16:164,20:166,34:30,46:-52},{0:.8,8:.95,16:.98,20:.98,34:.7,46:.9}),
                                       LeftArm=({0:-72,8:-60,16:-120,20:-124,34:-90,46:-72},{0:.7,8:.8,16:.85,20:.85,34:.6,46:.8}),LeftForeArm=({0:-12,8:30,16:-60,20:-62,34:-20,46:-12},{0:.7,8:.8,16:.85,20:.85,34:.6,46:.8}))),
+    # Chest to chest: closeup.py.
+    **closeup.garan(),
     'cleaver.kick': clip([13,17,17,20,22,22,28,36,45], moves=['garan.gateKick'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8)),
     'cleaver.lowKick': clip([13,17,17,20,22,22,28,36,45], moves=['garan.shin'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8), bend=dict(RightUpLeg={16:0,20:36,22:36,36:0})),
 
@@ -179,11 +178,6 @@ CLIPS = {
                        kind='none', strikes=[11], cancel=18, stance='storm', settle=True, blade={1:244,32:244,36:190,40:120,44:64,51:24,63:58,75:62,95:36}, carry=['back']*6+['hand']*15,
                        hands=['right']*11+['both']*10, bend=dict(Spine={1:4,51:14,57:10,66:-10,78:-8,95:5})),
 }
-# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and he drops onto his back. The boxers'
-# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                          ground=['foot']*7+['body']*7, blend=[10])
-
 # ---- with the cleaver in his hands ----------------------------------------------------------------------------------
 CLIPS.update({
     # Wide and low, the cleaver out in front of him.
@@ -196,12 +190,10 @@ CLIPS.update({
     'Block@storm': dict(source=GREAT+'blocking', frames=[1,3,5,7], cancel=0, blade=[40,62,84,88], stand=dict(front=19, back=18, reach=.92), bend=dict(Spine=[6,8,10,10])),
     'HitRecoil@storm': armed(CLIPS['HitRecoil'], blade=[34,10,-8,-16,-16,-16,0,20,34], hands='right'),
     'Roll@storm': armed(CLIPS['Roll'], blade=[60,150,178,184,170,80], hands='right', point=dict(LeftArm=(-14,.9),LeftForeArm=(52,.95))),
-    'Death@storm': armed(CLIPS['Death'], blade=[34,20,6,6,-14,-22,-22,-6,0,2,2,2], hands='right'),
-    'Launched@storm': armed(CLIPS['Launched'], blade=[30,44,52,40,14,0], hands='right'),
-    'GetUp@storm': armed(CLIPS['GetUp'], blade=[2,0,-4,-8,-10,10,28,36], hands=['right']*5+['both']*3),
+    # The same falls with it in his right hand: it swings down across him and ends flat on the deck along his side.
+    **{key+'@storm':clip for key,clip in falls(blade=(36,2), weapon_yaw=(0,18), hands='right', tilt=4, nod=9, sag=11, getup=dict(hands=['right']*6+['both']*4)).items()},
+    'Impaled@storm': impaled(blade=(36,-14), hands='right', dies=57),
     'Kneel@storm': armed(CLIPS['Kneel'], blade=[30,14,2,0], hands='right'),
-    # Flung over his head as he goes down on his back.
-    'KnockOutLoser@storm': armed(CLIPS['KnockOutLoser'], blade=[34,44,50,40,30,20,14,20,40,80,130,160,172,176], hands='right'),
 })
 CUTS = {
     # A step, and down across him.
@@ -272,4 +264,5 @@ CHARACTER = dict(
     head=dict(face='face', hair='mane', crest='brow', offset=(0,-2.2,-1.6)),
     limbs=dict(boot='boot', thigh=7.9, shin=5.5, sleeve=4.8, forearm=4.4),
     pads=dict(Hips=10.5, Spine1=9.5, Spine2=11, Head=8, RightLeg=7, LeftLeg=7),
+    lying=dict(Spine1=13, Spine2=16.5, Head=14),      # the fur mantle and the mane
 )

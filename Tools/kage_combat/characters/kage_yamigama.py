@@ -5,6 +5,7 @@ The sickle, the chain and the clip fields roll, cast, swing, bow, taut, whip and
 """
 from characters.kage import CHARACTER as KAGE
 from characters.kage_finishers import join, pose, span
+from characters.kage_heavy import techniques
 from characters.kage_mizuchi import AIR, AXE, CROUCH, CUT, SHIELD, TUCKED
 from characters.shiden import clip
 from moves_body import CLIPS as BODY, laid
@@ -224,6 +225,9 @@ CLIPS['FinisherChainExecution'] = finisher(CLIPS)
 # The other knockout finishers are drawn with empty hands, as the throw is: a sub-boss gets the punches where his set has no FinisherChainExecution.
 BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
            'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
+
+# His own three kicks (KageArts.cs), the sickle riding along in his right hand and the chain hanging from the left
+CLIPS.update(techniques([112,130,150,165,172,174,172,166,150,126,112,104,100], [110,130,150,165,170,172,172,172,166,150,126,108,100], [106,118,134,148,156,156,152,142,126,110,100], hands=None))
 
 CHARACTER = dict(BASE, id='KageYamigama', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-yamigama-render', dest='KageYamigama',
                  manifest='kage_yamigama_anims.json', dress=('characters.kage_yamigama_parts','Yamigama'),

@@ -68,7 +68,7 @@ namespace Kage
             }
             if (_buffer == Btn.X && FairT.specialCancel && _bufferDy == 0 && _bufferFwd == 0 &&
                 !m.airborne && m.hits.Count > 0 && m.chain.Count > 0) return true;
-            return m.chain.ContainsKey(_buffer);
+            return m.chain.ContainsKey(_buffer) && !(m.taught != null && m.taught.Contains(_buffer) && OldRules);
         }
 
         MoveDef Link(MoveDef m)

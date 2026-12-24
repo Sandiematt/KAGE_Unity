@@ -9,7 +9,7 @@ namespace Kage.Tests
     /// <summary>
     /// Proof sheets of Kage's weapon finishers (Finishers.cs) in a fight: the spear's, the hammer's and the chain's on a sub-boss in its own arena,
     /// a picture every sixteen frames from the first blow to the end, drawn from his sprite set and from his skeleton. The camera is held wide
-    /// enough for the flight. Written to <c>KAGE_REVIEW_DIR</c>, else the project's Logs/sprites (finisher-&lt;weapon&gt;-&lt;sprites|rig&gt;.png).
+    /// enough for the flight. Written to <c>KAGE_REVIEW_DIR</c>, else the project's Logs/sprites (finisher-&lt;weapon&gt;-&lt;foe&gt;-&lt;sprites|rig&gt;.png).
     /// </summary>
     [Explicit("Renders the finishers' proof sheets. Requires a graphics device.")]
     public class FinisherReviewRender
@@ -63,6 +63,9 @@ namespace Kage.Tests
         [TestCase("iwakudaki", global::Kage.Garan.Id, false)]
         [TestCase("yamigama", global::Kage.Hisame.Id, true)]
         [TestCase("yamigama", global::Kage.Hisame.Id, false)]
+        [TestCase("mumei", global::Kage.Garan.Id, true)]
+        [TestCase("kagetsu", global::Kage.Shiden.Id, true)]
+        [TestCase("mumei", global::Kage.Kuroe.Id, false)]
         public void Render(string weapon, string foeId, bool sprites) => Render(weapon, foeId, sprites, HitPoint.Fist, Every, 1.75f);
 
         /// <summary>The leg combo on a mini-boss, a picture every six frames (finisher-legs-&lt;foe&gt;-&lt;sprites|rig&gt;.png).</summary>
@@ -76,6 +79,11 @@ namespace Kage.Tests
         [TestCase("vanguard_yari", global::Kage.Garan.Id, true)]
         [TestCase("nichirin", global::Kage.Garan.Id, true)]
         [TestCase("mizuchi", global::Kage.Kuroe.Id, false)]
+        [TestCase("nichirin", global::Kage.Kuroe.Id, true)]
+        [TestCase("nichirin", global::Kage.Hisame.Id, true)]
+        [TestCase("nichirin", global::Kage.Shiden.Id, true)]
+        [TestCase("mizuchi", global::Kage.Garan.Id, true)]
+        [TestCase("mumei", global::Kage.Garan.Id, true)]
         public void RenderLeft(string weapon, string foeId, bool sprites) => Render(weapon, foeId, sprites, HitPoint.Fist, 6, 1.3f, after: true);
 
         void Render(string weapon, string foeId, bool sprites, HitPoint with, int every, float up, bool after = false)
@@ -118,7 +126,7 @@ namespace Kage.Tests
             Assert.IsNotNull(finisher, "a finisher holds the foe");
             for (int i = 0; i < 10 && kage.move != finisher.move; i++) loop.StepHeadless();
             float x = (kage.Pos.x + foe.Pos.x) * .5f;
-            string name = $"finisher-{(after ? "left-" : "")}{(with == HitPoint.FootN ? "legs-" + foeId : weapon)}-{(sprites ? "sprites" : "rig")}";
+            string name = $"finisher-{(after ? "left-" : "")}{(with == HitPoint.FootN ? "legs-" + foeId : weapon + "-" + foeId)}-{(sprites ? "sprites" : "rig")}";
             for (int frame = 0; frame <= finisher.move.total + (after ? 90 : 8) && _shots.Count < 30; frame++)
             {
                 if (after ? frame >= finisher.knockOut - 4 && (frame - finisher.knockOut) % every == 0 : frame % every == 0 || System.Array.IndexOf(finisher.blows, frame) >= 0 || frame == finisher.knockOut)

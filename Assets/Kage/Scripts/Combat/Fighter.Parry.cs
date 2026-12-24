@@ -414,7 +414,7 @@ namespace Kage
                 Vector2 where = w.sword ? SeenWeapon(0.8f) : (Vector2)rig.World(w.points[0] switch
                 {
                     HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN => B.FootN, HitPoint.FootF or HitPoint.ShinF => B.FootF,
-                    HitPoint.FistF or HitPoint.Hilt => B.HandF, _ => B.HandN,
+                    HitPoint.FistF or HitPoint.Hilt => B.HandF, HitPoint.Head => B.Head, _ => B.HandN,
                 }, Vector2.zero);
                 Vfx.I.Glint(where, dodge ? ParryT.foeParryTint : ParryT.tellTint);
             }

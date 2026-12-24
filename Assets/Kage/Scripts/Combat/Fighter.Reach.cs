@@ -88,6 +88,7 @@ namespace Kage
                 case HitPoint.ShinN: return pose.Point(B.LegNL, ShinLocal).x;
                 case HitPoint.ShinF: return pose.Point(B.LegFL, ShinLocal).x;
                 case HitPoint.KneeN: return pose.pos[(int)B.LegNL].x;
+                case HitPoint.Head: return pose.Point(B.Head, BrowLocal).x;
                 default: return 0f;
             }
         }

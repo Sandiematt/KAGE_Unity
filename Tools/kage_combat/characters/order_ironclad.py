@@ -5,6 +5,7 @@ The picture cuts his weapon off, so the hammer is our own design (the owner left
 """
 
 from characters import level
+from falls import falls
 
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing melee '
@@ -69,27 +70,9 @@ CLIPS = {
                        stand=dict(front=17, back=17, reach=.93, flat=True), bend=dict(Spine=[-10,-9,-8,-7,-6,-5,-4.5,-4])),
     'HitRecoil': dict(source=GREAT+'impact', frames=[1,4,7,10,12,12,15,19,23], blade=[34,42,50,54,54,54,48,42,38], cancel=6, settle=True, stance_yaw=55, chest_yaw=50,
                       stand=dict(front=12, back=19, reach=.92), bend=dict(Spine=[-6,-20,-26,-22,-16,-16,-10,-4,0])),
-    # Folds over the wound, then goes down on his back with the hammer beside him.
-    'Death': dict(source=FALLEN, frames=FALL, head='free', dies=49,
-                  blade=[34,22,-2,-14,-20,-18,-16,-6,20,80,130,158,170,172,172,172],
-                  heel_drop=[0,0,0,0,0,0,0,0,3,17,19,18,18,17,17,17]),
-    # Knocked off his feet: thrown back, then over in the air. It ends on the pose Death holds as he tips over (49),
-    # because the game goes on from there when he lands.
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,FALLEN,49)], frames=[0,2,5,8,12,16,19,22],
-                     head='free', ground='body', stance_yaw=[48,45,40,34,26,16,6,-6], bend=dict(Hips=[-6,-14,-30,-46,-58,-40,-16,0]),
-                     heel_drop=[0,0,0,0,0,6,12,18],
-                     blade=[12,-4,18,58,98,130,150,164], weapon_yaw=[20,30,26,14,0,0,0,0]),
-    # Up from the last picture of Death: he sits up, gets a knee under him and rises into his stance with the hammer on his shoulder.
-    'GetUp': dict(source=[(0,FALLEN,61),(16,FALLEN,40),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,3,7,11,16,19,22,26,30,34,38],
-                  head='free', ground=['foot']*3+['body']*6+['foot']*2, heel_drop=[17,17,18,19,10,3,0,0,0,0,0], settle=True,
-                  blade=[172,172,168,152,134,134,142,146,138,104,58], weapon_yaw=[0,0,0,-6,-12,-16,-16,-16,-16,-10,4]),
+    # Straight over backwards and flat on his back, the hammer beside him (falls.py).
+    **falls(blade=(29,4), weapon_yaw=(16,12), canvas=1.25, death=dict(dies=84), loser=dict(dies=28)),
 }
-
-# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
-# the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(canvas=1.25, source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                              ground=['foot']*7+['body']*7, blend=[10],
-                              blade=[34,46,56,50,40,30,22,18,30,70,120,158,170,172], heel_drop=[0]*8+[4,10,16,18,18,17])
 
 CHARACTER = dict(
     id='OrderIronclad',

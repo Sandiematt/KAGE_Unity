@@ -300,7 +300,8 @@ namespace Kage
             var t = T; var p = profile;
             bool oppDown = opp.state == FState.Down;
             bool wallBehind = WallBehind(self, opp);        // = Cornered: a backflip or step back goes into the wall
-            float aggr = Aggression(self);
+            bool presses = Presses(opp);        // he has waited long enough (AIInputSource.Pressure.cs)
+            float aggr = presses ? 1f : Aggression(self);
             float pref = PreferredRange;
 
             if (HasBook(self))
@@ -348,16 +349,21 @@ namespace Kage
                 && PickPattern(self, dist, PatternGate.Any)) return;
 
             // Anticipate pressure between attacks. A defensive foe cannot react to a jab inside the floor.
-            if (Scaled && p.id == "defensive" && !opp.InAttackMove && dist <= t.lungeRange
-                && self.PostureFill < t.patternPosture && R() < Rate(p.guardRate + parryRate))
+            // Against a Kage who does nothing he only shows it, and never for long: he used to stand behind it for ten seconds.
+            if (Scaled && p.id == "defensive" && !presses && !opp.InAttackMove && dist <= t.lungeRange && self.PostureFill < t.patternPosture)
             {
-                HoldStance(t.holdGuardMax);
-                return;
+                bool calm = Eager && !Threatened;
+                if (R() < Rate(p.guardRate + parryRate) * (calm ? t.calmGuard : 1f))
+                {
+                    HoldStance(calm ? t.holdGuardMin : t.holdGuardMax);
+                    return;
+                }
             }
 
             if (dist > Mathf.Max(t.meleeReach, fightRange) + t.attackRangeMargin)
             {
-                // out of range: the profile's ways of closing, else walk in to the preferred range and hold there
+                // out of range: a string of his own that reaches from here, the profile's ways of closing, else walk in to the preferred range and hold there
+                if (Eager && !AtArmsLength && HasBook(self) && !opp.InAttackMove && R() < FromAfar && PickPattern(self, dist, PatternGate.Any)) return;
                 if (p.dashInRate > 0f && dist < t.dashInRange && R() < p.dashInRate)
                 {
                     Enqueue(1, 1, 0, Btn.None, dash: true);
@@ -373,14 +379,12 @@ namespace Kage
                 }
                 if (dist > t.specialFar && p.kunaiRate > 0f && R() < p.kunaiRate * 0.6f && AnyShotReady(self)) { Shoot(self); return; }
                 if (dist < t.lungeRange && R() < aggr * t.lungeShare) { Enqueue(2, 1, 0, Btn.S); Combo(); return; }      // the shadow step
-                if (runInBeyond > 0f && dist > runInBeyond)
-                {
-                    // a sub-boss runs the gap down: forward held past the run threshold, cut short by PursueStop in Poll
-                    Enqueue(Mathf.Clamp(Mathf.RoundToInt(dist * 12f) + 30, 36, 96), 1, 0, Btn.None, pursue: true);
-                    return;
-                }
-                if (dist > pref + t.approachMargin) Enqueue(8 + N(8), 1, 0, Btn.None);
-                else Enqueue(10 + N(10), 0, 0, Btn.None);
+                _why = "walks up";
+                // a ranged foe with something to throw keeps his distance; everyone else goes to Kage
+                if ((!p.ranged || dist > pref + t.approachMargin) && CloseIn(dist)) return;
+                if (dist > pref + t.approachMargin || presses) Enqueue(8 + N(8), 1, 0, Btn.None);
+                else if (Eager) Shift(dist, pref, wallBehind);
+                else { _why = "holds his range"; Enqueue(10 + N(10), 0, 0, Btn.None); }
                 return;
             }
 
@@ -388,7 +392,9 @@ namespace Kage
             if (R() < aggr)
             {
                 if (!HasBook(self)) Attack(self, dist);
-                else if (!PickPattern(self, dist, PatternGate.Any)) Enqueue(t.approachFrames, dist > t.closeReach ? 1 : 0, 0, Btn.None);
+                else if (PickPattern(self, dist, PatternGate.Any)) { }
+                else if (Eager) Shift(dist, pref, wallBehind);      // every string of his is resting, and a cooldown is a cooldown
+                else { _why = "no string ready"; Enqueue(t.approachFrames, dist > t.closeReach ? 1 : 0, 0, Btn.None); }
                 return;
             }
             if (p.grabRate > 0f && dist < t.grabRange && (opp.IsGuarding || R() < 0.3f) && R() < p.grabRate)
@@ -403,6 +409,7 @@ namespace Kage
                 return;
             }
             float r = R();
+            _why = "footwork";
             if (r < t.strafeChance)
             {
                 int dir = R() < 0.5f ? 1 : -1;
@@ -414,7 +421,8 @@ namespace Kage
                 HoldStance(t.holdGuardMin + N(t.holdGuardMax - t.holdGuardMin + 1));
             }
             else if (dist > pref + t.stepInMargin) Enqueue(6 + N(6), 1, 0, Btn.None);
-            else Enqueue(8 + N(10), 0, 0, Btn.None);
+            else if (Eager) Shift(dist, pref, wallBehind);
+            else { _why = "idle step"; Enqueue(8 + N(10), 0, 0, Btn.None); }
         }
 
         void HoldStance(int duration)
@@ -527,7 +535,7 @@ namespace Kage
             for (int i = 0; i < ids.Count; i++)
             {
                 var a = AbilityCatalog.Get(ids[i]);
-                if (a == null || !self.AbilityReady(i + 1) || dist < KitNear(self, a) || dist > a.range.y) continue;
+                if (a == null || a.inside || !self.AbilityReady(i + 1) || dist < KitNear(self, a) || dist > a.range.y) continue;
                 // The style owns these jump responses, including its missed rolls.
                 if (DelayedReads && (a.id == SayoAbilities.Rising || a.id == TsugumiAbilities.RisingKnifeId)) continue;
                 if (a.reactive || (a.escapeAfterHits > 0 && !a.pushAway))
@@ -541,10 +549,11 @@ namespace Kage
                 _abilityPick.Add(i + 1);
             }
             if (_abilityPick.Count == 0) return false;
-            int slot = PickWeighted(self, ids, kit);
+            int slot = PickWeighted(self, ids, kit || ShowsNow(dist));
             var d = AbilityCatalog.Get(ids[slot - 1]);
             bool unseen = kit && !self.AbilitySeen(d.id);
-            if (!unseen && R() >= d.chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return false;      // one the phase has not shown is never passed over
+            float chance = ShowsNow(dist) && !self.AbilitySeen(d.id) ? Mathf.Max(d.chance, FirstShowing) : d.chance;
+            if (!unseen && R() >= chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return false;      // one the phase has not shown is never passed over
             _plan.Clear(); _curLeft = 0;
             Enqueue(1, 0, 0, Btn.None, ability: slot);
             _comboLeft = 0;
@@ -701,8 +710,11 @@ namespace Kage
                 DropPattern();
             }
             if (from.chainIf != null && !from.chainIf(_chainLast)) return whiff;
+            // chest to chest the string goes on with a close-range attack, when one is ready (AIInputSource.Pressure.cs)
+            if (!whiff && !AtArmsLength && FightInside(self, opp, dist)) return false;
             float chance = from.chainChance != null ? from.chainChance(self) : T.defaultChainChance;
             if (R() >= chance * (whiff ? from.whiffChainMul : 1f)) return whiff;
+            if (!whiff && AtArmsLength && FightInside(self, opp, dist)) return false;
             var ids = self.AbilityIds;
             bool kitLeft = KitLeft(self);
             int pick = 0;

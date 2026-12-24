@@ -180,6 +180,22 @@ namespace Kage.Tests
                 "ability:akari.galeCheck|akari.galeCheck|18-22:6",
             }, shoves);
             lines = lines.Except(shoves).ToArray();
+            // So are the close-range attacks of Act I's sub-bosses (2026-12-24, CloseQuarters): every blow with its frames and its damage before the ladder's.
+            var inside = lines.Where(line => AbilityCatalog.Get(line.Split('|')[0].Replace("ability:", ""))?.inside == true).ToArray();
+            CollectionAssert.AreEquivalent(new[]
+            {
+                "ability:kuroe.stampSeal|kuroe.stampSeal|16-20:3,33-37:5",
+                "ability:kuroe.shortStrokes|kuroe.shortStrokes|15-19:3,30-34:3,47-51:5",
+                "ability:garan.grindstone|garan.grindstone|17-21:4,34-38:5,55-60:8",
+                "ability:garan.threshingKnee|garan.threshingKnee|17-21:5,39-43:7",
+                "ability:garan.butcherBlock|garan.butcherBlock|17-21:5,34-38:5,55-59:8",
+                "ability:garan.hornRam|garan.hornRam|19-24:9",
+                "ability:hisame.patter|hisame.patter|16-19:2,29-32:2,42-45:3,59-62:5",
+                "ability:hisame.eavesElbow|hisame.eavesElbow|19-23:6",
+                "ability:shiden.shortDrill|shiden.shortDrill|17-21:3,33-37:3,53-57:5",
+                "ability:shiden.hobnail|shiden.hobnail|18-22:3,37-40:5",
+            }, inside);
+            lines = lines.Except(inside).ToArray();
             var utsushi = lines.Where(line => line.StartsWith("ability:utsushi.") || line.StartsWith("ability:stolenBlink|") || line.StartsWith("ability:stolenFang|")).ToArray();
             CollectionAssert.AreEqual(new[]
             {

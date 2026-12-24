@@ -66,7 +66,7 @@ namespace Kage.Tests
         // ---------------------------------------------------------------------------------------------- the whole spear
         /// <summary>
         /// Every blow that isn't meant for the air, from touching distance to the edge of his reach: with the point out there, with the shaft, his knee
-        /// or his boot inside it. Kage stands, or he reels from a blow and is bent over, which let a thrust pass over his back.
+        /// or his boot inside it. His close-range attacks are begun no further out than CloseQuarters.Far, and CloseQuartersTests holds them to that. Kage stands, or he reels from a blow and is bent over, which let a thrust pass over his back.
         /// </summary>
         [TestCase(false)]
         [TestCase(true)]
@@ -74,7 +74,7 @@ namespace Kage.Tests
         {
             Fight(2f);
             var set = Set;
-            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Where(a => !AbilityCatalog.Get(a).pushAway).Select(Ability).Where(m => m.hits.Count > 0))
+            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Where(a => !AbilityCatalog.Get(a).pushAway && !AbilityCatalog.Get(a).inside).Select(Ability).Where(m => m.hits.Count > 0))
                 .Append(Ability(ShidenAbilities.BraceId).braceAnswer).Append(Ability(ShidenAbilities.VanguardGuardId).counterAnswer).ToList();
             if (!reeling) blows.Add(set.probe);        // a probe at his face goes over a bent back
             var missed = new List<string>();
@@ -137,7 +137,7 @@ namespace Kage.Tests
             starts.Sort();
             float usual = starts[starts.Count / 2];
             Debug.Log($"[Shiden] starts his blows from {string.Join(" ", starts.Select(x => x.ToString("0.0")))}");
-            Assert.That(usual, Is.InRange(1.4f, 2.7f), "where he starts his blows from, against a Kage who stands still");
+            Assert.That(usual, Is.InRange(1.3f, 2.7f), "where he starts his blows from, against a Kage who stands still, the close-range ones among them");
             Fight(Shiden.FightRange);
             float health = _kage.health;
             _him.StartMove(Set.centre);

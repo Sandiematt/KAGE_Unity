@@ -3,6 +3,7 @@ from characters import breath, level
 from characters.order_uniform import uniform
 from moves_body import BACKWARD, CROUCH, SHIELD, CLIPS as BODY
 from moves_sword import CLIPS as SWORD
+from falls import falls
 
 
 def brace(arm=-66, fore=-8, rear=-114, wrist=-6):
@@ -33,21 +34,8 @@ CLIPS = {
                   blade=[13,24,31,27,19,11],off_blade=[5,-13,-17,-8,1,4]),
     'BackStep': dict(BODY['BackStep'],point=brace(-53,2,-131,-20),
                      blade=[11,7,4,3,5,7,10,11],off_blade=[3,9,14,17,15,11,5,3]),
-    # The launch and the rise join the fall at 77 and 98, including both weapons.
-    'Death': dict(source=BACKWARD,frames=[1,6,13,52,59,65,70,74,77,85,98],blend=[2],
-                  ground=['foot']*4+['body']*7,head='free',dies=77,
-                  bend=dict(Head=[0]*6+[10,25,26,23,20],Spine=[0]*9+[5,8]),
-                  heel_drop=[0]*9+[5,7],blade=[11,22,34,37,24,13,5,2,0,-7,-9],
-                  off_blade=[15,24,36,44,52,56,64,69,74,77,74]),
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)],
-                     frames=[0,4,8,12,17,22],ground='body',head='free',dies=22,
-                     bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,12,26]),
-                     blade=[17,35,43,21,9,0],off_blade=[21,40,55,64,70,74]),
-    'GetUp': dict(source=[(0,BACKWARD,98),(12,BACKWARD,74),(18,CROUCH,1),(35,CROUCH,18)],
-                  moves=['getUp','getUpFront'],frames=[0,5,10,14,18,24,30,35],wake=5,
-                  ground=['body']*5+['foot']*3,head='free',settle=True,heel_drop=[7,5,0,0,0,0,0,0],
-                  bend=dict(Head=[20,23,26,10,0,0,0,0],Spine=[8,5,0,0,0,0,0,0]),
-                  blade=[-9,-7,0,5,14,22,17,11],off_blade=[74,77,74,67,58,46,27,3]),
+    # Straight over backwards and flat on his back under his shield (falls.py).
+    **falls(blade=(11,-1), off_blade=(3,74), getup=dict(moves=['getUp','getUpFront'],wake=4), death=dict(dies=84), loser=dict(dies=28)),
 
     # Level chamber, then the point comes straight past the shield.
     'shieldbearer.thrust': dict(SWORD['Thrust'],moves=[],frames=[13,16,19,19,27,31,31,42,67,73],blend=[7],
@@ -80,12 +68,6 @@ CLIPS = {
                 [-9,2,10,10,-6,-6,-6,-6,-8,-8],-153,[-47,-89,-111,-111,-111,-111,-111,-87,-62,-47]),
         blade=[12,28,37,37,35,34,34,24,16,11],off_blade=[5,13,17,17,1,0,0,3,5,3],strikes=[4],cancel=10),
 }
-# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
-# the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                              ground=['foot']*7+['body']*7, blend=[10],
-                              blade=[11,24,34,28,18,10,4,0,0,-2,-5,-7,-9,-9], off_blade=[10,30,42,48,52,56,60,64,68,72,75,76,75,74])
-
 for clip in CLIPS.values():
     clip['off_yaw'] = 34
 

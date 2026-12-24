@@ -214,6 +214,42 @@ namespace Kage
             };
         }
 
+        /// <summary>
+        /// Kage's own techniques (KageArts.cs), a column for every weapon, for the katana and bare hands, and for the katana alone: the name, the keys, and
+        /// the gamepad's after them.
+        /// </summary>
+        public static string[][][] TechniqueRows()
+        {
+            string Of(string before, GameAction a, string after = "") =>
+                before + KeyBindings.ShortLabel(a, InputDeviceKind.Keyboard) + after + "     " + before + Buttons(a) + after;
+            string Then(GameAction a, GameAction b) =>
+                KeyBindings.ShortLabel(a, InputDeviceKind.Keyboard) + ", " + KeyBindings.ShortLabel(b, InputDeviceKind.Keyboard) + "     " + Buttons(a) + ", " + Buttons(b);
+            const string up = "↑ + ", dash = "dash, ";
+            return new[]
+            {
+                new[]
+                {
+                    new[] { "Compass Heel", Of(up, GameAction.Kick) },
+                    new[] { "Returning Heel", NoteMark + "Kick again" },
+                    new[] { "Turning Side Kick", Of(dash, GameAction.Kick) },
+                },
+                new[]
+                {
+                    new[] { "Four Gates", Of(dash, GameAction.Punch) },
+                    new[] { "Rising Knee", Of(up, GameAction.Punch) },
+                    new[] { "Crescent Hook", Then(GameAction.Kick, GameAction.Punch) },
+                    new[] { "Bear Claw", NoteMark + "Punch again" },
+                },
+                new[]
+                {
+                    new[] { "Swallow Run", Of(dash, GameAction.Weapon) },
+                    new[] { "Leaping Wheel", Of(up, GameAction.Weapon) },
+                    new[] { "Crossing Cuts", NoteMark + "Katana after → + Punch or Four Gates" },
+                    new[] { "Falling Star", NoteMark + "Katana after the Turning Side Kick" },
+                },
+            };
+        }
+
         protected override void Build()
         {
             var kb = KeyboardRows();
@@ -235,7 +271,11 @@ namespace Kage
             int fightRows = Mathf.Max(kb.Length, gp.Length);
             float colH = HeadH + fightRows * Pitch;
             float storyY = TopY + HeadH + menus.Length * Pitch + SectionGap;
-            float btnY = TopY + Mathf.Max(colH, storyY - TopY + HeadH + story.Length * Pitch) + 26f;
+            float moreY = TopY + Mathf.Max(colH, storyY - TopY + HeadH + story.Length * Pitch) + SectionGap;
+            var techniques = TechniqueRows();
+            int most = 0;
+            foreach (var rows in techniques) most = Mathf.Max(most, rows.Length);
+            float btnY = moreY + HeadH + most * Pitch + 26f;
             float h = btnY + 52f + 34f;
 
             var card = OverlayKit.Centered(Root, W, h, Fresh);
@@ -250,20 +290,23 @@ namespace Kage
             Column(card, x2, TopY, colW, "Gamepad · fight", gp);
             Column(card, x3, TopY, colW, "Menus", menus);
             Column(card, x3, storyY, colW, "Story scenes", story);
+            Column(card, x1, moreY, colW, "Any weapon", techniques[0], 138f);
+            Column(card, x2, moreY, colW, "Katana and bare hands", techniques[1], 138f);
+            Column(card, x3, moreY, colW, "Katana", techniques[2], 138f);
             OverlayKit.CloseRow(card, Nav, Pad - 6, btnY, "Got it", () => flow.CloseControls());
         }
 
         /// <summary>A row value that starts with this is a plain note, not keys.</summary>
         const string NoteMark = "~";
 
-        static void Column(Transform card, float x, float y, float width, string head, string[][] rows)
+        static void Column(Transform card, float x, float y, float width, string head, string[][] rows, float labelW = LabelW)
         {
             HomeKit.Section(card, x, y, width, head);
             float ry = y + HeadH;
             for (int i = 0; i < rows.Length; i++)
             {
                 var r = rows[i];
-                Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, LabelW, Pitch - 6, TextAnchor.MiddleLeft);
+                Ui.Label(card, r[0], UiFont.Body, 15, Ui.Muted, x, ry, labelW, Pitch - 6, TextAnchor.MiddleLeft);
                 // the keys as caps, then any note after them ("kunai: ↓ + I") in muted text
                 string value = r[1], note = null;
                 if (value.StartsWith(NoteMark)) { note = value.Substring(NoteMark.Length); value = ""; }
@@ -272,7 +315,7 @@ namespace Kage
                     int cut = value.IndexOf("     ", System.StringComparison.Ordinal);
                     if (cut >= 0) { note = value.Substring(cut).Trim(); value = value.Substring(0, cut); }
                 }
-                float cx = x + LabelW;
+                float cx = x + labelW;
                 foreach (var key in value.Split(new[] { "  ·  " }, System.StringSplitOptions.RemoveEmptyEntries))
                     cx += Cap(card, cx, ry + 1, key.Trim()) + 6f;
                 if (note != null) Ui.Label(card, note, UiFont.Body, 14, Ui.A(Ui.Bone, note.Length > 24 ? 0.82f : 0.6f), cx + (value.Length > 0 ? 6f : 0f), ry, x + width - cx, Pitch - 6, TextAnchor.MiddleLeft);

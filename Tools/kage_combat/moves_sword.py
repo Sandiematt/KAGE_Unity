@@ -3,12 +3,15 @@
 A repeated source frame renders once, so it keeps one blade angle. Angles run
 as one swing: wound back, snapped forward, carried through, then near Idle (40).
 """
+from characters.kage_finishers import join, pose
+
 AXE = 'Pro Melee Axe Pack/standing melee '
 GREAT = 'Great Sword Pack/great sword '
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 SHEATHE = 'Pro Sword and Shield Pack/sheath sword 1'
 SLASH = 'Standing Melee Attack Horizontal'
-SAMURAI = 'Finishers/Sword_Samurai_mixamo'
+SLIDE = GREAT+'slide attack'
+CROUCH = 'Pro Melee Axe Pack/crouch to standing idle'
 
 CLIPS = {
     'LightCut1': dict(moves=['iai'], source='Standing Melee Attack Horizontal', kind='slash',
@@ -68,13 +71,73 @@ CLIPS = {
     # The head follows the source, so it bows while gathering and lifts on the burst.
     'PowerUp': dict(source=GREAT+'power up', kind='none', head='free',
                     frames=[1,17,33,33,65,65,85,85], blade=[45,-24,-12,-12,70,70,94,94], cancel=7, fps=12),
-    # A sub-boss's knockout with the drawn katana: the samurai take's rising cut (119), the cut down (133), the level cut (151), then the
-    # blade wound low behind him and brought over in one great cut (187). He holds the follow-through while the foe stands, then
-    # flicks the blade and settles. The foe drops after the pause (FinisherDirector). 2.2 seconds.
-    'FinisherBladeCut': dict(source=SAMURAI, kind='slash',
-                             frames=[103,107,113,117,119,119,123,127,133,133,135,141,147,151,151,155,163,169,175,175,181,185,187,187,
-                                     189,191,191,191,193,199,205,209,213],
-                             blade=[40,40,160,60,30,30,120,150,10,10,-30,-40,170,0,0,-15,140,170,200,200,190,100,10,10,
-                                    -20,-30,-30,-30,-30,120,90,30,40],
-                             strikes=[4,8,13,22], cancel=31),
 }
+
+# ---- Kage's own cuts with a katana (KageArts.cs, 2026-12-24). Angles below -180 have gone right round past his back: a wheel turns one way. ----
+COMBO = AXE+'combo attack ver. '
+CLIPS.update({
+    # Two strides and two cuts: up out of the run (7.5), the sword carried over his shoulder, and down through the foe from the far side (24).
+    'SwallowRun': dict(moves=['kage.swallowRun'], source=SHIELD+'attack (3)', kind='slash', frames=[2,5,7.5,8.6,9.4,13.5,18,21,24,25,25.8,33,41,51],
+                       blade=[-140,-118,-8,20,36,120,150,112,6,-18,-28,-14,16,42], strikes=[2,8], cancel=11),
+    # A leap with the blade carried once right round him, down onto one knee with it (40.6).
+    'LeapingWheel': dict(moves=['kage.leapingWheel'], source=SHIELD+'slash (4)', kind='slash', frames=[12,17.5,20,23,26,30,34,37,40.6,42,43.4,50,57,66],
+                         blade=[20,-48,-150,-205,-228,-240,-246,-262,-334,-370,-358,-351,-346,-324], strikes=[8], cancel=12,
+                         ground=['foot','foot','foot']+['body']*5+['foot']*6),
+    # One level cut across and the same line back up through him (30 and 47.5), his feet planted.
+    'CrossCut': dict(moves=['kage.crossCut'], source=COMBO+'3', kind='slash', frames=[16,20,24,29.5,30.6,31.4,42,47,48.4,49.4,56,67,78],
+                     bend=dict(RightArm=[0]*6+[-16]+[0]*6),      # over the deck as the point goes round under his hand
+                     blade=[140,158,150,8,-18,-34,-150,-24,8,28,74,54,40], strikes=[3,7], cancel=10),
+    # Deep down over the front knee with the point ahead of one long arm.
+    'DeepLunge': dict(moves=['kage.deepLunge'], source=SHIELD+'slash (5)', kind='thrust', frames=[1,6,10,10,18.4,19,19,30,36,41],
+                      blade=[36,14,2,2,0,-3,-3,14,30,40], strikes=[4], cancel=7, blend=[3,6]),
+    # Three cuts and a turn between them: up (22), level across as he steps through (57.5), and up again backhanded (86).
+    'StormWheel': dict(moves=['kage.stormWheel'], source=COMBO+'1', kind='slash', frames=[14,18,22,23.8,25.2,36,46,53,57.5,59.4,60.4,70,82,86,87.4,88.6,96,108,120],
+                       blade=[-60,-46,8,34,52,124,164,170,8,-12,-24,-160,-150,-22,12,38,106,66,40], strikes=[2,8,13], cancel=16),
+    # A stride, a leap, and both hands bring it down in the deck in front of him (51).
+    'FallingStar': dict(moves=['kage.fallingStar'], source='Standing Melee Run Jump Attack', kind='slash', frames=[12,18,24,28,33,39,44,48,51,52.8,56,64,74,84,94],
+                        blade=[-140,-152,-168,-200,-214,-220,-226,-250,-330,-374,-376,-374,-366,-338,-322], strikes=[8], cancel=13,
+                        ground=['foot','foot','foot','foot']+['body']*4+['foot']*7),
+})
+
+
+def iai_finish():
+    """The katana's finisher on a sub-boss (FinisherBladeCut, Finishers.cs): 77 exposures, 5.1 seconds.
+
+    The owner's four takes (2026-12-24), with the sword in its scabbard: Quad Punch's four fists (3, 6, 9, 12), the Meia Lua de Compasso, a hand to the
+    deck and his right heel round through its head (22), the Chapa Giratoria, a turn into a side kick that shoves it off (33), and he steps in after it
+    into the Meia Lua the other way, his left heel (44). He comes out of that one low, his thumb on the guard, and waits. Then one draw, straight through
+    the foe (54), and he stands behind it with his back to it. The blade is flicked clean and put away, and as it clicks home (69) the foe goes over.
+    """
+    QUAD, MEIA, CHAPA, BACK = ('Finishers/'+n for n in ('Quad Punch','Meia Lua De Compasso','Chapa Giratoria 2','Meia Lua De Compasso Back'))
+    away = dict(carry='none', blade=-146, saya=True)         # the sword sheathed at his hip, both hands free
+    free = {k:v for k,v in away.items() if k!='saya'}
+    clip = join(
+        pose(QUAD, [17,24,27,30, 32,37,42, 44,50,56, 58,66,71, 73,78], **free),
+        pose(MEIA, [46,50,54,58,62,66,70, 73,76,79,82], **free),
+        pose(CHAPA, [76,81,87,92,97,101,104, 106,108,111,115], **free),
+        pose(BACK, [66,70,74,78,82,86,90, 97,100,104,108,113,118], **free),
+        # low, his hand on the hilt; the long breath before the draw
+        pose(CROUCH, [3,1.6,1.2,1], point=dict(RightArm=(-62,.95),RightForeArm=(-28,.95),LeftArm=(-122,.95),LeftForeArm=(-20,.95)), bend=dict(Spine=[18,24,26,28]), **free),
+        # the draw: on his knees straight through it, the blade level behind the cut, and on until the slide is spent
+        pose(SLIDE, [36.5,38.5,39.5,40.5,41,41.5,42,43], blade=[14,-4,-8,-10,-11,-12,-12,-16], carry='hand', ground='body', point=dict(LeftArm=(-130,.9),LeftForeArm=(-150,.9))),
+        # the flick down and away, the back of the blade to the mouth of the scabbard, home
+        pose(SHEATHE, [4,11], blade=[-46,-120], carry='hand', point=dict(LeftArm=(-112,.8),LeftForeArm=(-35,.8),RightArm=([-42,-45],.9),RightForeArm=([-20,-26],.9))),
+        pose(SHEATHE, [17,22,26,29,31], blade=[-146]*5, carry=['hand','hand','hand','hand','none'],
+             point=dict(LeftArm=([-112,-112,-100,-90,-90],[.5,.3,.1,0,0]),RightArm=([-72,-60,-50,-50,-50],[.8,.5,.2,0,0]),RightForeArm=([24,24,24,24,24],[.8,.5,.2,0,0]))),
+        pose(SHEATHE, [31,31.2,31.3,31.4,31.5,31.6], **free),
+        pose(SHEATHE, [31.7,31], blade=[-146,42], carry=['none','hand']),
+        kind='slash', strikes=[3,6,9,12,22,33,44,54], cancel=76, centre='still', saya=True, canvas=1.3,
+        stand=None)
+    limbs = [None]*len(clip['frames'])
+    for hand, at in (('LeftHand',range(0,5)),('RightHand',range(5,8)),('LeftHand',range(8,11)),('RightHand',range(11,15))):
+        for k in at:
+            limbs[k] = (hand,.27)
+    for foot, at in (('RightFoot',range(15,37)),('LeftFoot',range(37,50))):
+        for k in at:
+            limbs[k] = (foot,.84)
+    clip['limbs'] = limbs
+    del clip['stand']
+    return clip
+
+
+CLIPS['FinisherBladeCut'] = iai_finish()

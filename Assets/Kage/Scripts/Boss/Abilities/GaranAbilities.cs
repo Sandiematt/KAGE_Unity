@@ -45,14 +45,15 @@ namespace Kage
         public static readonly string[] BareHanded =
         {
             StormFistId, TsuppariId, ChargeId, ClinchId, GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
-            ShoulderId,
+            ShoulderId, CloseQuarters.Grindstone, CloseQuarters.ThreshingKnee,
         };
         /// <summary>With the cleaver out, for "Stormbroken" only.</summary>
-        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId, PommelId };
+        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId, PommelId, CloseQuarters.ButcherBlock, CloseQuarters.HornRam };
         static MoveDef GateLiftMove, IronReapMove;
 
         public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
-            QuakeId, WalkingFaultsId, FallingGateId, TempestId, ShoulderId, PommelId };
+            QuakeId, WalkingFaultsId, FallingGateId, TempestId, ShoulderId, PommelId,
+            CloseQuarters.Grindstone, CloseQuarters.ThreshingKnee, CloseQuarters.ButcherBlock, CloseQuarters.HornRam };
 
         // ---- effect cues ----
         public const string ShockCue = "VFX_Anime_Ground_Crack";
@@ -142,6 +143,7 @@ namespace Kage
             Reg(TempestId, TempestMove, 7.0f, 0f, 2.1f, 0.42f);
             PushAway.Reg(ShoulderId, ShoulderMove, 1.15f);
             PushAway.Reg(PommelId, PommelMove, 1.45f);
+            CloseQuarters.RegisterGaran();
             Patterns();
         }
 

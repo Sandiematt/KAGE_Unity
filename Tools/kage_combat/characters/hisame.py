@@ -4,6 +4,8 @@ in each hand. The clips named twin.* show moves of her own now (HisameMoves); ea
 Her models and her costume code are in hisame_parts.py, which also adds the clip fields open, roll, sway and their off_ twins.
 """
 from characters import breath
+import closeup
+from falls import falls, impaled
 
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 MAGIC = 'Pro Magic Pack/Standing '
@@ -57,18 +59,11 @@ CLIPS = {
     'HitRecoil': dict(source=SHIELD+'impact (3)', frames=[1,5,8,10,10,10,14,18,22], cancel=6, settle=True, stance_yaw=50, stand=dict(front=13, back=19, reach=.95),
                       blade=[-34,-50,-70,-78,-78,-78,-60,-44,-34], open=0., roll=20,
                       off_blade=[58,50,34,24,24,24,36,50,58], off_open=[1.,.8,.55,.45,.45,.45,.6,.8,1.], off_roll=-24),
-    # Thrown back on her heels, then she goes down on her back, a folded fan in each hand.
-    'Death': dict(source=SHIELD+'death', frames=[1,6,12,22,37,42,46,49,53,58,64], head='free', dies=49, ground=['foot']*5+['body']*6,
-                  blade=[-30,20,70,110,120,120,130,150,168,176,178], open=[0.,.4,.6,.5,.4,.2,0.,0.,0.,0.,0.], roll=20,
-                  off_blade=[58,60,40,20,10,10,14,10,4,0,-2], off_open=[1.,.7,.4,.2,0.,0.,0.,0.,0.,0.,0.], off_roll=-20),
-    # It ends on the pose Death holds as she tips over (50).
-    'Launched': dict(source=[(0,SHIELD+'death',6),(6,SHIELD+'death',16),(12,SHIELD+'death',26),(22,SHIELD+'death',50)], frames=[0,4,8,12,16,19,22], 
-                     head='free', ground='body', stance_yaw=[46,40,34,26,16,8,4], bend=dict(Hips=[-6,-18,-40,-54,-38,-16,0]),
-                     blade=[0,40,80,110,130,142,150], open=[.4,.7,.7,.5,.2,0.,0.], roll=22, off_blade=[60,50,40,30,20,14,10], off_open=[.8,.6,.4,.2,0.,0.,0.], off_roll=-22),
-    'GetUp': dict(source=[(0,SHIELD+'death',64),(14,SHIELD+'death',44),(21,CROUCH,1),(36,CROUCH,17)], frames=[0,5,10,14,18,22,27,32,36], 
-                  head='free', ground=['body']*6+['foot']*3, settle=True, blade=[178,172,150,120,60,0,-20,-30,-34], open=0., roll=20,
-                  off_blade=[-2,0,10,20,34,50,56,58,58], off_open=[0.,0.,0.,0.,0.,.2,.5,.8,1.], off_roll=-22),
+    # Straight over backwards and flat on her back, a folded fan in each hand (falls.py).
+    **falls(blade=(-34,2), open=0., roll=20, off_blade=(58,8), off_open=(1.,0.), off_roll=-22, death=dict(dies=84), loser=dict(dies=28)),
     # Down on one knee, her fans folded and lowered.
+    # Kage's spear or yari through its head: down on both knees, hanging on the shaft (falls.py).
+    'Impaled': impaled(blade=(-34,-70), open=0., roll=20, off_blade=(58,-60), off_open=(1.,0.), off_roll=-22, dies=57),
     'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,8,14,20,27], head='free', settle=False, stance_yaw=40, ground=['foot']*2+['body']*3,
                   blade=[-34,-44,-56,-66,-70], open=0., roll=20, off_blade=[50,-10,-70,-112,-122], off_open=[1.,.6,.25,0.,0.], off_roll=-20,
                   point=dict(LeftArm=(-58,.8),LeftForeArm=(-14,.8),RightArm=(-78,.85),RightForeArm=(-24,.85)), bend=dict(Neck=[0,8,16,22,24],Spine=[0,4,8,12,12])),
@@ -156,6 +151,8 @@ CLIPS = {
                           point=dict(RightArm=([-80,-104,-122,-122,-122,8,10,10,-30,-60,-80],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0]),RightForeArm=([0,60,84,84,84,2,2,2,10,0,0],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0]),
                                      LeftArm=([-60,-92,-108,-108,-108,-22,-20,-20,-30,-50,-60],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0]),LeftForeArm=([0,50,72,72,72,-8,-8,-8,10,0,0],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0])),
                           bend=dict(Spine=[0,-6,-12,-12,-12,14,18,18,10,4,0])),
+    # Chest to chest: closeup.py.
+    **closeup.hisame(),
     # Down from the air, both fans folded to a point.
     'twin.groundStab': dict(moves=['hisame.dive'], source=SHIELD+'attack', frames=[21,29,33,38,41,45,57,69], blade=[80,110,100,-46,-54,-60,-50,-34], open=[.4,.2,0.,0.,0.,0.,0.,0.], roll=20,
                             off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['body']*6+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
@@ -179,13 +176,6 @@ CLIPS = {
                          point=dict(RightArm=([0,0,150,150,60,6,-4,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),RightForeArm=([0,0,150,150,60,4,-8,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),
                                     LeftArm=([0,0,4,-6,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]),LeftForeArm=([0,0,4,-8,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]))),
 }
-# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and she drops onto her back. The boxers'
-# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
-CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
-                          ground=['foot']*7+['body']*7, blend=[10],
-                          blade=[-30,10,40,60,80,90,100,110,120,140,160,170,176,178], open=[0.,.3,.4,.4,.3,.2,0.,0.,0.,0.,0.,0.,0.,0.], roll=20,
-                          off_blade=[58,60,50,40,30,20,14,10,8,6,4,2,0,-2], off_open=[1.,.8,.6,.4,.2,0.,0.,0.,0.,0.,0.,0.,0.,0.], off_roll=-20)
-
 FAN = dict(model='fan', hilt=(2,0), tip=(27,0))
 CHARACTER = dict(
     id='Hisame',

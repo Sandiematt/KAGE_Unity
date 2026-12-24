@@ -150,7 +150,8 @@ namespace Kage.Tests
                     }
                     // A launched body tumbles about its hips and is drawn lying along the line of its feet, so on the way down the two are a little apart
                     // for every sprite fighter (SpriteBridge). Its hurt circles are wider than that.
-                    float may = SpriteClips.Base(clip) == SpriteClips.Launched ? .35f : .15f;
+                    // His back is drawn on the deck from the first touch, while the body may spring off it once more.
+                    float may = _boss.state == FState.Launched || (_boss.state == FState.Down && _boss.stateFrame < 30) ? .35f : .15f;
                     far.TryGetValue(clip, out var seen);
                     far[clip] = (seen.frames + 1, seen.off + (off > may ? 1 : 0), Mathf.Max(seen.worst, off));
                 }

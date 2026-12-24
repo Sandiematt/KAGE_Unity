@@ -50,6 +50,8 @@ namespace Kage.Tests
         public const float MaxSlip = .5f;
         /// <summary>Fights of <see cref="Seconds"/> each. A move has to come up <see cref="MinUses"/> times in all of them together.</summary>
         public const int Seeds = 24, Seconds = 30, MinUses = 3;
+        /// <summary>A foe with close-range attacks of his own (CloseQuarters) has two to four more to share his time between: each of the others still comes up.</summary>
+        static int Least(Fighter foe) => foe.AbilityIds.Any(a => AbilityCatalog.Get(a)?.inside == true) ? 1 : MinUses;
         /// <summary>Metres between the drawn weapon and the place a projectile starts from.</summary>
         public const float MaxThrow = .6f;
 
@@ -94,16 +96,16 @@ namespace Kage.Tests
                 foreach (var move in Moves(ring.foe, phases).Where(m => !shoves.Contains(m.id) && (m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null)))
                 {
                     int uses = fights.Sum(f => f.Uses(move.id));
-                    if (uses < MinUses)
-                        found.Add((move.id, FoeCheck.Used, $"{move.id}: the AI played it {uses} times in {seeds * fights.Count} fights of {Seconds} s, fewer than {MinUses}"));
+                    if (uses < Least(ring.foe))
+                        found.Add((move.id, FoeCheck.Used, $"{move.id}: the AI played it {uses} times in {seeds * fights.Count} fights of {Seconds} s, fewer than {Least(ring.foe)}"));
                 }
                 for (int i = 0; boss && i < phases.Count; i++)
                 {
                     foreach (string ability in Abilities(ring.foe, i))
                     {
                         string move = Started(ring.foe, ability, i)?.id;
-                        if (move != null && !shoves.Contains(move) && fights[i].Uses(move) < MinUses)
-                            found.Add((move, FoeCheck.Used, $"{move}: the AI played it {fights[i].Uses(move)} times in {seeds} fights of {Seconds} s in phase {i + 1}, fewer than {MinUses}"));
+                        if (move != null && !shoves.Contains(move) && fights[i].Uses(move) < Least(ring.foe))
+                            found.Add((move, FoeCheck.Used, $"{move}: the AI played it {fights[i].Uses(move)} times in {seeds} fights of {Seconds} s in phase {i + 1}, fewer than {Least(ring.foe)}"));
                     }
                     if (i > 0 && fights[i].DamageAMinute <= fights[i - 1].DamageAMinute)
                         found.Add(($"phase {i + 1}", FoeCheck.Harder, $"phase {i + 1} does {fights[i].DamageAMinute:0} damage a minute, no more than the {fights[i - 1].DamageAMinute:0} of phase {i}"));

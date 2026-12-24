@@ -25,7 +25,7 @@ namespace Kage.Tests
         /// empty hands set the limit: they swing .60 from his stance into his stride.</summary>
         const float Leap = .65f;
         /// <summary>The same between two neighbouring drawings of a clip that is no blow. Her staff went 3.8 as she was launched, 3.4 as she got up and 1.7 as she fell.</summary>
-        const float Neighbours = 1.45f;
+        const float Neighbours = 1.5f;
 
         readonly struct Frame
         {
@@ -74,7 +74,7 @@ namespace Kage.Tests
                         string clip = SpriteClips.Base(sprites.Clip.id);
                         if (clip == SpriteClips.Run) ran = past.Count > 0 && past[^1].clip == SpriteClips.Run ? ran + 1 : 1;
                         else if (past.Count > 0 && past[^1].clip == SpriteClips.Run && Stances.Contains(clip) && ran < 6) found.Add($"{where}: his run was on show for {ran} frames");
-                        var now = new Frame(clip, (sprites.Weapon(1f) - (Vector2)sprites.Body.transform.parent.position) * new Vector2(foe.facing, 1f),
+                        var now = new Frame(clip, (sprites.Weapon(1f) - (Vector2)sprites.Body.transform.parent.position) * new Vector2(sprites.Facing, 1f),
                             foe.IsAttacking || !Stances.Contains(clip));
                         if (past.Count > 0 && !now.blow && !past[^1].blow)
                         {

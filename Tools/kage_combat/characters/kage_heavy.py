@@ -30,6 +30,19 @@ def one_hand(count, back=1):
     return ['both']+['right']*(count-1-back)+['both']*back
 
 
+def techniques(heel, back, turn, **more):
+    """The three kicks of his own that every weapon has (KageArts.cs): the Compass Heel, the Returning Heel and the Turning Side Kick, with this weapon
+    riding along in his right hand. The blade's angle at each of their 13, 13 and 11 exposures, and any more fields: one value for all three, or a list of three.
+    His head goes round with his body.
+    """
+    clips = {}
+    for i,(key,move,blade) in enumerate((('CompassHeel','compassHeel',heel),('ReturningHeel','returningHeel',back),('TurningSideKick','turningKick',turn))):
+        own = {k:v[i] if isinstance(v,(list,tuple)) else v for k,v in more.items()}
+        clip = approved(key,blade,own.pop('point',None),**{'head_yaw':None,'hands':one_hand(len(blade),2),'moves':['kage.'+move],**own})
+        clips[key] = {k:v for k,v in clip.items() if k!='hands' or v}
+    return clips
+
+
 def approved(key, blade, point=None, **more):
     """One of his approved clips with this weapon in it: the same source and poses, but for the arms that carry it."""
     clip = {k:v for k,v in {**BODY,**UNARMED}[key].items() if k not in ('blade','moves')}

@@ -116,7 +116,7 @@ namespace Kage
         // Each side's inputs and reactions influence the other side's replay.
         bool LegacyAI => input is AIInputSource ai && ai.LegacyReplay;
         /// <summary>A fight against the legacy AI, or with the fairness rules off: the parry, the break and hit-stop keep their old numbers too (docs/combat-nine-sols.md).</summary>
-        bool OldRules => ReferenceEquals(FairT, FairnessTuning.Original);
+        internal bool OldRules => ReferenceEquals(FairT, FairnessTuning.Original);
         FairnessTuning FairT
         {
             get

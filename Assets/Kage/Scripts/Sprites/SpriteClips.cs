@@ -19,8 +19,10 @@ namespace Kage.CombatLab
         public static readonly string[] Later = { Launched, GetUp };
         /// <summary>A fighter knocked out by one of Kage's finishers, falling onto his back. A set without it falls with Death.</summary>
         public const string KnockOutLoser = "KnockOutLoser";
+        /// <summary>A sub-boss with Kage's spear or yari through its head: down on both knees, hanging on the shaft. A set without it takes Kneel.</summary>
+        public const string Impaled = "Impaled";
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled };
         /// <summary>
         /// Kage's knockout finishers (<see cref="Kage.Finishers"/>): attacks, so no set needs them. Mini-bosses get the first three, sub-bosses the
         /// others, by the weapon in his hand: the blade cut with a katana, and the punches with empty hands or where his set has no drawing.
@@ -129,6 +131,8 @@ namespace Kage.CombatLab
         public float[] anchor;
         /// <summary>His neck, in cell coordinates, in the clips of a fall: from the hips to it is the lean of his body. Empty in the others.</summary>
         public float[] neck;
+        /// <summary>The foot of his skull and the crown of his head (x, y, x, y), in cell coordinates, in the clip Impaled. Empty in the others.</summary>
+        public float[] head;
         /// <summary>The lowest point of his right boot, then of his left, in cell coordinates, in the clips of a fall. Empty in the others.</summary>
         public float[] heels;
     }

@@ -13,6 +13,8 @@ namespace Kage
         public MoveDef roll, backflip, getUp, getUpFront, throwGrab, throwWhiff;
         /// <summary>The Mirror Guard answer: katana family only; null elsewhere.</summary>
         public MoveDef counterSlash;
+        /// <summary>What Kage adds to the family (<see cref="KageArts"/>): in his own set only, null in the one its foes fight with.</summary>
+        internal KageArts arts;
 
         /// <summary>Punch, Kick, Weapon and plain Special, by direction (relative to facing) and context. Null = the press does nothing.</summary>
         public abstract MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self);
@@ -38,7 +40,13 @@ namespace Kage
         /// The fighter is driven by a legacy AI (no profile, <see cref="AIInputSource.IsProfiled"/>): a Select keeps to the moves that AI always
         /// had (no reference kata, <see cref="MoveDef.profiledOnly"/>), so its fights replay as before.
         /// </summary>
-        protected static bool LegacyAi(Fighter self) => self != null && self.input is AIInputSource ai && !ai.IsProfiled;
+        internal static bool LegacyAi(Fighter self) => self != null && self.input is AIInputSource ai && !ai.IsProfiled;
+
+        /// <summary>Kage's own technique for a press (<see cref="KageArts.Select"/>): each family asks for it before it looks at its own. Null for everybody else.</summary>
+        protected MoveDef Taught(Btn b, int fwd, int dy, bool air, Fighter self) => arts?.Select(b, fwd, dy, air, self);
+
+        /// <summary>The family's moves, and after them what Kage adds to it.</summary>
+        protected IEnumerable<MoveDef> WithArts(IEnumerable<MoveDef> family) => arts == null ? family : System.Linq.Enumerable.Concat(family, arts.All);
 
         /// <summary>Copies the shared body moves of <paramref name="from"/> (references).</summary>
         protected void ShareBodyMoves(MoveSet from)
@@ -65,6 +73,7 @@ namespace Kage
             var fam = WeaponFamilies.Get(familyId);
             if (fam == null) return null;
             s = fam.build(this);
+            if (_taught) KageArts.Teach(s);
             _sets[familyId] = s;
             return s;
         }
@@ -96,7 +105,16 @@ namespace Kage
             return s;
         }
 
+        MoveSets _kage;
+        bool _taught;
+
+        /// <summary>
+        /// Kage's sets: every family's built again for him alone, with his own techniques and their links in it (<see cref="KageArts"/>). The moves he
+        /// shares with the family are copies of his own here, so nothing he is taught reaches a foe of the family.
+        /// </summary>
+        public MoveSets Kage => _taught ? this : _kage ??= new MoveSets { _taught = true };
+
         /// <summary>The set a character fights with when he holds his own weapon: his own (<see cref="CharacterDef.moveSet"/>), else his family's.</summary>
-        public MoveSet For(CharacterDef character) => Own(character.family, character.moveSet);
+        public MoveSet For(CharacterDef character) => character.id == KageCharacter.Id && character.moveSet == null ? Kage.Get(character.family) : Own(character.family, character.moveSet);
     }
 }

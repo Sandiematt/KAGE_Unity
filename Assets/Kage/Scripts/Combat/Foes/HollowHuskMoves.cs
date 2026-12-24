@@ -181,6 +181,6 @@ namespace Kage
 
         // weight, furthest distance in metres, cooldown in frames, lowest AI level
         static readonly AiTuning.PatternBand Swing = new(6f, 1.5f, 50), Cuff = new(1.5f, 1.35f, 80), Hook = new(2f, 1.35f, 80), Shove = new(5f, 1.35f, 70),
-            WalkIn = new(2f, 2.3f, 120) { near = 1.1f }, BootSwing = new(1.6f, 1.1f, 140), WakeBoot = new(.5f, 2f, 480), WakeScoop = new(1f, 2f, 130);
+            WalkIn = new(3f, 2.4f, 90) { near = 1.1f }, BootSwing = new(1.6f, 1.1f, 140), WakeBoot = new(.5f, 2f, 480), WakeScoop = new(1f, 2f, 130);
     }
 }

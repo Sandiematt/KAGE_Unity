@@ -95,6 +95,25 @@ namespace Kage
             }
         }
 
+        // Pressing on (AIInputSource.Pressure.cs). A foe other than a boss lets so many free frames pass without a blow, by the stage's level, and a heavy one
+        // that much longer. Then how near he fights inside, how often he does when he decides there, and how the same attack twice running weighs.
+        public bool pressOn = true;
+        public int patienceEasy = 46, patienceHard = 24;
+        public float heavyPatience = 1.15f;
+        /// <summary>A foe without a distance of his own runs from this far, metres.</summary>
+        public float runInFrom = 2.8f;
+        /// <summary>Kage has struck at him within so many frames: a guard held for its own sake is as long and as likely as ever. Else it is short, and this likely.</summary>
+        public int threatFrames = 100;
+        public float calmGuard = 0.3f;
+        /// <summary>Where he used to stand he shifts his feet, and stands this often after all, for fewer than <see cref="standMax"/> frames.</summary>
+        public float standChance = 0.2f;
+        public int standMax = 14;
+        /// <summary>While another foe has the turn he stays this much outside the distance he fights at, metres.</summary>
+        public float prowlOutside = 0.45f;
+        /// <summary>One without a place in the fight paces this often instead of holding still (<see cref="EngagementTuning.circleChance"/> for the others).</summary>
+        public float waitCircle = 0.8f;
+        public float insideReach = 1.12f, insideChance = 0.7f, insideAggressive = 0.12f, insideRepeat = 0.3f;
+
         // Defence and punish switches. The Ronin keeps the original decisions and random draws.
         public bool defendPerWindow = true;
         public bool readThrows = true;

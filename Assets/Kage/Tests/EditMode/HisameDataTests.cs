@@ -78,11 +78,11 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("Rainfall", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "lightningCut", "hisameKocho", HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.PartingFanId, HisameAbilities.RainLiftId, HisameAbilities.SquallId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "lightningCut", "hisameKocho", HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.PartingFanId, HisameAbilities.RainLiftId, HisameAbilities.SquallId, CloseQuarters.Patter, CloseQuarters.EavesElbow }, b.phases[0].abilities);
             Assert.IsFalse(b.phases[0].berserk);
             Assert.AreEqual("Downpour", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at, "the JS threshold");
-            CollectionAssert.AreEquivalent(new[] { "lightningCut", "smokeBomb", "hisameKocho", HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.InazumaStepId, HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId, HisameAbilities.RainLiftId, HisameAbilities.ThunderFoldId, HisameAbilities.SquallId }, b.phases[1].abilities, "phase two adds Smoke Bomb, Inazuma Mist Step, Rain Scissors and Thunder Fold");
+            CollectionAssert.AreEquivalent(new[] { "lightningCut", "smokeBomb", "hisameKocho", HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.InazumaStepId, HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId, HisameAbilities.RainLiftId, HisameAbilities.ThunderFoldId, HisameAbilities.SquallId, CloseQuarters.Patter, CloseQuarters.EavesElbow }, b.phases[1].abilities, "phase two adds Smoke Bomb, Inazuma Mist Step, Rain Scissors and Thunder Fold");
             Assert.IsTrue(b.phases[1].berserk, "and the JS berserk flag");
             Assert.IsNull(b.phases[1].aiProfile, "she stays on the agile profile");
             Assert.IsFalse(b.phases[0].aggressive || b.phases[1].aggressive);

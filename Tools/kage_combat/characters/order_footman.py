@@ -4,6 +4,7 @@ from characters.order_uniform import uniform
 from moves_body import BACKWARD, CROUCH, CLIPS as BODY
 from moves_sword import CLIPS as SWORD
 from moves_unarmed import CLIPS as HAND
+from falls import falls
 
 SLIDE = SWORD['SlideSlash']['source']
 
@@ -31,21 +32,8 @@ CLIPS = {
                  blade=[194,198,205,208,195,180,153,20],
                  cancel=7,enter=True,settle=True),
 
-    # The backward fall has a long pause before he buckles. Cut across it.
-    # Death 8/11 and the launch end both use frame 77. His eyes reopen as he sits up.
-    'Death': dict(source=BACKWARD,frames=[1,6,13,52,59,65,70,74,77,85,98],blend=[2],
-                  ground=['foot']*4+['body']*7,head='free',dies=77,
-                  bend=dict(Head=[0]*6+[10,25,26,23,20],Spine=[0]*9+[5,8]),
-                  heel_drop=[0]*9+[5,7],blade=[8,-6,21,32,23,16,-6,-12,3,-10,-19]),
-    'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)],
-                     frames=[0,4,8,12,17,22],ground='body',head='free',dies=22,
-                     bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,12,26]),
-                     blade=[12,20,28,22,4,3]),
-    'GetUp': dict(source=[(0,BACKWARD,98),(12,BACKWARD,74),(18,CROUCH,1),(35,CROUCH,18)],
-                  moves=['getUp','getUpFront'],frames=[0,5,10,14,18,24,30,35],wake=5,
-                  ground=['body']*5+['foot']*3,head='free',settle=True,heel_drop=[7,5,0,0,0,0,0,0],
-                  bend=dict(Head=[20,23,26,10,0,0,0,0],Spine=[8,5,0,0,0,0,0,0]),
-                  blade=[-19,-10,3,-6,19,25,22,20]),
+    # Straight over backwards and flat on his back (falls.py). No finisher is played on him.
+    **{k:v for k,v in falls(blade=(20,1), getup=dict(moves=['getUp','getUpFront'],wake=4), death=dict(dies=84)).items() if k!='KnockOutLoser'},
 
     # A level draw back, a high held guard and a deep low chamber respectively.
     'footman.cut': level(20,dict(SWORD['LightCut1'],moves=[],frames=[14,18,20,20,29,30,30,30,49,68],

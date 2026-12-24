@@ -122,6 +122,7 @@ namespace Kage
         /// <summary>The Weapon button on the ground with no direction starts the iai string; everything else is the katana set's.</summary>
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
+            if (_katana.arts?.Select(b, fwd, dy, air, self) is MoveDef taught) return taught;       // Kage's own: Up + Weapon, and out of a dash (KageArts.cs)
             if (!air && b == Btn.S && fwd == 0 && dy >= 0) return draw1;
             return _katana.Select(b, fwd, dy, air, self);
         }

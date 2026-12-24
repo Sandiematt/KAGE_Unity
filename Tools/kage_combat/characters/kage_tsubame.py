@@ -3,7 +3,7 @@
 His katana set uses the same pack, so the arms are pointed away from it everywhere: the right fang trails behind his hip and the left one leads.
 off_blade and off_roll are the left hand's.
 """
-from characters.kage_heavy import BASE, BORROWS, SHIELD, approved
+from characters.kage_heavy import BASE, BORROWS, SHIELD, approved, techniques
 from moves_body import laid
 
 WINGS = dict(RightArm=(-138,.95), RightForeArm=(-150,.9), LeftArm=(-24,.95), LeftForeArm=(18,.95))
@@ -122,6 +122,10 @@ CLIPS = {
                       point=dict(RightArm=([-120,-112,-110,-110,-110,-112,-120,-138],1), RightForeArm=([-140,-50,-24,-24,-24,-30,-110,-150],1),
                                  LeftArm=([-24,-80,-94,-94,-94,-90,-50,-24],1), LeftForeArm=([18,-30,-12,-12,-12,-16,0,18],1)), bend=dict(Spine=[10,20,26,26,26,24,20,16])),
 }
+# His own three kicks (KageArts.cs), the weapon riding along in his right hand
+CLIPS.update(techniques([204,208,212,214,212,208,206,206,208,208,206,203,202], [204,206,204,198,194,190,188,188,190,194,200,203,202], [204,212,220,226,228,228,224,216,208,204,202], hands=None,
+                        off_blade=[[44,70,110,140,150,150,146,140,120,90,64,46,38],[44,70,100,120,130,136,136,130,116,96,70,48,38],[44,60,84,98,100,100,96,84,64,48,38]]))
+
 
 CHARACTER = dict(BASE, id='KageTsubame', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.15, out='kage-tsubame-render',
                  dest='KageTsubame', manifest='kage_tsubame_anims.json', dress=('characters.kage_tsubame_parts','Tsubame'),

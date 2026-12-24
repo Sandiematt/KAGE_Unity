@@ -55,6 +55,15 @@ Each weapon gets one or two traits, chosen so no two weapons win the same way (`
 | **Raikō no Tachi** (heavy tachi) | Thunder Poise | Few cuts, all heavy. Turn a blow aside, then break the guard with one stroke. | A parry takes × 1.25 posture and holds the foe 8 frames longer; walk and run × 0.94, dash × 0.95. The cuts are the family's, with the most posture of any (× 2.2 to 3.0). |
 | **Mumei** (katana, common) | Plain Steel | The starter: the katana set exactly, nothing added. | none |
 
+## What Kage does with any of them (2026-12-24)
+
+Three kicks are the same with every weapon, drawn with that weapon in his hand: the **Compass Heel** (Up + Kick), the **Returning Heel** (Kick again) and the **Turning Side Kick** (out of a
+forward dash, Kick). The last sends the foe flying, and the Weapon button after it is the weapon's own way of going after it: Falling Star with a katana, Dragon Piercer with Mizuchi and the
+Yari, the Lunging Meat-Hook Cleave with Onikiri and Iwakudaki, Lightning Thrust with the tachi, Swallow Pass with Tsubame and Iron Whip Lash with Yamigama. The katanas and the bare fists share
+four blows of the hands besides, and the katanas have six cuts of their own. The table is in [combat-flow.md](combat-flow.md) ("Kage's own techniques").
+
+The side kick also ends the kick string each of them had: Kick, Kick with the spears, the cleaver, the hammer and the tachi, and a third Kick with the twin blades and the chain sickle.
+
 ## The rage arts (removed, SAN-172)
 
 Special + Down with full Rage, on the ground (ADR-0004). Every art except Thousand Shadows follows Crimson Moon's rules (ADR-0002): the world is held at scale 0 with Kage exempt from the first frame to the finisher, a cut-in band slides across with the art's name and kanji, the arena takes the art's deep colour (`Hud.ArtGrade`), the camera closes in through the rig's override, every blow is unblockable and lands only on the foe the art started on (the floor arts' blows also catch foes standing in them), and **the finisher's word is slammed onto the screen** (`Hud.ArtStamp`: the word in the brush font, the kanji large behind it, the art's name under it). Bare hands and the heavy tachi keep Thousand Shadows. With no foe (the training bag) the press is spent and the art announced, as before.

@@ -94,6 +94,30 @@ Shiden is the fifth, and the fourth sub-boss: `ShidenMoves.cs`. What he adds:
 - **A wave from a long weapon.** It leaves the drawn point, so it starts behind a Kage who stands inside it and flies off (Raijin Arc, Storm Furrow). It never hits him there. Give the ability a range that keeps it for a Kage further out if the wave is meant to be the threat.
 - **Poses are objects.** Give each key a pose of its own (`static Pose Driven() => ...`). One pose in a variable, used for two keys, ends up with the last key's hands on both.
 
+## Chest to chest
+
+Each of Act I's sub-bosses has attacks for a Kage who stands against him (`Scripts/Boss/Abilities/CloseQuarters.cs`, 2026-12-24). The AI asks for them before anything else within 1.1 m ([combat-flow.md](combat-flow.md), 2f).
+
+| Move | Blows (frames, level, damage) | Total | Phase |
+| --- | --- | --- | --- |
+| `kuroe.stampSeal` Stamp and Seal | heel 16–20 low 3, palm 33–37 high 5 | 58 | both |
+| `kuroe.shortStrokes` Short Strokes | elbow 15–19 high 3, butt of the staff 30–34 mid 3, knee 47–51 mid 5 | 74 | both |
+| `garan.grindstone` Grindstone | left 17–21 mid 4, right 34–38 high 5, horns 55–60 high 8 | 86 | 1 |
+| `garan.threshingKnee` Threshing Floor | knee 17–21 mid 5, elbow 39–43 overhead 7 | 74 | 1 |
+| `garan.butcherBlock` Butcher's Block | pommel 17–21 high 5, pommel 34–38 mid 5, cut 55–59 mid 8 | 90 | 2 |
+| `garan.hornRam` Horn Ram | horns 19–24 high 9 | 50 | 2 |
+| `hisame.patter` Patter | near fan 16–19 mid 2, far fan 29–32 high 2, elbow 42–45 high 3, both 59–62 mid 5 | 80 | both |
+| `hisame.eavesElbow` Under the Eaves | elbow out of a turn 19–23 high 6 | 52 | both |
+| `shiden.shortDrill` Short Drill | butt 17–21 mid 3, elbow 33–37 high 3, shaft 53–57 mid 5 | 78 | both |
+| `shiden.hobnail` Hobnail | boot 18–22 low 3, elbow 37–40 overhead 5 | 58 | both |
+
+Damage is before the ladder's multiplier. To add one:
+
+- `Strike` is a blow that goes on, `Finish` the last one. The first comes after 15 frames or more, each next one 12 or more after the last, and 18 or more are left at the end. Nothing in them can't be guarded, floors Kage or makes the attacker untouchable.
+- An elbow is `HitPoint.Fist` or `FistF` with the hand folded back to the shoulder: the blow is the line from the elbow to the fist. `HitPoint.Head` is the brow.
+- They are drawn in `Tools/kage_combat/closeup.py`, from keys that aim the limbs over a source's trunk and feet. Put the move's frames in `played.json` before the render.
+- `CloseQuartersTests` plays each from 0.8, 1.0 and 1.1 m, open and guarded, and counts how often the AI uses them. `SpriteFighterReviewRender.RenderInside` draws them in a fight, to `Logs/sprites/<id>-inside.png`.
+
 ## Measure a move from its drawing
 
 The hidden skeleton decides every hit, so its pose has to put the weapon where the picture has it. The check prints both, so the quick way is to write the move, run the check, and move the hands until the gap closes. To start near, read the manifest (`Art/Sprites/Roster/<Id>/<id>_anims.json`). Each clip's `frames` has `Blade_Hilt`, `Blade_Tip` and `contact` per exposure, as parts of the cell.

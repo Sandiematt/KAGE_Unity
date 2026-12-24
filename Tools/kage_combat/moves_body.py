@@ -7,7 +7,7 @@ CROUCH = 'Pro Melee Axe Pack/crouch to standing idle'
 # His falls all go the way the game's body does: over backwards, and flat onto his back. Knocked out on his feet he is driven back, his knees
 # give (55), he sits through them, and his shoulders meet the deck at 68. The last seven exposures are the landing.
 DEATH = [6, 10, 15, 22, 30, 38, 45, 51, 55.5, 59, 62, 64.5, 66.7, 68.4, 72, 82, 84, 86, 89, 92]
-# Death at 64.8 % (KageFall.Lands), his shoulders about to land. A launch ends on this very pose.
+# Death at 64.8 % (SpriteFall.Lands), his shoulders about to land. A launch ends on this very pose.
 LANDS = 68.28
 # The landing is keyed. The take lies with its knees drawn up, and on his longer thighs that leaves both feet hanging .25 m over the deck, to
 # its last frame. So the trunk is bent until hips and spine lie on the deck, and the legs fall through: the near calf and heel strike two

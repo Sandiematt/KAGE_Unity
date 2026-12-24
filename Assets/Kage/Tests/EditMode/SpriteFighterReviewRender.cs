@@ -236,6 +236,27 @@ namespace Kage.Tests
             Sheet(_shots, Path.Combine(Dir(), $"kage-fall-{route}.png"), 6);
         }
 
+        /// <summary>A foe launched, and knocked out on his feet, a picture every few frames (foe-fall-&lt;id&gt;.png).</summary>
+        [TestCase("kuroe"), TestCase("garan"), TestCase("hisame"), TestCase("shiden"), TestCase("order_ironclad"), TestCase("hollow_husk")]
+        public void RenderFoeFall(string id)
+        {
+            Stage(With("mumei"), CharacterCatalog.Get(id));
+            foreach (bool out_ in new[] { false, true })
+            {
+                Place(2f);
+                Step(10);
+                if (out_) _foe.health = 1f;
+                Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, out_ ? 2.5f : 5.5f), launch = true, heavy = true });
+                int every = out_ ? 7 : 5, until = _shots.Count + 18;
+                for (int frame = 0; _shots.Count < until; frame++)
+                {
+                    if (frame % every == 0) Take(null, out_ ? "ko" : "launch");
+                    Step(1);
+                }
+            }
+            Sheet(_shots, Path.Combine(Dir(), $"foe-fall-{id}.png"), 6);
+        }
+
         [Test]
         public void RenderKage()
         {
@@ -404,6 +425,41 @@ namespace Kage.Tests
                 }
             }
             Sheet(_shots, Path.Combine(Dir(), id + "-shove.png"));
+        }
+
+        /// <summary>
+        /// A sub-boss's close-range attacks (<see cref="CloseQuarters"/>) on a Kage who stands against him, to &lt;id&gt;-inside.png: a row or two for each, the windup and
+        /// the blow of every one of them, then where it leaves the two.
+        /// </summary>
+        [TestCaseSource(typeof(CloseQuartersTests), nameof(CloseQuartersTests.SubBosses))]
+        public void RenderInside(string id)
+        {
+            Stage(CharacterCatalog.Get(KageCharacter.Id), CharacterCatalog.Get(id));
+            var done = new HashSet<string>();
+            for (int phase = 0; phase < _foe.Phases.Count; phase++)
+            {
+                _foe.Phases.JumpTo(phase);
+                foreach (var ability in _foe.AbilityIds.Where(_foe.AbilityEnabled).Where(a => AbilityCatalog.Get(a).inside).Where(done.Add).ToList())
+                {
+                    Place(1f);
+                    _foe.Phases.JumpTo(phase);
+                    var move = _foe.AbilityMove(ability);
+                    Step(6);
+                    _foe.StartMove(move);
+                    var at = new List<int> { 3 };
+                    foreach (var w in move.hits) at.AddRange(new[] { w.from - 3, w.from + 1, w.to + 1 });
+                    at.AddRange(new[] { (move.hits[^1].to + move.total) / 2, move.total + 10 });
+                    while (at.Count % Columns != 0) at.Add(at[^1] + 6);
+                    foreach (int frame in at)
+                    {
+                        for (int guard = 0; guard < 200 && _foe.move == move && _foe.IsAttacking && _foe.moveFrame < frame; guard++) _loop.StepHeadless();
+                        if (frame >= move.total) Step(8);
+                        _x = (_kage.Pos.x + _foe.Pos.x) / 2f;
+                        Take(null, id);
+                    }
+                }
+            }
+            Sheet(_shots, Path.Combine(Dir(), id + "-inside.png"));
         }
 
         /// <summary>Consecutive drawn frames of a real fight against a Kage who keeps pressing, every second one, to &lt;id&gt;-fight.png. Set KAGE_FROM to begin elsewhere.</summary>

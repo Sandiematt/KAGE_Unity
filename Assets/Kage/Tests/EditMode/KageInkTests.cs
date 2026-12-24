@@ -108,11 +108,11 @@ namespace Kage.Tests
         List<(string cue, Vector2 at, Fighter owner, int frame)> Of(string cue) => _played.Where(p => p.cue == cue).ToList();
 
         // ---------------------------------------------------------------------------------------------- strokes
-        /// <summary>The moves that strike nothing with the drawing they show; Crown Wheel, whose clip strikes three times; and Tsuki, two stabs. Every other move paints one stroke.</summary>
+        /// <summary>The moves that strike nothing with the drawing they show; Crown Wheel, whose clip strikes three times; Tsuki, two stabs; and the strings within one of his own techniques (KageArts.cs). Every other move paints one stroke.</summary>
         static int StrokesOf(string move) => move switch
         {
             "counterStance" or "roll" or "backflip" or "getUp" or "getUpFront" or "throw" or "throwWhiff" or "kunai" => 0,
-            "crownWheel" => 3, "shizuka.tsuki" => 2,
+            "crownWheel" or "kage.stormWheel" => 3, "shizuka.tsuki" or "kage.crossCut" or "kage.swallowRun" or "kage.risingKnee" => 2, "kage.quadFist" => 4,
             _ => 1,
         };
 

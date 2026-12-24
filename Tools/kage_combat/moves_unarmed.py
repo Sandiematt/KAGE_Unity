@@ -100,6 +100,35 @@ CLIPS = {
                                  strikes=[4,9,14,19,26], cancel=35, limb=[('LeftHand',.27),('RightHand',.27)]),
 }
 
+# ---- Kage's own techniques (KageArts.cs, 2026-12-24): takes of the kage_2 packs no move of his showed. They are his with a katana and with bare
+# hands, and the three kicks with every other weapon too, where each set draws them again with that weapon in his hand. ----
+RIGHT, LEFT = ('RightHand',.27), ('LeftHand',.27)
+CLIPS.update({
+    # Four straight fists out of the dash, the left leading: 30, 42, 56 and the last one, 71, right from the back foot.
+    'QuadFist': dict(moves=['kage.quadFist'], source=FINISHERS+'Quad Punch', kind='palm', frames=[20,26,30,31,33.5,42,43,45.5,57,58,60.5,71,72.4,75,83,91,100],
+                     strikes=[2,5,8,11], cancel=13, bend=dict(Spine=[2,4,8,8,6,9,9,7,9,9,7,13,14,11,6,3,0]), limbs=[LEFT]*5+[RIGHT]*3+[LEFT]*3+[RIGHT]*6),
+    # Meia lua de compasso: a hand to the deck, and the right heel comes round over his back at head height (73).
+    'CompassHeel': dict(moves=['kage.compassHeel'], source=FINISHERS+'Meia Lua De Compasso', kind='kick', frames=[50,54,58,62,66,70,73,74.2,75.6,82,89,97,105], canvas=1.15,
+                    strikes=[6], cancel=9, limb=('RightFoot',.84)),
+    # The same the other way round, out of the low end of the first: the left heel at 97.
+    'ReturningHeel': dict(moves=['kage.returningHeel'], source=FINISHERS+'Meia Lua De Compasso Back', kind='kick', frames=[74,78,82,86,90,94,97,98.6,100.4,107,115,125,133], canvas=1.15,
+                        strikes=[6], cancel=11, limb=('LeftFoot',.84)),
+    # Chapa giratoria: round on the left foot and the right one driven out level (106).
+    'TurningSideKick': dict(moves=['kage.turningKick'], source=FINISHERS+'Chapa Giratoria 2', kind='kick', frames=[86,91,96,101,106,107,108.4,114.5,121,129,137],
+                            strikes=[4], cancel=7, limb=('RightFoot',.84)),
+    # The right fist round from the hip, off the back foot.
+    'HookPunch': dict(moves=['kage.hookPunch'], source='Unarmed/Hook Punch', kind='palm', frames=[22,26,29,33,34,38,43,50,60], strikes=[3], cancel=5, limb=RIGHT,
+                      bend=dict(Spine=[0,2,5,9,10,7,4,2,0])),
+    # A step in under the left arm, which comes over the top and down through the foe with all of him behind it (41).
+    'BearClaw': dict(moves=['kage.bearClaw'], source='Unarmed/Mutant Swiping', kind='palm', frames=[23,28,33,36,38.8,41,41.6,42.4,48,54,60,66], strikes=[5], cancel=11,
+                     # the arm goes right up over his hair before it falls
+                     point=dict(LeftArm=([0,0,150,122,84,0,0,0,0,0,0,0],[0,0,.4,.85,.9,0,0,0,0,0,0,0]), LeftForeArm=([0,0,120,104,96,0,0,0,0,0,0,0],[0,0,.4,.85,.9,0,0,0,0,0,0,0])),
+                     limb=LEFT),
+    # Off both feet with the right knee up through the foe (25), and down again with both fists in the deck (53).
+    'RisingKnee': dict(moves=['kage.risingKnee'], source='Agile/Flying Knee Punch Combo', kind='kick', frames=[15,17,20,25,27,29,34,39,44,49,53,55,59,66,73],
+                       strikes=[3,10], cancel=14, ground='body', limbs=[('RightLeg',0)]*8+[RIGHT]*7),
+})
+
 
 def leg_combo(clips):
     """The leg combo that finishes a mini-boss after a kick (FinisherLegCombo, Finishers.cs): 33 exposures, 2.2 seconds.
