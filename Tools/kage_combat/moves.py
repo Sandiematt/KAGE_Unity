@@ -39,6 +39,9 @@ Clip fields:
   pendulum True plays a loop's frames out and back over the same drawings, so a breath out is the breath in reversed.
            The frames start at the lowest and are written in full, there and back
   stance   the stance an attack is made in, for a character with stance clips such as Idle@storm: it settles into that idle
+  breathe  True has every held pose (a source frame repeated in frames) that is on show for long breathe: only a part of its creep is drawn, and
+           played out and back over the same drawings, still at the clip's rate. A list of exposures does it for the holds they are in alone. Off by
+           default. It saves memory (played.breath). Let the cloth come to rest before the hold: in it nothing moves but the breath
   settle   ease into the Idle stance over the last exposure. Attacks do unless it is False
   enter    ease out of the Idle stance over the first exposure. Attacks of a character with enter=True do unless it is False
   canvas   a wider picture for this clip alone, in cells, as the character's own

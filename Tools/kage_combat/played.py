@@ -1,6 +1,7 @@
 """How long the game shows each exposure of a clip: a sub-boss's, and Kage's.
 
-played.json holds a sub-boss's moves (total frames and hit windows), the slowest he plays them and his steps in metres a frame.
+played.json holds a sub-boss's moves (total frames and hit windows), the slowest he plays them and his steps in metres a frame. Raikon's entry has
+speeds besides: the moves that only his later phases play, each with the slowest it is ever played at. It leaves out the six moves no phase plays any more.
 SubBossDrawingRateTests in the game writes it, and holds the finished sheets to the same sums.
 played_kage.json holds Kage's sets, from KageDrawingRateTests: clip by clip, the fight frames of every exposure as the game itself plays it, the
 longest of all the moves that show it. A set of his lends clips to others, so their moves count too.
@@ -59,10 +60,11 @@ def stays(him, key, count, strikes, names, stride):
         if name not in him['moves']:
             continue
         total, hits = him['moves'][name]
+        speed = him.get('speeds',{}).get(name,him['speed'])
         stay = [0.]*count
         for i in range(total*20):
             t = (i+.5)/20
-            stay[int(t/total*(count-.01) if plain=='GetUp' else exposure(count,strikes,total,hits,t))] += .05/him['speed']
+            stay[int(t/total*(count-.01) if plain=='GetUp' else exposure(count,strikes,total,hits,t))] += .05/speed
         found = [max(a,b) for a,b in zip(found,stay)]
     return found if any(found) else None
 
@@ -117,3 +119,22 @@ def spread(stays, rate):
         found.append(max(1,up-done,math.ceil(f/LONGEST-1e-3)))
         done += found[-1]
     return found
+
+
+BREATH = 6, 22      # drawings a held pose that breathes takes for one way, at least and at most
+
+
+def breath(n):
+    """Where in a held pose each of its n drawings is, 0 to 1, for a hold that breathes (render.py, breaths): out, and back over the same drawings, as often
+    as it takes to end where the next exposure begins (1). About a third of n are drawn, never one twice in a row, and it slows down where it turns."""
+    way = max(BREATH[0],min(BREATH[1],round(n/3)))
+    way += (n-way)%2
+    if way>=n:
+        return [k/n for k in range(n)]
+    back = (n-way)//2
+    turns = math.ceil(back/way)
+    path = list(range(way))
+    for i in range(turns):
+        low = way-(back*(i+1)//turns-back*i//turns)
+        path += [*range(way,low,-1),*range(low,way)]
+    return [(1-math.cos(math.pi*p/way))/2 for p in path]

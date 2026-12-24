@@ -568,11 +568,24 @@ def paces(key, count, stride):
     return [max(n,own) if k in live else n for k,n in enumerate(found)]
 
 
-def creeping(frames, strikes, loop):
+def breaths(spec):
+    """The held poses of a clip that breathe: (first, last) exposure of each, by its field breathe. They are played out and back over a third of the drawings."""
+    asked, frames, found, i = spec.get('breathe'), spec['frames'], [], 0
+    while asked and i<len(frames):
+        j = i
+        while j+1<len(frames) and frames[j+1]==frames[i]:
+            j += 1
+        if j>i and (asked is True or any(i<=k<=j for k in asked)):
+            found.append((i,j))
+        i = j+1
+    return found
+
+
+def creeping(frames, strikes, loop, breathing=()):
     """The source time of each exposure. For a fighter with creep a held pose is never quite still.
 
     A windup sinks the last of the way into its pose while it is held, and a blow goes on a little after it has landed.
-    The strike itself is on the frame the table names.
+    The strike itself is on the frame the table names. A hold that breathes goes .4 of that way, since it goes it more than once.
     """
     times = list(frames)
     if not who.get('creep') or loop:
@@ -590,6 +603,8 @@ def creeping(frames, strikes, loop):
             into, on = (min(1.2,.3*d) if 0<d<=FAR else 0 for d in (before,after))
             if struck and not on and a+1.2<=max(frames):
                 on = 1.2    # the next pose lies behind or far off: the blow follows through where it is
+            if (i,j) in breathing:
+                into, on = .4*into, .4*on
             if on and (struck or not into):
                 times[i:j+1] = [a+on*n/held for n in range(held+1)]
             elif into and not struck:
@@ -890,13 +905,19 @@ for key in wanted:
     # Simulate every source frame first. Loops keep the second cycle.
     states = simulate(spec,donor,steps,clock,frames,ground)
     # Then draw at the character's rate between the exposures. A held pose is drawn once.
-    source_at = creeping(frames,strikes,loop)
+    breathing = breaths(spec)
+    assert not breathing or not loop, (key,'a loop breathes with pendulum')
+    source_at = creeping(frames,strikes,loop,breathing)
     clip_time = curve(source_at, frames[0]+(0 if swings else len(span)) if loop else None)
     aims, off_aims = (curve(b, b[0] if loop else None) if b else lambda u: 0 for b in (blade,off_blade))
     pace = paces(key,count,-stride.y*UNIT if loop else 0)
     starts = [0,*accumulate(pace)] if pace else None
     total = starts[-1] if pace else math.ceil(count*rate/fps)
     times = [k+j/n for k,n in enumerate(pace) for j in range(n)] if pace else [n*count/total for n in range(total)]
+    for i,j in breathing if pace else ():
+        # The hold lasts from its first exposure to where the last one leaves it. Its drawings are played out and back, each picture stored once.
+        assert i or not enter, (key,'he comes out of his stance in the first exposure: it cannot breathe')
+        times[starts[i]:starts[j]] = [i+(j-i)*x for x in played.breath(starts[j]-starts[i])]
     drawings, images, seen = [], [], {}
     carried = []
     for n in range(total):

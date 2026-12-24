@@ -73,7 +73,7 @@ namespace Kage.Tests
             }
         }
 
-        /// <summary>Everything he can start, in any phase, with what follows from it.</summary>
+        /// <summary>Everything he has, whether a phase plays it or not, with what follows from it.</summary>
         static List<MoveDef> Moves(Fighter him)
         {
             // his thrown blade calls this one up from a step of its own, so no move leads to it
@@ -85,10 +85,37 @@ namespace Kage.Tests
                 him.Phases.JumpTo(phase);
                 moves.AddRange(moves.Select(m => m.variantFor?.Invoke(him)).Where(m => m != null).ToList());
             }
+            return WithWhatFollows(moves);
+        }
+
+        static List<MoveDef> WithWhatFollows(List<MoveDef> moves)
+        {
             for (int i = 0; i < moves.Count; i++)
                 foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer, moves[i].braceAnswer, moves[i].whiff, moves[i].then })
                     if (next != null && !moves.Contains(next)) moves.Add(next);
             return moves.Distinct().ToList();
+        }
+
+        /// <summary>
+        /// Every move his fight plays, and the slowest it is played at. For everybody but Raikon that is every move he has at the speed of his slowest
+        /// phase. Raikon's set is the largest (SAN-198), so each of his moves counts at the slowest phase that plays it, and the retired six (Thunder
+        /// Swing, Storm Break, Skyfall, the Redline Counters and their answer), which no phase enables, don't count. A clip still names them.
+        /// </summary>
+        static Dictionary<MoveDef, float> Speeds(Fighter him)
+        {
+            float slowest = Slowest(him);
+            if (him.CharacterId != Raikon.Id) return Moves(him).ToDictionary(m => m, _ => slowest);
+            var found = new Dictionary<MoveDef, float>();
+            for (int phase = 0; phase < him.Phases.Count; phase++)
+            {
+                him.Phases.JumpTo(phase);
+                var starts = him.Character.abilities.Where(him.AbilityEnabled).Select(him.AbilityMove).Where(m => m != null).Select(m => m.variantFor?.Invoke(him) ?? m).ToList();
+                if (starts.Contains(RaikonAscendant.ArcAnchor)) starts.Add(RaikonAscendant.ArcAnchorRecall);
+                foreach (var move in WithWhatFollows(him.moves.All.Concat(starts).Append(him.Phases.Current.enterMove).Where(m => m != null).ToList()))
+                    found[move] = found.TryGetValue(move, out float speed) ? Mathf.Min(speed, him.PlaybackRate) : him.PlaybackRate;
+            }
+            him.Phases.JumpTo(0);
+            return found;
         }
 
         /// <summary>How fast his moves play in the phase that plays them slowest.</summary>
@@ -111,9 +138,7 @@ namespace Kage.Tests
             var found = new Dictionary<string, float[]>();
             float[] Of(SpriteClip clip) => found.TryGetValue(clip.id, out var stay) ? stay : found[clip.id] = new float[clip.frameCount];
 
-            var moves = Moves(him);
-            float speed = Slowest(him);
-            foreach (var move in moves)
+            foreach (var (move, speed) in Speeds(him))
             {
                 bool rise = move == him.moves.getUp || move == him.moves.getUpFront;
                 var clips = rise ? set.Clips.Values.Where(c => SpriteClips.Base(c.id) == SpriteClips.GetUp).ToList()
@@ -250,8 +275,8 @@ namespace Kage.Tests
         static string F(float x) => x.ToString("0.#####", CultureInfo.InvariantCulture);
 
         /// <summary>His moves by the names render.py knows them by. The two rises share a clip: the longer one counts.</summary>
-        static List<(string id, MoveDef move)> Named(Fighter him) =>
-            Moves(him).GroupBy(m => m == him.moves.roll ? "Roll" : m == him.moves.getUp || m == him.moves.getUpFront ? SpriteClips.GetUp : m.id)
+        static List<(string id, MoveDef move)> Named(Fighter him, IEnumerable<MoveDef> moves) =>
+            moves.GroupBy(m => m == him.moves.roll ? "Roll" : m == him.moves.getUp || m == him.moves.getUpFront ? SpriteClips.GetUp : m.id)
                 .OrderBy(g => g.Key, System.StringComparer.Ordinal).Select(g => (g.Key, g.OrderByDescending(m => m.total).First())).ToList();
 
         /// <summary>
@@ -281,17 +306,22 @@ namespace Kage.Tests
                 var him = ring.him;
                 float walk = Pace(ring, FState.Walk), run = Pace(ring, FState.Run);
                 float speed = Slowest(him);
-                var lines = Named(him).Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
+                var speeds = Speeds(him);
+                var named = Named(him, speeds.Keys);
+                // only a move that is never played as slowly as he can play one says so, and only Raikon has any
+                var faster = named.Where(m => speeds[m.move] > speed + .0001f).Select(m => $"\"{m.id}\": {F(speeds[m.move])}").ToList();
+                string own = faster.Count == 0 ? "" : $"  \"speeds\": {{{string.Join(", ", faster)}}},\n";
+                var lines = named.Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
                 string set = SetId(id);
                 if (him.Sprites != null) Assert.AreEqual(him.Sprites.Set.Library.id, set, "render.py looks him up by the id of his set");
                 written.Add(set);
-                sets.Add($" \"{set}\": {{\n  \"speed\": {F(speed)}, \"walk\": {F(walk)}, \"run\": {F(run)},\n  \"moves\": {{\n{string.Join(",\n", lines)}\n  }}\n }}");
+                sets.Add($" \"{set}\": {{\n  \"speed\": {F(speed)}, \"walk\": {F(walk)}, \"run\": {F(run)},\n{own}  \"moves\": {{\n{string.Join(",\n", lines)}\n  }}\n }}");
             }
             if (File.Exists(Played)) sets.AddRange(OthersIn(File.ReadAllText(Played), written));
             File.WriteAllText(Played, "{\n" + string.Join(",\n", sets) + "\n}\n");
 
             using var raikon = new Ring(Raikon.Id);
-            var blows = Named(raikon.him);
+            var blows = Named(raikon.him, Moves(raikon.him));      // the retired six too: a clip names them, and they have to reach as well
             raikon.him.Phases.JumpTo(0);
             File.WriteAllText(RaikonsReach, Reaches(raikon.him, blows));
         }
