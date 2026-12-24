@@ -111,17 +111,33 @@ namespace Kage
         }
 
         /// <summary>
-        /// A lightning stroke from <paramref name="a"/> to <paramref name="b"/>: dark rim, crimson body and white core on one jagged path that is re-struck
-        /// every 3 frames, with forks, under <see cref="StrokeEnvelope"/>. <paramref name="width"/> is the body's half-width at <paramref name="b"/> (the
+        /// Raikon's lightning stroke from <paramref name="a"/> to <paramref name="b"/>: blood-black outline, crimson body and white-hot core on one jagged path that is re-struck
+        /// every 3 frames, with forks, under <see cref="StrokeEnvelope"/>. Flat and hard-edged like his drawings: it gets thinner as it dies, not paler. <paramref name="width"/> is the body's half-width at <paramref name="b"/> (the
         /// struck end is the thick one); <paramref name="jitter"/> &lt; 0 = 7 % of the length. <paramref name="bright"/> scales every layer (a distant
         /// bolt in the backdrop is dimmer) and <paramref name="core"/> the white core alone (0 = none: the persistent aura's arcs, never a tell's white).
         /// </summary>
         public void Bolt(Vector2 a, Vector2 b, float width, float life, Color body, int segments = 14, float jitter = -1f, int forks = 2, bool unscaled = false, int order = Order + 55,
-            float bright = 1f, float core = 1f) => Bolt(a, b, width, life, body, BloodBlack, 2.6f, 0.55f, segments, jitter, forks, unscaled, order, bright, core);
+            float bright = 1f, float core = 1f)
+        {
+            float len = (b - a).magnitude;
+            var jag = new Jag(a, b, segments, jitter < 0f ? len * 0.07f : jitter, forks, Random.Range(1, 1 << 20));
+            void Build(Ribbon rib, float u, float share, float edge, Color c)
+            {
+                jag.Strike(Mathf.FloorToInt(u * life / RestrikeSeconds));
+                float e = StrokeEnvelope(u);
+                if (e <= 0.05f) return;
+                float w = width * share * (0.3f + 0.8f * e);
+                c.a *= Mathf.Min(1f, e * 4f) * bright;
+                PolyStrip(rib, jag.main, w * 0.4f + edge, w + edge, c, false);
+                foreach (var f in jag.forks) PolyStrip(rib, f, w * 0.55f + edge, edge * 0.4f, c, false);
+            }
+            float outline = Mathf.Min(0.014f, width * 0.6f);
+            Dyn("Bolt", MeshKit.Alpha, order, life, unscaled, (rib, u) => { Build(rib, u, 1f, outline, BloodBlack); Build(rib, u, 1f, 0f, body); });
+            if (core > 0f) Dyn("BoltCore", AddHDR(2.8f), order + 1, life, unscaled, (rib, u) => Build(rib, u, 0.4f * core, 0f, HotWhite));
+        }
 
         /// <summary>
-        /// <see cref="Bolt(Vector2, Vector2, float, float, Color, int, float, int, bool, int, float, float)"/> with its own dark rim: <paramref name="rim"/>
-        /// colour, <paramref name="rimWidth"/> × the body's half-width, at <paramref name="rimAlpha"/>. Each sub-boss's lightning is set off by its own dark
+        /// The other bosses' stroke, soft-edged, with its own dark rim: <paramref name="rim"/> colour, <paramref name="rimWidth"/> × the body's half-width, at <paramref name="rimAlpha"/>. Each sub-boss's lightning is set off by its own dark
         /// (Garan's storm navy, Shiden's purple-black) instead of Raikon's blood black.
         /// </summary>
         public void Bolt(Vector2 a, Vector2 b, float width, float life, Color body, Color rim, float rimWidth, float rimAlpha, int segments = 14, float jitter = -1f,
@@ -175,10 +191,9 @@ namespace Kage
                     rib.Add(p + new Vector2(x, y + 0.01f), p + new Vector2(x, -y + 0.01f), BloodBlack.WithA(a), BloodBlack.WithA(a));
                 }
             });
-            Ring(p + Vector2.up * 0.02f, halfWidth * 0.2f, halfWidth * 0.9f, 0.05f, Crimson, life * 0.45f, false, 0.16f, 1.6f, Order - 25);
             for (int i = 0; i < 4; i++)
-                Emit(_dust, p + new Vector2(Random.Range(-halfWidth, halfWidth) * 0.6f, 0.05f), new Vector2(Random.Range(-0.2f, 0.2f), Random.Range(0.3f, 0.7f)),
-                    Random.Range(0.14f, 0.24f), Random.Range(0.6f, 0.9f), Ash.WithA(0.5f));
+                Emit(_embers, p + new Vector2(Random.Range(-halfWidth, halfWidth) * 0.7f, 0.04f), new Vector2(Random.Range(-0.2f, 0.2f), Random.Range(0.3f, 0.9f)),
+                    0.035f, Random.Range(0.35f, 0.6f), Crimson);
         }
 
         /// <summary>
@@ -237,8 +252,6 @@ namespace Kage
                 Bolt(p + new Vector2(Random.Range(-0.12f, 0.12f), h), p, 0.035f, Random.Range(0.22f, 0.3f), Crimson, 7, 0.06f, i % 3 == 0 ? 1 : 0);
                 Emit(_sparks, p + Vector2.up * 0.05f, new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(2f, 4.5f)), 0.03f, Random.Range(0.25f, 0.45f), i % 2 == 0 ? Color.white : Crimson);
             }
-            Ring(a + Vector2.up * 0.03f, 0.05f, 0.6f, 0.05f, Crimson, 0.28f, false, 0.22f, 2f);
-            Ring(b + Vector2.up * 0.03f, 0.05f, 0.6f, 0.05f, Crimson, 0.28f, false, 0.22f, 2f);
             Scorch((a + b) * 0.5f, len * 0.5f + 0.2f, 0.8f);
             GameFeel.Shake(0.22f);
         }
@@ -339,18 +352,65 @@ namespace Kage
             });
         }
 
-        /// <summary>The steel tell: a white-steel four-point glint and a short diagonal streak. Blockable strikes only (the three-colour rule).</summary>
-        public void SteelGlint(Vector2 p, float size = 0.4f)
+        /// <summary>
+        /// The steel tell: a white-steel four-point glint and a short diagonal streak. Blockable strikes only (the three-colour rule). It rides
+        /// <paramref name="on"/>, the blade, limb or scabbard it warns of, for as long as it lives.
+        /// </summary>
+        public void SteelGlint(Vector2 p, float size = 0.4f, Rider on = null)
         {
-            Star(p, size, Color.white, Steel, 0.26f, 4, true, Order + 70, 0.35f);
-            LensStreak(p, size * 2.2f, Steel, 0.18f, 35f, 0.01f);
+            const float Life = 0.26f;
+            bool lost = false;
+            void Draw(Ribbon rib, float u, float edge, float share, Color c)
+            {
+                float open = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.35f + u / 0.2f)), close = 1f - Mathf.Clamp01((u - 0.4f) / 0.6f);
+                float r = size * 1.25f * open * Mathf.Lerp(0.45f, 1f, close), half = size * 0.075f * close * share;
+                for (int i = 0; i < 4; i++) Kite(rib, p, KMath.Dir(i * 90f + 8f), 0f, r * (i % 2 == 0 ? 0.72f : 1f) * share, half, c, edge * close, 0.16f);
+                float streak = size * 1.1f * open * Mathf.Clamp01(1f - u / 0.7f);
+                Kite(rib, p, KMath.Dir(35f), 0f, streak * share, half * 0.4f, c, edge * close * 0.5f, 0.2f);
+                Kite(rib, p, KMath.Dir(215f), 0f, streak * share, half * 0.4f, c, edge * close * 0.5f, 0.2f);
+            }
+            Dyn("SteelGlint", MeshKit.Alpha, Order + 70, Life, true, (rib, u) =>
+            {
+                if (on != null && !lost)
+                {
+                    if (on(out var at)) p = at; else lost = true;
+                }
+                if (lost) return;
+                Draw(rib, u, 0.012f, 1f, BloodBlack);
+                Draw(rib, u, 0f, 1f, Steel);
+            });
+            Dyn("SteelGlintCore", AddHDR(2.6f), Order + 71, Life, true, (rib, u) => { if (!lost) Draw(rib, u, 0f, 0.72f, Color.white); });
         }
 
-        /// <summary>The eye tell: a bright red star on the eye and a long horizontal lens streak. Iaijutsu and blinks only.</summary>
-        public void EyeFlash(Vector2 eye, float size = 0.34f)
+        /// <summary>
+        /// The eye tell: a bright red star on the eye and a long horizontal lens streak. Iaijutsu and blinks only. The flare and its streak are red to their points,
+        /// set off by a black edge; only the middle of the eye is white. It rides <paramref name="on"/>.
+        /// </summary>
+        public void EyeFlash(Vector2 eye, float size = 0.34f, Rider on = null)
         {
-            Star(eye, size, Color.white, EyeRed, 0.2f, 6, true, Order + 74, 0.5f);
-            LensStreak(eye, 1.5f, EyeRed, 0.24f, 0f, 0.014f);
+            const float Life = 0.24f;
+            void Draw(Ribbon rib, float u, float edge, float share)
+            {
+                Color c = edge > 0f ? BloodBlack : EyeRed;
+                float open = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(0.35f + u / 0.18f)), close = 1f - Mathf.Clamp01((u - 0.45f) / 0.55f);
+                for (int i = 0; i < 6; i++)
+                    Kite(rib, eye, KMath.Dir(30f + i * 60f), 0f, size * open * (i % 3 == 1 ? 1.25f : 0.8f) * Mathf.Lerp(0.3f, 1f, close) * share, size * 0.13f * close * share, c, edge * close, 0.2f);
+                float half = 0.85f * open * Mathf.Lerp(0.7f, 1f, close) * share;
+                for (int side = -1; side <= 1; side += 2) Kite(rib, eye, Vector2.right * side, 0f, half, 0.026f * close * share, c, edge * close * 0.8f, 0.12f);
+            }
+            Dyn("EyeFlash", MeshKit.Alpha, Order + 74, Life, true, (rib, u) =>
+            {
+                if (on != null && on(out var at)) eye = at;
+                Draw(rib, u, 0.014f, 1f);
+                Draw(rib, u, 0f, 1f);
+            });
+            Dyn("EyeFlashGlow", AddHDR(1.5f), Order + 75, Life, true, (rib, u) =>
+            {
+                float close = 1f - Mathf.Clamp01((u - 0.3f) / 0.7f);
+                SoftBlob(rib, eye, size * 1.1f, size * 0.8f, EyeRed.WithA(0.45f * close), 0.05f, 20);
+                Draw(rib, u, 0f, 0.8f);
+            });
+            Dyn("EyeFlashCore", AddHDR(2.4f), Order + 76, Life * 0.6f, true, (rib, u) => SoftBlob(rib, eye, 0.034f * (1f - u), 0.028f * (1f - u), Color.white, 0.9f, 10));
         }
 
         /// <summary>
@@ -370,36 +430,52 @@ namespace Kage
         }
 
         /// <summary>
-        /// The Tempest Wheel: three broken jagged arcs (70–140° each) round <paramref name="c"/>, re-struck every 3 frames as the blade turns. Not a clean ring.
+        /// The Tempest Wheel: three broken crescents of unlike length sweeping round <paramref name="c"/> with the blade, level and seen a little from above. The ones
+        /// behind him pass behind him, so his face stays clear. Each has a pointed tail, and the lightning jumps beside it. Not a clean ring.
         /// </summary>
-        public void WheelArcs(Vector2 c, float radius, float life = 0.3f)
+        public void WheelArcs(Vector2 c, float radius, float life = 0.22f, float face = 1f)
         {
-            int seed = Random.Range(1, 1 << 20);
-            float a0 = Random.Range(0f, 360f);
-            void Build(Ribbon rib, float u, float wMul, Color col)
+            float a0 = Random.Range(-30f, 30f);
+            const float Flat = 0.3f;
+            void Build(Ribbon rib, float u, bool behind, float edge, float share, Color col)
             {
-                var r = new System.Random(seed + Mathf.FloorToInt(u * life / RestrikeSeconds) * 31);
-                float e = 1f - KMath.Apply(Ease.InQuad, u);
+                float turn = 260f * KMath.Apply(Ease.OutQuad, u), eat = KMath.Apply(Ease.InQuad, u);
                 for (int k = 0; k < 3; k++)
                 {
-                    float start = a0 + k * 120f + u * 300f, sweep = 70f + 70f * ((k * 37 + seed) % 100) / 100f;
+                    float sweep = (130f - 28f * k) * (1f - 0.75f * eat), head = 200f + a0 + k * 120f + turn, r = radius * (1f + 0.07f * (k - 1));
                     rib.Break();
-                    const int seg = 12;
+                    const int seg = 22;
                     for (int i = 0; i <= seg; i++)
                     {
-                        float t = i / (float)seg;
-                        float th = (start + sweep * t) * Mathf.Deg2Rad;
-                        float rr = radius + ((float)r.NextDouble() - 0.5f) * 0.12f;
-                        Vector2 d = new(Mathf.Cos(th), Mathf.Sin(th) * 0.55f);
-                        float w = 0.05f * wMul * Mathf.Sin(t * Mathf.PI);
-                        Color cc = col.WithA(col.a * e);
-                        rib.Add(c + d * (rr + w), c + d * (rr - w), cc.WithA(0f), cc);
+                        float t = i / (float)seg, th = head - sweep * (1f - t);
+                        Vector2 d = KMath.Dir(th);
+                        if (d.y > 0f != behind) { rib.Break(); continue; }
+                        d.x *= face;
+                        float w = 0.05f * share * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.Pow(t, 1.8f) * Mathf.PI)), 0.8f) * (1f - eat) * (behind ? 0.7f : 1f);
+                        w += Mathf.Min(edge, w * 1.5f);
+                        Vector2 p = c + new Vector2(d.x * r, d.y * r * Flat);
+                        rib.Add(p + Vector2.up * w * 0.5f, p + Vector2.down * w, col, col);
                     }
                 }
             }
-            Dyn("WheelBody", AddHDR(2.4f), Order + 24, life, false, (rib, u) => Build(rib, u, 1f, Crimson));
-            Dyn("WheelCore", AddHDR(3f), Order + 25, life * 0.8f, false, (rib, u) => Build(rib, u, 0.35f, Color.white));
+            void Ink(Ribbon rib, float u, bool behind)
+            {
+                Build(rib, u, behind, 0.018f, 1f, BloodBlack);
+                Build(rib, u, behind, 0f, 1f, Crimson);
+            }
+            Dyn("WheelBehind", MeshKit.Alpha, BehindFighters, life, false, (rib, u) => Ink(rib, u, true));
+            Dyn("WheelBody", MeshKit.Alpha, Order + 24, life, false, (rib, u) => Ink(rib, u, false));
+            Dyn("WheelCore", AddHDR(2.6f), Order + 25, life * 0.8f, false, (rib, u) => Build(rib, u * 0.8f, false, 0f, 0.42f, Color.white));
+            for (int k = 0; k < 2; k++)
+            {
+                float th = 215f + a0 + k * 70f;
+                Vector2 At(float deg) { Vector2 d = KMath.Dir(deg); return c + new Vector2(d.x * face * radius * 1.08f, d.y * radius * 1.12f * Flat); }
+                Bolt(At(th), At(th + 48f), 0.017f, life * 0.8f, Crimson, 7, 0.05f, 0, false, Order + 27);
+            }
         }
+
+        /// <summary>Behind both fighters, in front of the stage and the storm clouds.</summary>
+        const int BehindFighters = 700;
 
         /// <summary>
         /// A held afterimage decoy (Afterimage Feint): a frozen <see cref="FighterRig.Snapshot"/> (its frozen soft meshes owned by a <see cref="MeshOwner"/>)
@@ -448,8 +524,8 @@ namespace Kage
             }
         }
 
-        /// <summary>A crimson-white afterimage of <paramref name="rig"/> for blinks and dashes (<see cref="Ghost"/>: a <see cref="FighterRig.Snapshot"/>).</summary>
-        public void BlinkGhost(FighterRig rig, float life = 0.28f) { if (rig != null) Ghost(rig, Color.Lerp(Crimson, HotWhite, 0.45f), life); }
+        /// <summary>A flat crimson afterimage of <paramref name="rig"/> for blinks and dashes (<see cref="FlatGhost"/>).</summary>
+        public void BlinkGhost(FighterRig rig, float life = 0.2f) { if (rig != null) FlatGhost(rig, life); }
 
         /// <summary>Dims the screen to <paramref name="amount"/> (0..1) of near black, fading back over <paramref name="seconds"/> (Final Overload's draw-in). Not an impact frame.</summary>
         public static void Dim(float amount, float seconds) => GameFeel.Flash(new Color(0.03f, 0f, 0.01f, Mathf.Clamp01(amount)), seconds);

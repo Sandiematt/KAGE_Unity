@@ -8,13 +8,13 @@ namespace Kage
     /// <list type="bullet">
     /// <item><b>A storm bank</b> churning across the top of the sky, fixed to the view like the sky (in front of the moon and the painted clouds, behind
     /// the far city). Thicker and lower each phase; lit from below by every flash.</item>
-    /// <item><b>Sheet lightning</b>: a patch of the bank flashing from inside.</item>
+    /// <item><b>Sheet lightning</b>: light inside the bank. A flash has no shape of its own: it lights the clouds near it, each by its distance.</item>
     /// <item><b>Far bolts</b> forking down out of the bank behind the far city (its blocks and pagodas stand black against them), with a glow at
     /// their foot.</item>
     /// <item>From phase 2, <b>crawlers</b>: a bolt running sideways along the bank's underside.</item>
     /// <item>From phase 3, <b>near strikes</b> on the roofs behind the arena (their ridges hide the foot) that light the whole backdrop.</item>
     /// </list>
-    /// Phase 1 is a distant storm (a flash every 3.5–7 s), phase 2 rolls in (1.8–3.6 s), phase 3 breaks over the rooftops (0.8–1.9 s), the Final
+    /// Phase 1 has the bank alone, dark and still: his first form has no lightning. Phase 2 rolls in (1.8–3.6 s), phase 3 breaks over the rooftops (0.8–1.9 s), the Final
     /// Overload is the storm at its height (0.45–1.1 s). A phase shift sets off a burst of three. It never touches the fight's own layers, never
     /// flashes the fighters, never shakes the camera more than a nudge, and draws nothing headless (no <see cref="Vfx"/>).
     /// </summary>
@@ -95,14 +95,21 @@ namespace Kage
             float thick = ThicknessOf[_level];
             float baseY = view.yMax - thick;
 
-            // storm events
-            if (dt > 0f && (_next -= dt) <= 0f)
+            // storm events, from Storm Blade on
+            if (_level > 0 && dt > 0f && (_next -= dt) <= 0f)
             {
                 if (_burst > 0) { _burst--; _next = Random.Range(0.12f, 0.25f); FarBolt(v, view, baseY, true); }
                 else { _next = Random.Range(IntervalOf[_level].x, IntervalOf[_level].y); Event(v, view, baseY); }
             }
 
             // the bank: rolls with the wind, wraps outside the view
+            for (int i = _flashes.Count - 1; i >= 0; i--)
+            {
+                var f = _flashes[i];
+                f.age += dt;
+                if (f.age >= f.life) _flashes.RemoveAt(i);
+                else _flashes[i] = f;
+            }
             float drift = (0.004f + 0.004f * _level) * dt;
             float w = view.width;
             _back.Begin(); _body.Begin(); _glow.Begin();
@@ -118,26 +125,30 @@ namespace Kage
                 p.y += opening * thick * 0.54f;
                 float opacity = 1f - 0.8f * opening;
                 Vfx.SoftBlob(_back, p + Vector2.down * 0.05f, r * 1.35f, r * 0.75f, new Color(0.13f, 0.055f, 0.11f, 0.8f * opacity), 0.45f, 18);
-                Vfx.SoftBlob(_body, p, r * 1.1f, r * 0.6f, body.WithA(0.75f * opacity), 0.45f, 18);
-                Vfx.SoftBlob(_body, p - new Vector2(0f, r * 0.22f), r * 0.8f, r * 0.23f, new Color(0.94f, 0.16f, 0.22f, 0.11f * opacity), 0.2f, 14);
+                float lit = Lit(p.x, i);
+                Vfx.SoftBlob(_body, p, r * 1.1f, r * 0.6f, Color.Lerp(body, new Color(0.86f, 0.13f, 0.2f), 0.8f * lit).WithA(0.75f * opacity), 0.45f, 18);
+                Vfx.SoftBlob(_body, p - new Vector2(0f, r * 0.22f), r * 0.8f, r * 0.23f, Color.Lerp(new Color(0.94f, 0.16f, 0.22f), new Color(1f, 0.55f, 0.55f), lit).WithA((0.11f + 0.5f * lit) * opacity), 0.2f, 14);
             }
-            // the under-glow: a dim steady red, and every flash
+            // the under-glow: a dim steady red
             float steady = 0.04f + 0.035f * _level;
             for (int i = 0; i < Puffs; i += 3)
             {
                 Vector2 p = new(view.center.x + _u[i] * w, baseY + 0.05f);
                 Vfx.SoftBlob(_glow, p, thick * 1.3f, thick * 0.35f, Vfx.Crimson.WithA(steady * (0.7f + 0.3f * Mathf.Sin(_ph[i] + _t * 1.3f))), 0.1f, 16);
             }
-            for (int i = _flashes.Count - 1; i >= 0; i--)
-            {
-                var f = _flashes[i];
-                f.age += dt;
-                if (f.age >= f.life) { _flashes.RemoveAt(i); continue; }
-                _flashes[i] = f;
-                float e = Vfx.StrokeEnvelope(f.age / f.life) * f.amp;
-                Vfx.SoftBlob(_glow, new Vector2(f.x, baseY + thick * 0.35f), f.rx, thick * 0.6f, Color.Lerp(Vfx.Crimson, Vfx.HotWhite, 0.4f).WithA(Mathf.Clamp01(e * 0.75f)), 0.15f, 20);
-            }
             _back.End(); _body.End(); _glow.End();
+        }
+
+        /// <summary>How brightly the flashes light puff <paramref name="puff"/> of the bank at <paramref name="x"/>, 0 to 1. Some puffs hang in front of the light and stay dark.</summary>
+        float Lit(float x, int puff)
+        {
+            float sum = 0f;
+            foreach (var f in _flashes)
+            {
+                float near = 1f - Mathf.Abs(x - f.x) / f.rx;
+                if (near > 0f) sum += near * near * f.amp * Vfx.StrokeEnvelope(f.age / f.life);
+            }
+            return Mathf.Clamp01(sum * (0.45f + 0.75f * _v[puff]));
         }
 
         void AddFlash(float x, float amp, float life, float rx = 2.2f) => _flashes.Add(new Flash { x = x, age = 0f, life = life, amp = amp, rx = rx });
@@ -184,7 +195,7 @@ namespace Kage
             var foot = new Vector2(x + Random.Range(-0.9f, 0.9f), Random.Range(0.35f, 1.3f));
             float k = big ? 1.4f : 1f;
             v.Bolt(top, foot, (0.022f + 0.005f * _level) * k, 0.42f, Vfx.Crimson.WithA(0.9f), 18, (top.y - foot.y) * 0.06f, 2 + _level, false, OrderFar, 0.75f, 0.6f);
-            v.SkyGlow(foot + Vector2.up * 0.35f, 1.3f * k, 0.9f * k, new Color(1f, 0.3f, 0.35f, 0.35f), 0.42f, OrderFarGlow);
+            v.SkyGlow(foot + Vector2.up * 0.2f, 0.7f * k, 0.5f * k, Vfx.Crimson.WithA(0.22f), 0.42f, OrderFarGlow);
             AddFlash(top.x, k, 0.45f);
         }
 

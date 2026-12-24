@@ -6,16 +6,16 @@ namespace Kage
     /// <summary>
     /// Raikon's standing red aura: on all fight long, round the whole body (docs/raikon-ascendant-vfx.md, "Thunder pass"). Four layers, each with a job:
     /// <list type="number">
-    /// <item><b>The silhouette glow</b>: his drawing's alpha or his live part meshes drawn again behind him in flat additive
-    /// red, scaled out from his centre: a tight bright rim, a wider glow that drifts up and sways like heat, and from phase 2 a faint halo. It hugs
-    /// whatever pose he strikes.</item>
+    /// <item><b>The silhouette</b>: his drawing's alpha drawn again behind him in flat red, shifted a few centimetres every way round (<see cref="Outline"/>): a sharp
+    /// line of the same width all round him, and a wider, fainter glow outside it. It hugs whatever pose he strikes and stops at the deck. (His part meshes, when no
+    /// sheet draws him, are scaled out from his centre instead.)</item>
     /// <item><b>Flame tongues</b> rising off his outline, behind him so only the part outside the body shows: a blood-black rim, a red body, from
     /// phase 3 a white-hot root. Each grows in fast and erodes from its root up (the craft's shape change), leaning away from his motion.</item>
     /// <item><b>Embers</b> rising off him, and a red glow on the floor under his feet.</item>
     /// <item><b>Crawling arcs</b> between his limbs from phase 2: dark crimson with no white core, so they never look like the unblockable tell.</item>
     /// </list>
     /// Phase 1 smoulders, phase 2 burns, phase 3 blazes, the Final Overload blazes hotter; a phase shift surges it. <see cref="Flare"/> (the unblockable
-    /// tell, <see cref="RaikonAscendant.AuraCue"/>) turns it white-hot for a moment, so the aura itself says "do not block". Nothing is built headless
+    /// tell, <see cref="RaikonAscendant.AuraCue"/>) turns the line white-hot in a hard crimson band for a moment, so the aura itself says "do not block". Nothing is built headless
     /// (no <see cref="Vfx"/>); it fades out on a KO.
     /// </summary>
     [DefaultExecutionOrder(250)]
@@ -25,14 +25,16 @@ namespace Kage
         struct Look
         {
             public float rimA, glowA, haloA, rimS, glowS, haloS, tongues, tongueH, embers, arcEvery, floorA;
+            /// <summary>On his sprites: the width of the line and of the glow round it, metres, how bright the line is and how much each of the glow's copies adds.</summary>
+            public float line, glow, lineLit, glowAdd;
         }
 
         static readonly Look[] Looks =
         {
-            new() { rimA = 0.34f, glowA = 0.15f, haloA = 0f,    rimS = 1.035f, glowS = 1.085f, haloS = 1.16f, tongues = 9f,  tongueH = 0.3f,  embers = 3f,  arcEvery = 0f,    floorA = 0.16f },
-            new() { rimA = 0.44f, glowA = 0.21f, haloA = 0.07f, rimS = 1.04f,  glowS = 1.1f,   haloS = 1.19f, tongues = 16f, tongueH = 0.42f, embers = 6f,  arcEvery = 0.5f,  floorA = 0.22f },
-            new() { rimA = 0.54f, glowA = 0.27f, haloA = 0.11f, rimS = 1.045f, glowS = 1.115f, haloS = 1.22f, tongues = 26f, tongueH = 0.56f, embers = 10f, arcEvery = 0.22f, floorA = 0.3f },
-            new() { rimA = 0.62f, glowA = 0.33f, haloA = 0.15f, rimS = 1.05f,  glowS = 1.13f,  haloS = 1.25f, tongues = 34f, tongueH = 0.66f, embers = 14f, arcEvery = 0.14f, floorA = 0.36f },
+            new() { rimA = 0.34f, glowA = 0.15f, haloA = 0f,    rimS = 1.035f, glowS = 1.085f, haloS = 1.16f, tongues = 9f,  tongueH = 0.3f,  embers = 3f,  arcEvery = 0f,    floorA = 0.14f, line = 0.014f, glow = 0.04f,  lineLit = 0.7f,  glowAdd = 0.035f },
+            new() { rimA = 0.44f, glowA = 0.21f, haloA = 0.07f, rimS = 1.04f,  glowS = 1.1f,   haloS = 1.19f, tongues = 16f, tongueH = 0.42f, embers = 6f,  arcEvery = 0.5f,  floorA = 0.2f,  line = 0.019f, glow = 0.055f, lineLit = 0.9f,  glowAdd = 0.05f },
+            new() { rimA = 0.54f, glowA = 0.27f, haloA = 0.11f, rimS = 1.045f, glowS = 1.115f, haloS = 1.22f, tongues = 26f, tongueH = 0.56f, embers = 10f, arcEvery = 0.22f, floorA = 0.28f, line = 0.023f, glow = 0.07f,  lineLit = 1f,    glowAdd = 0.065f },
+            new() { rimA = 0.62f, glowA = 0.33f, haloA = 0.15f, rimS = 1.05f,  glowS = 1.13f,  haloS = 1.25f, tongues = 34f, tongueH = 0.66f, embers = 14f, arcEvery = 0.14f, floorA = 0.34f, line = 0.026f, glow = 0.08f,  lineLit = 1f,    glowAdd = 0.08f },
         };
 
         /// <summary>Sorting offsets from the rig's base order: all behind his parts (base + 2 and up).</summary>
@@ -53,7 +55,7 @@ namespace Kage
         bool _hasLast;
 
         GameObject _root;
-        readonly SpriteRenderer[] _pictures = new SpriteRenderer[3];
+        Outline _line, _glowRing;
         readonly List<MeshRenderer> _src = new(), _seen = new();
         readonly List<Transform> _srcT = new();
         readonly List<FlowField> _srcFlow = new();
@@ -117,7 +119,7 @@ namespace Kage
                 _root = new GameObject("RaikonAura");
                 _root.transform.SetParent(v.transform, false);
                 _tRim = new Ribbon("AuraTongueRim", _root.transform, MeshKit.Alpha, 0);
-                _tBody = new Ribbon("AuraTongues", _root.transform, v.AddHDR(1.7f), 0);
+                _tBody = new Ribbon("AuraTongues", _root.transform, MeshKit.Alpha, 0);
                 _tCore = new Ribbon("AuraTongueCore", _root.transform, v.AddHDR(2.4f), 0);
                 _floor = new Ribbon("AuraFloor", _root.transform, v.AddHDR(1.4f), FloorOrder);
                 Color[] cols = { Vfx.AuraRed, new(0.85f, 0.04f, 0.08f, 1f), new(0.6f, 0.02f, 0.06f, 1f) };
@@ -129,10 +131,10 @@ namespace Kage
                     _mat[l].SetColor("_FlashColor", cols[l]);
                 }
             }
+            _line?.Free(); _glowRing?.Free();
+            _line = _glowRing = null;
             for (int l = 0; l < 3; l++)
             {
-                if (_pictures[l] != null) MeshKit.DestroySafe(_pictures[l].gameObject);
-                _pictures[l] = null;
                 foreach (var r in _dst[l]) if (r != null) MeshKit.DestroySafe(r.gameObject);
                 _dst[l].Clear(); _dstT[l].Clear(); _dstMf[l].Clear();
                 _layerOn[l] = true;
@@ -141,14 +143,8 @@ namespace Kage
             _builtOrder = int.MinValue;
             if (_f.Sprites != null)
             {
-                // The full flash on each material uses just the alpha of the same atlas cell as the fighter.
-                for (int l = 0; l < 3; l++)
-                {
-                    var copy = new GameObject(_mat[l].name, typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
-                    copy.transform.SetParent(_root.transform, false);
-                    copy.sharedMaterial = _mat[l];
-                    _pictures[l] = copy;
-                }
+                _glowRing = new Outline("AuraGlow", _root.transform, additive: true);
+                _line = new Outline("AuraRim", _root.transform, additive: false);
                 return;
             }
             foreach (var r in _f.rig.Renderers)
@@ -194,9 +190,9 @@ namespace Kage
             _builtOrder = baseOrder;
             for (int l = 0; l < 3; l++)
             {
-                if (_pictures[l] != null) _pictures[l].sortingOrder = baseOrder + LayerOrder[l];
                 foreach (var r in _dst[l]) if (r != null) r.sortingOrder = baseOrder + LayerOrder[l];
             }
+            if (_line != null) (_line.renderer.sortingOrder, _glowRing.renderer.sortingOrder) = (baseOrder + RimOrder, baseOrder + GlowOrder);
             _tRim.renderer.sortingOrder = baseOrder + TongueRimOrder;
             _tBody.renderer.sortingOrder = baseOrder + TongueOrder;
             _tCore.renderer.sortingOrder = baseOrder + TongueCoreOrder;
@@ -225,7 +221,7 @@ namespace Kage
                 return;
             }
 
-            if (_root == null || (body != null) != (_pictures[0] != null)) Build();
+            if (_root == null || (body != null) != (_line != null)) Build();
             else if (body == null && (_sync -= dt) <= 0f)
             {
                 _sync = 0.35f;
@@ -247,7 +243,8 @@ namespace Kage
             _lastPos = pos; _hasLast = true;
             float lean = Mathf.Clamp(-_f.facing * (0.06f + 0.05f * _level) - vel.x * 0.035f, -0.45f, 0.45f);
 
-            // the silhouette: rim, glow, halo
+            if (body != null) Edge(body, look, flick, sway: Mathf.PerlinNoise(_t * 1.7f, 4.2f) - 0.5f);
+            // the silhouette of his part meshes: rim, glow, halo
             float breathe = 1f + 0.012f * Mathf.Sin(_t * 8.5f);
             float sway = (Mathf.PerlinNoise(_t * 1.7f, 4.2f) - 0.5f) * 2f;
             var alpha = _alpha; var scale = _scale; var offset = _offset;
@@ -256,26 +253,10 @@ namespace Kage
             offset[0] = Vector2.zero; offset[1] = new Vector2(sway * 0.02f + lean * 0.04f, 0.025f); offset[2] = new Vector2(sway * 0.035f + lean * 0.08f, 0.06f);
             Color hot = Color.Lerp(Vfx.AuraRed, Vfx.HotWhite, 0.55f * _flare);
             _mat[0].SetColor("_FlashColor", hot);
-            for (int l = 0; l < 3; l++)
+            for (int l = 0; l < 3 && body == null; l++)
             {
                 float a = Mathf.Clamp01(alpha[l]), k = LayerHdr[l];
                 bool on = a > 0.004f;
-                if (body != null)
-                {
-                    var copy = _pictures[l];
-                    copy.enabled = on;
-                    if (!on) continue;
-                    if (copy.sprite != body.sprite) copy.sprite = body.sprite;
-                    _mat[l].SetVector(MeshKit.PropColor, new Vector4(k, k, k, a));
-                    var source = body.transform;
-                    Vector3 p = source.position;
-                    // On the deck it grows up from his boots: grown from his middle it lay under them as a bright slab.
-                    var pivot = new Vector2(c.x, Mathf.Lerp(p.y, c.y, (p.y - _groundY) / 0.6f));
-                    Vector2 centre = pivot + ((Vector2)p - pivot) * scale[l] + offset[l];
-                    copy.transform.SetPositionAndRotation(new Vector3(centre.x, centre.y, p.z), source.rotation);
-                    copy.transform.localScale = source.lossyScale * scale[l];
-                    continue;
-                }
                 var dst = _dst[l];
                 if (!on)
                 {
@@ -325,7 +306,7 @@ namespace Kage
                 while (_emberAcc >= 1f)
                 {
                     _emberAcc -= 1f;
-                    Vector2 at = Outline(c, out _) + Random.insideUnitCircle * 0.06f;
+                    Vector2 at = OnOutline(c, out _) + Random.insideUnitCircle * 0.06f;
                     v.Embers(at, new Vector2(lean * 2.2f + Random.Range(-0.25f, 0.25f), Random.Range(0.6f, 1.4f)), Random.value < 0.2f ? Vfx.HotWhite : Vfx.AuraRed,
                         Random.Range(0.03f, 0.05f), Random.Range(0.5f, 0.9f));
                 }
@@ -346,8 +327,133 @@ namespace Kage
             _floor.End();
         }
 
+        /// <summary>The line and the glow round his drawing. The unblockable tell's flare is the line white-hot and the glow a hard crimson band outside it.</summary>
+        void Edge(SpriteRenderer body, in Look look, float flick, float sway)
+        {
+            float hot = Mathf.Clamp01(_flare * 1.6f), wide = 1f + 0.6f * _surge;
+            Color line = Color.Lerp(Color.Lerp(Vfx.BloodBlack, Vfx.Crimson, look.lineLit * Mathf.Lerp(1f, flick, 0.5f)), Color.white, hot);
+            _line.Draw(body, Mathf.Lerp(look.line * wide, 0.034f, hot), line, _alive, 1f + hot, _groundY - 0.012f);
+            float glow = Mathf.Lerp(look.glow * wide * (1f + 0.25f * sway), 0.078f, hot);
+            _glowRing.Draw(body, glow, Vfx.Crimson, Mathf.Lerp(look.glowAdd * (1f + _surge), 0.5f, hot) * _alive, 1.4f, _groundY - 0.012f);
+        }
+
+        /// <summary>
+        /// His drawing's silhouette in one flat colour, as one mesh of copies of its cell shifted a fixed distance in twelve directions, so what shows round him has that width everywhere. One
+        /// draw call. A copy is cut off at the deck, so nothing lies under his boots.
+        /// </summary>
+        sealed class Outline
+        {
+            const int Copies = 12;
+            static readonly Vector2[] Ways = Ring();
+            public readonly MeshRenderer renderer;
+            readonly Mesh _mesh;
+            readonly Material _mat;
+            readonly Vector3[] _at = new Vector3[Copies * 4];
+            readonly Vector2[] _uv = new Vector2[Copies * 4];
+            MaterialPropertyBlock _block;
+            Sprite _sprite;
+            Vector2 _min, _max, _uvMin, _uvMax;
+
+            static Vector2[] Ring()
+            {
+                var ways = new Vector2[Copies];
+                for (int i = 0; i < Copies; i++) ways[i] = KMath.Dir(i * 360f / Copies);
+                return ways;
+            }
+
+            public Outline(string name, Transform parent, bool additive)
+            {
+                _mat = MeshKit.MakeMat(UnityEngine.Rendering.BlendMode.SrcAlpha, additive ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha, name, null);
+                _mat.SetFloat(MeshKit.PropFlash, 1f);             // only the alpha of the sheet is left
+                _mesh = new Mesh { name = name };
+                _mesh.MarkDynamic();
+                var tints = new Color[Copies * 4];
+                var faces = new int[Copies * 6];
+                for (int i = 0; i < Copies; i++)
+                {
+                    int v = i * 4, t = i * 6;
+                    for (int k = 0; k < 4; k++) tints[v + k] = Color.white;
+                    (faces[t], faces[t + 1], faces[t + 2], faces[t + 3], faces[t + 4], faces[t + 5]) = (v, v + 1, v + 2, v, v + 2, v + 3);
+                }
+                _mesh.SetVertices(_at);
+                _mesh.SetUVs(0, _uv);
+                _mesh.SetColors(tints);
+                _mesh.SetTriangles(faces, 0, false);
+                renderer = MeshKit.MakeRenderer(name, parent, _mesh, _mat, 0);
+            }
+
+            public void Draw(SpriteRenderer body, float width, Color colour, float alpha, float gain, float deck)
+            {
+                var sprite = body.sprite;
+                bool on = sprite != null && alpha > 0.004f;
+                if (renderer.enabled != on) renderer.enabled = on;
+                if (!on) return;
+                if (!ReferenceEquals(sprite, _sprite))
+                {
+                    _sprite = sprite;
+                    var texture = sprite.texture;
+                    Rect cell = sprite.rect;
+                    Vector2 pivot = sprite.pivot;
+                    float unit = 1f / sprite.pixelsPerUnit;
+                    (_min, _max) = (-pivot * unit, (cell.size - pivot) * unit);
+                    (_uvMin, _uvMax) = (new Vector2(cell.xMin / texture.width, cell.yMin / texture.height), new Vector2(cell.xMax / texture.width, cell.yMax / texture.height));
+                    _block ??= new MaterialPropertyBlock();
+                    _block.SetTexture(MeshKit.PropMainTex, texture);
+                    renderer.SetPropertyBlock(_block);
+                }
+                _mat.SetColor(MeshKit.PropFlashColor, colour);
+                _mat.SetVector(MeshKit.PropColor, new Vector4(gain, gain, gain, alpha));
+
+                var source = body.transform;
+                Vector3 p = source.position, size = source.lossyScale;
+                bool upright = source.rotation == Quaternion.identity;
+                float x0 = p.x + _min.x * size.x, x1 = p.x + _max.x * size.x, y0 = p.y + _min.y * size.y, y1 = p.y + _max.y * size.y;
+                // the cell's own lowest line is his boots: only a shifted copy may be cut
+                deck = Mathf.Min(deck, y1 - 0.01f);
+                for (int i = 0; i < Copies; i++)
+                {
+                    Vector2 by = Ways[i] * width;
+                    float low = y0 + by.y, u = _uvMin.y;
+                    if (upright && low < deck)
+                    {
+                        u = Mathf.Lerp(_uvMin.y, _uvMax.y, (deck - low) / (y1 - y0));
+                        low = deck;
+                    }
+                    int v = i * 4;
+                    if (upright)
+                    {
+                        _at[v] = new Vector3(x0 + by.x, low, p.z);
+                        _at[v + 1] = new Vector3(x0 + by.x, y1 + by.y, p.z);
+                        _at[v + 2] = new Vector3(x1 + by.x, y1 + by.y, p.z);
+                        _at[v + 3] = new Vector3(x1 + by.x, low, p.z);
+                    }
+                    else
+                    {
+                        _at[v] = source.TransformPoint(_min) + (Vector3)by;
+                        _at[v + 1] = source.TransformPoint(new Vector3(_min.x, _max.y)) + (Vector3)by;
+                        _at[v + 2] = source.TransformPoint(_max) + (Vector3)by;
+                        _at[v + 3] = source.TransformPoint(new Vector3(_max.x, _min.y)) + (Vector3)by;
+                    }
+                    _uv[v] = new Vector2(_uvMin.x, u);
+                    _uv[v + 1] = new Vector2(_uvMin.x, _uvMax.y);
+                    _uv[v + 2] = new Vector2(_uvMax.x, _uvMax.y);
+                    _uv[v + 3] = new Vector2(_uvMax.x, u);
+                }
+                _mesh.SetVertices(_at);
+                _mesh.SetUVs(0, _uv);
+                _mesh.RecalculateBounds();
+            }
+
+            public void Free()
+            {
+                if (renderer != null) MeshKit.DestroySafe(renderer.gameObject);
+                MeshKit.DestroySafe(_mesh);
+                MeshKit.DestroySafe(_mat);
+            }
+        }
+
         /// <summary>A point on his outline: a random anchor bone pushed out from his centre.</summary>
-        Vector2 Outline(Vector2 c, out B bone)
+        Vector2 OnOutline(Vector2 c, out B bone)
         {
             bone = Anchors[Random.Range(0, Anchors.Length)];
             Vector2 p = RaikonAnchors.Body(_f, bone);
@@ -361,11 +467,11 @@ namespace Kage
             for (int i = 0; i < _tg.Length; i++)
             {
                 if (_tg[i].live) continue;
-                Vector2 at = Outline(c, out var bone);
+                Vector2 at = OnOutline(c, out var bone);
                 _tg[i] = new Tongue
                 {
                     bone = bone, off = at - RaikonAnchors.Body(_f, bone), age = 0f, life = Random.Range(0.32f, 0.55f),
-                    h = look.tongueH * Random.Range(0.6f, 1.25f) * (1f + 0.5f * _surge), w = Random.Range(0.04f, 0.075f) * (1f + 0.15f * _level),
+                    h = look.tongueH * Random.Range(0.6f, 1.25f) * (1f + 0.5f * _surge), w = Random.Range(0.024f, 0.042f) * (1f + 0.15f * _level),
                     ph = Random.Range(0f, 6.28f), live = true,
                 };
                 return;
@@ -375,7 +481,6 @@ namespace Kage
         void DrawTongues(float dt, float lean)
         {
             _tRim.Begin(); _tBody.Begin(); _tCore.Begin();
-            float hotMul = 1f + 1.2f * _flare;
             for (int i = 0; i < _tg.Length; i++)
             {
                 ref var tg = ref _tg[i];
@@ -396,10 +501,10 @@ namespace Kage
                     _pts.Add(root + new Vector2(x, q * tg.h));
                 }
                 float w0 = tg.w * (1f - tail) * Mathf.Min(1f, u / 0.12f), w1 = tg.w * 0.1f;
-                float a = Mathf.Pow(1f - u, 0.6f) * _alive;
-                Vfx.SoftLine(_tRim, _pts, w0 * 1.9f, w1 * 2f, Vfx.BloodBlack.WithA(0.4f * a));
-                Vfx.SoftLine(_tBody, _pts, w0, w1, Color.Lerp(Vfx.AuraRed, Vfx.HotWhite, 0.5f * _flare).WithA(Mathf.Clamp01(0.75f * a * hotMul)));
-                if (_level >= 2 || _flare > 0.1f) Vfx.SoftLine(_tCore, _pts, w0 * 0.35f, 0f, Vfx.HotWhite.WithA(Mathf.Clamp01(0.55f * a * (1f - u) * hotMul)));
+                // flat like the flames on his coat: a black edge, a red body, and a white root when he burns hottest
+                Vfx.HardLine(_tRim, _pts, w0 + 0.014f, 0.004f, Vfx.BloodBlack.WithA(_alive));
+                Vfx.HardLine(_tBody, _pts, w0, 0f, Vfx.Crimson.WithA(_alive));
+                if (_level >= 2 || _flare > 0.1f) Vfx.HardLine(_tCore, _pts, w0 * 0.4f * (1f - u), 0f, Vfx.HotWhite.WithA(_alive * (_flare > 0.1f ? 1f : 0.7f)));
             }
             _tRim.End(); _tBody.End(); _tCore.End();
         }
@@ -409,6 +514,7 @@ namespace Kage
         void OnDestroy()
         {
             if (_root != null) MeshKit.DestroySafe(_root);
+            _line?.Free(); _glowRing?.Free();
             for (int l = 0; l < 3; l++) if (_mat[l] != null) MeshKit.DestroySafe(_mat[l]);
             if (_tRim != null && _tRim.mesh != null) MeshKit.DestroySafe(_tRim.mesh);
             if (_tBody != null && _tBody.mesh != null) MeshKit.DestroySafe(_tBody.mesh);

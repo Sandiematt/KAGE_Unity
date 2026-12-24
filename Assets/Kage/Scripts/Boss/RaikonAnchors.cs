@@ -94,6 +94,14 @@ namespace Kage
             _ => LeftKick(f, w) ? SpritePoint.KneeL : SpritePoint.KneeR,
         };
 
+        // The boot of a leg's blow. The drawing's own contact is the sword's point again as soon as the kick is over.
+        static SpritePoint? Boot(Fighter f, HitPoint kind, HitWindow w) => kind switch
+        {
+            HitPoint.FootF or HitPoint.ShinF => SpritePoint.FootL,
+            HitPoint.FootN or HitPoint.ShinN => LeftKick(f, w) ? SpritePoint.FootL : SpritePoint.FootR,
+            _ => null,
+        };
+
         internal static void Limb(Fighter f, HitPoint kind, HitWindow w, out Vector2 a, out Vector2 b)
         {
             if (f.Sprites != null && Strike(f, kind, w, out a, out b)) return;
@@ -117,7 +125,7 @@ namespace Kage
             if (f.Vanished || blade && RaikonAscendant.BladeHidden(f)) return false;
             if (back == 0)
             {
-                b = blade ? s.Weapon(1f) : s.Contact;
+                b = blade ? s.Weapon(1f) : Boot(f, kind, w) is { } boot && s.Point(boot, out var toe, out _) ? toe : s.Contact;
                 if (blade) a = s.Weapon(0f);
                 else if (!s.Point(Joint(f, kind, w), out a, out _)) a = s.Stands + Vector2.up;
                 return true;
@@ -128,9 +136,21 @@ namespace Kage
             var clip = s.Clip;
             var image = clip.images[clip.At(clip.Exposure(f.move, frame))];
             Vector2 World(float[] uv) => SpriteFighterView.Anchor(clip, uv, s.Stands, s.Facing, s.Scale);
-            b = World(blade ? image.Blade_Tip : image.contact);
+            if (blade || Boot(f, kind, w) is not { } foot || !s.Point(image, foot, out b, out _)) b = World(blade ? image.Blade_Tip : image.contact);
             if (blade) a = World(image.Blade_Hilt);
             else if (!s.Point(image, Joint(f, kind, w), out a, out _)) a = s.Stands + Vector2.up;
+            return true;
+        }
+
+        /// <summary>The drawn blade on another frame of the move he is playing, from where he stands now. False without a drawing.</summary>
+        internal static bool BladeOn(Fighter f, float frame, out Vector2 hilt, out Vector2 tip)
+        {
+            hilt = tip = default;
+            if (Now(f) is not { } s || !f.IsAttacking) return false;
+            var clip = s.Clip;
+            var image = clip.images[clip.At(clip.Exposure(f.move, frame))];
+            hilt = SpriteFighterView.Anchor(clip, image.Blade_Hilt, s.Stands, s.Facing, s.Scale);
+            tip = SpriteFighterView.Anchor(clip, image.Blade_Tip, s.Stands, s.Facing, s.Scale);
             return true;
         }
 

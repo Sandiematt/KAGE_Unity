@@ -7,13 +7,13 @@ namespace Kage
     /// The phase index is <see cref="Phase"/> (0 Pure Samurai, 1 Storm Blade, 2 Lightning Ascendant, 3 Final Overload); <see cref="Level"/> is the blade static's
     /// level (0..2, as before):
     /// <list type="bullet">
-    /// <item>Level 0 (Pure Samurai): a faint static on the blade: a tiny white spark every half second or so, rarely a hair-thin arc.</item>
+    /// <item>Level 0 (Pure Samurai): steel only: a tiny metal spark off the blade now and then. No lightning anywhere.</item>
     /// <item>Level 1 (Storm Blade): crimson arcs crawling along the blade several times a second.</item>
     /// <item>Level 2 (Lightning Ascendant, Final Overload): denser blade arcs, an arc crawling over the body now and then, and the permanent red eye
     /// trail (a thin <see cref="MotionTrail"/> behind the eye).</item>
     /// </list>
     /// On top of that, the thunder pass (docs/raikon-ascendant-vfx.md), all scaled by <see cref="Phase"/>: the standing red aura (<see cref="RaikonAura"/>),
-    /// the storm in the backdrop (<see cref="RaikonSkyStorm"/>), lightning along the blade (and down the striking limb) through every active window and a
+    /// the storm in the backdrop (<see cref="RaikonSkyStorm"/>), from phase 2 lightning along the blade (and down the striking limb) through every active window and a
     /// lightning streak behind every dash, and thunder on his landed and guarded blows (<see cref="Vfx.ThunderImpact"/>); from phase 3 a heavy blow also
     /// calls a bolt down out of a cloud onto the one he hit. None of it uses a tell's shape (the three-colour rule). It draws nothing headless or once he
     /// is knocked out.
@@ -24,11 +24,10 @@ namespace Kage
         Fighter _f;
         float _next, _bodyNext, _surgeT, _skyHitCd;
         MotionTrail _eye;
-        Vector2 _lastTip, _lastChest;
-        bool _hasTip, _hasChest;
+        Vector2 _lastChest;
+        bool _hasChest;
         Vector2 _feet;
         float _facing;
-        CombatLab.SpriteClip _clip;
         FightContext _subscribed;
 
         /// <summary>The blade static's level (0..2).</summary>
@@ -93,7 +92,7 @@ namespace Kage
             var s = _f.Sprites;
             if (_f.state == FState.KO || _f.health <= 0f || _f.Vanished || s != null && (!s.Body.enabled || !s.Body.gameObject.activeInHierarchy || s.Body.forceRenderingOff))
             {
-                _hasTip = _hasChest = false;
+                _hasChest = false;
                 DropEye();
                 return;
             }
@@ -102,13 +101,11 @@ namespace Kage
             {
                 if (_facing != s.Facing || (_feet - _f.Pos).sqrMagnitude > 1f)
                 {
-                    _hasTip = _hasChest = false;
+                    _hasChest = false;
                     DropEye();
                 }
-                if (_clip != s.Clip) _hasTip = false;
-                (_feet, _clip, _facing) = (_f.Pos, s.Clip, s.Facing);
+                (_feet, _facing) = (_f.Pos, s.Facing);
             }
-            if (RaikonAscendant.BladeHidden(_f)) _hasTip = false;
             _skyHitCd -= dt;
             _next -= dt;
             if (_next <= 0f && !RaikonAscendant.BladeHidden(_f))
@@ -141,9 +138,9 @@ namespace Kage
 
         // ------------------------------------------------------------------------------------------------ the thunder on his moves
         /// <summary>
-        /// One 60 Hz step of the thunder on his moves. Through an active blade window: arcs along the blade and the swept path behind its tip drawn as
-        /// lightning (phase 1: a thin arc every other step; phase 2: an arc a step and sparks; phase 3: two, and the swept bolt). Through a limb's window,
-        /// arcs down the striking limb from phase 2. Moving faster than a run in a move (the iaijutsu, a blink, a dash), a lightning streak behind him.
+        /// One 60 Hz step of the thunder on his moves, from phase 2. Through an active blade window an arc along the blade each step and sparks (phase 3: two): the swept
+        /// path is the blade's own cut (<see cref="RaikonBladeTrail"/>). Through a limb's window, arcs down the striking limb. Moving faster than a run in
+        /// a move (the iaijutsu, a blink, a dash), a lightning streak behind him; in phase 1 only the air he shears.
         /// </summary>
         void Surge(Vfx v)
         {
@@ -169,34 +166,22 @@ namespace Kage
                     }
                 }
 
-            if (blade && !RaikonAscendant.BladeHidden(_f))
+            if (blade && p >= 1 && !RaikonAscendant.BladeHidden(_f))
             {
                 Vector2 tip = RaikonAnchors.Blade(_f, 1f), hilt = RaikonAnchors.Hilt(_f);
-                bool every = p >= 1 || frame % 2 == 0;
-                if (every)
-                    for (int i = 0; i < 1 + (p >= 2 ? 1 : 0); i++)
-                    {
-                        float t0 = Random.Range(0.15f, 0.75f), t1 = Mathf.Clamp01(t0 + Random.Range(0.15f, 0.3f));
-                        v.Arc(Vector2.Lerp(hilt, tip, t0), Vector2.Lerp(hilt, tip, t1), Random.Range(0.06f, 0.1f), p == 0 ? 0.009f : 0.013f + 0.002f * p);
-                    }
-                if (_hasTip)
+                for (int i = 0; i < 1 + (p >= 2 ? 1 : 0); i++)
                 {
-                    float d = (tip - _lastTip).magnitude;
-                    if (d > 0.12f && (p >= 1 || frame % 2 == 0))
-                        v.Bolt(_lastTip, tip, p == 0 ? 0.012f : 0.018f + 0.006f * p, 0.12f + 0.03f * p, Vfx.Crimson, Mathf.Clamp(Mathf.RoundToInt(d / 0.1f), 3, 8), d * 0.18f, 0,
-                            false, Vfx.Order + 50, p == 0 ? 0.6f : 1f, p == 0 ? 0.3f : 1f);
+                    float t0 = Random.Range(0.15f, 0.75f), t1 = Mathf.Clamp01(t0 + Random.Range(0.15f, 0.3f));
+                    v.Arc(Vector2.Lerp(hilt, tip, t0), Vector2.Lerp(hilt, tip, t1), Random.Range(0.06f, 0.1f), 0.013f + 0.002f * p);
                 }
-                if (p >= 1)
-                    v.Spark(Vector2.Lerp(hilt, tip, Random.Range(0.5f, 1f)), new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(0.2f, 2f)), Random.value < 0.4f ? Color.white : Vfx.Crimson,
-                        0.025f, Random.Range(0.15f, 0.3f));
-                _lastTip = tip; _hasTip = true;
+                v.Spark(Vector2.Lerp(hilt, tip, Random.Range(0.5f, 1f)), new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(0.2f, 2f)), Random.value < 0.4f ? Color.white : Vfx.Crimson,
+                    0.025f, Random.Range(0.15f, 0.3f));
             }
-            else _hasTip = false;
 
-            if (limb && (p >= 1 || frame % 3 == 0))
+            if (limb && p >= 1)
             {
                 RaikonAnchors.Limb(_f, part, window, out var a, out var b);
-                v.Arc(a, b, Random.Range(0.07f, 0.11f), p == 0 ? 0.01f : 0.016f);
+                v.Arc(a, b, Random.Range(0.07f, 0.11f), 0.016f);
                 if (p >= 2) v.Arc(b, b + Random.insideUnitCircle * 0.3f, 0.08f, 0.012f);
             }
 
@@ -206,8 +191,16 @@ namespace Kage
                 float d = (chest - _lastChest).magnitude;
                 if (d > 0.16f && d < 3f)       // faster than about 10 m/s in a move: an iaijutsu, a blink, a dash
                 {
-                    v.Bolt(_lastChest, chest, p == 0 ? 0.014f : 0.022f + 0.006f * p, 0.16f + 0.03f * p, Vfx.Crimson, Mathf.Clamp(Mathf.RoundToInt(d / 0.12f), 3, 10), 0.08f + 0.02f * p,
-                        p >= 2 ? 1 : 0, false, Vfx.Order + 49, p == 0 ? 0.7f : 1f, p == 0 ? 0.4f : 1f);
+                    if (p == 0)
+                    {
+                        // steel and speed: the air tears in long needles behind his shoulders, hips and boots
+                        float y = (frame % 3) switch { 0 => 0.55f, 1 => -0.15f, _ => -0.8f } + Random.Range(-0.12f, 0.12f);
+                        Vector2 way = chest - _lastChest;
+                        v.ShearLine(_lastChest - way * 1.6f + Vector2.up * y, _lastChest + way * 0.3f + Vector2.up * y, 0.014f, 0.14f);
+                    }
+                    else
+                        v.Bolt(_lastChest, chest, 0.022f + 0.006f * p, 0.14f + 0.03f * p, Vfx.Crimson, Mathf.Clamp(Mathf.RoundToInt(d / 0.12f), 3, 10), 0.08f + 0.02f * p,
+                            p >= 2 ? 1 : 0, false, Vfx.Order + 49);
                     if (p >= 1 && _f.Grounded)
                         v.Spark(new Vector2(RaikonAnchors.Floor(_f).x, 0.04f), new Vector2(-_f.facing * Random.Range(1f, 3f), Random.Range(0.5f, 2f)), Vfx.Crimson, 0.028f, 0.3f);
                 }

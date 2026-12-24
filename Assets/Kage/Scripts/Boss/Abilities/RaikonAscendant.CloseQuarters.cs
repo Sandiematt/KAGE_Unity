@@ -10,9 +10,9 @@ namespace Kage
     /// he throws with Kage inside <see cref="CloseRange"/> plays one of three effects from its first active frame, in every phase
     /// (<see cref="RaikonLook.Strike"/> → <see cref="CloseStrike"/>):
     /// <list type="bullet">
-    /// <item><see cref="CloseCutCue"/>: a blade window. A crimson cel crescent rides the real blade, holds 4 frames, erodes, and leaves blood-black residue.</item>
-    /// <item><see cref="CloseKickCue"/>: a foot, shin or knee window. A pale air crescent follows the shin's sweep; the toe throws a pressure front; a low kick kicks up dust.</item>
-    /// <item><see cref="CloseRamCue"/>: the hilt, a fist or the palm. A squashed pressure front bursts ahead of the blow, with blunt wedges and sparks.</item>
+    /// <item><see cref="CloseCutCue"/>: a blade window. The drawn blade's own cut (<see cref="RaikonBladeTrail"/>) sheds sparks and, from phase 2, arcs.</item>
+    /// <item><see cref="CloseKickCue"/>: a foot, shin or knee window. A short sharp streak on the boot's own path, gone within 7 frames; a low kick kicks up dust.</item>
+    /// <item><see cref="CloseRamCue"/>: the hilt, a fist or the palm. A cone of hard shards behind one bow of force, with sparks.</item>
     /// </list>
     /// Each one grows with the phase like his combat look: phase 1 has steel, air shear, embers and white static (no lightning); phase 2 adds crimson arcs;
     /// phase 3 adds a forked bolt, a shock ring and an arc into the floor. They are frequent by construction, since every close blow carries one, and his
@@ -161,7 +161,7 @@ namespace Kage
             var f = a.owner; var w = a.window;
             if (v == null || f == null || f.rig == null || w == null) return;
             var kind = StrikeKind(w, CloseCutCue);
-            v.CloseCrescent(Sampler(f, w, kind), Vfx.CloseKind.Blade, PhaseOf(f), FloorUnder(f), LeadOf(f, w, kind));
+            v.CloseCrescent(Sampler(f, w, kind), Vfx.CloseKind.Blade, PhaseOf(f), FloorUnder(f), LeadOf(f, w, kind), shape: f.Sprites == null);       // his drawn blade leaves its own cut
         }
 
         public static void PlayCloseKick(Vector2 pos, in CueArgs a)

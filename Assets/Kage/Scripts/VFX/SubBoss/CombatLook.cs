@@ -154,12 +154,6 @@ namespace Kage
             if (glow == 0f) _flareUntil = 0f;
         }
 
-        protected void ClearStroke()
-        {
-            samples.Clear();
-            _was = false;
-        }
-
         public override void Tick(bool emit, Vector2 a, Vector2 b)
         {
             float now = TestClock != null ? TestClock() : Time.time;
@@ -196,8 +190,6 @@ namespace Kage
             foreach (var r in ribs) r.End();
         }
 
-        protected virtual bool SwingAroundGrip => false;
-
         void Build(int i0, int i1, float now)
         {
             _secs.Clear();
@@ -209,19 +201,14 @@ namespace Kage
                 var p1 = samples[k];
                 var p2 = samples[k + 1];
                 var p3 = samples[Mathf.Min(i1, k + 2)];
-                // With only two different pictures in a fast cut, a spline between the tips would cut straight across the arc.
-                Vector2 first = p1.b - p1.a, lastBlade = p2.b - p2.a;
-                bool swing = SwingAroundGrip && first.sqrMagnitude > .001f && lastBlade.sqrMagnitude > .001f;
                 for (int s = 0; s < Subdiv; s++)
                 {
                     float f = s / (float)Subdiv;
                     float t = Mathf.Lerp(p1.t, p2.t, f);
-                    Vector2 a = CatmullRom(p0.a, p1.a, p2.a, p3.a, f);
                     _secs.Add(new Section
                     {
-                        a = a,
-                        b = swing ? a + KMath.Dir(Mathf.LerpAngle(KMath.Ang(first), KMath.Ang(lastBlade), f)) * Mathf.Lerp(first.magnitude, lastBlade.magnitude, f)
-                                  : CatmullRom(p0.b, p1.b, p2.b, p3.b, f),
+                        a = CatmullRom(p0.a, p1.a, p2.a, p3.a, f),
+                        b = CatmullRom(p0.b, p1.b, p2.b, p3.b, f),
                         age = Mathf.Clamp01((now - t) / life),
                         along = ((k - i0) * Subdiv + s) / total,
                         t = t,

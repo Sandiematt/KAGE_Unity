@@ -45,7 +45,7 @@ namespace Kage
         static void RegisterExpansionCues()
         {
             // tells
-            EffectCues.Register(SteelSayaCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(SayaMouth(a, p), 0.34f));
+            EffectCues.Register(SteelSayaCue, "boss_raikon_tell_steel", (Vector2 p, in CueArgs a) => V?.SteelGlint(SayaMouth(a, p), 0.34f, OnScabbard(a.owner)));
             EffectCues.Register(EyeCloudCue, "boss_raikon_tell_eye", PlayEyeCloud);
             // phase 1
             EffectCues.Register(BackstepDustCue, "boss_raikon_ground_scrape", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.BackstepDust(RaikonAnchors.Floor(a.owner, boot: SpritePoint.FootL), a.owner.facing, a.owner.Sprites != null); });
@@ -54,9 +54,9 @@ namespace Kage
             EffectCues.Register(AirConeCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AirCone(Bone(a, B.HandF, p) + Vector2.right * a.owner.facing * (a.owner.Sprites == null ? .1f : 0f), a.owner.facing); });
             EffectCues.Register(RingSparkCue, "boss_raikon_spark", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.RingSpark(Bone(a, B.HandF, p), a.owner.facing); });
             EffectCues.Register(WindSplitCue, "boss_raikon_air_shear", PlayWindSplit);
-            EffectCues.Register(FeintSmearCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(Chest(a, p) + Vector2.up * 0.15f, a.owner.facing); });
+            EffectCues.Register(FeintSmearCue, "boss_raikon_blink", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.FeintSmear(Grip(a, p), a.owner.facing); });
             EffectCues.Register(SkidCue, "boss_raikon_ground_scrape", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.Skid(RaikonAnchors.Floor(a.owner, boot: a.owner.moveFrame < 21 ? SpritePoint.FootR : SpritePoint.FootL), a.owner.facing); });
-            EffectCues.Register(NeedleCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(Tip(a, p, a.owner.Sprites != null ? 1f : .9f), a.owner.facing); });
+            EffectCues.Register(NeedleCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { if (a.owner == null) return; V?.NeedleFlash(Tip(a, p, a.owner.Sprites != null ? 1f : .9f), a.owner.Sprites != null ? RaikonAnchors.Blade(a.owner, 1f) - RaikonAnchors.Hilt(a.owner) : Vector2.right * a.owner.facing); });
             // phase 2
             EffectCues.Register(StaticCrossMarkCue, "boss_raikon_mark_static", (Vector2 p, in CueArgs a) => V?.StaticCrossMark(p + Vector2.up * StaticCrossHeight, a.seconds));
             EffectCues.Register(StaticCrossSnapCue, "boss_raikon_arc_detonate", (Vector2 p, in CueArgs a) => { V?.StaticCrossSnap(p + Vector2.up * StaticCrossHeight); });
@@ -70,7 +70,7 @@ namespace Kage
             EffectCues.Register(AnchorLandCue, "boss_raikon_anchor", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AnchorLand(p, a.owner.Pos.y, Face(a)); });
             EffectCues.Register(AnchorArriveCue, "boss_raikon_blink", PlayAnchorArrive);
             EffectCues.Register(AnchorRecallCue, "boss_raikon_tether", (Vector2 p, in CueArgs a) => { if (a.owner != null) V?.AnchorRecall(StateOf(a.owner).anchorAt, Bone(a, B.HandF, p)); });
-            EffectCues.Register(RadialSlashCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { V?.RadialSlash(p, RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up)); });
+            EffectCues.Register(RadialSlashCue, "boss_raikon_arc_slice", (Vector2 p, in CueArgs a) => { V?.RadialSlash(p, RaikonAnchors.Point(a.owner, SpritePoint.Chest, p + Vector2.up), Face(a)); });
             EffectCues.Register(VacuumBladeCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Vacuum, true));
             EffectCues.Register(LowCrescentCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.Low, false));
             EffectCues.Register(XCrescentCue, "boss_raikon_air_shear", (Vector2 p, in CueArgs a) => PlayCrescent(p, a, Vfx.CrescentKind.X, true));
@@ -98,48 +98,73 @@ namespace Kage
             a.owner != null ? RaikonAnchors.Point(a.owner, SpritePoint.Scabbard, a.owner.Pos + new Vector2(a.owner.facing * 0.18f, 0.92f)) : fallback;
 
         // ---------------------------------------------------------------------------------------------- phase 1
-        /// <summary>Sheathe Cross's draws: two pale arcs whose middles meet at the X (where the phase 2 Static Cross stands): a rising draw, then the reverse.</summary>
+        static Vfx.Rider OnScabbard(Fighter f)
+        {
+            if (f == null) return null;
+            var m = f.move;
+            return (out Vector2 at) =>
+            {
+                at = default;
+                if (f == null || f.move != m || f.Vanished) return false;
+                at = RaikonAnchors.Point(f, SpritePoint.Scabbard, f.Pos + new Vector2(f.facing * 0.18f, 0.92f));
+                return true;
+            };
+        }
+
+        /// <summary>
+        /// Sheathe Cross's draws, along the drawn blade: the first from the scabbard's mouth up to where the point is two frames on, the second from over his shoulder
+        /// down to where it ends. They cross ahead of his chest.
+        /// </summary>
         static void PlayDrawArc(in CueArgs a, bool reverse)
         {
             var v = V;
             if (v == null || a.owner == null) return;
             float f = a.owner.facing;
-            Vector2 feet = RaikonAnchors.Now(a.owner)?.Stands ?? a.owner.Pos, x = feet + new Vector2(f * StaticCrossAhead, StaticCrossHeight);
-            Vector2 from = reverse ? feet + new Vector2(f * 2.0f, 0.6f) : feet + new Vector2(f * -0.15f, 0.55f);
-            Vector2 to = reverse ? feet + new Vector2(f * -0.1f, 1.6f) : feet + new Vector2(f * 2.0f, 1.45f);
-            if (a.owner.Sprites != null)
-            {
-                var guard = RaikonAnchors.Point(a.owner, SpritePoint.Guard, a.owner.Sprites.Weapon(0f));
-                var tip = a.owner.Sprites.Weapon(1f);
-                (from, to) = reverse ? (tip, guard) : (guard, tip);
-            }
-            v.DrawArc(from, 2f * x - (from + to) * 0.5f, to);        // a quadratic through x at its middle
+            Vector2 feet = RaikonAnchors.Now(a.owner)?.Stands ?? a.owner.Pos;
+            Vector2 from = reverse ? feet + new Vector2(f * 0.25f, 2.4f) : SayaMouth(a, feet + new Vector2(f * -0.15f, 0.9f));
+            Vector2 to = reverse ? feet + new Vector2(f * 1.65f, 0.6f) : feet + new Vector2(f * 1.7f, 1.9f);
+            if (reverse) from = RaikonAnchors.Point(a.owner, SpritePoint.Eyes, from - Vector2.up * 0.35f) + new Vector2(f * 0.1f, 0.35f);
+            if (RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame + 2, out _, out var tip)) to = tip;
+            to += (to - from) * 0.08f;
+            v.DrawArc(from, to, reverse ? 0.12f * f : -0.12f * f);
         }
 
-        /// <summary>The cleave's wind-split, on the line the blade comes down, a metre in front of him.</summary>
+        /// <summary>The cleave's wind-split, on the line the drawn point comes down.</summary>
         static void PlayWindSplit(Vector2 p, in CueArgs a)
         {
             var v = V;
             if (v == null || a.owner == null) return;
             float x = (RaikonAnchors.Now(a.owner)?.Stands.x ?? a.owner.Pos.x) + a.owner.facing * 1.0f, y = a.owner.Pos.y;
-            v.WindSplit(new Vector2(x, y + 2.5f), new Vector2(x, y));
+            if (RaikonAnchors.BladeOn(a.owner, a.owner.moveFrame + 3, out _, out var tip)) x = tip.x;       // where the point comes down
+            v.WindSplit(new Vector2(x, y + 2.1f), new Vector2(x, y));
         }
 
         // ---------------------------------------------------------------------------------------------- phase 2
-        static readonly Dictionary<Fighter, (float x, float time, int n)> Rooster = new();
+        static readonly Dictionary<Fighter, (int entry, int n)> Rooster = new();
 
-        /// <summary>One step of the drag: the gouge runs on from where the last step left it (a new drag starts just behind the tip).</summary>
+        /// <summary>One step of the drag. The first starts the gouge, which then follows the drawn point on every frame until the flick.</summary>
         static void PlayRooster(Vector2 p, in CueArgs a)
         {
             var v = V;
             if (v == null || a.owner == null) return;
-            float face = a.owner.facing;
-            Vector2 tip = Tip(a, p, 1f);
-            if (!Rooster.TryGetValue(a.owner, out var r) || Time.time - r.time > 0.12f || Mathf.Abs(tip.x - r.x) > 1.5f) r = (tip.x - face * 0.35f, Time.time, 0);
+            var f = a.owner;
+            var m = f.move;
             if (Rooster.Count > 8) Rooster.Clear();
-            v.RoosterTail(tip, a.owner.Pos.y, face, r.x, r.n % 3 == 2);
-            Rooster[a.owner] = (tip.x, Time.time, r.n + 1);
+            int n = Rooster.TryGetValue(f, out var r) && r.entry == f.StateEntries ? r.n : 0;
+            if (n == 0)
+                v.DragGouge((out Vector2 at) =>
+                {
+                    at = default;
+                    if (f == null || f.move != m || f.moveFrame > DragLastFrame || BladeHidden(f)) return false;
+                    at = RaikonAnchors.Blade(f, 1f);
+                    return true;
+                }, f.Pos.y, f.facing);
+            v.RoosterTail(Tip(a, p, 1f), f.Pos.y, f.facing, n % 3 == 2);
+            Rooster[f] = (f.StateEntries, n + 1);
         }
+
+        /// <summary>The last frame of the drag that has the point on the deck.</summary>
+        const int DragLastFrame = 35;
 
         /// <summary>The thrown tachi and its tether: they last while he is still in the throw (to the blink) or the recall's first frames.</summary>
         static void PlayAnchorFlight(Vector2 p, in CueArgs a)

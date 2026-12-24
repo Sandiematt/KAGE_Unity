@@ -132,9 +132,9 @@ namespace Kage
         /// <summary>
         /// Cracks running out across the floor from <paramref name="p"/> (the floor's ellipse: wide in x, squashed in y) that cool: white-hot for the
         /// 3–4 frames they run, then the crimson glow, then a blood-black residue that outlives the glow. <paramref name="n"/> cracks, the longest
-        /// <paramref name="reach"/> metres.
+        /// <paramref name="reach"/> metres. <paramref name="ember"/>: no white heat, only a dull glow, for the form without lightning.
         /// </summary>
-        public void GroundCracks(Vector2 p, float reach, int n, float life = 0.7f)
+        public void GroundCracks(Vector2 p, float reach, int n, float life = 0.7f, bool ember = false)
         {
             if (n <= 0) return;
             var jags = new Jag[n];
@@ -168,7 +168,7 @@ namespace Kage
             Dyn("CrackGlow", AddHDR(2.2f), Order - 22, life, false, (rib, u) =>
             {
                 float head = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(u / 0.16f));
-                Color c = u < 0.07f ? HotWhite : Crimson.WithA(Mathf.Pow(1f - u, 1.6f));
+                Color c = u < 0.07f && !ember ? HotWhite : Crimson.WithA((ember ? 0.6f : 1f) * Mathf.Pow(1f - u, 1.6f));
                 DrawAll(rib, head, 1.5f, 0.5f, c);
             });
             Dyn("CrackResidue", MeshKit.Alpha, Order - 26, life * 1.7f, false, (rib, u) =>
@@ -226,27 +226,26 @@ namespace Kage
         }
 
         /// <summary>
-        /// Lightning on one of Raikon's landed blows, by phase: short arcs thrown out of the contact along the blow (a few against it), a crimson star;
-        /// from power 1 a ring, from power 2 a crackle round the struck body. On unscaled time, so it blooms through the hit-stop. It sits on the
-        /// ordinary hit burst and never replaces it.
+        /// Lightning on one of Raikon's landed or guarded blows, by phase: short forks thrown out of the contact along the blow, one against it, and crimson sparks; from
+        /// power 2 a crackle round the struck body. Nothing at power 0: his first form has no lightning. On unscaled time, so it blooms through the
+        /// hit-stop. It comes on top of the contact's own shards (<see cref="CutFlare"/>).
         /// </summary>
         public void ThunderImpact(Vector2 p, Vector2 dir, int power, bool heavy)
         {
             power = Mathf.Clamp(power, 0, 3);
-            float k = (1f + 0.25f * power) * (heavy ? 1.3f : 1f);
+            if (power == 0) return;
+            float k = (1f + 0.2f * power) * (heavy ? 1.25f : 1f);
             float a0 = dir.sqrMagnitude > 1e-6f ? KMath.Ang(dir) : 0f;
-            int n = 2 + power + (heavy ? 2 : 0);
+            int n = 2 + power;
             for (int i = 0; i < n; i++)
             {
-                Vector2 d = KMath.Dir(a0 + Random.Range(-75f, 75f) + (i % 4 == 3 ? 180f : 0f));
-                float len = Random.Range(0.3f, 0.6f) * k;
-                Bolt(p, p + d * len, 0.02f * k, Random.Range(0.12f, 0.2f), Crimson, 6, len * 0.22f, 0, true, Order + 56);
+                Vector2 d = KMath.Dir(a0 + (i % 2 == 0 ? 1f : -1f) * Random.Range(25f, 80f) + (i % 4 == 3 ? 180f : 0f));
+                float len = Random.Range(0.3f, 0.55f) * k;
+                Bolt(p, p + d * len, 0.018f * k, Random.Range(0.1f, 0.17f), Crimson, 6, len * 0.2f, 0, true, Order + 56);
             }
-            Star(p, 0.45f * k, Color.white, Crimson, 0.09f, 6, true, Order + 62);
-            if (power >= 1) Ring(p, 0.05f, 0.5f * k, 0.05f, Crimson, 0.2f, true, 1f, 2.2f);
-            if (power >= 2) Crackle(p, 0.35f * k, 0.5f * k, 2 + power);
-            for (int i = 0; i < 6 + 4 * power; i++)
-                Emit(_sparks, p, KMath.Dir(a0 + Random.Range(-60f, 60f)) * Random.Range(3f, 8f) * k, Random.Range(0.025f, 0.045f), Random.Range(0.2f, 0.45f),
+            if (power >= 2) Crackle(p, 0.35f * k, 0.5f * k, 1 + power);
+            for (int i = 0; i < 4 + 3 * power; i++)
+                Emit(_sparks, p, KMath.Dir(a0 + Random.Range(-60f, 60f)) * Random.Range(3f, 8f) * k, Random.Range(0.025f, 0.04f), Random.Range(0.2f, 0.4f),
                     i % 3 == 0 ? Color.white : Crimson);
         }
 
@@ -257,8 +256,10 @@ namespace Kage
         public void SlamThunder(Vector2 p, int power, float face)
         {
             power = Mathf.Clamp(power, 0, 3);
-            GroundCracks(p, 0.7f + 0.4f * power, 3 + 2 * power, 0.55f + 0.1f * power);
-            Star(p + Vector2.up * 0.1f, 0.55f + 0.15f * power, Color.white, Crimson, 0.09f, 6, true, Order + 62);
+            GroundCracks(p, 0.7f + 0.4f * power, 3 + 2 * power, 0.55f + 0.1f * power, ember: power == 0);
+            FloorBurst(p, face, 0.85f + 0.15f * power, power == 0 ? Ash : Crimson, power == 0 ? 0f : 0.5f);
+            CelDust(p, face, 1f);
+            CelDust(p, -face, 0.7f, 3);
             for (int i = 0; i < power * 2; i++)
             {
                 float side = i % 3 == 2 ? -0.6f : 1f;
@@ -267,9 +268,9 @@ namespace Kage
                 Bolt(at + new Vector2(Random.Range(-0.15f, 0.15f), hgt), at, 0.035f, Random.Range(0.2f, 0.3f), Crimson, 8, 0.08f, 1);
             }
             if (power >= 2) Ring(p + Vector2.up * 0.03f, 0.1f, 1.5f + 0.3f * power, 0.08f, Crimson, 0.32f, false, 0.2f, 2.2f);
-            for (int i = 0; i < 8 + 5 * power; i++)
+            for (int i = 0; i < 6 + 5 * power; i++)
                 Emit(_sparks, p + Vector2.up * 0.04f, new Vector2(Random.Range(-2.5f, 2.5f) + face * 1.5f, Random.Range(1.5f, 5f)), 0.03f, Random.Range(0.25f, 0.5f),
-                    i % 3 == 0 ? Color.white : Crimson);
+                    i % 3 == 0 ? Color.white : power == 0 ? Metal : Crimson);
             GameFeel.Shake(0.12f + 0.06f * power);
         }
     }
