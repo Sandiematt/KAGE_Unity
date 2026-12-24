@@ -132,7 +132,7 @@ At least fourteen of the takes are the same motion as one in `D:/SETUP's/kage_2`
 
 | Move | Clip | Takes and frames, 30 a second | Exposures | The blow is on exposures | Reach gap, m |
 | --- | --- | --- | --- | --- | --- |
-| `blinkFlurry` | its own | kage_2 standing idle f1 to 4.8 → Great Sword Slash(4) f17 to 20 | 10 | 8 to 9 (f34 to 43, Blade) | -0.14 |
+| `blinkFlurry` | its own | kage_2 standing idle f1 to 4.8 → Great Sword Slash(4) f17 to 21 | 11 | 8 to 9 (f34 to 43, Blade) | -0.14 |
 | `blinkFlurry2` | its own | Great Sword Slash(2) f20 to 26 | 4 | 1 to 2 (f4 to 13, Blade) | +0.04 |
 | `blinkFlurry3` | its own | Flying Knee Punch Combo f17 to 49 → Great Sword Slide Attack f33.5 to 35 → kage_2 standing idle f1 | 22 | 6 to 7 (f20 to 26, Blade) | +0.06 |
 | `heavensVerdict` | its own | Great Sword Casting f8 to 40 → Flying Shoulder Throw f12 to 31 → Great Sword Casting f18 to 133 | 31 | 20 to 21 (f76 to 86, FootN) | -0.41 |
@@ -435,7 +435,7 @@ All the red eye flashes (`Eye`) fall on drawings where the eye is in sight. All 
 - **Sword:** In the scabbard from exposure 3 to 7, drawn from 8, right hand.
 - **Windup:** The blade goes up and over and home [1-2]. He is down over the scabbard, face in profile, and drops lower with each flash of his eyes [3-5], [6]. Then his weight goes forward [7].
 - **Strike:** Out and level at the shins, on one knee, one arm, for the whole dash [8-9].
-- **Recovery:** None: it ends here and the second link goes on.
+- **Recovery:** The blade lifts out of the cut [10], and the second link goes on.
 - **Effects:** Eye f3 [0], f14 [3], f25 [6] → eyes; SlashMark f33 [7] → the floor, where the move lays it; Ghost f33 to 43 [7 to 9] → the whole drawing; SlashDetonate f61 [after the move] → the floor, where the move lays it.
 
 #### `blinkFlurry2`

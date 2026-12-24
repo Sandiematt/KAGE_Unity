@@ -25,6 +25,7 @@ python Tools/kage_test.py . ActOneGalleryRender gallery
 | Order Ironclad | The Ruined Military Archive | [every clip](OrderIronclad.png) | [blows](OrderIronclad-blows.png) | [beside Kage](OrderIronclad-beside-Kage.png) |
 | Hollow Husk | The Ruined Military Archive | [every clip](HollowHusk.png) | [blows](HollowHusk-blows.png) | [beside Kage](HollowHusk-beside-Kage.png) |
 | Shiden | Shiden, the Last Lieutenant | [every clip](Shiden.png) | [blows](Shiden-blows.png) | [beside Kage](Shiden-beside-Kage.png) |
+| Raikon | Raikon — The Gate Bridge | [every clip](Raikon.png) | [blows](Raikon-blows.png) | [beside Kage](Raikon-beside-Kage.png) |
 
 ## Kage
 
@@ -35,9 +36,27 @@ His 28 approved clips are the Prototype's, unchanged. These show what was added.
 - [Kage new clips in fight](Kage-new-clips-in-fight.png)
 - [Kage new clips](Kage-new-clips.png)
 - [Kage winning pose](Kage-winning-pose.png)
+- [KageIwakudaki blows](KageIwakudaki-blows.png)
+- [KageIwakudaki](KageIwakudaki.png)
+- [KageMizuchi blows](KageMizuchi-blows.png)
+- [KageMizuchi](KageMizuchi.png)
+- [KageNichirin blows](KageNichirin-blows.png)
+- [KageNichirin](KageNichirin.png)
+- [KageOnikiri blows](KageOnikiri-blows.png)
+- [KageOnikiri](KageOnikiri.png)
+- [KageTachi blows](KageTachi-blows.png)
+- [KageTachi](KageTachi.png)
+- [KageTsubame blows](KageTsubame-blows.png)
+- [KageTsubame](KageTsubame.png)
+- [KageYamigama blows](KageYamigama-blows.png)
+- [KageYamigama](KageYamigama.png)
 
 ## Other pictures
 
+- [Garan inside](Garan-inside.png)
+- [Hisame inside](Hisame-inside.png)
 - [HollowShade closeup](HollowShade-closeup.png)
+- [Kuroe inside](Kuroe-inside.png)
 - [Shiden casts](Shiden-casts.png)
+- [Shiden inside](Shiden-inside.png)
 - [pipeline samples](pipeline-samples.png)

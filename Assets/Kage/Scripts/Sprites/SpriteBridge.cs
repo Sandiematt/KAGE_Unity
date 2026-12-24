@@ -17,6 +17,7 @@ namespace Kage
         // Kage is 1.9 m on the rig and 2.98 units on his sheets.
         const float Metres = 1.9f / 2.98f;
         const float SlideBack = 1.6f;               // m/s, once the strike is over
+        const float Short = .06f;                   // metres a drawn weapon may end short of its blow before it is seen
         const float KneelAt = .42f;                 // Death's deepest crouch
         const float DrivenDown = 2f;                // the exposure of Impaled the slam itself shows: his knees have gone with it, and the shaft stands out above him
         const float SlammedIn = .2f, LiesAfter = .47f;      // seconds a foe held by a finisher takes onto its back, and until it lies still
@@ -34,6 +35,8 @@ namespace Kage
         int _parries;
         float _clock, _step, _lastX, _slide, _slideFacing, _sinceParry = float.MaxValue;
         float _guard;                               // seconds of the raise a foe's guard is at
+        HitWindow _live;                            // the window the slide is for, and what its skipped drawings add to it
+        float _skipped;
         float _ran, _runs;                          // seconds this run has lasted, and that its drawings stay on show
         float _highest;
         bool Kage => _f.CharacterId == KageCharacter.Id;
@@ -274,10 +277,29 @@ namespace Kage
                         // blows that share one strike of the clip share its slide
                         if (_clip.strikes.Length < move.hits.Count)
                             foreach (var other in move.hits) gap = Mathf.Max(gap, Gap(move, other, _clip, (int)Exposure));
-                        _slide = Mathf.Clamp(gap, 0f, MaxSlide);
+                        if (_live != window) (_live, _skipped) = (window, Skipped(move, window, Mathf.Clamp(gap, 0f, MaxSlide)));
+                        _slide = Mathf.Clamp(gap + _skipped, 0f, MaxSlide);
                         return;
                     }
+            _live = null;
             _slide = Mathf.MoveTowards(_slide, 0f, SlideBack * dt);
+        }
+
+        /// <summary>
+        /// Metres a foe's weapon still ends short of the blow, slid by <paramref name="slide"/>, because he is quick: a move played faster than its frames passes
+        /// over the first drawing of a strike, which is often the one that reaches furthest. Nothing when that drawing is shown, or the gap can't be seen.
+        /// </summary>
+        float Skipped(MoveDef move, HitWindow window, float slide)
+        {
+            float start = _clip.Exposure(move, Mathf.Max(_f.MoveTime, _f.moveFrame));
+            int strike = (int)start;
+            if (System.Array.IndexOf(_clip.strikes, strike) < 0) strike--;
+            if (Kage || strike < 0 || _clip.At(start) == _clip.At(strike)) return 0f;
+            float rate = Mathf.Max(.1f, _f.PlaybackRate), drawn = float.MinValue;
+            for (float t = Mathf.Max(_f.MoveTime, _f.moveFrame); t < window.to + 1; t += rate)
+                drawn = Mathf.Max(drawn, SpriteFighterView.Anchor(_clip, _clip.images[_clip.At(_clip.Exposure(move, t))].contact, default, 1f, Scale).x);
+            float lacks = _f.StrikeExtent(move, window) - drawn - slide;
+            return lacks > Short ? lacks : 0f;
         }
 
         /// <summary>

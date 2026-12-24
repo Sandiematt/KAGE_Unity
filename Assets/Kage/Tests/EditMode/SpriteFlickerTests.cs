@@ -17,7 +17,7 @@ namespace Kage.Tests
         static readonly string[] Ids =
         {
             Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id, OrderIronclad.Id, OrderShieldbearer.Id, HollowHusk.Id, HollowShade.Id, HollowFlicker.Id, OrderFootman.Id,
-            OrderRunner.Id, OrderChainthrower.Id,
+            OrderRunner.Id, OrderChainthrower.Id, Raikon.Id,
         };
         static readonly HashSet<string> Stances = new() { SpriteClips.Idle, SpriteClips.Walk, SpriteClips.Block };
 
@@ -66,7 +66,10 @@ namespace Kage.Tests
                         var sprites = foe.Sprites;
                         string where = $"{plan}, frame {i}, {foe.state} {(foe.IsAttacking ? foe.move.id : "")} {sprites.Clip.id} {sprites.Exposure:0.0}";
                         sprites.Body.GetPropertyBlock(block);
-                        if (!sprites.Body.enabled || block.GetVector(MeshKit.PropColor).w < 1f) found.Add(where + ": he is not solid");
+                        // Raikon goes up into his storm in Zenith Guillotine and is nowhere until he falls
+                        bool gone = !sprites.Body.enabled || block.GetVector(MeshKit.PropColor).w < 1f;
+                        if (gone && !foe.Vanished) found.Add(where + ": he is not solid");
+                        if (foe.Vanished && !gone) found.Add(where + ": he is out of sight and still drawn");
                         if (sprites.Body.sortingOrder != order) found.Add(where + ": his place in the drawing order changed");
                         if (sprites.Body.sprite == null || sprites.Body.sprite.rect.width < 8f) found.Add(where + ": an empty drawing");
                         frames++;

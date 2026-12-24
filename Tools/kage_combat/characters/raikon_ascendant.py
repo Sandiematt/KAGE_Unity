@@ -75,7 +75,7 @@ def clip(source, strikes, kind, rows, **fields):
 
 CLIPS = {
     # The sword goes home, and with each flash of his eyes he drops lower over it. Then it is out at the shins, on one knee, and he is through.
-    'raikon.blinkFlurry': clip([(0,HIS,1),(16,HIS,5),(17,S4,17),(23,S4,20)], [8], 'low', [
+    'raikon.blinkFlurry': clip([(0,HIS,1),(16,HIS,5),(17,S4,17),(23,S4,20),(25,S4,21)], [8], 'low', [
         stand(0,180+TURN,180-BLADE),
         e(2,84,200,(46,38),0,arm=(-6,22),legs=(41,foot(-28),foot(28))),
         e(4,-8,250,(40,28),10,arm=(-10,-50),legs=(36.5,foot(-31,-10),foot(30))),
@@ -85,7 +85,8 @@ CLIPS = {
         e(12.5,-8,250,(33,12),24,arm=AT_SCABBARD,legs=(28.5,foot(-32,-36),foot(30)),carry='back',hands='draw',ground='body'),
         e(15,-8,250,(18,2),26,arm=(-10,-60),legs=(28.5,foot(-37,-46),foot(28)),carry='back',hands='draw',ground='body'),
         e(17,-3,364,(-20,-34),22,arm=(-42,-16),legs=(27.5,foot(-39,-44),foot(33)),slide=2),
-        e(23,7,355,(-28,-42),16,arm=(-38,-14),legs=(28.5,foot(-39,-42),foot(34,4)),slide=2)], settle=False),
+        e(23,7,355,(-28,-42),16,arm=(-38,-14),legs=(28.5,foot(-39,-42),foot(34,4)),slide=2),
+        e(25,14,350,(-30,-44),13,arm=(-36,-8),legs=(30,foot(-38,-36),foot(33,6)),slide=1)], settle=False),
     # He has turned on his heel with the sword still out behind him, and goes back through at the height of the chest, one arm at full length.
     'raikon.blinkFlurry2': clip([(0,S2,20),(2,S2,24),(7,S2,26)], [1], 'spin', [
         e(0,3,186,(56,64),2,arm=OUT_BEHIND,off=(-30,-10),legs=(37,foot(-19),foot(33,10))),

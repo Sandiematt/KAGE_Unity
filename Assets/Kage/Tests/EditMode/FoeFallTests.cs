@@ -39,7 +39,7 @@ namespace Kage.Tests
         public static IEnumerable<string> Foes() => new[]
         {
             global::Kage.Kuroe.Id, global::Kage.Garan.Id, global::Kage.Hisame.Id, global::Kage.Shiden.Id, OrderIronclad.Id, OrderShieldbearer.Id, OrderChainthrower.Id,
-            OrderFootman.Id, OrderRunner.Id, HollowShade.Id, HollowFlicker.Id, HollowHusk.Id,
+            OrderFootman.Id, OrderRunner.Id, HollowShade.Id, HollowFlicker.Id, HollowHusk.Id, global::Kage.Raikon.Id,
         };
 
         (FightLoop loop, Fighter kage, Fighter foe) Fight(string id)

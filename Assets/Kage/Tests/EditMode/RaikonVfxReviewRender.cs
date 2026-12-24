@@ -3,15 +3,18 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Kage.Rules;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace Kage.Tests
 {
     /// <summary>
     /// A strip on the Gate Bridge. KAGE_MOVE is a move id, KAGE_PHASE is 1..4, KAGE_FACING is left or right,
     /// KAGE_FX is on or off and KAGE_BACKDROP is bridge or bright. KAGE_FROM, KAGE_EVERY and KAGE_COUNT
-    /// count advancing fight frames. KAGE_APART and KAGE_SIZE are the initial distance and camera half-height in metres.
+    /// count advancing fight frames. KAGE_APART and KAGE_SIZE are the initial distance and camera half-height in metres. KAGE_CUE plays one of
+    /// his cues where he stands instead of a move, as the story scenes do.
     /// </summary>
     [Explicit("Renders Raikon's effects on the Gate Bridge. Requires a graphics device.")]
     public class RaikonVfxReviewRender
@@ -208,6 +211,125 @@ namespace Kage.Tests
             }
         }
 
+        /// <summary>
+        /// What the Final Overload's effects cost, frame by frame at 1080p: the time to move them and the time until the picture is finished, once
+        /// with them and once without. Each frame is timed in three runs and the fastest counts, so other work on the PC doesn't. KAGE_MOVE and
+        /// KAGE_PHASE time another move. Written to KAGE_REVIEW_DIR/cost.txt.
+        /// </summary>
+        [Test]
+        public void MeasureCost()
+        {
+            const int Runs = 3;
+            int phase = Mathf.Clamp(Number("PHASE", 4), 1, 4);
+            var lines = new List<string>();
+            foreach (bool effects in new[] { false, true })
+            {
+                float[] move = null, draw = null;
+                int[] pieces = null;
+                string name = null;
+                for (int run = 0; run < Runs; run++)
+                {
+                    Stage(phase, 1f, effects);
+                    var full = new RenderTexture(1920, 1080, 24) { antiAliasing = 4 };
+                    var one = new Texture2D(1, 1, TextureFormat.RGB24, false);
+                    try
+                    {
+                        _camera.cam.targetTexture = full;
+                        var m = Find(Option("MOVE", RaikonAscendant.FinalOverload.id));
+                        name = m.id;
+                        int n = m.total;
+                        if (move == null)
+                        {
+                            (move, draw, pieces) = (new float[n], new float[n], new int[n]);
+                            for (int i = 0; i < n; i++) move[i] = draw[i] = float.MaxValue;
+                        }
+                        _raikon.StartMove(m);
+                        for (int i = 0; i < n; i++)
+                        {
+                            var watch = System.Diagnostics.Stopwatch.StartNew();
+                            Step();
+                            move[i] = Mathf.Min(move[i], (float)watch.Elapsed.TotalMilliseconds);
+                            watch.Restart();
+                            _camera.cam.Render();
+                            RenderTexture.active = full;
+                            one.ReadPixels(new Rect(0, 0, 1, 1), 0, 0, false);      // waits for the graphics card
+                            draw[i] = Mathf.Min(draw[i], (float)watch.Elapsed.TotalMilliseconds);
+                            if (run == 0) pieces[i] = _root.GetComponentsInChildren<Renderer>().Count(r => r.enabled && r.isVisible);
+                        }
+                    }
+                    finally
+                    {
+                        _camera.cam.targetTexture = null;
+                        RenderTexture.active = null;
+                        full.Release();
+                        Object.DestroyImmediate(full);
+                        Object.DestroyImmediate(one);
+                        TearDown();
+                        (_vfx, _strip, _rt, _root, _camera, _time) = (null, null, null, null, null, 0f);
+                        SetUp();
+                    }
+                }
+                string Of(string what, IEnumerable<float> all)
+                {
+                    var v = all.OrderBy(x => x).ToArray();
+                    return $"{what}: median {v[v.Length / 2]:0.00}, 95% {v[v.Length * 95 / 100]:0.00}, worst {v[^1]:0.00}";
+                }
+                lines.Add($"{name}, effects {(effects ? "on" : "off")}, {move.Length} frames");
+                lines.Add("  " + Of("move ms", move));
+                lines.Add("  " + Of("draw ms", draw));
+                lines.Add("  " + Of("renderers", pieces.Select(x => (float)x)));
+                lines.Add("  slowest to draw: " + string.Join(", ", Enumerable.Range(0, draw.Length).OrderByDescending(i => draw[i]).Take(8).Select(i => $"frame {i} {draw[i]:0.00}")));
+            }
+            string dir = Option("REVIEW_DIR", Path.Combine(Application.dataPath, "..", "Logs", "raikon-vfx"));
+            Directory.CreateDirectory(dir);
+            File.WriteAllLines(Path.Combine(dir, "cost.txt"), lines);
+        }
+
+        /// <summary>What his stage loads and how long that takes, to KAGE_REVIEW_DIR/stage.txt. Run it alone: it lets go of every sheet, also of those other tests hold.</summary>
+        [UnityTest]
+        public IEnumerator MeasureStage()
+        {
+            const string Id = "act1.boss";
+            var sprites = new StageSprites();
+            var root = new GameObject("Raikon's stage");
+            try
+            {
+                var effects = new GameObject("VFX");
+                effects.transform.SetParent(root.transform, false);
+                Call(effects.AddComponent<Vfx>(), "Awake");          // edit mode runs none, and the stage asks for its effects
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                double longest = 0;
+                for (var reads = sprites.Prefetch(Id); ;)
+                {
+                    double start = clock.Elapsed.TotalMilliseconds;
+                    bool more = reads.MoveNext();
+                    longest = System.Math.Max(longest, clock.Elapsed.TotalMilliseconds - start);
+                    if (!more) break;
+                    yield return null;
+                }
+                double read = clock.Elapsed.TotalMilliseconds;
+                sprites.Prepare(Id);
+                var lines = new List<string> { $"{Id} on {SystemInfo.graphicsDeviceName}: read in {read:0} ms, longest piece of work {longest:0} ms" };
+                foreach (var set in SpriteSheetMemory.Roster())
+                {
+                    var loaded = SpriteSheetMemory.Resident(set.Value).Values;
+                    if (loaded.Count > 0) lines.Add($"{set.Key}: {loaded.Count} of {set.Value.Count} sheets, {loaded.Sum(t => (long)UnityEngine.Experimental.Rendering.GraphicsFormatUtility.ComputeMipChainSize(t.width, t.height, t.graphicsFormat, t.mipmapCount)) / 1048576.0:0} MB on the graphics card");
+                }
+                clock.Restart();
+                var world = StageWorld.Create(root.transform, Id, GameRules.DefaultSave(false), sprites);
+                lines.Add($"stage built in {clock.Elapsed.TotalMilliseconds:0} ms");
+                Object.DestroyImmediate(world.gameObject);
+                string dir = Option("REVIEW_DIR", Path.Combine(Application.dataPath, "..", "Logs", "raikon-vfx"));
+                Directory.CreateDirectory(dir);
+                File.WriteAllLines(Path.Combine(dir, "stage.txt"), lines);
+            }
+            finally
+            {
+                sprites.Prepare(null);
+                Object.DestroyImmediate(root);
+            }
+        }
+
         [Test]
         public void Render()
         {
@@ -216,14 +338,19 @@ namespace Kage.Tests
             bool effects = Option("FX", "on") is not ("off" or "0");
             _bright = Option("BACKDROP", "bridge") == "bright";
             Stage(phase, face, effects);
-            var move = Find(Option("MOVE", "raikon.kesaGiri"));
+            string cue = Option("CUE", "");
+            var move = cue != "" ? null : Find(Option("MOVE", "raikon.kesaGiri"));
             int count = Mathf.Clamp(Number("COUNT", 12), 1, 120);
             int first = Mathf.Max(0, Number("FROM", 1)), every = Mathf.Max(1, Number("EVERY", 2));
             int columns = Mathf.Min(count, Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(count * .75f))));
             int rows = (count + columns - 1) / columns;
             _strip = new Texture2D(columns * W, rows * H, TextureFormat.RGB24, false);
-            if (move.airborne) _raikon.Warp(new Vector2(_raikon.Pos.x, 1.1f));
-            _raikon.StartMove(move);
+            if (move == null) EffectCues.Play(cue, _raikon.Pos, new CueArgs { owner = _raikon, follow = _raikon.transform, size = new Vector2(1.2f, 4f), seconds = 1.2f });
+            else
+            {
+                if (move.airborne) _raikon.Warp(new Vector2(_raikon.Pos.x, 1.1f));
+                _raikon.StartMove(move);
+            }
             if (first == 0 && _raikon.Sprites != null)
             {
                 Call(_raikon.Sprites, "Draw", 0f);
@@ -243,7 +370,7 @@ namespace Kage.Tests
             _strip.Apply();
             string dir = Option("REVIEW_DIR", Path.Combine(Application.dataPath, "..", "Logs", "raikon-vfx"));
             Directory.CreateDirectory(dir);
-            string file = $"{move.id}-p{phase}-{(face < 0 ? "left" : "right")}-{(effects ? "fx" : "plain")}-{(_bright ? "bright" : "bridge")}-{first}-{every}-{count}.png";
+            string file = $"{move?.id ?? cue}-p{phase}-{(face < 0 ? "left" : "right")}-{(effects ? "fx" : "plain")}-{(_bright ? "bright" : "bridge")}-{first}-{every}-{count}.png";
             File.WriteAllBytes(Path.Combine(dir, file), _strip.EncodeToPNG());
         }
     }

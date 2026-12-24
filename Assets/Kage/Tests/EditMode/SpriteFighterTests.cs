@@ -14,10 +14,10 @@ namespace Kage.Tests
     /// </summary>
     public class SpriteFighterTests
     {
-        /// <summary>Drawn by their part sets for good: Raikon, the young pair and Act II's own characters.</summary>
+        /// <summary>Drawn by their part sets for good: the young pair and Act II's own characters. Raikon was one of them until SAN-198.</summary>
         static readonly string[] NeverSprites =
         {
-            Raikon.Id, YoungKage.Id, YoungRem.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id,
+            YoungKage.Id, YoungRem.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id,
         };
 
         /// <summary>
@@ -95,7 +95,7 @@ namespace Kage.Tests
         }
 
         /// <summary>
-        /// Every move a fighter can play: his set's, his abilities' with the variant each phase picks, and those that follow a hit, answer
+        /// Every move a fighter can play: his set's, his abilities' with the variant each phase picks, and those that go on from another, follow a hit, answer
         /// a caught blow or a grab that takes nobody.
         /// </summary>
         internal static List<MoveDef> MovesOf(Fighter f)
@@ -104,6 +104,7 @@ namespace Kage.Tests
             foreach (string id in f.Character.abilities) moves.Add(f.AbilityMove(id));
             moves.Add(f.Style?.riposte);
             if (f.Phases != null) moves.AddRange(f.Phases.Boss.phases.Select(p => p.enterMove));
+            if (f.CharacterId == Raikon.Id) moves.Add(RaikonAscendant.ArcAnchorRecall);       // a frame of Arc Anchor starts it, so no move leads to it
             moves.RemoveAll(m => m == null);
             for (int i = 0; i < (f.Phases?.Count ?? 0); i++)
             {
@@ -113,7 +114,7 @@ namespace Kage.Tests
             }
             f.Phases?.JumpTo(0);
             for (int i = 0; i < moves.Count; i++)
-                foreach (var next in new[] { moves[i].onContact, moves[i].counterAnswer, moves[i].braceAnswer, moves[i].whiff })
+                foreach (var next in new[] { moves[i].then, moves[i].onContact, moves[i].counterAnswer, moves[i].braceAnswer, moves[i].whiff })
                     if (next != null && !moves.Contains(next)) moves.Add(next);
             return moves.Distinct().ToList();
         }
@@ -189,7 +190,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void RaikonAndActTwosOwn_AreNeverDrawnFromASet()
+        public void TheYoungPairAndActTwosOwn_AreNeverDrawnFromASet()
         {
             foreach (string id in NeverSprites)
             {

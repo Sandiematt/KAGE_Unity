@@ -19,7 +19,7 @@ namespace Kage.Tests
     {
         public const float Rate = 45f;
         const string Played = "Tools/kage_combat/played.json", RaikonsReach = "Tools/kage_combat/raikon_reach.json";
-        static readonly string[] SubBosses = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
+        static readonly string[] SubBosses = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id, Raikon.Id };       // and the boss of the act
         static readonly string[] Road =
         {
             OrderIronclad.Id, OrderShieldbearer.Id, HollowHusk.Id, HollowShade.Id, HollowFlicker.Id, OrderFootman.Id, OrderRunner.Id, OrderChainthrower.Id,
@@ -299,8 +299,7 @@ namespace Kage.Tests
         {
             var sets = new List<string>();
             var written = new HashSet<string>();
-            // Raikon's clips are drawn from these times, so he is in here before he has a set
-            foreach (string id in Ids.Append(Raikon.Id))
+            foreach (string id in Ids)
             {
                 using var ring = new Ring(id);
                 var him = ring.him;

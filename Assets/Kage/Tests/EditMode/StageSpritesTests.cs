@@ -50,7 +50,7 @@ namespace Kage.Tests
                 ["act1.sub3"] = "kage hisame",
                 ["act1.stretch4"] = "kage order_footman order_shieldbearer order_chainthrower order_runner order_ironclad hollow_husk",
                 ["act1.sub4"] = "kage shiden",
-                ["act1.boss"] = "kage",
+                ["act1.boss"] = "kage raikon",
                 ["interlude.spar"] = "",
                 ["act2.stretch1"] = "kage hollow_shade hollow_flicker order_runner",
                 ["act2.sub1"] = "kage",
