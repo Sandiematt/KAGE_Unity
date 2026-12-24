@@ -909,6 +909,15 @@ for key in wanted:
     assert not breathing or not loop, (key,'a loop breathes with pendulum')
     source_at = creeping(frames,strikes,loop,breathing)
     clip_time = curve(source_at, frames[0]+(0 if swings else len(span)) if loop else None)
+    cloth_time = None
+    if 'cloth_hold' in spec:
+        # Spend the approach's spare cloth samples across the breath. Body, blade and drawing order keep their own clock.
+        hold = contract.cloth_hold(spec)
+        assert hold, (key,'invalid cloth_hold')
+        i,j,start = hold
+        samples = source_at.copy()
+        samples[i:j+1] = [start+(source_at[j]-start)*k/(j-i) for k in range(j-i+1)]
+        cloth_time = curve(samples)
     aims, off_aims = (curve(b, b[0] if loop else None) if b else lambda u: 0 for b in (blade,off_blade))
     pace = paces(key,count,-stride.y*UNIT if loop else 0)
     starts = [0,*accumulate(pace)] if pace else None
@@ -969,8 +978,9 @@ for key in wanted:
             else:
                 yaw = turned(spec,f)
                 body_pose = shaped(spec,taken(spec,donor,f),f)
-                low = min(last,math.floor(f))
-                costume.tween = states[low],states[min(last,low+1)],min(1,f-low)
+                cloth_frame = cloth_time(k+t) if cloth_time else f
+                low = min(last,math.floor(cloth_frame))
+                costume.tween = states[low],states[min(last,low+1)],min(1,cloth_frame-low)
             if own<1:
                 # The blade comes from where the Idle holds it, the shorter way round.
                 yaw -= near(turned(spec,frames[0]),0)*(1-own)

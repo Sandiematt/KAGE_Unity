@@ -191,10 +191,10 @@ CLIPS = {
         e(23.5,12,0,(-26,-38),16,arm=(-8,4),off=(-170,-158),legs=(36,foot(-37,-42),foot(35)),slide=6),
         e(25.5,40,-4,(-6,-14),4,arm=(-20,30),off=(-120,-90),legs=(37,foot(-26,-20),foot(35,12)),slide=2),
         e(27,136,0,(16,26),-8,arm=(60,112),legs=(36,foot(-22,-14),foot(30,4)),hands='both'),
-        e(29,10,10,(-18,-28),18,arm=(-10,-2),legs=(35.5,foot(-36,-40),foot(34)),hands='both',slide=6),
-        e(30.5,-14,4,(-30,-40),24,arm=(-22,-16),legs=(34,foot(-37,-42),foot(35)),hands='both',slide=5),
-        e(32.5,-30,2,(-32,-42),26,arm=(-36,-28),legs=(32.5,foot(-37,-44),foot(35)),hands='both',slide=3),
-        *[e(36,-31,4,(-28,-36),21,arm=(-41,-31),legs=(34,foot(-36,-41),foot(34)),hands='both',slide=1)]*7,
+        e(29,12,10,(-6,10),18,arm=(-16,4),legs=(35.5,foot(-36,-40),foot(34)),hands='both'),
+        e(30.5,4,4,(-14,6),21,arm=(-19,0),legs=(34,foot(-37,-42),foot(35)),hands='both'),
+        e(32.5,-7,2,(-18,4),23,arm=(-23,-6),legs=(32.5,foot(-37,-44),foot(35)),hands='both'),
+        *[e(36,-31,4,(-18,2),21,arm=(-41,-31),legs=(34,foot(-36,-41),foot(34)),hands='both')]*7,
         e(41,-2,8,(10,8),7,arm=(-84,-36),legs=(40.5,foot(-29,-18),foot(29)),hands='both'),
         e(46,26,8,(36,30),0,arm=(-110,-46),legs=(43,foot(-27,-6),foot(28))),
         stand(50)]),
@@ -240,7 +240,7 @@ CLIPS = {
         *[e(26,-11,2,(-16,-26),15,arm=(-16,-9),legs=(36,foot(-36,-39),foot(33)),hands='both',slide=5)]*15,
         e(29,22,8,(36,32),-1,arm=(-104,-44),legs=(43,foot(-27,-8),foot(28)),hands='both'),
         e(32,31,8,(44,38),-4,arm=(-115,-49),legs=(43.6,foot(-26,-3),foot(27))),
-        stand(35)], enter=True, settle=True),
+        stand(35)], enter=True, settle=True, cloth_hold=(8,20), wind=[1.]*6+[.76,.58]+[1.25]*15+[1.]*3),
     # The point into the deck with both fists, and he leans on it until the cloud is there. Then he tears it out and holds it up to the bolt. It drives him into
     # his knees, and he straightens under it, the storm in the steel and in his hair.
     'raikon.stormKindling': clip([(0,POWER,4),(4,POWER,14),(10.5,POWER,30),(14.7,POWER,58),(27.5,POWER,64),(34,POWER,98)], [2], 'none', [

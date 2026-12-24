@@ -114,7 +114,9 @@ CLIPS = {
                  hands='right', left='loose', bend=dict(Spine=-6), point={**strides(STEPS),'RightArm':(-140,.9),'RightForeArm':(-100,.9),'LeftArm':(-62,.75),'LeftForeArm':(-48,.75)}),
     # Bent into it with long, heavy strides, the tachi trailing behind him.
     'Run': dict(source='Pro Magic Pack/Standing Run Forward', frames=[2,4,7,9,12,14,17,19], blade=[200]*8, loop=True, cancel=0, period=20, hands='right', wind=.3,
-                bend=dict(Spine=10), point=dict(RightArm=(-130,.8),RightForeArm=(-150,.8))),
+                bend=dict(Spine=10, RightUpLeg=[-4.4,-12,-3,0,0,0,2,5.6], RightLeg=[-7.9,.3,0,0,0,0,4,10.4],
+                          LeftUpLeg=[0,0,.9,3.2,-1.9,-5.3,-11.6,-3], LeftLeg=[0,0,1.9,1.1,7.2,-.1,-2.9,0]),
+                point=dict(RightArm=(-130,.8),RightForeArm=(-150,.8))),
     # Lower still on the same two feet.
     'Crouch': dict(IDLE, frames=breath(1,28,16), blade=[30]*16, stand=dict(front=29, back=27, reach=.82, flat=True), bend=dict(Spine=6)),
     # Up from both feet and into a deep knee as he lands. The last two exposures are the landing.

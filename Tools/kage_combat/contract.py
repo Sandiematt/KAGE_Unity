@@ -69,12 +69,32 @@ def incomplete(ids, sub_boss):
     return [k for k in LATER+((KNEEL,) if sub_boss else ()) if k not in ids]
 
 
+def cloth_hold(spec):
+    """Start exposure, last exposure and first cloth sample of a breathing hold."""
+    value, frames = spec['cloth_hold'], spec['frames']
+    if not isinstance(value,tuple) or len(value)!=2 or spec.get('loop'):
+        return None
+    i, sample = value
+    if type(i) is not int or not 0<i<len(frames)-1 or type(sample) not in (int,float):
+        return None
+    if not frames[i-1]<sample<frames[i] or frames[i]!=frames[i+1]:
+        return None
+    j = i+1
+    while j+1<len(frames) and frames[j+1]==frames[i]:
+        j += 1
+    asked = spec.get('breathe')
+    if asked is True or isinstance(asked,list) and any(k in asked for k in range(i,j+1)):
+        return i,j,sample
+
+
 def problems(who):
     """What breaks the contract in a character's clip tables."""
     clips, found, seen = who['clips'], [], {}
     found += [f'{k} is missing' for k in REQUIRED if k not in clips]
     for key,spec in clips.items():
         attack = is_attack(key)
+        if 'cloth_hold' in spec and not cloth_hold(spec):
+            found.append(f'{key} needs cloth_hold=(first exposure of a breathing hold, source time between the preceding pose and the hold)')
         if base(key) in LOOPS and not spec.get('loop'):
             found.append(f'{key} must loop')
         if base(key) in FALLS and spec.get('loop'):
