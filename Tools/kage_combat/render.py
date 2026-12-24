@@ -125,6 +125,7 @@ def load(name):
     bpy.ops.import_scene.fbx(filepath=str(take(name)), use_image_search=False)
     new = [o for o in bpy.data.objects if o not in before]
     armature = next(o for o in new if o.type == 'ARMATURE')
+    FIT.pop(armature.name,None)     # Blender gives the name of a take that is gone to the next one
     if ':' in name:
         # These come with a skinned model, which only costs time and memory: the take is all that is wanted.
         for o in new:
