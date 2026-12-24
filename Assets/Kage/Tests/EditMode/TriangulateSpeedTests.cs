@@ -6,8 +6,7 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// <see cref="MeshKit.Triangulate"/> remembers why a vertex is not an ear, so a traced rig builds in a fraction of the time
-    /// (Raikon's ~100k outline points took 2.7 s and froze the loading stroke on the way to his fight). The independent source of
+    /// <see cref="MeshKit.Triangulate"/> remembers why a vertex is not an ear, so a traced rig builds in a fraction of the time. The independent source of
     /// truth is the plain ear-clipping search it replaced, kept here as it was: the triangles must be the same, index for index.
     /// </summary>
     public class TriangulateSpeedTests
@@ -78,11 +77,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Raikons_traced_rig_triangulates_exactly_as_before()
+        public void Akaris_traced_rig_triangulates_exactly_as_before()
         {
-            var o = Outlines("raikon");
+            var o = Outlines(Akari.Id);
             Assert.Greater(o.Count, 500, "the trace's finely cut planes");
-            AssertSameAsPlain(o, "raikon");
+            AssertSameAsPlain(o, Akari.Id);
         }
 
         [Test]
@@ -115,16 +114,16 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void Raikons_rig_triangulates_in_a_fraction_of_the_old_time()
+        public void Akaris_rig_triangulates_in_a_fraction_of_the_old_time()
         {
-            var o = Outlines("raikon");
+            var o = Outlines(Akari.Id);
             var sw = Stopwatch.StartNew();
             foreach (var pts in o) Plain(pts);
             long plain = sw.ElapsedMilliseconds;
             sw.Restart();
             foreach (var pts in o) MeshKit.Triangulate(pts);
             long now = sw.ElapsedMilliseconds;
-            UnityEngine.Debug.Log($"Raikon's rig: {plain} ms the plain way, {now} ms now");
+            UnityEngine.Debug.Log($"Akari's rig: {plain} ms the plain way, {now} ms now");
             Assert.Less(now * 4, plain + 40, $"{now} ms against {plain} ms the plain way");
         }
     }

@@ -88,7 +88,10 @@ namespace Kage
             // A stage has its sets ready, so a wave arrives, and a sword breaks, without reading any.
             var set = f.ctx?.StageSprites is StageSprites ready ? ready.Get(id) : Get(id);
             // rather read late than drawn with the weapon that stands in the foe
-            return set == null && f.WeaponLeftShown ? Get(id) : set;
+            if (set == null && f.WeaponLeftShown) set = Get(id);
+            if (set == null && id == Raikon.Id)
+                Debug.LogError($"Missing sprite set Resources/{Folder}{id}.asset. Raikon has no drawn parts and will fight unseen.", f);
+            return set;
         }
 
         /// <summary>Kage with nothing in his hands: the fists, one of his weapons broken, or left in the foe he finished with it.</summary>

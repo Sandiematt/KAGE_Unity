@@ -307,10 +307,10 @@ namespace Kage.Tests
             Assert.Greater(f.Kage.rig.World(B.Sword, f.Kage.BladeTipLocal).y, -0.04f);
         }
 
-        // ---- Raikon (SAN-71) wields the family and keeps his painted tachi ----
+        // ---- Raikon wields the family with his own reach and a sword drawn in his sprites ----
 
         [Test]
-        public void Raikon_fights_with_the_tachi_family_and_keeps_his_own_painted_tachi()
+        public void Raikon_fights_with_the_tachi_family_without_a_second_sword()
         {
             var def = CharacterCatalog.Get("raikon");
             Assert.AreEqual("tachi", def.family);
@@ -322,12 +322,12 @@ namespace Kage.Tests
             Assert.AreEqual("raikon_tachi", r.WeaponId);
             Assert.AreEqual("tachi", r.Family.id, "no 'no registered family' fallback to the katana");
             Assert.IsInstanceOf<TachiMoves>(r.moves);
-            Assert.AreEqual(0, r.rig.FamilyPartCount, "his painted Tachi_Hilt / Tachi_Blade stay; the family adds no blade of its own");
-            Assert.IsTrue(r.rig.HasOwnPart("Tachi_Blade"));
+            Assert.AreEqual(0, r.rig.FamilyPartCount, "the family adds no blade to the bare skeleton");
+            Assert.IsEmpty(r.rig.Renderers, "the sprite draws the whole fighter, including the blade");
             Assert.IsFalse(r.rig.BaseSwordHidden);
-            Assert.AreEqual(def.bladeLength, r.BladeReach, 1e-3f, "his own blade length (SAN-107: his painted tachi), not the family's 1.5 m x reach, drives his Blade hit points");
+            Assert.AreEqual(def.bladeLength, r.BladeReach, 1e-3f, "his own blade length (SAN-107), not the family's 1.5 m x reach, drives his Blade hit points");
             Assert.Less(r.BladeReach, TachiMoves.BladeLength * r.Weapon.reach * 0.6f);
-            Debug.Log($"Raikon: hit line {r.BladeReach:0.00} m, painted blade {(r.def.bladeTipLocal - r.def.bladeBaseLocal).magnitude:0.00} m, body scale {r.Character.bodyScale:0.00}");
+            Debug.Log($"Raikon: hit line {r.BladeReach:0.00} m, bind blade {(r.def.bladeTipLocal - r.def.bladeBaseLocal).magnitude:0.00} m, body scale {r.Character.bodyScale:0.00}");
         }
 
         // ---- slow and heavy ----

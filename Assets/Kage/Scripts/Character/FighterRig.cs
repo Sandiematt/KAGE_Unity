@@ -689,7 +689,7 @@ namespace Kage
                 c.wind = effWind;
                 c.Tick(dt, facing, _painting == null ? hv : bodyVelocity, _painting?.ThighTurns ?? default);
             }
-            // --- flow fields (Raikon's ponytail, ribbons, tassels, fur, cape, apron, skirt and hem): Kage's hair motion ---
+            // --- flow fields (locks, ribbons and hanging panels): Kage's hair motion ---
             foreach (var (f, piece) in _flows)
             {
                 f.groundY = groundY;

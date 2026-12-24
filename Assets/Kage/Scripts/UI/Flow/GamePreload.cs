@@ -52,12 +52,11 @@ namespace Kage
                 steps.Add(new Step(string.Join(" ", some.ConvertAll(l => l.id)), 80f, () =>
                     Stand(parent, some.ConvertAll(l => KageCharacter.Def(ArmoryView.PreviewSave(save, l.tab, l.id))))));
             }
-            // Warm the rigs for every wave. Only the chosen stage should bring in sheets. Raikon weighs ten times the others though he is a sprite fighter
-            // too: his fight still builds the rig cut from his painting, for the skeleton under it and his face in the HUD's medal.
+            // Warm the rigs for every wave. Only the chosen stage should bring in sheets.
             foreach (string id in CharacterCatalog.Ids)
             {
                 var def = CharacterCatalog.Get(id);
-                if ((def.flags & CharacterFlags.NonFighter) == 0) steps.Add(new Step(id, id == Raikon.Id ? 600f : 60f, () => Stand(parent, new List<CharacterDef> { def })));
+                if ((def.flags & CharacterFlags.NonFighter) == 0) steps.Add(new Step(id, 60f, () => Stand(parent, new List<CharacterDef> { def })));
             }
             foreach (var st in GameRules.Stages)
             {

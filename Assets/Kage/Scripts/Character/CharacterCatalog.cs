@@ -45,7 +45,7 @@ namespace Kage
             Add(HollowTutorial.Def());
             Add(HollowWard.Def());         // the Act II road Hollows (SAN-159)
             Add(HollowMimic.Def());
-            Add(Raikon.Def());            // the Act I boss (look: SAN-71; fight: SAN-107)
+            Add(Raikon.Def());            // the Act I boss (sprites: SAN-198; fight: SAN-107)
             Add(Kuroe.Def());              // the first Act I sub-boss (SAN-103)
             Add(Garan.Def());              // the second Act I sub-boss (SAN-104)
             Add(Hisame.Def());             // the third Act I sub-boss (SAN-105)

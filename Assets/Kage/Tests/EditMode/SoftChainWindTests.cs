@@ -11,17 +11,17 @@ namespace Kage.Tests
     /// </summary>
     public class SoftChainWindTests
     {
-        // ---- a cape on a real rig: the calm default is no wind at all ----
-        // (SAN-76 kept a golden of Raikon's region-cut cape measured before wind existed; SAN-71's redesign redrew that cape, so the
-        // regression is now stated directly: a rig whose wind is set to calm moves exactly as one whose wind was never set)
+        // ---- Akari's flowing brocade on the live rig: the calm default is no wind at all ----
 
-        static Vector3[] CapeAfterAWalk(bool setCalm)
+        static Vector3[] BrocadeAfterAWalk(bool setCalm)
         {
-            var go = new GameObject("RaikonRig");
+            var go = new GameObject("AkariRig");
             try
             {
                 var rig = go.AddComponent<FighterRig>();
-                rig.Build(CharacterCatalog.PartSet("raikon").Build(CharacterCatalog.Get("raikon")), 1000);
+                rig.Build(CharacterCatalog.PartSet(Akari.Id).Build(CharacterCatalog.Get(Akari.Id)), 1000);
+                var brocade = go.GetComponentsInChildren<MeshFilter>(true).Single(m => m.name == "WaveBrocade");
+                brocade.gameObject.SetActive(true);     // in a fight this panel appears in her third phase
                 if (setCalm) rig.wind = Wind.Calm;
                 rig.Apply(PoseLib.Stance());
                 rig.ResetSoft();
@@ -33,18 +33,18 @@ namespace Kage.Tests
                     rig.Apply(PoseLib.Stance());
                     rig.Secondary(dt, new Vector2(v, 0f));
                 }
-                return go.GetComponentsInChildren<MeshFilter>().First(m => m.name == "Cape").sharedMesh.vertices;
+                return brocade.sharedMesh.vertices;
             }
             finally { Object.DestroyImmediate(go); }
         }
 
         [Test]
-        public void WithTheWindCalmACapeMovesExactlyAsWithNoWindSet()
+        public void WithTheWindCalmBrocadeMovesExactlyAsWithNoWindSet()
         {
-            var unset = CapeAfterAWalk(false);
-            var calm = CapeAfterAWalk(true);
+            var unset = BrocadeAfterAWalk(false);
+            var calm = BrocadeAfterAWalk(true);
             Assert.AreEqual(unset.Length, calm.Length);
-            Assert.Greater(unset.Length, 1000, "the whole cut cape");
+            Assert.Greater(unset.Length, 1000, "the whole cut brocade");
             for (int i = 0; i < unset.Length; i++) Assert.AreEqual(unset[i], calm[i], "vertex " + i);
         }
 

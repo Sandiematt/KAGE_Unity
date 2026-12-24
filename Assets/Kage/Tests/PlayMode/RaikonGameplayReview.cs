@@ -109,7 +109,7 @@ namespace Kage.Tests
                         boss.rb.linearVelocity = Vector2.up * (miss ? 10f : 3f);
                         yield return null;
                     }
-                    var parts = boss.rig.Renderers.ToArray();
+                    Renderer[] parts = boss.Sprites != null ? new Renderer[] { boss.Sprites.Body } : boss.rig.Renderers.ToArray();
                     if (index == 0)
                     {
                         data.Write(parts.Length);

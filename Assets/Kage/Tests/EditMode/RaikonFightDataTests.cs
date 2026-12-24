@@ -8,7 +8,7 @@ namespace Kage.Tests
     /// <summary>
     /// Raikon, the Lightning Ascendant (SAN-107), the Act I boss, as data: his character entry (JS stats, the tachi set, the boss profile, heavy
     /// armour, no-grab), his three phases (the JS table, the second wave and aggression in the last), the numbers of his four abilities, and the
-    /// blade-length override that puts his hit line on his painted blade. The expected numbers are the JS game's (10-data.js ENEMIES.raikon,
+    /// blade-length override that preserves his reach. The expected numbers are the JS game's (10-data.js ENEMIES.raikon,
     /// RAIKON_SKYFALL, 40-ai.js thunderSwing, stormBreak, skyfall and redlineCounter, 41-styles/raikon.js RAIKON_STYLE.redline, 30-combat.js
     /// PROJ.thunderwave and PROJ.shock). How he fights is in RaikonFightTests.
     /// </summary>
@@ -32,6 +32,45 @@ namespace Kage.Tests
         static int F(double s) => Mathf.RoundToInt((float)(s * 60.0));
 
         // ---------------------------------------------------------------- character
+
+        [Test]
+        public void RaikonIsInTheCatalogWithHisJsBuildScaleAndTheTachi()
+        {
+            var def = CharacterCatalog.Get(Id);
+            Assert.IsNotNull(def);
+            Assert.AreEqual("raikon", def.partSet);
+            Assert.AreEqual(1.24f, def.bodyScale, 1e-4f);
+            Assert.AreEqual(WeaponFamilies.Tachi, def.family);
+            Assert.AreEqual(RaikonPartSet.PaintedBladeLength, def.bladeLength, "his original reach (SAN-107)");
+        }
+
+        [Test]
+        public void ArtNeverMovesAGameplayJoint()
+        {
+            var kage = KageModel.Build(KageModel.Look.Kage);
+            var def = Def();
+            var r = CharacterCatalog.PartSet(def.partSet).Build(def);
+            Assert.AreEqual(B.HandF, r.parent[(int)B.Sword], "the sword bone hangs from the hand");
+            for (int i = 0; i < (int)B.COUNT; i++)
+            {
+                Assert.AreEqual(kage.pivot[i], r.pivot[i], ((B)i) + " pivot");
+                Assert.AreEqual(kage.parent[i], r.parent[i], ((B)i) + " parent");
+            }
+            Assert.AreEqual(kage.hurt.Count, r.hurt.Count);
+            for (int i = 0; i < kage.hurt.Count; i++)
+            {
+                Assert.AreEqual(kage.hurt[i].bone, r.hurt[i].bone);
+                Assert.AreEqual(kage.hurt[i].local, r.hurt[i].local);
+                Assert.AreEqual(kage.hurt[i].radius, r.hurt[i].radius);
+            }
+            Assert.AreEqual(kage.fistLocal, r.fistLocal);
+            Assert.AreEqual(kage.footTipLocal, r.footTipLocal);
+            Assert.AreEqual(kage.heelLocal, r.heelLocal);
+            Assert.AreEqual(kage.hiltLocal, r.hiltLocal);
+            Assert.AreEqual(kage.bladeBindAngle, r.bladeBindAngle);
+            Assert.AreEqual(kage.bladeBaseLocal, r.bladeBaseLocal);
+            Assert.AreEqual(kage.bladeTipLocal, r.bladeTipLocal);
+        }
 
         [Test]
         public void Raikon_has_his_JS_stats()
@@ -320,12 +359,12 @@ namespace Kage.Tests
         // ---------------------------------------------------------------- the blade override
 
         [Test]
-        public void His_hit_line_is_his_painted_blade_not_the_tachi_familys_1_5_m()
+        public void His_hit_line_keeps_its_original_length()
         {
             var d = Def();
             Assert.Greater(d.bladeLength, 0f, "a per-character blade length overrides the family's");
             Assert.AreEqual(RaikonPartSet.PaintedBladeLength, d.bladeLength, 1e-5f);
-            Assert.AreEqual(0.875f, d.bladeLength, 0.01f, "his painted blade, guard to tip, in Sword-bone units");
+            Assert.AreEqual(0.875f, d.bladeLength, 0.01f, "his original reach, guard to tip, in Sword-bone units");
             Assert.Less(d.bladeLength, TachiMoves.BladeLength * 0.7f, "far shorter than the family's blade");
             Assert.AreEqual(0f, CharacterCatalog.Get("order_footman").bladeLength, "every other character keeps its family's blade");
         }

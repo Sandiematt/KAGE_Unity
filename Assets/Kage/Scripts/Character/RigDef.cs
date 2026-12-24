@@ -20,7 +20,7 @@ namespace Kage
     public enum PartRole { Body, Trim, TrimDeep, Metal, Eye, Hair, Boot, Detail }
     public enum SoftKind { None, Hair, Coat, Chain, Flow }
 
-    /// <summary>How a <see cref="SoftKind.Chain"/> part moves (<see cref="SoftChains"/>): Raikon's cape, ponytail, tassels and fur (SAN-71).</summary>
+    /// <summary>How a <see cref="SoftKind.Chain"/> part moves (<see cref="SoftChains"/>) under gravity, motion and wind.</summary>
     public struct ChainFeel
     {
         public float stiffRoot, stiffTip;   // pull back to the drawn shape per substep, at the root and at the tip (0..1)

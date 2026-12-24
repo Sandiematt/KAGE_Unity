@@ -15,7 +15,7 @@ Automatic fights and pictures can't show them. Tick them off as you play.
 - [ ] Pause in the middle of an attack, then go on. Retry a fight. Leave to the map and pick another stage. Does everyone still look right?
 - [ ] After each of the four sub-bosses: does he sink onto his knee and talk?
 - [ ] After a win: does Kage put his sword away and stand still? That is new.
-- [ ] Does Raikon, drawn the old way, fit beside the new Kage?
+- [ ] Can you follow Raikon's glowing tachi through the storm, even when he changes stance?
 
 ## Opening it
 
@@ -30,12 +30,12 @@ Automatic fights and pictures can't show them. Tick them off as you play.
 
 - **Kage** is the Prototype's Kage. His cuts leave ink strokes, and his hits and parries show ink. His damage, speed and move timing are the same as before.
 - **The rage arts are gone.** Down + Special (S + I) always throws a kunai. A full Rage bar does nothing by itself; Rage still pays for the Special and the Iai Counter.
-- **Every foe except Raikon** has a new look and new attacks of his own. His blow should land where you see the weapon.
+- **Every Act I foe** has a new look. The regular foes and sub-bosses also have new attacks. His blow should land where you see the weapon.
 - **The four sub-bosses move as smoothly as Kage** in every animation, 45 drawings a second. On the "Prepare for battle" screen they stand and breathe.
 - **The four sub-bosses have no special effects.** Dangerous ground shows a plain red mark, and their projectiles are plain discs. New effects come later.
-- **Menus, portraits and the Armory** still show the old drawings. Armour and hairstyles still work, but don't show on the new Kage.
+- **Raikon's portraits** show his new design. The Armory still shows Kage in his gear. Armour and hairstyles still work, but don't show on the new Kage.
 - **When Kage wins** he flicks his blade clean, slides it into the scabbard and stands still. It is an animation he already had. With empty hands he raises his fists once and lets them sink.
-- **Raikon and everyone who belongs to Act II** are as they were. Act I's foes look new on Act II's roads too.
+- **Act II's own fighters** are as they were. Act I's foes look new on Act II's roads too.
 
 Two things you may notice on the roads. The **Shieldbearer** waits a lot: if you stand still, he can hold his shield up for ten seconds. He did that in the old game too, but he now attacks a waiting Kage less often. The **Chainthrower** likes his distance: walk at him and he steps back while he fights, sometimes as far as the wall. You should still be able to catch him.
 
@@ -111,8 +111,8 @@ Questions to keep in mind: does a hit ever feel unfair, because the weapon didn'
 **Swapped:** his guard is an axe guard, because the planned one was a crouch and looked like his brace.
 
 ### Raikon, The Gate Bridge
-**New:** nothing about him. He is drawn the old way, beside the new Kage.
-**Look at:** do the two styles fit in one picture? Without a rage art he takes longer to beat if you used to save a full bar for him.
+**New:** Raikon and his lightning tachi are drawn from sprites at 45 drawings a second. His moves, timing and reach stay the same.
+**Look at:** does the lightning follow his blade through a cut? Does his portrait match the fighter you meet on the bridge? Without a rage art he takes longer to beat if you used to save a full bar for him.
 
 ## Later, in Act II
 
@@ -152,7 +152,7 @@ Six kinds of scripted player, from someone who presses one button to someone who
 This is with the gear Kage has by then. A road counts every wave on it, so no script finishes one on a single health bar, in the old game or now.
 
 - **Sub-bosses** now get harder in their order in the story. In the old game Garan was by far the hardest of the four and Shiden one of the easiest. Hisame and Shiden are close with the gear you have by then; with your starting gear Shiden is much the harder one.
-- **Raikon** is unchanged and still the hardest fight by far. He takes more out of you only because the rage art is gone, and only if you used to save a full bar for it.
+- **Raikon's fight** is unchanged and still the hardest by far. He takes more out of you only because the rage art is gone, and only if you used to save a full bar for it.
 - **Roads** get harder one after the other. Roads 2 and 3 are close. Part of the rise on roads 3 and 4 is the missing rage art, which did a quarter to a third of Kage's damage there.
 - **Single foes, with your starting gear:** the Shieldbearer takes about twice as much health as in the old game. The Ironclad and the Husk take a little less, the Footman, the Runner, the Flicker and the Chainthrower clearly less.
 - **One button:** pressing only the sword button still beats most road foes. Garan, Hisame and the Ironclad notice it and answer, but it can still beat them. Is that all right?

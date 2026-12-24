@@ -10,7 +10,7 @@ namespace Kage
     /// The speakers' portraits in the dialogue box (SAN-135, GLOSSARY: story scene). A <see cref="PortraitKind.Rig"/> portrait is a
     /// head-and-shoulders render of the speaker's in-game character: the same rig the fights build (<see cref="FightBuilder.Spawn"/>, so Kage
     /// wears his loadout), stood in its reference pose in a studio far off every stage, drawn once by a small camera into a transparent
-    /// texture and put away. Any character can have one. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's painted card);
+    /// texture and put away. Any character can have one. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's boss card);
     /// a <see cref="PortraitKind.Machine"/> portrait has no picture yet, only its waveform colour (the recordings, a later ticket).
     /// Render on the main thread outside a camera's render (an Update), as <see cref="HudPortrait"/> does.
     /// </summary>

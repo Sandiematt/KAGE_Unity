@@ -31,7 +31,7 @@ Rejected:
 
 - **Hit shapes read from the sheets.** Every combat system and test reads the skeleton, and a character would hit differently depending on how it is drawn.
 - **An overlay for a blade of another design.** His fist, his body and his scarf cover parts of the sword in most drawings, and the sheets have no depth to hide it by. One set at a time is in memory, so a set for each blade costs disk and not memory.
-- **Removing the old part sets.** They carry the skeleton and still draw menus and portraits.
+- **Removing the old part sets.** They carry the skeleton and still draw menus and portraits. Raikon keeps only the skeleton.
 
 ## Consequences
 
@@ -39,4 +39,4 @@ Rejected:
 - A redesigned foe's moves are measured from its drawings, so its hit windows change. A foe may have its own move set instead of its weapon family's (ADR-0006). The shared families were first left as they were, because Kage's other weapons and Act II's characters use them. Amended 2026-12-23: Kage's weapons are those families, so the twin, spear, cleaver and tachi families are now measured from Kage's drawings too. Raikon, Tsugumi, Utsushi, the Hollow Ward and the Hollow Mimic take the new timing with them.
 - Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai.
 - A character's sheets take tens of megabytes of graphics memory, so they load per stage. Raikon's come in with the Gate Bridge.
-- Raikon's part set stays for now, hidden: it carries the skeleton and draws his face in the HUD's medal. SAN-198 removes it once everything it draws has a replacement.
+- Raikon's part set builds only the gameplay skeleton (SAN-209). His HUD medal frames the eyes in Idle. The boss bar, campaign map and dialogue share his rendered card.
