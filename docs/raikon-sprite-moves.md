@@ -4,7 +4,7 @@ The animation plan for Raikon as a sprite fighter ([SAN-201](https://linear.app/
 
 - **Filmstrips of the takes:** `Screenshots/review/raikon-sprites/takes/<take>.png`, one for each, with frame numbers.
 - **Ready clip tables:** `D:/raikon-render/03/tables/raikon_samurai.py` (phase 1), `raikon_storm.py` (phase 2), `raikon_ascendant.py` (phase 3 and the shifts), `raikon_tachi.py` (ordinary attacks and the throw). They load as they are, `contract.problems` finds nothing in them, and together they name every attack of `raikon_reach.json` once. The animators copy them to `Tools/kage_combat/characters/` and go on from there.
-- **Reach:** every hit window is drawn within 0.45 m of its hit point. The widest are `tachi.airKick` (0.41), `pommelKick`'s kick (0.39), `kabutoWari.rise` (0.39), `heavensVerdict` (0.37), `risingCut` (0.37) and `tachi.lowPommel` (0.36). A minus sign means the drawing reaches further than the blow.
+- **Reach:** every hit window is drawn within 0.45 m of its hit point. The widest are `tachi.airKick` (0.41), `pommelKick`'s kick (0.39), `kabutoWari.rise` (0.39), `heavensVerdict` (0.40), `risingCut` (0.37) and `tachi.lowPommel` (0.36). A minus sign means the drawing reaches further than the blow.
 
 The drafts show the exposures only. Of the drawings between them, only those of `crimsonFlash` were looked at.
 
@@ -16,7 +16,7 @@ The drafts show the exposures only. Of the drawings between them, only those of 
 - **How the game times a clip.** The exposures before the strike share the frames before the hit window. Each window shows its strike and the exposure after it. What is left shares the recovery. Three things follow:
   - A move without a hit window plays its exposures evenly over its length: `ironGuard`, `arcAnchor`, `arcAnchor.recall`, `thunderProcession`, `stormKindling`, `ascension`. Their strike in the table is only there because the contract asks for one.
   - What happens after the last window lies in the recovery and is placed by hand: `galeSever`'s low crescent (f38), `raijinCoil`'s plant (f42), `zenithGuillotine`'s discharge (f52). Adding or taking away an exposure there moves it.
-  - Strikes listed after the last window's own all play inside that window. The long ones use it: `crimsonFlash`, `tempestWheel`'s sweep, `blinkFlurry`, `heavensVerdict`, `finalOverload`.
+  - Strikes listed after the last window's own all play inside that window. `crimsonFlash` and `tempestWheel`'s sweep use it. In phase 3 one strike fills the window, however long it is: two exposures are drawn 45 times a second as well, and take less memory than four.
 - **Wind:** phase 1 clips `calm`, phase 2 `gust`, phase 3, Ascension and the Overload `gale`. Storm Kindling goes from calm to gust. The ordinary attacks are played in every phase and are drawn calm.
 
 ## The 37 takes
@@ -89,10 +89,10 @@ At least fourteen of the takes are the same motion as one in `D:/SETUP's/kage_2`
 | `kesaGiri` | its own | Great Sword Slash f8 to 23 → Great Sword Casting f20 to 36 → Great Sword Slash(1) f29 to 44 | 23 | 5 to 6 (f21 to 25, Blade); 9 to 10 (f35 to 39, Blade); 16 to 17 (f63 to 67, Blade) | -0.07, -0.11, +0.04 |
 | `kesaGiri.storm` | `kesaGiri` | the same drawings |  | 5 to 6 (f21 to 25, Blade); 9 to 10 (f35 to 39, Blade); 16 to 17 (f63 to 67, Blade) | -0.07, -0.11, +0.04 |
 | `pommelKick` | its own | Punching(1) f1 to 13 → Sword And Shield Kick f12 to 36 | 14 | 3 to 4 (f11 to 15, Hilt); 7 to 8 (f24 to 29, FootN) | -0.13, -0.39 |
-| `crimsonFlash` | its own | Great Sword Slash f40 to 58 → Great Sword Slash f1 | 16 | 7 to 10 (f34 to 45, Blade) | +0.27 |
-| `crimsonFlash.storm` | `crimsonFlash` | the same drawings |  | 7 to 10 (f34 to 45, Blade) | +0.27 |
-| `thunderSwing` | `crimsonFlash` | the same drawings |  | 7 to 10 (f37 to 41, Blade) | +0.10 |
-| `lowSweep` | its own | Great Sword Slash(4) f6 to 32 | 11 | 6 to 7 (f23 to 27, Blade) | +0.25 |
+| `crimsonFlash` | its own | Great Sword Slash f40 to 58 → Great Sword Slash f1 | 17 | 8 to 11 (f34 to 45, Blade) | +0.27 |
+| `crimsonFlash.storm` | `crimsonFlash` | the same drawings |  | 8 to 11 (f34 to 45, Blade) | +0.27 |
+| `thunderSwing` | `crimsonFlash` | the same drawings |  | 8 to 11 (f37 to 41, Blade) | +0.10 |
+| `lowSweep` | its own | Great Sword Slash(4) f6 to 32 | 13 | 6 to 7 (f23 to 27, Blade) | +0.25 |
 | `tachi.sweep` | `lowSweep` | the same drawings |  | 6 to 7 (f16 to 23, Blade) | +0.10 |
 | `risingCut` | its own | Great Sword Slash(4) f20 → Great Sword Slash(2) f20 to 53 | 9 | 2 to 3 (f5 to 10, Blade) | +0.37 |
 | `ironGuard` | its own | kage_2 great sword idle f1 → Great Sword Blocking f3 to 27 → kage_2 great sword idle f12 | 14 | no hit window | – |
@@ -100,8 +100,8 @@ At least fourteen of the takes are the same motion as one in `D:/SETUP's/kage_2`
 | `redlineCounterShort` | `ironGuard` | the same drawings |  | no hit window | – |
 | `ironGuardSlash` | its own | Great Sword Blocking f13 → Great Sword Slash(3) f17 to 36 | 8 | 2 to 3 (f5 to 9, Blade) | -0.03 |
 | `redlinePunish` | `ironGuardSlash` | the same drawings |  | 2 to 3 (f6 to 18, Blade) | -0.03 |
-| `sheatheCross` | its own | Dodging Back f14 to 47 → Great Sword Slash(2) f25 to 26 → Great Sword Slash(3) f16 to 36 | 17 | 6 to 7 (f24 to 27, Blade); 10 to 11 (f35 to 38, Blade) | +0.10, +0.12 |
-| `sheatheCross.storm` | `sheatheCross` | the same drawings |  | 6 to 7 (f24 to 27, Blade); 10 to 11 (f35 to 38, Blade) | +0.10, +0.12 |
+| `sheatheCross` | its own | Dodging Back f14 to 47 → Great Sword Slash(2) f25 to 26 → Great Sword Slash(3) f16 to 36 | 18 | 7 to 8 (f24 to 27, Blade); 11 to 12 (f35 to 38, Blade) | +0.10, +0.12 |
+| `sheatheCross.storm` | `sheatheCross` | the same drawings |  | 7 to 8 (f24 to 27, Blade); 11 to 12 (f35 to 38, Blade) | +0.10, +0.12 |
 | `tsubaPress` | its own | Great Sword Attack f2 to 35 | 10 | 4 to 5 (f15 to 18, Hilt) | -0.10 |
 | `tsubaPress.storm` | `tsubaPress` | the same drawings |  | 4 to 5 (f15 to 18, Hilt) | -0.10 |
 | `overheadCleave` | its own | Great Sword Slash(1) f7 to 50 | 17 | 8 to 9 (f30 to 34, Blade) | -0.06 |
@@ -134,19 +134,19 @@ At least fourteen of the takes are the same motion as one in `D:/SETUP's/kage_2`
 
 | Move | Clip | Takes and frames, 30 a second | Exposures | The blow is on exposures | Reach gap, m |
 | --- | --- | --- | --- | --- | --- |
-| `blinkFlurry` | its own | Great Sword Slash(4) f6 to 20 | 12 | 8 to 11 (f34 to 43, Blade) | +0.08 |
-| `blinkFlurry2` | its own | Great Sword Slash(2) f20 to 26 | 6 | 1 to 4 (f4 to 13, Blade) | +0.12 |
-| `blinkFlurry3` | its own | Flying Knee Punch Combo f17 to 49 → Great Sword Slide Attack f33 to 35 → Great Sword Slash f1 | 21 | 6 to 7 (f20 to 26, Blade) | +0.32 |
-| `heavensVerdict` | its own | Great Sword Casting f8 to 46 → Flying Shoulder Throw f14 to 31 → Great Sword Casting f18 to 68 → Great Sword Slash f1 | 30 | 17 to 20 (f76 to 86, FootN) | -0.37 |
-| `ascendantRush` | its own | Elbow Punching f5 to 21 → Mma Kick(3) f15 to 21 → Mma Kick(1) f14 to 22 → Great Sword Slash(2) f19 to 24.5 → Great Sword Jump Attack f27 to 37 → Great Sword Slash f1 | 25 | 4 to 5 (f21 to 24, Fist); 7 to 8 (f30 to 33, FootN); 10 to 11 (f39 to 43, FootN); 13 to 14 (f48 to 56, Blade); 17 to 18 (f62 to 67, Blade) | +0.14, -0.31, +0.01, +0.28, -0.02 |
-| `afterimageFeint` | its own | Punch To Elbow Combo f14 to 58 | 11 | 5 to 6 (f22 to 26, Blade) | -0.01 |
-| `tempestCage` | its own | Great Sword Power Up f3 to 14 → Great Sword Slide Attack f22 to 42 → Great Sword Slash f1 | 19 | 9 to 10 (f44 to 50, Blade); 12 to 13 (f58 to 64, Blade) | +0.18, +0.18 |
-| `zenithGuillotine` | its own | Punch To Elbow Combo f8 to 14 → Great Sword Jump Attack f21 to 28 → Great Sword Casting f69 to 131 | 16 | 8 to 9 (f37 to 41, Blade) | -0.21 |
-| `mirageSeverance` | its own | Dodging f10 to 22 → Punching f12 to 29 | 14 | 7 to 8 (f36 to 39, Blade) | +0.02 |
-| `thunderProcession` | its own | Great Sword Casting f8 to 34 → Great Sword Slash f24 to 26 → kage_2 great sword idle f4 | 24 | no hit window | – |
+| `blinkFlurry` | its own | kage_2 standing idle f1 to 5 → Great Sword Slash(4) f17 to 20 | 10 | 8 to 9 (f34 to 43, Blade) | -0.14 |
+| `blinkFlurry2` | its own | Great Sword Slash(2) f20 to 26 | 4 | 1 to 2 (f4 to 13, Blade) | +0.04 |
+| `blinkFlurry3` | its own | Flying Knee Punch Combo f17 to 49 → Great Sword Slide Attack f33 to 35 → kage_2 standing idle f1 | 22 | 6 to 7 (f20 to 26, Blade) | +0.06 |
+| `heavensVerdict` | its own | Great Sword Casting f8 to 40 → Flying Shoulder Throw f12 to 31 → Great Sword Casting f18 to 133 | 31 | 20 to 21 (f76 to 86, FootN) | -0.41 |
+| `ascendantRush` | its own | Elbow Punching f5 to 21 → kage_2 standing idle f3 to 6 → Great Sword Slash(2) f19 to 24.5 → Great Sword Jump Attack f27 to 37 | 29 | 4 to 5 (f21 to 24, Fist); 7 to 8 (f30 to 33, FootN); 10 to 11 (f39 to 43, FootN); 13 to 14 (f48 to 56, Blade); 17 to 18 (f62 to 67, Blade) | +0.02, -0.05, -0.23, +0.15, -0.21 |
+| `afterimageFeint` | its own | Punch To Elbow Combo f20 to 58 → kage_2 standing idle f1 | 11 | 5 to 6 (f22 to 26, Blade) | -0.12 |
+| `tempestCage` | its own | Great Sword Power Up f3 to 14 → Great Sword Slide Attack f22 to 30 → kage_2 standing idle f4 → Punching f14 to 18 → kage_2 standing idle f1 | 26 | 9 to 10 (f44 to 50, Blade); 13 to 14 (f58 to 64, Blade) | -0.21, -0.24 |
+| `zenithGuillotine` | its own | kage_2 standing idle → Great Sword Jump Attack f24 → kage_2 standing idle | 26 | 9 to 10 (f37 to 41, Blade) | -0.02 |
+| `mirageSeverance` | its own | kage_2 standing idle f1 to 4 → Punching f12 to 20 → kage_2 standing idle f1 | 19 | 10 to 11 (f36 to 39, Blade) | -0.13 |
+| `thunderProcession` | its own | Great Sword Casting f8 to 34 → Punching f13 to 17 → kage_2 standing idle f1 | 26 | no hit window | – |
 | `stormKindling` | its own | Great Sword Power Up f4 to 98 | 20 | no hit window | – |
-| `ascension` | its own | Great Sword Casting f60 to 80 → Great Sword Power Up f56 to 98 | 19 | no hit window | – |
-| `finalOverload` | its own | Great Sword Casting f8 to 76 → Great Sword Slash f44 to 58 → Great Sword Casting f76 to 133 | 49 | 11 to 12 (f48 to 51, Blade); 26 to 29 (f111 to 124, Blade) | -0.22, +0.26 |
+| `ascension` | its own | kage_2 standing idle f1 → Great Sword Casting f64 to 76 → Great Sword Power Up f56 to 98 | 22 | no hit window | – |
+| `finalOverload` | its own | Great Sword Casting f8 to 76 → kage_2 standing idle f3 to 8 → Great Sword Slash f54 to 58 → Great Sword Casting f64 to 133 | 57 | 14 to 15 (f48 to 51, Blade); 32 to 33 (f111 to 124, Blade) | -0.22, -0.29 |
 
 ### Ordinary attacks and the throw (`raikon_tachi.py`)
 
@@ -229,19 +229,19 @@ All the red eye flashes (`Eye`) fall on drawings where the eye is in sight. All 
 
 #### `crimsonFlash` (also `crimsonFlash.storm`, `thunderSwing`)
 
-- **Sword:** In the scabbard from exposure 2 to 6, left hand on its mouth, right hand on the hilt. Drawn from 7.
-- **Windup:** The blade goes up and over and home into the scabbard [0-1]. A wide, very low crouch, hips and chest 46 to 54 degrees to the camera, face in profile so that both eye flashes show [2-6].
-- **Strike:** The sword is out in one drawing, level, at the end of a long lunge with the back foot off its heel [7-10]. The blade only rises from 0 to 14 degrees while he flies across the stage, so the picture holds as a line.
-- **Recovery:** Stays low with the blade ahead [11-12], then draws his feet together and straightens.
-- **Effects:** Eye f4 [0], f22 [4] → eyes; Ghost f33 to 45 [6 to 10] → the whole drawing; IaiSlice f45 [10] → chest, back along the dash.
-- **Effects of `crimsonFlash.storm` besides:** TrailArcMark f45 [10] → the floor, where the move lays it; TrailArcStrike f60 [12] → the floor, where the move lays it.
+- **Sword:** In the scabbard from exposure 3 to 7, left hand on its mouth, right hand on the hilt. Drawn from 8.
+- **Windup:** The blade goes up and over and home into the scabbard [0-2]. A wide, very low crouch, hips and chest 46 to 54 degrees to the camera, face in profile so that both eye flashes show [3-7].
+- **Strike:** The sword is out in one drawing, level, at the end of a long lunge with the back foot off its heel [8-11]. The blade only rises from 0 to 14 degrees while he flies across the stage, so the picture holds as a line.
+- **Recovery:** Stays low with the blade ahead [12-13], then draws his feet together and straightens.
+- **Effects:** Eye f4 [1], f22 [5] → eyes; Ghost f33 to 45 [7 to 11] → the whole drawing; IaiSlice f45 [11] → chest, back along the dash.
+- **Effects of `crimsonFlash.storm` besides:** TrailArcMark f45 [11] → the floor, where the move lays it; TrailArcStrike f60 [13] → the floor, where the move lays it.
 
 #### `lowSweep` (also `tachi.sweep`)
 
 - **Sword:** Drawn, both hands.
 - **Windup:** Drops onto one knee; the blade goes up, back and flat beside his hip, pointing behind him [1-5].
 - **Strike:** The blade turns flat past the camera at shin height until it points ahead [6-7].
-- **Recovery:** Stays on the knee, the blade rising ahead of him, then stands [8-10].
+- **Recovery:** Stays on the knee, the blade rising ahead of him, then stands [8-12].
 - **Effects:** Steel f9 [2] → blade tip; GroundSpark f24 [6] → blade tip, on the deck.
 
 #### `risingCut`
@@ -270,12 +270,12 @@ All the red eye flashes (`Eye`) fall on drawings where the eye is in sight. All 
 
 #### `sheatheCross` (also `sheatheCross.storm`)
 
-- **Sword:** Drawn, then in the scabbard from exposure 2 to 5, then drawn. Left hand on the scabbard mouth, right on the hilt while it is in.
-- **Windup:** Hops back with the front leg in the air and the sword going home [1-3], lands and coils over it [4-5].
-- **Strike:** First draw: one arm at full length, level and rising a little [6-7]. The blade whips over his head into both hands [8-9]. Second cut: down across the first [10-11].
-- **Recovery:** Stays in the lunge, then rises [12-16].
-- **Effects:** BackstepDust f2 [0] → footL, on the deck; SteelSaya f12 [3] → scabbard; SteelHand f22 [5] → handR; DrawArc f24 [6] → guard to blade tip; DrawArcReverse f35 [10] → guard to blade tip.
-- **Effects of `sheatheCross.storm` besides:** StaticCrossMark f35 [10] → fixed, 1 m ahead, 1.07 m up; StaticCrossSnap f59 [15] → fixed, 1 m ahead, 1.07 m up.
+- **Sword:** Drawn, then in the scabbard from exposure 3 to 6, then drawn. Left hand on the scabbard mouth, right on the hilt while it is in.
+- **Windup:** Hops back with the front leg in the air and the sword going home [1-3], lands and coils over it [4-6].
+- **Strike:** First draw: one arm at full length, level and rising a little [7-8]. The blade whips over his head into both hands [9-10]. Second cut: down across the first [11-12].
+- **Recovery:** Stays in the lunge, then rises [13-17].
+- **Effects:** BackstepDust f2 [0] → footL, on the deck; SteelSaya f12 [3] → scabbard; SteelHand f22 [6] → handR; DrawArc f24 [7] → guard to blade tip; DrawArcReverse f35 [11] → guard to blade tip.
+- **Effects of `sheatheCross.storm` besides:** StaticCrossMark f35 [11] → fixed, 1 m ahead, 1.07 m up; StaticCrossSnap f59 [16] → fixed, 1 m ahead, 1.07 m up.
 
 #### `tsubaPress` (also `tsubaPress.storm`)
 
@@ -421,107 +421,107 @@ All the red eye flashes (`Eye`) fall on drawings where the eye is in sight. All 
 
 #### `blinkFlurry`
 
-- **Sword:** In the scabbard from exposure 2 to 7, drawn from 8.
-- **Windup:** Down on his heels over the scabbard, face in profile for the three eye flashes [2-7].
-- **Strike:** Out and level at knee height, still on one knee, for the whole dash [8-11].
+- **Sword:** In the scabbard from exposure 3 to 7, drawn from 8, right hand.
+- **Windup:** The blade goes up and over and home [1-2]. He is down over the scabbard, face in profile, and drops lower with each flash of his eyes [3-5], [6]. Then his weight goes forward [7].
+- **Strike:** Out and level at the shins, on one knee, one arm, for the whole dash [8-9].
 - **Recovery:** None: it ends here and the second link goes on.
-- **Effects:** Eye f3 [0], f14 [3], f25 [6] → eyes; SlashMark f33 [7] → the floor, where the move lays it; Ghost f33 to 43 [7 to 11] → the whole drawing; SlashDetonate f61 [after the move] → the floor, where the move lays it.
+- **Effects:** Eye f3 [0], f14 [3], f25 [6] → eyes; SlashMark f33 [7] → the floor, where the move lays it; Ghost f33 to 43 [7 to 9] → the whole drawing; SlashDetonate f61 [after the move] → the floor, where the move lays it.
 
 #### `blinkFlurry2`
 
-- **Sword:** Drawn, both hands.
-- **Windup:** One exposure with the shoulder turned in and the blade behind [0].
-- **Strike:** The blade level at chest height at full stretch, rising from 0 to 9 degrees [1-4].
-- **Recovery:** None: the third link goes on.
-- **Effects:** Eye f0 [0] → eyes; SlashMark f3 [0] → the floor, where the move lays it; Ghost f3 to 13 [0 to 4] → the whole drawing; SlashDetonate f31 [after the move] → the floor, where the move lays it.
+- **Sword:** Drawn, right hand.
+- **Windup:** The mirror of how the first link ends, for he has turned round: on the back foot, the blade level behind him [0].
+- **Strike:** The blade level at chest height at full stretch, rising from 0 to 9 degrees, the other arm flung back [1-2].
+- **Recovery:** None: he sinks for the leap [3] and the third link goes on.
+- **Effects:** Eye f0 [0] → eyes; SlashMark f3 [0] → the floor, where the move lays it; Ghost f3 to 13 [0 to 2] → the whole drawing; SlashDetonate f31 [after the move] → the floor, where the move lays it.
 
 #### `blinkFlurry3`
 
-- **Sword:** Drawn, both hands.
-- **Windup:** Springs with both arms going up [0-1]; in the air the blade stands back over his head and one knee is drawn up [2-5].
+- **Sword:** Drawn, right hand on the way up, then both.
+- **Windup:** Out of the crouch with the blade behind him [0], off both feet [1]; in the air he folds back, the blade behind his head and one knee drawn up [2-4], and tips over [5].
 - **Strike:** Falls behind the blade, straight down ahead of him [6-7].
-- **Recovery:** The sword stands stuck in the deck and he kneels on it from exposure 8 to 18 (to f83), then pulls it out.
+- **Recovery:** The sword is stuck. He is pressed down over it [8], gasps [9], hangs on it on one knee and breathes from exposure 10 to 18 (to f80), tears at it [19] and has it out [20].
 - **Effects:** Eye f0 [0] → eyes; Ghost f6 to 22 [1 to 6] → the whole drawing; Steel f10 [3] → blade tip; SparkLineMark f24 [7] → the floor, where the move lays it; Slam f24 [7] → blade tip, on the deck; SparkLineStrike f42 [11] → the floor, where the move lays it.
 
 #### `heavensVerdict`
 
-- **Sword:** Drawn. Both hands to the sky, right hand in the kick.
-- **Windup:** The blade to the sky at arm's length, held from exposure 2 to 12 while two bolts fall. A running stride [14], the spring [15-16].
-- **Strike:** A flying front kick with the left leg out, the sword trailing level behind [17-20].
-- **Recovery:** Lands [21], raises the blade again [22-24] and brings it down on one knee with the third bolt at f103 [25-27].
-- **Effects:** BoltMark f2 [0], f36 [8], f70 [15] → the floor under its mark; Aura f2 to 58 [0 to 13], f92 to 100 [22 to 24] → chest; SkyBolt f35 [7], f69 [15], f103 [24] → the floor under its mark; SteelFoot f68 [15] → footL.
+- **Sword:** Drawn, right hand; both hands for the third bolt.
+- **Windup:** Three calls. He dips [1], throws the blade to the sky, the open left hand on his man [2-8], and tears blade and fist down as the first bolt falls [9-10]. Up again [11-15]. Out of the second call he runs [16-17] and springs off the near foot [18-19].
+- **Strike:** Foot first out of the air: the left leg out and down, the other trailing, the sword behind him [20-21].
+- **Recovery:** Lands deep [22]. Both hands to the sky [23-25], and he brings the third bolt (f103) to the deck himself, on one knee [26-28].
+- **Effects:** BoltMark f2 [0], f36 [9], f70 [18] → the floor under its mark; Aura f2 to 58 [0 to 15], f92 to 100 [23 to 25] → chest; SkyBolt f35 [9], f69 [18], f103 [25] → the floor under its mark; SteelFoot f68 [18] → footL.
 
 #### `ascendantRush`
 
-- **Sword:** Drawn. Right hand to exposure 11, both from 12.
-- **Windup:** Sinks into his stance with the blade back [1-3].
-- **Strike:** Right elbow at chest height [4-5]; right low kick [7-8]; the same leg almost straight up [10-11]; in the air one level cut at full stretch [13-14]; the blade over his head [15-16] and down to the deck [17-18].
-- **Recovery:** Stands over the blade, then lifts it [19-24].
+- **Sword:** Drawn. Right hand to exposure 14, both from 15.
+- **Windup:** Draws his weight onto the back foot, the blade trailing, the elbow behind him [1-3].
+- **Strike:** Right elbow at chest height on a long step, the sword folded back over his shoulder [4-5]; right heel at the shin [7-8]; the knee [9] and the same foot up to the chest and chin of his man [10-11]; in the air one level cut at full stretch, one arm [13-14]; the blade over his head, folded back [15-16], and down to the deck with his whole back [17-18].
+- **Recovery:** Bowed over the blade, breathing [19-26], then up [27-28].
 - **Effects:** Steel f6 [1], f55 [14] → blade tip; SteelFoot f25 [6] → footR; FootArc f40 [10] → kneeR to footR; Wheel f48 [13], f54 [14] → chest; Slam f64 [17] → blade tip, on the deck.
 
 #### `afterimageFeint`
 
 - **Sword:** Drawn, right hand.
-- **Windup:** A long running stride with the blade going up and back [1-4].
-- **Strike:** A very long lunge with one arm out, blade 22 to 36 degrees down [5-6].
-- **Recovery:** Holds it, then draws the back foot in [7-10].
+- **Windup:** Away low and long, the blade streaming behind him [1-2]. Skids round on the back foot with the sword already up [3], and coils, the open left hand on his man [4].
+- **Strike:** A very long lunge with one arm out, blade 18 to 34 degrees down, the other arm flung back [5-6].
+- **Recovery:** Goes on into the lunge, then draws the back foot in [7-10].
 - **Effects:** Decoy f0 [0] → the whole drawing; Ghost f2 to 12 [0 to 2] → the whole drawing; Steel f16 [3] → blade tip.
 
 #### `tempestCage`
 
-- **Sword:** Drawn. Right hand up, both for the plant and the cuts.
-- **Windup:** The sword lifted point down [1-2] and driven into the deck at f15, on one knee [3-6]. The blade back for the dash [7-8].
-- **Strike:** Low on one knee, level cut to the front, rising [9-10]; back again [11]; the same cut falling [12-13].
-- **Recovery:** Comes up off the knee behind the blade [14-18].
-- **Effects:** Aura f14 [2], f42 [8] → chest; HiltSlam f16 [3] → blade tip, on the deck; CageClouds f16 [3] → the ring; Cage f30 [6] → the ring; Ghost f44 to 50 [9 to 10], f58 to 64 [12 to 13] → the whole drawing; CageSlice f50 [10], f64 [13] → the ring; CageShatter f64 [13] → the ring.
+- **Sword:** Drawn. Both hands for the plant, right hand for the first cut, both for the second.
+- **Windup:** The sword lifted point down, up on his toes [1-2], and driven into the deck with all his weight, on one knee [3-5]. He rises as the spears fall [6], draws the blade back past him [7] and coils [8].
+- **Strike:** One arm, level and rising a little [9-10]. He runs out, turns [11-12], and comes back with both hands from over the shoulder, falling [13-14].
+- **Recovery:** Stays low behind the blade, breathing [15-22], then comes up [23-25].
+- **Effects:** Aura f14 [2], f42 [8] → chest; HiltSlam f16 [3] → blade tip, on the deck; CageClouds f16 [3] → the ring; Cage f30 [6] → the ring; Ghost f44 to 50 [9 to 10], f58 to 64 [13 to 14] → the whole drawing; CageSlice f50 [10], f64 [14] → the ring; CageShatter f64 [14] → the ring.
 
 #### `zenithGuillotine`
 
 - **Sword:** Drawn, both hands.
-- **Windup:** Sinks, the blade upright [1]; springs with it over his head [2]. Gone from f14 to f33 [3-6]. At f34 he is back, arms up and the blade pointing straight down [7].
-- **Strike:** Lands on one knee with the blade through to the deck [8-9].
-- **Recovery:** Bent over it through the discharge at f52 [10-12], then up [13-15].
-- **Effects:** Eye f4 [0] → eyes; ZenithColumn f14 [3] → the whole drawing; ZenithRing f14 [3] → Kage; EyeCloud f24 [5] → the cloud over the ring; Meteor f34 [7] → from the cloud to blade tip; Slam f38 [8] → blade tip, on the deck; Aura f40 [9], f46 [10] → chest; ThunderWave f52 [11], f52 [11] → from blade tip, then the wave itself; Discharge f52 [11] → footR, footL, on the deck.
+- **Windup:** Sinks with the blade upright before his eyes [1] and goes straight up after it, a single line [2]. Gone from f14 to f33 [3-7]. At f34 he is back, bent over the sword, the point straight down under him and his legs trailing [8].
+- **Strike:** Lands on one knee with the blade through to the deck [9-10].
+- **Recovery:** Bent double over it [11-12] until the discharge at f52 throws his chest up [13]. Hangs on the sword and breathes [14-22], then up [23-25].
+- **Effects:** Eye f4 [1] → eyes; ZenithColumn f14 [3] → the whole drawing; ZenithRing f14 [3] → Kage; EyeCloud f24 [5] → the cloud over the ring; Meteor f34 [8] → from the cloud to blade tip; Slam f38 [9] → blade tip, on the deck; Aura f40 [10], f46 [12] → chest; ThunderWave f52 [14], f52 [14] → from blade tip, then the wave itself; Discharge f52 [14] → footR, footL, on the deck.
 
 #### `mirageSeverance`
 
-- **Sword:** Drawn, right hand, held flat behind him.
-- **Windup:** A deep, still crouch with the blade level behind [2-6]; the split at f16 is a copy of this drawing.
-- **Strike:** One long one-armed cut across, blade 14 to 32 degrees down, on a deep lunge [7-8].
-- **Recovery:** Holds it, then stands [9-13].
-- **Effects:** Eye f10 [2], f20 [3] → eyes; MirageSplit f16 [3] → the whole drawing; Ghost f26 to 34 [5 to 6] → the whole drawing; MirageMark f36 [7] → fixed, .9 m ahead; MirageBurst f51 [10] → fixed, .9 m ahead.
+- **Sword:** Drawn, right hand.
+- **Windup:** Draws himself up [1] and stands upright and quite still, the sword hanging behind him, both eyes on his man [2-7]; the split at f16 is a copy of this drawing. Falls forward into the blink [8] and comes out of it coiled, the blade level behind [9].
+- **Strike:** One long one-armed cut across, blade 14 to 32 degrees down, on a deep lunge [10-11].
+- **Recovery:** Holds it, breathing [12-16], then stands [17-18].
+- **Effects:** Eye f10 [2], f20 [5] → eyes; MirageSplit f16 [4] → the whole drawing; Ghost f26 to 34 [7 to 9] → the whole drawing; MirageMark f36 [10] → fixed, .9 m ahead; MirageBurst f51 [14] → fixed, .9 m ahead.
 
 #### `thunderProcession`
 
 - **Sword:** Drawn, both hands.
-- **Windup:** The blade to the sky [2-5].
-- **Strike:** No blow of his own. At f24 he points it along the floor, blade 12 degrees down, both arms out [6], and stands like that while the bolts walk (to f70) [6-16].
-- **Recovery:** Lowers the arms and lets the blade rise [17-23].
-- **Effects:** GatherAscend f2 [0] → above him; Aura f2 to 22 [0 to 5] → chest; BoltMark f24 [5], f28 [6], f32 [7], f36 [8], f40 [9], f44 [10] → the floor under its mark; SkyBolt f48 [11], f52 [12], f56 [13], f60 [14], f64 [15], f68 [16] → the floor under its mark.
+- **Windup:** Dips [1], the blade to the sky [2-4], and arches back behind it [5].
+- **Strike:** No blow of his own. At f24 he throws it down and points it along the floor, blade 8 to 13 degrees down, both arms out, on a deep lunge [6-7], and leans on that line while the bolts walk (to f70) and until the last has gone [8-22].
+- **Recovery:** Draws his arms in and lets the blade rise [23-25].
+- **Effects:** GatherAscend f2 [0] → above him; Aura f2 to 22 [0 to 5] → chest; BoltMark f24 [6], f28 [7], f32 [8], f36 [9], f40 [10], f44 [11] → the floor under its mark; SkyBolt f48 [12], f52 [13], f56 [14], f60 [15], f64 [16], f68 [17] → the floor under its mark.
 
 #### `stormKindling`
 
-- **Sword:** Drawn; right hand, then both.
-- **Windup:** Lifts the hilt and turns the point down [1], and at f8 it stands in the deck before him with both fists on it [2].
-- **Strike:** No blow. Bent over the sword to the shockwave and the gathering cloud [2-6]; at f30 the bolt hits and he straightens, chest out [7-17]. The wind turns from calm to gust at the same time.
-- **Recovery:** Pulls the point out and swings it up [17-19].
+- **Sword:** Drawn; both hands for the plant, right hand from exposure 6.
+- **Windup:** Lifts the hilt and turns the point down [1], and at f8 it stands in the deck before him, both fists on it [2].
+- **Strike:** No blow. Bent over the sword through the shockwave [2-5]. He tears it out [6] and holds it up, and at f30 the bolt strikes the raised blade [7]. It drives him into his knees [8]; he straightens under it, chest out, and stands there [9-17]. The wind turns from calm to gust as he raises it.
+- **Recovery:** Swings the blade down past him and into his stance [18-19].
 - **Effects:** GatherKindle f6 [1] → above the planted blade; PlantShock f14 [3] → blade tip, on the deck; BladeIgnite f30 [7] → blade tip to guard; BladeArc f34 to 76 [8 to 18] → guard to blade tip.
 
 #### `ascension`
 
-- **Sword:** Drawn. Both hands on one knee, then right hand low behind, left hand open ahead.
-- **Windup:** Goes down on one knee behind the blade [1-3].
-- **Strike:** No blow. At f17 to 20 he throws his chest out, arms wide, the sword back and down, the open palm to Kage [4-5].
-- **Recovery:** Stands like that while the storm turns round him [6-15], then brings the sword over his head to the front [16-18].
-- **Effects:** GatherAscend f2 [0] → above him; Aura f2 to 18 [0 to 4], f30 to 66 [7 to 15] → chest; SpiralBurst f20 [4] → chest.
+- **Sword:** Drawn. Both hands on one knee, then right hand high behind him, the left hand open ahead and up.
+- **Windup:** Sinks [1] and curls up over the sword on one knee, smaller and smaller [2-3].
+- **Strike:** No blow. At f17 to 20 it bursts out of him: chest open, head back, both arms thrown wide [4-5].
+- **Recovery:** Stands like that while the storm turns round him [6-18], then brings the sword over his head to the front [19-21]. Gust at first, a gale from the burst.
+- **Effects:** GatherAscend f2 [0] → above him; Aura f2 to 18 [0 to 5], f30 to 66 [8 to 18] → chest; SpiralBurst f20 [5] → chest.
 
 #### `finalOverload`
 
-- **Sword:** Drawn; in the scabbard from exposure 17 to 25; drawn again from 26.
-- **Windup:** The blade to the sky while everything is pulled in [2-10].
-- **Strike:** Down on one knee with the twin waves [11-12]. Up [15-16], the sword home, the low crouch of the Crimson Flash with his face in profile [17-25]. The level thrust-cut across the arena [26-29].
-- **Recovery:** Falls to one knee and stays bent over the sword from exposure 32 to 45 (f135 to 204): the longest opening of the fight. Then up [46-48].
-- **Effects:** Dim f0 [0] → the screen; GatherOverload f0 [0] → above him; Inward f0 to 44 [0 to 10] → chest; Aura f2 to 46 [0 to 10], f84 to 106 [20 to 25] → chest; ThunderWave f48 [11], f48 [11] → from blade tip, then the wave itself; Release f48 [11] → chest; Slam f48 [11] → blade tip, on the deck; BoltMark f50 [12], f66 [16] → the floor under its mark; SkyBolt f83 [19], f99 [23] → the floor under its mark; Eye f100 [23] → eyes; Ghost f110 to 124 [25 to 29] → the whole drawing; IaiSlice f124 [29] → chest, back along the dash; Finisher f124 [29] → the screen.
+- **Sword:** Drawn, right hand, both from exposure 13 to 17; in the scabbard from 21 to 31; drawn again from 32, both hands from 36.
+- **Windup:** Dips [1]. The blade to the sky, and the open left hand drags the storm in beside it [2-11]. The hand closes, and it is so much that he goes down under it [12]; then he arches back behind the blade [13].
+- **Strike:** Down on one knee with the twin waves [14-15], bowed over the sword [16-17]. Up [18-19], the sword home [20], and quite still over it, his face in profile [21-30]. Then his weight goes forward [31]. The full thrust across the arena, one line from the back foot to the point [32-33].
+- **Recovery:** Runs out [34], sways [35], and is down on one knee over the planted sword [36]: the longest opening of the fight, in two beats, first panting [37-44], then the arm gives [45] and his head sinks further [46-53], near the look of `Kneel`. Then up [54-56].
+- **Effects:** Dim f0 [0] → the screen; GatherOverload f0 [0] → above him; Inward f0 to 44 [0 to 12] → chest; Aura f2 to 46 [0 to 13], f84 to 106 [24 to 30] → chest; ThunderWave f48 [14], f48 [14] → from blade tip, then the wave itself; Release f48 [14] → chest; Slam f48 [14] → blade tip, on the deck; BoltMark f50 [15], f66 [19] → the floor under its mark; SkyBolt f83 [24], f99 [28] → the floor under its mark; Eye f100 [29] → eyes; Ghost f110 to 124 [31 to 33] → the whole drawing; IaiSlice f124 [33] → chest, back along the dash; Finisher f124 [33] → the screen.
 
 ### Ordinary attacks and the throw
 
@@ -659,8 +659,8 @@ No take shows these. The tables have them posed with `point`, `bend` and the tur
 
 | Move | What is posed by hand | Nearest take |
 | --- | --- | --- |
-| `stormKindling` | The whole hold: feet wide, both fists on the sword that stands in the deck before him, bent over it and then upright | Great Sword Power Up, which has the bowed head and the lift, but feet together and the blade up |
-| `ascension` | The burst: chest out, sword arm low behind, open left palm ahead | Casting f60 to 80 for the knee, Power Up f56 to 68 for the chest |
+| `stormKindling` | Feet wide, both fists on the sword that stands in the deck before him, bent over it; then one arm holds it up to the bolt | Great Sword Power Up, which has the bowed head and the lift, but feet together and the blade up |
+| `ascension` | The burst: chest open, the sword arm high behind him, the open left hand ahead and up | Casting f60 to 80 for the knee, Power Up f56 to 68 for the chest |
 | `raijinCoil`, `blinkFlurry3`, `tempestCage` | The sword driven upright into the deck. The hands have to be 1.2 m up, or the costume tips the blade | Great Sword Slide Attack f22 to 35, on one knee |
 | `arcAnchor` | The pull-out: one arm carries the blade in a whole circle round him. The throwing arm stays out with an open hand | Slide Attack f34 to 42 for the body, Slash f25 for the throw |
 | `staticPalm` | Both arms: the palm charging before the belt, the sword straight out behind | Punch Combo f8 to 23, a left straight |
@@ -713,9 +713,9 @@ The first three steps overlap a little. Together with all the shared clips they 
 ## To be watched
 
 - **`sheatheCross`:** the two steel glints (f12 on the scabbard's mouth, f22 on the hilt) belong to points on his far hip. He is turned 58 to 66 degrees to the camera there so that both stay in sight. Keep that turn when polishing.
-- **`zenithGuillotine`** is out of sight from f14 to f33. The drawings [3] to [6] are only there to fill the time: the game has to hide the sprite, as it hides the rig (`Fighter.Vanished`).
+- **`zenithGuillotine`** is out of sight from f14 to f33. The drawings [3] to [7] are only there to fill the time: the game has to hide the sprite, as it hides the rig (`Fighter.Vanished`).
 - **`arcAnchor`, `sheatheCross`:** the sword leaves his hand and comes back on a whole exposure, f25 for a throw at f22 and f49 for a blink at f50. The thrown sword of the effect must not show before the drawn one has gone.
 - **The deck:** the renderer lifts a blade that would go through the deck. So slams end up to 0.4 m higher than the hit point, and stuck blades stand on the deck instead of in it. An effect at the point hides it.
-- **`ascendantRush`,** third blow: the kick is drawn almost straight up, 1.5 m above the hit point, because the rig's leg goes there too. The distance ahead fits.
+- **`ascendantRush`,** third blow: the kick goes to the chest and chin of a man of Kage's height, about half a metre above the hit point. Any higher and his thigh covers his face.
 - **`pack.py` still prints about 130 checks** for the drafts. Nearly all are "eye is covered": with the sword raised, his forearm or the hilt passes his eye (`heavensVerdict`, `kesaGiri`, `kabutoWari`, `raijinArc`, `raijinCoil`), and when he leans on the stuck blade the front tassels hang before it (`kabutoWari` [10-17]). No eye flash falls on one of them. The rest are strikes that are no blow (`arcAnchor`, `ascension`) and the elbow of `ascendantRush`, which lands close to him as it should.
 - **Drawn only as exposures:** look at the in-betweens of `arcAnchor` (the circle), `sheatheCross` (sheathing) and `tempestWheel` (forward and back) first.
