@@ -73,6 +73,18 @@ namespace Kage
         /// <summary>True while the move holds the fighter out of sight (<see cref="MoveDef.vanishFrom"/>): the eye trail and the aura go with it.</summary>
         public bool Vanished => rig != null && _vanished;
         bool _vanished;
+        bool Vanishing => state == FState.Attack && move != null && move.Vanished(moveFrame) && !Kneeling;
+
+        /// <summary>
+        /// Shows the fighter again as soon as its move no longer holds it out of sight. The pose output asks each frame it draws (Fighter.StoryPose.cs),
+        /// because <see cref="AscendantTick"/> does not run once it is knocked out: it would lie, and kneel in its after-scene, unseen.
+        /// </summary>
+        void Reappear()
+        {
+            if (!_vanished || Vanishing) return;
+            _vanished = false;
+            rig.SetVisible(true);
+        }
 
         /// <summary>
         /// Puts the fighter at <paramref name="at"/> at once (a blink: Arc Anchor's arrival at the blade, Tempest Cage's chord ends, Zenith Guillotine's
@@ -100,7 +112,9 @@ namespace Kage
 
         /// <summary>
         /// Once a frame: a fighter with no weapon style (Raikon) shows its blade sheathed on a move's sheathed frames (the style's own step does it for the
-        /// rest), and the rig hides on a move's vanished frames and shows again as soon as they are over, whatever ended the move.
+        /// rest), and it hides on a move's vanished frames and shows again as soon as they are over, whatever ended the move (<see cref="Reappear"/>).
+        /// Hiding reaches a sprite fighter's drawing (<see cref="FighterRig.Tint"/>). Sheathing only moves the parts of the rig: his clips draw the sword
+        /// in his hand, in the scabbard or gone.
         /// </summary>
         void AscendantTick()
         {
@@ -113,10 +127,10 @@ namespace Kage
                 rig.SetSheathed(sheathed, sheathed && (move == RaikonAscendant.SheatheCross ||
                     move == RaikonAscendant.SheatheCrossStorm));
             }
-            bool vanish = attacking && move.Vanished(moveFrame);
-            if (vanish == _vanished) return;
-            _vanished = vanish;
-            rig.SetVisible(!vanish);
+            Reappear();
+            if (_vanished || !Vanishing) return;
+            _vanished = true;
+            rig.SetVisible(false);
         }
 
         // ---------------------------------------------------------------- hazards, throws, the pull

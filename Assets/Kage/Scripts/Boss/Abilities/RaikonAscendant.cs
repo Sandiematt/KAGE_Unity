@@ -732,7 +732,7 @@ namespace Kage
         /// <summary>
         /// Raikon's boss data: the JS name and title, and the Lightning Ascendant's phases in place of the JS three (ADR-0008 lets a boss file set its
         /// own): Pure Samurai, Storm Blade at 80 %, Lightning Ascendant at 45 % and the Final Overload at 15 % (<see cref="Phase2At"/>,
-        /// <see cref="Phase3At"/>, <see cref="OverloadAt"/>).
+        /// <see cref="Phase3At"/>, <see cref="OverloadAt"/>). From Ascension's first frame on he is drawn in the storm (<see cref="Raikon.StormStance"/>).
         /// </summary>
         public static BossDef Boss()
         {
@@ -750,12 +750,12 @@ namespace Kage
             });
             b.phases.Add(new PhaseDef
             {
-                name = "Lightning Ascendant", at = Phase3At, abilities = p3.ToArray(), enterMove = Ascension, aggressive = true,
+                name = "Lightning Ascendant", at = Phase3At, abilities = p3.ToArray(), enterMove = Ascension, aggressive = true, stance = Raikon.StormStance,
                 wind = StormGale, windRampFrames = WindRampFrames, onEnter = RaikonStorm.Enter,
             });
             b.phases.Add(new PhaseDef
             {
-                name = "Final Overload", at = OverloadAt, abilities = p3.ToArray(), enterMove = FinalOverload, aggressive = true,
+                name = "Final Overload", at = OverloadAt, abilities = p3.ToArray(), enterMove = FinalOverload, aggressive = true, stance = Raikon.StormStance,
                 wind = StormGale, onEnter = RaikonStorm.Enter,
             });
             for (int i = 0; i < b.phases.Count; i++)

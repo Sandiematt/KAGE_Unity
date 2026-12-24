@@ -5,7 +5,8 @@ namespace Kage
 {
     /// <summary>
     /// Raikon (id "raikon"), the Act I boss: his JS stats (health 640, defence 0.16, damage ×1.1, speed ×0.9, build
-    /// scale 1.24, heavy armour, no-grab) and his look, cut from the owner's painting (<see cref="RaikonPartSet"/>, SAN-71).
+    /// scale 1.24, heavy armour, no-grab). In a fight he is drawn from his sprite set, Resources/Sprites/raikon (ADR-0015, SAN-198). The part set cut from
+    /// the owner's painting (<see cref="RaikonPartSet"/>, SAN-71) stays hidden under it and still draws his face in the HUD's medal.
     /// His fight: the tachi set, mass, posture, a hit line that is his painted blade (<see cref="CharacterDef.bladeLength"/>), and the Lightning Ascendant's
     /// three phases and twenty-seven abilities (<see cref="RaikonAscendant"/>, docs/raikon-ascendant-vfx.md; the last four are the move set,
     /// RaikonAscendant.MoveSet.cs). The four SAN-107 abilities
@@ -14,6 +15,9 @@ namespace Kage
     public static class Raikon
     {
         public const string Id = "raikon";
+
+        /// <summary>The stance of his last two phases (<see cref="PhaseDef.stance"/>): he stands, walks and runs in the storm's wind ("Idle@storm").</summary>
+        public const string StormStance = "storm";
 
         public static CharacterDef Def()
         {

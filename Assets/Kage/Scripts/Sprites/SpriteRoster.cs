@@ -58,11 +58,13 @@ namespace Kage
             return false;
         }
 
-        /// <summary>Whose set draws a character: his own as a rule. Null for the characters who keep their part sets, set or no set.</summary>
+        /// <summary>
+        /// Whose set draws a character: his own as a rule. Null for those who keep their part sets, set or no set: young Kage, young Rem and Act II's own.
+        /// </summary>
         internal static string SetId(string id) => id switch
         {
             HollowTutorial.Id => HollowShade.Id,
-            Raikon.Id or YoungKage.Id or YoungRem.Id or Akari.Id or Tsugumi.Id or Sayo.Id or
+            YoungKage.Id or YoungRem.Id or Akari.Id or Tsugumi.Id or Sayo.Id or
                 Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id => null,
             _ => id,
         };

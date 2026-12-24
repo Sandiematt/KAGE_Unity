@@ -33,6 +33,7 @@ namespace Kage.Tests
         FightLoop _loop;
         Fighter _kage, _foe;
         float _x;
+        int _phase;             // the boss phase every picture begins in
 
         readonly List<Texture2D> _shots = new();
         GameObject _root;
@@ -40,7 +41,7 @@ namespace Kage.Tests
         RenderTexture _active;
 
         [SetUp]
-        public void SetUp() { _mode = Physics2D.simulationMode; _active = RenderTexture.active; }
+        public void SetUp() { _phase = 0; _mode = Physics2D.simulationMode; _active = RenderTexture.active; }
 
         [TearDown]
         public void TearDown()
@@ -108,13 +109,36 @@ namespace Kage.Tests
         [TestCaseSource(nameof(Characters))]
         public void Render(string id)
         {
-            Stage(CharacterCatalog.Get(KageCharacter.Id), CharacterCatalog.Get(id));
+            States(id, id);
+            var moves = SpriteFighterTests.MovesOf(_foe);
+            Blows(_foe, moves, id);
+            // and what lays a hazard, throws a projectile or waits
+            Sheets(_foe, moves.Where(m => m.hazard != null || m.extraHazards.Count > 0 || m.HasProjectile ||
+                m.hits.Count == 0 && _foe.Character.abilities.Any(a => _foe.AbilityMove(a) == m)).ToList(), id);
+        }
+
+        /// <summary>A boss's states in a later phase, with the stance his set has for it (&lt;id&gt;-phase3-states.png): Raikon in the storm.</summary>
+        [TestCase(Raikon.Id, 3)]
+        public void RenderPhase(string id, int phase)
+        {
+            _phase = phase - 1;
+            States(id, $"{id}-phase{phase}");
+        }
+
+        /// <summary>The sheet of what he does besides his blows: standing, walking, struck, launched, knocked out, kneeling.</summary>
+        void States(string who, string id)
+        {
+            Stage(CharacterCatalog.Get(KageCharacter.Id), CharacterCatalog.Get(who));
 
             Place(); Step(20); Take(id, "1-idle");
             Place(); _foe.input = new ScriptedInput().Add(60, fwd: 1); Step(24); Take(id, "2-walk");
             Place(); _foe.input = new ScriptedInput().Add(60, buttons: "G"); Step(40); Take(id, "3-guard");
             // a foe with no ability of his own shows the first blow of his set
-            var ability = _foe.Character.abilities.Select(_foe.AbilityMove).Concat(SpriteFighterTests.MovesOf(_foe)).First(m => m != null && m.hits.Count > 0);
+            var all = SpriteFighterTests.MovesOf(_foe);
+            // the phase's own kit first; Raikon's first four abilities are retired, and no phase enables them
+            var before = _phase > 0 ? _foe.Phases.Boss.phases[_phase - 1].abilities : new string[0];
+            var kit = _phase > 0 || who == Raikon.Id ? _foe.Phases.Boss.phases[_phase].abilities.Except(before) : _foe.Character.abilities;
+            var ability = kit.Select(_foe.AbilityMove).Concat(all).First(m => m != null && m.hits.Count > 0);
             Place(1.7f); _foe.StartMove(ability); Step(ability.hits[0].from - 8); Take(id, "4-windup");
             Step(8); Take(id, "5-strike");
             Place(); Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "6-hit");
@@ -149,12 +173,6 @@ namespace Kage.Tests
             Place(); _foe.StoryFacing = true; _foe.SetFacing(1f, true); Step(20); Take(id, "16-back-turned");
             _foe.StoryFacing = false;
             Sheet(_shots, Path.Combine(Dir(), id + "-states.png"));
-
-            var moves = SpriteFighterTests.MovesOf(_foe);
-            Blows(_foe, moves, id);
-            // and what lays a hazard, throws a projectile or waits
-            Sheets(_foe, moves.Where(m => m.hazard != null || m.extraHazards.Count > 0 || m.HasProjectile ||
-                m.hits.Count == 0 && _foe.Character.abilities.Any(a => _foe.AbilityMove(a) == m)).ToList(), id);
         }
 
         static CharacterDef With(string weapon)
@@ -237,7 +255,7 @@ namespace Kage.Tests
         }
 
         /// <summary>A foe launched, and knocked out on his feet, a picture every few frames (foe-fall-&lt;id&gt;.png).</summary>
-        [TestCase("kuroe"), TestCase("garan"), TestCase("hisame"), TestCase("shiden"), TestCase("order_ironclad"), TestCase("hollow_husk")]
+        [TestCase("kuroe"), TestCase("garan"), TestCase("hisame"), TestCase("shiden"), TestCase("raikon"), TestCase("order_ironclad"), TestCase("hollow_husk")]
         public void RenderFoeFall(string id)
         {
             Stage(With("mumei"), CharacterCatalog.Get(id));
@@ -491,6 +509,7 @@ namespace Kage.Tests
             _foe.input = new ScriptedInput();
             _kage.BeginFight();
             _foe.BeginFight();
+            if (_phase > 0) _foe.Phases.JumpTo(_phase);
         }
 
         static void Hit(Fighter from, Fighter to, HitWindow w) => to.ReceiveHit(new HitInfo
@@ -519,6 +538,7 @@ namespace Kage.Tests
 
         static void Sheet(List<Texture2D> shots, string path, int columns = Columns)
         {
+            columns = Mathf.Max(columns, (shots.Count + 29) / 30);      // a texture ends at 16384 pixels, thirty rows: Raikon has the most moves
             int rows = (shots.Count + columns - 1) / columns;
             var sheet = new Texture2D(columns * W, rows * H, TextureFormat.RGB24, false);
             for (int i = 0; i < shots.Count; i++) sheet.SetPixels(i % columns * W, (rows - 1 - i / columns) * H, W, H, shots[i].GetPixels());

@@ -56,7 +56,7 @@ namespace Kage
             if (kage != null)
             {
                 float side = Mathf.Abs(x - kage.Pos.x) < 0.05f ? -kage.facing : Mathf.Sign(x - kage.Pos.x);
-                // Raikon, his cape and his great sword spread wide, kneels a little further off (SAN-152)
+                // Raikon kneels a little further off (SAN-152): the point of his sword rests on the deck 1.1 m ahead of him
                 x = kage.Pos.x + side * (KneelDistance + (CharacterId == Raikon.Id ? 0.6f : 0f));
             }
             if (ctx != null) x = Mathf.Clamp(x, ctx.Bounds.Left + 0.4f, ctx.Bounds.Right - 0.4f);
@@ -105,10 +105,15 @@ namespace Kage
             Kneeling = false;
         }
 
-        /// <summary>Poses the rig in the story pose (blending in from where it was); true when a story pose holds the fighter.</summary>
+        /// <summary>
+        /// Poses the rig in the story pose (blending in from where it was); true when a story pose holds the fighter. Every drawn frame of every state
+        /// comes by here first, so a fighter whose vanishing move was cut short is shown again here.
+        /// </summary>
         bool StoryPoseOutput(float dt)
         {
-            if (_storyPose == null || rig == null) return false;
+            if (rig == null) return false;
+            Reappear();
+            if (_storyPose == null) return false;
             _storyT = Mathf.Min(StoryBlendSeconds, _storyT + Mathf.Max(0f, dt));
             float u = KMath.Apply(Ease.InOutQuad, StoryBlendSeconds <= 0f ? 1f : _storyT / StoryBlendSeconds);
             _storyTmp.CopyFrom(_storyPose);

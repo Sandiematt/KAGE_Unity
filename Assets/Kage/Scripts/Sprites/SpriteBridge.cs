@@ -53,8 +53,8 @@ namespace Kage
         public float X => _feet.x;
         /// <summary>World metres of a sheet unit.</summary>
         public float Scale => Body.transform.lossyScale.y;
-        /// <summary>The way the drawing faces: the fighter's own, but for one who falls from a blow from behind.</summary>
-        public float Facing => _f.rig.facing * _fall.Turn;
+        /// <summary>The way the drawing faces: the fighter's own, but for one who falls from a blow from behind. A kneel has turned him to Kage.</summary>
+        public float Facing => _f.rig.facing * (_f.Kneeling ? 1f : _fall.Turn);
 
         internal SpriteBridge(Fighter f, SpriteFighterSet set)
         {

@@ -72,11 +72,20 @@ namespace Kage.CombatLab
         public Dictionary<string, SpriteClip> Clips { get { Load(); return _clips; } }
         public SpriteManifest Library { get { Load(); return _library; } }
 
-        /// <summary>The clip that shows a game move: the one made for it, or one that names it in its list. Null when none does.</summary>
+        /// <summary>The end of the id of a move's upgrade in a later phase: "raikon.kesaGiri.storm".</summary>
+        const string Upgrade = ".storm";
+
+        /// <summary>
+        /// The clip that shows a game move: the one made for it, or one that names it in its list. An upgrade that has neither is shown by the clip of the
+        /// plain move. Null when none does.
+        /// </summary>
         public SpriteClip ForMove(string moveId)
         {
             Load();
-            return moveId != null && _moves.TryGetValue(moveId, out var clip) ? clip : null;
+            if (moveId == null) return null;
+            if (_moves.TryGetValue(moveId, out var clip)) return clip;
+            if (!moveId.EndsWith(Upgrade, StringComparison.Ordinal) || !_moves.TryGetValue(moveId[..^Upgrade.Length], out clip)) return null;
+            return _moves[moveId] = clip;       // asked for every frame
         }
 
         /// <summary>Parses the manifest and brings in every sheet now, for a set that must not be read when it is first shown.</summary>
