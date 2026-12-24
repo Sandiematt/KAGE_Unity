@@ -23,9 +23,9 @@ GUARD = .08*METRE       # 3.94
 
 # Sampled from the owner's sheet (sRGB), the blacks a step lighter so that the ink still reads on them.
 PAINT = dict(
-    seam=(4,3,4), face=(9,7,10), black=(9,7,10), white=(255,246,244), ember=(255,34,40), core=(255,150,140),
+    seam=(4,3,4), face=(9,7,10), rose=(214,140,152), black=(9,7,10), white=(255,246,244), ember=(255,34,40), core=(255,150,140),
     red=(231,14,31), redlit=(248,54,62), reddark=(150,18,32), wine=(98,10,22), flame=(228,14,30),
-    cloth=(43,34,43), clothlit=(60,49,60), clothdark=(27,20,27), plate=(38,30,38), platelit=(66,54,66), glove=(48,41,51), hat=(33,26,33), under=(16,10,14),
+    cloth=(43,34,43), clothlit=(60,49,60), clothdark=(27,20,27), plate=(38,30,38), platelit=(66,54,66), glove=(52,44,56), glovelit=(104,88,106), hat=(33,26,33), under=(16,10,14),
     cape=(43,29,40), capedark=(29,19,27), capelow=(76,17,32), lining=(38,20,30),
     hair=(222,206,212), hairlit=(238,226,230), hairshade=(176,152,164), fur=(222,205,210), furlit=(238,226,229), furshade=(180,156,167),
     rope=(222,206,210), ropeshade=(172,150,160), wrap=(222,208,211), wrapshade=(170,150,158),
@@ -36,10 +36,11 @@ PAINT = dict(
 
 IDLE = 'Pro Melee Axe Pack/standing idle'
 CLIPS = {
-    # At his full height, the tachi hanging from his right hand with its point ahead of him, the left hand loose.
-    'Idle': dict(source=IDLE, frames=breath(1,28), blade=[-46]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0, hands='right', left='loose',
-                 weapon_yaw=10, stand=dict(front=13, back=12, reach=.985, flat=True), bend=dict(Spine=-9),
-                 point=dict(RightArm=(-80,.9),RightForeArm=(-62,.9),LeftArm=(-96,.9),LeftForeArm=(-80,.9))),
+    # Kage's stance at his own height: hips and chest open to the camera, feet far apart, weight low, the tachi a rising diagonal in front of him. The far
+    # hand hangs ready ahead of him.
+    'Idle': dict(source=IDLE, frames=breath(1,28), blade=[40]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0, hands='right', left='loose',
+                 weapon_yaw=8, stand=dict(front=27, back=26, reach=.965, flat=True), bend=dict(Spine=-6),
+                 point=dict(LeftShoulder=(-55,.6),RightArm=(-124,.9),RightForeArm=(-52,.9),LeftArm=(-62,.95),LeftForeArm=(-48,.95))),
 }
 for name in TABLES:
     if Path(__file__).with_name(name+'.py').exists():
@@ -61,7 +62,8 @@ CHARACTER = dict(
     weapon=dict(model='tachi', hilt=(GUARD,0), tip=TIP, hold=(-7.5,-5.4), sling=dict(bone='Hips')),
     portrait=(.075,-.004,.002),
     paint=PAINT,
-    head=dict(face='face', offset=(0,-.9,-1.2)),
+    head=dict(face='face', offset=(0,-.3,-.2)),
     limbs=dict(boot='boot', thigh=4.7, shin=2.9, hand='fist'),
     pads=dict(Hips=8.5, Spine1=8, Spine2=9.5, Head=6.5, HeadTop_End=5, RightLeg=5, LeftLeg=5),
+    lying=dict(Spine1=9.5, Spine2=11, Head=9),     # flat on his back he lies on the fur mantle and the hat
 )
