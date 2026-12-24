@@ -36,7 +36,7 @@ from characters.raikon import GUARD, TIP
 WIND = dict(calm=.12, gust=.5, gale=1.)
 INNER, OUTER = .30, .68       # his ink, as the wardrobe counts it: thin lines inside him, one strong contour round the whole of him
 BEHIND = 90.                  # mm the contour is drawn behind him. The camera looks along X, so it shows only where nothing else of his is
-UNLIT = ('rose','ember','core','edge','vein','flame','cloud')      # one flat tone, whichever way they face
+UNLIT = ('rose','knuckle','ember','core','edge','vein','flame','cloud')      # one flat tone, whichever way they face
 
 
 def noise(k):
@@ -248,12 +248,12 @@ def grid_of(chains):
 
 # ---- head ----------------------------------------------------------------------------------------------------------
 # His profile, from the sheet's side view: how far each height of his face stands out ahead of the middle of his head, mm. The chin is 0.
-PROFILE = [(0,4.9),(.25,5.6),(.6,5.85),(1.0,5.7),(1.35,5.38),(1.62,5.58),(1.86,5.74),(2.05,5.58),(2.25,5.88),(2.5,5.88),(2.72,5.66),(3.0,6.05),(3.2,7.0),(3.45,7.42),(3.75,7.2),(4.4,6.7),
-           (5.0,6.32),(5.4,6.2),(5.75,6.5),(6.2,6.72),(7.0,6.7),(8.4,6.2),(10,4.7),(11.2,2.4)]
+PROFILE = [(0,4.0),(.25,4.75),(.6,5.12),(1.05,5.2),(1.5,5.14),(1.82,5.36),(2.1,5.66),(2.38,5.68),(2.6,5.46),(2.84,5.82),(3.12,6.0),(3.42,5.98),(3.7,6.24),(3.95,6.95),(4.2,7.42),(4.5,7.40),
+           (5.3,7.05),(6.1,6.7),(6.7,6.52),(7.2,6.62),(7.8,6.88),(8.8,6.92),(10.2,6.3),(11.8,4.7),(12.9,2.4)]
 # The plane of his cheeks behind it, half his breadth, and how far back the head goes: the jaw rises from the chin to the ear.
-CHEEK = [(0,4.3,1.0,3.4),(.25,4.8,1.6,2.7),(.6,5.0,2.05,1.9),(1.0,5.1,2.4,1.0),(1.62,5.15,2.85,-.2),(2.5,5.2,3.4,-2.0),(3.2,5.35,3.85,-3.8),(4.4,5.6,4.25,-5.0),(5.4,5.85,4.4,-5.5),
-         (6.2,6.25,4.5,-5.8),(8.4,5.9,4.5,-5.6),(10,4.5,3.7,-4.4),(11.2,2.3,1.9,-2.2)]
-RIDGE = [(0,.55),(1.0,.5),(1.62,.42),(2.6,.36),(2.95,.24),(3.2,.17),(4.4,.15),(5.2,.24),(5.75,.6),(6.4,.8),(11.2,.8)]        # how broad what stands out is: chin, lips, nose, brow, radians
+CHEEK = [(0,3.4,1.0,3.0),(.3,4.0,1.6,2.4),(.75,4.35,2.05,1.7),(1.25,4.6,2.4,.9),(2.0,4.85,2.85,-.2),(3.1,5.1,3.4,-2.0),(4.0,5.35,3.85,-3.8),(5.4,5.65,4.25,-5.0),(6.7,5.95,4.4,-5.5),
+         (7.7,6.3,4.5,-5.8),(9.9,5.95,4.5,-5.6),(11.6,4.5,3.7,-4.4),(12.9,2.3,1.9,-2.2)]
+RIDGE = [(0,.55),(1.25,.5),(2.0,.42),(3.2,.36),(3.6,.24),(3.95,.17),(5.4,.15),(6.4,.24),(7.1,.6),(7.9,.8),(12.9,.8)]        # how broad what stands out is: chin, lips, nose, brow, radians
 ANGLES = [0,.07,.15,.24,.36,.52,.72,.98,1.25,1.55,1.9,2.3,2.72,pi]
 ANGLES = ANGLES+[-a for a in ANGLES[-2:0:-1]]
 
@@ -274,8 +274,8 @@ def face():
     eyes = Solid()
     for side in (-1,1):
         for paint, lift, outline in (
-                ('ember',.05,[(.24,4.22),(.44,4.86),(.72,5.36),(1.22,6.1),(1.08,5.1),(.86,4.42),(.6,4.02),(.36,3.98)]),
-                ('white',.12,[(.33,4.3),(.5,4.74),(.75,5.12),(1.08,5.62),(.97,5.0),(.8,4.5),(.58,4.2)])):
+                ('ember',.16,[(.24,5.42),(.44,6.06),(.72,6.56),(1.22,7.3),(1.08,6.3),(.86,5.62),(.6,5.22),(.36,5.18)]),
+                ('white',.30,[(.33,5.5),(.5,5.94),(.75,6.32),(1.08,6.82),(.97,6.2),(.8,5.7),(.58,5.4)])):
             start = len(eyes.vertices)
             middle = [sum(v)/len(outline) for v in zip(*outline)]
             eyes.vertices += [skin(a*side,z,lift) for a,z in outline+[middle]]
@@ -287,12 +287,14 @@ def face():
 
 BRIM, PEAK, CROWN = 14.8, 7.0, 2.1      # the kasa: its radius, its height, and the hole at its top the hair comes through
 LEAN = radians(5)                       # its front edge hangs lower
-HAT = V((0,-2.3,9.1))                  # the middle of its rim, over his chin
+HAT = V((0,-.2,10.7))                   # the middle of its rim, over his chin: above the middle of his skull as he carries his head
+BACK = .23                              # how far the tip leans back for each mm it stands over the rim, so that it too is over the middle of his head and not ahead of it
 
 
 def cone(a, r, lift=0.):
     """A point on top of the kasa, a radians round from ahead and r mm from its axis."""
-    return radial(a)*(r+lift*.42)+Z*(.32+(PEAK-.32)*(BRIM-r)/(BRIM-CROWN)+lift*.9)
+    z = .32+(PEAK-.32)*(BRIM-r)/(BRIM-CROWN)+lift*.9
+    return radial(a)*(r+lift*.42)+Z*z+Y*(BACK*z)
 
 
 CRACKS = [      # of one bolt: [(sideways mm at the brim, how far out from the crown)], its trunk and its branches
@@ -307,7 +309,7 @@ def kasa():
     model, n = Shape(), 72
     on = lambda r: cone(0,r).z
     rim = [(CROWN,PEAK),(BRIM-1.0,on(BRIM-1.0)),(BRIM-.98,on(BRIM-1.0)+.1),(BRIM,.22),(BRIM+.02,.16),(BRIM,-.32),(BRIM-.3,-.32),(BRIM-.9,.02),(CROWN,PEAK-1.0)]
-    model.loft([[radial(tau*j/n)*r+Z*z for j in range(n)] for r,z in rim],
+    model.loft([[radial(tau*j/n)*r+Z*z+Y*(BACK*z) for j in range(n)] for r,z in rim],
                lambda i,j: ('hat','reddark','redlit','redlit','red','reddark','under','under')[i])
     def ribs(count=10):
         for k in range(count):
@@ -381,6 +383,70 @@ def boot():
     return shoe
 
 
+# ---- a gloved hand ---------------------------------------------------------------------------------------------------
+def digit(solid, path, sizes, side, back, beside=(), folds=(), edge=0, tip=True):
+    """A finger along path, sizes [(half breadth, half thickness)]. side points at the thumb, back away from the palm where it starts. beside names the sides
+    on which another finger lies (1 the thumb's, -1 the little finger's): there a narrow band is dark, so that a line parts the two from every view, and has
+    no ink. folds: the bands that are a crease on the palm side. edge: the side (1 or -1) that has the sheet's pale line along it."""
+    # Round the finger from the middle of its back: a flat back and belly, and rounded sides.
+    angles = (18,52,80,100,128,162,198,232,260,280,308,342)
+    n, rings, start, frames = len(angles), [], len(solid.vertices), []
+    for i,(p,(b,t)) in enumerate(zip(path,sizes)):
+        on = (path[min(len(path)-1,i+1)]-path[max(0,i-1)]).normalized()
+        u = (side-on*side.dot(on)).normalized()
+        v = u.cross(on)
+        if v.dot(back)<0:
+            v = -v
+        back = v
+        def at(d, more=1., p=p, u=u, v=v, b=b, t=t):
+            c, s = cos(radians(d)), sin(radians(d))
+            return p+(v*(c*t)+u*(s*b))*((abs(c)**2.4+abs(s)**2.4)**(-1/2.4)*more)
+        frames.append(at)
+        rings.append([at(d) for d in angles])
+    def tone(i, j):
+        if j in (1,2,3) and 1 in beside or j in (7,8,9) and -1 in beside:
+            return 'seam'
+        return 'seam' if i in folds and j in (4,5,6) else 'glove'
+    solid.loft(rings,tone)
+    for i in range(len(path)):
+        for j,d in enumerate(angles):
+            if 40<d<140 and 1 in beside or 220<d<320 and -1 in beside:
+                k = start+i*n+j
+                solid.marks.append((k,k+1,0))
+    if edge:
+        line = [at(58*edge,1.035) for at in frames[2:-1]]
+        solid.drawn(0,lambda: solid.cord(line,[.02]+[.075]*(len(line)-2)+[.02],'rose',n=6))
+    return frames
+
+
+def shine(solid, points, wide, paint, across=None):
+    """A light, drawn as a small lens over the points. They lie on the surface. across is the way its width runs, if they do not bend over the surface."""
+    middle = len(points)//2
+    ahead = (points[-1]-points[0]).normalized()
+    bent = points[middle]-(points[0]+points[-1])/2
+    across = across or ahead.cross(bent if bent.length>.02 else ahead.orthogonal()).normalized()
+    path = smooth(points)
+    widths = [wide*sin(pi*(.06+.88*i/(len(path)-1)))**.8 for i in range(len(path))]
+    solid.drawn(0,lambda: leaf(solid,path,widths,across,paint,.35))
+
+
+def jointed(root, along, inward, bones, bends):
+    """The path of a bent finger from its knuckle, for digit: (points, which of them are joints, bands that fold)."""
+    points, joints, folds, angle, p = [root-along*.7], [], [], 0, root
+    way = lambda a: along*cos(a)+inward*sin(a)
+    for bone,bend in zip(bones,bends):
+        angle += radians(bend)
+        near = .28 if bend>45 else .07
+        k = len(points)
+        joints.append(k)
+        points += [p,p+way(angle)*bone*near,p+way(angle)*bone*.5,p+way(angle)*bone*.90]
+        if near<.1:
+            folds += [k-1,k] if k>1 else []
+        p = p+way(angle)*bone
+    points += [p,p+way(angle)*.30]
+    return points, joints, folds
+
+
 # ---- the tachi -----------------------------------------------------------------------------------------------------
 BUTT = -10.8            # its pommel, mm behind the middle of his right fist
 VEINS = [[(6.6,-.9),(8.6,.2),(10.0,-.5),(12.6,.45),(14.4,-.35),(17.2,.5),(19.0,-.45),(22.0,.35),(23.6,-.55),(27.0,.3),(28.8,-.6),(32.2,.25),(34.0,-.5),(37.2,.2),(39.4,-.45),(42.2,.05),(44.4,-.15)],
@@ -403,16 +469,29 @@ def blade_edges(x):
 
 def tachi():
     """+X from the middle of his right fist to the point, the edge on -Z. The point is TIP."""
-    w = Solid()
-    # The grip carries on the curve of the blade. Red silk crossed over black.
+    w = Shape()
+    # The grip carries on the curve of the blade. A red cord is wound crosswise round it: the dark lines between its turns are two pairs of spirals, and leave
+    # red diamonds down the middle of both flat sides.
     dip = lambda x: -.010*(x-GUARD)**2
-    n = 26
-    xs = [BUTT+.6+(GUARD-.7-BUTT-.6)*i/n for i in range(n+1)]
-    def wrap(i, j):
-        # Black diamonds where the two bands leave the skin of the grip bare.
-        turn = (i*.5+j/16*4)%2, (i*.5-j/16*4)%2
-        return 'clothdark' if .7<turn[0]<1.3 and .7<turn[1]<1.3 else 'reddark' if (i+j//2)%4==0 else 'red'
-    w.profile(V(),Y,Z,[(x,.92,1.12,-dip(x)) for x in xs],wrap,n=16)
+    n, start, end = 22, BUTT+.6, GUARD-.7
+    w.profile(V(),Y,Z,[(start+(end-start)*i/n,.92,1.12,-dip(start+(end-start)*i/n)) for i in range(n+1)],['red']*n,n=24)
+    turn, steps = 4.2, 150          # mm along the grip for one turn of a spiral
+    def cord():
+        for way in (1,-1):
+            for half in (0,1):
+                path = []
+                for i in range(steps+1):
+                    x = start+.1+(end-start-.2)*i/steps
+                    a = way*tau*x/turn+pi*half
+                    path.append(V((x,.94*cos(a),dip(x)+1.14*sin(a))))
+                w.cord(path,.10,'wine',n=6)
+        # A light on each diamond.
+        for k in range(-6,3):
+            x = turn/4*(2*k+1)
+            if start+.5<x<end-.5:
+                for side in (-1,1):
+                    shine(w,[V((x+d,side*y,dip(x)+z)) for d,y,z in ((-.52,.945,-.02),(-.18,.935,.16),(.20,.935,.16),(.54,.945,-.02))],.15,'redlit',Z)
+    w.drawn(0,cord)
     w.profile(V(),Y,Z,[(BUTT-.5,.8,1.0,-dip(BUTT)),(BUTT-.2,1.1,1.32,-dip(BUTT)),(BUTT+.9,1.1,1.32,-dip(BUTT+.9)),(BUTT+1.1,.95,1.15,-dip(BUTT+1))],['gold','goldlit','gold'],n=14)
     # The round guard, a rim round a sunk face, and the collar.
     w.profile(V(),Y,Z,[(GUARD-.75,.9,1.2),(GUARD-.72,2.5,2.5),(GUARD-.68,2.62,2.62),(GUARD-.8,2.7,2.7),(GUARD-.72,3.35,3.35),(GUARD-.3,3.5,3.5),(GUARD+.15,3.35,3.35),(GUARD+.23,2.7,2.7),(GUARD+.11,2.62,2.62),(GUARD+.15,2.5,2.5),(GUARD+.18,1,1.3)],
@@ -768,14 +847,14 @@ def breast():
 # ---- the costume ---------------------------------------------------------------------------------------------------
 SKIRT_LINKS, CAPE_CORDS, CAPE_LINKS = 10, 9, 12
 REST = .10              # how far the skirt stands out at rest, radians
-TASSELS = [24,52,112,152]               # of the kasa, degrees round from ahead, on both sides
+TASSELS = [22,46,110,155]               # of the kasa, degrees round from ahead, on both sides: as even as they can hang with his face free between the second and the third
 
 
 class RaikonCostume(KuroeCostume):
     legs = 1.36         # his thighs are drawn longer than the rig's (render.py), so that belt, hem and boots stand where the sheet has them
 
     def __init__(self, rig, body, emission, who):
-        self.outer = {}
+        self.outer, self.hand_axes = {}, {}
         ArmorCostume.__init__(self,rig,body,emission,who)
         for name,index in self.paint.items():
             ramp = next((n for n in self.materials[index].node_tree.nodes if n.type=='VALTORGB'),None)
@@ -796,7 +875,7 @@ class RaikonCostume(KuroeCostume):
         self.materials[self.paint['rose']].use_backface_culling = True
         hull.material_offset, hull.thickness = self.paint['rose']-self.paint['face'], -.40*self.ink
         at = [v.co-self.skull for v in mask.data.vertices]
-        self.share(mask,np.array([round(min(1,max(0,(1.6-p.y-1.6*max(0,p.z-2.2)*.55)/2.2))*min(1,max(0,(7.4-p.z)/.8)),1) for p in at]))
+        self.share(mask,np.array([round(min(1,max(0,(1.6-p.y-1.6*max(0,p.z-2.7)*.45)/2.2))*min(1,max(0,(9.3-p.z)/.9)),1) for p in at]))
         mesh = self.parts['Mask'].data
         mesh.polygons.foreach_set('use_smooth',[True]*len(mesh.polygons))
         self.flats = dict(apron=apron_cloth(), cape=cape_cloth())
@@ -854,8 +933,8 @@ class RaikonCostume(KuroeCostume):
             hull = ob.modifiers.new('Ink contour','SOLIDIFY')
             hull.use_flip_normals, hull.use_rim, hull.material_offset, hull.thickness = True, False, 100, -OUTER*self.ink
             inner = self.parts[name].vertex_groups.get('ink')
-            if inner and name!='Mask':
-                # What has no line of its own adds nothing to the outline either.
+            if inner and name!='Mask' and not name.endswith((' grip',' fist',' palm',' loose')):
+                # What has no line of its own adds nothing to the outline either. A finger does.
                 ob.vertex_groups.new(name='ink')
                 hull.vertex_group = 'ink'
             self.outer[key] = ob
@@ -950,6 +1029,8 @@ class RaikonCostume(KuroeCostume):
         weapon = self.parts['Held weapon']
         weapon.rotation_mode, weapon.rotation_euler = 'XYZ', (roll,0,0)
         hull = weapon.modifiers['Ink contour']
+        if not hull.vertex_group:
+            self.share(weapon,held.solid.ink)
         hull.thickness = -.42*self.ink
         blade = self.sheath[1] if held.at=='back' else Matrix((radial(-radians(held.yaw))*cos(radians(held.aim))+Z*sin(radians(held.aim)),V(),V())).transposed()
         if held.at!='back':
@@ -963,7 +1044,7 @@ class RaikonCostume(KuroeCostume):
         self.eyes.hide_render = frame>=self.clip.get('dies',1e9)
         self.eye_facing = (q@Y).x>-.3
         near = -1 if (q@X).x>=0 else 1
-        self.eye = (self.position('Head')+q@(self.skull+skin(.72*near,4.8)))*.001
+        self.eye = (self.position('Head')+q@(self.skull+skin(.72*near,6.0)))*.001
 
     # ---- trunk ----
     def sections(self):
@@ -994,7 +1075,8 @@ class RaikonCostume(KuroeCostume):
         q = self.frame('Head')
         chest = self.frame('Spine2')
         top = head+q@(self.skull+V((0,-.2,2.6)))
-        throat.cord(smooth([neck-chest@Z*1.5,neck.lerp(top,.35)+chest@Y*.2,neck.lerp(top,.7),top]),[2.7,2.4,2.15,2.05,2.0,2.05,2.2],'face',n=16)
+        nape = head+q@(self.skull+V((0,.5,4.8)))
+        throat.cord(smooth([neck-chest@Z*1.5,neck.lerp(top,.35)+chest@Y*.2,neck.lerp(top,.7),top,nape]),[2.7,2.4,2.15,2.05,2.0,2.05,2.2,2.6,2.8],'face',n=16)
         self.articulated('Throat','Neck',throat)
         # The collar stands up round his neck and is open at the throat, with a pale edge.
         collar, n = Shape(), 26
@@ -1342,25 +1424,20 @@ class RaikonCostume(KuroeCostume):
                 break
         return at, whole
 
+    def tip(self, over=0.):
+        """The place over the tip of the kasa where his hair comes out."""
+        at, turn = self.hat_now
+        return at+turn@V((0,BACK*PEAK,PEAK+over))
+
     def headgear(self):
         at, turn = self.hat_now
         self.placed('Kasa','Head','kasa',at,turn)
-        self.placed('Hair band','Head','knot',at+turn@(Z*(PEAK+.35)),turn)
-        # White strands come down from under the hat in front of his ears.
-        q, root = self.frame('Head'), self.position('Head')
-        locks, lag = Solid(), -self.velocity*.10+Y*self.lean*.35
-        for side in (-1,1):
-            for a,z,long,w,bow in ((1.40,9.2,9.4,.5,.7),(1.62,9.2,7.4,.42,-.5),(1.9,9.0,10.2,.6,.5)):
-                p = root+q@(self.skull+skin(a*side,z,.3))
-                away, ahead = q@V((side,0,0)), q@-Y
-                path = [p,p-Z*long*.3+away*.25-ahead*bow*.8,p-Z*long*.65+away*.1-ahead*bow*.7+lag*.5,p-Z*long+ahead*bow*1.4+lag]
-                leaf(locks,smooth(smooth(path)),[w*keyed([(0,.4),(.3,1.),(.6,.8),(1,.02)],i/12)[0] for i in range(13)],q@Y,'hair' if bow>0 else 'hairshade',.45)
-        self.lay('Face strands','Head',self.on_deck(np.array([tuple(v) for v in locks.vertices])),locks)
+        self.placed('Hair band','Head','knot',self.tip(.35),turn)
 
     def ponytail(self, frame, travel, speed, spin, draw):
         """Three cords carry it: up out of the crown, over, and down his back to the belt. In a gale it flies out level."""
         at, turn = self.hat_now
-        crown = at+turn@(Z*(PEAK+1.2))
+        crown = self.tip(1.2)
         up, back, side = turn@Z, turn@Y, turn@X
         flat = V((back.x,back.y,0))
         flat = (flat.normalized()*.55+Y*.75).normalized() if flat.length>.2 else Y
@@ -1445,8 +1522,8 @@ class RaikonCostume(KuroeCostume):
 
     def ribbons(self, frame, travel, speed, spin, draw):
         """The ends of the red cord that ties his hair: two stand up like ears, three stream behind him."""
-        at, turn = self.hat_now
-        tie = at+turn@(Z*(PEAK+2.0))
+        turn = self.hat_now[1]
+        tie = self.tip(2.0)
         up, back, side = turn@Z, turn@Y, turn@X
         s = abs(self.strength)
         paths = []
@@ -1501,7 +1578,7 @@ class RaikonCostume(KuroeCostume):
             guide = [root+travel]
             for i in range(links):
                 t = (i+1)/links
-                aim = -Z+Y*(min(.42,max(-.42,self.lean*.36))*(.5+t)+self.flutter*.5*self.wave(frame,.41,phase))+X*(self.flutter*.25*self.wave(frame,.33,phase*2))
+                aim = -Z+Y*(min(.42,max(-.42,self.lean*.36))*(.5+t)+self.flutter*.32*self.wave(frame,.41,phase))+X*(self.flutter*.25*self.wave(frame,.33,phase*2))
                 guide.append(guide[-1]+aim.normalized()*(long/links))
             chain = self.solve(name,guide,V((0,.16*speed,-.10)),.26,.80,(),.9)
             if not draw:
@@ -1535,10 +1612,10 @@ class RaikonCostume(KuroeCostume):
         reach = q.inverted()@(shoulder-neck)
         lift = max(0,(q.inverted()@arm).z+.55)
         sides = reach+V((sign*-.5,.3,4.0+3.0*lift))
-        inner = V((5.0*n*sign,-4.6*c+.7,1.9-2.4*max(0,c)+2.6*max(0,-c)))
+        inner = V((5.0*n*sign,-4.6*c+.7,1.5-2.0*max(0,c)-.6*max(0,-c)))
         flat = V((0,-8.1,-5.2)) if c>0 else V((0,9.4,-9.5))
         outer = V((sides.x*n*n,sides.y*n*n,sides.z*n*n))+flat*(c*c)+V((n*sign,-c,0))*(4.6*abs(2*n*c))
-        middle = (inner+outer)*.5+V((n*sign*2.6,-c*2.3,3.6-1.9*max(0,c)))
+        middle = (inner+outer)*.5+V((n*sign*2.6,-c*2.3,3.2-1.5*max(0,c)-1.3*max(0,-c)))
         return neck+q@(inner*(1-t)**2+middle*(2*t*(1-t))+outer*t*t)
 
     def fur_end(self, sign):
@@ -1560,6 +1637,8 @@ class RaikonCostume(KuroeCostume):
                 for i in range(count):
                     k += 1
                     s = min(1,max(0,(i+.25+.5*(row%2)*.8)/count+.02*(noise(k)-.5)))
+                    if row==4:
+                        s *= .72        # none at the nape: nothing white stands up against his neck
                     root = self.fur(sign,s,t)
                     on = (self.fur(sign,s,min(1,t+.1))-self.fur(sign,s,t-.1)).normalized()
                     around = (self.fur(sign,min(1,s+.04),t)-self.fur(sign,max(0,s-.04),t)).normalized()
@@ -1570,11 +1649,14 @@ class RaikonCostume(KuroeCostume):
                     size = long*(.8+.45*noise(k+3))*keyed([(0,.52),(.12,.62),(.22,.46),(.32,.26),(.52,.26),(.62,.9),(.72,1.25),(1,1.3)],s)[0]
                     size = max(size,3.4) if row in (1,2,3) else size
                     if row==4:
-                        on = (q@Z*.35+out*.6+on*.8).normalized()
-                    way = (on+out*(.30 if row<3 else .45)+around*(.55*(noise(k+7)-.5))).normalized()
+                        on = (out*.5+on).normalized()
+                    way = (on+out*(.30 if row<3 else .22)+around*(.55*(noise(k+7)-.5))).normalized()
                     drop = -Z*(.5 if row<4 else -.2)
                     curl = around*(3.4*(noise(k+13)-.5))
                     path = [root-way*.9-out*.2,root+way*size*.35+out*.35,root+way*size*.7+out*.25+drop*.6+curl*.4+lag*.4,root+way*size+drop*1.6+curl*1.2+lag]
+                    if row>1 and s>.5:
+                        # Behind his neck it lies down.
+                        path = [p-Z*max(0,(p-root).dot(q@Z)-.1)*(.9 if j else 0) for j,p in enumerate(path)]
                     paint = 'furshade' if noise(k+5)<(.30 if row in (0,4) else .14) else 'furlit' if noise(k+5)>.8 else 'fur'
                     slim = .72+.28*min(1,s*4)
                     leaf(fur,smooth(path),[wide*slim*f for f in (.95,1.02,.95,.8,.56,.28,.02)],around,lambda i,j,paint=paint: 'furshade' if j==(3 if k%2 else 0) else paint,.42)
@@ -1636,7 +1718,7 @@ class RaikonCostume(KuroeCostume):
         """How far toward the camera the sword hand must move for the tachi to pass outside the skirt and the kasa, mm. The picture is flat, so nobody sees
         the hand move: only what covers what."""
         at, turn = self.hat_now
-        hat = np.array([tuple(at+turn@(radial(tau*k/24)*r+Z*z)) for r,z in ((BRIM+.4,0),(BRIM*.66,PEAK*.4),(BRIM*.33,PEAK*.75)) for k in range(24)])
+        hat = np.array([tuple(at+turn@(radial(tau*k/24)*r+Z*z+Y*(BACK*z))) for r,z in ((BRIM+.4,0),(BRIM*.66,PEAK*.4),(BRIM*.33,PEAK*.75)) for k in range(24)])
         need = 0
         for cloth,middle in ((np.concatenate([sheet.p.reshape(-1,3) for sheet in self.sheets.values()]),self.position('Hips').x),(hat,at.x)):
             side = min(1,max(0,(middle+3-line[8,0])/5))        # not when he carries it on the side away from us
@@ -1785,12 +1867,12 @@ class RaikonCostume(KuroeCostume):
         guard = Shape()
         n = 20
         band = max(5.4,long-.75)
-        stations = [(3.45,1.9),(3.5,2.5),(4.2,2.46),(4.22,2.2),(4.22+(band-4.22)*.5,1.92),(band,1.62),(band+.02,1.86),(band+.75,1.84),(band+.77,1.4)]
+        stations = [(3.45,1.9),(3.5,2.5),(4.2,2.46),(4.22,2.2),(4.22+(band-4.22)*.5,1.92),(band,1.46),(band+.02,1.68),(band+.75,1.64),(band+.77,1.3)]
         tones = ('reddark','red','reddark','cloth','cloth','reddark','red','reddark')
         guard.profile(elbow,u,v,[(h,w,w) for h,w in stations],lambda i,j: tones[i],n=n)
         def seams():
             for a in (0,1.05,-1.05,2.3,-2.3):
-                line = [elbow+low*h+(u*cos(a+pi/2)+v*sin(a+pi/2))*w for h,w in ((4.25,2.2),(4.22+(band-4.22)*.5,1.93),(band-.02,1.63))]
+                line = [elbow+low*h+(u*cos(a+pi/2)+v*sin(a+pi/2))*w for h,w in ((4.25,2.2),(4.22+(band-4.22)*.5,1.93),(band-.02,1.47))]
                 guard.cord(line,[.13,.12,.1],'red',n=5)
         guard.drawn(0,seams)
         self.articulated(side+' gauntlet',side+'ForeArm',guard)
@@ -1814,26 +1896,35 @@ class RaikonCostume(KuroeCostume):
         self.placed(side+' sode',side+'Arm','sode',base,Matrix((across,-normal,-down)).transposed())
 
     # Of each finger, index to little: how long it is, where its knuckle sits across the hand and how far ahead of the wrist, mm.
-    FINGERS = ((.97,1.47,3.75),(1.08,.5,3.95),(1.0,-.47,3.8),(.8,-1.38,3.45))
-    BONES, GIRTH = (1.75,1.2,.95), (.56,.53,.47,.40)
+    FINGERS = ((.97,1.56,3.75),(1.08,.52,3.98),(1.0,-.52,3.82),(.80,-1.52,3.42))
+    BONES = (1.85,1.25,.85)
 
-    def finger(self, solid, root, along, inward, size, bends):
-        """A gloved finger from its knuckle: three bones, each bent by so many degrees toward the palm, and a tapered tip."""
-        path, radii, angle = [root-along*.5,root], [self.GIRTH[0]*.96,self.GIRTH[0]], 0
-        p = root
-        for k,(bone,bend) in enumerate(zip(self.BONES,bends)):
-            angle += radians(bend)
-            way = along*cos(angle)+inward*sin(angle)
-            # A little thicker over each joint than between two.
-            path += [p+way*bone*size*.5,p+way*bone*size]
-            radii += [(self.GIRTH[k]+self.GIRTH[k+1])*.48,self.GIRTH[k+1]]
-            p = p+way*bone*size
-        path.append(p+way*.28)
-        radii.append(.16)
-        solid.cord(path,radii,'glove',n=10)
-        out = -inward*(self.GIRTH[0]*.92)
-        solid.drawn(0,lambda: leaf(solid,[root-along*.25+out,path[2]+out*1.02,path[3]+out*.9],[.03,.17,.03],along.cross(inward),'glovelit',.25))
-        return path
+    def finger(self, solid, k, root, along, inward, across, bends, apart):
+        """One gloved finger with its three joints."""
+        size = self.FINGERS[k][0]
+        points, joints, folds = jointed(root,along,inward,[b*size for b in self.BONES],bends)
+        slim = (1.,1.,1.,.95)[k]
+        run = [.52,.55,.52,.50,.49,.51,.48,.46,.45,.46,.43,.41,.38,.32,.15]
+        frames = digit(solid,points,[(b*slim,b*slim*.98) for b in run],across,-inward,() if apart else [s for s,there in ((1,k>0),(-1,k<3)) if there],folds,edge=(k==0)-(k==3)*0)
+        self.knuckle(solid,frames,joints[0],joints[1],joints[2])
+        return frames
+
+    @staticmethod
+    def knuckle(solid, frames, first, second, third):
+        """The knuckle of a finger stands out under the glove and has a light on it. The two joints after it have a fainter one."""
+        near = [frames[first-1](0,1.0),frames[first](0,1.13),frames[first+1](0,1.10)]
+        a, b, c = (at(0,1.) for at in (frames[first-1],frames[first],frames[first+1]))
+        out = (b-(a+c)/2)
+        out = out.normalized() if out.length>.05 else (b-frames[first](180)).normalized()
+        side = frames[first](90)-frames[first](270)
+        u = (side-out*side.dot(out)).normalized()
+        v = out.cross(u)
+        solid.drawn(0,lambda: solid.profile(b-out*.14,u,v,[(-.1,.46,.66),(.10,.42,.58),(.20,.31,.42),(.275,.17,.24),(.29,.06,.08)],['glove','glove','glovelit','glovelit'],n=16))
+        top = b+out*.17
+        way = v if v.dot(c-a)>0 else -v
+        shine(solid,[top-way*.40+u*.10-out*.09,top-way*.12+u*.13,top+way*.18+u*.12-out*.02,top+way*.38+u*.08-out*.10],.17,'knuckle')
+        for joint,wide in ((second,.12),(third,.09)):
+            shine(solid,[frames[joint-1](10,1.02),frames[joint](10,1.05),frames[joint+1](10,1.03)],wide,'glovelit')
 
     def hand(self, side, elbow, hand, haft, low):
         """A lean gloved hand with a pointed plate on its back: closed on the grip, a fist, at rest, or an open palm."""
@@ -1843,8 +1934,20 @@ class RaikonCostume(KuroeCostume):
         back = back.normalized() if back.length>.1 else low.orthogonal().normalized()
         thumb = low.cross(back)*(1 if side=='Left' else -1)
         pose = self.at_frame(side.lower(),'fist',self.now)
-        wrist = hand-low*2.7
         name = ' grip' if haft is not None else ' palm' if pose=='open' else ' '+pose
+        def block(stations, ways):
+            """The palm: at each station a place, half the breadth, and how far it reaches to its back and to its inner side."""
+            rings = []
+            for i,(c,wide,over,under) in enumerate(stations):
+                u, v = ways(i)
+                ring = []
+                for j in range(16):
+                    a = tau*(j+.5)/16
+                    s, c_ = sin(a), cos(a)
+                    square = (abs(s)**2.7+abs(c_)**2.7)**(-1/2.7)
+                    ring.append(c+(u*(s*wide)+v*(c_*(over if c_>0 else under)))*square)
+                rings.append(ring)
+            solid.loft(rings,lambda i,j: 'glove')
         if haft is not None:
             # The haft lies across the palm. on: from the wrist to the knuckles, over: from the haft to the back of the hand, up: toward the guard.
             up = haft
@@ -1853,29 +1956,32 @@ class RaikonCostume(KuroeCostume):
             over = up.cross(on)
             if over.dot(back)<0:
                 over = -over
+            wrist = hand-low*2.7
             r = 1.62 if haft is self.scabbard_way else 1.12
-            palm = hand+over*(r+.62)
-            rings = []
-            for c,w,t,lean in ((wrist,1.32,1.12,0.),(wrist.lerp(palm-on*1.9,.6),1.45,1.05,.5),(palm-on*1.25,1.85,.98,1.),(palm+on*.1,2.02,.86,1.),(palm+on*.95-over*.12,1.98,.66,1.),(palm+on*1.35-over*.4,1.86,.3,1.)):
-                u = thumb.lerp(up*(1 if thumb.dot(up)>=0 else -1),lean).normalized()
-                v = back.lerp(over,lean).normalized()
-                rings.append([c+u*(cos(a)*w)+v*(sin(a)*t) for a in (tau*k/14 for k in range(14))])
-            solid.loft(rings,lambda i,j: 'glove')
-            # Four fingers side by side, each round the haft from its knuckle to the heel of the palm.
-            for k,(size,_,_) in enumerate(self.FINGERS):
-                at = hand+up*(1.44-.96*k)
-                path = []
-                for i,d in enumerate((64,30,0,-32,-66,-100,-134,-160)):
-                    a = radians(d)
-                    reach = r+.50+(.12 if d in (30,-66) else 0)-(.1 if i>6 else 0)
-                    path.append(at+on*(cos(a)*reach)+over*(sin(a)*reach)+up*(.16*(i-3)/4))
-                solid.cord(path[:7+(k<3)],[.50,.56,.55,.53,.52,.49,.44,.26][:7+(k<3)],'glove',n=10)
-                shine = [at+(p-at)*(1+.50/(r+.5)) for p in (path[0].lerp(path[1],.2),path[1],path[2].lerp(path[3],.1))]
-                solid.drawn(0,lambda: leaf(solid,shine,[.03,.17,.04],up,'glovelit',.25))
-            # The thumb goes round the other way and lies across the first two.
-            solid.cord(smooth([palm-on*1.5+up*1.2,hand-on*(r+.55)+over*.5+up*1.9,hand-on*(r*.9)-over*(r+.35)+up*1.95,hand-on*.1-over*(r+1.0)+up*1.45,hand+on*.75-over*(r+.85)+up*1.05]),
-                       [.78,.76,.74,.68,.64,.62,.58,.48,.2],'glove',n=10)
-            plate_at, plate_up, plate_on, plate_side = palm-on*.9+over*.72, over, on, up
+            palm = hand+over*(r+.55)
+            flip = 1 if thumb.dot(up)>=0 else -1
+            leans = (0.,.45,.9,1.,1.,1.)
+            block([(wrist,1.12,.92,.92),(wrist.lerp(palm-on*2.0,.55),1.34,.90,.90),(palm-on*1.5,1.86,.86,.70),(palm-on*.4,2.06,.84,.55),(palm+on*.55,2.06,.72,.55),(palm+on*1.0-over*.1,1.92,.5,.5)],
+                  lambda i: (thumb.lerp(up*flip,leans[i]).normalized(),back.lerp(over,leans[i]).normalized()))
+            # Four fingers side by side: from the row of knuckles over the haft, round its far side, and back under it to the heel of the palm.
+            place = lambda at,d,reach: at+on*(cos(radians(d))*reach)+over*(sin(radians(d))*reach)
+            for k in range(4):
+                at = hand+up*((1.56,.52,-.52,-1.54)[k]*flip)
+                more = (.0,.08,.03,-.06)[k]
+                turns = [(98,.42),(61+k*1.5,.80),(44,.64),(16,.58),(-10,.70),(-22,.72),(-38,.58),(-62,.56),(-80,.64),(-92,.62),(-112,.50),(-130,.46),(-143,.42)]
+                run = [.52,.55,.52,.50,.51,.51,.48,.47,.47,.46,.43,.36,.16]
+                points = [place(at,d,r+far+(more if 0<i<7 else 0)) for i,(d,far) in enumerate(turns)]
+                frames = digit(solid,points,[(b,b*.96) for b in run],up*flip,over,[s for s,there in ((1,k>0),(-1,k<3)) if there],edge=int(k==0))
+                self.knuckle(solid,frames,1,4,8)
+            # The thumb goes round the other way and lies over the first two.
+            path = smooth([palm-on*1.5+up*(1.2*flip)-over*.3,hand-on*(r+.62)+over*.35+up*(1.85*flip),hand-on*(r*.80)-over*(r+.50)+up*(1.90*flip),hand+on*.05-over*(r+1.18)+up*(1.35*flip),hand+on*.95-over*(r+.98)+up*(.72*flip)])
+            frames = digit(solid,path,[(b,b*.94) for b in (.74,.76,.72,.64,.62,.62,.56,.46,.20)],up*flip,-on,edge=1)
+            shine(solid,[frames[4](20,1.02),frames[5](20,1.04),frames[6](20,1.03)],.13,'glovelit')
+            # The pale line runs on down the thumb's side of the hand to the wrist.
+            line = [hand-low*2.5+thumb*1.12,wrist.lerp(palm-on*2.0,.55)+thumb.lerp(up*flip,.45).normalized()*1.33+over*.2,palm-on*1.5+up*(1.86*flip)+over*.2,palm-on*.2+up*(2.05*flip)+over*.2]
+            solid.drawn(0,lambda: solid.cord(smooth(line),[.03,.07,.08,.08,.08,.07,.03],'rose',n=6))
+            plate_at, plate_up, plate_on, plate_side = palm-on*1.32+over*.80, over, on, up*flip
+            self.hand_axes[side] = on, over, up*flip, hand
         else:
             along, inward, across = low, -back, thumb
             if pose=='open':
@@ -1889,48 +1995,74 @@ class RaikonCostume(KuroeCostume):
                 inward = (inward-along*inward.dot(along)).normalized()
                 across = along.cross(inward)
                 across = across if across.dot(thumb-low*thumb.dot(low))>=0 else -across
-                wrist = hand-low*1.9
-            base = wrist if pose!='open' else hand-low*.4-along*.8
-            hollow = dict(loose=.25,fist=.35,open=.1)[pose]
-            rings = []
-            for d,w,t in ((-.25,1.28,1.05),(.8,1.42,1.02),(1.9,1.78,.98),(3.0,1.98,.86),(3.75,1.92,.68),(4.1,1.7,.34)):
-                c = base+along*d+inward*(hollow*sin(pi*max(0,d)/4))
-                if pose=='open' and d<.9:
-                    # The wrist bends back to the forearm.
-                    c = c-low*(.9-d)*.9
-                rings.append([c+across*(cos(a)*w)-inward*(sin(a)*t) for a in (tau*k/14 for k in range(14))])
-            solid.loft(rings,lambda i,j: 'glove')
-            bends = dict(loose=((8,16,12),(11,20,14),(16,24,16),(22,28,18)),fist=((78,92,62),(80,95,62),(82,95,62),(84,95,60)),open=((4,8,6),(1,6,5),(3,8,6),(8,12,8)))[pose]
-            fan = dict(loose=2.,fist=0.,open=6.)[pose]
+            else:
+                # A hand whose palm would face the camera turns in, as a fighter's does, until the back of it and its knuckles are seen.
+                away = max(0,back.x)
+                turn = radians(self.TURN_IN)*away*away*(3-2*away)
+                across = thumb*cos(turn)-back*sin(turn)
+                inward = -(back*cos(turn)+thumb*sin(turn))
+            base = hand-low*2.7 if pose!='open' else hand-low*.4-along*.8
+            shapes = dict(fist=((-.25,1.08,.90,.92),(.6,1.22,.90,1.0),(1.6,1.70,.86,1.12),(2.7,2.04,.82,1.02),(3.45,2.08,.70,.72),(3.8,1.94,.46,.46)),
+                          loose=((-.25,1.08,.90,.90),(.6,1.20,.88,.95),(1.6,1.62,.84,1.0),(2.7,1.98,.78,.86),(3.45,2.04,.66,.66),(3.8,1.90,.44,.44)),
+                          open=((-.25,1.16,.90,.90),(.6,1.28,.86,.92),(1.6,1.70,.82,.92),(2.7,2.02,.76,.80),(3.45,2.06,.64,.62),(3.8,1.90,.42,.42)))[pose]
+            stations = [(base+along*d,wide,over,under) for d,wide,over,under in shapes]
+            turned = [-inward]*len(stations)
+            if pose=='open':
+                # The wrist bends back: the hand comes out of the band in line with the arm and rises over it.
+                top = (along-low*along.dot(low)).normalized()
+                stations[:2] = [(hand-low*2.75,1.12,.95,.95),(hand-low*1.45-along*.02,1.24,.95,1.0),(hand-low*.55+along*.12,1.50,.90,1.0)]
+                turned[:2] = [top,top.lerp(-inward,.42).normalized(),top.lerp(-inward,.82).normalized()]
+            block(stations,lambda i: ((across-turned[i]*across.dot(turned[i])).normalized(),turned[i]))
+            bends = dict(loose=((20,34,24),(29,42,28),(37,48,32),(45,52,34)),fist=((84,96,74),(84,97,74),(84,97,74),(84,96,72)),open=((4,9,7),(1,7,6),(3,9,7),(8,13,9)))[pose]
+            fan = dict(loose=1.5,fist=0.,open=7.)[pose]
             for k,(size,aside,ahead) in enumerate(self.FINGERS):
                 t = radians(fan*(1.5-k))
                 way = (along*cos(t)+across*sin(t)).normalized()
-                self.finger(solid,base+along*ahead+across*aside*.98-inward*(.12 if k in (1,2) else 0),way,inward,size,bends[k])
-            # The ball of the thumb, and the thumb.
-            ball = base+along*1.0+across*1.25+inward*.35
+                self.finger(solid,k,base+along*ahead+across*aside-inward*.26,way,inward,across,bends[k],pose=='open')
+            # The thumb, from its ball. In a fist it is folded across the front of the first two fingers.
+            ball = base+along*.9+across*1.1+inward*.45
             if pose=='fist':
-                path = [ball,base+along*2.2+across*2.05+inward*1.15,base+along*3.6+across*1.75+inward*2.1,base+along*4.1+across*.75+inward*2.75,base+along*4.0-across*.15+inward*2.85]
+                path = [ball,base+along*1.9+across*2.1+inward*1.2,base+along*3.35+across*2.12+inward*2.0,base+along*4.32+across*.95+inward*2.42,base+along*4.42-across*.50+inward*2.40]
+                # What the curled fingers close round is dark.
+                solid.drawn(0,lambda: solid.cord([base+along*3.2+inward*1.0+across*1.62,base+along*3.2+inward*1.0,base+along*2.9+inward*1.0-across*1.5],.80,'seam',n=10))
             elif pose=='open':
-                path = [ball,base+along*1.9+across*2.3+inward*.3,base+along*3.0+across*3.0+inward*.35,base+along*4.1+across*3.35+inward*.5,base+along*4.6+across*3.4+inward*.55]
+                path = [ball,base+along*1.8+across*2.15+inward*.45,base+along*2.7+across*2.95+inward*.55,base+along*3.8+across*3.45+inward*.7,base+along*4.6+across*3.65+inward*.8]
             else:
-                path = [ball,base+along*2.1+across*2.05+inward*.7,base+along*3.3+across*2.2+inward*1.0,base+along*4.4+across*1.95+inward*1.3,base+along*4.9+across*1.8+inward*1.4]
-            solid.cord(smooth(path),[.82,.84,.8,.72,.66,.63,.58,.48,.18],'glove',n=10)
-            plate_at, plate_up, plate_on, plate_side = base+along*1.75-inward*.95, -inward, along, across
+                path = [ball,base+along*2.0+across*2.0+inward*.75,base+along*3.0+across*2.35+inward*1.15,base+along*4.1+across*2.15+inward*1.55,base+along*4.9+across*1.85+inward*1.8]
+            path = smooth(path)
+            girth = [(b,b*.94) for b in (.74,.78,.74,.64,.60,.62,.56,.46,.18)]
+            if pose=='fist':
+                frames = digit(solid,path,girth,along,across,edge=0)
+                shine(solid,[frames[2](-20,1.02),frames[3](-20,1.05),frames[4](-10,1.03)],.15,'glovelit')
+                shine(solid,[frames[4](10,1.02),frames[5](10,1.04),frames[6](10,1.03)],.12,'glovelit')
+            else:
+                frames = digit(solid,path,girth,inward,across,edge=0)
+                shine(solid,[frames[2](-25,1.02),frames[3](-25,1.05),frames[4](-25,1.03)],.15,'glovelit')
+                shine(solid,[frames[4](-20,1.02),frames[5](-20,1.05),frames[6](-20,1.03)],.12,'glovelit')
+            line = [at(0,1.035) for at in frames[1:-1]]
+            solid.drawn(0,lambda: solid.cord(line,[.02]+[.075]*(len(line)-2)+[.02],'rose',n=6))
+            plate_at, plate_up, plate_on, plate_side = base+along*1.32-inward*.86, -inward, along, across
+            self.hand_axes[side] = along, -inward, across, base+along*2.6
         self.articulated(side+name,side+'Hand',solid)
         for each in (' grip',' fist',' palm',' loose'):
             if side+each in self.parts:
                 self.parts[side+each].hide_render = each!=name
-        # The gauntlet's plate runs from the wrist to a point over the knuckles.
+        # The gauntlet's plate runs from the wrist to a point short of the knuckles.
         plate = Shape()
-        shape = [(-1.12,-1.75),(1.12,-1.75),(1.38,1.0),(0,1.75),(-1.38,1.0)]
-        inner = [(-.82,-1.75),(.82,-1.75),(1.04,.8),(0,1.36),(-1.04,.8)]
+        shape = [(-1.10,-1.75),(1.10,-1.75),(1.34,.95),(0,1.66),(-1.34,.95)]
+        inner = [(-.82,-1.75),(.82,-1.75),(1.02,.76),(0,1.28),(-1.02,.76)]
         panel(plate,shape,'red',[('plate',inner)],cell=.7,lift=(-.1,.24))
         def studs():
-            for x in (-.6,.6):
-                rivet(plate,x,.52,.22,.17)
+            for x,z in ((-.62,.42),(.62,.42),(0,.76)):
+                rivet(plate,x,z,.22,.15)
         plate.drawn(0,studs)
-        plate.vertices = [plate_at+plate_side*p.x+plate_up*(-p.y-.16*p.x*p.x)+plate_on*p.z for p in plate.vertices]
+        if name==' palm':
+            for i,p in enumerate(plate.vertices):
+                plate.vertices[i] = V((p.x,p.y,max(-.75,p.z)))
+        plate.vertices = [plate_at+plate_side*p.x+plate_up*(-p.y-.13*p.x*p.x)+plate_on*p.z for p in plate.vertices]
         self.articulated(side+' hand plate',side+'Hand',plate)
+
+    TURN_IN = 125
 
     def wear_scabbard(self):
         held = self.held[0]
@@ -1945,7 +2077,7 @@ class RaikonCostume(KuroeCostume):
         """Points for effects that the bones do not know (render.py): his eyes under the hat, his arms as they are drawn, and the mouth of the scabbard, metres."""
         q, root = self.frame('Head'), self.position('Head')
         near = -1 if (q@X).x>=0 else 1
-        eye = lambda side: root+q@(self.skull+skin(.7*side,4.75,.3))
+        eye = lambda side: root+q@(self.skull+skin(.7*side,5.95,.3))
         # Between his eyes from ahead, and on the one that is seen from the side.
         aside = min(1,abs((q@Y).y))
         at, turn = self.sheath
