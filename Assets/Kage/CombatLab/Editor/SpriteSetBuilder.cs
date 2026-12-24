@@ -34,6 +34,15 @@ namespace Kage.CombatLab.Editor
             }
         }
 
+        /// <summary>Only Raikon's, the boss of Act I: <c>python Tools/kage_test.py . SpriteSetBuilder.RaikonSet build</c>.</summary>
+        [Test]
+        public void RaikonSet()
+        {
+            var set = SpriteSheetImport.Build(SpriteSheetImport.Roster + "Raikon/", "Assets/Kage/Resources/" + SpriteRoster.Folder + Raikon.Id + ".asset");
+            Debug.Log($"Raikon: {set.Clips.Count} clips, {set.sprites.Length} sprites");
+            Assert.AreEqual(set.Library.clips.Length, set.Clips.Count);
+        }
+
         /// <summary>
         /// Only Kage's sets, the game's and the sandbox's: <c>python Tools/kage_test.py . SpriteSetBuilder.KageSets build</c>.
         /// </summary>
