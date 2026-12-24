@@ -18,7 +18,7 @@ namespace Kage.Tests
     public class SubBossDrawingRateTests
     {
         public const float Rate = 45f;
-        const string Played = "Tools/kage_combat/played.json";
+        const string Played = "Tools/kage_combat/played.json", RaikonsReach = "Tools/kage_combat/raikon_reach.json";
         static readonly string[] SubBosses = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
         static readonly string[] Road =
         {
@@ -76,8 +76,10 @@ namespace Kage.Tests
         /// <summary>Everything he can start, in any phase, with what follows from it.</summary>
         static List<MoveDef> Moves(Fighter him)
         {
+            // his thrown blade calls this one up from a step of its own, so no move leads to it
+            var called = him.CharacterId == Raikon.Id ? new[] { RaikonAscendant.ArcAnchorRecall } : new MoveDef[0];
             var moves = him.moves.All.Concat(him.Character.abilities.Select(him.AbilityMove))
-                .Concat(him.Phases == null ? new MoveDef[0] : him.Phases.Boss.phases.Select(p => p.enterMove)).Where(m => m != null).ToList();
+                .Concat(him.Phases == null ? new MoveDef[0] : him.Phases.Boss.phases.Select(p => p.enterMove)).Concat(called).Where(m => m != null).ToList();
             for (int phase = 0; phase < (him.Phases?.Count ?? 0); phase++)
             {
                 him.Phases.JumpTo(phase);
@@ -242,27 +244,56 @@ namespace Kage.Tests
             System.Text.RegularExpressions.Regex.Matches(json.Replace("\r\n", "\n"), "^ \"(\\w+)\": \\{.*?^ \\}", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.Singleline)
                 .Where(m => !written.Contains(m.Groups[1].Value)).Select(m => m.Value);
 
-        [Test, Explicit("Writes Tools/kage_combat/played.json, which render.py reads. Run it after a move's frames or a foe's speed changed.")]
+        /// <summary>The id of a character's sprite set, whether he has one yet or not: order_ironclad's is OrderIronclad.</summary>
+        static string SetId(string character) => string.Concat(character.Split('_').Select(w => char.ToUpperInvariant(w[0]) + w.Substring(1)));
+
+        static string F(float x) => x.ToString("0.#####", CultureInfo.InvariantCulture);
+
+        /// <summary>His moves by the names render.py knows them by. The two rises share a clip: the longer one counts.</summary>
+        static List<(string id, MoveDef move)> Named(Fighter him) =>
+            Moves(him).GroupBy(m => m == him.moves.roll ? "Roll" : m == him.moves.getUp || m == him.moves.getUpFront ? SpriteClips.GetUp : m.id)
+                .OrderBy(g => g.Key, System.StringComparer.Ordinal).Select(g => (g.Key, g.OrderByDescending(m => m.total).First())).ToList();
+
+        /// <summary>
+        /// Every blow of his, for pack.py to hold the drawings to: the window's frames and hit points, and of the one that gets furthest ahead which it is, on
+        /// which frame, and how far ahead of his feet and how high in metres (<see cref="SpriteBridge.Furthest"/>).
+        /// </summary>
+        static string Reaches(Fighter him, IEnumerable<(string id, MoveDef move)> moves)
+        {
+            string Window(MoveDef move, HitWindow w)
+            {
+                var (point, frame, at) = SpriteBridge.Furthest(him, move, w);
+                return $"{{\"from\": {w.from}, \"to\": {w.to}, \"points\": [{string.Join(", ", w.points.Select(p => $"\"{p}\""))}], \"point\": \"{point}\", \"frame\": {frame}, \"reach\": {F(at.x)}, \"height\": {F(at.y)}}}";
+            }
+            var lines = moves.Select(m => $"  \"{m.id}\": {{\"total\": {m.move.total}, \"hits\": [{string.Join(",", m.move.hits.Select(w => "\n   " + Window(m.move, w)))}]}}");
+            return $"{{\n \"bodyScale\": {F(him.Character.bodyScale)},\n \"moves\": {{\n{string.Join(",\n", lines)}\n }}\n}}\n";
+        }
+
+        [Test, Explicit("Writes Tools/kage_combat/played.json, which render.py reads, and raikon_reach.json, which pack.py reads. Run it after a move's frames or a foe's speed changed.")]
         public void Write_WhatTheRendererReads()
         {
-            static string F(float x) => x.ToString("0.#####", CultureInfo.InvariantCulture);
             var sets = new List<string>();
             var written = new HashSet<string>();
-            foreach (string id in Ids)
+            // Raikon's clips are drawn from these times, so he is in here before he has a set
+            foreach (string id in Ids.Append(Raikon.Id))
             {
                 using var ring = new Ring(id);
                 var him = ring.him;
                 float walk = Pace(ring, FState.Walk), run = Pace(ring, FState.Run);
                 float speed = Slowest(him);
-                // the two rises share a clip: the longer one counts
-                var moves = Moves(him).GroupBy(m => m == him.moves.roll ? "Roll" : m == him.moves.getUp || m == him.moves.getUpFront ? SpriteClips.GetUp : m.id)
-                    .OrderBy(g => g.Key, System.StringComparer.Ordinal).Select(g => (id: g.Key, move: g.OrderByDescending(m => m.total).First()))
-                    .Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
-                written.Add(him.Sprites.Set.Library.id);
-                sets.Add($" \"{him.Sprites.Set.Library.id}\": {{\n  \"speed\": {F(speed)}, \"walk\": {F(walk)}, \"run\": {F(run)},\n  \"moves\": {{\n{string.Join(",\n", moves)}\n  }}\n }}");
+                var lines = Named(him).Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
+                string set = SetId(id);
+                if (him.Sprites != null) Assert.AreEqual(him.Sprites.Set.Library.id, set, "render.py looks him up by the id of his set");
+                written.Add(set);
+                sets.Add($" \"{set}\": {{\n  \"speed\": {F(speed)}, \"walk\": {F(walk)}, \"run\": {F(run)},\n  \"moves\": {{\n{string.Join(",\n", lines)}\n  }}\n }}");
             }
             if (File.Exists(Played)) sets.AddRange(OthersIn(File.ReadAllText(Played), written));
             File.WriteAllText(Played, "{\n" + string.Join(",\n", sets) + "\n}\n");
+
+            using var raikon = new Ring(Raikon.Id);
+            var blows = Named(raikon.him);
+            raikon.him.Phases.JumpTo(0);
+            File.WriteAllText(RaikonsReach, Reaches(raikon.him, blows));
         }
     }
 }

@@ -120,7 +120,41 @@ namespace Kage.CombatLab
         public float[] Blade_Hilt, Blade_Tip, contact, pivot;
         /// <summary>The weapon in the left hand. Empty for a fighter who has none there.</summary>
         public float[] Off_Hilt, Off_Tip;
+        /// <summary>
+        /// Where effects take hold of him, for a character file with <c>anchors</c> (contract.py, ANCHORS): x and y in cell coordinates and 1 when his
+        /// body hides the point, else 0. The pairs hold his right one, then his left. Empty in every other set. Read them with <see cref="Point"/>.
+        /// </summary>
+        public float[] eyes, hands, feet, knees, elbows, guard, scabbard, chest, hips;
+
+        /// <summary>A place on the drawing in cell coordinates, and whether his body hides it. False when the manifest has no such point.</summary>
+        public bool Point(SpritePoint point, out Vector2 at, out bool hidden)
+        {
+            var (found, left) = point switch
+            {
+                SpritePoint.Eyes => (eyes, false),
+                SpritePoint.HandR => (hands, false), SpritePoint.HandL => (hands, true),
+                SpritePoint.FootR => (feet, false), SpritePoint.FootL => (feet, true),
+                SpritePoint.KneeR => (knees, false), SpritePoint.KneeL => (knees, true),
+                SpritePoint.ElbowR => (elbows, false), SpritePoint.ElbowL => (elbows, true),
+                SpritePoint.Guard => (guard, false),
+                SpritePoint.Scabbard => (scabbard, false),
+                SpritePoint.Chest => (chest, false),
+                SpritePoint.Hips => (hips, false),
+                _ => (null, false),
+            };
+            int i = left ? 3 : 0;
+            bool has = found != null && found.Length >= i + 3;
+            at = has ? new Vector2(found[i], found[i + 1]) : default;
+            hidden = has && found[i + 2] > .5f;
+            return has;
+        }
     }
+
+    /// <summary>
+    /// The points of a drawing effects are fixed to. Right and left are his own: facing right on the screen, his right side is the one nearer the camera.
+    /// Guard is the sword's, and Scabbard the mouth of the scabbard at his hip.
+    /// </summary>
+    public enum SpritePoint { Eyes, HandR, HandL, FootR, FootL, KneeR, KneeL, ElbowR, ElbowL, Guard, Scabbard, Chest, Hips }
 
     /// <summary>One picture on the clip's sheet, with its own anchors.</summary>
     [Serializable] public class SpriteDrawing : SpriteExposure

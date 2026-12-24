@@ -40,6 +40,7 @@ namespace Kage
         readonly SpriteFall _fall;
         SpriteClip _clip;
         Vector2 _feet;
+        readonly float[] _uv = new float[2];
 
         public SpriteFighterSet Set => _view.set;
         public SpriteRenderer Body => _view.body;
@@ -164,6 +165,19 @@ namespace Kage
         /// <summary>World position of the part that strikes in the drawing on show: the weapon's head, a boot, a fist.</summary>
         public Vector2 Contact => World(_clip.images[_clip.At(Exposure)].contact);
 
+        /// <summary>
+        /// A place on the drawing on show, in the world: for the way he faces, his size and the slide of a blow. False when his set has no such point, as
+        /// every set drawn without them, and the caller uses what it has: <see cref="Contact"/>, <see cref="Weapon"/> or the skeleton.
+        /// <paramref name="hidden"/> when his body is in front of it: the place still holds, but nothing should shine there over the drawing.
+        /// </summary>
+        public bool Point(SpritePoint point, out Vector2 at, out bool hidden)
+        {
+            bool has = _clip.images[_clip.At(Exposure)].Point(point, out var uv, out hidden);
+            (_uv[0], _uv[1]) = (uv.x, uv.y);
+            at = has ? World(_uv) : default;
+            return has;
+        }
+
         /// <summary>Where the drawing stands: the feet of the picture on show, shaken and slid as it is.</summary>
         internal Vector2 Stands => _view.transform.position;
 
@@ -185,6 +199,64 @@ namespace Kage
                         drawn = Mathf.Max(drawn, SpriteFighterView.Anchor(clip, clip.images[clip.At(e)].contact, default, 1f, Scale).x);
             return drawn == float.MinValue ? 0f : _f.StrikeExtent(move, window) - drawn;
         }
+
+        /// <summary>
+        /// The hit point of a window that gets furthest ahead, which is what <see cref="Gap"/> holds the drawing to: which it is, the frame it is there, and
+        /// where, in world metres ahead of his feet and up. It needs no sprite set. For the exporter of Tools/kage_combat/raikon_reach.json, not for a fight.
+        /// </summary>
+        public static (HitPoint point, int frame, Vector2 at) Furthest(Fighter f, MoveDef move, HitWindow window)
+        {
+            float far = f.StrikeExtent(move, window);
+            // The same sum for one point on one frame. Extents start from nothing, so a point behind him counts as at his feet.
+            float Reach(HitPoint point, int frame) => f.StrikeExtent(move, new HitWindow
+            {
+                from = frame, to = frame, points = new[] { point }, bladeFrom = window.bladeFrom, bladeTo = window.bladeTo, chainWhip = window.chainWhip,
+            });
+            var (best, at) = (window.points[0], window.from);
+            float most = float.MinValue;
+            for (int frame = window.from; frame <= window.to; frame++)
+                foreach (var point in window.points)
+                {
+                    float x = Reach(point, frame);
+                    if (x <= most) continue;
+                    (best, at, most) = (point, frame, x);
+                }
+
+            // StrikeExtent keeps only the distance, so the height comes from the same pose.
+            var pose = new Pose();
+            move.Evaluate(f.def, at, PoseLib.Ref(), pose);
+            var (swAbs, sword) = (pose.hasSwAbs, pose.swAbs);
+            f.FinishGrip(pose);
+            if (move.airborne)
+            {
+                // off the floor nothing keeps the point up (Fighter.ApplyGrip)
+                (pose.hasSwAbs, pose.swAbs) = (swAbs, sword);
+                pose.MarkDirty();
+            }
+            var fk = new PoseFK(f.def).Solve(pose);
+            Vector2 Ahead(Vector2 a, Vector2 b) => a.x > b.x ? a : b;
+            Vector2 Along(B bone, Vector2 from, Vector2 to) =>
+                Ahead(fk.Point(bone, Vector2.Lerp(from, to, window.bladeFrom)), fk.Point(bone, Vector2.Lerp(from, to, window.bladeTo)));
+            var place = best switch
+            {
+                HitPoint.Blade => Along(B.Sword, f.BladeBaseLocal, f.BladeTipLocal + f.BladeDirLocal * (move.ExtensionAt(at) * f.Weapon.reach)),
+                HitPoint.BladeN => Ahead(fk.Point(B.HandN, f.NearBladeBaseLocal), fk.Point(B.HandN, f.NearBladeTipLocal)),
+                HitPoint.Fist => fk.NearFist,
+                HitPoint.FistF => fk.Point(B.HandF, f.def.BindLocal(B.Sword)),
+                HitPoint.Hilt => fk.Point(B.HandF, f.def.hiltLocal),
+                HitPoint.FootN => Ahead(fk.Point(B.FootN, f.def.footTipLocal), fk.Point(B.FootN, f.def.heelLocal)),
+                HitPoint.FootF => Ahead(fk.Point(B.FootF, f.def.footTipLocal), fk.Point(B.FootF, f.def.heelLocal)),
+                HitPoint.ShinN => fk.Point(B.LegNL, Shin),
+                HitPoint.ShinF => fk.Point(B.LegFL, Shin),
+                HitPoint.KneeN => fk.pos[(int)B.LegNL],
+                HitPoint.Head => fk.Point(B.Head, f.BrowLocal),
+                _ => throw new System.NotSupportedException(best.ToString()),
+            } * Mathf.Abs(f.transform.localScale.x);
+            if (Mathf.Abs(Mathf.Max(0f, place.x) - far) > .002f)
+                throw new System.InvalidOperationException($"{move.id}: the {best} is {place.x:0.000} m ahead on frame {at}, but the blow reaches {far:0.000} m");
+            return (best, at, new Vector2(far, place.y));
+        }
+        static readonly Vector2 Shin = new(0f, -.1f);        // Fighter.ShinLocal
 
         // While a blow is live the picture steps out until the drawn weapon ends where the skeleton's does.
         void Slip(float dt)

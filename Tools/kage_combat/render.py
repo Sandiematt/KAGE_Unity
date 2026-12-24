@@ -26,6 +26,21 @@ import played
 import stance
 
 source = Path("D:/SETUP's/kage_2")
+# More folders of takes. 'raikon:Great Sword Slash(1)' is the file of that name in any subfolder of his.
+FOLDERS = {'raikon': Path('E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves')}
+# How each bone of a folder's skeleton is turned about itself against the master's: a source turn times this is the master's. Bones not named are the
+# same. Measured from takes that are in both folders ('Great Sword Power Up' and others), where it is constant to a tenth of a degree. Without it
+# Raikon's chest would sit back to front and his sword hand turned over.
+ROLLS = {'raikon': {
+    **dict.fromkeys(('Spine','Spine1','Spine2'),(0,0,-.9953,-.0971)),
+    'LeftShoulder': (.9829,.1341,-.1252,-.016), 'LeftArm': (.9938,0,-.1112,0), 'LeftForeArm': (.9936,0,-.1133,0), 'LeftHand': (.9936,0,-.1133,0),
+    'RightShoulder': (.9832,.1346,.1226,.0114), 'RightArm': (-.1222,0,.9925,0), 'RightForeArm': (.1238,0,-.9923,0), 'RightHand': (.1238,0,-.9923,0),
+    'LeftLeg': (.9994,0,.0356,0), 'LeftFoot': (-.9858,.0486,.1297,-.0949),
+    **dict.fromkeys(('LeftToeBase','LeftToe_End'),(-.9881,-.1109,-.0737,-.0768)),
+    'RightLeg': (.955,0,-.2967,0), 'RightFoot': (.9499,.0077,.2957,-.1007),
+    **dict.fromkeys(('RightToeBase','RightToe_End'),(.8879,.3072,.3149,-.1345)),
+}}
+FPS = 30       # what a source frame counts in every clip table: frame 1 is the start of a take, frame 31 a second later
 master = 'Standing Melee Attack Horizontal'  # Same mesh as Front Facing, in the bind pose dynamics.py measures
 args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 who = characters.pick(args)
@@ -69,17 +84,57 @@ def leg(armature):
 
 
 # How much each source's hip positions are scaled to the master's skeleton. The Mixamo packs share its size; the Rokoko takes
-# (Finishers/) are built 23 times larger, so their hips would travel 23 times too far. Only a size that differs by more than a quarter is
-# corrected, so every pack source renders exactly as before.
+# (Finishers/) are built 23 times larger, so their hips would travel 23 times too far. Raikon's takes are 8 times larger. Only a size that differs
+# by more than a quarter is corrected, so every pack source renders exactly as before.
 GROW = {}
+FIT = {}       # the bone turns of ROLLS, by armature, for a take whose skeleton is not the master's
+
+
+def take(name):
+    """The FBX of a source: a path under kage_2, or 'raikon:' and a file name."""
+    folder, _, file = name.rpartition(':')
+    if not folder:
+        return source / (name + '.fbx')
+    assert folder in FOLDERS, f'No folder of takes is called {folder}: {name}'
+    found = [p for p in FOLDERS[folder].rglob('*.fbx') if p.stem==file]
+    assert len(found)==1, (name, 'is in no subfolder' if not found else 'is in more than one subfolder', FOLDERS[folder])
+    return found[0]
+
+
+def slow_down(armature):
+    """Count a take in frames of FPS, whatever rate it was recorded at. The importer has set the scene to that rate and put the first key on frame 1."""
+    k = FPS*s.render.fps_base/s.render.fps
+    if abs(k-1)<1e-6:
+        return
+    for layer in armature.animation_data.action.layers:
+        for strip in layer.strips:
+            for bag in strip.channelbags:
+                for line in bag.fcurves:
+                    for field in ('co','handle_left','handle_right'):
+                        points = [0.]*2*len(line.keyframe_points)
+                        line.keyframe_points.foreach_get(field,points)
+                        points[::2] = [1+(t-1)*k for t in points[::2]]
+                        line.keyframe_points.foreach_set(field,points)
+                    line.update()
 
 
 def load(name):
     """Import an FBX. Returns its armature and every object it created."""
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.fbx(filepath=str(source / (name + '.fbx')), use_image_search=False)
+    pictures = set(bpy.data.images)
+    bpy.ops.import_scene.fbx(filepath=str(take(name)), use_image_search=False)
     new = [o for o in bpy.data.objects if o not in before]
     armature = next(o for o in new if o.type == 'ARMATURE')
+    if ':' in name:
+        # These come with a skinned model, which only costs time and memory: the take is all that is wanted.
+        for o in new:
+            if o.type=='MESH':
+                bpy.data.meshes.remove(o.data)
+        new = [armature]
+        for image in set(bpy.data.images)-pictures:
+            bpy.data.images.remove(image)
+        slow_down(armature)
+        FIT[armature.name] = {'mixamorig:'+bone: Quaternion(q).normalized() for bone,q in ROLLS[name.split(':')[0]].items()}
     if GROW:
         k = GROW['master']/leg(armature)
         GROW[armature.name] = k if abs(k-1) > .25 else 1
@@ -128,7 +183,7 @@ rest = {b.name: (b.parent.matrix_local.inverted() @ b.matrix_local if b.parent e
 class Splice:
     """A clip cut together from several sources, for moves the packs don't have.
 
-    source is a list of (time, FBX path, source frame) and the clip's frames are times on it, 30 a second. Between two
+    source is a list of (time, source, source frame), the sources from any folder of takes, and the clip's frames are times on it, 30 a second. Between two
     keys of one source it plays that source, forwards or backwards. Otherwise it blends the two poses. The hips
     don't jump along the ground where the source changes.
     """
@@ -179,6 +234,28 @@ def open_source(spec):
     return donor, extra
 
 
+def fit_legs(donor, turns):
+    """Aim the legs of a take with other proportions so that each ankle is where it is in the take, seen from its hip socket.
+
+    Raikon's thigh is 10 times the master's and his shin 5 times. With his own angles on the master's bones the feet would come down elsewhere.
+    """
+    unit, world = rig.matrix_world.to_scale().x, donor.matrix_world
+    for side in ('Left','Right'):
+        up, low, foot = ('mixamorig:'+side+n for n in ('UpLeg','Leg','Foot'))
+        socket, knee, ankle = (world @ donor.pose.bones[n].head for n in (up,low,foot))
+        thigh, shin = turns[up] @ (rest[low].translation*unit), turns[low] @ (rest[foot].translation*unit)
+        a, b = thigh.length, shin.length
+        axis = (ankle-socket)*GROW[donor.name]
+        d = max(abs(a-b)*1.001,min(axis.length,(a+b)*.9995))
+        axis.normalize()
+        fore = knee-socket
+        fore = (fore-axis*fore.dot(axis)).normalized()
+        along = (a*a+d*d-b*b)/(2*d)
+        bent_at = axis*along+fore*math.sqrt(max(0,a*a-along*along))
+        turns[up] = thigh.rotation_difference(bent_at) @ turns[up]
+        turns[low] = shin.rotation_difference(axis*d-bent_at) @ turns[low]
+
+
 def grab(donor, frame):
     """World rotation of every bone and the hip position at a source frame."""
     if isinstance(donor,Splice):
@@ -198,6 +275,10 @@ def grab(donor, frame):
         return turns[p.name]
     for p in rig.pose.bones:
         turn(p)
+    if donor.name in FIT:
+        for name, roll in FIT[donor.name].items():
+            turns[name] = turns[name] @ roll
+        fit_legs(donor,turns)
     root = world @ donor.pose.bones[hips].head
     k = GROW.get(donor.name, 1)
     return turns, root if k == 1 else root*k
@@ -585,6 +666,59 @@ def blade_at(held):
     return [ob.matrix_world.translation for ob in (held.hilt,held.tip)]
 
 
+# How far in front of a point his own limb, sleeve or trouser leg may be, mm. Whatever is nearer the camera than that hides it.
+OWN = dict(eyes=3, hands=5, feet=6, knees=8, elbows=7, guard=4, scabbard=5, chest=14, hips=14)
+
+
+def hidden(at, own):
+    """Whether his body is drawn over a place. Weapons pass over him all the time and don't count, nor does what this drawing leaves out."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    sockets = {held.socket for held in costume.held}
+    ahead = Vector((1,0,0))
+    start = Vector((cam.location.x,at.y,at.z))
+    while start.x<at.x-own/1000:
+        hit, place, _, _, ob, _ = s.ray_cast(graph,start,ahead,distance=at.x-own/1000-start.x)
+        if not hit:
+            return False
+        if not ob.original.hide_render and ob.original.parent not in sockets:
+            return True
+        start.x = place.x+1e-5
+    return False
+
+
+def anchors():
+    """The points of contract.ANCHORS on the finished pose, for a character with anchors=True.
+
+    His costume may know better: an optional method anchors() of it returns {name: world place in metres, or None for a point he has not},
+    for as many of the names as it likes. The bones answer for the rest.
+    """
+    def bone(name, along=0.):
+        b = rig.pose.bones['mixamorig:'+name]
+        return rig.matrix_world @ b.head.lerp(b.tail,along)
+    places = dict(eyes=costume.eye, chest=(bone('Spine2')+bone('Neck'))/2, hips=bone('Hips'),
+                  scabbard=(costume.position('Hips')+costume.frame('Hips') @ Vector((9,-5,5)))/1000)
+    for short, side in (('R','Right'),('L','Left')):
+        places.update({'hand'+short:bone(side+'Hand',.5), 'foot'+short:bone(side+'Foot',.84),
+                       'knee'+short:bone(side+'Leg'), 'elbow'+short:bone(side+'ForeArm')})
+    if hasattr(costume,'anchors'):
+        own = costume.anchors()
+        unknown = set(own)-{n for names in contract.ANCHORS.values() for n in names}
+        assert not unknown, f'The costume names points nobody knows: {unknown}'
+        places.update(own)
+    if 'guard' not in places and costume.held[0].solid:
+        # A sword that is put away has its guard on the mouth of the scabbard.
+        places['guard'] = places['scabbard'] if costume.held[0].at=='none' else costume.held[0].hilt.matrix_world.translation
+    found = {}
+    for field, names in contract.ANCHORS.items():
+        if any(places.get(n) is None for n in names):
+            continue
+        found[field] = []
+        for n in names:
+            behind = hidden(places[n],OWN[field]) or n=='eyes' and not getattr(costume,'eye_facing',True)
+            found[field] += [round(v,4) for v in uv(places[n])]+[int(behind)]
+    return found
+
+
 def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angle=0, exposure=0, weapon_yaw=None):
     """Pose and dress the fighter. ground is (rule, next rule, fraction). An angle draws the costume. weapon_yaw replaces the clip's own."""
     rig.location = (0,0,0)
@@ -645,6 +779,8 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     if getattr(costume,'falls',False) and hasattr(costume,'heels'):
         # measured before the body was put on the deck
         data['heels'] = [c for p in costume.heels() for c in uv(p-Vector((0,0,drop)))]
+    if who.get('anchors'):
+        data.update(anchors())
     return data
 
 
@@ -725,8 +861,7 @@ for key in wanted:
     elif loop:
         ends = []
         for f in (first,span[-1]):
-            s.frame_set(f)
-            ends.append(donor.matrix_world @ donor.pose.bones[hips].head)
+            ends.append(grab(donor,f)[1])
         stride = Matrix.Rotation(math.radians(turned(spec,first)),3,'Z') @ (ends[1]-ends[0])
         stride.z = 0
         stride *= len(span)/max(1,len(span)-1)

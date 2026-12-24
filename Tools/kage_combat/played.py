@@ -4,6 +4,7 @@ played.json holds a sub-boss's moves (total frames and hit windows), the slowest
 SubBossDrawingRateTests in the game writes it, and holds the finished sheets to the same sums.
 played_kage.json holds Kage's sets, from KageDrawingRateTests: clip by clip, the fight frames of every exposure as the game itself plays it, the
 longest of all the moves that show it. A set of his lends clips to others, so their moves count too.
+raikon_reach.json, from SubBossDrawingRateTests too, holds how far each blow of Raikon's gets and how high (hits below). pack.py holds his strikes to it.
 """
 import math
 
@@ -64,6 +65,44 @@ def stays(him, key, count, strikes, names, stride):
             stay[int(t/total*(count-.01) if plain=='GetUp' else exposure(count,strikes,total,hits,t))] += .05/him['speed']
         found = [max(a,b) for a,b in zip(found,stay)]
     return found if any(found) else None
+
+
+MAX_SLIDE = .45     # metres the game may slide a picture towards its hit point: SpriteBridge.MaxSlide
+
+
+def slot(clip, exposure):
+    """The place in drawings an exposure begins at: SpriteClip.Slot() of the C#."""
+    count, starts = clip['frameCount'], clip.get('starts') or ()
+    if len(starts)>count:
+        return starts[exposure]
+    return min(len(clip['drawings'])-1,int(exposure*len(clip['drawings'])/count+.001))
+
+
+def hits(clip, move, metres):
+    """Each hit window of a move against the clip that shows it, by the sums of SpriteBridge.Gap(). move is an entry of <game>_reach.json.
+
+    Returns (window, gap, exposure, (x, y)) for each: metres the hit point lies beyond the drawn contact, negative when the drawing reaches
+    further, and the exposure where the contact gets furthest, with its place in metres ahead of his feet and up. The gap is None for a window that
+    shows no strike. metres is the size of a sheet unit in the game.
+    """
+    count, strikes, found = clip['frameCount'], clip['strikes'], []
+    spans = [(w['from'],w['to']) for w in move['hits']]
+
+    def contact(e):
+        x, y = clip['images'][clip['drawings'][slot(clip,e)]]['contact']
+        return (x-clip['pivotNormalized'][0])*5.12*metres, (y-clip['pivotNormalized'][1])*5.12*metres
+    for window in move['hits']:
+        shown = {int(exposure(count,strikes,move['total'],spans,f)) for f in range(window['from'],window['to']+1)}
+        worst = None
+        for e in sorted(shown):
+            live = [k for s in strikes if e in (s,s+1) for k in (s,s+1) if k<count]
+            if live:
+                best = max(live,key=lambda k:contact(k)[0])
+                gap = window['reach']-contact(best)[0]
+                if worst is None or gap>worst[0]:
+                    worst = gap, best, contact(best)
+        found.append((window,*(worst or (None,None,None))))
+    return found
 
 
 LONGEST = 2.1  # fight frames one drawing may stay: SubBossDrawingRateTests holds the sheets to it

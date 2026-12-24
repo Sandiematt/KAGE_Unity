@@ -40,6 +40,11 @@ KNEEL = 'Kneel'                     # the same, for sub-bosses
 FALLS = LATER+(KNEEL,'KnockOutLoser','Impaled')  # never loop
 OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser','Impaled')
 
+# Where effects take hold of a fighter whose character file has anchors=True, for every drawing. Each field of the manifest holds x and y in cell
+# coordinates and 1 when his body hides the point, else 0; the pairs hold his right one, then his left. SpritePoint in SpriteClips.cs names the same.
+ANCHORS = dict(eyes=('eyes',), hands=('handR','handL'), feet=('footR','footL'), knees=('kneeR','kneeL'), elbows=('elbowR','elbowL'),
+               guard=('guard',), scabbard=('scabbard',), chest=('chest',), hips=('hips',))
+
 
 def variant(key, stance):
     return f'{key}@{stance}' if stance else key

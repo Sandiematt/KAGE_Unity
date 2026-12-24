@@ -1,11 +1,14 @@
 """Check Blender output, draw contact strips, then write Unity strips with --export.
 
-python pack.py [--character Kage] [--export [--merge]] [--exposures] [--name proof] [Clip ...]
+python pack.py [--character Kage] [--export [--merge]] [--exposures] [--anchors] [--name proof] [Clip ...]
 python pack.py --character OrderIronclad --moves
 
 --merge exports the named clips into the manifest that is there. Every other clip keeps its sheet and its entry,
 whose moves alone follow the table. Use it to add clips without redrawing approved ones.
 --exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
+--anchors draws the points for effects (contract.py, ANCHORS) on the contact strips, on cells twice the size: a dot, or a cross where his body hides it.
+A fighter with a <game>_reach.json beside this file (Raikon) has every strike held to its hit point: the gap is printed for each hit window, one
+over .45 m is a check to look at, and the strike's picture shows the hit point in orange next to the drawn contact in blue.
 --moves only copies each clip's moves list from the character file into the exported manifest. It needs no render.
 A character with borrow shows clips of another set, the lender: the manifest names them and their moves here, and the game
 takes their timing and sheets from the lender's folder. Nothing of them is rendered or packed again.
@@ -22,6 +25,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import characters
 import contract
+import played
 import stance
 
 root = here.parents[1]
@@ -95,7 +99,8 @@ def first(clip, k):
     return clip['starts'][k] if 'starts' in clip else -(-k*len(clip['drawings'])//clip['frameCount'])
 
 
-SIZE, GAP, WIDTH = 220, 4, 8192   # proof cell, pixels between drawings (one BC7 block), widest sheet
+points = '--anchors' in args
+SIZE, GAP, WIDTH = 440 if points else 220, 4, 8192   # proof cell, pixels between drawings (one BC7 block), widest sheet
 order = [[k for k,d in enumerate(c['drawings']) if k==0 or d!=c['drawings'][k-1]] for c in clips]
 if '--exposures' in args:
     order = [[n for n in row if any(first(c,k)==n for k in range(c['frameCount']))] for row,c in zip(order,clips)]
@@ -110,6 +115,59 @@ def warn(*what):
     global problems
     problems += 1
     print('CHECK', *what)
+
+
+reaches_file = here/f"{who.get('game')}_reach.json"
+reaches = json.loads(reaches_file.read_text()) if reaches_file.exists() else None
+# World metres of a sheet unit in the game: SpriteBridge.Draw(). Kage is 1.9 m there and 2.98 units on his sheets, at size 1.07.
+METRES = 1.9/2.98*reaches['bodyScale']*1.07/who['size'] if reaches else None
+
+
+def reach_report(clip):
+    """Holds a clip's strikes to the hit points of the moves it shows. Returns the hit points to draw: {exposure: [(label, x, y in cells)]}."""
+    marks = {}
+    if not reaches:
+        return marks
+    named = list(CLIPS[clip['id']].get('moves',()))
+    shows = [m for m in dict.fromkeys([clip['id']]+named) if m in reaches['moves']]
+    for move in named:
+        if move not in shows:
+            warn(clip['id'],'names',move+', which is no move in his',reaches_file.name)
+    if contract.is_attack(clip['id']) and not shows:
+        warn(clip['id'],'shows no move in his',reaches_file.name)
+    for move in shows:
+        for n,(window,gap,k,at) in enumerate(played.hits(clip,reaches['moves'][move],METRES)):
+            label = f"{move} {n+1} of {len(reaches['moves'][move]['hits'])}, frames {window['from']} to {window['to']}, {window['point']}"
+            if gap is None:
+                warn(label+':','no strike of',clip['id'],'is on show')
+                continue
+            print(f"reach {label}: {window['reach']:.2f} m ahead and {window['height']:.2f} up. "
+                  f"Drawn {at[0]:.2f} and {at[1]:.2f} on exposure {k}: gap {gap:+.2f}, height {window['height']-at[1]:+.2f}")
+            if abs(gap)>played.MAX_SLIDE:
+                warn(label+':','the hit point lies',f'{abs(gap):.2f} m','beyond' if gap>0 else 'short of','the drawing')
+            place = .5+window['reach']/5.12/METRES, .15+window['height']/5.12/METRES
+            for shown in {k,*(s for s in clip['strikes'] if k in (s,s+1))}:
+                marks.setdefault(shown,[]).append((window['point'],*place))
+    return marks
+
+
+COLOURS = dict(eyes='#ff2020', hands='#ff9000', feet='#00a040', knees='#30c0ff', elbows='#c040ff', guard='#ffe000', scabbard='#805020',
+               chest='#ff60a0', hips='#ffffff')
+
+
+def draw_anchors(sample, spot):
+    """The points for effects on one picture of the contact strip. spot turns cell coordinates into its pixels."""
+    for field, names in contract.ANCHORS.items():
+        found = sample.get(field) or ()
+        for i,name in enumerate(names[:len(found)//3]):
+            u, v, behind = found[3*i:3*i+3]
+            x, y = spot(u,v)
+            if behind:
+                for w,c in ((4,'#000000'),(2,COLOURS[field])):
+                    draw.line((x-4,y-4,x+4,y+4),c,w), draw.line((x-4,y+4,x+4,y-4),c,w)
+            else:
+                draw.ellipse((x-4,y-4,x+4,y+4),COLOURS[field],'#000000')
+            draw.text((x+6,y-6),name if len(names)==1 else name[:-1]+' '+name[-1],COLOURS[field],stroke_width=1,stroke_fill='#000000')
 
 
 def even(box):
@@ -170,6 +228,10 @@ for row,clip in enumerate(clips):
         for part, found, wanted in stance_report(clip,clip['drawings']):
             warn(key,'stands',found,'degrees open at the',part,'and not',wanted)
             assert not export or not who.get('game'), (key,part,'is not in Kage\'s stance')
+    if who.get('anchors') and not all(im.get('hips') for im in clip['images']):
+        warn(key,'was rendered without the points for effects')
+        assert not export, (key,'has no points for effects')
+    marks = reach_report(clip)
     count = clip['frameCount']
     keys = {first(clip,k):k for k in range(count)}
     for column,n in enumerate(order[row]):
@@ -181,6 +243,16 @@ for row,clip in enumerate(clips):
         proof.paste(small,(x,y),small)
         k = keys.get(n)
         strike = k in clip['strikes']
+
+        def spot(u, v):
+            return x+(u-middle)/canvas*SIZE, y+(1-(v-floor)/canvas)*SIZE
+        if points:
+            draw_anchors(sample,spot)
+        for label,u,v in marks.get(k,()):
+            px, py = spot(u,v)
+            draw.line((*spot(*sample['contact']),px,py),'#e06000')
+            draw.line((px-5,py,px+5,py),'#e06000',2), draw.line((px,py-5,px,py+5),'#e06000',2)
+            draw.text((px+7,py-5),label,'#e06000')
         draw.text((x+4,y+2),f'{key} {n}'+(f' [{k}]' if k is not None else '')+(' STRIKE' if strike else ''),
                   '#a01020' if strike else '#442b30' if k is not None else '#9a8a80')
         if strike:
@@ -222,6 +294,9 @@ for row,clip in enumerate(clips):
     for sample in clip['images']+clip['frames']:
         sample.pop('eyeFacing',None)
         sample.pop('eye',None), sample.pop('grounded',None), sample.pop('stance',None)
+    for sample in clip['frames']:
+        for field in contract.ANCHORS:
+            sample.pop(field,None)      # the game reads them off the drawing on show, in images
 
 proof.save(frames/f'{name}.png')
 heads.save(frames/f'{name}-faces.png')

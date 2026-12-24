@@ -61,6 +61,21 @@ Heads stay near profile, while Idle and Block open the body. The table is in `st
 
 `render.py --measure` draws nothing and prints the averages and every exposure, for the source and for the finished pose. `pack.py` prints the averages of the rendered drawings beside Kage's, warns when a part is more than 3 degrees off, and refuses to export it.
 
+## Where a clip's motion comes from
+
+`source` in a clip names a take, alone or in a splice, and `frames` counts through it.
+
+| Source | File |
+| --- | --- |
+| `'Great Sword Pack/great sword slash'` | that path under `D:/SETUP's/kage_2`, without `.fbx` |
+| `'raikon:Great Sword Slash(1)'` | the file of that name in any subfolder of `E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves` |
+
+- **A frame is always a thirtieth of a second, and a take starts at frame 1.** Raikon's 37 takes are recorded at 60 a second. The renderer converts them as it loads them, so for all of them `frames`, splice times, `period`, the warm-up and `FAR` mean what they mean for the old pack. `Great Sword Slash` has 212 recorded frames and runs from 1 to 106 here. For a frame number read in Blender or a player at 60, take `1 + (n - 1) / 2`. Use whole numbers in `frames`.
+- One splice may mix both folders: `source=[(0,'Great Sword Pack/great sword idle',1), (8,'raikon:Punching(1)',1), (20,'raikon:Punching(1)',13)]`.
+- **Size.** His skeleton is 8 times the master's by leg length, and `GROW` scales the hips by that. Checked against the takes that are in both folders: the hips of `Great Sword Jump Attack` go 5.25 units, and 5.13 in the old pack.
+- **Skeleton.** His spine, right arm and some leg bones are turned about their own length against the master's, by up to 180 degrees, and his thighs and shins have other proportions. `ROLLS` turns them back and `fit_legs` puts each ankle where it is in the take. Head and hands then come out within a millimetre of the same take in the old pack (he is 80 mm tall), the ankles within 6. A new folder of takes needs both checked: a cape or a breastplate on back to front is the sign.
+- To add a folder, name it in `FOLDERS` in `render.py`, with its bone turns in `ROLLS`.
+
 ## Drawing rules
 
 - Design the hidden half too. A plate seen edge-on needs a back, a rim and thickness. Never stamp equipment onto a flat layer or flip a helmet when the head turns.
@@ -128,7 +143,7 @@ The owner's rule: a sub-boss (2026-12-23) and every other foe (2026-12-24) runs 
 - **What it costs.** As BC7 the sheets take 344 MB for Kuroe, 600 MB for Garan (two stances), 276 MB for Hisame and 517 MB for Shiden; 138 MB for the Shade, 124 MB for the Husk, 123 MB for the Shieldbearer, 116 MB for the Ironclad, 82 MB for the Footman, 81 MB for the Flicker, 70 MB for the Runner and 64 MB for the Chainthrower. Stepped, each of the last eight took 36 to 62 MB. Kage's katana set takes 309 MB. A stage loads only the sets it needs, behind the loading screen: Garan's fight is the largest at 835 MB, then the last road of Act I at 814 MB (six foes, 517 MB before 2026-12-24).
 - **In the air, ground the body.** Give the exposures of a leap `ground='body'`. With `'foot'` the drawings in which he tucks his feet up drop his knees through the line.
 
-After a move's frames or a foe's speed changed, write `played.json` again (the first line), then render, pack and build. `--tween` renders every drawing at half size for a look first.
+After a move's frames or a foe's speed changed, write `played.json` and `raikon_reach.json` again (the first line), then render, pack and build. Raikon is in both before he has a set. `--tween` renders every drawing at half size for a look first.
 
 ```powershell
 python Tools/kage_test.py . SubBossDrawingRateTests.Write_WhatTheRendererReads played
@@ -139,6 +154,30 @@ python Tools/kage_test.py . SubBossDrawingRateTests rate
 ```
 
 `SubBossDrawingRateTests` plays every move of every foe at his slowest and fails if any exposure is drawn less than 45 times a second, or if a sub-boss's idle does more than breathe. `SpriteFlickerTests` follows each of them through real fights, frame by frame, and fails if the weapon leaps while he stands, steps or guards.
+
+## How far a blow reaches
+
+The game slides a picture .45 m at most towards the point where the skeleton lands the blow (`SpriteBridge.MaxSlide`), so the drawn weapon or limb has to be within that of it. For a fighter with a `<game id>_reach.json` beside `pack.py`, the packer checks it without the game. Raikon has one: `raikon_reach.json`, from the same exporter as `played.json`.
+
+- It holds every hit window of every move: its frames, its hit points, the one that gets furthest ahead (`point`) and on which frame, how far that is ahead of his feet (`reach`, which is `Fighter.StrikeExtent`) and how high (`height`), in metres.
+- `pack.py` prints one line for each window of each move a clip shows, by the sums of `SpriteBridge.Gap`: `gap +0.20` means the hit point lies .2 m beyond the drawing. More than .45 either way is a `CHECK`. The height is only printed.
+- The strike's picture on the contact strip shows the hit point as an orange cross, with a line to the drawn contact in blue.
+- The contact is the weapon's point, or the clip's `limb`: match it to `point`. `Blade` is the sword's point, `Hilt` and `FistF` the hand that holds it (`('RightHand',.5)`), `Fist` the other hand, `FootN` and `FootF` a boot (`'foot'`), `KneeN` a knee (`'knee'`), and `Head` the brow.
+
+## Points for effects
+
+A character file with `anchors=True` gets the places effects are fixed to in every drawing of his manifest: `eyes`, `hands`, `feet`, `knees`, `elbows`, `guard`, `scabbard`, `chest` and `hips` (`ANCHORS` in `contract.py`). Each is x and y in cell coordinates and 1 if his body hides the point, else 0. The pairs hold his right one, then his left. They are taken from the finished pose, after the cloth and with his feet on the deck.
+
+- **Hidden** means something of his is drawn in front of the point: his body, the other leg, his cape. A limb's own sleeve doesn't count (`OWN` in `render.py`), and neither does a weapon passing over him. The point is given all the same.
+- **The costume may know better than the bones.** Give its class a method `anchors()` that returns `{name: world place}`, a Vector in metres such as `self.eye`, for any of `eyes`, `handR`, `handL`, `footR`, `footL`, `kneeR`, `kneeL`, `elbowR`, `elbowL`, `guard`, `scabbard`, `chest` and `hips`. None leaves the point out, and a pair needs both its sides. It is called once the pose, the cloth and the weapon are in place. Without it the eyes are `self.eye` (hidden when `self.eye_facing` is False), the scabbard's mouth is a place at his left hip, and the guard is the weapon's `hilt`, or the scabbard's mouth while the sword is put away.
+- `pack.py --anchors` draws them on the contact strips: a dot, or a cross where hidden. Add `--exposures` to keep the sheet small.
+- In the game, `fighter.Sprites.Point(SpritePoint.HandR, out var at, out bool hidden)` gives the place in the world, for the way he faces, his size and the slide of a blow. It returns false for a set without the point.
+
+```powershell
+$env:KAGE_OUT = '<a folder outside the project>'
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character Raikon --draft raikon.kesaGiri
+python Tools/kage_combat/pack.py --character Raikon --anchors --exposures raikon.kesaGiri
+```
 
 ## Chest to chest
 
