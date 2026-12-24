@@ -14,6 +14,8 @@ namespace Kage
     {
         public const string Id = "order_chainthrower";
         public const string SnareId = "chainthrowerSnare";
+        /// <summary>His shove kick (OrderChainthrowerMoves.shove) as what gets him his chain's length back (<see cref="PushAway"/>).</summary>
+        public const string ShoveId = "chainthrower.shove";
         /// <summary>
         /// Metres he strikes from (docs/foe-move-sets.md). His lash reaches further, but the AI keeps stepping back to this distance, so the
         /// longer it is, the more ground he gives to a Kage who walks at him (OrderChainthrowerMoveTests).
@@ -42,7 +44,7 @@ namespace Kage
             d.moveSet = family => new OrderChainthrowerMoves(family);
             d.fightRange = FightRange;
             d.attackRate = 0.8f;        // beside others every touch of his holds Kage for them, so he lets some chances go
-            d.abilities = new List<string> { SnareId };
+            d.abilities = new List<string> { SnareId, ShoveId };
             RegisterAbilities();
             return d;
         }
@@ -83,6 +85,7 @@ namespace Kage
                 // not at a Kage another foe has just hit: he could do nothing about it
                 when = (self, opp) => opp == null || opp.state is not (FState.Hitstun or FState.Blockstun or FState.Launched or FState.Thrown),
             });
+            PushAway.Reg(ShoveId, null, 1.2f);
         }
     }
 }

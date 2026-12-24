@@ -108,12 +108,24 @@ namespace Kage
             float gap = PushDistance(a, b);
             if (Mathf.Abs(dx) >= gap) return;
             int wa = a.WallSide, wb = b.WallSide;
-            if (wa == 0 && wb == 0) return;
+            if (wa == 0 && wb == 0) { KeepNearWall(a, b, dx, gap - Mathf.Abs(dx)); return; }
             // the side of a that b is on; on one spot, b goes out from the wall
             float dir = Mathf.Abs(dx) >= 0.001f ? Mathf.Sign(dx) : wa != 0 ? -wa : -wb;
             float overlap = gap - Mathf.Abs(dx);
             if (wa == -dir) b.rb.position = pb + new Vector2(dir * overlap, 0f);
             else if (wb == dir) a.rb.position = pa - new Vector2(dir * overlap, 0f);
+        }
+
+        /// <summary>
+        /// The same for one who is not at the wall yet, but nearer to it than his half of the push: he goes as far as the wall and the other takes the rest. A Kage
+        /// who came down on a foe 6 cm from the edge put him 32 cm past it for a frame.
+        /// </summary>
+        static void KeepNearWall(Fighter a, Fighter b, float dx, float overlap)
+        {
+            var (left, right) = dx >= 0f ? (a, b) : (b, a);
+            float before = left.rb.position.x - left.StageMin, behind = right.StageMax - right.rb.position.x;
+            if (before < overlap / 2f && before >= 0f) right.rb.position += new Vector2(overlap - 2f * before, 0f);
+            else if (behind < overlap / 2f && behind >= 0f) left.rb.position -= new Vector2(overlap - 2f * behind, 0f);
         }
 
         /// <summary>The box is sized in world metres whatever the fighter's scale (the Ronin is 1.04).</summary>

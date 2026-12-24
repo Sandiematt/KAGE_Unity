@@ -44,6 +44,7 @@
                 aiProfile = "boss",
                 colors = new FighterColors(KMath.Hex("#FF66B2"), KMath.Hex("#FFB3D9"), KMath.Hex("#1D1A22")),
                 bossId = Id,
+                oneButtonGuard = 0.95f,
             };
             foreach (var id in AkariFight.AllAbilityIds) if (!d.abilities.Contains(id)) d.abilities.Add(id);
             return d;
@@ -65,6 +66,7 @@
             p1.AddRange(AkariFight.StyleIds);
             p1.AddRange(AkariFight.PhaseISignatures);
             p1.AddRange(AkariFight.FanArtsI);
+            p1.Add(AkariFight.GaleCheckId);
             var p2 = new System.Collections.Generic.List<string>(p1);
             p2.AddRange(AkariFight.PhaseIISignatures);
             p2.Add(AkariFight.LotusBindId);

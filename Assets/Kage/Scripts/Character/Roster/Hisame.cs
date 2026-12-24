@@ -25,7 +25,7 @@ namespace Kage
             d.partSet = Id;
             d.family = WeaponFamilies.Twin;
             d.moveSet = HisameMoves.Build;
-            d.oneButtonGuard = 0.6f;
+            d.oneButtonGuard = 0.8f;
             d.evadeLimit = 1;              // one hop, dodge or Kocho, then she has to strike or stand
             d.mass = 0.85f;                // slight (JS build w 8.8 at scale 0.95): knockback carries her further than Kage
             d.postureMax = 80f / Poise;    // a sub-boss's 80 (Kuroe, Garan), filled 1.15 times as fast: 70
@@ -49,7 +49,7 @@ namespace Kage
             {
                 HisameAbilities.LightningCutId, HisameAbilities.KochoId,
                 HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId,
-                HisameAbilities.PartingFanId, HisameAbilities.RainLiftId,
+                HisameAbilities.PartingFanId, HisameAbilities.RainLiftId, HisameAbilities.SquallId,
             };
             b.phases[0].wind = RainWind;
             b.phases[0].onEnter = SubBossAura.EnterHisame;
@@ -58,7 +58,7 @@ namespace Kage
             {
                 HisameAbilities.LightningCutId, HisameAbilities.SmokeBombId, HisameAbilities.KochoId,
                 HisameAbilities.KasumiMaiId, HisameAbilities.RainGustId, HisameAbilities.InazumaStepId,
-                HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId, HisameAbilities.RainLiftId, HisameAbilities.ThunderFoldId,
+                HisameAbilities.PartingFanId, HisameAbilities.RainScissorsId, HisameAbilities.RainLiftId, HisameAbilities.ThunderFoldId, HisameAbilities.SquallId,
             };
             b.phases[1].wind = DownpourSquall;
             b.phases[1].windRampFrames = WindRampFrames;

@@ -8,7 +8,7 @@ Clip fields read here, beside those of kage_weapons_parts.py (numbers ease betwe
   bow     mm the chain bends off that line, positive to its left. 0 is taut
   taut    0 to 1: how tight the length between the two hands is drawn
   whip    1 while the weight is what strikes. The blade points of the manifest are then the fist and the weight
-  air     True: the weapon may point below the deck line of the strip
+  air     True: the weapon may point below the deck line of the strip. One value, or one per exposure
 """
 from math import cos, pi, radians, sin
 from mathutils import Matrix, Vector as V
@@ -95,7 +95,7 @@ class Yamigama(KageWeaponCostume):
 
     def way(self, held, slide=0):
         up = -1 if self.flip else 1
-        if not self.clip.get('air'):
+        if not self.aloft():
             height = self.grip('Right').z
             for _ in range(120):
                 s, c = sin(radians(held.aim)), cos(radians(held.aim))
@@ -111,6 +111,7 @@ class Yamigama(KageWeaponCostume):
 
     # ---- the chain
     def step(self, frame, travel, cuffs, draw):
+        self.shown = frame        # the source frame on show, for aloft
         held = self.held[0]
         held.world = None
         self.flip = self.rolled(frame)
@@ -127,6 +128,10 @@ class Yamigama(KageWeaponCostume):
             return
         turn = self.lie(held)
         right = self.grip('Right')+X*self.weapon_shift
+        if self.falls:
+            # Flung down with his fist, it lies on its hook and does not go through the deck (place in render.py lifts the others so).
+            low = min((turn@V((p.x,p.y,p.z))).z for p in held.solid.vertices)
+            right = right+Z*max(0,.6*self.ink-low-right.z)
         held.world = Matrix.LocRotScale(right*.001,turn.to_quaternion(),self.rig.matrix_world.to_scale())
         # It runs through the left fist, whose glove is drawn over it.
         left = self.grip('Left')+X*(self.shift.get('Left',0)-.6)
@@ -150,7 +155,7 @@ class Yamigama(KageWeaponCostume):
             off = V((0,sin(a),cos(a)))
             end = left+line*cast
             out = bezier(left,left+line*cast*.52+off*bow*2,end,24)
-            if not self.clip.get('air'):
+            if not self.aloft():
                 for p in out:
                     p.z = max(2.2,p.z)
                 out[-1].z = max(3.4,out[-1].z)
@@ -165,7 +170,7 @@ class Yamigama(KageWeaponCostume):
         along = along.normalized() if along.length>.01 else -Z
         end = out[-1]
         low = 3.6-end.z
-        if not self.clip.get('air') and along.z*9.4<low:
+        if not self.aloft() and along.z*9.4<low:
             # Near the deck it lies down instead of sinking in.
             z = max(-1,min(1,low/9.4))
             flat = V((0,along.y,0))

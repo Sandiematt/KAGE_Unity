@@ -39,6 +39,9 @@ namespace Kage
                 .Within(2.1f, 4.5f).Chance(0.55f).Cooldown(110);
         }
 
+        /// <summary>A mirror moves when he does: it doesn't come to a Kage whose next cut it knows.</summary>
+        public override bool PicksItsMoment => true;
+
         /// <summary>Parries a strike seen twice in the last four starts or inside a flurry; slips unblockables with a timed step.</summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {

@@ -21,6 +21,7 @@ namespace Kage
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(SayoPalette.Mist, SayoPalette.Silver, SayoPalette.Hood);
             d.abilities.AddRange(SayoAbilities.AllExtraIds);
+            d.oneButtonGuard = 0.9f;
             ActTwoSubBossLadder.Sayo.Apply(d);
             SayoAbilities.Register();
             return d;

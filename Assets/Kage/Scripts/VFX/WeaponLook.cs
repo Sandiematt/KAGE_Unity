@@ -41,6 +41,7 @@ namespace Kage
             "raiko_no_tachi" => Thunder,
             "shinsen" => Sun,
             "mugen_no_ha" => Violet,
+            "vanguard_yari" => Violet,
             "kagehira_yurei" => Memory,
             _ => null
         });

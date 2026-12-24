@@ -26,6 +26,7 @@ namespace Kage
             d.family = WeaponFamilies.Spear;
             d.moveSet = ShidenMoves.Build;
             d.fightRange = FightRange;
+            d.oneButtonGuard = 0.6f;
             d.mass = 1.3f;                                               // armoured and square (JS build w 11.4 at scale 1.12): heavier than Kage
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;   // a sub-boss's 80, filled 0.9 times as fast (JS poise 0.9: disciplined): 89
             d.colors = new FighterColors(ShidenPalette.Accent, ShidenPalette.Pale, ShidenPalette.LacquerDeep);
@@ -53,7 +54,7 @@ namespace Kage
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId,
                 ShidenAbilities.YieldingPointId, ShidenAbilities.GateSplitterId,
-                ShidenAbilities.SkyfallId, ShidenAbilities.WheelId,
+                ShidenAbilities.SkyfallId, ShidenAbilities.WheelId, ShidenAbilities.KneeCheckId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterShiden;
@@ -63,7 +64,7 @@ namespace Kage
                 ShidenAbilities.VanguardBreakId, ShidenAbilities.VanguardGuardId, ShidenAbilities.BraceId, ShidenAbilities.ChargeId,
                 ShidenAbilities.MakiOtoshiId, ShidenAbilities.SojutsuSweepId, ShidenAbilities.RaijinLanceId,
                 ShidenAbilities.StormFurrowId, ShidenAbilities.GateSplitterId, ShidenAbilities.ForkedBoltId,
-                ShidenAbilities.SkyfallId, ShidenAbilities.WheelId, ShidenAbilities.VaultId,
+                ShidenAbilities.SkyfallId, ShidenAbilities.WheelId, ShidenAbilities.VaultId, ShidenAbilities.KneeCheckId,
             };
             b.phases[1].wind = LieutenantGust;
             b.phases[1].windRampFrames = WindRampFrames;

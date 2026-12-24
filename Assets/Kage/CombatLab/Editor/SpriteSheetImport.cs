@@ -21,13 +21,13 @@ namespace Kage.CombatLab.Editor
         const string Game = "Assets/Kage/Resources/" + SpriteRoster.Folder;
 
         /// <summary>The sheets of Kage with his other weapons, "kage_onikiri" in KageOnikiri/, and the set each belongs to. Only the ones there are.</summary>
-        public static IEnumerable<(string folder, string id)> KageWeaponSheets => SpriteRoster.KageWeapons.Values
+        public static IEnumerable<(string folder, string id)> KageWeaponSheets => SpriteRoster.KageSets
             .Select(id => (folder: WeaponFolder(id), id)).Where(s => Directory.Exists(s.folder) && Manifest(s.folder) != null);
 
         static string WeaponFolder(string id) => Art + string.Concat(id.Split('_').Select(w => char.ToUpperInvariant(w[0]) + w[1..])) + "/";
 
         static bool IsSheet(string path) => path.StartsWith(KageSheets) || path.StartsWith(KageBareSheets) || path.StartsWith(Roster) ||
-            SpriteRoster.KageWeapons.Values.Any(id => path.StartsWith(WeaponFolder(id)));
+            SpriteRoster.KageSets.Any(id => path.StartsWith(WeaponFolder(id)));
 
         void OnPreprocessTexture()
         {

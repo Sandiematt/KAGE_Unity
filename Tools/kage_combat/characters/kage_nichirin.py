@@ -4,8 +4,9 @@ glaive turns round his hands and he turns with it, so every blow is an arc and e
 Its model is in kage_nichirin_parts.py. The clip fields slide, hands and air are read by kage_weapons_parts.py and kage_mizuchi_parts.py.
 """
 from characters.kage import CHARACTER as KAGE
-from characters.kage_mizuchi import AIR, AXE, CROUCH, CUT, GREAT, TUCKED, clip
-from moves_body import CLIPS as BODY
+from characters.kage_mizuchi import AIR, AXE, CLIPS as SPEAR, CROUCH, CUT, GREAT, TUCKED, clip
+from characters.kage_yari import pillar
+from moves_body import CLIPS as BODY, laid
 
 # Kage's own None would keep each source's turn. The packs need turning into his stance (stance.py).
 BASE = {k:v for k,v in KAGE.items() if k!='stance'}
@@ -20,6 +21,9 @@ def arm(upper, fore, weight):
     """The rear arm aimed in the picture plane, by source time."""
     return dict(RightArm=(upper,weight), RightForeArm=(fore,weight))
 
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS = laid(-22,1)
 
 CLIPS = {
     # Low and wide, the blade by the foe's shins, the butt over his rear shoulder.
@@ -52,9 +56,9 @@ CLIPS = {
     'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,8,12,17,22,28,36,48], blade=[-20,-14,-10,-8,-10,-14,-20,-24], slide=[0,-6,-8,-8,-8,-6,-2,0],
                      cancel=6, settle=True, weapon_yaw=SIDE, bend=dict(Spine=[0,-4,-6,-6,-2,2,2,4])),
     # His own fall and rise, the glaive slipping back along his side.
-    'Death': dict(BODY['Death'], hands='right', weapon_yaw=SIDE, head='free', blade=[-20,-12,2,0,0,2,3,2,1]),
-    'Launched': dict(BODY['Launched'], hands='right', weapon_yaw=SIDE, blade=[-22,-6,10,18,16,10,6,2.6]),
-    'GetUp': dict(BODY['GetUp'], moves=[], hands=['right']*4+['both']*4, weapon_yaw=SIDE, blade=[1,2,4,4,0,-6,-14,-22]),
+    'Death': dict(BODY['Death'], hands='right', weapon_yaw=SIDE, blade=FALLS['Death']),
+    'Launched': dict(BODY['Launched'], hands='right', weapon_yaw=SIDE, blade=FALLS['Launched']),
+    'GetUp': dict(BODY['GetUp'], moves=[], hands=['right']*6+['both']*4, weapon_yaw=SIDE, blade=FALLS['GetUp']),
 
     # ---- Nichirin's own seven
     # Dawn Arc: from over his shoulder down across the foe.
@@ -155,8 +159,13 @@ CLIPS = {
                   point=dict(RightArm=(-140,.9), RightForeArm=(14,.9), LeftArm=([212,-24,-22,-52,0],[1,1,1,1,0]), LeftForeArm=([196,14,14,0,0],[1,1,1,1,0]))),
 }
 
+# The game calls this one the Yari, so its knockout is the yari's, the Pillar Stance (the owner's rule, 2026-12-24).
+CLIPS['FinisherYariPillar'] = pillar(SPEAR, tip=79)
+
 # Clips of his own set with both hands free: the throw, the grab that misses, the roll.
-BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll']}
+# The other knockout finishers are drawn with empty hands, as the throw is.
+BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
+           'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
 
 CHARACTER = dict(BASE, id='KageNichirin', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-nichirin-render', dest='KageNichirin',
                  manifest='kage_nichirin_anims.json', dress=('characters.kage_nichirin_parts','Nichirin'),

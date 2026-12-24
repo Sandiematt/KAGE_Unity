@@ -10,6 +10,7 @@ namespace Kage
         public bool HittableBy(HitWindow w)
         {
             if (IsBound) return false;          // a lotus bind shelters its captive from every other blow (Fighter.Status.cs)
+            if (Pinned) return false;           // held by Kage's finisher: only its own blows land (Fighter.Finisher.cs)
             switch (state)
             {
                 case FState.KO: case FState.Thrown: case FState.Intro: case FState.Victory: case FState.Ultimate: return false;
@@ -100,6 +101,8 @@ namespace Kage
             rb.AddForce(v * rb.mass, ForceMode2D.Impulse);
         }
 
+        bool _absorbedHit;
+
         /// <summary>
         /// Defence steps 4 to 7 for a hit that reached this fighter (ADR-0004): counter window, parry
         /// (<see cref="ParryCheck"/>), guard (<see cref="TryGuard"/>), then the hit itself: the guaranteed critical of a
@@ -108,6 +111,7 @@ namespace Kage
         public HitResult ReceiveHit(HitInfo info)
         {
             float before = health;
+            _absorbedHit = false;
             _hitPosture = 0f;
             _hitCounter = false;
             _hitPunish = false;
@@ -208,7 +212,7 @@ namespace Kage
                 JoltSoftParts(info, 0.5f);
                 Knock(KnockVelocity(new Vector2(info.kb.x * 0.25f, 0f)));
                 KickFall(info);
-                if (health <= 0f) KnockOut(info);
+                if (health <= 0f && !TryBeginFinisher(info)) KnockOut(info);
                 return HitResult.Hit;
             }
 
@@ -220,9 +224,11 @@ namespace Kage
 
             // armour (ADR-0004 step 7): the damage and posture land, the flinch doesn't, and a held victim stays held (Fighter.Armour.cs)
             bool resists = health > 0f && ResistsFlinch(info);
+            _absorbedHit = resists;
             if (_victim != null && !resists) ReleaseVictim(false);
 
-            if (health <= 0f) { KnockOut(info); return HitResult.Hit; }
+            // the last health of a mini-boss or a sub-boss: Kage's finisher holds it, and its last blow knocks it out (Fighter.Finisher.cs)
+            if (health <= 0f) { if (!TryBeginFinisher(info)) KnockOut(info); return HitResult.Hit; }
             NoteHitTaken();                         // the run of blows taken (Afterimage Feint, Fighter.Ascendant.cs)
             if (resists) { rig.Squash(0.03f); TryEscapeAbility(info); return HitResult.Hit; }
 
@@ -296,7 +302,7 @@ namespace Kage
                     Vfx.I?.Dust(Pos, 1.2f, 0f);
                     Vfx.I?.Shockwave(Pos + Vector2.up * 0.03f, 0.8f, new Color(0.6f, 0.55f, 0.5f));
                     GameFeel.Shake(0.15f);
-                    CombatAudio?.Play("body_bounce", SfxKind.Thud);
+                    CombatAudio?.PlayAt(Pos, "body_bounce", SfxKind.Thud);
                     _tumbleVel *= 0.55f;
                     rig.Squash(0.16f);
                     LandSoftParts(impact);
@@ -313,20 +319,27 @@ namespace Kage
                     _otgHits = 0;
                     rb.linearVelocity = new Vector2(rb.linearVelocity.x * 0.3f, 0f);
                     Vfx.I?.Dust(Pos, 1.0f, 0f);
-                    CombatAudio?.Play("body_down", SfxKind.Thud);
+                    CombatAudio?.PlayAt(Pos, "body_down", SfxKind.Thud);
                 }
             }
         }
 
-        void KnockOut(HitInfo info)
+        void KnockOut(HitInfo info) => KnockOutAs(info, false);
+
+        /// <summary>
+        /// Knocks this fighter out: it falls as a ragdoll, or with <paramref name="pinned"/> stays where it stands (impaled by Kage's finisher,
+        /// Fighter.Finisher.cs), its pose its own. Tests find <see cref="KnockOut"/> by its name alone, so this one has another.
+        /// </summary>
+        void KnockOutAs(HitInfo info, bool pinned)
         {
             SetState(FState.KO);
             controlEnabled = false;
-            Vector2 impulse = new Vector2(info.kb.x * 1.2f + Mathf.Sign(info.kb.x) * 1.8f, Mathf.Clamp(info.kb.y, 3.0f, 6f));
+            Vector2 impulse = pinned ? Vector2.zero : new Vector2(info.kb.x * 1.2f + Mathf.Sign(info.kb.x) * 1.8f, Mathf.Clamp(info.kb.y, 3.0f, 6f));
             rb.linearVelocity = Vector2.zero;
             rb.simulated = false;
             SetHurtboxesActive(false);      // the ragdoll bodies take the bones; the hurt circles stay out of them
-            if (FallingPhysically) _ragdoll.Release(impulse, info.contact);     // a fall becomes the free KO ragdoll
+            if (pinned) { if (_ragdoll != null) { _ragdoll.Restore(); _ragdoll = null; } }
+            else if (FallingPhysically) _ragdoll.Release(impulse, info.contact);     // a fall becomes the free KO ragdoll
             else _ragdoll = Ragdoll2D.Activate(rig, impulse, info.contact);
             GameFeel.SlowMo(0.25f, 0.9f);
             if (PresentsCombat)

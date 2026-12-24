@@ -64,6 +64,8 @@ namespace Kage
         static readonly float[] PunishRoll = { 0.6f, 0.75f, 0.9f }, AnswerRoll = { 0.6f, 0.75f, 0.9f }, CoverRoll = { 0.5f, 0.6f, 0.7f };
         /// <summary>A signature not yet shown this phase weighs this many times a shown one, and she walks into its band to play it.</summary>
         const float UnshownWeight = 10f;
+        /// <summary>How often the moon and the wheel are thought of while a signature he has not seen is ready.</summary>
+        const float WhileFresh = .3f;
         /// <summary>The rest's one ranged try from distance.</summary>
         const float RestRangedChance = 0.9f;
 
@@ -345,7 +347,7 @@ namespace Kage
                 if (!Ranged.Contains(id)) continue;
                 string sid = id;
                 Rule(RestRangedRule + ": " + sid, StyleResponse.Ability(sid))
-                    .When(v => Update(v) && !_pressing && RestRanged(v) == sid);
+                    .When(v => Update(v) && !_pressing && RestRanged(v) == sid).AtOwnRisk();
             }
             Rule(RestHoldRule, StyleResponse.String(StyleStep.Wait(14)))
                 .When(v => Update(v) && !_pressing);
@@ -354,7 +356,7 @@ namespace Kage
             foreach (var id in Signatures)
             {
                 string sid = id;
-                Rule("press: " + sid, StyleResponse.Ability(sid)).When(v => Update(v) && _pressing && SigPick(v) == sid);
+                Rule("press: " + sid, StyleResponse.Ability(sid)).When(v => Update(v) && _pressing && SigPick(v) == sid).AtOwnRisk();
             }
             // a signature not shown this phase is ready but out of its band: she walks into the band to play it
             Rule(UnshownInRule, StyleResponse.StepIn(14)).When(v => Update(v) && _pressing && Unshown(v) > 0).Chance(0.75f);
@@ -362,11 +364,12 @@ namespace Kage
             Rule(UnshownOutRule, StyleResponse.DashOut()).When(v => Update(v) && _pressing && Unshown(v) < 0).Chance(0.75f).Cooldown(30);
             Rule(UnshownOutRule + " (walk)", StyleResponse.StepOut(14)).When(v => Update(v) && _pressing && Unshown(v) < 0).Chance(0.75f);
             // close in, no signature picked, and the walks to an unshown signature's band (asked first) did not go: the Hazy Moon from phase II, the
-            // Peony Wheel in phase III. Never once fresh signatures wait (Fresh), so they take nothing from her long-range signatures
+            // Peony Wheel in phase III. Not once fresh signatures wait (Fresh), so they take nothing from her long-range signatures; but one of
+            // those waits most of the time against a Kage who never lets her go, and now and then the two go first
             Rule(WheelRule, StyleResponse.Ability(AkariFight.PeonyWheelId))
-                .Within(0f, M(190)).When(v => Update(v) && _pressing && v.Phase >= 2 && !Fresh(v)).Chance(0.5f);
+                .Within(0f, M(190)).When(v => Update(v) && _pressing && v.Phase >= 2 && (!Fresh(v) || v.Chance(WhileFresh))).Chance(0.5f);
             Rule(MoonRule, StyleResponse.Ability(AkariFight.HazyMoonId))
-                .Within(0f, M(185)).When(v => Update(v) && _pressing && v.Phase >= 1 && !Fresh(v)).Chance(0.5f);
+                .Within(0f, M(185)).When(v => Update(v) && _pressing && v.Phase >= 1 && (!Fresh(v) || v.Chance(WhileFresh))).Chance(0.5f);
             // from mid range she closes behind the gust instead of walking in bare
             Rule(GaleRule, StyleResponse.Ability(AkariFight.SpringGaleId))
                 .Within(M(150), M(320)).When(v => Update(v) && _pressing && !Fresh(v)).Chance(0.35f);
@@ -434,6 +437,16 @@ namespace Kage
 
         /// <summary>A parried blow is answered at once: the counter cut.</summary>
         public override StyleResponse AfterParry(StyleView v) => StyleResponse.Ability(AkariFight.FanCounterId);
+
+        /// <summary>She slips out of a string she knows, behind him if she can. On guard for the next one she evaded a third as often.</summary>
+        public override bool StepsAside => true;
+        // past him and cut; only while that is on its cooldown, the fan in his face before he is near enough to swing
+        static readonly StyleResponse[] Through = { StyleResponse.Ability(AkariFight.UtsusemiEvadeId) },
+            Fanned = { StyleResponse.String(StyleStep.Ability(AkariFight.Fan1FwdId), StyleStep.Ability(AkariFight.Fan2Id)) };
+        public override IReadOnlyList<StyleResponse> Slips(StyleView v) => Off(v, AkariFight.UtsusemiEvadeId) ? Through : Fanned;
+
+        /// <summary>Nor does she stand and cast while he walks up to her, unless it is something he has not seen (<see cref="SigPick"/>).</summary>
+        public override bool PicksItsMoment => true;
 
         /// <summary>Her strings are exactly the presses above: no shared jump-follow or chain link.</summary>
         public override bool SharedFollowUps => false;
@@ -526,8 +539,8 @@ namespace Kage
         /// </summary>
         bool NeedsRoom(StyleView v) => Rotating(v) && Unshown(v) < 0;
 
-        /// <summary>Twenty seconds into the phase: what he has not seen yet comes first.</summary>
-        static bool Rotating(StyleView v) => v.Self.FramesWithAbilities >= F(20);
+        /// <summary>Twenty seconds into the phase, or twelve from phase III on, which has more than twice the first one's: what he has not seen yet comes first.</summary>
+        static bool Rotating(StyleView v) => v.Self.FramesWithAbilities >= F(v.Phase >= 2 ? 12 : 20);
 
         /// <summary>A signature of the phase's he has not seen is off its cooldown, whatever the distance.</summary>
         static bool Fresh(StyleView v)
@@ -638,6 +651,8 @@ namespace Kage
         {
             int phase = v.Phase;
             float weight = Mathf.Max(0.05f, def.chance) * (v.Self.AbilitySeen(id) ? 1f : UnshownWeight);
+            // she is rarely this far from a Kage who chases her: what can only be thrown from here goes before what she can show him anywhere
+            if (def.range.x >= M(180) && Rotating(v) && !v.Self.AbilitySeen(id)) weight *= 4f;
             if (id == AkariFight.FoldingSkyId) return weight * (1.25f + phase);
             if (id is AkariFight.DemonReelId or AkariFight.NightParadeId) return weight * (phase == 3 ? 5f : 3f);
             if (phase == 1 && id is AkariFight.PetalTornadoId or AkariFight.PetalBurstId or AkariFight.PetalStormId)
@@ -649,6 +664,13 @@ namespace Kage
 
         /// <summary>A signature of the phase's pool (Lotus Prison too, from phase II).</summary>
         static bool InPool(StyleView v, string id) => v.Self.AbilityEnabled(id) && (id != AkariFight.LotusBindId || v.Phase >= 1);
+
+        /// <summary>
+        /// She doesn't cast into the cut of a player she has read, but for what he has not seen when it is time to show it (<see cref="Rotating"/>): that is worth a
+        /// blow. Without it a masher saw 14 of phase II's 17 signatures in 90 s.
+        /// </summary>
+        static bool IntoHisCut(StyleView v, string id, AbilityDef def) => !(Rotating(v) && !v.Self.AbilitySeen(id)) &&
+            v.Self.input is AIInputSource ai && ai.WouldBeCut(v.Self, v.Kage, v.Distance, def.move);
 
         /// <summary>The phase's signature roll, then a weighted pick among the ready moves in range.</summary>
         string SigPick(StyleView v)
@@ -662,7 +684,7 @@ namespace Kage
             bool fresh = false;
             foreach (var id in Signatures)
             {
-                if (!InPool(v, id) || !Ready(v, id, out var def)) continue;
+                if (!InPool(v, id) || !Ready(v, id, out var def) || IntoHisCut(v, id, def)) continue;
                 if (rotate && !fresh && !v.Self.AbilitySeen(id))
                 {
                     ids.Clear();
@@ -728,10 +750,14 @@ namespace Kage
             if (!v.Chance(RestRangedChance)) return null;
             var ids = new List<string>();
             var weights = new List<float>();
+            bool rotate = Rotating(v), fresh = false;       // the one moment she stands far off: her long throws he has not seen come first here too
             foreach (var id in Signatures)
             {
                 if (!Ranged.Contains(id) || !InPool(v, id)) continue;
-                if (!Ready(v, id, out var def)) continue;
+                if (!Ready(v, id, out var def) || IntoHisCut(v, id, def)) continue;
+                bool seen = v.Self.AbilitySeen(id);
+                if (rotate && !fresh && !seen) { ids.Clear(); weights.Clear(); fresh = true; }
+                if (fresh && seen) continue;
                 ids.Add(id);
                 weights.Add(SignatureWeight(v, id, def));
             }

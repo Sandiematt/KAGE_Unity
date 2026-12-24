@@ -14,6 +14,7 @@
    "kuroe.crossedSeal": [82, []],
    "kuroe.dots": [52, [[13, 16], [26, 30]]],
    "kuroe.flourish": [48, [[15, 20]]],
+   "kuroe.haftShove": [44, [[16, 19]]],
    "kuroe.inkUndertow": [86, []],
    "kuroe.line": [52, [[19, 23]]],
    "kuroe.marginStroke": [58, [[22, 26]]],
@@ -56,11 +57,13 @@
    "garan.ironReap": [64, [[26, 31]]],
    "garan.lift": [56, [[20, 26]]],
    "garan.palm": [56, [[22, 26]]],
+   "garan.pommel": [48, [[20, 23]]],
    "garan.quake": [92, [[42, 46]]],
    "garan.rend": [60, [[20, 26]]],
    "garan.seiken": [52, [[12, 16], [32, 36]]],
    "garan.shikoStomp": [68, [[24, 28]]],
    "garan.shin": [38, [[13, 17]]],
+   "garan.shoulder": [48, [[20, 23]]],
    "garan.storm": [82, [[17, 22], [46, 50]]],
    "garan.stormFist": [91, [[45, 49]]],
    "garan.tempest": [88, [[24, 28], [44, 48]]],
@@ -92,6 +95,7 @@
    "hisame.slide": [50, [[14, 19]]],
    "hisame.slide.wet": [54, [[14, 19]]],
    "hisame.smokeBomb": [36, []],
+   "hisame.squall": [46, [[20, 23]]],
    "hisame.tap": [30, [[12, 15]]],
    "hisame.thunderFold": [65, [[16, 20], [38, 42]]],
    "hisame.turn": [58, [[13, 16], [27, 31]]],
@@ -121,6 +125,7 @@
    "shiden.greatWheel": [90, [[24, 28], [44, 48]]],
    "shiden.holdTheLine": [72, []],
    "shiden.holdTheLinePunish": [44, [[12, 18]]],
+   "shiden.kneeCheck": [46, [[16, 21]]],
    "shiden.lunge": [49, [[22, 26]]],
    "shiden.makiOtoshi": [72, [[16, 20], [29, 33], [43, 47]]],
    "shiden.probe": [31, [[12, 15]]],
@@ -133,6 +138,148 @@
    "shiden.vanguardBreak": [85, [[40, 44]]],
    "shiden.vaultingPoint": [88, [[42, 46]]],
    "shiden.yieldingPoint": [58, [[26, 30]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "OrderIronclad": {
+  "speed": 1, "walk": 0.0195, "run": 0.069,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "ironclad.kick": [39, [[15, 19]]],
+   "ironclad.overhead": [62, [[29, 33]]],
+   "ironclad.ram": [37, [[15, 19]]],
+   "ironclad.rise": [46, [[16, 21]]],
+   "ironclad.spin": [56, [[20, 24]]],
+   "ironclad.sunder": [58, [[28, 33]]],
+   "ironclad.swing": [58, [[26, 30]]],
+   "ironclad.wall": [40, []],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "OrderShieldbearer": {
+  "speed": 1, "walk": 0.02167, "run": 0.07667,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "shieldbearer.bash": [46, [[18, 24]]],
+   "shieldbearer.cut": [48, [[20, 26]]],
+   "shieldbearer.guard": [36, []],
+   "shieldbearer.low": [38, [[16, 20]]],
+   "shieldbearer.rise": [44, [[16, 22]]],
+   "shieldbearer.shove": [36, [[16, 20]]],
+   "shieldbearer.thrust": [40, [[16, 21]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "HollowHusk": {
+  "speed": 1, "walk": 0.01907, "run": 0.06747,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "husk.barge": [66, [[26, 32]]],
+   "husk.boot": [52, [[20, 24]]],
+   "husk.cuff": [46, [[16, 19]]],
+   "husk.hook": [60, [[24, 28]]],
+   "husk.low": [56, [[22, 27]]],
+   "husk.slam": [60, [[28, 33]]],
+   "husk.swipe": [72, [[30, 34]]],
+   "husk.uppercut": [54, [[15, 21]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "HollowShade": {
+  "speed": 1, "walk": 0.02167, "run": 0.07667,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "shade.air": [40, [[14, 20]]],
+   "shade.breath": [58, [[34, 38]]],
+   "shade.draw": [33, [[15, 19]]],
+   "shade.echo": [63, [[15, 19], [39, 43]]],
+   "shade.guard": [38, []],
+   "shade.kick": [32, [[15, 19]]],
+   "shade.moon": [39, [[15, 20]]],
+   "shade.palm": [27, [[15, 18]]],
+   "shade.reap": [35, [[15, 19]]],
+   "shade.slip": [41, [[15, 21]]],
+   "shade.thrust": [34, [[15, 19]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "HollowFlicker": {
+  "speed": 1, "walk": 0.02557, "run": 0.09047,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "flicker.echo": [70, [[15, 19], [25, 29], [43, 47]]],
+   "flicker.kick": [31, [[15, 19]]],
+   "flicker.low": [32, [[15, 19]]],
+   "flicker.lunge": [34, [[15, 20]]],
+   "flicker.pair": [51, [[15, 19], [25, 29]]],
+   "flicker.rise": [36, [[15, 20]]],
+   "flicker.stab": [29, [[15, 19]]],
+   "flicker.step": [45, [[27, 32]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "OrderFootman": {
+  "speed": 0.9, "walk": 0.02167, "run": 0.07667,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "footman.cut": [40, [[16, 20]]],
+   "footman.guard": [36, []],
+   "footman.kick": [35, [[15, 19]]],
+   "footman.overhead": [56, [[24, 31]]],
+   "footman.rise": [44, [[16, 21]]],
+   "footman.thrust": [48, [[20, 25]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "OrderRunner": {
+  "speed": 1, "walk": 0.02427, "run": 0.08587,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "runner.burst": [37, [[15, 19], [25, 29]]],
+   "runner.cut": [28, [[15, 19]]],
+   "runner.guard": [28, []],
+   "runner.kick": [31, [[15, 19]]],
+   "runner.low": [32, [[15, 19]]],
+   "runner.rise": [35, [[15, 20]]],
+   "runner.slip": [44, [[27, 32]]],
+   "runner.stab": [29, [[15, 19]]],
+   "throw": [46, []],
+   "throwWhiff": [30, []]
+  }
+ },
+ "OrderChainthrower": {
+  "speed": 1, "walk": 0.02167, "run": 0.07667,
+  "moves": {
+   "GetUp": [30, []],
+   "Roll": [30, []],
+   "backflip": [34, []],
+   "chainthrower.chop": [40, [[16, 23]]],
+   "chainthrower.cut": [31, [[15, 22]]],
+   "chainthrower.lash": [56, [[20, 27]]],
+   "chainthrower.rise": [35, [[15, 22]]],
+   "chainthrower.shove": [35, [[15, 22]]],
+   "chainthrower.snare": [52, [[22, 28]]],
    "throw": [46, []],
    "throwWhiff": [30, []]
   }

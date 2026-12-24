@@ -25,6 +25,7 @@ BULK = (('Hips',5.5),('Spine1',5.5),('Neck',3.5),('Head',4),('LeftForeArm',2.4),
         ('LeftLeg',5),('RightLeg',5),('LeftHand',2),('RightHand',2))
 # Scabbard mouth on the near face of the belt: depth is free in a side view.
 SAYA_AT, SAYA_AXIS = (-7.6,-2.6,1.4), (.0,.83,-.55)
+SAYA_LONG = 32.4     # mm from the mouth to the far end
 
 # The two scarf tails, one above the other: wide in the middle, tapering to points. Fields as in cloth.KAGE_SCARF.
 KAGE_TAILS = [
@@ -86,10 +87,23 @@ def trim_hem(body):
 class KageCostume(SoftParts):
     # The rig's thighs, drawn longer, so a wide stance keeps the hips at their height (render.py).
     legs = 1.27
+    # The sword at his hip: the grip and the scabbard as runs of (mm along it from the mouth, half height, half depth, paint of the run), and the
+    # line of light on the lacquer. A katana of another design has its own (characters/kage_blades_parts.py).
+    HILT = [(-13.2,.8,.65,'gold'),(-12.8,1.0,.8,'gold'),(-11.7,.98,.78,'gold'),(-11.6,.82,.65,'skinny'),
+            (-1.2,.82,.65,'skinny'),(-.9,.95,.7,'gold'),(-.85,2.3,1.5,'goldlight'),(-.3,2.3,1.5,'gold'),
+            (.3,2.3,1.5,'gold'),(.35,1.25,.95,'gold')]
+    SHEATH = [(1.2,1.2,.9,'skinny'),(8,1.16,.86,'skinny'),(16,1.12,.84,'skinny'),(24,1.08,.8,'skinny'),
+              (29.2,1.06,.8,'gold'),(29.3,1.22,.92,'gold'),(31.6,1.14,.86,'goldlight'),(32.4,.7,.55,'gold')]
+    SHEEN = 'gilight'
+    falls = False       # True in the clips of a fall, where a weapon rests on the deck (render.py)
+    guard = 3.9         # mm from the axis of his flat katana to the edge of its guard: what it lies on
 
     def __init__(self, rig, body, emission):
         super().__init__(rig,body,emission,PAINT,INK)
         self.boots = trim_hem(body)
+        across = lambda bone: (rig.matrix_world @ rig.data.bones['mixamorig:'+bone].head_local).x
+        side = across('RightFoot')-across('LeftFoot')
+        self.right_boot = {i for i in self.boots if ((body.matrix_world @ body.data.vertices[i].co).x-(across('RightFoot')+across('LeftFoot'))/2)*side>0}
         self.shift = {}          # side to mm its forearm and hand are drawn nearer the camera
 
     def measure(self):
@@ -107,7 +121,16 @@ class KageCostume(SoftParts):
         cuffs = [self.position(side+'Foot').lerp(self.position(side+'Leg'),.52) for side in ('Right','Left')]
         # The trunk is costume only, so its lowest point comes from the bones.
         trunk = min(self.position(name).z-r for name,r in BULK)/1000
+        self.skin_now = points.reshape(2,n,3)
         return float(height[:,self.boots].min()), min(float(height.min()), trunk), cuffs
+
+    def heels(self):
+        """The lowest point of the right boot and of the left, in the pose of the last measure() (world, metres)."""
+        found = []
+        for right in (True,False):
+            spots = self.skin_now[:,[i for i in self.boots if (i in self.right_boot)==right]].reshape(-1,3)
+            found.append(V(spots[spots[:,2].argmin()].tolist()))
+        return found
 
     def ribbon_ink(self, name, outline, x, line=.6):
         """A band of ink round a closed outline, just behind depth x. Folding over itself is harmless."""
@@ -601,6 +624,9 @@ class KageCostume(SoftParts):
         fold('Wrap crease upper',(-4.6,3.0),(-1.4,.9),(2.4,.4),.3,x-1.1,'deep')
 
     # ---- scabbard ---------------------------------------------------------
+    def hilt_extras(self, place, x):
+        """More on the sheathed sword, for a design that has it: parts named 'Hip ...'. place(mm along it, mm up from it), x the depth of it."""
+
     def saya(self, hip):
         """Scabbard through the belt, rigid with the pelvis. Sheathed it carries the grip."""
         turn = self.frame('Hips')
@@ -609,18 +635,21 @@ class KageCostume(SoftParts):
         if axis.length<.6:
             axis = axis.lerp(V(SAYA_AXIS).normalized(),1-axis.length/.6)
         axis.normalize()
-        out = -X
-        up = out.cross(axis)
-        if up.z<0:
-            up = -up
         mouth = turn@V((0,SAYA_AT[1],SAYA_AT[2]))
         mouth.x = SAYA_AT[0]
-        # Distance along the scabbard, half height, half depth, paint of the run.
-        hilt = [(-13.2,.8,.65,'gold'),(-12.8,1.0,.8,'gold'),(-11.7,.98,.78,'gold'),(-11.6,.82,.65,'skinny'),
-                (-1.2,.82,.65,'skinny'),(-.9,.95,.7,'gold'),(-.85,2.3,1.5,'goldlight'),(-.3,2.3,1.5,'gold'),
-                (.3,2.3,1.5,'gold'),(.35,1.25,.95,'gold')]
-        sheath = [(1.2,1.2,.9,'skinny'),(8,1.16,.86,'skinny'),(16,1.12,.84,'skinny'),(24,1.08,.8,'skinny'),
-                  (29.2,1.06,.8,'gold'),(29.3,1.22,.92,'gold'),(31.6,1.14,.86,'goldlight'),(32.4,.7,.55,'gold')]
+        # Its far end can't go through the deck. As he goes over onto his back the deck levers it flat under him, instead of the hilt
+        # standing up out of him like a stake.
+        lowest = max(-.98,min(.98,(1.6-(hip.z+mouth.z))/SAYA_LONG))
+        if axis.z<lowest and turn.to_matrix().col[2].z<.75:
+            # Between behind him and under his legs it swings round through the depth of the picture, so it never jumps across.
+            flat = math.sqrt(1-lowest**2)
+            ahead = max(-flat,min(flat,axis.y*1.6))
+            axis = V((math.sqrt(max(0,flat**2-ahead**2)),ahead,lowest))
+        out = -X
+        up = out.cross(axis).normalized()
+        if up.z<0:
+            up = -up
+        hilt, sheath = self.HILT, self.SHEATH
         def build(name, runs, shift):
             ring = [math.tau*(k+.5)/10 for k in range(10)]
             rings = []
@@ -632,10 +661,15 @@ class KageCostume(SoftParts):
             def tone(i,j):
                 paint = runs[i][3]
                 # One specular line along the upper shoulder of the lacquer.
-                return 'gilight' if paint=='skinny' and runs[i][0]>=1 and j==1 else paint
-            return self.loft(name,'Hips',[[p+Z*lift for p in r] for r in rings],tone,shift)
+                return self.SHEEN if paint in ('skinny','lacquer') and runs[i][0]>=1 and j==1 else paint
+            self.loft(name,'Hips',[[p+Z*lift for p in r] for r in rings],tone,shift)
+            return lift
         if self.sheathed:
-            build('Saya',hilt+sheath,.55)
+            lift = build('Saya',hilt+sheath,.55)
+            self.hilt_extras(lambda d, h: hip+mouth+axis*d+up*(h+.0022*max(0,d)**2)+Z*lift, hip.x+mouth.x)
+        for part,ob in self.parts.items():
+            if part.startswith('Hip '):
+                ob.hide_render = not self.sheathed
         if EMPTY_SAYA or self.clip.get('saya'):
             mouthpiece = [(-.2,1.2,.9,'gold'),(1.1,1.25,.95,'gold')]
             if not self.sheathed:

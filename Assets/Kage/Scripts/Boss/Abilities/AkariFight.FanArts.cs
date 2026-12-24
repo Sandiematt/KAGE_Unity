@@ -27,6 +27,9 @@ namespace Kage
         public const string HazyMoonHighId = HazyMoonId + ".moon", HazyMoonLowId = HazyMoonId + ".root";
 
         /// <summary>The fan arts each phase adds (the pools are cumulative): I the anti-air and the gale, II the mix-up, III the wheel.</summary>
+        /// <summary>Her shove (<see cref="PushAway"/>): Spring Gale's clap, thrown at arm's length and all in the push.</summary>
+        public const string GaleCheckId = P + "galeCheck";
+        public static MoveDef GaleCheck;
         public static readonly string[] FanArtsI = { SkywardBloomId, SpringGaleId };
         public static readonly string[] FanArtsII = { HazyMoonId };
         public static readonly string[] FanArtsIII = { PeonyWheelId };
@@ -60,6 +63,8 @@ namespace Kage
         {
             Reg(SkywardBloomId, SkywardBloom, 3.6f, 150, 560);
             Reg(SpringGaleId, SpringGale, 4.0f, 60, 320);
+            // seldom: her own way out of a crowding Kage is behind him, and out of a stun she always slips
+            PushAway.Reg(GaleCheckId, GaleCheck, 1.5f, cooldown: 9.0).escapeAfterHits = 0;
             Reg(HazyMoonId, HazyMoon, 3.6f, 0, 190);
             Reg(PeonyWheelId, PeonyWheel, 4.4f, 0, 200);
         }
@@ -112,6 +117,16 @@ namespace Kage
                 .Cue(2, GemCue).Cue(w, WindCutCue)
                 .Fx(w, w + gw + 2, FxKind.TrailBlade).Fx(w, w + gw + 2, FxKind.TrailBladeN)
                 .Sword().Fixed());
+
+            // GALE CHECK: the same clap with him on top of her. Nothing leaves the fans; her arms and the fans themselves shove him out.
+            GaleCheck = Keep(PushAway.Blow(new MoveDef(GaleCheckId, "Gale Check", 46)
+                .Key(6, Spread(Body(-0.04f, -0.1f, 6f, 10f, -6f, 0.28f, -0.3f), 0.2f), Ease.OutQuad)
+                .Key(16, Spread(Coil(0.04f), 0.3f), Ease.InOutQuad)
+                .Key(20, Lunge(1.1f).Fans2(0.7f, 1.12f, 4f, 0.66f, 1.0f, -8f), Ease.OutExpo)
+                .Key(25, Lunge(1.0f).Fans2(0.62f, 1.06f, -6f, 0.6f, 0.96f, -16f))
+                .Key(46, Ready(), Ease.InOutQuad)
+                .Cue(2, GemCue).Cue(18, WindCutCue)
+                .Fx(18, 24, FxKind.TrailBlade).Fx(18, 24, FxKind.TrailBladeN), 18, 22, Fans, 6, radius: HeavyR).Sword().Fixed());
 
             // HAZY MOON: the feint (both fans gathered at the chest, a gem glint, a half step in), then one of two endings by a roll that leans
             // against the guard he is holding as the feint ends.

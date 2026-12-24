@@ -17,7 +17,9 @@ namespace Kage
         public const string BlinkArriveCue = "VFX_Kage_StolenBlinkArrive", FangTellCue = "VFX_Kage_StolenFangTell";
         public const string Copy = "utsushi.borrowedCut", Echo = "utsushi.echoStep";
         public static readonly string[] Copies = { Copy, Echo };
-        public static readonly string[] ExtraIds = { Crescent, Counter };
+        public static readonly string[] ExtraIds = { Crescent, Counter, Palm };
+        /// <summary>Its shove (<see cref="PushAway"/>): an open palm behind the mask's stare.</summary>
+        public const string Palm = "utsushi.emptyPalm";
         static readonly HitPoint[] BothBlades = { HitPoint.Blade, HitPoint.BladeN };
 
         internal static MoveDef LastStrike(Fighter self)
@@ -113,6 +115,8 @@ namespace Kage
             counter.counterFrontOnly = true;
             counter.counterAnswer = reflected;
             Reg(Counter, counter, 5.8, 0f, 1.85f, 0.45f);
+
+            PushAway.Reg(Palm, PushAway.Palm(Palm, "Empty Palm", Ready, 9).Cue(1, FangTellCue, sound: false), 1.25f);
 
             ActTwoSubBossLadder.Utsushi.Chain(Blink, Crescent, Fang);
             ActTwoSubBossLadder.Utsushi.Chain(Crescent, Fang, Blink);

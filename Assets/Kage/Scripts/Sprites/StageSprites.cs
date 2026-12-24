@@ -55,7 +55,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// Of Kage's sets only the one of the weapon he has equipped, and his bare one when this stage can leave him empty-handed. With no save
+        /// Of Kage's sets only the one of the weapon he has equipped, and his bare one when this stage can leave him empty-handed: a foe that breaks
+        /// weapons, or a sub-boss his spear can be left in. With no save
         /// he has his first katana.
         /// </summary>
         HashSet<string> Needed(string stageId, SaveData save)
@@ -67,7 +68,7 @@ namespace Kage
 
             string weapon = save?.equipped?.weapon;
             if ((weapon == null ? KageCharacter.Id : SpriteRoster.KageSet(weapon)) is string his) ids.Add(his);
-            if (AnyHands || SwordBreakers.Contains(stageId)) ids.Add(SpriteRoster.KageBare);
+            if (AnyHands || SwordBreakers.Contains(stageId) || CanLeaveWeapon(stageId, weapon)) ids.Add(SpriteRoster.KageBare);
             if (stageId == StretchData.DevFootmenId)
             {
                 foreach (var encounter in StretchData.DevFootmen().Encounters)
@@ -78,6 +79,15 @@ namespace Kage
             return ids;
 
             void Add(string foe) { if (SpriteRoster.SetId(foe) is string id) ids.Add(id); }
+        }
+
+        /// <summary>His finisher on a sub-boss leaves the weapon in it (<see cref="Finishers.LeavesWeapon"/>): he stands there without it afterwards.</summary>
+        static bool CanLeaveWeapon(string stageId, string weapon)
+        {
+            if (!Finishers.LeavesWeapon(weapon) || SpriteRoster.KageSet(weapon) == null) return false;
+            foreach (string foe in GameRules.StageFoeIds(stageId))
+                if (Rules.JsTables.Enemy(foe)?.Type == "sub") return true;
+            return false;
         }
 
         void Hold(string id, SpriteFighterSet set)

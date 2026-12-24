@@ -30,7 +30,10 @@ namespace Kage
         public const string RainLiftId = "hisame.rainLift", ThunderFoldId = "hisame.thunderFold";
         static MoveDef RainLiftMove, ThunderFoldMove;
 
-        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId, RainLiftId, ThunderFoldId };
+        public static readonly string[] ExtraIds = { KasumiMaiId, RainGustId, InazumaStepId, PartingFanId, RainScissorsId, RainLiftId, ThunderFoldId, SquallId };
+        /// <summary>Her shove (<see cref="PushAway"/>): both fans gathered shut, pushed into him and snapped open.</summary>
+        public const string SquallId = "hisame.squall";
+        static MoveDef SquallMove;
 
         // ---- effect cues ----
         public const string KochoGlintCue = "VFX_Kage_HisameGlint";
@@ -114,6 +117,7 @@ namespace Kage
             Reg(RainScissorsId, RainScissorsMove, 6.8f, 0.4f, 1.8f, 0.42f);
             Reg(RainLiftId, RainLiftMove, 5.4f, 0.3f, 1.45f, 0.4f);
             Reg(ThunderFoldId, ThunderFoldMove, 7.2f, 0.4f, 1.5f, 0.42f);
+            PushAway.Reg(SquallId, SquallMove, 1.3f);
             Patterns();
         }
 
@@ -209,6 +213,16 @@ namespace Kage
             var folded = Rest().Hip(-0.08f, -0.10f, 6f).HandF(0.12f, 1.50f).Blade(120f).HandN(0.16f, 0.92f).BladeN(20f);
             var cast = Lean(0.10f, -0.08f, -10f).HandF(0.70f, 1.18f).Blade(0f).HandN(-0.10f, 0.96f).BladeN(-20f);
             var castOut = Lean(0.12f, -0.16f, -14f).HandF(0.74f, 1.00f).Blade(-6f).HandN(-0.10f, 0.90f).BladeN(-28f);
+            SquallMove = PushAway.Blow(new MoveDef(SquallId, "Squall", 46)
+                .Key(7, Lean(-0.04f, -0.08f, 8f).HandN(-0.10f, 1.36f).BladeN(88f).HandF(-0.14f, 1.34f).Blade(94f), Ease.OutQuad)
+                .Key(18, Lean(-0.05f, -0.09f, 10f).HandN(-0.14f, 1.38f).BladeN(90f).HandF(-0.18f, 1.36f).Blade(96f))
+                .Key(20, Lean(0.14f, -0.18f, -20f).HandN(0.80f, 1.00f).BladeN(60f).HandF(0.78f, 0.96f).Blade(-60f), Ease.OutExpo)
+                .Key(25, Lean(0.15f, -0.19f, -21f).HandN(0.82f, 0.99f).BladeN(62f).HandF(0.80f, 0.95f).Blade(-62f))
+                .Key(46, Rest(), Ease.InOutQuad)
+                .Travel(14, 20, .12f).Travel(30, 40, -.12f)
+                .Cue(4, KochoGlintCue)
+                .Impulse(20, new Vector2(2.2f, 0.8f)), 20, 23, new[] { HitPoint.Fist, HitPoint.FistF }, 4, radius: .17f);
+
             PartingFanMove = new MoveDef(PartingFanId, "Parting Fan", 62)
                 .Key(7, Rest().HandN(0.18f, 0.94f).BladeN(118f)).Key(10, Rest().HandN(0.16f, 0.94f).BladeN(118f))
                 .Key(13, lowFan, Ease.OutExpo).Key(17, lowFan)

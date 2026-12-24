@@ -11,10 +11,15 @@
   Crouch Jump Roll      optional, and not attacks: a fighter may have them
   BackStep Parry PowerUp
   IronGuard
+  KnockOutLoser         a fighter knocked out by one of Kage's finishers, falling onto his back. It holds its last exposure.
+                        A set without it falls with Death
   anything else         an attack. Its ID is its own name, or the ID of the game move (MoveDef) it stands for, and
                         it needs a strike
   <clip>@<stance>       the same clip in another stance: Garan with the cleaver in his hands (Idle@storm). The game shows it
                         in place of the plain one while he is in that stance. Never for an attack
+Kage's knockout finishers (FinisherLegCombo, FinisherSpinKick, FinisherKnockoutBlow, FinisherPunchBarrage, FinisherBladeCut, and his weapons'
+own: FinisherSpearImpale, FinisherYariPillar, FinisherHammerShatter, FinisherChainExecution) are attacks with strikes like any other: no set has to have them, and the
+game plays the next one down, or none, where a set lacks one.
 Any clip may name the game moves its picture suits in moves. A move belongs to one clip only. A set may also borrow clips of
 another set, sheets and all, and name its own moves on them (borrow and lender in the character file).
 
@@ -30,7 +35,8 @@ LOOPS = ('Idle','Walk','Run')
 REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
-OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard')
+FALLS = LATER+(KNEEL,'KnockOutLoser')  # never loop
+OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser')
 
 
 def variant(key, stance):
@@ -64,7 +70,7 @@ def problems(who):
         attack = is_attack(key)
         if base(key) in LOOPS and not spec.get('loop'):
             found.append(f'{key} must loop')
-        if base(key) in LATER+(KNEEL,) and spec.get('loop'):
+        if base(key) in FALLS and spec.get('loop'):
             found.append(f'{key} must not loop')
         if attack and not spec.get('strikes'):
             found.append(f'{key} is an attack without a strike')
@@ -90,7 +96,7 @@ def manifest_problems(library):
     ids = {c['id']:c for c in library['clips']}
     found += [f'{k} is missing' for k in REQUIRED if k not in ids]
     found += [f'{k} must loop' for k in ids if base(k) in LOOPS and not ids[k].get('loop')]
-    found += [f'{k} must not loop' for k in ids if base(k) in LATER+(KNEEL,) and ids[k].get('loop')]
+    found += [f'{k} must not loop' for k in ids if base(k) in FALLS and ids[k].get('loop')]
     for clip in library['clips']:
         key, attack = clip['id'], is_attack(clip['id'])
         if attack and not clip.get('strikes'):

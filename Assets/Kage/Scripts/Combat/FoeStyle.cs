@@ -63,6 +63,21 @@ namespace Kage
         public virtual bool UsesDelayedReads => false;
         public virtual bool Familiar(StyleView view, MoveDef blow) => true;
 
+        /// <summary>
+        /// Its answer to a player who repeats himself is not to be there: no guard is raised for him while it is free to move (<see cref="AIInputSource.SpamStage"/>).
+        /// It still gets up behind its guard, holds one that has stopped a blow until that string is spent, and shoves him off when he crowds it.
+        /// </summary>
+        public virtual bool StepsAside => false;
+
+        /// <summary>For one that <see cref="StepsAside"/>: how it slips a player it knows as he comes into reach, what it likes best first. None that he wouldn't cut into: a step back.</summary>
+        public virtual IReadOnlyList<StyleResponse> Slips(StyleView v) => System.Array.Empty<StyleResponse>();
+
+        /// <summary>
+        /// Against a player it has read, it doesn't begin a blow he would cut into (<see cref="AIInputSource.WouldBeCut(Fighter, Fighter, float, MoveDef, int)"/>):
+        /// it lets him come, or does something quicker.
+        /// </summary>
+        public virtual bool PicksItsMoment => false;
+
         /// <summary>Whether an every-frame rule can interrupt a standalone walk or wait in this style.</summary>
         public virtual bool ReactDuringFootwork => false;
 
@@ -115,6 +130,10 @@ namespace Kage
         public bool everyFrame;
         internal bool alsoAntiAir;
         public StyleRule AlsoAntiAir() { alsoAntiAir = true; return this; }
+
+        /// <summary>The rule has weighed for itself whether Kage would cut into the response (<see cref="FoeStyle.PicksItsMoment"/>).</summary>
+        internal bool ownRisk;
+        public StyleRule AtOwnRisk() { ownRisk = true; return this; }
 
         internal int readyAt;
 

@@ -66,11 +66,11 @@ namespace Kage.Tests
             Assert.AreEqual(2, b.Count);
             Assert.AreEqual("The Black Line", b.phases[0].name);
             Assert.AreEqual(1f, b.phases[0].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.QuillReversalId, KuroeAbilities.MarginStrokeId }, b.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.QuillReversalId, KuroeAbilities.MarginStrokeId, KuroeAbilities.HaftShoveId }, b.phases[0].abilities);
             Assert.IsFalse(b.phases[0].aggressive);
             Assert.AreEqual("Redacted", b.phases[1].name);
             Assert.AreEqual(0.5f, b.phases[1].at);
-            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.InkUndertowId }, b.phases[1].abilities, "Margin Stroke is The Black Line's only");
+            CollectionAssert.AreEquivalent(new[] { "censure", KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId, KuroeAbilities.ThunderRedactionId, KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.InkUndertowId, KuroeAbilities.HaftShoveId }, b.phases[1].abilities, "Margin Stroke is The Black Line's only");
             Assert.IsTrue(b.phases[1].aggressive, "phase two: the JS aggressive flag");
             Assert.IsNull(b.phases[1].aiProfile, "she stays on the defensive profile");
         }

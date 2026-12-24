@@ -94,6 +94,39 @@ namespace Kage.Tests
             Assert.AreEqual(0.7f, KageAudio.DuckCurve(m, 0.7f, 0f), 1e-4f, "a second parry dips from where the first left it");
         }
 
+        [Test]
+        public void ContactTimingAndComboHaveBounds()
+        {
+            var cut = new HitWindow { from = 12 };
+            Assert.AreEqual(10, Fighter.SwingFrame(cut, 1f));
+            cut.heavy = true;
+            Assert.AreEqual(8, Fighter.SwingFrame(cut, 1f));
+            Assert.AreEqual(6, Fighter.SwingFrame(cut, 1.5f));
+            cut.from = 1;
+            Assert.AreEqual(0, Fighter.SwingFrame(cut, 2f));
+            Assert.AreEqual(0f, Fighter.ComboLift(1));
+            Assert.Greater(Fighter.ComboLift(6), Fighter.ComboLift(3));
+            Assert.AreEqual(1f, Fighter.ComboLift(50));
+            Assert.AreEqual(0f, KageAudio.Pan(.5f));
+            Assert.AreEqual(-.32f, KageAudio.Pan(-1f));
+            Assert.AreEqual(.32f, KageAudio.Pan(2f));
+        }
+
+        [Test]
+        public void MasterLinksChannelsAndReleasesAcrossBuffers()
+        {
+            float[] pcm = { .2f, -.1f, -4f, 2f, 1f, -1f };
+            float gain = MasterLimiter.Process(pcm, 2, 1f, .001f);
+            Assert.AreEqual(.2f, pcm[0]);
+            Assert.AreEqual(-MasterLimiter.Ceiling, pcm[2], 1e-6f);
+            Assert.AreEqual(MasterLimiter.Ceiling * .5f, pcm[3], 1e-6f);
+            Assert.That(gain, Is.InRange(.21f, .22f));
+            Assert.Greater(MasterLimiter.Process(new float[20000], 2, gain, .001f), .999f);
+        }
+
+        [TestCase("swing_blade_light", SfxCategory.Swing)]
+        [TestCase("tell_danger", SfxCategory.Tell)]
+        [TestCase("boss_hisame_tell_fan", SfxCategory.Tell)]
         [TestCase("def_parry_kage", SfxCategory.Parry)]
         [TestCase("def_parry_perfect", SfxCategory.Parry)]
         [TestCase("def_parry_foe", SfxCategory.Parry)]

@@ -64,7 +64,7 @@ namespace Kage
         }
 
         /// <summary>The AI behind the fighter's input (directly, or as a scripted input's fallback); null for a player.</summary>
-        AIInputSource Ai => _f.input as AIInputSource ?? (_f.input as ScriptedInput)?.fallback as AIInputSource;
+        AIInputSource Ai => AIInputSource.Of(_f);
 
         /// <summary>
         /// Opens every phase the boss's health has fallen into. The first call after a reset publishes the first phase's

@@ -51,7 +51,7 @@ namespace Kage
                 if (!args.muteSound)
                 {
                     var audio = args.owner != null ? args.owner.CombatAudio : KageGame.I?.Audio;
-                    audio?.Play(soundKey);
+                    audio?.PlayAt(pos, soundKey);
                 }
                 player(pos, args);
             });

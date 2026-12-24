@@ -4,6 +4,8 @@ Everything he wears comes from the catalogue in parts.py, modelled from the owne
 The picture cuts his weapon off, so the hammer is our own design (the owner left it to us).
 """
 
+from characters import level
+
 GREAT = 'Great Sword Pack/great sword '
 AXE = 'Pro Melee Axe Pack/standing melee '
 # The packs have no launch and no get-up, so those are cut together from these.
@@ -32,7 +34,7 @@ CLIPS = {
     'Run': dict(source=GREAT+'run (2)', frames=[1,3,5,7,9,11,13,16,18], blade=[158,160,162,160,158,156,158,160,159],
                 loop=True, cancel=0, weapon_yaw=-16),
     # Heavy overhead. Raised behind the horns, held, then buried in the deck.
-    'ironclad.sunder': dict(moves=['ironclad.overhead'],
+    'ironclad.sunder': dict(moves=['ironclad.overhead'], canvas=1.25,      # the hammer goes out level over his head on the way down
                           source=AXE+'attack downward', kind='slash',
                           frames=[8,15,17,17,17,18,21,26,27,28,28,28,34,43,52],
                           blade=[108,146,154,154,154,158,133,-38,-46,-52,-52,-52,-36,0,28], strikes=[7], cancel=12),
@@ -42,27 +44,29 @@ CLIPS = {
                        frames=[6,8,10,10,10,11,19,20,22,24,25,25,25,29,34],
                        blade=[37,140,208,208,208,212,70,10,-30,-45,-45,-45,-45,-26,20], strikes=[7], cancel=12),
     # Spinning sweep. Coiled away from Kage, then one full turn with the hammer level.
-    'cleaver.charge': dict(moves=['ironclad.spin'], source=AXE+'attack 360 high', kind='spin',
+    'cleaver.charge': dict(moves=['ironclad.spin'], canvas=1.25, source=AXE+'attack 360 high', kind='spin',
                          frames=[9,14,20,26,30,32,35,38,41,44,47,55,65],
                          bend=dict(RightArm=[-32,0,0,0,0,0,0,0,0,0,0,0,0]),
                          head_yaw=[2,87,182,257,347,358,362,362,362,362,362,362,362],
-                         weapon_yaw=[-32,-12,34,76,-15,12,84,-24,6,25,36,22,8],
-                         blade=[156,178,178,180,2,0,-6,180,186,186,160,110,60], strikes=[4], cancel=10),
+                         # one way round, from behind him to in front and on until it is home again
+                         weapon_yaw=[16,150,214,256,345,372,444,516,546,565,600,680,736],
+                         blade=[34,8,2,0,2,0,-6,0,-6,-6,14,34,32], strikes=[4], cancel=10),
     # A boot to the chest, with the hammer hauled back for balance.
     'cleaver.kick': dict(moves=['ironclad.kick'], source=GREAT+'kick', stance_yaw=[46,46,42,39,37,40,44,50], kind='kick',
                          frames=[15,15,17,19,20,23,31,41],
                          blade=[128,128,128,126,124,112,62,40], strikes=[3], cancel=7,
                          limb=('RightFoot',.8)),
     # Quick opener. The hammer is drawn in to his chest, then its head is rammed straight ahead.
-    'ironclad.ram': dict(source='Thrust Slash', kind='thrust', frames=[13,19,19,31,31,31,45,67,73],
+    'ironclad.ram': dict(source='Thrust Slash', kind='thrust', frames=[13,19,19,31,31,31,45,67,73], blend=[6],     # past the source's next windup
+                        
                          blade=[24,14,12,4,0,0,8,20,28], strikes=[3], cancel=6),
     # Against a jump. Low behind him, then up through the air in front to straight overhead.
-    'ironclad.rise': dict(source=AXE+'attack backhand', kind='slash', frames=[12,19,19,20,33,35,35,35,33,32,81],
-                          blade=[10,190,206,208,40,78,86,86,62,44,32], strikes=[4], cancel=9),
+    'ironclad.rise': level(29,dict(canvas=1.25, source=AXE+'attack backhand', kind='slash', frames=[12,19,19,20,33,35,35,35,33,32,81],
+                           blade=[10,206,206,208,40,86,86,86,40,38,32], strikes=[4], cancel=9)),
     # Drops behind the hammer head. The game holds the last exposure.
-    'Block': dict(moves=['ironclad.wall'], source=GREAT+'blocking', frames=[1,5,8,11,14,16,16,16], blade=[36,48,55,58,60,60,60,60], cancel=0, weapon_yaw=8,
+    'Block': dict(moves=['ironclad.wall'], source=GREAT+'blocking', frames=[1,4,7,10,12,14,15,16], blade=[36,45,51,55,57,58.5,59.5,60], cancel=0, weapon_yaw=8,
                        point=dict(RightArm=(-53,.4),RightForeArm=(5,.6)),
-                       stand=dict(front=17, back=17, reach=.93, flat=True), bend=dict(Spine=[-10,-8,-6,-4,-4,-4,-4,-4])),
+                       stand=dict(front=17, back=17, reach=.93, flat=True), bend=dict(Spine=[-10,-9,-8,-7,-6,-5,-4.5,-4])),
     'HitRecoil': dict(source=GREAT+'impact', frames=[1,4,7,10,12,12,15,19,23], blade=[34,42,50,54,54,54,48,42,38], cancel=6, settle=True, stance_yaw=55, chest_yaw=50,
                       stand=dict(front=12, back=19, reach=.92), bend=dict(Spine=[-6,-20,-26,-22,-16,-16,-10,-4,0])),
     # Folds over the wound, then goes down on his back with the hammer beside him.
@@ -80,6 +84,12 @@ CLIPS = {
                   head='free', ground=['foot']*3+['body']*6+['foot']*2, heel_drop=[17,17,18,19,10,3,0,0,0,0,0], settle=True,
                   blade=[172,172,168,152,134,134,142,146,138,104,58], weapon_yaw=[0,0,0,-6,-12,-16,-16,-16,-16,-10,4]),
 }
+
+# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
+# the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(canvas=1.25, source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                              ground=['foot']*7+['body']*7, blend=[10],
+                              blade=[34,46,56,50,40,30,22,18,30,70,120,158,170,172], heel_drop=[0]*8+[4,10,16,18,18,17])
 
 CHARACTER = dict(
     id='OrderIronclad',

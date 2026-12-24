@@ -311,67 +311,12 @@ namespace Kage
         }
     }
 
-    /// <summary>Synthesised subtle tier-pitched UI selection chime (no audio files required).</summary>
     public static class ArmorSelectSfx
     {
-        const int Rate = 44100;
-        static AudioSource source;
-        static readonly Dictionary<ArmorTier, AudioClip> clips = new Dictionary<ArmorTier, AudioClip>();
-
         public static void Play(ArmorTier tier)
         {
-            if (!KageAudio.SfxOn || Application.isBatchMode || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
-            try
-            {
-                if (source == null)
-                {
-                    var go = new GameObject("ArmorUiSfx");
-                    Object.DontDestroyOnLoad(go);
-                    source = go.AddComponent<AudioSource>();
-                    source.playOnAwake = false;
-                    source.spatialBlend = 0f;
-                }
-                if (!clips.TryGetValue(tier, out var clip) || clip == null)
-                {
-                    clip = Synthesize(tier);
-                    clips[tier] = clip;
-                }
-                source.PlayOneShot(clip, (tier == ArmorTier.Legendary ? 0.24f : 0.17f) * KageAudio.SfxVolume);
-            }
-            catch
-            {
-                // Headless or audio-disabled environment: ignore safely
-            }
-        }
-
-        static AudioClip Synthesize(ArmorTier tier)
-        {
-            float dur = tier == ArmorTier.Legendary ? 0.34f : tier == ArmorTier.Trophy ? 0.28f : 0.20f;
-            int n = (int)(dur * Rate);
-            var data = new float[n];
-            float f0 = tier switch
-            {
-                ArmorTier.Common => 520f,
-                ArmorTier.Rare => 740f,
-                ArmorTier.Epic => 880f,
-                ArmorTier.Trophy => 1046f,
-                _ => 660f,
-            };
-            float f1 = tier == ArmorTier.Legendary ? f0 * 1.5f : f0 * 1.25f;
-            float f2 = tier == ArmorTier.Legendary ? f0 * 2.0f : f0 * 2.5f;
-            float decay = tier >= ArmorTier.Trophy ? 9f : 15f;
-            for (int i = 0; i < n; i++)
-            {
-                float t = i / (float)Rate;
-                float env = Mathf.Min(1f, t / 0.008f) * Mathf.Exp(-t * decay);
-                float s = Mathf.Sin(2f * Mathf.PI * f0 * t)
-                        + 0.45f * Mathf.Sin(2f * Mathf.PI * f1 * t) * Mathf.Exp(-t * 4f)
-                        + 0.22f * Mathf.Sin(2f * Mathf.PI * f2 * t) * Mathf.Exp(-t * 8f);
-                data[i] = s * env * 0.35f;
-            }
-            var c = AudioClip.Create("armor_select_" + tier, n, 1, Rate, false);
-            c.SetData(data, 0);
-            return c;
+            var audio = KageAudio.Menu != null ? KageAudio.Menu : KageGame.I?.Audio;
+            audio?.Play("ui_armor_select", pitch: .88f + .085f * (int)tier);
         }
     }
 }

@@ -162,6 +162,24 @@ namespace Kage.Tests
         public void No_move_damage_changed_in_the_pacing_pass()
         {
             var lines = DamageSignature().Split('\n');
+            // The shoves (2026-12-24, PushAway) are additions, one for every boss and two for Garan. The boots of the Ironclad and the Chainthrower are moves they had.
+            var shoves = lines.Where(line => new[] { KuroeAbilities.HaftShoveId, GaranAbilities.ShoulderId, GaranAbilities.PommelId, HisameAbilities.SquallId,
+                ShidenAbilities.KneeCheckId, TsugumiAbilities.ReturnedId, SayoAbilities.HiltCheck, UtsushiAbilities.Palm, KasaneAbilities.Dun, AkariFight.GaleCheckId,
+                OrderIronclad.BootId, OrderChainthrower.ShoveId }.Any(id => line.StartsWith("ability:" + id + "|"))).ToArray();
+            CollectionAssert.AreEquivalent(new[]
+            {
+                "ability:kuroe.haftShove|kuroe.haftShove|16-19:4",
+                "ability:garan.shoulder|garan.shoulder|20-23:6",
+                "ability:garan.pommel|garan.pommel|20-23:6",
+                "ability:hisame.squall|hisame.squall|20-23:4",
+                "ability:shiden.kneeCheck|shiden.kneeCheck|16-21:3",
+                "ability:tsugumi.returned|tsugumi.returned|17-23:6",
+                "ability:sayo.hiltCheck|sayo.hiltCheck|18-22:6",
+                "ability:utsushi.emptyPalm|utsushi.emptyPalm|16-22:9",
+                "ability:kasane.finalNotice|kasane.finalNotice|17-23:6",
+                "ability:akari.galeCheck|akari.galeCheck|18-22:6",
+            }, shoves);
+            lines = lines.Except(shoves).ToArray();
             var utsushi = lines.Where(line => line.StartsWith("ability:utsushi.") || line.StartsWith("ability:stolenBlink|") || line.StartsWith("ability:stolenFang|")).ToArray();
             CollectionAssert.AreEqual(new[]
             {

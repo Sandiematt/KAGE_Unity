@@ -90,6 +90,11 @@ BORROWS = {
     'Throw': ['throw','fists.grapple'],
     'Grab': ['throwWhiff','fists.grappleWhiff'],
     'Roll': ['roll'],
+    # The knockout finishers with empty hands. FinisherBladeCut needs the katana, so a sub-boss gets the punch barrage here.
+    'FinisherLegCombo': [],
+    'FinisherSpinKick': [],
+    'FinisherKnockoutBlow': [],
+    'FinisherPunchBarrage': [],
 }
 
 CHARACTER = dict(KAGE, id='KageBare', weapon=None, clips=CLIPS, borrow=BORROWS, lender='KageCombat',

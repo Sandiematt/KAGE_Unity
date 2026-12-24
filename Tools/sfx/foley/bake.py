@@ -1,0 +1,474 @@
+"""Rebuild KAGE's one-shots from unprocessed Sound takes (numpy, scipy)."""
+from pathlib import Path
+import argparse
+from functools import lru_cache
+
+import numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter, sosfilt, resample_poly
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2] / "Assets/Kage/Resources/Audio/SFX"
+RATE = 48000
+MS = RATE // 1000
+
+# Source plate, rough entry points and maximum length, milliseconds.
+CUTS = {
+    "thunder": ("storm", [20, 670], 2280),
+    "thump": ("body", [28, 2230, 4610], 235),
+    "stone": ("weight", [140, 1980, 3790, 5570], 1040),
+    "boot": ("cloth", [163, 1520, 3050, 4430, 5760], 390),
+    "grit": ("cloth", [649, 1740, 3230, 4660, 5940], 195),
+    "snap": ("breaks", [370], 300),
+    "shards": ("breaks", [4200], 1090),
+    "links": ("chain", [2930, 4850], 720),
+    "scrape": ("chain", [550], 540),
+    "ring": ("clang", [90, 4150], 1900),
+    "lock": ("draw", [945, 5300], 169),
+    "wood": ("wood", [1610, 3510, 5890, 340], 210),
+    "spark": ("zap", [200, 2410, 4510], 410),
+    "air": ("rush", [240, 1875, 3560, 5280], 420),
+    "edge": ("wind", [385, 4280], 250),
+}
+
+
+@lru_cache(None)
+def source(plate):
+    rate, pcm = wavfile.read(HERE / "plates" / (plate + ".wav"))
+    assert rate == RATE and pcm.dtype == np.int16
+    return pcm.mean(axis=1) / 32768
+
+
+@lru_cache(512)
+def band(lo, hi):
+    return butter(2, (lo, hi), btype="bandpass", fs=RATE, output="sos")
+
+
+def norm(x):
+    return x / np.max(np.abs(x))
+
+
+def take(name, index, pitch, lo, hi, length, peak_ms):
+    plate, starts, width = CUTS[name]
+    start = starts[index % len(starts)] * MS
+    raw = source(plate)[start:start + width * MS]
+    onset = np.flatnonzero(abs(raw) > np.max(abs(raw)) * .065)[0]
+    x = raw[max(0, onset - 24):]
+    if pitch < 0:
+        x = x[::-1]
+    x = resample_poly(x, 100, round(abs(pitch) * 100))
+    x = sosfilt(band(lo, hi), x)
+    if peak_ms is not None:
+        # Anchor the crest of each air pass just before the active frame.
+        shift = round(peak_ms * MS) - np.argmax(abs(x))
+        x = np.pad(x[max(0, -shift):], (max(0, shift), 0))
+    x = x[:length * MS].copy()
+    attack = min(len(x), 12 if peak_ms is None else 6 * MS)
+    x[:attack] *= np.linspace(0, 1, attack)
+    fade = min(len(x) // 2, MS * min(110, length // 3))
+    x[-fade:] *= np.linspace(1, 0, fade) ** 2
+    return norm(x)
+
+
+def render(layers, level, variant):
+    mix = np.zeros(2300 * MS)
+    for name, db, pitch, delay, low, high, duration, anchor in layers:
+        # Alternate the dry crack, body and edge balance as well as the take.
+        if name in ("snap", "ring", "edge"):
+            db += (0, -2.8, 1.2, -.5, .8)[variant]
+        elif name == "thump":
+            db += (0, 1.8, -1.5, .5, -1)[variant]
+        speed = pitch * (1, .973, 1.042, .943, 1.067)[variant]
+        x = take(name, variant, speed, low, high, duration, anchor)
+        at = delay * MS
+        mix[at:at + len(x)] += x * 10 ** (db / 20)
+    y = mix[:np.flatnonzero(abs(mix) > .0004)[-1] + MS * 12]
+    y = np.tanh(norm(y) * 1.35)
+    y[-MS * 10:] *= np.linspace(1, 0, MS * 10)
+    return np.rint(norm(y) * 32768 * 10 ** (level / 20)).astype("<i2")
+
+
+def layer(name, db=0, speed=1, delay=0, lo=45, hi=16000, length=700, peak=None):
+    return name, db, speed, delay, lo, hi, length, peak
+
+
+def sub(db=-5, speed=1, length=305):
+    return layer("stone", db, speed, 3, 45, 150, length)
+
+
+def body(db=-4, speed=1):
+    return layer("thump", db, speed, 1, 200, 600, 180)
+
+
+def bite(name="snap", db=-6, speed=1, delay=0):
+    return layer(name, db, speed, delay, 1500, 4000, 123)
+
+
+def sheen(name="links", db=-12, speed=1, delay=8):
+    return layer(name, db, speed, delay, 7200, 18000, 375)
+
+
+def steel(speed=1, db=-3, length=500, delay=0):
+    return layer("ring", db, speed, delay, 420, 12500, length)
+
+
+def swoosh(speed=1, db=-4, peak=45, delay=0):
+    return layer("air", db, speed, delay, 75, 6400, 410, peak)
+
+
+def slice_(speed=1, db=-4, peak=30, delay=0):
+    return layer("edge", db, speed, delay, 520, 15800, 260, peak)
+
+
+BANK = {}
+
+
+def cue(folder, key, count, db, *layers):
+    assert key not in BANK, key
+    BANK[key] = (folder, count, db, layers)
+
+
+def defence():
+    def add(key, n, db, *layers):
+        cue("Defence", key, n, db, *layers)
+
+    add("def_parry_kage", 3, -.5, steel(.91, -2, 670), bite("wood", -3), sub(-6, 1.24), sheen())
+    add("def_parry_perfect", 2, -1, steel(1.12, 0, 1300), steel(.67, -9, 915, 54),
+        layer("snap", -5), sub(-4, .94, 440), sheen("shards", -9, 1.3, 58))
+    add("def_parry_foe", 2, -2, steel(.55, -2, 395), layer("links", -3, .79), body(), bite("snap"))
+    add("def_bokken", 3, -3, layer("wood", 0, .85), body(), bite("lock"))
+    add("def_armour_hit", 3, -3, layer("links", -2, .62), steel(.43, -5, 215), body(), bite("wood"))
+    add("def_chip", 2, -9, layer("snap", -2, 1.4, 22, 800, 13500, 96), sheen("shards", -6, 1.6, 30))
+    add("def_block_blade", 3, -4, steel(.72, -2, 138), layer("wood", -2, .62), body(-6), sheen("links", -13))
+    add("def_block_blunt", 2, -4, layer("wood", -1, .55), layer("thump", -2, .85), bite("lock"))
+    add("def_counter_catch", 2, -3, layer("lock"), steel(.79, -5, 260, 13), body())
+    add("def_sword_break", 1, -2, layer("snap"), layer("shards", -3, 1.21, 24), steel(.75, -5, 150))
+    for foe in (False, True):
+        add("def_guard_break_foe" if foe else "def_guard_broken_player", 2 if foe else 1, -1.8,
+            layer("snap"), body(-3, .68), sub(-3, .82, 480), layer("shards", -3, 1 if foe else .61, 38),
+            steel(1.04 if foe else .46, -7, 460, 7))
+    add("def_answer_tell", 1, -4, layer("lock"), steel(1.2, -6, 256, 12))
+    add("tell_light", 2, -5, layer("lock"), steel(1.36, -10, 105))
+    add("tell_heavy", 2, -4, layer("wood", -2, .69), layer("scrape", -6, 1.45, 0, 860, 12500, 205), steel(.62,-8,192))
+    add("tell_danger", 2, -3, bite("links", 0), steel(.88, -4, 125), steel(1.23, -4, 140, 74))
+    add("def_perfect_dodge", 2, -3, swoosh(.77, -1), slice_(1.22, -5), steel(1.16, -9, 640, 78))
+    add("off_combo_edge", 2, -6, layer("links", -4, 1.47), slice_(1.55, -4), sheen("scrape"))
+    add("off_counter_hit", 2, -6, layer("snap", 0, .81), steel(.85, -8, 325), sub(-6))
+    add("off_crit_accent", 2, -6, layer("shards", -2, 1.38), slice_(1.12, -3, 15))
+    add("off_whiff_punish", 2, -5, layer("lock"), steel(1.09, -6, 290, 36))
+    add("proj_kunai_throw", 2, -5, slice_(1.53), layer("links", -10, 1.4, 0, 3300, 14000, 109))
+    add("combat_ko", 1, -2, layer("wood", -2, .38), sub(-2, .78, 815), steel(.54,-6,1370), layer("grit", -10, .43, 163))
+
+
+def swings():
+    for heavy, weight, peak in [(False, "light", 27), (True, "heavy", 58)]:
+        speed = .77 if heavy else 1.23
+        for family, accent in {
+            "blade": [slice_(speed, -3, peak), sheen("scrape", -14)],
+            "draw": [layer("lock", -6), slice_(speed * 1.16, -3, peak), steel(1.35, -15, 175)],
+            "twin": [slice_(speed * 1.3, -3, peak), slice_(speed * 1.66, -6, peak, 54)],
+            "chain": [layer("scrape", -4, speed * 1.5), layer("links", -7, speed, peak)],
+            "spear": [slice_(speed * 1.44, -5, peak), layer("wood", -9, 1.33, 2)],
+            "maul": [swoosh(speed * .65, -5, peak), layer("grit", -11, .76)],
+            "cleaver": [slice_(speed * .6, -6, peak), steel(.49, -14, 200, peak)],
+            "wood": [slice_(speed * .75, -9, peak), layer("grit", -12)],
+            "fist": [layer("grit", -10, speed * 1.35), slice_(speed, -13, peak)],
+        }.items():
+            cue("Weapons", "swing_" + family + "_" + weight, 3, -5 if heavy else -6.5,
+                swoosh(speed, -2, peak), *accent)
+
+
+def hits():
+    for limb, pitch in [("punch", 1.08), ("kick", .84)]:
+        for heavy in [False, True]:
+            p = pitch * (.81 if heavy else 1)
+            cue("Unarmed", f"unarmed_{limb}_" + ("heavy" if heavy else "hit"), 2 if heavy else 3,
+                -2.6 if heavy else -4, layer("thump", 0, p), bite("snap", -7, p), body(-7, p),
+                sub(-5 if heavy else -12, p * 1.37, 250), sheen("grit", -14, p))
+    cue("Unarmed", "unarmed_hilt_hit", 2, -4, layer("wood"), body(), layer("thump", -4))
+    for weapon, speed, signature in [
+        ("nichirin", 1.22, [steel(1.31, -8, 380), layer("wood", -5, 1.16), sheen("spark", -9, 1.11, 43)]),
+        ("mumei", 1, [steel(.84, -12, 215)]),
+        ("kagetsu", 1.15, [layer("spark", -8, 1.52), steel(1.16, -11, 300)]),
+        ("shizuka", 1.35, [layer("lock", -4), steel(1.23, -10, 157, 26)]),
+        ("tsubame", 1.42, [bite("wood", -6, 1.37, 47), slice_(1.61, -7, 54)]),
+        ("onikiri", .69, [layer("snap", -4, .67), steel(.47, -9, 310)]),
+        ("tachi", .82, [steel(.71, -7, 480), layer("wood", -6, .65)]),
+    ]:
+        for heavy in [True, False]:
+            cue("Weapons", f"wpn_{weapon}_hit_" + ("heavy" if heavy else "light"), 2 if heavy else 3,
+                -2.4 if heavy else -4, layer("thump", -1, .78 if heavy else 1.1), bite("snap", -5, speed),
+                slice_(speed, -6, 14), sub(-5 if heavy else -12, 1.23), sheen("links", -13, speed), *signature)
+
+    def add(key, n, db, *layers):
+        cue("Weapons", "wpn_" + key, n, db, *layers)
+
+    add("bokken_hit", 2, -4, layer("wood", -3, .71), layer("thump"), body())
+    add("iwakudaki_counter_anvil", 1, -3, steel(.46, -1, 660), sub(-3), bite())
+    add("iwakudaki_hit_blunt", 3, -2, layer("thump", 0, .61), layer("wood", -4, .53), sub(-3), bite())
+    add("mizuchi_hit_inner", 2, -4, layer("wood", -1, .84), layer("thump", -2, .88), bite("wood"))
+    add("mizuchi_hit_normal", 3, -3, layer("wood", -4), layer("thump"), slice_(1.5,-6,12), steel(.77,-11,178))
+    add("mizuchi_hit_tip", 2, -2.5, layer("thump", -2), bite("wood", -2, 1.32), steel(1.18,-7,413), sub())
+    add("yamigama_hit_hook", 2, -3, layer("links", -3), layer("thump"), bite())
+    add("yamigama_hit_reap", 2, -2, layer("links", -3, .72), layer("thump", 0, .73), sub(), slice_(.74))
+    add("onikiri_guard_crush", 2, -3, layer("snap", -2, .61), layer("wood", -2, .7), sub(-4), sheen())
+    add("shizuka_saya_click", 2, -5, layer("lock"), layer("wood", -9, 1.24, 18))
+    add("shizuka_silent_cut_small", 1, -4, slice_(1.38), bite("lock"), sheen("scrape"))
+    add("shizuka_silent_cut_big", 1, -3, slice_(.89), steel(1.11, -6), sub(), layer("lock"))
+    add("katana_crescent_cast", 1, -4, slice_(.78), swoosh(.64), steel(.81, -9, 620, 40))
+    add("tsubame_dash_cancel", 2, -5, slice_(1.6), swoosh(1.25), sheen())
+    add("tsubame_storm_max", 1, -4, layer("spark"), steel(1.25, -6), swoosh(1.24))
+    for key, speed in [("kagetsu_iai_counter", 1.05), ("shizuka_iai_counter", 1.32), ("mizuchi_counter_riposte", .76)]:
+        add(key, 1, -3, layer("lock", -2, speed), steel(speed, -4, 350, 24), slice_(speed))
+    cue("RageArts", "art_requiem_chains", 1, -4, layer("links", -1, .7), layer("scrape", -4, .62, 91))
+    cue("RageArts", "art_requiem_clone_cut", 3, -3, layer("thump"), slice_(1.42), layer("links",-6), steel(.62,-9))
+
+def movement():
+    def add(key, n, db, *layers):
+        cue("Locomotion", key, n, db, *layers)
+
+    add("move_walk_step", 5, -2, layer("boot", 0, 1.02, 0, 80, 9200, 196), sheen("grit", -13))
+    add("move_run_step", 5, -2, layer("boot", 0, .95, 0, 70, 11000, 145), body(-7), layer("grit", -10, 1.46, 35))
+    add("move_heavy_step", 3, -3, layer("boot", 0, .77), body(-4), sub(-8, 1.5, 155), sheen())
+    add("move_skid", 2, -4, layer("grit", 0, .66), layer("scrape", -8, 1.3))
+    add("move_jump", 2, -4, layer("boot", -2, 1.45), swoosh(1.45, -4, 65))
+    add("move_air_jump", 2, -5, swoosh(1.39), slice_(1.3, -8, 73))
+    add("move_land_light", 2, -4, layer("boot"), layer("grit", -7, 1.2, 32))
+    add("move_land_heavy", 2, -3, layer("boot", -2, .83), sub(-3), body(), layer("grit", -9, .78, 60))
+    add("move_dash_air", 2, -4, swoosh(1.16, 0, 36), slice_(1.14, -8, 52))
+    add("move_dash_ground", 3, -4, swoosh(.92, 0, 42), layer("boot", -5, 1.45), layer("grit", -7, .72, 35))
+    add("move_shadow_slide", 2, -4, swoosh(.65), layer("grit", -3, .54), slice_(.59, -10))
+    add("move_backstep", 2, -4, swoosh(1.34), layer("boot", -6, 1.19), layer("grit", -4, .97, 66))
+    add("body_stagger", 2, -10, layer("boot", -5, .86, 54), layer("grit", -4, .72, 118), sheen("links", -12, .8, 98))
+    add("body_bounce", 2, -7.5, layer("thump", 0, .69), layer("boot", -5, .68, 11), sub(-7))
+    add("body_down", 2, -3, layer("boot", 0, .64), layer("grit", -4, .89, 75), body())
+    add("throw_grab", 2, -4, layer("grit", -3), layer("thump", -2, 1.27), layer("lock", -7))
+    add("throw_nograb", 1, -5, swoosh(1.62), layer("grit", -8, 1.18))
+    add("throw_slam", 1, -2, layer("thump", -1, .68), layer("boot", -4, .7), sub(-3), bite())
+
+
+def bosses():
+    def boss(name, rows):
+        for key, n, db, *layers in rows:
+            cue("Boss", f"boss_{name}_{key}", n, db, *layers)
+
+    def quake(speed):
+        return (layer("stone", 0, speed, length=1100), layer("snap", -4, speed * .76),
+                body(-4, .6), layer("grit", -9, .49, 100), sheen("shards", -12, .8, 134))
+
+    cue("Weapons", "ultimate_stomp", 2, -1.7, *quake(.81), steel(.43, -10, 970, 55))
+    cue("Weapons", "wpn_iwakudaki_ground_slam", 2, -2, *quake(.98), layer("wood", -4, .61))
+    cue("Boss", "boss_phase_shift", 1, -3, steel(.58, -2, 1220), sub(-3, .89, 742), swoosh(.47, -6, 174))
+    boss("garan", [
+        ("charge_rush", 2, -3, layer("boot", -3, .65), swoosh(.54, -3, 83), layer("grit", -6, .61, 104)),
+        ("clinch_slam", 2, -2, layer("thump", 0, .57), layer("boot", -6, .6, 18), sub(-3, .86, 436), bite()),
+        ("charge_earth", 2, -4, layer("grit", -3, .54), layer("stone", -2, -.89), body()),
+        ("fissure", 2, -3, *quake(1.26), layer("snap", -6, .54, 130)),
+        ("gedan", 1, -4, layer("boot", -3, .62), swoosh(.67), sub()),
+        ("palm_shock", 2, -3, layer("thump", 0, .69), bite(), sub(-4), swoosh(.79)),
+        ("palm_wave", 2, -4, swoosh(.52), layer("grit", -5, .59, 22), sub()),
+        ("seiken", 1, -4, body(), layer("thump", 0, .83), bite("wood")),
+        ("shiko_stomp", 2, -2, *quake(.86), layer("spark", -8, .74, 33)),
+    ])
+    boss("hisame", [
+        ("smoke_lob", 2, -4, layer("lock"), slice_(1.31, -4, 65), layer("scrape", -9, 1.27, 27)),
+        ("atemi", 1, -4, layer("thump", 0, 1.2), bite("lock")),
+        ("blink_mist", 1, -4, slice_(1.6), sheen("grit"), swoosh(1.55)),
+        ("fan_cut", 2, -4, layer("lock"), slice_(1.35), sheen("scrape")),
+        ("fan_wheel", 1, -4, slice_(1.08), slice_(1.32,-5,26,97), layer("scrape", -8)),
+        ("mist", 2, -6, swoosh(.41, -4, 176), layer("scrape", -6, -.68)),
+        ("mist_static", 1, -6, layer("scrape", -5, .51), sheen("spark", -6, .69)),
+        ("rain_cleave", 1, -3, slice_(.66), layer("grit", -7, .73), steel(.81,-8)),
+        ("rain_cut", 2, -4, slice_(1.24), sheen("grit",-6), layer("scrape",-8,1.47)),
+        ("rain_gust", 1, -5, swoosh(.65), layer("scrape",-7,.66), sheen("grit")),
+        ("storm_fan", 2, -3, layer("lock"), swoosh(.58), slice_(.74), sheen("shards",-6)),
+        ("tell_fan", 2, -4, layer("lock"), layer("scrape",-5,1.65), steel(1.32,-9,170)),
+    ])
+    boss("kuroe", [
+        ("brush_down", 2, -5, layer("grit", 0, .92), slice_(.82,-7)),
+        ("brush_up", 1, -5, layer("grit", 0, -1.24), slice_(1.32,-7)),
+        ("charge_ink", 1, -5, layer("scrape", -5, -.66), swoosh(.66,-3,194), layer("lock")),
+        ("ink_cut", 2, -4, layer("grit",-6), slice_(.98), bite("snap")),
+        ("ink_slam", 2, -3, layer("thump", -2, .67), layer("grit", -3, .49), sub()),
+        ("ink_splat", 2, -4, layer("thump", -4, 1.14), layer("grit", -3, .76), sheen("snap")),
+        ("ink_wave", 1, -4, swoosh(.54), layer("grit", -5, .57, 40)),
+        ("redaction_bolt", 1, -4, layer("lock"), slice_(1.54), layer("scrape",-9,1.19)),
+        ("tell_seal", 2, -4, layer("wood"), layer("grit", -5, .81), steel(.97,-10,240)),
+    ])
+    boss("shiden", [
+        ("charge_tip", 2, -4, layer("wood"), layer("scrape", -5,-1), steel(1.23,-7)),
+        ("low_sweep", 1, -4, swoosh(.74), layer("grit",-6), slice_(.92)),
+        ("pierce", 2, -4, slice_(1.42), bite("wood"), steel(1.25,-8,175)),
+        ("rising_fang", 1, -4, swoosh(1.2), slice_(1.3,-6,72), steel(.96,-7)),
+        ("spear_bind", 1, -4, layer("wood",0,.8), steel(.68,-6,228)),
+        ("spear_shock", 2, -3, layer("wood",0,.67), sub(), steel(.8,-5,380)),
+        ("storm_pierce", 2, -3, bite("wood"), slice_(1.22), steel(.94,-6), layer("spark",-7)),
+        ("tell_tip", 2, -4, layer("lock",0,1.2), steel(1.26,-7,295)),
+        ("vanguard_wave", 1, -4, swoosh(.66), slice_(.83), layer("wood",-4,.71)),
+    ])
+    # Individual electrical discharges keep Raikon's mark, tell and impact distinct.
+    def arc(speed, delay=0):
+        return layer("spark", -4, speed, delay, 175, 14500)
+    boss("raikon", [
+        ("blade_static", 2, -5, arc(.78), steel(.73, -7, 335), sheen("spark", -7, .79, 57)),
+        ("air_shear", 2, -4, arc(1.4), slice_(.9)),
+        ("anchor", 1, -4, arc(.79), steel(.61), sub()),
+        ("arc_detonate", 2, -3, arc(.7), layer("snap"), sub(-3)),
+        ("arc_slice", 2, -4, arc(1.15), steel(.95,-7), slice_(1.05)),
+        ("arc_wheel", 1, -4, arc(.96), arc(1.35,117), swoosh(.76)),
+        ("blink", 2, -4, arc(1.6), slice_(1.33), layer("lock")),
+        ("charge_blade", 2, -4, arc(-.68), steel(.78,-5,650), layer("lock")),
+        ("charge_palm", 1, -4, arc(-.78), swoosh(.6,-5,181), body()),
+        ("cloud_gather", 2, -5, arc(-.49), layer("stone",-4,-.81)),
+        ("finisher", 1, -2, arc(.54), *quake(.77), steel(.63,-7,990)),
+        ("ground_scrape", 1, -4, arc(.67), layer("grit",-4,.49), layer("scrape",-6,.74)),
+        ("ground_wave", 2, -4, arc(.82), swoosh(.61), sub()),
+        ("mantle", 1, -4, arc(.62), arc(-.62,144), steel(.6,-9,740)),
+        ("mark_static", 1, -6, arc(1.13), sheen("spark", -8,.56,172)),
+        ("overload_pull", 1, -4, arc(-.57), swoosh(.52,-4,230), layer("links",-7)),
+        ("palm_release", 1, -3, arc(.78), body(), layer("thump"), sub()),
+        ("redline_guard", 1, -3, arc(.99), steel(.56), layer("snap")),
+        ("slam_fissure", 2, -3, arc(.58), *quake(1.1)),
+        ("spark", 3, -5, arc(1.44), sheen("links",-9)),
+        ("swing", 3, -6, arc(1.23), sheen("scrape",-8,1.2)),
+        ("tell_aura", 1, -4, arc(-1.04), steel(.64,-6,350)),
+        ("tell_eye", 1, -4, arc(1.48), layer("lock"), steel(1.45,-7,204)),
+        ("tell_steel", 2, -4, arc(1.28), steel(.95,-4,291), bite("lock")),
+        ("tether", 1, -4, arc(.84), layer("links",-5,.75), swoosh(1.14)),
+        ("thunder_strike", 3, -2, arc(.55), layer("stone", -2,.71), layer("snap"), arc(.82,130)),
+    ])
+
+
+def core():
+    cue("Core", "kind_clashring", 2, -2, steel(.74, -1, 540), steel(1.08, -6, 415, 18),
+        body(-4), layer("links", -6, .83), bite("wood"))
+    cue("Core", "kind_gong", 1, -4, steel(.39, -3, 1590), sub(-4, .7, 613), body())
+    cue("Core", "kind_thud", 2, -4, layer("thump", 0, .75), sub(), body())
+    cue("Core", "kind_whoosh", 3, -5, swoosh(1.15, 0, 30), slice_(1.22, -10))
+    cue("Core", "kind_swordwhoosh", 3, -5, slice_(1.25), swoosh(.96), sheen())
+    # Preserve the old public fallback names even in a build with missing spots.
+    for key, src, count in [
+        ("clang", "def_parry_kage", 2), ("foeparry", "def_parry_foe", 2),
+        ("counter", "def_counter_catch", 1), ("crescent", "wpn_katana_crescent_cast", 1),
+        ("grab", "throw_grab", 1), ("hit", "unarmed_punch_hit", 3), ("hitheavy", "unarmed_kick_heavy", 2),
+        ("ko", "combat_ko", 1), ("land", "move_land_light", 2), ("perfectchime", "def_parry_perfect", 1),
+        ("punishconfirm", "off_whiff_punish", 1), ("shatter", "def_guard_break_foe", 2),
+        ("slash", "wpn_mumei_hit_light", 3), ("timeslice", "def_perfect_dodge", 1),
+        ("ultimate", "ultimate_stomp", 1), ("block", "def_block_blade", 2),
+    ]:
+        _, _, db, layers = BANK[src]
+        cue("Core", "kind_" + key, count, db, *layers)
+
+
+def interface():
+    for letter, speed in zip("kage", (.88, .98, 1.07, 1.18)):
+        cue("UI", "ui_slash_" + letter, 1, -5, slice_(speed, -3, 51),
+            swoosh(speed, -5, 49), steel(speed, -6, 430, 60), sheen("links", -10, speed, 60))
+    cue("UI", "ui_armor_select", 2, -9, layer("lock"), sheen("links", -7, 1.16))
+    for key, layers in {
+        "nav_confirm": [layer("lock", 0, 1.32), body(-11, 1.6)],
+        "nav_back": [layer("wood", 0, .79), layer("grit", -11, 1.8)],
+        "armory_buy": [layer("links", -4, 1.63), layer("wood", -4, 1.28)],
+        "armory_equip_armor": [layer("links", -3, .75), layer("lock", -3, .8, 105)],
+        "armory_equip_weapon": [layer("scrape", -5, 1.55), layer("lock", -2, 1, 155), steel(.92,-9,290,155)],
+        "armory_upgrade": [layer("wood", -4, .61), steel(.76,-3,625), sheen("shards")],
+        "doc_open": [layer("grit", -3, 1.21), slice_(1.33, -10)],
+        "doc_close": [layer("grit", -3, .92), body(-5, 1.34)],
+        "ink_wipe": [swoosh(.8), layer("grit", -8, .69)],
+        "map_card_open": [layer("lock", -5, 1.45), swoosh(1.3)],
+        "map_chapter": [layer("wood", -3, .88), swoosh(.62), steel(.62,-12)],
+        "results_stamp": [layer("wood", -2, .72), layer("thump", -3), sheen("grit")],
+        "results_tick": [layer("lock", -2, 1.75, length=68)],
+    }.items():
+        cue("UI", "ui_" + key, 1, -10 if key == "results_tick" else -6, *layers)
+    for key, layers in {
+        "combo_milestone": [steel(1.19,-6,430), sheen("links"), layer("lock")],
+        "gate_close": [layer("wood", -3, .58), layer("links",-6,.68), sub(-4,.78,450)],
+        "gate_open": [layer("lock",-3,.76), layer("links",-4,.61,70), swoosh(.64,-6,155)],
+        "pause_open": [layer("lock", -3, 1.2), swoosh(1.35)],
+        "pause_close": [layer("lock", -3, .88), swoosh(1.07)],
+        "low_hp_pulse": [sub(-3,1.35), body(-9,.78), layer("thump",-8,.7,152,60,240)],
+        "prompt_show": [layer("wood", -5, 1.75), sheen("grit")],
+        "prompt_clear": [layer("lock", -4, 1.32), steel(1.16,-11,183)],
+    }.items():
+        cue("HUD", "hud_" + key, 1, -7, *layers)
+
+
+
+def stage():
+    for key, layers in {
+        "boss_phase": [steel(.49, -3, 950), layer("links", -8, .68), sub()],
+        "fight_start": [layer("wood"), layer("wood", -4, .84, 89), sub(-3, .96, 400)],
+        "stage_clear": [layer("lock"), steel(.89, -5, 1320), sheen("shards", -9, 1.17, 80), swoosh(.64)],
+        "stage_fail": [layer("wood", 0, .44), layer("links", -7, .56, 110), sub(-4, .7, 745)],
+        "title_card": [layer("wood", -3, .63), layer("scrape", -7, .8), steel(.56, -7, 740)],
+        "wave_start": [layer("wood", 0, .86), layer("scrape", -6, 1.36), swoosh(1.14)],
+        "wave_clear": [layer("lock"), steel(.87,-7,530), sheen("grit")],
+    }.items():
+        cue("HUD", "hud_" + key, 1, -5, *layers)
+    for key, layers in {
+        "clue_hint": [layer("lock",-4,1.28), steel(1.42,-8,345)],
+        "dlg_advance": [layer("wood", -5, 1.53, length=85), sheen("grit")],
+        "dlg_blip_normal": [layer("wood", 0, 1.75, 0, 560, 3500, 55)],
+        "dlg_blip_radio": [layer("spark", 0, 1.5, 0, 1700, 4200, 72)],
+        "dlg_blip_tape": [layer("lock", 0, .91, 0, 560, 4900, 60)],
+        "dlg_blip_whisper": [layer("grit", 0, 1.16, 0, 1900, 8800, 65)],
+        "splash_reveal": [swoosh(.7, -3, 51), slice_(.93, -5, 58), steel(.77, -4, 976, 60),
+                          layer("stone", -4, 1.12, 60), layer("snap", -5, .95, 60)],
+        "toast_alert": [layer("wood", 0, .94), layer("lock", -4, 1.22, 64)],
+        "toast_normal": [layer("wood", 0, 1.22), steel(1.31, -9, 172)],
+    }.items():
+        cue("UI", "ui_" + key, 2 if key == "dlg_blip_normal" else 1,
+            -17 if "blip" in key else -5 if "splash" in key else -8, *layers)
+    cue("Ambience", "amb_thunder_distant", 2, -9, layer("thunder", 0, 1, 0, 45, 6500, 2190))
+
+
+def courtyard():
+    # Equal-power overlap between the end of the take and its first second.
+    x = sosfilt(band(70, 11500), source("courtyard"))
+    y = x[RATE:].copy()
+    t = np.linspace(0, np.pi / 2, RATE)
+    y[-RATE:] = y[-RATE:] * np.cos(t) + x[:RATE] * np.sin(t)
+    return np.rint(norm(y) * 32768 * 10 ** (-15 / 20)).astype("<i2")
+
+
+def build(root, check=False):
+    BANK.clear()
+    expected = set()
+    for group in (defence, swings, hits, movement, bosses, core, interface, stage):
+        group()
+    # Retain the historical loop key for saved mix trims.
+    cue("Ambience", "amb_wind_taiko_loop", 1, -15)
+    files = 0
+    for key, (folder, count, db, layers) in BANK.items():
+        for i in range(count):
+            name = key if count == 1 else f"{key}_{i + 1:02d}"
+            path = root / folder / (name + ".wav")
+            path.parent.mkdir(exist_ok=True, parents=True)
+            pcm = courtyard() if key == "amb_wind_taiko_loop" else render(layers, db, i)
+            if layers:
+                assert 20 * MS < pcm.size < 2400 * MS and not pcm[-1], name
+            expected.add(path)
+            if layers and ("_hit_" in key or key.startswith(("def_parry_", "def_block_", "kind_clash", "ultimate_stomp"))):
+                if np.max(np.abs(pcm[:3 * MS])) < 328:
+                    raise ValueError(f"Late contact in {name}")
+            rate, existing = wavfile.read(path) if path.exists() else (0, None)
+            if rate != RATE or existing.dtype != pcm.dtype or not np.array_equal(existing, pcm):
+                if check:
+                    raise ValueError(f"Missing or out of date: {path}")
+                wavfile.write(path, RATE, pcm)
+            files += 1
+    if check:
+        extra = set(root.rglob("*.wav")) - expected
+        if extra:
+            raise ValueError(f"Unmanaged WAVs: {extra}")
+    print(f"{len(BANK)} keys, {files} mono PCM clips in {root}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT)
+    parser.add_argument("--check", action="store_true", help="Compare without writing")
+    args = parser.parse_args()
+    build(args.out, args.check)
+

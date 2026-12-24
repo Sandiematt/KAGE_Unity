@@ -27,15 +27,15 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 
 ## Files
 
-- `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields and what every foe gets by default. A fighter's own models and costume code go in `characters/<snake_case_id>_parts.py`. Kage has two: `kage.py` with his katana and `kage_bare.py` with empty hands.
+- `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields and what every foe gets by default. A fighter's own models and costume code go in `characters/<snake_case_id>_parts.py`. Kage has one for each set of his: `kage.py` with his plain katana, `kage_kagetsu.py` and `kage_shizuka.py` with the two of a design of their own, `kage_bare.py` with empty hands, and one for each other weapon.
 - `stance.py` is Kage's stance, the turn toward the camera that every foe shares.
 - `parts.py` is the shared catalogue of solid equipment, in millimetres. `wardrobe.py` mounts it on the skeleton, fits the armour to each pose and runs the tassel chain.
 - `cloth.py` holds the soft parts: kosode, sleeves, sash, split robe, scarf and ponytail tails, and hair locks. Kage takes only the tail ribbons from it; the rest of his costume is drawn by `dynamics.py`.
 - `gown.py` is a solid robe skirt and obi that go all the way round. It is stretched round both legs, so it holds up in the open stance, in a kick and through a turn. Use it for robes. `cloth.py`'s split `robe` is flat panels.
 - `contract.py` is the clip contract of Kage and every roster fighter: required clips, optional ones, what counts as an attack, and what makes a set broken or only incomplete. `--export` checks the clip tables and the manifest against it.
 - `costume.py` is what every costume shares: chains, outlines, lofts, bone frames.
-- `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 42 clips: source FBX, exposures, blade angles, strikes and cancel frames.
-- `look.py` is shading, ink contour and how weapons are held or slung. `drawn_katana` is the sword on Kage's approved sheets. His new clips must use it. A foe takes the solid `katana` of `parts.py`. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
+- `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 47 clips: source FBX, exposures, blade angles, strikes and cancel frames.
+- `look.py` is shading, ink contour and how weapons are held or slung. `drawn_katana` is the sword on Kage's approved sheets. His new clips must use it, but for Kagetsu's and Shizuka's sets, whose blades are drawn the same way in `characters/kage_blades_parts.py`. A foe takes the solid `katana` of `parts.py`. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
 - `render.py` drives Blender. `pack.py` checks the frames, draws contact strips and writes the Unity sheets.
 - `textures.py` rebuilds the arena, dummy, shadow and stroke masks. The strokes themselves are the game's too: `InkImpact.cs` and `StrokeSpec.cs` in `Assets/Kage/Scripts/VFX/Ink`, and their shaders, materials and bristles in `Assets/Kage/Resources/Kage/Ink`. After changing one, look at both: `PrototypeInkRender` and `KageInkReviewRender` take the same moments.
 
@@ -94,8 +94,8 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    - `sling=dict(at, along)` hangs a weapon on the back. A clip without `blade` then carries it there. `carry` sets it by exposure: 'hand', 'back' or 'none'.
    - `off_blade`, `off_yaw` and `off_carry` do the same for the left hand. The manifest gets `Off_Hilt` and `Off_Tip`. `blow='off'` or `'both'` says which weapon lands the hit.
 6. **Clips.** Write `Idle`, `Walk`, `Run`, `Block`, `HitRecoil`, `Death`, `Launched`, `GetUp`, and `Kneel` for a sub-boss (`sub_boss=True`), then attacks named after the game's moves. Name further moves a picture suits in `moves`. `Crouch`, `Jump`, `Roll`, `Parry` and `PowerUp` are optional.
-   - A road foe's `Idle`, `Walk`, `Run`, `Death`, `Launched`, `GetUp` and `Kneel` are drawn 45 times a second. His attacks, `Block` and `HitRecoil` are stepped: one drawing per exposure, nothing drawn across a strike.
-   - **A sub-boss is drawn 45 times a second in every clip, as the game plays it.** See [A sub-boss's drawings](#a-sub-bosss-drawings).
+   - **Every foe is drawn 45 times a second in every clip, as the game plays it.** See [A foe's drawings](#a-foes-drawings). (Until 2026-12-24 the attacks, `Block` and `HitRecoil` of a road foe were stepped: one drawing per exposure.)
+   - A mini-boss also needs `KnockOutLoser`, the fall Kage's finishers end in. Copy another's and give it his weapon.
    - The packs have no launch and no get-up. Cut them together with a splice: `source` is a list of (time, FBX, source frame) and `frames` are times on it, 30 a second. Copy the Ironclad's: the backward death for the launch, then the character's own fall played backwards and a crouch-to-stand for the get-up.
    - `Launched` must end on the pose his `Death` has at about 72 % of its length. The game holds it in the air and goes on with the rest of `Death` as he lands. It gives the height, so the strip stays on the deck line (`ground='body'`).
    - `GetUp` must start on the last pose of `Death`, with the same `heel_drop` and `blade`, and settles into Idle.
@@ -109,20 +109,25 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    - Commit the sheets, the JSON, the set asset and all their .meta files, and keep a proof sheet as `Screenshots/review/act1-sprites/<Id>.png`: `pack.py --exposures` draws one without the in-betweens.
    - A foe for the Prototype scene also needs wiring like `Ironclad` in `CombatSceneSetup.cs`. The game doesn't.
 
-## A sub-boss's drawings
+## A foe's drawings
 
-The owner's rule (2026-12-23): a sub-boss runs at 45 drawings a second all the time, like Kage. `sub_boss=True` gives him `smooth=None`, `snap=False` and `creep=True`, so no clip of his is stepped.
+The owner's rule: a sub-boss (2026-12-23) and every other foe (2026-12-24) runs at 45 drawings a second all the time, like Kage. `FOE` in `characters/__init__.py` gives them all `smooth=None`, `snap=False`, `creep=True` and `enter=True`, so no clip is stepped.
 
 - **The clip's own rate is not enough.** The game stretches a clip to its move's frames, and most of all in the recovery: five exposures may have to last 35 frames. Drawn evenly at 45, such a recovery still played at 20 to 30. So the drawings go where the time goes. `played.json` holds his moves, their hit windows and how slowly he plays them. From those `played.py` works out how long each exposure stays on show, and `render.py` draws it as often as that needs. The manifest's `starts` says where each exposure's drawings begin. A set without it spreads them evenly.
+- **A blow keeps its own rate.** The two exposures of a strike get at least three drawings each, however short they are on show. With two, the weapon is seen a frame behind its hit, up to .6 m off (`WeaponAlignmentTests`).
 - `fps` in the manifest is still 15 (12 for a calm loop). It is the exposure clock that strikes and cancels count, not the drawing rate.
 - **A held pose creeps.** A windup sinks the last of the way into its pose while it is held, and a blow goes on a little after it has landed, so nothing freezes for a third of a second.
-- **In-betweens cross the strike.** Between a weapon behind him at 180 degrees and one ahead at 0 the renderer passes over his head. Write a level sweep as a turn instead: `blade` near 0 and `weapon_yaw` from 180 to 0, or on to 360 and 720 through a spin.
-- **An idle only breathes.** `breath(first, last)` with `pendulum`, `calm` and `fps=12` plays half a cycle of the source out and back in 2.7 seconds and keeps `calm` of its sway. It is all that moves on the "Prepare for battle" screen. Played as fast as a stride, the same source swung Kuroe's brush 15 cm twice a second.
+- **In-betweens cross the strike.** Between a weapon behind him at 180 degrees and one ahead at 0 the renderer passes over his head. Write a level sweep as a turn instead: `blade` near 0 and `weapon_yaw` from 180 to 0, or on to 360 and 720 through a spin. `level(idle, dict(...))` of `characters/__init__.py` does it for a clip written the old way. A spin only ever turns one way.
+- **In-betweens play the source.** Where two exposures lie far apart in it, whatever the source does between them is drawn too: the Ironclad's hammer went up by his ear on the way back from his ram. Name such an exposure in `blend`, and the renderer goes straight from one pose to the next.
+- **A blow flows out of the stance** over its first exposure (`enter`) and back into it over its last (`settle`). So its first exposure carries the weapon as the idle does, with a source frame of its own, and the windup begins with the second. A blow thrown in the air comes out of the top of his jump instead: list it in the character's `leaps`, or give the clip `enter=False` if he has no `Jump`.
+- **The stances agree.** Walk, Idle and Block are cut between all the time: a foe who keeps a distance shifts his feet by a step about once a second. Carry the weapon in Walk as in Idle. Kuroe walked with her brush 28 degrees higher, and it leapt a metre up and back each time: she flickered. The game lowers a guard the way it went up, so a `Block` has to start where he stands: in the idle's carry, or with `enter=True`. Its last exposure is held as long as the guard is up, so don't repeat it. `Run` may hold the weapon elsewhere: the game shows it only once he has run for an eighth of a second, because most runs in a fight last two to six frames.
+- **Falls keep the weapon together too.** Between two neighbouring drawings of a clip that is no blow its point may move 1.45 m at most. Turn it a little with each exposure instead of flinging it round in one. A long shaft has to be past upright before the hand is down: the renderer tips a shaft that would go through the deck, forwards below 90 degrees and backwards above, and Kuroe's leapt 2.2 m from one to the other.
+- **An idle only breathes.** `breath(first, last)` with `pendulum`, `calm` and `fps=12` plays half a cycle of the source out and back in 2.7 seconds and keeps `calm` of its sway. It is all that moves on the "Prepare for battle" screen. Played as fast as a stride, the same source swung Kuroe's brush 15 cm twice a second. The foes of the roads take 24 exposures, two seconds.
 - **Another stance** is a clip named `<clip>@<stance>`, such as `Idle@storm`: Garan with the cleaver in his hands. The game shows it instead of the plain clip while the phase asks for that stance (`PhaseDef.stance`). An attack made in a stance says so with `stance`, and settles into that idle.
-- **What it costs.** As BC7 the sheets take 323 MB for Kuroe, 557 MB for Garan (two stances), 257 MB for Hisame and 477 MB for Shiden. Before, each took 84 to 89 MB; Kage's katana set takes 204 MB. Only his stage loads them, behind the loading screen.
+- **What it costs.** As BC7 the sheets take 344 MB for Kuroe, 600 MB for Garan (two stances), 276 MB for Hisame and 517 MB for Shiden; 138 MB for the Shade, 124 MB for the Husk, 123 MB for the Shieldbearer, 116 MB for the Ironclad, 82 MB for the Footman, 81 MB for the Flicker, 70 MB for the Runner and 64 MB for the Chainthrower. Stepped, each of the last eight took 36 to 62 MB. Kage's katana set takes 309 MB. A stage loads only the sets it needs, behind the loading screen: Garan's fight is the largest at 835 MB, then the last road of Act I at 814 MB (six foes, 517 MB before 2026-12-24).
 - **In the air, ground the body.** Give the exposures of a leap `ground='body'`. With `'foot'` the drawings in which he tucks his feet up drop his knees through the line.
 
-After a move's frames or a sub-boss's speed changed, write `played.json` again (the first line), then render, pack and build. `--tween` renders every drawing at half size for a look first.
+After a move's frames or a foe's speed changed, write `played.json` again (the first line), then render, pack and build. `--tween` renders every drawing at half size for a look first.
 
 ```powershell
 python Tools/kage_test.py . SubBossDrawingRateTests.Write_WhatTheRendererReads played
@@ -132,7 +137,50 @@ python Tools/kage_test.py . SpriteSetBuilder build
 python Tools/kage_test.py . SubBossDrawingRateTests rate
 ```
 
-`SubBossDrawingRateTests` plays every move at his slowest and fails if any exposure is drawn less than 45 times a second, or if an idle does more than breathe.
+`SubBossDrawingRateTests` plays every move of every foe at his slowest and fails if any exposure is drawn less than 45 times a second, or if a sub-boss's idle does more than breathe. `SpriteFlickerTests` follows each of them through real fights, frame by frame, and fails if the weapon leaps while he stands, steps or guards.
+
+## Kage's drawings
+
+The owner's rule (2026-12-24): Kage runs at 45 drawings a second as the game plays him too, in every clip of every set. `creep=True` in `kage.py` keeps his held poses moving, and `played_kage.json` holds, for each of his sets, how long the game shows every exposure of a clip at the slowest any move plays it. A set that lends clips to others counts their moves as well, and Kagetsu, Shizuka and the Vanguard Yari take the entry of the set whose timing they share (`plays`).
+
+- **A blow comes out of his stance.** `enter=True` eases every attack out of the first pose of `Idle` over its first exposure, as `settle` eases it back over the last. Before, his blade stood up to 1.8 m away from where it had been one frame earlier. The attacks listed in `leaps` start in the air and come out of the top of `Jump` instead. `enter=False` on a clip turns it off.
+- `KageDrawingRateTests` plays every move he can start with every weapon and fails if a clip of his runs below 45 a second, if a picture stays for more than a fifteenth of a second, or if a blow starts away from his stance. `KageDrawingRateTests.Report` writes the numbers of every clip to `Logs/kage-drawing-rate.txt`.
+- **What it costs.** As BC7 his sets take 309 MB (the plain katana), 282 (Kagetsu), 298 (Shizuka), 96 of its own (empty hands), 286 (Mizuchi), 279 (the yari), 239 (Nichirin), 161 (Onikiri), 238 (Iwakudaki), 248 (the tachi), 146 (Tsubame) and 242 MB (Yamigama), where the plain katana took 235 before. Only the set of the weapon he has equipped is loaded.
+- A stagger spreads `HitRecoil` over the whole stun (`SpriteBridge.Reel`), so its middle exposures have the drawings for one of 40 frames.
+- After a move's frames changed, write that file again. It is his own because running the `SubBossDrawingRateTests` fixture by name also runs its writer, which writes `played.json` anew with the four sub-bosses alone.
+
+```powershell
+python Tools/kage_test.py . KageDrawingRateTests.Write_WhatTheRendererReads played
+```
+
+## Kage's falls
+
+The game's body is thrown back and lies on its back, so his drawings fall that way (2026-12-24). They used to pitch him onto his face while he flew backwards.
+
+- `Launched` folds him round the blow and tips him over backwards, never forwards again, until he is level. It ends on `Death` at 64.8 % (`LANDS` in `moves_body.py`, `Lands` in `KageFall.cs`; the foes' ends at 72 %).
+- The last seven exposures of `Death` are the landing, and the game plays them in 16 frames, because he may get up from the seventeenth. His shoulders touch first, his hips slam down two frames later, the near calf and heel strike after 6 frames and the far heel after 9. Each heel springs up 5 cm at most, and from frame 13 he lies still.
+- The landing is keyed (`LANDING` in `moves_body.py`), not taken from the source. The take ends with its knees drawn up, and on his longer thighs that left both feet .25 m over the deck to its last frame. The angles are solved so that hips, the near knee and both heels rest on the deck at the heights `measure()` in `dynamics.py` gives.
+- `GetUp` starts on the last picture of `Death`: he draws his heels in, swings his legs up and rocks forward over them onto his feet.
+- `KageFall.cs` plays them. In the air his lean is spread over the flight he has left, his drawn hips follow the arc of the body, and the first touch of the deck starts the landing, bounce or not. A blow in a juggle folds him up again from where he is. Struck from behind, the drawing whips round to the blow. Knocked out, he is drawn at the ragdoll's hips all the way.
+- `laid(carried, lying)` in `moves_body.py` gives a weapon's angle through all three clips, from the way `Idle` carries it to the way it lies on the deck. A new weapon needs only those two angles.
+- The manifest of these clips has `neck` beside `pivot`: from the hips to it is the lean of his body. `heels` holds the lowest point of the right boot and of the left. `KageFallTests` plays every way he can be knocked down with every weapon and checks his hips, his lean, the deck, the pictures and both heels frame by frame, and looks for air under his trousers in the picture he lies in. The lowest point of a whole drawing says nothing about his legs: his scarf always lies on the deck. `KageFallTests.Trace` writes the frames to `Logs/falls-<weapon>.csv`.
+- The scabbard is levered flat by the deck as he lies on it (`saya` in `dynamics.py`).
+- In these three clips a weapon rests on the deck by its lowest part, however hard the hand is flung down (`costume.falls`, `place` in `render.py`).
+
+## Kagetsu and Shizuka
+
+His plain katana is Mumei's, Shinsen's and Mugen no Ha's. Kagetsu and Shizuka have a blade, a grip, a guard and a scabbard of their own, after the game's own drawing of them (`KatanaVisual.cs`, the Armory's pictures), so each has a set of its own: `kage_kagetsu.py` and `kage_shizuka.py`, sheets in `Art/Sprites/KageKagetsu` and `KageShizuka`. `SpriteRoster.KageKatanas` names the set of each katana.
+
+- They take the plain katana's clip tables as they are, so a change there is a change to three sets: render and pack all three.
+- They borrow nothing. The sword is in the scabbard at his hip in the kicks, the palms, the throw and the roll, and there it is this one too. An overlay of only the blade over the plain sheets was no way out: his fist is drawn over the grip and the guard over his fist, and his body covers part of it in the windups.
+- `kage_blades_parts.py` draws the blade in layers in the weapon's own plane (`blade`), the grip and scabbard at his hip as runs along it (`HILT`, `SHEATH`), and two cords on the pommel, each a chain of its own (`TASSEL`).
+- `Blade_Tip` is the visible point: Shizuka's needle reaches 2.6 mm (5 cm in the game) further than the plain blade.
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageKagetsu
+python Tools/kage_combat/pack.py --character KageKagetsu --export
+python Tools/kage_test.py . SpriteSetBuilder.KageSets build
+```
 
 ## Kage's empty hands
 
@@ -144,7 +192,7 @@ With the fists, and after one of his katanas breaks, Kage is drawn by a second s
 - The cuts of the katana moves are named on empty-handed clips too: when a sword breaks half way through a cut, the hand finishes it.
 - The grapple shows on the shoulder throw's `Throw`. `SpriteBridge` retimes it so that the grab and the release fall on the same pictures.
 - The break swaps the set under the same drawing (`SpriteBridge.Use`), so a run keeps its stride and a guard stays up.
-- `StageSprites` loads it before a stage only when he can be left empty-handed there: fists in the loadout, a stage in `StageSprites.SwordBreakers` (a foe with a `breaksWeapon` blow, none yet), or a dev road, where F7 and F8 work. The dev arena reads it at its start.
+- `StageSprites` loads it before a stage only when he can be left empty-handed there: fists in the loadout, a spear and a sub-boss to leave it in, a stage in `StageSprites.SwordBreakers` (a foe with a `breaksWeapon` blow, none yet), or a dev road, where F7 and F8 work. The dev arena reads it at its start.
 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageBare
@@ -152,13 +200,75 @@ python Tools/kage_combat/pack.py --character KageBare --export
 python Tools/kage_test.py . SpriteSetBuilder.KageSets build
 ```
 
-Its own sheets take 74 MB as BC7: at 45 drawings a second the loops and falls alone are 56 MB, about what the same clips take on his katana set. Only a fight that can need them loads them.
+Its own sheets take 96 MB as BC7, most of it the loops and falls, about what the same clips take on his katana set. Only a fight that can need them loads them.
+
+## Kage's knockout finishers
+
+Once a mini-boss or a sub-boss is down to 3 % of its health (`Finishers.LowHealth`), the next attack Kage starts on the ground within 3.2 m of it is a finisher instead. A blow that takes its last health some other way (from the air, in a juggle, a throw, from up to 6 m) starts one too. The fight slows for a breath and "FINISH!" goes up, the foe is held on its feet (one in the air drops to the deck), every other blow passes through it, and Kage dashes in through the wind-up. Each blow staggers the foe again and takes a share of what health is left; the last knocks it out and empties the bar. A sprite foe then falls with `KnockOutLoser`, or with `Death` where its set has none. `Finishers.cs` and `Fighter.Finisher.cs` in `Assets/Kage/Scripts/Combat` hold the game's side; `FinisherTests` checks it.
+
+A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shieldbearer) or one of the Hollow mini-bosses (the Shade, the Flicker, the Mimic, the Ward), not the tutorial's Hollow. A sub-boss is one by its JS type, Act I's and Act II's.
+
+| Clip | For | Source | Blows | Length |
+| --- | --- | --- | --- | --- |
+| `FinisherLegCombo` | a mini-boss beaten with a kick | a splice (`leg_combo` in `moves_unarmed.py`): the sweep, the knee, `Unarmed/Roundhouse Kick`, `Martelo 2` whirled in the air | exposures 4, 10, 16 and 25 | 2.2 s |
+| `FinisherSpinKick` | the same, for a set without the leg combo | `Finishers/BigFrontKick_mixamo` 76 to 118, whirled once on the wind-up | 97 | 1.07 s |
+| `FinisherKnockoutBlow` | a mini-boss beaten with anything else | `Finishers/KnockOut_Winner_mixamo` 200 to 246 | 223 | 0.93 s |
+| `FinisherPunchBarrage` | a sub-boss, with no katana in his hand | `Finishers/Boxing_mixamo` 59, 69, 139 and 147, spliced into `Unarmed/Uppercut` | four punches and the uppercut | 2.47 s |
+| `FinisherBladeCut` | a sub-boss, with a katana | `Finishers/Sword_Samurai_mixamo` 103 to 213 | 119, 133, 151, 187, and the knock-out six exposures later | 2.2 s |
+
+- The finisher move has no hit windows, so nothing can whiff: the drawing's strikes are the blows (one exposure is 60 / fps frames). Kage closes in at up to 12 m/s to where the first strike's contact lands on the foe, and the drawing's `travel` carries him from there. He is untouchable and unpushed through it.
+- A sub-boss gets the finisher of the weapon whole in his hands (`Finishers.WeaponOf`): the blade cut with a katana, the four below with a spear, a yari, a hammer or the chain sickle, and the punch barrage with the fists, a broken weapon or any other (Onikiri's cleaver too). `KageBare` and every weapon's set borrow the four unarmed finishers from `KageCombat` (`borrow`), so a set without its weapon's drawing gives the punches. A set with no drawing of the tier knocks the foe out at once.
+
+The weapons' own finishers, each a five to six second clip cut together from his approved clips of that weapon (`characters/kage_finishers.py`: `span` takes exposures of an approved clip, `pose` a source of its own, `join` lays them end to end on one splice at two source frames an exposure). Their frames and the game's are the same exposures, four at 60 a second, and `Finishers.cs` holds the same timing for the rig:
+
+| Clip | For | Exposures | Blows (exposure) | Length |
+| --- | --- | --- | --- | --- |
+| `FinisherYariPillar` | the golden Yari (`nichirin`, `kage_nichirin.py`) and Shiden's Vanguard Yari (`kage_yari.py`) | 78 | the plant 5, two kicks round the shaft 17 and 22, the rip out 40, Riverbed Sweep 44, Crescent Whip-Cleave 48, Dragon Piercer 54, the slam 69 | 5.2 s |
+| `FinisherSpearImpale` | any other spear: Mizuchi, every weapon based on Mizuchi but a yari (`kage_mizuchi.py`) | 84 | stomp 6, rising slash 22, Crescent Whip-Cleave 28, Riverbed Sweep 35, Dragon Piercer 42, the impale 65 | 5.6 s |
+| `FinisherHammerShatter` | Iwakudaki and any weapon based on it, not Onikiri (`kage_iwakudaki.py`) | 75 | pommel plant 5, Earth-Scoop 16, Battering Haymaker 27, Crushing Overhead Smash 38, the meteor 62 | 5 s |
+| `FinisherChainExecution` | the chain family: Yamigama (`kage_yamigama.py`) | 75 | Reaper's Pull 5, Rising Reap 14, Reaper's Reply 22, Iron Whip Lash 31, the cut 51, the fall six exposures later | 5 s |
+
+- **The Pillar Stance** (`FinisherDef.pillar`). The yari is stood in the deck and he fights from it. It goes in where its point is drawn, and stays there. From the spring to the grip his hands are drawn empty (`carry='none'`) and the game stands the yari there itself (`FinisherProp.Stand`, the size of the drawn one). While he whirls round it the game keeps his drawn fist (`Blade_Hilt`) on the shaft, so the turn is about the shaft and not about his hips; then his feet are on the end of it. While the point is in the deck with his hands on it, `slide` puts it 3.5 mm deep at every exposure, and his feet keep to it.
+- **A blow of the body in a weapon's clip**: `limbs` names what lands at each exposure, and its stroke of ink runs from his hip to the boot (`SpriteClip.ByLimb`).
+- **Hit-stop** is a blow's own (`FinisherBlow.hitstop`). The leg combo's grows from 4 frames to 14.
+- **The foe takes each blow its own way** (`FinisherBlow`): it reels, is popped upright, goes down on one knee (`Kneel`), flat on its back (the end of `Death`), or is shoved away or hauled in over ten frames. A beat (`FinisherBeat`) stands it up again (`GetUp`) while Kage is in the air, so it meets the last blow on its feet: impaled where it stands, or falling with `KnockOutLoser` from its feet. Struck again on its knee or its back, it stays there. Effects and sounds come with each blow and beat (`FinisherCue`): the stomp's dust, cracks and shock ring, sparks off the deck, a stroke of ink (his drawn ink paints it on a sprite set), the crimson slash line, the chain's clink, Iwakudaki's quake and the crater, the curl of wind behind the flourish, a breath of slow motion at each apex, and the white and gold burst, ring and camera punch of the knock-out.
+- **Where he stands** is a distance from the foe's feet (`gaps`), so a shove opens it and his next step closes it again. **His flight** (`arc`) is keyed the same way, with his height: from its first key to its last the game carries him along it, clear of gravity, the deck and the drawing's travel, and the camera opens to keep him in view. The pole vault tops out at 2.75 m, the meteor leap at 2.2 m, and the chain's somersault over the foe at 2.05 m, landing past it with his back to it. Give the exposures of a flight `ground='body'`.
+- **The impale** knocks the foe out where it stands: no launch and no ragdoll. Kage's own spear (or yari, drawn as his rig draws it, `FinisherProp`) is left driven through it into the deck, leaning back toward his side, and the foe slumps onto its knee on the shaft (`Kneel` on a sprite set). His hands are empty from that exposure on (`carry='none'`; `MoveDef.Sheath` on the rig) through the backflip and the three-point landing. The Pillar Stance ends the same way: his fists are drawn empty on the shaft from the slam (69) on, and the game stands the yari there, upright, where they are. A new round, a story kneel or the foe's removal takes the planted weapon away.
+- **A weapon left in the foe is never in his hand too** (`Fighter.WeaponLeft`). From the end of the finisher he is drawn by `KageBare` and fights with his fists, until the weapon is gone from the foe and back with him. So `StageSprites` loads his empty-handed set beside a spear's on every stage with a sub-boss (`Finishers.LeavesWeapon`).
+- **Blood** (`FinisherBlood`) bursts from the foe as that weapon goes through it: a jagged splash, a spray of drops away from Kage, a thread down the shaft and a pool that spreads under the foe. It is drawn as flat meshes on the foe's own clock, in EditMode too, and goes with the planted weapon. No other finisher draws blood.
+- Cut short (a new round, Kage taken out of it), a weapon finisher still knocks the foe out at once, without the impale.
+- `KnockOutLoser` is `Finishers/KnockOut_Loser_mixamo` 226 to 296: the head snaps back, the knees go, he sits and drops onto his back. The roll over the shoulders (280 to 284) is left out with `blend`. The four sub-bosses have one, drawn 45 times a second like all their clips, and Garan has `KnockOutLoser@storm` with the cleaver in his hands.
+- The Rokoko takes have no end bones; `render.py` keeps those on their parents. They are built 23 times larger than the Mixamo packs, so `render.py` scales a source's hips to the master's leg length when its size differs by more than a quarter (`GROW`); every pack source is left exactly as it was. They are also recorded away from the origin, so a turn with `yaw` needs `centre`.
+- `join` aims the bones in the order of the skeleton. It used to take them from a set of names, whose order changes from run to run, so an arm could be aimed after its forearm and the same table drew two poses.
+- A headless fight (EditMode tests, simulations) knocks out at once unless `Finishers.InHeadless` is set, so the fights other tests replay end as before. `Finishers.Enabled` turns them off everywhere.
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- FinisherLegCombo FinisherSpinKick FinisherKnockoutBlow FinisherPunchBarrage FinisherBladeCut
+python Tools/kage_combat/pack.py --export --merge FinisherLegCombo FinisherSpinKick FinisherKnockoutBlow FinisherPunchBarrage FinisherBladeCut
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character Kuroe KnockOutLoser
+python Tools/kage_combat/pack.py --character Kuroe --export --merge KnockOutLoser
+python Tools/kage_combat/pack.py --character KageBare --moves
+# the weapons' own: each set's one clip, merged into its manifest
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageMizuchi FinisherSpearImpale
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageYari FinisherYariPillar
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageNichirin FinisherYariPillar
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageIwakudaki FinisherHammerShatter
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageYamigama FinisherChainExecution
+python Tools/kage_combat/pack.py --character KageMizuchi --export --merge FinisherSpearImpale
+python Tools/kage_combat/pack.py --character KageYari --export --merge FinisherYariPillar
+python Tools/kage_combat/pack.py --character KageNichirin --export --merge FinisherYariPillar
+python Tools/kage_combat/pack.py --character KageIwakudaki --export --merge FinisherHammerShatter
+python Tools/kage_combat/pack.py --character KageYamigama --export --merge FinisherChainExecution
+python Tools/kage_test.py . SpriteSetBuilder build
+python Tools/kage_test.py . "FinisherTests|SpriteContractTests|KageSpriteTests|KageBareHandsTests|KageWeaponSpriteTests|SubBossDrawingRateTests"
+```
 
 ## Kage's other weapons
 
 Each weapon that is not a katana has a set of its own (SAN-197): `characters/kage_<weapon>.py`, its models and paints in `characters/kage_<weapon>_parts.py`, sheets in `Art/Sprites/Kage<Weapon>` and `kage_<weapon>.asset`. `SpriteRoster.KageWeapons` names the set of each weapon. `StageSprites` loads only the one he has equipped.
 
 - `characters/kage_weapons_parts.py` is his own costume holding a solid weapon. Subclass `KageWeaponCostume`, list the paints of the model in `METAL`, and set `HANDS = 'both'` for a two-handed weapon. The left hand then takes the haft within the weapon's `hold=(near, far)`. `slide` runs the haft through his right hand and `hands` frees the left one, per exposure.
+- `characters/kage_yari.py` is Shiden's Vanguard Yari, which Kage can only be lent: Mizuchi's clips and timing with its own model, and the Pillar Stance for a finisher. `pillar(clips, tip)` draws that for the golden Yari too.
 - `characters/kage_heavy.py` and `kage_heavy_parts.py` are what Onikiri, Iwakudaki, Tsubame and the tachi share: `approved` puts a weapon in one of his approved falls or kicks, `arms` eases the arms in and out of the carry, and the clip field `roll` turns the weapon about its haft, so a cut from below leads with its edge. Their costume also keeps the weapon clear of his head and scabbard.
 - Leave `stance` out of the character (Kage's own is None), so the axe, great sword and magic packs are turned into his stance.
 - His katana stays in its scabbard at the hip, because the clips a set borrows from `KageCombat` show it there.
@@ -220,7 +330,14 @@ python Tools/kage_combat/pack.py --export
 
 Each clip writes its own manifest, so separate Blender processes can share the work.
 
-His first 28 sheets are approved and must not change by a byte, and a full export packs them again. To add or redraw only some clips, render those and merge them into the manifest that is there, then rebuild his two set assets, the game's and the sandbox's:
+His first 28 sheets are approved and must not change by a byte, and a full export packs them again. On 2026-12-24 the owner asked for smoother motion and other falls, and only the sheets a measurement found at fault were redrawn:
+
+- `Death`: the fall itself.
+- `Run` (21 drawings a second as played) and `Walk` (33).
+- `HitRecoil`: one picture for up to .27 s of a long stagger.
+- The other 17, every blow but `PowerUp`: a recovery below 45 a second, a frozen windup, or a first drawing up to 1.8 m from the stance. `KageDrawingRateTests` holds the limits.
+
+`Idle`, `Crouch`, `Jump`, `Roll`, `Block`, `Parry` and `PowerUp` are as they were, to the byte. To add or redraw only some clips, render those and merge them into the manifest that is there, then rebuild his two set assets, the game's and the sandbox's:
 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- Kiriage Tsuki
@@ -234,7 +351,7 @@ python Tools/kage_test.py . SpriteSetBuilder.KageSets build
 
 The master is Standing Melee Attack Horizontal, the same mesh as Front Facing. The pack clips have no skin and a different rest pose, so `copy_pose` copies posed bones in world space. The skinned and unskinned horizontal slash agree to 0.002 mm.
 
-Kage is drawn 45 times a second (46 in Block, so the loop closes), and so are the sub-bosses. `rate` in `characters/kage.py` sets it. The fight still runs on exposures: they last 1/15 s, or 1/12 s for calm loops, and strikes, cancels and lunges count them. `render.py` draws the source motion between two exposures along an eased curve, so held poses stay held and are stored once. Where the source would cross other moves (SwordFlurry, loop seams, `blend`), it blends the two poses.
+Kage is drawn 45 times a second (46 in Block, so the loop closes), and so are the foes. A move that stretches a clip gets more drawings where the time goes (`played.json`, and `played_kage.json` for him). `rate` in `characters/kage.py` sets it. The fight still runs on exposures: they last 1/15 s, or 1/12 s for calm loops, and strikes, cancels and lunges count them. `render.py` draws the source motion between two exposures along an eased curve, so held poses stay held and are stored once. Where the source would cross other moves (SwordFlurry, loop seams, `blend`), it blends the two poses.
 
 `pack.py` crops every drawing and packs one sheet per clip. In the JSON, `images` holds each drawing's rect, foot anchor and blade points, and `drawings` is the play order.
 
@@ -247,13 +364,13 @@ The clips beyond the approved 28 keep the drawn reach inside what the skeleton h
 - A splice cuts sources together: `Throw`, `Nukitsuke`, `Noto`, `Launched` and `GetUp`.
 - `point` aims a limb in the picture plane, and both its numbers may be given per exposure. `Sweep`, `AirPunch`, `Throw`, `Grab` and `Kunai` are posed this way.
 - `saya=True` wears the scabbard, empty while the blade is out, and `carry` 'none' puts the sword in it: Shizuka's two draws.
-- `Launched` ends on Death's drawing at 72 % of its length (source frame 93.84). A thrown fighter is tipped over already, so the game keeps him on `Death` through the release.
+- `Launched` ends on Death's drawing at 64.8 % of its length (`LANDS`). See [Kage's falls](#kages-falls).
 
 Jump, AirDiveSlash and DropKick stay near the deck in their strips. Unity physics gives them height. SpinKick turns through `yaw` because its source does not spin.
 
 No source clip stands the way the design does, so `stand` in the move table plants the feet and sets the bend of the legs in Idle, Block and Parry. Their `flat` puts both soles level and both hips under the spine, so the legs mirror each other. Idle also aims its arms with `point`, so the source only breathes there; in the others it still drives the trunk and arms. Attacks, HitRecoil and Roll ease into the Idle stance over their last exposure (`settle`).
 
-Two clips use a sibling from the same pack folder. HitRecoil is `impact (3)`, since `impact` barely recoils. Death is `death (2)`, since `death` throws the sword overhead and ends with the legs off the deck. Walk is `walk`, which goes forward (`walk (2)` backs away).
+Two clips use a sibling from the same pack folder, and one another pack. HitRecoil is `impact (3)`, since `impact` barely recoils. Death is the magic pack's `Standing React Death Backward`: the sword pack's `death (2)` falls on its face, and `death` throws the sword overhead and ends with the legs off the deck. Walk is `walk`, which goes forward (`walk (2)` backs away).
 
 ## Checks
 

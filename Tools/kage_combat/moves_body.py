@@ -1,11 +1,41 @@
 """Locomotion, defence and reactions."""
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 BACKWARD = 'Pro Magic Pack/Standing React Death Backward'
+FRONT = 'Pro Magic Pack/Standing React Large From Front'
 GUT = 'Pro Melee Axe Pack/standing react large gut'
 CROUCH = 'Pro Melee Axe Pack/crouch to standing idle'
-# 'death (2)': to the knees, then face down. 97 lies flattest. Later frames lift off the deck.
-DEATH = [13, 29, 45, 53, 69, 85, 93, 95, 97]
+# His falls all go the way the game's body does: over backwards, and flat onto his back. Knocked out on his feet he is driven back, his knees
+# give (55), he sits through them, and his shoulders meet the deck at 68. The last seven exposures are the landing.
+DEATH = [6, 10, 15, 22, 30, 38, 45, 51, 55.5, 59, 62, 64.5, 66.7, 68.4, 72, 82, 84, 86, 89, 92]
+# Death at 64.8 % (KageFall.Lands), his shoulders about to land. A launch ends on this very pose.
+LANDS = 68.28
+# The landing is keyed. The take lies with its knees drawn up, and on his longer thighs that leaves both feet hanging .25 m over the deck, to
+# its last frame. So the trunk is bent until hips and spine lie on the deck, and the legs fall through: the near calf and heel strike two
+# exposures after the hips, the far heel one later, each springs up a little and lies still. The angles of the lying pose are solved for the
+# heights of measure() in dynamics.py: hips and spine, the near knee and both heels on the deck, the far knee a little bent.
+_fall = lambda *keys: [0]*12+[keys[0]]+list(keys)       # nothing until the take is on its way down, then one key an exposure from LANDS on
+LANDING = dict(
+    bend=dict(Hips=_fall(-12.7,17,19.3,15.8,10.5,.4,2.3), Spine1=_fall(-7.4,-27.3,-25.3,-20.5,-12.9,2.9,1.1), Neck=_fall(0,-3.6,-2.8,2.7,8.6,19.2,21.3)),
+    point={bone:(_fall(*keys),[0]*11+[.5]+[1]*8) for bone,keys in dict(
+        RightUpLeg=(24,16,4,-13.4,-10.5,-8.4,-8.5), RightLeg=(10,9,4,-5.4,-4,-6.3,-7), RightFoot=(55,55,46,50,68,58,60),
+        LeftUpLeg=(38,33,19,7.5,-.3,1.5,-1.5), LeftLeg=(18,19,12,4,-15.4,-14,-16), LeftFoot=(48,48,44,38,46,62,52)).items()})
+# The first and the last key of each: where a launch ends, and where the get-up starts.
+_end = lambda k: (dict((bone,keys[k]) for bone,keys in LANDING['bend'].items()), dict((bone,keys[k]) for bone,(keys,_) in LANDING['point'].items()))
+LAND_BEND, LAND_LEGS = _end(12)
+LIE_BEND, LIE_LEGS = _end(-1)
 ROLL = [3, 15, 23, 29, 34, 38, 43, 54, 63]
+
+
+def laid(carried, lying, fling=10):
+    """The weapon's angle through his three falls, one per exposure, from the way his Idle carries it to the way it lies on the deck.
+
+    Whoever draws him with another weapon gives its own two angles. fling is how far a launch throws the point up first.
+    """
+    to = lambda weights, up=(): [round(carried+(lying-carried)*w+(up[i] if i<len(up) else 0),2) for i,w in enumerate(weights)]
+    death = to([0,.04,.1,.18,.26,.34,.42,.5,.58,.66,.74,.82,.9,.95]+[1]*(len(DEATH)-14))
+    landed = round(death[12]+(death[13]-death[12])*.95,2)      # as Death has it where the launch ends
+    return dict(Death=death, Launched=to([0,.02,.08,.18,.3,.44,.58,.72,.84],[0,.5*fling,fling,fling,.9*fling,.7*fling,.5*fling,.3*fling,.1*fling])+[landed],
+                GetUp=to([1,1,.98,.9,.75,.55,.35,.2,.08,0]))
 
 CLIPS = {
     # Source 55..75 turns the chest over the blade. Skip it: the poses either side match.
@@ -45,20 +75,35 @@ CLIPS = {
                   stand=dict(front=20, back=23, reach=.91, flat=True)),
     # 'impact (3)' staggers from the idle stance. The shield impact barely recoils.
     'HitRecoil': dict(source=SHIELD+'impact (3)', frames=[9,11,13,16,19,26], blade=[18,24,30,36,40,40], cancel=4, settle=True),
-    # The blade trails, drops to the knees and comes to rest along the deck.
-    'Death': dict(source=SHIELD+'death (2)', frames=DEATH, blade=[35,25,6,-6,-13,-12,-2,1,3],
-                  ground=['foot' if f<49 else 'body' for f in DEATH]),
+    # Knocked out on his feet. The blade drops across him as he goes over and comes to rest along the deck.
+    'Death': dict(source=BACKWARD, frames=DEATH, canvas=1.3, blade=laid(42,3)['Death'], head='free',
+                  ground=['foot' if f<50 else 'body' for f in DEATH], blend=[14], **LANDING),
     # A low slide straight back with the guard up.
     'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,9,13,17,21,27,33,41],
                      blade=[42,36,32,30,32,36,40,42], cancel=7, settle=True),
-    # Blown back, folding over the blow, then pitching onto his front. It ends on the drawing Death shows at 72 % (frame
-    # 93.84), because the game goes on from there when he lands.
-    'Launched': dict(source=[(0,BACKWARD,9),(4,BACKWARD,16),(8,GUT,13),(14,SHIELD+'death (2)',93.844)], frames=[0,2,4,6,8,10,12,14],
-                     head='free', ground='body', blade=[34,44,52,40,26,14,4,-.72],
-                     bend=dict(LeftUpLeg=[0,-18,-40,-48,-34,-18,-6,0], RightUpLeg=[0,-8,-24,-34,-28,-14,-4,0],
-                               LeftLeg=[0,14,34,44,36,22,8,0])),
-    # Up from the last picture of Death: the fall run back onto his knees, then a crouch-to-stand into the stance.
-    'GetUp': dict(source=[(0,SHIELD+'death (2)',97),(8,SHIELD+'death (2)',61),(11,CROUCH,1),(16,CROUCH,17)],
-                  frames=[0,2,4,6,9,11,13,16], head='free', ground=['body']*4+['foot']*4, settle=True,
-                  blade=[3,-2,-12,-12,0,20,34,42]),
+    # Blown off his feet: he folds round the blow with his arms and legs left behind it, and his body tips over backwards, never forwards,
+    # until it is level. It ends on the drawing Death shows at LANDS, because the game goes on from there when he lands. The game gives the
+    # height and carries his hips (SpriteBridge), so the strip stays on the deck line.
+    'Launched': dict(source=[(0,FRONT,1),(4,FRONT,7),(10,GUT,13),(16,GUT,13),(18,BACKWARD,LANDS)], frames=[0,2,4,6,8,10,12,14,16,18],
+                     head='free', ground='body', blade=laid(42,3)['Launched'], blend=[8], canvas=1.3,
+                     bend=dict(Hips=[0,-8,-19,-32,-45,-57,-68,-78,-87,LAND_BEND['Hips']], Spine1=[0]*9+[LAND_BEND['Spine1']]),
+                     point=dict(RightUpLeg=([0,-60,-40,-20,-6,6,14,18,20,LAND_LEGS['RightUpLeg']],[0,.4,.8]+[1]*7),
+                                RightLeg=([0,-100,-85,-60,-40,-24,-12,-4,0,LAND_LEGS['RightLeg']],[0,.4,.8]+[1]*7),
+                                LeftUpLeg=([0,-40,-15,5,20,32,38,40,40,LAND_LEGS['LeftUpLeg']],[0,.4,.8]+[1]*7),
+                                LeftLeg=([0,-80,-60,-38,-20,-8,0,4,4,LAND_LEGS['LeftLeg']],[0,.4,.8]+[1]*7),
+                                RightFoot=([LAND_LEGS['RightFoot']]*10,[0]*9+[1]), LeftFoot=([LAND_LEGS['LeftFoot']]*10,[0]*9+[1]),
+                                LeftArm=([0,-10,10,24,34,42,48,54,60,0],[0,.5,.9,.9,.9,.9,.9,.9,.9,0]),
+                                LeftForeArm=([0,10,24,34,40,46,54,62,70,0],[0,.5,.9,.9,.9,.9,.9,.9,.9,0]),
+                                RightArm=([0,-50,-30,-10,2,10,16,20,22,0],[0,.5,.9,.9,.9,.9,.9,.9,.9,0]),
+                                RightForeArm=([0,-20,-4,10,18,24,28,30,30,0],[0,.5,.9,.9,.9,.9,.9,.9,.9,0]))),
+    # Up from the last picture of Death: he draws his heels in, his legs swing up, he rocks forward over them onto his feet and rises out of the
+    # crouch.
+    'GetUp': dict(source=[(0,BACKWARD,92),(6,BACKWARD,74),(10,BACKWARD,57),(13,CROUCH,2),(20,CROUCH,17)],
+                  frames=[0,2,4,6,8,10,13,15,17,20], head='free', ground=['body']*6+['foot']*4, settle=True, canvas=1.3,
+                  blade=laid(42,3)['GetUp'],
+                  bend={bone:[a,b,c]+[0]*7 for bone,(a,b,c) in dict(Hips=(LIE_BEND['Hips'],10.5,11), Spine1=(LIE_BEND['Spine1'],-12.9,-14),
+                                                                    Neck=(LIE_BEND['Neck'],8.6,-2)).items()},
+                  point={bone:([a,b,c]+[c]*7,[1,1,.55]+[0]*7) for bone,(a,b,c) in dict(
+                      RightUpLeg=(LIE_LEGS['RightUpLeg'],14,40), RightLeg=(LIE_LEGS['RightLeg'],-32,-10), RightFoot=(LIE_LEGS['RightFoot'],40,40),
+                      LeftUpLeg=(LIE_LEGS['LeftUpLeg'],24,48), LeftLeg=(LIE_LEGS['LeftLeg'],-45,-5), LeftFoot=(LIE_LEGS['LeftFoot'],35,40)).items()}),
 }

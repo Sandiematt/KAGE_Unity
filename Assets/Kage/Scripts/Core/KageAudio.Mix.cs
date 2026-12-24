@@ -15,13 +15,28 @@ namespace Kage
             public AudioSource[] sources;
             int _next;
             /// <summary>When this category last sounded (unscaled), for its cooldown.</summary>
-            public float last = -10f;
+            public float last = -10;
 
-            public AudioSource Next()
+            public float[] gains;
+
+            public void Start(AudioClip clip, float pitch, float pan, float gain, float bus)
             {
-                var s = sources[_next];
-                _next = (_next + 1) % sources.Length;
-                return s;
+                // Prefer a free slot. On saturation replace one voice, never stack one-shots.
+                int slot = _next;
+                for (int i = 0; i < sources.Length; i++)
+                {
+                    int candidate = (_next + i) % sources.Length;
+                    if (!sources[candidate].isPlaying) { slot = candidate; break; }
+                }
+                _next = (slot + 1) % sources.Length;
+                var source = sources[slot];
+                source.Stop();
+                source.clip = clip;
+                source.pitch = pitch;
+                source.panStereo = pan;
+                gains[slot] = gain;
+                source.volume = gain * bus;
+                source.Play();
             }
         }
 
@@ -38,6 +53,7 @@ namespace Kage
             {
                 var cat = Mix.Get(id);
                 var v = new Voices { sources = new AudioSource[Mathf.Max(1, cat.voices)] };
+                v.gains = new float[v.sources.Length];
                 for (int i = 0; i < v.sources.Length; i++)
                 {
                     var s = gameObject.AddComponent<AudioSource>();
@@ -77,32 +93,46 @@ namespace Kage
         }
 
         /// <summary>
-        /// The ambience's level against a boss's score (<see cref="BossMusic"/>): 1 with no music, lower while the score plays, so the
-        /// ambience's taiko never beats against the score's.
+        /// The ambience's level against a boss's score (<see cref="BossMusic"/>): 1 with no music, lower while the score plays, keeping the wind behind the music.
         /// </summary>
         public float MusicBed { get; set; } = 1f;
 
         float AmbienceVolume(float duck) =>
-            Mix.Get(SfxCategory.Ambient).level * Mix.TrimOf("amb_wind_taiko_loop") * _ambienceBase * duck * Mathf.Clamp01(MusicBed);
+            Mix.Get(SfxCategory.Ambient).level * Mix.TrimOf("amb_wind_taiko_loop") * duck * Mathf.Clamp01(MusicBed);
+
+        public float SplashGain { get; set; } = 1f;
+        float _bed = 1f;
+
+        float BusGain(AudioMix.Category cat)
+        {
+            if (!SfxOn) return 0f;
+            if (cat.id == SfxCategory.Splash) return SplashGain * SfxVolume;
+            return (cat.ducked ? Mathf.Min(_duck, _bed) : 1f) * SfxVolume;
+        }
 
         void LateUpdate()
         {
+            // Hold the background down for exactly the simulation freeze. Contacts and
+            // warnings ring through at normal speed, including overlapping hit-stops.
+            _bed = GameFeel.InHitstop ? .32f : Mathf.MoveTowards(_bed, 1f, Time.unscaledDeltaTime * 6f);
             _duck = DuckCurve(Mix, _duckFrom, Time.unscaledTime - _duckAt);
             if (_voices != null)
                 for (int c = 0; c < _voices.Length; c++)
                 {
                     var cat = Mix.Get((SfxCategory)c);
-                    float vol = (cat.ducked ? _duck : 1f) * SfxVolume;
-                    foreach (var s in _voices[c].sources)
+                    float vol = BusGain(cat);
+                    var voices = _voices[c];
+                    for (int i = 0; i < voices.sources.Length; i++)
                     {
-                        s.volume = vol;
+                        var s = voices.sources[i];
+                        s.volume = vol * voices.gains[i];
                         s.priority = cat.priority;                                   // the Inspector's priority, live
                     }
                 }
             if (_ambience != null)
             {
-                _ambience.mute = !SfxOn;                                             // the Sound toggle takes the wind and the taiko too
-                _ambience.volume = AmbienceVolume(Mix.Get(SfxCategory.Ambient).ducked ? _duck : 1f) * SfxVolume;
+                _ambience.mute = !SfxOn;                                             // the Sound toggle takes the wind too
+                _ambience.volume = AmbienceVolume(BusGain(Mix.Get(SfxCategory.Ambient)));
                 _ambience.priority = Mix.Get(SfxCategory.Ambient).priority;
             }
         }

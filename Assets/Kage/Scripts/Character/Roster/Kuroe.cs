@@ -26,6 +26,7 @@ namespace Kage
             d.family = WeaponFamilies.Spear;
             d.moveSet = KuroeMoves.Build;
             d.fightRange = FightRange;
+            d.oneButtonGuard = 0.8f;    // the gentlest of the sub-bosses reads him too, only not every time
             d.mass = 1.1f;              // tall and slight (JS build w 9.6) but a sub-boss: a little harder to shove than Kage
             d.postureMax = 80f;         // between a regular foe (60) and Raikon (100)
             d.colors = new FighterColors(KuroePalette.Gold, KuroePalette.Paper, KuroePalette.InkDeep);
@@ -49,7 +50,7 @@ namespace Kage
             b.phases[0].abilities = new[]
             {
                 KuroeAbilities.CensureId, KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId,
-                KuroeAbilities.QuillReversalId, KuroeAbilities.MarginStrokeId,
+                KuroeAbilities.QuillReversalId, KuroeAbilities.MarginStrokeId, KuroeAbilities.HaftShoveId,
             };
             b.phases[0].wind = Wind.Calm;
             b.phases[0].onEnter = SubBossAura.EnterKuroe;
@@ -58,7 +59,7 @@ namespace Kage
             {
                 KuroeAbilities.CensureId, KuroeAbilities.SumiNidanId, KuroeAbilities.SumiBaraiId, KuroeAbilities.BokusekiWaveId,
                 KuroeAbilities.ThunderRedactionId,
-                KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.InkUndertowId,
+                KuroeAbilities.QuillReversalId, KuroeAbilities.CrossedSealId, KuroeAbilities.InkUndertowId, KuroeAbilities.HaftShoveId,
             };
             b.phases[1].wind = InkBreeze;
             b.phases[1].windRampFrames = WindRampFrames;

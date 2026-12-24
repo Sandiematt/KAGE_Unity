@@ -238,15 +238,15 @@ namespace Kage.Tests
         // ---- what makes the next build quick ----
 
         [Test]
-        public void Every_sound_player_shares_one_set_of_synthesised_clips()
+        public void Every_sound_player_shares_the_imported_thunder_clips()
         {
             AudioClip[] Thunder()
             {
                 var a = new GameObject("Audio").AddComponent<KageAudio>();
                 a.transform.SetParent(root.transform);
                 typeof(KageAudio).GetMethod("Awake", Private).Invoke(a, null);
-                var clips = (Dictionary<SfxKind, AudioClip[]>)typeof(KageAudio).GetField("_clips", Private).GetValue(a);
-                var r = clips[SfxKind.Thunder];
+                var clips = (Dictionary<string, AudioClip[]>)typeof(KageAudio).GetField("_bank", Private).GetValue(a);
+                var r = clips["amb_thunder_distant"];
                 Object.DestroyImmediate(a.gameObject);
                 return r;
             }

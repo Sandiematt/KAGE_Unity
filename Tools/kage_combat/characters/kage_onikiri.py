@@ -4,8 +4,12 @@ Blade angles run as one swing. A cut from above goes from his shoulder (158) dow
 -202, the same place on the shoulder, and comes round underneath, so that it ends at 158 again.
 """
 from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand
+from moves_body import laid
 
 CARRY = dict(RightArm=(-72,.9), RightForeArm=(24,.9))       # the blade on his near shoulder, both fists on the handle before his chest
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS = laid(158,3,fling=6)
 
 CLIPS = {
     'Idle': dict(source=AXE+'idle', frames=[1,10,19,28,37,47], blade=[157,158,159,159,159,158], loop=True, fps=12, cancel=0, period=55, point=CARRY),
@@ -23,9 +27,9 @@ CLIPS = {
     'HitRecoil': dict(source=AXE+'react large gut', frames=[4,7,10,13,16,25,37], blade=[160,170,178,180,177,168,160], cancel=4, settle=True,
                       point=arms(CARRY,[1,.6,.4,.4,.4,.8,1])),
     'BackStep': approved('BackStep',[160,163,166,168,166,163,160,158],CARRY,moves=['backflip']),
-    'Death': approved('Death',[156,120,60,20,-6,-10,-2,1,3],arms(CARRY,[1,.5,0,0,0,0,0,0,0]),hands=one_hand(9, back=0)),
-    'Launched': approved('Launched',[160,168,185,210,245,290,330,359.28],hands=one_hand(8, back=0)),
-    'GetUp': approved('GetUp',[3,-2,-12,-12,10,50,130,152],arms(CARRY,[0,0,0,0,.2,.6,.9,1]),hands=['right']*5+['both']*3),
+    'Death': approved('Death',FALLS['Death'],arms(CARRY,[1,.75,.45,.2]+[0]*16),hands=one_hand(20, back=0)),
+    'Launched': approved('Launched',FALLS['Launched'],hands=one_hand(10, back=0)),
+    'GetUp': approved('GetUp',FALLS['GetUp'],arms(CARRY,[0]*6+[.25,.55,.85,1]),hands=['right']*7+['both']*3),
     'Kunai': approved('Kunai',[158]*5,CARRY,moves=['kunai'],hands=one_hand(5)),
 
     # Savage Diagonal Hack: from the shoulder, one long step into it.

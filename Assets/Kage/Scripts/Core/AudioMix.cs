@@ -10,7 +10,7 @@ namespace Kage
     /// stands out; dodges and dashes are a clear whoosh under the hits; movement (steps, jumps, landings, skids) stays low and grounded.
     /// The HUD, the menus and the stage ambience have their own.
     /// </summary>
-    public enum SfxCategory { Parry, Attack, Dodge, Movement, Hud, Ui, Ambient }
+    public enum SfxCategory { Parry, Attack, Dodge, Movement, Hud, Ui, Ambient, Swing, Tell, Splash }
 
     /// <summary>
     /// The game's mix, in one place (Resources/Audio/AudioMix.asset, read by <see cref="KageAudio"/> on every sound so a change made in the
@@ -151,6 +151,7 @@ namespace Kage
             if (string.IsNullOrEmpty(key)) return SfxCategory.Attack;
             switch (key)
             {
+                case "def_guard_broken_player": case "def_guard_break_foe": case "ultimate_stomp":
                 case "def_bokken": case "def_parry_kage": case "def_parry_perfect": case "def_parry_foe":
                 case "kind_clang": case "kind_clashring": case "kind_foeparry": case "kind_perfectchime":
                     return SfxCategory.Parry;
@@ -163,6 +164,9 @@ namespace Kage
                 case "boss_phase_shift": case "kind_gong":
                     return SfxCategory.Hud;
             }
+            if (key.StartsWith("swing_", StringComparison.Ordinal)) return SfxCategory.Swing;
+            if (key.StartsWith("tell_", StringComparison.Ordinal) || key == "def_answer_tell" ||
+                key.Contains("_tell_") || key.Contains("_charge_")) return SfxCategory.Tell;
             if (key.StartsWith("hud_", StringComparison.Ordinal)) return SfxCategory.Hud;
             if (key.StartsWith("ui_", StringComparison.Ordinal)) return SfxCategory.Ui;
             if (key.StartsWith("amb_", StringComparison.Ordinal)) return SfxCategory.Ambient;
@@ -181,6 +185,9 @@ namespace Kage
             new Category { id = SfxCategory.Movement, level = 0.25f, priority = 180, voices = 4, pitchVariance = 0.08f, volumeJitter = 0.03f, cooldown = 0.08f, ducked = true },
             new Category { id = SfxCategory.Hud, level = 0.8f, priority = 40, voices = 4, pitchVariance = 0f, volumeJitter = 0f },
             new Category { id = SfxCategory.Ui, level = 0.55f, priority = 40, voices = 4, pitchVariance = 0.02f, volumeJitter = 0f },
+            new Category { id = SfxCategory.Splash, level = .76f, priority = 40, voices = 3, pitchVariance = 0f, volumeJitter = 0f },
+            new Category { id = SfxCategory.Swing, level = 0.45f, priority = 115, voices = 4, pitchVariance = .045f, cooldown = .025f, ducked = true },
+            new Category { id = SfxCategory.Tell, level = .72f, priority = 28, voices = 3, pitchVariance = .01f, volumeJitter = 0f },
             new Category { id = SfxCategory.Ambient, level = 0.6f, priority = 200, voices = 2, pitchVariance = 0.04f, volumeJitter = 0.03f, ducked = true },
         };
 
@@ -218,7 +225,7 @@ namespace Kage
             new KeyTrim { key = "hud_pause_*", trim = 0.65f },
             new KeyTrim { key = "ui_ink_wipe", trim = 0.8f },
             new KeyTrim { key = "ui_nav_back", trim = 0.8f },
-            // the wind-and-taiko loop under the fight
+            // the courtyard wind loop under the fight
             new KeyTrim { key = "amb_wind_taiko_loop", trim = 0.67f },
         };
     }

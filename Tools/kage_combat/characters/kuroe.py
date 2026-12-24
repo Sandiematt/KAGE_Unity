@@ -24,28 +24,29 @@ CLIPS = {
     # She stands and breathes, no more.
     'Idle': dict(source=AXE+'idle', frames=breath(1,28), blade=[24]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0,
                  weapon_yaw=-22, stand=dict(front=15, back=14, reach=.985), bend=dict(Spine=-10)),
-    # Source 1..41 is one cycle of two steps. She comes on with the brush raised.
-    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[52,54,56,55,52,53,56,54], loop=True, cancel=0, period=40, 
-                 weapon_yaw=-34, slide=22, bend=dict(Spine=-8)),
+    # Source 1..41 is one cycle of two steps. She carries the brush exactly as she stands with it: she fights at arm's length and shifts her feet
+    # by a step every second or so, and a carry of its own made the brush leap a metre up and back each time.
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[34,35,36,35,34,35,36,35], slide=-20, loop=True, cancel=0, period=40, 
+                 weapon_yaw=-22, bend=dict(Spine=-8)),
     # Bent forward, the staff slung back over her shoulder.
     'Run': dict(source=AXE+'run forward', frames=[1,4,7,10,13,16,19], blade=[150,152,154,152,150,152,154], loop=True, cancel=0, period=22, 
                 weapon_yaw=-8, bend=dict(Spine=6)),
     # She turns past him with the staff held upright.
-    'Roll': dict(source=GREAT+'high spin attack', frames=[3,8,13,19,25,30], blade=[80,90,92,92,90,60], hands='right', cancel=6, settle=True),
+    'Roll': dict(source=GREAT+'high spin attack', frames=[3,8,13,19,25,30], blade=[80,90,92,92,90,60], hands='right', cancel=6, enter=True, settle=True),
     # The staff comes upright in front of her, a hand high and a hand low on it.
     'Block': dict(source=[(0,AXE+'idle',1),(7,AXE+'block idle',1),(20,AXE+'block idle',14)], frames=[0,2,4,7,10], blade=[34,56,78,98,98], cancel=0,
                   weapon_yaw=-10, stand=dict(front=17, back=15, reach=.95)),
     'HitRecoil': dict(source=MAGIC+'React Large From Front', frames=[1,3,5,7,7,7,12,16,20], blade=[10,0,-10,-14,-14,-14,-4,10,22], cancel=6, settle=True, stance_yaw=50, weapon_yaw=-24),
     # Thrown back on her heels, then her knees go and she lies with the brush flung out beyond her head.
     'Death': dict(source=BACKWARD, frames=[1,6,13,52,60,66,71,75,78,86,98], blend=[2], head='free', dies=60, hands='right', 
-                  ground=['foot']*4+['body']*7, blade=[24,42,61,36,20,12,60,140,158,173,177], slide=[0]*6+[-8,-18,-22,-24,-22],
+                  ground=['foot']*4+['body']*7, blade=[24,46,68,88,112,138,156,166,172,176,177], slide=[0]*4+[-4,-10,-18,-26,-29,-27,-22],
                   bend=dict(Neck=[0]*5+[4,8,12,13,14,14])),
     # It ends on the pose Death holds as she tips over (77).
     'Launched': dict(source=[(0,BACKWARD,9),(5,BACKWARD,16),(12,BACKWARD,26),(22,BACKWARD,77)], frames=[0,3,7,12,16,19,22], 
                      head='free', ground='body', hands='right', stance_yaw=[48,44,36,26,16,8,4], bend=dict(Hips=[-6,-18,-42,-58,-40,-16,0]),
-                     blade=[34,28,20,34,100,142,152], slide=[0,0,0,0,-10,-20,-22]),
+                     blade=[30,54,84,116,146,158,158], slide=[0,-4,-10,-16,-22,-26,-29]),
     'GetUp': dict(source=[(0,BACKWARD,98),(16,BACKWARD,66),(22,CROUCH,1),(38,CROUCH,17)], frames=[0,6,11,16,20,24,29,34,38], 
-                  head='free', ground=['body']*6+['foot']*3, settle=True, blade=[177,170,142,16,56,80,74,48,30], slide=[-22,-24,-18,0,0,0,0,0,0], hands=['right']*6+['both']*3),
+                  head='free', ground=['body']*6+['foot']*3, settle=True, blade=[177,172,158,134,112,96,82,54,30], slide=[-22,-22,-18,-12,-6,0,0,0,0], hands=['right']*6+['both']*3),
     # Down on one knee, holding herself up on the staff, her head low.
     'Kneel': dict(source=MAGIC+'Idle To Crouch', frames=[1,6,10,14,17], head='free', settle=False, 
                   stance_yaw=38, ground=['foot']*2+['body']*3, blade=[60,80,88,91,92], point=dict(RightArm=(-38,.9),RightForeArm=(-14,.9)),
@@ -66,8 +67,8 @@ CLIPS = {
     'kuroe.sumiBarai': dict(source=LOW, frames=[8,13,13,13,13,16,32,34,34,40,46,46,61],
                             blade=[30,-16,-16,-16,-16,-6,-19,-21,-21,-8,4,4,24], weapon_yaw=[0,180,180,180,180,172,0,0,0,0,0,0,0], slide=[0,0,0,0,0,0,20,20,20,8,2,0,0], kind='low', strikes=[6], cancel=10),
     # Coiled away from him, then one full turn on the spot with the staff level.
-    'kuroe.bokuseki': dict(moves=['kuroe.wheel'], source=AXE+'melee attack 360 high', frames=[9,14,17,17,20,26,30,32,35,41,47,55,65], blade=[70,4,0,0,0,0,4,0,-6,0,-6,70,24],
-                           head_yaw=[2,87,130,130,182,257,347,358,362,362,362,362,362], weapon_yaw=[148,168,190,190,214,256,345,372,444,546,565,592,710], kind='spin', strikes=[6], cancel=10),
+    'kuroe.bokuseki': dict(moves=['kuroe.wheel'], source=AXE+'melee attack 360 high', frames=[9,14,17,17,20,26,30,32,35,41,47,55,65], blade=[30,4,0,0,0,0,4,0,-6,0,-6,70,24],
+                           head_yaw=[2,87,130,130,182,257,347,358,362,362,362,362,362], weapon_yaw=[-22,168,190,190,214,256,345,372,444,546,565,592,698], kind='spin', strikes=[6], cancel=10),
     # The brush raised to the sky, held, and slammed on the deck.
     'kuroe.thunderRedaction': dict(source=MAGIC+'2H Magic Area Attack 01', frames=[19,25,29,33,33,33,33,37,41,43,43,53,61,69], blade=[50,84,94,95,95,95,95,60,-24,-28,-28,-14,10,24],
                                    ground=['foot']*7+['body']*5+['foot']*2, kind='slash', strikes=[8], cancel=12),
@@ -83,14 +84,28 @@ CLIPS = {
     # Down across him, the brush trailed low behind her, and up again.
     'kuroe.sumiNidan': dict(moves=['kuroe.sumiNidan.storm'], source=[(0,GREAT+'slash (2)',8),(20,GREAT+'slash (2)',28),(24,GREAT+'slash (4)',17),(40,GREAT+'slash (4)',33),(62,GREAT+'slash (4)',55)],
                             frames=[0,8,8,8,13,18,20,26,26,30,33,33,42,42,58], blade=[40,130,130,130,136,0,-26,-20,-20,10,60,60,70,70,24], weapon_yaw=[0,0,0,0,0,0,0,180,180,0,0,0,0,0,0], kind='slash', strikes=[5,9], cancel=12),
-    'kuroe.censurePunish': dict(moves=['kuroe.strike'], source=AXE+'melee attack horizontal', frames=[10,16,16,28,30,30,52,58,64], blade=[60,10,10,6,-10,-10,-6,12,22], weapon_yaw=[180,180,180,0,0,0,0,0,0], kind='slash', strikes=[3], cancel=6),
+    'kuroe.censurePunish': dict(moves=['kuroe.strike'], source=AXE+'melee attack horizontal', frames=[10,16,16,28,30,30,52,58,64], blade=[30,10,10,6,-10,-10,-6,12,22], weapon_yaw=[-22,180,180,0,0,0,0,-10,-22], kind='slash', strikes=[3], cancel=6),
     # Her counter stance: the staff planted upright and a palm held out.
     'kuroe.censure': dict(source=GREAT+'idle (4)', frames=[1,28,42,42,50,50,58,58,96,111], blade=[24,70,90,90,90,90,90,90,56,24], kind='none', strikes=[2], hands='right', settle=True,
                           stance_yaw=46, point=dict(RightArm=(-128,.85),RightForeArm=(-96,.85),LeftArm=(-14,.9),LeftForeArm=(34,.9)), palm=True, weapon_yaw=0, cancel=8),
     # Up from the deck into the sky.
     'spear.vault': dict(moves=['kuroe.flourish'], source=AXE+'melee attack backhand', frames=[27,31,31,31,33,35,37,37,49,61,69], blade=[-20,-46,-46,-46,24,62,82,82,66,44,26], kind='slash', strikes=[4], cancel=8),
+    # When he is inside her brush: the staff comes in upright before her chest, held a beat, and is shoved into him with both hands and her step behind it.
+    'kuroe.haftShove': dict(source=[(0,AXE+'idle',1),(8,AXE+'block idle',1),(16,STAB,31),(22,STAB,37),(44,STAB,61)], frames=[0,5,8,8,16,22,22,28,36,44],
+                            blade=[28,84,102,102,82,80,80,72,46,24], weapon_yaw=[-20,-10,-6,-6,-6,-6,-6,-8,-16,-22], kind='palm', strikes=[4], cancel=8,
+                            limb=[('RightHand',.6),('LeftHand',.6)],
+                            point=dict(RightArm=([-80,-104,-122,-122,-14,-12,-12,-30,-70,-80],[0,.7,.95,.95,.95,.95,.95,.7,.3,0]),
+                                       RightForeArm=([10,34,48,48,-4,-2,-2,6,10,10],[0,.7,.95,.95,.95,.95,.95,.7,.3,0]),
+                                       LeftArm=([-60,-84,-96,-96,6,8,8,-20,-60,-60],[0,.7,.9,.9,.95,.95,.95,.7,.3,0]),
+                                       LeftForeArm=([10,50,66,66,10,12,12,14,10,10],[0,.7,.9,.9,.95,.95,.95,.7,.3,0])),
+                            bend=dict(Spine=[0,-6,-10,-10,12,14,14,8,2,0])),
     'spear.kick': dict(moves=['kuroe.boot'], source=AXE+'melee attack kick ver. 2', frames=[13,19,19,23,25,27,31,35,39], blade=[40,80,80,96,96,92,60,40,24], kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8)),
 }
+# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and she drops onto her back. The boxers'
+# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                          ground=['foot']*7+['body']*7, blend=[10], hands='right',
+                          blade=[24,34,44,40,30,24,20,16,20,60,120,160,172,177], slide=[0]*9+[-8,-14,-20,-22,-22])
 
 CHARACTER = dict(
     id='Kuroe',

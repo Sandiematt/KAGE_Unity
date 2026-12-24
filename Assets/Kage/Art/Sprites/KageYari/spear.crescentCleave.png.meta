@@ -1,0 +1,891 @@
+fileFormatVersion: 2
+guid: 53b9f7f6130bbc842a07b1344812110e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spear.crescentCleave_00
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 3056
+        width: 440
+        height: 600
+      alignment: 9
+      pivot: {x: 0.6545454, y: 0.008833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ffe24c07428c224194acd3a5379e529
+      internalID: 2057086567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_01
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 3692
+        width: 404
+        height: 712
+      alignment: 9
+      pivot: {x: 0.759901, y: 0.0046348316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c33ef7aaf715c4d891b9b484dba1e8
+      internalID: 1695197935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_02
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 3676
+        width: 392
+        height: 728
+      alignment: 9
+      pivot: {x: 0.78316325, y: 0.00728022}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84c7b096d44a4764481ff173f0b334fb
+      internalID: 100033006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3660
+        width: 380
+        height: 744
+      alignment: 9
+      pivot: {x: 0.75789475, y: 0.00577957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81c1c56a87a1c6a4c913610484fcc990
+      internalID: -1015843996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_04
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 3688
+        width: 388
+        height: 716
+      alignment: 9
+      pivot: {x: 0.7113402, y: 0.008798882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4ce41cff662a3f42be8de9eef9ec564
+      internalID: 1043541493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_05
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 3704
+        width: 392
+        height: 700
+      alignment: 9
+      pivot: {x: 0.6785714, y: 0.0075714285}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c2b582585cd67049bef4ce857ed4e51
+      internalID: -920382595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2964
+        width: 396
+        height: 692
+      alignment: 9
+      pivot: {x: 0.6515151, y: 0.0076589594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d05d96a11478e1498de7e4d6554c974
+      internalID: -1738842387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_07
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 2968
+        width: 396
+        height: 688
+      alignment: 9
+      pivot: {x: 0.64141417, y: 0.0047965115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b7c9a95f1a2bf440b13386d6160d360
+      internalID: 1504401465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_08
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 2972
+        width: 396
+        height: 684
+      alignment: 9
+      pivot: {x: 0.6287879, y: 0.0048245615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f384fdf5b226a4247b19e13483126b77
+      internalID: 1862485883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_09
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 2988
+        width: 444
+        height: 668
+      alignment: 9
+      pivot: {x: 0.5, y: 0.009431138}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 305d1c08b8497e043bf0461c80dd543b
+      internalID: -1418903861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_10
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 376
+        width: 736
+        height: 364
+      alignment: 9
+      pivot: {x: 0.2459239, y: 0.011813187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425180fe6dbbf1445a9a1364434570d4
+      internalID: -814568697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_11
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 16
+        width: 728
+        height: 352
+      alignment: 9
+      pivot: {x: 0.22664835, y: 0.01221591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cc3a20021acd264dbb138e296f8e31f
+      internalID: 1928719531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_12
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 376
+        width: 712
+        height: 364
+      alignment: 9
+      pivot: {x: 0.21769662, y: 0.04478022}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73e680d4dcb04e449484b3fb1751ac5
+      internalID: 1052452354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_13
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 704
+        height: 364
+      alignment: 9
+      pivot: {x: 0.2159091, y: 0.03379121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda3afea202b1734da08b9303782fa0c
+      internalID: 2105247415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_14
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 4
+        width: 700
+        height: 364
+      alignment: 9
+      pivot: {x: 0.21714285, y: 0.031043956}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3490bb2519b39c54387ddccb9d0d6b64
+      internalID: -1766719744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 372
+        width: 700
+        height: 368
+      alignment: 9
+      pivot: {x: 0.21857142, y: 0.036141306}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808babe7b88639b4d9519f9290d5302d
+      internalID: 1966808795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_16
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 748
+        width: 696
+        height: 372
+      alignment: 9
+      pivot: {x: 0.22126436, y: 0.043817203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbf3df12cabb487448a203f6f4aea829
+      internalID: -1675629157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_17
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 744
+        width: 700
+        height: 376
+      alignment: 9
+      pivot: {x: 0.22714286, y: 0.04601064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5045ce4c1b4a7546b47725b7c7a315f
+      internalID: -10997862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_18
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 744
+        width: 700
+        height: 376
+      alignment: 9
+      pivot: {x: 0.24142857, y: 0.038031913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f0753b1c55e8d240b82f5364a596154
+      internalID: -1909280383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_19
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 1136
+        width: 704
+        height: 380
+      alignment: 9
+      pivot: {x: 0.26420453, y: 0.027105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b21991928946f664faa7dd758a99fbdf
+      internalID: -494965188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_20
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 1132
+        width: 708
+        height: 384
+      alignment: 9
+      pivot: {x: 0.28672317, y: 0.01640625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3afafe22144d0214fb24455cc7208c4a
+      internalID: 1967331649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_21
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1124
+        width: 700
+        height: 392
+      alignment: 9
+      pivot: {x: 0.2957143, y: 0.008418367}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7f55e12561d9af438e9e85a00dabd46
+      internalID: -760754146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_22
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 1544
+        width: 676
+        height: 408
+      alignment: 9
+      pivot: {x: 0.30621302, y: 0.008088236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 163e08d5f43d4dd43856ab85f273f5e1
+      internalID: 1663757386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_23
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 1528
+        width: 644
+        height: 424
+      alignment: 9
+      pivot: {x: 0.32919255, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e2b1156d64ed742b0aea5f668ac656
+      internalID: -1360566548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_24
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1520
+        width: 588
+        height: 432
+      alignment: 9
+      pivot: {x: 0.3707483, y: 0.007638889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78a888e2a4c16474f824355bae3c192d
+      internalID: -1039705280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_25
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 2008
+        width: 544
+        height: 436
+      alignment: 9
+      pivot: {x: 0.41727942, y: 0.0075688073}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be74a4b9b8859d34d954b4bf702baa8a
+      internalID: 308148466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_26
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 2008
+        width: 480
+        height: 436
+      alignment: 9
+      pivot: {x: 0.47291666, y: 0.014449541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca5f0d86478127143a41c996c3bd4768
+      internalID: 120305587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_27
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1972
+        width: 440
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5204545, y: 0.0091101695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a702ce32e7f4cba48a04bd3729ab9695
+      internalID: 654343286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_28
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1956
+        width: 428
+        height: 488
+      alignment: 9
+      pivot: {x: 0.54672897, y: 0.010860655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2e599a287af5184eb688280e58421e5
+      internalID: 894239772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_29
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 2468
+        width: 440
+        height: 492
+      alignment: 9
+      pivot: {x: 0.55, y: 0.006707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a37d5aef43e004d95932b61d20491a
+      internalID: 1955027547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2456
+        width: 456
+        height: 504
+      alignment: 9
+      pivot: {x: 0.5548246, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c4af209991edbe47ae9b0eba763a4b1
+      internalID: -2052648134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_31
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2448
+        width: 468
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5619658, y: 0.012304688}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c409522dc77c964189931795935fd9c
+      internalID: -1970048048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.crescentCleave_32
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 2448
+        width: 480
+        height: 512
+      alignment: 9
+      pivot: {x: 0.56458336, y: 0.0064453124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65c6fa73a84531c4f9c570cd4f702ef9
+      internalID: 591366635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d1ab28011993f9042af6896e2930120d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spear.crescentCleave_00: 2057086567
+      spear.crescentCleave_01: 1695197935
+      spear.crescentCleave_02: 100033006
+      spear.crescentCleave_03: -1015843996
+      spear.crescentCleave_04: 1043541493
+      spear.crescentCleave_05: -920382595
+      spear.crescentCleave_06: -1738842387
+      spear.crescentCleave_07: 1504401465
+      spear.crescentCleave_08: 1862485883
+      spear.crescentCleave_09: -1418903861
+      spear.crescentCleave_10: -814568697
+      spear.crescentCleave_11: 1928719531
+      spear.crescentCleave_12: 1052452354
+      spear.crescentCleave_13: 2105247415
+      spear.crescentCleave_14: -1766719744
+      spear.crescentCleave_15: 1966808795
+      spear.crescentCleave_16: -1675629157
+      spear.crescentCleave_17: -10997862
+      spear.crescentCleave_18: -1909280383
+      spear.crescentCleave_19: -494965188
+      spear.crescentCleave_20: 1967331649
+      spear.crescentCleave_21: -760754146
+      spear.crescentCleave_22: 1663757386
+      spear.crescentCleave_23: -1360566548
+      spear.crescentCleave_24: -1039705280
+      spear.crescentCleave_25: 308148466
+      spear.crescentCleave_26: 120305587
+      spear.crescentCleave_27: 654343286
+      spear.crescentCleave_28: 894239772
+      spear.crescentCleave_29: 1955027547
+      spear.crescentCleave_30: -2052648134
+      spear.crescentCleave_31: -1970048048
+      spear.crescentCleave_32: 591366635
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

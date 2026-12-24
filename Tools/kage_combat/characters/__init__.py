@@ -10,11 +10,14 @@ code of his own. Nobody edits a shared file to add one. FOE below fills in what 
             when something touches the edge
   stance    leave it out for Kage's stance (stance.py). None keeps the source's own turn: only Kage does that
   rate      drawings per second between exposures, or None for stepped timing: one drawing per exposure
-  smooth    the clips that use rate. The others are stepped. None for all of them, as for Kage and the sub-bosses
-  snap      True draws nothing between a windup, its strike and the exposure after, at any rate. Not for a sub-boss
-  creep     True lets a held pose drift a little instead of standing still (creeping in render.py). A sub-boss's default
+  smooth    the clips that use rate, or None for all of them: everybody's default. The others are stepped
+  snap      True draws nothing between a windup, its strike and the exposure after, at any rate. Nobody asks for it any more
+  creep     True lets a held pose drift a little instead of standing still (creeping in render.py). Every foe's default
+  leaps     with enter: the attacks in the air, which flow out of the top of his Jump instead
+  enter     True has his attacks flow out of his Idle stance over their first exposure, as settle has them flow back into it. Kage's
   game      id of the game character he is drawn after. His clips must then keep contract.py
   sub_boss  True for Kuroe, Garan, Hisame and Shiden: his set needs a Kneel
+  plays     whose entry of played_kage.json times his drawings: 'Kage' for the katanas drawn apart from his plain one. His own id by default
   out       render folder under Temp
   dest      Unity folder of the sheets, under Assets/Kage/Art/Sprites
   manifest  JSON the game reads, in dest
@@ -33,12 +36,10 @@ import re
 from math import cos, tau
 from pathlib import Path
 
-# What every foe has unless he says otherwise. His blows stay stepped, so each lands as a pose.
-FOE = dict(rate=45, smooth=('Idle','Walk','Run','Death','Launched','GetUp','Kneel'), snap=True, canvas=1, sub_boss=False,
+# What every foe has unless he says otherwise. He moves at Kage's 45 drawings a second in every clip, a held pose creeps, and a blow flows out of
+# his stance and back into it. (Until 2026-12-24 the foes of the roads were stepped: one drawing an exposure, and nothing drawn across a strike.)
+FOE = dict(rate=45, smooth=None, snap=False, creep=True, enter=True, canvas=1, sub_boss=False,
            dress=('wardrobe','ArmorCostume'), front=.56, portrait=(.06,-.002,.004), offhand=None)
-
-# A sub-boss is on screen for a whole fight, a duel against Kage's 45 drawings a second: every clip of his moves at that rate too.
-SUB_BOSS = dict(smooth=None, snap=False, creep=True)
 
 
 def breath(first, last, exposures=32):
@@ -50,6 +51,19 @@ def breath(first, last, exposures=32):
     return [int(t) if t==int(t) else t for t in times]
 
 
+def level(idle, clip):
+    """A sweep that goes round him at the height of his hands: the exposures with the weapon behind him (90 to 270 degrees) hold it there by weapon_yaw
+    180 instead. Between 172 degrees and 4 the renderer would take it over his head. It starts from the carry of his idle, blade degrees idle."""
+    clip = dict(clip)
+    behind = [90<b<270 for b in clip['blade']]
+    clip['blade'] = [180-b if back else b for b,back in zip(clip['blade'],behind)]
+    clip['weapon_yaw'] = [180*back for back in behind]
+    clip['blade'][0], clip['weapon_yaw'][0] = idle, 0
+    same = [i for i,f in enumerate(clip['frames']) if f==clip['frames'][0]][1:]
+    assert not same, 'the first exposure needs a source frame of its own: it is his idle carry'
+    return clip
+
+
 def load(name):
     """The CHARACTER of 'OrderIronclad' lives in order_ironclad.py, and his own models in order_ironclad_parts.py.
 
@@ -57,7 +71,9 @@ def load(name):
     """
     module = re.sub(r'(?<!^)(?=[A-Z])','_',name).lower()
     own = importlib.import_module('characters.'+module).CHARACTER
-    who = {**FOE, **(SUB_BOSS if own.get('sub_boss') else {}), **own}
+    # Kage's sets say for themselves whether a held pose creeps and an attack flows in.
+    foe = {k:v for k,v in FOE.items() if not (name.startswith('Kage') and k in ('creep','enter'))}
+    who = {**foe, **own}
     kit = Path(__file__).with_name(module+'_parts.py').exists()
     return {**who, 'kit':'characters.'+module+'_parts' if kit else None}
 

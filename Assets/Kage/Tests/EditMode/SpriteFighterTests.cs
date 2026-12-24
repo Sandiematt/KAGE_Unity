@@ -48,8 +48,8 @@ namespace Kage.Tests
         /// Every character with a set, and Kage once with each weapon he is drawn with: "kage+shizuka". His bare set is Kage with his fists. What only his
         /// own style plays (Rock Smash, Sun Wheel) is in KageWeaponSpriteTests, because here he stands in the foe's place.
         /// </summary>
-        static IEnumerable<string> SpriteCharacters() => Resources.LoadAll<SpriteFighterSet>("Sprites").SelectMany(s => s.name == KageCharacter.Id
-            ? new[] { "mumei", "kagetsu", "shizuka", "shinsen", "mugen_no_ha" }.Select(weapon => s.name + "+" + weapon)
+        static IEnumerable<string> SpriteCharacters() => Resources.LoadAll<SpriteFighterSet>("Sprites").SelectMany(s => SpriteRoster.KageKatanas.Values.Contains(s.name)
+            ? SpriteRoster.KageKatanas.Where(w => w.Value == s.name).Select(w => KageCharacter.Id + "+" + w.Key)
             : new[] { s.name == SpriteRoster.KageBare ? KageCharacter.Id + "+fists"
                 : SpriteRoster.KageWeapons.FirstOrDefault(w => w.Value == s.name).Key is string weapon ? KageCharacter.Id + "+" + weapon : s.name });
 
@@ -101,7 +101,7 @@ namespace Kage.Tests
         internal static List<MoveDef> MovesOf(Fighter f)
         {
             var moves = f.moves.All.ToList();
-            foreach (string id in f.Character.abilities) moves.Add(AbilityCatalog.Get(id).move);
+            foreach (string id in f.Character.abilities) moves.Add(f.AbilityMove(id));
             moves.Add(f.Style?.riposte);
             if (f.Phases != null) moves.AddRange(f.Phases.Boss.phases.Select(p => p.enterMove));
             moves.RemoveAll(m => m == null);
@@ -346,7 +346,10 @@ namespace Kage.Tests
             Assert.AreEqual(foe.Sprites.Clip.frameCount - 1, (int)foe.Sprites.Exposure, "the guard is up and held");
 
             foe.input = new ScriptedInput();
-            Step(loop, 10);
+            Step(loop, 4);
+            Assert.AreEqual(SpriteClips.Block, foe.Sprites.Clip.id, "a foe lowers his guard the way he raised it");
+            Assert.Less(foe.Sprites.Exposure, foe.Sprites.Clip.frameCount - 1);
+            Step(loop, 16);
             Assert.AreEqual(SpriteClips.Idle, foe.Sprites.Clip.id);
             foe.ReceiveHit(Blow(kage, foe, Heavy));
             Step(loop, 1);

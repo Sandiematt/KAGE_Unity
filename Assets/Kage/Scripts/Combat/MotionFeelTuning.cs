@@ -18,7 +18,7 @@ namespace Kage
         public (string key, float volume, float dust) Footstep(bool run, bool heavy)
         {
             float scale = heavy ? heavyStepScale : 1f;
-            return (heavy ? "move_heavy_step" : "move_land_light",
+            return (heavy ? "move_heavy_step" : run ? "move_run_step" : "move_walk_step",
                 (run ? runVolume : walkVolume) * scale, (run ? runDust : walkDust) * scale);
         }
     }

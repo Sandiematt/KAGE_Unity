@@ -27,6 +27,7 @@ namespace Kage
         InkImpact _fx;
         int _entry = -1, _next;             // the state entry the strikes are counted in, and the next one to paint
         SpriteClip _clip;                   // of the live stroke, with its strike exposure
+        SpriteClip _shown;                  // the clip on show then: _clip, but for a kick in a weapon's clip
         int _strike;
         bool _both;
         float _exposure;
@@ -85,11 +86,13 @@ namespace Kage
         {
             if (_entry != _f.StateEntries) (_entry, _next) = (_f.StateEntries, 0);
             if (!_f.IsAttacking) return;
-            // a palm drawn for a throw or a kunai strikes nothing
-            if (clip.Unarmed && (_f.move.hits.Count == 0 || _f.move.isThrow)) return;
+            // a palm drawn for a throw or a kunai strikes nothing. A finisher's move has no hit windows, but its kicks land
+            bool finisher = clip.attackType == "kick" && Finishers.IsFinisher(_f.move.id);
+            if (clip.Unarmed && (_f.move.isThrow || (_f.move.hits.Count == 0 && !finisher))) return;
             for (; _next < clip.strikes.Length && exposure >= clip.strikes[_next]; _next++)
             {
-                (_clip, _strike) = (clip, clip.strikes[_next]);
+                (_shown, _strike) = (clip, clip.strikes[_next]);
+                _clip = clip.ByLimb(_strike) ? clip.AsKick : clip;
                 _exposure = Mathf.Min(exposure, _strike + 1.99f);
                 if (_next + 1 < clip.strikes.Length) _exposure = Mathf.Min(_exposure, clip.strikes[_next + 1] - .01f);
                 EffectCues.Play(StrokeCue, _f.Sprites.Contact, new CueArgs { owner = _f, dir = new Vector2(_f.facing, 0f) });
@@ -123,7 +126,7 @@ namespace Kage
         {
             if (_fx == null || !_fx.StrokeVisible || !_f.IsAttacking || _next == 0) return;
             var sprites = _f.Sprites;
-            if (sprites.Clip != _clip || sprites.Exposure < _strike || sprites.Exposure >= _strike + 2) return;
+            if (sprites.Clip != _shown || sprites.Exposure < _strike || sprites.Exposure >= _strike + 2) return;
             _fx.Trace(_clip, sprites.Exposure, sprites.Stands, _f.rig.facing, sprites.Scale, _both);
         }
 

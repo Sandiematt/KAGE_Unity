@@ -23,6 +23,7 @@ namespace Kage
             d.colors = new FighterColors(TsugumiPalette.Accent, TsugumiPalette.Eye, TsugumiPalette.Ash);
             d.abilities.AddRange(TsugumiAbilities.AllExtraIds);
             TsugumiAbilities.Register();
+            d.oneButtonGuard = 0.9f;
             ActTwoSubBossLadder.Tsugumi.Apply(d);       // sub-boss rank on the Act II ladder: walk speed, run-in, AI skill
             return d;
         }

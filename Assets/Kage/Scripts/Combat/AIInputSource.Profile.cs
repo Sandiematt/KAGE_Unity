@@ -80,7 +80,8 @@ namespace Kage
             if (!opp.IsAttacking || opp.move == null) { _decidedFor = null; _lastOppFrame = -1; return; }
             if (opp.moveFrame < _lastOppFrame) _decidedFor = null;      // a new attack began
             _lastOppFrame = opp.moveFrame;
-            if (StyleOwnsBlow) return;                                  // the foe style answers this attack itself (AIInputSource.Style.cs)
+            // the foe style answers this attack itself (AIInputSource.Style.cs). A blow of a string he knows is met even when the style misread it.
+            if (StyleOwnsBlow && !(SpamStage > 0 && !Style.StepsAside && (!Reader.OwnsCurrentAttack || (_guardFrames > 0 && _meetsOneButton)))) return;
             if (_decidedFor == opp.move || self.IsAttacking || !self.Grounded) return;
             var m = opp.move;
             if (_guardFrames > 0 && !ReadsThrow(m) && (!PerWindow || _stance))
@@ -94,6 +95,7 @@ namespace Kage
 
             var t = T;
             float parry = lvl == HitLevel.Unblockable ? 0f : ParryChance(self, m, false), guard = Rate(profile.guardRate), dodge = profile.dodgeRate;
+            if (SpamStage > 0 && Style?.StepsAside != true) guard = Mathf.Max(guard, t.spamGuard * oneButtonGuard);
             if (lvl == HitLevel.Unblockable || m.isThrow) { parry = guard = 0f; dodge += t.unblockableDodgeBonus; }
             int age = Scaled ? _polls - _attackSeenAt : opp.moveFrame;
             int wait = Mathf.Max(0, ReactFrames() - age);
@@ -174,7 +176,8 @@ namespace Kage
         /// The chance this foe tries to parry <paramref name="m"/>: its parry rate on the stage's curve, plus its read of a repeated attack
         /// (<see cref="AiTuning.readPerRepeat"/> per earlier start in the read window, up to <see cref="AiTuning.readMax"/>) and, into a held guard, the
         /// stance's <see cref="AiTuning.stanceParry"/>, both times its tier's skill (<see cref="AiTuning.ParrySkillFor"/>); the read and the stance
-        /// never lift it above <see cref="AiTuning.parryCap"/>. With no profile it is the plain parry rate.
+        /// never lift it above <see cref="AiTuning.parryCap"/>. A player who goes on with the one thing he has been read for (<see cref="SpamStage"/> 2) is
+        /// parried at least at <see cref="AiTuning.SpamParryFor"/>. With no profile it is the plain parry rate.
         /// </summary>
         public float ParryChance(Fighter self, MoveDef m, bool stance)
         {
@@ -183,7 +186,8 @@ namespace Kage
             float baseRate = Rate(parryRate);
             float read = Mathf.Min(t.readMax, t.readPerRepeat * Repeats(m));
             float bonus = (read + (stance ? t.stanceParry : 0f)) * t.ParrySkillFor(self.Tier) * LevelScale();
-            return Mathf.Max(baseRate, Mathf.Min(t.parryCap, baseRate + bonus));
+            float chance = Mathf.Max(baseRate, Mathf.Min(t.parryCap, baseRate + bonus));
+            return SpamStage >= 2 && Style?.StepsAside != true ? Mathf.Max(chance, t.SpamParryFor(self.Tier) * oneButtonGuard) : chance;
         }
 
         /// <summary>
@@ -215,8 +219,10 @@ namespace Kage
             if (self.ParriesMade < _parriesSeen) _parriesSeen = 0;          // a new round
             if (self.ParriesMade == _parriesSeen) return false;
             _parriesSeen = self.ParriesMade;
+            _nextMeet = Mathf.Max(_nextMeet, _polls + T.spamAnswer);
             var answer = Style?.AfterParry(View(self, self.opponent, dist));
-            if (answer == null && (!SharedPresses || R() >= T.answerChance)) return false;
+            bool read = SpamStage > 0;           // a player he has read is always answered
+            if (answer == null && !read && (!SharedPresses || R() >= T.answerChance)) return false;
             _plan.Clear(); _curLeft = 0; _think = 0;
             _guardFrames = 0; _parryTry = false; ParryAttempt = false; _parryWait = 0; _stance = false; _stanceRepress = 0;
             if (answer != null)
@@ -225,7 +231,8 @@ namespace Kage
                 return true;
             }
             Enqueue(Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)), 0, 0, Btn.None);
-            if (!QuickAttack(self, dist)) Attack(self, dist);
+            if (!SharedPresses) StrikeBack(self, dist);
+            else if (!QuickAttack(self, dist)) Attack(self, dist);
             return true;
         }
 
@@ -490,16 +497,18 @@ namespace Kage
         /// range, whose situation holds and whose chance rolls. Returns its slot, 0 for none. A failed roll costs the ability a short wait
         /// (<see cref="ReactiveRetryFrames"/>), so a reaction is not rolled again sixty times a second.
         /// </summary>
-        int ReactiveAbility(Fighter self, float dist)
+        int ReactiveAbility(Fighter self, float dist, bool shovesOnly = false)
         {
             var ids = self.AbilityIds;
             for (int i = 0; i < ids.Count; i++)
             {
                 var a = AbilityCatalog.Get(ids[i]);
-                if (a == null || !a.reactive || !self.AbilityReady(i + 1) || dist < a.range.x || dist > a.range.y) continue;
-                if (a.when != null && !a.when(self, self.opponent)) continue;
+                if (a == null || !(a.reactive || a.pushAway) || (shovesOnly && !a.pushAway) || !self.AbilityReady(i + 1) || dist < a.range.x || dist > a.range.y) continue;
+                // for room, whatever else it is for (AIInputSource.Defence.cs); or else for its own reason
+                bool room = a.pushAway && Profiled && WantsRoom(self.opponent) && LandsFirst(self, self.opponent, dist, self.AbilityMove(a.id));
+                if (!room && (shovesOnly || !a.reactive || (a.when != null && !a.when(self, self.opponent)))) continue;
                 if (_reactiveWait.TryGetValue(a.id, out var until) && self.ctx != null && self.ctx.Clock.Frame < until) continue;
-                if (R() < a.chance * (aggressive ? T.aggressiveAbilityMul : 1f)) return i + 1;
+                if (R() < a.chance * (aggressive ? T.aggressiveAbilityMul : 1f)) { _shoveAsked = room; return i + 1; }
                 if (self.ctx != null) _reactiveWait[a.id] = self.ctx.Clock.Frame + ReactiveRetryFrames;
             }
             return 0;
@@ -521,13 +530,14 @@ namespace Kage
                 if (a == null || !self.AbilityReady(i + 1) || dist < KitNear(self, a) || dist > a.range.y) continue;
                 // The style owns these jump responses, including its missed rolls.
                 if (DelayedReads && (a.id == SayoAbilities.Rising || a.id == TsugumiAbilities.RisingKnifeId)) continue;
-                if (a.reactive || a.escapeAfterHits > 0)
+                if (a.reactive || (a.escapeAfterHits > 0 && !a.pushAway))
                 {
                     // a reaction or an escape answers its own situation (ReactiveAbility, Fighter.TryEscapeAbility); a whole-kit phase also throws one
                     // that has not come up, once the phase has given it time to (AiTuning.kitGraceFrames)
                     if (!kit || self.AbilitySeen(a.id) || self.FramesWithAbilities < T.kitGraceFrames) continue;
                 }
                 else if (a.when != null && !a.when(self, self.opponent)) continue;
+                if (WouldBeCut(self, self.opponent, dist, self.AbilityMove(a.id))) continue;
                 _abilityPick.Add(i + 1);
             }
             if (_abilityPick.Count == 0) return false;
@@ -563,7 +573,7 @@ namespace Kage
             {
                 var a = AbilityCatalog.Get(ids[i]);
                 if (a == null || self.AbilitySeen(a.id) || !self.AbilityReady(i + 1)) continue;
-                if ((a.reactive || a.escapeAfterHits > 0) && self.FramesWithAbilities < T.kitGraceFrames) continue;
+                if ((a.reactive || (a.escapeAfterHits > 0 && !a.pushAway)) && self.FramesWithAbilities < T.kitGraceFrames) continue;
                 return true;
             }
             return false;
@@ -613,7 +623,7 @@ namespace Kage
             {
                 var a = AbilityCatalog.Get(ids[i]);
                 if (a == null || self.AbilitySeen(a.id) || !self.AbilityReady(i + 1)) continue;
-                if ((a.reactive || a.escapeAfterHits > 0) && self.FramesWithAbilities < T.kitGraceFrames) continue;
+                if ((a.reactive || (a.escapeAfterHits > 0 && !a.pushAway)) && self.FramesWithAbilities < T.kitGraceFrames) continue;
                 float near = KitNear(self, a);
                 if (dist >= near && dist <= a.range.y) return false;
                 if (dist < near) needRoom = true; else needClose = true;

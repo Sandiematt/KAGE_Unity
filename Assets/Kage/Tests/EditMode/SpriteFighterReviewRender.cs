@@ -22,8 +22,10 @@ namespace Kage.Tests
 
         static IEnumerable<string> Characters() => Resources.LoadAll<SpriteFighterSet>("Sprites").Select(s => s.name).Where(id => !SpriteRoster.IsKages(id));
 
-        /// <summary>His weapons that are not katanas and have a set.</summary>
-        static IEnumerable<string> KageWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key);
+        /// <summary>His weapons with a set of their own: the two katanas of another design, and those that are no katanas.</summary>
+        static IEnumerable<string> KageWeapons() => new[] { "kagetsu", "shizuka" }.Concat(SpriteRoster.KageWeapons.Keys).Where(w => SpriteRoster.Get(SetOf(w)) != null);
+
+        static string SetOf(string weapon) => SpriteRoster.KageKatanas.TryGetValue(weapon, out string set) ? set : SpriteRoster.KageWeapons[weapon];
 
         RenderTexture _rt;
         Camera _cam;
@@ -112,7 +114,7 @@ namespace Kage.Tests
             Place(); _foe.input = new ScriptedInput().Add(60, fwd: 1); Step(24); Take(id, "2-walk");
             Place(); _foe.input = new ScriptedInput().Add(60, buttons: "G"); Step(40); Take(id, "3-guard");
             // a foe with no ability of his own shows the first blow of his set
-            var ability = _foe.Character.abilities.Select(a => AbilityCatalog.Get(a).move).Concat(SpriteFighterTests.MovesOf(_foe)).First(m => m.hits.Count > 0);
+            var ability = _foe.Character.abilities.Select(_foe.AbilityMove).Concat(SpriteFighterTests.MovesOf(_foe)).First(m => m != null && m.hits.Count > 0);
             Place(1.7f); _foe.StartMove(ability); Step(ability.hits[0].from - 8); Take(id, "4-windup");
             Step(8); Take(id, "5-strike");
             Place(); Hit(_kage, _foe, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "6-hit");
@@ -152,7 +154,7 @@ namespace Kage.Tests
             Blows(_foe, moves, id);
             // and what lays a hazard, throws a projectile or waits
             Sheets(_foe, moves.Where(m => m.hazard != null || m.extraHazards.Count > 0 || m.HasProjectile ||
-                m.hits.Count == 0 && _foe.Character.abilities.Any(a => AbilityCatalog.Get(a).move == m)).ToList(), id);
+                m.hits.Count == 0 && _foe.Character.abilities.Any(a => _foe.AbilityMove(a) == m)).ToList(), id);
         }
 
         static CharacterDef With(string weapon)
@@ -163,11 +165,11 @@ namespace Kage.Tests
             return def;
         }
 
-        /// <summary>Kage with a weapon that is no katana: his states, and every blow of his moves with it (kage_onikiri-states.png, -blows.png).</summary>
+        /// <summary>Kage with a weapon that has a set of its own: his states, and every blow of his moves with it (kage_onikiri-states.png, -blows.png).</summary>
         [TestCaseSource(nameof(KageWeapons))]
         public void RenderKageWeapon(string weapon)
         {
-            string id = SpriteRoster.KageWeapons[weapon];
+            string id = SetOf(weapon);
             Stage(With(weapon), CharacterCatalog.Get("order_footman"));
             void Do(string name, int frames, ScriptedInput input, float apart = Apart) { Place(apart); _kage.input = input; Step(frames); Take(id, name); }
             Do("01-idle", 20, new ScriptedInput());
@@ -177,6 +179,9 @@ namespace Kage.Tests
             Do("05-crouch", 20, new ScriptedInput().Add(60, dy: -1));
             Do("06-guard", 20, new ScriptedInput().Add(60, buttons: "G"));
             Do("07-back-step", 8, new ScriptedInput().Add(60, tapBack: true));
+            // with his hands free: a katana is in its scabbard then, and it is still this one
+            Do("07-kick", 9, new ScriptedInput().Add(60, buttons: "K"), 1.6f);
+            Do("07-roll", 9, new ScriptedInput().Add(60, tapFwd: true), 3f);
             Place(); Hit(_foe, _kage, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 24, kb = new Vector2(1.5f, 0f), heavy = true }); Step(6); Take(id, "08-hit");
             Place(); Hit(_foe, _kage, new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true });
             Step(4); Take(id, "09-launched"); Until(() => _kage.state == FState.Down); Step(25); Take(id, "10-down");
@@ -188,6 +193,47 @@ namespace Kage.Tests
             Clear();
             Stage(With(weapon), CharacterCatalog.Get("order_footman"));
             Blows(_kage, SpriteFighterTests.MovesOf(_kage), id);
+        }
+
+        /// <summary>
+        /// His falls, a picture every third frame from the blow until he is up: launched, juggled, thrown, struck from behind; and knocked out on his
+        /// feet and in the air, every seventh frame with the camera on him (kage-fall-&lt;route&gt;.png). The deck is the bottom edge of the ground under him.
+        /// </summary>
+        [TestCase("launch")]
+        [TestCase("juggle")]
+        [TestCase("thrown")]
+        [TestCase("behind")]
+        [TestCase("ko-in-the-air")]
+        [TestCase("ko")]
+        public void RenderKageFall(string route)
+        {
+            Stage(With("mumei"), CharacterCatalog.Get("order_footman"));
+            Place(route == "thrown" ? .8f : 2f);
+            Step(10);
+            var blow = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(2f, 5.5f), launch = true, heavy = true };
+            var second = new HitWindow { dmg = 1, level = HitLevel.Mid, stun = 20, kb = new Vector2(1.5f, 4f), launch = true, heavy = true };
+            if (route == "thrown") _foe.StartMove(_foe.moves.throwGrab);
+            else if (route == "ko") { _kage.health = 1f; Hit(_foe, _kage, blow); }
+            else if (route == "behind")
+            {
+                _kage.ResetForRound(_x - 1f, -1f);
+                _kage.BeginFight();
+                // his back to it in the first picture: a step of the fight would turn him round
+                typeof(Fighter).GetMethod("DrawSprites", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(_kage, new object[] { 0f, 0f });
+                Take(null, route);
+                Hit(_foe, _kage, blow);
+            }
+            else Hit(_foe, _kage, blow);
+            int every = route.StartsWith("ko") ? 7 : 3;
+            for (int frame = 0; frame < 36 * every && _shots.Count < 36; frame++)
+            {
+                if (route == "juggle" && frame is 16 or 34) Hit(_foe, _kage, second);
+                if (route == "ko-in-the-air" && frame == 9) { _kage.health = 1f; Hit(_foe, _kage, second); }
+                if (frame % every == 0) Take(null, route);
+                if (_kage.state == FState.Idle && frame > 30) break;
+                Step(1);
+            }
+            Sheet(_shots, Path.Combine(Dir(), $"kage-fall-{route}.png"), 6);
         }
 
         [Test]
@@ -332,6 +378,53 @@ namespace Kage.Tests
 
         void Take(string id, string name) => _shots.Add(Shot(id, name));
 
+        /// <summary>
+        /// Every boss's shove (<see cref="PushAway"/>) against a Kage who crowds him, from the telegraph to where it leaves them, to &lt;id&gt;-shove.png: the stance,
+        /// the windup, the blow, Kage thrown back, and both standing again. Those with no sprite set are drawn by their part sets.
+        /// </summary>
+        [TestCaseSource(typeof(BossSpamReport), nameof(BossSpamReport.Bosses))]
+        [TestCase(OrderIronclad.Id), TestCase(OrderShieldbearer.Id), TestCase(OrderChainthrower.Id)]
+        public void RenderShove(string id)
+        {
+            Stage(CharacterCatalog.Get(KageCharacter.Id), CharacterCatalog.Get(id));
+            for (int phase = 0; phase < Mathf.Min(2, _foe.Phases?.Count ?? 1); phase++)
+            {
+                Place(1f);
+                _foe.Phases?.JumpTo(phase);
+                var move = _foe.AbilityIds.Where(_foe.AbilityEnabled).Where(a => AbilityCatalog.Get(a).pushAway).Select(_foe.AbilityMove).First();
+                if (phase > 0 && _foe.CharacterId != Garan.Id) break;       // only his is another one with the cleaver out
+                Step(6);
+                _foe.StartMove(move);
+                int first = move.hits[^1].from;
+                foreach (int at in new[] { 2, first / 2, first - 2, first + 2, first + 5, first + 12, first + 22, move.total - 1, move.total + 14 })
+                {
+                    for (int guard = 0; guard < 200 && _foe.move == move && _foe.IsAttacking && _foe.moveFrame < at; guard++) _loop.StepHeadless();
+                    if (at >= move.total) Step(14);
+                    Take(null, id);
+                }
+            }
+            Sheet(_shots, Path.Combine(Dir(), id + "-shove.png"));
+        }
+
+        /// <summary>Consecutive drawn frames of a real fight against a Kage who keeps pressing, every second one, to &lt;id&gt;-fight.png. Set KAGE_FROM to begin elsewhere.</summary>
+        [TestCaseSource(nameof(Characters))]
+        public void RenderFight(string id)
+        {
+            Stage(CharacterCatalog.Get(KageCharacter.Id), CharacterCatalog.Get(id));
+            Place();
+            _kage.input = new BossSpamReport.Spammer("PPKS");
+            _foe.input = new AIInputSource { level = .6f };
+            Step(int.TryParse(System.Environment.GetEnvironmentVariable("KAGE_FROM"), out int from) ? from : 120);
+            for (int i = 0; i < 48; i++)
+            {
+                Step(2);
+                _kage.health = _kage.maxHealth; _foe.health = _foe.maxHealth;
+                _x = (_kage.Pos.x + _foe.Pos.x) / 2f;
+                Take(null, id);
+            }
+            Sheet(_shots, Path.Combine(Dir(), id + "-fight.png"));
+        }
+
         static Vector2[] Bar(float x, float y) => new[] { new Vector2(-x, -y), new Vector2(x, -y), new Vector2(x, y), new Vector2(-x, y) };
 
         void Place(float apart = Apart)
@@ -357,7 +450,7 @@ namespace Kage.Tests
         {
             _rig.useOverride = true;
             _rig.overrideSize = 1.9f;
-            _rig.overrideCenter = new Vector2(name == "11-ko" ? _foe.Sprites.X : name == "20-ko" ? _kage.Sprites.X : _x, 1.35f);
+            _rig.overrideCenter = new Vector2(name == "11-ko" ? _foe.Sprites.X : name is "20-ko" or "ko" or "ko-in-the-air" ? _kage.Sprites.X : _x, 1.35f);
             _rig.Snap();
             _cam.Render();
             RenderTexture.active = _rt;
@@ -368,11 +461,11 @@ namespace Kage.Tests
             return shot;
         }
 
-        static void Sheet(List<Texture2D> shots, string path)
+        static void Sheet(List<Texture2D> shots, string path, int columns = Columns)
         {
-            int rows = (shots.Count + Columns - 1) / Columns;
-            var sheet = new Texture2D(Columns * W, rows * H, TextureFormat.RGB24, false);
-            for (int i = 0; i < shots.Count; i++) sheet.SetPixels(i % Columns * W, (rows - 1 - i / Columns) * H, W, H, shots[i].GetPixels());
+            int rows = (shots.Count + columns - 1) / columns;
+            var sheet = new Texture2D(columns * W, rows * H, TextureFormat.RGB24, false);
+            for (int i = 0; i < shots.Count; i++) sheet.SetPixels(i % columns * W, (rows - 1 - i / columns) * H, W, H, shots[i].GetPixels());
             sheet.Apply();
             File.WriteAllBytes(path, sheet.EncodeToPNG());
             Object.DestroyImmediate(sheet);

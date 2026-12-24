@@ -8,6 +8,7 @@ GREAT = 'Great Sword Pack/great sword '
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 SHEATHE = 'Pro Sword and Shield Pack/sheath sword 1'
 SLASH = 'Standing Melee Attack Horizontal'
+SAMURAI = 'Finishers/Sword_Samurai_mixamo'
 
 CLIPS = {
     'LightCut1': dict(moves=['iai'], source='Standing Melee Attack Horizontal', kind='slash',
@@ -67,4 +68,13 @@ CLIPS = {
     # The head follows the source, so it bows while gathering and lifts on the burst.
     'PowerUp': dict(source=GREAT+'power up', kind='none', head='free',
                     frames=[1,17,33,33,65,65,85,85], blade=[45,-24,-12,-12,70,70,94,94], cancel=7, fps=12),
+    # A sub-boss's knockout with the drawn katana: the samurai take's rising cut (119), the cut down (133), the level cut (151), then the
+    # blade wound low behind him and brought over in one great cut (187). He holds the follow-through while the foe stands, then
+    # flicks the blade and settles. The foe drops after the pause (FinisherDirector). 2.2 seconds.
+    'FinisherBladeCut': dict(source=SAMURAI, kind='slash',
+                             frames=[103,107,113,117,119,119,123,127,133,133,135,141,147,151,151,155,163,169,175,175,181,185,187,187,
+                                     189,191,191,191,193,199,205,209,213],
+                             blade=[40,40,160,60,30,30,120,150,10,10,-30,-40,170,0,0,-15,140,170,200,200,190,100,10,10,
+                                    -20,-30,-30,-30,-30,120,90,30,40],
+                             strikes=[4,8,13,22], cancel=31),
 }

@@ -166,6 +166,8 @@ namespace Kage
             }
         }
 
+        public override MoveDef Ability(string abilityId) => abilityId == OrderIronclad.BootId ? kick : null;
+
         public override IEnumerable<MoveDef> Own => new[] { ram, kick, overhead, swing, spin, rise, wall };
 
         /// <summary>The Iron Wall: it takes the first cut of the string and swings back.</summary>

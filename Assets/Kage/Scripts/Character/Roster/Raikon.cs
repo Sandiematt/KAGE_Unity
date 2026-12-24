@@ -29,6 +29,7 @@ namespace Kage
             d.aiSkill = RaikonAscendant.AiSkill;
             d.groundSpeedMul = 1.35f;
             d.runInBeyond = 2.4f;
+            d.oneButtonGuard = 1f;
             RaikonAbilities.Register(d.bodyScale);
             // the Lightning Ascendant's kit (RaikonAscendant): its slots follow the four SAN-107 ones, which no phase enables any more
             foreach (var id in RaikonAscendant.AllIds) if (!d.abilities.Contains(id)) d.abilities.Add(id);

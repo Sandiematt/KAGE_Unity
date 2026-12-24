@@ -14,6 +14,7 @@ from mathutils import Vector as V, Matrix
 from costume import X, Y, Z, smooth
 from parts import Solid, radial
 from wardrobe import ArmorCostume, SIDES, axes
+from characters.order_chainthrower import between
 from characters.order_uniform import Patrol, jingasa, order_mark
 
 PITCH, LENGTH, ACROSS, WIRE = 2.55, 3.9, 2.55, .6        # a link, mm: spacing, outer length, outer width, wire radius
@@ -148,12 +149,15 @@ class ChainCostume(Patrol, ArmorCostume):
         return radial(-radians(held.yaw))*cos(a)+Z*sin(a)
 
     def throw(self, frame):
-        """This drawing's chain entry."""
+        """This drawing's chain entry, between those of the exposures around it."""
         plan = self.clip.get('chain')
         if not plan:
             return None
-        frames = self.clip['frames']
-        return plan[min(range(len(frames)),key=lambda i:abs(frames[i]-frame))]
+        keys = sorted(zip(self.clip['frames'],range(len(plan))))
+        for (a,i),(b,j) in zip(keys,keys[1:]):
+            if frame<=b:
+                return between(plan[i],plan[j],max(0,min(1,(frame-a)/(b-a))))
+        return plan[keys[-1][1]]
 
     def step(self, frame, travel, cuffs, draw):
         entry = self.throw(frame)
@@ -197,7 +201,7 @@ class ChainCostume(Patrol, ArmorCostume):
         near = min(right.x,-7.)          # the chain runs in front of his body
         path = []
         if thrown:
-            ahead, up, angle, bow, flip = entry
+            ahead, up, angle, bow, flip = entry[:5]
             tip = V((near,-ahead,up))
             a = radians(angle)
             turn = Matrix.Rotation(-pi/2,3,'Z') @ Matrix.Rotation(-a,3,'Y')

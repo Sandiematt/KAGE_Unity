@@ -128,6 +128,10 @@ namespace Kage.Tests
             ["throw"] = "Throw", ["throwWhiff"] = "Grab", ["backflip"] = "BackStep", ["getUp"] = "GetUp", ["getUpFront"] = "GetUp",
             ["kunai"] = "Kunai", ["kagetsu.iaiCounter"] = "SpinSlashHigh", ["shizuka.iaiCounter"] = "Noto",
             ["shizuka.nukitsuke"] = "Nukitsuke", ["shizuka.kiriage"] = "Kiriage", ["shizuka.tsuki"] = "Tsuki", ["shizuka.noto"] = "Noto",
+
+            // the knockout finishers are moves of their own (Finishers.cs), shown by the clips of the same name
+            [SpriteClips.FinisherLegCombo] = SpriteClips.FinisherLegCombo, [SpriteClips.FinisherSpinKick] = SpriteClips.FinisherSpinKick, [SpriteClips.FinisherKnockoutBlow] = SpriteClips.FinisherKnockoutBlow,
+            [SpriteClips.FinisherPunchBarrage] = SpriteClips.FinisherPunchBarrage, [SpriteClips.FinisherBladeCut] = SpriteClips.FinisherBladeCut,
         };
 
         /// <summary>Every move he can do with what is in his hand: the move set's, his style's iai counter and the kunai, which no set holds.</summary>
@@ -175,7 +179,7 @@ namespace Kage.Tests
         public void HisClips_AreTheGamesSet_AndEachAttackShowsOnAMove()
         {
             var set = SpriteRoster.Get(KageCharacter.Id);
-            Assert.AreEqual(28 + 14, set.Clips.Count, "the approved clips and those of SAN-181");
+            Assert.AreEqual(28 + 14 + 5, set.Clips.Count, "the approved clips, those of SAN-181 and the five knockout finishers");
             Assert.AreEqual("Assets/Kage/Art/Sprites/KageCombat/kage_combat_anims.json", UnityEditor.AssetDatabase.GetAssetPath(set.timing));
             CollectionAssert.IsEmpty(set.Clips.Keys.Where(SpriteClips.IsAttack).Except(ClipOf.Values), "attacks no move shows");
         }
@@ -319,10 +323,17 @@ namespace Kage.Tests
             Step(loop, 1);
             Assert.AreEqual(SpriteClips.HitRecoil, kage.Sprites.Clip.id, "caught");
             StepUntil(loop, () => kage.Pos.y > .6f, "the lift", 40);
-            Assert.AreEqual(SpriteClips.Death, kage.Sprites.Clip.id, "off his feet, not standing on the thrower");
+            Assert.AreEqual(SpriteBridge.Launched, kage.Sprites.Clip.id, "off his feet, tipping over, not standing on the thrower");
             float last = 0f;
+            string clip = SpriteBridge.Launched;
             for (; kage.state is FState.Thrown or FState.Launched; Step(loop, 1))
             {
+                if (kage.Sprites.Clip.id != clip)
+                {
+                    Assert.AreEqual((SpriteBridge.Launched, SpriteClips.Death), (clip, kage.Sprites.Clip.id), "from the fall into the landing, once");
+                    clip = SpriteClips.Death;
+                    last = 0f;
+                }
                 Assert.GreaterOrEqual(kage.Sprites.Exposure, last, "one fall, " + kage.state);
                 last = kage.Sprites.Exposure;
             }
@@ -344,11 +355,13 @@ namespace Kage.Tests
             float last = 0;
             StepUntil(loop, () =>
             {
-                if (kage.state == FState.Down) return true;
+                // his back meets the deck with the first touch of it, bounce or not
+                if (kage.state == FState.Down || kage.Sprites.Clip.id == SpriteClips.Death) return true;
                 Assert.GreaterOrEqual(kage.Sprites.Exposure, last);
                 last = kage.Sprites.Exposure;
                 return false;
             }, "the floor");
+            StepUntil(loop, () => kage.state == FState.Down, "and he lies", 60);
             Assert.AreEqual(launch.frameCount - 1, (int)last, "he reaches the tipping pose even on a short launch");
             Assert.AreEqual(SpriteClips.Death, kage.Sprites.Clip.id, "the last of his fall");
             StepUntil(loop, () => kage.move != null && (kage.move == kage.moves.getUp || kage.move == kage.moves.getUpFront), "the get-up");

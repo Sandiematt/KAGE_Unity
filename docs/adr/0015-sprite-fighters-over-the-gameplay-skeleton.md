@@ -16,15 +16,18 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig. Th
 - A sprite set is a runtime resource found by character id when the fighter is built. No scene lists them.
 - A move's own frames time its clip: windup before the hit window, strike during it, recovery after. The picture never changes a move's timing.
 - Where a drawn weapon ends short of its hit point, the picture may slide by at most 0.45 m during the strike. A larger gap is fixed in the move or the art.
-- Kage has a sprite set for each kind of weapon (SAN-197): one for his katanas and one for each other weapon he can equip. No drawing shows a weapon he does not hold, so his reach always matches the weapon on screen. A weapon with no set, such as a foe's, leaves him to his part set. A stage loads only the set of the weapon he has equipped, and a weapon's set borrows the clips that show no weapon from his katana's.
+- Kage has a sprite set for each kind of weapon (SAN-197): one for his plain katanas, one each for Kagetsu and Shizuka, whose blade and scabbard are of their own design (2026-12-24), and one for each other weapon he can equip. No drawing shows a weapon he does not hold, so his reach always matches the weapon on screen. A weapon with no set, such as a foe's, leaves him to his part set. A stage loads only the set of the weapon he has equipped, and a weapon's set borrows the clips that show no weapon from his katana's.
 - Empty-handed, with the fists or a broken weapon, he has a second set (SAN-189). It borrows the approved unarmed clips, sheets and all, and holds only what they lack. It takes over on the frame the weapon breaks, and it is loaded before a stage only when that stage can leave him empty-handed.
-- A sub-boss is drawn 45 times a second as the game plays him (2026-12-23). A move stretches its clip, so his drawings are spread by the time each exposure is on show and not evenly (`SpriteClip.starts`).
+- A sub-boss is drawn 45 times a second as the game plays him (2026-12-23), and so are Kage and every foe of the roads (2026-12-24; the roads' blows were stepped before). A move stretches its clip, so his drawings are spread by the time each exposure is on show and not evenly (`SpriteClip.starts`).
 - A boss phase may put him in another stance (`PhaseDef.stance`): the same set shows its stance clips in place of the plain ones. Garan draws his cleaver so.
 - Equipped armour and hairstyle keep their stats and perks but do not show on the sprites.
+
+- Kage's falls go the way the skeleton does, over backwards, and his drawn hips follow the body's arc (2026-12-24). A picture stands on its lowest part, so in the air it is placed by its hips instead.
 
 Rejected:
 
 - **Hit shapes read from the sheets.** Every combat system and test reads the skeleton, and a character would hit differently depending on how it is drawn.
+- **An overlay for a blade of another design.** His fist, his body and his scarf cover parts of the sword in most drawings, and the sheets have no depth to hide it by. One set at a time is in memory, so a set for each blade costs disk and not memory.
 - **Removing the old part sets.** They carry the skeleton and still draw menus and portraits.
 
 ## Consequences

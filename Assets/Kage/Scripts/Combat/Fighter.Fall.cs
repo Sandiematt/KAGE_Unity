@@ -19,6 +19,13 @@ namespace Kage
         /// <summary>The ragdoll body of bone <paramref name="b"/> while the rig is physics (fall or KO), else null.</summary>
         public Rigidbody2D FallBody(B b) => _ragdoll != null && _ragdoll.bodies.TryGetValue(b, out var r) ? r : null;
 
+        /// <summary>For its drawing (KageFall.cs): the launched body has met the deck and bounced off it.</summary>
+        internal bool Bounced => state == FState.Launched && _bounces > 0;
+        /// <summary>How far over a thrower has tipped it, 0 upright to 1 on its back.</summary>
+        internal float ThrownTip => Mathf.Clamp01(_thrownSpin / 90f);
+        /// <summary>The launch knocked it forwards, away from a blow from behind: its body lies on its front (<see cref="_tumbleTo"/>).</summary>
+        internal bool FallsForward => _tumbleTo < 0f;
+
         /// <summary>Height of the hips above the feet when lying (the lie pose's hips, m at body scale 1).</summary>
         const float LieHipsHeight = 0.2f;
 

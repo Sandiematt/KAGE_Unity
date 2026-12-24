@@ -10,6 +10,8 @@ namespace Kage
         public const string Chain = "kasaneChain", Fang = "ledgerFang", Step = "ledgerStep";
         public const string Flick = "kasane.weightFlick", Hook = "kasane.overheadHook", Reap = "kasane.criticalReap";
         public const string Sweep = "kasane.ledgerSweep", Slam = "kasane.auditSlam";
+        /// <summary>His shove (<see cref="PushAway"/>): a heel that puts him back at the end of the chain.</summary>
+        public const string Dun = "kasane.finalNotice";
         public const string SlamShock = "kasane.auditSlam.shock", SlamShockCue = "kasane.auditSlam.shock";
         static readonly HitPoint[] Blade = { HitPoint.Blade };
 
@@ -228,6 +230,9 @@ namespace Kage
             RegisterMove(hook, 22, 3.5, 0, 175, 0.4);
             RegisterMove(LedgerSweep(), 20, 4.0, 80, 295, 0.5);
             RegisterMove(AuditSlam(), 34, 5.8, 105, 300, 0.55);
+            string notice = Dun + ".windup";
+            EffectCues.Register(notice, (Vector2 pos, in CueArgs args) => Vfx.I?.KasaneWeightAccent(args.owner));
+            PushAway.Reg(Dun, PushAway.Kick(Dun, "Final Notice", Ready, 6).Cue(1, notice, sound: false), 1.4f);
             var fang = JsTables.BossAbility(Fang);
             var step = JsTables.BossAbility(Step);
             RegisterMove(LedgerFang(fang), Frames(fang.Windup), fang.Cd, fang.Range[0], fang.Range[1], fang.Chance);

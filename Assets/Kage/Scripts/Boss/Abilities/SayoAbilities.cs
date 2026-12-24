@@ -13,15 +13,17 @@ namespace Kage
         /// <summary>The two JS signature slots: Half Fang (her reduced Twin Fang) and Second Hand's Counter Stance.</summary>
         public const string Fang = "halfFang", Counter = "counterStance";
         /// <summary>Non-JS abilities enabled in both phases (Quiet Hand and Second Hand).</summary>
-        public static readonly string[] ExtraIds = { Slow, Overhead, Dash, Pocket, Rising, Answer, MistSweep };
+        public static readonly string[] ExtraIds = { Slow, Overhead, Dash, Pocket, Rising, Answer, MistSweep, HiltCheck };
+        /// <summary>Her shove (<see cref="PushAway"/>): the hilt of the kodachi.</summary>
+        public const string HiltCheck = "sayo.hiltCheck";
         /// <summary>Non-JS abilities unlocked in Phase 2 (Second Hand) alongside <see cref="Counter"/>.</summary>
         public static readonly string[] PhaseTwoExtraIds = { QuietPierce };
         /// <summary>All non-JS ability ids registered on Sayo's character definition.</summary>
-        public static readonly string[] AllExtraIds = { Slow, Overhead, Dash, Pocket, Rising, Answer, MistSweep, QuietPierce };
+        public static readonly string[] AllExtraIds = { Slow, Overhead, Dash, Pocket, Rising, Answer, MistSweep, HiltCheck, QuietPierce };
 
         static readonly string[] CueMoveIds =
         {
-            Slow, Overhead, Dash, Pocket, Rising, Answer, Fang, Counter, "sayo.lowReturn", MistSweep, QuietPierce,
+            Slow, Overhead, Dash, Pocket, Rising, Answer, Fang, Counter, "sayo.lowReturn", MistSweep, QuietPierce, HiltCheck,
         };
 
         static bool _registered;
@@ -118,6 +120,10 @@ namespace Kage
                 .Hit(19, 23, new[] { HitPoint.Blade }, 8, HitLevel.Low, new Vector2(1.4f, 0.6f), stun: 18, knockdown: true, radius: 0.14f)
                 .Vector(StrikeVector.Low);
             Reg(sweep.id, sweep, 3.5f, 0.4f, 2.0f, 0.5f);
+
+            string hiltCue = CueFor(HiltCheck);
+            EffectCues.Register(hiltCue, null, (Vector2 pos, in CueArgs args) => Vfx.I?.SayoMoveCue(HiltCheck, pos, args));
+            PushAway.Reg(HiltCheck, PushAway.Pommel(HiltCheck, "Hilt Check", Low, 6).Cue(0, hiltCue, sound: false), 1.25f);
 
             // Quiet Pierce (Phase 2 — Second Hand): coiled horizontal thrust that closes mid-range with heavy posture pressure.
             // 23-frame readable tell, blockable (high posture) / parryable / dodgeable, 26-frame recovery punish window.

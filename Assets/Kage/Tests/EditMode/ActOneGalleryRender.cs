@@ -69,7 +69,7 @@ namespace Kage.Tests
         {
             var cast = Cast();
             var drawn = Resources.LoadAll<SpriteFighterSet>(SpriteRoster.Folder.TrimEnd('/')).Select(s => s.name);
-            CollectionAssert.IsSubsetOf(drawn.Except(new[] { KageCharacter.Id, SpriteRoster.KageBare }).Except(SpriteRoster.KageWeapons.Values), cast.Select(c => c.id), "a sprite set nobody meets in the campaign");
+            CollectionAssert.IsSubsetOf(drawn.Where(id => !SpriteRoster.IsKages(id)), cast.Select(c => c.id), "a sprite set nobody meets in the campaign");
             var bare = CharacterCatalog.Get(KageCharacter.Id);
             bare.weaponId = bare.family = WeaponFamilies.Fists;
             bare.displayName = "Kage, bare hands";

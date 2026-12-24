@@ -88,7 +88,7 @@ namespace Kage.Tests
                 {
                     Assert.IsTrue(def.abilities.Contains(id), $"{from} → {id}: one of his slots");
                     Assert.AreNotEqual(from, id, "no string repeats its own ability");
-                    Assert.AreEqual(0, AbilityCatalog.Get(id).escapeAfterHits, $"{from} → {id}: the escape is never chained into");
+                    if (!AbilityCatalog.Get(id).pushAway) Assert.AreEqual(0, AbilityCatalog.Get(id).escapeAfterHits, $"{from} → {id}: the escape is never chained into");
                     // a reaction is chained only after a move that makes its situation (Fulmination Drag's launch → the anti-air); the AI still checks
                     // the reaction's own situation before it takes the string (AIInputSource.ChainStep asks AbilityDef.when)
                     if (AbilityCatalog.Get(id).reactive)

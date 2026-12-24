@@ -564,7 +564,7 @@ namespace Kage
             }
             if (moves is BokkenMoves && w.sword)
             {
-                CombatAudio?.Play("wpn_bokken_hit", SfxKind.Hit, strong ? 1f : .84f, strong ? .9f : 1.04f);
+                CombatAudio?.PlayAt(info.contact, "wpn_bokken_hit", SfxKind.Hit, strong ? 1f : .84f, strong ? .9f : 1.04f);
                 Vfx.I?.HitBurst(info.contact, dir, strong ? .88f : .58f, false, KMath.Hex("#c89151"), KMath.Hex("#ffdfa2"), KMath.Hex("#684133"), strong);
                 return;
             }
@@ -576,7 +576,7 @@ namespace Kage
             }
             else if (!inked && (Look == null || !Look.Hit(this, info.contact, dir, w, info.crit)))
                 Vfx.I?.HitBurst(info.contact, dir, strong ? 1.35f : 0.92f, w.sword, fxMain, fxCore, fxDark, strong);
-            PlayHitSfx(info, strong, counter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)
+            PlayHitSfx(info, strong, counter, target as Fighter);                     // the strike's own impact, the weapon trait's, the counter/crit layer (Fighter.Sfx.cs)
         }
 
         // Run once when a guard actually holds, after any turn or sword break. A limb
@@ -655,7 +655,7 @@ namespace Kage
                     else
                     {
                         if (!inked && (Look == null || !Look.Block(this, blockContact, dir, w))) Vfx.I?.BlockBurst(blockContact, -dir);
-                        PlayBlockSfx(info);
+                        PlayBlockSfx(info, blockContact, t as Fighter);
                     }
                 }
                 if (opponent != null && opponent.AtWall)

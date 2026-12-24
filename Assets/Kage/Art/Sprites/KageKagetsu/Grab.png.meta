@@ -1,0 +1,937 @@
+fileFormatVersion: 2
+guid: b4f4e3811d78cd641994ccaa9c4f5b21
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Grab_00
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 892
+        width: 444
+        height: 472
+      alignment: 9
+      pivot: {x: 0.6058559, y: 0.011016949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3be13b928d797664396c3ebcf00c63e8
+      internalID: -742430497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_01
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 896
+        width: 420
+        height: 468
+      alignment: 9
+      pivot: {x: 0.60238093, y: 0.008974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed6a839f65ccd484495a1ac68176c5ce
+      internalID: -2036499604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_02
+      rect:
+        serializedVersion: 2
+        x: 2628
+        y: 908
+        width: 412
+        height: 456
+      alignment: 9
+      pivot: {x: 0.5606796, y: 0.007017544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9422e09ad6ba8414db0467522bf22e20
+      internalID: 887813683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 440
+        width: 404
+        height: 444
+      alignment: 9
+      pivot: {x: 0.5346535, y: 0.0072072074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73e2df4ad484dd488867a771a7815e0
+      internalID: 121364961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_04
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 440
+        width: 380
+        height: 444
+      alignment: 9
+      pivot: {x: 0.55526316, y: 0.009459459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e663b3fe8c06bce479f4568bc2b9131a
+      internalID: -596238159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_05
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 440
+        width: 376
+        height: 444
+      alignment: 9
+      pivot: {x: 0.55851066, y: 0.011711712}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c23a6bb0ed5ca9a4399497609f3fbe6c
+      internalID: -728559188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_06
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 440
+        width: 376
+        height: 444
+      alignment: 9
+      pivot: {x: 0.55851066, y: 0.013963964}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41ff2db2264bf1d4a8c0ea47efab6b65
+      internalID: 1260962986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_07
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 444
+        width: 372
+        height: 440
+      alignment: 9
+      pivot: {x: 0.56182796, y: 0.0072727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 914d509e2f260cd4aa20b0a4b3bee59d
+      internalID: 903144662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_08
+      rect:
+        serializedVersion: 2
+        x: 2348
+        y: 444
+        width: 372
+        height: 440
+      alignment: 9
+      pivot: {x: 0.56182796, y: 0.009545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1e74bd2028e10c4ba77b4106318037e
+      internalID: 887505085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_09
+      rect:
+        serializedVersion: 2
+        x: 2724
+        y: 444
+        width: 372
+        height: 440
+      alignment: 9
+      pivot: {x: 0.56182796, y: 0.014090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6125fe0cfe62dc498026d6371d84c76
+      internalID: 2046761999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_10
+      rect:
+        serializedVersion: 2
+        x: 3512
+        y: 448
+        width: 372
+        height: 436
+      alignment: 9
+      pivot: {x: 0.5645161, y: 0.0073394496}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af49bcf17406c184287d45ea3b40ee7c
+      internalID: 2061933540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_11
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 448
+        width: 372
+        height: 436
+      alignment: 9
+      pivot: {x: 0.5645161, y: 0.009633028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31abc01d4172c0148b66a68daa7b2cb7
+      internalID: -289158375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_12
+      rect:
+        serializedVersion: 2
+        x: 4264
+        y: 448
+        width: 372
+        height: 436
+      alignment: 9
+      pivot: {x: 0.5645161, y: 0.014220184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb1e2bc6b6517d747857c58d7008c948
+      internalID: 1999660148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_13
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 372
+        height: 432
+      alignment: 9
+      pivot: {x: 0.56182796, y: 0.0074074073}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c619e621b88310649a27fa5a963f0f5a
+      internalID: 1042830163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_14
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 4
+        width: 372
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5564516, y: 0.014351852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69b7965d9a59f754eb11f757be718a0a
+      internalID: -1156585958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_15
+      rect:
+        serializedVersion: 2
+        x: 2352
+        y: 8
+        width: 372
+        height: 428
+      alignment: 9
+      pivot: {x: 0.5483871, y: 0.0074766357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a73141e387f36043973fc49755fe48d
+      internalID: -805862961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_16
+      rect:
+        serializedVersion: 2
+        x: 2728
+        y: 8
+        width: 372
+        height: 428
+      alignment: 9
+      pivot: {x: 0.5483871, y: 0.009813084}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78c673067371f2f40a23eae480f5e9b5
+      internalID: -1934738652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_17
+      rect:
+        serializedVersion: 2
+        x: 3104
+        y: 8
+        width: 380
+        height: 428
+      alignment: 9
+      pivot: {x: 0.55, y: 0.0074766357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b401775b20e6d5b439333b1a56a78f77
+      internalID: -1281204265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_18
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 4
+        width: 388
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5489691, y: 0.014351852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a30294a6f55ae0f47bcbeb49ef71d586
+      internalID: 260155928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_19
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 4
+        width: 392
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5561224, y: 0.012037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab85989745f772d4289a4074b15d69c2
+      internalID: 1366165095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_20
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 4
+        width: 396
+        height: 432
+      alignment: 9
+      pivot: {x: 0.56313133, y: 0.014351852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30dd93f4a5861694abe34f9a3c58e735
+      internalID: -1560142140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_21
+      rect:
+        serializedVersion: 2
+        x: 3488
+        y: 8
+        width: 400
+        height: 428
+      alignment: 9
+      pivot: {x: 0.57, y: 0.0074766357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cf9cd450523c944d847e2a9f8480c22
+      internalID: -1032828621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_22
+      rect:
+        serializedVersion: 2
+        x: 3892
+        y: 8
+        width: 396
+        height: 428
+      alignment: 9
+      pivot: {x: 0.5833333, y: 0.009813084}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84cadb011cbd3904eb1ca0a426ee99be
+      internalID: 1154937485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_23
+      rect:
+        serializedVersion: 2
+        x: 4292
+        y: 8
+        width: 400
+        height: 428
+      alignment: 9
+      pivot: {x: 0.5825, y: 0.0074766357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a166b405c0982a54cad9fbf3cc5a6e14
+      internalID: -442864466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_24
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 4
+        width: 404
+        height: 432
+      alignment: 9
+      pivot: {x: 0.58168316, y: 0.0074074073}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e215d7bc2985ba54985ba145e44e5ec0
+      internalID: 1748276119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_25
+      rect:
+        serializedVersion: 2
+        x: 3100
+        y: 444
+        width: 408
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5857843, y: 0.009545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b5dfc5027aacde4e9ba00e7c330125d
+      internalID: -1568167143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_26
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 440
+        width: 412
+        height: 444
+      alignment: 9
+      pivot: {x: 0.592233, y: 0.0072072074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56686d6cfab61ab40a246ad14ade9066
+      internalID: 1390178234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_27
+      rect:
+        serializedVersion: 2
+        x: 4304
+        y: 912
+        width: 416
+        height: 452
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.011504425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be66dc3b32fd25b41a89f18a98bf5423
+      internalID: -80860080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_28
+      rect:
+        serializedVersion: 2
+        x: 3044
+        y: 908
+        width: 416
+        height: 456
+      alignment: 9
+      pivot: {x: 0.5985577, y: 0.013596491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 782971dad942fe64b844e53f30124fcd
+      internalID: -1153971902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_29
+      rect:
+        serializedVersion: 2
+        x: 3464
+        y: 908
+        width: 416
+        height: 456
+      alignment: 9
+      pivot: {x: 0.60096157, y: 0.013596491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b86bb3ee6c796342b33e4f3d76d08af
+      internalID: -1147019268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_30
+      rect:
+        serializedVersion: 2
+        x: 3884
+        y: 908
+        width: 416
+        height: 456
+      alignment: 9
+      pivot: {x: 0.6057692, y: 0.007017544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ba1ae87c21ea2f4a9c804d2d8c3a88c
+      internalID: 1558527086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_31
+      rect:
+        serializedVersion: 2
+        x: 2204
+        y: 896
+        width: 420
+        height: 468
+      alignment: 9
+      pivot: {x: 0.60952383, y: 0.013247863}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f27ef5e0aa244c4a9218aca88a8801d
+      internalID: -1079282161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_32
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 892
+        width: 432
+        height: 472
+      alignment: 9
+      pivot: {x: 0.6064815, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6b7a48c9d44fe24596dcf4fe753aa29
+      internalID: 2063356700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_33
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 888
+        width: 440
+        height: 476
+      alignment: 9
+      pivot: {x: 0.6090909, y: 0.01092437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731cc0838a1441841b33ce60bc66c87f
+      internalID: 1592473845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grab_34
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 892
+        width: 444
+        height: 472
+      alignment: 9
+      pivot: {x: 0.6126126, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a5128a6695b26468b5268af3b168ca
+      internalID: -1194010489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e69da167f4dc11f4d81fd0d8dd08cf6e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Grab_00: -742430497
+      Grab_01: -2036499604
+      Grab_02: 887813683
+      Grab_03: 121364961
+      Grab_04: -596238159
+      Grab_05: -728559188
+      Grab_06: 1260962986
+      Grab_07: 903144662
+      Grab_08: 887505085
+      Grab_09: 2046761999
+      Grab_10: 2061933540
+      Grab_11: -289158375
+      Grab_12: 1999660148
+      Grab_13: 1042830163
+      Grab_14: -1156585958
+      Grab_15: -805862961
+      Grab_16: -1934738652
+      Grab_17: -1281204265
+      Grab_18: 260155928
+      Grab_19: 1366165095
+      Grab_20: -1560142140
+      Grab_21: -1032828621
+      Grab_22: 1154937485
+      Grab_23: -442864466
+      Grab_24: 1748276119
+      Grab_25: -1568167143
+      Grab_26: 1390178234
+      Grab_27: -80860080
+      Grab_28: -1153971902
+      Grab_29: -1147019268
+      Grab_30: 1558527086
+      Grab_31: -1079282161
+      Grab_32: 2063356700
+      Grab_33: 1592473845
+      Grab_34: -1194010489
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

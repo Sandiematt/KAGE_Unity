@@ -11,7 +11,8 @@ namespace Kage
     /// <see cref="HitWindow"/> without <c>heavy</c>), and the character-wide <see cref="CharacterFlags.Armour"/> flag (SAN-102: Ironclad,
     /// Raikon, a boss phase that adds it), which is the same rule for every frame, and
     /// the <see cref="CharacterFlags.FrontalArmour"/> flag (SAN-98: the Shieldbearer's shield), the same rule for light hits that
-    /// come from the front only, and never after a guard-break.
+    /// come from the front only, and never after a guard-break. A shove a boss takes because he wants room (<see cref="AIInputSource.MakesRoomWith"/>) ignores
+    /// every blow until it lands.
     /// </para>
     /// </summary>
     public partial class Fighter
@@ -49,6 +50,7 @@ namespace Kage
         {
             if (resistsFlinch || info.w == null) return;
             bool light = !info.w.heavy;
+            if (state == FState.Attack && AIInputSource.Of(this)?.MakesRoomWith(this, move, moveFrame) == true) { resistsFlinch = true; return; }    // a boss's shove (PushAway)
             if (light && MoveArmoured) resistsFlinch = true;          // a move's armour frames (SAN-80)
             else if (light && StyleArmoured) resistsFlinch = true;    // the weapon's armoured swings (Onikiri, docs/weapon-styles.md)
             else if (light && Has(CharacterFlags.Armour)) resistsFlinch = true;    // the character-wide flag, from the data or a boss phase (SAN-102)

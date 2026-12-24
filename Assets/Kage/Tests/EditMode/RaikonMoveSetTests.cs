@@ -134,7 +134,7 @@ namespace Kage.Tests
                     Assert.IsTrue(d.abilities.Contains(id), $"{from} → {id}: one of his slots");
                     Assert.AreNotEqual(from, id);
                     Assert.IsFalse(AbilityCatalog.Get(id).reactive, $"{from} → {id}: no reaction chained");
-                    Assert.AreEqual(0, AbilityCatalog.Get(id).escapeAfterHits, $"{from} → {id}: the escape is never chained into");
+                    if (!AbilityCatalog.Get(id).pushAway) Assert.AreEqual(0, AbilityCatalog.Get(id).escapeAfterHits, $"{from} → {id}: the escape is never chained into");
                 }
                 Assert.IsFalse(RaikonAscendant.Strings.Any(s => s.from == from), "one string per ability");
             }

@@ -41,7 +41,10 @@ namespace Kage
         public static HazardDef SkyfallShock;
 
         public static readonly string[] ExtraIds = { MakiOtoshiId, SojutsuSweepId, RaijinLanceId, YieldingPointId, StormFurrowId, GateSplitterId, ForkedBoltId,
-            SkyfallId, VaultId, WheelId };
+            SkyfallId, VaultId, WheelId, KneeCheckId };
+        /// <summary>His shove (<see cref="PushAway"/>): the knee, and the boot out through it, against a Kage who has slipped inside the point.</summary>
+        public const string KneeCheckId = "shiden.kneeCheck";
+        static MoveDef KneeCheckMove;
 
         // ---- effect cues ----
         public const string ChargeGlintCue = "VFX_Kage_ShidenGlint";
@@ -128,6 +131,7 @@ namespace Kage
             Reg(SkyfallId, SkyfallMove, 5.0f, 1.7f, 5.0f, 0.6f).weight = 4f;
             Reg(VaultId, VaultMove, 6.0f, 1.7f, 5.4f, 0.6f).weight = 4.5f;
             Reg(WheelId, WheelMove, 7.0f, 0.4f, 2.8f, 0.4f);
+            PushAway.Reg(KneeCheckId, KneeCheckMove, 1.5f, cooldown: 8.0);      // seldom, and light: at the end of it Kage stands where the spear is at its best
             Patterns();
         }
 
@@ -263,6 +267,15 @@ namespace Kage
             };
 
             // Give ground with the point withdrawn, then take it all back behind one thrust.
+            KneeCheckMove = PushAway.Blow(new MoveDef(KneeCheckId, "Knee Check", 46)
+                // the knee meets a Kage who touches him, the boot one a step away
+                .Key(7, ShidenMoves.Chambered(), Ease.OutQuad).Key(17, ShidenMoves.Chambered())
+                .Key(19, ShidenMoves.Kicked(104f), Ease.OutExpo).Key(22, ShidenMoves.Kicked(98f))
+                .Key(46, Ready(), Ease.InOutQuad)
+                .Travel(6, 15, .30f).Travel(24, 38, -.30f)
+                .Fx(15, 20, FxKind.TrailFootN).Cue(4, ChargeGlintCue)
+                .Impulse(16, new Vector2(2.4f, 0.6f)), 16, 21, new[] { HitPoint.FootN, HitPoint.ShinN, HitPoint.KneeN }, 3);
+
             YieldingPointMove = new MoveDef(YieldingPointId, "Yielding Point", 58)
                 .Key(9, ShidenMoves.Coiled(), Ease.OutQuad).Key(23, ShidenMoves.Coiled())
                 .Key(26, ShidenMoves.Thrust(), Ease.OutExpo)

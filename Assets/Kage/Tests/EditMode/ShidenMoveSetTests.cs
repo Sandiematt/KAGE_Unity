@@ -74,7 +74,7 @@ namespace Kage.Tests
         {
             Fight(2f);
             var set = Set;
-            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Select(Ability).Where(m => m.hits.Count > 0))
+            var blows = new[] { set.centre, set.lunge, set.fang, set.reap, set.fell }.Concat(CharacterCatalog.Get(Shiden.Id).abilities.Where(a => !AbilityCatalog.Get(a).pushAway).Select(Ability).Where(m => m.hits.Count > 0))
                 .Append(Ability(ShidenAbilities.BraceId).braceAnswer).Append(Ability(ShidenAbilities.VanguardGuardId).counterAnswer).ToList();
             if (!reeling) blows.Add(set.probe);        // a probe at his face goes over a bent back
             var missed = new List<string>();

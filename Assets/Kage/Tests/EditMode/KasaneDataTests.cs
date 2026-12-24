@@ -35,7 +35,7 @@ namespace Kage.Tests
             Assert.AreEqual(rung.damage1, boss.phases[0].damageMul);
             Assert.AreEqual(rung.moveRate2, boss.phases[1].moveRateMul);
             Assert.AreEqual(rung.cooldown2, boss.phases[1].cooldownMul);
-            CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook", "kasane.ledgerSweep" }, boss.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook", "kasane.ledgerSweep", "kasane.finalNotice" }, boss.phases[0].abilities);
             CollectionAssert.AreEquivalent(boss.phases[0].abilities.Concat(new[] { "ledgerStep", "kasane.auditSlam" }), boss.phases[1].abilities);
             CollectionAssert.AreEquivalent(boss.phases[1].abilities, d.abilities);
             var cast = AbilityCatalog.Get(KasaneAbilities.Chain).move;
@@ -46,6 +46,7 @@ namespace Kage.Tests
             {
                 var a = AbilityCatalog.Get(id);
                 Assert.IsNotNull(a?.move, id);
+                if (a.pushAway) continue;       // his shove leads into nothing
                 Assert.AreEqual(rung.chain1, a.chainChance(null), id);
                 Assert.AreEqual(rung.beat1, a.chainBeat(null), id);
                 foreach (var cue in a.move.cues) Assert.IsTrue(EffectCues.IsRegistered(cue.cue), cue.cue);

@@ -4,9 +4,10 @@ leading fist. Far off he throws the weight from the left hand; close in he reaps
 The sickle, the chain and the clip fields roll, cast, swing, bow, taut, whip and air are in kage_yamigama_parts.py.
 """
 from characters.kage import CHARACTER as KAGE
+from characters.kage_finishers import join, pose, span
 from characters.kage_mizuchi import AIR, AXE, CROUCH, CUT, SHIELD, TUCKED
 from characters.shiden import clip
-from moves_body import CLIPS as BODY
+from moves_body import CLIPS as BODY, laid
 from moves_unarmed import CLIPS as HAND
 
 # Kage's own None would keep each source's turn. The packs need turning into his stance (stance.py).
@@ -35,6 +36,9 @@ def held(key, table, blade, **more):
     """One of his empty-handed clips with the sickle kept up behind him and the chain in his other hand."""
     return dict({k:v for k,v in table[key].items() if k!='moves'}, blade=blade, **more)
 
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS = laid(102,180,fling=0)
 
 CLIPS = {
     'Idle': dict(source=IDLE, frames=[1,5,9,13,10,6], blade=[100,101,103,104,103,101], loop=True, fps=12, cancel=0,
@@ -69,10 +73,10 @@ CLIPS = {
     'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,8,12,17,22,28,36,48], blade=[100,92,88,86,88,92,96,100], cancel=6, settle=True,
                      point=arms(RIGHT,RIGHTF,.85,-40,0,.85)),
     # His own fall and rise. The crescent goes down with the hand and lies along his side.
-    'Death': dict(BODY['Death'], head='free', blade=[104,120,138,152,166,174,180,180,180]),
-    'Launched': dict(BODY['Launched'], blade=[140,146,150,150,150,158,168,179]),
-    'GetUp': dict(BODY['GetUp'], moves=[], blade=[180,178,172,160,140,124,110,100],
-                  point=arms(RIGHT,RIGHTF,[0,0,0,0,.4,.7,.9,.93],LEFT,LEFTF,[0,0,0,0,.4,.7,.9,.93])),
+    'Death': dict(BODY['Death'], blade=FALLS['Death']),
+    'Launched': dict(BODY['Launched'], blade=FALLS['Launched']),
+    'GetUp': dict(BODY['GetUp'], moves=[], blade=FALLS['GetUp'],
+                  point=dict(BODY['GetUp']['point'], **arms(RIGHT,RIGHTF,[0]*6+[.25,.55,.85,.93],LEFT,LEFTF,[0]*6+[.25,.55,.85,.93]))),
 
     # ---- the sickle, close in
     # Reaping Hook: from behind his ear, level across the chest and round the foe.
@@ -172,8 +176,54 @@ CLIPS = {
                   point=arms(RIGHT,RIGHTF,.93,[212,-24,-22,-52,LEFT],[196,14,14,0,LEFTF],[1,1,1,1,.93])),
 }
 
+JUMP = AXE+'jump'
+
+
+def finisher(clips):
+    """
+    A sub-boss's knockout with the chain sickle (FinisherChainExecution, Finishers.cs): 75 exposures, 5 seconds.
+
+    Reaper's Pull, the weight over the top and the foe hauled in on it (5); Rising Reap (14); round on his heel and Reaper's Reply back across
+    (22); the Iron Whip Lash at its temple (31). The hook set in it and the chain hauled taut, then over the top of it in a forward somersault,
+    the hook and the weight coming down together through it on the way (51), and down low behind it, his back to it, while it stands; it falls
+    six exposures later (Finishers.cs). He whips the chain clean and stands. The game gives the height (ground='body' in the air).
+    """
+    return join(
+        span(clips, 'chain.pull', 0, 4, 6),
+        span(clips, 'chain.pull', 5, 7, 3),
+        span(clips, 'chain.reapUp', 0, 4, 6),
+        span(clips, 'chain.reapUp', 5, 6, 2),
+        span(clips, 'chain.counterReap', 0, 1, 6),
+        span(clips, 'chain.counterReap', 2, 3, 2),
+        span(clips, 'chain.lash', 0, 5, 7),
+        span(clips, 'chain.lash', 6, 9, 5),
+        # the hook set in the foe and the chain drawn tight between his fists
+        span(clips, 'IronGuard', 1, 3, 4),
+        # down on his heels, up and over the top of it, head down above it
+        pose(JUMP, [9, 13, 16, 19, 22, 24], ground=['foot']+['body']*5, air=[0]+[1]*5, blade=[206, 190, 160, 120, 90, 60],
+             point=dict(TUCKED, **arms(RIGHT, RIGHTF, .6, LEFT, LEFTF, .6)), bend=dict(Hips=[0, 20, 60, 110, 150, 175]),
+             cast=[22, 30, 40, 50, 50, 46], swing=[-60, -30, 0, 40, 80, 100], bow=[4, 6, 4, 2, 0, 0], taut=[1, .8, .6, .4, .2, 0]),
+        # the hook and the weight down through it together
+        span(clips, 'chain.airReap', 0, 3, 5, ground='body', air=1, bend=dict(Hips=[190, 210, 235, 260, 285])),
+        # turning on over, and down low behind it, his back to it
+        pose(JUMP, [33, 37, 41, 45], ground=['body']*3+['foot'], air=[1, 1, 1, 0], blade=[-30, -40, -50, -60], point=TUCKED, bend=dict(Hips=[310, 335, 352, 360]),
+             cast=[36, 30, 24, 20], swing=[-120, -140, -160, -170], bow=[0, 2, 4, 4]),
+        # (the somersault's whole turn stays on his hips from here: back to none would spin him round the other way)
+        pose(CROUCH, [1, 1, 1, 2, 2], blade=[-60, -62, -64, -64, -60], bend=dict(Hips=360, Spine=[20, 22, 22, 20, 18]),
+             point=arms(RIGHT, RIGHTF, 0, -150, -40, .8), cast=20, swing=[-170, -172, -175, -175, -170], bow=4),
+        # the chain whipped clean in one turn, and up
+        pose(CROUCH, [2, 3, 5, 8, 11, 14], blade=[-60, -20, 20, 60, 80, 96], cast=[19, 40, 64, 64, 40, 20], bend=dict(Hips=360),
+             swing=[-170, -260, -360, -440, -500, -540], bow=[0, 6, 2, 0, -4, 0], whip=[0, 1, 1, 1, 1, 0]),
+        pose(CROUCH, [14, 15, 16, 17, 17, 17, 17, 17], blade=[98, 99, 100, 100, 100, 100, 100, 100], point=STAND, swing=-540, bend=dict(Hips=360)),
+        kind='slash', strikes=[5, 14, 22, 31, 51], cancel=74)
+
+
+CLIPS['FinisherChainExecution'] = finisher(CLIPS)
+
 # Clips of his own set with both hands free: the throw, the grab that misses, the roll.
-BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll']}
+# The other knockout finishers are drawn with empty hands, as the throw is: a sub-boss gets the punches where his set has no FinisherChainExecution.
+BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
+           'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
 
 CHARACTER = dict(BASE, id='KageYamigama', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-yamigama-render', dest='KageYamigama',
                  manifest='kage_yamigama_anims.json', dress=('characters.kage_yamigama_parts','Yamigama'),

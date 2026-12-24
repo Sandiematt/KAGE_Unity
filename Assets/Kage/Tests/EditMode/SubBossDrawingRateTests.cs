@@ -9,7 +9,8 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// A sub-boss is drawn 45 times a second in every clip, as the game plays it (the owner's rule, 2026-12-23). A clip's own rate is not enough: a move
+    /// A sub-boss is drawn 45 times a second in every clip, as the game plays it (the owner's rule, 2026-12-23), and since 2026-12-24 so is every foe of the
+    /// roads: their blows were stepped before. A clip's own rate is not enough: a move
     /// stretches its clip to its own frames (<see cref="SpriteClip.Exposure"/>), most of all in the recovery. So each move is played through
     /// at the slowest speed he has, and every exposure of its clip needs the drawings for the time it is on show. The renderer works out the same times
     /// from the moves in Tools/kage_combat/played.json, which <see cref="Write_WhatTheRendererReads"/> writes.
@@ -18,7 +19,12 @@ namespace Kage.Tests
     {
         public const float Rate = 45f;
         const string Played = "Tools/kage_combat/played.json";
-        static readonly string[] Ids = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
+        static readonly string[] SubBosses = { Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
+        static readonly string[] Road =
+        {
+            OrderIronclad.Id, OrderShieldbearer.Id, HollowHusk.Id, HollowShade.Id, HollowFlicker.Id, OrderFootman.Id, OrderRunner.Id, OrderChainthrower.Id,
+        };
+        static readonly string[] Ids = SubBosses.Concat(Road).ToArray();
 
         /// <summary>A sub-boss alone with Kage on an empty floor, without a clock of its own.</summary>
         sealed class Ring : System.IDisposable
@@ -70,9 +76,9 @@ namespace Kage.Tests
         /// <summary>Everything he can start, in any phase, with what follows from it.</summary>
         static List<MoveDef> Moves(Fighter him)
         {
-            var moves = him.moves.All.Concat(him.Character.abilities.Select(id => AbilityCatalog.Get(id).move)).Concat(him.Phases.Boss.phases.Select(p => p.enterMove))
-                .Where(m => m != null).ToList();
-            for (int phase = 0; phase < him.Phases.Count; phase++)
+            var moves = him.moves.All.Concat(him.Character.abilities.Select(him.AbilityMove))
+                .Concat(him.Phases == null ? new MoveDef[0] : him.Phases.Boss.phases.Select(p => p.enterMove)).Where(m => m != null).ToList();
+            for (int phase = 0; phase < (him.Phases?.Count ?? 0); phase++)
             {
                 him.Phases.JumpTo(phase);
                 moves.AddRange(moves.Select(m => m.variantFor?.Invoke(him)).Where(m => m != null).ToList());
@@ -86,6 +92,7 @@ namespace Kage.Tests
         /// <summary>How fast his moves play in the phase that plays them slowest.</summary>
         static float Slowest(Fighter him)
         {
+            if (him.Phases == null) return him.PlaybackRate;
             float speed = Enumerable.Range(0, him.Phases.Count).Min(i => { him.Phases.JumpTo(i); return him.PlaybackRate; });
             him.Phases.JumpTo(0);
             return speed;
@@ -153,7 +160,8 @@ namespace Kage.Tests
                 {
                     run = clip.drawings[i] == last ? run + 1f / rate : 1f / rate;
                     last = clip.drawings[i];
-                    still = Mathf.Max(still, run);
+                    // a guard that is up stays as it is until it comes down
+                    if (k < clip.frameCount - 1 || SpriteClips.Base(clip.id) != SpriteClips.Block) still = Mathf.Max(still, run);
                 }
             }
             return (clip.drawings.Length / all, slowest, at, still);
@@ -167,7 +175,12 @@ namespace Kage.Tests
             var stays = Stays(ring);
             foreach (var clip in ring.him.Sprites.Set.Clips.Values)
             {
-                stays.TryGetValue(clip.id, out var stay);
+                // an attack no move of his plays is never on show: the Shade keeps some of the katana family's
+                if (!stays.TryGetValue(clip.id, out var stay) && SpriteClips.IsAttack(clip.id))
+                {
+                    lines.Add($"{clip.id,-28} is never played");
+                    continue;
+                }
                 var (whole, slowest, at, still) = Measure(clip, stay);
                 lines.Add(string.Format(CultureInfo.InvariantCulture, "{0,-28} {1,5:0.0} drawings a second as played, at least {2,5:0.0} (exposure {3} of {4}), one picture up to {5:0.000} s, {6} pictures",
                     clip.id, whole, slowest, at, clip.frameCount, still, clip.images.Length));
@@ -201,7 +214,7 @@ namespace Kage.Tests
         /// Before a fight he stands on the "Prepare for battle" screen and shows nothing but his idle. It used to run a slow source through in half a
         /// second, so his weapon swung 15 cm twice a second. He breathes: slowly, a few centimetres, his feet where they are.
         /// </summary>
-        [TestCaseSource(nameof(Ids))]
+        [TestCaseSource(nameof(SubBosses))]
         public void HisIdle_OnlyBreathes(string id)
         {
             using var ring = new Ring(id);
@@ -224,11 +237,17 @@ namespace Kage.Tests
             }
         }
 
-        [Test, Explicit("Writes Tools/kage_combat/played.json, which render.py reads. Run it after a move's frames or a sub-boss's speed changed.")]
+        /// <summary>What played.json holds for the sets this fixture doesn't write: Kage's.</summary>
+        static IEnumerable<string> OthersIn(string json, ICollection<string> written) =>
+            System.Text.RegularExpressions.Regex.Matches(json.Replace("\r\n", "\n"), "^ \"(\\w+)\": \\{.*?^ \\}", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.Singleline)
+                .Where(m => !written.Contains(m.Groups[1].Value)).Select(m => m.Value);
+
+        [Test, Explicit("Writes Tools/kage_combat/played.json, which render.py reads. Run it after a move's frames or a foe's speed changed.")]
         public void Write_WhatTheRendererReads()
         {
             static string F(float x) => x.ToString("0.#####", CultureInfo.InvariantCulture);
             var sets = new List<string>();
+            var written = new HashSet<string>();
             foreach (string id in Ids)
             {
                 using var ring = new Ring(id);
@@ -239,8 +258,10 @@ namespace Kage.Tests
                 var moves = Moves(him).GroupBy(m => m == him.moves.roll ? "Roll" : m == him.moves.getUp || m == him.moves.getUpFront ? SpriteClips.GetUp : m.id)
                     .OrderBy(g => g.Key, System.StringComparer.Ordinal).Select(g => (id: g.Key, move: g.OrderByDescending(m => m.total).First()))
                     .Select(m => $"   \"{m.id}\": [{m.move.total}, [{string.Join(", ", m.move.hits.Select(h => $"[{h.from}, {h.to}]"))}]]");
+                written.Add(him.Sprites.Set.Library.id);
                 sets.Add($" \"{him.Sprites.Set.Library.id}\": {{\n  \"speed\": {F(speed)}, \"walk\": {F(walk)}, \"run\": {F(run)},\n  \"moves\": {{\n{string.Join(",\n", moves)}\n  }}\n }}");
             }
+            if (File.Exists(Played)) sets.AddRange(OthersIn(File.ReadAllText(Played), written));
             File.WriteAllText(Played, "{\n" + string.Join(",\n", sets) + "\n}\n");
         }
     }

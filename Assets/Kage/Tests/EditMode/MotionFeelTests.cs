@@ -355,7 +355,8 @@ namespace Kage.Tests
             var walk = t.Footstep(false, false);
             var run = t.Footstep(true, false);
             var heavy = t.Footstep(true, true);
-            Assert.AreEqual("move_land_light", walk.key);
+            Assert.AreEqual("move_walk_step", walk.key);
+            Assert.AreEqual("move_run_step", run.key);
             Assert.AreEqual("move_heavy_step", heavy.key);
             Assert.IsTrue(walk.volume > 0 && walk.volume < run.volume && run.volume < heavy.volume);
             Assert.IsTrue(walk.dust > 0 && walk.dust < run.dust && run.dust < heavy.dust);

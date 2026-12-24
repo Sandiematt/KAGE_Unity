@@ -83,7 +83,7 @@ namespace Kage.Tests
                     if (owners.TryGetValue(clip.id, out string other)) Assert.AreEqual(other, id, clip.id + " shows two abilities");
                     owners[clip.id] = id;
                 }
-            Assert.AreEqual(15, owners.Count, "eleven with his bare hands, four with the cleaver");
+            Assert.AreEqual(17, owners.Count, "twelve with his bare hands, five with the cleaver: a shove in each (PushAway)");
         }
 
         [Test]
@@ -103,11 +103,12 @@ namespace Kage.Tests
             Assert.Less(hung.y, 0f, "it hangs from its grip");
             bool Armed(SpriteClip c) => SpriteClips.Stance(c.id) == Garan.CleaverStance || c.id == "garan.storm" || c.id.StartsWith("cleaver.") && !c.id.EndsWith("ick") ||
                 GaranAbilities.Stormbroken.Contains(c.id) || c.id == "garan.faultFist";
-            Assert.AreEqual(10 + 6 + 5, clips.Count(Armed), "his stance, his cuts, and the four abilities with the fist in the ground");
+            Assert.AreEqual(11 + 6 + 6, clips.Count(Armed), "his stance (with the knockout collapse), his cuts, the four abilities with the fist in the ground, and the pommel");
             foreach (var clip in clips)
                 foreach (var e in clip.frames)
                     Assert.Greater(Cleaver(e).magnitude, .1f, clip.id + " has lost it");
-            // fists, feet, steps and falls: its grip stays at his shoulder, however he bends, and behind him unless he turns his back
+            // fists, feet, steps and falls: its grip stays at his shoulder, however he bends, and behind him unless he turns his back. Thrown
+            // up, or dropped onto his back by Kage's finisher, it rolls under him
             foreach (var clip in clips.Where(c => !Armed(c) && c.id != GaranMoves.draw.id))
             {
                 Assert.AreEqual("sheathed", clip.weapon, clip.id);
@@ -115,7 +116,7 @@ namespace Kage.Tests
                 {
                     Assert.Less(Vector2.Distance(new Vector2(e.Blade_Hilt[0], e.Blade_Hilt[1]), new Vector2(e.pivot[0], e.pivot[1])), .25f, clip.id + " lets go of it");
                     float middle = (e.Blade_Hilt[0] + e.Blade_Tip[0]) / 2 - e.pivot[0];
-                    Assert.Less(middle, SpriteClips.IsAttack(clip.id) || clip.id == SpriteBridge.Launched ? .2f : 0f, clip.id + " has it before him");
+                    Assert.Less(middle, SpriteClips.IsAttack(clip.id) || clip.id == SpriteBridge.Launched || clip.id == SpriteClips.KnockOutLoser ? .2f : 0f, clip.id + " has it before him");
                 }
             }
             // once drawn it is never on his back again, and a cut ends as he stands

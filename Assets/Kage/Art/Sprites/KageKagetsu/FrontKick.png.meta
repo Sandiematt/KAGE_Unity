@@ -1,0 +1,661 @@
+fileFormatVersion: 2
+guid: b65cbe60e19626544bff59c0e8beb8b7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FrontKick_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 480
+        width: 440
+        height: 484
+      alignment: 9
+      pivot: {x: 0.6409091, y: 0.0107438015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8397d011a981bc0428af23b0b75fbddc
+      internalID: 1106480259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_01
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 488
+        width: 424
+        height: 476
+      alignment: 9
+      pivot: {x: 0.7004717, y: 0.00882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca595e5889ef34468fff0a25e0ea5ed
+      internalID: 1062138763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_02
+      rect:
+        serializedVersion: 2
+        x: 4144
+        y: 12
+        width: 460
+        height: 464
+      alignment: 9
+      pivot: {x: 0.6695652, y: 0.0068965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c36038f4622a8ec4db23df39e3c2ac5b
+      internalID: -2104752467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_03
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 12
+        width: 476
+        height: 464
+      alignment: 9
+      pivot: {x: 0.6407563, y: 0.0068965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12bc6c7b6ba224e4b89ced7755ed40a1
+      internalID: 323001233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_04
+      rect:
+        serializedVersion: 2
+        x: 4924
+        y: 492
+        width: 532
+        height: 472
+      alignment: 9
+      pivot: {x: 0.55451125, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1e4f06880ece146a1ad5b497633f57
+      internalID: 135310516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_05
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 484
+        width: 540
+        height: 480
+      alignment: 9
+      pivot: {x: 0.53518516, y: 0.012916666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4fd66794af30e74e8555f62957b9158
+      internalID: 47894196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_06
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 488
+        width: 560
+        height: 476
+      alignment: 9
+      pivot: {x: 0.5410714, y: 0.01092437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6abce513a9ecb6b4ca69846361d8c6e2
+      internalID: -308848322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_07
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 568
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5422535, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e096266f82d90954dbb4668522defed7
+      internalID: -943907363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_08
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 4
+        width: 564
+        height: 472
+      alignment: 9
+      pivot: {x: 0.54432625, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06a2d2299bb44164d94606a8f2552687
+      internalID: 118100887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_09
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 4
+        width: 564
+        height: 472
+      alignment: 9
+      pivot: {x: 0.54432625, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c557fce937ed85f40b61b5298dd1cad4
+      internalID: -1823542177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_10
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 4
+        width: 564
+        height: 472
+      alignment: 9
+      pivot: {x: 0.54432625, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65a51fa585948d14ba8c1899b91b3bf2
+      internalID: 438079418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_11
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 488
+        width: 560
+        height: 476
+      alignment: 9
+      pivot: {x: 0.54642856, y: 0.01302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5ce4032e9db3904487e94fd08a5d85e
+      internalID: 1554556531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_12
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 4
+        width: 552
+        height: 472
+      alignment: 9
+      pivot: {x: 0.54891306, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bc5da5347b5eaa429c0a20818090f33
+      internalID: 943276261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_13
+      rect:
+        serializedVersion: 2
+        x: 2548
+        y: 488
+        width: 540
+        height: 476
+      alignment: 9
+      pivot: {x: 0.5537037, y: 0.01302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5411f0097eb047948a7e92e7249925d1
+      internalID: 715119628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_14
+      rect:
+        serializedVersion: 2
+        x: 3092
+        y: 488
+        width: 504
+        height: 476
+      alignment: 9
+      pivot: {x: 0.57738096, y: 0.01302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad1e62a76268a464dbe531934b46aad5
+      internalID: 782659953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_15
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 488
+        width: 452
+        height: 476
+      alignment: 9
+      pivot: {x: 0.6238938, y: 0.01302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f08747e7036a5894fbe0f4430fa2281e
+      internalID: 939382328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_16
+      rect:
+        serializedVersion: 2
+        x: 4056
+        y: 488
+        width: 420
+        height: 476
+      alignment: 9
+      pivot: {x: 0.6690476, y: 0.01302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6589cf7d6301c14b9951bf8aa058278
+      internalID: 647612455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_17
+      rect:
+        serializedVersion: 2
+        x: 2836
+        y: 4
+        width: 420
+        height: 472
+      alignment: 9
+      pivot: {x: 0.6761905, y: 0.011016949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72aae20f01ecaad459af0f9ea5c4e10b
+      internalID: -21181336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_18
+      rect:
+        serializedVersion: 2
+        x: 5088
+        y: 12
+        width: 436
+        height: 464
+      alignment: 9
+      pivot: {x: 0.646789, y: 0.0068965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8acd3a072ce53c9488ea0748c6bb2762
+      internalID: 1383881646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_19
+      rect:
+        serializedVersion: 2
+        x: 5528
+        y: 12
+        width: 436
+        height: 464
+      alignment: 9
+      pivot: {x: 0.6261468, y: 0.011206897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7f997f4c2f03804db954672f5dda470
+      internalID: -1306439735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_20
+      rect:
+        serializedVersion: 2
+        x: 3708
+        y: 8
+        width: 432
+        height: 468
+      alignment: 9
+      pivot: {x: 0.625, y: 0.008974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ecb18e79d1d30b4bbdc1c51da974656
+      internalID: 2120561086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_21
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 488
+        width: 440
+        height: 476
+      alignment: 9
+      pivot: {x: 0.6159091, y: 0.01302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d72bc4211be6c34e82aedf3ce74e8db
+      internalID: -110806837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontKick_22
+      rect:
+        serializedVersion: 2
+        x: 3260
+        y: 4
+        width: 444
+        height: 472
+      alignment: 9
+      pivot: {x: 0.6148649, y: 0.006779661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb286f9f766980546b9aa04e15a30ce7
+      internalID: 1397694318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: df28a3209acaf6742a18aba7280f72d6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FrontKick_00: 1106480259
+      FrontKick_01: 1062138763
+      FrontKick_02: -2104752467
+      FrontKick_03: 323001233
+      FrontKick_04: 135310516
+      FrontKick_05: 47894196
+      FrontKick_06: -308848322
+      FrontKick_07: -943907363
+      FrontKick_08: 118100887
+      FrontKick_09: -1823542177
+      FrontKick_10: 438079418
+      FrontKick_11: 1554556531
+      FrontKick_12: 943276261
+      FrontKick_13: 715119628
+      FrontKick_14: 782659953
+      FrontKick_15: 939382328
+      FrontKick_16: 647612455
+      FrontKick_17: -21181336
+      FrontKick_18: 1383881646
+      FrontKick_19: -1306439735
+      FrontKick_20: 2120561086
+      FrontKick_21: -110806837
+      FrontKick_22: 1397694318
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

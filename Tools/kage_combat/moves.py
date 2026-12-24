@@ -14,6 +14,7 @@ Clip fields:
   head     level keeps the eyes on the opponent, free follows the source
   lifts    [(source frame, mm)] raise the chin where a shoulder hides the eye
   limb     (bone, fraction) or a list of them for unarmed contact points
+  limbs    one of limb per exposure, for a clip whose blows land with different ones. 'foot' or 'knee': the one further forward
   blend    exposures that blend straight to the next pose instead of playing the source between them
   stand    front and back: how far each ankle is planted from the hips, mm. reach: 1 is a straight leg. flat: both
            soles level on the deck, toes forward
@@ -39,7 +40,11 @@ Clip fields:
            The frames start at the lowest and are written in full, there and back
   stance   the stance an attack is made in, for a character with stance clips such as Idle@storm: it settles into that idle
   settle   ease into the Idle stance over the last exposure. Attacks do unless it is False
+  enter    ease out of the Idle stance over the first exposure. Attacks of a character with enter=True do unless it is False
+  canvas   a wider picture for this clip alone, in cells, as the character's own
   yaw      degrees to turn the source about the vertical. One value, or one per exposure for a turn
+  centre   True measures the hips from where they stand on the first exposure, so yaw turns him about himself. For a take
+           recorded away from the origin (the Rokoko finishers). 'still' keeps the hips over one spot all through
 """
 from moves_body import CLIPS as BODY
 from moves_sword import CLIPS as SWORD

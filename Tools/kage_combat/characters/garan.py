@@ -101,7 +101,7 @@ CLIPS = {
     'Death': dict(source=FALLEN, frames=[1,8,15,15,38,50,50,84,92,97,103,103], head='free', dies=100, ground=['foot']*4+['body']*8,
                   bend=dict(Neck=[0,0,0,0,0,0,0,-6,-22,-38,-44,-44],RightUpLeg=[0]*8+PRONE,LeftUpLeg=[0]*8+PRONE,RightLeg=[0]*8+FLAT,LeftLeg=[0]*8+[0,-6,-14,-14])),
     # A stride low under the blow, his shoulder first and his arms in front of his face.
-    'Roll': dict(source='Pro Magic Pack/Crouch Walk Forward', frames=[1,6,11,16,21,26], cancel=5, settle=True, bend=dict(Spine=[10,24,30,30,22,8]),
+    'Roll': dict(source='Pro Magic Pack/Crouch Walk Forward', frames=[1,6,11,16,21,26], cancel=5, enter=True, settle=True, bend=dict(Spine=[10,24,30,30,22,8]),
                  point=dict(RightArm=(-24,.9),RightForeArm=(40,.95),LeftArm=(-14,.9),LeftForeArm=(52,.95))),
     # Lifted off his feet doubled over the blow. It ends on the pose Death holds as he pitches forward (95).
     'Launched': dict(source=[(0,GUT,6),(5,GUT,14),(12,GUT,18),(22,FALLEN,95)], frames=[0,4,8,13,18,22], head='free', ground='body', stance_yaw=[46,40,32,22,14,8],
@@ -123,7 +123,7 @@ CLIPS = {
     # Coiled, then horns first behind both forearms. The bull rush lasts as long as the move's one long hit.
     'garan.charge': clip(CHARGE, source=[(0,CROSS,14),(3,CROSS,22),(6,RUN,1),(30,RUN,25)], kind='palm', strikes=list(range(9,45,2)), cancel=45, settle=False,
                          limb=('RightForeArm',.9), point=dict(RightArm=(-22,.9),RightForeArm=(24,.95),LeftArm=(-16,.9),LeftForeArm=(36,.95)), bend=dict(Spine={0:6,3:10,6:22,8:32,29:32})),
-    'garan.chargeStop': clip([32,32,32,40,40,40,50,50,60], source=HOOK, kind='palm', strikes=[1], cancel=4, limb=('RightArm',.5), bend=dict(Spine={32:16,50:8,60:0})),
+    'garan.chargeStop': clip([32,32,32,40,40,40,50,50,60], enter=False, source=HOOK, kind='palm', strikes=[1], cancel=4, limb=('RightArm',.5), bend=dict(Spine={32:16,50:8,60:0})),
     # Takes hold, heaves him overhead, turns round with him and slams him down behind.
     'garan.clinch': clip([2,5,7,7,7,7,10.5,16,18,20,23,25,28,28,34,42,50], moves=['throw'],
                          source=[(0,REACH,4),(7,REACH,15),(9,REACH,16),(16,CAST,31),(20,CAST,50),(25,CAST,72),(28,CAST,78),(40,CAST,122),(50,CAST,140)],
@@ -166,6 +166,11 @@ CLIPS = {
                          stance_yaw={0:46,6:50,10:10,17:21,22:44,25:66,27:72,36:64,48:48}, chest_yaw={0:50,6:70,10:-25,17:-5,22:44,25:70,27:76,36:66,48:42},
                          bend=dict(Spine={0:4,6:24,10:14,17:6,19:12,22:15,25:2,31:0},LeftArm={19:0,22:-25,25:0},LeftForeArm={19:0,22:30,25:0})),
 
+    # Kage is under his guard: he sinks with his arm folded across him, holds it, and drives elbow and shoulder through him off his back leg.
+    'garan.shoulder': clip([0,4,8,8,8,16,20,20,28,36,46], source=[(0,CROSS,12),(8,CROSS,22),(16,'Polearm/Bayonet Stab',33),(20,'Polearm/Bayonet Stab',37),(34,'Polearm/Bayonet Stab',50),(46,CROSS,10)], kind='palm', strikes=[5], cancel=9, limb=('RightArm',1.),
+                           stance_yaw={0:46,8:34,16:16,20:14,34:40,46:48}, chest_yaw={0:50,8:66,16:4,20:0,34:36,46:50}, bend=dict(Spine={0:6,8:-6,16:20,20:24,34:12,46:6}),
+                           point=dict(RightArm=({0:-104,8:-124,16:-6,20:-4,34:-70,46:-104},{0:.8,8:.95,16:.98,20:.98,34:.7,46:.9}),RightForeArm=({0:-52,8:44,16:164,20:166,34:30,46:-52},{0:.8,8:.95,16:.98,20:.98,34:.7,46:.9}),
+                                      LeftArm=({0:-72,8:-60,16:-120,20:-124,34:-90,46:-72},{0:.7,8:.8,16:.85,20:.85,34:.6,46:.8}),LeftForeArm=({0:-12,8:30,16:-60,20:-62,34:-20,46:-12},{0:.7,8:.8,16:.85,20:.85,34:.6,46:.8}))),
     'cleaver.kick': clip([13,17,17,20,22,22,28,36,45], moves=['garan.gateKick'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8)),
     'cleaver.lowKick': clip([13,17,17,20,22,22,28,36,45], moves=['garan.shin'], source=KICK, kind='kick', strikes=[3], cancel=6, limb=('RightFoot',.8), bend=dict(RightUpLeg={16:0,20:36,22:36,36:0})),
 
@@ -174,6 +179,10 @@ CLIPS = {
                        kind='none', strikes=[11], cancel=18, stance='storm', settle=True, blade={1:244,32:244,36:190,40:120,44:64,51:24,63:58,75:62,95:36}, carry=['back']*6+['hand']*15,
                        hands=['right']*11+['both']*10, bend=dict(Spine={1:4,51:14,57:10,66:-10,78:-8,95:5})),
 }
+# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and he drops onto his back. The boxers'
+# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                          ground=['foot']*7+['body']*7, blend=[10])
 
 # ---- with the cleaver in his hands ----------------------------------------------------------------------------------
 CLIPS.update({
@@ -191,6 +200,8 @@ CLIPS.update({
     'Launched@storm': armed(CLIPS['Launched'], blade=[30,44,52,40,14,0], hands='right'),
     'GetUp@storm': armed(CLIPS['GetUp'], blade=[2,0,-4,-8,-10,10,28,36], hands=['right']*5+['both']*3),
     'Kneel@storm': armed(CLIPS['Kneel'], blade=[30,14,2,0], hands='right'),
+    # Flung over his head as he goes down on his back.
+    'KnockOutLoser@storm': armed(CLIPS['KnockOutLoser'], blade=[34,44,50,40,30,20,14,20,40,80,130,160,172,176], hands='right'),
 })
 CUTS = {
     # A step, and down across him.
@@ -206,6 +217,10 @@ CUTS = {
     'cleaver.slam': clip([3,8,11,11,11,17,20,22,23,23,23,29,33,41,51], moves=['garan.rend'], source=[(0,ARMED,1),(8,CLEAVE,41),(33,CLEAVE,66),(51,ARMED,1)],
                          kind='slash', strikes=[6], cancel=10, blade={0:36,8:212,11:212,17:250,20:375,22:410,23:440,26:470,29:480,33:460,41:416,51:396}, roll={0:0,8:180,29:180,41:0},
                          chest_yaw={0:43,8:-100,11:-100,17:-60,20:0,22:4,23:6,29:92,33:100,41:60,51:43}),
+    # The same answer with the iron in his hands: drawn back over his shoulder, and the pommel rammed into Kage's chest.
+    'garan.pommel': clip([0,4,8,8,8,16,20,20,28,36,46], source=[(0,ARMED,1),(8,'Polearm/Bayonet Stab',19),(16,'Polearm/Bayonet Stab',33),(20,'Polearm/Bayonet Stab',37),(34,'Polearm/Bayonet Stab',50),(46,ARMED,1)],
+                         kind='palm', strikes=[5], cancel=9, limb=('RightHand',.8), blade={0:36,4:110,8:166,16:186,20:188,28:150,36:80,46:36}, chest_yaw={0:43,8:56,16:10,20:6,34:30,46:43}, bend=dict(Spine={0:5,8:-4,16:16,20:20,34:10,46:5}),
+                         point=dict(RightArm=({0:-80,8:-150,16:-12,20:-8,34:-60,46:-80},{0:0,8:.9,16:.95,20:.95,34:.4,46:0}),RightForeArm=({0:0,8:60,16:-2,20:0,34:0,46:0},{0:0,8:.9,16:.95,20:.95,34:.4,46:0}))),
     'cleaver.lowHack': clip([2,6,8,8,12,15,22,30,40], moves=['garan.hamstring'], source=[(0,ARMED,1),(6,LOW,10),(18,LOW,22),(40,ARMED,1)], kind='low', strikes=[4], cancel=6,
                             blade={0:36,6:-25,8:-32,12:-9,15:-5,22:4,30:26,40:36}, weapon_yaw={0:0,6:180,8:180,12:0,40:0}, chest_yaw={0:43,6:12,8:-9,12:0,15:5,22:20,40:43}),
     # The same level cut, carried round and up over his horns, and down on the deck.

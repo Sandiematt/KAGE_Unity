@@ -1,4 +1,5 @@
 """Order dagger courier. The right weapon exports Blade, the left exports Off."""
+from characters import breath
 from characters.order_uniform import uniform
 from moves_body import BACKWARD, CROUCH, CLIPS as BODY
 from moves_sword import CLIPS as SWORD
@@ -13,11 +14,11 @@ HORIZONTAL = SWORD['LightCut1']['source']
 TRAIL = dict(LeftArm=(-135,.92),LeftForeArm=(-138,.94))
 
 CLIPS = {
-    'Idle': dict(BODY['Idle'],frames=[1,1,13,13,101,101],blend=[3,5],
+    'Idle': dict(BODY['Idle'],frames=breath(1,13,24),pendulum=True,blend=[],
                  stand=dict(front=27,back=26,reach=.92,flat=True),bend=dict(Spine=9),
                  point=dict(RightArm=(-145,.97),RightForeArm=(-104,.96),
                             LeftArm=(-61,.94),LeftForeArm=(-10,.94)),
-                 blade=[164,164,168,168,165,165],off_blade=[28,28,31,31,29,29]),
+                 blade=[164]*24,off_blade=[28]*24),
     'Walk': dict(BODY['Walk'],frames=[1,5,9,13,17,21,25,29],fps=15,
                  blade=[168,165,162,165,168,171,174,171],off_blade=[17,19,22,19,17,15,13,15],
                  point=dict(RightArm=(-127,.8),RightForeArm=(-104,.85),
@@ -26,10 +27,10 @@ CLIPS = {
                 point=dict(RightArm=(-152,.9),RightForeArm=(-170,.95),
                            LeftArm=(-125,.9),LeftForeArm=(-142,.96)),
                 blade=[176,179,183,176,179,183],off_blade=[212,210,206,212,210,206]),
-    'Block': dict(BODY['Block'],moves=['runner.guard'],frames=[1,7,14,21,21],loop=False,fps=15,
-                  point=dict(RightArm=(-62,.93),RightForeArm=(16,.97),
+    'Block': dict(BODY['Block'],moves=['runner.guard'],frames=[1,6,11,16,21],loop=False,fps=15,enter=True,
+                  point=dict(RightArm=([-118,-94,-76,-66,-62],.93),RightForeArm=([-60,-26,-2,12,16],.97),   # the rear blade comes over his shoulder
                              LeftArm=(-33,.93),LeftForeArm=(4,.96)),
-                  blade=[12,24,43,48,48],off_blade=[50,78,112,124,124]),
+                  blade=[135,105,78,58,48],off_blade=[50,73,97,114,124]),
     'HitRecoil': dict(BODY['HitRecoil'],blade=[164,156,149,157,164,164],off_blade=[28,19,8,4,12,28]),
     'Crouch': dict(BODY['Crouch'],frames=[1,10,19,28,37,46],period=64,
                    point=dict(RightArm=(-142,.9),RightForeArm=(-122,.9),
@@ -104,7 +105,6 @@ CLIPS = {
 CHARACTER = dict(
     id='OrderRunner',game='order_runner',size=1.07*.97,clips=CLIPS,
     out='runner-render',dest='Roster/OrderRunner',manifest='order_runner_anims.json',
-    smooth=('Idle','Walk','Run','Death','Launched','GetUp','Crouch','Jump','Parry','BackStep','Roll'),
     dress=('characters.order_runner_parts','RunnerCostume'),
     head=dict(face='veil',offset=(0,-1,-.7)),portrait=(.053,-.004,.004),
     weapon=DAGGER,offhand=DAGGER,**uniform(coat=13,shoulders=False,rows=2,lace=8))

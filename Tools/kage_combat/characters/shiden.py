@@ -66,12 +66,12 @@ CLIPS = {
     # Upright, the spear carried steep in both hands.
     'Idle': dict(source=AXE+'idle', frames=breath(1,28), blade=[46]*32, loop=True, pendulum=True, calm=.22, fps=12, cancel=0,
                  weapon_yaw=-14, stand=dict(front=16, back=15, reach=.985), bend=dict(Spine=-11)),
-    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[50,51,52,52,50,51,52,51], loop=True, cancel=0, period=40, 
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[57,58,59,59,57,58,59,58], slide=-12, loop=True, cancel=0, period=40, 
                  weapon_yaw=-20, bend=dict(Spine=-10)),
     'Run': dict(source=RUN, frames=[1,4,7,10,13,16,19], blade=[116,118,120,118,116,118,120], loop=True, cancel=0, period=22, 
                 weapon_yaw=-8, bend=dict(Spine=4)),
     # He ducks under the blow with the spear trailing level behind him.
-    'Roll': dict(source=DUCK, frames=[1,6,11,16,21,26], blade=[150,172,176,176,170,110], hands='right', cancel=5, settle=True, bend=dict(Spine=[6,18,24,24,16,4])),
+    'Roll': dict(source=DUCK, frames=[1,6,11,16,21,26], blade=[150,172,176,176,170,110], hands='right', cancel=5, enter=True, settle=True, bend=dict(Spine=[6,18,24,24,16,4])),
     # Both feet leave the deck, and the point stays on Kage all the way back.
     'BackStep': dict(moves=['backflip'], source=DODGE, frames=[3,8,12,17,22,28,28,50], blade=[26,18,14,14,14,20,20,47], slide=[0,-6,-8,-8,-8,-4,-4,0], cancel=6, settle=True,
                      bend=dict(Spine=[0,-4,-6,-6,-2,4,4,-6])),
@@ -105,10 +105,10 @@ CLIPS = {
                                   point=dict(RightArm=({0:-150,3:-150,5:-120,8:-80,32:-80},{0:0,3:0,5:.5,8:.95,32:.95}),RightForeArm=({0:0,3:0,5:-20,8:-46,32:-46},{0:0,3:0,5:.5,8:.95,32:.95})),
                                   # low enough to jump: the point at his hip, and dipping
                                   bend=dict(Spine={0:0,3:8,5:14,8:22,32:22}), blade={0:40,3:3,5:0,8:-3,32:-3}, slide={0:-6,3:-24,5:0,8:32,32:32}),
-    'shiden.chargeStop': clip([8,12,12,22,22,36], source=[(0,RUN,10),(8,STAB,41),(28,STAB,50),(36,STAB,59)], kind='thrust', strikes=[1], cancel=4, weapon_yaw=-8,
+    'shiden.chargeStop': clip([8,12,12,22,22,36], enter=False, source=[(0,RUN,10),(8,STAB,41),(28,STAB,50),(36,STAB,59)], kind='thrust', strikes=[1], cancel=4, weapon_yaw=-8,
                               blade={8:0,12:4,20:16,28:36,36:49}, slide={8:26,12:20,20:8,28:0}),
     # The brace: down on his haunches, the butt behind him and the point at Kage's chest.
-    'shiden.brace': clip([4,4,7,7,7,7,7,7,7,7,7,7,20,30], source=[(0,AXE+'idle',1),(7,BRACED,8),(20,CROUCH,8),(30,CROUCH,18)], kind='none', strikes=[2], cancel=12, settle=True, weapon_yaw=-6,
+    'shiden.brace': clip([4,4,7,7,7,7,7,7,7,7,7,7,20,30], enter=True, source=[(0,AXE+'idle',1),(7,BRACED,8),(20,CROUCH,8),(30,CROUCH,18)], kind='none', strikes=[2], cancel=12, settle=True, weapon_yaw=-6,
                          stance_yaw=42, point=dict(RightArm=({0:0,4:-110,7:-126,20:-100,30:0},{0:0,4:.7,7:.95,20:.5,30:0}),RightForeArm=({0:0,4:-20,7:-10,20:-30,30:0},{0:0,4:.7,7:.95,20:.5,30:0})),
                          blade={0:50,4:24,7:6,20:40,30:49}, slide={0:0,7:-10,20:0}),
     # What sets it off: he comes up off his haunches along the shaft.
@@ -116,11 +116,11 @@ CLIPS = {
                                bend=dict(Spine={19:14,33:16,36:18,45:8,61:0}), point=dict(RightArm=({19:0,33:-52,36:-52,45:-60,61:0},{19:0,33:.9,36:.9,45:.4,61:0}),RightForeArm=({19:0,33:-8,36:-8,45:0,61:0},{19:0,33:.9,36:.9,45:.4,61:0})),
                                blade={19:0,33:-4,36:-4,45:16,53:40,61:49}, slide={19:-22,33:22,36:23,45:14,53:0}),
     # The counter-guard: tall and still, the shaft planted upright before him.
-    'shiden.holdTheLine': clip([6,6,10,10,10,10,10,18,26], source=[(0,AXE+'idle',1),(10,AXE+'block idle',10),(26,AXE+'idle',20)], kind='none', strikes=[1], cancel=7, settle=True,
+    'shiden.holdTheLine': clip([6,6,10,10,10,10,10,18,26], enter=True, source=[(0,AXE+'idle',1),(10,AXE+'block idle',10),(26,AXE+'idle',20)], kind='none', strikes=[1], cancel=7, settle=True,
                                weapon_yaw=-4, stand=dict(front=11, back=11, reach=.99), bend=dict(Spine={0:-11,10:-14,26:-11}),
                                point=dict(RightArm=({0:0,6:-70,10:-62,18:-70,26:0},{0:0,6:.8,10:.95,18:.5,26:0}),RightForeArm=({0:0,6:-20,10:-10,18:-10,26:0},{0:0,6:.8,10:.95,18:.5,26:0})),
                                blade={0:50,6:86,10:90,18:76,26:49}),
-    'shiden.holdTheLinePunish': clip([0,4,9,11,11,19,27], source=[(0,AXE+'block idle',10),(4,STRING2,12),(9,STRING2,17),(11,STRING2,18),(27,AXE+'idle',1)], kind='thrust', strikes=[2], cancel=5,
+    'shiden.holdTheLinePunish': clip([0,4,9,11,11,19,27], enter=False, source=[(0,AXE+'block idle',10),(4,STRING2,12),(9,STRING2,17),(11,STRING2,18),(27,AXE+'idle',1)], kind='thrust', strikes=[2], cancel=5,
                                      weapon_yaw=-8, chest_yaw={0:40,4:30,9:16,11:16,27:43},
                                      point=dict(RightArm=({4:0,9:-14,11:-14,18:0},{4:0,9:.9,11:.9,18:0}),RightForeArm=({4:0,9:-8,11:-8,18:0},{4:0,9:.9,11:.9,18:0})),
                                      blade={0:88,4:10,9:-6,11:-7,19:22,27:47}, slide={0:0,4:-16,9:20,11:20,19:4,27:0}),
@@ -133,8 +133,8 @@ CLIPS = {
                               blade={0:84,4:104,8:118,14:-14,16:-22,20:0,24:2,27:2,29:2,34:4,38:3,42:1,44:0,52:20,60:44,68:49},
                               slide={0:0,8:0,14:18,16:20,20:-8,24:-14,27:17,29:18,34:-10,38:-24,42:28,44:30,52:6,60:0}),
     # Low across the shins from behind his hip, and the point torn up out of the same turn.
-    'shiden.sojutsuSweep': clip([17,17,21,21,21,29,30,37,45,49,51,51,69,81], source=COMBO3, kind='low', strikes=[5,9], cancel=11,
-                                weapon_yaw={13:180,21:180,29:-8,81:-8}, bend=dict(Spine={13:0,21:14,29:22,33:10,45:4,49:-8}), blade={13:80,17:20,21:4,29:-10,30:-14,33:-30,45:10,49:58,51:66,57:70,69:62,81:49},
+    'shiden.sojutsuSweep': clip([13,17,21,21,21,29,30,37,45,49,51,51,69,81], source=COMBO3, kind='low', strikes=[5,9], cancel=11,
+                                weapon_yaw={13:-14,17:180,21:180,29:-8,81:-8}, bend=dict(Spine={13:0,21:14,29:22,33:10,45:4,49:-8}), blade={13:50,17:20,21:4,29:-10,30:-14,33:-30,45:10,49:58,51:66,57:70,69:62,81:49},
                                 slide={13:0,21:0,29:17,30:17,33:8,45:0,49:26,51:27,57:4,69:0}),
     # He calls the storm down the raised spear, and cuts it into the ground.
     'shiden.raijinLance': clip([5,5,11,11,11,11,11,17,20,20,20,28,36], source=[(1,ARC,1),(20,ARC,20),(36,AXE+'idle',1)], kind='slash', strikes=[7], cancel=11, weapon_yaw=-8,
@@ -151,9 +151,9 @@ CLIPS = {
     # The point dragged through the ankles and planted, then ripped up out of the floor.
     'shiden.stormFurrow': clip([0,8,8,8,14,16,16,16,16,22,25,25,25,46], moves=['shiden.reap'],
                                source=[(0,AXE+'melee attack 360 low',5),(8,AXE+'melee attack 360 low',13),(14,STRING3,23),(16,STRING3,25),(22,AXE+'melee attack backhand',33),(25,AXE+'melee attack backhand',36),(46,AXE+'melee attack backhand',76)],
-                               kind='low', strikes=[4], cancel=11, weapon_yaw={0:180,8:180,14:-8,46:-8}, chest_yaw={0:40,8:30,14:14,16:14,22:16,25:26,46:43},
+                               kind='low', strikes=[4], cancel=11, weapon_yaw={0:-14,8:180,14:-8,46:-8}, chest_yaw={0:40,8:30,14:14,16:14,22:16,25:26,46:43},
                                point=dict(RightArm=({8:0,14:-52,16:-56,22:-6,25:46},{8:0,14:.95,16:.95,22:.9,25:.9,34:0}),RightForeArm=({8:0,14:-18,16:-24,22:14,25:60},{8:0,14:.95,16:.95,22:.9,25:.9,34:0})),
-                               blade={0:70,4:12,8:-10,14:-8,16:-13,22:36,25:62,34:64,46:49}, slide={0:0,8:0,14:15,16:7,22:10,25:8,34:0}),
+                               blade={0:50,8:-10,14:-8,16:-13,22:36,25:62,34:64,46:49}, slide={0:0,8:0,14:15,16:7,22:10,25:8,34:0}),
     # A thrust at the chest, then the point drops to the knee and goes in again.
     'shiden.forkedBolt': clip([8,8,8,8,13,15,19,22,22,22,27,30,30,44,56], source=[(0,CUT,1),(30,CUT,30),(56,AXE+'idle',1)], kind='thrust', strikes=[4,10], cancel=13, weapon_yaw=-8, chest_yaw={1:43,8:46,13:24,15:24,19:30,22:34,27:18,30:18,56:43},
                               blade={1:20,5:4,8:3,13:1,15:0,19:-4,22:-8,27:-11,30:-12,44:18,56:47}, point=dict(RightArm=({8:0,13:-42,15:-42,19:-70,22:-100,27:-44,30:-46,44:0},{8:0,13:.95,15:.95,19:.6,22:.8,27:.95,30:.95,44:0}),RightForeArm=({8:0,13:-2,15:-2,19:-20,22:-14,27:-14,30:-16,44:0},{8:0,13:.95,15:.95,19:.6,22:.8,27:.95,30:.95,44:0})),
@@ -174,6 +174,10 @@ CLIPS = {
     'spear.vault': clip([27,31,31,35,35,49,69], moves=['shiden.rise'], source=AXE+'melee attack backhand', kind='slash', strikes=[3], cancel=5, weapon_yaw=-8,
                         blade={21:30,27:36,31:44,35:58,37:60,49:62,69:49}, slide={21:-6,31:-18,35:28,37:30,49:6,69:0}),
     'spear.kick': clip([19,19,23,25,31,39], moves=['shiden.boot'], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[2], cancel=4, limb=('RightFoot',.8), bend=dict(RightLeg={13:0,19:0,23:26,25:10,31:0}), blade={13:50,19:84,23:92,25:92,31:76,39:49}),
+    # Kage has slipped inside the point: he hauls the shaft upright behind his shoulder, his knee comes up into him, and the boot
+    # goes out through it.
+    'shiden.kneeCheck': clip([13,17,19,19,21,23,25,25,31,37,43], source=AXE+'melee attack kick ver. 2', kind='kick', strikes=[4], cancel=8, limb=('RightFoot',.8), weapon_yaw=-8, hands='right',
+                             blade={13:50,17:88,19:104,23:112,25:112,31:90,37:62,43:49}, bend=dict(Spine={13:0,19:-8,23:-14,25:-14,31:-6,43:0},RightUpLeg={13:0,17:20,19:34,23:14,25:12,31:0},RightLeg={13:0,17:-30,19:-40,23:16,25:18,31:0})),
     # ---- the acrobatics
     # He sinks with the point low, goes up with the spear over his crest, and smashes the whole length of it flat on the deck.
     # The game gives the height.
@@ -192,10 +196,15 @@ CLIPS = {
                               blade={0:46,9:4,12:0,21:0,25:2,27:0,36:-8,39:-8,55:-13,57:-14,66:0,78:34,88:46}, weapon_yaw={0:-14,9:168,12:190,15:214,21:256,25:345,27:364,36:530,39:545,55:712,88:706},
                               slide={0:0,12:-6,25:16,27:18,36:0,55:20,57:21,66:4,74:0}, head_yaw={0:2,9:87,12:130,15:182,21:257,25:347,27:358,31:362,88:362}),
     # Down out of the air behind the point.
-    'spear.airDive': clip([18,18,22,25,29,33], moves=['shiden.fall'], source=GREAT+'jump attack', kind='thrust', strikes=[3], cancel=5, ground='foot', weapon_yaw=-8,
+    'spear.airDive': clip([18,18,22,25,29,33], enter=False, moves=['shiden.fall'], source=GREAT+'jump attack', kind='thrust', strikes=[3], cancel=5, ground='foot', weapon_yaw=-8,
                           point=dict(RightArm=({18:60,22:70,25:-26,29:-30},{14:0,18:.4,22:.8,25:.95,33:.9}),RightForeArm=({18:60,22:20,25:-36,29:-38},{14:0,18:.4,22:.8,25:.95,33:.9})),
                           blade={14:60,18:20,22:-20,25:-36,29:-40,33:-40}, slide={14:0,22:-10,25:18,29:18}),
 }
+# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and he drops onto his back. The boxers'
+# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                          ground=['foot']*7+['body']*7, blend=[10], hands='right',
+                          blade=[47,52,56,50,40,30,24,20,24,40,90,140,168,174], heel_drop=[0]*10+[4,10,14,14])
 
 CHARACTER = dict(
     id='Shiden',

@@ -117,7 +117,7 @@ namespace Kage.CombatLab.Editor
                 if (clip.id is SpriteClips.Idle or SpriteClips.Walk or SpriteClips.Run or SpriteClips.Death)
                     Assert.GreaterOrEqual(clip.drawings.Length, clip.frameCount * 45 / clip.fps, clip.id);
                 else if (SpriteClips.IsAttack(clip.id))
-                    Assert.AreEqual(clip.frameCount, clip.drawings.Length, clip.id + " is stepped");
+                    Assert.Greater(clip.drawings.Length, clip.frameCount, clip.id + " is stepped: the foes' blows are drawn between their poses too since 2026-12-24");
         }
     }
 }

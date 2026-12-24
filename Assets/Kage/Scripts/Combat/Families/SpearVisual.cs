@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Kage
 {
+    /// <summary>One part of a weapon in its own axis frame, for a rig's Sword bone (<see cref="FighterRig.AddFamilyPart"/>) or a prop's own mesh.</summary>
+    public delegate void WeaponPart(string name, Vector2[] axisPts, Color color, PartRole role, int sub = 0, bool rim = false, float glow = 1f);
+
     /// <summary>
     /// Draws the spear family's weapon on the Sword bone in place of the part set's katana (SAN-78): a long shaft
     /// with the lead hand a little ahead of its middle, a butt spike, a head, and the look of the weapon: Mizuchi's
@@ -60,7 +63,21 @@ namespace Kage
                 NichirinVisual.Attach(rig);
                 return;
             }
-            var look = LookOf(weaponId, rig.def.name);
+            Draw(LookOf(weaponId, rig.def.name), (name, pts, color, role, sub, rim, glow) => rig.AddFamilyPart(name, pts, color, role, sub, rim, glow));
+        }
+
+        /// <summary>
+        /// The weapon <paramref name="weaponId"/> part by part, in its own axis frame (x along the shaft from the lead hand's grip): onto a
+        /// rig's Sword bone, or into a prop of its own, the spear Kage's finisher leaves planted in a foe (<see cref="FinisherProp"/>).
+        /// </summary>
+        public static void DrawFor(string weaponId, WeaponPart add)
+        {
+            if (weaponId == "nichirin") NichirinVisual.Draw(add);
+            else Draw(LookOf(weaponId), add);
+        }
+
+        static void Draw(Look look, WeaponPart add)
+        {
             float tip = 0.08f + SpearMoves.BladeLength;
             bool staff = look.head == Head.None;
             bool brush = look.head == Head.InkBrush;
@@ -68,30 +85,30 @@ namespace Kage
             float shaftEnd = staff ? tip : brush ? HeadStart - 0.03f : HeadStart + 0.04f;
 
             // the shaft / pen barrel, with a butt spike, capped staff ends, or a weighted calligraphy pen finial
-            rig.AddFamilyPart("Spear_Shaft", Rect(Butt, shaftEnd, shaftHalf), look.shaft, PartRole.Body, 0, true);
+            add("Spear_Shaft", Rect(Butt, shaftEnd, shaftHalf), look.shaft, PartRole.Body, 0, true);
             if (staff)
             {
-                rig.AddFamilyPart("Spear_CapButt", Rect(Butt - 0.02f, Butt + 0.07f, 0.021f), look.fitting, PartRole.Metal, 1);
-                rig.AddFamilyPart("Spear_CapTip", Rect(tip - 0.07f, tip + 0.02f, 0.021f), look.fitting, PartRole.Metal, 1);
+                add("Spear_CapButt", Rect(Butt - 0.02f, Butt + 0.07f, 0.021f), look.fitting, PartRole.Metal, 1);
+                add("Spear_CapTip", Rect(tip - 0.07f, tip + 0.02f, 0.021f), look.fitting, PartRole.Metal, 1);
             }
             else if (brush)
             {
                 // ornate calligrapher's end-cap and hanging cord loop at the back of the ink pen
-                rig.AddFamilyPart("Spear_PenButt", Rect(Butt - 0.035f, Butt + 0.055f, 0.023f), look.fitting, PartRole.Metal, 1, true);
-                rig.AddFamilyPart("Spear_PenButtGold", Rect(Butt + 0.04f, Butt + 0.058f, 0.025f), look.band, PartRole.Trim, 2);
-                rig.AddFamilyPart("Spear_PenLoop", new[]
+                add("Spear_PenButt", Rect(Butt - 0.035f, Butt + 0.055f, 0.023f), look.fitting, PartRole.Metal, 1, true);
+                add("Spear_PenButtGold", Rect(Butt + 0.04f, Butt + 0.058f, 0.025f), look.band, PartRole.Trim, 2);
+                add("Spear_PenLoop", new[]
                 {
                     new Vector2(Butt - 0.035f, -0.011f), new Vector2(Butt - 0.085f, -0.024f),
                     new Vector2(Butt - 0.098f, 0f), new Vector2(Butt - 0.085f, 0.024f), new Vector2(Butt - 0.035f, 0.011f),
                 }, look.band, PartRole.Trim, 1);
                 // a pale censor's paper tally wrapped below the ferrule with two black redaction bars
-                rig.AddFamilyPart("Spear_PenSlip", Rect(0.76f, 0.92f, 0.0205f), look.glow, PartRole.Trim, 1);
-                rig.AddFamilyPart("Spear_PenSlipBar0", Rect(0.79f, 0.825f, 0.021f), look.tassel, PartRole.Detail, 2);
-                rig.AddFamilyPart("Spear_PenSlipBar1", Rect(0.855f, 0.89f, 0.021f), look.tassel, PartRole.Detail, 2);
+                add("Spear_PenSlip", Rect(0.76f, 0.92f, 0.0205f), look.glow, PartRole.Trim, 1);
+                add("Spear_PenSlipBar0", Rect(0.79f, 0.825f, 0.021f), look.tassel, PartRole.Detail, 2);
+                add("Spear_PenSlipBar1", Rect(0.855f, 0.89f, 0.021f), look.tassel, PartRole.Detail, 2);
             }
             else
             {
-                rig.AddFamilyPart("Spear_Butt", new[] { new Vector2(Butt, -0.017f), new Vector2(Butt - 0.07f, 0f), new Vector2(Butt, 0.017f) }, look.fitting, PartRole.Metal, 1);
+                add("Spear_Butt", new[] { new Vector2(Butt, -0.017f), new Vector2(Butt - 0.07f, 0f), new Vector2(Butt, 0.017f) }, look.fitting, PartRole.Metal, 1);
             }
 
             // bands (with a thin lit stripe) up the shaft
@@ -100,16 +117,16 @@ namespace Kage
                 if (brush && x > 0.7f) continue;     // the censor slip sits at 0.76..0.92
                 float top = staff && x > tip - 0.2f ? tip - 0.2f : x;
                 float bh = brush ? 0.022f : staff ? 0.021f : 0.019f;
-                rig.AddFamilyPart("Spear_Band", Rect(top - 0.012f, top + 0.012f, bh), look.band, PartRole.TrimDeep, 1);
-                rig.AddFamilyPart("Spear_BandLit", Rect(top - 0.004f, top + 0.004f, bh), look.glow, PartRole.Trim, 1, false, 1.5f);
+                add("Spear_Band", Rect(top - 0.012f, top + 0.012f, bh), look.band, PartRole.TrimDeep, 1);
+                add("Spear_BandLit", Rect(top - 0.004f, top + 0.004f, bh), look.glow, PartRole.Trim, 1, false, 1.5f);
             }
 
-            if (brush) AddInkBrush(rig, look, tip);
-            else if (look.head != Head.None) AddHead(rig, look, tip);
+            if (brush) AddInkBrush(add, look, tip);
+            else if (look.head != Head.None) AddHead(add, look, tip);
 
             // the tassel under the head, trailing back along the shaft
             float tx = look.head == Head.None ? tip - 0.1f : brush ? HeadStart - 0.07f : HeadStart - 0.02f;
-            rig.AddFamilyPart("Spear_Tassel", new[]
+            add("Spear_Tassel", new[]
             {
                 new Vector2(tx, -0.012f), new Vector2(tx - 0.2f, -0.05f), new Vector2(tx - 0.26f, -0.06f), new Vector2(tx - 0.2f, -0.02f), new Vector2(tx, 0.0f),
             }, look.tassel, PartRole.Trim, 2);
@@ -119,23 +136,23 @@ namespace Kage
         /// Kuroe's giant calligraphy ink brush-pen (Ichimonji-style fude + fountain nib collar): a stepped iron-and-gold ferrule
         /// with a nib breather slit, holding a lush tapered brush head soaked in deep sumi ink that comes to a razor point at <paramref name="tip"/>.
         /// </summary>
-        static void AddInkBrush(FighterRig rig, Look look, float tip)
+        static void AddInkBrush(WeaponPart add, Look look, float tip)
         {
             float c0 = HeadStart - 0.06f, c1 = HeadStart + 0.06f;
             // stepped ferrule (kubi) + gold collar rings + fountain pen nib slit
-            rig.AddFamilyPart("Spear_PenFerrule", new[]
+            add("Spear_PenFerrule", new[]
             {
                 new Vector2(c0, -0.023f), new Vector2(c1, -0.034f), new Vector2(c1, 0.034f), new Vector2(c0, 0.023f),
             }, look.fitting, PartRole.Metal, 2, true);
-            rig.AddFamilyPart("Spear_PenCollarRear", Rect(c0 - 0.01f, c0 + 0.016f, 0.026f), look.band, PartRole.Metal, 3);
-            rig.AddFamilyPart("Spear_PenCollarFront", Rect(c1 - 0.02f, c1 + 0.008f, 0.036f), look.band, PartRole.Metal, 3);
+            add("Spear_PenCollarRear", Rect(c0 - 0.01f, c0 + 0.016f, 0.026f), look.band, PartRole.Metal, 3);
+            add("Spear_PenCollarFront", Rect(c1 - 0.02f, c1 + 0.008f, 0.036f), look.band, PartRole.Metal, 3);
             // golden fountain-pen nib shoulders embracing the base of the brush bristles, split by an ink channel
             float n1 = c1 + 0.095f;
-            rig.AddFamilyPart("Spear_PenNib", new[]
+            add("Spear_PenNib", new[]
             {
                 new Vector2(c1, -0.031f), new Vector2(n1, -0.018f), new Vector2(n1 + 0.03f, 0f), new Vector2(n1, 0.018f), new Vector2(c1, 0.031f),
             }, look.band, PartRole.Metal, 3);
-            rig.AddFamilyPart("Spear_PenSlit", Rect(c1 + 0.005f, n1 + 0.02f, 0.0035f), look.tassel, PartRole.Detail, 4);
+            add("Spear_PenSlit", Rect(c1 + 0.005f, n1 + 0.02f, 0.0035f), look.tassel, PartRole.Detail, 4);
 
             // lush calligraphy brush head (hosaki): swells into a full belly, then tapers to a sharp inked writing point at tip
             static float BrushHalfWidth(float u)
@@ -159,7 +176,7 @@ namespace Kage
             }
             var poly = new List<Vector2>(spine);
             for (int i = edge.Count - 2; i >= 0; i--) poly.Add(edge[i]);
-            rig.AddFamilyPart("Spear_Blade", poly.ToArray(), KMath.Hex("#1A1720"), PartRole.Body, 0, true);
+            add("Spear_Blade", poly.ToArray(), KMath.Hex("#1A1720"), PartRole.Body, 0, true);
 
             // deep void-black sumi ink saturating the front four-fifths of the brush
             var inkPoly = new List<Vector2>();
@@ -179,7 +196,7 @@ namespace Kage
                 float cy = 0.024f * u * u;
                 inkPoly.Add(new Vector2(x, cy + w));
             }
-            rig.AddFamilyPart("Spear_BrushInk", inkPoly.ToArray(), KMath.Hex("#050507"), PartRole.Detail, 1);
+            add("Spear_BrushInk", inkPoly.ToArray(), KMath.Hex("#050507"), PartRole.Detail, 1);
 
             // Split locks of pale goat hair disappear into the saturated tip at different lengths.
             for (int strand = 0; strand < 5; strand++)
@@ -191,7 +208,7 @@ namespace Kage
                     0.024f * u * u + BrushHalfWidth(u) * (offset + 0.09f * Mathf.Sin(u * 5f) + width));
                 for (int i = 0; i <= 10; i++) lockShape.Add(Bristle(end * i / 10f, 0.052f * (1f - i / 10f)));
                 for (int i = 9; i >= 0; i--) lockShape.Add(Bristle(end * i / 10f, -0.052f * (1f - i / 10f)));
-                rig.AddFamilyPart("Spear_Bristle", lockShape.ToArray(), KMath.Hex("#B3A493"), PartRole.Detail, 2);
+                add("Spear_Bristle", lockShape.ToArray(), KMath.Hex("#B3A493"), PartRole.Detail, 2);
             }
 
             // wet ink sheen curving along the upper edge to a bright paper-ivory tip glint
@@ -206,8 +223,8 @@ namespace Kage
                 float u = i / 16f;
                 sheen.Add(new Vector2(Mathf.Lerp(b0, tip, u), edge[i].y * 0.44f - 0.002f));
             }
-            rig.AddFamilyPart("Spear_BrushSheen", sheen.ToArray(), KMath.Hex("#3E3A4A"), PartRole.Trim, 2);
-            rig.AddFamilyPart("Spear_TipGlint", new[]
+            add("Spear_BrushSheen", sheen.ToArray(), KMath.Hex("#3E3A4A"), PartRole.Trim, 2);
+            add("Spear_TipGlint", new[]
             {
                 new Vector2(Mathf.Lerp(b0, tip, 0.72f), 0.006f),
                 new Vector2(tip, 0.024f),
@@ -215,20 +232,20 @@ namespace Kage
             }, look.glow, PartRole.Trim, 3, false, 1.6f);
         }
 
-        static void AddHead(FighterRig rig, Look look, float tip)
+        static void AddHead(WeaponPart add, Look look, float tip)
         {
             // the collar: a jaw (Mizuchi's dragon, with a swept-back horn) or a plain socket
             float c0 = HeadStart - 0.04f, c1 = HeadStart + 0.1f;
             if (look.head == Head.Kris)
-                rig.AddFamilyPart("Spear_Collar", new[]
+                add("Spear_Collar", new[]
                 {
                     new Vector2(c0, -0.03f), new Vector2(c0 + 0.03f, -0.05f), new Vector2(c0 - 0.02f, -0.1f), new Vector2(c0 + 0.08f, -0.058f), new Vector2(c1 + 0.01f, -0.05f),
                     new Vector2(c1 + 0.04f, -0.02f), new Vector2(c1 + 0.01f, 0f), new Vector2(c1 + 0.04f, 0.02f), new Vector2(c1 + 0.01f, 0.05f), new Vector2(c0 + 0.08f, 0.056f), new Vector2(c0, 0.03f),
                 }, look.fitting, PartRole.Metal, 2, true);
             else
-                rig.AddFamilyPart("Spear_Collar", new[] { new Vector2(c0, -0.03f), new Vector2(c1, -0.026f), new Vector2(c1, 0.026f), new Vector2(c0, 0.03f) }, look.fitting, PartRole.Metal, 2, true);
+                add("Spear_Collar", new[] { new Vector2(c0, -0.03f), new Vector2(c1, -0.026f), new Vector2(c1, 0.026f), new Vector2(c0, 0.03f) }, look.fitting, PartRole.Metal, 2, true);
             if (look.head == Head.Kris)
-                rig.AddFamilyPart("Spear_Eye", Rect(c1 - 0.04f, c1 - 0.015f, 0.01f), look.glow, PartRole.Eye, 3, false, 1.8f);
+                add("Spear_Eye", Rect(c1 - 0.04f, c1 - 0.015f, 0.01f), look.glow, PartRole.Eye, 3, false, 1.8f);
 
             // the head: a wavy kris, a leaf, or a straight yari blade, ending exactly at the hit line's tip
             float b0 = c1 - 0.01f;
@@ -258,12 +275,12 @@ namespace Kage
             }
             var poly = new List<Vector2>(spine);
             for (int i = edge.Count - 2; i >= 0; i--) poly.Add(edge[i]);
-            rig.AddFamilyPart("Spear_Blade", poly.ToArray(), Palette.Steel, PartRole.Metal, 0, true);
+            add("Spear_Blade", poly.ToArray(), Palette.Steel, PartRole.Metal, 0, true);
 
             var mid = new List<Vector2>();
             for (int i = 0; i <= 12; i++) { float u = 0.05f + i / 12f * 0.85f; mid.Add(new Vector2(Mathf.Lerp(b0, tip, u), spine[Mathf.RoundToInt(u * n)].y * 0.15f + 0.004f)); }
             for (int i = 12; i >= 0; i--) { float u = 0.05f + i / 12f * 0.85f; mid.Add(new Vector2(Mathf.Lerp(b0, tip, u), spine[Mathf.RoundToInt(u * n)].y * 0.15f - 0.004f)); }
-            rig.AddFamilyPart("Spear_Glint", mid.ToArray(), Color.white, PartRole.Metal, 1, false, 1.8f);
+            add("Spear_Glint", mid.ToArray(), Color.white, PartRole.Metal, 1, false, 1.8f);
         }
 
         public void Detach(FighterRig rig)

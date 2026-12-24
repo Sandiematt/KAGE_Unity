@@ -18,8 +18,13 @@ namespace Kage
         const float Metres = 1.9f / 2.98f;
         const float SlideBack = 1.6f;               // m/s, once the strike is over
         // The part of Death that shows a body in the air: tipping over backwards, short of the floor.
-        const float TipFrom = .58f, TipTo = .72f, TipSeconds = .3f, DropSeconds = .3f;
+        const float TipFrom = .58f, TipSeconds = .3f, DropSeconds = .3f;
+        /// <summary>The part of Death at which the body is about to land. Launched ends on this drawing, and the rest of Death is the landing.</summary>
+        internal const float TipTo = .72f;
         const float KneelAt = .42f;                 // Death's deepest crouch
+        const float GuardDrop = 2.5f;               // a foe's guard comes down this much faster than it goes up
+        const float GuardCatch = 3f;                // and is brought up this much faster by a blow that meets it half raised
+        const float RunIn = .13f;                   // seconds a foe has to run before he is drawn running, and is then drawn so at least
         const float LiftedAt = .25f;                // metres off the floor: a thrown fighter is off his feet
         // Kage has won: the part of Noto from the flick that cleans the blade to the last drawing with it in the scabbard (the ones after take
         // it out again), or with empty hands the whole of IronGuard, his fists up once and down. Slower than in a fight.
@@ -31,9 +36,12 @@ namespace Kage
         int _entry = -1;
         int _parries;
         float _clock, _step, _lastX, _fall, _slide, _slideFacing, _struckAt, _sinceParry = float.MaxValue;
+        float _guard;                               // seconds of the raise a foe's guard is at
+        float _ran, _runs;                          // seconds this run has lasted, and that its drawings stay on show
         bool _fellFromAir, _tossed;
         float _launchPart, _highest;
         bool Kage => _f.CharacterId == KageCharacter.Id;
+        readonly KageFall _kageFall;        // Kage's own falls; null for everyone else
         FState _was;
         SpriteClip _clip;
         Vector2 _feet;
@@ -49,6 +57,8 @@ namespace Kage
         public float X => _feet.x;
         /// <summary>World metres of a sheet unit.</summary>
         public float Scale => Body.transform.lossyScale.y;
+        /// <summary>The way the drawing faces: the fighter's own, but for Kage falling from a blow from behind.</summary>
+        float Facing => _f.rig.facing * (_kageFall?.Turn ?? 1f);
 
         internal SpriteBridge(Fighter f, SpriteFighterSet set)
         {
@@ -61,6 +71,7 @@ namespace Kage
             _view.set = set;
             _view.body = picture.GetComponent<SpriteRenderer>();
             _view.body.sharedMaterial = MeshKit.Alpha;
+            if (Kage) _kageFall = new KageFall(f);
             _lastX = f.transform.position.x;
             Draw(0f);
         }
@@ -89,12 +100,13 @@ namespace Kage
                 float parent = Mathf.Abs(Body.transform.parent.lossyScale.y);
                 if (parent > 0f) Body.transform.localScale = new Vector3(size / parent, size / parent, 1f);
 
-                if (_entry != _f.StateEntries)
+                bool entered = _entry != _f.StateEntries;
+                if (entered)
                 {
                     _entry = _f.StateEntries;
                     _clock = 0f;
-                    if (_f.state == FState.Launched) _launchPart = 0;
                     if (_f.state != FState.Air && _f.state != FState.Dash) _highest = 0;
+                    if (_f.state == FState.Launched) _launchPart = 0;
                     _fellFromAir = _f.state == FState.KO && _fall > 0f;
                     // Let go by a thrower who had him off his feet: he is tipped over already.
                     _tossed = _f.state == FState.Launched && _was == FState.Thrown && _fall > 0f;
@@ -104,11 +116,15 @@ namespace Kage
                 _clock += dt;
                 _sinceParry = _f.ParriesMade > _parries ? 0f : _sinceParry + dt;
                 _parries = _f.ParriesMade;
-                Fall(dt);
+                if (_kageFall != null) _kageFall.Step(entered, dt);
+                else Fall(dt);
+                RaiseGuard(dt);
+                RunOn(dt);
                 Vector2 at = Feet();
-                float moved = (at.x - _lastX) * rig.facing;
+                float moved = (at.x - _lastX) * Facing;
                 _lastX = at.x;
-                (_clip, Exposure) = Pick(moved);
+                if (_kageFall is { On: true } && !_f.Kneeling) (_clip, Exposure, at) = _kageFall.Picture(Set, size);
+                else (_clip, Exposure) = Pick(moved);
                 if (Kage && _clip.id == "Jump" && _f.state != FState.Land)
                 {
                     // Each drawing is cropped to put its lowest boot on the deck. In the air that would
@@ -120,8 +136,9 @@ namespace Kage
                 }
                 Slip(dt);
                 _feet = at + new Vector2(_slide * rig.facing, 0f);
+                _kageFall?.Drawn(_feet + Vector2.up * KageFall.Hips(_clip, Exposure, size), _feet.y);
             }
-            _view.Show(_clip, Exposure, _feet + rig.PaintOffset, rig.facing);
+            _view.Show(_clip, Exposure, _feet + rig.PaintOffset, Facing);
 
             var (colour, flash, alpha) = rig.Tint;
             Body.enabled = alpha > 0f;
@@ -148,7 +165,7 @@ namespace Kage
         /// <summary>The clip and exposure that show the move he is playing at the frame the fight has reached, which may not be drawn yet.</summary>
         internal (SpriteClip, float) Shows(MoveDef move) => Move(move, 0f);
 
-        Vector2 World(float[] uv) => SpriteFighterView.Anchor(_clip, uv, _view.transform.position, _f.rig.facing, Scale);
+        Vector2 World(float[] uv) => SpriteFighterView.Anchor(_clip, uv, _view.transform.position, Facing, Scale);
 
         /// <summary>
         /// Metres a window's hit point lies beyond the drawn weapon while <paramref name="clip"/> strikes at <paramref name="exposure"/>;
@@ -191,19 +208,60 @@ namespace Kage
                 case FState.Thrown: if (_f.Pos.y > LiftedAt) _fall = TipTo; break;
                 case FState.Launched: _fall = Mathf.Min(TipTo, Mathf.Max(_fall, TipFrom) + dt * (TipTo - TipFrom) / TipSeconds); break;
                 case FState.Down: _fall = Mathf.Min(1f, Mathf.Max(_fall, TipTo) + dt * (1f - TipTo) / DropSeconds); break;
-                case FState.KO: _fall = Mathf.Min(1f, _fall + dt * Death.fps / Death.frameCount); break;
+                case FState.KO: var fall = Falls; _fall = Mathf.Min(1f, _fall + dt * fall.fps / fall.frameCount); break;
                 default: _fall = 0f; break;
             }
         }
 
+        /// <summary>
+        /// A foe's guard goes on from where it is: a blow it stops leaves it up, and it comes down the way it went up. It used to begin again from the bottom
+        /// after every blow and to be gone in one frame, and Kuroe, who raises hers for a third of a second at a time, flickered with it.
+        /// </summary>
+        void RaiseGuard(float dt)
+        {
+            if (Kage || !Has(SpriteClips.Block, out var block) || block.loop) { _guard = 0f; return; }
+            float whole = block.frameCount / (float)block.fps;
+            _guard = _f.state switch
+            {
+                FState.Blockstun => Mathf.Min(whole, _guard + dt * GuardCatch),
+                FState.Idle or FState.Crouch when _f.InGuardStance => Mathf.Min(whole, _guard + dt),
+                FState.Idle or FState.Crouch or FState.Walk => Mathf.Max(0f, _guard - dt * GuardDrop),
+                _ => 0f,
+            };
+        }
+
+        /// <summary>
+        /// A foe closing in breaks into a run for two to six frames and is there. His running carry holds the weapon somewhere else, so it flashed up and was
+        /// gone: he goes on in his walking drawings until he has run for <see cref="RunIn"/>.
+        /// </summary>
+        void RunOn(float dt)
+        {
+            if (_f.state is FState.Run or FState.Dash)
+            {
+                _ran = _f.state == FState.Dash ? RunIn : _ran + dt;
+                if (_ran >= RunIn) _runs = RunIn;
+            }
+            else
+            {
+                _runs = _f.state is FState.Walk or FState.Skid ? Mathf.Max(0f, _runs - (_f.state == FState.Walk ? dt : 0f)) : 0f;
+                if (_f.state != FState.Skid) _ran = 0f;
+            }
+        }
+
+        /// <summary>A new round finds him with his guard down.</summary>
+        internal void DropGuard() => _guard = 0f;
+
         SpriteClip Death => Set.Clips[SpriteClips.Death];
+
+        /// <summary>The fall of a knock-out: Death, or the collapse onto his back that Kage's finishers end in (<see cref="Fighter.FinisherKO"/>).</summary>
+        SpriteClip Falls => _f.FinisherKO && !_fellFromAir && Has(SpriteClips.KnockOutLoser, out var ko) ? ko : Death;
 
         Vector2 Feet()
         {
             Vector2 at = _f.transform.position;
             // A knocked-out body is loose and lies where its hips end. One knocked out of the air is drawn at its hips all the way. One
             // struck on his feet buckles there first, and is thrown to them as he tips over.
-            if (_f.state == FState.KO && !_f.Kneeling && _f.FallBody(B.Hips) is Rigidbody2D hips)
+            if (_f.state == FState.KO && _kageFall == null && !_f.Kneeling && _f.FallBody(B.Hips) is Rigidbody2D hips)
             {
                 float standing = _f.def.pivot[(int)B.Hips].y * Mathf.Abs(_f.transform.lossyScale.y);
                 at = _fellFromAir
@@ -216,9 +274,12 @@ namespace Kage
         (SpriteClip, float) Pick(float moved)
         {
             if (_f.Kneeling) return Has(Kneel, out var kneel) ? Once(kneel, _f.StorySeconds) : Part(Death, KneelAt);
+            if ((_f.Pinned || _f.Impaled) && Held() is { Item1: not null } held) return held;
             switch (_f.state)
             {
                 case FState.Attack when _f.move != null: return Move(_f.move, moved);
+                case FState.Idle or FState.Crouch or FState.Walk when _guard > 0f && !_f.InGuardStance: return Guard(_guard);     // coming down
+                case FState.Walk or FState.Run or FState.Skid when !Kage: return Steps(Set.Clips[_runs > 0f ? SpriteClips.Run : SpriteClips.Walk], moved);
                 case FState.Walk: return Steps(Set.Clips[SpriteClips.Walk], moved);
                 case FState.Dash when !_f.Grounded: return Airborne();
                 case FState.Dash when !_f.IsForwardDash: return Guard(_clock);
@@ -228,13 +289,12 @@ namespace Kage
                 case FState.Land when Has("Jump", out var jump):
                     float landing = Mathf.Clamp01(_clock * 60f / _f.LandingFrames);
                     return (jump, jump.frameCount - 2 + landing * (Kage ? 1.99f : 1f));
-                case FState.Blockstun: return Guard(float.MaxValue);
+                case FState.Blockstun: return Guard(Kage ? float.MaxValue : _guard);
                 case FState.Hitstun: return Stagger();
                 case FState.Thrown: return _fall > 0f ? Part(Death, _fall) : Once(Set.Clips[SpriteClips.HitRecoil], _clock);
                 // A throw's release goes on with its fall: the launch drawing would stand him upright again first.
                 case FState.Launched:
                     if (_tossed || !Has(Launched, out var launched)) return Part(Death, _fall);
-                    if (!Kage) return Once(launched, _clock);
                     // Launched ends on the drawing that begins the last part of Death. A low launch
                     // needs to reach that pose sooner. Let a longer one play at its own speed and hold.
                     float g = Mathf.Max(.01f, -Physics2D.gravity.y * _f.rb.gravityScale);
@@ -243,13 +303,35 @@ namespace Kage
                     float duration = Mathf.Min(launched.frameCount / (float)launched.fps, _clock + Mathf.Max(0, left - Time.fixedDeltaTime));
                     _launchPart = Mathf.Max(_launchPart, _clock / Mathf.Max(.001f, duration));
                     return Part(launched, _launchPart);
-                case FState.Down or FState.KO: return Part(Death, _fall);
+                case FState.KO: return Part(Falls, _fall);
+                case FState.Down: return Part(Death, _fall);
                 case FState.Idle or FState.Crouch when Has("Parry", out var parry) && _sinceParry * parry.fps < parry.frameCount: return Once(parry, _sinceParry);
-                case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(_clock);
+                case FState.Idle or FState.Crouch when _f.InGuardStance: return Guard(Kage ? _clock : _guard);
                 case FState.Crouch when Has("Crouch", out var crouch): return Once(crouch, _clock);
                 case FState.Victory when Has("Noto", out var noto): return (noto, Mathf.Min(NotoFrom + _clock * WinExposures, NotoTo - .01f));
                 case FState.Victory when Has("IronGuard", out var salute): return (salute, Mathf.Min(_clock * WinExposures, salute.frameCount - .01f));
                 default: return Once(Set.Clips[SpriteClips.Idle], _clock);
+            }
+        }
+
+        /// <summary>
+        /// A foe held by one of Kage's finishers (Fighter.Finisher.cs) as its last blow left it: driven onto one knee, flat on its back,
+        /// struggling up again, or knocked out slumped on the spear that pins it. Null for a stagger, which is HitRecoil's.
+        /// </summary>
+        (SpriteClip, float) Held()
+        {
+            float t = _f.HeldSeconds;
+            if (_f.Impaled) return Has(Kneel, out var slump) ? Once(slump, t) : Part(Death, Mathf.Min(KneelAt, t));
+            switch (_f.HeldAs)
+            {
+                case FinisherReaction.Kneel: return Has(Kneel, out var kneel) ? Once(kneel, t * 2f) : Part(Death, Mathf.Min(KneelAt, t * 2f));
+                case FinisherReaction.Down: return Part(Death, Mathf.Lerp(.4f, 1f, t / .45f));
+                case FinisherReaction.Rise:
+                    float risen = t / Fighter.RiseSeconds;
+                    // off its knee it comes back up the way it went down; off its back it gets up as from a fall
+                    if (_f.RoseFrom == FinisherReaction.Kneel) return Has(Kneel, out var up) ? Part(up, 1f - risen) : Part(Death, KneelAt * (1f - risen));
+                    return Has(GetUp, out var rise) ? Part(rise, risen) : Part(Death, 1f - risen);
+                default: return (null, 0f);
             }
         }
 
@@ -344,10 +426,27 @@ namespace Kage
             return (clip, _step * clip.frameCount);
         }
 
+        /// <summary>
+        /// Kage's recoil <paramref name="seconds"/> into a stun with <paramref name="left"/> more to go, in exposures. It fills the stun as a foe's does, but
+        /// a long one never stands still: he is struck back at once, sinks on through the reel for as long as it lasts, and comes out of it into
+        /// his stance.
+        /// </summary>
+        public static float Reel(SpriteClip clip, float seconds, float left)
+        {
+            const float Struck = 3f, Out = 1.5f;        // exposures at the clip's own speed, at each end
+            float end = clip.frameCount - .01f, all = seconds + left, whole = clip.frameCount / (float)clip.fps;
+            if (all <= whole) return Mathf.Clamp(seconds / Mathf.Max(.01f, all), 0f, 1f) * end;
+            float at = seconds * clip.fps, rest = left * clip.fps;
+            if (at < Struck) return at;
+            if (rest < Out) return Mathf.Clamp(clip.frameCount - rest, 0f, end);
+            return Mathf.Lerp(Struck, clip.frameCount - Out, (at - Struck) / Mathf.Max(.01f, at + rest - Struck - Out));
+        }
+
         // The recoil fills the stun, so he is back in his stance when he can act. A long one waits at the clip's cancel frame.
         (SpriteClip, float) Stagger()
         {
             var clip = Set.Clips[SpriteClips.HitRecoil];
+            if (Kage) return (clip, Reel(clip, _clock, _f.StunLeft / 60f));
             float left = _f.StunLeft / 60f, whole = clip.frameCount / (float)clip.fps, all = _clock + left;
             if (all <= whole) return Part(clip, _clock / Mathf.Max(.01f, all));
             float wait = clip.cancelFrame > 0 ? clip.cancelFrame : clip.frameCount * .5f;

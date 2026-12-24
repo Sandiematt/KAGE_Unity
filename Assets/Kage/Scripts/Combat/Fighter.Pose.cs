@@ -108,6 +108,7 @@ namespace Kage
                 FadeTrails();
                 return;
             }
+            if (state == FState.KO && ImpaledPose(dt)) return;     // slumped on the spear of Kage's finisher, not a ragdoll (Fighter.Finisher.cs)
             if (state == FState.KO || FallingPhysically)
             {
                 if (state == FState.KO) KoLandingJolt();
@@ -187,7 +188,8 @@ namespace Kage
                         Pose.Blend(def, _hurt ?? _hurtBody, _target, KMath.Smooth01((opponent.moveFrame - AkariFight.RainSever - 38f) / 14f), _display);
                         break;
                     }
-                    if (_stun > 6) BlendTo(_hurt ?? _hurtBody, sf, 3f);
+                    // a foe held by Kage's finisher goes down onto its knee, its back or up again at the pace of its blow (Fighter.Finisher.cs)
+                    if (_stun > 6) BlendTo(_hurt ?? _hurtBody, sf, Pinned ? _heldBlend : 3f);
                     else { Pose.Blend(def, _hurt ?? _hurtBody, _stance, 1f - _stun / 6f, _display); }
                     if (FeelT.stagger && (_hurt == _hurtBody || _hurt == _hurtHigh || _hurt == _hurtLow))
                     {

@@ -39,7 +39,11 @@ half = draft or '--tween' in args
 wanted = [a for a in args if not a.startswith('--')] or list(CLIPS)
 unknown = [k for k in wanted if k not in CLIPS]
 assert not unknown, f'Unknown clips {unknown}'
-PLAYED = json.loads((here/'played.json').read_text()) if (here/'played.json').exists() else {}
+# The sub-bosses' moves, and how long the game shows each exposure of Kage's clips. Two files, as two tests write them.
+PLAYED = {}
+for name in ('played.json','played_kage.json'):
+    if (here/name).exists():
+        PLAYED.update(json.loads((here/name).read_text()))
 SIZE = who['size']
 scale = .172/SIZE   # metres across one cell, which is always 5.12 world units
 CELL = 768     # pixels
@@ -48,6 +52,8 @@ CELL = 768     # pixels
 CANVAS = who.get('canvas',1)
 WARMUP = 14    # source frames simulated before the first exposure
 UNIT = 5.12/scale      # world units per metre
+# The clips whose manifest says where his neck is: from the hips to it is the lean of his body, which a fall may only turn one way.
+FALLS = ('Death','Launched','GetUp','KnockOutLoser')
 FAR = 40       # a longer jump in the source crosses other moves, so blend the two poses instead
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -55,15 +61,32 @@ s = bpy.context.scene
 update = bpy.context.view_layer.update
 
 
+def leg(armature):
+    """World length of the left leg, hip socket to ankle, in the rest pose."""
+    bones, world = armature.data.bones, armature.matrix_world
+    return (world @ bones['mixamorig:LeftUpLeg'].head_local - world @ bones['mixamorig:LeftFoot'].head_local).length
+
+
+# How much each source's hip positions are scaled to the master's skeleton. The Mixamo packs share its size; the Rokoko takes
+# (Finishers/) are built 23 times larger, so their hips would travel 23 times too far. Only a size that differs by more than a quarter is
+# corrected, so every pack source renders exactly as before.
+GROW = {}
+
+
 def load(name):
     """Import an FBX. Returns its armature and every object it created."""
     before = set(bpy.data.objects)
     bpy.ops.import_scene.fbx(filepath=str(source / (name + '.fbx')), use_image_search=False)
     new = [o for o in bpy.data.objects if o not in before]
-    return next(o for o in new if o.type == 'ARMATURE'), new
+    armature = next(o for o in new if o.type == 'ARMATURE')
+    if GROW:
+        k = GROW['master']/leg(armature)
+        GROW[armature.name] = k if abs(k-1) > .25 else 1
+    return armature, new
 
 
 rig, parts = load(master)
+GROW['master'] = leg(rig)
 rig.animation_data_clear()
 body = next(o for o in parts if o.type == 'MESH')
 hips = 'mixamorig:Hips'
@@ -131,6 +154,10 @@ class Splice:
     def grab(self, time):
         i = max((i for i,k in enumerate(self.keys) if k[0]<=time), default=0)
         now, path, frame = self.keys[i]
+        if i==len(self.keys)-1 and time>now:
+            # past its end it plays on in its last source
+            turns, root = grab(self.rigs[path],frame+time-now)
+            return turns, root+self.at[i]
         t = 0 if time<=now or i==len(self.keys)-1 else (time-now)/(self.keys[i+1][0]-now)
         if t==0 or self.plays(i):
             to = self.keys[i+1][2] if t else frame
@@ -159,13 +186,36 @@ def grab(donor, frame):
     s.frame_set(whole, subframe=frame-whole)
     update()
     world = donor.matrix_world
-    return ({p.name: (world @ donor.pose.bones[p.name].matrix).to_quaternion() for p in rig.pose.bones},
-            world @ donor.pose.bones[hips].head)
+    turns = {}
+
+    def turn(p):
+        # The Rokoko sources have no end bones (HeadTop_End, the toe ends): such a bone keeps its rest turn on its parent.
+        if p.name not in turns:
+            own = donor.pose.bones.get(p.name)
+            turns[p.name] = ((world @ own.matrix).to_quaternion() if own else
+                             turn(p.parent) @ rest[p.name].to_quaternion())
+        return turns[p.name]
+    for p in rig.pose.bones:
+        turn(p)
+    root = world @ donor.pose.bones[hips].head
+    k = GROW.get(donor.name, 1)
+    return turns, root if k == 1 else root*k
 
 
 def taken(spec, donor, frame):
     """A source pose. A clip with calm keeps only that part of the source's sway about its first pose."""
     grabbed = grab(donor,frame)
+    if spec.get('centre'):
+        # A take recorded far from the origin: yaw would swing the hips round it, so measure them from his first stand instead.
+        # 'still' keeps the hips over one spot all through: a spin on the spot, whose cloth would whip out with the take's own lunge.
+        if spec['centre']=='still':
+            origin = Vector((grabbed[1].x,grabbed[1].y,0))
+        else:
+            if 'origin' not in spec:
+                first = grab(donor,min(spec['frames']))[1]
+                spec['origin'] = Vector((first.x,first.y,0))
+            origin = spec['origin']
+        grabbed = grabbed[0], grabbed[1]-origin
     calm = spec.get('calm')
     if calm is None:
         return grabbed
@@ -419,13 +469,20 @@ def hips_forward(spec, donor, frame):
 def paces(key, count, stride):
     """Drawings for each exposure of a clip the game stretches, or None to spread them evenly.
 
-    played.json holds a sub-boss's moves and steps. A long recovery gets the drawings it needs to run at his rate too.
+    played.json holds a sub-boss's moves and steps, played_kage.json how long each exposure of Kage's stays. A long recovery gets the drawings it needs to run at his rate too.
     """
-    him = PLAYED.get(who['id'])
+    him = PLAYED.get(who.get('plays') or who['id'])
     if draft or not him or drawing_rate(key,CLIPS[key]) is None:
         return None
     stays = played.stays(him,key,count,CLIPS[key].get('strikes',[]),CLIPS[key].get('moves',()),stride*1.9/2.98)
-    return stays and played.spread(stays,who['rate']/60)
+    if not stays:
+        return None
+    found = played.spread(stays,who['rate']/60)
+    # A blow is over in three fight frames an exposure, and moves furthest in them: it keeps at least the clip's own rate, or the weapon is seen
+    # a frame behind the hit (WeaponAlignmentTests).
+    own = round(who['rate']/CLIPS[key].get('fps',15))
+    live = {k for s in CLIPS[key].get('strikes',[]) for k in (s,s+1)}
+    return [max(n,own) if k in live else n for k,n in enumerate(found)]
 
 
 def creeping(frames, strikes, loop):
@@ -465,6 +522,10 @@ def near(angle, other):
 
 def limb_point(limb):
     """Contact point: one (bone, fraction) pair or the middle of several."""
+    if isinstance(limb,str):
+        # 'foot' or 'knee': whichever of the two is further forward in this drawing
+        bone, fraction = ('Foot',.84) if limb=='foot' else ('Leg',0)
+        limb = min(((side+bone,fraction) for side in ('Left','Right')),key=lambda p:(rig.matrix_world @ rig.pose.bones['mixamorig:'+p[0]].tail).y)
     pairs = [limb] if isinstance(limb[0],str) else limb
     total = Vector()
     for name, fraction in pairs:
@@ -505,6 +566,14 @@ def place(held):
     held.socket.rotation_quaternion = parent.inverted() @ aim.to_quaternion()
     # Kage offsets the sword for his drawn glove. Solid equipment stays on the socket.
     held.socket.location = held.rest + parent.inverted() @ Vector((costume.weapon_shift/1000/unit,0,0))
+    if held.solid and getattr(costume,'falls',False):
+        # A fist flung down on the deck would drive the weapon through it. It lies on its lowest part, or the edge of its guard.
+        update()
+        s_, c_ = math.sin(math.radians(held.aim)), math.cos(math.radians(held.aim))
+        solid = getattr(held.solid,'vertices',None)
+        low = min(p.x*s_+p.z*c_ for p in solid) if solid else -getattr(costume,'guard',0)
+        lift = max(0,.6*costume.ink-low-held.socket.matrix_world.translation.z*1000)
+        held.socket.location += parent.inverted() @ Vector((0,0,lift/1000/unit))
 
 
 def blade_at(held):
@@ -515,8 +584,8 @@ def blade_at(held):
     return [ob.matrix_world.translation for ob in (held.hilt,held.tip)]
 
 
-def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angle=0, exposure=0):
-    """Pose and dress the fighter. ground is (rule, next rule, fraction). An angle draws the costume."""
+def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angle=0, exposure=0, weapon_yaw=None):
+    """Pose and dress the fighter. ground is (rule, next rule, fraction). An angle draws the costume. weapon_yaw replaces the clip's own."""
     rig.location = (0,0,0)
     update()
     if spec.get('calm') is not None and 'stands' not in spec:
@@ -542,7 +611,7 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     update()
     draw = angle is not None
     costume.aim, costume.clip = angle or 0, spec
-    costume.weapon_yaw = eased(spec,spec.get('weapon_yaw',0),frame)
+    costume.weapon_yaw = eased(spec,spec.get('weapon_yaw',0),frame) if weapon_yaw is None else weapon_yaw
     for held in costume.held:
         main = held is costume.held[0]
         held.at = carried_at(spec,held,exposure)
@@ -562,14 +631,18 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     # An unarmed blow lands with its limb, any other with the weapon, or the weapons, the clip names in blow.
     blow = spec.get('blow','main')
     end = ends[-1] if blow=='off' else max(ends) if blow=='both' else ends[0]
+    limb = spec['limbs'][exposure] if spec.get('limbs') else spec.get('limb')
     turned_to = {p.name: (rig.matrix_world @ p.matrix).to_quaternion() for p in rig.pose.bones}
     data = dict(sourceFrame=round(frame,2),eye=uv(costume.eye),
-                eyeFacing=getattr(costume,'eye_facing',True),pivot=uv(rig.matrix_world @ rig.pose.bones[hips].head),
+                eyeFacing=getattr(costume,'eye_facing',True),neck=uv(rig.matrix_world @ rig.pose.bones['mixamorig:Neck'].head),pivot=uv(rig.matrix_world @ rig.pose.bones[hips].head),
                 grounded=ground[0]==ground[1]=='foot',Blade_Hilt=main[0],Blade_Tip=main[1],
-                contact=uv(limb_point(spec['limb'])) if spec.get('limb') else end, root=-travel.y*UNIT,
+                contact=uv(limb_point(limb)) if limb else end, root=-travel.y*UNIT,
                 stance=[round(v,2) for v in headings(turned_to)])
     for hilt, tip in others:
         data.update(Off_Hilt=hilt,Off_Tip=tip)
+    if getattr(costume,'falls',False) and hasattr(costume,'heels'):
+        # measured before the body was put on the deck
+        data['heels'] = [c for p in costume.heels() for c in uv(p-Vector((0,0,drop)))]
     return data
 
 
@@ -586,24 +659,34 @@ def simulate(spec, donor, steps, clock, frames, ground):
     return states
 
 
-def resting(idle):
-    """The first pose of an idle and its cloth, which finished moves settle toward."""
+def resting(idle, k=0):
+    """The first pose of an idle and its cloth, which finished moves settle toward. k: another exposure, of a jump a blow in the air comes out of."""
     spec = CLIPS[idle]
     donor, extra = open_source(spec)
     prepare(spec,donor)
-    first = spec['frames'][0]
+    first = spec['frames'][k]
     states = simulate(spec,donor,[(first,Vector())]*40,0,spec['frames'],['foot']*len(spec['frames']))
-    blade = spec.get('blade') or [0]
-    found = shaped(spec,taken(spec,donor,first),first), states[first], blade[0], (spec.get('off_blade') or blade)[0]
+    blade = spec.get('blade') or [0]*len(spec['frames'])
+    found = shaped(spec,taken(spec,donor,first),first), states[first], blade[k], (spec.get('off_blade') or blade)[k], eased(spec,spec.get('weapon_yaw',0),first)
     for o in extra:
         bpy.data.objects.remove(o)
     return found
+
+
+def widen(canvas):
+    """Frame a picture this many cells wide. Pixels per unit and the feet stay where they are."""
+    cam.data.ortho_scale = scale*canvas
+    cam.location = (-.4,0,.35*scale*canvas)
+    s.render.resolution_x = s.render.resolution_y = round(CELL*canvas)
 
 
 rests = {}
 for key in wanted:
     spec = CLIPS[key]
     frames = spec['frames']
+    canvas = max(CANVAS,spec.get('canvas',0))
+    widen(canvas)
+    costume.falls = contract.base(key) in FALLS
     count = len(frames)
     blade = spec.get('blade')
     ground = spec.get('ground','foot')
@@ -617,6 +700,7 @@ for key in wanted:
     assert not blade or len(blade)==count, (key,'one blade angle per exposure')
     assert all(isinstance(spec.get(c),(str,type(None))) or len(spec[c])==count for c in ('off_blade','carry','off_carry')), \
         (key,'one off_blade, carry and off_carry per exposure')
+    assert len(spec.get('limbs',ground))==count, (key,'one of limbs per exposure')
     assert len(ground)==count and all(0<=k<count for k in strikes), key
     donor, extra = open_source(spec)
     prepare(spec,donor)
@@ -652,7 +736,15 @@ for key in wanted:
     clock = None if swings else first-len(span) if loop else steps[0][0]
     # Moves that end on their feet ease into the Idle stance over their last exposure.
     settle = spec.get('settle', spec.get('kind','none')!='none')
-    rested = None
+    # An attack of a fighter with enter flows out of the Idle stance over its first exposure, instead of standing wound up in one frame.
+    # A blow in the air (leaps of the character file) flows out of the top of his jump.
+    enter = spec.get('enter', bool(who.get('enter')) and spec.get('kind','none')!='none')
+    rested = begun = None
+    if enter:
+        # The idle is the one of the stance he strikes in: Garan's cleaver is in his hands before his cleaver blows, not on his back.
+        leap = key in who.get('leaps',())
+        stand = contract.variant('Idle',spec.get('stance') or contract.stance(key))
+        begun = rests['leap' if leap else stand] = rests.get('leap' if leap else stand) or (resting('Jump',3) if leap else resting(stand))
     if settle:
         # He settles into the idle of the stance he is in.
         idle = contract.variant('Idle',spec.get('stance') or contract.stance(key))
@@ -677,10 +769,15 @@ for key in wanted:
         a, b = source_at[k], source_at[to]
         f = clip_time(k+t)
         rest_of = [m for m in range(total) if int(times[m]+1e-6)==count-1]
+        come_in = [m for m in range(total) if int(times[m]+1e-6)==0] if enter else ()
         if settle and k==count-1:
             t = (rest_of.index(n)+1)/(len(rest_of)+1)
             t = t*t*(3-2*t)
             mark, f = (a,'settle',round(t,3)), a
+        elif k==count-1 and t>1e-6 and who.get('creep') and not loop and spec.get('kind','none')!='none':
+            # A blow that ends as it is, in the air, goes on a little instead of standing still in its last pose.
+            f = a+1.2*t
+            mark, t = (round(f,3),), 0
         elif t<1e-6 or a==b:
             mark, f, t = (a,), a, 0
         elif b<a and not swings or b-a>FAR or k in spec.get('blend',()):
@@ -689,6 +786,12 @@ for key in wanted:
             mark = (a,b,round(t,3))
         else:
             mark = (round(f,3),)
+        # How much of the clip's own pose there is: it takes over from the stance over the first exposure.
+        own = 1
+        if n in come_in:
+            own = (come_in.index(n)+1)/(len(come_in)+.5)
+            own = own*own*(3-2*own)
+            mark = (*mark,'enter',round(own,3))
         if mark not in seen:
             seen[mark] = len(images)
             low_rule, high_rule = ground[k], ground[to]
@@ -699,7 +802,7 @@ for key in wanted:
                 costume.tween = states[a],rested[1],t
                 high_rule = 'foot'
                 aim, off_aim = (b[k]+(near(r,b[k])-b[k])*t if b else 0 for b,r in ((blade,rested[2]),(off_blade,rested[3])))
-            elif len(mark)==3:
+            elif len(mark)-(2 if own<1 else 0)==3:
                 yaw = turned(spec,a)
                 yaw += (turned(spec,b)-yaw)*t
                 body_pose = blend(shaped(spec,taken(spec,donor,a),a),shaped(spec,taken(spec,donor,b),b),t)
@@ -707,9 +810,21 @@ for key in wanted:
             else:
                 yaw = turned(spec,f)
                 body_pose = shaped(spec,taken(spec,donor,f),f)
-                low = math.floor(f)
-                costume.tween = states[low],states[min(last,low+1)],f-low
-            data = pose(spec,body_pose,yaw,f,Vector(),f,(low_rule,high_rule,t),aim,off_aim,k)
+                low = min(last,math.floor(f))
+                costume.tween = states[low],states[min(last,low+1)],min(1,f-low)
+            if own<1:
+                # The blade comes from where the Idle holds it, the shorter way round.
+                yaw -= near(turned(spec,frames[0]),0)*(1-own)
+                body_pose = blend(begun[0],body_pose,own)
+                costume.tween = begun[1],states[round(a)],own
+                heading_of, held_at, held_yaw = eased(spec,spec.get('weapon_yaw',0),f), begun[2], begun[4]
+                if abs((heading_of-held_yaw+180)%360-180)>90:
+                    # The clip holds the weapon turned about: the same way it points in the Idle stance, written from behind.
+                    held_at, held_yaw = 180-held_at, held_yaw+180
+                aim, off_aim = (r+(near(v,r)-r)*own if b else 0 for r,v,b in ((held_at,aim,blade),(begun[3],off_aim,off_blade)))
+                heading_of = near(heading_of,held_yaw)
+                heading_of = held_yaw+(heading_of-held_yaw)*own
+            data = pose(spec,body_pose,yaw,f,Vector(),f,(low_rule,high_rule,t),aim,off_aim,k,heading_of if own<1 else None)
             saya = bpy.data.objects.get('Saya')
             if saya:
                 saya.hide_render = not costume.sheathed
@@ -724,14 +839,14 @@ for key in wanted:
                 cam.location.z = costume.eye.z + rise
                 s.render.filepath = str(out/'portrait.png')
                 bpy.ops.render.render(write_still=True)
-                cam.location = (-.4,0,.35*scale*CANVAS)
-                cam.data.ortho_scale = scale*CANVAS
+                widen(canvas)
         drawings.append(seen[mark])
         # How far the source carried the hips by this drawing. The strip stays centred on them, so the game
         # moves the fighter by it to keep the planted foot still.
         root = images[seen[mark]]['root']
-        if 'settle' in mark:
-            root = hips_forward(spec,donor,a)
+        if 'settle' in mark or 'enter' in mark:
+            # The stance is blended in at its own place. The fighter is carried by the clip's hips alone.
+            root = hips_forward(spec,donor,a if 'settle' in mark else f)
         elif loop and to==0 and len(mark)==3:
             # Across the seam he walks on into the next cycle, not back to the start of this one.
             root = hips_forward(spec,donor,a)
@@ -749,6 +864,8 @@ for key in wanted:
     exposures = [images[drawings[starts[k] if pace else min(total-1,math.ceil(k*total/count-1e-6))]] for k in range(count)]
     for data in images:
         data.pop('root',None)
+        if key not in FALLS:
+            data.pop('neck',None)
     entry = dict(id=key,fileName=key+'.png',source=spec['source'] if isinstance(spec['source'],str) else ' + '.join(dict.fromkeys(p for _,p,_ in spec['source'])),cellWidth=CELL,cellHeight=CELL,frameCount=count,
                  fps=fps,loop=loop,pivotNormalized=[.5,.15],attackType=spec.get('kind','none'),
                  weapon='sheathed' if costume.sheathed else 'drawn',strikes=strikes,

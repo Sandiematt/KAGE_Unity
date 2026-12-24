@@ -329,12 +329,13 @@ namespace Kage.Tests
             {
                 "HighKick", "FrontKick", "SpinKick", "DropKick", "PalmStrike1", "PalmStrike2", "ShadowPalmBurst", "Uppercut", "Sweep",
                 "AirPunch", "GroundPound", "Throw", "Grab", "Roll",
+                SpriteClips.FinisherLegCombo, SpriteClips.FinisherSpinKick, SpriteClips.FinisherKnockoutBlow, SpriteClips.FinisherPunchBarrage,
             }, lent);
             // a sheet of the bare folder for a clip he already has would be the same drawings twice
             CollectionAssert.IsEmpty(own.Select(c => c.id).Where(id => Katana.Clips.TryGetValue(id, out var his) && his.weapon == "sheathed"));
             float added = own.Sum(c => (float)c.sprites[0].texture.width * c.sprites[0].texture.height) / (1 << 20);
             Debug.Log($"[Bare memory] {own.Count} sheets of its own, {added:F1} MB as BC7");
-            Assert.Less(added, 75f, "MB as BC7");
+            Assert.Less(added, 115f, "MB as BC7");
         }
 
         // ---------------------------------------------------------------------------------------------- the break
@@ -360,7 +361,7 @@ namespace Kage.Tests
         [Test]
         public void BrokenWhileStanding_HisHandsAreEmptyThatFrame()
         {
-            var (loop, kage, _) = Fight("kagetsu");
+            var (loop, kage, _) = Fight("mumei");
             Step(loop, 17);
             Swaps(kage, kage.BreakSword, SpriteClips.Idle, true);
         }
@@ -381,7 +382,7 @@ namespace Kage.Tests
         [Test]
         public void BrokenOnHisGuard_HeHoldsUpHisFists_AndANewFightGivesHimHisKatanaBack()
         {
-            var (loop, kage, foe) = Fight("kagetsu", 1.5f);
+            var (loop, kage, foe) = Fight("mumei", 1.5f);
             kage.input = new ScriptedInput().Add(60, buttons: "G");
             Step(loop, 30);
             Assert.AreEqual(SpriteClips.Block, kage.Sprites.Clip.id);
@@ -404,7 +405,7 @@ namespace Kage.Tests
         [Test]
         public void BrokenHalfWayThroughACut_TheEmptyHandFinishesIt()
         {
-            var (loop, kage, foe) = Fight("kagetsu", 8f);
+            var (loop, kage, foe) = Fight("mumei", 8f);
             var iai = ((KatanaMoves)kage.moves).iai;
             Start(kage, foe, iai, 8f);
             Step(loop, 9);

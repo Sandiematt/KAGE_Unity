@@ -4,12 +4,16 @@ He waits with the point high (56). A cut goes back over his shoulder and down, a
 instead: 124 at 180 degrees is the same line as 56 at none, and roll turns the edge with it.
 """
 from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand
+from moves_body import laid
 
 CARRY = dict(RightArm=(-74,.9), RightForeArm=(-2,.9))
 TALL = dict(front=20, back=22, reach=.975)
 BACK = dict(RightArm=(-112,.9), RightForeArm=(-40,.9))      # the long blade carried behind him while a leg does the work
 
 SPIN, FIVE, CUT = GREAT+'high spin attack', GREAT+'slash (5)', GREAT+'slash'
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS = laid(57,3)
 
 CLIPS = {
     'Idle': dict(source=GREAT+'idle', frames=[1,11,21,31,41,51], blade=[56,57,58,58,58,57], loop=True, fps=10, cancel=0, period=60,
@@ -28,9 +32,9 @@ CLIPS = {
     'HitRecoil': dict(source=GREAT+'impact (3)', frames=[1,5,9,13,16,25,34], blade=[60,78,96,104,98,72,58], cancel=4, settle=True, stance_yaw=50, chest_yaw=43,
                       point=arms(CARRY,[1,.8,.7,.7,.7,.9,1]), stand=TALL),
     'BackStep': approved('BackStep',[56,50,44,40,42,48,54,56],CARRY,moves=['backflip']),
-    'Death': approved('Death',[54,40,20,4,-6,-8,-2,1,3],arms(CARRY,[1,.5,0,0,0,0,0,0,0]),hands=one_hand(9, back=0)),
-    'Launched': approved('Launched',[60,56,50,42,32,20,8,-.72],arms(CARRY,[1,.5,0,0,0,0,0,0]),hands=one_hand(8, back=0)),
-    'GetUp': approved('GetUp',[3,-2,-8,-8,4,24,44,54],arms(CARRY,[0,0,0,0,.2,.6,.9,1]),hands=['right']*5+['both']*3),
+    'Death': approved('Death',FALLS['Death'],arms(CARRY,[1,.75,.45,.2]+[0]*16),hands=one_hand(20, back=0)),
+    'Launched': approved('Launched',FALLS['Launched'],hands=one_hand(10, back=0)),
+    'GetUp': approved('GetUp',FALLS['GetUp'],arms(CARRY,[0]*6+[.25,.55,.85,1]),hands=['right']*7+['both']*3),
     'Kunai': approved('Kunai',[150,158,160,158,120],BACK,moves=['kunai'],hands=one_hand(5)),
 
     # Broad Cut: from behind the hip, one wide level arc.

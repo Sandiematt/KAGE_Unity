@@ -212,6 +212,26 @@ namespace Kage.Tests
             Assert.IsEmpty(missing, "cues that never played:\n" + string.Join("\n", missing));
         }
 
+        /// <summary>
+        /// How the two tests above stand over many seeds, because any change to her fight moves the one seed they play. Written to Logs/akari-kit.txt. On 2026-12-24
+        /// a masher saw the whole kit in 12, 12 and 11 of 12 fights of phases I to III when she didn't read him, and in 12, 11 and 9 when she did.
+        /// </summary>
+        [Test, Explicit("a measurement: 36 fights of 90 s"), Timeout(600000)]
+        public void Coverage_against_a_masher_over_many_seeds()
+        {
+            var b = BossCatalog.Get(Akari.Id);
+            var lines = new List<string>();
+            for (int phase = 0; phase < 3; phase++)
+            {
+                var want = b.phases[phase].abilities.Where(Signatures.Contains).ToArray();
+                var runs = Enumerable.Range(0, 12).Select(i => Run(phase, Opp.Masher, 90, 2001 + i)).ToList();
+                lines.Add($"phase {phase + 1}: all {want.Length} seen in {runs.Count(u => want.All(u.sigsSeen.Contains))} of 12, {runs.Average(u => want.Count(u.sigsSeen.Contains)):0.0} on average; " +
+                          $"{runs.Average(u => u.SigPerMinute):0.0} signatures a minute (least {runs.Min(u => u.SigPerMinute):0.0}), kit share {runs.Average(u => u.KitShare):P0}");
+            }
+            System.IO.File.WriteAllLines("Logs/akari-kit.txt", lines);
+            Debug.Log(string.Join("\n", lines));
+        }
+
         [Test]
         public void Every_phase_shows_every_signature_it_enables_within_a_minute_and_a_half()
         {

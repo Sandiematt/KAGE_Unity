@@ -89,7 +89,9 @@ namespace Kage.Tests
                 var phases = Phases(ring.foe);
                 bool boss = ring.foe.Phases != null;
                 var fights = phases.Select((_, i) => Fight(foe, seeds, boss ? i : -1)).ToList();
-                foreach (var move in Moves(ring.foe, phases).Where(m => m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null))
+                // a shove answers a Kage who crowds him or spams, and this one does neither for long: BossAntiSpamTests holds him to it
+                var shoves = ring.foe.AbilityIds.Where(a => AbilityCatalog.Get(a)?.pushAway == true).Select(a => ring.foe.AbilityMove(a)?.id).ToHashSet();
+                foreach (var move in Moves(ring.foe, phases).Where(m => !shoves.Contains(m.id) && (m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null)))
                 {
                     int uses = fights.Sum(f => f.Uses(move.id));
                     if (uses < MinUses)
@@ -100,7 +102,7 @@ namespace Kage.Tests
                     foreach (string ability in Abilities(ring.foe, i))
                     {
                         string move = Started(ring.foe, ability, i)?.id;
-                        if (move != null && fights[i].Uses(move) < MinUses)
+                        if (move != null && !shoves.Contains(move) && fights[i].Uses(move) < MinUses)
                             found.Add((move, FoeCheck.Used, $"{move}: the AI played it {fights[i].Uses(move)} times in {seeds} fights of {Seconds} s in phase {i + 1}, fewer than {MinUses}"));
                     }
                     if (i > 0 && fights[i].DamageAMinute <= fights[i - 1].DamageAMinute)

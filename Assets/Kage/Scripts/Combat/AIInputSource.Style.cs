@@ -155,6 +155,7 @@ namespace Kage
             if (!NextBlow(self, opp, dist, out int ahead, out var lvl)) return;
             var due = Reader.TakeDue(ahead);
             if (due == BlowRead.Pass) return;
+            if (due == BlowRead.Dodge && self.Busy && SpamStage > 0) due = BlowRead.Guard;       // held in his string he can't step yet, and would only open his guard for the next cut
             _plan.Clear(); _curLeft = 0; _comboLeft = 0;
             if (due == BlowRead.Dodge)
             {
@@ -187,6 +188,7 @@ namespace Kage
                 bool antiAir = DelayedReads && (r.kageAirborne == true || (r.alsoAntiAir && v.KageAirborne));
                 if (antiAir && !CanAntiAir(opp)) continue;
                 if (!r.Holds(v) || !r.response.CanStart(self, opp)) continue;
+                if (!r.ownRisk && WouldBeCut(self, opp, dist, r.response)) continue;       // not now: he would be first (AIInputSource.Defence.cs)
                 if (antiAir) _airSpent = true;
                 if (!v.Chance(r.chance * StyleMultiplier)) continue;
                 r.readyAt = now + r.cooldownFrames;
@@ -237,6 +239,7 @@ namespace Kage
         bool StepGateOpen(Fighter self)
         {
             var s = _plan.Peek();
+            var opp = self.opponent;
             if (s.gate)
             {
                 var m = self.move;
@@ -248,6 +251,8 @@ namespace Kage
                     return false;
                 }
                 _gateWaited = 0;
+                // its string is over when he would be first now: what was safe to begin is not always safe to go on with (AIInputSource.Defence.cs)
+                if (s.ability > 0 && opp != null && WouldBeCut(self, opp, Mathf.Abs(opp.Pos.x - self.Pos.x), self.AbilityMove(self.AbilityIds[s.ability - 1]))) { _plan.Clear(); return false; }
             }
             if (s.style && s.btn != Btn.None) { _stylePressMove = self.IsAttacking ? self.move : null; _stylePressFrame = self.moveFrame; }
             return true;

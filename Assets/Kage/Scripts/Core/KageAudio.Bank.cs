@@ -5,14 +5,14 @@ namespace Kage
 {
     /// <summary>
     /// The sound-effect clips: every clip under Resources/Audio/SFX, banked by key. The fight's (Defence, Unarmed, Weapons, RageArts, Locomotion,
-    /// Boss, Core) are synthesised by Tools/sfx/combat/generate_all.py. A clip named
+    /// Boss, Core) are edited from plates by Tools/sfx/foley/bake.py. A clip named
     /// <c>key_01</c>, <c>key_02</c> ... is one variant of <c>key</c>; a clip named <c>key</c> is its only one. A key plays its variants as a
     /// shuffle that never repeats the last one, with a little pitch and level jitter. A key with no clip plays its <see cref="SfxKind"/>
     /// fallback's baked <c>kind_</c> clip.
     /// </summary>
     public partial class KageAudio
     {
-        /// <summary>Sound effects on (the Settings screen's Sound toggle, <c>SaveData.settings.sound</c>). Off silences every effect, recorded or synthesised.</summary>
+        /// <summary>Sound effects on (the Settings screen's Sound toggle, <c>SaveData.settings.sound</c>). Off silences every effect.</summary>
         public static bool SfxOn = true;
 
         /// <summary>How loud the effects are, 0 to 1 (the Settings screen's Sound Effects volume), over the mix.</summary>
@@ -70,38 +70,48 @@ namespace Kage
         /// </summary>
         public bool PlayKey(string key, float intensity = 1f, float pitch = 1f) => PlayKeyIn(key, AudioMix.CategoryOf(key), intensity, pitch);
 
+        /// <summary>Place a dry mono spot in the stereo field. The camera follows the fight.</summary>
+        public bool PlayAt(Vector2 at, string key, SfxKind? fallback = null, float intensity = 1f, float pitch = 1f)
+        {
+            var camera = Camera.main;
+            float pan = camera == null ? 0f : Pan(camera.WorldToViewportPoint(at).x);
+            if (PlayKeyIn(key, AudioMix.CategoryOf(key), intensity, pitch, pan)) return true;
+            if (fallback.HasValue) Play(fallback.Value, intensity);
+            return false;
+        }
+
+        public static float Pan(float viewportX) => Mathf.Clamp(viewportX * 2f - 1f, -1f, 1f) * .32f;
+
         /// <summary><see cref="PlayKey"/> in a category of the caller's choosing (a generic kind reused for something else).</summary>
-        public bool PlayKeyIn(string key, SfxCategory id, float intensity = 1f, float pitch = 1f)
+        public bool PlayKeyIn(string key, SfxCategory id, float intensity = 1f, float pitch = 1f, float pan = 0f)
         {
             if (key == null || !_bank.TryGetValue(key, out var arr)) return false;
             if (!SfxOn) return true;
             var cat = Mix.Get(id);
             var voices = _voices[(int)id];
-            float now = Time.unscaledTime;
-            if (_lastPlayed.TryGetValue(key, out float at) && now - at < 0.03f) return true;
-            if (cat.cooldown > 0f && now - voices.last < cat.cooldown) return true;
+            float now = (float)AudioSettings.dspTime;
+            if (_lastPlayed.TryGetValue(key, out float at) && now >= at && now - at < .03) return true;
+            if (cat.cooldown > 0f && now >= voices.last && now - voices.last < cat.cooldown) return true;
             _lastPlayed[key] = now;
             voices.last = now;
-            // two draws of UnityEngine.Random (pitch, variant), as the bank always made, so the cosmetic sequence moves as it always did
-            float jitter = Random.Range(-1f, 1f);
-            int i = Random.Range(0, Mathf.Max(1, arr.Length - 1));
+            // Audio must never consume gameplay or VFX randomness.
+            float jitter = (float)(_variation.NextDouble() * 2 - 1);
+            int i = _variation.Next(arr.Length);
             if (arr.Length > 1)
             {
-                if (!_lastVariant.TryGetValue(key, out int last)) last = -1;
-                if (last >= 0 && i >= last) i++;                     // never the variant that played last
+                if (_lastVariant.TryGetValue(key, out int last) && i == last)
+                    i = (last + 1 + _variation.Next(arr.Length - 1)) % arr.Length;                     // never the variant that played last
                 _lastVariant[key] = i;
             }
-            else i = 0;
             bool steady = Steady.Contains(key);
-            float level = steady ? 1f : 1f + cat.volumeJitter * (float)(2.0 * _levelRng.NextDouble() - 1.0);
-            var s = voices.Next();
-            s.pitch = pitch * (steady ? 1f : 1f + cat.pitchVariance * jitter);
-            s.PlayOneShot(arr[i], cat.level * Mix.TrimOf(key) * Mathf.Clamp01(intensity) * level);
+            float level = steady ? 1f : 1f + cat.volumeJitter * (float)(2.0 * _variation.NextDouble() - 1.0);
+            voices.Start(arr[i], pitch * (steady ? 1f : 1f + cat.pitchVariance * jitter), pan,
+                cat.level * Mix.TrimOf(key) * Mathf.Clamp01(intensity) * level, BusGain(cat));
             if (cat.ducks) Duck();
             return true;
         }
 
-        readonly System.Random _levelRng = new(11);
+        readonly System.Random _variation = new(11);
 
         /// <summary>Plays <paramref name="key"/>'s clips, or <paramref name="fallback"/>'s (<c>kind_</c>) when it has none.</summary>
         public void Play(string key, SfxKind fallback, float intensity = 1f, float pitch = 1f)

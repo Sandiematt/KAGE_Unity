@@ -44,7 +44,7 @@ CLIPS = {
                      point=dict(RightArm=([0,-30,-24,-20,-20,-26,-40,0,0,0],[0,.6,.9,.9,.9,.8,.4,0,0,0]),RightForeArm=([0,10,14,16,16,10,0,0,0,0],[0,.6,.9,.9,.9,.8,.4,0,0,0]),
                                 LeftArm=([0,-40,-34,-30,-30,-34,-40,0,0,0],[0,.5,.8,.8,.8,.7,.3,0,0,0]),LeftForeArm=([0,20,30,34,34,28,10,0,0,0],[0,.5,.8,.8,.8,.7,.3,0,0,0]))),
     # Cornered, she goes out under his arm: down on one shin, both fans folded and trailing.
-    'Roll': dict(source='Great Sword Pack/great sword slide attack', frames=[3,7,11,15,19,24,30,40,54,65],
+    'Roll': dict(enter=True, source='Great Sword Pack/great sword slide attack', frames=[3,7,11,15,19,24,30,40,54,65],
                  blade=[-34,120,170,184,186,186,180,150,-20,-34], open=0., roll=22, off_blade=[58,130,176,192,194,194,186,140,70,58], off_open=[1.,.5,0.,0.,0.,0.,0.,.4,.8,1.], off_roll=-22,
                  cancel=8, settle=True, ground=['foot']*2+['body']*6+['foot']*2,
                  point=dict(RightArm=([0,-130,-150,-154,-154,-154,-146,-120,0,0],[0,.5,.8,.85,.85,.85,.7,.4,0,0]),RightForeArm=([0,-150,-165,-170,-170,-170,-160,-120,0,0],[0,.5,.8,.85,.85,.85,.7,.4,0,0]),
@@ -150,6 +150,12 @@ CLIPS = {
     # Both fans from overhead, crossing on the way down.
     'twin.fang4': dict(moves=['hisame.shutter'], source=MAGIC+'2H Magic Attack 01', frames=[11,21,31,31,39,42,51,61,76], blade=[-20,90,130,130,-24,-40,-44,-36,-34], open=[.2,.6,1.,1.,1.,1.,.8,.4,0.], roll=22,
                        off_blade=[58,90,112,112,-6,-22,-20,20,58], off_open=1., off_roll=-22, bend=dict(Spine=[0,0,-6,-6,16,22,18,8,0]), kind='slash', strikes=[4], cancel=7, blow='both'),
+    # Kage is on top of her: both fans gathered shut at her breast, held, then pushed into him and snapped open.
+    'hisame.squall': dict(source=MAGIC+'2H Magic Attack 01', frames=[11,21,27,27,27,39,42,42,51,61,76], blade=[-34,40,88,88,88,82,80,80,30,-20,-34], open=[0.,0.,0.,0.,0.,1.,1.,1.,.6,.2,0.], roll=20,
+                          off_blade=[58,70,96,96,96,-76,-80,-80,10,50,58], off_open=[1.,.4,0.,0.,0.,1.,1.,1.,1.,1.,1.], off_roll=-20, kind='palm', limb=[('RightHand',.8),('LeftHand',.8)], strikes=[5], cancel=9,
+                          point=dict(RightArm=([-80,-104,-122,-122,-122,8,10,10,-30,-60,-80],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0]),RightForeArm=([0,60,84,84,84,2,2,2,10,0,0],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0]),
+                                     LeftArm=([-60,-92,-108,-108,-108,-22,-20,-20,-30,-50,-60],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0]),LeftForeArm=([0,50,72,72,72,-8,-8,-8,10,0,0],[0,.7,.95,.95,.95,.95,.95,.95,.6,.3,0])),
+                          bend=dict(Spine=[0,-6,-12,-12,-12,14,18,18,10,4,0])),
     # Down from the air, both fans folded to a point.
     'twin.groundStab': dict(moves=['hisame.dive'], source=SHIELD+'attack', frames=[21,29,33,38,41,45,57,69], blade=[80,110,100,-46,-54,-60,-50,-34], open=[.4,.2,0.,0.,0.,0.,0.,0.], roll=20,
                             off_blade=[90,110,100,-34,-44,-52,0,58], off_open=[.8,.4,0.,0.,0.,0.,.5,1.], off_roll=-20, ground=['body']*6+['foot']*2, kind='slash', strikes=[3], cancel=6, blow='both'),
@@ -173,6 +179,12 @@ CLIPS = {
                          point=dict(RightArm=([0,0,150,150,60,6,-4,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),RightForeArm=([0,0,150,150,60,4,-8,-10,0],[0,0,.6,.6,.7,.95,.95,.5,0]),
                                     LeftArm=([0,0,4,-6,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]),LeftForeArm=([0,0,4,-8,40,140,150,0,0],[0,0,.8,.8,.5,.7,.7,0,0]))),
 }
+# Kage's knockout finisher lands (FinisherDirector): the head snaps back, the knees go and she drops onto her back. The boxers'
+# take of FinisherKnockoutBlow; the roll over the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                          ground=['foot']*7+['body']*7, blend=[10],
+                          blade=[-30,10,40,60,80,90,100,110,120,140,160,170,176,178], open=[0.,.3,.4,.4,.3,.2,0.,0.,0.,0.,0.,0.,0.,0.], roll=20,
+                          off_blade=[58,60,50,40,30,20,14,10,8,6,4,2,0,-2], off_open=[1.,.8,.6,.4,.2,0.,0.,0.,0.,0.,0.,0.,0.,0.], off_roll=-20)
 
 FAN = dict(model='fan', hilt=(2,0), tip=(27,0))
 CHARACTER = dict(
@@ -181,6 +193,7 @@ CHARACTER = dict(
     canvas=1.3,         # the fans and the scarf
     game='hisame',
     sub_boss=True,
+    leaps=('twin.airSpin','twin.groundStab'),     # thrown in the air: they come out of her jump and not her stance
     out='hisame-render',
     dest='Roster/Hisame',
     manifest='hisame_anims.json',

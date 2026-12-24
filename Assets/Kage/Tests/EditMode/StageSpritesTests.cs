@@ -78,7 +78,7 @@ namespace Kage.Tests
         [Test]
         public void Only_the_equipped_weapons_set_is_held()
         {
-            var his = new[] { KageCharacter.Id, SpriteRoster.KageBare }.Concat(SpriteRoster.KageWeapons.Values).ToArray();
+            var his = new[] { KageCharacter.Id, SpriteRoster.KageBare }.Concat(SpriteRoster.KageSets).ToArray();
             var save = GameRules.DefaultSave(false);
             var sprites = new StageSprites(Load);
             foreach (string weapon in WeaponFamilies.PlayableWeapons())
@@ -86,12 +86,17 @@ namespace Kage.Tests
                 save.equipped.weapon = weapon;
                 sprites.Prepare("act1.sub1", save);
                 string set = SpriteRoster.KageWeapons.TryGetValue(weapon, out string id) ? id : weapon == "fists" ? SpriteRoster.KageBare :
-                    weapon == "kagehira_yurei" ? null : KageCharacter.Id;      // withheld from the player, and drawn by no set yet
-                CollectionAssert.AreEqual(set == null ? new string[0] : new[] { set }, his.Where(h => sprites.Get(h) != null).ToArray(), weapon);
+                    weapon == "kagehira_yurei" ? null : SpriteRoster.KageKatanas[weapon];      // withheld from the player, and drawn by no set yet
+                // a spear can stay in the sub-boss he finishes with it: his empty hands come along (Finishers.LeavesWeapon)
+                var held = set == null ? new string[0] : Finishers.LeavesWeapon(weapon) ? new[] { set, SpriteRoster.KageBare } : new[] { set };
+                CollectionAssert.AreEquivalent(held, his.Where(h => sprites.Get(h) != null).ToArray(), weapon);
                 sprites.AnyHands = true;
                 Assert.AreEqual("kage_tsubame", sprites.Get("kage_tsubame").name, "a dev road reads what F8 takes up");
                 sprites.AnyHands = false;
             }
+            save.equipped.weapon = "mizuchi";
+            sprites.Prepare("act1.stretch1", save);
+            CollectionAssert.AreEqual(new[] { "kage_mizuchi" }, his.Where(h => sprites.Get(h) != null), "no sub-boss on a road to leave it in");
             save.equipped.weapon = "onikiri";
             StageSprites.SwordBreakers.Add("act1.sub1");
             try { sprites.Prepare("act1.sub1", save); }

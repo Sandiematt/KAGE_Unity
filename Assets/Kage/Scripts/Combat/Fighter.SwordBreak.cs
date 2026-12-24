@@ -31,6 +31,7 @@ namespace Kage
         public void RestoreSword()
         {
             SwordBroken = false;
+            TakeWeaponBack();
             _strikeReach.Clear();
             rig.SetSwordVisible(true);
             Family?.visual?.Attach(rig, WeaponId);     // the family's own drawing (bare hands hide the sword again)

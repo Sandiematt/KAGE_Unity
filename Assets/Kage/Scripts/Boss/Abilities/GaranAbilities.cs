@@ -37,17 +37,22 @@ namespace Kage
         static MoveDef QuakeMove, WalkingFaultsMove, FallingGateMove, TempestMove;
         public static HazardDef QuakeShock;
 
+        /// <summary>His shoves (<see cref="PushAway"/>): elbow and shoulder while his hands are empty, the pommel once the cleaver is in them.</summary>
+        public const string ShoulderId = "garan.shoulder", PommelId = "garan.pommel";
+        static MoveDef ShoulderMove, PommelMove;
+
         /// <summary>His hands and feet, for "Thunderstruck" only.</summary>
         public static readonly string[] BareHanded =
         {
             StormFistId, TsuppariId, ChargeId, ClinchId, GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
+            ShoulderId,
         };
         /// <summary>With the cleaver out, for "Stormbroken" only.</summary>
-        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId };
+        public static readonly string[] Stormbroken = { QuakeId, WalkingFaultsId, FallingGateId, TempestId, PommelId };
         static MoveDef GateLiftMove, IronReapMove;
 
         public static readonly string[] ExtraIds = { GedanComboId, ShikoStompId, BrokenPalmId, HammerDropId, FaultStepsId, GateLiftId, IronReapId,
-            QuakeId, WalkingFaultsId, FallingGateId, TempestId };
+            QuakeId, WalkingFaultsId, FallingGateId, TempestId, ShoulderId, PommelId };
 
         // ---- effect cues ----
         public const string ShockCue = "VFX_Anime_Ground_Crack";
@@ -135,6 +140,8 @@ namespace Kage
             // his way in, now that he no longer charges
             Reg(FallingGateId, FallingGateMove, 6.0f, 1.5f, 4.8f, 0.55f).weight = 2.4f;
             Reg(TempestId, TempestMove, 7.0f, 0f, 2.1f, 0.42f);
+            PushAway.Reg(ShoulderId, ShoulderMove, 1.15f);
+            PushAway.Reg(PommelId, PommelMove, 1.45f);
             Patterns();
         }
 
@@ -169,6 +176,18 @@ namespace Kage
         {
             static Pose Hold(Pose p, float x, float y, float blade) => p.HandF(x, y).Blade(blade).Grip();
             static Pose Armed() => GaranMoves.Armed();
+
+            PommelMove = PushAway.Blow(new MoveDef(PommelId, "Pommel Ram", 48)
+                .Key(6, Hold(Armed(), 0.04f, 1.16f, 120f), Ease.OutQuad)
+                .Key(10, Hold(Armed().Chest(12f), -0.10f, 1.22f, 166f), Ease.OutQuad)
+                .Key(18, Hold(Armed().Chest(13f), -0.14f, 1.24f, 168f))
+                .Key(20, Hold(new Pose().Hip(0.14f, -0.24f, -11f).Chest(-22f).Head(12f).Feet(0.50f, -0.34f), 0.72f, 0.88f, 183f), Ease.OutExpo)
+                .Key(24, Hold(new Pose().Hip(0.15f, -0.25f, -11f).Chest(-23f).Head(12f).Feet(0.50f, -0.34f), 0.76f, 0.87f, 186f))
+                .Key(30, Hold(new Pose().Hip(0.12f, -0.22f, -8f).Chest(-16f).Head(9f).Feet(0.46f, -0.34f), 0.54f, 0.86f, 150f))
+                .Key(48, Armed(), Ease.InOutQuad)
+                .Travel(13, 21, 0.58f).Travel(32, 44, -0.28f)
+                .Cue(4, ScarChargeCue).Fx(20, 20, FxKind.Dust)
+                .Impulse(20, new Vector2(2.6f, 0.6f)), 20, 23, new[] { HitPoint.Hilt }, 6, radius: .16f).Sword();
 
             // the whole deck round his fists, behind them too: jumped, or left
             QuakeShock = new HazardDef
@@ -359,6 +378,17 @@ namespace Kage
                 .Impulse(25, new Vector2(2.0f, -3.2f));
 
             // Broken Static Palm: Garan's vanguard inheritance of Raikon's Static Palm
+            // He sinks behind a folded arm and goes through him elbow first. The far hand stays by his belt.
+            ShoulderMove = PushAway.Blow(new MoveDef(ShoulderId, "Shoulder Check", 48)
+                .Key(6, P().Hip(-0.06f, -0.20f, 6f).Chest(10f).Head(-5f).Feet(0.36f, -0.34f).HandN(0.10f, 1.10f, 40f).HandF(0.12f, 1.00f, 20f), Ease.OutQuad)
+                .Key(18, P().Hip(-0.08f, -0.24f, 8f).Chest(12f).Head(-6f).Feet(0.36f, -0.36f).HandN(0.06f, 1.08f, 40f).HandF(0.10f, 0.98f, 20f))
+                .Key(20, P().Hip(0.22f, -0.28f, -16f).Chest(-32f).Head(18f).Feet(0.52f, -0.34f).HandN(0.42f, 0.92f, 60f).HandF(0.04f, 0.78f, 10f), Ease.OutExpo)
+                .Key(24, P().Hip(0.23f, -0.29f, -16f).Chest(-33f).Head(18f).Feet(0.52f, -0.34f).HandN(0.44f, 0.88f, 60f).HandF(0.02f, 0.76f, 10f))
+                .Key(48, Guard(), Ease.InOutQuad)
+                .Travel(13, 21, 0.50f).Travel(32, 44, -0.28f)
+                .Cue(4, ScarChargeCue).Fx(20, 20, FxKind.Dust)
+                .Impulse(20, new Vector2(3f, 0.6f)), 20, 23, new[] { HitPoint.Fist }, 6, radius: .2f);
+
             BrokenPalmMove = new MoveDef(BrokenPalmId, "Broken Static Palm", 66)
                 .Key(8, P().Hip(-0.08f, -0.22f, 8f).Chest(14f).Head(-6f).Feet(0.34f, -0.34f).HandN(-0.14f, 1.12f, 10f).HandF(0.28f, 1.18f, 50f), Ease.OutQuad)
                 .Key(24, P().Hip(-0.1f, -0.24f, 10f).Chest(16f).Head(-8f).Feet(0.34f, -0.36f).HandN(-0.18f, 1.1f, 10f).HandF(0.26f, 1.18f, 50f))

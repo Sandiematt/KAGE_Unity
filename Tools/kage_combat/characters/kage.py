@@ -9,6 +9,11 @@ CHARACTER = dict(
     rate=45,
     smooth=None,    # Every clip, his attacks too.
     snap=False,
+    creep=True,     # A held pose sinks on into itself or follows through, as a sub-boss's does.
+    enter=True,     # An attack comes out of the Idle stance over its first exposure, and one of these, in the air, out of his jump.
+    leaps=('AirDiveSlash','DropKick','AirPunch','AirSlam','twin.airJab','twin.airKick','twin.airSpin','twin.dive','chain.airJab','chain.airKick',
+           'chain.airReap','chain.shadowFall','spear.airPoke','spear.airDive','spear.airSweep','cleaver.airKick','cleaver.airChop',
+           'cleaver.airPlunge','tachi.airKick','tachi.airHilt','tachi.airCleave'),
     out='kage-render',
     dest='KageCombat',
     manifest='kage_combat_anims.json',

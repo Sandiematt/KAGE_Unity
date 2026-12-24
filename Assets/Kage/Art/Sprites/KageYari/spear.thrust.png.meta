@@ -1,0 +1,776 @@
+fileFormatVersion: 2
+guid: 9bb14cfd21faaaa49bddec8556ba8613
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spear.thrust_00
+      rect:
+        serializedVersion: 2
+        x: 2672
+        y: 912
+        width: 492
+        height: 484
+      alignment: 9
+      pivot: {x: 0.54268295, y: 0.006818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01d182f6d44fb143ac94d3ca67742ec
+      internalID: -601246895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_01
+      rect:
+        serializedVersion: 2
+        x: 3768
+        y: 940
+        width: 504
+        height: 456
+      alignment: 9
+      pivot: {x: 0.4781746, y: 0.007236842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5855fe9fbe975464d9da50a3fed1c81c
+      internalID: 1832617052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_02
+      rect:
+        serializedVersion: 2
+        x: 4276
+        y: 944
+        width: 512
+        height: 452
+      alignment: 9
+      pivot: {x: 0.47851562, y: 0.007300885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11768cfbe6e24554e9b5c2242a065b1d
+      internalID: -705804841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_03
+      rect:
+        serializedVersion: 2
+        x: 4792
+        y: 944
+        width: 520
+        height: 452
+      alignment: 9
+      pivot: {x: 0.49615383, y: 0.007300885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58e1bb2571a8fd44afd09149f8bfb7f
+      internalID: -1520621833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_04
+      rect:
+        serializedVersion: 2
+        x: 5316
+        y: 944
+        width: 524
+        height: 452
+      alignment: 9
+      pivot: {x: 0.5038168, y: 0.007300885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21138b581f20fe1438fbfbab96a66b87
+      internalID: -1460737851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 424
+        width: 524
+        height: 452
+      alignment: 9
+      pivot: {x: 0.509542, y: 0.009513275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 161a5bcab1e4a484191342868f8fd2ea
+      internalID: 1325349595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_06
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 424
+        width: 524
+        height: 452
+      alignment: 9
+      pivot: {x: 0.5152672, y: 0.009513275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e98c97fdb35d4364f81b8da4b250deca
+      internalID: -1968281547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_07
+      rect:
+        serializedVersion: 2
+        x: 1684
+        y: 432
+        width: 644
+        height: 444
+      alignment: 9
+      pivot: {x: 0.38664597, y: 0.009684685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3cc65f52f25c404ab1d96e87c1766f0
+      internalID: -884807860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_08
+      rect:
+        serializedVersion: 2
+        x: 4980
+        y: 460
+        width: 736
+        height: 416
+      alignment: 9
+      pivot: {x: 0.2894022, y: 0.007932693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b39f9e000f1071e44822a1f4fefa8f90
+      internalID: 1767389684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_09
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 740
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28648648, y: 0.010336539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203061dffe693f04f939f97804aa769d
+      internalID: 215221462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_10
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 4
+        width: 744
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28494623, y: 0.012740385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5db853378ead0459c2e07e26bd55c7
+      internalID: 1310787536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_11
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 4
+        width: 748
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28342247, y: 0.012740385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eda35da066bb2d24e8eb4fb08e76de6a
+      internalID: -1598934850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_12
+      rect:
+        serializedVersion: 2
+        x: 2248
+        y: 4
+        width: 748
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28342247, y: 0.012740385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 014577f1bc888104b9b21367edadced7
+      internalID: -904417878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_13
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 4
+        width: 744
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28494623, y: 0.012740385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01f6deffd91fff540bdc398524de6278
+      internalID: 526113223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_14
+      rect:
+        serializedVersion: 2
+        x: 3748
+        y: 4
+        width: 740
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28513515, y: 0.012740385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d667d703a7cfb49b878c3750a49bcf
+      internalID: -1059108832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_15
+      rect:
+        serializedVersion: 2
+        x: 4492
+        y: 4
+        width: 736
+        height: 416
+      alignment: 9
+      pivot: {x: 0.28668478, y: 0.012740385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf8264ae42495c24c8e7ccdcb20d8249
+      internalID: -1505307553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_16
+      rect:
+        serializedVersion: 2
+        x: 5232
+        y: 4
+        width: 720
+        height: 416
+      alignment: 9
+      pivot: {x: 0.29305556, y: 0.007932693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc72e270f312ba84ba1d51034d8b0a5f
+      internalID: 1250446056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_17
+      rect:
+        serializedVersion: 2
+        x: 4284
+        y: 452
+        width: 692
+        height: 424
+      alignment: 9
+      pivot: {x: 0.31069365, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e35f607a52d5f49a8add3a112b772a
+      internalID: -1258094495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_18
+      rect:
+        serializedVersion: 2
+        x: 3612
+        y: 448
+        width: 668
+        height: 428
+      alignment: 9
+      pivot: {x: 0.33233532, y: 0.0077102804}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93815ae3c7365dd49812f9378dab99b7
+      internalID: -1000596732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_19
+      rect:
+        serializedVersion: 2
+        x: 2964
+        y: 440
+        width: 644
+        height: 436
+      alignment: 9
+      pivot: {x: 0.36180124, y: 0.009862386}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c27864170478c142a2461c92c704730
+      internalID: -1632155993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_20
+      rect:
+        serializedVersion: 2
+        x: 2332
+        y: 432
+        width: 628
+        height: 444
+      alignment: 9
+      pivot: {x: 0.3901274, y: 0.0074324324}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b11527040fd14f9439287851e602fa2f
+      internalID: -1710657826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_21
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 424
+        width: 620
+        height: 452
+      alignment: 9
+      pivot: {x: 0.42903227, y: 0.009513275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c148a6223c05bfb49a2fa4342dce9aa8
+      internalID: -1300613744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_22
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 928
+        width: 596
+        height: 468
+      alignment: 9
+      pivot: {x: 0.44630873, y: 0.011324787}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 297d33973a999ab4aa8d0b55e5f9dc3a
+      internalID: -49616819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_23
+      rect:
+        serializedVersion: 2
+        x: 2108
+        y: 900
+        width: 560
+        height: 496
+      alignment: 9
+      pivot: {x: 0.46607143, y: 0.006653226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd8dd9740439c65418c58f0b2da224f0
+      internalID: -1917873274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_24
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 888
+        width: 544
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4779412, y: 0.008464567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6c3ba2d3f22e7948aa40dca765e8efb
+      internalID: -374255594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_25
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 880
+        width: 536
+        height: 516
+      alignment: 9
+      pivot: {x: 0.49440297, y: 0.012209303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8701da8259bdf644a8aca5de9c1211c4
+      internalID: 1919905422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_26
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 880
+        width: 516
+        height: 516
+      alignment: 9
+      pivot: {x: 0.5232558, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 437d33fbd8532ba4ba7471b5fcbd1547
+      internalID: -356044311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spear.thrust_27
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 880
+        width: 492
+        height: 516
+      alignment: 9
+      pivot: {x: 0.55487806, y: 0.010271318}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3db9fdd863cfe648b5602177bea7a45
+      internalID: 1840020854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cd9c8aca03d4bc24ba82ed8d419952da
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spear.thrust_00: -601246895
+      spear.thrust_01: 1832617052
+      spear.thrust_02: -705804841
+      spear.thrust_03: -1520621833
+      spear.thrust_04: -1460737851
+      spear.thrust_05: 1325349595
+      spear.thrust_06: -1968281547
+      spear.thrust_07: -884807860
+      spear.thrust_08: 1767389684
+      spear.thrust_09: 215221462
+      spear.thrust_10: 1310787536
+      spear.thrust_11: -1598934850
+      spear.thrust_12: -904417878
+      spear.thrust_13: 526113223
+      spear.thrust_14: -1059108832
+      spear.thrust_15: -1505307553
+      spear.thrust_16: 1250446056
+      spear.thrust_17: -1258094495
+      spear.thrust_18: -1000596732
+      spear.thrust_19: -1632155993
+      spear.thrust_20: -1710657826
+      spear.thrust_21: -1300613744
+      spear.thrust_22: -49616819
+      spear.thrust_23: -1917873274
+      spear.thrust_24: -374255594
+      spear.thrust_25: 1919905422
+      spear.thrust_26: -356044311
+      spear.thrust_27: 1840020854
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

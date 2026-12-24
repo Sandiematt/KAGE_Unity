@@ -16,6 +16,8 @@ namespace Kage
     {
         public const string Id = "order_ironclad";
         public const string SunderId = "ironcladSunder";
+        /// <summary>His boot (OrderIroncladMoves.kick) as his shove (<see cref="PushAway"/>).</summary>
+        public const string BootId = "ironclad.kick";
 
         public static CharacterDef Def()
         {
@@ -27,7 +29,7 @@ namespace Kage
             d.flags |= CharacterFlags.Armour;
             d.oneButtonGuard = 0.6f;
             d.mass = 2f;
-            d.abilities = new List<string> { SunderId };
+            d.abilities = new List<string> { SunderId, BootId };
             RegisterAbilities();
             return d;
         }
@@ -46,6 +48,7 @@ namespace Kage
                 range = new Vector2(0.4f, 2.0f),
                 chance = 0.45f,
             });
+            PushAway.Reg(BootId, null, 1.2f);
         }
     }
 }

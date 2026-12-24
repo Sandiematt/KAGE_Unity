@@ -4,6 +4,7 @@ His katana set uses the same pack, so the arms are pointed away from it everywhe
 off_blade and off_roll are the left hand's.
 """
 from characters.kage_heavy import BASE, BORROWS, SHIELD, approved
+from moves_body import laid
 
 WINGS = dict(RightArm=(-138,.95), RightForeArm=(-150,.9), LeftArm=(-24,.95), LeftForeArm=(18,.95))
 LOW = dict(front=30, back=30, reach=.9)
@@ -17,6 +18,9 @@ def wings(weights, **turned):
         found[bone] = ([angle if a is None else a for a in aims],[full*w if a is None else 1 for w,a in zip(weights,aims)])
     return found
 
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS, OFF_FALLS = laid(203,360,fling=0), laid(39,0,fling=30)
 
 CLIPS = {
     'Idle': dict(source=SHIELD+'idle', frames=[1,4,8,13,101,95,90,84], blade=[202,202,203,204,204,203,203,202], off_blade=[38,38,39,40,40,39,39,38],
@@ -41,9 +45,9 @@ CLIPS = {
     'HitRecoil': dict(source=SHIELD+'impact (3)', frames=[3,7,10,13,16,22], blade=[204,222,234,228,214,204], off_blade=[40,64,80,70,52,40], cancel=4, settle=True,
                       stand=dict(front=26, back=28, reach=.92), point=wings([1,.6,.5,.5,.7,1])),
     'BackStep': approved('BackStep',[202,206,210,212,210,206,203,202],WINGS,off_blade=[38,46,54,56,52,46,40,38],moves=['backflip']),
-    'Death': approved('Death',[204,220,240,262,300,330,350,358,360],wings([1,.6,.2,0,0,0,0,0,0]),off_blade=[40,30,10,-10,-24,-20,-8,-2,0]),
-    'Launched': approved('Launched',[204,214,226,240,262,300,334,358],off_blade=[60,80,100,80,40,10,-6,-2]),
-    'GetUp': approved('GetUp',[360,352,340,320,290,250,220,205],wings([0,0,0,0,.2,.6,.9,1]),off_blade=[0,-6,-14,-14,0,20,34,38]),
+    'Death': approved('Death',FALLS['Death'],wings([1,.75,.45,.2]+[0]*16),off_blade=OFF_FALLS['Death']),
+    'Launched': approved('Launched',FALLS['Launched'],off_blade=OFF_FALLS['Launched']),
+    'GetUp': approved('GetUp',FALLS['GetUp'],wings([0]*6+[.25,.55,.85,1]),off_blade=OFF_FALLS['GetUp']),
     # The left hand turns its fang back along the forearm and throws past it.
     'Kunai': approved('Kunai',[202]*5,dict(RightArm=(-138,.95), RightForeArm=(-150,.9)),off_blade=[190,200,204,200,120],moves=['kunai'],
                       stand=dict(front=28, back=28, reach=.92)),

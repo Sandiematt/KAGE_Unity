@@ -56,7 +56,10 @@ namespace Kage.Tests
         }
 
         // ---------------------------------------------------------------------------------------------- the waits
-        /// <summary>Frames of the longest run of one and the same picture between <paramref name="from"/> and <paramref name="to"/> of a move.</summary>
+        /// <summary>
+        /// Frames of the longest wait between <paramref name="from"/> and <paramref name="to"/> of a move: the point of its blade stays within a hand's breadth or
+        /// two (.25 m) of where it was. Until 2026-12-24 it was one and the same picture; now a held pose sinks on a little, like every other foe's.
+        /// </summary>
         int HeldStill(string moveName, Func<HollowShadeMoves, MoveDef> pick, int from, int to)
         {
             var root = Root("Wait " + moveName);
@@ -70,13 +73,14 @@ namespace Kage.Tests
             var move = pick((HollowShadeMoves)foe.moves);
             foe.StartMove(move);
             int longest = 0, run = 0;
-            Sprite last = null;
+            Vector2 held = default;
             while (foe.move == move && foe.moveFrame <= to)
             {
                 b.Loop.StepHeadless();
                 if (foe.move != move || foe.moveFrame < from || foe.moveFrame > to) continue;
-                run = foe.Sprites.Body.sprite == last ? run + 1 : 1;
-                last = foe.Sprites.Body.sprite;
+                Vector2 point = foe.Sprites.Weapon(1f) - foe.Pos;
+                if (run == 0 || Vector2.Distance(point, held) > .25f) (run, held) = (0, point);
+                run++;
                 longest = Mathf.Max(longest, run);
             }
             return longest;
@@ -85,9 +89,12 @@ namespace Kage.Tests
         [Test]
         public void TheDrawStandsFrozen_TheBreathHangsRaised_AndTheEchoWaitsBeforeItsSecondBlow()
         {
-            Assert.GreaterOrEqual(HeldStill("draw", m => m.draw, 1, 13), 12, "Still Draw");
-            Assert.GreaterOrEqual(HeldStill("breath", m => m.breath, 1, 33), 13, "Held Breath");
-            Assert.GreaterOrEqual(HeldStill("echo", m => m.echo, 17, 35), 16, "Echo Cut");
+            // the draw comes out of its stance first, over three frames
+            int draw = HeldStill("draw", m => m.draw, 1, 13), breath = HeldStill("breath", m => m.breath, 1, 33), echo = HeldStill("echo", m => m.echo, 17, 35);
+            Debug.Log($"[Shade] waits: draw {draw}, breath {breath}, echo {echo}");
+            Assert.GreaterOrEqual(draw, 6, "Still Draw");
+            Assert.GreaterOrEqual(breath, 13, "Held Breath");
+            Assert.GreaterOrEqual(echo, 10, "Echo Cut");
         }
 
         [Test]

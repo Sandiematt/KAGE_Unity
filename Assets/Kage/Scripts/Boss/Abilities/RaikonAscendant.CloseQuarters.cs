@@ -34,6 +34,9 @@ namespace Kage
         /// <summary>His close abilities (each one's distance band starts at or under 0.3 m): featured so they come round often when Kage is in close.</summary>
         public static readonly string[] CloseQuartersIds = { PommelKickId, TsubaPressId, StaticPalmId, AscendantRushId, RaijinCoilId };
 
+        /// <summary>The close abilities that make room: the pommel and boot of his first form, and the palm from the second on.</summary>
+        public static readonly string[] ShoveIds = { PommelKickId, StaticPalmId };
+
         /// <summary>
         /// How the close abilities are featured: picked half again as often (<see cref="AbilityDef.weight"/>, on top of their phase's and the expansion's),
         /// a quarter shorter cooldown, and at least a 75 % chance when the AI rolls them.
@@ -50,6 +53,8 @@ namespace Kage
                 a.cooldownFrames = Mathf.RoundToInt(a.cooldownFrames * CloseQuartersCooldown);
                 a.chance = Mathf.Max(a.chance, CloseQuartersChance);
             }
+            // the ones that throw Kage back are also his answer to being crowded, or to the same blow over and over (PushAway)
+            foreach (var id in ShoveIds) PushAway.Mark(AbilityCatalog.Get(id));
         }
 
         static void RegisterCloseQuartersCues()

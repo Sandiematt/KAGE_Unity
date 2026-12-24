@@ -400,12 +400,17 @@ namespace Kage
         /// </summary>
         void BlowTells(MoveDef m, float rate)
         {
-            if (isPlayer || !PresentsCombat || Vfx.I == null || moves is BokkenMoves || Tier is not (CombatTier.Regular or CombatTier.Elite)) return;
+            if (isPlayer || !PresentsCombat || moves is BokkenMoves) return;
             foreach (var w in m.hits)
             {
                 int at = TellFrame(m, w, rate);
                 if (at < 0 || !Passed(at) || moveFrame >= w.from) continue;
                 bool dodge = w.unguardable || w.level == HitLevel.Unblockable;
+                bool ordinary = Tier is CombatTier.Regular or CombatTier.Elite;
+                // Named bosses keep their authored charge and tell sounds.
+                if (ordinary || m.cues.Count == 0)
+                    CombatAudio?.PlayAt(Pos, dodge ? "tell_danger" : w.heavy || w.launch ? "tell_heavy" : "tell_light");
+                if (!ordinary || Vfx.I == null) continue;
                 Vector2 where = w.sword ? SeenWeapon(0.8f) : (Vector2)rig.World(w.points[0] switch
                 {
                     HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN => B.FootN, HitPoint.FootF or HitPoint.ShinF => B.FootF,
@@ -430,7 +435,7 @@ namespace Kage
             Vector2 hand = rig != null ? (Vector2)rig.World(B.HandF, Vector2.zero) : Pos + Vector2.up;
             Vfx.I?.Glint(hand, t.foeParryTint);
             KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.3f, "!", t.foeParryTint, 1.2f);
-            if (moves is not BokkenMoves) CombatAudio?.Play("def_answer_tell", SfxKind.Block);
+            if (moves is not BokkenMoves) CombatAudio?.PlayAt(hand, "def_answer_tell", SfxKind.Block);
         }
 
         // ---- the cues ----
@@ -467,7 +472,7 @@ namespace Kage
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));
             var audio = a.owner?.CombatAudio;
-            if (audio != null && !audio.PlayKey(perfect ? "def_parry_perfect" : "def_parry_kage"))
+            if (audio != null && !audio.PlayAt(pos, perfect ? "def_parry_perfect" : "def_parry_kage"))
             {
                 audio.Play(SfxKind.Clang);
                 audio.Play(perfect ? SfxKind.PerfectChime : SfxKind.Counter);
@@ -508,7 +513,7 @@ namespace Kage
                 Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(toward) + Random.Range(-60f, 60f)) * Random.Range(3f, 7f), c, Random.Range(0.025f, 0.05f), Random.Range(0.22f, 0.45f));
             }
             GameFeel.Flash(t.foeParryFlashTint, t.flashSeconds);
-            a.owner?.CombatAudio?.Play("def_parry_foe", SfxKind.FoeParry);
+            a.owner?.CombatAudio?.PlayAt(pos, "def_parry_foe", SfxKind.FoeParry);
         }
     }
 }

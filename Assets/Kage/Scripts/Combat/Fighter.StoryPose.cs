@@ -43,6 +43,7 @@ namespace Kage
         {
             if (rig == null || def == null) return;
             InitPoses();
+            ReleaseImpale();        // off the spear of Kage's finisher, which goes with it (Fighter.Finisher.cs)
             float x = transform.position.x;
             var hips = FallBody(B.Hips);
             if (hips != null) x = hips.position.x;

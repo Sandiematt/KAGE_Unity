@@ -263,11 +263,10 @@ namespace Kage.Tests
             TestContext.WriteLine(string.Join("  ", players));
             float hardest = SubBossTier.Ladder.Max(t => MeanDanger("act1.sub" + t.rank));
             float akari = MeanDanger("act2.boss");
-            foreach (var tier in ActTwoSubBossLadder.Ladder)
+            foreach (var (id, danger) in ActTwoSubBossLadder.Ladder.Select(tier => (tier.id, MeanDanger("act2.sub" + tier.rank))).ToList())
             {
-                float danger = MeanDanger("act2.sub" + tier.rank);
-                Assert.Greater(danger, hardest, tier.id);
-                Assert.Less(danger, akari, tier.id);
+                Assert.Greater(danger, hardest, id);
+                Assert.Less(danger, akari, id);
             }
         }
 
@@ -349,7 +348,7 @@ namespace Kage.Tests
                     float hp = akari.health;
                     if (!loop.StepHeadless()) continue;
                     if (akari.IsAttacking && akari.moveFrame == 1 &&
-                        akari.move.id is AkariFight.UtsusemiEvadeId or AkariFight.KawarimiId or "backflip") evades++;
+                        akari.move.id is AkariFight.UtsusemiEvadeId or AkariFight.KawarimiId or "backflip" or AkariFight.GaleCheckId) evades++;     // or shoves him off (2026-12-24)
                     lost += hp - akari.health;
                     // Keep measuring the first phase even if one fighter would run out of life.
                     kage.health = kage.maxHealth;

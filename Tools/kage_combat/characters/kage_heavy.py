@@ -15,7 +15,9 @@ GREAT = 'Great Sword Pack/great sword '
 SHIELD = 'Pro Sword and Shield Pack/sword and shield '
 
 # Sprites of his own set that show no weapon in his hands.
-BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll']}
+# The knockout finishers are drawn with empty hands, as the throw is: he has no blade cut with this weapon (FinisherDirector).
+BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
+           'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
 
 
 def arms(carry, weights):

@@ -53,8 +53,8 @@ class Polearm(KageWeaponCostume):
     BUTT = 0            # mm from the rear hand to the butt, as the model has it
 
     def way(self, held, slide=0):
-        """A blow in the air may point below the deck line of its strip: air=True. Physics gives the height."""
-        if self.clip.get('air'):
+        """A blow in the air may point below the deck line of its strip: air=True, or true at that exposure. Physics gives the height."""
+        if self.aloft():
             return radial(-radians(held.yaw))*cos(radians(held.aim))+Z*sin(radians(held.aim))
         return super().way(held,slide)
 
@@ -134,6 +134,9 @@ class Mizuchi(Polearm):
     def silk(self, frame, travel, draw):
         """The silk tied under the head: it streams behind the point and hangs when the spear is still."""
         held = self.held[0]
+        for part in ('Tide silk','Tide silk ink'):
+            if part in self.parts:
+                self.parts[part].hide_render = held.at!='hand'      # it goes with the spear when his hands leave it
         if held.at!='hand':
             return
         aim = held.aim if draw else self.at_exposure('blade',0,frame)
@@ -146,13 +149,17 @@ class Mizuchi(Polearm):
         for i in range(SILK):
             guide.append(guide[-1]+(back.lerp(-Z,min(1,i/5))).normalized()*2.1)
         wind = sin(frame*.23)+.4*sin(frame*.52)
-        path = self.solve('Silk',guide,V((0,.22+.06*wind,-.5)),.16,.78,floor=None if self.clip.get('air') else 1.)
+        path = self.solve('Silk',guide,V((0,.22+.06*wind,-.5)),.16,.78,floor=None if self.aloft(frame) else 1.)
         if not draw:
             return
         path = [p-path[0]+root for p in path]
         for _ in range(3):      # it bends, it doesn't fold
             path = [path[0]]+[(a+b*2+c)*.25 for a,b,c in zip(path,path[1:],path[2:])]+[path[-1]]
         path = smooth(path)
+        if not self.aloft(frame):
+            # moved with the haft, a silk that lay on the deck may hang below it: it lies on it still
+            for p in path:
+                p.z = max(p.z,2.2)
         n, rings = len(path)-1, []
         for i,p in enumerate(path):
             along = (path[min(n,i+1)]-path[max(0,i-1)]).normalized()

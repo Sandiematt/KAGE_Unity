@@ -43,6 +43,7 @@ namespace Kage
         /// <summary>Draws a sprite fighter as he is now, <paramref name="dt"/> seconds of his own time and <paramref name="real"/> real ones after the last call.</summary>
         internal void DrawSprites(float dt, float real)
         {
+            WeaponLeftWatch();        // the finisher may have ended since his last frame began (Fighter.Finisher.cs)
             if (Sprites == null) return;
             Sprites.Draw(dt);
             Ink?.Draw(dt, real);

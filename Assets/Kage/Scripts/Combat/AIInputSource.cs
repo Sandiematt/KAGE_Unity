@@ -32,7 +32,7 @@ namespace Kage
         public float fightRange;
         /// <summary>Evasions in a row before it has to strike (<see cref="CharacterDef.evadeLimit"/>); 0 = no limit.</summary>
         public int evadeLimit;
-        /// <summary>How often it meets one button pressed over and over with its guard (<see cref="CharacterDef.oneButtonGuard"/>); 0 = never.</summary>
+        /// <summary>How often it meets one button or one string pressed over and over with its guard (<see cref="CharacterDef.oneButtonGuard"/>); 0 = never.</summary>
         public float oneButtonGuard;
 
         // Preserve the difference between late bosses above 1. Range bands still use the normalised level.
@@ -99,11 +99,14 @@ namespace Kage
             var o = new FrameInput();
             if (opp == null) { DropPattern(); return o; }
             WatchEvasions(self);
+            FadeSpam();
             WatchOpponent(opp);              // the read: which attacks the opponent keeps starting (AIInputSource.Profile.cs)
             float face = self.facing;
             float dist = Mathf.Abs(opp.Pos.x - self.Pos.x);
             var group = self.ctx?.Engagement;
             bool waiting = group != null && !group.MayAttack(self);
+            WatchRest(opp, dist);
+            WatchRoom(self, opp, dist);      // how long he has been crowded (AIInputSource.Defence.cs)
             StyleWatch(self, opp, dist, waiting);    // a foe style's reader watches Kage and reads each new attack (AIInputSource.Style.cs)
             CheckPattern(self, waiting);
             if (UsesPatterns && _stance && self.PostureFill >= T.patternPosture)
@@ -141,13 +144,15 @@ namespace Kage
             // the style's timed answer to a blow it read: the parry press, a guard or the back step, on the blow's own timing
             if (!passive && !waiting) StyleDefend(self, opp, dist);
 
-            if (!passive && !waiting) MeetOneButton(self, dist);
+            if (!passive && !waiting) { AnswerSpentString(self, opp, dist); MeetOneButton(self, dist); }
 
             // a reaction ability (Raikon's Iron Guard vs spam, Sky-Splitter vs a jump) answers the moment its situation holds
-            if (!passive && !waiting && !self.Busy && _guardFrames <= 0)
+            // and a shove answers a Kage he wants out of close range, out of his guard too. A guard that only waits for the next string gives way to all of them
+            bool onGuard = _guardFrames > 0 && !(_meetsOneButton && _stance && !opp.IsAttacking);
+            if (!passive && !waiting && !self.Busy && (!onGuard || (Profiled && WantsRoom(opp))))
             {
-                int slot = ReactiveAbility(self, dist);
-                if (slot > 0) { DropPattern(); _plan.Clear(); _curLeft = 0; _comboLeft = 0; o.ability = slot; return o; }
+                int slot = ReactiveAbility(self, dist, shovesOnly: onGuard);
+                if (slot > 0) { DropGuard(); DropPattern(); _plan.Clear(); _curLeft = 0; _comboLeft = 0; o.ability = slot; return o; }
             }
 
             if (!passive)

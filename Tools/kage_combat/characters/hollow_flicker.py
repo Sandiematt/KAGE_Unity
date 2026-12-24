@@ -1,4 +1,5 @@
 """Hollow Flicker. Hold the wind-up, cut twice, leave the wrists hanging."""
+from characters import breath
 from characters.hollow_parts import PAINT
 from moves_body import BACKWARD, CROUCH, CLIPS as BODY
 from moves_sword import CLIPS as SWORD
@@ -51,12 +52,12 @@ def burst(long):
 
 
 CLIPS = {
-    'Idle': dict(BODY['Idle'],frames=[1,1,1,13,101,101],blend=[3,5],
+    'Idle': dict(BODY['Idle'],frames=breath(1,13,24),pendulum=True,blend=[],
                  stand=dict(front=27,back=25,reach=.93,flat=True),
-                 bend=dict(Spine=[17,17,17,22,17,17],Neck=-8),
+                 bend=dict(Spine=[17]*10+[18.5,21,22,21,18.5]+[17]*9,Neck=-8),   # it twitches at the top of the breath
                  point=dict(RightArm=(-153,.97),RightForeArm=(-96,.97),
-                            LeftArm=(-74,.95),LeftForeArm=([6,6,6,19,6,6],.97)),
-                 blade=[202,202,202,188,202,202],off_blade=[8,8,8,19,8,8]),
+                            LeftArm=(-74,.95),LeftForeArm=([6]*10+[9.9,16.4,19,16.4,9.9]+[6]*9,.97)),
+                 blade=[202]*10+[197.8,190.8,188,190.8,197.8]+[202]*9,off_blade=[8]*10+[11.3,16.8,19,16.8,11.3]+[8]*9),
     'Walk': dict(BODY['Walk'],frames=[1,5,9,13,17,21,25,29],fps=15,
                  bend=dict(Spine=13,Neck=-7),
                  point=dict(RightArm=(-139,.86),RightForeArm=(-112,.9),
@@ -66,11 +67,11 @@ CLIPS = {
                 point=dict(RightArm=(-156,.92),RightForeArm=(-165,.95),
                            LeftArm=(-104,.85),LeftForeArm=(-132,.92)),
                 blade=[173,176,181,173,176,181],off_blade=[218,214,209,218,214,209]),
-    'Block': dict(BODY['Block'],moves=[],frames=[1,7,14,21,21],loop=False,fps=15,
+    'Block': dict(BODY['Block'],moves=[],frames=[1,6,11,16,21],loop=False,fps=15,enter=True,
                   bend=dict(Spine=9,Neck=-5),
-                  point=dict(RightArm=(-60,.93),RightForeArm=(16,.97),
+                  point=dict(RightArm=([-120,-94,-75,-64,-60],.93),RightForeArm=([-56,-24,-2,12,16],.97),
                              LeftArm=(-33,.93),LeftForeArm=(4,.96)),
-                  blade=[12,24,43,48,48],off_blade=[50,78,112,124,124]),
+                  blade=[155,115,82,60,48],off_blade=[50,73,97,114,124]),
     'HitRecoil': dict(BODY['HitRecoil'],blade=[202,162,149,157,178,202],off_blade=[8,19,8,4,12,8]),
     'Crouch': dict(BODY['Crouch'],frames=[1,10,19,28,37,46],period=64,bend=dict(Spine=8),
                    point=dict(RightArm=(-142,.9),RightForeArm=(-122,.9),
@@ -131,10 +132,15 @@ CLIPS = {
                          strikes=[3],cancel=8),
 }
 
+# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
+# the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                              ground=['foot']*7+['body']*7, blend=[10],
+                              blade=[202,184,166,146,126,116,120,134,150,166,178,184,186,186], off_blade=[8,28,42,40,32,24,22,30,40,48,46,42,40,39])
+
 CHARACTER = dict(
     id='HollowFlicker',game='hollow_flicker',size=1.07*.94,clips=CLIPS,
     out='flicker-render',dest='Roster/HollowFlicker',manifest='hollow_flicker_anims.json',
-    smooth=('Idle','Walk','Run','Death','Launched','GetUp','Crouch','Jump','Parry','BackStep','Roll'),
     dress=('characters.hollow_flicker_parts','FlickerCostume'),
     paint=dict(PAINT,dark=PAINT['shadow'],lacquer=PAINT['mid'],sole=PAINT['wrap'],
                rose=PAINT['rim'],crimson=PAINT['deep'],guard=PAINT['steel_dark']),

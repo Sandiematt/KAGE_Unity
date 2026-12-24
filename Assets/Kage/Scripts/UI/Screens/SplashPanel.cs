@@ -281,46 +281,32 @@ namespace Kage
 
         // ---------------- sound: one cue per slash and one for the final cut (SplashSfx) ----------------
 
-        AudioSource sfx;
-        AudioClip[] cueClips;
         float[] cueAt;
         bool[] cuePlayed;
 
         void BuildSound()
         {
-            sfx = gameObject.AddComponent<AudioSource>();
-            sfx.playOnAwake = false;
-            sfx.spatialBlend = 0f;
-            sfx.volume = KageAudio.SfxVolume;
+            if (KageAudio.Menu != null) KageAudio.Menu.SplashGain = 1f;
             int n = SplashTimeline.Slashes.Length;
-            cueClips = new AudioClip[n + 1];
             cueAt = new float[n + 1];
             cuePlayed = new bool[n + 1];
             for (int i = 0; i < n; i++)
             {
-                cueClips[i] = SplashSfx.Slash(i);
                 cueAt[i] = SplashTimeline.Slashes[i].T0 - SplashSfx.Lead;
             }
-            cueClips[n] = SplashSfx.FinalCut();
             cueAt[n] = SplashTimeline.CutStart - SplashSfx.Lead;
         }
 
         /// <summary>Plays each cue as the splash's clock reaches it. A cue more than a quarter second late (a hitch, a finished card) is dropped.</summary>
         void PlayCues(float t)
         {
-            if (sfx == null || !UiClock.Animate) return;
-            for (int i = 0; i < cueClips.Length; i++)
+            if (cueAt == null || !UiClock.Animate) return;
+            for (int i = 0; i < cueAt.Length; i++)
             {
                 if (cuePlayed[i] || t < cueAt[i]) continue;
                 cuePlayed[i] = true;
-                if (t - cueAt[i] < 0.25f) sfx.PlayOneShot(cueClips[i], 0.9f);
+                if (t - cueAt[i] < 0.25f) SplashSfx.Play(i);
             }
-        }
-
-        void OnDestroy()
-        {
-            if (cueClips == null) return;
-            foreach (var c in cueClips) if (c != null) Destroy(c);
         }
 
         void Build(RectTransform rt)
@@ -528,9 +514,9 @@ namespace Kage
             if (dismissed)
             {
                 float k = (UiClock.Now - dismissedAt) / FadeOut;
-                if (!UiClock.Animate || k >= 1f) { if (sfx != null) sfx.Stop(); gameObject.SetActive(false); return; }
+                if (!UiClock.Animate || k >= 1f) { if (cueAt != null && KageAudio.Menu != null) KageAudio.Menu.SplashGain = 0f; gameObject.SetActive(false); return; }
                 rootGroup.alpha = 1f - k;
-                if (sfx != null) sfx.volume = 1f - k;        // a skipped splash takes its sound with it
+                if (cueAt != null && KageAudio.Menu != null) KageAudio.Menu.SplashGain = 1f - k;        // a skipped splash takes its sound with it
                 return;
             }
             Fit();

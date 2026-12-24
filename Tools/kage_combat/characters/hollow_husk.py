@@ -44,7 +44,7 @@ CLIPS = {
     'Run': dict(source=RUN,frames=[1,5,9,13,17,21],loop=True,cancel=0,period=24,fps=12,
                 bend=dict(Spine=30,Neck=-16),point=arms(-112,-72,-60,-10,.8)),
     # Both fists up in front of the cowl.
-    'Block': dict(source='Pro Sword and Shield Pack/sword and shield block idle',frames=[1,8,15,22],loop=False,fps=15,cancel=0,
+    'Block': dict(source='Pro Sword and Shield Pack/sword and shield block idle',frames=[1,8,15,22],enter=True,loop=False,fps=15,cancel=0,
                   stand=dict(front=22,back=22,reach=.9,flat=True),bend=dict(Spine=[14,18,20,20],Neck=-8),
                   point=arms([-62,-38,-30,-30],[-8,48,62,62],[-48,-24,-16,-16],[16,70,86,86],.95)),
     'HitRecoil': dict(source=GUT,frames=[1,10,16,22,32,44],cancel=4,settle=True,stance_yaw=48),
@@ -53,9 +53,9 @@ CLIPS = {
                   head='free',dies=77,bend=dict(Head=[0]*6+[10,22,24,22,18],Spine=[18,10,4,0,0,0,0,0,0,4,6]),
                   heel_drop=[0]*9+[5,7]),
     'Launched': dict(source=[(0,FALL,9),(5,FALL,16),(12,FALL,26),(22,FALL,77)],frames=[0,4,8,12,17,22],ground='body',
-                     head='free',rate=30,bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,10,24])),
+                     head='free',bend=dict(Hips=[-6,-26,-51,-58,-28,0],Head=[0,0,0,0,10,24])),
     'GetUp': dict(source=[(0,FALL,98),(12,FALL,74),(18,RISE,1),(35,RISE,18)],moves=['getUp','getUpFront'],
-                  frames=[0,5,10,14,18,24,30,35],rate=30,ground=['body']*5+['foot']*3,head='free',settle=True,
+                  frames=[0,5,10,14,18,24,30,35],ground=['body']*5+['foot']*3,head='free',settle=True,
                   heel_drop=[7,5,0,0,0,0,0,0],bend=dict(Head=[18,21,24,10,0,0,0,0],Spine=[6,4,0,0,8,18,22,22])),
 
     # Short straight: the near fist pushed out from the shoulder, the far one held by the cowl.
@@ -108,9 +108,13 @@ CLIPS = {
                                  [-56,-6,62,78,82,84,86,-10,-16,-16,-40,-52,-56],[-18,36,84,98,102,104,106,-12,-16,-16,-34,-28,-18],.95)),
 }
 
+# One of Kage's knockout finishers lands (Finishers.cs): the head snaps back, the knees go and he drops onto his back, as the sub-bosses do. The roll over
+# the shoulders (280 to 284) is left out.
+CLIPS['KnockOutLoser'] = dict(source='Finishers/KnockOut_Loser_mixamo', frames=[226,228,230,234,240,246,252,258,264,270,276,288,292,296], head='free',
+                              ground=['foot']*7+['body']*7, blend=[10])
+
 CHARACTER = dict(
     id='HollowHusk', game='hollow_husk', size=1.07*1.16, clips=CLIPS, canvas=1.2,
-    smooth=('Idle','Walk','Run','Death','Launched','GetUp'),
     out='husk-render', dest='Roster/HollowHusk', manifest='hollow_husk_anims.json',
     dress=('characters.hollow_husk_parts','HuskCostume'),
     paint=dict(PAINT, **BANDAGE, **IRON, **ROPE, dark=PAINT['shadow'], lacquer=PAINT['mid'], sole=PAINT['wrap'],

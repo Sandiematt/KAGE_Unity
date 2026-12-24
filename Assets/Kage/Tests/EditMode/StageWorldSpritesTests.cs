@@ -79,6 +79,8 @@ namespace Kage.Tests
         /// <summary>One frame as the stage has it: the fight, then the world's own update with its HUD.</summary>
         void Step(int frames = 1)
         {
+            // the portraits of a scene are built as a fight of their own, which gives the physics back to the engine: nobody would come down again
+            Physics2D.simulationMode = SimulationMode2D.Script;
             for (int i = 0; i < frames; i++)
             {
                 // a body's interpolation is for the frames between two steps, and there are none here
@@ -102,7 +104,7 @@ namespace Kage.Tests
                 var set = _sprites.Get(f.CharacterId);
                 if (set == null) { Assert.IsNull(f.Sprites, f.FighterId); continue; }
                 Assert.IsNotNull(f.Sprites, f.FighterId + " is drawn by his part set");
-                Assert.AreSame(set, f.Sprites.Set, f.FighterId);
+                Assert.AreSame(set, f.Sprites.Set.Whole, f.FighterId);      // in whatever stance the fight has brought him to
                 Assert.IsNotNull(f.Sprites.Body.sprite, f.FighterId);
                 Assert.IsNotNull(f.Sprites.Body.sprite.texture, f.FighterId);
                 foreach (var r in f.rig.Renderers)
@@ -214,7 +216,7 @@ namespace Kage.Tests
             Step();
             if (_world.Foe.Sprites != null)
             {
-                Assert.AreEqual(SpriteClips.Kneel, _world.Foe.Sprites.Clip.id);
+                Assert.AreSame(_world.Foe.Sprites.Set.Clips[SpriteClips.Kneel], _world.Foe.Sprites.Clip, "his stance's own");
                 Assert.Less(_world.Foe.Sprites.Exposure, 1.5f, "he sinks onto his knee, from the first drawing");
                 Step(60);
                 Assert.AreEqual(_world.Foe.Sprites.Clip.frameCount - 1, (int)_world.Foe.Sprites.Exposure, "and stays there");

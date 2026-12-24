@@ -388,14 +388,17 @@ namespace Kage
             for (int i = 0; i < foes.Count; i++) Place(_foeShadows[i], foes[i]);
         }
 
+        bool _playerFront = true;
+
         void UpdatePost()
         {
             GameFeel.ApplyPost(_bloom, _vig, _ca, player);
             if (player != null && enemy != null && mode == Mode.Duel && !Group)
             {
-                bool pFront = player.IsAttacking || !enemy.IsAttacking;
-                player.SetSortBase(pFront ? 1500 : 1000);
-                enemy.SetSortBase(pFront ? 1000 : 1500);
+                // Whoever struck last stays in front. Going back to Kage as soon as the foe's blow was over swapped the two pictures twice a blow.
+                if (player.IsAttacking != enemy.IsAttacking) _playerFront = player.IsAttacking;
+                player.SetSortBase(_playerFront ? 1500 : 1000);
+                enemy.SetSortBase(_playerFront ? 1000 : 1500);
             }
         }
 

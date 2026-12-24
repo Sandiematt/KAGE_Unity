@@ -23,7 +23,7 @@ namespace Kage
         public bool HasBlade => Family == null || Family.HasBlade;
 
         /// <summary>No blade to fight with: the fists family, or a broken sword (SAN-113).</summary>
-        bool BareHanded => SwordBroken || !HasBlade;
+        bool BareHanded => SwordBroken || !HasBlade || WeaponLeft;
 
         /// <summary>The stance's two-handed grip is held: a whole blade held with both hands (katana, heavy tachi, polearm).</summary>
         bool GripHeld => !BareHanded && (Family == null || Family.grip is GripPose.TwoHand or GripPose.HeavyTwoHand or GripPose.Polearm);
@@ -185,6 +185,7 @@ namespace Kage
             weaponId ??= fam.referenceWeapon;
 
             if (state == FState.Attack) SetState(FState.Idle);
+            TakeWeaponBack();                            // the one he left in a foe is no longer the one he fights with
             if (Family != null && Family != fam) Family.visual?.Detach(rig);
             Family = fam;
             WeaponId = weaponId;

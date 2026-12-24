@@ -37,8 +37,11 @@ namespace Kage
         static MoveDef QuillReversalMove, CrossedSealMove;
         public const string MarginStrokeId = "kuroe.marginStroke", InkUndertowId = "kuroe.inkUndertow";
         static MoveDef MarginStrokeMove, InkUndertowMove;
+        /// <summary>Her shove (<see cref="PushAway"/>): the staff upright in both hands, into a Kage who has come inside the brush.</summary>
+        public const string HaftShoveId = "kuroe.haftShove";
+        static MoveDef HaftShoveMove;
 
-        public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId, MarginStrokeId, InkUndertowId };
+        public static readonly string[] ExtraIds = { SumiNidanId, SumiBaraiId, BokusekiWaveId, ThunderRedactionId, QuillReversalId, CrossedSealId, MarginStrokeId, InkUndertowId, HaftShoveId };
 
         // ---- effect cues (ADR-0007) ----
         public const string SealGlintCue = "VFX_Kage_KuroeSealGlint";
@@ -90,6 +93,7 @@ namespace Kage
             Reg(CrossedSealId, CrossedSealMove, 8.6f, 1.9f, 5.2f, 0.42f).weight = 1.6f;
             Reg(MarginStrokeId, MarginStrokeMove, 6.0f, 1.2f, 2.35f, 0.38f);
             Reg(InkUndertowId, InkUndertowMove, 9.0f, 1.6f, 4.8f, 0.42f).weight = 1.6f;
+            PushAway.Reg(HaftShoveId, HaftShoveMove, 1.2f);
             Patterns();
         }
 
@@ -174,6 +178,19 @@ namespace Kage
                 .Vector(StrikeVector.Thrust)
                 .Cue(6, InkSoakCue).Cue(13, SealGlintCue).Cue(23, InkPunishCue)
                 .Fx(21, 27, FxKind.TrailBlade).Impulse(23, new Vector2(2.6f, 0f)).Sword();
+
+            // The staff stands before her for a beat, then both hands and her step put it into his chest. The brush never touches him.
+            HaftShoveMove = PushAway.Blow(new MoveDef(HaftShoveId, "Haft Shove", 44)
+                .Key(5, Hold(GuardBody(), 0.24f, 1.02f, 84f), Ease.OutQuad)
+                .Key(9, Hold(GuardBody().Chest(8f), 0.10f, 1.02f, 102f), Ease.OutQuad)
+                .Key(14, Hold(GuardBody().Chest(9f), 0.08f, 1.04f, 103f))
+                .Key(16, Hold(P().Hip(0.12f, -0.18f, -10f).Chest(-20f).Head(11f).Feet(0.46f, -0.32f), 0.66f, 0.98f, 83f), Ease.OutExpo)
+                .Key(20, Hold(P().Hip(0.13f, -0.19f, -10f).Chest(-21f).Head(11f).Feet(0.46f, -0.32f), 0.70f, 0.94f, 81f))
+                .Key(26, Hold(P().Hip(0.10f, -0.17f, -8f).Chest(-16f).Head(9f).Feet(0.44f, -0.32f), 0.58f, 0.94f, 76f))
+                .Key(44, Stance(), Ease.InOutQuad)
+                .Travel(11, 17, 0.24f).Travel(27, 40, -0.42f)
+                .Cue(4, SealGlintCue).Cue(16, InkSweepCue)
+                .Impulse(16, new Vector2(2.2f, 0.4f)), 16, 19, new[] { HitPoint.Hilt, HitPoint.Fist }, 4).Sword();
 
             // Draw the outer line first, then rake the ink back toward her feet. Neither mark tracks.
             InkUndertowMove = new MoveDef(InkUndertowId, "Ink Undertow", 86)

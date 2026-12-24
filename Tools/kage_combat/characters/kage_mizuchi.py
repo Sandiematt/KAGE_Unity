@@ -4,8 +4,9 @@ guiding one. The whole weapon is a straight line, so every blow shows how far th
 His models and his silk are in kage_mizuchi_parts.py. slide and hands are read by kage_weapons_parts.py.
 """
 from characters.kage import CHARACTER as KAGE
+from characters.kage_finishers import join, pose, span
 from characters.shiden import clip as timed
-from moves_body import CLIPS as BODY
+from moves_body import CLIPS as BODY, laid
 
 # Kage's own None would keep each source's turn. The packs need turning into his stance (stance.py).
 BASE = {k:v for k,v in KAGE.items() if k!='stance'}
@@ -33,6 +34,9 @@ def clip(frames, point=None, lead=-14, **fields):
         spec['point'] = {'LeftShoulder':(lead,[.95 if f!=frames[-1] else 0 for f in frames]), **spec.get('point',{})}
     return spec
 
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS = laid(52,1.5)
 
 CLIPS = {
     # Upright behind the spear, the point ahead of his eyes.
@@ -64,9 +68,9 @@ CLIPS = {
     'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,8,12,17,22,28,36,48], blade=[30,20,14,12,14,20,36,50], slide=[0,-6,-8,-8,-8,-6,-2,0],
                      cancel=6, settle=True, weapon_yaw=-10, bend=dict(Spine=[0,-4,-6,-6,-2,2,0,-6])),
     # His own fall and rise, from the approved sheets, with the spear run out ahead of him along the deck.
-    'Death': dict(BODY['Death'], hands='right', weapon_yaw=SIDE, head='free', blade=[50,40,26,18,10,6,3,2,1]),
-    'Launched': dict(BODY['Launched'], hands='right', weapon_yaw=SIDE, blade=[52,56,58,50,38,24,12,4.6]),
-    'GetUp': dict(BODY['GetUp'], moves=[], hands=['right']*4+['both']*4, weapon_yaw=SIDE, blade=[1,3,8,16,28,38,46,52]),
+    'Death': dict(BODY['Death'], hands='right', weapon_yaw=SIDE, blade=FALLS['Death']),
+    'Launched': dict(BODY['Launched'], hands='right', weapon_yaw=SIDE, blade=FALLS['Launched']),
+    'GetUp': dict(BODY['GetUp'], moves=[], hands=['right']*6+['both']*4, weapon_yaw=SIDE, blade=FALLS['GetUp']),
 
     # ---- the seven techniques, on the weapon button
     # Needle Thrust: coiled over the back leg with the shaft drawn through the guiding hand, then the whole length of it.
@@ -163,8 +167,69 @@ CLIPS = {
                   point=dict(LeftArm=([212,-24,-22,-52,0],[1,1,1,1,0]), LeftForeArm=([196,14,14,0,0],[1,1,1,1,0]))),
 }
 
+KICK = AXE+'melee attack kick ver. 1'
+KNEEL = 'Pro Magic Pack/Standing Idle To Crouch'
+AIRBORNE = dict(TUCKED)
+
+
+def finisher(clips):
+    """
+    A sub-boss's knockout with the spear (FinisherSpearImpale, Finishers.cs), after the reference spear combo: 84 exposures, 5.6 seconds.
+
+    The knee up and the stomp (6); down low, then the spear whipped from low to high over his head; torn up off the deck (22), Crescent
+    Whip-Cleave (28), the Riverbed Sweep round across him (35) and the Dragon Piercer through him (42); the point planted in the deck and up the
+    shaft, over at the top with the point cocked down, and head first after it through the foe into the deck (65). His hands are empty from there:
+    over onto the butt of it, a backflip off it, the three-point landing (75), and slowly up onto one knee. The game gives the height
+    (ground='body' in the air) and plants the spear it leaves in the foe.
+    """
+    tucked = lambda weights: {bone: (aim, weights) for bone, (aim, _) in AIRBORNE.items()}
+    return join(
+        # the knee as high as his chest, and down on the deck with all his weight behind the heel
+        pose(KICK, [11, 13, 15, 16, 17], blade=[52, 56, 62, 68, 72], weapon_yaw=SIDE),
+        pose(JUMP, [36, 39], blade=[30, -6], weapon_yaw=AHEAD, bend=dict(Spine=[6, 14])),
+        # sunk low behind the spear, its point by the deck
+        pose(CROUCH, [2, 1, 1, 1, 1], blade=[-10, -14, -16, -16, -16], weapon_yaw=AHEAD, bend=dict(Spine=[14, 18, 18, 18, 18])),
+        # up out of it, the spear whipped from low to high and over his head
+        pose(CROUCH, [2, 5, 9, 13, 17, 17, 17], blade=[-10, 30, 80, 110, 128, 132, 130], weapon_yaw=AHEAD, slide=[0, -6, -10, -14, -16, -16, -14],
+             bend=dict(Spine=[14, 8, 0, -6, -10, -10, -8])),
+        # dropped to the deck and torn up off it, sparks behind the point
+        span(clips, 'spear.vault', 0, 5, 6, blade=[60, -20, -30, 58, 70, 76]),
+        # Crescent Whip-Cleave, down through him
+        span(clips, 'spear.crescentCleave', 2, 7, 6),
+        # the Riverbed Sweep: down on the back leg, and the shaft round flat past the camera, across him
+        span(clips, 'spear.sweep', 0, 4, 5),
+        # the Dragon Piercer, low and level through him
+        span(clips, 'spear.lunge', 0, 5, 7),
+        span(clips, 'spear.lunge', 6, 6, 1),
+        # the point stood in the deck ahead of him
+        span(clips, 'spear.skewer', 0, 5, 6, blade=[40, 70, 90, 80, -50, -66]),
+        # up the planted shaft, pulled free and swung up with him, tipping over at the top with the point cocked down at the foe
+        pose(JUMP, [9, 11, 13, 15, 17, 19, 21, 23, 25, 26, 27], ground=['foot']+['body']*10, air=[0]+[1]*10, weapon_yaw=AHEAD,
+             blade=[-70, -80, -86, -88, -88, -80, -66, -50, -48, -54, -58], slide=[0, 10, 20, 24, 24, 14, 0, -6, -10, -12, -14],
+             hands=['both']*11, point=tucked([0, 0, .9, .9, .9, .9, .9, .9, .9, .9, .9]), bend=dict(Hips=[0, 0, 0, 0, 0, 5, 10, 25, 45, 60, 70])),
+        # head first after the point, and through him into the deck. On the blow itself the spear is the foe's: the game draws it from there
+        span(clips, 'spear.airDive', 0, 4, 5, ground='body', air=1, blade=[-66, -78, -86, -89, -90], slide=[0, 6, 12, 18, 24], carry=['hand']*4+['none'],
+             bend=dict(Hips=[90, 120, 145, 165, 178])),
+        # over onto the butt of it, his hands empty: the spear is the foe's now
+        pose(CROUCH, [1, 1, 1], ground='body', air=1, carry='none', point=tucked(.9), bend=dict(Hips=[240, 300, 350])),
+        # kicked off it, and backward over
+        span(clips, 'BackStep', 1, 6, 6, ground='body', air=1, carry='none', point=tucked([.6, .9, .9, .9, .6, .2]), bend=dict(Hips=[350, 280, 190, 100, 30, 0])),
+        # the three-point landing: a hand on the deck, the other flung back
+        pose(CROUCH, [1, 1, 1], carry='none',
+             point=dict(LeftArm=(-70, .9), LeftForeArm=(-84, .9), RightArm=(-160, .8), RightForeArm=(-150, .8)), bend=dict(Spine=[22, 24, 24])),
+        # and slowly up onto one knee
+        pose(KNEEL, [17, 17, 16, 16, 15, 15], carry='none',
+             point=dict(LeftArm=(-70, [.6, .4, .2, 0, 0, 0]), LeftForeArm=(-84, [.6, .4, .2, 0, 0, 0]), RightArm=(-120, [.5, .4, .3, .2, .1, 0])),
+             bend=dict(Neck=[20, 18, 16, 14, 12, 12], Spine=[18, 14, 10, 8, 8, 8])),
+        kind='thrust', strikes=[6, 22, 28, 35, 42, 65], cancel=83, settle=False, head='free')
+
+
+CLIPS['FinisherSpearImpale'] = finisher(CLIPS)
+
 # Clips of his own set with both hands free: the throw, the grab that misses, the roll.
-BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll']}
+# The other knockout finishers are drawn with empty hands, as the throw is: a sub-boss gets the punches where his set has no FinisherSpearImpale.
+BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
+           'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
 
 CHARACTER = dict(BASE, id='KageMizuchi', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-mizuchi-render', dest='KageMizuchi',
                  manifest='kage_mizuchi_anims.json', dress=('characters.kage_mizuchi_parts','Mizuchi'),

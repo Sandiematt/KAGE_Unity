@@ -152,13 +152,19 @@ namespace Kage.Tests
             Assert.AreEqual(targetDb, 20 * Mathf.Log10(peak), 0.01f, path);
         }
 
-        /// <summary>Attacks start silent: no weapon or fist has a swing sound in the bank (the hit, clash and guard carry the blow).</summary>
         [Test]
-        public void NoWeaponHasASwingSound()
+        public void CombatFoleyHasVariations()
         {
-            var swings = Bank().Keys.Where(k => (k.StartsWith("wpn_") && (k.Contains("_swing") || k.EndsWith("_draw_fast") || k.EndsWith("_thrust") || k.EndsWith("_lash_chain")))
-                                               || (k.StartsWith("unarmed_") && k.EndsWith("_whoosh"))).ToList();
-            Assert.IsEmpty(swings, "swing sounds are back: " + string.Join(", ", swings));
+            var bank = Bank();
+            foreach (string family in new[] { "blade", "twin", "maul", "cleaver", "spear", "chain", "draw", "wood", "fist" })
+                foreach (string weight in new[] { "light", "heavy" })
+                    Assert.GreaterOrEqual(bank[$"swing_{family}_{weight}"].Count, 2);
+            foreach (string key in new[] { "tell_light", "tell_heavy", "tell_danger", "def_armour_hit",
+                "def_chip", "body_stagger", "move_run_step", "move_walk_step", "ultimate_stomp",
+                "boss_garan_charge_rush", "boss_garan_clinch_slam", "boss_raikon_blade_static", "boss_hisame_smoke_lob",
+                "wpn_nichirin_hit_light", "wpn_nichirin_hit_heavy", "wpn_tachi_hit_light",
+                "wpn_shizuka_hit_light", "wpn_shizuka_hit_heavy", "off_combo_edge" })
+                Assert.GreaterOrEqual(bank[key].Count, 2, key);
         }
 
         /// <summary>The menus sound only on a click: there is no hover or focus sound (UiNav.FocusOn plays nothing).</summary>

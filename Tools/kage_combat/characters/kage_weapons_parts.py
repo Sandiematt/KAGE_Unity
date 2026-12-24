@@ -9,6 +9,8 @@ Clip fields read here, beside those of moves.py:
   slide   mm the weapon has run forward through his right hand. One value, or one per exposure
   hands   'both': the left hand takes the haft wherever it can reach it, within hold=(near, far) mm ahead of the right hand
           (negative is behind it). 'right': the left arm keeps its source. One value, or one per exposure. HANDS is the default
+  air     True: in the air, where physics gives the height, the weapon may point below the deck line of the strip. One value, or one per
+          exposure (a finisher's flight). Read by the weapons that have such blows (aloft)
 """
 from math import cos, radians, sin, sqrt
 from mathutils import Vector as V
@@ -129,7 +131,12 @@ class KageWeaponCostume(KageCostume):
             # render.py hides the object called Saya while a weapon is in the hand. This one is worn all the time.
             self.parts['Saya'].name = 'Worn saya'
 
+    def aloft(self, frame=None):
+        """True at an exposure the clip's air puts in the air (above): the weapon may point below the deck line there."""
+        return self.at_exposure('air',0,getattr(self,'shown',0) if frame is None else frame)>.5
+
     def step(self, frame, travel, cuffs, draw):
+        self.shown = frame        # the source frame on show, for aloft
         self.moved, self.both = {}, False
         if draw:
             self.take(frame)

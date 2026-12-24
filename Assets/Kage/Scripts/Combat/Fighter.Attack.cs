@@ -52,6 +52,7 @@ namespace Kage
         public void StartMove(MoveDef m)
         {
             if (m == null) return;
+            m = FinisherInstead(m) ?? m;         // a nearly beaten mini-boss or sub-boss in reach: the knockout finisher (Fighter.Finisher.cs)
             _legendaryChainEnd = LegendaryArmed && state == FState.Attack &&
                 ((moves is ChainMoves chain && move == chain.lash && m == chain.pull) ||
                  (moves is HammerMoves hammer && move == hammer.rise && m == hammer.haymaker));
@@ -77,7 +78,7 @@ namespace Kage
             rig.SetSwordFront(m.swordFront);
             rig.SnapFacing();
             if (Grounded && !m.airborne) rb.linearVelocity = new Vector2(rb.linearVelocity.x * 0.3f, rb.linearVelocity.y);
-            PlaySwingSfx(m);                                       // silent for attacks; the roll and the backflip slide (Fighter.Sfx.cs)
+            PlayDodgeSfx(m);
         }
 
         void AttackUpdate(FrameInput inp, int fwd)
@@ -121,6 +122,7 @@ namespace Kage
             }
             if (RanIntoWall(m, driven)) return;                   // a charge into the wall it faces staggers (SAN-104)
             if (VaultStep(m)) driven = true;                      // an arc over the target (SAN-105)
+            if (FinisherStep(m)) driven = true;                   // a knockout finisher's blows and its drawing's travel (Fighter.Finisher.cs)
             if (!driven && Grounded && !m.airborne)
                 rb.linearVelocity = new Vector2(Mathf.MoveTowards(rb.linearVelocity.x, 0f, 16f * Time.fixedDeltaTime), rb.linearVelocity.y);
 
@@ -149,6 +151,7 @@ namespace Kage
             }
             foreach (var c in m.cues) if (Passed(c.frame)) PlayMoveCue(c.cue, c.sound);
 
+            foreach (var w in m.hits) PlaySwingSfx(w, rate);
             BlowTells(m, rate);                                       // an ordinary foe's weapon flashes ahead of each blow (Fighter.Parry.cs)
 
             // hit windows: pose the rig at this exact logic frame before testing
@@ -168,7 +171,8 @@ namespace Kage
                         float whipY = (w.heavy || w.launch || w.knockdown) ? 2.2f : w.sword ? 1.1f : 0.5f;
                         rig?.Impulse(new Vector2(-facing * whipX, whipY), 1.15f);
                     }
-                    if (Passed(w.from)) PlayStrikeOnsetSfx(w);         // Raikon's thunder swing, one per cut (Fighter.Sfx.cs)
+                    if (Passed(w.from) && PresentsCombat && Character?.id == Raikon.Id)
+                        CombatAudio?.PlayAt(Pos, "boss_raikon_swing");
                     if (Passed(w.from)) LegendarySwing(w);
                     if (Passed(w.from)) Look?.Strike(this, w);         // the look draws the strike itself (Raikon's close-quarters set)
                     if (Touches(w.from, w.to)) WindowActive(w);

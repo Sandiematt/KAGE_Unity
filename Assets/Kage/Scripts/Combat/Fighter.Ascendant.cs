@@ -181,6 +181,7 @@ namespace Kage
         void TryEscapeAbility(in HitInfo hit)
         {
             if (isPlayer || _forced != null || state is FState.Launched or FState.Down or FState.Thrown or FState.KO) return;
+            if (state == FState.Attack && AIInputSource.Of(this)?.MakesRoomWith(this, move, moveFrame) == true) return;       // his shove is his way out already (Akari's slip used to drop it)
             var ids = AbilityIds;
             for (int i = 0; i < ids.Count; i++)
             {

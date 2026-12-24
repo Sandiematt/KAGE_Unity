@@ -37,6 +37,12 @@ namespace Kage
         /// </summary>
         public bool reactive;
         /// <summary>
+        /// A close-range counter that makes room: a haft shove, a knee, a shoulder, a pommel, that throws a Kage who crowds him or presses the same thing
+        /// over and over back to where he fights best. The AI takes the first one that is ready and in range on any frame it is free, its guard up or not, as
+        /// soon as it wants room (<see cref="AIInputSource.WantsRoom"/>). See <see cref="PushAway"/>.
+        /// </summary>
+        public bool pushAway;
+        /// <summary>
         /// An escape (Raikon's Afterimage Feint): once the fighter has taken this many blows in a row (<see cref="Fighter.HitsTakenInARow"/>), it starts the
         /// ability itself on its next frame, out of the hit-stun or through its armour (Fighter.Ascendant.cs). The AI never picks it in neutral. 0: not an escape.
         /// </summary>
@@ -71,7 +77,7 @@ namespace Kage
     {
         static readonly Dictionary<string, AbilityDef> Defs = new();
 
-        public static void Register(AbilityDef d) => Defs[d.id] = d;
+        public static AbilityDef Register(AbilityDef d) => Defs[d.id] = d;
         public static bool Unregister(string id) => Defs.Remove(id);
         public static AbilityDef Get(string id) => id != null && Defs.TryGetValue(id, out var d) ? d : null;
         /// <summary>Every registered ability (for the tests that sweep every boss and sub-boss move).</summary>

@@ -77,6 +77,7 @@ namespace Kage
                 foreach (var id in PhaseIISignatures) yield return id;
                 foreach (var id in PhaseIIISignatures) yield return id;
                 foreach (var id in FanArtIds) yield return id;
+                yield return GaleCheckId;
             }
         }
 

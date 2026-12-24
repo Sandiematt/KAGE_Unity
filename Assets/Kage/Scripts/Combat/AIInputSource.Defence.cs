@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Kage
@@ -103,51 +104,141 @@ namespace Kage
             else if (m.hits.Count > 0 || m.HasProjectile) _evasions = 0;
         }
 
-        // ---- one button over and over (CharacterDef.oneButtonGuard); nothing here runs or rolls for a fighter without it ----
+        // ---- the same thing over and over (CharacterDef.oneButtonGuard); nothing here runs or rolls for a fighter without it ----
         MoveDef _lastBlow;
-        Btn _lastButton;
-        int _sameButton, _lastBlowAt, _nextMeet;
-        bool _meetsOneButton;       // the guard up now, or last up, was raised for it
+        (Btn button, int fwd, int dy) _lastButton, _knownButton;
+        int _sameButton, _lastBlowAt, _nextMeet, _rest, _lastRest, _pause;      // ... and frames he has been free since his last blow, before his last string, and the shorter of the last two such pauses
+        bool _meetsOneButton, _stopped;             // the guard up now, or last up, was raised for it; it has stopped a blow since
+        readonly List<(Btn button, int fwd, int dy)> _presses = new();       // the presses his last blows came from, each soon after the one before, oldest first
+        bool _oneString;
+        int _spam, _spamIdle;                       // the account: blows thrown while he was read, less what he has done since; frames since it last changed
 
         /// <summary>
         /// Its opponent's last <see cref="AiTuning.oneButtonBlows"/> blows, none longer than <see cref="AiTuning.oneButtonGap"/> after the one before,
-        /// all came from the same button. A string that was cut short starts the count again.
+        /// all came from the same button. A string that was cut short starts the count again, but a button he is known for is read from its second blow.
         /// </summary>
-        public bool ReadsOneButton => oneButtonGuard > 0f && _sameButton >= T.oneButtonBlows && _polls - _lastBlowAt <= T.oneButtonGap;
+        public bool ReadsOneButton => oneButtonGuard > 0f && _polls - _lastBlowAt <= T.oneButtonGap &&
+            _sameButton >= (_spam > 0 && _lastButton == _knownButton ? Mathf.Min(2, T.oneButtonBlows) : T.oneButtonBlows);
+
+        /// <summary>
+        /// Its opponent has gone round one string of up to <see cref="AiTuning.stringLength"/> presses twice without a change, or has made his last few presses in
+        /// the same order <see cref="AiTuning.stringTimes"/> times now within <see cref="AiTuning.stringMemory"/> blows, whatever a hit cut out in between. None
+        /// longer than <see cref="AiTuning.stringGap"/> after the one before. Presses and not moves, because a string that was cut short goes on in other moves.
+        /// </summary>
+        public bool ReadsString => oneButtonGuard > 0f && _oneString && _polls - _lastBlowAt <= T.stringGap;
+
+        /// <summary>He presses one button or one string over and over.</summary>
+        public bool ReadsSpam => ReadsOneButton || ReadsString;
+
+        /// <summary>
+        /// How far the answer to it has gone: 0 he is not known for it; 1 the guard goes up before his next string; 2 the guard parries; 3 he is shoved out of
+        /// close range (<see cref="WantsRoom"/>). It climbs with every blow he goes on with, faster on a harder stage. It outlasts a hit he takes, drops
+        /// with every other blow he throws, and is forgotten while he throws none.
+        /// </summary>
+        public int SpamStage => _spam <= 0 ? 0 : _spam >= Sooner(T.spamShove) ? 3 : _spam >= Sooner(T.spamParry) ? 2 : 1;
+
+        int Sooner(int blows) => Mathf.Max(1, Mathf.RoundToInt(blows / Mathf.Max(.5f, LevelScale())));
+
+        /// <summary>Every poll: what he is known for is forgotten one blow at a time while he throws nothing.</summary>
+        void FadeSpam()
+        {
+            if (_spam == 0 || ++_spamIdle < T.spamFade) return;
+            _spamIdle = 0;
+            _spam--;
+        }
+
+        /// <summary>Every poll: how long he has stood free and in his reach since his last blow. The walk back in after a shove is no pause.</summary>
+        void WatchRest(Fighter opp, float dist)
+        {
+            if (opp.IsAttacking) return;
+            if (opp.state is not (FState.Idle or FState.Walk or FState.Run or FState.Crouch)) _rest = 0;
+            else if (dist <= T.spamNear + .15f) _rest++;
+        }
 
         /// <summary>Counts a blow the opponent has just started.</summary>
         void WatchButton(Fighter opp, MoveDef m)
         {
             if (oneButtonGuard <= 0f) return;
-            bool follows = _polls - _lastBlowAt <= T.oneButtonGap;
-            var button = ButtonOf(opp, follows ? _lastBlow : null, m);
-            _sameButton = button == Btn.None ? 0 : follows && button == _lastButton ? _sameButton + 1 : 1;
+            int since = _polls - _lastBlowAt;
+            bool follows = since <= T.oneButtonGap, link = _lastBlow != null && _lastBlow.chain.ContainsValue(m);
+            if (!link) { (_pause, _lastRest) = (Mathf.Min(_rest, _lastRest), _rest); if (m.hits.Count > 0) _opener = m; }
+            _rest = 0;
+            var button = PressOf(opp, follows ? _lastBlow : null, m);
+            _sameButton = button.button == Btn.None ? 0 : follows && button == _lastButton ? _sameButton + 1 : 1;
+            if (since > T.stringGap) _presses.Clear();
+            _presses.Add(button);
+            while (_presses.Count > T.stringMemory) _presses.RemoveAt(0);
+            _oneString = TwiceRound() || TimesRound() >= T.stringTimes;
             _lastBlow = m;
             _lastButton = button;
             _lastBlowAt = _polls;
+            _spamIdle = 0;
+            if (ReadsSpam)
+            {
+                _spam = Mathf.Min(_spam + 1, 2 * T.spamShove);
+                _knownButton = ReadsOneButton ? button : default;
+            }
+            // a press he has not made lately is a change of play
+            else if (_spam > 0 && button != _knownButton && _presses.IndexOf(button) == _presses.Count - 1) _spam--;
         }
 
-        /// <summary>The button a blow comes from, which anyone who knows the weapon can tell: the next link of the string it follows, else a string's first blow.</summary>
-        static Btn ButtonOf(Fighter opp, MoveDef from, MoveDef m)
+        /// <summary>His last presses are the ones just before them over again: a string of one to four, for as long as twice the longest.</summary>
+        bool TwiceRound()
         {
-            if (from != null) foreach (var link in from.chain) if (link.Value == m) return link.Key;
+            int longest = T.stringLength, first = _presses.Count - 2 * longest;
+            if (first < 0) return false;
+            for (int length = 1; length <= longest; length++)
+            {
+                int i = first + length;
+                while (i < _presses.Count && _presses[i] == _presses[i - length]) i++;
+                if (i == _presses.Count) return true;
+            }
+            return false;
+        }
+
+        /// <summary>How often his last few presses have come in this order, this time included.</summary>
+        int TimesRound()
+        {
+            int length = T.stringLength, times = 0;
+            for (int from = _presses.Count - length; from >= 0; from--)
+            {
+                int same = 0;
+                while (same < length && _presses[from + same] == _presses[_presses.Count - length + same]) same++;
+                if (same == length) times++;
+            }
+            return times;
+        }
+
+        /// <summary>
+        /// The press a blow comes from, which anyone who knows the weapon can tell: the next link of the string it follows, else a string's first blow. The same
+        /// button with another direction held is another press, unless it only goes on with the string.
+        /// </summary>
+        (Btn button, int fwd, int dy) PressOf(Fighter opp, MoveDef from, MoveDef m)
+        {
+            if (from != null)
+                foreach (var link in from.chain)
+                    if (link.Value == m) return link.Key == _lastButton.button ? _lastButton : (link.Key, 0, 0);
             foreach (var button in new[] { Btn.P, Btn.K, Btn.S })
-                for (int fwd = -1; fwd <= 1; fwd++)
-                    for (int dy = -1; dy <= 1; dy++)
-                        if (opp.moves.Select(button, fwd, dy, !opp.Grounded, opp) == m) return button;
-            return Btn.None;
+                foreach (int fwd in new[] { 0, 1, -1 })
+                    foreach (int dy in new[] { 0, -1, 1 })
+                        if (opp.moves.Select(button, fwd, dy, !opp.Grounded, opp) == m) return (button, fwd, dy);
+            return default;
         }
 
         /// <summary>
         /// Raises its guard (or takes its own stance, <see cref="FoeMoves.OneButtonAnswer"/>) before the next string of a player it has read, once 
-        /// every <see cref="AiTuning.oneButtonRest"/> frames at most.
+        /// every <see cref="AiTuning.oneButtonRest"/> frames at most, or every <see cref="AiTuning.spamRest"/> once it parries them. A player it knows well is
+        /// met as he comes back into reach, before he has begun. It also goes up as the foe gets up: the blow a spammer swings over a rising foe used to land on
+        /// the first frame that could be hit, and put him down again for as long as he liked.
         /// </summary>
         void MeetOneButton(Fighter self, float dist)
         {
-            if (!ReadsOneButton || !Profiled || self.Busy || !self.Grounded || _guardFrames > 0 || _polls < _nextMeet ||
-                dist > T.oneButtonReach || self.PostureFill >= T.patternPosture) return;
-            _nextMeet = _polls + T.oneButtonRest;
-            _meetsOneButton = false;
+            bool rises = SpamStage > 0 && Rising(self) && self.moves is not FoeMoves { OneButtonAnswer: not null };
+            if (!(ReadsSpam || SpamStage >= 2) || !Profiled || (self.Busy && !rises) || !self.Grounded || _guardFrames > 0 || _polls < _nextMeet ||
+                dist > T.oneButtonReach || self.PostureFill >= T.patternPosture || self.opponent.IsDown) return;
+            if (!rises && Style?.StepsAside == true) { SlipAway(self, dist); return; }
+            _nextMeet = _polls + (SpamStage >= 2 ? T.spamRest : T.oneButtonRest);
+            _meetsOneButton = _stopped = false;
             if (R() >= oneButtonGuard) return;
             DropPattern();
             _plan.Clear();
@@ -160,15 +251,278 @@ namespace Kage
             else
             {
                 HoldStance(T.holdGuardMax);
+                _nextMeet += _guardFrames;
                 _meetsOneButton = true;
             }
+        }
+
+        const int StepLead = 3;                    // the frames from asking for the back step to its first
+        StyleResponse _lastSlip;                    // what he was slipped with last; null: the back step
+
+        /// <summary>
+        /// The same for a style that steps aside: as he comes into reach it is gone, with the first of its own slips (<see cref="FoeStyle.Slips"/>) he wouldn't cut into, or
+        /// the back step under his blow. His string opens in eight frames, faster than anybody reacts to it, so it goes because it knows what comes. Never out of an opening he has left.
+        /// </summary>
+        void SlipAway(Fighter self, float dist)
+        {
+            var opp = self.opponent;
+            if (dist > T.spamSlip || (opp.IsAttacking && !opp.InAttackMove && opp.TicksUntil(opp.move.total) > T.guardLead)) return;
+            StyleResponse answer = null;
+            foreach (var slip in Style.Slips(View(self, opp, dist)))
+                if (slip != _lastSlip && slip.CanStart(self, opp) && !WouldBeCut(self, opp, dist, slip)) { answer = slip; break; }
+            // a frame or two too soon and it comes out of its slip into his next cut: it waits for the frame that takes it past that one too, for as long as the back step still can
+            if (answer == null && (!opp.InAttackMove || !NextBlow(self, opp, dist, out int ahead, out _) || ahead > (self.moves.backflip?.invulnFrom ?? 0) + StepLead)) return;
+            _nextMeet = _polls + T.spamRest;
+            if (R() >= oneButtonGuard) return;
+            DropPattern();
+            _plan.Clear();
+            _curLeft = _comboLeft = 0;                 // a walk it had begun would be finished first
+            _lastSlip = answer;         // never the same one twice running, or he would be held off by one cut for ever
+            if (answer != null) PlayStyle(self, answer);
+            else Evade(self, opp, style: true);
+        }
+
+        /// <summary>
+        /// The guard it raised for him stays up for as long as his string goes on. Once the string has been stopped and its last blow is spent, down comes the
+        /// guard, and it strikes while he recovers. A shove goes first when it wants room, and a style of its own picks its own answer. When he would be the
+        /// first to swing again (<see cref="InTime"/>) it stays on guard for the next string: that one meets the parry.
+        /// </summary>
+        void AnswerSpentString(Fighter self, Fighter opp, float dist)
+        {
+            if (_guardFrames <= 0) return;
+            _stopped |= self.state == FState.Blockstun;
+            // a guard that went up for one of his blows is held for the rest of the string too; by one that steps aside only when this guard or its
+            // last one has stopped a blow of his, or it would stand there while he cuts the air
+            _meetsOneButton |= SpamStage > 0 && (_stopped || Style?.StepsAside != true);
+            if (!_meetsOneButton) return;
+            bool goesOn = opp.InAttackMove || (opp.IsAttacking && opp.move.chain.Count > 0 && opp.moveFrame < opp.move.total - 4);
+            if (goesOn && dist <= T.oneButtonReach) _guardFrames = Mathf.Max(_guardFrames, 4);
+            if (!_stopped || self.Busy || goesOn) return;
+            DropGuard();
+            _meetsOneButton = _stopped = false;
+            _think = 0;
+            _nextMeet = Mathf.Max(_nextMeet, _polls + T.spamAnswer);        // the answer first, or the next guard would wipe it
+            if (Style?.StepsAside == true) { _nextMeet = _polls; return; }      // gone at once (SlipAway), not on guard for the next one
+            if (!opp.IsAttacking && WantsRoom(opp)) return;
+            if (InTime(self, opp, dist) || self.PostureFill >= T.patternPosture) { StrikeBack(self, dist); return; }
+            HoldStance(T.holdGuardMax);
+            _meetsOneButton = true;
+        }
+
+        /// <summary>
+        /// Its quick blow would land before his next one: within what is left of his recovery, the pause he made before his last string, and
+        /// <see cref="AiTuning.spamOpening"/> frames more. Striking back later than that gave a spammer the first blow of every string: he is swinging again on the
+        /// frame he can. One who takes his time is struck in it.
+        /// </summary>
+        bool InTime(Fighter self, Fighter opp, float dist)
+        {
+            int left = (opp.IsAttacking ? opp.TicksUntil(opp.move.total) : 0) + Mathf.Max(0, _pause - (opp.IsAttacking ? 0 : _rest));
+            if (!QuickPress(self, dist, out var button, out int forward)) return left >= PushAway.Windup;       // out of its reach: an ability, and those take as long
+            var blow = self.moves.Select(button, forward, 0, false, self);
+            if (blow == null || blow.hits.Count == 0) return false;
+            return blow.hits[0].from <= (left + T.spamOpening) * Mathf.Max(.1f, self.PlaybackRate);
+        }
+
+        /// <summary>
+        /// The answer to a read player's spent string: the quick blow that reaches him, else an ability that does. A style that plays its own offence has no
+        /// answer of its own to a string that is over: Sayo stopped every blow of one and stood there.
+        /// </summary>
+        void StrikeBack(Fighter self, float dist)
+        {
+            if (SharedPresses) { QuickAttack(self, dist); return; }
+            if (!QuickPress(self, dist, out var button, out int forward)) { TryAbility(self, dist); return; }
+            Enqueue(2, forward, 0, button, style: true);
+        }
+
+        // ---- choosing the moment (FoeStyle.PicksItsMoment) ----
+        const int AskLead = 2;                      // the frames from asking for a move to its first
+        MoveDef _opener;                            // the first blow of the string he throws over and over
+
+        /// <summary>
+        /// A player it knows would cut into <paramref name="m"/>, begun after <paramref name="lead"/> frames: his next blow lands before its own, or before it is out of
+        /// his reach, or where it comes out of its slip, or he is out of its blow before it has another for him. What that costs is the blow, the critical a windup takes, and the rest
+        /// of his string. Utsushi blinked in front of a swinging Kage nine times a minute, eleven frames too slow, and Akari let needles fall while he walked up to her.
+        /// </summary>
+        internal bool WouldBeCut(Fighter self, Fighter opp, float dist, MoveDef m, int lead = 0, MoveDef then = null)
+        {
+            if (SpamStage <= 0 || Style?.PicksItsMoment != true || m == null || _opener == null || _opener.hits.Count == 0) return false;
+            if (m.counterFrom >= 0 || opp.state is FState.Launched or FState.Thrown or FState.KO) return false;
+            m = m.variantFor?.Invoke(self) ?? m;
+            float rate = Mathf.Max(.1f, self.PlaybackRate), his = Mathf.Max(.1f, opp.PlaybackRate);
+
+            // the frame of the fight its own blow, shot or hazard is out. A cast that only sets something going stands there to its end
+            int first = int.MaxValue;
+            foreach (var w in m.hits) first = Mathf.Min(first, w.from);
+            if (m.HasProjectile) first = Mathf.Min(first, m.projectileFrame);
+            if (m.hazard != null) first = Mathf.Min(first, m.hazardFrame);
+            if (first == int.MaxValue) first = m.total + (then != null && then.hits.Count > 0 ? then.hits[0].from : 0);
+            float mine = lead + first / rate;
+
+            // when he is free to begin again, and how long his blow takes: the string from its beginning, or the next link of the one he is in
+            float busy;
+            int next = _opener.hits[0].from;
+            if (opp.IsDown) busy = Mathf.Max(0, Tuning.Get<CombatTuning>().quickWakeFrames - opp.stateFrame) + (opp.moves.getUp?.total ?? 0) / his;       // he presses on, so he is up as soon as he can be
+            else if (opp.IsAttacking)
+            {
+                bool link = opp.move.chain.Count > 0;
+                busy = link ? opp.TicksUntil(Mathf.Min(opp.move.cancelFrom, opp.move.total)) : opp.TicksUntil(opp.move.total) + (Rising(opp) ? 0 : _pause);
+                if (link) foreach (var l in opp.move.chain.Values) if (l != null && l.hits.Count > 0) next = Mathf.Min(next, l.hits[0].from);
+            }
+            else if (opp.state is FState.Hitstun or FState.Blockstun) busy = opp.StunLeft;
+            else busy = Mathf.Max(0, _pause - _rest);
+            float blow = next / his;
+
+            // from where he can touch it: at once in his reach, or when he has walked up. A blink, a vault or a slip has to be under way before his blow is out,
+            // and is open to him again where it ends
+            float speed = Mathf.Max(T.spamWalk, opp.LogicVelocity.x * Mathf.Sign(self.Pos.x - opp.Pos.x));       // he may be running already
+            float open = opp.CanPoke(_opener, self, dist) ? 0f : Mathf.Max(0f, dist - T.spamNear) / speed * 60f, begins = Mathf.Max(busy, open);
+            int gone = m.vanishFrom >= 0 ? m.vanishFrom : m.vaultTo >= 0 ? m.vaultFrom : m.invulnFrom >= 0 ? m.invulnFrom : m.then?.invulnFrom == 0 ? m.total : -1;
+            if (gone >= 0)
+            {
+                float leaves = lead + gone / rate;
+                if (Mathf.Max(busy, open) + blow <= leaves) return true;
+                if (gone >= m.total) return false;      // what follows is untouchable from its first frame (her blink)
+                open = lead + (Mathf.Max(m.vanishTo, m.invulnFrom <= m.vanishTo + 1 || m.vanishTo < 0 ? m.invulnTo : -1, m.vaultTo) + 1) / rate;
+            }
+            float lands = Mathf.Max(busy, open) + blow;
+            if (opp.InAttackMove && NextBlow(self, opp, dist, out int ahead, out _) && ahead >= open) lands = Mathf.Min(lands, ahead);
+            // out of a slip she may come back into the middle of his string: the blow he threw at where she was is still out
+            if (gone >= 0) lands = Mathf.Min(lands, StringLands(opp.IsAttacking ? opp.move : null, begins, open, his, T.stringLength));
+
+            // a husk he strikes calls her back at once (her False Opening), and the next blow of his string may be quicker than her answer
+            if (m.vanishFrom >= 0 && m.then != null && m.then.hits.Count > 0)
+                foreach (var link in _opener.chain.Values)
+                {
+                    if (link == null || link.hits.Count == 0) continue;
+                    float after = (Mathf.Min(_opener.cancelFrom, _opener.total) - _opener.hits[0].from + link.hits[0].from) / his;
+                    if (after > m.then.invulnTo / rate && after <= m.then.hits[0].from / rate + AskLead) return true;
+                }
+
+            // a blow that lands and lets him out of it before the next one, or before it is over, is no better
+            foreach (var w in m.hits)
+            {
+                int until = m.total;
+                foreach (var after in m.hits) if (after.from > w.from) until = Mathf.Min(until, after.from);
+                if (!w.launch && !w.knockdown && (until - w.from) / rate > w.stun + blow) return true;
+            }
+            return lands <= mine + AskLead;
+        }
+
+        /// <summary>The first frame from <paramref name="open"/> on with a blow of his string out, when the blow after <paramref name="after"/> (null: his opener) begins at <paramref name="begins"/>.</summary>
+        float StringLands(MoveDef after, float begins, float open, float his, int blows)
+        {
+            float lands = float.MaxValue;
+            if (blows <= 0) return lands;
+            if (after == null || after.chain.Count == 0) return BlowLands(_opener);
+            foreach (var link in after.chain.Values) if (link != null) lands = Mathf.Min(lands, BlowLands(link));
+            return lands;
+
+            float BlowLands(MoveDef m)
+            {
+                float first = float.MaxValue;
+                foreach (var w in m.hits) if (begins + w.to / his >= open) first = Mathf.Min(first, Mathf.Max(open, begins + w.from / his));
+                return first < float.MaxValue ? first : StringLands(m, begins + (m.chain.Count > 0 ? Mathf.Min(m.cancelFrom, m.total) : m.total) / his, open, his, blows - 1);
+            }
+        }
+
+        /// <summary>The same for what a response of its style starts with. One that begins with a guard or only moves its feet is never cut into.</summary>
+        bool WouldBeCut(Fighter self, Fighter opp, float dist, StyleResponse response)
+        {
+            if (SpamStage <= 0 || Style?.PicksItsMoment != true) return false;
+            int lead = 0;
+            foreach (var s in response.Steps)
+                switch (s.kind)
+                {
+                    case StyleStep.Kind.Guard: return false;
+                    case StyleStep.Kind.Press: return WouldBeCut(self, opp, dist, self.moves.Select(s.btn, s.fwd, s.dy, !self.Grounded, self), lead);
+                    case StyleStep.Kind.Ability: return WouldBeCut(self, opp, dist, self.AbilityMove(s.ability), lead, AbilityCatalog.Get(s.ability)?.followUp?.Invoke(self));
+                    default: lead += s.frames; break;
+                }
+            return false;
+        }
+
+        // ---- making room (AbilityDef.pushAway) ----
+        int _crowded, _nextShove;
+        MoveDef _shoving, _roomMove;                // the move running; the same, when it is a shove he took because he wanted room
+        bool _shoveAsked;
+
+        /// <summary>The AI that drives a fighter, directly or behind a scripted input; null for a player.</summary>
+        public static AIInputSource Of(Fighter f) => f?.input as AIInputSource ?? (f?.input as ScriptedInput)?.fallback as AIInputSource;
+
+        /// <summary>Nearer than this Kage is too near: well inside a range of his own, else at the shared close range.</summary>
+        float CrowdReach => fightRange > 0f ? fightRange - T.crowdInside : T.crowdReach;
+
+        /// <summary>
+        /// It wants Kage out of close range: he has pressed the same thing past every other answer (<see cref="SpamStage"/> 3), or he has stood too near for
+        /// <see cref="AiTuning.crowdFrames"/> frames and thrown <see cref="AiTuning.crowdBlows"/> blows from there. Never sooner than
+        /// <see cref="AiTuning.shoveRest"/> frames after the last shove, and never at a Kage who is reeling, down or getting up.
+        /// </summary>
+        public bool WantsRoom(Fighter opp)
+        {
+            if (opp == null || _polls < _nextShove || !opp.Grounded || Rising(opp) ||
+                opp.state is FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO) return false;
+            return SpamStage >= 3 || Crowded;
+        }
+
+        /// <summary>
+        /// The shove would land before the blow that is on its way: he guards that one and shoves behind it. Begun into the last cut of a string it was answered
+        /// by the heaviest blow of it, and he paid more for making room than he had for standing there.
+        /// </summary>
+        bool LandsFirst(Fighter self, Fighter opp, float dist, MoveDef shove) => !WouldBeCut(self, opp, dist, shove) && (!opp.InAttackMove || shove == null ||
+            shove.hits.Count == 0 || !NextBlow(self, opp, dist, out int ahead, out _) || ahead * Mathf.Max(.1f, self.PlaybackRate) >= shove.hits[0].from);
+
+        /// <summary>
+        /// A read player has landed <see cref="AiTuning.shoveAfterHits"/> blows in a row: the shove comes out of the stun, armoured, instead of the rest of the
+        /// string (<see cref="AbilityDef.escapeIf"/>).
+        /// </summary>
+        internal bool BreaksOut(Fighter self) => _shoveAsked = Profiled && !passive && _polls >= _nextShove && SpamStage > 0 &&
+            self.HitsTakenInARow >= (SpamStage >= 2 ? 1 : T.shoveAfterHits) && self.opponent != null && Mathf.Abs(self.opponent.Pos.x - self.Pos.x) <= T.oneButtonReach;
+
+        /// <summary>
+        /// <paramref name="m"/> is a shove he took because he wanted room, and it has not landed yet at <paramref name="frame"/>: blows hurt him and don't stop it
+        /// (Fighter.Armour.cs). The spammer's second blow used to knock him out of it. The same move thrown for any other reason can be stopped as ever.
+        /// </summary>
+        internal bool MakesRoomWith(Fighter self, MoveDef m, int frame) => m != null && frame <= Fighter.LastActiveFrame(m) &&
+            (m == _roomMove || (_shoveAsked && AbilityOf(self, m)?.pushAway == true));      // asked for, and begun on this very frame
+
+        /// <summary>What a blow of the player he has read weighs on his guard: he knows it is coming (<see cref="AiTuning.spamPosture"/>).</summary>
+        internal float GuardWeight => SpamStage > 0 ? T.spamPosture : 1f;
+
+        bool Crowded
+        {
+            get
+            {
+                if (_crowded < T.crowdFrames) return false;
+                int blows = 0;
+                foreach (var s in _seen) if (_polls - s.frame <= T.crowdWindow) blows++;
+                return blows >= Mathf.Min(T.crowdBlows, T.readHistory);
+            }
+        }
+
+        /// <summary>Every poll: how long Kage has stood too near, and a shove that has just begun, which settles both accounts.</summary>
+        void WatchRoom(Fighter self, Fighter opp, float dist)
+        {
+            // over a foe on the floor nobody crowds him
+            bool near = dist <= CrowdReach && opp.Grounded && !opp.IsDown && !Rising(opp) && self.state != FState.Launched && !self.IsDown && !Rising(self);
+            _crowded = Mathf.Clamp(_crowded + (near ? 1 : -2), 0, 2 * T.crowdFrames);
+            var move = self.IsAttacking ? self.move : null;
+            if (move == _shoving) { _shoveAsked = false; return; }
+            _shoving = move;
+            _roomMove = null;
+            if (move != null) _nextMeet = Mathf.Min(_nextMeet, _polls + T.spamRest);        // the answer is on its way: the guard may go up again behind it
+            if (AbilityOf(self, move)?.pushAway != true) return;
+            if (_shoveAsked) _roomMove = move;
+            _shoveAsked = false;
+            _nextShove = _polls + T.shoveRest;
+            _crowded = 0;
+            _spam = Mathf.Min(_spam, Sooner(T.spamParry));      // he goes on being met with parries, and has to earn the next one
         }
 
         void Evade(Fighter self, Fighter opp, bool style = false)
         {
             if (!MayEvade) return;
             bool cornered = Cornered(self, opp);
-            if (cornered && ReadsThrow(opp.move)) Enqueue(1, 0, 1, Btn.None, style: style);
+            if (cornered && opp.IsAttacking && ReadsThrow(opp.move)) Enqueue(1, 0, 1, Btn.None, style: style);
             else Backflip(cornered, style);
         }
 

@@ -40,7 +40,8 @@ namespace Kage
                 else g = v.y < 0f ? t.fallGravity : t.riseGravity;
             }
             rb.gravityScale = g;
-            if (v.y < -t.maxFall) rb.linearVelocity = new Vector2(v.x, -t.maxFall);
+            // a finisher's flight (Fighter.Finisher.cs) dives faster than anything falls: it has its own path
+            if (v.y < -t.maxFall && !FinisherFlying) rb.linearVelocity = new Vector2(v.x, -t.maxFall);
         }
 
         /// <summary>Advances the walk/run cycle by distance covered, so planted feet match the ground speed.</summary>
@@ -185,7 +186,7 @@ namespace Kage
             rb.linearVelocity = new Vector2(dir * sp * facing, air ? 0f : Mathf.Min(0f, rb.linearVelocity.y));
             Vfx.I?.Dust(Pos + (air ? Vector2.up * 0.6f : Vector2.zero), air ? 0.5f : 0.9f, -dir * facing);
             Vfx.I?.Ghost(rig, fxMain, 0.3f);
-            CombatAudio?.Play(air ? "move_dash_air" : "move_dash_ground", SfxKind.Whoosh);
+            CombatAudio?.PlayAt(Pos, air ? "move_dash_air" : "move_dash_ground", SfxKind.Whoosh);
         }
 
         void DashUpdate(FrameInput inp, int fwd)
@@ -235,7 +236,7 @@ namespace Kage
             rig.Squash(0.05f);
             rig.Impulse(new Vector2(facing * 4.4f, 1.2f), 1.1f);
             Vfx.I?.Dust(Pos + Vector2.right * facing * 0.3f, 0.7f, facing);
-            CombatAudio?.Play("move_skid");
+            CombatAudio?.PlayAt(Pos, "move_skid");
         }
 
         void SkidUpdate(FrameInput inp, int fwd)
@@ -268,7 +269,7 @@ namespace Kage
             rig.Squash(-0.1f);
             rig.Impulse(new Vector2(-facing * fwd * 2.0f, -3.2f), 1.2f);
             Vfx.I?.Dust(Pos, 0.6f, -Mathf.Sign(vx) * facing);
-            CombatAudio?.Play("move_jump");
+            CombatAudio?.PlayAt(Pos, "move_jump");
         }
 
         /// <summary>Second jump in the air: straight up-kick with a tuck, no somersault.</summary>
@@ -287,7 +288,7 @@ namespace Kage
             rig.Squash(-0.09f);
             rig.Impulse(new Vector2(-facing * dirIn * 2.4f, -3.0f), 1.2f);
             Vfx.I?.Dust(Pos + Vector2.up * 0.05f, 0.45f, 0f);
-            CombatAudio?.Play("move_air_jump", SfxKind.Whoosh);
+            CombatAudio?.PlayAt(Pos, "move_air_jump", SfxKind.Whoosh);
         }
 
         void AirUpdate(FrameInput inp)
@@ -351,7 +352,7 @@ namespace Kage
             Vfx.I?.Dust(Pos, Mathf.Lerp(0.6f, 1.1f, _landHard), 0f);
             if (_landHard > 0.5f) GameFeel.Shake(0.04f * _landHard);
             StyleLanded(_landHard);               // a heavy weapon lands with a thud (Fighter.Style.cs)
-            CombatAudio?.Play(_landHard > 0.5f || (Style != null && Style.heavyStep) ? "move_land_heavy" : "move_land_light", SfxKind.Land, Mathf.Lerp(0.55f, 1f, _landHard));      // intensity: how hard he came down
+            CombatAudio?.PlayAt(Pos, _landHard > 0.5f || (Style != null && Style.heavyStep) ? "move_land_heavy" : "move_land_light", SfxKind.Land, Mathf.Lerp(0.55f, 1f, _landHard));      // intensity: how hard he came down
         }
 
         void LandUpdate(FrameInput inp, int fwd)

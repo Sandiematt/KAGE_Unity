@@ -7,7 +7,8 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The answer to one button pressed over and over (<see cref="CharacterDef.oneButtonGuard"/>, SAN-195): a foe who has it meets the next string with
-    /// his guard up. A Kage who mixes his blows gets the very same fight with it or without it, and nobody has it who doesn't ask for it.
+    /// his guard up. A Kage who mixes his blows gets the very same fight with it or without it. Since 2026-12-24 every boss and sub-boss has it, and one string
+    /// over and over is read like one button (BossAntiSpamTests), so the Kage who mixes is no longer the one who repeats PPKS.
     /// </summary>
     public class OneButtonGuardTests
     {
@@ -33,7 +34,7 @@ namespace Kage.Tests
             }
         }
 
-        static (List<string> story, int guarded, bool read) Fight(string id, string buttons, float guard, int seed)
+        static (List<string> story, int guarded, bool read) Fight(string id, string buttons, float guard, int seed, IInputSource player = null)
         {
             var root = new GameObject("One button");
             var mode = Physics2D.simulationMode;
@@ -44,7 +45,7 @@ namespace Kage.Tests
                 var def = CharacterCatalog.Get(id);
                 def.oneButtonGuard = guard;
                 var ai = new AIInputSource { level = .7f };
-                var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, new Presser(buttons));
+                var kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, player ?? new Presser(buttons));
                 var foe = b.Spawn(def, 1, ai);
                 var ctx = b.Build();
                 ctx.Begin();
@@ -63,7 +64,7 @@ namespace Kage.Tests
                     b.Loop.StepHeadless();
                     kage.health = kage.maxHealth;
                     foe.health = foe.maxHealth;
-                    read |= ai.ReadsOneButton;
+                    read |= ai.ReadsSpam;
                 }
                 return (story, guarded, read);
             }
@@ -78,7 +79,7 @@ namespace Kage.Tests
         [Test]
         public void OnlyTheseAskForIt()
         {
-            CollectionAssert.AreEquivalent(Who, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).oneButtonGuard > 0f));
+            CollectionAssert.AreEquivalent(BossSpamReport.Bosses.Append(OrderIronclad.Id), CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).oneButtonGuard > 0f));
         }
 
         [TestCaseSource(nameof(Who))]
@@ -100,12 +101,12 @@ namespace Kage.Tests
         }
 
         [TestCaseSource(nameof(Who))]
-        public void AMixedString_IsNeverRead_AndTheFightIsTheSameWithoutIt(string id)
+        public void AKageWhoMixes_IsNeverRead_AndTheFightIsTheSameWithoutIt(string id)
         {
             foreach (int seed in new[] { 51, 52, 53 })
             {
-                var on = Fight(id, "PPKS", CharacterCatalog.Get(id).oneButtonGuard, seed);
-                var off = Fight(id, "PPKS", 0f, seed);
+                var on = Fight(id, "", CharacterCatalog.Get(id).oneButtonGuard, seed, new BossSpamReport.Mixer(seed));
+                var off = Fight(id, "", 0f, seed, new BossSpamReport.Mixer(seed));
                 Assert.IsFalse(on.read, $"seed {seed}\n" + string.Join("\n", on.story.Where(e => e.Contains("MoveStarted kage"))));
                 CollectionAssert.AreEqual(off.story, on.story);
             }

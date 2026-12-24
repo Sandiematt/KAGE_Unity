@@ -132,8 +132,10 @@ namespace Kage
         /// </summary>
         public int evadeLimit;
         /// <summary>
-        /// 0..1: how often the AI meets a player who presses one button over and over with its guard already up, and answers when his string is spent
-        /// (<see cref="AIInputSource.ReadsOneButton"/>). A player who mixes his blows never sees it. 0 (the default) = it doesn't notice.
+        /// 0..1: how often the AI meets a player who presses one button (<see cref="AIInputSource.ReadsOneButton"/>) or one string
+        /// (<see cref="AIInputSource.ReadsString"/>) over and over with its guard already up, and answers when his string is spent. Going on with it turns
+        /// that guard into parries, and then has him shoved out (<see cref="AIInputSource.SpamStage"/>). A player who mixes his blows never sees any of it.
+        /// 0 (the default) = it doesn't notice. Every boss and sub-boss has it.
         /// </summary>
         public float oneButtonGuard;
         /// <summary>Ability ids this character may use, in slot order (ADR-0008).</summary>

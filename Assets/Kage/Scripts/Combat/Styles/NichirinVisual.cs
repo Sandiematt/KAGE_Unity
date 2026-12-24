@@ -7,7 +7,11 @@ namespace Kage
     {
         public const float Tip = SpearMoves.BladeLength + 0.08f;
 
-        public static void Attach(FighterRig rig)
+        public static void Attach(FighterRig rig) =>
+            Draw((name, pts, color, role, sub, rim, glow) => rig.AddFamilyPart(name, pts, color, role, sub, rim, glow));
+
+        /// <summary>The glaive part by part in its axis frame: onto a rig's Sword bone, or into a planted prop (<see cref="FinisherProp"/>).</summary>
+        public static void Draw(WeaponPart add)
         {
             var bronze = KMath.Hex("#95401a");
             var amber = KMath.Hex("#e48a1e");
@@ -16,7 +20,7 @@ namespace Kage
             var ink = KMath.Hex("#311921");
 
             void Facet(string name, Color c, int order, params Vector2[] points) =>
-                rig.AddFamilyPart("Nichirin_" + name, points, c, PartRole.Metal, order, order == 0);
+                add("Nichirin_" + name, points, c, PartRole.Metal, order, order == 0);
             void Band(float x0, float x1, float half, Color c, int order) =>
                 Facet("Band", c, order, new(x0,-half), new(x1,-half), new(x1,half), new(x0,half));
             void Disc(float r, Color c, int order)

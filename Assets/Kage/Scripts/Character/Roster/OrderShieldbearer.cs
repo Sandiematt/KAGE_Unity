@@ -50,14 +50,15 @@ namespace Kage
                 .Vector(StrikeVector.Mid)
                 .Fx(8, 8, FxKind.Glint).Fx(14, 14, FxKind.Dust).Fx(17, 25, FxKind.TrailFist);
 
-            AbilityCatalog.Register(new AbilityDef
+            // and a Kage who crowds the shield is shoved off it (PushAway)
+            PushAway.Mark(AbilityCatalog.Register(new AbilityDef
             {
                 id = BashId,
                 move = bash,
                 cooldownFrames = 300,
                 range = new Vector2(0f, 1.35f),
                 chance = 0.45f,
-            });
+            }));
         }
     }
 }

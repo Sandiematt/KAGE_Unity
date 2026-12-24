@@ -164,7 +164,7 @@ for row,clip in enumerate(clips):
     key, cell = clip['id'], clip['cellWidth']
     pictures = [Image.open(frames/f'{key}_{i:02d}.png').convert('RGBA') for i in range(len(clip['images']))]
     # The canvas may be wider than the cell. Everything in the manifest counts in cells.
-    canvas = who['canvas']
+    canvas = max(who['canvas'],CLIPS[key].get('canvas',0))
     middle, floor = .5-canvas/2, .15-.15*canvas
     if clip['images'][0].get('stance'):
         for part, found, wanted in stance_report(clip,clip['drawings']):

@@ -163,9 +163,10 @@ namespace Kage.Tests
         [Test]
         public void Kuroe_PlaysOtherStringsInEachPhase_AndHerBlotLeavesInkInTheSecond()
         {
-            // her normal moves only, or the abilities leave little room for strings
+            // her normal moves only, or the abilities leave little room for strings; and she doesn't notice that this Kage only punches, or she stands on guard
             var her = Her.Clone();
             her.abilities.Clear();
+            her.oneButtonGuard = 0f;
             var strings = new[] { new HashSet<string>(), new HashSet<string>() };
             for (int phase = 0; phase < 2; phase++)
                 Fight(phase, 7200, (kuroe, ai) =>
@@ -173,7 +174,7 @@ namespace Kage.Tests
                     if (ai.LastPattern != null) strings[phase].Add(ai.LastPattern);
                     var set = (KuroeMoves)kuroe.moves;
                     Assert.AreSame(phase == 0 ? set.blot : set.wetBlot, set.Select(Btn.P, -1, 0, false, kuroe));
-                });
+                }, her: her);
             string all = string.Join(", ", strings[0]) + " | " + string.Join(", ", strings[1]);
             CollectionAssert.IsNotEmpty(strings[0].Intersect(new[] { "check", "line", "pause" }), all);
             CollectionAssert.IsNotEmpty(strings[1].Intersect(new[] { "cross out", "run on", "hesitate" }), all);
@@ -258,7 +259,7 @@ namespace Kage.Tests
                         }
                 CollectionAssert.IsEmpty(garan.Phases.Current.abilities.Intersect(GaranAbilities.BareHanded));
                 foreach (string id in garan.Phases.Current.abilities)
-                    CollectionAssert.IsSubsetOf(AbilityCatalog.Get(id).chain, garan.Phases.Current.abilities, id + " strings into something he no longer does");
+                    CollectionAssert.IsSubsetOf(AbilityCatalog.Get(id).chain ?? Array.Empty<string>(), garan.Phases.Current.abilities, id + " strings into something he no longer does");
             }, her: CharacterCatalog.Get(Garan.Id));
         }
 

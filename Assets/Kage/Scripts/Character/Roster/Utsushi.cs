@@ -17,6 +17,7 @@ namespace Kage
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.flags |= CharacterFlags.AshDissolve;
             d.colors = new FighterColors(Echo, Color.white, KMath.Hex("#161222"));
+            d.oneButtonGuard = 0.9f;
             ActTwoSubBossLadder.Utsushi.Apply(d);
             UtsushiAbilities.Register();
             d.abilities.AddRange(UtsushiAbilities.ExtraIds);
@@ -32,7 +33,7 @@ namespace Kage
             {
                 var phase = boss.phases[i];
                 phase.onEnter = SubBossAura.EnterUtsushi;   // its echoes (docs/act2-subbosses-vfx.md)
-                var slots = new System.Collections.Generic.List<string>(phase.abilities) { UtsushiAbilities.Crescent };
+                var slots = new System.Collections.Generic.List<string>(phase.abilities) { UtsushiAbilities.Crescent, UtsushiAbilities.Palm };
                 if (i >= 1) slots.Add(UtsushiAbilities.Counter);
                 if (BossTuning.Current.borrowedFace) slots.AddRange(UtsushiAbilities.Copies);
                 phase.abilities = slots.ToArray();

@@ -20,8 +20,9 @@ namespace Kage
             d.family = WeaponFamilies.Chain;
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(KasanePartSet.Accent, KasanePartSet.Eye, KasanePartSet.InkCloth);
-            d.abilities.AddRange(new[] { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook, KasaneAbilities.Sweep, KasaneAbilities.Slam });
+            d.abilities.AddRange(new[] { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook, KasaneAbilities.Sweep, KasaneAbilities.Dun, KasaneAbilities.Slam });
             KasaneAbilities.Register();
+            d.oneButtonGuard = 1f;
             ActTwoSubBossLadder.Kasane.Apply(d);
             return d;
         }
@@ -34,7 +35,7 @@ namespace Kage
             {
                 var phase = b.phases[i];
                 var slots = new System.Collections.Generic.List<string>(phase.abilities)
-                    { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook, KasaneAbilities.Sweep };
+                    { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook, KasaneAbilities.Sweep, KasaneAbilities.Dun };
                 if (i >= 1) slots.Add(KasaneAbilities.Slam);
                 phase.abilities = slots.ToArray();
                 phase.onEnter = SubBossAura.EnterKasane;

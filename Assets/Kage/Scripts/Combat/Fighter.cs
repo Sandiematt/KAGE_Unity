@@ -248,6 +248,7 @@ namespace Kage
             if (input is PlayerInputSource playerInput) playerInput.ResetTaps();
             rig?.ClearImpactPose();
             Ink?.Clear();
+            Sprites?.DropGuard();
             ClearStoryPose();
             StoryFacing = false;
             _dodgeAfterglow = false;
@@ -267,6 +268,7 @@ namespace Kage
             _decaySource = null;
             _decayFrames = 0;
             ResetAscendantHooks();              // a phase entry or escape queued last round is dropped (Fighter.Ascendant.cs)
+            ResetFinisher();                    // no finisher running or holding him (Fighter.Finisher.cs)
             ResetStatus();                      // no poison or lotus bind carries into a new round (Fighter.Status.cs)
             Phases?.Reset();                    // a boss starts again from its first phase (SAN-102)
             SetFacing(face, true);
@@ -400,7 +402,10 @@ namespace Kage
             _crouchHeld = inp.dy < 0;
             PostureTick();
             CounterTick(inp);        // the focus, the counter opening, a fresh Back press (Fighter.Counter.cs)
+            PinnedStep();            // a beaten foe held by Kage's finisher (Fighter.Finisher.cs)
+            if (state == FState.KO) return;
             TryForcedMove();         // a boss phase's entry move, an escape (Fighter.Ascendant.cs)
+            FinisherWatch();         // a finisher cut short knocks its foe out (Fighter.Finisher.cs)
 
             switch (state)
             {
@@ -458,6 +463,8 @@ namespace Kage
         {
             _trailBlade?.Dispose(); _trailBladeN?.Dispose(); _trailFist?.Dispose(); _trailFootN?.Dispose(); _trailFootF?.Dispose();
             Ink?.Remove();
+            _prop?.Remove();         // the weapon a finisher left in it (Fighter.Finisher.cs)
+            _standing?.Remove();     // and the one Kage stood in the deck
         }
     }
 }

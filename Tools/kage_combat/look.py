@@ -79,6 +79,9 @@ def build(rig, body, who):
         costume.held.append(socket('Left',who['offhand'],'Off weapon','Off_Hilt','Off_Tip'))
     if drawn:
         main.solid = drawn_katana(main.socket,emission)
+    elif hasattr(costume,'draw_weapon'):
+        # One of Kage's katanas with a design of its own, drawn in the same flat layers.
+        main.solid = costume.draw_weapon(main.socket,emission)
     for held in costume.held:
         if held.spec['model']:
             held.solid = parts.find(who,held.spec['model'])()

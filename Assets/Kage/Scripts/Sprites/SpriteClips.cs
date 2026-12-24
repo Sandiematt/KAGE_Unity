@@ -17,8 +17,24 @@ namespace Kage.CombatLab
         public const string Launched = "Launched", GetUp = "GetUp", Kneel = "Kneel";
         /// <summary>Clips every fighter needs too. A set without them is incomplete, not broken (<see cref="Missing"/>).</summary>
         public static readonly string[] Later = { Launched, GetUp };
+        /// <summary>A fighter knocked out by one of Kage's finishers, falling onto his back. A set without it falls with Death.</summary>
+        public const string KnockOutLoser = "KnockOutLoser";
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard" };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser };
+        /// <summary>
+        /// Kage's knockout finishers (<see cref="Kage.Finishers"/>): attacks, so no set needs them. Mini-bosses get the first three, sub-bosses the
+        /// others, by the weapon in his hand: the blade cut with a katana, and the punches with empty hands or where his set has no drawing.
+        /// </summary>
+        public const string FinisherLegCombo = "FinisherLegCombo", FinisherSpinKick = "FinisherSpinKick", FinisherKnockoutBlow = "FinisherKnockoutBlow",
+            FinisherPunchBarrage = "FinisherPunchBarrage", FinisherBladeCut = "FinisherBladeCut";
+        /// <summary>
+        /// A sub-boss's knockout with a spear (the spear family: Mizuchi, the yari), with Iwakudaki or any hammer, and with the chain sickle
+        /// (<see cref="Kage.Finishers"/>): the spear driven through it into the deck, the meteor slam, the execution drop.
+        /// </summary>
+        public const string FinisherSpearImpale = "FinisherSpearImpale", FinisherHammerShatter = "FinisherHammerShatter",
+            FinisherChainExecution = "FinisherChainExecution";
+        /// <summary>The Vanguard Yari's own: the Pillar Stance, fought from the yari standing in the deck, and the slam that ends it.</summary>
+        public const string FinisherYariPillar = "FinisherYariPillar";
         /// <summary>
         /// "Idle@storm" is Idle in the stance "storm" (<see cref="SpriteFighterSet.InStance"/>): Garan with the cleaver in his hands. This is the
         /// clip it stands in for. A plain clip is its own.
@@ -77,7 +93,7 @@ namespace Kage.CombatLab
             {
                 string plain = Base(c.id);
                 if (plain is Idle or Walk or Run && !c.loop) found.Add(c.id + " must loop");
-                if (plain is Launched or GetUp or Kneel && c.loop) found.Add(c.id + " must not loop");
+                if (plain is Launched or GetUp or Kneel or KnockOutLoser && c.loop) found.Add(c.id + " must not loop");
                 if (Stance(c.id) != null && (IsAttack(c.id) || !ids.ContainsKey(plain))) found.Add(c.id + " is a stance of no clip");
             }
             var shown = new Dictionary<string, string>();
@@ -111,6 +127,10 @@ namespace Kage.CombatLab
         public int[] rect;
         /// <summary>The feet inside rect, 0 to 1. They may lie outside it.</summary>
         public float[] anchor;
+        /// <summary>His neck, in cell coordinates, in the clips of a fall: from the hips to it is the lean of his body. Empty in the others.</summary>
+        public float[] neck;
+        /// <summary>The lowest point of his right boot, then of his left, in cell coordinates, in the clips of a fall. Empty in the others.</summary>
+        public float[] heels;
     }
 
     [Serializable] public class SpriteClip
@@ -142,6 +162,31 @@ namespace Kage.CombatLab
         public int[] starts;
         public SpriteDrawing[] images;
         [NonSerialized] public Sprite[] sprites;
+        [NonSerialized] SpriteClip _kick;
+
+        /// <summary>
+        /// The strike at <paramref name="exposure"/> lands with a hand or a foot in a clip of the weapon: the kicks off the yari standing in the deck.
+        /// Its contact lies apart from both weapons' points.
+        /// </summary>
+        public bool ByLimb(int exposure)
+        {
+            if (Unarmed) return false;
+            var image = images[At(exposure)];
+            static bool Same(float[] a, float[] b) => b is { Length: 2 } && Mathf.Abs(a[0] - b[0]) + Mathf.Abs(a[1] - b[1]) < 1e-4f;
+            return !Same(image.contact, image.Blade_Tip) && !Same(image.contact, image.Off_Tip);
+        }
+
+        /// <summary>This clip as a kick, for the stroke of such a strike: from his hip to the boot instead of along the weapon.</summary>
+        public SpriteClip AsKick
+        {
+            get
+            {
+                if (_kick != null) return _kick;
+                _kick = (SpriteClip)MemberwiseClone();
+                _kick.attackType = "kick";
+                return _kick;
+            }
+        }
 
         /// <summary>A blow of the body, from pivot to contact: a hand or foot strikes, whatever the other hand holds.</summary>
         public bool Unarmed => attackType is "kick" or "palm" or "burst" or "unarmed";

@@ -72,7 +72,7 @@ namespace Kage.Tests
             if (players.TryGetValue(cue, out var player)) player(at, args);
         }
 
-        void Stage(string weapon)
+        void Stage(string weapon, string foe = OrderIronclad.Id)
         {
             Clear();
             _root = new GameObject("Ink review");
@@ -103,7 +103,7 @@ namespace Kage.Tests
             def.weaponId = weapon;
             def.family = WeaponFamilies.FamilyIdOf(weapon);
             _kage = fight.Spawn(def, 0, new ScriptedInput());
-            _foe = fight.Spawn(CharacterCatalog.Get(OrderIronclad.Id), 1, new ScriptedInput());
+            _foe = fight.Spawn(CharacterCatalog.Get(foe), 1, new ScriptedInput());
             fight.Build().Begin();
             _loop = fight.Loop;
         }
@@ -225,8 +225,8 @@ namespace Kage.Tests
             Move("spin-left", "shizuka.noto", facing: -1f);
         }
 
-        /// <summary>His approved katana to compare with, then his weapons that are not katanas and have a set.</summary>
-        static IEnumerable<string> KageWeapons() => SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key).Prepend("mumei");
+        /// <summary>His approved katana to compare with, then his weapons with a set of their own.</summary>
+        static IEnumerable<string> KageWeapons() => new[] { "mumei", "kagetsu", "shizuka" }.Concat(SpriteRoster.KageWeapons.Where(w => SpriteRoster.Get(w.Value) != null).Select(w => w.Key));
 
         /// <summary>
         /// The stroke each of his blows leaves, four frames after it starts, when it is painted whole, then some that land (SAN-197). One sheet a weapon,
@@ -264,7 +264,7 @@ namespace Kage.Tests
                 sheet.SetPixels32(i % columns * W / 2, (rows - 1 - i / columns) * H / 2, W / 2, H / 2, pixels);
                 Object.DestroyImmediate(shots[i]);
             }
-            string id = SpriteRoster.KageWeapons.TryGetValue(weapon, out var set) ? set : "kage";
+            string id = SpriteRoster.KageKatanas.TryGetValue(weapon, out var set) ? set : SpriteRoster.KageWeapons[weapon];
             File.WriteAllBytes(Path.Combine(_dir, id + "-ink.png"), sheet.EncodeToPNG());
             Object.DestroyImmediate(sheet);
             Debug.Log($"[Ink sheet] {id}\n" + string.Join("\n", names));
@@ -289,6 +289,44 @@ namespace Kage.Tests
             {
                 Step(2);
                 Take($"{weapon}-{(launched ? "launch" : "jump")}-{i:D2}");
+            }
+        }
+
+        /// <summary>
+        /// A finisher with the ink it leaves: the leg combo's strokes run from his hip to the boot, and so do the two kicks round the yari
+        /// (finisher-ink-&lt;weapon&gt;-&lt;foe&gt;.png, a picture every few frames).
+        /// </summary>
+        [TestCase("kagetsu", OrderIronclad.Id, 5)]
+        [TestCase("vanguard_yari", global::Kage.Garan.Id, 11)]
+        public void RenderFinisher(string weapon, string foe, int every)
+        {
+            Finishers.InHeadless = true;
+            var shots = new List<Texture2D>();
+            try
+            {
+                Stage(weapon, foe);
+                Place(1.7f, 1f);
+                _foe.health = 1f;
+                var boot = new HitWindow { from = 0, to = 2, dmg = 20, level = HitLevel.Mid, kb = new Vector2(1.5f, 0f), points = new[] { HitPoint.FootN } };
+                _foe.ReceiveHit(new HitInfo { attacker = _kage, w = boot, dmg = 20, kb = new Vector2(1.5f, 0f), contact = _foe.Pos + Vector2.up, moveId = "kick1", window = 0 });
+                var finisher = _kage.Finisher;
+                for (int i = 0; i < 10 && _kage.move != finisher.move; i++) Step(1);
+                for (int frame = 0; frame < finisher.move.total; frame++)
+                {
+                    if (frame % every == 0) shots.Add(Shot());
+                    Step(1);
+                }
+                const int columns = 6;
+                int rows = (shots.Count + columns - 1) / columns;
+                var sheet = new Texture2D(columns * W / 2, rows * H / 2, TextureFormat.RGB24, false);
+                for (int i = 0; i < shots.Count; i++) sheet.SetPixels32(i % columns * W / 2, (rows - 1 - i / columns) * H / 2, W / 2, H / 2, shots[i].GetPixels32(1));
+                File.WriteAllBytes(Path.Combine(_dir, $"finisher-ink-{weapon}-{foe}.png"), sheet.EncodeToPNG());
+                Object.DestroyImmediate(sheet);
+            }
+            finally
+            {
+                Finishers.InHeadless = false;
+                foreach (var s in shots) Object.DestroyImmediate(s);
             }
         }
 

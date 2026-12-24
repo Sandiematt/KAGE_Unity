@@ -122,7 +122,7 @@ namespace Kage
             v.LastDamageTaken = before - v.health;
             v.rig.Flash(Color.white, 0.9f);
             v.JoltSoftParts(info, 1.3f);
-            if (v.health <= 0f) v.KnockOut(info);
+            if (v.health <= 0f) { if (!v.TryBeginFinisher(info)) v.KnockOut(info); }
             else
             {
                 if (FairT.comboLimits) v._comboHits = 1;

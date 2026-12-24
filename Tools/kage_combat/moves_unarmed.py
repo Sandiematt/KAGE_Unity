@@ -1,10 +1,15 @@
 """Kicks and palm strikes."""
+from characters.kage_finishers import join, pose, span
+
 AXE = 'Pro Melee Axe Pack/standing melee attack '
 MAGIC = 'Pro Magic Pack/Standing '
 GRAB = MAGIC+'2H Magic Attack 02'
 CAST = MAGIC+'2H Cast Spell 01'
 CAST_SWORD = 'Great Sword Pack/spell cast'
 CROUCH = 'Pro Melee Axe Pack/crouch to standing idle'
+FINISHERS = 'Finishers/'
+BOXING = FINISHERS+'Boxing_mixamo'
+UPPER = 'Unarmed/Uppercut'
 
 CLIPS = {
     # Knee chambers, the roundhouse snaps over in one exposure, then steps down into stance.
@@ -74,4 +79,61 @@ CLIPS = {
                   point=dict(RightArm=(-128,.9), RightForeArm=(-66,.9),
                              LeftArm=([212,-24,-22,-52,0],[1,1,1,1,0]),
                              LeftForeArm=([196,14,14,0,0],[1,1,1,1,0]))),
+
+    # ---- Knockout finishers (FinisherDirector in the game). They play once a mini-boss's or a sub-boss's health is gone. ----
+    # A mini-boss: he whirls round on the wind-up (yaw, as SpinKick, about his own hips: centre) and drives the big front kick through him at frame 97.
+    'FinisherSpinKick': dict(source=FINISHERS+'BigFrontKick_mixamo', kind='kick',
+                             frames=[76,78,80,82,84,86,88,91,94,97,97,99,102,106,112,118],
+                             yaw=[360,350,328,296,256,212,166,112,52,0,0,0,0,0,0,0],
+                             strikes=[9], cancel=14, limb=('RightFoot',.84), centre=True),
+    # A mini-boss: the knockout cross of the boxers' pair. The foe's half, KnockOutLoser, is the same take, so he folds on its beat.
+    'FinisherKnockoutBlow': dict(source=FINISHERS+'KnockOut_Winner_mixamo', kind='palm',
+                                 frames=[200,206,212,216,219,221,223,223,225,228,232,236,240,246], strikes=[6], cancel=12,
+                                 limb=('LeftHand',.27)),
+    # A sub-boss: four punches of the shadow-boxing take (59 and 139 left, 69 and 147 right), each held for its hit-stop,
+    # then down into the uppercut's crouch and up through him. 2.5 seconds.
+    'FinisherPunchBarrage': dict(source=[(0,BOXING,47),(4,BOXING,53),(8,BOXING,59),(12,BOXING,64),(15,BOXING,69),(19,BOXING,133),
+                                         (23,BOXING,139),(27,BOXING,143),(30,BOXING,147),(35,UPPER,9),(39,UPPER,13),(42,UPPER,16.5),
+                                         (44,UPPER,17),(47,UPPER,19),(53,UPPER,24),(60,UPPER,31),(67,UPPER,37)],
+                                 kind='palm', frames=[0,2,4,6,8,8,10,12,14,15,15,17,19,21,23,23,25,27,29,30,30,32,35,37,39,41,42,42,42,
+                                                      44,47,50,53,57,60,64,67],
+                                 strikes=[4,9,14,19,26], cancel=35, limb=[('LeftHand',.27),('RightHand',.27)]),
 }
+
+
+def leg_combo(clips):
+    """The leg combo that finishes a mini-boss after a kick (FinisherLegCombo, Finishers.cs): 33 exposures, 2.2 seconds.
+
+    He drops and whirls low, and his heel takes its legs from under it (4); up out of the crouch behind his knee (10); a whirl on that foot into the
+    roundhouse to its head (16); then off the deck, right round in the air, and the heel over the top and down through it (25). He lands low and
+    rises into his stance. yaw counts down through the whirls, a turn each, about hips that stay over one spot: the game moves him.
+    """
+    MARTELO, ROUND, KNEE, LAND = 'Martelo 2', 'Unarmed/Roundhouse Kick', 'Agile/Flying Knee Punch Combo', 'Pro Sword and Shield Pack/sword and shield jump'
+    arms = dict(LeftArm=(-20,.5), RightArm=(-150,.4))
+    return join(
+        # down and round: the sweep of his own, wound a little further
+        span(clips,'Sweep',0,1.4,4,yaw=[1080,1080+34,1080+66,1080+58]),
+        span(clips,'Sweep',2,4,3,yaw=[1080+14,1080-26,1080-40],
+             point=dict(RightUpLeg=([-10,-12,-16],1),RightLeg=([-13,-15,-20],1),RightFoot=(44,1),LeftUpLeg=([12,10,4],1),LeftLeg=([-112,-110,-106],1))),
+        # out of the crouch, the knee driven up under its chin and his hips behind it
+        pose(CROUCH,[4,9],yaw=[1080-24,1080-8],point=dict(RightUpLeg=([-40,0],[.4,.9]),RightLeg=([-110,-118],[.5,.95])),bend=dict(Spine=[16,2])),
+        pose(CROUCH,[15,17,17,17],yaw=1080,ground='body',
+             point=dict(RightUpLeg=([26,44,46,40],1),RightLeg=([-112,-104,-100,-106],1),RightFoot=([-60,-50,-50,-54],.8),
+                        LeftUpLeg=([-78,-84,-85,-84],.95),LeftLeg=([-98,-92,-91,-93],.95),LeftArm=([10,40,44,20],.8),LeftForeArm=([60,80,84,60],.8),
+                        RightArm=([-140,-150,-150,-140],.8),RightForeArm=([-70,-84,-84,-70],.8)),
+             bend=dict(Spine=[-8,-14,-14,-10])),
+        # the foot down, and right round on it into the roundhouse
+        pose(ROUND,[18,21,25],yaw=[1080,900,770],point=arms),
+        pose(ROUND,[29,30,32],yaw=[720,710,710],point=arms),
+        # down on both feet to spring, and up
+        pose(CROUCH,[6,3],yaw=[720,720],bend=dict(Spine=[8,16])),
+        # over: right round in the air with the leg gathered, then the heel over the top
+        pose(MARTELO,[12,13,14,17],yaw=[690,600,480,390],ground='body',point=dict(RightUpLeg=([-70,-60,-48,-40],.9),RightLeg=([-124,-138,-146,-148],.95))),
+        pose(MARTELO,[20,21,23,26],yaw=[360,356,352,352],ground='body',bend=dict(LeftUpLeg=[0,10,26,40]),point=dict(RightUpLeg=([-38,-40,-48,-62],.95),RightLeg=([-146,-142,-134,-122],.95))),
+        # the landing, low, and up
+        pose(LAND,[23,28],yaw=[356,360],ground=['body','foot'],bend=dict(Spine=[14,8])),
+        pose(CROUCH,[10,17],yaw=360),
+        kind='kick',strikes=[4,10,16,25],cancel=32,centre='still',limbs=['foot']*7+['knee']*6+['foot']*20)
+
+
+CLIPS['FinisherLegCombo'] = leg_combo(CLIPS)

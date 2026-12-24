@@ -22,11 +22,13 @@ namespace Kage
         public const string ScissorTellCue = "VFX_Kage_CourierScissorTell", ScissorCutCue = "VFX_Kage_CourierScissorCut";
 
         /// <summary>Abilities enabled in both phases (Delivery and Return to Sender).</summary>
-        public static readonly string[] ExtraIds = { FanId, DashCutId, RisingKnifeId, BackstepTossId };
+        public static readonly string[] ExtraIds = { FanId, DashCutId, RisingKnifeId, BackstepTossId, ReturnedId };
+        /// <summary>Her shove (<see cref="PushAway"/>): a heel, because both hands hold knives and she wants her throwing distance back.</summary>
+        public const string ReturnedId = "tsugumi.returned";
         /// <summary>Abilities unlocked in Phase 2 (Return to Sender) alongside <see cref="LungeId"/>.</summary>
         public static readonly string[] PhaseTwoExtraIds = { GlassScissorId };
         /// <summary>All non-JS ability ids registered on Tsugumi's character definition.</summary>
-        public static readonly string[] AllExtraIds = { FanId, DashCutId, RisingKnifeId, BackstepTossId, GlassScissorId };
+        public static readonly string[] AllExtraIds = { FanId, DashCutId, RisingKnifeId, BackstepTossId, ReturnedId, GlassScissorId };
 
         public static readonly string[] CueIds =
         {
@@ -113,6 +115,7 @@ namespace Kage
             {
                 id = LungeId, move = Lunge(), cooldownFrames = 210, range = Range(180, 520), chance = 0.7f,
             });
+            PushAway.Reg(ReturnedId, PushAway.Kick(ReturnedId, "Returned Unopened", Ready, 6).Cue(4, StepTellCue, sound: false), 1.35f);
             AbilityCatalog.Register(new AbilityDef
             {
                 id = BackstepTossId, move = BackstepToss(), cooldownFrames = 210, range = new Vector2(0f, 2.1f), chance = 0.55f,

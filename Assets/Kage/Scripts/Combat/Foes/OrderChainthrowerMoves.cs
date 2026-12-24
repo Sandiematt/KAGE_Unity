@@ -114,6 +114,8 @@ namespace Kage
         /// <summary>Metres: nearer than this he doesn't cast forward.</summary>
         const float CastFrom = 1.3f;
 
+        public override MoveDef Ability(string abilityId) => abilityId == OrderChainthrower.ShoveId ? shove : null;
+
         public override IEnumerable<MoveDef> Own => new[] { cut, chop, rise, shove, lash };
 
         internal override AttackPattern[] Book(AiTuning t) => new[]

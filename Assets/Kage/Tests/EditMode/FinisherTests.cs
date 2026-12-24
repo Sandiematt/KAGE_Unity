@@ -1,0 +1,963 @@
+using System.Linq;
+using Kage.CombatLab;
+using Kage.Rules;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kage.Tests
+{
+    /// <summary>
+    /// Kage's knockout finishers (Finishers.cs, Fighter.Finisher.cs): a beaten mini-boss or sub-boss is held on its feet while he plays one, its last blow
+    /// knocks it out, and a sprite foe falls with KnockOutLoser. Every other foe, and every headless fight that does not ask for them, falls at once.
+    /// </summary>
+    public class FinisherTests
+    {
+        GameObject _root;
+        SimulationMode2D _mode;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _mode = Physics2D.simulationMode;
+            Finishers.InHeadless = true;
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Finishers.InHeadless = false;
+            Finishers.Enabled = true;
+            if (_root != null) Object.DestroyImmediate(_root);
+            GameFeel.ManualClock = null;
+            Physics2D.simulationMode = _mode;
+        }
+
+        static CharacterDef KageWith(string weapon)
+        {
+            var def = CharacterCatalog.Get(KageCharacter.Id);
+            def.weaponId = weapon;
+            def.family = WeaponFamilies.FamilyIdOf(weapon);
+            return def;
+        }
+
+        /// <summary>Kage on the left, <paramref name="foeId"/> standing still 1.2 m from him.</summary>
+        (FightLoop loop, Fighter kage, Fighter foe) Fight(string weapon, string foeId, bool sprites = true)
+        {
+            if (_root != null) Object.DestroyImmediate(_root);
+            _root = new GameObject("Finishers");
+            var b = new FightBuilder(_root.transform, 174, manualClock: true);
+            b.Context.SpriteFighters = sprites;
+            b.AddGround();
+            var kage = b.Spawn(KageWith(weapon), 0, new ScriptedInput());
+            var foe = b.Spawn(CharacterCatalog.Get(foeId), 1, new ScriptedInput());
+            b.Build().Begin();
+            kage.ResetForRound(-.6f, 1f);
+            foe.ResetForRound(.6f, -1f);
+            kage.BeginFight();
+            foe.BeginFight();
+            b.Loop.StepHeadless();
+            return (b.Loop, kage, foe);
+        }
+
+        /// <summary>Kage's blow, with a fist or a boot, that takes the foe's last health.</summary>
+        static HitResult Beat(Fighter kage, Fighter foe, bool kick = false)
+        {
+            foe.health = 1f;
+            var w = new HitWindow
+            {
+                from = 0, to = 2, dmg = 20, level = HitLevel.Mid, kb = new Vector2(1.5f, 0f),
+                points = kick ? new[] { HitPoint.FootN } : new[] { HitPoint.Fist },
+            };
+            return foe.ReceiveHit(new HitInfo
+            {
+                attacker = kage, w = w, dmg = 20, kb = new Vector2(1.5f, 0f), contact = foe.Pos + Vector2.up * 1.1f,
+                moveId = kick ? "kick1" : "jab", window = 0,
+            });
+        }
+
+        static int StepUntil(FightLoop loop, System.Func<bool> done, string what, int most = 400)
+        {
+            for (int i = 0; i < most; i++)
+            {
+                if (done()) return i;
+                loop.StepHeadless();
+            }
+            Assert.Fail("never came: " + what);
+            return most;
+        }
+
+        static MoveDef Jab(Fighter kage) => kage.moves.Select(Btn.P, 0, 0, false, kage);
+        static MoveDef Kick(Fighter kage) => kage.moves.Select(Btn.K, 0, 0, false, kage);
+
+        /// <summary>The owner's rule: at 2 % the foe is as good as beaten, and the next attack Kage starts is the finisher instead.</summary>
+        [Test]
+        public void AtTwoPercent_HisNextAttack_IsTheFinisher()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Kuroe.Id);
+            foe.health = foe.maxHealth * .02f;
+            kage.StartMove(Jab(kage));
+            Assert.AreEqual(SpriteClips.FinisherBladeCut, kage.move.id, "the jab became the blade cut");
+            Assert.IsTrue(foe.Pinned);
+            float before = foe.health;
+            StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 240);
+            Assert.IsTrue(foe.FinisherKO);
+            Assert.AreEqual(0f, foe.health, "the bar empties on the knock-out");
+            Assert.Greater(before, 0f);
+        }
+
+        [Test]
+        public void TheBar_TicksDownWithEachBlow()
+        {
+            var (loop, kage, foe) = Fight("fists", global::Kage.Garan.Id);
+            foe.health = foe.maxHealth * .025f;
+            kage.StartMove(Jab(kage));
+            Assert.AreEqual(SpriteClips.FinisherPunchBarrage, kage.move.id);
+            float start = foe.health;
+            var def = kage.Finisher;
+            StepUntil(loop, () => kage.MoveTime > def.blows[2] + 1, "three punches", 200);
+            Assert.Less(foe.health, start * .5f, "three punches took some of it");
+            Assert.Greater(foe.health, 0f, "but not all");
+        }
+
+        [Test]
+        public void WithHealthToSpare_HisAttackIsHisOwn()
+        {
+            var (_, kage, foe) = Fight("mumei", global::Kage.Kuroe.Id);
+            foe.health = foe.maxHealth * .1f;
+            var jab = Jab(kage);
+            kage.StartMove(jab);
+            Assert.AreSame(jab, kage.move);
+            Assert.IsFalse(foe.Pinned);
+        }
+
+        [Test]
+        public void AKick_IntoANearlyBeatenMiniBoss_IsTheLegCombo()
+        {
+            var (loop, kage, foe) = Fight("mumei", "hollow_shade");
+            Assert.AreEqual(FinisherTier.MiniBoss, Finishers.TierOf(foe), "a Hollow mini-boss");
+            foe.health = foe.maxHealth * .02f;
+            kage.StartMove(Kick(kage));
+            Assert.AreEqual(SpriteClips.FinisherLegCombo, kage.move.id);
+            StepUntil(loop, () => foe.state == FState.KO, "the heel lands", 160);
+        }
+
+        [Test]
+        public void TheTutorialHollow_AndTheFootman_AreNoMiniBosses()
+        {
+            var (_, _, footman) = Fight("mumei", "order_footman");
+            Assert.AreEqual(FinisherTier.None, Finishers.TierOf(footman));
+            var (_, _, tutorial) = Fight("mumei", "hollow_tutorial");
+            Assert.AreEqual(FinisherTier.None, Finishers.TierOf(tutorial));
+        }
+
+        /// <summary>A foe a few steps off is not snapped to him: he dashes in through the wind-up and is there for the first blow.</summary>
+        [Test]
+        public void HeDashesIn_ForTheFirstBlow()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Kuroe.Id);
+            kage.ResetForRound(-1.5f, 1f);
+            foe.ResetForRound(1.4f, -1f);
+            kage.BeginFight();
+            foe.BeginFight();
+            loop.StepHeadless();
+            foe.health = foe.maxHealth * .02f;
+            float foeAt = foe.Pos.x;
+            kage.StartMove(Jab(kage));
+            Assert.AreEqual(SpriteClips.FinisherBladeCut, kage.move.id);
+            Assert.AreEqual(foeAt, foe.Pos.x, .001f, "the foe is not moved");
+            var def = kage.Finisher;
+            float gap = foe.Pos.x - kage.Pos.x;
+            loop.StepHeadless();
+            Assert.Less(foe.Pos.x - kage.Pos.x, gap, "he is closing in");
+            Assert.Greater(foe.Pos.x - kage.Pos.x, gap - .25f, "at a dash, not in one frame");
+            StepUntil(loop, () => kage.MoveTime >= def.blows[0], "the first blow", 120);
+            Assert.AreEqual(def.reach, foe.Pos.x - kage.Pos.x, .3f, "and is at its reach when it lands");
+        }
+
+        /// <summary>A blow that takes the last health in the air holds the foe too, and it drops to the deck before the finisher's knock-out.</summary>
+        [Test]
+        public void AFoeBeatenInTheAir_IsHeld_AndLands()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Shiden.Id);
+            foe.rb.position = foe.transform.position = new Vector2(foe.Pos.x, 1.2f);
+            Beat(kage, foe);
+            Assert.IsTrue(foe.Pinned, "held, not knocked out");
+            Assert.Greater(foe.health, 0f, "a sliver left on the bar");
+            StepUntil(loop, () => foe.Pos.y < .1f, "it drops to the deck", 90);
+            StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 240);
+            Assert.IsTrue(foe.FinisherKO);
+        }
+
+        [Test]
+        public void TheTiers_PickTheirFinishers()
+        {
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherBladeCut, SpriteClips.FinisherPunchBarrage },
+                Finishers.Order(FinisherTier.SubBoss, katana: true, kicked: false));
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherPunchBarrage }, Finishers.Order(FinisherTier.SubBoss, katana: false, kicked: true));
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherLegCombo, SpriteClips.FinisherSpinKick, SpriteClips.FinisherKnockoutBlow },
+                Finishers.Order(FinisherTier.MiniBoss, false, kicked: true));
+            Assert.AreEqual(SpriteClips.FinisherKnockoutBlow, Finishers.Order(FinisherTier.MiniBoss, true, kicked: false)[0]);
+            CollectionAssert.IsEmpty(Finishers.Order(FinisherTier.None, true, true));
+        }
+
+        [Test]
+        public void KnockOutLoser_IsOptional_AndNoAttack()
+        {
+            CollectionAssert.Contains(SpriteClips.Optional, SpriteClips.KnockOutLoser);
+            Assert.IsFalse(SpriteClips.IsAttack(SpriteClips.KnockOutLoser));
+            foreach (string id in new[] { SpriteClips.FinisherLegCombo, SpriteClips.FinisherSpinKick, SpriteClips.FinisherKnockoutBlow, SpriteClips.FinisherPunchBarrage, SpriteClips.FinisherBladeCut })
+                Assert.IsTrue(SpriteClips.IsAttack(id), id);
+        }
+
+        /// <summary>Each finisher's drawing has its blows, and the sub-bosses' last two to three seconds, the mini-bosses' one or two.</summary>
+        [Test]
+        public void HisSet_DrawsTheFiveFinishers_AtTheirLengths()
+        {
+            var set = SpriteRoster.Get(KageCharacter.Id);
+            foreach (var (id, least, most, blows) in new[]
+                     {
+                         (SpriteClips.FinisherLegCombo, 1.5f, 2.2f, 4), (SpriteClips.FinisherSpinKick, .8f, 1.2f, 1), (SpriteClips.FinisherKnockoutBlow, .8f, 1.2f, 1),
+                         (SpriteClips.FinisherPunchBarrage, 2f, 3f, 5), (SpriteClips.FinisherBladeCut, 2f, 3f, 4),
+                     })
+            {
+                Assert.IsTrue(set.Clips.TryGetValue(id, out var clip), id);
+                float seconds = clip.frameCount / (float)clip.fps;
+                Assert.That(seconds, Is.InRange(least, most), id);
+                Assert.AreEqual(blows, clip.strikes.Length, id);
+                Assert.GreaterOrEqual(clip.drawings.Length, clip.frameCount * 45 / clip.fps, id + " is drawn 45 times a second");
+            }
+            // empty-handed, he borrows the four without a blade and has no blade cut
+            var bare = SpriteRoster.Get(SpriteRoster.KageBare);
+            Assert.IsFalse(bare.Clips.ContainsKey(SpriteClips.FinisherBladeCut));
+            foreach (string id in new[] { SpriteClips.FinisherLegCombo, SpriteClips.FinisherSpinKick, SpriteClips.FinisherKnockoutBlow, SpriteClips.FinisherPunchBarrage })
+                Assert.IsNotNull(bare.ForMove(id), "KageBare borrows " + id);
+        }
+
+        /// <summary>Each sub-boss and each mini-boss with a set falls with a collapse of its own, drawn 45 times a second as every clip of a foe is.</summary>
+        [TestCase(global::Kage.Kuroe.Id), TestCase(global::Kage.Garan.Id), TestCase(global::Kage.Hisame.Id), TestCase(global::Kage.Shiden.Id)]
+        [TestCase(global::Kage.OrderIronclad.Id), TestCase(global::Kage.OrderShieldbearer.Id), TestCase(global::Kage.HollowHusk.Id), TestCase(global::Kage.HollowShade.Id)]
+        [TestCase(global::Kage.HollowFlicker.Id)]
+        public void EachFinishedFoe_HasItsKnockOutLoser(string id)
+        {
+            var set = SpriteRoster.Get(id);
+            Assert.IsNotNull(set, id);
+            Assert.IsTrue(set.Clips.TryGetValue(SpriteClips.KnockOutLoser, out var clip), id);
+            Assert.IsFalse(clip.loop);
+            Assert.GreaterOrEqual(clip.drawings.Length, clip.frameCount * 45 / clip.fps, id);
+            CollectionAssert.IsEmpty(SpriteClips.Problems(set.Library), id);
+        }
+
+        [Test]
+        public void ASubBoss_IsHeld_ThroughTheBladeCut_ThenFallsWithItsKnockOutLoser()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Kuroe.Id);
+            Assert.AreEqual(CombatTier.Sub, foe.Tier);
+            Assert.AreEqual(HitResult.Hit, Beat(kage, foe));
+            Assert.IsTrue(foe.Pinned, "held on its feet");
+            Assert.AreNotEqual(FState.KO, foe.state);
+            Assert.AreEqual(SpriteClips.FinisherBladeCut, kage.Finisher.id);
+
+            StepUntil(loop, () => kage.move?.id == SpriteClips.FinisherBladeCut, "the blade cut starts", 5);
+            loop.StepHeadless();
+            Assert.AreEqual(SpriteClips.FinisherBladeCut, kage.Sprites.Clip.id, "his drawing of it");
+
+            // a blow from anywhere else passes through the held foe
+            Assert.IsFalse(foe.HittableBy(new HitWindow()));
+
+            int frames = StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 240);
+            Assert.That(frames / 60f, Is.InRange(1.5f, 3f), "a dramatic pause before it drops");
+            Assert.IsTrue(foe.FinisherKO);
+            Assert.IsFalse(foe.Pinned);
+            loop.StepHeadless();
+            Assert.AreEqual(SpriteClips.KnockOutLoser, foe.Sprites.Clip.id, "it falls with its collapse");
+        }
+
+        [Test]
+        public void WithEmptyHands_ASubBossGetsThePunchBarrage_AndEveryBlowStaggersIt()
+        {
+            var (loop, kage, foe) = Fight("fists", global::Kage.Shiden.Id);
+            Beat(kage, foe);
+            Assert.AreEqual(SpriteClips.FinisherPunchBarrage, kage.Finisher.id);
+            var def = kage.Finisher;
+            Assert.AreEqual(5, def.blows.Length);
+            int staggers = 0;
+            FState was = foe.state;
+            StepUntil(loop, () =>
+            {
+                if (foe.state == FState.Hitstun && (was != FState.Hitstun || foe.stateFrame == 0)) staggers++;
+                was = foe.state;
+                return foe.state == FState.KO;
+            }, "the uppercut knocks it out", 240);
+            Assert.GreaterOrEqual(staggers, 1, "the punches keep it reeling");
+            Assert.IsTrue(foe.FinisherKO);
+        }
+
+        [Test]
+        public void AMiniBoss_GetsTheLegComboAfterAKick_AndTheKnockoutBlowAfterAPunch()
+        {
+            var (loop, kage, foe) = Fight("mumei", "order_ironclad");
+            Assert.AreEqual(CombatTier.Elite, foe.Tier);
+            Beat(kage, foe, kick: true);
+            var combo = kage.Finisher;
+            Assert.AreEqual(SpriteClips.FinisherLegCombo, combo.id);
+            // the sweep takes its legs, the knee stands it up again, the roundhouse turns it, and the heel ends it
+            CollectionAssert.AreEqual(new[] { FinisherReaction.Kneel, FinisherReaction.PopUp, FinisherReaction.Stagger, FinisherReaction.Stagger },
+                combo.blowFx.Select(b => b.reaction));
+            Assert.IsTrue(combo.blowFx.All(b => b.kick), "nothing but his legs");
+            var stops = combo.blowFx.Take(3).Select(b => b.hitstop).Append(combo.knockOutHitstop).ToArray();
+            CollectionAssert.AreEqual(stops.OrderBy(x => x).Distinct(), stops, "each blow stops the fight longer than the last");
+            float before = foe.Pos.x;
+            int frames = StepUntil(loop, () => foe.state == FState.KO, "the heel lands", 180);
+            Assert.That(frames / 60f, Is.InRange(1.4f, 2.2f), "short and snappy");
+            Assert.Greater(kage.Pos.y, .2f, "off the deck for it");
+            Assert.IsTrue(foe.FinisherKO);
+
+            (loop, kage, foe) = Fight("mumei", "order_ironclad");
+            Beat(kage, foe);
+            Assert.AreEqual(SpriteClips.FinisherKnockoutBlow, kage.Finisher.id);
+            StepUntil(loop, () => foe.state == FState.KO, "the cross lands", 120);
+        }
+
+        [Test]
+        public void AnOrdinaryFoe_FallsAtOnce()
+        {
+            var (_, kage, foe) = Fight("mumei", "order_footman");
+            Beat(kage, foe);
+            Assert.AreEqual(FState.KO, foe.state);
+            Assert.IsNull(kage.Finisher);
+            Assert.IsFalse(foe.FinisherKO);
+        }
+
+        [Test]
+        public void AHeadlessFight_FallsAtOnce_UnlessItAsks()
+        {
+            Finishers.InHeadless = false;
+            var (_, kage, foe) = Fight("mumei", global::Kage.Kuroe.Id);
+            Beat(kage, foe);
+            Assert.AreEqual(FState.KO, foe.state, "the fights the other tests replay end as they did");
+            Assert.IsNull(kage.Finisher);
+        }
+
+        [Test]
+        public void OnTheRig_TheFinisherStillLands()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Garan.Id, sprites: false);
+            Beat(kage, foe);
+            Assert.AreEqual(SpriteClips.FinisherBladeCut, kage.Finisher.id);
+            Assert.IsTrue(kage.Finisher.move.keys.Count > 3, "the skeleton has keys to play");
+            Assert.IsTrue(kage.Finisher.move.keys.Select(k => k.frame).SequenceEqual(kage.Finisher.move.keys.Select(k => k.frame).OrderBy(f => f).Distinct()),
+                "keys in order");
+            StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 240);
+        }
+
+        [Test]
+        public void ANewRound_LetsTheHeldFoeGo()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Hisame.Id);
+            Beat(kage, foe);
+            Assert.IsTrue(foe.Pinned);
+            kage.ResetForRound(-.6f, 1f);
+            foe.ResetForRound(.6f, -1f);
+            Assert.IsFalse(foe.Pinned);
+            Assert.IsNull(kage.Finisher);
+            kage.BeginFight();
+            foe.BeginFight();
+            for (int i = 0; i < 30; i++) loop.StepHeadless();
+            Assert.AreNotEqual(FState.KO, foe.state, "a new round, not a knock-out");
+        }
+
+        /// <summary>Kage knocked out of his finisher (here: put back in his idle) still sees the foe fall.</summary>
+        [Test]
+        public void AFinisherCutShort_StillKnocksTheFoeOut()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.Kuroe.Id);
+            Beat(kage, foe);
+            StepUntil(loop, () => kage.move?.id == SpriteClips.FinisherBladeCut, "the blade cut starts", 5);
+            kage.BeginFight();          // out of the move
+            StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 5);
+            Assert.IsTrue(foe.FinisherKO);
+        }
+
+        // ---------------------------------------------------------------------------------------------- the weapons' own
+
+        static readonly string[] WeaponFinishers = { SpriteClips.FinisherSpearImpale, SpriteClips.FinisherYariPillar, SpriteClips.FinisherHammerShatter,
+            SpriteClips.FinisherChainExecution };
+
+        /// <summary>Any blow he can start on the deck: the one the finisher takes the place of.</summary>
+        static MoveDef AnyBlow(Fighter kage) => Jab(kage) is { airborne: false, hits: { Count: > 0 } } jab ? jab
+            : kage.moves.All.First(m => m != null && !m.airborne && !m.isThrow && m.hits.Count > 0);
+
+        /// <summary>
+        /// The owner's rule: a sub-boss gets the finisher of the weapon whole in his hands. Any spear (Mizuchi, every weapon based on
+        /// Mizuchi) drives it through the foe, but a yari, the golden one and Shiden's, is stood in the deck and fought from (2026-12-24); Iwakudaki and a weapon based on it, not Onikiri, though both fight as cleavers,
+        /// bring down the meteor; the chain sickle's family executes. Each falls back on the punches where a set has no drawing of it.
+        /// </summary>
+        [Test]
+        public void TheSubBossFinisher_FollowsTheWeaponInHisHands()
+        {
+            FinisherWeapon Of(string weapon) => Finishers.WeaponOf(weapon, WeaponFamilies.FamilyIdOf(weapon));
+            Assert.AreEqual(FinisherWeapon.Spear, Of("mizuchi"));
+            Assert.AreEqual("Yari", JsTables.Weapon("nichirin").Name, "the one the player buys and equips as the Yari");
+            Assert.AreEqual(FinisherWeapon.Yari, Of("nichirin"), "the golden Yari");
+            Assert.AreEqual(FinisherWeapon.Yari, Of("vanguard_yari"), "Shiden's");
+            Assert.AreEqual(FinisherWeapon.Spear, Of("sentinel_spear"));
+            Assert.AreEqual(FinisherWeapon.Hammer, Of("iwakudaki"));
+            Assert.AreEqual(FinisherWeapon.Hammer, Of("gate_kanabo"), "based on Iwakudaki");
+            Assert.AreEqual(WeaponFamilies.Cleaver, WeaponFamilies.FamilyIdOf("iwakudaki"), "the hammer still fights as a cleaver");
+            Assert.AreEqual(FinisherWeapon.Bare, Of("onikiri"), "Onikiri is a cleaver, no hammer");
+            Assert.AreEqual(FinisherWeapon.Chain, Of("yamigama"));
+            Assert.AreEqual(FinisherWeapon.Chain, Of("chain_hook"));
+            Assert.AreEqual(FinisherWeapon.Katana, Of("mumei"));
+            Assert.AreEqual(FinisherWeapon.Bare, Of("fists"));
+
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherSpearImpale, SpriteClips.FinisherPunchBarrage },
+                Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Spear, false));
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherYariPillar, SpriteClips.FinisherSpearImpale, SpriteClips.FinisherPunchBarrage },
+                Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Yari, false));
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherHammerShatter, SpriteClips.FinisherPunchBarrage },
+                Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Hammer, false));
+            CollectionAssert.AreEqual(new[] { SpriteClips.FinisherChainExecution, SpriteClips.FinisherPunchBarrage },
+                Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Chain, true));
+            CollectionAssert.DoesNotContain(Finishers.Order(FinisherTier.SubBoss, Of("onikiri"), false), SpriteClips.FinisherHammerShatter);
+            // a mini-boss still gets the kick or the cross whatever he holds
+            foreach (string id in WeaponFinishers)
+                CollectionAssert.DoesNotContain(Finishers.Order(FinisherTier.MiniBoss, FinisherWeapon.Spear, false), id);
+            foreach (string id in WeaponFinishers)
+            {
+                Assert.IsTrue(Finishers.IsFinisher(id), id);
+                Assert.IsTrue(SpriteClips.IsAttack(id), id + " is an attack, which no set has to have");
+            }
+        }
+
+        /// <summary>On his skeleton, which shows any finisher, each weapon plays its own through to the knock-out; a broken one takes the punches.</summary>
+        [TestCase("mizuchi", SpriteClips.FinisherSpearImpale)]
+        [TestCase("vanguard_yari", SpriteClips.FinisherYariPillar)]
+        [TestCase("nichirin", SpriteClips.FinisherYariPillar)]
+        [TestCase("sentinel_spear", SpriteClips.FinisherSpearImpale)]
+        [TestCase("iwakudaki", SpriteClips.FinisherHammerShatter)]
+        [TestCase("yamigama", SpriteClips.FinisherChainExecution)]
+        [TestCase("onikiri", SpriteClips.FinisherPunchBarrage)]
+        public void OnTheRig_EachWeapon_PlaysItsOwnFinisher(string weapon, string finisher)
+        {
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Kuroe.Id, sprites: false);
+            Assert.AreEqual(weapon, kage.WeaponId);
+            foe.health = foe.maxHealth * .02f;
+            kage.StartMove(AnyBlow(kage));
+            Assert.AreEqual(finisher, kage.move.id, weapon);
+            Assert.IsTrue(foe.Pinned);
+            var def = kage.Finisher;
+            Assert.IsTrue(def.move.keys.Select(k => k.frame).SequenceEqual(def.move.keys.Select(k => k.frame).OrderBy(f => f).Distinct()), "keys in order");
+            Assert.Greater(def.move.keys.Count, 12, "the skeleton has the whole finisher to play");
+            int frames = StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 420);
+            Assert.AreEqual(def.knockOut / kage.PlaybackRate, frames, 2, "on its knock-out frame, at the pace of the weapon");
+            Assert.IsTrue(foe.FinisherKO);
+            Assert.AreEqual(0f, foe.health);
+            StepUntil(loop, () => kage.state != FState.Attack, "the finisher plays out", 200);
+            Assert.Less(kage.Pos.y, .06f, "back on the deck");
+        }
+
+        [Test]
+        public void TheWeaponFinishers_AreFiveToSixSeconds_AndOnlyTheSpearsImpale()
+        {
+            foreach (var (weapon, id, blows, least, most) in new[]
+                     {
+                         ("mizuchi", SpriteClips.FinisherSpearImpale, 6, 5f, 6f),
+                         ("vanguard_yari", SpriteClips.FinisherYariPillar, 8, 4.5f, 5.5f),
+                         ("nichirin", SpriteClips.FinisherYariPillar, 8, 4.5f, 5.5f),
+                         ("iwakudaki", SpriteClips.FinisherHammerShatter, 5, 4.5f, 5.5f),
+                         ("yamigama", SpriteClips.FinisherChainExecution, 5, 4.5f, 5.5f),
+                     })
+            {
+                var (_, kage, foe) = Fight(weapon, global::Kage.Garan.Id, sprites: false);
+                var def = Finishers.For(kage, foe, false);
+                Assert.AreEqual(id, def.id);
+                Assert.That(def.move.total / 60f, Is.InRange(least, most), id);
+                Assert.AreEqual(blows, def.blows.Length, id);
+                Assert.AreEqual(blows, def.blowFx.Length, id + ": a reaction for every blow");
+                Assert.IsTrue(def.blows.SequenceEqual(def.blows.OrderBy(b => b)), id);
+                Assert.GreaterOrEqual(def.knockOut, def.blows[^1], id);
+                Assert.Greater(def.Apex, 1.6f, id + " goes up into the air");
+                Assert.Less(def.Apex, 3f, id);
+                Assert.AreEqual(0f, def.arc[^1].up, id + " comes down again");
+                Assert.AreEqual(id is SpriteClips.FinisherSpearImpale or SpriteClips.FinisherYariPillar, def.impale, id);
+                Assert.AreEqual(def.impale, Finishers.LeavesWeapon(weapon), weapon);
+                if (def.impale) Assert.AreEqual(Vector2.zero, def.launch, "the impaled foe is not knocked away");
+                else Assert.Greater(def.launch.y, 0f, id);
+                Assert.That(def.knockOutHitstop, Is.InRange(9, 14), id);
+            }
+            // the chain's foe stands through a pause of six exposures after the cut, as for the blade cut
+            var (_, k, f) = Fight("yamigama", global::Kage.Hisame.Id, sprites: false);
+            var chain = Finishers.For(k, f, false);
+            Assert.AreEqual(24, chain.knockOut - chain.blows[^1]);
+        }
+
+        /// <summary>His flight: up the planted spear to the top of the pole vault, clear of gravity, and down on the foe for the impale.</summary>
+        [TestCase("mizuchi", 2.5f, 3f)]
+        [TestCase("vanguard_yari", 2.1f, 2.5f)]
+        [TestCase("nichirin", 2.1f, 2.5f)]
+        [TestCase("iwakudaki", 1.95f, 2.45f)]
+        [TestCase("yamigama", 1.8f, 2.3f)]
+        public void HisFlight_StaysOnItsArc_AndLandsOnTheDeck(string weapon, float least, float most)
+        {
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Kuroe.Id, sprites: false);
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            float highest = 0f, worst = 0f;
+            bool flew = false;
+            StepUntil(loop, () =>
+            {
+                if (kage.state == FState.Attack && kage.move == def.move && def.Flying(kage.MoveTime) && kage.FinisherFlying)
+                {
+                    flew = true;
+                    var want = FinisherDef.At(def.arc, kage.MoveTime);
+                    worst = Mathf.Max(worst, Mathf.Abs(kage.Pos.y - want.up));
+                }
+                highest = Mathf.Max(highest, kage.Pos.y);
+                return kage.state != FState.Attack && kage.MoveTime > 0f && foe.state == FState.KO;
+            }, "the finisher plays out", 520);
+            Assert.IsTrue(flew, "he flew");
+            Assert.That(highest, Is.InRange(least, most), "the top of his arc");
+            Assert.Less(worst, .12f, "nothing pulls him off his arc");
+            Assert.Less(kage.Pos.y, .06f, "and he lands on the deck");
+            Assert.AreNotEqual(FState.Air, kage.state);
+        }
+
+        [Test]
+        public void TheSpear_PushesTheFoeBack_KnocksItFlat_AndItRisesForTheDive()
+        {
+            var (loop, kage, foe) = Fight("mizuchi", global::Kage.Shiden.Id, sprites: false);
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            float side = Mathf.Sign(foe.Pos.x - kage.Pos.x);
+            StepUntil(loop, () => kage.move == def.move && kage.MoveTime >= def.blows[0] - 1, "the stomp", 40);
+            float before = foe.Pos.x;
+            for (int i = 0; i < Finishers.ShoveFrames + 3; i++) loop.StepHeadless();
+            Assert.AreEqual(.8f, (foe.Pos.x - before) * side, .12f, "the shock shoves it back");
+            Assert.AreEqual(FinisherReaction.Kneel, foe.HeldAs, "onto one knee");
+            StepUntil(loop, () => kage.MoveTime >= def.blows[4] + 2, "the skewer", 220);
+            Assert.AreEqual(FinisherReaction.Down, foe.HeldAs, "flat on its back");
+            Assert.IsTrue(foe.Pinned);
+            StepUntil(loop, () => foe.HeldAs == FinisherReaction.Rise, "it struggles up", 80);
+            Assert.IsTrue(kage.FinisherFlying, "while he is up on the spear");
+            StepUntil(loop, () => foe.state == FState.KO, "the impale", 120);
+        }
+
+        /// <summary>
+        /// The impale: no launch, the spear left driven through the foe into the deck where it stands, and the foe slumped on it; Kage lands
+        /// without it, his own put away, and a new round takes the planted one away.
+        /// </summary>
+        [TestCase("mizuchi")]
+        [TestCase("sentinel_spear")]
+        public void TheSpear_IsLeftPlantedInTheFoe_UntilANewRound(string weapon)
+        {
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Kuroe.Id, sprites: false);
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            Assert.AreEqual(SpriteClips.FinisherSpearImpale, def.id);
+            Assert.IsNull(foe.PlantedWeapon);
+            StepUntil(loop, () => foe.state == FState.KO, "the impale", 400);
+            float at = foe.Pos.x;
+            Assert.IsTrue(foe.Impaled, "pinned on it");
+            Assert.IsTrue(foe.FinisherKO);
+            var prop = foe.PlantedWeapon;
+            Assert.IsNotNull(prop, "the spear is planted");
+            Assert.AreEqual(weapon, prop.WeaponId, "his own weapon");
+            Assert.IsTrue(prop.Root.activeInHierarchy);
+            Assert.Greater(prop.Root.GetComponentsInChildren<MeshRenderer>().Length, 5, "drawn as his rig draws it");
+            Assert.AreEqual(at, prop.Point.x, .01f, "through the foe");
+            Assert.Less(prop.Point.y, .05f, "into the deck");
+            Assert.Greater(prop.Butt.y, 1.6f, "standing up out of it");
+            Assert.That(Mathf.Abs(Vector2.SignedAngle(Vector2.right, prop.Butt - prop.Point)), Is.InRange(95f, 110f).Or.InRange(70f, 85f), "steep");
+            Assert.Greater(Mathf.Sign(prop.Butt.x - prop.Point.x) * Mathf.Sign(kage.Pos.x - at), 0f, "its far end toward his side");
+            Assert.IsTrue(kage.rig.Sheathed, "his hands are empty");
+
+            for (int i = 0; i < 120; i++) loop.StepHeadless();
+            Assert.AreEqual(at, foe.Pos.x, .01f, "not knocked away: it stays on the shaft");
+            Assert.AreEqual(FState.KO, foe.state);
+            Assert.IsNotNull(foe.PlantedWeapon, "the spear stays in it");
+            Assert.AreNotEqual(FState.Attack, kage.state, "he has landed and played it out");
+            Assert.Greater(Mathf.Abs(kage.Pos.x - at), 1.4f, "backflipped clear of it");
+            Assert.IsTrue(kage.WeaponLeft, "it is still in the foe");
+            Assert.IsFalse(kage.rig.SwordVisible, "so it is not in his hands too");
+
+            var root = prop.Root;
+            kage.ResetForRound(-.6f, 1f);
+            foe.ResetForRound(.6f, -1f);
+            Assert.IsNull(foe.PlantedWeapon, "a new round takes it away");
+            Assert.IsFalse(kage.WeaponLeft);
+            Assert.IsTrue(kage.rig.SwordVisible, "his again");
+            Assert.IsFalse(foe.Impaled);
+            Assert.IsFalse(prop.Planted);
+            Assert.IsTrue(root == null || !root.activeSelf, "gone from the scene");
+        }
+
+        /// <summary>
+        /// The owner's rule (2026-12-24): a yari or Mizuchi left in the foe is never in his hand as well, in the finisher or after it, whichever of his
+        /// sets draws him; he has it back in the next round, whoever is stood up first.
+        /// </summary>
+        [TestCase("mizuchi", true)]
+        [TestCase("mizuchi", false)]
+        [TestCase("vanguard_yari", true)]
+        [TestCase("vanguard_yari", false)]
+        [TestCase("nichirin", true)]
+        [TestCase("nichirin", false)]
+        public void AWeaponLeftInTheFoe_IsNeverInHisHandToo(string weapon, bool kageFirst)
+        {
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Kuroe.Id);
+            var armed = kage.Sprites.Set;
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            StepUntil(loop, () => foe.state == FState.KO, "the impale", 420);
+            int bare = 0;
+            for (int i = 0; i < 260; i++)
+            {
+                Assert.IsNotNull(foe.PlantedWeapon, "it stands in the foe");
+                if (kage.Sprites.Set == armed)
+                {
+                    Assert.AreEqual(def.id, kage.Sprites.Clip.id, $"his armed set only for the finisher itself (frame {i})");
+                    Assert.GreaterOrEqual(kage.Sprites.Exposure, kage.Sprites.Clip.strikes[^1] - .01f, "from the blow on, where his hands are drawn empty");
+                }
+                else
+                {
+                    Assert.AreSame(SpriteRoster.Get(SpriteRoster.KageBare), kage.Sprites.Set, "his empty-handed drawings");
+                    bare++;
+                }
+                loop.StepHeadless();
+            }
+            Assert.Greater(bare, 100, "he stands there without it");
+            if (kageFirst) { kage.ResetForRound(-.6f, 1f); foe.ResetForRound(.6f, -1f); }
+            else { foe.ResetForRound(.6f, -1f); kage.ResetForRound(-.6f, 1f); }
+            loop.StepHeadless();
+            Assert.AreSame(armed, kage.Sprites.Set, "in his hands again");
+            Assert.IsNull(foe.Blood);
+        }
+
+        /// <summary>
+        /// The drawings themselves: Mizuchi's blue, the violet of Shiden's yari and the gold of the Yari are on every one just before the last blow, and
+        /// on none from the blow on, when the game stands the weapon in the foe. The gold left then is the fittings of his own katana and belt. One exposure late, and it is there twice through the whole hit-stop.
+        /// </summary>
+        [TestCase("mizuchi", SpriteClips.FinisherSpearImpale)]
+        [TestCase("vanguard_yari", SpriteClips.FinisherYariPillar)]
+        [TestCase("nichirin", SpriteClips.FinisherYariPillar)]
+        public void HisDrawings_HaveNoWeapon_FromTheBlowThatLeavesIt(string weapon, string id)
+        {
+            var clip = SpriteRoster.Get(SpriteRoster.KageWeapons[weapon]).Clips[id];
+            bool gold = weapon == "nichirin";
+            int none = gold ? 500 : 10, some = gold ? 3000 : 300;
+            var sheet = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                sheet.LoadImage(System.IO.File.ReadAllBytes(UnityEditor.AssetDatabase.GetAssetPath(clip.sprites[0].texture)));
+                var all = sheet.GetPixels32();
+                int blow = clip.Slot(clip.strikes[^1]), first = Mathf.Max(0, blow - 9), seen = 0;
+                for (int slot = first; slot < clip.drawings.Length; slot++)
+                {
+                    var r = clip.images[clip.drawings[slot]].rect;
+                    int paint = 0;
+                    for (int y = r[1]; y < r[1] + r[3]; y++)
+                        for (int x = r[0]; x < r[0] + r[2]; x++)
+                        {
+                            var c = all[y * sheet.width + x];
+                            if (c.a > 200 && (gold ? c.r > 200 && c.g > 140 && c.b < 150 : c.b > 120 && c.b > c.r + 40)) paint++;
+                        }
+                    if (slot >= blow) Assert.Less(paint, none, $"{id}, drawing {slot} of {clip.drawings.Length}, {slot - blow} after the blow: the weapon is in the foe");
+                    else if (paint > some) seen++;
+                }
+                Assert.AreEqual(blow - first, seen, "and in his hands on all of those before it");
+            }
+            finally { Object.DestroyImmediate(sheet); }
+        }
+
+        /// <summary>Without it he fights with his fists, and has it back when the foe is gone, or takes up another.</summary>
+        [Test]
+        public void WithoutHisSpear_HeHasHisFists_UntilItIsBack()
+        {
+            var (loop, kage, foe) = Fight("mizuchi", global::Kage.Kuroe.Id);
+            var armed = kage.Sprites.Set;
+            Beat(kage, foe);
+            Assert.AreEqual(FinisherWeapon.Spear, Finishers.WeaponOf(kage));
+            StepUntil(loop, () => foe.state == FState.KO, "the impale", 420);
+            Assert.AreEqual(FinisherWeapon.Bare, Finishers.WeaponOf(kage), "nothing in his hands to finish the next one with");
+            StepUntil(loop, () => kage.state != FState.Attack, "it plays out", 200);
+            Object.DestroyImmediate(foe.gameObject);
+            loop.StepHeadless();
+            Assert.IsFalse(kage.WeaponLeft);
+            Assert.AreSame(armed, kage.Sprites.Set);
+        }
+
+        /// <summary>
+        /// Blood bursts from the foe on the frame the weapon goes through it, thrown away from Kage; the drops come down, the deck keeps the stain while
+        /// the weapon stands there, and nothing of it is left in a new round. Only the finishers that leave the weapon in the foe draw blood.
+        /// </summary>
+        [TestCase("mizuchi", true)]
+        [TestCase("vanguard_yari", true)]
+        [TestCase("nichirin", true)]
+        [TestCase("iwakudaki", false)]
+        [TestCase("yamigama", false)]
+        public void Blood_BurstsFromTheFoe_AsTheWeaponGoesThroughIt(string weapon, bool bleeds)
+        {
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Kuroe.Id);
+            Beat(kage, foe);
+            StepUntil(loop, () => { if (foe.state != FState.KO) Assert.IsNull(foe.Blood, "not before"); return foe.state == FState.KO; }, "the knock-out", 420);
+            if (!bleeds) { Assert.IsNull(foe.Blood); return; }
+            var blood = foe.Blood;
+            Assert.IsNotNull(blood, "on that very frame");
+            Assert.IsTrue(blood.Shown);
+            var shaft = foe.PlantedWeapon;
+            Assert.AreEqual(Mathf.Lerp(shaft.Point.x, shaft.Butt.x, (blood.Wound.y - shaft.Point.y) / (shaft.Butt.y - shaft.Point.y)), blood.Wound.x, .01f, "where the weapon went in");
+            Assert.That(blood.Wound.y, Is.InRange(foe.Pos.y + .7f, foe.Pos.y + 1.25f), "in its body");
+            Assert.Greater(blood.Flying, 30, "a spray of it in the air");
+            Assert.Greater(blood.Throw, .8f, "away from him");
+            StepUntil(loop, () => blood.Splashes > 5, "it comes down", 120);
+            Assert.Greater(blood.Flying, 0, "drop by drop");
+            StepUntil(loop, () => blood.Flying == 0, "the last of them", 300);
+            Assert.IsTrue(blood.Shown, "the stain stays");
+            foe.ResetForRound(.6f, -1f);
+            Assert.IsNull(foe.Blood);
+            Assert.IsFalse(blood.Shown, "gone with the round");
+        }
+
+        [Test]
+        public void TheHammer_FlattensTheFoe_AndLeavesNoProp()
+        {
+            var (loop, kage, foe) = Fight("iwakudaki", global::Kage.Garan.Id, sprites: false);
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            Assert.AreEqual(SpriteClips.FinisherHammerShatter, def.id);
+            StepUntil(loop, () => kage.MoveTime >= def.blows[3] + 2, "the skull-crusher", 200);
+            Assert.AreEqual(FinisherReaction.Kneel, foe.HeldAs, "driven to its knees");
+            StepUntil(loop, () => foe.state == FState.KO, "the meteor", 200);
+            Assert.AreEqual(def.knockOut, def.blows[^1], "on the crash itself");
+            Assert.IsFalse(foe.Impaled);
+            Assert.IsNull(foe.PlantedWeapon);
+            Assert.Less(kage.Pos.y, .2f, "he has come down with it");
+        }
+
+        [Test]
+        public void TheChain_HaulsTheFoeIn_VaultsOverIt_AndLandsBehindIt()
+        {
+            var (loop, kage, foe) = Fight("yamigama", global::Kage.Hisame.Id, sprites: false);
+            kage.ResetForRound(-1.5f, 1f);
+            foe.ResetForRound(.8f, -1f);
+            kage.BeginFight();
+            foe.BeginFight();
+            loop.StepHeadless();
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            float side = Mathf.Sign(foe.Pos.x - kage.Pos.x);
+            StepUntil(loop, () => kage.move == def.move && kage.MoveTime >= def.blows[0] - 1, "the snare", 60);
+            float snared = foe.Pos.x;
+            for (int i = 0; i < Finishers.ShoveFrames + 3; i++) loop.StepHeadless();
+            Assert.AreEqual(-1f, (foe.Pos.x - snared) * side, .15f, "hauled in on the chain");
+            StepUntil(loop, () => kage.MoveTime >= def.blows[^1], "the cut", 300);
+            Assert.AreNotEqual(FState.KO, foe.state, "it stands through the pause");
+            StepUntil(loop, () => foe.state == FState.KO, "it falls", 40);
+            Assert.Less((foe.Pos.x - kage.Pos.x) * side, 0f, "he came down behind it");
+            Assert.AreEqual(side, kage.facing, "his back to it");
+            Assert.IsFalse(foe.Impaled);
+        }
+
+        /// <summary>A finisher cut short in the air still knocks the foe out, with no weapon left in it, and lets him fall.</summary>
+        [Test]
+        public void TheSpear_CutShortInTheAir_StillKnocksTheFoeOut()
+        {
+            var (loop, kage, foe) = Fight("mizuchi", global::Kage.Kuroe.Id, sprites: false);
+            Beat(kage, foe);
+            StepUntil(loop, () => kage.FinisherFlying && kage.Pos.y > 1f, "up the spear", 300);
+            kage.BeginFight();          // out of the move
+            StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 5);
+            Assert.IsTrue(foe.FinisherKO);
+            Assert.IsFalse(foe.Impaled, "the spear never came down");
+            Assert.IsNull(foe.PlantedWeapon);
+            Assert.IsFalse(kage.FinisherFlying, "out of its flight");
+            StepUntil(loop, () => kage.Pos.y < .06f, "he falls to the deck", 120);
+        }
+
+        [Test]
+        public void ANewRound_MidFinisher_LetsTheHeldFoeGo_AndPlantsNothing()
+        {
+            var (loop, kage, foe) = Fight("mizuchi", global::Kage.Garan.Id, sprites: false);
+            Beat(kage, foe);
+            StepUntil(loop, () => kage.FinisherFlying, "the vault", 300);
+            kage.ResetForRound(-.6f, 1f);
+            foe.ResetForRound(.6f, -1f);
+            Assert.IsFalse(foe.Pinned);
+            Assert.IsNull(kage.Finisher);
+            Assert.IsFalse(kage.FinisherFlying);
+            kage.BeginFight();
+            foe.BeginFight();
+            for (int i = 0; i < 60; i++) loop.StepHeadless();
+            Assert.AreNotEqual(FState.KO, foe.state, "a new round, not a knock-out");
+            Assert.IsNull(foe.PlantedWeapon);
+            Assert.Less(kage.Pos.y, .06f);
+        }
+
+        /// <summary>A drawing that puts the blows elsewhere takes the beats and the flight with them, each between the same two blows.</summary>
+        [Test]
+        public void ADrawing_RetimesTheBeats_BetweenTheirBlows()
+        {
+            var time = new Finishers.Retime(new[] { 20, 60 }, 100, new[] { 40, 80 }, 120);
+            Assert.AreEqual(0, time.Frame(0));
+            Assert.AreEqual(20, time.Frame(10));
+            Assert.AreEqual(40, time.Frame(20));
+            Assert.AreEqual(60, time.Frame(40));
+            Assert.AreEqual(80, time.Frame(60));
+            Assert.AreEqual(100, time.Frame(80));
+            Assert.AreEqual(120, time.Frame(100));
+            var same = new Finishers.Retime(new[] { 24, 88 }, 336, new[] { 24, 88 }, 336);
+            foreach (int f in new[] { 0, 7, 24, 50, 88, 200, 336 }) Assert.AreEqual(f, same.Frame(f));
+        }
+
+        /// <summary>
+        /// Drawn: each weapon's set of his draws its finisher with a strike for every blow, 45 times a second, so a sub-boss gets it with
+        /// sprites too and the punches are only the fallback.
+        /// </summary>
+        [TestCase("mizuchi", SpriteClips.FinisherSpearImpale, 6)]
+        [TestCase("vanguard_yari", SpriteClips.FinisherYariPillar, 8)]
+        [TestCase("nichirin", SpriteClips.FinisherYariPillar, 8)]
+        [TestCase("iwakudaki", SpriteClips.FinisherHammerShatter, 5)]
+        [TestCase("yamigama", SpriteClips.FinisherChainExecution, 5)]
+        public void HisWeaponSet_DrawsItsFinisher(string weapon, string id, int strikes)
+        {
+            var set = SpriteRoster.Get(SpriteRoster.KageWeapons[weapon]);
+            Assert.IsNotNull(set, weapon);
+            Assert.IsTrue(set.Clips.TryGetValue(id, out var clip), $"{set.name} draws {id}");
+            Assert.AreEqual(strikes, clip.strikes.Length, id);
+            Assert.IsFalse(clip.loop);
+            Assert.That(clip.frameCount / (float)clip.fps, Is.InRange(4.5f, 6f), id);
+            Assert.GreaterOrEqual(clip.drawings.Length, clip.frameCount * 45 / clip.fps, id + " is drawn 45 times a second");
+            CollectionAssert.IsEmpty(SpriteClips.Problems(set.Library), set.name);
+
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Kuroe.Id);
+            Assert.AreSame(set, kage.Sprites.Set);
+            Beat(kage, foe);
+            Assert.AreEqual(id, kage.Finisher.id, "his set's drawing of it, not the punches");
+            StepUntil(loop, () => kage.move?.id == id, "it starts", 5);
+            loop.StepHeadless();
+            Assert.AreEqual(id, kage.Sprites.Clip.id, "his drawing of it");
+            StepUntil(loop, () => foe.state == FState.KO, "the knock-out", 420);
+            Assert.IsTrue(foe.FinisherKO);
+            loop.StepHeadless();
+            if (kage.WeaponLeft)
+            {
+                Assert.IsTrue(foe.Impaled);
+                Assert.IsTrue(id is SpriteClips.FinisherSpearImpale or SpriteClips.FinisherYariPillar, id);
+                Assert.AreEqual(SpriteClips.Kneel, SpriteClips.Base(foe.Sprites.Clip.id), "slumped on the shaft, not falling");
+            }
+            else Assert.AreEqual(SpriteClips.KnockOutLoser, SpriteClips.Base(foe.Sprites.Clip.id), "it falls with its collapse");
+        }
+
+        /// <summary>
+        /// A sprite foe held by a weapon's finisher is drawn as its blow left it: on a knee, on its back, getting up. The Sentinel's spear has no
+        /// set of Kage's, so he plays it on his skeleton whatever is drawn yet.
+        /// </summary>
+        [Test]
+        public void ASpriteFoe_IsDrawnAsEachBlowLeavesIt()
+        {
+            var (loop, kage, foe) = Fight("sentinel_spear", global::Kage.Garan.Id);
+            Assert.IsNull(kage.Sprites, "that spear is drawn on his rig");
+            Assert.IsNotNull(foe.Sprites);
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            StepUntil(loop, () => kage.move == def.move && kage.MoveTime >= def.blows[0] + 4, "the stomp", 60);
+            Assert.AreEqual(SpriteClips.Kneel, SpriteClips.Base(foe.Sprites.Clip.id), "down on one knee");
+            StepUntil(loop, () => kage.MoveTime >= def.blows[4] + 6, "the skewer", 240);
+            Assert.AreEqual(SpriteClips.Death, SpriteClips.Base(foe.Sprites.Clip.id), "flat on its back");
+            StepUntil(loop, () => foe.HeldAs == FinisherReaction.Rise, "the rise", 80);
+            loop.StepHeadless();
+            Assert.AreEqual(SpriteClips.GetUp, SpriteClips.Base(foe.Sprites.Clip.id), "getting up off its back");
+        }
+
+        /// <summary>A foe on its knee that gets up again while Kage is in the air rises out of its kneel, never by way of lying flat.</summary>
+        [Test]
+        public void ASpriteFoe_OnItsKnee_RisesOutOfItsKneel()
+        {
+            var (loop, kage, foe) = Fight("iwakudaki", global::Kage.Hisame.Id);
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            Assert.AreEqual(SpriteClips.FinisherHammerShatter, def.id);
+            StepUntil(loop, () => foe.HeldAs == FinisherReaction.Rise, "the rise", 300);
+            Assert.AreEqual(FinisherReaction.Kneel, foe.RoseFrom);
+            float before = float.MaxValue;
+            for (int i = 0; i < 30; i++)
+            {
+                loop.StepHeadless();
+                Assert.AreEqual(SpriteClips.Kneel, SpriteClips.Base(foe.Sprites.Clip.id), "back up out of the kneel");
+                Assert.LessOrEqual(foe.Sprites.Exposure, before + 1e-3f, "played backwards");
+                before = foe.Sprites.Exposure;
+            }
+            StepUntil(loop, () => foe.state == FState.KO, "the meteor", 120);
+            loop.StepHeadless();
+            Assert.AreEqual(SpriteClips.KnockOutLoser, SpriteClips.Base(foe.Sprites.Clip.id), "it falls from its feet");
+        }
+
+        /// <summary>
+        /// The Pillar Stance (2026-12-24): the yari goes into the deck before the foe and stays where it went in. His hands are off it from the spring to
+        /// the grip, and only then does it stand there by itself; his fist keeps to the shaft as he whirls round it, he crouches on the end of
+        /// it, and he comes down where he can take hold of it again.
+        /// </summary>
+        [TestCase("nichirin", true)]
+        [TestCase("nichirin", false)]
+        [TestCase("vanguard_yari", true)]
+        [TestCase("vanguard_yari", false)]
+        public void TheYari_StandsInTheDeck_WhileHeFightsFromIt(string weapon, bool sprites)
+        {
+            var (loop, kage, foe) = Fight(weapon, global::Kage.Garan.Id, sprites);
+            Assert.AreEqual(sprites, kage.Sprites != null, "drawn from a set of his own, or on his rig");
+            Beat(kage, foe);
+            var def = kage.Finisher;
+            Assert.AreEqual(SpriteClips.FinisherYariPillar, def.id);
+            var p = def.pillar;
+            Assert.That(new[] { def.blows[0], p.letGo, p.hold, p.grab, p.pull, def.blows[3] }, Is.Ordered, "in, off, up, on again, out");
+            StepUntil(loop, () => kage.move == def.move && kage.MoveTime >= p.stand + 2, "planted", 60);
+            Assert.IsNull(kage.StandingWeapon, "still in his hands");
+            float stood = float.NaN, top = 0f, fist = 0f;
+            int off = 0;
+            for (; kage.MoveTime < p.pull + 4; loop.StepHeadless())
+            {
+                bool gone = kage.MoveTime >= p.letGo && kage.MoveTime < p.grab;
+                Assert.AreEqual(gone, kage.StandingWeapon != null, $"by itself only while his hands are off it (frame {kage.MoveTime:0})");
+                Assert.IsTrue(foe.Pinned);
+                if (!gone) continue;
+                off++;
+                if (float.IsNaN(stood)) stood = kage.StandingWeapon.Point.x;
+                Assert.AreEqual(stood, kage.StandingWeapon.Point.x, 1e-4f, "it does not move");
+                Assert.AreEqual(-90f, kage.StandingWeapon.Angle, .01f, "upright, point down");
+                if (sprites && kage.MoveTime > p.letGo + 4 && kage.MoveTime < p.hold - 1) fist = Mathf.Max(fist, Mathf.Abs(kage.Sprites.Weapon(0f).x - stood));
+                top = Mathf.Max(top, kage.Pos.y);
+            }
+            Assert.Greater(off, 90);
+            Assert.Less(fist, .1f, "his fist on the shaft all the way round");
+            float side = Mathf.Sign(foe.Pos.x - kage.Pos.x);
+            Assert.That((foe.Pos.x - stood) * side, Is.InRange(.4f, 1.6f), "in front of the foe");
+            Assert.That(top, Is.InRange(2.05f, 2.25f), "crouched on the end of it");
+            StepUntil(loop, () => foe.state == FState.KO, "the slam", 200);
+            Assert.IsTrue(foe.Impaled, "driven through it, and left there");
+            Assert.AreEqual(weapon, foe.PlantedWeapon.WeaponId);
+            Assert.AreEqual(-90f, foe.PlantedWeapon.Angle, .01f, "straight down, as he drove it");
+            Assert.AreEqual(foe.Pos.x, foe.PlantedWeapon.Point.x, .25f, "through the foe");
+            Assert.Less(Mathf.Abs(kage.Pos.y), .1f, "down on it");
+            StepUntil(loop, () => kage.state != FState.Attack, "it plays out", 120);
+            Assert.IsNull(kage.StandingWeapon);
+        }
+
+        /// <summary>Cut short up on the yari, the finisher takes it out of the deck with it, and the foe still falls.</summary>
+        [Test]
+        public void ThePillarStance_CutShort_LeavesNoYariBehind()
+        {
+            var (loop, kage, foe) = Fight("vanguard_yari", global::Kage.Kuroe.Id);
+            Beat(kage, foe);
+            StepUntil(loop, () => kage.StandingWeapon != null, "up on it", 90);
+            var stood = kage.StandingWeapon.Root;
+            kage.Stagger(20);
+            StepUntil(loop, () => foe.state == FState.KO, "knocked out all the same", 5);
+            Assert.IsNull(kage.StandingWeapon);
+            Assert.IsTrue(stood == null || !stood.activeSelf, "gone from the scene");
+            (loop, kage, foe) = Fight("vanguard_yari", global::Kage.Kuroe.Id);
+            Beat(kage, foe);
+            StepUntil(loop, () => kage.StandingWeapon != null, "up on it", 90);
+            kage.ResetForRound(-1f, 1f);
+            Assert.IsNull(kage.StandingWeapon, "a new round");
+        }
+    }
+}

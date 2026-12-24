@@ -4,10 +4,15 @@ He waits low, both fists on the haft in front of his hips and the head hanging b
 behind him and over (206 down to about -40) and heaved back the same way. A blow from below or a level one goes round through weapon_yaw, past the camera:
 -26 at 180 degrees is the same line as 206 at none. Straight underneath him the head would cut through the deck.
 """
+from characters.kage_finishers import join, pose, span
 from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand
+from moves_body import laid
 
 CARRY = dict(RightArm=(-88,.9), RightForeArm=(-26,.9))
 DUG_IN = dict(front=26, back=26, reach=.94)
+
+# How the weapon goes over with him and comes to rest (moves_body.py)
+FALLS = laid(207,361,fling=0)
 
 CLIPS = {
     'Idle': dict(source=GREAT+'idle', frames=[1,11,21,31,41,51], blade=[206,207,208,208,208,207], loop=True, fps=10, cancel=0, period=60,
@@ -26,10 +31,9 @@ CLIPS = {
     'HitRecoil': dict(source=GREAT+'impact (3)', frames=[1,5,9,13,16,25,34], blade=[204,198,192,190,194,202,206], cancel=4, settle=True, stance_yaw=50, chest_yaw=43,
                       point=arms(CARRY,[1,.7,.5,.5,.6,.9,1]), stand=DUG_IN),
     'BackStep': approved('BackStep',[205,200,196,194,196,200,204,206],CARRY,moves=['backflip']),
-    'Death': approved('Death',[-24,-26,-26,-20,-14,-10,-2,1,3],arms(CARRY,[1,.5,0,0,0,0,0,0,0]),hands=one_hand(9, back=0),weapon_yaw=[180,172,130,40,4,0,0,0,0]),
-    'Launched': approved('Launched',[200,196,204,225,255,295,332,359.28],hands=one_hand(8, back=0)),
-    'GetUp': approved('GetUp',[3,-2,-12,-16,-6,50,130,194],
-                      dict(RightArm=([-88,-88,-88,-88,-50,-10,-10,-88],[0,0,0,0,.4,.95,.95,.9]), RightForeArm=([-26,-26,-26,-26,20,64,56,-26],[0,0,0,0,.4,.95,.95,.9])),hands=['right']*5+['both']*3),
+    'Death': approved('Death',FALLS['Death'],arms(CARRY,[1,.75,.45,.2]+[0]*16),hands=one_hand(20, back=0)),
+    'Launched': approved('Launched',FALLS['Launched'],hands=one_hand(10, back=0)),
+    'GetUp': approved('GetUp',FALLS['GetUp'],arms(CARRY,[0]*6+[.25,.55,.85,1]),hands=['right']*7+['both']*3),
     'Kunai': approved('Kunai',[206]*5,CARRY,moves=['kunai'],hands=one_hand(5)),
 
     # Crushing Overhead Smash: hauled up behind his back, hung there, then the head goes into the floor.
@@ -83,6 +87,45 @@ CLIPS = {
     'cleaver.airPlunge': dict(source=AXE+'melee run jump attack', kind='slash', frames=[40,46,49,52,55,56,61,70,85,97], strikes=[3], cancel=6,
                               blade=[180,160,140,-28,-50,-50,-48,-30,40,170]),
 }
+
+KICK = AXE+'melee attack kick ver. 1'
+JUMP = AXE+'jump'
+
+
+def finisher(clips):
+    """
+    A sub-boss's knockout with the hammer (FinisherHammerShatter, Finishers.cs): 75 exposures, 5 seconds.
+
+    The knee up and the haft's butt driven into the deck with the stomp (5), the hammer standing upright in his fists, where it turns past the
+    camera unseen; then his own Earth-Scoop Uppercut off the deck (16), Battering Haymaker (27) and Crushing Overhead Smash (38). Down on his
+    heels with the head hanging behind him, up into the sky with his fists over his head and the hammer down his back, and Meteor Sunder's crash
+    (62); the head left in the crater, and lifted onto his shoulder. The game gives the height (ground='body' in the air) and the crater.
+    """
+    return join(
+        # the knee up, and down with the haft upright, its butt in the deck
+        pose(KICK, [11, 14, 16, 17], blade=[206, 170, 130, 104], point=arms(CARRY, [1, .6, .2, 0])),
+        pose(JUMP, [37, 39], blade=[96, 92], bend=dict(Spine=[10, 16])),
+        # turned past the camera while it stands upright, dropped behind him, and the golf swing off the deck
+        span(clips, 'iwakudaki.break', 0, 5, 11, blade=[92, 40, -18, -20, -22, -24, -26, -28, -30, -21, -12]),
+        span(clips, 'iwakudaki.break', 6, 7, 2),
+        # upright over his head again, turned past the camera, and round behind his hip for the home run
+        span(clips, 'iwakudaki.haymaker', 0, 0, 1, blade=90, weapon_yaw=180),
+        span(clips, 'iwakudaki.haymaker', 0, 7, 8),
+        span(clips, 'iwakudaki.haymaker', 8, 9, 2),
+        # hauled up over his back and down on the skull
+        span(clips, 'iwakudaki.smash', 1, 7, 9),
+        span(clips, 'iwakudaki.smash', 8, 9, 2),
+        # down on his heels with the head hanging behind him, off the deck, wound right round behind his back at the top, and the meteor
+        # (dragged back under him, so from here the angles are a turn on the other way)
+        span(clips, 'iwakudaki.meteorSunder', 0, 7, 22, ground=['foot']*8+['body']*13+['foot'],
+             blade=[-156, -154, -152, -150, -152, -156, -160, -164, -170, -180, -190, -185, -170, -155, -140, -130, -128, -130, -160, -200, -240, -368]),
+        # the head left in the crater, then lifted over and hung behind him as he waits, as in his idle; it ends there, so it does not
+        # settle round the other way
+        span(clips, 'iwakudaki.meteorSunder', 8, 12, 12, blade=[-400, -404, -406, -408, -410, -410, -410, -408, -390, -330, -240, -154]),
+        kind='slash', strikes=[5, 16, 27, 38, 62], cancel=74, settle=False)
+
+
+CLIPS['FinisherHammerShatter'] = finisher(CLIPS)
 
 CHARACTER = dict(BASE, id='KageIwakudaki', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.5, out='kage-iwakudaki-render',
                  dest='KageIwakudaki', manifest='kage_iwakudaki_anims.json', dress=('characters.kage_iwakudaki_parts','Iwakudaki'),

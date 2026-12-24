@@ -44,6 +44,28 @@ namespace Kage
         public int oneButtonBlows = 4, oneButtonGap = 75, oneButtonRest = 50;
         public float oneButtonReach = 1.9f;
 
+        // The same for one string over and over: his last few presses in the same order for the nth time, within so many blows and with no longer pause than the gap. Then how far
+        // the answer goes (AIInputSource.SpamStage): blows thrown since he was read before the raised guard parries, and before he is shoved out. Both
+        // come sooner on a harder stage. One is forgotten every spamFade frames he throws nothing. spamRest is the time between two raised guards then, spamAnswer the time he keeps free for his answer, and spamOpening the frames a spammer needs before his next blow is out.
+        public int stringLength = 4, stringTimes = 3, stringMemory = 18, stringGap = 160;
+        public int spamParry = 3, spamShove = 6, spamFade = 75, spamRest = 14, spamAnswer = 45, spamOpening = 3;
+        /// <summary>For a style that picks its moment (<see cref="FoeStyle.PicksItsMoment"/>): how near he begins his string, metres, and how fast he comes in at the least, metres a second.</summary>
+        public float spamNear = 1.15f, spamWalk = 3f;
+        /// <summary>For one that steps aside (<see cref="FoeStyle.StepsAside"/>): it goes when he is this near, metres.</summary>
+        public float spamSlip = 1.6f;
+        /// <summary>While he is read, the least chance that a blow is guarded, and from the parrying stage on that it is parried (by tier), times <see cref="CharacterDef.oneButtonGuard"/>.</summary>
+        public float spamGuard = 0.8f, spamParryElite = 0.4f, spamParrySub = 0.6f, spamParryBoss = 0.7f;
+
+        /// <summary>What a read player's blow weighs on a raised guard, against 1 for anyone else's: hammering at it is no way through it.</summary>
+        public float spamPosture = 0.45f;
+
+        // Making room (AbilityDef.pushAway): how near is too near for a foe with a range of his own (this much inside it) and for the others, the frames Kage
+        // has to have stood there and the blows he has to have thrown in crowdWindow frames, and the frames between two shoves whatever their cooldowns.
+        public float crowdInside = 0.5f, crowdReach = 1.05f;
+        public int crowdFrames = 80, crowdBlows = 5, crowdWindow = 240, shoveRest = 270;
+        /// <summary>Hits in a row a read player lands before the shove comes straight out of the stun; one is enough once he is parried (stage 2).</summary>
+        public int shoveAfterHits = 2;
+
         public bool attackPatterns = true;
         public float patternPosture = 0.8f, cornerWeight = 2f, postureWeight = 2f, guardReadWeight = 1.8f;
         public int trapWait = 4, resetWait = 9, throwWait = 6, overheadTell = 14, patternTimeout = 100;
@@ -168,6 +190,12 @@ namespace Kage
         public float parryCap = 0.55f;
         /// <summary>The chance a profiled foe answers its own parry (after the tier's delay, <see cref="ParryTuning.AnswerDelayFor"/>).</summary>
         public float answerChance = 0.85f;
+
+        /// <summary>The least chance that a player read as repeating himself is parried.</summary>
+        public float SpamParryFor(CombatTier tier) => tier switch
+        {
+            CombatTier.Boss => spamParryBoss, CombatTier.Sub => spamParrySub, _ => spamParryElite,
+        };
 
         /// <summary>The tier's skill at reading and stance parries.</summary>
         public float ParrySkillFor(CombatTier tier) => tier switch
