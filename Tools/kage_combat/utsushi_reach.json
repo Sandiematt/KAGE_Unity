@@ -1,0 +1,75 @@
+{
+ "bodyScale": 1.32,
+ "moves": {
+  "GetUp": {"total": 30, "hits": []},
+  "Roll": {"total": 30, "hits": []},
+  "backflip": {"total": 34, "hits": []},
+  "stolenBlink": {"total": 74, "hits": [
+   {"from": 47, "to": 50, "points": ["Blade"], "point": "Blade", "frame": 47, "reach": 1.63413, "height": 1.18195}]},
+  "stolenBlink.borrowed": {"total": 76, "hits": [
+   {"from": 46, "to": 50, "points": ["BladeN"], "point": "BladeN", "frame": 46, "reach": 1.56742, "height": 1.25952}]},
+  "stolenFang": {"total": 95, "hits": [
+   {"from": 31, "to": 34, "points": ["Blade"], "point": "Blade", "frame": 31, "reach": 1.65349, "height": 1.20922},
+   {"from": 43, "to": 46, "points": ["BladeN"], "point": "BladeN", "frame": 43, "reach": 1.61478, "height": 1.46525},
+   {"from": 65, "to": 69, "points": ["Blade", "BladeN"], "point": "Blade", "frame": 65, "reach": 1.49192, "height": 0.40844}]},
+  "utsushi.backToFront": {"total": 58, "hits": [
+   {"from": 19, "to": 23, "points": ["Blade", "BladeN"], "point": "BladeN", "frame": 19, "reach": 1.475, "height": 1.05282}]},
+  "utsushi.betweenMasks": {"total": 14, "hits": []},
+  "utsushi.borrowedCounter": {"total": 56, "hits": []},
+  "utsushi.borrowedCut": {"total": 14, "hits": []},
+  "utsushi.curtainRise": {"total": 58, "hits": [
+   {"from": 17, "to": 22, "points": ["Blade", "BladeN"], "point": "BladeN", "frame": 17, "reach": 1.41901, "height": 1.40438}]},
+  "utsushi.echoStep": {"total": 26, "hits": []},
+  "utsushi.emptyHeel": {"total": 48, "hits": [
+   {"from": 17, "to": 23, "points": ["FootN", "ShinN", "KneeN"], "point": "FootN", "frame": 21, "reach": 1.45188, "height": 1.30532}]},
+  "utsushi.emptyPalm": {"total": 46, "hits": [
+   {"from": 16, "to": 22, "points": ["Fist"], "point": "Fist", "frame": 20, "reach": 1.1068, "height": 1.2391}]},
+  "utsushi.faceToFace": {"total": 84, "hits": [
+   {"from": 17, "to": 21, "points": ["Head"], "point": "Head", "frame": 19, "reach": 0.85224, "height": 1.758},
+   {"from": 34, "to": 38, "points": ["KneeN"], "point": "KneeN", "frame": 35, "reach": 0.70014, "height": 1.06387},
+   {"from": 55, "to": 59, "points": ["Fist"], "point": "Fist", "frame": 57, "reach": 0.75348, "height": 1.41296}]},
+  "utsushi.faceTurned": {"total": 88, "hits": []},
+  "utsushi.hemCut": {"total": 68, "hits": [
+   {"from": 17, "to": 21, "points": ["Blade", "BladeN"], "point": "Blade", "frame": 17, "reach": 1.49192, "height": 0.40844}]},
+  "utsushi.insideOut": {"total": 84, "hits": [
+   {"from": 17, "to": 21, "points": ["Fist"], "point": "Fist", "frame": 19, "reach": 0.70027, "height": 1.53749},
+   {"from": 34, "to": 38, "points": ["FootN", "ShinN"], "point": "FootN", "frame": 36, "reach": 0.8811, "height": 0.0495},
+   {"from": 54, "to": 58, "points": ["Hilt", "Fist"], "point": "Fist", "frame": 56, "reach": 1.0087, "height": 1.30656}]},
+  "utsushi.maskCut": {"total": 56, "hits": [
+   {"from": 17, "to": 21, "points": ["Blade"], "point": "Blade", "frame": 17, "reach": 1.64754, "height": 1.28503}]},
+  "utsushi.maskFall": {"total": 68, "hits": [
+   {"from": 24, "to": 28, "points": ["Blade", "BladeN"], "point": "Blade", "frame": 24, "reach": 1.57679, "height": 1.12447}]},
+  "utsushi.maskHeel": {"total": 56, "hits": [
+   {"from": 16, "to": 20, "points": ["FootN", "ShinN", "KneeN"], "point": "FootN", "frame": 20, "reach": 1.36024, "height": 1.26473}]},
+  "utsushi.maskThrust": {"total": 58, "hits": [
+   {"from": 18, "to": 22, "points": ["BladeN"], "point": "BladeN", "frame": 18, "reach": 1.716, "height": 1.2078}]},
+  "utsushi.maskWheel": {"total": 76, "hits": [
+   {"from": 17, "to": 20, "points": ["Blade"], "point": "Blade", "frame": 17, "reach": 1.55156, "height": 0.42834},
+   {"from": 36, "to": 40, "points": ["BladeN"], "point": "BladeN", "frame": 36, "reach": 1.61696, "height": 1.16387}]},
+  "utsushi.masquerade": {"total": 72, "hits": []},
+  "utsushi.mirrorCrescent": {"total": 68, "hits": [
+   {"from": 18, "to": 21, "points": ["Blade"], "point": "Blade", "frame": 18, "reach": 1.53464, "height": 1.72399},
+   {"from": 38, "to": 42, "points": ["BladeN"], "point": "BladeN", "frame": 38, "reach": 1.62284, "height": 0.91868}]},
+  "utsushi.mirrorCrescent.borrowed": {"total": 72, "hits": [
+   {"from": 22, "to": 26, "points": ["BladeN"], "point": "BladeN", "frame": 22, "reach": 1.62284, "height": 0.91868},
+   {"from": 42, "to": 46, "points": ["Blade"], "point": "Blade", "frame": 42, "reach": 1.53464, "height": 1.72399}]},
+  "utsushi.mirrorCut": {"total": 46, "hits": [
+   {"from": 17, "to": 21, "points": ["Blade"], "point": "Blade", "frame": 17, "reach": 1.64754, "height": 1.28503}]},
+  "utsushi.mirrorFall": {"total": 62, "hits": [
+   {"from": 24, "to": 28, "points": ["Blade", "BladeN"], "point": "Blade", "frame": 24, "reach": 1.57679, "height": 1.12447}]},
+  "utsushi.mirrorHeel": {"total": 44, "hits": [
+   {"from": 16, "to": 20, "points": ["FootN", "ShinN", "KneeN"], "point": "FootN", "frame": 20, "reach": 1.36024, "height": 1.26473}]},
+  "utsushi.mirrorThrow": {"total": 66, "hits": []},
+  "utsushi.mirrorThrow.whiff": {"total": 66, "hits": []},
+  "utsushi.mirrorThrust": {"total": 52, "hits": [
+   {"from": 18, "to": 22, "points": ["BladeN"], "point": "BladeN", "frame": 18, "reach": 1.716, "height": 1.2078}]},
+  "utsushi.mirrorWheel": {"total": 70, "hits": [
+   {"from": 17, "to": 20, "points": ["Blade"], "point": "Blade", "frame": 17, "reach": 1.55156, "height": 0.42834},
+   {"from": 36, "to": 40, "points": ["BladeN"], "point": "BladeN", "frame": 36, "reach": 1.61696, "height": 1.16387}]},
+  "utsushi.reflectedCut": {"total": 60, "hits": [
+   {"from": 16, "to": 21, "points": ["Blade", "BladeN"], "point": "BladeN", "frame": 16, "reach": 1.56093, "height": 0.99578}]},
+  "utsushi.saidTwice": {"total": 68, "hits": [
+   {"from": 17, "to": 21, "points": ["BladeN"], "point": "BladeN", "frame": 17, "reach": 1.58345, "height": 1.17886}]},
+  "utsushi.unmasked": {"total": 124, "hits": []}
+ }
+}
