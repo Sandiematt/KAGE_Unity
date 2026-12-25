@@ -1,0 +1,78 @@
+{
+ "bodyScale": 1.26,
+ "moves": {
+  "GetUp": {"total": 30, "hits": []},
+  "Roll": {"total": 30, "hits": []},
+  "backflip": {"total": 34, "hits": []},
+  "courierStep": {"total": 77, "hits": [
+   {"from": 34, "to": 53, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 34, "reach": 1.59653, "height": 1.29815}]},
+  "throw": {"total": 46, "hits": []},
+  "throwWhiff": {"total": 30, "hits": []},
+  "tsugumi.backstepToss": {"total": 54, "hits": []},
+  "tsugumi.coldCall": {"total": 85, "hits": [
+   {"from": 18, "to": 21, "points": ["Fist"], "point": "Fist", "frame": 19, "reach": 0.58781, "height": 1.45063},
+   {"from": 35, "to": 39, "points": ["FootN", "ShinN"], "point": "FootN", "frame": 36, "reach": 0.84105, "height": 0.04725},
+   {"from": 54, "to": 58, "points": ["FistF", "Fist"], "point": "FistF", "frame": 55, "reach": 1.04145, "height": 1.21213}]},
+  "tsugumi.dart": {"total": 48, "hits": [
+   {"from": 20, "to": 25, "points": ["Blade", "FistF"], "point": "Blade", "frame": 20, "reach": 1.60134, "height": 1.31627}]},
+  "tsugumi.dashCut": {"total": 52, "hits": [
+   {"from": 22, "to": 29, "points": ["Blade", "FistF"], "point": "Blade", "frame": 22, "reach": 1.59653, "height": 1.29815}]},
+  "tsugumi.deadLetters": {"total": 64, "hits": []},
+  "tsugumi.deadLetters.dive1": {"total": 70, "hits": [
+   {"from": 44, "to": 52, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 50, "reach": 1.1548, "height": 0.19926}]},
+  "tsugumi.deadLetters.dive2": {"total": 70, "hits": [
+   {"from": 44, "to": 52, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 50, "reach": 1.1548, "height": 0.19926}]},
+  "tsugumi.deadLetters.dive3": {"total": 70, "hits": [
+   {"from": 44, "to": 52, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 50, "reach": 1.1548, "height": 0.19926}]},
+  "tsugumi.deadLetters.recall": {"total": 206, "hits": []},
+  "tsugumi.doorstep": {"total": 48, "hits": [
+   {"from": 20, "to": 25, "points": ["FootN", "ShinN"], "point": "FootN", "frame": 20, "reach": 1.0737, "height": 0.09981}]},
+  "tsugumi.express": {"total": 102, "hits": [
+   {"from": 18, "to": 20, "points": ["BladeN", "Fist"], "point": "BladeN", "frame": 18, "reach": 1.3356, "height": 1.0521},
+   {"from": 33, "to": 35, "points": ["Blade", "FistF"], "point": "Blade", "frame": 33, "reach": 1.32171, "height": 1.55234},
+   {"from": 50, "to": 53, "points": ["BladeN", "Fist"], "point": "BladeN", "frame": 53, "reach": 1.31049, "height": 0.40738},
+   {"from": 69, "to": 73, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 72, "reach": 1.47605, "height": 1.2965}]},
+  "tsugumi.falseAddress": {"total": 68, "hits": []},
+  "tsugumi.falseAddress.answer": {"total": 72, "hits": [
+   {"from": 32, "to": 36, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 36, "reach": 1.1548, "height": 0.19926}]},
+  "tsugumi.flyingKnee": {"total": 58, "hits": [
+   {"from": 20, "to": 26, "points": ["KneeN"], "point": "KneeN", "frame": 20, "reach": 0.7328, "height": 1.04259}]},
+  "tsugumi.glassScissor": {"total": 71, "hits": [
+   {"from": 20, "to": 23, "points": ["Blade", "FistF"], "point": "Blade", "frame": 20, "reach": 1.59585, "height": 1.242},
+   {"from": 37, "to": 41, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 37, "reach": 1.58627, "height": 1.22371}]},
+  "tsugumi.lunge": {"total": 69, "hits": [
+   {"from": 26, "to": 39, "points": ["Blade", "FistF"], "point": "Blade", "frame": 26, "reach": 1.68766, "height": 1.2675}]},
+  "tsugumi.overflight": {"total": 85, "hits": [
+   {"from": 25, "to": 29, "points": ["BladeN"], "point": "BladeN", "frame": 29, "reach": 0.27567, "height": 0.37012},
+   {"from": 57, "to": 61, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 57, "reach": 1.55497, "height": 1.27886}]},
+  "tsugumi.returnPost": {"total": 74, "hits": []},
+  "tsugumi.returned": {"total": 52, "hits": [
+   {"from": 17, "to": 23, "points": ["FootN", "ShinN", "KneeN"], "point": "FootN", "frame": 21, "reach": 1.41554, "height": 1.2397}]},
+  "tsugumi.risingKnife": {"total": 48, "hits": [
+   {"from": 18, "to": 24, "points": ["Blade", "FistF"], "point": "Blade", "frame": 18, "reach": 1.21537, "height": 2.07248}]},
+  "tsugumi.risingKnife.sender": {"total": 56, "hits": [
+   {"from": 18, "to": 25, "points": ["KneeN"], "point": "KneeN", "frame": 18, "reach": 0.72091, "height": 1.06993}]},
+  "tsugumi.skim": {"total": 52, "hits": [
+   {"from": 20, "to": 25, "points": ["BladeN", "Fist"], "point": "BladeN", "frame": 25, "reach": 1.41626, "height": 0.41998}]},
+  "tsugumi.slit": {"total": 44, "hits": [
+   {"from": 18, "to": 21, "points": ["Blade", "FistF"], "point": "Blade", "frame": 18, "reach": 1.58207, "height": 1.31786}]},
+  "tsugumi.stoop": {"total": 72, "hits": [
+   {"from": 32, "to": 36, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 36, "reach": 1.1548, "height": 0.19926}]},
+  "tsugumi.stoop.air": {"total": 66, "hits": [
+   {"from": 22, "to": 33, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 22, "reach": 1.02286, "height": 0.54371}]},
+  "tsugumi.talon": {"total": 63, "hits": [
+   {"from": 19, "to": 22, "points": ["BladeN", "Fist"], "point": "BladeN", "frame": 19, "reach": 1.27762, "height": 1.11},
+   {"from": 36, "to": 40, "points": ["Blade", "FistF"], "point": "Blade", "frame": 36, "reach": 1.6221, "height": 1.22714}]},
+  "tsugumi.undelivered": {"total": 68, "hits": []},
+  "tsugumi.undelivered.answer": {"total": 64, "hits": [
+   {"from": 26, "to": 36, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 26, "reach": 1.59653, "height": 1.29815}]},
+  "tsugumi.unsealed": {"total": 118, "hits": []},
+  "tsugumi.waxSeal": {"total": 68, "hits": [
+   {"from": 26, "to": 30, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 26, "reach": 1.44871, "height": 1.03073}]},
+  "tsugumi.waxSeal.air": {"total": 66, "hits": [
+   {"from": 22, "to": 33, "points": ["Blade", "BladeN", "FistF", "Fist"], "point": "Blade", "frame": 22, "reach": 1.44871, "height": 1.03073}]},
+  "tsugumi.wingbeat": {"total": 53, "hits": [
+   {"from": 18, "to": 23, "points": ["FistF", "Fist"], "point": "FistF", "frame": 19, "reach": 1.03854, "height": 1.31599}]},
+  "tsugumiFan": {"total": 78, "hits": []}
+ }
+}

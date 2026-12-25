@@ -1,0 +1,431 @@
+fileFormatVersion: 2
+guid: 3c02c90dc0e36f842ae4ce4b06fb6ca2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Block@sender_00
+      rect:
+        serializedVersion: 2
+        x: 5700
+        y: 12
+        width: 460
+        height: 524
+      alignment: 9
+      pivot: {x: 0.4847826, y: 0.008778626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab0dfd5a9c3d8749b0900354358fb34
+      internalID: -1848517284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_01
+      rect:
+        serializedVersion: 2
+        x: 4384
+        y: 8
+        width: 448
+        height: 528
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.01439394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73f9e8c712b7ae7439a32bd0a6969f3f
+      internalID: -1413329961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_02
+      rect:
+        serializedVersion: 2
+        x: 4836
+        y: 8
+        width: 432
+        height: 528
+      alignment: 9
+      pivot: {x: 0.4976852, y: 0.010606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd251cf2bcd7d594a8b722383f63b82e
+      internalID: 2077094649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_03
+      rect:
+        serializedVersion: 2
+        x: 5272
+        y: 8
+        width: 424
+        height: 528
+      alignment: 9
+      pivot: {x: 0.5023585, y: 0.008712121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1a8ab7e4b36a7f4ba6ee0016d18eda1
+      internalID: 1104453830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_04
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 424
+        height: 532
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18eb40222eb016e438b1f985119d7e5a
+      internalID: -1113046863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_05
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 4
+        width: 444
+        height: 532
+      alignment: 9
+      pivot: {x: 0.4954955, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c85429ef4e56a94b97ff6a5109f08e8
+      internalID: 601678101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_06
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 4
+        width: 464
+        height: 532
+      alignment: 9
+      pivot: {x: 0.4827586, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24e1814624a3d00458dc7d2225431399
+      internalID: -1676824757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_07
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 4
+        width: 480
+        height: 532
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0954e378bd2126843a930658612008fc
+      internalID: -1031242198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_08
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 4
+        width: 492
+        height: 532
+      alignment: 9
+      pivot: {x: 0.4817073, y: 0.012406015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e11c42666cda76a48a336441e2bdac5d
+      internalID: -708384026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_09
+      rect:
+        serializedVersion: 2
+        x: 2328
+        y: 4
+        width: 500
+        height: 532
+      alignment: 9
+      pivot: {x: 0.49, y: 0.008646617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 311fa56c15211454087f0f631b32fefb
+      internalID: 761567271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_10
+      rect:
+        serializedVersion: 2
+        x: 2832
+        y: 4
+        width: 508
+        height: 532
+      alignment: 9
+      pivot: {x: 0.5, y: 0.008646617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0033289e12a89042869be7dc404ab1e
+      internalID: -1974417159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_11
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 4
+        width: 516
+        height: 532
+      alignment: 9
+      pivot: {x: 0.503876, y: 0.008646617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbcb6086fc57daa439ccf195b19d77c6
+      internalID: 19896178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Block@sender_12
+      rect:
+        serializedVersion: 2
+        x: 3864
+        y: 4
+        width: 516
+        height: 532
+      alignment: 9
+      pivot: {x: 0.50581396, y: 0.008646617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2820066d092bc7040b9725130b555a79
+      internalID: -1073624262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3694c648b79f3cf469b00d0bedb8c97f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Block@sender_00: -1848517284
+      Block@sender_01: -1413329961
+      Block@sender_02: 2077094649
+      Block@sender_03: 1104453830
+      Block@sender_04: -1113046863
+      Block@sender_05: 601678101
+      Block@sender_06: -1676824757
+      Block@sender_07: -1031242198
+      Block@sender_08: -708384026
+      Block@sender_09: 761567271
+      Block@sender_10: -1974417159
+      Block@sender_11: 19896178
+      Block@sender_12: -1073624262
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
