@@ -116,6 +116,10 @@ namespace Kage
         // His hair in the Idle: .39 m above his eyes, .46 behind them and .12 ahead. The chest and both shoulder guards end .55 below.
         static readonly Crop KageBust = new() { Down = .55f, Up = .39f, Back = .46f, Ahead = .24f, LeastUp = .36f, LeastBack = .42f, Margin = .03f, Sharp = true };
 
+        // His eyes in the first drawing of the Idle of the two sets that have his hair in their sheets (SpriteRoster.WithHair) and so no such point, in cell
+        // coordinates. The edges of the drawing tell nothing: the weapon stands higher than his head.
+        static readonly float[] EyesWithTachi = { .5395f, .6305f }, EyesWithYari = { .5193f, .6352f };
+
         const float LightAt = 1.4f;                 // seconds into the light of a Legendary armour that are shown
         // The middle of the halo (ArmorAura's middle of his head) from his eyes, and how far from them the picture may go for what he wears on it, metres.
         const float HaloBehindEyes = .05f, HaloOverEyes = .02f, MostUp = .85f, MostBack = .7f, MostAhead = .5f;
@@ -217,9 +221,8 @@ namespace Kage
         /// </summary>
         static Vector2 Frame(Fighter f, float face, Crop crop, float aspect, out float half)
         {
-            var body = f.Sprites.Body;
             if (!f.Sprites.Point(SpritePoint.Eyes, out var eyes, out _))
-                eyes = new Vector2(face > 0f ? body.bounds.max.x - .69f : body.bounds.min.x + .69f, body.bounds.max.y - .39f);      // a set without the point has his hair in its sheets
+                eyes = SpriteFighterView.Anchor(f.Sprites.Clip, f.Sprites.Set.Library.id == "KageYari" ? EyesWithYari : EyesWithTachi, f.Sprites.Stands, f.Sprites.Facing, f.Sprites.Scale);
             string worn = Hairstyles.Resolve(f.Character?.hairstyle);
             float up = crop.Up, back = crop.Back, ahead = crop.Ahead, fire = Hairstyles.HelmetTier(worn) == "legendary" ? Flames : 0f;
             void Hold(float x, float y)
