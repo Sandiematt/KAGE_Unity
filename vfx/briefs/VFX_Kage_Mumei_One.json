@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Mumei_One",
+  "role": "Accent at the dry end of the finisher's last brush stroke, with the common katana",
+  "style": "Flat sumi ink with hard edges, no light",
+  "dominant_shape": "A short flat spray of ink drops thrown to the right along the stroke",
+  "palette": {
+    "core": [
+      185,
+      189,
+      199
+    ],
+    "body": [
+      23,
+      21,
+      32
+    ],
+    "dark": [
+      14,
+      13,
+      19
+    ],
+    "matter": [
+      66,
+      64,
+      80
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 8,
+      "name": "lift",
+      "expect": "The drops leave the end of the stroke, close together and fast"
+    },
+    {
+      "frame": 18,
+      "name": "hang",
+      "expect": "They have spread along the way of the stroke and hardly move forward any more"
+    },
+    {
+      "frame": 34,
+      "name": "exit",
+      "expect": "A few last drops fall and are gone"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Long drops",
+      "role": "the body of the spray",
+      "primitive": "debris T_Shard01, alpha blend",
+      "exit": "gone by f39"
+    },
+    {
+      "name": "1:Fine drops",
+      "role": "finer ink above and below it",
+      "primitive": "debris T_Shard01, alpha blend",
+      "exit": "gone by f36"
+    },
+    {
+      "name": "2:Steel",
+      "role": "the one light value",
+      "primitive": "debris T_Shard01, alpha blend",
+      "exit": "gone by f33"
+    }
+  ],
+  "acceptance": [
+    "The spray goes one way, along the stroke",
+    "Clear by f42"
+  ],
+  "avoid": [
+    "Any glow, flash or star",
+    "Any colour",
+    "A round splash"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Nichirin_Daybreak",
+  "role": "accent in Daybreak's pillar of light",
+  "style": "Ceremonial gold light, fine and even, over flat inked shapes",
+  "dominant_shape": "A thin upright shaft with embers climbing it",
+  "palette": {
+    "core": [
+      255,
+      247,
+      202
+    ],
+    "body": [
+      255,
+      172,
+      25
+    ],
+    "dark": [
+      25,
+      14,
+      11
+    ],
+    "matter": [
+      196,
+      82,
+      12
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "split",
+      "expect": "Fine gold jets up out of the crack"
+    },
+    {
+      "frame": 12,
+      "name": "pillar",
+      "expect": "A thin shaft of lit dust stands, embers climb round it"
+    },
+    {
+      "frame": 32,
+      "name": "after",
+      "expect": "Embers go out above, nothing is left at the foot"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Light at the foot",
+      "role": "backing light",
+      "primitive": "glow",
+      "exit": "Gone by frame 22"
+    },
+    {
+      "name": "1:Shaft of dust in light",
+      "role": "body",
+      "primitive": "column",
+      "exit": "Gone by frame 23"
+    },
+    {
+      "name": "2:Up out of the crack",
+      "role": "contact",
+      "primitive": "radial_sparks",
+      "exit": "Gone by frame 23"
+    },
+    {
+      "name": "3:Embers climb the pillar",
+      "role": "residue",
+      "primitive": "motes",
+      "exit": "Gone by frame 58"
+    }
+  ],
+  "acceptance": [
+    "The shaft is no wider than a hand",
+    "Everything moves upward"
+  ],
+  "avoid": [
+    "A wide beam",
+    "Smoke",
+    "Light on the stage behind"
+  ]
+}

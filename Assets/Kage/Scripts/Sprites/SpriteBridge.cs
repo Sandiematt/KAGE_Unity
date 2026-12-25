@@ -7,7 +7,7 @@ namespace Kage
     /// Draws a <see cref="Fighter"/> from a sprite set in place of his rig's parts (ADR-0015). It only reads: his state picks the clip and
     /// his move's own frames pick the drawing. Hits, hurt circles, the push body, parry contact and clashes stay on the hidden skeleton.
     /// </summary>
-    public sealed class SpriteBridge
+    public sealed partial class SpriteBridge
     {
         /// <summary>Clips a set may have for the states an ordinary clip has to stand in for.</summary>
         public const string Launched = "Launched", GetUp = "GetUp", Kneel = "Kneel";
@@ -71,11 +71,16 @@ namespace Kage
             _view.body = picture.GetComponent<SpriteRenderer>();
             _view.body.sharedMaterial = MeshKit.Alpha;
             _fall = new SpriteFall(f);
+            MakeDresser();
             _lastX = f.transform.position.x;
             Draw(0f);
         }
 
-        internal void Remove() => MeshKit.DestroySafe(_view.gameObject);
+        internal void Remove()
+        {
+            LegendaryHelmetFire.Dress(_f, Body, null);      // while its objects still stand
+            MeshKit.DestroySafe(_view.gameObject);
+        }
 
         /// <summary>
         /// Draws him from another set of his from this moment on, where he is in it: Kage as his sword breaks, or as he takes one up.
@@ -135,8 +140,10 @@ namespace Kage
             _view.Show(_clip, Exposure, _feet + rig.PaintOffset, Facing);
 
             var (colour, flash, alpha) = rig.Tint;
-            Body.enabled = alpha > 0f;
             Body.sortingOrder = rig.baseOrder;
+            bool dressed = Dress(dt, alpha);
+            Body.enabled = alpha > 0f && !dressed;
+            _dresser?.Show(dressed, colour, flash, alpha);
             _block.SetVector(MeshKit.PropColor, new Vector4(1f, 1f, 1f, alpha));
             _block.SetColor(MeshKit.PropFlashColor, colour);
             _block.SetFloat(MeshKit.PropFlash, flash);
@@ -347,8 +354,12 @@ namespace Kage
             }
         }
 
-        /// <summary>A new round finds him with his guard down.</summary>
-        internal void DropGuard() => _guard = 0f;
+        /// <summary>A new round finds him with his guard down, and what hangs on him at rest.</summary>
+        internal void DropGuard()
+        {
+            _guard = 0f;
+            _snap = true;
+        }
 
         SpriteClip Death => Set.Clips[SpriteClips.Death];
 
@@ -358,6 +369,7 @@ namespace Kage
             if ((_f.Pinned || _f.Impaled) && Held() is { Item1: not null } held) return held;
             switch (_f.state)
             {
+                case FState.Ultimate when _f.ArtPicture(Set) is { } art: return art;        // a Legendary weapon's rage art shows its own
                 case FState.Attack when _f.move != null: return Move(_f.move, moved);
                 case FState.Idle or FState.Crouch or FState.Walk when _guard > 0f && !_f.InGuardStance: return Guard(_guard);     // coming down
                 case FState.Walk or FState.Run or FState.Skid when !Kage: return Steps(Set.Clips[_runs > 0f ? SpriteClips.Run : SpriteClips.Walk], moved);

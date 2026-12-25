@@ -1,10 +1,12 @@
 """Iwakudaki, the war hammer, in Kage's hands. The shape is the game's own (CleaverVisual.Hammer), 50 mm to its metre."""
+from math import atan2, cos, degrees, hypot, radians, sin
 from mathutils import Vector as V
 from characters.kage_heavy_parts import HeavyCostume
 from costume import X, Y, Z
-from parts import Solid
+from parts import Solid, radial
 
 HEAD, FACE, WIDE, WAIST = 42, 8.7, 7.4, 4.2       # mm: the head's middle along the haft, its half height, and its half widths
+CROWN, DEEP = 49.5, 3      # mm: the point of its crown along the haft, and how far the head goes into the deck where it is nailed to it
 MASS = 1.28      # how much bigger than the game's part the head is drawn, about the crown: it has to look like the heaviest thing he owns
 
 
@@ -61,3 +63,32 @@ class Iwakudaki(HeavyCostume):
     METAL = dict(haft=(86,66,46), wrap=(48,34,24), gilt=(201,164,92), copper=(171,103,58), brass=(235,200,131),
                  ridge=(142,126,122), basalt=(94,89,99), obsidian=(56,51,61), shade=(40,36,44), molten=(255,181,31), hot=(255,241,191))
     UNLIT = ('molten','hot')
+
+    def take(self, frame):
+        """fast 1 nails the head to the deck, an exposure at a time: its crown stays crown mm ahead of his hips and its lowest edge DEEP mm in the deck, and the haft
+        turns and runs through his hands as they move. Between 0 and 1 the hammer comes from where the clip has it."""
+        self.run, held = None, self.held[0]
+        nailed = super().at_exposure('fast',0,frame) if held.at=='hand' and held.solid else 0
+        if nailed>0:
+            hand, turned = self.grip('Right'), cos(radians(held.yaw))<0
+            ahead, up = hand.y-self.position('Hips').y+super().at_exposure('crown',0,frame), -DEEP-hand.z
+            for _ in range(6):          # upright its point is the lowest of it, aslant the rim of the lower face
+                aim = degrees(atan2(up,ahead))
+                up = FACE*MASS*abs(cos(radians(aim)))-DEEP-hand.z
+            aim = 180-aim if turned else aim
+            aim += 360*round((held.aim-aim)/360)
+            slide = super().at_exposure('slide',0,frame)
+            if nailed<1:
+                self.way(held,slide)        # tipped up to lie on the deck first, or on its way there it would dip through it
+            held.aim += (aim-held.aim)*nailed
+            self.run = slide+(max(-22,min(14,hypot(ahead,up)-CROWN))-slide)*nailed
+        super().take(frame)
+
+    def at_exposure(self, name, default, frame):
+        return self.run if name=='slide' and getattr(self,'run',None) is not None else super().at_exposure(name,default,frame)
+
+    def way(self, held, slide=0):
+        """In the air (air=1) the hammer may point below the deck line of its strip: the plunge head down, and the head he vaults over. So may a nailed one."""
+        if self.aloft() or getattr(self,'run',None) is not None:
+            return radial(-radians(held.yaw))*cos(radians(held.aim))+Z*sin(radians(held.aim))
+        return super().way(held,slide)

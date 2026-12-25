@@ -196,9 +196,10 @@ namespace Kage
             if (state is not FState.Attack and not FState.Hitstun) _parryCtrl.ActivateDefender(this);     // locked steel on steel through the hit-stop, then back to the guard
             Vector2 at = LastParryContact;
             Vector2 dir = sol.valid && sol.clashNormalWorld.sqrMagnitude > 0.5f ? sol.clashNormalWorld : new Vector2(facing, 0f);
+            _fxParried = !wood && isPlayer && Fx is { } own && own.TryParry(at, dir, LastParryPerfect);     // his weapon's own clash (Fighter.Weapon.cs)
             if (PresentsCombat)
             {
-                if (LegendaryArmed) LegendaryParry(at, dir);
+                if (LegendaryArmed) LegendaryParry(at, dir, _fxParried);
                 rig.HitShake(-dir, 0.017f, 0.11f);
                 attacker.rig?.HitShake(dir, 0.021f, 0.11f);
             }
@@ -471,7 +472,8 @@ namespace Kage
 
         /// <summary>
         /// Kage's parry, the metallic clash: the ink's gold flare and sparks with a katana (<see cref="KageInk"/>), else crossed steel streaks, a
-        /// white star and a ring, and gold sparks flying back at the attacker with a white spray off his own blade. With either, a gold flash with
+        /// white star and a ring, and gold sparks flying back at the attacker with a white spray off his own blade; or his weapon's own clash, which it
+        /// has drawn by now (<see cref="WeaponFx.Parry"/>). With any of them, a gold flash with
         /// an impact punch (the frame the camera jolts and the colours split), a "PARRY" call-out and a ringing clang over the chime.
         /// </summary>
         static void PlayParry(Vector2 pos, in CueArgs a)
@@ -484,7 +486,8 @@ namespace Kage
                 GameFeel.Kick(toward, 0.12f);
                 GameFeel.ImpactFrame(new Color(0.12f, 0.065f, 0.025f, 0.82f), 2f / 60f);
             }
-            if (a.owner?.Ink is KageInk ink && SpriteRoster.KatanaInHand(a.owner)) ink.Parry(pos);
+            if (a.owner != null && a.owner._fxParried) { }
+            else if (a.owner?.Ink is KageInk ink && SpriteRoster.KatanaInHand(a.owner)) ink.Parry(pos);
             else ParryBurst(pos, toward, perfect);
             GameFeel.Flash(t.flashTint, t.flashSeconds + (perfect ? 3f / 60f : 0f));
             GameFeel.Punch(t.impactPunch + (perfect ? 0.075f : 0f));

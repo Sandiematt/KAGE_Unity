@@ -1,10 +1,12 @@
+using Kage.CombatLab;
 using UnityEngine;
 
 namespace Kage
 {
     /// <summary>
     /// The equipped weapon (ADR-0006): its family (move set, grip, blade, drawing), its level's combat
-    /// multipliers, and the attack playback rate they give with the character's move rate.
+    /// multipliers, and the attack playback rate they give with the character's move rate. Below them, Kage's own: the effects of the weapon in
+    /// his hands (<see cref="WeaponFx"/>).
     /// </summary>
     public partial class Fighter
     {
@@ -184,6 +186,7 @@ namespace Kage
             bool chosen = weaponId != null;              // a weapon picked for this fighter, not its family's reference by default
             weaponId ??= fam.referenceWeapon;
 
+            DropFx();                                    // what the old weapon has in the air goes with it
             if (state == FState.Attack) SetState(FState.Idle);
             TakeWeaponBack();                            // the one he left in a foe is no longer the one he fights with
             if (Family != null && Family != fam) Family.visual?.Detach(rig);
@@ -217,6 +220,7 @@ namespace Kage
             }
             if (SwordBroken) rig.SetSwordVisible(false);
             RefreshSprites();
+            _ = Fx;                                      // takes up the new one's effects, where a fight is shown
         }
 
         /// <summary>
@@ -285,6 +289,346 @@ namespace Kage
                     p.MarkDirty();
                 }
             }
+        }
+
+        // =====================================================================================
+        //  THE WEAPON'S OWN EFFECTS (WeaponFx): Kage's, while a fight is presented. Nothing here changes the fight
+        // =====================================================================================
+        const string EmptyHandsFx = "fists";
+
+        WeaponFx _fx;
+        string _fxOf;                       // the weapon they were asked for; null: not yet
+        MoveDef _fxMove;                    // the move they have been told of, and the state entry it began in
+        int _fxEntry, _fxLast;              // and the last frame of its last hit window, -1 without one
+        ulong _fxOpen;                      // its hit windows that are live, a bit each
+        SwingFx[] _fxSwings;                // each as it was on its last live frame
+        bool _fxDone;                       // it ended as it was meant to, short of its last frame: on landing
+        MoveDef _fxStrokeOf;                // the move OwnsStroke was last asked for, and the answer
+        bool _fxStroke;
+        bool _fxShown, _fxParried;          // the weapon has drawn the contact being resolved; the last parry
+        int _fxQuakeEntry, _fxQuakeTick = -1;
+        bool _fxQuake;
+
+        /// <summary>
+        /// The effects of the weapon in Kage's hands: "fists" while they are empty, the weapon is broken, or it stands in the foe he finished with it (from
+        /// when he is drawn without it). Null for everyone else, for a weapon that has none of its own, and while nobody is shown the fight.
+        /// </summary>
+        public WeaponFx Fx
+        {
+            get
+            {
+                if (CharacterId != KageCharacter.Id || Vfx.I == null || !PresentsCombat) return null;
+                string of = !HasBlade || SwordBroken || WeaponLeftShown ? EmptyHandsFx : WeaponId;
+                if (of != _fxOf)
+                {
+                    DropFx();
+                    _fxOf = of;
+                    _fx = WeaponFx.For(this, of);
+                    _fx?.TryEquip();
+                }
+                return _fx;
+            }
+        }
+
+        /// <summary>He lets go of the weapon's effects: another weapon, a new round, or he is gone. Asked for again (<see cref="Fx"/>), they start afresh.</summary>
+        internal void DropFx()
+        {
+            if (_fx != null && Vfx.I != null)       // with the stage gone, what they made goes with it
+            {
+                EndFxMove(null);
+                _fx.TryUnequip();
+            }
+            _fx = null;
+            _fxOf = null;
+            _fxMove = null;
+            _fxStrokeOf = null;
+            _fxOpen = 0;
+        }
+
+        /// <summary>After his picture is drawn: <paramref name="dt"/> is his own time since the last one, <paramref name="real"/> the real time.</summary>
+        internal void DrawFx(float dt, float real)
+        {
+            if (Fx is not { } fx) return;
+            WatchFxMove();                          // a knock-out ends his frames before StyleTick sees it
+            fx.TryTick(dt, real, _fxMove != null);
+        }
+
+        /// <summary>Each of his frames, after his state has moved on (<see cref="StyleTick"/>).</summary>
+        void FxStep()
+        {
+            if (Fx != null) WatchFxMove();
+        }
+
+        /// <summary>A foot comes down in his run, with its thud (<see cref="UpdateGait"/>).</summary>
+        void FxFootfall()
+        {
+            if (state == FState.Run && Fx is { } fx) fx.TryStep(DrawnFoot(), Style?.heavyStep == true ? 0.45f : 0.3f);
+        }
+
+        /// <summary>The drawn foot that is down, on the deck; ahead of his hips where the drawing does not say.</summary>
+        Vector2 DrawnFoot()
+        {
+            if (Sprites == null) return new Vector2(Pos.x + facing * 0.2f, Pos.y);
+            bool right = Sprites.Point(SpritePoint.FootR, out var r, out _), left = Sprites.Point(SpritePoint.FootL, out var l, out _);
+            if (!right && !left) return new Vector2(Sprites.X + facing * 0.2f, Pos.y);
+            return new Vector2(!left || (right && r.y <= l.y) ? r.x : l.x, Pos.y);
+        }
+
+        // ---- a move of his ----
+        void BeginFxMove(MoveDef m)
+        {
+            if (Fx is not { } fx) return;
+            _fxMove = m;
+            _fxEntry = _stateEntries;
+            _fxOpen = 0;
+            _fxDone = false;
+            _fxLast = -1;
+            foreach (var w in m.hits) _fxLast = Mathf.Max(_fxLast, w.to);
+            if (_fxSwings == null || _fxSwings.Length < m.hits.Count) _fxSwings = new SwingFx[Mathf.Max(8, m.hits.Count)];
+            fx.TryMoveStart(m);
+        }
+
+        /// <summary>He is no longer in the move they were told of: struck, turned aside, thrown, or away in a dash.</summary>
+        void WatchFxMove()
+        {
+            if (_fxMove != null && !(state == FState.Attack && move == _fxMove && _stateEntries == _fxEntry)) EndFxMove(null);
+        }
+
+        /// <summary>
+        /// The move is over for his weapon's effects. It was cut when he was struck or turned aside out of it, or left it, for <paramref name="next"/> or a
+        /// dash, with blows of it still to come.
+        /// </summary>
+        void EndFxMove(MoveDef next)
+        {
+            var m = _fxMove;
+            _fxMove = null;
+            _fxStrokeOf = null;
+            if (m == null || _fx == null || Vfx.I == null) return;
+            for (int i = 0; _fxOpen != 0 && i < m.hits.Count; i++) CloseSwing(m, i);
+            bool struck = state is FState.Hitstun or FState.Launched or FState.Down or FState.Thrown or FState.KO;
+            bool played = moveFrame > _fxLast || (next != null && (next == m.onContact || next == m.then));
+            _fx.TryMoveEnd(m, !(_fxDone || moveFrame >= m.total - 1 || (played && !struck)));
+        }
+
+        /// <summary>
+        /// Each frame of a move, with the rig posed on it: the hit windows just over end their swing, those just live begin one, and each live one goes on.
+        /// </summary>
+        void FxSwings(MoveDef m)
+        {
+            if (_fxMove != m || Fx is not { } fx || _fxMove == null) return;
+            int count = Mathf.Min(m.hits.Count, 64);
+            for (int i = 0; _fxOpen != 0 && i < count; i++)
+                if (!Touches(m.hits[i].from, m.hits[i].to)) CloseSwing(m, i);
+            for (int i = 0; i < count; i++)
+            {
+                var w = m.hits[i];
+                // a quick move may pass over the window's first frame, and a short window whole: Touches counts every frame passed
+                if (!Touches(w.from, w.to)) continue;
+                bool begins = (_fxOpen & 1UL << i) == 0;
+                _fxSwings[i] = DrawnSwing(m, w, i, begins ? Vector2.zero : _fxSwings[i].dir);
+                if (begins)
+                {
+                    _fxOpen |= 1UL << i;
+                    fx.TrySwing(_fxSwings[i]);
+                }
+                fx.TrySwingFrame(_fxSwings[i]);
+            }
+        }
+
+        void CloseSwing(MoveDef m, int i)
+        {
+            if ((_fxOpen & 1UL << i) == 0) return;
+            _fxOpen &= ~(1UL << i);
+            bool landed = false;
+            foreach (var (w, _) in _hitLog) if (w == m.hits[i]) { landed = true; break; }
+            _fx.TrySwingEnd(_fxSwings[i], landed);
+        }
+
+        // ---- where the drawing has the blow ----
+        /// <summary>The picture that shows a move at the frame the fight has reached, where it will stand. It may not be drawn yet.</summary>
+        readonly struct Drawing
+        {
+            readonly SpriteClip _clip;
+            readonly int _slot;
+            readonly Vector2 _feet;
+            readonly float _facing, _scale;
+            public readonly SpriteDrawing image;
+
+            public Drawing(SpriteClip clip, float exposure, Vector2 feet, float facing, float scale)
+            {
+                (_clip, _slot, _feet, _facing, _scale) = (clip, clip.Slot(exposure), feet, facing, scale);
+                image = clip.images[clip.drawings[_slot]];
+            }
+
+            public Vector2 At(float[] uv) => SpriteFighterView.Anchor(_clip, uv, _feet, _facing, _scale);
+            public Vector2 At(Vector2 uv) => At(image.pivot) + new Vector2(_facing * (uv.x - image.pivot[0]) * _clip.cellWidth, (uv.y - image.pivot[1]) * _clip.cellHeight)
+                * (_scale / _clip.sprites[0].pixelsPerUnit);
+
+            // Of the cell's height, 3.26 m: what counts as a movement of the blade and not its settling.
+            const float Moves = .06f, Turns = .04f;
+
+            /// <summary>
+            /// The way the striking part came into this picture: a blade its last step, a fist or a boot its whole way out, as it is there a picture or two
+            /// before it lands. Zero when it hardly moved.
+            /// </summary>
+            public Vector2 Into(bool off, bool limb)
+            {
+                Vector2 way = default;
+                for (int back = 1; back <= 9 && way.sqrMagnitude < (limb ? .2f * .2f : Moves * Moves); back++)
+                {
+                    var d = Step(back, off, limb);
+                    if (d.sqrMagnitude > way.sqrMagnitude) way = d;
+                }
+                return way.sqrMagnitude > Moves * Moves ? way.normalized : Vector2.zero;
+            }
+
+            /// <summary>A blade's way turns with its arc. Once the cut is out the arm only settles, often backwards: then it stays as it <paramref name="was"/>.</summary>
+            public Vector2 Onward(bool off, Vector2 was)
+            {
+                var d = Step(1, off, false);
+                return d.sqrMagnitude > Turns * Turns && Vector2.Dot(d.normalized, was) > -.2f ? d.normalized : was;
+            }
+
+            Vector2 Step(int back, bool off, bool limb)
+            {
+                float[] a = Part(_slot - back, off, limb), b = Part(_slot, off, limb);
+                return a is { Length: >= 2 } && b is { Length: >= 2 }
+                    ? new Vector2((b[0] - a[0]) * _facing * _clip.cellWidth / _clip.cellHeight, b[1] - a[1]) : Vector2.zero;
+            }
+
+            float[] Part(int slot, bool off, bool limb)
+            {
+                var at = _clip.images[_clip.drawings[Mathf.Clamp(slot, 0, _clip.drawings.Length - 1)]];
+                return limb ? at.contact : off ? at.Off_Tip : at.Blade_Tip;
+            }
+        }
+
+        Drawing DrawnBlow(MoveDef m, HitWindow w)
+        {
+            var (clip, exposure) = Sprites.Shows(m);
+            float slide = Sprites.Slide;
+            if (w != null && clip.Live((int)exposure))
+            {
+                // the step the picture is about to take towards the hit point (SpriteBridge.Slip)
+                float gap = Sprites.Gap(m, w, clip, (int)exposure);
+                if (clip.strikes.Length < m.hits.Count) foreach (var other in m.hits) gap = Mathf.Max(gap, Sprites.Gap(m, other, clip, (int)exposure));
+                slide = Mathf.Clamp(gap, 0f, SpriteBridge.MaxSlide);
+            }
+            // the picture is drawn somewhere between here and where this step takes him
+            Vector2 stands = Pos + rb.linearVelocity * (Time.fixedDeltaTime * .5f);
+            return new Drawing(clip, exposure, stands + new Vector2(slide * rig.facing, 0f), rig.facing, Sprites.Scale);
+        }
+
+        static bool SamePlace(float[] a, float[] b) =>
+            a is { Length: >= 2 } && b is { Length: >= 2 } && Mathf.Abs(a[0] - b[0]) + Mathf.Abs(a[1] - b[1]) < 1e-4f;
+
+        /// <summary>A swing as this frame's picture has it. <paramref name="was"/> is the way it went a frame ago, zero as it begins.</summary>
+        SwingFx DrawnSwing(MoveDef m, HitWindow w, int index, Vector2 was)
+        {
+            Vector2 grip, tip, dir;
+            var part = w.points is { Length: > 0 } ? w.points[0] : HitPoint.Blade;
+            if (Sprites == null)
+            {
+                StrikeSegment(part, w, out grip, out tip);
+                dir = StrikeTravelFromPose(part, w, tip);
+            }
+            else
+            {
+                var shown = DrawnBlow(m, w);
+                var image = shown.image;
+                bool off = SamePlace(image.contact, image.Off_Tip), limb = !off && !w.sword && !SamePlace(image.contact, image.Blade_Tip);
+                if (limb)
+                {
+                    tip = shown.At(image.contact);
+                    if (JointAbove(image, out var joint)) grip = shown.At(joint);
+                    else
+                    {
+                        // a set without his joints: as long as his limb is, the way it points on the skeleton
+                        StrikeSegment(part, w, out var a, out var b);
+                        grip = tip - (b - a);
+                    }
+                }
+                else
+                {
+                    grip = shown.At(off ? image.Off_Hilt : image.Blade_Hilt);
+                    tip = shown.At(off ? image.Off_Tip : image.Blade_Tip);
+                }
+                dir = was == Vector2.zero ? shown.Into(off, limb) : limb ? was : shown.Onward(off, was);
+            }
+            if (dir.sqrMagnitude < 1e-8f) dir = ImpactDirection(new HitInfo { w = w, strikeVector = w.strikeVector }, facing);
+            return new SwingFx(m, w, index, grip, tip, dir.normalized, facing);
+        }
+
+        static readonly (SpritePoint end, SpritePoint joint)[] Limbs =
+        {
+            (SpritePoint.HandR, SpritePoint.ElbowR), (SpritePoint.HandL, SpritePoint.ElbowL), (SpritePoint.FootR, SpritePoint.KneeR), (SpritePoint.FootL, SpritePoint.KneeL),
+            (SpritePoint.KneeR, SpritePoint.Hips), (SpritePoint.KneeL, SpritePoint.Hips),
+        };
+
+        /// <summary>The joint above the hand, boot or knee that is at the picture's contact, in cell coordinates. False for a set without those points.</summary>
+        static bool JointAbove(SpriteDrawing image, out Vector2 joint)
+        {
+            joint = default;
+            float near = float.MaxValue;
+            Vector2 contact = new(image.contact[0], image.contact[1]);
+            foreach (var (end, above) in Limbs)
+            {
+                if (!image.Point(end, out var at, out _) || !image.Point(above, out var root, out _)) continue;
+                float d = (at - contact).sqrMagnitude;
+                if (d < near) (near, joint) = (d, root);
+            }
+            return near < float.MaxValue;
+        }
+
+        // ---- the shared effects his weapon may draw in its own way. True: it has ----
+        /// <summary>His weapon draws this move's strokes itself (<see cref="WeaponFx.OwnStroke"/>).</summary>
+        internal bool OwnsStroke(MoveDef m)
+        {
+            if (m == null || Fx is not { } fx) return false;
+            if (_fxStrokeOf != m) (_fxStrokeOf, _fxStroke) = (m, fx.TryOwnStroke(m));
+            return _fxStroke;
+        }
+
+        /// <summary>His weapon draws his footfalls and landings itself (<see cref="WeaponFx.OwnSteps"/>).</summary>
+        internal bool OwnsSteps => Fx is { } fx && fx.TryOwnSteps();
+
+        /// <summary>His weapon draws this frame of the dash itself (<see cref="WeaponFx.Dash"/>).</summary>
+        bool OwnsDash(int frame) => Fx is { } fx && fx.TryDash(frame, facing * _dashDir, Grounded);
+
+        bool OwnsTrait(string trait, Vector2 at, Vector2 dir, float amount) => Fx is { } fx && fx.TryTrait(trait, at, dir, amount);
+
+        bool OwnsMoveFx(FxKind kind, MoveDef m, int frame, Vector2 at) => Fx is { } fx && fx.TryMoveFx(kind, m, frame, at);
+
+        /// <summary>A blow of the move he is in landed or met a guard: not a kunai, a wave or a throw.</summary>
+        bool OwnsContact(in HitInfo info, bool guarded, Vector2 at, bool counter)
+        {
+            if (Fx is not { } fx || state != FState.Attack || move == null || move.isThrow || info.origin != HitOrigin.Melee || !move.hits.Contains(info.w)) return false;
+            Vector2 dir = ImpactDirection(info, facing);
+            return guarded ? fx.TryGuarded(info, at, dir) : fx.TryHit(info, at, dir, info.w.heavy || info.w.launch || info.crit || counter);
+        }
+
+        /// <summary>
+        /// His weapon or his fist meets the deck at <paramref name="at"/>. One landing may bring a shock ring, the hammer's own cue and the tremor on one
+        /// frame: the weapon is asked once, with the tremor's radius where there is one, and the answer holds for all of them.
+        /// </summary>
+        internal bool OwnsQuake(Vector2 at, float radius)
+        {
+            if (Fx is not { } fx) return false;
+            if (_fxQuakeEntry == _stateEntries && _fxQuakeTick == _moveTicks) return _fxQuake;
+            (_fxQuakeEntry, _fxQuakeTick) = (_stateEntries, _moveTicks);
+            if (state == FState.Attack && move != null)
+            {
+                if (Style is { HasQuake: true })
+                    foreach (var q in Style.quakes)
+                        if (q.moveId == move.id && Passed(q.frame)) { radius = Style.quakeRadius; at.x = Pos.x + facing * q.ahead; }
+                if (Sprites != null && move.hits.Count > 0)
+                {
+                    var shown = DrawnBlow(move, null);
+                    var blow = shown.At(shown.image.contact);
+                    if (blow.y < Pos.y + .7f) at.x = blow.x;        // it is down there in the picture
+                }
+            }
+            return _fxQuake = fx.TryTrait("quake", new Vector2(at.x, 0f), Vector2.up, radius);
         }
     }
 }

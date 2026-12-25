@@ -56,7 +56,7 @@ namespace Kage
             public bool right;
             public RectTransform root;
             public Vector2 basePos;
-            public Text name, sub, hpValue, rageIcon, kunai;
+            public Text name, sub, hpValue, rageIcon, rageReady, kunai;
             public HudBar chip, fill, posture;
             public Image postureTrack;
             public RawImage portrait;
@@ -65,9 +65,10 @@ namespace Kage
             public DiamondGraphic diamond;
             public GameObject sparCrest;
             public bool spar;
-            public Texture2D kagePortrait;
-            public RectTransform kunaiRoot;
+            public RectTransform rageBar, ready, kunaiRoot;
             public HudBar rageFill;
+            public ShapeGraphic readyPill;
+            public RadialGlow readyGlow;
             public GameObject rageRow;
             public string shownName, shownSub;
             public HudPortrait cam;
@@ -162,7 +163,6 @@ namespace Kage
             var p = new JsPanel
             {
                 right = right, root = root, basePos = root.anchoredPosition,
-                kagePortrait = right ? null : Ui.Tex("kage_hud_portrait"),
             };
             float medalX = right ? PanelW - Medal : 0f, bodyX = right ? 0f : Medal + MedalGap;
 
@@ -249,20 +249,35 @@ namespace Kage
             return b;
         }
 
+        const float RageBarX = 28f, RageBarW = 251f, ReadyW = 104f;
+
         void BuildRageRow(Transform body, JsPanel p)
         {
             float y = 54.4f;
             var row = Ui.Node(body, "RageRow", 0, y, BodyW * 0.82f, 18.4f);
             p.rageRow = row.gameObject;
             p.rageIcon = Lbl(row, "怒", UiFont.Kanji, 18, Gold, 0f, -1f, 19.2f, 20f, TextAnchor.MiddleCenter, 0f, false);
-            float barX = 19.2f + 8.8f, barW = 251f, barH = 8.8f, barY = (18.4f - barH) / 2f;
+            const float barX = RageBarX, barW = RageBarW;
+            float barH = 8.8f, barY = (18.4f - barH) / 2f;
             var bar = Ui.Node(row, "RageBar", barX, barY, barW, barH);
+            p.rageBar = bar;
             Ui.Shape(bar, 0, 0, barW, barH, Slant(barW, barH, 6.4f, true, 0f), A(Gold, 0.35f), null, null, false, "Frame");
             Ui.Shape(bar, 0, 0, barW, barH, Slant(barW, barH, 6.4f, true, 1f), Hex("#140a08"), null, null, false, "Ink");
             p.rageFill = MakeBar(bar, barW, barH, Slant(barW, barH, 6.4f, true, 1f), false);
             p.rageFill.SetColors(Hex("#e8b45a"), Hex("#e8b45a"));
             // five segments: 2 px black dividers at every fifth
             for (int i = 1; i <= 4; i++) Ui.Box(bar, barW * i * 0.2f - 1f, 0f, 2f, barH, A(Color.black, 0.75f), "Seg");
+            // RAGE READY: a slanted gold slip at the bar's end, which gives way to it
+            var pill = Ui.Node(row, "Ready", 0, 0, ReadyW, 18.4f);
+            pill.pivot = new Vector2(0.5f, 0.5f);
+            p.ready = pill;
+            p.readyGlow = Ui.Glow(pill, ReadyW * 0.5f, 9.2f, 22f, Color.clear, 1.9f);
+            p.readyGlow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            p.readyGlow.rectTransform.anchoredPosition = new Vector2(ReadyW * 0.5f, -9.2f);
+            p.readyGlow.rectTransform.localScale = new Vector3(2.8f, 0.9f, 1f);
+            p.readyPill = Ui.Shape(pill, 0, 0, ReadyW, 18.4f, Slant(ReadyW, 18.4f, 4.8f, true, 0f), Hex("#f3d48f"), Hex("#ffeec8"), null, true, "Pill");
+            p.rageReady = Lbl(pill, "RAGE READY", UiFont.Teko, 15, Hex("#1a0907"), -1.5f, 1.2f, ReadyW, 18.4f, TextAnchor.MiddleCenter, 2.3f, false);
+            pill.gameObject.SetActive(false);
             // kunai: icon and count at the row's right end
             var k = Ui.Node(row, "Kunai", BodyW * 0.82f - 28f, 0, 28f, 18.4f);
             p.kunaiRoot = k;
@@ -283,6 +298,8 @@ namespace Kage
                 p.portraitTicks = 0;
                 p.portrait.color = Color.clear;
             }
+            // Kage put on other armour, hair, a helmet or a weapon: the picture is taken again, and the old one stays until then.
+            if (p.portraitDone && f != null && p.cam != null && p.cam.Stale(f)) { p.portraitDone = false; p.portraitTicks = 3; }
             if (f == null || p.portraitDone) return;
 
             // The painted profiles are independent of the current attack, facing and gear.
@@ -290,7 +307,6 @@ namespace Kage
             {
                 YoungKage.Id => Ui.Tex("young_kage_hud_portrait"),
                 YoungRem.Id => Ui.Tex("young_rem_hud_portrait"),
-                KageCharacter.Id => p.kagePortrait,
                 _ => null
             };
             if (painted != null)
@@ -395,8 +411,21 @@ namespace Kage
 
             if (p.right) return;
             if (p.spar) { ApplyTimingDots(p, v); return; }
-            // rage
+            // rage: a full bar with a Legendary weapon in hand makes room for RAGE READY and beats
+            float beat = v.RageReady ? Mathf.PingPong(Time.unscaledTime * 1.4f, 1f) : 0f, barW = v.RageReady ? RageBarW - ReadyW - 8.8f : RageBarW;
+            p.rageBar.localScale = new Vector3(barW / RageBarW, 1f, 1f);
             p.rageFill.SetFill(v.RageFill);
+            p.rageFill.SetColors(v.RageReady ? Color.Lerp(Hex("#e8b45a"), Hex("#ffe39b"), 0.35f + 0.4f * beat) : Hex("#e8b45a"), Hex("#e8b45a"));
+            p.rageIcon.color = Color.Lerp(Gold, Hex("#ffe6a8"), beat);
+            if (p.ready.gameObject.activeSelf != v.RageReady) p.ready.gameObject.SetActive(v.RageReady);
+            if (v.RageReady)
+            {
+                p.ready.anchoredPosition = new Vector2(RageBarX + barW + 8.8f + ReadyW / 2f, -9.2f);
+                float pop = 1f + 0.5f * v.RageReadyPop * v.RageReadyPop;
+                p.ready.localScale = new Vector3(pop, pop, 1f);
+                p.readyGlow.color = A(Hex("#ffd98f"), 0.22f + 0.24f * beat + 0.4f * v.RageReadyPop);
+                p.readyPill.color = Color.Lerp(Hex("#f0e4cc"), Color.white, beat);
+            }
             if (p.kunaiRoot.gameObject.activeSelf != v.KunaiShown) p.kunaiRoot.gameObject.SetActive(v.KunaiShown);
             if (v.KunaiShown) { string ks = v.Kunai.ToString(); if (p.kunai.text != ks) p.kunai.text = ks; }
             ApplyTimingDots(p, v);
@@ -745,8 +774,20 @@ namespace Kage
             {
                 // A single hit can cross several thresholds. Retire the previous phase's banner too.
                 if (_boss.EntersPetalRain(e.Index)) _bannerT = _bannerDur;
-                else Banner("PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant(), Hex("#FFD08A"), 1.6f);
+                else
+                {
+                    _phaseBanner = "PHASE " + FightHudModel.Roman(e.Index + 1) + "  ·  " + (e.Name ?? "").ToUpperInvariant();
+                    if (_lFighter == null || _lFighter.Art == null) ShowPhaseBanner();      // else it waits until the rage art is over, as the phase does
+                }
             }
+        }
+
+        string _phaseBanner;
+
+        void ShowPhaseBanner()
+        {
+            if (_phaseBanner != null) Banner(_phaseBanner, Hex("#FFD08A"), 1.6f);
+            _phaseBanner = null;
         }
 
         HudLayout CurrentLayout => _boss != null ? HudLayout.Boss : (_stretch != null || _format == FightFormat.Stretch) ? HudLayout.Stretch : HudLayout.Duel;
@@ -766,6 +807,7 @@ namespace Kage
                 Road = HudReader.Road(_stretch),
             };
             if (f.HasFoe) f.Foe = HudReader.Fighter(r, _foeName);
+            _model.RageArtInHand = l != null && l.HasRageArt;
             if (f.Layout == HudLayout.Stretch) { HudReader.MiniBars(_stretch, _miniBars); f.MiniBars = _miniBars; }
             f.Speaker = _model.FightLine.Visible ? HudReader.FightLineAnchor(_lineSpeaker) : default;
             return f;

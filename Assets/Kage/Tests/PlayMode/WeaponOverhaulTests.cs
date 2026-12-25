@@ -88,7 +88,8 @@ namespace Kage.Tests
                     f.Run(1);
                     var cur = f.Kage.rig.current;
                     float hipLean = Mathf.Abs(KMath.Wrap(cur.a[(int)B.Hips]));
-                    if (hipLean > 35f) issues.Add($"{weapon}/{m.id} f{f.Kage.moveFrame}: hip lean {hipLean:0.0} deg");
+                    // the Tether Wheel turns him over once
+                    if (hipLean > 35f && m.id != YamigamaMoves.TetherId) issues.Add($"{weapon}/{m.id} f{f.Kage.moveFrame}: hip lean {hipLean:0.0} deg");
 
                     for (int b = 0; b < (int)B.COUNT; b++)
                     {

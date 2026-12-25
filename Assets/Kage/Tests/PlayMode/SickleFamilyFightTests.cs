@@ -147,7 +147,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void The_plain_special_is_not_part_of_the_set_yet_and_does_nothing()
+        public void The_plain_special_does_nothing_without_the_hook_mark_on_a_foe()
         {
             var f = Alone();
             f.Run(10);
@@ -227,6 +227,8 @@ namespace Kage.Tests
             f.KageInput.Add(1, fwd: 1, dash: true).Add(5, fwd: 1).Add(1, buttons: "S");
             f.Run(20);
             if (Started(f).Contains(set.dashHook.id)) reachable.Add(set.dashHook);
+            f.Kage.StartMove(set.lash);         // as it begins it links on to the Tether Wheel
+            f.Run(2);
             var queue = new Queue<MoveDef>(reachable);
             while (queue.Count > 0)
             {
@@ -236,8 +238,8 @@ namespace Kage.Tests
                 if (at.counterAnswer != null && reachable.Add(at.counterAnswer)) queue.Enqueue(at.counterAnswer);      // a stance's answer
             }
             var body = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwWhiff };
-            // the ground hook needs a downed foe and the throw a close one that can be thrown
-            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.groundHook, set.throwGrab, set.cyclone }).ToList();      // the Cyclone is the legacy AI's Back + S
+            // the ground hook needs a downed foe, the throw a close one that can be thrown and the Shadow Reap one that carries the hook mark
+            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.groundHook, set.throwGrab, ((YamigamaMoves)set).shadowReap, set.cyclone }).ToList();      // the Cyclone is the legacy AI's Back + S
             CollectionAssert.IsEmpty(missing.Select(m => m.id));
         }
 

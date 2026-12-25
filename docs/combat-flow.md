@@ -183,6 +183,25 @@ family's set that has them in it, so a foe of the family has neither the moves n
 - **Mixing pays.** No link leads back into its own move, the strongest end of each string is on another button than its first blow, and a foe that reads one button or one
   string still reads these (`AIInputSource.Defence.cs` knows the links from the move data). A miss leaves him open for longer the more the blow does.
 
+## 2c-3. What the two Legendary weapons add (2026-12-25)
+
+Code: `Combat/Styles/YamigamaMoves.cs`, `Combat/Styles/HammerMoves.Arts.cs`, `Combat/RageArts/`. Frames, damage and drawings: [legendary-arts.md](legendary-arts.md).
+
+| Press | With | Move |
+| --- | --- | --- |
+| Up + Weapon in the air | Yamigama | **Reaper's Lasso** (`chain.lasso`): the weight whirled overhead, then thrown down over the foe |
+| Punch after the Iron Whip Lash | Yamigama | **Tether Wheel** (`chain.tether`): he hauls himself in along the chain and comes down on the cut |
+| Special while the foe carries his hook mark, 15 Rage | Yamigama | **Shadow Reap** (`chain.shadowReap`): through his shadow to the far side of the foe |
+| Weapon, held | Iwakudaki | **Tremor Drag** (`iwakudaki.tremorDrag`): up to three hauls, each stronger than the last, then the swing. A tap is still the smash |
+| Forward + Weapon out of a run or a forward dash | Iwakudaki | **Meteor Vault** (`iwakudaki.meteorVault`): over the planted hammer and down with it |
+| Weapon again after a landed Rising Anvil | Iwakudaki | **Piledriver** (`iwakudaki.piledriver`): up after the foe, and down on top of it |
+| Special + Down, full Rage, on the ground, with a foe | both | the weapon's rage art: **Reaper's Requiem** or **Earthsplitter** |
+
+- **They are the player's alone.** Kasane, the Order's chainthrower and the foes with a hammer keep the moves they had.
+- **A move that his sheets don't have stays out**, and the press does what it always did. Both sets have all their clips. A rage art would play without its clip too, in clips he has.
+- **The bosses read a rage art.** A sub-boss or a boss turns it aside unless it is reeling, thrown up, on the floor or in the middle of an attack. Then the Rage is gone and Kage reels for 48 frames (`rageArtCounter.json`). A small gold mark over the boss shows when it is open.
+- With every other weapon Special + Down stays the kunai.
+
 ## 2d. Profiled attack patterns (ADR-0014)
 
 `attackPatterns` in `Resources/Tuning/ai.json` is on. Turn it off before building the fight for the old shared table,
@@ -345,8 +364,8 @@ The switches below are independent unless noted. Times count live simulation fra
 - **Defence and meter.** `neutralRiposte` reserves Iai Counter for neutral Weapon. `riposteCost` sets its Rage cost
   (zero restores free ripostes). `shortShadowStep` ends protection before the first hit frame.
   `hitOnlyDashCancel` restricts the recovery dash in `flow.json` to clean hits.
-  A full bar changes no button: plain Special is the weapon's Special and Down + Special a kunai (the rage arts and
-  `rageRequiresDown` were removed, SAN-172).
+  A full bar changes one button, and only with a Legendary weapon: Down + Special is then its rage art (2c-3).
+  Otherwise plain Special is the weapon's Special and Down + Special a kunai. `rageRequiresDown` was removed (SAN-172).
 - **Combo limits.** With `comboLimits`, count hits on each victim until recovery, including relaunches and knockdown.
   Each prior hit removes `damageStep` of base damage down to `damageFloor`, and `stunStep` frames of hitstun
   down to `stunFloor`. The launcher counts toward `juggleCap`. At the cap, further hits and bounces wait for

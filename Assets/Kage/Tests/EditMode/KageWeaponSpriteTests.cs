@@ -116,20 +116,24 @@ namespace Kage.Tests
             CollectionAssert.IsEmpty(wrong, string.Join("\n", report));
         }
 
-        /// <summary>Kicks, throws and rolls are his own set's sprites, so nothing is in memory twice, and none of his weapon's blows is a katana's.</summary>
+        /// <summary>
+        /// Kicks, throws and rolls are his own set's sprites, so nothing is in memory twice, and none of his weapon's blows is a katana's. The two weapons drawn
+        /// with his old hair on show them as they were before his own sheets went bald (SpriteLent).
+        /// </summary>
         [TestCaseSource(nameof(Weapons))]
         public void WhatItBorrows_IsHisOwn_AndShowsNoDrawnKatana(string weapon)
         {
             var set = Set(weapon);
             var his = SpriteRoster.Get(KageCharacter.Id);
+            bool haired = SpriteRoster.WithHair.Contains(set.Library.id);
             string folder = "/" + string.Concat(SpriteRoster.KageWeapons[weapon].Split('_').Select(w => char.ToUpperInvariant(w[0]) + w[1..])) + "/";
             float added = 0f;
             foreach (var clip in set.Clips.Values)
             {
                 string path = AssetDatabase.GetAssetPath(clip.sprites[0].texture);
                 if (path.Contains(folder)) { added += (float)clip.sprites[0].texture.width * clip.sprites[0].texture.height / (1 << 20); continue; }
-                StringAssert.Contains("/KageCombat/", path, clip.id);
-                CollectionAssert.AreEqual(his.Clips[clip.id].sprites, clip.sprites, clip.id + ": his very sprites");
+                StringAssert.Contains(haired ? "/KageLent/" : "/KageCombat/", path, clip.id);
+                if (!haired) CollectionAssert.AreEqual(his.Clips[clip.id].sprites, clip.sprites, clip.id + ": his very sprites");
                 Assert.AreEqual("sheathed", clip.weapon, clip.id + " would put his katana in his hand");
             }
             Debug.Log($"[Weapon memory] {weapon}: {added:F1} MB of its own as BC7");

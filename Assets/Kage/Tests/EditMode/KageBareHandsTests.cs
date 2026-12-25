@@ -139,7 +139,7 @@ namespace Kage.Tests
             Assert.AreSame(Bare, kage.Sprites.Set);
             Assert.IsNull(kage.Ink, "bare hands never leave katana strokes");
             Assert.IsTrue(kage.rig.Renderers.All(r => r.forceRenderingOff), "the rig is hidden");
-            Assert.IsTrue(kage.Sprites.Body.enabled && kage.Sprites.Body.sprite != null);
+            Assert.IsTrue((kage.Sprites.Dressed || kage.Sprites.Body.enabled) && kage.Sprites.Body.sprite != null, "in his gear or without");
         }
 
         [Test]

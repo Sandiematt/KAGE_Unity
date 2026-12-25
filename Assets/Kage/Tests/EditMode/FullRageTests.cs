@@ -8,9 +8,9 @@ using UnityEngine.UI;
 namespace Kage.Tests
 {
     /// <summary>
-    /// A full Rage bar without rage arts (SAN-172): Special + Down is a kunai at any Rage, plain Special is the weapon's own move, the bar breaks
-    /// a lotus bind, and the HUD only shows it full. Headless fights on a manual clock. The legendary weapons' own colours and effects, which the
-    /// arts used too, are still theirs.
+    /// A full Rage bar with a weapon that has no rage art: Special + Down is a kunai at any Rage, plain Special is the weapon's own move, the bar breaks
+    /// a lotus bind, and the HUD only shows it full. The two Legendary weapons have an art (docs/legendary-arts.md), which takes the kunai's place at a full
+    /// bar and not below it. Headless fights on a manual clock. Their own colours and stones, which the arts use too, are here as well.
     /// </summary>
     public class FullRageTests
     {
@@ -63,10 +63,11 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------- Special + Down
 
-        [TestCase("mumei"), TestCase("kagetsu"), TestCase("yamigama"), TestCase("iwakudaki"), TestCase("fists")]
-        public void Special_and_Down_throws_a_kunai_and_keeps_the_Rage(string weapon)
+        [TestCase("mumei", 100f), TestCase("kagetsu", 100f), TestCase("yamigama", 99f), TestCase("iwakudaki", 99f), TestCase("fists", 100f)]
+        public void Special_and_Down_throws_a_kunai_and_keeps_the_Rage(string weapon, float rage)
         {
             Fight(weapon);
+            _kage.meter = rage;
             int before = _kage.KunaiCount;
             _keys.Add(1, dy: -1, buttons: "X").Add(120);
             Step();
@@ -75,22 +76,23 @@ namespace Kage.Tests
             for (int i = 0; i < 12 && !flew; i++) { Step(); flew = _ctx.Projectiles.Any(p => p.Def == Fighter.KunaiProjectile && p.Owner == _kage); }
             Assert.IsTrue(flew, "the knife left his hand");
             Assert.AreEqual(before - 1, _kage.KunaiCount);
-            Assert.AreEqual(100f, _kage.meter, "no Rage is spent");
+            Assert.AreEqual(rage, _kage.meter, "no Rage is spent");
             Step(40);
             CollectionAssert.AreEqual(new[] { "kunai" }, KageMoves, "and nothing follows it");
         }
 
-        [TestCase("kagetsu"), TestCase("yamigama"), TestCase("fists")]
-        public void Special_and_Down_with_no_kunai_left_does_nothing_and_keeps_the_Rage(string weapon)
+        [TestCase("kagetsu", 100f), TestCase("yamigama", 99f), TestCase("fists", 100f)]
+        public void Special_and_Down_with_no_kunai_left_does_nothing_and_keeps_the_Rage(string weapon, float rage)
         {
             Fight(weapon);
+            _kage.meter = rage;
             _kage.SetKunaiCount(0);
             _keys.Add(1, dy: -1, buttons: "X").Add(120);
             Step(30);
             Assert.IsEmpty(KageMoves);
             Assert.IsEmpty(_ctx.Projectiles);
             Assert.IsFalse(_kage.Busy);
-            Assert.AreEqual(100f, _kage.meter);
+            Assert.AreEqual(rage, _kage.meter);
         }
 
         // ---------------------------------------------------------------- plain Special
@@ -107,7 +109,9 @@ namespace Kage.Tests
             Assert.AreEqual(_kage.KunaiMax, _kage.KunaiCount);
         }
 
-        /// <summary>These families have no Special of their own: at a full bar the press is as empty as it is below one.</summary>
+        /// <summary>
+        /// These families have no Special of their own: at a full bar the press is as empty as it is below one. Yamigama's needs its hook mark on the foe.
+        /// </summary>
         [TestCase("tsubame"), TestCase("onikiri"), TestCase("mizuchi"), TestCase("nichirin"), TestCase("yamigama"), TestCase("iwakudaki"), TestCase("raiko_no_tachi")]
         public void Plain_Special_does_nothing_with_a_family_that_has_none(string weapon)
         {
@@ -195,7 +199,7 @@ namespace Kage.Tests
             Assert.AreEqual(CombatCalloutKind.Countered, model.Callouts.LatestKind);
         }
 
-        // ---------------------------------------------------------------- what the legendary weapons shared with the arts
+        // ---------------------------------------------------------------- what the legendary weapons share with their arts
 
         [Test]
         public void The_legendary_weapons_and_the_Yari_keep_their_colours()
@@ -224,13 +228,12 @@ namespace Kage.Tests
             try
             {
                 v.BasaltFracture(Vector2.up, Vector2.right, 1f, 5, 0.32f);
-                var group = go.transform.Find("BasaltFracture");
-                Assert.IsNotNull(group);
-                Assert.AreEqual(5, group.childCount);
+                var stones = go.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Basalt").ToArray();
+                Assert.AreEqual(5, stones.Length);
                 var rock = Resources.Load<Mesh>("Kage/IwakudakiBasalt");
                 Assert.IsNotNull(rock);
-                Assert.AreSame(rock, group.GetChild(0).GetComponent<MeshFilter>().sharedMesh);
-                Assert.AreEqual("Kage/IwakudakiStone", group.GetChild(0).GetComponent<MeshRenderer>().sharedMaterial.shader.name);
+                Assert.AreSame(rock, stones[0].GetComponent<MeshFilter>().sharedMesh);
+                StringAssert.EndsWith("IwakudakiStone", stones[0].sharedMaterials[^1].shader.name, "the stone, over its ink");
             }
             finally { Vfx.I = previous; }
         }

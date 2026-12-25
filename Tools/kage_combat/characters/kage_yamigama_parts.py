@@ -9,8 +9,16 @@ Clip fields read here, beside those of kage_weapons_parts.py (numbers ease betwe
   taut    0 to 1: how tight the length between the two hands is drawn
   whip    1 while the weight is what strikes. The blade points of the manifest are then the fist and the weight
   air     True: the weapon may point below the deck line of the strip. One value, or one per exposure
+and for his own arts (kage_yamigama_arts.py), read only in a clip that has ring:
+  ring    the tilt of the circle the weight goes round in, degrees. 90 is the picture plane, about 15 a lasso's flat ring over his head: swing 0 is ahead
+          in it, 90 away from the camera, 180 behind, 270 toward the camera
+  orbit   0: that circle lies about his left fist. 1: about his trunk, so the chain goes round him, behind him and before him
+  wind    how many turns of chain lie round him
+  pin     1: the weight stands at wx, wz, metres ahead of his feet and up, whatever his fist does: in the deck, or in the foe
+  nod     degrees the drawn head is bowed, on top of its own. Below 0 the chin goes up
+  tumble  True for a clip in which he goes over: past about 60 degrees his head goes with his body
 """
-from math import cos, pi, radians, sin
+from math import atan2, cos, pi, radians, sin
 from mathutils import Matrix, Vector as V
 from characters.kage_weapons_parts import KageWeaponCostume
 from characters.order_chainthrower_parts import bezier, walk
@@ -20,9 +28,10 @@ import bpy
 
 BUTT = V((-9.2,0,0))        # the ring at the end of the handle, mm from the grip
 PITCH, LONG, WIDE, WIRE = 2.75, 4.2, 2.7, .62       # a link: spacing, length, width, wire radius
-LINKS = 72
+LINKS = 170      # as many as the chain needs when it lies round him
 HANG, NODES = 19, 5                                 # the loose end under his fist, mm, and its joints
 LOOP = 40                                           # mm of chain between the fists
+METRE = 49.24                                       # mm to the game's metre
 
 
 def reaper_sickle():
@@ -109,9 +118,57 @@ class Yamigama(KageWeaponCostume):
         q = Matrix.Rotation(-pi/2-radians(held.yaw),3,'Z')@Matrix.Rotation(-radians(held.aim),3,'Y')
         return q@Matrix.Rotation(pi,3,'X') if self.flip else q
 
+    # ---- his head
+    def bow_head(self, frame):
+        """The drawn head's own bow, and its turn with a body that goes over."""
+        more = radians(self.at_exposure('nod',0,frame))
+        if self.clip.get('tumble'):
+            up = self.position('Neck')-self.position('Hips')
+            lean = atan2(-up.y,up.z)
+            w = max(0,min(1,(abs(lean)-radians(50))/radians(35)))
+            own = self.head@Z
+            more += (((lean-atan2(-own.y,own.z))+pi)%(2*pi)-pi)*w*w*(3-2*w)
+        if more:
+            self.head = Matrix.Rotation(more,3,'X')@self.head
+
     # ---- the chain
+    def whirled(self, left, cast, a, bow, frame):
+        """The chain from his left fist to the weight in a clip with ring: about the fist or about his trunk, or pinned to a place."""
+        read = lambda name, default: self.at_exposure(name,default,frame)
+        tilt, orbit, wind, pin = radians(read('ring',90)), read('orbit',0), read('wind',0), read('pin',0)
+        hip, trunk = self.position('Hips'), self.position('Spine1')
+        n = 24+round(24*wind)
+        about = left.lerp(trunk,orbit)
+        inner = min(cast,20)
+        found = []
+        for i in range(n+1):
+            t = i/n
+            turn = a+2*pi*wind*(1-t)
+            r = cast*t*(1-orbit)+(inner+(cast-inner)*t*t)*orbit
+            out, up = V((0,-cos(turn),0)), V((cos(tilt),0,sin(tilt)))
+            p = about+(out+up*sin(turn))*r
+            p += (V((0,sin(a),0))+up*cos(a))*bow*4*t*(1-t)*(1-orbit)
+            p.z += (.5-t)*13*min(1,wind)*orbit
+            # Out of the fist, and below his belt before his legs, or the weight would come and go behind the near one.
+            low = max(0,min(1,(hip.z+4-p.z)/6,t*4))*(1-orbit)*sin(tilt)
+            p.x += (-.8+low*(min(0,hip.x-12.5-left.x+.8)))*(1-orbit)
+            u = min(1,t/.16)
+            found.append(left.lerp(p,1-orbit*(1-u*u*(3-2*u))))
+        if pin:
+            place = V((min(left.x,hip.x-6),-read('wx',2)*METRE,read('wz',.07)*METRE))
+            for i,p in enumerate(found):
+                t = i/n
+                line = left.lerp(place,t)+Z*(-abs(bow)*4*t*(1-t))
+                found[i] = p.lerp(line,pin)
+        if not self.aloft():
+            for p in found:
+                p.z = max(2.2,p.z)
+            found[-1].z = max(3.4,found[-1].z)
+        return found
+
     def step(self, frame, travel, cuffs, draw):
         self.shown = frame        # the source frame on show, for aloft
+        self.bow_head(frame)
         held = self.held[0]
         held.world = None
         self.flip = self.rolled(frame)
@@ -149,7 +206,10 @@ class Yamigama(KageWeaponCostume):
             p.x = near+max(0,(.12-t)/.12)*(ring.x-near)+max(0,(t-.86)/.14)*(left.x-near)
             over.append(p)
         cast = self.at_exposure('cast',0,frame)
-        if 'cast' in self.clip:
+        own = 'ring' in self.clip
+        if own:
+            out = self.whirled(left,cast,radians(self.at_exposure('swing',0,frame)),self.at_exposure('bow',0,frame),frame)
+        elif 'cast' in self.clip:
             a, bow = radians(self.at_exposure('swing',0,frame)), self.at_exposure('bow',0,frame)
             line = V((0,-cos(a),sin(a)))
             off = V((0,sin(a),cos(a)))
@@ -163,7 +223,7 @@ class Yamigama(KageWeaponCostume):
             out = [left+p for p in drop]
         # Below his belt it hangs before his legs, or the weight would come and go behind the near one.
         hip = self.position('Hips')
-        for i,p in enumerate(out):
+        for i,p in enumerate(out if not own else ()):
             low = max(0,min(1,(hip.z+4-p.z)/6,i*2/len(out)*2))
             p.x = left.x-.8+low*(min(left.x-.8,hip.x-12.5)-left.x+.8)
         along = out[-1]-out[max(0,len(out)-4)]

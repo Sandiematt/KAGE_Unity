@@ -22,6 +22,8 @@ namespace Kage.CombatLab
         float _flash;
         int _flashFrame;
         SpriteFighterSet _drawing;
+        /// <summary>Draws Kage in his gear in place of <see cref="body"/> while he has some on. Null for everybody else.</summary>
+        internal KageDresser Dresser;
 
         public Dictionary<string, SpriteClip> Clips => set.Clips;
         public SpriteClip this[string id] => set.Clips[id];
@@ -38,10 +40,18 @@ namespace Kage.CombatLab
             {
                 if (_blinked == value) return;
                 _blinked = value;
-                body.forceRenderingOff = value;
+                KeepOff(value);
             }
         }
         bool _blinked;
+
+        /// <summary>Takes what shows him off the screen, the sprite and the dressed picture, or puts it back.</summary>
+        internal void KeepOff(bool off)
+        {
+            body.forceRenderingOff = off;
+            var picture = Dresser?.Picture;
+            if (picture != null) picture.forceRenderingOff = off;
+        }
 
         /// <summary>
         /// Draw a clip at a time counted in exposures. The manifest decides the drawing, so a stepped clip holds

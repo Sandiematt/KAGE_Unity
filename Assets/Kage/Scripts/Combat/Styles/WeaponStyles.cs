@@ -17,7 +17,7 @@ namespace Kage
     /// <item><b>Mizuchi</b>, Tide Spear: spacing. The outer third of the reach is the sweet spot (more damage, more push);
     /// a foe inside the shaft takes less.</item>
     /// <item><b>Yamigama</b>, Reaper Chain (legendary): hook and reap. A blade blow marks the foe; the next one spends the mark for more
-    /// damage and drags the foe in.</item>
+    /// damage and drags the foe in, or pays for a shadow-step behind it (<see cref="YamigamaMoves"/>).</item>
     /// <item><b>Iwakudaki</b>, Earthbreaker (legendary): the war hammer's smash string splits the ground, and every smash shakes the floor,
     /// stunning the grounded foes near it.</item>
     /// <item><b>Raikō no Tachi</b>, Thunder Poise: few and heavy cuts; a parry takes the most off a foe's guard, and one stroke breaks it.</item>
@@ -122,6 +122,7 @@ namespace Kage
                 weaponId = "yamigama", name = "Reaper Chain", summary = "Hook and reap: a cut marks the foe, the next one spends the mark, cuts deeper and drags the foe in.",
                 footwork = Footwork.Shadow,
                 hookFrames = 90, hookDamage = 1.4f, hookPull = 5.5f,
+                buildMoves = chain => new YamigamaMoves((ChainMoves)chain),
                 legendary = true,
                 look = WeaponLook.Reaper,
             });

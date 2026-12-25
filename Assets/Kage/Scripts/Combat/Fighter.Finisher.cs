@@ -223,9 +223,11 @@ namespace Kage
             }
             while (shown != null && _finisherBeat < shown.beats.Length && shown.beats[_finisherBeat].frame <= moveFrame)
             {
-                var beat = shown.beats[_finisherBeat++];
+                int n = _finisherBeat++;
+                var beat = shown.beats[n];
                 if (beat.rise && foe != null && foe._finishedBy == this) foe.HoldAs(FinisherReaction.Rise);
-                PlayFinisherCues(beat.cues, foe, foe != null ? foe.Pos + Vector2.up * 1.1f : Pos);
+                Vector2 on = foe != null ? foe.Pos + Vector2.up * 1.1f : Pos;
+                PlayFinisherCues(beat.cues, foe, on, Fx is { } fx && fx.TryFinisherBeat(shown.id, n, beat.cues, on));
             }
             if (_finisher != null && moveFrame >= _finisher.knockOut) EndFinisher(true);
             if (!PillarStep(m, shown)) CarryThroughFinisher(m, shown, foe);
@@ -439,7 +441,7 @@ namespace Kage
             // the knock-out plays the effects of the blow it lands on; one after a pause (the blade cut's, the chain's) only its own
             var fx = def.Blow(blow);
             bool onBlow = !last || (completed && def.blows != null && def.blows.Length > 0 && def.knockOut == def.blows[^1]);
-            Present(by, def, fx, onBlow ? fx.cues : FinisherCue.None, at, away, last);
+            Present(by, def, blow, onBlow ? fx.cues : FinisherCue.None, at, away, last);
             if (!last)
             {
                 health = Mathf.Max(maxHealth * .001f, health * .55f);      // the bar ticks down with each blow and empties on the last
@@ -600,30 +602,36 @@ namespace Kage
             if (_shoveFrame >= Finishers.ShoveFrames) _shoveFrame = -1;
         }
 
-        /// <summary>The flash, sparks, hit-stop, shake and sound of a finisher's blow, and its own effects. Only the knock-out shakes the screen hard.</summary>
-        void Present(Fighter by, FinisherDef def, FinisherBlow blow, FinisherCue cues, Vector2 at, Vector2 away, bool last)
+        /// <summary>
+        /// The flash, sparks, hit-stop, shake and sound of a finisher's blow, and its own effects or those of the weapon that deals it
+        /// (<see cref="WeaponFx.Finisher"/>). Only the knock-out shakes the screen hard.
+        /// </summary>
+        void Present(Fighter by, FinisherDef def, int index, FinisherCue cues, Vector2 at, Vector2 away, bool last)
         {
+            var blow = def.Blow(index);
             rig?.Flash(Color.white, .95f, 14f);
             JoltSoftParts(default, last ? 1.3f : 1f);
             if (!PresentsCombat || by == null) return;
             GameFeel.Hitstop(last ? def.knockOutHitstop : blow.hitstop);
             GameFeel.Shake(last ? .28f : .1f + .007f * blow.hitstop);
             bool kick = blow.kick || (def.kick && !def.blade), blade = def.blade && !kick && !blow.fist;
-            Vfx.I?.HitBurst(at, away, last ? 1.4f : 1f, blade, by.fxMain, by.fxCore, by.fxDark, last);
+            bool own = by.Fx is { } fx && fx.TryFinisher(def.id, Mathf.Max(0, index), last, at, away);
+            if (!own) Vfx.I?.HitBurst(at, away, last ? 1.4f : 1f, blade, by.fxMain, by.fxCore, by.fxDark, last);
             // the blow's sound is the weapon in Kage's hands, or his boot
             string key = blade ? by.BladeHitKey(last) : kick ? (last || blow.hitstop > 7 ? "unarmed_kick_heavy" : "unarmed_kick_hit") : last ? "unarmed_punch_heavy" : "unarmed_punch_hit";
             CombatAudio?.PlayAt(at, key, blade ? SfxKind.Slash : last ? SfxKind.HitHeavy : SfxKind.Hit);
-            by.PlayFinisherCues(cues, this, at);
+            by.PlayFinisherCues(cues, this, at, own);
         }
 
         /// <summary>
         /// The effects of a finisher's blow or beat (<see cref="FinisherCue"/>), Kage's own: at his feet for a stomp, a plant, a leap or a landing,
-        /// on the foe at <paramref name="at"/> for a slash, a yank or the knock-out, and on the deck under it for the quakes.
+        /// on the foe at <paramref name="at"/> for a slash, a yank or the knock-out, and on the deck under it for the quakes. With <paramref name="drawn"/>
+        /// his weapon has drawn it all itself, and only the sounds and the screen's shake are left.
         /// </summary>
-        void PlayFinisherCues(FinisherCue cues, Fighter foe, Vector2 at)
+        void PlayFinisherCues(FinisherCue cues, Fighter foe, Vector2 at, bool drawn = false)
         {
             if (cues == FinisherCue.None || !PresentsCombat) return;
-            var vfx = Vfx.I;
+            var vfx = drawn ? null : Vfx.I;
             var audio = CombatAudio;
             Vector2 toward = new(facing, 0f);
             Vector2 lead = new(Pos.x + facing * .42f, .03f);

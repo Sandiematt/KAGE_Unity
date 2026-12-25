@@ -151,7 +151,45 @@ namespace Kage
         {
             var needed = Needed(stageId, save);
             foreach (string id in needed) Read(id);
-            return Release(needed);
+            bool released = Release(needed);
+            DropSuperseded();
+            return released;
+        }
+
+        /// <summary>
+        /// A set that shows old drawings in place of borrowed ones (<see cref="SpriteLent"/>) still names the borrowed slices in its asset, and in a build their
+        /// sheets come into memory with it. They go again here, once everything the stage needs is held, unless another set draws with them.
+        /// </summary>
+        static void DropSuperseded()
+        {
+            if (Application.isEditor) return;       // there a slice brings its sheet when it is asked for it, and nobody asks
+            var held = Held();
+            var slices = new HashSet<Sprite>();
+            foreach (var set in held) if (set.Superseded != null) slices.UnionWith(set.Superseded);
+            if (slices.Count == 0) return;
+            foreach (var set in held) slices.ExceptWith(set.Slices);
+            var sheets = new HashSet<Texture2D>();
+            foreach (var sprite in slices) if (sprite != null) sheets.Add(sprite.texture);
+            foreach (var set in held)
+            {
+                sheets.ExceptWith(set.Sheets);
+                set.Superseded = null;
+            }
+            // as in Unload: the slices too, so that a set that draws with them later reads both again
+            foreach (var sheet in sheets) if (sheet != null) Resources.UnloadAsset(sheet);
+            foreach (var sprite in slices) if (sprite != null) Resources.UnloadAsset(sprite);
+        }
+
+        /// <summary>Every set that a stage holds or something still shows.</summary>
+        static HashSet<SpriteFighterSet> Held()
+        {
+            var held = new HashSet<SpriteFighterSet>();
+            foreach (var owner in Owners)
+                if (owner.TryGetTarget(out var stage))
+                    foreach (var set in stage._sets.Values)
+                        if (set != null) held.Add(set);
+            foreach (var drawing in Drawings) if (drawing.set != null) held.Add(drawing.set);
+            return held;
         }
 
         void Read(string id)
@@ -202,12 +240,7 @@ namespace Kage
             }
             if (ready == null) return;
             _departing.ExceptWith(ready);
-            var held = new HashSet<SpriteFighterSet>();
-            foreach (var owner in Owners)
-                if (owner.TryGetTarget(out var stage))
-                    foreach (var set in stage._sets.Values)
-                        if (set != null) held.Add(set);
-            foreach (var drawing in Drawings) held.Add(drawing.set);
+            var held = Held();
             ready.ExceptWith(held);
             if (ready.Count > 0) Unload(ready, held);
         }
@@ -216,28 +249,33 @@ namespace Kage
         {
             var sheets = new HashSet<Texture2D>();
             var slices = new HashSet<Sprite>();
+            var lent = new HashSet<SpriteLent>();
             foreach (var set in departing)
             {
                 if (set == null) continue;
                 // Asking a departing slice for its texture can bring a cold sheet back into memory.
                 sheets.UnionWith(set.Sheets);
-                slices.UnionWith(set.sprites);
+                slices.UnionWith(set.Slices);
+                if (set.Lent != null) lent.Add(set.Lent);
                 set.Forget();
             }
             foreach (var set in held)
             {
                 if (set == null) continue;
-                foreach (var sprite in set.sprites)
+                foreach (var sprite in set.Slices)
                 {
                     if (sprite == null) continue;
                     sheets.Remove(sprite.texture);
                     slices.Remove(sprite);
                 }
+                if (set.depths != null) sheets.ExceptWith(set.depths);
+                lent.Remove(set.Lent);
             }
             // Reload the slices and their serialized references together with the sheets next time.
             foreach (var sheet in sheets) if (sheet != null) Resources.UnloadAsset(sheet);
             foreach (var sprite in slices) if (sprite != null) Resources.UnloadAsset(sprite);
             foreach (var set in departing) if (set != null) Resources.UnloadAsset(set);
+            foreach (var asset in lent) Resources.UnloadAsset(asset);
         }
     }
 }

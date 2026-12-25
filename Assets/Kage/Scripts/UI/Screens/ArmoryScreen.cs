@@ -121,13 +121,12 @@ namespace Kage
             for (int i = 0; i < v.Tiles.Length; i++)
             {
                 saves.Add(ArmoryView.PreviewSave(save, ArmoryTab.Armor, v.Tiles[i].Id));
-                // Armor cards display unarmed Kage centered symmetrically inside each card with zero weapon overlap
-                xs.Add(cardBounds[i].center.x + (v.Tiles[i].TierId == "legendary" ? 10f : 0f));
+                xs.Add(cardBounds[i].center.x);
                 shown.Add(CardInWindow(i));
             }
             string key = "armor|" + KageCharacter.LoadoutKey(save) + "|" + string.Join(",", System.Array.ConvertAll(v.Tiles, tile => tile.Id));
             // the row scrolls by the camera panning with it, so each Kage stays in his card
-            world.ShowRow(saves, xs, key, cardScroll, shown);
+            world.ShowRow(saves, xs, key, cardScroll, shown, CardW);
         }
 
         // ---------------- the Weapons tab's preview: the JS illustration of the blade ----------------
@@ -759,23 +758,47 @@ namespace Kage
         // ---------------- the Armor tab ----------------
 
         const float RowX = 40f, RowW = 1520f;
+        // Kage with his scarf is as wide as he is tall. The window holds six cards, or three and the two Legendary ones, which have room for a halo.
+        const float CardW = 240f, LegendaryW = 370f, CardGap = 14f;
         // The front frames, preview camera and focus scrolling share these stage-space bounds.
         readonly List<Rect> cardBounds = new();
 
         /// <summary>True when armour card i lies inside the row's clipped window at the current scroll.</summary>
-        bool CardInWindow(int i)
+        bool CardInWindow(int i) { return Whole(i, cardScroll); }
+
+        bool Whole(int i, float at)
         {
-            float left = cardBounds[i].xMin - cardScroll, right = cardBounds[i].xMax - cardScroll;
+            float left = cardBounds[i].xMin - at, right = cardBounds[i].xMax - at;
             return left >= RowX - 2f && right <= RowX + RowW + 2f;
+        }
+
+        /// <summary>True when the window's edge would cut a card in two: its Kage is hidden then, and it stands there empty.</summary>
+        bool Cuts(float at)
+        {
+            for (int i = 0; i < cardBounds.Count; i++)
+                if (cardBounds[i].xMax - at > RowX + 2f && cardBounds[i].xMin - at < RowX + RowW - 2f && !Whole(i, at)) return true;
+            return false;
         }
 
         // returns true when the row scrolled
         bool KeepCardVisible(int i)
         {
             float before = cardScroll;
-            float lo = cardBounds[i].xMin - RowX - 4f, hi = cardBounds[i].xMax - RowX + 4f;
-            if (lo < cardScroll) cardScroll = Mathf.Clamp(lo, 0f, cardMax);
-            else if (hi > cardScroll + RowW) cardScroll = Mathf.Clamp(hi - RowW, 0f, cardMax);
+            if (CardInWindow(i) && !Cuts(cardScroll)) return false;
+            // the nearest place that shows this card and cuts none
+            float best = float.MaxValue;
+            for (int j = 0; j <= cardBounds.Count; j++)
+            {
+                float at = j < cardBounds.Count ? Mathf.Min(cardMax, cardBounds[j].xMin - RowX - 2f) : cardMax;
+                if (Whole(i, at) && !Cuts(at) && Mathf.Abs(at - before) < Mathf.Abs(best - before)) best = at;
+            }
+            if (best < float.MaxValue) cardScroll = best;
+            else
+            {
+                float lo = cardBounds[i].xMin - RowX - 4f, hi = cardBounds[i].xMax - RowX + 4f;
+                if (lo < cardScroll) cardScroll = Mathf.Clamp(lo, 0f, cardMax);
+                else if (hi > cardScroll + RowW) cardScroll = Mathf.Clamp(hi - RowW, 0f, cardMax);
+            }
             return Mathf.Abs(cardScroll - before) > 0.01f;
         }
 
@@ -790,11 +813,11 @@ namespace Kage
             float left = RowX + 2f;
             foreach (var tile in v.Tiles)
             {
-                float width = tile.TierId == "legendary" ? 306f : 177f;
+                float width = tile.TierId == "legendary" ? LegendaryW : CardW;
                 cardBounds.Add(new Rect(left, 154f, width, 420f));
-                left += width + 14f;
+                left += width + CardGap;
             }
-            cardMax = Mathf.Max(0f, left - 14f + 4f - RowX - RowW);
+            cardMax = Mathf.Max(0f, left - CardGap + 4f - RowX - RowW);
             cardScroll = Mathf.Clamp(cardScroll, 0f, cardMax);
             // the row follows the selection when it changes; a redraw for the focus scrolling the row must not pull it back to the selected card
             if (enterDetail)
@@ -984,7 +1007,7 @@ namespace Kage
             {
                 lift.Set(f);
                 if (legendPulse != null) legendPulse.SetActive(sel || f);
-                // moving the focus along a row of more than eight cards scrolls it; the Kages in the cards follow when the screen is drawn
+                // moving the focus along a row of more than six cards turns its page; the Kages in the cards follow when the screen is drawn
                 // again (it used to happen because focusing selected, which redraws). One redraw at most per focus move.
                 if (f && KeepCardVisible(idx) && scrollRebuilds == 0)
                 {

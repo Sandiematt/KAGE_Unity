@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Fists_Upheave",
+  "role": "Accent of the last blow of the bare hands' finishers",
+  "style": "Flat ink and bone, hard edges",
+  "dominant_shape": "A crown of splinters standing up out of the floor between two banks of rolling dust",
+  "palette": {
+    "core": [
+      244,
+      239,
+      228
+    ],
+    "body": [
+      168,
+      159,
+      146
+    ],
+    "dark": [
+      23,
+      18,
+      15
+    ],
+    "matter": [
+      168,
+      159,
+      146
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "needles",
+      "expect": "Bone needles stand straight up round the foe"
+    },
+    {
+      "frame": 10,
+      "name": "crown",
+      "expect": "Splinters and grit hang at their highest while dust rolls away left and right"
+    },
+    {
+      "frame": 28,
+      "name": "fall",
+      "expect": "Splinters fall back, the dust is torn open low on the floor"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Dust ahead",
+      "role": "ground matter",
+      "primitive": "smoke, hard_edge",
+      "exit": "Gone by frame 28"
+    },
+    {
+      "name": "1:Dust behind",
+      "role": "ground matter",
+      "primitive": "smoke, hard_edge",
+      "exit": "Gone by frame 29"
+    },
+    {
+      "name": "2:Standing needles",
+      "role": "contact",
+      "primitive": "radial_sparks, hemisphere",
+      "exit": "Gone by frame 11"
+    },
+    {
+      "name": "3:Splinters",
+      "role": "body of the crown",
+      "primitive": "debris",
+      "exit": "Gone by frame 39"
+    },
+    {
+      "name": "4:Bone grit",
+      "role": "light value in the crown",
+      "primitive": "debris",
+      "exit": "Gone by frame 37"
+    },
+    {
+      "name": "5:Dark chips",
+      "role": "dark value in the crown",
+      "primitive": "debris",
+      "exit": "Gone by frame 38"
+    }
+  ],
+  "acceptance": [
+    "The crown is higher than it is wide at frame 10",
+    "The space over the foe is clear by frame 40",
+    "Dust stays under knee height"
+  ],
+  "avoid": [
+    "Fire, embers or any hue",
+    "A round explosion",
+    "Smoke that rises"
+  ]
+}

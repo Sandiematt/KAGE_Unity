@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Kagetsu_Moonfall",
+  "role": "Accent over the splitting moon of the Iai Counter and of the blade finisher's last blow, with the rare katana",
+  "style": "Flat crimson ink and small hot embers",
+  "dominant_shape": "A thin line along the cut that sheds embers which climb",
+  "palette": {
+    "core": [
+      255,
+      224,
+      173
+    ],
+    "body": [
+      237,
+      38,
+      61
+    ],
+    "dark": [
+      52,
+      4,
+      17
+    ],
+    "matter": [
+      160,
+      17,
+      41
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 4,
+      "name": "line",
+      "expect": "One thin line of light lies along the cut"
+    },
+    {
+      "frame": 12,
+      "name": "shed",
+      "expect": "Ink flies off it to the right, embers have just left it"
+    },
+    {
+      "frame": 32,
+      "name": "climb",
+      "expect": "Only embers are left, rising and going out one by one"
+    },
+    {
+      "frame": 52,
+      "name": "exit",
+      "expect": "Nothing is left"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Cut",
+      "role": "contact",
+      "primitive": "slice_line",
+      "exit": "gone by f12"
+    },
+    {
+      "name": "1:Ink off the cut",
+      "role": "dark value with weight",
+      "primitive": "debris T_Shard01, alpha blend",
+      "exit": "gone by f39"
+    },
+    {
+      "name": "2:Embers along the cut",
+      "role": "secondary, the last thing seen",
+      "primitive": "motes",
+      "exit": "gone by f51"
+    },
+    {
+      "name": "3:Hot embers",
+      "role": "hot value",
+      "primitive": "motes",
+      "exit": "gone by f41"
+    }
+  ],
+  "acceptance": [
+    "The embers climb and go out one by one",
+    "The foe stays readable through it",
+    "Clear by f56"
+  ],
+  "avoid": [
+    "A round explosion",
+    "Petals or leaves",
+    "Lightning",
+    "Smoke"
+  ]
+}

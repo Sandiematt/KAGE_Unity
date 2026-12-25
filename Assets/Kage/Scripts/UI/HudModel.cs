@@ -20,6 +20,9 @@ namespace Kage
         /// <summary>1 when the panel was just hit, falling to 0 over <see cref="FightHudModel.HurtSeconds"/> (the JS hurt shake).</summary>
         public float Hurt;
         public float RageFill;
+        /// <summary>The bar is full and a Legendary weapon is in his hands: Special + Down is its rage art. The pop is 1 as that begins, falling to 0.</summary>
+        public bool RageReady;
+        public float RageReadyPop;
         public bool KunaiShown;
         public int Kunai;
         public float Posture;
@@ -86,7 +89,8 @@ namespace Kage
     /// </summary>
     public sealed class FightHudModel
     {
-        public const float HurtSeconds = 0.32f, BumpSeconds = 0.22f, GlitchSeconds = 0.7f, WavePulseSeconds = 1f, ComboFadePerSecond = 4f, TimingPulseSeconds = 0.55f;
+        public const float HurtSeconds = 0.32f, BumpSeconds = 0.22f, GlitchSeconds = 0.7f, WavePulseSeconds = 1f, ComboFadePerSecond = 4f, TimingPulseSeconds = 0.55f,
+            ReadyPopSeconds = 0.4f;
         const float Low = 0.25f;
 
         public HudLayout Layout { get; private set; }
@@ -101,6 +105,9 @@ namespace Kage
         readonly List<HudMiniBar> _mini = new();
         /// <summary>The foes' small bars in a stretch.</summary>
         public IReadOnlyList<HudMiniBar> MiniBars => _mini;
+
+        /// <summary>Kage holds a weapon that has a rage art (<see cref="Fighter.HasRageArt"/>), set by the HUD before each tick: a full bar then says RAGE READY.</summary>
+        public bool RageArtInHand { get; set; }
 
         /// <summary>The stretch ended: cleared or failed (<see cref="CombatEventType.StageCleared"/> / <see cref="CombatEventType.StageFailed"/>).</summary>
         public bool Finished { get; private set; }
@@ -140,7 +147,7 @@ namespace Kage
             Finished = Cleared = false;
             Road.WaveNumber = 0;
             Road.WavePulse = 0f;
-            Player.Hurt = Foe.Hurt = Boss.Hurt = Boss.PhaseGlitch = Player.TimingPulse = 0f;
+            Player.Hurt = Foe.Hurt = Boss.Hurt = Boss.PhaseGlitch = Player.TimingPulse = Player.RageReadyPop = 0f;
             Player.TimingState = HudTimingState.Ready;
             Callouts.Clear();
             FightLine.Reset();
@@ -289,6 +296,7 @@ namespace Kage
             Boss.Hurt = Mathf.Max(0f, Boss.Hurt - dt / HurtSeconds);
             Boss.PhaseGlitch = Mathf.Max(0f, Boss.PhaseGlitch - dt / GlitchSeconds);
             Player.TimingPulse = Mathf.Max(0f, Player.TimingPulse - dt / TimingPulseSeconds);
+            Player.RageReadyPop = Mathf.Max(0f, Player.RageReadyPop - dt / ReadyPopSeconds);
             Road.WavePulse = Mathf.Max(0f, Road.WavePulse - dt / WavePulseSeconds);
             Combo.Bump = Mathf.Max(0f, Combo.Bump - dt / BumpSeconds);
         }
@@ -315,6 +323,13 @@ namespace Kage
             v.PostureBroken = s.GuardBroken;
             if (!isPlayer) return;
             v.RageFill = Mathf.Clamp01(s.Rage / 100f);
+            bool ready = RageArtInHand && s.Rage >= 100f;
+            if (ready && !v.RageReady)
+            {
+                v.RageReadyPop = 1f;
+                KageAudio.PlayUi("hud_rage_ready");
+            }
+            v.RageReady = ready;
             v.KunaiShown = s.HasKunai;
             v.Kunai = s.Kunai;
             v.TimingState = v.TimingPulse > 0f ? HudTimingState.Perfect : s.InTimingWindow ? HudTimingState.Window : HudTimingState.Ready;

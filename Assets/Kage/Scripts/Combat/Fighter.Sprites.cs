@@ -48,9 +48,10 @@ namespace Kage
             Sprites.Draw(dt);
             if (PresentsCombat && HasWeaponTrails) UpdateTrails();
             Ink?.Draw(dt, real);
+            DrawFx(dt, real);        // his weapon's own effects (Fighter.Weapon.cs)
         }
 
-        void OnDisable() => Ink?.Clear();
+        void OnDisable() { Ink?.Clear(); DropFx(); }
 
         /// <summary>Where the weapon is seen, 0 at the grip to 1 at the tip: on the drawing of a sprite fighter, else on the rig.</summary>
         internal Vector2 SeenWeapon(float along) =>

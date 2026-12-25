@@ -7,6 +7,7 @@ from characters.kage import CHARACTER as KAGE
 from characters.kage_finishers import join, pose, span
 from characters.kage_heavy import techniques
 from characters.kage_mizuchi import AIR, AXE, CROUCH, CUT, SHIELD, TUCKED
+from characters.kage_yamigama_arts import CLIPS as ARTS
 from characters.shiden import clip
 from moves_body import CLIPS as BODY, laid
 from moves_unarmed import CLIPS as HAND
@@ -229,6 +230,9 @@ BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
 # His own three kicks (KageArts.cs), the sickle riding along in his right hand and the chain hanging from the left
 CLIPS.update(techniques([112,130,150,165,172,174,172,166,150,126,112,104,100], [110,130,150,165,170,172,172,172,166,150,126,108,100], [106,118,134,148,156,156,152,142,126,110,100], hands=None))
 
-CHARACTER = dict(BASE, id='KageYamigama', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-yamigama-render', dest='KageYamigama',
+# His own arts: the lasso, the tether wheel, the shadow reap and Reaper's Requiem (kage_yamigama_arts.py)
+CLIPS.update(ARTS)
+
+CHARACTER = dict(BASE, id='KageYamigama', clips=CLIPS, leaps=(*KAGE['leaps'],'chain.lasso'), borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-yamigama-render', dest='KageYamigama',
                  manifest='kage_yamigama_anims.json', dress=('characters.kage_yamigama_parts','Yamigama'),
                  weapon=dict(model='reaper_sickle', hilt=(8,0), tip=(29.5,-19.5)))

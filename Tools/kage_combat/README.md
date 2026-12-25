@@ -2,7 +2,10 @@
 
 Kage and the 2D roster, rendered from Blender. Each fighter is one file in `characters/`.
 
-Open `Assets/Scenes/Prototype.unity` and press Play. F1 shows this list in the game.
+The game itself starts in `Assets/Scenes/KageCampaign.unity`. KAGE > Build Windows Game makes a playable build of it, `Builds/Windows/KAGE.exe`, and without a window it is
+`Unity.exe -batchmode -quit -projectPath . -executeMethod KageEditor.WindowsBuild.Build -buildOut <path>/KAGE.exe`.
+
+For the sandbox open `Assets/Scenes/Prototype.unity` and press Play. F1 shows this list in the game. Kage is bald there since 2026-12-25, because only the game puts his gear on.
 
 | Input | Move |
 | --- | --- |
@@ -36,8 +39,9 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 - `closeup.py` is the four sub-bosses' fighting chest to chest: ten clips, and `inside`, which makes one from keys that aim the limbs over a source's trunk and feet. No pack has such a fight. A character file takes his with `**closeup.kuroe()`.
 - `costume.py` is what every costume shares: chains, outlines, lofts, bone frames.
 - `moves.py` documents the clip fields. `moves_body.py`, `moves_sword.py` and `moves_unarmed.py` hold Kage's 60 clips: source FBX, exposures, blade angles, strikes and cancel frames.
-- `look.py` is shading, ink contour and how weapons are held or slung. `drawn_katana` is the sword on Kage's approved sheets. His new clips must use it, but for Kagetsu's and Shizuka's sets, whose blades are drawn the same way in `characters/kage_blades_parts.py`. A foe takes the solid `katana` of `parts.py`. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them.
+- `look.py` is shading, ink contour and how weapons are held or slung. `drawn_katana` is the sword on Kage's approved sheets. His new clips must use it, but for Kagetsu's and Shizuka's sets, whose blades are drawn the same way in `characters/kage_blades_parts.py`. A foe takes the solid `katana` of `parts.py`. `dynamics.py` is Kage's costume: the V-collared gi with short sleeves, the gloved fists, the crimson obi and its two tails, the pleated hakama, the shin lacing, the thick scarf and the scabbard. `HEM_AT` and `HEM_OUT` shape the bell of each hakama leg, `KAGE_TAILS` and `OBI_TAILS` are the cloth that trails, and `INK` is the width of every contour. `KageCostume.legs` draws his thighs longer than the rig's, so the wide stance keeps his hips high. `head.py` holds the hair and face shapes, traced from the owner's reference picture, and the locks that bend them. `BALD` in it is the shaved head that most of his sets are drawn with now.
 - `render.py` drives Blender. `pack.py` checks the frames, draws contact strips and writes the Unity sheets.
+- `layers.py` is what lets gear be put on Kage: depth sheets, the poses of his joints, and pasting new drawings over an approved sheet ([Gear on his drawings](#gear-on-his-drawings)).
 - `textures.py` rebuilds the arena, dummy, shadow and stroke masks. The strokes themselves are the game's too: `InkImpact.cs` and `StrokeSpec.cs` in `Assets/Kage/Scripts/VFX/Ink`, and their shaders, materials and bristles in `Assets/Kage/Resources/Kage/Ink`. After changing one, look at both: `PrototypeInkRender` and `KageInkReviewRender` take the same moments.
 
 ## Kage's stance
@@ -214,10 +218,11 @@ The game slides a picture .45 m at most towards the point where the skeleton lan
 
 ## Points for effects
 
-A character file with `anchors=True` (Raikon and Act II's six) gets the places effects are fixed to in every drawing of his manifest: `eyes`, `hands`, `feet`, `knees`, `elbows`, `guard`, `scabbard`, `chest` and `hips` (`ANCHORS` in `contract.py`). Each is x and y in cell coordinates and 1 if his body hides the point, else 0. The pairs hold his right one, then his left. They are taken from the finished pose, after the cloth and with his feet on the deck.
+A character file with `anchors=True` (Raikon and Act II's six), and every set of Kage's that is drawn bald, gets the places effects are fixed to in every drawing of his manifest: `eyes`, `hands`, `feet`, `knees`, `elbows`, `guard`, `scabbard`, `chest` and `hips` (`ANCHORS` in `contract.py`). Each is x and y in cell coordinates and 1 if his body hides the point, else 0. The pairs hold his right one, then his left. They are taken from the finished pose, after the cloth and with his feet on the deck.
 
 - **Hidden** means something of his is drawn in front of the point: his body, the other leg, his cape. A limb's own sleeve doesn't count (`OWN` in `render.py`), and neither does a weapon passing over him. The point is given all the same.
 - **The costume may know better than the bones.** Give its class a method `anchors()` that returns `{name: world place}`, a Vector in metres such as `self.eye`, for any of `eyes`, `handR`, `handL`, `footR`, `footL`, `kneeR`, `kneeL`, `elbowR`, `elbowL`, `guard`, `scabbard`, `chest` and `hips`. None leaves the point out, and a pair needs both its sides. It is called once the pose, the cloth and the weapon are in place. Without it the eyes are `self.eye` (hidden when `self.eye_facing` is False), the scabbard's mouth is a place at his left hip, and the guard is the weapon's `hilt`, or the scabbard's mouth while the sword is put away.
+- **Kage's have one more**, `headAnchor`: where the frame of his drawn head is, its lean in degrees, 1 if something of his is drawn over it, and 1 if he faces the other way. In the game it is `SpritePoint.Head`. A drawing that has it is bald.
 - `pack.py --anchors` draws them on the contact strips: a dot, or a cross where hidden. Add `--exposures` to keep the sheet small.
 - In the game, `fighter.Sprites.Point(SpritePoint.HandR, out var at, out bool hidden)` gives the place in the world, for the way he faces, his size and the slide of a blow. It returns false for a set without the point.
 
@@ -248,7 +253,7 @@ The owner's rule (2026-12-24): Kage runs at 45 drawings a second as the game pla
 
 - **A blow comes out of his stance.** `enter=True` eases every attack out of the first pose of `Idle` over its first exposure, as `settle` eases it back over the last. Before, his blade stood up to 1.8 m away from where it had been one frame earlier. The attacks listed in `leaps` start in the air and come out of the top of `Jump` instead. `enter=False` on a clip turns it off.
 - `KageDrawingRateTests` plays every move he can start with every weapon and fails if a clip of his runs below 45 a second, if a picture stays for more than a fifteenth of a second, or if a blow starts away from his stance. `KageDrawingRateTests.Report` writes the numbers of every clip to `Logs/kage-drawing-rate.txt`.
-- **What it costs.** As BC7 his sets take 309 MB (the plain katana), 282 (Kagetsu), 298 (Shizuka), 96 of its own (empty hands), 286 (Mizuchi), 279 (the yari), 239 (Nichirin), 161 (Onikiri), 238 (Iwakudaki), 248 (the tachi), 146 (Tsubame) and 242 MB (Yamigama), where the plain katana took 235 before. His own techniques (2026-12-24, below) add 102 MB to each of the three katana sets and 19 to 26 MB to each other weapon's, so a katana stage, Garan's at 835 MB the largest, takes about 100 MB more. Only the set of the weapon he has equipped is loaded.
+- **What it costs.** As BC7 his sets take 309 MB (the plain katana), 282 (Kagetsu), 298 (Shizuka), 96 of its own (empty hands), 286 (Mizuchi), 279 (the yari), 239 (Nichirin), 161 (Onikiri), 238 (Iwakudaki), 248 (the tachi), 146 (Tsubame) and 242 MB (Yamigama), where the plain katana took 235 before. His own techniques (2026-12-24, below) add 102 MB to each of the three katana sets and 19 to 26 MB to each other weapon's, so a katana stage, Garan's at 835 MB the largest, takes about 100 MB more. Only the set of the weapon he has equipped is loaded. Measured again on 2026-12-25, the sheets alone: 441 (the plain katana), 411 (Kagetsu), 430 (Shizuka), 97 (empty hands), 316 (Mizuchi), 315 (Nichirin), 182 (Onikiri), 345 (Iwakudaki), 169 (Tsubame) and 348 MB (Yamigama). Depth sheets add an eighth to a bald set.
 - A stagger spreads `HitRecoil` over the whole stun (`SpriteBridge.Reel`), so its middle exposures have the drawings for one of 40 frames.
 - After a move's frames changed, write that file again. It is his own because running the `SubBossDrawingRateTests` fixture by name also runs its writer, which writes `played.json` anew with the four sub-bosses alone.
 
@@ -415,6 +420,7 @@ Each weapon that is not a katana has a set of its own (SAN-197): `characters/kag
 - `characters/kage_weapons_parts.py` is his own costume holding a solid weapon. Subclass `KageWeaponCostume`, list the paints of the model in `METAL`, and set `HANDS = 'both'` for a two-handed weapon. The left hand then takes the haft within the weapon's `hold=(near, far)`. `slide` runs the haft through his right hand and `hands` frees the left one, per exposure.
 - `characters/kage_yari.py` is Shiden's Vanguard Yari, which Kage can only be lent: Mizuchi's clips and timing with its own model, and the Pillar Stance for a finisher. `pillar(clips, tip)` draws that for the golden Yari too.
 - `characters/kage_heavy.py` and `kage_heavy_parts.py` are what Onikiri, Iwakudaki, Tsubame and the tachi share: `approved` puts a weapon in one of his approved falls or kicks, `arms` eases the arms in and out of the carry, and the clip field `roll` turns the weapon about its haft, so a cut from below leads with its edge. Their costume also keeps the weapon clear of his head and scabbard.
+- `characters/kage_yamigama_arts.py` and `kage_iwakudaki_arts.py` hold the new moves and the rage art of the two Legendary weapons (2026-12-25), drawn to the tables of [docs/legendary-arts.md](../../docs/legendary-arts.md). Their first lines explain how a clip is written there.
 - Leave `stance` out of the character (Kage's own is None), so the axe, great sword and magic packs are turned into his stance.
 - His katana stays in its scabbard at the hip, because the clips a set borrows from `KageCombat` show it there.
 - His strokes of ink follow the drawn weapon. The impacts stay those of the weapon's own look (`WeaponLook`).
@@ -424,6 +430,75 @@ Each weapon that is not a katana has a set of its own (SAN-197): `characters/kag
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageOnikiri --draft Idle Block
 python Tools/kage_combat/pack.py --character KageOnikiri Idle Block
 ```
+
+## Gear on his drawings
+
+Kage's armour, hair and helmets are not in his sheets (2026-12-25, [ADR-0016](../../docs/adr/0016-gear-on-the-sprite-kage.md)). He is drawn bald, and the game puts his gear on the drawing on show. This part is about the drawings and about adding a piece.
+
+### Bald drawings, depth and poses
+
+`layers=True` in `kage.py` says it, and every set that is made from his takes it over. `UNLAYERED` in `contract.py` names the two that don't: `KageTachi` (Raiko no Tachi) and `KageYari` keep the hair they were approved with. Leave their sheets alone.
+
+| File | What it holds |
+| --- | --- |
+| `<Clip>.png` | The sheet as before, with a shaved head |
+| `Depth/<Clip>.png` | How far from the camera each pixel of him is. Half the sheet's width and height, the same layout, 8-bit grey: 0 where he is not, else 1 to 255 for -45 to +45 mm, small is near. It is filled up with 0 at the right and at the top to a multiple of 4 pixels, so count from the bottom left, as the rects do |
+| `<manifest>_pose.bytes` | Place and turn of 18 joints in every drawing (`BONES` in `layers.py`), in millimetres from the foot pivot |
+| The manifest | `headAnchor` and the [points for effects](#points-for-effects) on every image |
+
+- **The sword, the scarf and the ink are in the depth sheet too.** Lines that are painted on the cloth are not (`PAINTED` in `dynamics.py`): lapel, folds, pleats and laces. They lie well in front of the cloth, and would show as black bars across a breastplate.
+- **A joint is where the drawing has it**, not where the rig has it. That matters for the head, for a hand or elbow that was moved toward the camera, and for thighs and shins, because the hakama is flat.
+- `render.py` makes the depth and the pose with every full-size picture of such a set. `--draft` and `--tween` leave the depth out unless you add `--depth`.
+- `pack.py --export` writes all of it for the clips it exports. A new or redrawn clip needs nothing more.
+
+### Pasting over approved sheets: `--relayer`
+
+`--relayer` puts new drawings over the ones that are there, each into the place its manifest gives it. Rects, anchors, drawings and starts stay as they are. It adds depth, poses and points.
+
+```powershell
+$env:KAGE_OUT = '<a folder outside the project>'
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character KageOnikiri --approved Idle Run
+python Tools/kage_combat/pack.py --character KageOnikiri --relayer Idle Run
+```
+
+- **`--approved`** spreads the drawings as the manifest in the project has them, and not as `played_kage.json` would today. Without it a clip may come out with another number of drawings. The clips in `EARLY` in `contract.py` were approved before `enter` and `creep`, and it draws them without.
+- It refuses a clip whose drawings are not the manifest's: another count, a pivot or a blade's point that has moved, no pose, or paint outside its place. It says why and leaves that clip as it was.
+- Where the new picture shows the same paint, the old pixel stays. That keeps Blender's dither and the odd edge out of an approved sheet.
+- `--into <folder>` writes the result somewhere else, to look at it first. `--poses` takes only the joints and points of `render.py --pose-only`, which draws nothing.
+- **Kagetsu's and Shizuka's sets** differ from his plain one in sword and scabbard alone. `--like Kage` makes their pictures from his new ones. A picture whose sword crosses the hair can't be made that way. The command names those clips, `render.py --approved --rest` draws what they lack, and the same `--relayer --like Kage` pastes them. It reads both sets as they were before anything was pasted, from the folder after `--old`.
+
+Then build the set assets again. The importer refuses a set if a bald clip lacks joints or depth. `KageCombat` lends clips to the other sets, so name them all when its clips get depth for the first time:
+
+```powershell
+& $unity -batchmode -projectPath . -logFile Logs/build.log -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets KageCombat,KageBare,KageKagetsu,KageShizuka,KageTsubame,KageOnikiri,KageMizuchi,KageNichirin,KageYamigama,KageIwakudaki | Out-Null
+```
+
+- **A set is built when all its clips are bald, or none.** `BuildSome` refuses one that is halfway ("IS HALF RELAYERED") and names the clips that are left. Its asset stays as it was, but the sheets under it have changed. So finish the set or put its old sheets back before you build the game.
+- `-half` builds it all the same, for preview pictures of new clips. Never build the game with such a set.
+- A set that has no bald clip yet builds as before. It shows him in his old painted hair and without gear.
+- Building `KageCombat` also writes `kage_lent.asset` from `Art/Sprites/KageLent`: the old sheets of the seven clips that the tachi's set and the yari's borrow (`Throw`, `Grab`, `Roll` and the four unarmed finishers). With those two weapons he looks as he always did, in every clip. Leave that folder alone.
+
+### Adding a piece
+
+All three write one file that the game finds by the id he has equipped. No sheet and no set asset changes. The proofs are plain Python and need no Blender. They draw the saved file on his real drawings by the game's rule, to the folder in `KAGE_OUT`.
+
+**An armour.**
+
+1. Write `Tools/armor_art/gear/<armour id>.py` with a `build()` that returns a `Gear`. Copy `sample.py`. The [kit's README](../armor_art/gear/README.md) has the axes, the calls and the mistakes to avoid.
+2. `python Tools/armor_art/gear/proof.py <armour id> --close` saves `Assets/Kage/Resources/Kage/Gear/Armor/<armour id>.bytes` and draws it. Mend every `CHECK` it prints. Look at `--silhouette` and `--blow` as well.
+3. `python Tools/armor_art/build.py icons <armour id>` cuts the Armory's icon. A new id goes into `ARMOURS` in `gear/icons.py` first.
+
+**A hairstyle.**
+
+1. Write `Tools/hair_art/styles/<style id>.py`: flat ink shapes in profile, the locks that swing and the tails that hang. The [kit's README](../hair_art/README.md) explains the layers.
+2. `python Tools/hair_art/preview.py <style id> --close` saves `Gear/Head/<style id>.bytes` and draws it.
+3. A new id also needs a line in the catalog of `Assets/Kage/Rules/Hairstyles.cs` and a portrait `Resources/UI/Img/hair_<style id>.png`.
+
+**A helmet.** The same, but its shapes are traced over its Armory portrait. They are an entry of `FIT` in `Tools/hair_art/helmets_a.py` or `helmets_b.py`, and `helmets.py` explains the fields.
+
+- Limits: 12,000 triangles and 2 MB a piece, 6 cloths on 14 lines, 16 locks.
+- Try a piece on another weapon's drawings (`--set KageOnikiri`), and hair with an armour (`--armor raiko_yoroi`; `--head topknot` the other way round).
+- Look at `Roll`, `HighKick`, `Death` and `Block` before anything else. There one looks into a breastplate, and the hair lies on his arm or on the deck.
 
 ## Order Ironclad
 
@@ -482,7 +557,9 @@ His first 28 sheets are approved and must not change by a byte, and a full expor
 - `HitRecoil`: one picture for up to .27 s of a long stagger.
 - The other 17, every blow but `PowerUp`: a recovery below 45 a second, a frozen windup, or a first drawing up to 1.8 m from the stance. `KageDrawingRateTests` holds the limits.
 
-`Idle`, `Crouch`, `Jump`, `Roll`, `Block`, `Parry` and `PowerUp` are as they were, to the byte. To add or redraw only some clips, render those and merge them into the manifest that is there, then rebuild his two set assets, the game's and the sandbox's:
+`Idle`, `Crouch`, `Jump`, `Roll`, `Block`, `Parry` and `PowerUp` are as they were, to the byte. (Since 2026-12-25 all of them are pasted over without hair, each drawing in its old place: [Gear on his drawings](#gear-on-his-drawings).)
+
+To add or redraw only some clips, render those and merge them into the manifest that is there, then rebuild his two set assets, the game's and the sandbox's:
 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- Kiriage Tsuki

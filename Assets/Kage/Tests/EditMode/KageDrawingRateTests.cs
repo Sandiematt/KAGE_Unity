@@ -291,7 +291,7 @@ namespace Kage.Tests
             foreach (var (clip, _) in Own(id))
             {
                 // the drawn sword is not in the hand of a bare blow, and a draw from the scabbard begins there
-                if (!SpriteClips.IsAttack(clip.id) || Aloft.Any(clip.id.Contains)) continue;
+                if (!SpriteClips.IsAttack(clip.id) || Aloft.Any(clip.id.Contains) || GoesOn.Contains(clip.id)) continue;
                 float unit = clip.cellWidth / clip.sprites[0].pixelsPerUnit * .6376f;
                 float From(int drawing, System.Func<SpriteDrawing, float[]> point) => unit * idle.images.Min(i => Distance(point(i), point(clip.images[drawing])));
                 float hips = From(clip.drawings[0], d => d.pivot), tip = From(clip.drawings[0], d => d.Blade_Tip), wound = From(clip.At(1f), d => d.Blade_Tip);
@@ -305,7 +305,10 @@ namespace Kage.Tests
         }
 
         /// <summary>Clips of blows in the air (leaps in characters/kage.py).</summary>
-        static readonly string[] Aloft = { "AirDiveSlash", "DropKick", "AirPunch", "AirSlam", ".air", ".dive", "shadowFall" };
+        static readonly string[] Aloft = { "AirDiveSlash", "DropKick", "AirPunch", "AirSlam", ".air", ".dive", "shadowFall", "chain.lasso" };
+
+        /// <summary>Blows of the Legendary weapons that go on from another: the whip lash, the smash's haul, a run, the Rising Anvil (docs/legendary-arts.md).</summary>
+        static readonly string[] GoesOn = { "chain.tether", "iwakudaki.tremorDrag", "iwakudaki.meteorVault", "iwakudaki.piledriver" };
 
         [Test, Explicit("Writes Tools/kage_combat/played_kage.json, which render.py reads. Run it after his moves' frames changed.")]
         public void Write_WhatTheRendererReads()

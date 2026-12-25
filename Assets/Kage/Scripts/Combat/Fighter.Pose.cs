@@ -221,6 +221,12 @@ namespace Kage
                     break;
                 case FState.Victory: BlendTo(_victory, sf, 24f); break;
                 case FState.Intro: _display.CopyFrom(_ref); break;
+                case FState.Ultimate:
+                    // his drawing plays the art (SpriteBridge, Fighter.ArtPicture); the skeleton under it only stands ready
+                    _target.CopyFrom(Unarmed(_stance));
+                    WeaponStance(_target, time);
+                    BlendTo(_target, sf, 8f);
+                    break;
             }
             bool brace = state == FState.Blockstun && _visualBrace;
             if (_parryCtrl.HasActiveVisual || InParryWindow)

@@ -82,6 +82,22 @@ namespace Kage
             }
         }
 
+        /// <summary>
+        /// A sub-boss or a boss is open to Kage's rage art now, and he could start it (<see cref="Hud"/>'s mark over its head, at <paramref name="at"/>). Never for
+        /// a foe that takes the art wherever it stands: RAGE READY says enough.
+        /// </summary>
+        public static bool RageArtOpening(Fighter kage, out Vector2 at)
+        {
+            at = default;
+            if (kage == null || !kage.HasRageArt || kage.meter < 100f || kage.health <= 0f || !kage.Grounded || kage.state is FState.Hitstun or
+                FState.Launched or FState.Down or FState.Thrown or FState.KO or FState.Ultimate or FState.Intro or FState.Victory) return false;
+            var foe = kage.opponent;
+            if (foe == null || !foe.isActiveAndEnabled || foe.health <= 0f || foe.Pinned || foe.state == FState.KO) return false;
+            if (foe.Tier is not (CombatTier.Sub or CombatTier.Boss) || foe.WouldTurnAside(kage)) return false;
+            at = foe.Pos + Vector2.up * (2.2f * (foe.Character != null ? foe.Character.bodyScale : 1f));
+            return true;
+        }
+
         public static int PetalRainFrame(Fighter kage)
         {
             if (kage == null || kage.health <= 0f) return -1;

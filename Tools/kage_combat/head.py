@@ -123,6 +123,11 @@ SHADE = [resample(flank(*s)) for s in (
     ((1131,550),(1191,424), [(1134,468),(1117,501),(1100,536)]),
     ((1120,629),(1208,664), [(1164,614),(1136,601),(1105,606)]),
 )]+[resample([(1137,731),(1112,691),(1085,662),(1099,641),(1119,680),(1132,691)])]
+# The black of the face inside the ink, from the brow down to the corner of the jaw.
+FACE_CORE = [
+    (1057,697),(1061,733),(1052,766),(1038,797),(1028,827),(1042,852),(1067,883),(1048,903),(1030,922),
+    (1009,933),(1009,950),(993,956),(987,972),(964,998),(941,1019),(900,1008),(852,988),
+]
 # The black inside the red bands: every lock, the face and the neck.
 CORE = [resample([
     (470,906),(424,898),(380,876),(345,866),(421,825),(457,798),
@@ -136,9 +141,7 @@ CORE = [resample([
     (1134,468),(1117,501),(1100,536),(1099,550),
     (1113,564),(1155,606),(1164,614),(1136,601),(1105,606),
     (1092,629),(1118,651),(1132,691),(1122,677),(1093,648),(1078,668),
-    # face
-    (1057,697),(1061,733),(1052,766),(1038,797),(1028,827),(1042,852),(1067,883),(1048,903),(1030,922),
-    (1009,933),(1009,950),(993,956),(987,972),(964,998),(941,1019),(900,1008),(852,988),
+    *FACE_CORE,
     # neck
     (830,1008),(824,1018),(706,1014),(660,992),(650,940),(590,933),(540,928),(540,920),(490,920),
 ])]
@@ -200,6 +203,27 @@ STRANDS = [stroke(line,half) for line,half in (
     ([(940,425),(1000,510),(1028,625)],3),
     ([(1005,455),(1045,525),(1048,618)],2.5),
 )]
+
+
+def through(points, parts=6):
+    """A curve through every one of the points, cut into parts between two of them."""
+    out = []
+    for i,(b,c) in enumerate(zip(points,points[1:])):
+        a, d = points[max(0,i-1)], points[min(len(points)-1,i+2)]
+        for t in (k/parts for k in range(parts)):
+            out.append(tuple(.5*(2*q+(r-p)*t+(2*p-5*q+4*r-s)*t*t+(3*q-p-3*r+s)*t**3) for p,q,r,s in zip(a,b,c,d)))
+    return out+[points[-1]]
+
+
+# The head without hair, which every set but his tachi's and the yari's is drawn with: the face, jaw and neck of OUTLINE closed by a small shaved
+# skull, from the nape over the crown to the brow. It lies 40 units or more inside CORE, but for the neck and the brow, so any hair covers it, and what a
+# hairstyle leaves open is a shaved head. Rigid: no lock bends it.
+_face = OUTLINE[_end:]
+SKULL = through([(716,1032),(712,985),(696,930),(664,880),(636,820),(622,750),(630,680),(660,612),(708,558),(772,520),(846,503),(918,508),(982,533),
+                 (1030,574),(1060,625),(1077,675)])
+BALD = _face+SKULL[:1]+SKULL[3:-1]       # the ink's inset would fold over itself in a shorter first edge
+BALD_HEAD = [inset(BALD,7.5,.42)]
+BALD_CORE = [FACE_CORE+[(830,1008),(824,1018),(732,1016)]+inset(BALD,20)[len(_face)+3:-3]]
 # White, no pupil. Traced, then drawn 5% larger.
 EYE = [
     [(893,686),(916,695),(939,706),(958,721),(976,740),(990,761),(999,784),(1003,810),(1003,836),(986,834),

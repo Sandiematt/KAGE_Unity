@@ -196,8 +196,20 @@ namespace Kage
         {
             if (_picture == null) return;
             if (parts) Secondary(1f / 60f, Vector2.zero);       // the hidden parts' rims and soft pieces are not kept up to date
-            _picture.forceRenderingOff = parts;
+            if (View is { } view) view.KeepOff(parts);
+            else _picture.forceRenderingOff = parts;
             HideParts(!parts);
+        }
+
+        CombatLab.SpriteFighterView View => _picture.GetComponentInParent<CombatLab.SpriteFighterView>(true);
+
+        // What Impulse gave a sprite fighter's rig since his last picture: his drawn cloth takes it too (SpriteBridge.Gear.cs).
+        Vector2 _jolt;
+        internal Vector2 TakeJolt()
+        {
+            var jolt = _jolt;
+            _jolt = Vector2.zero;
+            return jolt;
         }
 
         /// <summary>The hit flash (its colour and how much of it) and how solid the fighter is drawn, 0 when it is hidden.</summary>
@@ -439,6 +451,13 @@ namespace Kage
         /// </summary>
         public void Impulse(Vector2 world, float tipBias = 1f)
         {
+            if (_picture != null) _jolt += world;
+            Whip(world, tipBias);
+        }
+
+        // The rig's own parts alone. A turn and a sudden stop whip them like this, and move drawn cloth by themselves.
+        void Whip(Vector2 world, float tipBias)
+        {
             foreach (var c in _chains) c.AddImpulse(world, tipBias);
             foreach (var (field, _) in _flows) field.AddImpulse(world, tipBias);
             foreach (var c in _cloths) c?.AddImpulse(world, tipBias);
@@ -617,14 +636,14 @@ namespace Kage
             if (_softPrimed)
             {
                 if (turned)
-                    Impulse(new Vector2(-facing * 5.0f, 1.35f), 1.15f);
+                    Whip(new Vector2(-facing * 5.0f, 1.35f), 1.15f);
                 else
                 {
                     float dvx = hv.x - _prevBodyVel.x;
                     if (Mathf.Abs(_prevBodyVel.x) > 3.2f && dvx * _prevBodyVel.x < -2.2f)
                     {
                         float snap = Mathf.Clamp(Mathf.Abs(dvx) * 0.55f, 1.8f, 4.8f);
-                        Impulse(new Vector2(Mathf.Sign(_prevBodyVel.x) * snap, 0.85f), 1.15f);
+                        Whip(new Vector2(Mathf.Sign(_prevBodyVel.x) * snap, 0.85f), 1.15f);
                     }
                 }
             }
@@ -985,6 +1004,19 @@ namespace Kage
         // The drawing on show as a mesh, so the effects that fade and tint a ghost's MeshRenderers work on it as they are.
         void SnapshotPicture(GameObject root, Color tint, int order, bool silhouette)
         {
+            var view = View;
+            if (view != null && view.Dresser is { Shown: true } dresser)
+            {
+                // Kage in his gear: a copy of the finished picture, which holds its own pixels and no sheet
+                var copy = dresser.Copy(root, order);
+                if (copy == null || !silhouette) return;
+                var flat = new MaterialPropertyBlock();
+                copy.GetPropertyBlock(flat);
+                flat.SetColor(MeshKit.PropFlashColor, tint);
+                flat.SetFloat(MeshKit.PropFlash, 1f);
+                copy.SetPropertyBlock(flat);
+                return;
+            }
             var sprite = _picture.sprite;
             if (!_picture.enabled || sprite == null) return;
             var points = sprite.vertices;
@@ -1005,7 +1037,6 @@ namespace Kage
             }
             r.SetPropertyBlock(block);
             // The ghost may still show this sheet after the fighter is gone.
-            var view = _picture.GetComponentInParent<CombatLab.SpriteFighterView>(true);
             if (view != null) StageSprites.KeepWhileDrawn(r, view.set.Whole);
             var t = _picture.transform;
             r.transform.SetPositionAndRotation(t.position, t.rotation);

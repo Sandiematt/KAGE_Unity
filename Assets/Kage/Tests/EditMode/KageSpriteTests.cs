@@ -10,7 +10,8 @@ namespace Kage.Tests
 {
     /// <summary>
     /// Kage as a sprite fighter (SAN-174, ADR-0015), in fights built from the character catalog by id: with which weapons he is drawn from his
-    /// sprites, which clip each of his katana moves and states shows, and that nothing of the hidden rig is left beside the drawing. Empty
+    /// sprites, which clip each of his katana moves and states shows, that he is dressed in his armour and hair (ADR-0016), and that nothing of the
+    /// hidden rig is left beside the drawing. Empty
     /// hands, his fists and a broken sword, are <see cref="KageBareHandsTests"/>. What holds for
     /// every sprite fighter (strikes in step with hit windows, reach, an unchanged fight) is in <see cref="SpriteFighterTests"/>.
     /// </summary>
@@ -80,7 +81,8 @@ namespace Kage.Tests
         {
             Assert.AreEqual(sprites, f.Sprites != null, what);
             Assert.IsTrue(f.rig.Renderers.All(r => r.forceRenderingOff == sprites), what + ": the rig's parts");
-            if (sprites) Assert.IsTrue(f.Sprites.Body.enabled && f.Sprites.Body.sprite != null, what + ": a drawing on show");
+            // in his gear the dressed picture stands in the sprite's place
+            if (sprites) Assert.IsTrue((f.Sprites.Dressed || f.Sprites.Body.enabled) && f.Sprites.Body.sprite != null, what + ": a drawing on show");
         }
 
         // ---------------------------------------------------------------------------------------------- with what
@@ -414,6 +416,10 @@ namespace Kage.Tests
                 part.GetType().GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(part, null);
         }
 
+        /// <summary>
+        /// His armour, his hair or his helmet and he are one picture. Only the light of a Legendary armour and the fire of a Legendary helmet lie beside it.
+        /// The two weapons drawn with his old hair on take no gear.
+        /// </summary>
         [Test]
         public void NothingHeWears_IsLeftBesideTheDrawing()
         {
@@ -424,7 +430,12 @@ namespace Kage.Tests
                 def.hairstyle = hair;
                 var (_, kage, foe) = Fight(def, realTime: true);
                 RenderedFrame(kage);
-                CollectionAssert.AreEqual(new Renderer[] { kage.Sprites.Body }, OnShow(_root, foe), $"{weapon}, {armour}, {hair}");
+                string what = $"{weapon}, {armour}, {hair}";
+                var sprites = kage.Sprites;
+                bool card = SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+                Assert.AreEqual(card && !SpriteRoster.WithHair.Contains(sprites.Set.Library.id), sprites.Dressed, what + ": in his gear");
+                CollectionAssert.AreEqual(new[] { sprites.Dressed ? sprites.Dresser.Picture : sprites.Body },
+                    OnShow(_root, foe).Where(r => !r.name.StartsWith("ArmorAura_") && !r.name.StartsWith("HelmetFire_")), what);
                 Assert.IsFalse(kage.HasWeaponTrails);
             }
             foreach (var armour in JsTables.Armors) Check("mumei", armour.Id, null);
@@ -434,8 +445,9 @@ namespace Kage.Tests
                 if (SpriteRoster.Get(set) != null) Check(weapon, "mugen_yoroi", "ash_dragon");
         }
 
+        /// <summary>The light of a Legendary armour hangs on the rig, and on his drawings with every weapon whose drawings take armour.</summary>
         [Test]
-        public void HisArmoursLight_ComesAndGoesWithTheRig()
+        public void HisArmoursLight_HangsOnTheRig_AndOnHisDrawings()
         {
             Assume.That(SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null);
             var def = With("bokken");       // no set shows the wooden sword, so the rig draws it for good
@@ -447,7 +459,12 @@ namespace Kage.Tests
             Assert.IsTrue(Light(), "with a wooden sword");
             kage.EquipWeapon("kagetsu");
             RenderedFrame(kage);
-            Assert.IsFalse(Light(), "with a katana");
+            Assert.AreEqual(def.armor, kage.Sprites.Armor?.Id, "he wears it on the katana's drawings");
+            Assert.IsTrue(Light(), "with a katana");
+            kage.EquipWeapon("raiko_no_tachi");
+            RenderedFrame(kage);
+            Assert.IsNull(kage.Sprites.Armor, "that sword's drawings take no armour");
+            Assert.IsFalse(Light(), "so it is out");
             kage.EquipWeapon("bokken");
             RenderedFrame(kage);
             Assert.IsNull(kage.Sprites, "the rig draws it again");
@@ -487,7 +504,7 @@ namespace Kage.Tests
             Assert.AreNotEqual(Stats(KageCharacter.Def(), true), worn, "the armour does something");
         }
 
-        /// <summary>A kunai at any Rage since SAN-172, and he is himself again afterwards.</summary>
+        /// <summary>No katana has a rage art: a kunai at any Rage, and he is himself again afterwards.</summary>
         [TestCaseSource(nameof(Katanas))]
         public void SpecialAndDown_AtFullRage_EndsWithHimDrawn(string weapon)
         {
@@ -504,17 +521,22 @@ namespace Kage.Tests
 
         // ---------------------------------------------------------------------------------------------- outside the fight
         [Test]
-        public void HisMenuPortraits_KeepThePartSet()
+        public void HisMenuPortraits_ShowHimInHisGear()
         {
             _root = new GameObject("Kage sprites");
             var box = new GameObject("Card", typeof(RectTransform));
             box.transform.SetParent(_root.transform, false);
             ProfileKage card = null;
             ProfileKage.Ensure(ref card, _root.transform, (RectTransform)box.transform, GameRules.DefaultSave(false), 300, 400);
-            try { AssertDrawnBy(card.Fighter, false, "the profile"); }
-            finally { Object.DestroyImmediate(card.gameObject); }
+            var sheets = typeof(ProfileKage).GetField("sheets", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(card);
+            try { AssertDrawnBy(card.Fighter, true, "the profile"); }
+            finally
+            {
+                Object.DestroyImmediate(card.gameObject);
+                sheets?.GetType().GetMethod("Close").Invoke(sheets, null);      // edit mode calls no OnDestroy: a set left held would keep his sheets in
+            }
 
-            // a story portrait shows his hairstyle, which his sprites don't
+            // a story portrait shows the hairstyle he fights in
             Color32[] Portrait(string hair)
             {
                 var def = CharacterCatalog.Get(KageCharacter.Id);

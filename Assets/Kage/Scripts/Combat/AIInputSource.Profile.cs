@@ -304,6 +304,9 @@ namespace Kage
             float aggr = presses ? 1f : Aggression(self);
             float pref = PreferredRange;
 
+            // Kage played by the AI: his rage art, as soon as it would take hold
+            if (self.RageArtReady && !opp.WouldTurnAside(self)) { Enqueue(1, 0, -1, Btn.X); _comboLeft = 0; return; }
+
             if (HasBook(self))
             {
                 if ((oppDown || Rising(opp)) && PickPattern(self, dist, PatternGate.Down)) return;

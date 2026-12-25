@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Kage.CombatLab;
 using Kage.Rules;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -8,9 +9,10 @@ namespace Kage
 {
     /// <summary>
     /// The speakers' portraits in the dialogue box (SAN-135, GLOSSARY: story scene). A <see cref="PortraitKind.Rig"/> portrait is a
-    /// head-and-shoulders render of the speaker's in-game character: the same rig the fights build (<see cref="FightBuilder.Spawn"/>, so Kage
-    /// wears his loadout), stood in its reference pose in a studio far off every stage, drawn once by a small camera into a transparent
-    /// texture and put away. Any character can have one. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's boss card);
+    /// head-and-shoulders render of the speaker's in-game character, built as the fights build it (<see cref="FightBuilder.Spawn"/>) in a studio
+    /// far off every stage, drawn once by a small camera into a transparent texture and put away. Kage is the one of the fights: his sprites in
+    /// the armour, hair or helmet he wears (<see cref="Shoot"/>, which takes the HUD medal's picture too). Everyone else stands as his part set
+    /// in its reference pose. Any character can have one. A <see cref="PortraitKind.Card"/> portrait is a UI image (Raikon's boss card);
     /// a <see cref="PortraitKind.Machine"/> portrait has no picture yet, only its waveform colour (the recordings, a later ticket).
     /// Render on the main thread outside a camera's render (an Update), as <see cref="HudPortrait"/> does.
     /// </summary>
@@ -26,6 +28,8 @@ namespace Kage
         readonly StoryScript _script;
         readonly Func<string, CharacterDef> _defOf;
         readonly Dictionary<string, Texture> _textures = new();
+        /// <summary>What the speakers drawn from the stage world's own characters wore for their picture.</summary>
+        readonly Dictionary<string, (string armor, string head)> _worn = new();
 
         /// <param name="defOf">The character a rig portrait draws, by catalog id (the stage world gives Kage's loadout); null: the catalog's.</param>
         public StoryPortraits(StoryScript script, Func<string, CharacterDef> defOf = null)
@@ -34,19 +38,27 @@ namespace Kage
             _defOf = defOf;
         }
 
-        /// <summary>The speaker's portrait picture, drawn on first use; null when it has none (an unknown speaker, a machine, a missing character).</summary>
+        /// <summary>
+        /// The speaker's portrait picture, drawn on first use and again when the armour, hair or helmet has changed; null when it has none (an
+        /// unknown speaker, a machine, a missing character).
+        /// </summary>
         public Texture Get(string speakerId)
         {
             if (string.IsNullOrEmpty(speakerId)) return null;
-            if (_textures.TryGetValue(speakerId, out var t)) return t;
             var sp = _script?.Speaker(speakerId);
+            var own = sp?.portrait != null && sp.portrait.kind == PortraitKind.Rig ? _defOf?.Invoke(sp.portrait.character) : null;
+            if (_textures.TryGetValue(speakerId, out var t))
+            {
+                if (own == null || (_worn.TryGetValue(speakerId, out var was) && was.armor == own.armor && was.head == own.hairstyle)) return t;
+                Free(t);
+            }
             t = null;
             if (sp != null && sp.portrait != null)
             {
                 switch (sp.portrait.kind)
                 {
                     case PortraitKind.Rig:
-                        var def = _defOf?.Invoke(sp.portrait.character) ?? DefOf(sp.portrait.character);
+                        var def = own ?? DefOf(sp.portrait.character);
                         if (def != null) t = Render(def, sp.Left ? 1f : -1f);
                         break;
                     case PortraitKind.Card:
@@ -55,6 +67,7 @@ namespace Kage
                 }
             }
             _textures[speakerId] = t;
+            if (own != null) _worn[speakerId] = (own.armor, own.hairstyle);
             return t;
         }
 
@@ -75,25 +88,63 @@ namespace Kage
 
         /// <summary>
         /// Draws <paramref name="def"/> head and shoulders, facing <paramref name="face"/> (Kage on the left looks right, into the box).
-        /// A fighter stands in its reference pose (<see cref="Fighter.ResetForRound"/>) for the one frame of the render; a speaker who never
-        /// fights (<see cref="CharacterFlags.NonFighter"/>) stands as a <see cref="StoryActor"/>.
         /// </summary>
         public static RenderTexture Render(CharacterDef def, float face)
         {
             var rt = new RenderTexture(Width, Height, 16, RenderTextureFormat.ARGB32) { name = "StoryPortrait_" + def.id, antiAliasing = 4 };
             rt.Create();
+            Shoot(def, face, rt, KageBust);
+            return rt;
+        }
+
+        /// <summary>
+        /// The part of Kage a picture shows, in metres from his drawn eyes: how far down it goes, the highest and the furthest back and ahead it
+        /// must hold, and the room round them. Up and Back are for the hair in his own sheets; with a head piece on him the picture closes in on that, and
+        /// holds LeastUp and LeastBack.
+        /// </summary>
+        internal struct Crop
+        {
+            public float Down, Up, Back, Ahead, LeastUp, LeastBack, Margin;
+            /// <summary>The picture is seen as a disc: its corners are not.</summary>
+            public bool Round;
+            /// <summary>His gear is drawn at twice the sheets' density, for a picture that shows him larger than they do.</summary>
+            public bool Sharp;
+            /// <summary>What lies behind him, from the middle to the edge; clear for nothing.</summary>
+            public Color Middle, Edge;
+        }
+
+        // His hair in the Idle: .39 m above his eyes, .46 behind them and .12 ahead. The chest and both shoulder guards end .55 below.
+        static readonly Crop KageBust = new() { Down = .55f, Up = .39f, Back = .46f, Ahead = .24f, LeastUp = .36f, LeastBack = .42f, Margin = .03f, Sharp = true };
+
+        const float LightAt = 1.4f;                 // seconds into the light of a Legendary armour that are shown
+        // The middle of the halo (ArmorAura's middle of his head) from his eyes, and how far from them the picture may go for what he wears on it, metres.
+        const float HaloBehindEyes = .05f, HaloOverEyes = .02f, MostUp = .85f, MostBack = .7f, MostAhead = .5f;
+        const float Flames = .09f;                  // how far the fire of a Legendary helmet stands out over it and behind it in the still
+
+        /// <summary>
+        /// Takes the picture of <paramref name="def"/> into <paramref name="into"/>. A fighter stands in its reference pose
+        /// (<see cref="Fighter.ResetForRound"/>) for the one frame of it, Kage at ease in his Idle as the fights draw him, in his gear and its light;
+        /// <paramref name="kage"/> is what of him it shows. A speaker who never fights (<see cref="CharacterFlags.NonFighter"/>) stands as a
+        /// <see cref="StoryActor"/>.
+        /// </summary>
+        /// <param name="weapon">The weapon Kage holds now, when it may not be the one of his loadout: only a set that is on show already is read.</param>
+        internal static void Shoot(CharacterDef def, float face, RenderTexture into, Crop kage, string weapon = null)
+        {
             var root = new GameObject("StoryPortraitStudio");
             root.transform.position = new Vector3(StudioX, 0f, 0f);
             GameObject camGo = null;
+            Mesh ground = null;
+            // A fight on a manual clock runs its own physics steps. The studio's builder would put Unity's back on for good.
+            var physics = Physics2D.simulationMode;
+            if (physics == SimulationMode2D.Script) Physics2D.simulationMode = SimulationMode2D.FixedUpdate;
             try
             {
                 Transform head;
-                GameObject drawn;
+                Fighter dressed = null;
                 if ((def.flags & CharacterFlags.NonFighter) != 0)
                 {
                     var a = StoryActor.Spawn(root.transform, def, StudioX, 0f, face);
                     head = a.Rig != null ? a.Rig.Bone(B.Head) : null;
-                    drawn = a.gameObject;
                 }
                 else
                 {
@@ -101,12 +152,39 @@ namespace Kage
                     fight.Context.SpriteFighters = false;
                     fight.Context.Bounds.Set(StudioX - StageBounds.DefaultHalf, StudioX + StageBounds.DefaultHalf);
                     var f = fight.Spawn(def, 0, HeldInput.Instance);
+                    if (def.id == KageCharacter.Id)       // young Kage and everyone else keep their part sets here
+                    {
+                        if (weapon != null && weapon != def.weaponId) f.EquipWeapon(weapon, 1);
+                        fight.Context.SpriteFighters = true;
+                        f.RefreshSprites();
+                    }
                     f.ResetForRound(StudioX, face);
                     if (f.rb != null) f.rb.simulated = false;
                     head = f.rig != null ? f.rig.Bone(B.Head) : null;
-                    drawn = f.gameObject;
+                    if (f.Sprites != null)
+                    {
+                        dressed = f;
+                        if (kage.Sharp) f.Sprites.Density = 2;
+                        f.Sprites.Draw(0f);
+                        if (f.TryGetComponent<ArmorAura>(out var light)) light.Still(LightAt);
+                        LegendaryHelmetFire.Still(f);
+                    }
                 }
-                foreach (var r in drawn.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = Layer;
+
+                float scale = Mathf.Max(0.8f, def.bodyScale), aspect = into.width / (float)into.height, half = HalfHeight * scale;
+                // the head bone is at the neck: the hair just inside the top, the shoulders and chest below
+                Vector2 h = head != null ? (Vector2)head.position : new Vector2(StudioX, 1.6f * scale);
+                var at = new Vector2(h.x - face * 0.02f * scale, h.y + 0.1f * scale);
+                if (dressed != null)
+                {
+                    at = Frame(dressed, face, kage, aspect, out half);
+                    if (kage.Middle.a > 0f)
+                    {
+                        ground = MeshKit.Disc(Vector2.zero, half * 1.42f * Mathf.Max(1f, aspect), kage.Middle, kage.Edge, 48);
+                        MeshKit.MakeRenderer("PortraitGround", root.transform, ground, MeshKit.Alpha, -3000).transform.position = at;
+                    }
+                }
+                foreach (var r in root.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = Layer;
 
                 camGo = new GameObject("StoryPortraitCamera") { hideFlags = HideFlags.HideAndDontSave };
                 var cam = camGo.AddComponent<Camera>();
@@ -117,23 +195,58 @@ namespace Kage
                 cam.cullingMask = 1 << Layer;
                 cam.nearClipPlane = 0.1f;
                 cam.farClipPlane = 50f;
-                cam.targetTexture = rt;
-                cam.aspect = Width / (float)Height;
+                cam.targetTexture = into;
+                cam.aspect = aspect;
                 var data = cam.GetUniversalAdditionalCameraData();
                 if (data != null) { data.renderPostProcessing = false; data.antialiasing = AntialiasingMode.None; data.renderShadows = false; }
-                float scale = Mathf.Max(0.8f, def.bodyScale);
-                cam.orthographicSize = HalfHeight * scale;
-                // the head bone is at the neck: the hair just inside the top, the shoulders and chest below
-                Vector2 h = head != null ? (Vector2)head.position : new Vector2(StudioX, 1.6f * scale);
-                cam.transform.position = new Vector3(h.x - face * 0.02f * scale, h.y + 0.1f * scale, -10f);
+                cam.orthographicSize = half;
+                cam.transform.position = new Vector3(at.x, at.y, -10f);
                 cam.Render();
             }
             finally
             {
                 CleanupCamera(camGo);
                 UnityEngine.Object.DestroyImmediate(root);
+                if (ground != null) UnityEngine.Object.DestroyImmediate(ground);
+                Physics2D.simulationMode = physics;
             }
-            return rt;
+        }
+
+        /// <summary>
+        /// Where the camera stands, and half the height it sees, for <paramref name="crop"/> of the dressed Kage: a tall helmet and a halo are held whole.
+        /// </summary>
+        static Vector2 Frame(Fighter f, float face, Crop crop, float aspect, out float half)
+        {
+            var body = f.Sprites.Body;
+            if (!f.Sprites.Point(SpritePoint.Eyes, out var eyes, out _))
+                eyes = new Vector2(face > 0f ? body.bounds.max.x - .69f : body.bounds.min.x + .69f, body.bounds.max.y - .39f);      // a set without the point has his hair in its sheets
+            string worn = Hairstyles.Resolve(f.Character?.hairstyle);
+            float up = crop.Up, back = crop.Back, ahead = crop.Ahead, fire = Hairstyles.HelmetTier(worn) == "legendary" ? Flames : 0f;
+            void Hold(float x, float y)
+            {
+                up = Mathf.Max(up, Mathf.Min(y, MostUp));
+                back = Mathf.Max(back, Mathf.Min(-x, MostBack));
+                ahead = Mathf.Max(ahead, Mathf.Min(x, MostAhead));
+            }
+            var piece = f.Sprites.Dressed ? GearModel.Head(worn) : null;
+            if (piece != null && piece.Boxes[(int)GearBone.Head] is { any: true } box)
+            {
+                (up, back) = (crop.LeastUp, crop.LeastBack);
+                for (int i = 0; i < 4; i++)
+                {
+                    var corner = new Vector3(box.middle.x, box.middle.y + box.half.y * ((i & 1) * 2 - 1), box.middle.z + box.half.z * ((i & 2) - 1));
+                    if (f.Sprites.Gear(GearBone.Head, corner, out var world)) Hold((world.x - eyes.x) * face - ((i & 1) == 1 ? fire : 0f), world.y - eyes.y + fire);
+                }
+            }
+            if (f.Sprites.Armor != null && f.TryGetComponent<ArmorAura>(out var light) && light.Kind != ArmorAuraKind.None)
+            {
+                float reach = ArmorAura.HaloReach * (f.Character?.bodyScale ?? 1f) - crop.Margin;     // its glow may run out of the picture
+                Hold(-HaloBehindEyes - reach, HaloOverEyes + reach);
+                Hold(-HaloBehindEyes + reach, HaloOverEyes);
+            }
+            float high = up + crop.Down, wide = back + ahead;
+            half = (crop.Round ? Mathf.Max(high, wide) * .5f : Mathf.Max(high * .5f, wide * .5f / aspect)) + crop.Margin;
+            return eyes + new Vector2(face * (ahead - back) * .5f, (up - crop.Down) * .5f);
         }
 
         static void CleanupCamera(GameObject camGo)
@@ -146,13 +259,17 @@ namespace Kage
 
         public void Dispose()
         {
-            foreach (var t in _textures.Values)
-                if (t is RenderTexture rt && rt != null)
-                {
-                    rt.Release();
-                    if (Application.isPlaying) UnityEngine.Object.Destroy(rt); else UnityEngine.Object.DestroyImmediate(rt);
-                }
+            foreach (var t in _textures.Values) Free(t);
             _textures.Clear();
+            _worn.Clear();
+        }
+
+        // a card's picture is an asset, and stays
+        static void Free(Texture t)
+        {
+            if (t is not RenderTexture rt || rt == null) return;
+            rt.Release();
+            if (Application.isPlaying) UnityEngine.Object.Destroy(rt); else UnityEngine.Object.DestroyImmediate(rt);
         }
     }
 }

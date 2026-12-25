@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Tsubame_Cross",
+  "role": "Accent over the contact of a heavy blow or a knock-out with the twin blades",
+  "style": "Hard-edged ink and cyan, thin crooked bolts that stand still",
+  "dominant_shape": "Two fine crooked strands crossing in the foe",
+  "palette": {
+    "core": [
+      230,
+      249,
+      255
+    ],
+    "body": [
+      56,
+      200,
+      255
+    ],
+    "dark": [
+      2,
+      22,
+      38
+    ],
+    "matter": [
+      16,
+      98,
+      160
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "strike",
+      "expect": "Two white strands cross at the point of contact"
+    },
+    {
+      "frame": 6,
+      "name": "return",
+      "expect": "The same cross on a new, mirrored path in cyan"
+    },
+    {
+      "frame": 12,
+      "name": "exit",
+      "expect": "Only a few needles and splinters are left"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Falling strand",
+      "role": "first strike along the falling cut",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f4"
+    },
+    {
+      "name": "1:Rising strand",
+      "role": "first strike along the rising cut",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f5"
+    },
+    {
+      "name": "2:Falling again",
+      "role": "return stroke on a mirrored path",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f9"
+    },
+    {
+      "name": "3:Rising again",
+      "role": "return stroke on a mirrored path",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f10"
+    },
+    {
+      "name": "4:Needles",
+      "role": "sparks thrown out of the crossing",
+      "primitive": "radial_sparks",
+      "exit": "gone by f11"
+    },
+    {
+      "name": "5:Splinters",
+      "role": "cyan chips that fall",
+      "primitive": "debris",
+      "exit": "gone by f13"
+    }
+  ],
+  "acceptance": [
+    "The cross is on two different paths at f1 and f6, and neither moves",
+    "Clear by f15"
+  ],
+  "avoid": [
+    "A round glow or a star flare",
+    "Red or violet",
+    "A strand that slides along the cut"
+  ]
+}

@@ -78,7 +78,8 @@ namespace Kage
         }
 
         /// <summary>
-        /// Special + Down: a kunai if any are left, else nothing, whatever the Rage (SAN-172).
+        /// Special + Down: the rage art of a Legendary weapon in his hands with a full Rage bar and a foe to strike (<see cref="TryRageArt"/>), else a
+        /// kunai if any are left, else nothing.
         /// Returns true when the press was used up (including the "nothing" case); false when it is not for this
         /// method (in the air), so the caller falls through to the move table.
         /// </summary>
@@ -86,6 +87,7 @@ namespace Kage
         {
             if (!Grounded) return false;
             ConsumeBuffer();
+            if (TryRageArt()) return true;
             if (StartKunaiThrow()) return true;
             if (Has(CharacterFlags.CanThrowKunai)) KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.1f, "NO KUNAI", new Color(0.7f, 0.7f, 0.7f), 0.7f);
             return true;

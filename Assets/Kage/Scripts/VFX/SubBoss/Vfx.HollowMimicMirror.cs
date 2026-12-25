@@ -68,7 +68,8 @@ namespace Kage
                     var mesh = image._mesh[i] = new Mesh { name = "MimicImage" };
                     mesh.MarkDynamic();
                     owner.meshes.Add(mesh);
-                    var r = MeshKit.MakeRenderer(i == 0 ? "Light" : "Dark", root.transform, mesh, MeshKit.Alpha, order + i);
+                    // Kage in his gear is copied with a material of his own (KageDresser.Copy)
+                    var r = MeshKit.MakeRenderer(i == 0 ? "Light" : "Dark", root.transform, mesh, picture ? drawn[0].sharedMaterial : MeshKit.Alpha, order + i);
                     block.SetColor(MeshKit.PropFlashColor, i == 0 ? light : dark);
                     block.SetFloat(MeshKit.PropFlash, picture ? Flat : 1f);
                     r.SetPropertyBlock(block);

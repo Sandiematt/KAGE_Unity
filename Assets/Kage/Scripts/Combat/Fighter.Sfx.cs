@@ -22,7 +22,7 @@ namespace Kage
             CombatAudio?.PlayAt(Pos, step.key, SfxKind.Land, step.volume,
                 (heavy ? 1f : 1.18f) + (foot == B.FootF ? .035f : 0f));
             Vector2 at = new(rig.World(foot, Vector2.zero).x, rig.groundY);
-            Vfx.I?.Dust(at, step.dust, -_gaitDir * facing);
+            if (!OwnsSteps) Vfx.I?.Dust(at, step.dust, -_gaitDir * facing);      // his weapon may draw them (WeaponFx.OwnSteps)
         }
 
         static StrikeKind KindOf(HitPoint p) => p switch
@@ -150,6 +150,12 @@ namespace Kage
                 case "tachi": return strong ? "wpn_tachi_hit_heavy" : "wpn_tachi_hit_light";
                 default: return strong ? "wpn_mumei_hit_heavy" : "wpn_mumei_hit_light";
             }
+        }
+
+        /// <summary>A beat of a rage art: its recorded sound, or the plain one that stands in where the bank has none by that name.</summary>
+        internal void ArtSfx(string key, SfxKind otherwise, float intensity = 1f, float pitch = 1f)
+        {
+            if (PresentsCombat) CombatAudio?.Play(key, otherwise, intensity, pitch);
         }
 
         /// <summary>The weapon's riposte out of a guard or a parry (Fighter.Style.cs TryRiposte): Kagetsu's and Shizuka's iai draws, the spear's tide turn, the hammer's anvil.</summary>

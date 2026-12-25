@@ -69,16 +69,17 @@ namespace Kage
             Vfx.I?.PrismSparks(info.contact, final || info.crit ? 5 : 2, size * 0.65f);
         }
 
-        void LegendaryParry(Vector2 at, Vector2 dir)
+        /// <param name="drawn">His weapon has drawn the clash itself (<see cref="WeaponFx.Parry"/>): only the sound is left.</param>
+        void LegendaryParry(Vector2 at, Vector2 dir, bool drawn)
         {
             if (ReaperBlade)
             {
-                Vfx.I?.EclipseSeal(at, LastParryPerfect ? 0.68f : 0.44f, -facing, 0.28f);
+                if (!drawn) Vfx.I?.EclipseSeal(at, LastParryPerfect ? 0.68f : 0.44f, -facing, 0.28f);
                 CombatAudio?.Play("art_requiem_chains", 0.58f, 1.24f);
             }
             else
             {
-                Vfx.I?.AnvilWake(at, -dir, LastParryPerfect ? 1.18f : 0.78f);
+                if (!drawn) Vfx.I?.AnvilWake(at, -dir, LastParryPerfect ? 1.18f : 0.78f);
                 CombatAudio?.Play("wpn_iwakudaki_counter_anvil", 0.68f, 0.84f);
             }
         }

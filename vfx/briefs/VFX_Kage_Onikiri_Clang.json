@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Onikiri_Clang",
+  "role": "accent over his parry",
+  "style": "Flat hard-edged slag, all weight, ground-up",
+  "dominant_shape": "A curtain of chips falling straight down from where two irons met",
+  "palette": {
+    "core": [
+      255,
+      210,
+      160
+    ],
+    "body": [
+      255,
+      58,
+      28
+    ],
+    "dark": [
+      42,
+      5,
+      0
+    ],
+    "matter": [
+      64,
+      18,
+      12
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "clang",
+      "expect": "A few needles leave the edge"
+    },
+    {
+      "frame": 8,
+      "name": "curtain",
+      "expect": "Hot chips drop straight down, no wider than his shoulders"
+    },
+    {
+      "frame": 24,
+      "name": "last",
+      "expect": "Only crusted chips are left, near the deck"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Off the edge",
+      "role": "contact",
+      "primitive": "radial_sparks",
+      "exit": "Gone by frame 7"
+    },
+    {
+      "name": "1:First chips",
+      "role": "body",
+      "primitive": "debris",
+      "exit": "Gone by frame 21"
+    },
+    {
+      "name": "2:Late chips",
+      "role": "secondary",
+      "primitive": "debris",
+      "exit": "Gone by frame 32"
+    },
+    {
+      "name": "3:Crust",
+      "role": "matter, dark",
+      "primitive": "debris",
+      "exit": "Gone by frame 33"
+    }
+  ],
+  "acceptance": [
+    "The chips fall in a column and do not fan out",
+    "It is over within half a second"
+  ],
+  "avoid": [
+    "A spray back at the attacker",
+    "A ring",
+    "A flash of its own"
+  ]
+}

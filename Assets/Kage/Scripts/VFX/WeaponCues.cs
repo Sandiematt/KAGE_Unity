@@ -4,7 +4,7 @@ namespace Kage
 {
     /// <summary>
     /// The weapon styles' own named cues (ADR-0007; docs/weapon-styles.md): Iwakudaki's fissure & heavy ground impacts,
-    /// and Onikiri's ground-gouging spark drag during windup.
+    /// and Onikiri's ground-gouging spark drag during windup. Kage's weapon is asked first (<see cref="WeaponFx.Cue"/>) and may draw its own.
     /// </summary>
     public static class WeaponCues
     {
@@ -20,9 +20,11 @@ namespace Kage
             EffectCues.Register(HammerGroundImpactCue, PlayHammerImpact);
         }
 
+        static bool Own(string id, Vector2 at, in CueArgs a) => a.owner != null && a.owner.Fx is { } fx && fx.TryCue(id, at, a);
+
         static void PlayFissure(Vector2 pos, in CueArgs a)
         {
-            if (a.follow == null) return;
+            if (a.follow == null || Own(HammerMoves.FissureCue, pos, a)) return;
             var go = new GameObject("FissureTrail");
             go.transform.SetParent(a.follow, false);
             go.AddComponent<FissureTrail>().dir = a.dir.x >= 0f ? 1f : -1f;
@@ -30,7 +32,7 @@ namespace Kage
 
         static void PlayFissureHit(Vector2 pos, in CueArgs a)
         {
-            if (Vfx.I == null) return;
+            if (Vfx.I == null || Own(HammerMoves.FissureHitCue, pos, a)) return;
             Vfx.I.QuakeStomp(new Vector2(pos.x, 0f), 0.9f);
         }
 
@@ -43,6 +45,7 @@ namespace Kage
             if (a.owner != null && a.owner.rig != null)
                 tip = a.owner.Sprites != null ? a.owner.SeenWeapon(1f) : a.owner.rig.World(B.Sword, a.owner.BladeTipLocal);
             Vector2 at = new(tip.x, Mathf.Max(0.04f, Mathf.Min(tip.y, 0.24f)));
+            if (Own(OnikiriSparkDragCue, at, a)) return;
             Vfx.I.Dust(new Vector2(at.x, 0.02f), 0.55f, -dir);
             for (int i = 0; i < 6; i++)
             {
@@ -58,6 +61,8 @@ namespace Kage
             if (Vfx.I == null) return;
             float dir = a.dir.x >= 0f ? 1f : -1f;
             Vector2 at = a.owner != null ? new Vector2(a.owner.Pos.x + dir * 0.92f, 0.02f) : new Vector2(pos.x, 0.02f);
+            // the same landing as the move's tremor: a weapon that has drawn that leaves this out too
+            if (Own(HammerGroundImpactCue, at, a) || (a.owner != null && a.owner.OwnsQuake(at, 1.35f))) return;
             Vfx.I.BasaltFracture(at, Vector2.up, .82f, 6, .38f);
             Vfx.I.Dust(at, 1.35f, dir);
             Vfx.I.Dust(at, 1.1f, -dir);

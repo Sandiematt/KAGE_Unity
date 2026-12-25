@@ -1,7 +1,7 @@
 # ADR-0015: Sprite fighters drawn over the gameplay skeleton
 
-- Status: Accepted (2026-12-22, SAN-168, SAN-169). Amended 2026-12-24 (SAN-198): Raikon is a sprite fighter too. Amended 2026-12-25 (SAN-214): so are Act II's four sub-bosses, the Hollow Ward and the Hollow Mimic ([below](#amendment-2026-12-25-act-iis-own-fighters)).
-- Related: ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0012
+- Status: Accepted (2026-12-22, SAN-168, SAN-169). Amended 2026-12-24 (SAN-198): Raikon is a sprite fighter too. Amended 2026-12-25 (SAN-214): so are Act II's four sub-bosses, the Hollow Ward and the Hollow Mimic ([below](#amendment-2026-12-25-act-iis-own-fighters)). Amended 2026-12-25 (SAN-261): Kage's armour, hair and helmets show on his sprites ([ADR-0016](0016-gear-on-the-sprite-kage.md)).
+- Related: ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0012, ADR-0016
 
 ## Context
 
@@ -23,7 +23,7 @@ A **sprite set** replaces only the drawing. The fighter still builds its rig. Th
 - Raikon is drawn from a set of his own (2026-12-24, SAN-198, the owner's decision). He was the last fighter of Act I drawn as a jointed cut-out, and the finale looked like another game. Only the drawing changes: his health, moves, frames, hit windows, reach, phases and AI stay, so a blow drawn too far from its hit point is fixed in the art, never in the move. His last two phases use the stance `storm`, from the first frame of Ascension.
 - An upgrade of a move in a later phase (an id that ends in `.storm`) shows the plain move's clip unless it has one of its own.
 - The clips draw the sword in his hand, in the scabbard or gone. Nothing of the hidden rig is shown or hidden for it. A move that takes him out of sight hides his drawing and his shadow, and whatever ends the move brings them back.
-- Equipped armour and hairstyle keep their stats and perks but do not show on the sprites.
+- Equipped armour and hairstyle keep their stats and perks but do not show on the sprites. (Until 2026-12-25. They do now: [below](#amendment-2026-12-25-kages-gear).)
 
 - Kage's falls go the way the skeleton does, over backwards, and his drawn hips follow the body's arc (2026-12-24). A picture stands on its lowest part, so in the air it is placed by its hips instead.
 
@@ -37,7 +37,7 @@ Rejected:
 
 - Two things describe one blow, the pose and the picture, and they can disagree. Tests compare them for every move.
 - A redesigned foe's moves are measured from its drawings, so its hit windows change. A foe may have its own move set instead of its weapon family's (ADR-0006). The shared families were first left as they were, because Kage's other weapons and Act II's characters use them. Amended 2026-12-23: Kage's weapons are those families, so the twin, spear, cleaver and tachi families are now measured from Kage's drawings too. Raikon, Tsugumi, Utsushi, the Hollow Ward and the Hollow Mimic take the new timing with them.
-- Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai.
+- Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai. (Since 2026-12-25 the two Legendary weapons have a new one each: [legendary-arts.md](../legendary-arts.md).)
 - A character's sheets take tens of megabytes of graphics memory, so they load per stage. Raikon's come in with the Gate Bridge.
 - Raikon's part set builds only the gameplay skeleton (SAN-209). His HUD medal frames the eyes in Idle. The boss bar, campaign map and dialogue share his rendered card.
 
@@ -81,3 +81,14 @@ Rejected:
 
 - **Drawing the old moves.** It would have cost the same work and left four sub-bosses who fight like Kage's spare weapons.
 - **One set of clips for both phases, played faster in the second.** That is what the phases were before: the same fight with other numbers.
+
+## Amendment, 2026-12-25: Kage's gear
+
+SAN-261. The armour, the hair and the helmet he has equipped show on his sprites. [ADR-0016](0016-gear-on-the-sprite-kage.md) has the decision and its reasons.
+
+- His sheets are drawn again without hair, each drawing in its old place. A depth sheet and the pose of his joints lie beside them.
+- The game puts his gear on the drawing on show and lays the drawing over it by depth. No set is added for an armour.
+- What this ADR decided about the drawing stays: the skeleton decides every hit, a move's frames time its clip, and one set of his is in memory for the weapon he holds.
+- Raiko no Tachi's set and the Vanguard Yari's keep their hair painted in and take no armour.
+- The trophy armours have no gear, so they still don't show.
+- The menus and portraits that show Kage draw him from his sprites as well: the Armory, the profile, the HUD medal and the dialogue box. His part set no longer draws any of them.

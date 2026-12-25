@@ -10,7 +10,8 @@ namespace Kage
     /// sound and voice is read, and every look of Kage, every foe, every stage's world and the menus are built once, shown for a frame under
     /// the splash, and put away. The first build of each is the slow one (its outlines are triangulated, its textures go to the graphics
     /// card, its shaders compile); what it leaves in the caches makes the next one quick enough to happen under the ink wipe, so no
-    /// later screen needs a loading screen.
+    /// later screen needs a loading screen. Kage's sheets are too large to stay: the Armory's one set is read here so that his armour and hair
+    /// are drawn on him once, and is let go again. The Armory reads it anew in the background (<see cref="StudioSprites"/>).
     /// </summary>
     public static class GamePreload
     {
@@ -38,7 +39,7 @@ namespace Kage
                 new("pictures", 400f, () => { Ui.LoadAll(); return null; }),
                 new("sounds", 250f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/SFX")); return null; }),
                 new("voices", 170f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/Voice")); return null; }),
-                new("effects", 60f, () => { AkariAttackEffects.Load(); KageInk.Load(); return Shaders(parent); }),
+                new("effects", 60f, () => { AkariAttackEffects.Load(); KageInk.Load(); WeaponAccents.Load(); return Shaders(parent); }),
             };
             // what Kage can wear and carry, so the loadout and the Armory put it on at once; a few to a step, since each step waits for a frame
             var looks = new List<(ArmoryTab tab, string id)>();
@@ -46,12 +47,27 @@ namespace Kage
             foreach (string id in Hairstyles.Ids) looks.Add((ArmoryTab.Hairstyles, id));
             foreach (var w in JsTables.AllWeapons)
                 if (WeaponFamilies.FamilyIdOf(w.Id) != null) looks.Add((ArmoryTab.Weapons, w.Id));
+            StudioSprites studio = null;
+            steps.Add(new Step("armory", 250f, () =>
+            {
+                studio = new StudioSprites();
+                studio.Held.Get(SpriteRoster.KageBare);
+                return null;
+            }));
             for (int i = 0; i < looks.Count; i += LooksPerStep)
             {
                 var some = looks.GetRange(i, Mathf.Min(LooksPerStep, looks.Count - i));
-                steps.Add(new Step(string.Join(" ", some.ConvertAll(l => l.id)), 80f, () =>
-                    Stand(parent, some.ConvertAll(l => KageCharacter.Def(ArmoryView.PreviewSave(save, l.tab, l.id))))));
+                steps.Add(new Step(string.Join(" ", some.ConvertAll(l => l.id)), 120f, () =>
+                {
+                    // his gear as the galleries draw it; what has no gear file, and every weapon, on the rig the fights hide under his sprites
+                    var worn = some.FindAll(l => HasGear(l.tab, l.id));
+                    var rest = some.FindAll(l => !worn.Contains(l));
+                    return Stand(parent, rest.ConvertAll(l => KageCharacter.Def(ArmoryView.PreviewSave(save, l.tab, l.id))),
+                        worn.ConvertAll(l => ArmoryWorld.Unarmed(ArmoryView.PreviewSave(save, l.tab, l.id))), studio?.Held);
+                }));
             }
+            // after the last of them is put away
+            steps.Add(new Step("armory-away", 5f, () => { studio?.Close(); return null; }));
             // Warm the rigs for every wave. Only the chosen stage should bring in sheets.
             foreach (string id in CharacterCatalog.Ids)
             {
@@ -71,6 +87,10 @@ namespace Kage
         }
 
         const int LooksPerStep = 8;
+
+        /// <summary>An armour, a hairstyle or a helmet that is made for his sprites (Resources/Kage/Gear, docs/adr/0016). The trophy armours are not.</summary>
+        static bool HasGear(ArmoryTab tab, string id) =>
+            tab != ArmoryTab.Weapons && Resources.Load<TextAsset>((tab == ArmoryTab.Armor ? GearModel.ArmorFolder : GearModel.HeadFolder) + id) != null;
 
         /// <summary>
         /// Runs the steps, one per <c>MoveNext</c>; <c>Current</c> is the share of the load done. What a step built stays until the next
@@ -104,8 +124,8 @@ namespace Kage
             return go;
         }
 
-        /// <summary>Fighters built as a fight builds them.</summary>
-        static Action Stand(Transform parent, List<CharacterDef> defs)
+        /// <summary>Fighters built as a fight builds them: <paramref name="defs"/> on their part sets, <paramref name="drawn"/> from <paramref name="sprites"/>.</summary>
+        static Action Stand(Transform parent, List<CharacterDef> defs, List<CharacterDef> drawn = null, StageSprites sprites = null)
         {
             var go = Holder(parent);
             try
@@ -116,6 +136,9 @@ namespace Kage
                 var fight = new FightBuilder(go.transform, 1, manualClock: false);
                 fight.Context.SpriteFighters = false;
                 foreach (var def in defs) fight.Spawn(def, 1, new ScriptedInput());
+                fight.Context.SpriteFighters = sprites != null;         // read as each one is spawned
+                fight.Context.StageSprites = sprites;
+                if (drawn != null) foreach (var def in drawn) fight.Spawn(def, 1, new ScriptedInput());
             }
             catch { UnityEngine.Object.DestroyImmediate(go); throw; }
             return PutAway(go);

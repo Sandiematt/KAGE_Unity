@@ -4,6 +4,9 @@
   python Tools/armor_art/build.py preview <out dir> [ids]   render full-body & torso closeup preview sheets
   python Tools/armor_art/build.py export                    write Assets/Kage/Scripts/Character/Gear/ArmorDesigns.g.cs
   python Tools/armor_art/build.py icons [ids]               write icon_a_<id>.png portraits to Resources/UI/Img
+
+The eight armours the game draws on the sprite Kage are models in Tools/armor_art/gear, and gear/icons.py cuts their icons from his drawings. The outlines here
+are the old cut-out's, which the trophy armours still have.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +50,10 @@ def main():
         icons_dir = os.path.join(kit.ROOT, 'Assets', 'Kage', 'Resources', 'UI', 'Img')
         os.makedirs(icons_dir, exist_ok=True)
         ids = sys.argv[2:]
-        chosen = [a for a in armors.ALL if not ids or a.id in ids]
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gear'))
+        import icons
+        worn = icons.write([a for a in icons.ARMOURS if not ids or a in ids], icons_dir) if not ids or set(ids) & set(icons.ARMOURS) else []
+        chosen = [a for a in armors.ALL if (not ids or a.id in ids) and a.id not in icons.ARMOURS]
         for a in chosen:
             # Keep the whole silhouette inside the card, including Mugen's halo and the boots.
             points = [pt for _, _, polygon, _ in kit.draw_list(a) for pt in polygon]
@@ -56,7 +62,7 @@ def main():
             half = max(max(xs) - min(xs), max(ys) - min(ys)) * 0.53
             img = kit.render(a, cx=cx, cy=cy, half=half, size=256, ss=2, bg=(0, 0, 0, 0))
             img.save(os.path.join(icons_dir, f'icon_a_{a.id}.png'))
-        print('wrote', len(chosen), 'armor icons to', icons_dir)
+        print('wrote', len(chosen) + len(worn), 'armor icons to', icons_dir)
         return
 
     from PIL import Image, ImageDraw, ImageFont

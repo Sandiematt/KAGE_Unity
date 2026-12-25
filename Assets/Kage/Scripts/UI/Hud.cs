@@ -7,8 +7,8 @@ namespace Kage
     /// <summary>
     /// The fight HUD built in code (uGUI). The JS-style panels (Kage's and the foe's, the clock and round pips, the road strip, the boss
     /// bar, the combo counter, the pause button; SAN-108) are in <c>Hud.Panels.cs</c> and <c>Hud.Boss.cs</c>, drawn from the view model
-    /// (<see cref="FightHudModel"/>); this file keeps the rest: the announcer, the technique banner, the move
-    /// list, floating combat text, the screen flash and the dev arena's text (<c>Hud.StageCard.cs</c> has the title card and the prompt slip).
+    /// (<see cref="FightHudModel"/>); a rage art's band, word and glass in <c>Hud.RageArt.cs</c> and <c>Hud.Shatter.cs</c>. This file keeps
+    /// the rest: the announcer, the technique banner, the move list, floating combat text, the screen flash and the dev arena's text (<c>Hud.StageCard.cs</c> has the title card and the prompt slip).
     /// </summary>
     public partial class Hud : MonoBehaviour
     {
@@ -159,7 +159,7 @@ namespace Kage
                 "  A blow that connects can dash out of its recovery. A whiff can't: PUNISH a foe's whiff\n\n" +
                 "<b><color=#F06F6E>SHADOW ARTS</color></b>\n" +
                 "  I (35% meter) ........ Crimson Crescent (projectile)\n" +
-                "  ↓ + I ................ Kunai\n\n" +
+                "  ↓ + I ................ Kunai; with a Legendary weapon and full Rage, its RAGE ART\n\n" +
                 "<b><color=#F06F6E>MOVEMENT</color></b>\n" +
                 "  hold → walk, keep holding to run   Shift dash (→ / ← / air)   dash + hold → sprint\n" +
                 "  W / Space jump (tap = short hop), again in the air = double jump   ← walk back\n" +
@@ -261,6 +261,8 @@ namespace Kage
             else _announce.text = "";
 
             TickInk(dt);
+            TickRageCue(l, dt);
+            TickArt(dt);
 
             _bannerT += dt;
             if (_bannerT < _bannerDur)

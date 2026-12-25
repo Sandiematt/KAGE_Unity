@@ -20,7 +20,7 @@ namespace Kage
     /// 7. Dash Attack — Shadow Hook Lunge (<c>chain.dashHook</c>, Dash+S / Dash+P): low forward rush ending in a vicious downward hooking drag with the sickle.
     /// </para>
     /// </summary>
-    public sealed class ChainMoves : MoveSet
+    public class ChainMoves : MoveSet
     {
         public MoveDef jab, hilt, crouchJab, pull, groundHook;
         public MoveDef kick1, kick2, pushKick, backKick, sweep;
@@ -54,22 +54,38 @@ namespace Kage
         static readonly HitPoint[] FootN = { HitPoint.FootN, HitPoint.ShinN };
         static readonly HitPoint[] FootF = { HitPoint.FootF, HitPoint.ShinF };
         static readonly HitPoint[] FootTip = { HitPoint.FootN };
-        static readonly HitPoint[] Blade = { HitPoint.Blade };
+        protected static readonly HitPoint[] Blade = { HitPoint.Blade };
 
-        static Pose P() => new Pose();
+        protected static Pose P() => new Pose();
 
         /// <summary>Yamigama's asymmetric assassin guard (matches Fighter.WeaponStance).</summary>
-        static Pose Guard() =>
+        protected static Pose Guard() =>
             P().Hip(0.03f, -0.11f, -5f).Chest(-14f).Head(10f).Feet(0.33f, -0.30f)
                 .HandF(0.34f, 0.98f).Blade(32f).HandN(0.02f, 0.94f, -10f);
 
-        static Pose Lunge(float hx = 0.12f, float hy = -0.13f, float hipRot = -12f, float chest = -24f) =>
+        protected static Pose Lunge(float hx = 0.12f, float hy = -0.13f, float hipRot = -12f, float chest = -24f) =>
             P().Hip(hx, hy, hipRot).Chest(chest).Head(12f).Feet(0.42f, -0.26f);
 
-        static Pose Low(float hx = 0.08f, float hy = -0.40f) =>
+        protected static Pose Low(float hx = 0.08f, float hy = -0.40f) =>
             P().Hip(hx, hy, -8f).Chest(-32f).Head(18f).FootN(0.34f, 0.13f).FootF(-0.30f, 0.15f, -28f);
 
         ChainMoves(KatanaMoves katana) { ShareBodyMoves(katana); }
+
+        /// <summary>
+        /// A set of one weapon's own over <paramref name="family"/>, whose moves it plays by reference (<see cref="YamigamaMoves"/>). Nothing here
+        /// may be changed on the family's moves: Kasane and the Order's chainthrower fight with the same family.
+        /// </summary>
+        protected ChainMoves(ChainMoves family)
+        {
+            ShareBodyMoves(family);
+            arts = family.arts;
+            jab = family.jab; hilt = family.hilt; crouchJab = family.crouchJab; pull = family.pull; groundHook = family.groundHook;
+            kick1 = family.kick1; kick2 = family.kick2; pushKick = family.pushKick; backKick = family.backKick; sweep = family.sweep;
+            reap = family.reap; reapUp = family.reapUp; lash = family.lash; cyclone = family.cyclone; graveHook = family.graveHook;
+            crescentLift = family.crescentLift; dashHook = family.dashHook;
+            airJab = family.airJab; airKick = family.airKick; airReap = family.airReap; shadowFall = family.shadowFall;
+            counterGuard = family.counterGuard; counterReap = family.counterReap;
+        }
 
         public static ChainMoves Build(KatanaMoves katana)
         {

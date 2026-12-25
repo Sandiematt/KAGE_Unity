@@ -123,6 +123,9 @@ namespace Kage
             if (self.state == FState.Down) { if (!waiting && R() < 0.08f * Level && SharedPresses) o.p = true; return o; }
             if (self.state is FState.Hitstun or FState.Launched or FState.Thrown or FState.KO) { _plan.Clear(); _curLeft = 0; _parryTry = ParryAttempt = false; _stance = false; _stanceRepress = 0; DropChain(); return o; }
 
+            // Kage is still in the last beats of a rage art: nothing touches him, so nobody swings at him.
+            if (opp.Art != null) { DropGuard(); DropPattern(); _plan.Clear(); _curLeft = 0; DropChain(); return o; }
+
             if (!passive && waiting && group.Coordinated && opp.IsAttacking &&
                 NextBlow(self, opp, dist, out _, out var level) && level != HitLevel.Unblockable)
             {

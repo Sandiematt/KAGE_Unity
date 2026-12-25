@@ -146,7 +146,7 @@ namespace Kage.Tests
             yield return null;
             flow.Controller.OpenArmory();
             flow.Send(MenuCommand.Next);
-            yield return Until(() => flow.ArmoryWorld.Fighters.Count == 1, 4f, "the hairstyle preview");
+            yield return Until(() => flow.ArmoryWorld.Fighters.Count == 1, 10f, "the hairstyle preview");       // his sheets are read in the background
             Assert.AreEqual(6, Armory.View.Tiles.Length);
             Assert.AreEqual("tile:spike", Focus);
             flow.Send(MenuCommand.Right);
@@ -171,9 +171,7 @@ namespace Kage.Tests
                 flow.Active.Nav.SetFocus("tile:" + tile.Id);
                 flow.Send(MenuCommand.Submit);
                 Assert.AreEqual(tile.Id, Preview.Character.hairstyle);
-                var mesh = Preview.rig.GetComponentsInChildren<MeshRenderer>().Single(r => r.name == "Helmet_" + tile.Id);
-                Assert.AreSame(Preview.rig.Bone(B.Head), mesh.transform.parent);
-                Assert.IsNotEmpty(mesh.GetComponent<MeshFilter>().sharedMesh.triangles);
+                Assert.AreEqual(tile.Id, Preview.Sprites?.HeadPiece?.Id, "on his sprites, as he fights in it");
             }
             Assert.AreEqual("ash_dragon", new SaveStore(dir).Load().equipped.hairstyle);
             flow.Send(MenuCommand.Back);
@@ -183,7 +181,7 @@ namespace Kage.Tests
             yield return Until(() => flow.World.phase != StageWorld.Phase.Intro, 8f, "the title card to finish");
             if (flow.World.Story.SceneRunning) flow.World.Story.Skip();
             yield return Until(() => flow.World.phase == StageWorld.Phase.Fight, 6f, "the helmet in combat");
-            Assert.IsTrue(flow.World.Player.rig.GetComponentsInChildren<MeshRenderer>().Any(r => r.name == "Helmet_ash_dragon"));
+            Assert.AreEqual("ash_dragon", flow.World.Player.Sprites?.HeadPiece?.Id);
         }
 
         [UnityTest]
@@ -198,13 +196,14 @@ namespace Kage.Tests
             Assert.AreEqual(ArmoryTab.Armor, Armory.Tab);
             var ids = Armory.View.Tiles.Select(t => t.Id).ToArray();
             Assert.AreEqual(10, ids.Length);
-            yield return Until(() => flow.ArmoryWorld.Fighters.Count == ids.Length, 4f, "the full armour row");
+            yield return Until(() => flow.ArmoryWorld.Fighters.Count == ids.Length, 10f, "the full armour row");
             for (int i = 0; i < ids.Length; i++)
             {
                 Assert.AreEqual(ids[i], flow.ArmoryWorld.Fighters[i].Character.armor, "card " + i);
                 Assert.AreEqual("spike", flow.ArmoryWorld.Fighters[i].Character.hairstyle);
                 Assert.AreEqual("fists", flow.ArmoryWorld.Fighters[i].Character.weaponId, "armor card " + i + " must not equip a weapon");
                 Assert.IsFalse(flow.ArmoryWorld.Fighters[i].rig.SwordVisible, "armor card " + i + " must hide any weapon mesh");
+                Assert.AreEqual(i < 6, flow.ArmoryWorld.IsShown(i), "the first page holds six cards: card " + i);
             }
             // picking another card keeps the same fighters
             int builds = flow.ArmoryWorld.Builds;
@@ -219,8 +218,10 @@ namespace Kage.Tests
             Armory.Select("mugen_yoroi");
             for (int tick = 0; tick < 6; tick++) yield return new WaitForFixedUpdate();
             yield return null;
+            Assert.IsFalse(flow.ArmoryWorld.IsShown(0), "the row has turned its page");
             for (int index = ids.Length - 2; index < ids.Length; index++)
             {
+                Assert.IsTrue(flow.ArmoryWorld.IsShown(index), ids[index]);
                 Assert.IsNotNull(flow.ArmoryWorld.Fighters[index].GetComponent<ArmorAura>());
                 var card = flow.Active.Nav.Items.Single(item => item.key == "tile:" + ids[index]).Rt;
                 var feet = Camera.main.WorldToScreenPoint(flow.ArmoryWorld.Fighters[index].Pos);
@@ -279,7 +280,7 @@ namespace Kage.Tests
             flow.Controller.BeginLoadout();
             yield return null;
             Assert.AreEqual("long_flowing", flow.World.Player.Character.hairstyle);
-            Assert.IsTrue(flow.World.Player.rig.GetComponentsInChildren<MeshRenderer>().Any(r => r.name == "Hair_long_flowing"));
+            Assert.AreEqual("long_flowing", flow.World.Player.Sprites?.HeadPiece?.Id);
         }
 
         // ---- the other ways in ----

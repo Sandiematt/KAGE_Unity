@@ -587,7 +587,8 @@ namespace Kage
                 Vfx.I?.HitBurst(info.contact, dir, strong ? .88f : .58f, false, KMath.Hex("#c89151"), KMath.Hex("#ffdfa2"), KMath.Hex("#684133"), strong);
                 return;
             }
-            if (LegendaryArmed && w.sword && info.origin == HitOrigin.Melee) LegendaryImpact(info, dir);
+            if (_fxShown) { }                                                        // his weapon has shown it (WeaponFx.Hit)
+            else if (LegendaryArmed && w.sword && info.origin == HitOrigin.Melee) LegendaryImpact(info, dir);
             else if (Style?.look == WeaponLook.Sun && w.sword && info.origin == HitOrigin.Melee)
             {
                 var sun = WeaponLook.Sun;
@@ -645,8 +646,11 @@ namespace Kage
             var punishOn = res == HitResult.Hit && t is Fighter pf && pf.LastHitPunish ? pf : null;
             if (punishOn != null) info.dmg = punishOn.LastHitDamage;
             var w = info.w;
+            bool met = res is HitResult.Hit or HitResult.Blocked;
+            // the weapon's own contact takes the place of every shared one, the ink's too (Fighter.Weapon.cs)
+            _fxShown = met && OwnsContact(info, res == HitResult.Blocked, blockContact, counterOn != null);
             // Kage's katana moves show the ink's impact in place of the generic burst (SAN-180)
-            bool inked = Ink != null && res is HitResult.Hit or HitResult.Blocked && Ink.Contact(info, res == HitResult.Blocked, blockContact);
+            bool inked = met && Ink != null && Ink.Contact(info, res == HitResult.Blocked, blockContact, _fxShown);
             if (res == HitResult.Hit)
             {
                 if (t is Fighter victim && FairT.comboLimits && victim.LastHitDamage > 0)
@@ -673,7 +677,7 @@ namespace Kage
                     if (moves is BokkenMoves && w.sword) BokkenImpact.Play(this, blockContact, -dir, .57f);
                     else
                     {
-                        if (!inked && (Look == null || !Look.Block(this, blockContact, dir, w))) Vfx.I?.BlockBurst(blockContact, -dir);
+                        if (!_fxShown && !inked && (Look == null || !Look.Block(this, blockContact, dir, w))) Vfx.I?.BlockBurst(blockContact, -dir);
                         PlayBlockSfx(info, blockContact, t as Fighter);
                     }
                 }
@@ -683,6 +687,7 @@ namespace Kage
             NoteContact(t, info, res);
             NoteMoveContact(res);                                     // a connected move may cancel its recovery (Fighter.Flow.cs)
             StyleAfterHit(t, info, res);                              // momentum, hook marks, guard crush (Fighter.Style.cs)
+            _fxShown = false;
             PublishHit(t, info, res);
             if (counterOn != null) CounterHitLanded(counterOn, info);
             if (punishOn != null) PunishLanded(punishOn, info);

@@ -54,8 +54,8 @@ namespace Kage
             {
                 // the ash thins as the body does: a few motes a tick, more in the middle of the dissolve
                 int n = Mathf.RoundToInt(Mathf.Lerp(1f, 4f, Mathf.Sin(p * Mathf.PI)));
-                // the ash of Act II's sprite fighters comes off their picture: the hidden bones do not lie quite where they are drawn
-                var picture = _f.Sprites != null && SpriteRoster.IsActTwos(_f.CharacterId) ? _f.Sprites.Body : null;
+                // the ash of Act II's sprite fighters, and of Kage in his gear, comes off their picture: the hidden bones do not lie quite where they are drawn
+                var picture = _f.Sprites != null && (_f.Sprites.Dressed || SpriteRoster.IsActTwos(_f.CharacterId)) ? _f.Sprites.Body : null;
                 var drawn = picture != null ? picture.sprite : null;
                 if (drawn != _drawn) (_drawn, _outline) = (drawn, drawn != null ? drawn.vertices : null);      // a new array each time it is asked for
                 var outline = _outline;

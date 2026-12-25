@@ -1,3 +1,4 @@
+using Kage.CombatLab;
 using Kage.Rules;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -8,7 +9,8 @@ namespace Kage
     /// <summary>
     /// The Kage in the Profile card (JS openLoadout draws him in a canvas there): the same Kage the pre-fight screen shows, built the
     /// same way (<see cref="FightBuilder"/> from <see cref="KageCharacter.Def(SaveData)"/>, so he wears exactly what the fights put on
-    /// him) and drawn the same way: a camera like the stage world's (SMAA, post-processing with the stage's bloom, vignette, contrast
+    /// him, and holds what he fights with) and drawn the same way: his sprites in his gear, read in the background while the card opens
+    /// (<see cref="StudioSprites"/>) and let go with it, and a camera like the stage world's (SMAA, post-processing with the stage's bloom, vignette, contrast
     /// and grain), at the card's own size in screen pixels, so his edges are as clean as on the pre-fight screen. He stands in a studio
     /// far off the stage (nothing else is ever there) in front of the red sun, which is drawn in the studio too: the post-processing
     /// writes no alpha, so the picture is opaque. It lives while the card's root is on show and puts itself away after.
@@ -23,7 +25,10 @@ namespace Kage
         public const float FoeStudioX = 5400f;
         /// <summary>The place studio (<see cref="EnsurePlace"/>): past the story portraits' studio, so its wide sky never reaches another camera.</summary>
         public const float PlaceStudioX = 7000f;
-        /// <summary>Half the framed height, metres, and the framed centre's height: Kage whole, feet near the bottom, blade in frame.</summary>
+        /// <summary>
+        /// Half the framed height, metres, and the framed centre's height: Kage whole, feet near the bottom, blade in frame. A weapon that reaches
+        /// further is framed wider (<see cref="FrameHim"/>).
+        /// </summary>
         public const float HalfHeight = 1.45f, CentreY = 1.1f;
         /// <summary>The layer of the studio's post-processing volume: only this camera reads it, the main camera never does.</summary>
         public const int VolumeLayer = 30;
@@ -40,6 +45,11 @@ namespace Kage
         // where this studio stands and what its camera frames (a bigger foe is framed wider)
         float studioX = StudioX, halfHeight = HalfHeight, centreY = CentreY;
         bool framed;
+        // his sheets, the fighter who waits for them, and how solid he is drawn by now
+        StudioSprites sheets;
+        (string sig, CharacterDef def)? waiting;
+        float solid = 1f;
+        const float FadeIn = 0.18f, Room = 0.07f;       // seconds, and metres between his picture and the frame
         // the location painted behind (null: the red sun), and what the painted backdrop was built for
         Location? place;
         bool hideForeground;
@@ -54,9 +64,9 @@ namespace Kage
             if (existing == null) existing = Create(parent, "ProfileKage", StudioX);
             existing.owner = ownerRoot;
             existing.stageW = w; existing.stageH = h;
-            existing.Frame(HalfHeight, CentreY);
             existing.Resize();
             existing.Show(save);
+            existing.FrameHim();
             return existing;
         }
 
@@ -244,8 +254,38 @@ namespace Kage
         void Show(SaveData save)
         {
             string sig = KageCharacter.LoadoutKey(save);
-            if (sig == Signature && Fighter != null) return;
-            Spawn(sig, KageCharacter.Def(save), 1f);
+            if (sig == Signature && Fighter != null) { waiting = null; return; }
+            if (waiting?.sig == sig) return;
+            var def = KageCharacter.Def(save);
+            sheets ??= new StudioSprites();
+            sheets.Begin(SpriteRoster.KageSet(def.weaponId));
+            if (sheets.Ready) { solid = 1f; Spawn(sig, def, 1f); }
+            else waiting = (sig, def);
+        }
+
+        /// <summary>Frames Kage by his drawings: scarf, blade and all are in the picture whatever he carries. At least the frame every Kage had.</summary>
+        void FrameHim()
+        {
+            var (behind, ahead, up) = Reach();
+            // his feet stand at the same share of the picture, however wide it is
+            float half = Mathf.Max(HalfHeight, ((behind + ahead) * 0.5f + Room) / Mathf.Max(0.3f, cam.aspect), (up + Room) / (1f + CentreY / HalfHeight));
+            Frame(half, CentreY * half / HalfHeight);
+        }
+
+        /// <summary>How far his standing pictures reach behind his feet, ahead of them and up, metres; nothing for a Kage drawn by his part set, or not here yet.</summary>
+        (float behind, float ahead, float up) Reach()
+        {
+            float behind = 0f, ahead = 0f, up = 0f;
+            var him = Fighter != null ? Fighter.Sprites : null;
+            if (him == null) return (behind, ahead, up);
+            foreach (var picture in him.Set.Clips[SpriteClips.Idle].sprites)
+            {
+                var b = picture.bounds;
+                behind = Mathf.Max(behind, -b.min.x * him.Scale);
+                ahead = Mathf.Max(ahead, b.max.x * him.Scale);
+                up = Mathf.Max(up, b.max.y * him.Scale);
+            }
+            return (behind, ahead, up);
         }
 
         /// <summary>Puts <paramref name="def"/> in the studio facing <paramref name="face"/> (1 right, -1 left); the same signature keeps him.</summary>
@@ -253,11 +293,15 @@ namespace Kage
         {
             if (sig == Signature && Fighter != null) return;
             Clear();
+            waiting = null;
             studio = new GameObject("ProfileStudio");
             studio.transform.SetParent(transform, false);
             studio.transform.position = new Vector3(studioX, 0f, 0f);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
-            fight.Context.SpriteFighters = false;
+            // the campaign's foes keep their part sets here: their sheets are for their stage alone
+            bool kage = def.id == KageCharacter.Id && sheets != null;
+            fight.Context.SpriteFighters = kage;
+            if (kage) fight.Context.StageSprites = sheets.Held;
             fight.AddGround();
             // the fight's bounds stand around the studio, not the stage's origin: otherwise he is clamped back to x = 7.6, off his ground
             fight.Context.Bounds.Set(studioX - StageBounds.DefaultHalf, studioX + StageBounds.DefaultHalf);
@@ -266,8 +310,16 @@ namespace Kage
             // a touch behind centre, so his scarf and cape fit behind him and his blade in front; a long blade (the cleaver, the
             // spear) needs more room ahead of him
             bool longBlade = def.family == WeaponFamilies.Cleaver || def.family == WeaponFamilies.Spear;
-            Fighter.ResetForRound(studioX - face * (longBlade ? 0.3f : 0.12f), face);
+            // on his sprites his picture stands in the middle, from the scarf's tips to the end of the blade
+            var (behind, ahead, _) = Reach();
+            float back = Fighter.Sprites != null ? (ahead - behind) * 0.5f : longBlade ? 0.3f : 0.12f;
+            Fighter.ResetForRound(studioX - face * back, face);
             Fighter.BeginFight();
+            if (kage && Fighter.rig != null)
+            {
+                Fighter.rig.wind = ArmoryWorld.Draught(101);
+                Fighter.rig.SetAlpha(solid);
+            }
             shadow = new GameObject("KageShadow").transform;
             shadow.SetParent(studio.transform, false);
             MeshKit.MakeRenderer("Contact", shadow, MeshKit.Disc(Vector2.zero, 0.55f, new Color(0f, 0f, 0f, 0.75f), new Color(0f, 0f, 0f, 0f), 32, 1f, 0.12f), MeshKit.Alpha, -900);
@@ -278,11 +330,20 @@ namespace Kage
         {
             // the card was closed (or rebuilt without him): put the studio away
             if (owner == null || !owner.gameObject.activeInHierarchy) { Destroy(gameObject); return; }
-            if (Fighter != null && shadow != null)
+            if (waiting is { } him && sheets.Ready)
             {
-                var hips = Fighter.rig != null ? Fighter.rig.Bone(B.Hips) : null;
-                if (hips != null) shadow.position = new Vector3(hips.position.x, 0.01f, 0f);
+                solid = 0f;                         // the card has been open without him: he fades in
+                Spawn(him.sig, him.def, 1f);
+                FrameHim();
             }
+            if (Fighter == null || Fighter.rig == null || shadow == null) return;
+            if (solid < 1f)
+            {
+                solid = Mathf.MoveTowards(solid, 1f, Time.unscaledDeltaTime / FadeIn);
+                Fighter.rig.SetAlpha(solid);
+                shadow.localScale = new Vector3(solid, solid, 1f);
+            }
+            shadow.position = new Vector3(Fighter.SeenHips.x, 0.01f, 0f);
         }
 
         void Clear()
@@ -297,7 +358,9 @@ namespace Kage
 
         void OnDestroy()
         {
+            waiting = null;
             Clear();
+            sheets?.Close();
             if (cam != null) cam.targetTexture = null;
             if (Texture != null) { Texture.Release(); Destroy(Texture); Texture = null; }
         }

@@ -54,6 +54,7 @@ namespace Kage
 
         void ResetStyleState()
         {
+            DropFx();                       // a new round or another weapon: taken up afresh (Fighter.Weapon.cs)
             _tempo = 0f; _tempoIdle = 0;
             _riposteLeft = 0;
             _hookLeft = 0; _hookBy = null;
@@ -84,11 +85,16 @@ namespace Kage
         // =====================================================================================
         void StyleTick()
         {
+            FxStep();                       // the weapon in his hands, a move that broke off, a footfall (Fighter.Weapon.cs)
             if (Style == null) { if (_hookLeft > 0 && --_hookLeft == 0) _hookBy = null; return; }
             if (_riposteLeft > 0)
             {
                 _riposteLeft--;
-                if (_riposteLeft % 6 == 5) Vfx.I?.Glint(SeenWeapon(0.7f, rig.World(B.Sword, BladeTipLocal * 0.7f)), fxCore);     // the tell: the edge catches the light
+                if (_riposteLeft % 6 == 5)      // the tell: the edge catches the light
+                {
+                    Vector2 edge = SeenWeapon(0.7f, rig.World(B.Sword, BladeTipLocal * 0.7f));
+                    if (!OwnsTrait("ready", edge, new Vector2(facing, 0f), _riposteLeft / (float)Mathf.Max(1, Style.riposteFrames))) Vfx.I?.Glint(edge, fxCore);
+                }
             }
             if (_hookLeft > 0 && --_hookLeft == 0) _hookBy = null;
             if (_tempo > 0f && ++_tempoIdle > Style.tempoHoldFrames) _tempo = Mathf.Max(0f, _tempo - 0.02f);   // momentum drains a step a frame
@@ -108,7 +114,7 @@ namespace Kage
             {
                 if (q.moveId != move.id || !Passed(q.frame)) continue;
                 Vector2 at = new(Pos.x + facing * q.ahead, 0f);
-                Vfx.I?.QuakeStomp(at, Style.quakeRadius);
+                if (!OwnsQuake(at, Style.quakeRadius)) Vfx.I?.QuakeStomp(at, Style.quakeRadius);
                 GameFeel.Shake(0.28f);
                 CombatAudio?.Play("wpn_iwakudaki_ground_slam", SfxKind.Thud);
                 if (ctx == null) continue;
@@ -194,28 +200,31 @@ namespace Kage
             var tf = t as Fighter;
             if (res == HitResult.Hit)
             {
-                if (s.legendary && !info.w.sword) Vfx.I?.PrismSparks(info.contact, 7, 0.8f);
+                if (s.legendary && !info.w.sword && !_fxShown) Vfx.I?.PrismSparks(info.contact, 7, 0.8f);
                 if (s.HasMomentum)
                 {
                     _tempo = Mathf.Min(s.tempoMax, _tempo + s.tempoPerHit);
                     _tempoIdle = 0;
+                    OwnsTrait("tempo", info.contact, new Vector2(facing, 0f), _tempo / s.tempoMax);
                     if (_tempo >= s.tempoMax - 1e-4f && comboCount % 4 == 0) KageGame.I?.Hud?.Float(Pos + Vector2.up * 2.2f, "STORM", fxMain, 0.8f);
                 }
                 if (call == StyleCall.Tip)
                 {
-                    Vfx.I?.TipSplash(info.contact, new Vector2(facing, 0f));
+                    Vector2 on = new(facing, 0f);
+                    if (!OwnsTrait("tip", info.contact, on, 1f)) Vfx.I?.TipSplash(info.contact, on);
                     KageGame.I?.Hud?.Float(info.contact + Vector2.up * 0.5f, "TIP", new Color(0.55f, 0.82f, 1f), 0.75f);
                 }
                 if (call == StyleCall.Reap)
                 {
-                    Vfx.I?.ReapBurst(info.contact, new Vector2(-facing, 0f));
+                    Vector2 inward = new(-facing, 0f);
+                    if (!OwnsTrait("reap", info.contact, inward, 1f)) Vfx.I?.ReapBurst(info.contact, inward);
                     KageGame.I?.Hud?.Float(info.contact + Vector2.up * 0.55f, "REAP", new Color(0.78f, 0.55f, 1f), 0.85f);
                 }
                 else if (s.HasHook && info.w.sword && tf != null && tf.state != FState.KO)
                 {
                     tf._hookLeft = s.hookFrames;
                     tf._hookBy = this;
-                    Vfx.I?.HookMark(info.contact);
+                    if (!OwnsTrait("hook", info.contact, new Vector2(facing, 0f), 1f)) Vfx.I?.HookMark(info.contact);
                     KageGame.I?.Hud?.Float(info.contact + Vector2.up * 0.5f, "HOOKED", new Color(0.62f, 0.4f, 0.9f), 0.7f);
                 }
             }
@@ -224,7 +233,8 @@ namespace Kage
                 // the cleaver crushes through the guard: more chip, a harder shove, sparks of the guard giving way
                 tf.health = Mathf.Max(Mathf.Max(1f, tf.healthFloor), tf.health - Mathf.Ceil(info.dmg * s.guardCrushChip));
                 tf.Knock(new Vector2(tf.KnockVelocity(new Vector2(info.kb.x * 0.55f * s.guardCrushPush + Mathf.Sign(info.kb.x) * 0.8f, 0f)).x, tf.rb.linearVelocity.y));
-                Vfx.I?.GuardCrush(info.contact, new Vector2(facing, 0f));
+                Vector2 through = new(facing, 0f);
+                if (!OwnsTrait("crush", info.contact, through, 1f)) Vfx.I?.GuardCrush(info.contact, through);
                 if (PresentsCombat) CombatAudio?.Play("wpn_onikiri_guard_crush");
                 GameFeel.Shake(0.12f);
             }
@@ -236,6 +246,7 @@ namespace Kage
             if (Style == null || !Style.HasMomentum || Style.parryTempo <= 0) return;
             _tempo = Mathf.Min(Style.tempoMax, _tempo + Style.tempoPerHit * Style.parryTempo);
             _tempoIdle = 0;
+            OwnsTrait("tempo", LastParryContact, new Vector2(facing, 0f), _tempo / Style.tempoMax);
         }
 
         /// <summary>This fighter guarded or parried a blow: the weapon's riposte is open for its window.</summary>
@@ -263,7 +274,7 @@ namespace Kage
             Vector2 glintAt = SeenWeapon(0.5f);
             if (PresentsCombat)
             {
-                Vfx.I?.Glint(glintAt, Color.white);
+                if (!OwnsTrait("riposte", glintAt, new Vector2(facing, 0f), 1f)) Vfx.I?.Glint(glintAt, Color.white);
                 GameFeel.ImpactFrame(new Color(0.1f, 0.035f, 0.14f, 0.77f), 2f / 60f);
                 GameFeel.Flash(new Color(1f, 1f, 1f, 0.22f), 0.08f);
                 CombatAudio?.Play(RiposteSfxKey, SfxKind.Counter);       // each weapon's own answer (Fighter.Sfx.cs)
@@ -303,7 +314,9 @@ namespace Kage
                 {
                     var f = (Fighter)h;
                     _echoes.Add(new PendingEcho { target = f, frames = Style.echoDelay, dmg = e.damage, moveId = move.id });
-                    Vfx.I?.Glint(f.Pos + Vector2.up * 1.1f, new Color(0.85f, 0.77f, 1f));
+                    Vector2 mark = f.Pos + Vector2.up * 1.1f;
+                    if (!OwnsTrait("sheathe", mark, new Vector2(Mathf.Sign(f.Pos.x - Pos.x), 0f), e.damage >= 10 ? 1.3f : 0.8f))
+                        Vfx.I?.Glint(mark, new Color(0.85f, 0.77f, 1f));
                 }
                 CombatAudio?.Play("wpn_shizuka_saya_click", SfxKind.Block);     // the blade clicks home
             }
@@ -341,7 +354,7 @@ namespace Kage
             };
             if (tgt.state == FState.Down && big) tgt.Stagger(1);
             var res = tgt.ReceiveHit(info);
-            Vfx.I?.SilentCut(at, dir, big ? 1.3f : 0.8f);
+            if (!OwnsTrait("echo", at, new Vector2(dir, 0f), big ? 1.3f : 0.8f)) Vfx.I?.SilentCut(at, dir, big ? 1.3f : 0.8f);
             if (big) KageGame.I?.Hud?.Float(at + Vector2.up * 0.9f, "SILENCE", new Color(0.72f, 0.55f, 1f), 1.1f);
             GameFeel.Hitstop(w.hitstop);
             GameFeel.Shake(w.shake);
@@ -365,8 +378,9 @@ namespace Kage
 
         void StyleLanded(float hard)
         {
+            Fx?.TryStep(new Vector2(Sprites != null ? Sprites.X : Pos.x, Pos.y), Mathf.Lerp(0.5f, 1f, hard));
             if (Style == null || !Style.heavyStep) return;
-            Vfx.I?.Dust(Pos, 1.1f + hard, 0f);
+            if (!OwnsSteps) Vfx.I?.Dust(Pos, 1.1f + hard, 0f);
             GameFeel.Shake(0.06f + 0.08f * hard);
         }
     }

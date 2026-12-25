@@ -4,7 +4,7 @@ using static Kage.PoseLib;
 namespace Kage
 {
     /// <summary>
-    /// The kunai (SAN-88): Special + Down throws a knife from a per-fight count at any Rage
+    /// The kunai (SAN-88): Special + Down throws a knife from a per-fight count, unless it starts a rage art
     /// (<see cref="TrySpecialDown"/>). It is the generic <see cref="Projectile"/> with the
     /// JS numbers (6 damage of a 232 hp player = 3 of 100, 1250 px/s, radius 10 px, 1.2 s) and cue
     /// <c>VFX_Takashi_Kunai</c>, the closest JS effect id.

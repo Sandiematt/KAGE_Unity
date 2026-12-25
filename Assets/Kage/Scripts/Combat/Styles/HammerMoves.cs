@@ -18,8 +18,12 @@ namespace Kage
     /// 7. Dash Attack — Iron Ram (<c>iwakudaki.ironRam</c>, Dash+S / Dash+P): braced diagonal haft driving the hammer head straight forward like a battering ram.
     /// Counter — Anvil Guard (<c>iwakudaki.counterGuard</c>, Back+S): a counter stance; a caught blow is turned aside and Anvil Rebound answers it.
     /// </para>
+    /// <para>
+    /// The player's own three (HammerMoves.Arts.cs, docs/legendary-arts.md): the Tremor Drag (S held), the Meteor Vault (Fwd+S out of a run or a dash) and the
+    /// Piledriver (S again as a Rising Anvil throws the foe up).
+    /// </para>
     /// </summary>
-    public sealed class HammerMoves : MoveSet
+    public sealed partial class HammerMoves : MoveSet
     {
         public const string SmashId = "iwakudaki.smash";
         public const string BreakId = "iwakudaki.break";
@@ -40,6 +44,8 @@ namespace Kage
 
         readonly CleaverMoves _cleaver;
         public readonly MoveDef smash, rise, haymaker, meteorSunder, shinBreaker, risingAnvil, ironRam;
+        /// <summary>The player's own three (HammerMoves.Arts.cs).</summary>
+        public readonly MoveDef tremorDrag, meteorVault, piledriver;
         /// <summary>Back + S: the hammer's counter stance (Anvil Guard) and the answer it crushes back with (Anvil Rebound).</summary>
         public readonly MoveDef counterGuard, counterSmash;
         public const string CounterGuardId = "iwakudaki.counterGuard", CounterSmashId = "iwakudaki.counterSmash";
@@ -78,10 +84,9 @@ namespace Kage
             smash = new MoveDef(SmashId, "Crushing Overhead Smash", 58)
                 .Key(11, Hold(P().Hip(-0.08f, -0.05f, 8f).Chest(22f).Head(-12f).FootN(0.28f, 0.20f, -14f).FootF(-0.30f, 0.13f), -0.12f, 1.78f, 146f), Ease.OutQuad)
                 .Key(22, Hold(P().Hip(-0.10f, -0.02f, 11f).Chest(26f).Head(-14f).FootN(0.26f, 0.24f, -18f).FootF(-0.31f, 0.13f), -0.16f, 1.84f, 152f), Ease.InOutQuad)
-                .Key(25, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.4f, 0.74f, -22f), Ease.InCubic)
-                .Key(31, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.01f, 0.82f, -36f), Ease.Linear)
-                .Key(35, Hold(P().Hip(0.17f, -0.30f, -14f).Chest(-40f).Head(13f).FootN(0.42f, 0.13f).FootF(-0.26f, 0.18f, -28f), 0.47f, 0.72f, -41f), Ease.OutQuad)
-                .Key(41, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.01f, 0.82f, -36f))
+                .Key(25, Hold(P().Hip(0.14f, -0.26f, -10f).Chest(-36f).Head(18f).FootN(0.40f, 0.13f).FootF(-0.28f, 0.15f, -24f), 0.55f, 0.94f, -20f), Ease.InCubic)
+                .Key(29, Hold(P().Hip(0.14f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.52f, 0.70f, -33f), Ease.Linear)
+                .Key(41, Hold(P().Hip(0.14f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.52f, 0.70f, -33f))
                 .Key(58, Guard(), Ease.InOutQuad)
                 .Travel(11, 25, 0.19f).Travel(26, 31, 0.08f)
                 .Armour(6, 31)
@@ -121,7 +126,7 @@ namespace Kage
                 .Key(32, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.13f, 0.75f, -10f), Ease.Linear)
                 .Key(42, Hold(P().Hip(0.18f, -0.18f, -16f).Chest(-32f).Head(16f).Feet(0.48f, -0.30f), 0.13f, 0.75f, -10f))
                 .Key(59, Guard(), Ease.InOutQuad)
-                .Travel(4, 25, 0.38f).Travel(26, 32, 0.18f)
+                .Travel(4, 24, 0.37f).Travel(25, 28, 0.12f).Travel(29, 32, 0.38f).Travel(33, 39, 0.34f).Travel(46, 52, 0.37f)       // it pulls him through after it
                 .Armour(6, 31)
                 .Hit(25, 32, Blade, 28, HitLevel.Mid, new Vector2(5.4f, 2.2f), stun: 34, hitstop: 14, shake: 0.56f, knockdown: true, heavy: true, radius: 0.13f, postureMul: 1.95f)
                 .Vector(StrikeVector.Mid).Segment(0.54f, 1f)
@@ -135,10 +140,9 @@ namespace Kage
                 .Key(26, Hold(P().Hip(0.06f, 0.0f, 8f).Chest(22f).Head(-12f).LegN(64f, -94f).LegF(44f, -84f), -0.10f, 1.88f, 150f))
                 .Key(29, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.93f, -8f), Ease.InCubic)
                 .Key(30, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.61f, 0.93f, -8f), Ease.Linear)
-                .Key(31, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.43f, 0.75f, -23f), Ease.Linear)
-                .Key(32, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.29f, 0.68f, -24f), Ease.Linear)
-                .Key(36, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.06f, 0.69f, -25f), Ease.Linear)
-                .Key(45, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.06f, 0.69f, -25f))
+                .Key(31, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.56f, 0.80f, -20f), Ease.Linear)
+                .Key(33, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.51f, 0.66f, -30f), Ease.Linear)
+                .Key(45, Hold(P().Hip(0.16f, -0.28f, -10f).Chest(-38f).Head(18f).FootN(0.42f, 0.13f).FootF(-0.28f, 0.15f, -26f), 0.51f, 0.66f, -30f))
                 .Key(63, Guard(), Ease.InOutQuad)
                 .Move(15, 15, 3.8f, 4.4f, true)
                 .Armour(8, 34)
@@ -223,12 +227,23 @@ namespace Kage
                 .Gust(4, new Vector2(5.5f, -11.5f), 0.2f)
                 .Invuln(0, 14).Fx(1, 10, FxKind.TrailBlade).Fx(6, 6, FxKind.Dust).Sword();
             counterGuard.counterAnswer = counterSmash;
+
+            tremorDrag = Drag(3);
+            var (one, two) = (Drag(1), Drag(2));
+            tremorDrag.Step(DragHauls[0], k => k.LetGoOfDrag(one)).Step(DragHauls[1], k => k.LetGoOfDrag(two));
+            smash.Step(HoldFrame, k => k.DragInstead(tremorDrag));
+
+            meteorVault = Vault();
+
+            piledriver = Pile();
+            for (int f = PileLinkFrom; f <= PileLinkTo; f++) risingAnvil.Step(f, k => k.PiledriverLink(piledriver));
         }
 
-        /// <summary>Routes all 7 signature Hammer techniques on the ground; air and auxiliary moves fall back to Cleaver.</summary>
+        /// <summary>Routes the hammer's own techniques on the ground; air and auxiliary moves fall back to Cleaver.</summary>
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
             if (air) return _cleaver.Select(b, fwd, dy, air, self);
+            if (b == Btn.S && fwd > 0 && dy == 0 && self != null && self.RunsIntoVault) return meteorVault;
             if (self != null && self.IsForwardDash && b is Btn.S or Btn.P) return ironRam;
             if (b == Btn.S)
             {
@@ -258,6 +273,9 @@ namespace Kage
                 yield return ironRam;
                 yield return counterGuard;
                 yield return counterSmash;
+                yield return tremorDrag;
+                yield return meteorVault;
+                yield return piledriver;
             }
         }
     }

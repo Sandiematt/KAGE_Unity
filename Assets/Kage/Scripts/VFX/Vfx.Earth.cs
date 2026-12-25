@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Kage
 {
     /// <summary>
-    /// Earth and legendary effects (docs/weapon-styles.md): Iwakudaki's ground (stomps, fractured basalt)
+    /// Earth and legendary effects (docs/weapon-styles.md): Iwakudaki's ground (stomps, and the real stones it throws)
     /// and the legendary tier's prism (sparks whose hue runs round the colour wheel). On the effekseer-vfx craft rules as the rest of <see cref="Vfx"/>: the earth element is heavy and ground-up
     /// (matter first: dust, rock, cracks; the gold is the light in the cracks), the prism is only ever an accent over an
     /// element's own body, never the body itself.
@@ -24,34 +24,56 @@ namespace Kage
             Dust(at, 1.4f, 0f);
         }
 
-        // Each group owns its transforms. The Tripo mesh and the material are
-        // shared.
+        // The stones are IwakudakiBasalt.fbx, one mesh and two materials for all of them: the ink round a stone, then the stone. A renderer that has
+        // been thrown once is kept for the next blow.
+        static readonly System.Collections.Generic.Stack<MeshRenderer> _basaltKept = new();
+        static Material[] _basaltPaint;
+        static Mesh _basaltMesh;
+        const int BasaltKept = 40;
+
+        static void LoadBasalt()
+        {
+            if (_basaltMesh != null && _basaltPaint != null && _basaltPaint[0] != null) return;
+            _basaltMesh = Resources.Load<Mesh>("Kage/IwakudakiBasalt");
+            var stone = Resources.Load<Shader>("Kage/Weapons/IwakudakiStone");
+            var ink = Resources.Load<Shader>("Kage/Weapons/IwakudakiInk");
+            _basaltPaint = stone != null && stone.isSupported && ink != null && ink.isSupported
+                ? new[] { new Material(ink) { name = "Iwakudaki ink" }, new Material(stone) { name = "Iwakudaki stone" } }
+                : new[] { Resources.Load<Material>("Kage/IwakudakiGold") };
+        }
+
         sealed class BasaltFx : Fx
         {
             static readonly int Fault = Shader.PropertyToID("_Fault");
-            readonly MaterialPropertyBlock paint = new();
+            static MaterialPropertyBlock _paint;
             readonly MeshRenderer[] rocks;
+            readonly Transform home;
             public System.Action<BasaltFx, float> draw;
 
             public BasaltFx(Transform parent, string name, int count, int order)
             {
-                go = new GameObject(name);
-                go.transform.SetParent(parent, false);
-                var mesh = Resources.Load<Mesh>("Kage/IwakudakiBasalt");
-                var mat = Resources.Load<Material>("Kage/IwakudakiGold");
+                LoadBasalt();
+                home = parent;
                 rocks = new MeshRenderer[count];
                 for (int i = 0; i < count; i++)
                 {
-                    rocks[i] = MeshKit.MakeRenderer("Basalt", go.transform, mesh, mat, order);
-                    rocks[i].enabled = false;
+                    MeshRenderer rock = null;
+                    while (rock == null && _basaltKept.Count > 0) rock = _basaltKept.Pop();        // one whose scene has gone counts as none
+                    if (rock == null) rock = MeshKit.MakeRenderer("Basalt", parent, _basaltMesh, _basaltPaint[0], order);
+                    rock.sharedMaterials = _basaltPaint;
+                    rock.sortingOrder = order;
+                    rock.enabled = false;
+                    rocks[i] = rock;
                 }
             }
 
             public override void Tick(float u) => draw(this, u);
 
-            public void Place(int i, Vector2 centre, Vector3 scale, Quaternion rotation, float heat)
+            /// <summary>Puts stone <paramref name="i"/> in the world; <paramref name="heat"/> 0..1 lights its cracks, and nothing of it shows below <paramref name="floor"/>.</summary>
+            public void Place(int i, Vector2 centre, Vector3 scale, Quaternion rotation, float heat, float floor = -.025f)
             {
                 var rock = rocks[i];
+                if (rock == null) return;
                 rock.enabled = scale.y > .005f;
                 if (!rock.enabled) return;
                 // Self-occlusion lives behind the z=0 ink plane. Keep the rear rank
@@ -59,8 +81,21 @@ namespace Kage
                 float depth = rock.sortingOrder < FightBuilder.FoeSortOrder ? 5 : 2;
                 rock.transform.SetPositionAndRotation(new Vector3(centre.x, centre.y, depth), rotation);
                 rock.transform.localScale = scale;
-                paint.SetVector(Fault, new Vector4(heat, Mathf.Repeat(i * .618f, 1), 0, 0));
-                rock.SetPropertyBlock(paint);
+                _paint ??= new MaterialPropertyBlock();
+                _paint.SetVector(Fault, new Vector4(heat, Mathf.Repeat(i * .618f, 1), floor, 0));
+                rock.SetPropertyBlock(_paint);
+            }
+
+            public override void Kill()
+            {
+                bool closing = home == null || (I != null && I._destroying);
+                foreach (var rock in rocks)
+                {
+                    if (rock == null) continue;
+                    rock.enabled = false;
+                    if (!closing && _basaltKept.Count < BasaltKept) _basaltKept.Push(rock);
+                    else MeshKit.DestroySafe(rock.gameObject);
+                }
             }
         }
 

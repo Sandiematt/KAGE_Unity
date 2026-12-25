@@ -41,7 +41,7 @@ namespace Kage
         {
             axis.Normalize();
             Vector2 across = new(-axis.y, axis.x);
-            var group = new BasaltFx(transform, "BasaltFracture", count, Order + 43) { life = life, unscaled = true };
+            var group = new BasaltFx(transform, "BasaltFracture", count, Order + 43) { life = life, unscaled = true, maker = _maker };
             group.draw = (fx, u) =>
             {
                 for (int i = 0; i < count; i++)

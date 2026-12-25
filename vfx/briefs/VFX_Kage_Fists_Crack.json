@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Fists_Crack",
+  "role": "Accent of a heavy blow of the bare hands",
+  "style": "Flat ink and bone, hard edges",
+  "dominant_shape": "A short spray of bone needles along the blow with hard-edged dust torn up behind it",
+  "palette": {
+    "core": [
+      244,
+      239,
+      228
+    ],
+    "body": [
+      168,
+      159,
+      146
+    ],
+    "dark": [
+      23,
+      18,
+      15
+    ],
+    "matter": [
+      168,
+      159,
+      146
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "needles",
+      "expect": "Thin bone needles leave the contact along the blow"
+    },
+    {
+      "frame": 6,
+      "name": "breath",
+      "expect": "Two or three hard-edged lobes of grey dust follow them while the grit fans out"
+    },
+    {
+      "frame": 18,
+      "name": "drop",
+      "expect": "The grit has slowed and falls; the dust is eaten from inside"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Dust breath",
+      "role": "matter behind the needles",
+      "primitive": "smoke, hard_edge",
+      "exit": "Gone by frame 22"
+    },
+    {
+      "name": "1:Dry needles",
+      "role": "contact, direction",
+      "primitive": "radial_sparks with spray",
+      "exit": "Gone by frame 9"
+    },
+    {
+      "name": "2:Bone grit",
+      "role": "secondary",
+      "primitive": "debris",
+      "exit": "Gone by frame 28"
+    },
+    {
+      "name": "3:Dark grit",
+      "role": "dark value among the bone",
+      "primitive": "debris",
+      "exit": "Gone by frame 32"
+    }
+  ],
+  "acceptance": [
+    "The spray points along the blow, not all round",
+    "The dust has a hard edge and holes, never a soft cloud",
+    "Nothing is left after frame 32"
+  ],
+  "avoid": [
+    "A white flash",
+    "Any hue",
+    "Smoke that hangs over the fighters"
+  ]
+}

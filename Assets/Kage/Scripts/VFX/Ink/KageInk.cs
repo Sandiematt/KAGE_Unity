@@ -89,8 +89,10 @@ namespace Kage
             // a palm drawn for a throw or a kunai strikes nothing. A finisher's move has no hit windows, but its kicks land
             bool finisher = clip.attackType == "kick" && Finishers.IsFinisher(_f.move.id);
             if (clip.Unarmed && (_f.move.isThrow || (_f.move.hits.Count == 0 && !finisher))) return;
+            bool own = _f.OwnsStroke(_f.move);          // his weapon draws this move's strokes itself (WeaponFx.OwnStroke)
             for (; _next < clip.strikes.Length && exposure >= clip.strikes[_next]; _next++)
             {
+                if (own) continue;
                 (_shown, _strike) = (clip, clip.strikes[_next]);
                 _clip = clip.ByLimb(_strike) ? clip.AsKick : clip;
                 _exposure = Mathf.Min(exposure, _strike + 1.99f);
@@ -124,7 +126,7 @@ namespace Kage
         // Stop depositing paint on recovery or interruption. Each older stroke fades where it ended.
         void Follow()
         {
-            if (_fx == null || !_fx.StrokeVisible || !_f.IsAttacking || _next == 0) return;
+            if (_fx == null || !_fx.StrokeVisible || !_f.IsAttacking || _next == 0 || _f.OwnsStroke(_f.move)) return;
             var sprites = _f.Sprites;
             if (sprites.Clip != _shown || sprites.Exposure < _strike || sprites.Exposure >= _strike + 2) return;
             _fx.Trace(_clip, sprites.Exposure, sprites.Stands, _f.rig.facing, sprites.Scale, _both);
@@ -132,9 +134,10 @@ namespace Kage
 
         /// <summary>
         /// One of his blows landed or was guarded at <paramref name="at"/>. True when the ink shows it, so the generic burst doesn't: a blow of the
-        /// move he is playing, not a kunai, a Crescent or a throw.
+        /// move he is playing, not a kunai, a Crescent or a throw. <paramref name="shown"/>: his weapon has shown the contact itself, so only the stroke is
+        /// painted here.
         /// </summary>
-        internal bool Contact(in HitInfo info, bool guarded, Vector2 at)
+        internal bool Contact(in HitInfo info, bool guarded, Vector2 at, bool shown = false)
         {
             var move = _f.IsAttacking ? _f.move : null;
             if (move == null || move.isThrow || info.origin != HitOrigin.Melee || !move.hits.Contains(info.w)) return false;
@@ -142,7 +145,7 @@ namespace Kage
             var (clip, exposure) = _f.Sprites.Shows(move);
             Paint(clip, exposure);
             // another weapon keeps the impact of its own look: water, stone, embers
-            if (!SpriteRoster.KatanaInHand(_f)) return false;
+            if (shown || !SpriteRoster.KatanaInHand(_f)) return false;
             EffectCues.Play(guarded ? GuardCue : HitCue, at, new CueArgs { owner = _f, dir = new Vector2(_f.facing, 0f) });
             return true;
         }

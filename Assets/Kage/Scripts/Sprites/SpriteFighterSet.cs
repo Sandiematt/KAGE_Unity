@@ -14,6 +14,10 @@ namespace Kage.CombatLab
         public TextAsset lender;
         /// <summary>The slices, named clip_00 and up. Borrowed clips' slices are the lender's own sprites, on its sheets.</summary>
         public Sprite[] sprites;
+        /// <summary>The joints of every drawing (<see cref="SpritePose"/>), and the lender's for the borrowed clips. Kage's sets alone have them.</summary>
+        public TextAsset pose, lentPose;
+        /// <summary>How deep each drawing lies, a sheet for a clip and named as the clip is. A borrowed clip's is the lender's.</summary>
+        public Texture2D[] depths;
 
         [NonSerialized] Dictionary<string, SpriteFighterSet> _stances;
         /// <summary>The set this one is a stance of (<see cref="InStance"/>); itself for a set of its own.</summary>
@@ -42,27 +46,57 @@ namespace Kage.CombatLab
             found.timing = timing;
             found.lender = lender;
             found.sprites = sprites;
+            (found.pose, found.lentPose, found.depths) = (pose, lentPose, depths);
             found._whole = this;
             found.Stance = stance;
             found._library = _library;
             found._clips = clips;
             found._moves = _moves;
+            (found._joints, found._lentJoints, found._depths, found.Lent, found._slices) = (_joints, _lentJoints, _depths, Lent, _slices);
             return _stances[stance] = found;
         }
 
         [NonSerialized] SpriteManifest _library;
         [NonSerialized] Dictionary<string, SpriteClip> _clips, _moves;
         [NonSerialized] internal readonly HashSet<Texture2D> Sheets = new();
-        [NonSerialized] int _nextSlice;
+        [NonSerialized] SpritePose _joints, _lentJoints;
+        /// <summary>Where a set without joints for its borrowed clips has their old drawings from, now that the lender's are bald; null for every other.</summary>
+        [NonSerialized] internal SpriteLent Lent;
+        [NonSerialized] Sprite[] _slices;
+        /// <summary>The slices it draws with: <see cref="sprites"/>, but for the ones <see cref="Lent"/> has in their place.</summary>
+        internal Sprite[] Slices => _slices ?? sprites;
+        /// <summary>The slices of <see cref="sprites"/> that are never drawn because of that. A build loads their sheets with the asset; StageSprites drops them.</summary>
+        [NonSerialized] internal List<Sprite> Superseded;
+        [NonSerialized] Dictionary<string, Texture2D> _depths;
+        [NonSerialized] int _nextSlice, _nextDepth;
+
+        /// <summary>Writes the 18 joints of a drawing into two arrays (<see cref="GearSpace"/>). False for a set, or a clip, that has none.</summary>
+        internal bool Joints(SpriteClip clip, int image, Vector3[] place, Quaternion[] turn)
+        {
+            Load();
+            return (_joints != null && _joints.At(clip.id, image, place, turn)) || (_lentJoints != null && _lentJoints.At(clip.id, image, place, turn));
+        }
+
+        /// <summary>The depth sheet of a clip, laid out as its own sheet at half the size. Null when it has none.</summary>
+        internal Texture2D Depth(SpriteClip clip)
+        {
+            Load();
+            return _depths != null && _depths.TryGetValue(clip.id, out var sheet) ? sheet : null;
+        }
 
         // In the Editor a slice can be loaded while its sheet is still on disk.
         internal bool ReadNextSheet()
         {
-            while (_nextSlice < sprites.Length)
+            while (_nextSlice < Slices.Length)
             {
-                var sheet = sprites[_nextSlice].texture;
+                var sheet = Slices[_nextSlice].texture;
                 _nextSlice++;
                 if (Sheets.Add(sheet)) return true;
+            }
+            while (depths != null && _nextDepth < depths.Length)
+            {
+                var sheet = depths[_nextDepth++];
+                if (sheet != null && Sheets.Add(sheet)) return true;
             }
             return false;
         }
@@ -109,8 +143,42 @@ namespace Kage.CombatLab
             }
             _library = null;
             _clips = _moves = null;
+            _joints = _lentJoints = null;
+            _depths = null;
+            Lent = null;
+            _slices = null;
+            Superseded = null;
             Sheets.Clear();
-            _nextSlice = 0;
+            _nextSlice = _nextDepth = 0;
+        }
+
+        /// <summary>True for a clip of Kage without his hair, which is drawn to be dressed (<see cref="SpriteExposure.headAnchor"/>).</summary>
+        public static bool Bald(SpriteClip clip) => clip.images.Length > 0 && clip.images[0].headAnchor is { Length: >= 4 };
+
+        /// <summary>Puts the old drawing, with its own layout and times, in place of each bald clip in <paramref name="lent"/>.</summary>
+        void TakeOld(SpriteClip[] lent, Dictionary<string, Sprite> bank)
+        {
+            Lent = Resources.Load<SpriteLent>(SpriteRoster.Folder + SpriteLent.Asset);
+            if (Lent == null || Lent.timing == null || Lent.sprites == null)
+            {
+                Debug.LogWarning($"{name} borrows bald clips and has no gear for them: build Resources/{SpriteRoster.Folder}{SpriteLent.Asset}.asset (SpriteSheetImport.BuildSome -sets KageCombat).");
+                return;
+            }
+            var old = JsonUtility.FromJson<SpriteManifest>(Lent.timing.text).clips;
+            var slices = new Dictionary<string, Sprite>();
+            foreach (var sprite in Lent.sprites) slices[sprite.name] = sprite;
+            Superseded = new List<Sprite>();
+            for (int i = 0; i < lent.Length; i++)
+            {
+                if (!Bald(lent[i]) || Array.Find(old, c => c.id == lent[i].id) is not { } was) continue;
+                for (int k = 0; k < lent[i].images.Length; k++)
+                    if (bank.Remove($"{was.id}_{k:D2}", out var bald)) Superseded.Add(bald);
+                for (int k = 0; k < was.images.Length; k++) bank[$"{was.id}_{k:D2}"] = slices[$"{was.id}_{k:D2}"];
+                was.moves = lent[i].moves;
+                lent[i] = was;
+            }
+            _slices = new Sprite[bank.Count];
+            bank.Values.CopyTo(_slices, 0);
         }
 
         void Load()
@@ -122,6 +190,7 @@ namespace Kage.CombatLab
             if (lender != null && _library.borrowed is { Length: > 0 })
             {
                 var lent = SpriteClips.Borrowed(_library, JsonUtility.FromJson<SpriteManifest>(lender.text));
+                if (lentPose == null && Array.Exists(lent, Bald)) TakeOld(lent, bank);
                 var all = new List<SpriteClip>(_library.clips);
                 all.AddRange(lent);
                 _library.clips = all.ToArray();
@@ -137,6 +206,13 @@ namespace Kage.CombatLab
                 clips.Add(clip.id, clip);
                 if (SpriteClips.IsAttack(clip.id)) moves[clip.id] = clip;
                 foreach (string move in clip.moves ?? Array.Empty<string>()) moves[move] = clip;
+            }
+            _joints = SpritePose.Read(pose);
+            _lentJoints = SpritePose.Read(lentPose);
+            if (depths is { Length: > 0 })
+            {
+                _depths = new Dictionary<string, Texture2D>();
+                foreach (var sheet in depths) if (sheet != null) _depths[sheet.name] = sheet;
             }
             _moves = moves;
             _clips = clips;

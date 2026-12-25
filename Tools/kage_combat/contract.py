@@ -45,6 +45,25 @@ OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','Kno
 ANCHORS = dict(eyes=('eyes',), hands=('handR','handL'), feet=('footR','footL'), knees=('kneeR','kneeL'), elbows=('elbowR','elbowL'),
                guard=('guard',), scabbard=('scabbard',), chest=('chest',), hips=('hips',))
 
+# Where the drawn head's frame is in the picture (x, y), its lean in degrees (counter-clockwise), 1 if something of his is drawn over it and 1 if he faces the
+# other way. An image has it when it is drawn without hair: its hair or helmet is gear, laid over it by the game (layers.py).
+HEAD_ANCHOR = 'headAnchor'
+# Two of Kage's sets keep the hair they were approved with, whatever they inherit from his character file: Raiko no Tachi's and Shiden's yari's.
+UNLAYERED = ('KageTachi','KageYari')
+
+# Clips whose sheets were approved before 2026-12-24, when Kage got enter and creep, and the deck began to lever his scabbard flat. render.py --approved
+# draws them again without the three.
+EARLY = dict(
+    Kage=('Roll','AirPunch','Kunai','PowerUp'), KageBare=('Kunai',), KageMizuchi=('Kunai','spear.jab'),
+    KageNichirin=('Kunai','nichirin.wheel','spear.jab','spear.kick','spear.poke2'), KageOnikiri=('cleaver.hack2',),
+    KageTsubame=('Kunai','twin.crossSlash','twin.fang1','twin.fang4','twin.groundStab','twin.hook','twin.lunge','twin.pushKick','twin.sweep'),
+    KageYamigama=('Kunai','chain.airJab','chain.hilt','chain.jab','chain.pushKick','chain.dashHook'), KageIwakudaki=('Kunai','cleaver.hack2'))
+
+
+def layered(who):
+    """Whether a set is drawn bald, with depth sheets and the pose of his joints beside its sheets."""
+    return bool(who.get('layers')) and who['id'] not in UNLAYERED
+
 
 def variant(key, stance):
     return f'{key}@{stance}' if stance else key

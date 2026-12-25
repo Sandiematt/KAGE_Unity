@@ -148,7 +148,7 @@ namespace Kage.Tests
             var box = new GameObject("Card", typeof(RectTransform));
             box.transform.SetParent(_root.transform, false);
             ProfileKage.EnsureFoe(ref card, _root.transform, (RectTransform)box.transform, OrderIronclad.Id, 300, 400);
-            try { Assert.IsNull(card.Fighter.Sprites, "the menu's portrait keeps the part set"); }
+            try { Assert.IsNull(card.Fighter.Sprites, "a foe's portrait in the menu keeps the part set"); }
             finally { Object.DestroyImmediate(card.gameObject); }
         }
 

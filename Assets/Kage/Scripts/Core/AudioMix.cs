@@ -141,7 +141,7 @@ namespace Kage
         /// <item><b>Parry</b>: Kage's parry and perfect parry, a foe's parry, the blade clash and their kinds.</item>
         /// <item><b>Dodge</b>: the dashes, the backstep and the slide, the perfect dodge, Tsubame's dash cancel.</item>
         /// <item><b>Movement</b>: jumps, landings, heavy steps, skids, a body settling after a fall.</item>
-        /// <item><b>Hud</b> / <b>Ui</b> / <b>Ambient</b>: <c>hud_</c>, <c>ui_</c>, <c>amb_</c>,
+        /// <item><b>Hud</b> / <b>Ui</b> / <b>Ambient</b>: <c>hud_</c> (but the rage arts' screen crack and shatter), <c>ui_</c>, <c>amb_</c>,
         /// and a boss's phase change.</item>
         /// <item><b>Attack</b>: everything else in the fight: swings, hits, guards, throws, counters, Raikon's lightning.</item>
         /// </list>
@@ -161,6 +161,8 @@ namespace Kage
                 case "move_jump": case "move_air_jump": case "move_land_light": case "move_land_heavy": case "move_heavy_step":
                 case "move_skid": case "body_down": case "kind_land":
                     return SfxCategory.Movement;
+                case "hud_screen_crack": case "hud_screen_shatter":
+                    return SfxCategory.Attack;
                 case "boss_phase_shift": case "kind_gong":
                     return SfxCategory.Hud;
             }
@@ -217,10 +219,12 @@ namespace Kage
             new KeyTrim { key = "def_answer_tell", trim = 0.75f },
             new KeyTrim { key = "wpn_shizuka_saya_click", trim = 0.75f },
             new KeyTrim { key = "wpn_shizuka_silent_cut_small", trim = 0.75f },
+            new KeyTrim { key = "art_earth_rise", trim = 0.8f },
             // the HUD's and menus' own balance
             new KeyTrim { key = "hud_wave_start", trim = 0.75f },
             new KeyTrim { key = "hud_wave_clear", trim = 0.8f },
             new KeyTrim { key = "hud_combo_milestone", trim = 0.75f },
+            new KeyTrim { key = "hud_rage_ready", trim = 0.9f },
             new KeyTrim { key = "hud_title_card", trim = 0.9f },
             new KeyTrim { key = "hud_pause_*", trim = 0.65f },
             new KeyTrim { key = "ui_ink_wipe", trim = 0.8f },

@@ -6,7 +6,7 @@ namespace Kage
     public enum FState
     {
         Intro, Idle, Walk, Crouch, Air, Land, Attack, Hitstun, Blockstun, Launched, Down, Thrown, KO, Victory,
-        /// <summary>The rage arts' state. Nothing enters it since they were removed (SAN-172); it stays because Akari's motion and stances name it.</summary>
+        /// <summary>Kage in the rage art of a Legendary weapon (RageArts/Fighter.RageArt.cs): nothing touches him, and there is no gravity.</summary>
         Ultimate,
         Run, Dash, Skid
     }
@@ -71,7 +71,7 @@ namespace Kage
     /// <summary>
     /// A fighter: Rigidbody2D body (gravity, knockback, launches, bounces), a 60 Hz state machine,
     /// move playback with hit windows, the Guard button with posture and guard-break, throws, juggles, knockdowns,
-    /// kip-ups and a physics ragdoll on K.O.
+    /// kip-ups, a physics ragdoll on K.O. and Kage's rage arts.
     /// </summary>
     public partial class Fighter : MonoBehaviour, IHittable
     {
@@ -320,6 +320,8 @@ namespace Kage
 
         void SetState(FState s)
         {
+            // a rage art that ends early gives back the world, the camera, the screen and its foe (RageArts/Fighter.RageArt.cs)
+            if (_art != null && s != FState.Ultimate) EndArt(true, s is not (FState.Intro or FState.Victory or FState.KO));
             if (s != FState.Launched && s != FState.Down && s != FState.KO) EndPhysicalFall();
             if (s != FState.Attack) { move = null; rig.SetSwordFront(false); }
             _start.CopyFrom(_display);
@@ -443,12 +445,13 @@ namespace Kage
                     break;
                 case FState.Thrown: break;
                 case FState.Victory: rb.linearVelocity = new Vector2(0f, v.y); break;
+                case FState.Ultimate: ArtUpdate(); break;
             }
 
             StyleTick();             // the weapon style's clocks: momentum, riposte, hook marks, silent cuts, the scabbard (Fighter.Style.cs)
             AscendantTick();         // a style-less fighter's sheathed frames, and a move's vanished frames (Fighter.Ascendant.cs)
             if (state is FState.Idle or FState.Walk or FState.Run) UpdateGait();
-            UpdateGravity();
+            if (state != FState.Ultimate) UpdateGravity();
             if (state is FState.Launched or FState.Down) DriveFall();
             if (!Grounded && rb.bodyType == RigidbodyType2D.Dynamic) _lastVy = rb.linearVelocity.y;
             ClampStage();

@@ -125,10 +125,23 @@ namespace Kage.CombatLab
         /// body hides the point, else 0. The pairs hold his right one, then his left. Empty in every other set. Read them with <see cref="Point"/>.
         /// </summary>
         public float[] eyes, hands, feet, knees, elbows, guard, scabbard, chest, hips;
+        /// <summary>
+        /// Where the frame of the drawn head is in cell coordinates, its lean in the picture (degrees, 0 upright, positive counter-clockwise), 1 when
+        /// something of his is drawn over it, and 1 when he faces the other way. A drawing that has it is bald and wears a head piece
+        /// (<see cref="SpriteBridge.HeadPiece"/>). Kage's alone.
+        /// </summary>
+        public float[] headAnchor;
 
         /// <summary>A place on the drawing in cell coordinates, and whether his body hides it. False when the manifest has no such point.</summary>
         public bool Point(SpritePoint point, out Vector2 at, out bool hidden)
         {
+            if (point == SpritePoint.Head)
+            {
+                bool bald = headAnchor is { Length: >= 4 };
+                at = bald ? new Vector2(headAnchor[0], headAnchor[1]) : default;
+                hidden = bald && headAnchor[3] > .5f;
+                return bald;
+            }
             var (found, left) = point switch
             {
                 SpritePoint.Eyes => (eyes, false),
@@ -152,9 +165,9 @@ namespace Kage.CombatLab
 
     /// <summary>
     /// The points of a drawing effects are fixed to. Right and left are his own: facing right on the screen, his right side is the one nearer the camera.
-    /// Guard is the sword's, and Scabbard the mouth of the scabbard at his hip.
+    /// Guard is the sword's, and Scabbard the mouth of the scabbard at his hip. Head is where the drawn head's frame is, on Kage's bald drawings.
     /// </summary>
-    public enum SpritePoint { Eyes, HandR, HandL, FootR, FootL, KneeR, KneeL, ElbowR, ElbowL, Guard, Scabbard, Chest, Hips }
+    public enum SpritePoint { Eyes, HandR, HandL, FootR, FootL, KneeR, KneeL, ElbowR, ElbowL, Guard, Scabbard, Chest, Hips, Head }
 
     /// <summary>One picture on the clip's sheet, with its own anchors.</summary>
     [Serializable] public class SpriteDrawing : SpriteExposure

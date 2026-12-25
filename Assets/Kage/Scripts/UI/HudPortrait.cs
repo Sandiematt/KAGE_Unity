@@ -7,7 +7,9 @@ namespace Kage
 {
     /// <summary>
     /// The bust in a HUD medal (JS <c>drawPortrait</c>, SAN-108): the fighter framed on its head. A bare rig uses a copy of its Idle drawing,
-    /// and so do Act II's sprite fighters (<see cref="SpriteRoster.IsActTwos"/>).
+    /// and so do Act II's sprite fighters (<see cref="SpriteRoster.IsActTwos"/>). Kage's is taken in the story portraits' studio
+    /// (<see cref="StoryPortraits.Shoot"/>): his Idle in the armour, hair or helmet he wears, on a ground of its own, and again when they change
+    /// (<see cref="Stale"/>).
     /// For a fighter with parts, a hidden camera looks at the head bone and draws the fighter's renderers on a spare layer.
     /// The medal shows the resulting transparent texture over its radial glow. Called in Update, never while a camera renders.
     /// </summary>
@@ -19,7 +21,16 @@ namespace Kage
         /// <summary>Half the height of the framed area, metres: the JS frames the head at about 30% of the medal.</summary>
         public const float HalfHeight = 0.42f;
 
+        // The medal is a disc: his hair and collar fill it. The ground is the warm brown the medal had, lighter behind his head.
+        static readonly StoryPortraits.Crop KageHead = new()
+        {
+            Down = .33f, Up = .39f, Back = .46f, Ahead = .12f, LeastUp = .33f, LeastBack = .35f, Margin = .05f, Round = true, Middle = KMath.Hex("#8f6040"), Edge = KMath.Hex("#40261b"),
+        };
+
         public RenderTexture Texture { get; private set; }
+        /// <summary>The armour and the hair or helmet of the Kage in <see cref="Texture"/>, and whether his weapon's drawings take any.</summary>
+        string _armor, _head;
+        bool _kage, _plain;
         Camera _cam;
         SpriteRenderer _idle;
         GameObject _go;
@@ -27,7 +38,7 @@ namespace Kage
 
         public HudPortrait()
         {
-            Texture = new RenderTexture(Size, Size, 16, RenderTextureFormat.ARGB32) { name = "HudPortrait", antiAliasing = 1 };
+            Texture = new RenderTexture(Size, Size, 16, RenderTextureFormat.ARGB32) { name = "HudPortrait", antiAliasing = 4 };      // a halo is thin lines
             Texture.Create();
         }
 
@@ -35,6 +46,13 @@ namespace Kage
         public bool Capture(Fighter f)
         {
             if (f == null || f.rig == null || f.rig.def == null || Texture == null) return false;
+            if (OnSprites(f))
+            {
+                StoryPortraits.Shoot(f.Character, 1f, Texture, KageHead, f.WeaponId);
+                (_kage, _armor, _head, _plain) = (true, f.Character.armor, f.Character.hairstyle, SpriteRoster.DrawnWithHair(f.Sprites.Set));
+                return true;
+            }
+            _kage = false;
             if (f.rig.def.parts.Count == 0 || (f.Sprites != null && SpriteRoster.IsActTwos(f.CharacterId))) return CaptureIdle(f);
             var head = f.rig.Bone(B.Head);
             if (head == null) return false;
@@ -63,6 +81,15 @@ namespace Kage
             }
             return true;
         }
+
+        /// <summary>
+        /// True when the picture is of Kage in other gear than the fight shows him in now: take it again. A weapon alone changes nothing on his head, unless
+        /// its drawings take no gear.
+        /// </summary>
+        public bool Stale(Fighter f) => _kage && f != null && OnSprites(f) &&
+            (f.Character.armor != _armor || f.Character.hairstyle != _head || SpriteRoster.DrawnWithHair(f.Sprites.Set) != _plain);
+
+        static bool OnSprites(Fighter f) => f.CharacterId == KageCharacter.Id && f.Sprites != null && f.Character != null;
 
         // Never change the live sprite, even if the fighter is hidden or midway through a move.
         bool CaptureIdle(Fighter f)

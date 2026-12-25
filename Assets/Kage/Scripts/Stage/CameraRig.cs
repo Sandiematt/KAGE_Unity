@@ -16,7 +16,7 @@ namespace Kage
     /// Runs on unscaled time so it stays smooth through hit-stop and slow motion.
     /// <para>It frames either <see cref="targets"/> (the duel) or, after <see cref="Frame"/>, a group fight (SAN-83): the
     /// focus fighter (Kage) and the foes engaged on him (<see cref="EngagementManager"/>), each frame, zooming out up to
-    /// <see cref="groupMaxSize"/>. Waiting foes are not framed. The override fields win over both.</para>
+    /// <see cref="groupMaxSize"/>. Waiting foes are not framed. The override fields win over both, and a rage art takes them with <see cref="Take"/>.</para>
     /// </summary>
     [DefaultExecutionOrder(200)]
     public class CameraRig : MonoBehaviour
@@ -31,6 +31,36 @@ namespace Kage
         public float lookAhead;
         float _size = 2.3f;
         float _look;
+
+        // ---- a rage art's camera (RageArts/Fighter.RageArt.cs) ----
+        object _taker;
+        float _pace = 1f, _wasSize, _takenSize;
+        bool _wasUsed;
+        Vector2 _wasCenter, _takenCenter;
+
+        /// <summary>
+        /// The override, held by <paramref name="by"/> until <see cref="Give"/>: call it again to aim somewhere else. <paramref name="pace"/> times the
+        /// speed of the follow.
+        /// </summary>
+        internal void Take(object by, Vector2 center, float size, float pace)
+        {
+            if (_taker == null) (_wasUsed, _wasCenter, _wasSize) = (useOverride, overrideCenter, overrideSize);
+            _taker = by;
+            useOverride = true;
+            overrideCenter = _takenCenter = center;
+            overrideSize = _takenSize = size;
+            _pace = Mathf.Max(.1f, pace);
+        }
+
+        /// <summary>Lets the override go. One that a story scene has aimed since is left to it.</summary>
+        internal void Give(object by)
+        {
+            if (!ReferenceEquals(_taker, by)) return;
+            _taker = null;
+            _pace = 1f;
+            if (!useOverride || overrideCenter != _takenCenter || overrideSize != _takenSize) return;
+            (useOverride, overrideCenter, overrideSize) = (_wasUsed, _wasCenter, _wasSize);
+        }
         Vector2 _pos = new(0f, 1.4f);
         Fighter _crossing;
         MoveDef _crossingMove;
@@ -82,6 +112,7 @@ namespace Kage
 
         void Compute(out Vector2 center, out float size)
         {
+            if (_taker is Object gone && gone == null) Give(_taker);        // whoever held it was destroyed
             if (useOverride) { center = overrideCenter; size = overrideSize; return; }
             float minX = float.MaxValue, maxX = float.MinValue, maxY = 0f;
             int n = 0;
@@ -173,8 +204,8 @@ namespace Kage
                 c.y = Mathf.Max(c.y, s - .55f);
                 if (_attackWidth > 0f) c.x = ClampX(c.x, s * cam.aspect);
             }
-            _pos = KMath.Damp(_pos, c, 6f, dt);
-            _size = KMath.Damp(_size, s, 4f, dt);
+            _pos = KMath.Damp(_pos, c, 6f * _pace, dt);
+            _size = KMath.Damp(_size, s, 4f * _pace, dt);
             if (track && !actor.Vanished) KeepAttackInView(actor);
             Apply();
         }

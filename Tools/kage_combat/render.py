@@ -1,10 +1,17 @@
 """Render one fighter's combat strips with Blender 5.2.
 
-blender -b --factory-startup --python-exit-code 1 -P render.py -- [--character Kage] [--draft | --tween | --measure] [Clip ...]
+blender -b --factory-startup --python-exit-code 1 -P render.py -- [--character Kage] [--draft | --tween | --measure | --pose-only | --depth-only] [--depth] [--approved] [--rest] [Clip ...]
 
 No clip names renders all of them. --draft halves the resolution and
 draws the exposures only, for pose checks. --tween halves it too, with every drawing between them. --measure draws nothing: it prints how far the hips, chest and
 head turn toward the camera, in the source and in the finished pose.
+A set with layers (contract.layered: Kage's own but for his tachi and the yari) is drawn without hair. Its full-size pictures come with a depth picture
+each, <Clip>_00_depth.png, and the clip's JSON holds the pose of his joints and the points for effects (layers.py). --draft and --tween leave the depth out
+unless --depth asks for it. --approved spreads a clip's drawings as the
+manifest in the project has them, and not as played_kage.json would today, so that they fit the places of the sheet that is there (pack.py --relayer).
+--depth-only draws the depth pictures again and leaves the
+colour pictures that are there. --rest draws only the pictures that pack.py --like could not make
+(like_rest.json in the output folder). --pose-only draws nothing and writes <Clip>_pose.json: the same entry, every drawing's joints and points in it.
 KAGE_OUT overrides the output folder (default <project>/Temp/<out of the character>).
 """
 import bpy
@@ -22,6 +29,7 @@ sys.dont_write_bytecode = True
 import look
 import characters
 import contract
+import layers
 import played
 import stance
 
@@ -49,8 +57,13 @@ CLIPS = {key: stance.fields(who,key,move) for key,move in who['clips'].items()}
 out = Path(os.environ.get('KAGE_OUT') or here.parents[1] / 'Temp' / who['out'])
 out.mkdir(parents=True, exist_ok=True)
 measure = '--measure' in args
+pose_only = '--pose-only' in args
+layered = contract.layered(who)
+assert layered or not pose_only, who['id']+' has no layers: there are no poses to write'
 draft = '--draft' in args or measure
 half = draft or '--tween' in args
+only_depth = '--depth-only' in args
+deep = layered and not measure and not pose_only and (not half or '--depth' in args or only_depth)
 wanted = [a for a in args if not a.startswith('--')] or list(CLIPS)
 unknown = [k for k in wanted if k not in CLIPS]
 assert not unknown, f'Unknown clips {unknown}'
@@ -59,6 +72,12 @@ PLAYED = {}
 for name in ('played.json','played_kage.json'):
     if (here/name).exists():
         PLAYED.update(json.loads((here/name).read_text()))
+# The clips as the project's manifest has them, for --approved.
+APPROVED = {}
+if '--approved' in args:
+    APPROVED = {c['id']:c for c in json.loads((here.parents[1]/'Assets/Kage/Art/Sprites'/who['dest']/who['manifest']).read_text())['clips']}
+REST = json.loads((out/layers.REST).read_text()) if '--rest' in args else {}
+CREEP = who.get('creep')
 SIZE = who['size']
 scale = .172/SIZE   # metres across one cell, which is always 5.12 world units
 CELL = 768     # pixels
@@ -148,6 +167,10 @@ rig.animation_data_clear()
 body = next(o for o in parts if o.type == 'MESH')
 hips = 'mixamorig:Hips'
 sword, hilt, tip, costume = look.build(rig, body, who)
+if layered:
+    costume.layers = True
+if deep:
+    layers.add_switch(bpy)
 # A costume may draw longer thighs than the rig's. The knee and everything below it move down the bone.
 LEGS = getattr(costume, 'legs', 1.)
 KNEES = ('mixamorig:LeftLeg','mixamorig:RightLeg')
@@ -689,14 +712,14 @@ OWN = dict(eyes=3, hands=5, feet=6, knees=8, elbows=7, guard=4, scabbard=5, ches
 def hidden(at, own):
     """Whether his body is drawn over a place. Weapons pass over him all the time and don't count, nor does what this drawing leaves out."""
     graph = bpy.context.evaluated_depsgraph_get()
-    sockets = {held.socket for held in costume.held}
+    sockets, loose = {held.socket for held in costume.held}, getattr(costume,'LOOSE',())
     ahead = Vector((1,0,0))
     start = Vector((cam.location.x,at.y,at.z))
     while start.x<at.x-own/1000:
         hit, place, _, _, ob, _ = s.ray_cast(graph,start,ahead,distance=at.x-own/1000-start.x)
         if not hit:
             return False
-        if not ob.original.hide_render and ob.original.parent not in sockets:
+        if not ob.original.hide_render and ob.original.parent not in sockets and not (loose and ob.original.name.startswith(loose)):
             return True
         start.x = place.x+1e-5
     return False
@@ -795,8 +818,10 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     if getattr(costume,'falls',False) and hasattr(costume,'heels'):
         # measured before the body was put on the deck
         data['heels'] = [c for p in costume.heels() for c in uv(p-Vector((0,0,drop)))]
-    if who.get('anchors'):
+    if who.get('anchors') or layered:
         data.update(anchors())
+    if layered:
+        data.update(headAnchor=layers.head_anchor(costume,uv,hidden),pose=layers.joints(costume))
     return data
 
 
@@ -840,6 +865,8 @@ for key in wanted:
     frames = spec['frames']
     canvas = max(CANVAS,spec.get('canvas',0))
     widen(canvas)
+    # Full-size pictures of a set with layers are drawn several to a render call, unless --no-tray asks for one each.
+    tray = layers.Tray(bpy,cam,body,costume,round(CELL*canvas),scale*canvas,out) if deep and not half and '--no-tray' not in args else None
     costume.falls = contract.base(key) in FALLS
     count = len(frames)
     blade = spec.get('blade')
@@ -891,7 +918,9 @@ for key in wanted:
     settle = spec.get('settle', spec.get('kind','none')!='none')
     # An attack of a fighter with enter flows out of the Idle stance over its first exposure, instead of standing wound up in one frame.
     # A blow in the air (leaps of the character file) flows out of the top of his jump.
-    enter = spec.get('enter', bool(who.get('enter')) and spec.get('kind','none')!='none')
+    early = key in APPROVED and key in contract.EARLY.get(who['id'],())
+    who['creep'], spec['saya_free'] = CREEP and not early, early
+    enter = not early and spec.get('enter', bool(who.get('enter')) and spec.get('kind','none')!='none')
     rested = begun = None
     if enter:
         # The idle is the one of the stance he strikes in: Garan's cleaver is in his hands before his cleaver blows, not on his back.
@@ -920,6 +949,10 @@ for key in wanted:
         cloth_time = curve(samples)
     aims, off_aims = (curve(b, b[0] if loop else None) if b else lambda u: 0 for b in (blade,off_blade))
     pace = paces(key,count,-stride.y*UNIT if loop else 0)
+    if key in APPROVED:
+        assert APPROVED[key]['frameCount']==count, (key,'has other exposures than the approved clip')
+        begins = APPROVED[key].get('starts')
+        pace = [b-a for a,b in zip(begins,begins[1:])] if begins else None
     starts = [0,*accumulate(pace)] if pace else None
     total = starts[-1] if pace else math.ceil(count*rate/fps)
     times = [k+j/n for k,n in enumerate(pace) for j in range(n)] if pace else [n*count/total for n in range(total)]
@@ -997,12 +1030,19 @@ for key in wanted:
             saya = bpy.data.objects.get('Saya')
             if saya:
                 saya.hide_render = not costume.sheathed
-            if not measure:
-                s.render.filepath = str(out / f'{key}_{len(images):02d}.png')
-                bpy.ops.render.render(write_still=True)
+            if not measure and not pose_only and (key not in REST or len(images) in REST[key]):
+                shot = out/f'{key}_{len(images):02d}.png', out/f'{key}_{len(images):02d}_depth.png'
+                if tray:
+                    tray.add(None if only_depth else shot[0],shot[1])
+                else:
+                    if not only_depth:
+                        s.render.filepath = str(shot[0])
+                        bpy.ops.render.render(write_still=True)
+                    if deep:
+                        layers.draw_depth(bpy,costume,shot[1])
                 print('SHOT',key,n,mark,flush=True)
             images.append(data)
-            if key == 'Idle' and n == 0 and not half:
+            if key == 'Idle' and n == 0 and not half and not pose_only and not only_depth:
                 # Native close-up for inspecting the ink bevels.
                 cam.data.ortho_scale, cam.location.y, rise = who['portrait']
                 cam.location.z = costume.eye.z + rise
@@ -1030,6 +1070,8 @@ for key in wanted:
         for o in extra:
             bpy.data.objects.remove(o)
         continue
+    if tray:
+        tray.draw()
     exposures = [images[drawings[starts[k] if pace else min(total-1,math.ceil(k*total/count-1e-6))]] for k in range(count)]
     for data in images:
         data.pop('root',None)
@@ -1047,7 +1089,9 @@ for key in wanted:
                  frames=exposures)
     if pace:
         entry['starts'] = starts
+    if key in REST:
+        entry['rest'] = REST[key]
     # One manifest per clip lets several Blender processes share an export.
-    (out/f'{key}.json').write_text(json.dumps(entry,indent=2))
+    (out/f"{key}{'_pose' if pose_only else ''}.json").write_text(json.dumps(entry,indent=None if layered else 2))
     for o in extra:
         bpy.data.objects.remove(o)

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Kagetsu_Spill",
+  "role": "Accent round the drops of a heavy cut that has landed, with the rare katana",
+  "style": "Flat red ink, no light",
+  "dominant_shape": "A narrow fan of fine specks to the right along the cut",
+  "palette": {
+    "core": [
+      255,
+      224,
+      173
+    ],
+    "body": [
+      237,
+      38,
+      61
+    ],
+    "dark": [
+      52,
+      4,
+      17
+    ],
+    "matter": [
+      160,
+      17,
+      41
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 5,
+      "name": "leave",
+      "expect": "The specks leave the wound close together and fast"
+    },
+    {
+      "frame": 14,
+      "name": "fan",
+      "expect": "They have opened into a fan and slowed"
+    },
+    {
+      "frame": 30,
+      "name": "exit",
+      "expect": "The last dark ones fall and are gone"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Fine spray",
+      "role": "the body of the fan",
+      "primitive": "debris T_Shard01, alpha blend",
+      "exit": "gone by f29"
+    },
+    {
+      "name": "1:Dark spray",
+      "role": "dark value, falls sooner",
+      "primitive": "debris T_Shard01, alpha blend",
+      "exit": "gone by f36"
+    }
+  ],
+  "acceptance": [
+    "The fan goes one way, along the cut",
+    "It falls",
+    "Clear by f39"
+  ],
+  "avoid": [
+    "Any glow or flash",
+    "A round splash",
+    "Petals or leaves"
+  ]
+}

@@ -8,7 +8,7 @@ namespace Kage.Tests
 {
     /// <summary>
     /// The kunai (SAN-88, ADR-0004): Special + Down throws a kunai from a per-fight count,
-    /// whatever the Rage; with none left it does nothing. It is the generic projectile.
+    /// whatever the Rage, unless the weapon has a rage art (FullRageTests); with none left it does nothing. It is the generic projectile.
     /// </summary>
     public class KunaiTests
     {

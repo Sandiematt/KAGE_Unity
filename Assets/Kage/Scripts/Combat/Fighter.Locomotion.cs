@@ -58,7 +58,10 @@ namespace Kage
             _gaitPhase = Mathf.Repeat(before + _gaitRate * dt, 1f);
             if (PresentsCombat && Grounded && (state is FState.Walk or FState.Run) &&
                 Mathf.Abs(vl) > t.gaitThreshold && FeelT.footsteps && PoseLib.GaitPlant(before, _gaitPhase) is B foot)
+            {
                 PlayFootstep(foot);
+                FxFootfall();                     // and what his weapon makes of it (Fighter.Weapon.cs)
+            }
         }
         void ClampStage()
         {
@@ -184,8 +187,11 @@ namespace Kage
             rig.Impulse(new Vector2(-dir * facing * (air ? 5.5f : 7.0f), air ? 1.2f : 1.7f), 1.15f);
             float sp = (air ? t.airDashSpeed : (dir > 0 ? t.dashSpeed : t.backDashSpeed)) * DashSpeedMul;
             rb.linearVelocity = new Vector2(dir * sp * facing, air ? 0f : Mathf.Min(0f, rb.linearVelocity.y));
-            Vfx.I?.Dust(Pos + (air ? Vector2.up * 0.6f : Vector2.zero), air ? 0.5f : 0.9f, -dir * facing);
-            Vfx.I?.Ghost(rig, fxMain, 0.3f);
+            if (!OwnsDash(0))                     // the weapon in his hands may draw the dash itself (Fighter.Weapon.cs)
+            {
+                Vfx.I?.Dust(Pos + (air ? Vector2.up * 0.6f : Vector2.zero), air ? 0.5f : 0.9f, -dir * facing);
+                Vfx.I?.Ghost(rig, fxMain, 0.3f);
+            }
             CombatAudio?.PlayAt(Pos, air ? "move_dash_air" : "move_dash_ground", SfxKind.Whoosh);
         }
 
@@ -203,8 +209,11 @@ namespace Kage
             v.x = _dashDir * sp * facing;
             if (_dashAir && f < _dashTotal - t.airDashFallFrames) v.y = 0f;
             rb.linearVelocity = v;
-            if (f % 3 == 0 && f < _dashTotal - 2) Vfx.I?.Ghost(rig, fxMain, 0.22f);
-            StyleFootwork(f);                     // the weapon's trail: lightning, violet, flame, water, shadow (Fighter.Style.cs)
+            if (!OwnsDash(f))
+            {
+                if (f % 3 == 0 && f < _dashTotal - 2) Vfx.I?.Ghost(rig, fxMain, 0.22f);
+                StyleFootwork(f);                 // the weapon's trail: lightning, violet, flame, water, shadow (Fighter.Style.cs)
+            }
 
             // cancels: attacks out of the dash, dash-jump keeps the momentum
             if (f >= t.dashAttackFrame)
@@ -349,7 +358,7 @@ namespace Kage
             _airJumpUsed = _airDashUsed = false;
             rig.Squash(Mathf.Lerp(0.08f, 0.17f, _landHard));
             LandSoftParts(impact, Mathf.Lerp(0.6f, 1.2f, _landHard));
-            Vfx.I?.Dust(Pos, Mathf.Lerp(0.6f, 1.1f, _landHard), 0f);
+            if (!OwnsSteps) Vfx.I?.Dust(Pos, Mathf.Lerp(0.6f, 1.1f, _landHard), 0f);
             if (_landHard > 0.5f) GameFeel.Shake(0.04f * _landHard);
             StyleLanded(_landHard);               // a heavy weapon lands with a thud (Fighter.Style.cs)
             CombatAudio?.PlayAt(Pos, _landHard > 0.5f || (Style != null && Style.heavyStep) ? "move_land_heavy" : "move_land_light", SfxKind.Land, Mathf.Lerp(0.55f, 1f, _landHard));      // intensity: how hard he came down

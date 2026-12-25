@@ -73,15 +73,19 @@ namespace Kage.Tests
             float last = 0f;
             var clock = System.Diagnostics.Stopwatch.StartNew();
             int n = 0;
+            // Kage's armour and hair are put on his sprites between these two: the Armory's one set is the only one read
+            int opens = steps.FindIndex(s => s.Name == "armory"), closes = steps.FindIndex(s => s.Name == "armory-away");
             var load = GamePreload.Run(steps);
             while (load.MoveNext())                         // a step that throws logs an exception, which fails the test
             {
                 TestContext.WriteLine($"{steps[n++].Name}: {clock.Elapsed.TotalMilliseconds:0} ms");
                 clock.Restart();
+                bool dressing = n - 1 > opens && n - 1 < closes;
                 foreach (var fighter in root.GetComponentsInChildren<Fighter>(true))
                 {
-                    Assert.IsFalse(fighter.ctx.SpriteFighters, steps[n - 1].Name);
-                    Assert.IsNull(fighter.ctx.StageSprites, steps[n - 1].Name);
+                    Assert.AreEqual(dressing, fighter.ctx.SpriteFighters, steps[n - 1].Name);
+                    if (dressing) Assert.IsTrue(fighter.Sprites == null || fighter.Sprites.Set.name == SpriteRoster.KageBare, steps[n - 1].Name);
+                    else Assert.IsNull(fighter.ctx.StageSprites, steps[n - 1].Name);
                 }
                 Assert.Greater(load.Current, last);
                 last = load.Current;

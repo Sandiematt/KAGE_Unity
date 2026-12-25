@@ -18,6 +18,7 @@ CHARACTER = dict(
     dest='KageCombat',
     manifest='kage_combat_anims.json',
     clips=CLIPS,
+    layers=True,    # Drawn without hair, with depth sheets and poses: his hair and armour are gear (layers.py). Not his tachi and the yari (contract.UNLAYERED).
     dress=('dynamics','KageCostume'),
     weapon='katana',
     portrait=(.048,.006,.001),

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Nichirin_Corona",
+  "role": "accent over Sun Wheel's closing blow",
+  "style": "Ceremonial gold light, fine and even, over flat inked shapes",
+  "dominant_shape": "A thin ring of light leaving a rope wheel, fine gold flying straight outward",
+  "palette": {
+    "core": [
+      255,
+      247,
+      202
+    ],
+    "body": [
+      255,
+      172,
+      25
+    ],
+    "dark": [
+      25,
+      14,
+      11
+    ],
+    "matter": [
+      196,
+      82,
+      12
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "closing",
+      "expect": "A soft halo flares behind the rim"
+    },
+    {
+      "frame": 8,
+      "name": "letting go",
+      "expect": "A thin ring is past the rim and fine sparks point away from the hub"
+    },
+    {
+      "frame": 24,
+      "name": "hanging",
+      "expect": "Only small beads of gold are left where the rim was"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Halo of the rim",
+      "role": "backing light",
+      "primitive": "glow",
+      "exit": "Gone by frame 12"
+    },
+    {
+      "name": "1:Rim lets go",
+      "role": "contact",
+      "primitive": "shock_ring",
+      "exit": "Gone by frame 14"
+    },
+    {
+      "name": "2:Thrown gold",
+      "role": "secondary",
+      "primitive": "radial_sparks",
+      "exit": "Gone by frame 21"
+    },
+    {
+      "name": "3:Beads that hang",
+      "role": "residue",
+      "primitive": "motes",
+      "exit": "Gone by frame 42"
+    }
+  ],
+  "acceptance": [
+    "The hub stays clear: nothing starts inside the rim",
+    "The rope and the spokes under it stay readable"
+  ],
+  "avoid": [
+    "A white disc over the fighters",
+    "A second hard ring that competes with the rope"
+  ]
+}

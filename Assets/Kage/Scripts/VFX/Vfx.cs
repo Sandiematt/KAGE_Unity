@@ -36,8 +36,37 @@ namespace Kage
             public float t, life;
             public bool unscaled;
             public GameObject go;
+            /// <summary>The weapon of Kage's whose move made it (<see cref="Making"/>), or null.</summary>
+            public object maker;
             public abstract void Tick(float u);
             public virtual void Kill() { if (go != null) MeshKit.DestroySafe(go); }
+        }
+
+        object _maker;
+
+        /// <summary>
+        /// Who the meshes and stars made from here on belong to: one of Kage's weapons, inside a hook of its move (<see cref="WeaponFx"/>). Null: nobody,
+        /// and they end as authored.
+        /// </summary>
+        internal void Making(object who) => _maker = who;
+
+        /// <summary>What <paramref name="who"/> has in the air runs out within <paramref name="seconds"/>: the rest of its course, faster.</summary>
+        internal void LetGo(object who, float seconds)
+        {
+            for (int i = 0; i < _live.Count; i++) Hasten(_live[i], who, seconds);
+            for (int b = 0; b < _dynBatchList.Count; b++)
+            {
+                var items = _dynBatchList[b].items;
+                for (int i = 0; i < items.Count; i++) Hasten(items[i], who, seconds);
+            }
+        }
+
+        static void Hasten(Fx fx, object who, float seconds)
+        {
+            if (fx.maker != who || fx.life - fx.t <= seconds) return;
+            float u = fx.t / fx.life;               // it goes on from the picture it shows
+            fx.life = seconds / (1f - u);
+            fx.t = u * fx.life;
         }
 
         public Material AddHDR(float k)
@@ -136,8 +165,18 @@ namespace Kage
             {
                 var f = _live[i];
                 f.t += f.unscaled ? ud : dt;
-                if (f.t >= f.life) { f.Kill(); _live.RemoveAt(i); continue; }
-                f.Tick(f.t / f.life);
+                // one that fails ends alone: left in, it would stop the clock of every effect after it on each frame, and they would stand on the screen for good
+                try
+                {
+                    if (f.t < f.life) { f.Tick(f.t / f.life); continue; }
+                    f.Kill();
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogException(e, this);
+                    try { f.Kill(); } catch (System.Exception) { if (f.go != null) MeshKit.DestroySafe(f.go); }
+                }
+                _live.RemoveAt(i);
             }
             // Advance batched dynamic ribbon clocks; geometry is rebuilt once per (material, order) bucket in LateUpdate
             // after RaikonAura / RaikonSkyStorm / ThunderCloud have spawned any new bolts for this frame.
@@ -261,7 +300,7 @@ namespace Kage
                 mf = r.GetComponent<MeshFilter>();
             }
             go.transform.SetPositionAndRotation(p, Quaternion.Euler(0, 0, Random.Range(0f, 360f)));
-            var fx = new StarFx { owner = this, go = go, mf = mf, r = r, size = size, life = life, unscaled = unscaled, spin = Random.Range(-90f, 90f) };
+            var fx = new StarFx { owner = this, go = go, mf = mf, r = r, size = size, life = life, unscaled = unscaled, spin = Random.Range(-90f, 90f), maker = _maker };
             _live.Add(fx);
             fx.Tick(0f);
             return fx;
@@ -287,7 +326,7 @@ namespace Kage
                 _dynBatches[key] = batch;
                 _dynBatchList.Add(batch);
             }
-            var fx = new DynFx { build = build, life = life, unscaled = unscaled, spawnFrame = Time.frameCount, name = name };
+            var fx = new DynFx { build = build, life = life, unscaled = unscaled, spawnFrame = Time.frameCount, name = name, maker = _maker };
             batch.items.Add(fx);
             if (!Application.isPlaying && !Fighter.ShownByHand)     // who shows a fight by hand draws the effects after the fighters, as play does
             {
@@ -501,7 +540,7 @@ namespace Kage
             root.transform.SetParent(transform, true);
             if (offset != Vector2.zero) root.transform.position += (Vector3)offset;
             var rs = root.GetComponentsInChildren<MeshRenderer>();
-            var fx = new GhostFx { go = root, rs = rs, tint = tint, life = life, opacity = opacity, flashStrength = flashStrength };
+            var fx = new GhostFx { go = root, rs = rs, tint = tint, life = life, opacity = opacity, flashStrength = flashStrength, maker = _maker };
             _live.Add(fx);
             fx.Tick(0f);
         }

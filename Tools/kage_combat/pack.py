@@ -2,9 +2,18 @@
 
 python pack.py [--character Kage] [--export [--merge]] [--exposures] [--anchors] [--name proof] [Clip ...]
 python pack.py --character OrderIronclad --moves
+python pack.py --character KageOnikiri --relayer [--into folder] [--poses] Clip ...
+python pack.py --character KageShizuka --relayer --like Kage Clip ...
 
 --merge exports the named clips into the manifest that is there. Every other clip keeps its sheet and its entry,
 whose moves alone follow the table. Use it to add clips without redrawing approved ones.
+--relayer pastes the full-size bald pictures of the named clips over the sheets of the set that is there, each in the place its manifest gives it, and adds
+their depth sheets (Depth/<Clip>.png), the poses and the points for effects (layers.py). Nothing else of the set changes. A clip whose drawings are not
+those of the manifest is refused. --into writes the result to a folder of its own instead, with only these clips in its manifest and pose file.
+--poses with it leaves the sheets alone and takes only the joints and points of render.py --pose-only. --like Kage first
+makes the loose pictures of a set that differs from Kage's in sword and scabbard alone out of his (layers.reword), and pastes the clips that are whole.
+What is left for Blender is in like_rest.json of the render folder: render.py --approved --rest draws it, then the same command again. It reads the two
+approved sets from --old (D:/kage_renders/old), copies of their folders from before anything was pasted, and --relayer keeps the pixels of its own. An --export of a set with layers does all of it for its clips too.
 --exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
 --anchors draws the points for effects (contract.py, ANCHORS) on the contact strips, on cells twice the size: a dot, or a cross where his body hides it.
 A fighter with a <game>_reach.json beside this file (Raikon and Act II's own) has every strike held to its hit point: the gap is printed for each hit window, one
@@ -18,6 +27,7 @@ import json
 import os
 import sys
 from pathlib import Path
+import numpy as np
 from PIL import Image, ImageDraw
 
 sys.dont_write_bytecode = True
@@ -25,6 +35,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import characters
 import contract
+import layers
 import played
 import stance
 
@@ -36,7 +47,9 @@ frames = Path(os.environ.get('KAGE_OUT') or root/'Temp'/who['out'])
 dest = Path(os.environ.get('KAGE_DEST') or root/'Assets/Kage/Art/Sprites'/who.get('dest',''))
 export = '--export' in args
 merge = '--merge' in args
+layered = contract.layered(who)
 assert not export or who.get('dest'), who['id']+' is a sample: it has no dest to export to'
+FIELDS = (*contract.ANCHORS,contract.HEAD_ANCHOR)      # what the game reads off the drawing on show
 
 
 def lend(library):
@@ -62,6 +75,21 @@ if '--moves' in args:
     path.write_text(json.dumps(library,separators=(',',':')))
     print('Moves of',len(library['clips']),'clips ->',path)
     sys.exit()
+if '--relayer' in args:
+    into = Path(args.pop(args.index('--into')+1)) if '--into' in args else dest
+    assert layered, who['id']+' keeps its hair: it has no layers'
+    pure = '--poses' in args
+    old = Path(args.pop(args.index('--old')+1)) if '--old' in args else Path('D:/kage_renders/old')
+    model = characters.load(args.pop(args.index('--like')+1)) if '--like' in args else None
+    named = [a for a in args if not a.startswith('--')] or list(CLIPS)
+    if model:
+        named = layers.reword(who,model,frames,frames.parent/model['id'],old,named,FIELDS)
+        if not named:
+            sys.exit(0)
+    gone = [k for k in named if not (frames/f"{k}{'_pose' if pure else ''}.json").exists()]
+    if gone:
+        print('Not rendered:',*gone)
+    sys.exit(1 if layers.relayer(who,frames,dest,into,[k for k in named if k not in gone],FIELDS,pure,old) or gone else 0)
 name = args.pop(args.index('--name')+1) if '--name' in args else 'proof'
 wanted = [a for a in args if not a.startswith('--')] or list(CLIPS)
 missing = [k for k in wanted if not (frames/f'{k}.json').exists()]
@@ -79,14 +107,21 @@ if who.get('game'):
     assert not broken or not export, broken
     if broken:
         print('BROKEN:',*broken,sep='\n  ')
+
+
+def merged():
+    """The clips of the manifest that is there, with the new ones in it."""
+    kept = {c['id']:c for c in json.loads((dest/who['manifest']).read_text())['clips']}
+    for key,entry in kept.items():
+        entry['moves'] = list(CLIPS[key].get('moves',()))
+    kept.update((c['id'],c) for c in clips)
+    return list(kept.values())
+
+
 if export:
     assert not missing and (merge or len(clips)==len(CLIPS)), 'Export needs every clip.'
     if merge:
-        kept = {c['id']:c for c in json.loads((dest/who['manifest']).read_text())['clips']}
-        for key,entry in kept.items():
-            entry['moves'] = list(CLIPS[key].get('moves',()))
-        kept.update((c['id'],c) for c in clips)
-        library['clips'] = list(kept.values())
+        library['clips'] = merged()
     lend(library)
     if who.get('game'):
         broken = contract.manifest_problems(library)
@@ -217,7 +252,8 @@ def sheet(images):
     return page, rects
 
 
-pixels = 0
+pixels = flat = 0
+poses = {}
 for row,clip in enumerate(clips):
     key, cell = clip['id'], clip['cellWidth']
     pictures = [Image.open(frames/f'{key}_{i:02d}.png').convert('RGBA') for i in range(len(clip['images']))]
@@ -228,7 +264,7 @@ for row,clip in enumerate(clips):
         for part, found, wanted in stance_report(clip,clip['drawings']):
             warn(key,'stands',found,'degrees open at the',part,'and not',wanted)
             assert not export or not who.get('game'), (key,part,'is not in Kage\'s stance')
-    if who.get('anchors') and not all(im.get('hips') for im in clip['images']):
+    if (who.get('anchors') or layered) and not all(im.get('hips') for im in clip['images']):
         warn(key,'was rendered without the points for effects')
         assert not export, (key,'has no points for effects')
     marks = reach_report(clip)
@@ -291,16 +327,24 @@ for row,clip in enumerate(clips):
         page.save(dest/clip['fileName'])
         for sample,rect in zip(clip['images'],rects):
             sample.update(rect)
+        if layered:
+            flat += layers.write_depth(dest,key,clip['images'],np.asarray(page.getchannel('A')),frames)
+            poses[key] = layers.pose_bytes(clip['images'])
     for sample in clip['images']+clip['frames']:
         sample.pop('eyeFacing',None)
-        sample.pop('eye',None), sample.pop('grounded',None), sample.pop('stance',None)
+        sample.pop('eye',None), sample.pop('grounded',None), sample.pop('stance',None), sample.pop('pose',None)
     for sample in clip['frames']:
-        for field in contract.ANCHORS:
+        for field in FIELDS:
             sample.pop(field,None)      # the game reads them off the drawing on show, in images
 
 proof.save(frames/f'{name}.png')
 heads.save(frames/f'{name}-faces.png')
 print(f"{len(clips)} clips, {sum(len(c['images']) for c in clips)} drawings, {problems} checks to look at ->", frames/f'{name}.png')
 if export:
-    (dest/who['manifest']).write_text(json.dumps(library,separators=(',',':')))
-    print(f'Sheets take {pixels/2**20:.0f} MB as BC7')
+    with layers.locked(dest):
+        if merge:
+            library['clips'] = merged()     # another pack of this set may have written meanwhile
+        if layered:
+            layers.keep_poses(dest,who,poses,[c['id'] for c in library['clips']])
+        layers.replace(dest/who['manifest'],json.dumps(library,separators=(',',':')).encode())
+    print(f'Sheets take {pixels/2**20:.0f} MB as BC7'+(f', their depth {flat/2**20:.1f} MB as BC4' if layered else ''))

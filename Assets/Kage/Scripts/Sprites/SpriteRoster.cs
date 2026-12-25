@@ -40,6 +40,14 @@ namespace Kage
             ["vanguard_yari"] = "kage_yari",        // Shiden's, which he can only be lent
         };
 
+        /// <summary>
+        /// The sets drawn with his hair on, spiked as it always was: Raiko no Tachi's and Shiden's yari's. Their sheets and assets stay as they are. Gear needs
+        /// his bald drawings, so he wears none with these weapons, and the clips they borrow are the old drawings too (<see cref="SpriteLent"/>).
+        /// </summary>
+        public static readonly IReadOnlyCollection<string> WithHair = new HashSet<string> { "KageTachi", "KageYari" };
+
+        internal static bool DrawnWithHair(SpriteFighterSet set) => WithHair.Contains(set.Library.id);
+
         /// <summary>His sets beside his plain katana's and his empty-handed one: a folder of sheets each.</summary>
         public static IEnumerable<string> KageSets => KageKatanas.Values.Concat(KageWeapons.Values).Where(id => id != KageCharacter.Id).Distinct();
 

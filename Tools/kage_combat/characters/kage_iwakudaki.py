@@ -6,6 +6,7 @@ behind him and over (206 down to about -40) and heaved back the same way. A blow
 """
 from characters.kage_finishers import join, pose, span
 from characters.kage_heavy import AXE, AXES, BASE, BORROWS, GREAT, approved, arms, one_hand, techniques
+from characters.kage_iwakudaki_arts import arts, string
 from moves_body import laid
 
 CARRY = dict(RightArm=(-88,.9), RightForeArm=(-26,.9))
@@ -126,10 +127,14 @@ def finisher(clips):
 
 
 CLIPS['FinisherHammerShatter'] = finisher(CLIPS)
+# The Tremor Drag, the Meteor Vault, the Piledriver and Earthsplitter
+CLIPS.update(arts())
+# Three blows whose landing was drawn again. The finisher above keeps the ones it was cut from: it is approved as it is.
+CLIPS.update(string(CLIPS))
 # His own three kicks (KageArts.cs), the weapon riding along in his right hand
 CLIPS.update(techniques([204,198,192,186,182,180,178,178,180,186,194,202,206], [204,196,188,180,176,174,174,174,174,178,188,200,206], [204,196,188,182,180,180,180,182,188,198,206]))
 
 
-CHARACTER = dict(BASE, id='KageIwakudaki', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.5, out='kage-iwakudaki-render',
+CHARACTER = dict(BASE, id='KageIwakudaki', anchors=True, clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.5, out='kage-iwakudaki-render',
                  dest='KageIwakudaki', manifest='kage_iwakudaki_anims.json', dress=('characters.kage_iwakudaki_parts','Iwakudaki'),
                  weapon=dict(model='iwakudaki', hilt=(20,0), tip=(49.5,0), hold=(-20,-7)))

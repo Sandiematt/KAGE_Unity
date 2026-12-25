@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Tsubame_Storm",
+  "role": "Accent for the moment his momentum is full",
+  "style": "Hard-edged ink and cyan, thin crooked bolts that stand still",
+  "dominant_shape": "Short crooked strands leaping out of the deck",
+  "palette": {
+    "core": [
+      230,
+      249,
+      255
+    ],
+    "body": [
+      56,
+      200,
+      255
+    ],
+    "dark": [
+      2,
+      22,
+      38
+    ],
+    "matter": [
+      16,
+      98,
+      160
+    ]
+  },
+  "delivery": {
+    "kind": "self"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 1,
+      "name": "first",
+      "expect": "One strand stands ahead of him"
+    },
+    {
+      "frame": 7,
+      "name": "run",
+      "expect": "Another on the far side, the first ones gone"
+    },
+    {
+      "frame": 12,
+      "name": "exit",
+      "expect": "A last short one and a few sparks"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Ahead",
+      "role": "first strand",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f4"
+    },
+    {
+      "name": "1:Behind",
+      "role": "its answer",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f6"
+    },
+    {
+      "name": "2:Far ahead",
+      "role": "runs outward",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f8"
+    },
+    {
+      "name": "3:Far behind",
+      "role": "runs outward",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f10"
+    },
+    {
+      "name": "4:Last",
+      "role": "the end of it, at his feet",
+      "primitive": "sprite T_ArcStrand01",
+      "exit": "gone by f13"
+    },
+    {
+      "name": "5:Off the deck",
+      "role": "sparks",
+      "primitive": "radial_sparks",
+      "exit": "gone by f11"
+    }
+  ],
+  "acceptance": [
+    "Never more than two strands at once",
+    "Nothing higher than his hips",
+    "Clear by f15"
+  ],
+  "avoid": [
+    "A pillar or a bolt from above",
+    "A ring on the deck",
+    "A glow over his body"
+  ]
+}

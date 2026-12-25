@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Kage_Onikiri_Erupt",
+  "role": "accent over a heavy blow that landed",
+  "style": "Flat hard-edged slag, all weight, ground-up",
+  "dominant_shape": "A low jet out of the deck that falls back as stones",
+  "palette": {
+    "core": [
+      255,
+      210,
+      160
+    ],
+    "body": [
+      255,
+      58,
+      28
+    ],
+    "dark": [
+      42,
+      5,
+      0
+    ],
+    "matter": [
+      64,
+      18,
+      12
+    ]
+  },
+  "delivery": {
+    "kind": "targeted"
+  },
+  "anchor": "ground",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "jet",
+      "expect": "Short hot needles leave the wound upwards and to both sides"
+    },
+    {
+      "frame": 12,
+      "name": "top",
+      "expect": "Drops and slag hang a moment at chest height"
+    },
+    {
+      "frame": 30,
+      "name": "fall",
+      "expect": "Everything is on its way down, crimson and crust"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:First jet",
+      "role": "contact",
+      "primitive": "radial_sparks",
+      "exit": "Gone by frame 12"
+    },
+    {
+      "name": "1:Heavy drops",
+      "role": "secondary under gravity",
+      "primitive": "radial_sparks",
+      "exit": "Gone by frame 32"
+    },
+    {
+      "name": "2:Slag",
+      "role": "matter, dark",
+      "primitive": "debris",
+      "exit": "Gone by frame 38"
+    },
+    {
+      "name": "3:Hot slag",
+      "role": "accent",
+      "primitive": "debris",
+      "exit": "Gone by frame 32"
+    }
+  ],
+  "acceptance": [
+    "The drops climb no higher than a man and all of them come down",
+    "The dark slag is seen against the red of the tusks"
+  ],
+  "avoid": [
+    "A white flash",
+    "Smoke",
+    "Sparks that hang in the air or drift upwards"
+  ]
+}

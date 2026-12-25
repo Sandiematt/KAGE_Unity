@@ -66,6 +66,14 @@ HEAD_LAYERS = [('Hair ink',head.HEAD,-6.0,'seam'), ('Head',head.HEAD,-6.15,'seam
                ('Hair strand',head.STRANDS,-7.05,'seam'), ('Eye',head.EYE,-7.2,'white')]
 HEAD_LAYERS = [(f'{name} {k}',[(head_point(p),lock_weights(p,head.LOCKS)) for p in shape],depth,paint)
                for name,shapes,depth,paint in HEAD_LAYERS for k,shape in enumerate(shapes)]
+# The head of a set drawn without hair, at the depths of the head with hair, so that the same things lie over it and under it. In the depth picture the
+# Skull stands in for it: a millimetre further away, more than two steps of the depth sheet, so that hair drawn over it by depth never speckles.
+BALD_LAYERS = [('Bald ink',head.BALD_HEAD,-6.0,'seam'), ('Bald',head.BALD_HEAD,-6.15,'seam'), ('Bald core',head.BALD_CORE,-6.6,'headshadow'),
+               ('Skull ink',head.BALD_HEAD,-5.25,'seam'), ('Skull',head.BALD_HEAD,-5.4,'seam'), ('Skull core',head.BALD_CORE,-5.55,'headshadow'),
+               ('Eye',head.EYE,-7.2,'white')]
+BALD_LAYERS = [(f'{name} {k}',[head_point(p) for p in shape],depth,paint) for name,shapes,depth,paint in BALD_LAYERS for k,shape in enumerate(shapes)]
+# The middle of the glove from the wrist along it, mm, as fist() draws it.
+PALM_AT = 2.9
 
 
 def trim_hem(body):
@@ -96,6 +104,13 @@ class KageCostume(SoftParts):
               (29.2,1.06,.8,'gold'),(29.3,1.22,.92,'gold'),(31.6,1.14,.86,'goldlight'),(32.4,.7,.55,'gold')]
     SHEEN = 'gilight'
     falls = False       # True in the clips of a fall, where a weapon rests on the deck (render.py)
+    layers = False      # True for a set that is drawn bald, its hair and armour being gear of their own (render.py, contract.layered)
+    # Parts that may hang or whip across him without hiding a point for effects.
+    LOOSE = ('Link ','Chain weight','Tide silk','Blade tassel')
+    # Flat lines painted on the cloth: how their names begin, or what they hold. Each lies on one plane before the nearest end of its limb, up to 14 mm before
+    # the cloth itself as he leans, so the depth picture leaves them out and holds the gi, the sleeve, the trouser or the shin under them. And the bald
+    # head, for which it has the skull (BALD_LAYERS).
+    PAINTED = ('Lapel','Under lapel','Gi fold','Bald'), (' sleeve fold',' hakama pleat',' hakama shade',' hakama tuck',' gather line',' lace ')
     guard = 3.9         # mm from the axis of his flat katana to the edge of its guard: what it lies on
 
     def __init__(self, rig, body, emission):
@@ -105,6 +120,9 @@ class KageCostume(SoftParts):
         side = across('RightFoot')-across('LeftFoot')
         self.right_boot = {i for i in self.boots if ((body.matrix_world @ body.data.vertices[i].co).x-(across('RightFoot')+across('LeftFoot'))/2)*side>0}
         self.shift = {}          # side to mm its forearm and hand are drawn nearer the camera
+        self.depth = [0,0]       # how near each trouser leg is drawn, right then left
+        self.palms = {}          # side to the middle of its drawn glove, on its near face
+        self.skull = self.mouth = V()   # where the drawn head's frame is, and the mouth of the scabbard
 
     def measure(self):
         """Lowest boot point, lowest body point (metres) and both calf cuffs, right then left (mm)."""
@@ -265,6 +283,7 @@ class KageCostume(SoftParts):
         if lean<0:
             across = -across
         x = wrist.x-2.3
+        self.palms[side] = V((x,*(wrist+along*PALM_AT).yz))
         def yz(t, s):
             p = wrist+along*t*1.16+across*s*1.14
             return (p.y,p.z)
@@ -640,11 +659,12 @@ class KageCostume(SoftParts):
         # Its far end can't go through the deck. As he goes over onto his back the deck levers it flat under him, instead of the hilt
         # standing up out of him like a stake.
         lowest = max(-.98,min(.98,(1.6-(hip.z+mouth.z))/SAYA_LONG))
-        if axis.z<lowest and turn.to_matrix().col[2].z<.75:
+        if axis.z<lowest and turn.to_matrix().col[2].z<.75 and not self.clip.get('saya_free'):
             # Between behind him and under his legs it swings round through the depth of the picture, so it never jumps across.
             flat = math.sqrt(1-lowest**2)
             ahead = max(-flat,min(flat,axis.y*1.6))
             axis = V((math.sqrt(max(0,flat**2-ahead**2)),ahead,lowest))
+        self.mouth = hip+mouth
         out = -X
         up = out.cross(axis).normalized()
         if up.z<0:
@@ -710,6 +730,7 @@ class KageCostume(SoftParts):
         knee = self.position(('Right','Left')[near]+'Leg')+travel
         if any(math.hypot(foot.y-p.y,foot.z-p.z)<9 for p in (knee,knee.lerp(hip,.5),knee.lerp(cuffs[near],.5))):
             depth[near] = min(depth[near],min(foot.x,cuffs[1-near].x)-travel.x-3.4)
+        self.depth = depth
         if draw:
             self.lead_arms((hip-travel).x)
         for j,side in enumerate(('Right','Left')):
@@ -741,8 +762,34 @@ class KageCostume(SoftParts):
             self.collar(neck-travel,jaw)
 
     # ---- head and hair ----------------------------------------------------
+    def bald(self):
+        """The head without hair, on the drawn skull. Nothing of it bends."""
+        def world(p, depth):
+            return self.skull+self.head@V((depth,p[0],p[1]))
+        for name,points,depth,paint in BALD_LAYERS:
+            if ' ink' in name:
+                n, rim = len(points), grow(points,-.12)+grow(points,.2)
+                self.surface(name,'Head',[world(p,depth) for p in rim],[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],[paint]*n)
+            else:
+                self.surface(name,'Head',[world(p,depth) for p in points],[tuple(range(len(points)))],[paint])
+            self.parts[name].hide_render = name.startswith('Skull')
+        self.eye = world(head_point(head.EYE_AT),-7.2)*.001
+
+    def anchors(self):
+        """The points for effects that the drawing knows better than the bones: his hands and elbows where they are drawn, and the scabbard's mouth."""
+        found = {'eyes':self.eye, 'scabbard':self.mouth/1000}
+        for short, side in (('R','Right'),('L','Left')):
+            found['hand'+short] = self.palms[side]/1000
+            found['elbow'+short] = (self.position(side+'ForeArm')+X*self.shift.get(side,0)*.6)/1000
+        return found
+
     def crown(self, skull, travel, solve, frame, wind, speed, draw):
         """The head profile, held facing the camera. Each lock tip lags on its own chain."""
+        self.skull = skull-travel+Z*2.6
+        if self.layers:
+            if draw:
+                self.bald()
+            return
         drifts = []
         for j,(root,tip,_) in enumerate(head.LOCKS):
             root, tip = (V((0,*head_point(p))) for p in (root,tip))
