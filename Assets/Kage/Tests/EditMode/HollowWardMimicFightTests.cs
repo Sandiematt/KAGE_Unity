@@ -108,6 +108,11 @@ namespace Kage.Tests
         }
 
         const int RangeFrames = 900;
+        /// <summary>
+        /// The frames the Mimic has to get to its range. It begins at 1.3 m, where the longest string of its own (<see cref="HollowMimicMoves"/>, SAN-214) takes 92 of them before
+        /// it walks off.
+        /// </summary>
+        const int OpeningFrames = 240;
 
         (float distance, int kunai, int landed, float closest) Keeping(string foeId, int seed)
         {
@@ -118,11 +123,12 @@ namespace Kage.Tests
             {
                 d.loop.StepHeadless();
                 d.foe.health = d.foe.maxHealth;
-                if (i >= 120 && d.foe.KunaiCount > 0) closest = Mathf.Min(closest, Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x));
+                if (i >= OpeningFrames && d.foe.KunaiCount > 0) closest = Mathf.Min(closest, Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x));
                 if (i % 45 == 0) trace.Append($" {i}:{Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x):0.0}/{d.foe.state}/{d.kage.state}/{d.foe.KunaiCount}");
             }
             Debug.Log($"[trace {foeId} {seed}]{trace} kageHp={d.kage.health:0.0} events={string.Join(",", d.log.All.Where(e => e.Source == d.foe && e.Type == CombatEventType.MoveStarted).Select(e => e.MoveId).Distinct())}");
-            int kunai = d.log.All.Count(e => e.Type == CombatEventType.MoveStarted && e.Source == d.foe && e.MoveId == "kunai");
+            // Kage's quick knife, or the throw of its own: both spend the same five
+            int kunai = d.log.All.Count(e => e.Type == CombatEventType.MoveStarted && e.Source == d.foe && e.MoveId is "kunai" or "mimic.knife");
             int landed = d.log.All.Count(e => e.Type == CombatEventType.Hit && e.Source == d.foe && e.Target == d.kage);
             float dist = Mathf.Abs(d.foe.Pos.x - d.kage.Pos.x);
             d.log.Dispose();

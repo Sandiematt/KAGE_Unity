@@ -25,9 +25,7 @@ namespace Kage
                         if (f == null || f.rig == null || f.state != FState.Attack || f.move != m) return false;
                         if (f.MoveTime < beat) return true;
                         face = f.facing;
-                        point = alternateHands && index == 1
-                            ? f.rig.World(B.HandN, Vector2.Lerp(f.NearBladeBaseLocal, f.NearBladeTipLocal, 0.7f))
-                            : f.rig.World(B.Sword, Vector2.Lerp(f.BladeBaseLocal, BladeOnlyTip(f), 0.7f));
+                        point = SeenBlade(f, 0.7f, alternateHands && index == 1);
                         start = now;
                     }
                     float age = (now - start) / duration;

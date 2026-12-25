@@ -107,7 +107,7 @@ CLIPS = {
                          point=dict(LeftArm=(-42,.88),LeftForeArm=(24,.96)),
                          blade=[202,174,174,175,175,174,189,202],off_blade=[8,46,46,52,52,49,38,8],
                          strikes=[3],cancel=8),
-    'flicker.step': dict(source=[(0,DODGE,3),(9,DODGE,12),(16,DODGE,5),(20,STAB,20),
+    'flicker.step': dict(moves=['flicker.through'], source=[(0,DODGE,3),(9,DODGE,12),(16,DODGE,5),(20,STAB,20),
                                  (31,STAB,31),(45,STAB,45),(55,STAB,65)],
                          frames=[0,5,9,9,16,20,26,31,34,40,47,55],kind='thrust',
                          blade=[202,157,148,148,127,86,25,2,0,-6,94,202],

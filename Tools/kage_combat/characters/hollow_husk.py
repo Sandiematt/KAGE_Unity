@@ -89,13 +89,13 @@ CLIPS = {
                       point=arms([-90,-112,-122,-128,-130,-134,-130,-110,-90,-84],[-60,-30,-20,-16,-14,-20,-22,-40,-60,-66],
                                  [-60,-40,-30,-26,-24,-22,-24,-34,-52,-56],[-10,20,34,40,42,44,40,20,-10,-18],.85)),
     # Barge: both fists up before its face, and it walks its whole weight into whatever is there.
-    'husk.barge': dict(source=[(0,IDLE,1),(7,IDLE,9),(12,RUN,1),(32,RUN,11)],kind='palm',
+    'husk.barge': dict(moves=['husk.clutch','husk.clutchWhiff'], source=[(0,IDLE,1),(7,IDLE,9),(12,RUN,1),(32,RUN,11)],kind='palm',
                        frames=[0,3,7,7,7,12,18,23,28,32,32,32],strikes=[6],cancel=9,limb=('RightHand',1.4),
                        bend=dict(Spine=[22,8,-4,-8,-4,18,34,36,36,30,24,22]),
                        point=arms([-84,-116,-124,-126,-56,-6,4,2,-10,-44,-74,-84],[-66,-40,-30,-26,24,34,20,18,26,4,-40,-66],
                                   [-56,-90,-100,-102,-40,8,14,10,-2,-30,-50,-56],[-18,-20,-12,-8,40,54,36,32,40,20,0,-18])),
     # Hollow Slam: both fists hoisted over the cowl and held there, then driven into the deck.
-    'husk.slam': dict(source=[(0,AREA,1),(4,AREA,13),(10,AREA,57),(20,AREA,61),(24,RISE,1),(38,RISE,1),(46,RISE,10),(54,RISE,17)],
+    'husk.slam': dict(moves=['husk.tremor'], source=[(0,AREA,1),(4,AREA,13),(10,AREA,57),(20,AREA,61),(24,RISE,1),(38,RISE,1),(46,RISE,10),(54,RISE,17)],
                       kind='palm',frames=[0,4,10,16,20,20,20,24,32,32,38,46,54],strikes=[7],cancel=10,limb=('RightHand',1.4),
                       bend=dict(Spine=[22,14,-4,-12,-14,-14,-16,34,40,40,34,28,22]),
                       point=arms([-84,-30,80,108,116,118,122,-16,-22,-22,-46,-74,-84],[-66,20,106,132,142,146,150,-18,-22,-22,-46,-64,-66],

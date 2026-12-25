@@ -37,7 +37,7 @@ namespace Kage.Tests
                 yield return new Case(id, .5f);
         }
 
-        /// <summary>The same for Act II, whose foes are left as they were: FoePressureTests holds them to it.</summary>
+        /// <summary>The same for Act II, whose foes press no harder than they did: FoePressureTests holds them to it, and says what its four sub-bosses got of their own.</summary>
         internal static IEnumerable<Case> ActTwoCases()
         {
             foreach (string id in ActTwo) for (int p = 0; p < 2; p++) yield return new Case(id, .8f, p);

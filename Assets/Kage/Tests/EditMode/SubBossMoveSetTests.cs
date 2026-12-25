@@ -15,7 +15,7 @@ namespace Kage.Tests
     {
         static CharacterDef Her => CharacterCatalog.Get(Kuroe.Id);
 
-        /// <summary>Raikon and Act II's bosses play a shared book. A new phase must not hand it to them afresh, which would clear their cooldowns.</summary>
+        /// <summary>Raikon and Akari play a shared book (Act II's sub-bosses have sets of their own since SAN-214). A new phase must not hand it to them afresh, which would clear their cooldowns.</summary>
         [Test]
         public void ANewPhase_RenewsTheStringsOfABossWithASetOfHisOwnOnly()
         {

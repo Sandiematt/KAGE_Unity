@@ -6,7 +6,8 @@ using UnityEngine.Rendering.Universal;
 namespace Kage
 {
     /// <summary>
-    /// The bust in a HUD medal (JS <c>drawPortrait</c>, SAN-108): the fighter framed on its head. A bare rig uses a copy of its Idle drawing.
+    /// The bust in a HUD medal (JS <c>drawPortrait</c>, SAN-108): the fighter framed on its head. A bare rig uses a copy of its Idle drawing,
+    /// and so do Act II's sprite fighters (<see cref="SpriteRoster.IsActTwos"/>).
     /// For a fighter with parts, a hidden camera looks at the head bone and draws the fighter's renderers on a spare layer.
     /// The medal shows the resulting transparent texture over its radial glow. Called in Update, never while a camera renders.
     /// </summary>
@@ -34,7 +35,7 @@ namespace Kage
         public bool Capture(Fighter f)
         {
             if (f == null || f.rig == null || f.rig.def == null || Texture == null) return false;
-            if (f.rig.def.parts.Count == 0) return CaptureIdle(f);
+            if (f.rig.def.parts.Count == 0 || (f.Sprites != null && SpriteRoster.IsActTwos(f.CharacterId))) return CaptureIdle(f);
             var head = f.rig.Bone(B.Head);
             if (head == null) return false;
             var renderers = f.GetComponentsInChildren<Renderer>(false);

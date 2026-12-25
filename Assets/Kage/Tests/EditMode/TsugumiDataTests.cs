@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using System.Linq;
+using NUnit.Framework;
 
 namespace Kage.Tests
 {
@@ -36,15 +37,22 @@ namespace Kage.Tests
             Assert.AreEqual("Delivery", boss.phases[0].name);
             Assert.AreEqual(1f, boss.phases[0].at);
             Assert.IsFalse(boss.phases[0].berserk);
-            CollectionAssert.AreEquivalent(new[] { "courierStep", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.returned" },
-                boss.phases[0].abilities);
+            // since SAN-214 the phases share nothing but the answer to a jump (docs/act2-sprite-moves/tsugumi.md)
+            CollectionAssert.AreEquivalent(new[] { "courierStep", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.undelivered",
+                "tsugumi.coldCall", "tsugumi.returned" }, boss.phases[0].abilities);
             Assert.AreEqual("Return to Sender", boss.phases[1].name);
             Assert.AreEqual(0.5f, boss.phases[1].at);
             Assert.IsTrue(boss.phases[1].berserk);
-            CollectionAssert.AreEqual(new[] { "courierStep", "lunge", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.returned", "tsugumi.glassScissor" },
+            CollectionAssert.AreEquivalent(new[] { "lunge", "tsugumi.glassScissor", "tsugumi.risingKnife", "tsugumi.returnPost", "tsugumi.overflight", "tsugumi.express",
+                "tsugumi.falseAddress", "tsugumi.wingbeat", "tsugumi.deadLetters" }, boss.phases[1].abilities);
+            CollectionAssert.AreEqual(new[] { "courierStep", "lunge", "tsugumiFan", "tsugumi.dashCut", "tsugumi.risingKnife", "tsugumi.backstepToss", "tsugumi.returned", "tsugumi.glassScissor",
+                "tsugumi.undelivered", "tsugumi.coldCall", "tsugumi.returnPost", "tsugumi.overflight", "tsugumi.express", "tsugumi.falseAddress", "tsugumi.wingbeat", "tsugumi.deadLetters" },
                 d.abilities);
-            CollectionAssert.AreEquivalent(d.abilities, boss.phases[1].abilities);
-            Assert.AreSame(AbilityCatalog.Get("lunge").move, boss.phases[1].enterMove);
+            CollectionAssert.AreEquivalent(d.abilities, boss.phases[0].abilities.Union(boss.phases[1].abilities));
+            Assert.AreSame(TsugumiAbilities.Unsealed, boss.phases[1].enterMove, "she shows the change first");
+            Assert.AreSame(AbilityCatalog.Get("lunge").move, boss.phases[1].enterMove.then, "and the lunge the phase is named for follows it");
+            foreach (string state in new[] { "Jump", "Roll", "BackStep" })
+                Assert.IsTrue(SpriteRoster.Get(Tsugumi.Id).Clips.ContainsKey(state + "@" + boss.phases[1].stance), $"she is drawn in her second stance in {state} too");
 
             foreach (var id in d.abilities)
             {
@@ -84,7 +92,7 @@ namespace Kage.Tests
             Assert.AreEqual(t.phase2Speed, p[1].speedMul, 1e-6);
 
             var fan = AbilityCatalog.Get(TsugumiAbilities.FanId);
-            CollectionAssert.AreEqual(new[] { TsugumiAbilities.DashCutId, TsugumiAbilities.LungeId }, fan.chain, "the fan is followed in");
+            CollectionAssert.AreEqual(new[] { TsugumiAbilities.DashCutId, TsugumiAbilities.StepId }, fan.chain, "the fan is followed in");
             foreach (var next in fan.chain) CollectionAssert.Contains(d.abilities, next);
             Assert.AreEqual(t.chain1, fan.chainChance(null), 1e-6, "Phase 1 chance");
             Assert.AreEqual(t.beat1, fan.chainBeat(null), "Phase 1 beat");

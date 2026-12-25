@@ -35,7 +35,7 @@ Automatic fights and pictures can't show them. Tick them off as you play.
 - **The four sub-bosses have no special effects.** Dangerous ground shows a plain red mark, and their projectiles are plain discs. New effects come later.
 - **Raikon's portraits** show his new design. The Armory still shows Kage in his gear. Armour and hairstyles still work, but don't show on the new Kage.
 - **When Kage wins** he flicks his blade clean, slides it into the scabbard and stands still. It is an animation he already had. With empty hands he raises his fists once and lets them sink.
-- **Act II's own fighters** are as they were. Act I's foes look new on Act II's roads too.
+- **Act II's own fighters** have new drawings and new fights as well, all but Akari ([what changed](act2-character-design.md)). Act I's foes look new on Act II's roads too.
 
 Two things you may notice on the roads. The **Shieldbearer** waits a lot: if you stand still, he can hold his shield up for ten seconds. He did that in the old game too, but he now attacks a waiting Kage less often. The **Chainthrower** likes his distance: walk at him and he steps back while he fights, sometimes as far as the wall. You should still be able to catch him.
 

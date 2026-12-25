@@ -2,64 +2,156 @@ using UnityEngine;
 
 namespace Kage
 {
-    /// <summary>Tsugumi fights at throwing distance, closes behind the fan, and reads the beat of a committed attack.</summary>
+    /// <summary>
+    /// How Tsugumi fights (docs/act2-sprite-moves/tsugumi.md). In "Delivery" she keeps throwing distance: the fan, a cut behind it, one or two touches at different
+    /// heights and away again. In "Return to Sender" she does not go away any more: knee, knives and dives, over him and back, with her knives coming home in
+    /// between. She reads what he repeats, takes what he misses, and never stands and waits: between two attacks her feet move.
+    /// </summary>
     public sealed class TsugumiStyle : FoeStyle
     {
         public override bool UsesDelayedReads => true;
         public override bool Familiar(StyleView v, MoveDef blow) => v.Reader.Mash >= ActTwoReader.NormalPlay || v.Reader.Repeats(blow.id, 4) > 0;
 
-        const float ThrowingDistance = 2.75f, FanReach = 4.85f;
+        const float FanReach = 4.85f;
+        /// <summary>
+        /// The chance each frame that she acts on something that goes on for a while, a guard held up or a dash: after a fifth of a second on average, sometimes at once
+        /// and sometimes not at all. A big chance asked sixty times a second is a certainty.
+        /// </summary>
+        const float Notices = 0.08f;
 
         public override bool ReactDuringFootwork => true;
+        /// <summary>Her windups are long enough to be read, so she begins none in front of a cut she knows is coming.</summary>
+        public override bool PicksItsMoment => true;
 
         public TsugumiStyle()
         {
-            Rule("corner escape", StyleResponse.Ability(TsugumiAbilities.StepId)).Within(0f, 1.75f).OwnCornered().EveryFrame();
+            // ---------------------------------------------------------------- on sight, in both
             Rule("rising knife", StyleResponse.Ability(TsugumiAbilities.RisingKnifeId))
-                .Within(0f, 1.55f).KageAirborne().When(v => CommittedJump(v.Kage))
+                .Within(0f, 1.75f).KageAirborne().When(v => CommittedJump(v.Kage))
                 .Chance(BossTuning.Current.risingKnifeGate ? BossTuning.Current.risingKnifeChance : 1f).EveryFrame();
-            Rule("catch the retreat", StyleResponse.Ability(TsugumiAbilities.StepId))
-                .Within(1.25f, 4.4f).When(v => Withdrawing(v.Self, v.Kage)).EveryFrame();
-            Rule("cut into a dash", StyleResponse.Ability(TsugumiAbilities.DashCutId))
-                .Within(1.3f, 3.65f).When(v => v.Kage.state == FState.Dash).EveryFrame();
-            Rule("steel into a jump or dash", StyleResponse.Ability(TsugumiAbilities.FanId))
-                .Within(1.55f, FanReach).AlsoAntiAir().When(v => CommittedJump(v.Kage) || v.Kage.state == FState.Dash).EveryFrame();
-            Rule("full knife string under pressure", StyleResponse.String(
-                StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Press(Btn.S)))
-                .Within(0f, 1.35f).KageAirborne(false)
-                .When(v => (v.KagePosture >= 0.75f || v.Kage.GuardBroken) && !v.Reader.OwnsCurrentAttack)
-                .Cooldown(85).EveryFrame();
-            Rule("grab a held guard", StyleResponse.Move(Btn.P, fwd: 1))
-                .Within(0f, 0.84f).KageGuarding().When(v => v.Kage.CanBeThrown).EveryFrame();
 
+            // ---------------------------------------------------------------- on sight, Delivery
+            Rule("corner escape", StyleResponse.Ability(TsugumiAbilities.StepId)).Within(0f, 1.75f).OwnCornered().When(Delivery).EveryFrame();
+            Rule("catch the retreat", StyleResponse.Ability(TsugumiAbilities.StepId))
+                .Within(1.25f, 4.4f).When(v => Delivery(v) && Withdrawing(v.Self, v.Kage)).EveryFrame();
+            Rule("cut into a dash", StyleResponse.Ability(TsugumiAbilities.DashCutId))
+                .Within(1.3f, 3.65f).When(v => Delivery(v) && v.Kage.state == FState.Dash).EveryFrame();
+            Rule("steel into a jump or dash", StyleResponse.Ability(TsugumiAbilities.FanId))
+                .Within(1.55f, FanReach).AlsoAntiAir().When(v => Delivery(v) && (CommittedJump(v.Kage) || v.Kage.state == FState.Dash)).EveryFrame();
+            Rule("a miss at arm's length", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.K)))
+                .Within(0f, 1.55f).When(v => Delivery(v) && Missed(v, 17)).Cooldown(70).EveryFrame();
+            Rule("a miss from afar", StyleResponse.Ability(TsugumiAbilities.DashCutId))
+                .Within(1.55f, 3.4f).When(v => Delivery(v) && Missed(v, 21)).EveryFrame();
+            Rule("three heights on a failing guard", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.K), StyleStep.Press(Btn.P, -1)))
+                .Within(0f, 1.45f).KageAirborne(false).When(v => Delivery(v) && Failing(v)).Cooldown(110).EveryFrame();
+            Rule("over a low guard", StyleResponse.Move(Btn.P, fwd: -1))
+                .Within(0f, 1.4f).KageGuarding().When(v => Delivery(v) && v.Kage.LowGuard).Chance(Notices).Cooldown(110).EveryFrame();
+            Rule("under a high guard", StyleResponse.Move(Btn.K))
+                .Within(0f, 1.25f).KageGuarding().When(v => Delivery(v) && !v.Kage.LowGuard).Chance(Notices).Cooldown(90).EveryFrame();
+
+            // ---------------------------------------------------------------- on sight, Return to Sender
+            Rule("out of the corner over his head", StyleResponse.Ability(TsugumiAbilities.OverflightId)).Within(0f, 2.2f).OwnCornered().When(Sender).EveryFrame();
+            Rule("after him", StyleResponse.Ability(TsugumiAbilities.LungeId))
+                .Within(1.8f, 4.5f).When(v => Sender(v) && Withdrawing(v.Self, v.Kage)).EveryFrame();
+            Rule("knee into a dash", StyleResponse.Move(Btn.K))
+                .Within(1.0f, 2.7f).When(v => Sender(v) && v.Kage.state == FState.Dash).Chance(Notices).Cooldown(60).EveryFrame();
+            Rule("a miss under her wings", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.K)))
+                .Within(0f, 1.5f).When(v => Sender(v) && Missed(v, 17)).Cooldown(70).EveryFrame();
+            Rule("a miss a leap away", StyleResponse.String(StyleStep.Press(Btn.K), StyleStep.Press(Btn.S)))
+                .Within(1.5f, 2.6f).When(v => Sender(v) && Missed(v, 18)).Cooldown(70).EveryFrame();
+            Rule("face, floor and sky on a failing guard", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.S, dy: -1), StyleStep.Press(Btn.P, -1)))
+                .Within(0f, 1.45f).KageAirborne(false).When(v => Sender(v) && Failing(v)).Cooldown(130).EveryFrame();
+            Rule("stoop on a low guard", StyleResponse.Move(Btn.P, fwd: -1))
+                .Within(0f, 2.2f).KageGuarding().When(v => Sender(v) && v.Kage.LowGuard).Chance(Notices).Cooldown(120).EveryFrame();
+            Rule("skim a high guard", StyleResponse.String(StyleStep.Press(Btn.S, dy: -1), StyleStep.Press(Btn.K)))
+                .Within(0f, 2.0f).KageGuarding().When(v => Sender(v) && !v.Kage.LowGuard).Chance(Notices).Cooldown(100).EveryFrame();
+
+            // ---------------------------------------------------------------- when she decides
             Rule("hold for the beat", StyleResponse.String(StyleStep.Wait(1)))
                 .Within(0f, 1.55f).When(v => v.Reader.OwnsCurrentAttack && v.Kage.IsAttacking);
-            Rule("Courier's Fan at throwing distance", StyleResponse.Ability(TsugumiAbilities.FanId)).Within(ThrowingDistance, FanReach);
-            Rule("Return to Sender at range", StyleResponse.Ability(TsugumiAbilities.LungeId))
-                .Within(1.8f, 4.5f).When(v => v.Phase >= 1).Chance(0.65f).Cooldown(120);
-            Rule("glass scissor in Return to Sender", StyleResponse.Ability(TsugumiAbilities.GlassScissorId))
-                .Within(0.4f, 2.2f).KageAirborne(false).When(v => v.Phase >= 1).Chance(0.65f).Cooldown(110);
-            // While the fan cools, contest the approach instead of backing up all the way to the wall.
+
+            // Delivery
+            Rule("Courier's Fan at throwing distance", StyleResponse.Ability(TsugumiAbilities.FanId)).Within(1.9f, FanReach).When(Delivery).Chance(0.85f);
             Rule("dash in behind the fan", StyleResponse.Ability(TsugumiAbilities.DashCutId))
-                .Within(1.65f, 3.3f).When(v => v.Self.AbilitySeen(TsugumiAbilities.FanId)).Chance(0.6f);
+                .Within(1.65f, 3.4f).When(v => Delivery(v) && v.Self.AbilitySeen(TsugumiAbilities.FanId)).Chance(0.5f);
+            Rule("an empty hand held out", StyleResponse.Ability(TsugumiAbilities.UndeliveredId))
+                .Within(0f, 1.8f).KageGuarding(false).When(v => Delivery(v) && (v.Reader.AttacksWithin(120) >= 2 || v.KageApproaching)).Chance(0.45f).Cooldown(300);
             Rule("backstep toss under pressure", StyleResponse.Ability(TsugumiAbilities.BackstepTossId))
-                .Within(0f, 1.9f).OwnCornered(false).When(v => v.OwnPosture >= 0.45f || v.KageApproaching).Chance(0.65f).Cooldown(90);
-            Rule("lift the approach", StyleResponse.Move(Btn.S, fwd: -1))
-                .Within(0f, 1.45f).When(v => v.KageApproaching).Chance(0.45f).Cooldown(100);
-            Rule("two cuts on the way out", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.S), StyleStep.Walk(-1, 12)))
-                .Within(0f, 1.5f).KageAirborne(false).Chance(0.65f).Cooldown(60);
-            Rule("wait at throwing distance", StyleResponse.String(StyleStep.Wait(10))).Within(ThrowingDistance, FanReach).Cooldown(20);
-            Rule("make room to throw", StyleResponse.StepOut(12)).Within(0f, ThrowingDistance).Cooldown(32);
+                .Within(0f, 1.9f).OwnCornered(false).When(v => Delivery(v) && (v.OwnPosture >= 0.45f || v.KageApproaching)).Chance(0.55f).Cooldown(120);
+            Rule("dart and out", StyleResponse.String(StyleStep.Press(Btn.S, 1), StyleStep.Walk(-1, 14)))
+                .Within(1.3f, 2.4f).KageAirborne(false).OwnCornered(false).When(Delivery).Chance(0.5f).Cooldown(100);
+            Rule("a touch and out", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Walk(-1, 14)))
+                .Within(0f, 1.5f).KageAirborne(false).OwnCornered(false).When(Delivery).Chance(0.45f).Cooldown(70);
+            Rule("belt and ankle and out", StyleResponse.String(StyleStep.Press(Btn.S), StyleStep.Press(Btn.K), StyleStep.Walk(-1, 14)))
+                .Within(0f, 1.4f).KageAirborne(false).OwnCornered(false).When(Delivery).Chance(0.45f).Cooldown(110);
+            // the same draw as ever, a step back instead of the cut, and the seal from above
+            Rule("a step late, from above", StyleResponse.String(StyleStep.Walk(-1, 7), StyleStep.Press(Btn.P, -1)))
+                .Within(0.7f, 1.5f).KageAirborne(false).When(Delivery).Chance(0.35f).Cooldown(170);
+            Rule("make room to throw", StyleResponse.StepOut(14)).Within(0f, 2.2f).When(Delivery).Chance(0.7f).Cooldown(40);
+            Rule("in and out of throwing distance", StyleResponse.String(StyleStep.Walk(1, 9), StyleStep.Walk(-1, 11))).Within(2.2f, FanReach).When(Delivery).Cooldown(90);
+
+            // Return to Sender
+            Rule("dead letters", StyleResponse.Ability(TsugumiAbilities.DeadLettersId))
+                .Within(0.8f, 5.0f).KageAirborne(false).When(v => Sender(v) && AbilityHolds(v, TsugumiAbilities.DeadLettersId)).Chance(0.75f);
+            Rule("knives that come back", StyleResponse.Ability(TsugumiAbilities.ReturnPostId)).Within(1.7f, 5.2f).When(Sender).Chance(0.7f);
+            Rule("Return to Sender at range", StyleResponse.Ability(TsugumiAbilities.LungeId)).Within(1.8f, 4.5f).When(Sender).Chance(0.65f).Cooldown(120);
+            Rule("shut wings", StyleResponse.Ability(TsugumiAbilities.FalseAddressId))
+                .Within(0f, 1.8f).KageGuarding(false).When(v => Sender(v) && (v.Reader.AttacksWithin(120) >= 2 || v.OwnPosture >= 0.5f)).Chance(0.45f).Cooldown(330);
+            Rule("over him and into his back", StyleResponse.Ability(TsugumiAbilities.OverflightId))
+                .Within(0.3f, 2.4f).KageAirborne(false).When(Sender).Chance(0.5f).Cooldown(120);
+            Rule("glass scissor in Return to Sender", StyleResponse.Ability(TsugumiAbilities.GlassScissorId))
+                .Within(0.4f, 2.2f).KageAirborne(false).When(Sender).Chance(0.55f).Cooldown(110);
+            Rule("stoop from a step away", StyleResponse.Move(Btn.P, fwd: -1)).Within(1.0f, 2.6f).KageAirborne(false).When(Sender).Chance(0.35f).Cooldown(190);
+            Rule("knee and knives", StyleResponse.String(StyleStep.Press(Btn.K), StyleStep.Press(Btn.S)))
+                .Within(1.0f, 2.5f).KageAirborne(false).When(Sender).Chance(0.55f).Cooldown(100);
+            Rule("face and floor", StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.S, dy: -1)))
+                .Within(0f, 1.5f).KageAirborne(false).When(Sender).Chance(0.5f).Cooldown(100);
+            Rule("floor and knee", StyleResponse.String(StyleStep.Press(Btn.K, dy: -1), StyleStep.Press(Btn.K)))
+                .Within(0f, 2.0f).KageAirborne(false).When(Sender).Chance(0.45f).Cooldown(120);
+            // his guard goes up for the knee that does not come, and she is on the floor
+            Rule("a hop, and low", StyleResponse.String(StyleStep.Walk(-1, 6), StyleStep.Press(Btn.S, dy: -1)))
+                .Within(0.8f, 1.9f).KageAirborne(false).When(Sender).Chance(0.4f).Cooldown(150);
+            // from further out the shared AI runs in
+            Rule("close in", StyleResponse.StepIn(10)).Within(1.3f, 2.2f).When(Sender).Cooldown(16);
         }
 
-        /// <summary>Reads a flurry or a recently repeated cut. Unparryable attacks and unfamiliar cuts get the timed step.</summary>
+        // Every rule of a phase asks one of these two. Neither holds over a Kage who lies there or is getting up: that is the shared AI's, with her strings for it.
+        static bool Delivery(StyleView v) => v.Phase == 0 && Up(v);
+        /// <summary>Not before she has shown the change (<see cref="PhaseController.InStance"/>).</summary>
+        static bool Sender(StyleView v) => v.Phase > 0 && v.Self.Phases is { InStance: true } && Up(v);
+
+        static bool Up(StyleView v) => !v.Kage.IsDown && v.Kage.state is not (FState.Launched or FState.Thrown) &&
+            !(v.Kage.IsAttacking && (v.Kage.move == v.Kage.moves.getUp || v.Kage.move == v.Kage.moves.getUpFront));
+
+        /// <summary>His guard is nearly gone, or gone, and he is not in the middle of a blow she is answering.</summary>
+        static bool Failing(StyleView v) => (v.KagePosture >= 0.75f || v.Kage.GuardBroken) && !v.Reader.OwnsCurrentAttack;
+
+        /// <summary>His blow is spent, it touched nothing, and at least <paramref name="left"/> frames of it are still to come: hers lands before he is free.</summary>
+        static bool Missed(StyleView v, int left) =>
+            v.Kage.IsAttacking && v.Kage.move.hits.Count > 0 && !v.Kage.MoveConnected &&
+            v.Kage.moveFrame > Fighter.LastActiveFrame(v.Kage.move) && v.Kage.TicksUntil(v.Kage.move.total) >= left;
+
+        /// <summary>The ability's own situation (<see cref="AbilityDef.when"/>), which a rule does not ask by itself.</summary>
+        static bool AbilityHolds(StyleView v, string id) => AbilityCatalog.Get(id)?.when?.Invoke(v.Self, v.Kage) != false;
+
+        /// <summary>After a parry she waits as long as the shared AI does, so that he can guard again, and answers at two heights.</summary>
+        public override StyleResponse AfterParry(StyleView v) => v.Phase == 0 ? DeliveryAnswer : SenderAnswer;
+        static readonly StyleResponse DeliveryAnswer = StyleResponse.String(StyleStep.Wait(13), StyleStep.Press(Btn.S), StyleStep.Press(Btn.K));
+        static readonly StyleResponse SenderAnswer = StyleResponse.String(StyleStep.Wait(13), StyleStep.Press(Btn.K), StyleStep.Press(Btn.S));
+
+        /// <summary>
+        /// Reads a flurry or a recently repeated cut and parries it. What she does not know she steps out of in Delivery; as the Sender she stands her ground
+        /// behind her guard as often as she steps.
+        /// </summary>
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
             if (blow.hits.Count == 0) return BlowRead.Pass;
             bool habit = Familiar(v, blow);
             var window = v.Reader.CurrentWindow;
             bool parryable = window != null ? window.level != HitLevel.Unblockable : blow.hits.Exists(h => h.level != HitLevel.Unblockable);
-            return habit && parryable ? BlowRead.Parry : BlowRead.Dodge;
+            if (!parryable) return BlowRead.Dodge;
+            if (habit) return BlowRead.Parry;
+            return v.Phase > 0 && v.Chance(0.5f) ? BlowRead.Guard : BlowRead.Dodge;
         }
 
         static bool CommittedJump(Fighter target) => !target.Grounded && target.state is FState.Air or FState.Attack;

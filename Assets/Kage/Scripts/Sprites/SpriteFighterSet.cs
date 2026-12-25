@@ -83,10 +83,13 @@ namespace Kage.CombatLab
         {
             Load();
             if (moveId == null) return null;
-            if (_moves.TryGetValue(moveId, out var clip)) return clip;
+            if (_moves.TryGetValue(moveId, out var clip)) return Own(clip);
             if (!moveId.EndsWith(Upgrade, StringComparison.Ordinal) || !_moves.TryGetValue(moveId[..^Upgrade.Length], out clip)) return null;
-            return _moves[moveId] = clip;       // asked for every frame
+            return Own(_moves[moveId] = clip);       // asked for every frame
         }
+
+        /// <summary>In a stance, that stance's own drawing of a clip found by its move: a back step holds the weapon as its fighter does.</summary>
+        SpriteClip Own(SpriteClip clip) => _whole && _clips.TryGetValue(clip.id, out var own) ? own : clip;
 
         /// <summary>Parses the manifest and brings in every sheet now, for a set that must not be read when it is first shown.</summary>
         internal void ReadAll()

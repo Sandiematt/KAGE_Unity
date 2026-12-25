@@ -19,6 +19,7 @@ namespace Kage
             d.colors = new FighterColors(HollowPalette.Glow, HollowPalette.Eye, HollowPalette.VioletDeep);
             d.family = "twin";
             d.moveSet = family => new HollowFlickerMoves(family);
+            EchoFlickerMoves.AddTo(d);      // Act II's roads alone: only their style starts it
             return d;
         }
     }

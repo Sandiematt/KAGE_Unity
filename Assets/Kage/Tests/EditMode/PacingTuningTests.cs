@@ -156,15 +156,134 @@ namespace Kage.Tests
         // stormFurrow 16-21:4 -> 19-24:5, yieldingPoint 27-33:6 -> 26-30:6.
         // The drawings pass (2026-12-23, docs/combat-nine-sols.md) moves the windows of the spear, cleaver, twin and tachi families onto their clips. The damage
         // of every blow is the same, checked line by line against MoveFrameData.txt from before it. The hash holds the frames too, so it was 7d51b84147458ffa.
+        // SAN-214 (2026-12-25) gives Act II's four sub-bosses fights of their own (docs/act2-sprite-moves). Their lines are listed below, and OldActTwo holds the 24 they had
+        // in the hash, so that it still stands for everybody else: Kage's families, Act I and Akari.
         const string DamageHash = "75395a5c059205bc";
+
+        /// <summary>What Tsugumi, Sayo and Kasane had in the hash before SAN-214. Utsushi's lines and the shoves never were in it.</summary>
+        static readonly string[] OldActTwo =
+        {
+            "ability:counterStance|counterStance|",
+            "ability:courierStep|courierStep|34-53:6",
+            "ability:halfFang|halfFang|35-39:4,47-51:6",
+            "ability:kasane.auditSlam|kasane.auditSlam|34-39:8",
+            "ability:kasane.ledgerSweep|kasane.ledgerSweep|20-25:6",
+            "ability:kasane.overheadHook|kasane.overheadHook|22-27:7",
+            "ability:kasane.weightFlick|kasane.weightFlick|16-20:4",
+            "ability:kasaneChain|kasaneChain|30-34:6",
+            "ability:ledgerFang|ledgerFang|30-34:5,42-46:8",
+            "ability:ledgerStep|ledgerStep|42-47:6",
+            "ability:lunge|tsugumi.lunge|25-39:12",
+            "ability:sayo.dashCut|sayo.dashCut|24-27:9",
+            "ability:sayo.kaeshi|sayo.kaeshi|14-17:10",
+            "ability:sayo.mistSweep|sayo.mistSweep|19-23:8",
+            "ability:sayo.overhead|sayo.overhead|23-26:12",
+            "ability:sayo.pocketCuts|sayo.pocketCuts|11-14:5,23-26:6",
+            "ability:sayo.quietPierce|sayo.quietPierce|23-28:11",
+            "ability:sayo.risingCut|sayo.risingCut|13-16:8",
+            "ability:sayoSlowHand|sayoSlowHand|38-41:8",
+            "ability:tsugumi.backstepToss|tsugumi.backstepToss|",
+            "ability:tsugumi.dashCut|tsugumi.dashCut|21-31:6",
+            "ability:tsugumi.glassScissor|tsugumi.glassScissor|19-23:6,31-36:9",
+            "ability:tsugumi.risingKnife|tsugumi.risingKnife|8-15:6",
+            "ability:tsugumiFan|tsugumiFan|",
+        };
+
+        /// <summary>The abilities of Act II's four sub-bosses, by how their lines begin.</summary>
+        static bool OfActTwosSubBosses(string line) => new[]
+        {
+            "courierStep|", "lunge|", "tsugumi", "halfFang|", "counterStance|", "sayo", "stolenBlink|", "stolenFang|", "utsushi.", "kasane", "ledgerFang|", "ledgerStep|",
+        }.Any(id => line.StartsWith("ability:" + id));
 
         [Test]
         public void No_move_damage_changed_in_the_pacing_pass()
         {
             var lines = DamageSignature().Split('\n');
+            var actTwo = lines.Where(OfActTwosSubBosses).ToArray();
+            CollectionAssert.AreEquivalent(new[]
+            {
+                // Tsugumi
+                "ability:courierStep|courierStep|34-53:6",
+                "ability:lunge|tsugumi.lunge|26-39:12",
+                "ability:tsugumi.backstepToss|tsugumi.backstepToss|",
+                "ability:tsugumi.coldCall|tsugumi.coldCall|18-21:3,35-39:3,54-58:5",
+                "ability:tsugumi.dashCut|tsugumi.dashCut|22-29:6",
+                "ability:tsugumi.deadLetters|tsugumi.deadLetters|",
+                "ability:tsugumi.express|tsugumi.express|18-20:2,33-35:2,50-53:3,69-73:5",
+                "ability:tsugumi.falseAddress|tsugumi.falseAddress|",
+                "ability:tsugumi.glassScissor|tsugumi.glassScissor|20-23:6,37-41:9",
+                "ability:tsugumi.overflight|tsugumi.overflight|25-29:4,57-61:6",
+                "ability:tsugumi.returnPost|tsugumi.returnPost|",
+                "ability:tsugumi.returned|tsugumi.returned|17-23:6",
+                "ability:tsugumi.risingKnife|tsugumi.risingKnife|18-24:6",
+                "ability:tsugumi.undelivered|tsugumi.undelivered|",
+                "ability:tsugumi.wingbeat|tsugumi.wingbeat|18-23:5",
+                "ability:tsugumiFan|tsugumiFan|",
+                // Sayo
+                "ability:counterStance|counterStance|",
+                "ability:halfFang|halfFang|35-38:4,53-56:6",
+                "ability:sayo.bothHands|sayo.bothHands|20-23:3,38-41:4,56-60:7",
+                "ability:sayo.dashCut|sayo.dashCut|26-29:9",
+                "ability:sayo.fallingMoon|sayo.fallingMoon|42-46:14",
+                "ability:sayo.gripStrike|sayo.gripStrike|19-22:4",
+                "ability:sayo.hiltCheck|sayo.hiltCheck|20-24:6",
+                "ability:sayo.hookAndFall|sayo.hookAndFall|20-23:4,45-49:8",
+                "ability:sayo.kaeshi|sayo.kaeshi|20-23:10",
+                "ability:sayo.lateMoon|sayo.lateMoon|108-111:7,128-131:6,148-152:12",
+                "ability:sayo.mistSweep|sayo.mistSweep|22-26:8",
+                "ability:sayo.moonrise|sayo.moonrise|20-25:9",
+                "ability:sayo.overhead|sayo.overhead|24-28:12",
+                "ability:sayo.pocketCuts|sayo.pocketCuts|19-22:4,37-40:6",
+                "ability:sayo.quietPierce|sayo.quietPierce|26-31:11",
+                "ability:sayo.risingCut|sayo.risingCut|20-25:8",
+                "ability:sayo.scabbardCheck|sayo.scabbardCheck|20-24:6",
+                "ability:sayo.secondKaeshi|sayo.secondKaeshi|20-23:11",
+                "ability:sayoSlowHand|sayoSlowHand|42-45:8",
+                // Utsushi
+                "ability:stolenBlink|stolenBlink|47-50:4",
+                "ability:stolenFang|stolenFang|31-34:4,43-46:5,65-69:5",
+                "ability:utsushi.borrowedCounter|utsushi.borrowedCounter|",
+                "ability:utsushi.borrowedCut|utsushi.borrowedCut|",
+                "ability:utsushi.echoStep|utsushi.echoStep|",
+                "ability:utsushi.emptyHeel|utsushi.emptyHeel|17-23:8",
+                "ability:utsushi.emptyPalm|utsushi.emptyPalm|16-22:9",
+                "ability:utsushi.faceToFace|utsushi.faceToFace|17-21:3,34-38:3,55-59:4",
+                "ability:utsushi.insideOut|utsushi.insideOut|17-21:3,34-38:3,54-58:5",
+                "ability:utsushi.masquerade|utsushi.masquerade|",
+                "ability:utsushi.mirrorCrescent|utsushi.mirrorCrescent|18-21:4,38-42:6",
+                // Kasane
+                "ability:kasane.auditSlam|kasane.auditSlam|34-39:8",
+                "ability:kasane.closedAccount|kasane.closedAccount|46-51:5,74-79:5,102-107:5",
+                "ability:kasane.collateral|kasane.collateral|20-24:4,39-45:7",
+                "ability:kasane.contraEntry|kasane.contraEntry|",
+                "ability:kasane.countersign|kasane.countersign|19-23:3,36-41:5",
+                "ability:kasane.deadWeight|kasane.deadWeight|20-24:4,46-52:7",
+                "ability:kasane.dottedLine|kasane.dottedLine|19-23:3,44-49:6",
+                "ability:kasane.doubleEntry|kasane.doubleEntry|21-26:4,42-47:5,70-76:9",
+                "ability:kasane.finalNotice|kasane.finalNotice|19-25:6",
+                "ability:kasane.foreclosure|kasane.foreclosure|20-26:6",
+                "ability:kasane.garnish|kasane.garnish|22-27:4,48-53:8",
+                "ability:kasane.lateFee|kasane.lateFee|41-46:7",
+                "ability:kasane.ledgerSweep|kasane.ledgerSweep|21-26:6",
+                "ability:kasane.overheadHook|kasane.overheadHook|24-29:7",
+                "ability:kasane.weightFlick|kasane.weightFlick|19-23:4",
+                "ability:kasaneChain|kasaneChain|30-35:6",
+                "ability:ledgerFang|ledgerFang|30-34:5,46-50:8",
+                "ability:ledgerStep|ledgerStep|62-67:6",
+            }, actTwo);
+            lines = lines.Except(actTwo).ToArray();
+            // What the Flicker and the Husk have for Act II's roads alone (SAN-214) are additions. Nothing they fight with in Act I changed.
+            var echoes = lines.Where(line => new[] { EchoFlickerMoves.ThroughId, EchoHuskMoves.ClutchId, EchoHuskMoves.TremorId }.Any(id => line.StartsWith("ability:" + id + "|"))).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "ability:echoFlickerThrough|flicker.through|27-32:7",
+                "ability:huskClutch|husk.clutch|",
+                "ability:huskTremor|husk.tremor|24-29:8",
+            }, echoes);
+            lines = lines.Except(echoes).ToArray();
             // The shoves (2026-12-24, PushAway) are additions, one for every boss and two for Garan. The boots of the Ironclad and the Chainthrower are moves they had.
             var shoves = lines.Where(line => new[] { KuroeAbilities.HaftShoveId, GaranAbilities.ShoulderId, GaranAbilities.PommelId, HisameAbilities.SquallId,
-                ShidenAbilities.KneeCheckId, TsugumiAbilities.ReturnedId, SayoAbilities.HiltCheck, UtsushiAbilities.Palm, KasaneAbilities.Dun, AkariFight.GaleCheckId,
+                ShidenAbilities.KneeCheckId, AkariFight.GaleCheckId,
                 OrderIronclad.BootId, OrderChainthrower.ShoveId }.Any(id => line.StartsWith("ability:" + id + "|"))).ToArray();
             CollectionAssert.AreEquivalent(new[]
             {
@@ -173,10 +292,6 @@ namespace Kage.Tests
                 "ability:garan.pommel|garan.pommel|20-23:6",
                 "ability:hisame.squall|hisame.squall|20-23:4",
                 "ability:shiden.kneeCheck|shiden.kneeCheck|16-21:3",
-                "ability:tsugumi.returned|tsugumi.returned|17-23:6",
-                "ability:sayo.hiltCheck|sayo.hiltCheck|18-22:6",
-                "ability:utsushi.emptyPalm|utsushi.emptyPalm|16-22:9",
-                "ability:kasane.finalNotice|kasane.finalNotice|17-23:6",
                 "ability:akari.galeCheck|akari.galeCheck|18-22:6",
             }, shoves);
             lines = lines.Except(shoves).ToArray();
@@ -195,17 +310,7 @@ namespace Kage.Tests
                 "ability:shiden.shortDrill|shiden.shortDrill|17-21:3,33-37:3,53-57:5",
                 "ability:shiden.hobnail|shiden.hobnail|18-22:3,37-40:5",
             }, inside);
-            lines = lines.Except(inside).ToArray();
-            var utsushi = lines.Where(line => line.StartsWith("ability:utsushi.") || line.StartsWith("ability:stolenBlink|") || line.StartsWith("ability:stolenFang|")).ToArray();
-            CollectionAssert.AreEqual(new[]
-            {
-                "ability:stolenBlink|stolenBlink|47-50:4",
-                "ability:stolenFang|stolenFang|31-34:4,43-46:7",
-                "ability:utsushi.borrowedCounter|utsushi.borrowedCounter|",
-                "ability:utsushi.borrowedCut|utsushi.borrowedCut|",
-                "ability:utsushi.echoStep|utsushi.echoStep|",
-                "ability:utsushi.mirrorCrescent|utsushi.mirrorCrescent|18-21:4,28-31:6",
-            }, utsushi);
+            lines = lines.Except(inside).Concat(OldActTwo).OrderBy(line => line, System.StringComparer.Ordinal).ToArray();
             var techniques = lines.Where(line => line.StartsWith("fists|fists.fallingHammer|") ||
                 line.StartsWith("fists|fists.lowHook|") || line.StartsWith("fists|fists.risingPalm|")).ToArray();
             CollectionAssert.AreEqual(new[]
@@ -288,7 +393,7 @@ namespace Kage.Tests
                 "ability:vanguardBreak|shiden.vanguardBreak|40-44:12",
                 "ability:vanguardGuard|shiden.holdTheLine|",
             }, shiden);
-            var sig = string.Join("\n", lines.Except(utsushi).Except(techniques).Except(fans).Except(kuroe).Except(hisame).Except(garan).Except(shiden));
+            var sig = string.Join("\n", lines.Except(techniques).Except(fans).Except(kuroe).Except(hisame).Except(garan).Except(shiden));
             Assert.AreEqual(DamageHash, Fnv(sig), $"{sig.Split('\n').Length} moves; the signature:\n{sig}");
         }
     }

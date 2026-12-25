@@ -20,6 +20,9 @@ namespace Kage
 
         Fighter _f;
         float _t;
+        /// <summary>The picture the ash comes off, and its corners.</summary>
+        Sprite _drawn;
+        Vector2[] _outline;
 
         /// <summary>How far through the dissolve it is: 0 whole, 1 gone.</summary>
         public float Progress => Mathf.Clamp01((_t - Delay) / Life);
@@ -51,10 +54,17 @@ namespace Kage
             {
                 // the ash thins as the body does: a few motes a tick, more in the middle of the dissolve
                 int n = Mathf.RoundToInt(Mathf.Lerp(1f, 4f, Mathf.Sin(p * Mathf.PI)));
+                // the ash of Act II's sprite fighters comes off their picture: the hidden bones do not lie quite where they are drawn
+                var picture = _f.Sprites != null && SpriteRoster.IsActTwos(_f.CharacterId) ? _f.Sprites.Body : null;
+                var drawn = picture != null ? picture.sprite : null;
+                if (drawn != _drawn) (_drawn, _outline) = (drawn, drawn != null ? drawn.vertices : null);      // a new array each time it is asked for
+                var outline = _outline;
                 for (int i = 0; i < n; i++)
                 {
                     var src = Sources[Random.Range(0, Sources.Length)];
-                    Vector2 at = _f.rig.World(src, Vector2.zero) + Random.insideUnitCircle * 0.14f;
+                    Vector2 at = outline is { Length: > 1 }
+                        ? (Vector2)picture.transform.TransformPoint(Vector2.Lerp(outline[Random.Range(0, outline.Length)], outline[Random.Range(0, outline.Length)], Random.value))
+                        : _f.rig.World(src, Vector2.zero) + Random.insideUnitCircle * 0.14f;
                     var vel = new Vector2(Random.Range(-0.25f, 0.35f), Random.Range(0.35f, 1.1f));
                     Color tint = Random.value < 0.5f ? HollowPalette.Glow : HollowPalette.Violet;
                     v.Puff(at, vel, tint.WithA(Random.Range(0.45f, 0.85f)), Random.Range(0.05f, 0.12f), Random.Range(0.7f, 1.3f));

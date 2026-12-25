@@ -5,7 +5,7 @@ namespace Kage
     /// <summary>
     /// What each of Act I's sub-bosses does to a Kage who stands against him (the owner's request, 2026-12-24): two or more attacks of his own with elbows,
     /// knees, heels, a brow and the short end of his weapon, one of them a string of two to four blows. A <see cref="PushAway"/> makes room; these keep the
-    /// fight where it is. The AI's side is <see cref="AIInputSource"/>'s FightInside. Act II's have none: the owner wants that act left alone.
+    /// fight where it is. The AI's side is <see cref="AIInputSource"/>'s FightInside. Act II's have theirs, since 2026-12-25, in their own files.
     /// <para>
     /// The rules are the same for all of them. The first blow comes after at least <see cref="Windup"/> frames and every next one after <see cref="Beat"/>, so each can be
     /// guarded or parried by itself. A heel on the foot is a Low, an elbow from above an Overhead, the rest are stopped by either guard. Only the last blow is

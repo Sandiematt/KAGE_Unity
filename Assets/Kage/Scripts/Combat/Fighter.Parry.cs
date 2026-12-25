@@ -408,9 +408,16 @@ namespace Kage
                 bool dodge = w.unguardable || w.level == HitLevel.Unblockable;
                 bool ordinary = Tier is CombatTier.Regular or CombatTier.Elite;
                 // Named bosses keep their authored charge and tell sounds.
-                if (ordinary || m.cues.Count == 0)
+                if (ordinary || !Scored(m))
                     CombatAudio?.PlayAt(Pos, dodge ? "tell_danger" : w.heavy || w.launch ? "tell_heavy" : "tell_light");
                 if (!ordinary || Vfx.I == null) continue;
+                bool nearBlade = System.Array.IndexOf(w.points, HitPoint.BladeN) >= 0;
+                if ((w.sword || nearBlade) && SpriteRoster.IsActTwos(CharacterId))
+                {
+                    // they carry a long weapon far round before the blow, so the glint stays on it
+                    Vfx.I.Glint(this, 0.8f, nearBlade, dodge ? ParryT.foeParryTint : ParryT.tellTint);
+                    continue;
+                }
                 Vector2 where = w.sword ? SeenWeapon(0.8f) : (Vector2)rig.World(w.points[0] switch
                 {
                     HitPoint.FootN or HitPoint.ShinN or HitPoint.KneeN => B.FootN, HitPoint.FootF or HitPoint.ShinF => B.FootF,
@@ -418,6 +425,16 @@ namespace Kage
                 }, Vector2.zero);
                 Vfx.I.Glint(where, dodge ? ParryT.foeParryTint : ParryT.tellTint);
             }
+        }
+
+        /// <summary>Whether a move brings its own tell sounds. It does when it has cues; the cues of Act II's new fighters mostly only draw, so of theirs one has to be heard.</summary>
+        bool Scored(MoveDef m)
+        {
+            if (m.cues.Count == 0) return false;
+            if (!SpriteRoster.IsActTwos(CharacterId)) return true;
+            foreach (var cue in m.cues)
+                if (cue.sound) return true;
+            return false;
         }
 
         /// <summary>The frame of the move on which the tell for a blow shows: <see cref="ParryTuning.tellFrames"/> before it at this playback rate, but after the blow before it; -1 when tells are off.</summary>

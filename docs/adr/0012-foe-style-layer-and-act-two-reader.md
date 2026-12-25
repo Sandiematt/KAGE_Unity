@@ -1,6 +1,6 @@
 # ADR-0012: The foe style layer and the Act II reader
 
-- Status: Accepted (2026-12-03, SAN-155)
+- Status: Accepted (2026-12-03, SAN-155). Addendum of 2026-12-25 (SAN-214): [the styles after the sprite run](#addendum-2026-12-25-the-styles-after-the-sprite-run)
 - Affects: SAN-153 (Act II spec), the Act II sub-boss tickets (Tsugumi, Sayo, Utsushi, Kasane) and the Interlude's Young Rem, each of which adds one style
 
 ## Phase 5 amendment
@@ -121,3 +121,52 @@ A string's button step that chains waits for the move the previous button starte
 Act I's checkpoints (the Order's footmen, runners, chainthrowers, shieldbearers and ironclads, and the odd Hollow) fight on the shared AI alone. By Act II Kage has beaten Raikon and carries a whole act's weapons and armour, and the Hollows have watched him: the foes at Act II's checkpoints fight like foes that know how he fights. `ActTwoRoadStyles` (Combat/ActTwoRoadStyles.cs) gives each Act II road foe a style with the reader: the Hollow Shade (parries the cut he repeats, draw-cuts a spent blow, throws or reaps a held guard), the Hollow Flicker (steps back from a habit or a flurry, dashes back through a whiff), the Hollow Mimic (turns aside his favourite blow, keeps knife range, kunai into a retreat), the Hollow Ward (guards a flurry, parries a blow seen twice, lunges at spear's length), the Hollow Husk (walls up against a habit, grapples a guard, quakes his landing) and the Order Runner (darts through a whiff or a retreat, steps out of a habit). Their shared reads (a spent blow, a habit, a retreat, a jump) are on `ActTwoRoadStyle`.
 
 The same characters appear on Act I roads, so these styles are looked up by chapter, not only by character id: `FoeStyles.For(characterId, chapterId)` returns the Act II road style when the chapter is `act2`, else the character's own (`For(characterId)`). `AIInputSource.chapter` carries the chapter to `Configure`; `StretchSession` sets it from `StretchData.Chapter` on the foes it spawns. An Act I road (and any fight without a chapter) gets exactly what it got before, so Act I's fights still replay frame for frame. Act II's sub-bosses and Akari are not in the road map and keep their own styles.
+
+## Addendum, 2026-12-25: the styles after the sprite run
+
+SAN-214 gave Act II's sub-bosses, the Ward and the Mimic fights of their own (ADR-0015), and the Shade, the Flicker and the Husk new plans on Act II's roads. **The layer did not change**: `FoeStyle.cs`, `StyleResponse.cs`, `ActTwoReader.cs` and `AIInputSource*.cs` are as they were, and no style needed a new hook. Akari uses all of them, so that was also a condition. Where the sections above describe what one of these nine does, this one replaces them. Young Rem, the Order Runner and Akari fight as before.
+
+### The sub-bosses
+
+Each style now holds two fights. A rule belongs to one phase, and nothing of the second begins before the change has been shown: until `PhaseController.InStance` holds, the buttons still give the first phase's moves. All four set `PicksItsMoment` and `ReactDuringFootwork`: against a player they have read they begin no blow he would cut into, and a jump or a missed blow ends a step of theirs at once. No rule of a phase holds over a Kage who lies there or is getting up: that is left to the wake strings of the move set (`PatternGate.Down`). None of the four stands and waits: the last rules of a phase walk in, step out or shift the feet. The shared AI's jump-in is off for Sayo, Utsushi and Kasane (`AiProfile.jumpRate` 0), who have nothing to strike with in the air.
+
+| Style | First phase | Second phase | After a parry of its own | Its read of Kage's blows |
+| --- | --- | --- | --- | --- |
+| `TsugumiStyle` | Fan from throwing distance, one or two touches at different heights, away again | Knee, dives and returning knives; closes in from 1.3 m on | 13 frames, then two heights: Slit and Doorstep, or Flying Knee and Talon | A repeat or a flurry is parried. Anything else she steps out of; as the Sender she guards half of them instead |
+| `SayoStyle` | One draw at a time, each out of the same stillness | Strings from hand to hand, the scabbard held out against a flurry, Late Moon given room | 10 or 18 frames, half the time 4 more, and never the same wait twice running; then Kaeshi, or the Second Kaeshi | A cut among his last two, or a flurry: parry (0.92). Else 0.5 |
+| `UtsushiStyle` | Gives back what he did last, slips a blow it knows with Echo Step, takes hold of a guard | Low under a guard, backwards at a Kage a step away, crossed blades against a flurry, the play under 42 % of its health | The parried technique as a Borrowed Cut; in the second phase one of its own cuts | A blow seen twice in his last four, or a flurry: parry (0.78) or a step. Else parry 0.28 |
+| `KasaneStyle` | A cast for each thing Kage does at the end of the chain, a step back from whoever gets inside it | Sickle and weight by turns, over his head when there is no way through, the ultimate under 36 % | 13 frames, then by distance: Countersign or Weight Flick; Dead Weight or Debit | Parry 0.8 for a known blow, 0.22 for a new one, else a guard. A projectile or a flying chain is guarded |
+
+The chances are Normal's. Difficulty moves them (`StyleView.Edge`), and the reader's own delay and misses come on top.
+
+What the four taught, for the next style:
+
+- **A situation is asked by the rule, not by the ability.** A rule that starts an ability does not ask that ability's own `when`. Tsugumi's Dead Letters checks it inside the rule (`AbilityHolds`), and Utsushi's play has one test for both (`UtsushiAbilities.MayPlay`).
+- **A chance on an `EveryFrame` rule is rolled on every frame.** What reads like "half the time" is then as good as certain. The sub-bosses use it on purpose: a small chance for each frame of a miss (0.12 to 0.14) punishes a long recovery more often than a short one. The foes of the roads roll once for each thing he does instead (`Once` in `EchoShadeStyle`), because a miss is one opening.
+- **A string waits 60 frames for its next step** (`AIInputSource.StyleStepMaxWait`) and is dropped after that. A plan whose first move is longer needs a second rule for its second half, as Utsushi's rehearsal has.
+- **Close-range attacks stay the shared AI's.** `AbilityDef.inside` is asked before the style (`FightInside`), so a style needs no rule for them, only one that brings him there.
+
+### The roads
+
+Every road style has a file of its own now: `EchoShadeStyle.cs`, `EchoFlickerStyle.cs`, `EchoMimicStyle.cs`, `EchoWardStyle.cs`, `EchoHuskStyle.cs` and `EchoRunnerStyle.cs`. `ActTwoRoadStyles.cs` keeps the table by chapter and the shared reads (`Spent`, `Habit`, `Withdrawing`, `Jumping`, `Throwable`).
+
+| Foe | Its plan | Every rule |
+| --- | --- | --- |
+| Hollow Ward | Kage stays at the point of the staff. It answers what fails, throws out whoever gets past the point, opens a held guard from its other side, and does not chase | [hollow_ward.md](../act2-sprite-moves/hollow_ward.md) |
+| Hollow Mimic | The length of a throw. A real knife first, then the empty hand of the same throw | [hollow_mimic.md](../act2-sprite-moves/hollow_mimic.md) |
+| Hollow Shade | He moves first. It knows the blow he repeats, baits the one he has not thrown, and adds a beat to a string that seems over | [hollow_shade.md](../act2-sprite-moves/hollow_shade.md) |
+| Hollow Flicker | A whole plan each time: the way in, the cut, the way out. Never the same one twice running | [hollow_flicker.md](../act2-sprite-moves/hollow_flicker.md) |
+| Hollow Husk | Light blows don't stop it. It takes hold of a guard and breaks the deck under a retreat | [hollow_husk.md](../act2-sprite-moves/hollow_husk.md) |
+
+The Shade, the Flicker and the Husk also stand on Act I's roads, where nothing may change. Two patterns keep it so:
+
+- **A move only the style can start.** Vacant Step (`echoFlickerThrough`), Grave Clutch (`husk.clutch`) and Grave Tremor (`husk.tremor`) are abilities on the character with `when = (_, _) => false`. The shared AI drops such an ability before it rolls anything, so a fight without the style falls on the same dice, and a style's rule does not ask `when`.
+- **Effects that the style hangs on its own fighter.** The first time it is asked for a plan it attaches them (`EchoShadeLight.Attach`, `Vfx.EchoFlickerFollow`, `EchoHuskBout`), and on every frame they look again whether that style is still in charge (`AIInputSource.Of(fighter)?.Style`). `CombatLook` could not do it, because it goes by the character's id alone.
+
+What the roads taught: a delayed read comes too late for a habit. The Shade, the Flicker, the Mimic and the Ward know a blow Kage keeps throwing, and while it is on its way they say so by turning `UsesDelayedReads` off (`UsesDelayedReads => !Anticipates`). Then the read is made on the frame the blow starts. Every other blow is still read late.
+
+### Known, and left
+
+- A foe of Act II who is engaged but does not have the turn stands still: `AIInputSource.Poll` returns before any style is asked. Act I's foes prowl there since 2026-12-24. The shared AI was out of bounds.
+- `copyWait`, `echoWait` and `echoSpeed` of `boss.json` are read by nothing any more.
+- None of the project's tests has been run on these styles, and nobody has played them ([the commands](../act2-character-design.md#not-tested-yet)). Four reviewers read the code and its authors repaired what they found, but how often each rule comes up is a guess until `SubBossMoveSetTests.Report_EachPhase` has been run.

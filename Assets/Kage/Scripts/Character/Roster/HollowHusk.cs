@@ -35,6 +35,7 @@ namespace Kage
             d.mass = 2.5f;
             d.abilities = new List<string> { SlamId };
             RegisterAbilities();
+            EchoHuskMoves.AddTo(d);         // Act II's roads alone: only their style starts them
             return d;
         }
 

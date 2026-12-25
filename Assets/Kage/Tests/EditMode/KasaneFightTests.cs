@@ -59,6 +59,13 @@ namespace Kage.Tests
 
         bool Saw(CombatEventType type, string move) => events.Any(e => e.Type == type && e.MoveId == move);
 
+        /// <summary>At half health he settles into Balanced Accounts first (<see cref="PhaseDef.enterMove"/>, SAN-214). Nothing pressed before that is over is played.</summary>
+        void Settled()
+        {
+            Until(() => kasane.move == KasaneAbilities.Entry);
+            Until(() => !kasane.Busy);
+        }
+
         void Cast()
         {
             foeInput.Add(1, ability: AIInputSource.SlotOf(kasane, KasaneAbilities.Chain));
@@ -148,7 +155,9 @@ namespace Kage.Tests
             Assert.AreEqual("Balanced Accounts", kasane.Phases.Current.name);
             Assert.IsTrue(kasane.AbilityReady(slot));
             Assert.IsTrue(ai.aggressive);
+            Assert.Zero(ai.profile.jumpRate, "he has nothing to strike with in the air, in this phase either");
             kasane.input = foeInput;
+            Settled();
             foeInput.Add(1, ability: slot);
             Until(() => Saw(CombatEventType.Hit, KasaneAbilities.Step));
             Assert.Less(kasane.Pos.x, kage.Pos.x, "the step crossed Kage before the cut");
@@ -178,7 +187,8 @@ namespace Kage.Tests
             kasane.Warp(new Vector2(kage.Pos.x + 2.2f, kasane.Pos.y), kage.Pos.x);
             ai.passive = false;
             Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Flick));
-            Assert.AreEqual("Throw into the flurry", ai.LastStyleRule);
+            // since SAN-214 he throws the same cast at a jab that has missed as well: whichever of the two comes up first
+            CollectionAssert.Contains(new[] { "Throw into the flurry", "Cast into the miss" }, ai.LastStyleRule);
         }
 
         [Test]
@@ -186,6 +196,8 @@ namespace Kage.Tests
         {
             var ai = new AIInputSource { passive = true };
             Fight(0.76f, ai);
+            // he has two attacks for a Kage who stands against him now, and mostly takes one of those (SAN-214). This is what he does while neither is ready
+            kasane.SetEnabledAbilities(KasaneAbilities.LedgerKit.Where(id => !AbilityCatalog.Get(id).inside));
             float start = kasane.Pos.x;
             ai.passive = false;
             Until(() => ai.LastStyleRule == "Give ground");
@@ -284,6 +296,7 @@ namespace Kage.Tests
             kasane.health = kasane.maxHealth * 0.49f;
             loop.StepHeadless();
             Assert.IsTrue(kasane.AbilityReady(slot), "enabled in Phase 2");
+            Settled();
             foeInput.Add(1, ability: slot);
             Until(() => Saw(CombatEventType.Hit, KasaneAbilities.Slam) || Saw(CombatEventType.Hit, KasaneAbilities.SlamShock));
             Assert.Less(kage.health, kage.maxHealth);
@@ -309,6 +322,7 @@ namespace Kage.Tests
             kasane.Warp(new Vector2(kage.Pos.x + 1.7f, kasane.Pos.y), kage.Pos.x);
             kasane.health = kasane.maxHealth * 0.49f;
             loop.StepHeadless();
+            Settled();
             Assert.IsTrue(AIInputSource.WallBehind(kage, kasane), "Kage is backed against the left wall");
             ai.passive = false;
             Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Slam), 240);
@@ -322,6 +336,7 @@ namespace Kage.Tests
             kage.Warp(new Vector2(kasane.Pos.x - 1.6f, kage.Pos.y), kasane.Pos.x);
             kasane.health = kasane.maxHealth * 0.49f;
             loop.StepHeadless();
+            Settled();
             Assert.IsTrue(AIInputSource.WallBehind(kasane, kage), "Kasane is backed against the right wall");
             ai.passive = false;
             Until(() => Saw(CombatEventType.MoveStarted, KasaneAbilities.Step), 240);

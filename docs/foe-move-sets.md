@@ -1,6 +1,6 @@
 # A foe's own move set
 
-A foe fights with his weapon family's moves unless he names a set of his own ([ADR-0006](adr/0006-weapon-family-contract.md), [ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)). A set of his own lets his moves be timed and measured from his drawings. The families stay as they are: Kage and Act II's characters use them.
+A foe fights with his weapon family's moves unless he names a set of his own ([ADR-0006](adr/0006-weapon-family-contract.md), [ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md)). A set of his own lets his moves be timed and measured from his drawings. The families stay as they are: Kage's weapons are those families, and Raikon, Akari and the brothers of the spar still fight with one.
 
 The Order Ironclad is the worked example. Copy his files:
 
@@ -55,7 +55,7 @@ Then look at him: `SpriteFighterReviewRender` draws every blow with a red cross 
 
 ## A boss or a sub-boss
 
-Kuroe is the worked example: `Scripts/Combat/Foes/KuroeMoves.cs`, `Scripts/Boss/Abilities/KuroeAbilities.cs` and `Tests/EditMode/SubBossMoveSetTests.cs`. Everything above holds. On top of it:
+Kuroe is the worked example (Act II's are [below](#act-iis-six)): `Scripts/Combat/Foes/KuroeMoves.cs`, `Scripts/Boss/Abilities/KuroeAbilities.cs` and `Tests/EditMode/SubBossMoveSetTests.cs`. Everything above holds. On top of it:
 
 - **Normal moves go in the set, abilities stay in the abilities file.** Keep each ability's id, and its `MoveDef` id, because fight lines, callouts, sounds and clips go by them. Time and measure both from the drawings. Poses they share (the overhead smash, the level cut) are `internal static` in the set.
 - **Which moves come up.** The AI tries an ability first, and a `defensive` profile then prefers its guard, so strings with no gate are rare. Most normal moves come out of the gates: `Recovering` (Kage whiffed), `Down` (he is getting up) and `Airborne`. Give those several strings with different first blows, or one move does everything.
@@ -94,6 +94,25 @@ Shiden is the fifth, and the fourth sub-boss: `ShidenMoves.cs`. What he adds:
 - **A wave from a long weapon.** It leaves the drawn point, so it starts behind a Kage who stands inside it and flies off (Raijin Arc, Storm Furrow). It never hits him there. Give the ability a range that keeps it for a Kage further out if the wave is meant to be the threat.
 - **Poses are objects.** Give each key a pose of its own (`static Pose Driven() => ...`). One pose in a variable, used for two keys, ends up with the last key's hands on both.
 
+## Act II's six
+
+Tsugumi, Sayo, Utsushi, Kasane, the Hollow Ward and the Hollow Mimic have sets of their own since 2026-12-25 (SAN-214): `Scripts/Combat/Foes/<Name>Moves.cs`, for the four sub-bosses `Scripts/Boss/Abilities/<Name>Abilities.cs`, and a style ([ADR-0012](adr/0012-foe-style-layer-and-act-two-reader.md#addendum-2026-12-25-the-styles-after-the-sprite-run)). They were made the other way round. Act I's moves were timed from drawings that were there. For these six the fight came first, and a **move sheet** (`docs/act2-sprite-moves/<game id>.md`) told the animators and the effects artist where each blow lands, on which frame, and how Kage beats it. Correct the sheet with the code: `played.json`, the reach file, the clips and the cues all follow it.
+
+What held for all of them: a first blow after 15 frames or more, an overhead or a blow no guard stops after 18 with a glint, 12 frames between two blows of a string, 18 open at the end and 24 after a heavy one, and at most 24 attack clips beside the change of phase. The sheets count each rule out at the speed the foe plays it.
+
+What each adds to the method, with one example:
+
+- **Tsugumi: a projectile with a life of its own** (`tsugumi.returnPost`). A `ProjectileDef.steer` runs on every frame of a knife. The one that leaves her hand looks for its turning point, ends there and spawns a second, harmless one (`Projectile.Harmless`), which hangs for 28 frames with a cue of its own and then spawns the third, which flies home. Three definitions with three cues are easier to draw and to guard than one knife with three states. A knife he guards is spent at once, so the answer to the whole trick is the first guard. Each `steer` first asks whether she is still in the fight (`Gone`), or a beaten boss's knives would fly on.
+- **Sayo: one number the player can learn** (`SayoMoves.Count`, 18). Every cut lands 18 frames after its tell: the click of the guard while the sword is in the scabbard, the tap of the scabbard once it is out. `Clicks(frame)` and `Taps(frame)` set the tell and the release together, so no move can get the count wrong. What comes before the tell is free: Slow Hand stands still for 24 frames first, First Draw for 4. A feint is then made of the pause and never of the tell.
+- **Utsushi: a blow said twice** (`utsushi.saidTwice`). The second blow is a hazard, laid in the middle of the first with `withMove` and `endsWithMove`, that strikes where the blade was 26 frames later. It follows the frames of the move and goes with it, so hitting Utsushi out of its recovery is the answer. Whatever it copies comes back as one of six techniques of its own (`UtsushiMoves.KindOf` sorts Kage's moves by level and limb). A technique has one windup and one answer wherever it turns up, and everything Kage can do with any weapon comes back on six clips.
+- **Kasane: a cast that is ducked, a cast that is jumped** (`kasane.weightFlick`, `kasane.ledgerSweep`). A chain is a line with a thickness, so "duck it" is a promise about its whole length. The ducked casts fly dead level at 1.57 m with a radius of 0.08 m, and the sheet lists the room over a crouch, over a low guard and under a jump for every such cast. There is little height to choose from: they pass 8 cm over a low guard and reach only 6 cm into the lowest stance Kage stands in, the cleaver's. What one gains the other loses. A catch is `onContact` with `contactRequiresHit`: only a cast that landed starts the reap.
+- **The Hollow Ward: a stance inside an attack** (`ward.wheel`). The Turning Gate turns light blows from the front aside while the staff whirls (`counterFrom`, `counterTo`, `counterFrontOnly`, `counterLightOnly`), and then strikes twice. The stance `ward.shut`, the wheel (both by `counterAnswer`) and its own parry (by the style) all end in `ward.refuse`: a player learns one answer. The wheel is no strike of the clip, so `Cast`, which wants a counter window on a drawn strike, needs an exception with that reason.
+- **The Hollow Mimic: two moves with one windup, on purpose** (`mimic.knife`, `mimic.lie`). The rule against it (below) holds unless the difference can be seen in time and one answer covers both. The lie shows no steel between the fingers from frame 5, no knife leaves on 15, the blow comes 16 frames later, and a low guard stops the knife and the blow. `mimic.knife` has no blow, so its frames are shared evenly over its exposures, while those of `mimic.lie` fill the windup before its strike. The exposure counts are fixed in the sheet so that both hands open on the same frame.
+
+A phase of a sub-boss in Act II is a stance, as Garan's second is, and the two share no attack clip. Where one ability belongs to both phases, `MoveDef.variantFor` gives it another move in the second (`tsugumi.risingKnife`, `halfFang`, `stolenBlink`, `utsushi.mirrorCrescent`), so that each drawing begins and ends in one stance.
+
+**Not checked.** `FoeMoveSetTests` has a line for each of the six, with the exceptions their designs ask for, but no test was run on any of them. `Travel` may name `sayo.dashCut`, `sayo.mistSweep`, `halfFang`, `sayo.quietPierce`, `tsugumi.dashCut`, `tsugumi.dart`, `tsugumi.skim`, `kasane.lateFee`, `utsushi.backToFront` and `mimic.lie`: the clip places their feet, and the manifest's `travel` is the way of the source's hips. `pack.py` compares each drawn blow with the reach file, so that much of `Reach` is known. Everything else in [the table of checks](#what-the-check-looks-at) is open.
+
 ## Chest to chest
 
 Each of Act I's sub-bosses has attacks for a Kage who stands against him (`Scripts/Boss/Abilities/CloseQuarters.cs`, 2026-12-24). The AI asks for them before anything else within 1.1 m ([combat-flow.md](combat-flow.md), 2f).
@@ -110,6 +129,25 @@ Each of Act I's sub-bosses has attacks for a Kage who stands against him (`Scrip
 | `hisame.eavesElbow` Under the Eaves | elbow out of a turn 19–23 high 6 | 52 | both |
 | `shiden.shortDrill` Short Drill | butt 17–21 mid 3, elbow 33–37 high 3, shaft 53–57 mid 5 | 78 | both |
 | `shiden.hobnail` Hobnail | boot 18–22 low 3, elbow 37–40 overhead 5 | 58 | both |
+
+Act II's sub-bosses have theirs since 2026-12-25, one or two in each phase beside the shove. The AI asks for them in the same place (`FightInside`), whatever the style says. They are written in their own files, not in `CloseQuarters.cs`, by the same rules:
+
+| Move | Blows (frames, level, damage) | Total | Phase |
+| --- | --- | --- | --- |
+| `tsugumi.coldCall` Cold Call | elbow 18–21 high 3, heel 35–39 low 3, both rings 54–58 mid 5 | 85 | 1 |
+| `tsugumi.express` Express | near knife 18–20 mid 2, far knife 33–35 high 2, near knife 50–53 low 3, both 69–73 mid 5 | 102 | 2 |
+| `sayo.pocketCuts` Pocket Cuts | pommel 19–22 high 4, draw 37–40 mid 6 | 68 | 1 |
+| `sayo.gripStrike` Grip Strike | pommel 19–22 mid 4, then `sayo.firstDraw` | 44 | 1 |
+| `sayo.bothHands` Both Hands | scabbard 20–23 mid 3, pommel 38–41 high 4, both 56–60 mid 7 | 90 | 2 |
+| `sayo.hookAndFall` Hook and Fall | scabbard 20–23 low 4, sword 45–49 overhead 8 | 80 | 2 |
+| `utsushi.faceToFace` Face to Face | brow 17–21 high 3, knee 34–38 mid 3, elbow 55–59 overhead 4 | 84 | 1 |
+| `utsushi.insideOut` Inside Out | elbow 17–21 high 3, heel 34–38 low 3, both pommels 54–58 mid 5 | 84 | 2 |
+| `kasane.countersign` Countersign | forearm 19–23 high 3, ring 36–41 mid 5 | 73 | 1 |
+| `kasane.dottedLine` Dotted Line | heel 19–23 low 3, elbow 44–49 overhead 6 | 81 | 1 |
+| `kasane.collateral` Collateral | knee 20–24 mid 4, crest 39–45 high 7 | 77 | 2 |
+| `kasane.deadWeight` Dead Weight | fist 20–24 mid 4, both fists 46–52 overhead 7 | 84 | 2 |
+
+The Ward (`ward.latch`, `ward.crossbar`) and the Mimic (`mimic.knuckle`, `mimic.room`) answer a Kage at their chest with ordinary moves that their styles and strings pick.
 
 Damage is before the ladder's multiplier. To add one:
 
@@ -168,8 +206,8 @@ A foe with no sprite set yet: `Check(id, drawn: false)`. It fails once he has on
 - **A low blow on a drawing at chest height.** The height check finds it. Change the move, not the level alone.
 - **`Travel` to cover a gap.** It carries the drawing along with the fighter, so the gap stays.
 - **A long lunge on a drawing that stands still.** His planted feet slide. Give the lunge to the clip that has the travel: the Ironclad closes in with his ram (0.96 m), not with his spin (0.28 m).
-- **Two blows with the same windup.** Several moves may share a clip, but the player reads the windup. Give the different one its own clip or a glint.
+- **Two blows with the same windup.** Several moves may share a clip, but the player reads the windup. Give the different one its own clip or a glint. (The Mimic does it on purpose: see [Act II's six](#act-iis-six) for what that takes.)
 - **A string whose second step never comes.** The first move has no `chain` for that button, or its cancel frame lies past its end.
 - **Only knock-downs on a rising Kage.** The shared AI spends much of a fight over a Kage it has put down. If every wake string floors him again, he never gets up to fight. The Ironclad's boot comes up as often there as his two hammer blows together.
 - **Air moves.** Add them only with a drawing, and give each its landing frames in `fairness.json`, or he lands on the default.
-- **Changing the family instead.** `MoveFrameDataTests` fails. The family belongs to Kage and Act II.
+- **Changing the family instead.** `MoveFrameDataTests` fails. The family belongs to Kage, and to Raikon, Akari and the brothers of the spar.

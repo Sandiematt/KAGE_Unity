@@ -8,8 +8,8 @@ namespace Kage.Tests
     /// <summary>
     /// Review sheets of the Act II sub-boss motifs and their signature pass (docs/act2-subbosses-vfx.md) on the real rigs and moves, cues drawn by
     /// <see cref="ActTwoMotifRun"/>. Each move gets a close sheet (orthographic size 1.3–1.7, following the boss) and a gameplay sheet (2.6, inside the
-    /// fight camera's 2.25–3.6, at half 1080p); contacts and phase entries get a close sheet each, triggered by hand. Each move tile is the first frame at
-    /// or past the one asked for. There is no post-processing: in the game, bloom (threshold 0.92) turns anything over 1 into a white core with a warm
+    /// fight camera's 2.25–3.6, at half 1080p), with what lands and the cut of the blade shown as in the game; contacts and phase entries get a close sheet
+    /// each, triggered by hand. Each move tile is the first frame at or past the one asked for. There is no post-processing: in the game, bloom (threshold 0.92) turns anything over 1 into a white core with a warm
     /// halo, which these sheets show as flat white. Explicit: writes PNGs to <c>KAGE_REVIEW_DIR</c>, else the project's Temp/act2-motifs. Edit mode only.
     /// </summary>
     [Explicit("renders review sheets")]
@@ -34,10 +34,11 @@ namespace Kage.Tests
 
             // ------------------------------------------------------------------ Tsugumi
             var fan = AbilityCatalog.Get(TsugumiAbilities.FanId).move;
+            int high = fan.projectileFrame, mid = fan.extraThrows[0].frame, low = fan.extraThrows[1].frame;
             Sheets(dir, "tsugumi_fan", Tsugumi.Id, 4.5f, fan, new[]
             {
-                (fan, 12), (fan, 18), (fan, 23), (fan, 25), (fan, 29),
-                (fan, 33), (fan, 36), (fan, 46), (fan, 50), (fan, 53),
+                (fan, high - 12), (fan, high - 6), (fan, high - 1), (fan, high + 1), (fan, high + 5),
+                (fan, mid - 1), (fan, mid + 2), (fan, low - 5), (fan, low - 1), (fan, low + 2),
             }, 0.6f, 1.2f);
 
             var step = AbilityCatalog.Get(TsugumiAbilities.StepId).move;
@@ -85,8 +86,8 @@ namespace Kage.Tests
             int acut = answer.hits[0].from;
             Sheets(dir, "sayo_kaeshi", Sayo.Id, 1.3f, answer, new[]
             {
-                (answer, 1), (answer, acut - 4), (answer, acut), (answer, acut + 2), (answer, acut + 4),
-                (answer, acut + 6), (answer, acut + 9), (answer, acut + 13), (answer, acut + 17), (answer, answer.total - 2),
+                (answer, 1), (answer, acut - 4), (answer, acut), (answer, acut + 1), (answer, acut + 3),
+                (answer, acut + 5), (answer, acut + 7), (answer, acut + 10), (answer, acut + 14), (answer, answer.total - 2),
             }, 0.4f, 1.25f, 1.7f);
 
             // ------------------------------------------------------------------ Utsushi
@@ -133,11 +134,11 @@ namespace Kage.Tests
             }, 0.4f, 1.4f, 1.7f);
 
             var lstep = AbilityCatalog.Get(KasaneAbilities.Step).move;
-            int ls = lstep.hits[0].from - 16;
+            int leaves = lstep.vaultFrom, returns = lstep.vaultTo, scut = lstep.hits[0].from;
             Sheets(dir, "kasane_step", Kasane.Id, 2.4f, lstep, new[]
             {
-                (lstep, ls - 2), (lstep, ls + 1), (lstep, ls + 3), (lstep, ls + 6), (lstep, ls + 9),
-                (lstep, ls + 11), (lstep, ls + 14), (lstep, ls + 17), (lstep, ls + 21), (lstep, ls + 28),
+                (lstep, leaves - 2), (lstep, leaves + 1), (lstep, leaves + 5), (lstep, leaves + 10), (lstep, returns + 1),
+                (lstep, returns + 5), (lstep, scut - 6), (lstep, scut), (lstep, scut + 3), (lstep, scut + 9),
             }, 0f, 1.4f, 1.8f);
 
             // ------------------------------------------------------------------ contacts and phase entries
@@ -203,7 +204,7 @@ namespace Kage.Tests
         {
             var tiles = new Texture2D[at.Length];
             RenderTexture rt = null;
-            using var run = new ActTwoMotifRun(bossId, gap);
+            using var run = new ActTwoMotifRun(bossId, gap, contacts: true);
             try
             {
                 var cam = MakeCamera(run, w, h, ortho, out rt);

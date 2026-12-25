@@ -45,13 +45,16 @@ namespace Kage.Tests
             return dir;
         }
 
-        /// <summary>Every character with sprites, and the stage where he first appears.</summary>
+        /// <summary>Act II's own sprite fighters have a gallery to themselves (ActTwoGalleryRender).</summary>
+        static readonly string[] ActTwos = { Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id };
+
+        /// <summary>Every character with sprites but Act II's own, and the stage where he first appears.</summary>
         static List<(string id, string stage)> Cast()
         {
             var cast = new List<(string id, string stage)>();
             void Add(string id, string stage)
             {
-                if (id != KageCharacter.Id && SpriteRoster.Get(id) != null && cast.All(c => c.id != id)) cast.Add((id, stage));
+                if (id != KageCharacter.Id && !ActTwos.Contains(id) && SpriteRoster.Get(id) != null && cast.All(c => c.id != id)) cast.Add((id, stage));
             }
             foreach (var stage in GameRules.Stages)
             {
@@ -69,7 +72,7 @@ namespace Kage.Tests
         {
             var cast = Cast();
             var drawn = Resources.LoadAll<SpriteFighterSet>(SpriteRoster.Folder.TrimEnd('/')).Select(s => s.name);
-            CollectionAssert.IsSubsetOf(drawn.Where(id => !SpriteRoster.IsKages(id)), cast.Select(c => c.id), "a sprite set nobody meets in the campaign");
+            CollectionAssert.IsSubsetOf(drawn.Where(id => !SpriteRoster.IsKages(id)).Except(ActTwos), cast.Select(c => c.id), "a sprite set nobody meets in the campaign");
             var bare = CharacterCatalog.Get(KageCharacter.Id);
             bare.weaponId = bare.family = WeaponFamilies.Fists;
             bare.displayName = "Kage, bare hands";

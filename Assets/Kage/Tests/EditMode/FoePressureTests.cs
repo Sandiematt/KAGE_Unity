@@ -65,16 +65,36 @@ namespace Kage.Tests
         /// <summary>
         /// The owner, 2026-12-24: leave Act II alone. Its sub-bosses and its road foes fight the very same fight, blow for blow, with everything above switched on
         /// and off, and none of them has a close-range attack.
+        /// <para>
+        /// The owner, 2026-12-25 (SAN-214): Tsugumi, Sayo, Utsushi and Kasane get fights of their own, with two answers or more in each phase to a Kage who stands against
+        /// them. For these four the newer order wins: they have close-range attacks (<see cref="AbilityDef.inside"/>), and these stay on in both fights compared here.
+        /// Nothing else of Act I's pressure has come to them, and to everybody else of Act II the order of the 24th still applies in full.
+        /// </para>
         /// </summary>
         [TestCaseSource(nameof(ActTwo))]
         public void ActTwo_IsLeftAsItWas(string id, float level, int phase, string chapter)
         {
             string Fight() => string.Join("\n", new (System.Func<int, IInputSource> kage, float apart)[] { (_ => new FoePressureReport.Still(), 1.5f), (_ => new FoePressureReport.Still(), 9f), (s => new BossSpamReport.Mixer(900 + s), 2.4f) }
                 .Select(k => FoePressureReport.Measure(new FoePressureReport.Case(id, level, phase, chapter), k.kage, k.apart, 1, 12)).Select(t => t + " " + string.Join(",", t.used)));
+            bool ownFight = FoePressureReport.ActTwo.Contains(id);
+            float reach = Tuning.Get<AiTuning>().insideReach;
             string now = Fight();
             FoePressureReport.AsBefore();
+            if (ownFight)
+            {
+                var ai = JsonUtility.FromJson<AiTuning>(JsonUtility.ToJson(Tuning.Get<AiTuning>()));
+                ai.insideReach = reach;
+                Tuning.Override(ai);
+            }
             Assert.AreEqual(Fight(), now);
-            Assert.IsEmpty(CharacterCatalog.Get(id).abilities.Where(a => AbilityCatalog.Get(a)?.inside == true));
+            if (!ownFight)
+            {
+                Assert.IsEmpty(CharacterCatalog.Get(id).abilities.Where(a => AbilityCatalog.Get(a)?.inside == true));
+                return;
+            }
+            var close = BossCatalog.Get(CharacterCatalog.Get(id).bossId).phases[phase].abilities.Where(a => AbilityCatalog.Get(a) is { } d && (d.inside || d.pushAway)).ToList();
+            Assert.IsTrue(close.Any(a => AbilityCatalog.Get(a).inside), "a close-range attack of this phase");
+            Assert.GreaterOrEqual(close.Count, 2, "answers to a Kage who stands against him, his shove among them: " + string.Join(", ", close));
         }
 
         [Test]

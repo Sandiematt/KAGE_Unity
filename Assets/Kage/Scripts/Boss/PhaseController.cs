@@ -77,7 +77,7 @@ namespace Kage
                 _announced = true;
                 Publish();
             }
-            if (_f.state == FState.KO && SubBossTier.For(Boss.id) != null) { ClearAway(); return; }
+            if (_f.state == FState.KO && IsSubBoss(Boss.id)) { ClearAway(); return; }
             TickWind();
             TickStance();
             if (_f.health <= 0f || _f.maxHealth <= 0f) return;
@@ -99,6 +99,13 @@ namespace Kage
                 if (enter != null) _f.QueueForcedMove(enter);         // a later phase's entry replaces an earlier one still waiting
                 Publish();
             }
+        }
+
+        /// <summary>One of the eight on the two acts' ladders. Neither Raikon nor Akari is.</summary>
+        static bool IsSubBoss(string id)
+        {
+            foreach (var tier in ActTwoSubBossLadder.Ladder) if (tier.id == id) return true;
+            return SubBossTier.For(id) != null;
         }
 
         /// <summary>A beaten sub-boss takes what he threw and laid with him: his wave used to fly on, and could still kill the Kage who had won.</summary>

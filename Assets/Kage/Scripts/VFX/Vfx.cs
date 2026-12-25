@@ -180,7 +180,13 @@ namespace Kage
                     var fx = items[i];
                     if (fx.t >= fx.life) continue;
                     batch.rib.Break();
-                    fx.build(batch.rib, fx.t / fx.life);
+                    try { fx.build(batch.rib, fx.t / fx.life); }
+                    catch (System.Exception e)
+                    {
+                        // it ends alone: left in, it would stop every batch after its own on every frame of its life
+                        fx.t = fx.life;
+                        Debug.LogException(e, this);
+                    }
                 }
                 batch.rib.End();
                 bool has = batch.rib.Count > 0;
@@ -199,8 +205,11 @@ namespace Kage
         class StarFx : Fx
         {
             public Vfx owner; public MeshFilter mf; public MeshRenderer r; public float size, spin;
+            /// <summary>What it stays on while that moves. Null for a star that stands where it lit.</summary>
+            public System.Func<Vector2?> on;
             public override void Tick(float u)
             {
+                if (on?.Invoke() is { } at) go.transform.position = at;
                 float pop = u < 0.25f ? KMath.Apply(Ease.OutExpo, u / 0.25f) : 1f;
                 float s = size * Mathf.Lerp(0.5f, 1.25f, pop) * (u < 0.25f ? 1f : Mathf.Lerp(1f, 0.35f, (u - 0.25f) / 0.75f));
                 go.transform.localScale = new Vector3(s, s * (u < 0.25f ? 1f : Mathf.Lerp(1f, 0.25f, (u - 0.25f) / 0.75f)), 1f);
@@ -280,7 +289,7 @@ namespace Kage
             }
             var fx = new DynFx { build = build, life = life, unscaled = unscaled, spawnFrame = Time.frameCount, name = name };
             batch.items.Add(fx);
-            if (!Application.isPlaying)
+            if (!Application.isPlaying && !Fighter.ShownByHand)     // who shows a fight by hand draws the effects after the fighters, as play does
             {
                 batch.rib.Begin();
                 for (int i = 0; i < batch.items.Count; i++)
@@ -439,6 +448,10 @@ namespace Kage
         {
             Star(p, 0.35f, Color.white, c, 0.28f, 4, true, Order + 70, 0.35f);
         }
+
+        /// <summary>The same on a weapon in motion, <paramref name="near"/> the one in the near hand: it stays on the drawn blade.</summary>
+        internal void Glint(Fighter f, float along, bool near, Color c) =>
+            Star(SeenBlade(f, along, near), 0.35f, Color.white, c, 0.28f, 4, true, Order + 70, 0.35f).on = () => f != null && f.rig != null ? SeenBlade(f, along, near) : null;
 
         /// <summary>A sword cut drawn through space: head sweeps a→b, then the tail erodes after it.</summary>
         public void SlashLine(Vector2 a, Vector2 b, Color main, Color core, float life = 0.28f, float width = 0.075f)

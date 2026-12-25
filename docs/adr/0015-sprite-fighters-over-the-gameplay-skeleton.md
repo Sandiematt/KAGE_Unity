@@ -1,13 +1,13 @@
 # ADR-0015: Sprite fighters drawn over the gameplay skeleton
 
-- Status: Accepted (2026-12-22, SAN-168, SAN-169). Amended 2026-12-24 (SAN-198): Raikon is a sprite fighter too.
-- Related: ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008
+- Status: Accepted (2026-12-22, SAN-168, SAN-169). Amended 2026-12-24 (SAN-198): Raikon is a sprite fighter too. Amended 2026-12-25 (SAN-214): so are Act II's four sub-bosses, the Hollow Ward and the Hollow Mimic ([below](#amendment-2026-12-25-act-iis-own-fighters)).
+- Related: ADR-0004, ADR-0005, ADR-0006, ADR-0007, ADR-0008, ADR-0012
 
 ## Context
 
 Kage and Act I's foes were drawn by part sets: polygon and SVG parts riding the 20-bone gameplay skeleton. The owner approved a new Kage in the combat Prototype, drawn from sheets rendered from 3D, and wanted all of Act I except Raikon in that style. Since 2026-12-24 he wants Raikon in it as well.
 
-A sheet has no bones. Hits, hurtboxes, pushing, parry contact, clashes, throws and the ragdoll all read the skeleton, and young Kage, young Rem and Act II's own characters keep their part sets.
+A sheet has no bones. Hits, hurtboxes, pushing, parry contact, clashes, throws and the ragdoll all read the skeleton, and young Kage, young Rem and Act II's own characters keep their part sets. (Since 2026-12-25 only young Kage, young Rem and Akari do.)
 
 ## Decision
 
@@ -40,3 +40,44 @@ Rejected:
 - Rage arts were built on the old rig. They are removed until they are redesigned (ADR-0004). Special + Down always throws a kunai.
 - A character's sheets take tens of megabytes of graphics memory, so they load per stage. Raikon's come in with the Gate Bridge.
 - Raikon's part set builds only the gameplay skeleton (SAN-209). His HUD medal frames the eyes in Idle. The boss bar, campaign map and dialogue share his rendered card.
+
+## Amendment, 2026-12-25: Act II's own fighters
+
+SAN-214. Tsugumi, Sayo, Utsushi, Kasane, the Hollow Ward and the Hollow Mimic are drawn from sprite sets of their own. Beside Act I's drawings their cut-outs looked like another game, as Raikon's had.
+
+**They get new fights as well, not only new drawings.** Raikon kept every frame of his and the art was fitted to them. These six had the ordinary moves of Kage's weapon families, with a few abilities on top. Drawn faithfully, they would have been Kage with another weapon. So the fight was written first, in a move sheet (`docs/act2-sprite-moves/<game id>.md`), and drawn after it.
+
+| Who | What changed |
+| --- | --- |
+| Tsugumi, Sayo, Utsushi, Kasane | A set, a move set of their own, a second stance, an ultimate, a phase change that is a move, effects that hang on the drawing. Health, phase thresholds and the numbers of `ActTwoSubBossLadder` are as they were |
+| Hollow Ward, Hollow Mimic | A set, a move set of their own, effects of their own. One stance, no phases, no ability |
+| Hollow Shade, Hollow Flicker, Hollow Husk | They keep their Act I sets and moves. On Act II's roads alone they have new plans, effects and three more moves (ADR-0012) |
+| Akari, young Kage, young Rem | Nothing. They keep their part sets |
+| Act I, Raikon and Kage | Nothing |
+
+Decided with it:
+
+- **The two phases of a sub-boss share no attack clip.** Each stance has clips of its own for everything between the blows too (`Idle@sender`, `Idle@second`, `Idle@borrowed`, `Idle@balanced`), and an attack begins and ends in the stance of its phase. A clip shared between them would jump at one end in one of the two. Utsushi's ultimate is the exception: its three techniques are first-phase clips, and it is out of sight between any two of them.
+- **A second stance may stand another way than Kage.** Everybody's hips, chest and head are held to his numbers (`stance.py`). Utsushi's second stance turns its back to the camera because the body is worn back to front, so its four stance clips have a line of their own in its character file. The plain ones are still held to Kage's.
+- **Close-range attacks for the four sub-bosses.** On 2026-12-24 the owner wanted Act II left alone, and close-range attacks were made for Act I only. The brief of 2026-12-25 asks for at least two answers in each phase to a Kage who stands chest to chest, and replaces that order for these four. The rest of what Act I got that day (patience, pressing on, the turn on the road) still stops at Act II (`AIInputSource.IsOfActTwo`).
+- **The weapon families are Kage's.** The six keep their family for the weapon, the grip and the weapon numbers, and no longer take a move or its timing from it. That ends what the note of 2026-12-23 below "Consequences" says of Tsugumi, Utsushi, the Ward and the Mimic. Akari still fights with the twin family.
+- **The scene is the scene.** The owner's rule of 2026-12-25 for the effects of these fighters: nothing dresses, covers or darkens a stage while an attack is prepared, and what is large appears only as a blow lands ([act2-subbosses-vfx.md](../act2-subbosses-vfx.md#rules-they-share)).
+- **A set that is not built, or that a stage did not read, falls back to the part set**, and the log says so once for each character. Only Raikon has nothing to fall back to.
+
+Who stays on part sets, and why:
+
+- **Akari**: the owner left her out of this work. Her fight is a design of its own with three phases, masks and painted war fans (`docs/akari-three-phase-design.md`), and everything she shares with the six stayed untouched for her sake: `ActTwoReader`, `FoeStyle` and the shared AI.
+- **Young Kage and young Rem**: they meet in one bout, the spar between the acts, and no brief has asked for them.
+
+What follows from it:
+
+- The six keep their part sets under the drawing. They still carry the skeleton, stand in for a missing set, and draw the portrait on the campaign map's card. The HUD medal is the exception: for these six it shows the drawing (`SpriteRoster.IsActTwos`), while Act I's medals show the part sets as before.
+- Whatever read the visible rig of the six reads the drawing now: the shared blade effects of Act II (`Vfx.SeenBlade`), the trail of a second blade (`SpriteBridge.OffWeapon`), the ash a Hollow turns to, and its shadow, which goes with it.
+- The sets take 184 to 827 MB as BC7, and the heaviest stage of Act II 1418 MB with the largest set of Kage's (figures in the [README](../../Tools/kage_combat/README.md#a-foes-drawings)). The limit set for this work was 1526 MB for one stage.
+- `played.json` and the `<game id>_reach.json` files can be written without the test runner, and so can the set assets ([README](../../Tools/kage_combat/README.md#a-foes-drawings)).
+- **None of the project's tests has been run on any of this**, by the owner's order for this work. The code compiles, and the drawings and effects were looked at in pictures of the game. Nobody has played these fights. Whether every blow lands where it is drawn, how often each move comes up, how long the fights last and what they feel like is not known. The commands are in [act2-character-design.md](../act2-character-design.md#not-tested-yet).
+
+Rejected:
+
+- **Drawing the old moves.** It would have cost the same work and left four sub-bosses who fight like Kage's spare weapons.
+- **One set of clips for both phases, played faster in the second.** That is what the phases were before: the same fight with other numbers.

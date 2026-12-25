@@ -341,7 +341,10 @@ namespace Kage
         }
 
         // =====================================================================================
-        internal bool PresentsCombat => Application.isPlaying && !Headless;
+        internal bool PresentsCombat => ShownByHand || Application.isPlaying && !Headless;
+
+        /// <summary>Set by the picture tool of Act II's gallery (ActTwoGalleryRender), which steps a fight by hand in the Editor. Always false in the game.</summary>
+        internal static bool ShownByHand;
         internal KageAudio CombatAudio => ctx?.Audio ?? KageGame.I?.Audio;
         bool Headless => ctx != null && ctx.Clock.Manual;
         bool Ready => def != null && moves != null && rig != null && rig.def != null;   // false mid hot-reload: KageGame rebuilds the scene

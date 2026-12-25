@@ -1,6 +1,8 @@
+using System;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Kage.Tests
 {
@@ -18,15 +20,17 @@ namespace Kage.Tests
         [TearDown]
         public void TearDown()
         {
+            Tuning.ClearOverrides();
             if (root != null) Object.DestroyImmediate(root);
             Physics2D.simulationMode = previous;
             GameFeel.ManualClock = null;
         }
 
-        void Duel(IInputSource player, IInputSource foe, float separation = 1f)
+        void Duel(IInputSource player, IInputSource foe, float separation = 1f, int seed = 164)
         {
+            if (root != null) Object.DestroyImmediate(root);
             root = new GameObject("Quiet Hand");
-            var b = new FightBuilder(root.transform, 164, manualClock: true);
+            var b = new FightBuilder(root.transform, seed, manualClock: true);
             b.AddGround();
             kage = b.Spawn(CharacterCatalog.Get(KageCharacter.Id), 0, player);
             sayo = b.Spawn(CharacterCatalog.Get(Sayo.Id), 1, foe);
@@ -41,6 +45,27 @@ namespace Kage.Tests
                 loop.StepHeadless();
                 ai.passive = false;
             }
+        }
+
+        /// <summary>
+        /// A fight in which this rule of hers is the first thing she does, at the moment it fires. Since SAN-214 she takes none of them every time, and chest to chest the
+        /// close-range attacks come before all of them (AIInputSource.Pressure.cs). So those are out of reach here, and the rule has twelve seeds to come up in.
+        /// </summary>
+        AIInputSource FirstAnswer(string rule, float separation, Func<IInputSource> player, Action ready = null)
+        {
+            var tuning = JsonUtility.FromJson<AiTuning>(JsonUtility.ToJson(Tuning.Get<AiTuning>()));
+            tuning.insideReach = 0f;
+            Tuning.Override(tuning);
+            for (int seed = 164; seed < 176; seed++)
+            {
+                var ai = new AIInputSource();
+                Duel(player(), ai, separation, seed);
+                ready?.Invoke();
+                for (int i = 0; i < 40 && ai.LastStyleRule != rule && !sayo.IsAttacking; i++) loop.StepHeadless();
+                if (ai.LastStyleRule == rule) return ai;
+            }
+            Assert.Fail($"in none of twelve fights is \"{rule}\" her first answer");
+            return null;
         }
 
         [Test]
@@ -62,7 +87,9 @@ namespace Kage.Tests
             Assert.AreEqual("Quiet Hand", boss.phases[0].name);
             Assert.AreEqual(rung.moveRate1, boss.phases[0].moveRateMul);
             Assert.AreEqual(rung.cooldown2, boss.phases[1].cooldownMul);
-            CollectionAssert.AreEquivalent(d.abilities, boss.phases[1].abilities);
+            // since SAN-214 her two hands share nothing but Half Fang, which the second one makes whole (docs/act2-sprite-moves/sayo.md)
+            CollectionAssert.AreEqual(new[] { SayoAbilities.Fang }, boss.phases[0].abilities.Intersect(boss.phases[1].abilities));
+            CollectionAssert.AreEquivalent(d.abilities, boss.phases[0].abilities.Union(boss.phases[1].abilities));
             Assert.IsTrue(d.abilities.All(id => AbilityCatalog.Get(id)?.move != null));
         }
 
@@ -122,6 +149,9 @@ namespace Kage.Tests
                 Assert.IsTrue(answer.hits.Single().critical);
                 Assert.IsFalse(answer.hits.Single().unguardable);
             }
+            Assert.Zero(ai.profile.jumpRate, "she has nothing to strike with in the air");
+            kage.state = FState.Down;
+            CollectionAssert.IsEmpty(style.Rules.Where(r => r.kageAirborne != true && r.Holds(v)).Select(r => r.name), "no rule of hers fires at a Kage who lies on the floor");
         }
 
         [Test]
@@ -144,8 +174,7 @@ namespace Kage.Tests
         [Test]
         public void Held_guard_inside_clinch_range_draws_the_throw()
         {
-            var ai = new AIInputSource();
-            Duel(new ScriptedInput().Add(90, buttons: "G"), ai, separation: 0.78f);
+            var ai = FirstAnswer("clinch", 0.78f, () => new ScriptedInput().Add(120, buttons: "G"));
             for (int i = 0; i < 40 && kage.state != FState.Thrown; i++) loop.StepHeadless();
             Assert.AreEqual("clinch", ai.LastStyleRule);
             Assert.AreEqual(FState.Thrown, kage.state);
@@ -154,9 +183,7 @@ namespace Kage.Tests
         [Test]
         public void Sayo_steps_out_when_her_own_posture_fails()
         {
-            var ai = new AIInputSource();
-            Duel(new ScriptedInput(), ai);
-            sayo.AddPosture(0.75f * sayo.PostureMax, kage);
+            var ai = FirstAnswer("give ground", 1f, () => new ScriptedInput(), () => sayo.AddPosture(0.75f * sayo.PostureMax, kage));
             float start = sayo.Pos.x;
             for (int i = 0; i < 20 && sayo.Pos.x < start + 0.1f; i++) loop.StepHeadless();
             Assert.AreEqual("give ground", ai.LastStyleRule);
@@ -166,9 +193,7 @@ namespace Kage.Tests
         [Test]
         public void Sayo_presses_with_Pocket_Cuts_when_Kages_posture_fails()
         {
-            var ai = new AIInputSource();
-            Duel(new ScriptedInput(), ai);
-            kage.AddPosture(0.75f * kage.PostureMax, sayo);
+            var ai = FirstAnswer("press the posture", 1f, () => new ScriptedInput(), () => kage.AddPosture(0.75f * kage.PostureMax, sayo));
             for (int i = 0; i < 40 && sayo.move?.id != SayoAbilities.Pocket; i++) loop.StepHeadless();
             Assert.AreEqual("press the posture", ai.LastStyleRule);
             Assert.AreEqual(SayoAbilities.Pocket, sayo.move?.id);
@@ -177,18 +202,18 @@ namespace Kage.Tests
         [Test]
         public void Held_guard_draws_the_overhead_outside_clinch_range()
         {
-            var ai = new AIInputSource();
-            Duel(new ScriptedInput().Add(240, buttons: "G"), ai);
-            for (int i = 0; i < 160 && sayo.move?.id != SayoAbilities.Overhead; i++) loop.StepHeadless();
+            var ai = FirstAnswer("overhead", 1f, () => new ScriptedInput().Add(240, buttons: "G"));
+            for (int i = 0; i < 40 && sayo.move?.id != SayoAbilities.Overhead; i++) loop.StepHeadless();
             Assert.AreEqual("overhead", ai.LastStyleRule);
             Assert.AreEqual(SayoAbilities.Overhead, sayo.move?.id);
         }
 
         [Test]
-        public void A_quiet_pocket_leaves_the_decision_to_the_shared_AI()
+        public void Outside_her_rules_the_shared_AI_takes_the_first_decision()
         {
+            // in the pocket she has rules of her own for a quiet Kage now (SAN-214): none of them reaches four metres
             var ai = new AIInputSource();
-            Duel(new ScriptedInput(), ai);
+            Duel(new ScriptedInput(), ai, separation: 4f);
             for (int i = 0; i < 60 && ai.StyleDecisionsAsked == 0; i++) loop.StepHeadless();
             Assert.Greater(ai.StyleDecisionsAsked, 0);
             Assert.AreEqual(0, ai.StyleRulesFired);

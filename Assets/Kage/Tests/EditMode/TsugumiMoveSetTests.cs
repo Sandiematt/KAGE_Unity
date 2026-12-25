@@ -88,9 +88,9 @@ namespace Kage.Tests
             Assert.IsNotNull(backstep?.move);
             Assert.IsNotNull(scissor?.move);
 
-            // Phase gating: Backstep Toss in both phases, Glass Scissor only in Return to Sender (Phase 2).
+            // Phase gating: Backstep Toss only in Delivery, Glass Scissor only in Return to Sender (since SAN-214 she does not step away there).
             CollectionAssert.Contains(boss.phases[0].abilities, TsugumiAbilities.BackstepTossId);
-            CollectionAssert.Contains(boss.phases[1].abilities, TsugumiAbilities.BackstepTossId);
+            CollectionAssert.DoesNotContain(boss.phases[1].abilities, TsugumiAbilities.BackstepTossId);
             CollectionAssert.DoesNotContain(boss.phases[0].abilities, TsugumiAbilities.GlassScissorId);
             CollectionAssert.Contains(boss.phases[1].abilities, TsugumiAbilities.GlassScissorId);
 
@@ -153,9 +153,14 @@ namespace Kage.Tests
         [Test]
         public void Style_plays_Backstep_Toss_under_posture_pressure()
         {
-            Fight(-0.6f, 0.6f, useAi: true);
-            _tsugumi.AddPosture(_tsugumi.PostureMax * 0.6f, _kage);
-            Run(180, () => Started(TsugumiAbilities.BackstepTossId));
+            // about every second time she decides, since SAN-214: the first of a few fights in which she does
+            for (int seed = 1631; seed < 1639; seed++)
+            {
+                Fight(-0.6f, 0.6f, useAi: true, seed: seed);
+                _tsugumi.AddPosture(_tsugumi.PostureMax * 0.6f, _kage);
+                Run(180, () => Started(TsugumiAbilities.BackstepTossId));
+                if (Started(TsugumiAbilities.BackstepTossId)) break;
+            }
             Assert.IsTrue(Started(TsugumiAbilities.BackstepTossId), "Tsugumi uses Backstep Toss when her posture is pressured");
         }
 
@@ -169,7 +174,8 @@ namespace Kage.Tests
             _kage.ResetForRound(-0.75f, 1f); _kage.BeginFight();
             _tsugumi.ResetForRound(0.75f, -1f); _tsugumi.BeginFight();
             _tsugumi.health = _tsugumi.maxHealth * 0.45f;
-            Run(180, () => Started(TsugumiAbilities.GlassScissorId));
+            // the change and the lunge behind it take 187 of her frames before she may choose anything (SAN-214)
+            Run(480, () => Started(TsugumiAbilities.GlassScissorId));
             Assert.IsTrue(Started(TsugumiAbilities.GlassScissorId), "Tsugumi uses Glass Scissor in Phase 2");
 
             // Throwing distance in Phase 2 (with Fan cooling down) -> Return to Sender (lunge) is no longer starved

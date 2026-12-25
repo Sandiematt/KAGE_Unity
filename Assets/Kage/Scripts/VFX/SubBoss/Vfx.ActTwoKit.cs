@@ -15,6 +15,12 @@ namespace Kage
         public static readonly Color UnguardableRed = KMath.Hex("#FF2D55");
 
         /// <summary>
+        /// A draw order <paramref name="under"/> steps behind both fighters, whichever is in front. A duel lifts whoever strikes to 1500 and puts the other at
+        /// 1000, so an order counted from a fighter's own base can lie over the other one.
+        /// </summary>
+        internal static int BehindBoth(Fighter f, int under) => Mathf.Min(f.rig.baseOrder, FightBuilder.FoeSortOrder) - under;
+
+        /// <summary>
         /// A rebuilt-every-frame ribbon that keeps running while <paramref name="build"/> returns true and ends on the next update after it returns
         /// false (or when <paramref name="maxLife"/> runs out). Scaled time: <paramref name="build"/> gets the effect clock as 0..1 of <paramref name="maxLife"/>.
         /// </summary>
@@ -116,7 +122,7 @@ namespace Kage
             float life = Mathf.Max(0.5f, (m.total + 6) / 60f) + fade;
             void Record()
             {
-                Vector2 g = f.rig.World(B.Sword, f.BladeBaseLocal), tip = f.rig.World(B.Sword, BladeOnlyTip(f));
+                Vector2 g = SeenBlade(f, 0f), tip = SeenBlade(f, 1f);
                 Vector2 d = tip - g;
                 var s = new BladeSample { pivot = g, ang = KMath.Ang(d), len = d.magnitude };
                 if (arc.Count == 0 || Mathf.Abs(Mathf.DeltaAngle(arc[^1].ang, s.ang)) > 0.2f || (arc[^1].pivot - s.pivot).sqrMagnitude > 1e-6f)
@@ -136,7 +142,7 @@ namespace Kage
                 if (inMove && mt >= holdFrom && mt < swingFrom + 1f)
                 {
                     float a = Mathf.Clamp01((mt - holdFrom) / 4f) * (1f - Mathf.Clamp01(mt - swingFrom));
-                    Vector2 g = f.rig.World(B.Sword, f.BladeBaseLocal), tip = f.rig.World(B.Sword, BladeOnlyTip(f));
+                    Vector2 g = SeenBlade(f, 0f), tip = SeenBlade(f, 1f);
                     Vector2 from = Vector2.Lerp(g, tip, 0.18f);
                     AkariInk.Segment(rib, from, tip, holdWidth * 2.2f, body.WithA(0.45f * a), body.WithA(0.55f * a));
                     AkariInk.Segment(rib, Vector2.Lerp(g, tip, 0.3f), tip, holdWidth * 0.8f, core.WithA(0.7f * a), core.WithA(0.95f * a));
@@ -156,6 +162,17 @@ namespace Kage
 
         /// <summary>The blade's own tip, without the run a chain move adds to it (<see cref="Fighter.BladeExtension"/>): the sickle, not the chain.</summary>
         static Vector2 BladeOnlyTip(Fighter f) => f.BladeTipLocal - f.BladeDirLocal * f.BladeExtension;
+
+        /// <summary>
+        /// A place on the blade as it is seen, 0 at the guard to 1 at the tip, without a chain's run: on the drawing of a sprite fighter, else on the rig.
+        /// <paramref name="near"/>: the blade in the near hand, or the far one when he is drawn with no other.
+        /// </summary>
+        static Vector2 SeenBlade(Fighter f, float along, bool near = false)
+        {
+            if (f.Sprites != null) return near && f.Sprites.OffWeapon(along, out var off) ? off : f.Sprites.Weapon(along);
+            return near ? f.rig.World(B.HandN, Vector2.Lerp(f.NearBladeBaseLocal, f.NearBladeTipLocal, along))
+                : f.rig.World(B.Sword, Vector2.Lerp(f.BladeBaseLocal, BladeOnlyTip(f), along));
+        }
 
         static readonly List<(Vector2 inner, Vector2 outer, Vector2 mid)> _arcPts = new(64);
 
@@ -264,9 +281,7 @@ namespace Kage
                 if (t < from) return true;
                 float q = (t - from) / (to - from);
                 float pop = q < 0.35f ? KMath.Apply(Ease.OutExpo, q / 0.35f) : 1f - KMath.Apply(Ease.InQuad, (q - 0.35f) / 0.65f);
-                Vector2 at = near
-                    ? f.rig.World(B.HandN, Vector2.Lerp(f.NearBladeBaseLocal, f.NearBladeTipLocal, 0.82f))
-                    : f.rig.World(B.Sword, Vector2.Lerp(f.BladeBaseLocal, BladeOnlyTip(f), 0.82f));
+                Vector2 at = SeenBlade(f, 0.82f, near);
                 float s = size * Mathf.Lerp(0.45f, 1f, pop), rot = 14f + 30f * q;
                 GlintShape(rib, at, s, rot, body.WithA(body.a * pop), body.WithA(0f));
                 GlintShape(rib, at, s * 0.45f, rot, core.WithA(core.a * pop), core.WithA(0f));

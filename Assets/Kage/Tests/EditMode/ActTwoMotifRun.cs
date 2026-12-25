@@ -16,6 +16,11 @@ namespace Kage.Tests
     /// sorting order into shared meshes. Both are ticked here; a batched effect is found by the name it was made with, and its bounds are probed by
     /// building it alone into a scratch ribbon.
     /// </para>
+    /// <para>
+    /// The headless fight leaves out what the game shows of a blow that lands or is guarded (<see cref="CombatLook.Hit"/>, <see cref="CombatLook.Block"/>)
+    /// and the cut that follows the blade (<see cref="CombatLook.Trail"/>). With <c>contacts</c> both are shown here too. Whatever is as large as scenery
+    /// comes only with a blow that has landed (the owner, 2026-12-25), so a test about such a piece needs them.
+    /// </para>
     /// </summary>
     internal sealed class ActTwoMotifRun : System.IDisposable
     {
@@ -31,13 +36,18 @@ namespace Kage.Tests
         /// <summary>Each effect that lived, by name: the distinct instances.</summary>
         public readonly Dictionary<string, HashSet<object>> seen = new();
         public int frame, maxLive, maxParticles;
+        /// <summary>How many of the boss's blows have landed on Kage.</summary>
+        public int landed;
         public string badMesh;
         readonly CueObserver _obs;
         readonly SimulationMode2D _sim;
+        readonly bool _contacts;
+        readonly WeaponTrail _trail;
         Ribbon _probe;
 
-        public ActTwoMotifRun(string bossId, float gap, float bossX = 0f)
+        public ActTwoMotifRun(string bossId, float gap, float bossX = 0f, bool contacts = false)
         {
+            _contacts = contacts;
             _sim = Physics2D.simulationMode;
             root = new GameObject("ActTwoMotif_" + bossId);
             builder = new FightBuilder(root.transform, 5250, manualClock: true);
@@ -64,6 +74,30 @@ namespace Kage.Tests
                 if (_players.TryGetValue(id, out var p)) p(pos, a);
             };
             EffectCues.Played += _obs;
+            boss.onHit += OnHit;
+            if (!contacts) return;
+            SampledTrail.TestClock = () => frame / 60f;
+            _trail = boss.Look?.Trail(boss, TrailSlot.Blade, root.transform, Vfx.Order);
+        }
+
+        // What Fighter.OnHitResolved shows of a blow in the game. A throw shows its own.
+        void OnHit(Fighter by, Fighter to, HitInfo info, HitResult result)
+        {
+            if (result == HitResult.Hit) landed++;
+            if (!_contacts || by.Look == null || info.window < 0 && info.origin == HitOrigin.Melee) return;
+            var dir = (Vector2)typeof(Fighter).GetMethod("ImpactDirection", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { info, by.facing });
+            if (result == HitResult.Hit) by.Look.Hit(by, info.contact, dir, info.w, info.crit);
+            else if (result == HitResult.Blocked) by.Look.Block(by, info.contact, dir, info.w);
+        }
+
+        // The blade's trail, as Fighter.UpdateTrails feeds it on the rig.
+        void TickTrail()
+        {
+            if (_trail == null) return;
+            bool open = false;
+            if (boss.IsAttacking && boss.move != null)
+                foreach (var e in boss.move.fx) open |= e.kind == FxKind.TrailBlade && boss.moveFrame >= e.from && boss.moveFrame <= e.to;
+            _trail.Tick(open, boss.rig.World(B.Sword, boss.BladeBaseLocal), boss.rig.World(B.Sword, boss.BladeTipLocal));
         }
 
         /// <summary>The whole-object effects alive now (stars, ghosts); <see cref="LiveCount"/> also counts the batched ribbons.</summary>
@@ -123,6 +157,7 @@ namespace Kage.Tests
             kage.health = kage.maxHealth;
             boss.health = boss.maxHealth;
             ChainVisual.LineOf(boss.rig)?.Refresh();
+            TickTrail();
             Tick(1f / 60f);
             Observe();
         }
@@ -259,6 +294,8 @@ namespace Kage.Tests
         public void Dispose()
         {
             EffectCues.Played -= _obs;
+            _trail?.Dispose();
+            if (_contacts) SampledTrail.TestClock = null;
             if (root != null) Object.DestroyImmediate(root);
             Vfx.I = null;
             GameFeel.ManualClock = null;

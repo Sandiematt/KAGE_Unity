@@ -7,6 +7,7 @@ namespace Kage.CombatLab.Editor
     /// <summary>
     /// Rebuilds the sprite sets after new sheets were exported, without opening the Editor or the Prototype scene:
     /// <c>python Tools/kage_test.py . SpriteSetBuilder build</c>. Then commit the sheets' .meta files and the set assets.
+    /// Without the test runner, for the sets named alone: <see cref="SpriteSheetImport.BuildSome"/>.
     /// </summary>
     [Explicit("rewrites assets")]
     public sealed class SpriteSetBuilder

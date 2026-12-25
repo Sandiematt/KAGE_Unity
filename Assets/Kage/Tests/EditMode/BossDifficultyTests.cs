@@ -195,11 +195,14 @@ namespace Kage.Tests
             kage.StartMove(jab);
             for (int i = 0; i < 6 && !boss.AbilitySeen(id); i++) loop.StepHeadless();
             Assert.IsTrue(boss.AbilitySeen(id));
-            Assert.AreSame(jab, boss.move.then);
+            // since SAN-214 it answers with its own version of the blow (UtsushiMoves.KindOf): a jab comes back as the Mirrored Thrust, a cleave as something else
+            var answer = UtsushiMoves.Thrust;
+            Assert.AreNotEqual(UtsushiMoves.KindOf(jab), UtsushiMoves.KindOf(((KatanaMoves)kage.moves).cleave));
+            Assert.AreSame(answer, boss.move.then);
             Assert.IsNull(AbilityCatalog.Get(id).move.then, "the shared timeline stays untouched");
             kage.StartMove(((KatanaMoves)kage.moves).cleave);
-            for (int i = 0; i < 30 && boss.move != jab; i++) loop.StepHeadless();
-            Assert.AreSame(jab, boss.move);
+            for (int i = 0; i < 30 && boss.move != answer; i++) loop.StepHeadless();
+            Assert.AreSame(answer, boss.move);
         }
 
         [TestCase("tsugumi")]

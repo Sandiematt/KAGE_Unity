@@ -18,10 +18,13 @@ namespace Kage
             d.bodyScale = BodyScale;
             d.partSet = Id;
             d.family = WeaponFamilies.Chain;
+            d.moveSet = KasaneMoves.Build;
             d.postureMax = 80f / (float)JsTables.FightStyle(Id).Poise;
             d.colors = new FighterColors(KasanePartSet.Accent, KasanePartSet.Eye, KasanePartSet.InkCloth);
-            d.abilities.AddRange(new[] { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook, KasaneAbilities.Sweep, KasaneAbilities.Dun, KasaneAbilities.Slam });
             KasaneAbilities.Register();
+            // the slots: what the first game's table lists for him, then the rest of both phases
+            foreach (var id in KasaneAbilities.LedgerKit) if (!d.abilities.Contains(id)) d.abilities.Add(id);
+            foreach (var id in KasaneAbilities.AccountsKit) if (!d.abilities.Contains(id)) d.abilities.Add(id);
             d.oneButtonGuard = 1f;
             ActTwoSubBossLadder.Kasane.Apply(d);
             return d;
@@ -31,20 +34,24 @@ namespace Kage
         {
             KasaneAbilities.Register();
             var b = BossDef.FromJs(Id);
-            for (int i = 0; i < b.phases.Count; i++)
-            {
-                var phase = b.phases[i];
-                var slots = new System.Collections.Generic.List<string>(phase.abilities)
-                    { KasaneAbilities.Chain, KasaneAbilities.Flick, KasaneAbilities.Hook, KasaneAbilities.Sweep, KasaneAbilities.Dun };
-                if (i >= 1) slots.Add(KasaneAbilities.Slam);
-                phase.abilities = slots.ToArray();
-                phase.onEnter = SubBossAura.EnterKasane;
-            }
+            // Two ways to fight: neither phase has an attack of the other's.
+            b.phases[0].abilities = (string[])KasaneAbilities.LedgerKit.Clone();
+            b.phases[1].abilities = (string[])KasaneAbilities.AccountsKit.Clone();
+            foreach (var phase in b.phases) phase.onEnter = Enter;
             b.phases[0].wind = Wind.Calm;
             b.phases[1].wind = ShrineDraft;
             b.phases[1].windRampFrames = WindRampFrames;
+            b.phases[1].enterMove = KasaneAbilities.Entry;
+            b.phases[1].stance = KasaneAbilities.Balanced;
             ActTwoSubBossLadder.Kasane.Apply(b);
             return b;
+        }
+
+        /// <summary>The look of a phase, and no jumping in: he has nothing to strike with in the air. The profile is this AI's own copy.</summary>
+        static void Enter(Fighter f, int phase)
+        {
+            SubBossAura.EnterKasane(f, phase);
+            if (AIInputSource.Of(f)?.profile is { } profile) profile.jumpRate = 0f;
         }
     }
 }

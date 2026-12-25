@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using KageEditor;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
@@ -110,6 +112,42 @@ namespace Kage.CombatLab.Editor
             }
         }
 
+        /// <summary>
+        /// Builds the game's sets of these folders of the roster alone, and leaves every other asset as it is:
+        /// -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets Tsugumi,HollowWard. It ends Unity itself, with 1 when a set could not be
+        /// built. The others named are built all the same.
+        /// </summary>
+        public static void BuildSome() => EditorJob.Run("SpriteSheetImport.BuildSome", () =>
+        {
+            var names = EditorJob.Names("-sets") ?? throw new ArgumentException("Name the sets to build: -sets Tsugumi,HollowWard");
+            var built = new List<string>();
+            var faults = new List<string>();
+            foreach (string name in names.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                try { built.Add(BuildOne(name)); }
+                catch (Exception e) { faults.Add($"{name}: {e.Message}"); Debug.LogException(e); }
+                EditorUtility.UnloadUnusedAssetsImmediate();        // a sub-boss's sheets take half a gigabyte
+            }
+            string report = built.Count > 0 ? string.Join("\n", built) : "no set was built";
+            return faults.Count == 0 ? report : throw new InvalidDataException($"NOT BUILT, their assets are as they were:\n{string.Join("\n", faults)}\nBuilt: {report}");
+        });
+
+        /// <summary>The set of one folder of the roster, by the folder's name. Says what is in it.</summary>
+        static string BuildOne(string name)
+        {
+            string folder = Directory.GetDirectories(Roster).FirstOrDefault(d => string.Equals(Path.GetFileName(d), name, StringComparison.OrdinalIgnoreCase))?.Replace('\\', '/');
+            if (folder == null) throw new DirectoryNotFoundException($"there is no {Roster}{name}: export his sheets first (pack.py --export)");
+            var library = Library(folder + "/") ?? throw new FileNotFoundException($"no *_anims.json in {folder}");
+            string id = library.character;
+            if (string.IsNullOrEmpty(id) || CharacterCatalog.Get(id) == null) throw new InvalidDataException($"{folder} is drawn after \"{id}\", which is not a character");
+            var twice = library.clips.GroupBy(c => c.id).Where(g => g.Count() > 1).Select(g => g.Key).ToList();
+            if (twice.Count > 0) throw new InvalidDataException($"{folder} has {string.Join(", ", twice)} more than once");
+            string path = Game + id + ".asset";
+            var set = Build(folder + "/", path);
+            var lacks = SpriteClips.Missing(set.Library);
+            return $"{path}: {set.Clips.Count} clips, {set.sprites.Length} sprites{(lacks.Count > 0 ? ", INCOMPLETE without " + string.Join(", ", lacks) : "")}";
+        }
+
         /// <summary>Imports one folder's sheets if they need it and writes them into the set asset at path.</summary>
         public static SpriteFighterSet Build(string folder, string path)
         {
@@ -127,17 +165,20 @@ namespace Kage.CombatLab.Editor
             if (SpriteClips.Missing(library) is { Count: > 0 } missing)
                 Debug.Log($"INCOMPLETE sprite set {library.id}: no {string.Join(", ", missing)} yet. Death stands in.");
             var sprites = own.SelectMany(c => Slices(folder, c)).Concat(lent.SelectMany(c => Slices(from, c))).ToArray();
+            var timing = AssetDatabase.LoadAssetAtPath<TextAsset>(manifest);
+            if (!timing) throw new InvalidDataException($"{manifest} was not imported");
             var set = AssetDatabase.LoadAssetAtPath<SpriteFighterSet>(path);
-            if (!set)
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
-                set = ScriptableObject.CreateInstance<SpriteFighterSet>();
-                AssetDatabase.CreateAsset(set, path);
-            }
-            set.timing = AssetDatabase.LoadAssetAtPath<TextAsset>(manifest);
+            bool isNew = !set;
+            if (isNew) set = ScriptableObject.CreateInstance<SpriteFighterSet>();
+            set.timing = timing;
             set.lender = from == null ? null : AssetDatabase.LoadAssetAtPath<TextAsset>(Manifest(from));
             set.sprites = sprites;
             set.Forget();
+            if (isNew)      // only now that it is whole: the game takes any set it finds
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                AssetDatabase.CreateAsset(set, path);
+            }
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssetIfDirty(set);
             return set;

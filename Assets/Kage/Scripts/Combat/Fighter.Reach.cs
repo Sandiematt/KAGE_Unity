@@ -60,6 +60,19 @@ namespace Kage
             return far * Mathf.Abs(transform.localScale.x);
         }
 
+        /// <summary>
+        /// Where the live stretch of a flung chain gets furthest ahead on a frame of an attack, in the root space of the rig: the same sum as
+        /// <see cref="ForwardExtent"/>'s, with its height. Null while no chain is out. For <see cref="SpriteBridge.Furthest"/>, not for a fight.
+        /// </summary>
+        internal Vector2? WhipPoint(PoseFK pose, MoveDef attack, HitWindow window, int frame)
+        {
+            if (!window.chainWhip || !attack.ChainAt(frame, out float length, out float angle, out float bow, out float spin)) return null;
+            var hand = pose.NearFist;
+            ComputeChainCurve(RootFrame.Of(Vector2.zero, 1f, 1f), hand, length * Weapon.reach, angle, bow, spin, 0f, out var weight, out var control);
+            Vector2 a = ChainBezier(hand, control, weight, window.bladeFrom), b = ChainBezier(hand, control, weight, window.bladeTo);
+            return a.x > b.x ? a : b;
+        }
+
         float ForwardExtent(PoseFK pose, HitPoint point, MoveDef attack, HitWindow window, int frame)
         {
             switch (point)

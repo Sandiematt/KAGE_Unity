@@ -57,17 +57,18 @@ namespace Kage.Tests
 
         /// <summary>Fails with every problem of the foe's set. An exception that is no longer needed fails too, so the lists stay true.</summary>
         /// <param name="drawn">False for a foe who has no sprite set yet: his drawings aren't checked. Once he has one, this has to go.</param>
+        /// <param name="chapter">The campaign chapter he fights in (<see cref="AIInputSource.chapter"/>), for a foe whose moves are pressed by the style of its roads.</param>
         /// <param name="allowed">Moves that may break a check, and why.</param>
-        public static void Check(string id, bool drawn = true, params (string move, FoeCheck check, string why)[] allowed)
+        public static void Check(string id, bool drawn = true, string chapter = null, params (string move, FoeCheck check, string why)[] allowed)
         {
-            var found = Problems(CharacterCatalog.Get(id), out string report, drawn, allowed);
+            var found = Problems(CharacterCatalog.Get(id), out string report, drawn, allowed, chapter: chapter);
             Debug.Log(report);
             Assert.IsEmpty(found, $"{id}: {found.Count} problems\n" + string.Join("\n", found) + "\n\n" + report);
         }
 
         /// <summary>The same as a list, for a character as given (a test may break one on purpose). Without seeds the AI isn't checked.</summary>
         public static List<string> Problems(CharacterDef foe, out string report, bool drawn = true,
-            (string move, FoeCheck check, string why)[] allowed = null, int seeds = Seeds, SpriteFighterSet set = null)
+            (string move, FoeCheck check, string why)[] allowed = null, int seeds = Seeds, SpriteFighterSet set = null, string chapter = null)
         {
             var lines = new List<string>();
             var found = new List<(string move, FoeCheck check, string what)>();
@@ -90,7 +91,7 @@ namespace Kage.Tests
                 using var ring = new Ring(foe, sprites: false);
                 var phases = Phases(ring.foe);
                 bool boss = ring.foe.Phases != null;
-                var fights = phases.Select((_, i) => Fight(foe, seeds, boss ? i : -1)).ToList();
+                var fights = phases.Select((_, i) => Fight(foe, seeds, boss ? i : -1, chapter)).ToList();
                 // a shove answers a Kage who crowds him or spams, and this one does neither for long: BossAntiSpamTests holds him to it
                 var shoves = ring.foe.AbilityIds.Where(a => AbilityCatalog.Get(a)?.pushAway == true).Select(a => ring.foe.AbilityMove(a)?.id).ToHashSet();
                 foreach (var move in Moves(ring.foe, phases).Where(m => !shoves.Contains(m.id) && (m.hits.Count > 0 || m.isThrow || m.counterFrom >= 0 || m.HasProjectile || m.hazard != null)))
@@ -358,9 +359,10 @@ namespace Kage.Tests
 
         /// <summary>
         /// The shared AI against a Kage who guards, crouches, jumps, walks, attacks and stands about, a different fight for each seed. The AI's
-        /// level and a boss's phase go round, unless one <paramref name="phase"/> is asked for. Neither can fall.
+        /// level and a boss's phase go round, unless one <paramref name="phase"/> is asked for. Neither can fall. In a <paramref name="chapter"/> a foe
+        /// of its roads fights in that chapter's style (<see cref="ActTwoRoadStyles"/>).
         /// </summary>
-        public static Tally Fight(CharacterDef foe, int seeds = Seeds, int phase = -1)
+        public static Tally Fight(CharacterDef foe, int seeds = Seeds, int phase = -1, string chapter = null)
         {
             var tally = new Tally { seconds = seeds * Seconds };
             for (int seed = 0; seed < seeds; seed++)
@@ -383,7 +385,7 @@ namespace Kage.Tests
                         default: kage.Add(n, fwd: 1); break;
                     }
                 }
-                using var ring = new Ring(foe, sprites: false, seed, kage, new AIInputSource { level = .3f + .3f * (seed % 3) }, 2.4f);
+                using var ring = new Ring(foe, sprites: false, seed, kage, new AIInputSource { level = .3f + .3f * (seed % 3), chapter = chapter }, 2.4f);
                 if (ring.foe.Phases != null) ring.foe.Phases.JumpTo(phase >= 0 ? phase : seed / 3 % ring.foe.Phases.Count);
                 using var log = new CombatEventLog(ring.context.Events);
                 for (int i = 0; i < Seconds * 60; i++)

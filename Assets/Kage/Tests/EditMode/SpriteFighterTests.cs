@@ -14,11 +14,11 @@ namespace Kage.Tests
     /// </summary>
     public class SpriteFighterTests
     {
-        /// <summary>Drawn by their part sets for good: the young pair and Act II's own characters. Raikon was one of them until SAN-198.</summary>
-        static readonly string[] NeverSprites =
-        {
-            YoungKage.Id, YoungRem.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id,
-        };
+        /// <summary>
+        /// Drawn by their part sets for good: the young pair and Akari. Raikon was one of them until SAN-198, and Act II's four sub-bosses, the Hollow Ward
+        /// and the Hollow Mimic until SAN-233.
+        /// </summary>
+        static readonly string[] NeverSprites = { YoungKage.Id, YoungRem.Id, Akari.Id };
 
         /// <summary>
         /// Blows that land more than <see cref="SpriteBridge.MaxSlide"/> beyond the drawn weapon, by character: a gap for the
@@ -190,7 +190,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheYoungPairAndActTwosOwn_AreNeverDrawnFromASet()
+        public void TheYoungPairAndAkari_AreNeverDrawnFromASet()
         {
             foreach (string id in NeverSprites)
             {

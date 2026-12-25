@@ -59,15 +59,20 @@ namespace Kage
         }
 
         /// <summary>
-        /// Whose set draws a character: his own as a rule. Null for those who keep their part sets, set or no set: young Kage, young Rem and Act II's own.
+        /// Whose set draws a character: his own as a rule. Null for those who keep their part sets, set or no set: young Kage, young Rem and Akari.
         /// </summary>
         internal static string SetId(string id) => id switch
         {
             HollowTutorial.Id => HollowShade.Id,
-            YoungKage.Id or YoungRem.Id or Akari.Id or Tsugumi.Id or Sayo.Id or
-                Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id => null,
+            YoungKage.Id or YoungRem.Id or Akari.Id => null,
             _ => id,
         };
+
+        /// <summary>
+        /// Act II's own sprite fighters. What reads their drawing and not the hidden rig asks this first, because Act I's fighters and Kage keep what they had:
+        /// the picture in the HUD medal, the contact shadow and the ash of a body that dissolves, and the trail of the left hand's weapon.
+        /// </summary>
+        internal static bool IsActTwos(string id) => id is Tsugumi.Id or Sayo.Id or Utsushi.Id or Kasane.Id or HollowWard.Id or HollowMimic.Id;
 
         /// <summary>The set of a character, or null when he is drawn by his part set.</summary>
         public static SpriteFighterSet Get(string characterId) =>
@@ -89,9 +94,19 @@ namespace Kage
             var set = f.ctx?.StageSprites is StageSprites ready ? ready.Get(id) : Get(id);
             // rather read late than drawn with the weapon that stands in the foe
             if (set == null && f.WeaponLeftShown) set = Get(id);
-            if (set == null && id == Raikon.Id)
-                Debug.LogError($"Missing sprite set Resources/{Folder}{id}.asset. Raikon has no drawn parts and will fight unseen.", f);
+            if (set == null) Missing(id, f);
             return set;
+        }
+
+        static readonly HashSet<string> Missed = new();
+
+        /// <summary>A fighter whose set is not built is drawn by his part set, and the log says so once. Raikon's draws nothing.</summary>
+        static void Missing(string id, Fighter f)
+        {
+            if (id == Raikon.Id)
+                Debug.LogError($"Missing sprite set Resources/{Folder}{id}.asset. Raikon has no drawn parts and will fight unseen.", f);
+            else if (SetId(id) != null && Missed.Add(id))
+                Debug.LogWarning($"No sprite set for {f.CharacterId} (Resources/{Folder}{id}.asset is not built, or this stage did not read it): the old cut-out is shown.", f);
         }
 
         /// <summary>Kage with nothing in his hands: the fists, one of his weapons broken, or left in the foe he finished with it.</summary>

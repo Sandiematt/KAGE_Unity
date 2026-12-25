@@ -18,7 +18,8 @@ using Random = UnityEngine.Random;
 namespace Kage.Tests
 {
     /// <summary>
-    /// What Act I's redesign must leave alone (SAN-196): Raikon, Act II's own characters and Kage's weapon families. It writes their data (moves,
+    /// What a redesign must leave alone (SAN-196): Raikon, Akari, the young pair and Kage's weapon families. Act II's sub-bosses, the Hollow Ward and the
+    /// Hollow Mimic were on the list until they got fights of their own (SAN-214). It writes their data (moves,
     /// abilities, phases, AI, looks, cues), fights played frame by frame from a seed, and pictures, to Logs/unchanged-(KAGE_LABEL). Run it on two
     /// commits and compare the folders with Tools/kage_unchanged.py. It uses nothing newer than c1851176, so the file can be copied into a tree at
     /// that commit. Only fields that differ from their default are written: a new, unused setting on a shared class changes nothing.
@@ -28,7 +29,7 @@ namespace Kage.Tests
     {
         static readonly string[] OffLimits =
         {
-            Raikon.Id, Akari.Id, Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id, YoungKage.Id, YoungRem.Id,
+            Raikon.Id, Akari.Id, YoungKage.Id, YoungRem.Id,
         };
 
         static IEnumerable<string> Weapons => WeaponFamilies.PlayableWeapons();

@@ -10,7 +10,6 @@ namespace Kage.Tests
         [Test]
         public void The_warden_resolves_with_his_JS_stats_chain_and_fourth_rung()
         {
-            RaikonAscendant.RegisterCues(); // EditMode does not run the shared eye cue's before-scene initializer.
             var d = CharacterCatalog.Get("kasane");
             Assert.AreEqual(470, d.jsHealth);
             Assert.AreEqual(470 * 2.60 * 100 / 232, d.MaxHealth(), 0.001);
@@ -35,17 +34,23 @@ namespace Kage.Tests
             Assert.AreEqual(rung.damage1, boss.phases[0].damageMul);
             Assert.AreEqual(rung.moveRate2, boss.phases[1].moveRateMul);
             Assert.AreEqual(rung.cooldown2, boss.phases[1].cooldownMul);
-            CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook", "kasane.ledgerSweep", "kasane.finalNotice" }, boss.phases[0].abilities);
-            CollectionAssert.AreEquivalent(boss.phases[0].abilities.Concat(new[] { "ledgerStep", "kasane.auditSlam" }), boss.phases[1].abilities);
-            CollectionAssert.AreEquivalent(boss.phases[1].abilities, d.abilities);
+            // since SAN-214 neither phase has an attack of the other's (docs/act2-sprite-moves/kasane.md)
+            CollectionAssert.AreEquivalent(new[] { "ledgerFang", "kasaneChain", "kasane.weightFlick", "kasane.overheadHook", "kasane.ledgerSweep", "kasane.finalNotice",
+                "kasane.contraEntry", "kasane.countersign", "kasane.dottedLine" }, boss.phases[0].abilities);
+            CollectionAssert.AreEquivalent(new[] { "ledgerStep", "kasane.auditSlam", "kasane.garnish", "kasane.doubleEntry", "kasane.lateFee", "kasane.foreclosure",
+                "kasane.collateral", "kasane.deadWeight", "kasane.closedAccount" }, boss.phases[1].abilities);
+            CollectionAssert.AreEquivalent(boss.phases[0].abilities.Concat(boss.phases[1].abilities), d.abilities);
             var cast = AbilityCatalog.Get(KasaneAbilities.Chain).move;
             Assert.IsTrue(cast.contactRequiresHit);
             Assert.IsTrue(cast.onContact.hits.Single().critical);
-            Assert.IsTrue(cast.cues.Any(c => c.cue == RaikonAscendant.EyeCue && !c.sound));
             foreach (var id in d.abilities)
             {
                 var a = AbilityCatalog.Get(id);
                 Assert.IsNotNull(a?.move, id);
+                // Raikon's red eye says "no guard stops this": it is on no blow of his that a guard stops
+                foreach (var m in new[] { a.move, a.move.onContact, a.move.counterAnswer })
+                    if (m != null && m.hits.Any(w => !w.unguardable && w.level != HitLevel.Unblockable))
+                        Assert.IsFalse(m.cues.Any(c => c.cue == RaikonAscendant.EyeCue), m.id + " can be guarded");
                 if (a.pushAway) continue;       // his shove leads into nothing
                 Assert.AreEqual(rung.chain1, a.chainChance(null), id);
                 Assert.AreEqual(rung.beat1, a.chainBeat(null), id);
@@ -77,7 +82,6 @@ namespace Kage.Tests
         [Test]
         public void Ledger_Sweep_and_Audit_Slam_have_readable_tells_and_punish_windows()
         {
-            RaikonAscendant.RegisterCues();
             CharacterCatalog.Get(Kasane.Id);
             var sweep = AbilityCatalog.Get(KasaneAbilities.Sweep).move;
             Assert.AreEqual(HitLevel.Low, sweep.hits.Single().level);
@@ -90,8 +94,13 @@ namespace Kage.Tests
             Assert.GreaterOrEqual(slam.hits[0].from, 28, "telegraphed heavy overhead");
             Assert.GreaterOrEqual(slam.total - slam.hits[0].to, 20, "punishable recovery");
             Assert.Greater(slam.armorTo, slam.armorFrom, "armoured wind-up");
-            Assert.IsNotNull(slam.hazard, "floor shock hazard");
-            Assert.IsTrue(EffectCues.IsRegistered(slam.hazard.strikeCue), slam.hazard.strikeCue);
+            // the shock is laid beside the blow and not as the move's own hazard, which would end the windup on its first frame
+            Assert.IsNull(slam.hazard);
+            var shock = slam.extraHazards.Single();
+            Assert.GreaterOrEqual(shock.frame + shock.def.telegraphFrames, slam.hits[0].from, "the deck breaks no sooner than the weight is down");
+            Assert.IsTrue(shock.def.withMove && shock.def.endsWithMove, "on the clock of the move, and not at all when he is knocked out of it");
+            Assert.IsTrue(EffectCues.IsRegistered(shock.def.telegraphCue), shock.def.telegraphCue);
+            Assert.IsTrue(EffectCues.IsRegistered(shock.def.strikeCue), shock.def.strikeCue);
         }
     }
 }

@@ -59,6 +59,13 @@ namespace Kage.Tests
 
         bool Saw(CombatEventType type, string move) => events.Any(e => e.Type == type && e.MoveId == move);
 
+        /// <summary>At half health its head turns round first (<see cref="PhaseDef.enterMove"/>, SAN-214). Nothing pressed before that is over is played.</summary>
+        void Turned()
+        {
+            Until(() => utsushi.move == UtsushiAbilities.FaceTurnedMove);
+            Until(() => !utsushi.Busy);
+        }
+
         [Test]
         public void Utsushi_phases_new_moves_cues_and_chains_validate()
         {
@@ -134,6 +141,7 @@ namespace Kage.Tests
             Assert.AreEqual(1, utsushi.Phases.Index);
             Assert.IsTrue(utsushi.AbilityReady(slot), "enabled in Phase 2");
 
+            Turned();
             foeInput.Add(1, ability: slot);
             Until(() => utsushi.move?.id == UtsushiAbilities.Counter);
             for (int i = 0; i < 6; i++) loop.StepHeadless();
@@ -148,6 +156,7 @@ namespace Kage.Tests
             Fight(1.05f);
             utsushi.health = utsushi.maxHealth * 0.49f;
             loop.StepHeadless();
+            Turned();
             foeInput.Add(1, ability: AIInputSource.SlotOf(utsushi, UtsushiAbilities.Counter));
             Until(() => utsushi.move?.id == UtsushiAbilities.Counter);
             Until(() => utsushi.moveFrame > utsushi.move.counterTo);
@@ -177,19 +186,27 @@ namespace Kage.Tests
             ai.passive = false;
             Until(() => Saw(CombatEventType.MoveStarted, UtsushiAbilities.Crescent), 240);
             Assert.AreEqual("split the guard", ai.LastStyleRule);
+            Assert.Zero(ai.profile.jumpRate, "it has nothing to strike with in the air");
 
-            // Phase 2: mashing triggers Borrowed Counter ("borrowed counter").
-            TearDown();
-            ai = new AIInputSource { passive = true };
-            Fight(5.5f, ai, seed: 302);
-            utsushi.health = utsushi.maxHealth * 0.49f;
-            loop.StepHeadless();
-            for (int i = 0; i < 6; i++) kageInput.Add(1, buttons: "P").Add(20);
-            Until(() => ai.Reader.Mash >= 4, 200);
-            utsushi.Warp(new Vector2(kage.Pos.x + 1.3f, utsushi.Pos.y), kage.Pos.x);
-            ai.passive = false;
-            Until(() => Saw(CombatEventType.MoveStarted, UtsushiAbilities.Counter), 240);
-            Assert.AreEqual("borrowed counter", ai.LastStyleRule);
+            // Phase 2: mashing triggers Borrowed Counter ("borrowed counter"), once its head has turned. It has other answers to a flurry nearer than a metre and a half since
+            // SAN-214, so it stands just outside of that. It crosses its blades every other time: the first of a few fights in which it does.
+            string first = null;
+            for (int seed = 302; seed < 312 && first != "borrowed counter"; seed++)
+            {
+                TearDown();
+                ai = new AIInputSource { passive = true };
+                Fight(5.5f, ai, seed: seed);
+                utsushi.health = utsushi.maxHealth * 0.49f;
+                for (int i = 0; i < 20; i++) kageInput.Add(1, buttons: "P").Add(20);
+                Turned();
+                Until(() => ai.Reader.Mash >= 4, 200);
+                utsushi.Warp(new Vector2(kage.Pos.x + 1.6f, utsushi.Pos.y), kage.Pos.x);
+                ai.passive = false;
+                for (int i = 0; i < 60 && ai.LastStyleRule == null; i++) loop.StepHeadless();
+                first = ai.LastStyleRule;
+            }
+            Assert.AreEqual("borrowed counter", first);
+            Until(() => Saw(CombatEventType.MoveStarted, UtsushiAbilities.Counter), 30);
         }
 
         [Test]

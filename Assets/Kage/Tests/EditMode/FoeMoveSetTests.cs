@@ -26,11 +26,39 @@ namespace Kage.Tests
             ("shiden.vaultingPoint", FoeCheck.Travel, "he comes down a spear's length from Kage wherever he stands"),
         });
 
+        // Act II's six (SAN-214, docs/act2-sprite-moves). An exception that isn't needed fails too: drop it then.
+        [Test] public void Tsugumi_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Tsugumi.Id, allowed: new[]
+        {
+            ("tsugumi.stoop", FoeCheck.Travel, "she falls on the spot where Kage stood, so the ground she covers is his distance and not her drawing's"),
+            ("tsugumi.falseAddress.answer", FoeCheck.Travel, "the fall of Stoop, on whoever struck the shut wings"),
+            ("tsugumi.overflight", FoeCheck.Travel, "she flies over Kage and comes down behind him wherever he stands"),
+            ("tsugumi.deadLetters.dive1", FoeCheck.Travel, "out of sight she goes to the mark under Kage, however far that is"),
+            ("tsugumi.deadLetters.dive2", FoeCheck.Travel, "out of sight she goes to the mark under Kage, however far that is"),
+            ("tsugumi.deadLetters.dive3", FoeCheck.Travel, "out of sight she goes to the mark under Kage, however far that is"),
+        });
+        // Late Moon breaks no Cast: she hangs its lines from a step of the move (SayoAbilities.HangLines), and that check knows only what the move's own data throw or lay.
+        [Test] public void Sayo_FightsWithMovesOfHerOwn() => FoeMoveSetChecks.Check(Sayo.Id,
+            allowed: (SayoAbilities.LateMoon, FoeCheck.Travel, "she crosses 4.8 m in eight frames before the first blow, and is drawn on her spot; the lines she leaves on the way deliver the blows"));
+        [Test] public void Utsushi_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(Utsushi.Id, allowed: new[]
+        {
+            (UtsushiAbilities.Blink, FoeCheck.Travel, "it is gone and comes out at its mark by Kage, so the ground it covers is his distance and not its drawing's"),
+            (UtsushiAbilities.Blink + UtsushiAbilities.Turned, FoeCheck.Travel, "it is gone and comes out at its mark by Kage, so the ground it covers is his distance and not its drawing's"),
+        });
+        [Test] public void Kasane_FightsWithMovesOfHisOwn() => FoeMoveSetChecks.Check(Kasane.Id, allowed: new[]
+        {
+            (KasaneAbilities.Step, FoeCheck.Travel, "he vaults over Kage and comes down behind him wherever he stands"),
+            (KasaneAbilities.Closed, FoeCheck.Cast, "his seal opens on the floor while the third cast is still to come, and his heel brings it down long after it: the heel is no blow of the move"),
+        });
+        [Test] public void HollowWard_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowWard.Id,
+            allowed: ("ward.wheel", FoeCheck.Cast, "the staff turns light blows aside while it whirls, before the first of its two drawn strikes"));
+        [Test] public void HollowMimic_FightsWithMovesOfItsOwn() => FoeMoveSetChecks.Check(HollowMimic.Id, chapter: ActTwoRoadStyles.Chapter);
+
         /// <summary>The tutorial Hollow and the like may share a set. Everyone else who names one has a test above.</summary>
         [Test]
         public void EveryFoeWithASetOfHisOwn_HasATestHere()
         {
-            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id };
+            var tested = new[] { OrderIronclad.Id, OrderFootman.Id, FootmanBoss.Id, HollowShade.Id, HollowTutorial.Id, OrderRunner.Id, OrderShieldbearer.Id, OrderChainthrower.Id, HollowFlicker.Id, HollowHusk.Id, Kuroe.Id, Garan.Id, Hisame.Id, Shiden.Id,
+                Tsugumi.Id, Sayo.Id, Utsushi.Id, Kasane.Id, HollowWard.Id, HollowMimic.Id };
             CollectionAssert.AreEquivalent(tested, CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).moveSet != null));
         }
 

@@ -165,6 +165,15 @@ namespace Kage
             return Vector2.LerpUnclamped(World(image.Blade_Hilt), World(image.Blade_Tip), along);
         }
 
+        /// <summary>The same on the weapon in his left hand. False when the drawing on show has none there.</summary>
+        public bool OffWeapon(float along, out Vector2 at)
+        {
+            var image = _clip.images[_clip.At(Exposure)];
+            bool has = image.Off_Hilt is { Length: 2 } && image.Off_Tip is { Length: 2 };
+            at = has ? Vector2.LerpUnclamped(World(image.Off_Hilt), World(image.Off_Tip), along) : default;
+            return has;
+        }
+
         /// <summary>World position of the part that strikes in the drawing on show: the weapon's head, a boot, a fist.</summary>
         public Vector2 Contact => World(_clip.images[_clip.At(Exposure)].contact);
 
@@ -245,6 +254,7 @@ namespace Kage
                 Ahead(fk.Point(bone, Vector2.Lerp(from, to, window.bladeFrom)), fk.Point(bone, Vector2.Lerp(from, to, window.bladeTo)));
             var place = best switch
             {
+                HitPoint.Blade when f.WhipPoint(fk, move, window, at) is { } whip => whip,      // Kasane's casts land with the weight, not with his sickle
                 HitPoint.Blade => Along(B.Sword, f.BladeBaseLocal, f.BladeTipLocal + f.BladeDirLocal * (move.ExtensionAt(at) * f.Weapon.reach)),
                 HitPoint.BladeN => Ahead(fk.Point(B.HandN, f.NearBladeBaseLocal), fk.Point(B.HandN, f.NearBladeTipLocal)),
                 HitPoint.Fist => fk.NearFist,

@@ -2,130 +2,111 @@ using UnityEngine;
 
 namespace Kage
 {
+    /// <summary>
+    /// Sayo's moon. It is never there while she prepares anything: the scene stays as it is. It is the proof that a cut of hers has landed. On that frame it stands behind the two of them, whole, through the
+    /// hit-stop, with the cut already across it; then it falls in two along the cut, each half wanes from the wound to its rim, and within half a second it is gone. Slow Hand and both Kaeshi bring it when
+    /// they hit, Falling Moon with a red rim, and the last line of Late Moon the greatest one. (The small one on the point of her sword in the phase change is hers alone: <see cref="SayoMoonCut"/>.)
+    /// </summary>
     public partial class Vfx
     {
-        // Two semicircles share a horizon until the cut. Draw the lit limb as a real crescent,
-        // offsetting its inner edge, so it remains legible through the drifting kasumi bands.
-        static void SayoMoon(Ribbon rib, Vector2 c, float radius, float face, float light, float split, bool lit)
+        /// <summary>The lit face of her moon: the coat indigo raised to moonlight.</summary>
+        static readonly Color SayoMoonFace = KMath.Hex("#8681BC");
+
+        /// <summary>The lines of a painted screen across the face of her moon: height, and where each begins and ends, of its radius.</summary>
+        static readonly Vector3[] SayoMoonLines = { new Vector3(.62f, -.62f, .1f), new Vector3(.31f, -.18f, .66f), new Vector3(-.27f, -.7f, -.05f), new Vector3(-.6f, -.1f, .5f) };
+
+        /// <summary>
+        /// The moon round <paramref name="c"/>, <paramref name="r"/> metres in radius, cut along <paramref name="axisDeg"/>. As <paramref name="split"/> goes from 0 to 1 the halves slip past each other by
+        /// <paramref name="slip"/> and apart by <paramref name="gap"/> of its radius, and wane to crescents and to nothing. The light comes from the side away from <paramref name="face"/>.
+        /// </summary>
+        static void MoonDisc(Ribbon rib, Vector2 c, float r, float face, float split, float axisDeg, Color rim, float slip = .34f, float gap = .06f)
         {
-            float a = light * (1f - split * split);
-            if (a < 0.01f) return;
-            float e = KMath.Apply(Ease.OutCubic, split);
-            Vector2 axis = new(face * 0.985f, 0.174f), up = new(-face * 0.174f, 0.985f);
-            for (int s = -1; s <= 1; s += 2)
+            if (r <= .03f || split >= 1f) return;
+            float apart = KMath.Apply(Ease.OutExpo, Mathf.Clamp01(split * 1.5f)), wane = Ramp(.14f, 1f, split);
+            Vector2 axis = KMath.Dir(axisDeg), up = new Vector2(-axis.y, axis.x);
+            for (int side = -1; side <= 1; side += 2)
+                MoonCrescent(rib, c + (axis * (slip * side) + up * (gap * side)) * (r * apart), r, axis, up * side, face, wane, rim);
+        }
+
+        /// <summary>
+        /// One half, on the side of the cut that <paramref name="n"/> points to. What is left of it lies between its rim and an arc from pole to pole that climbs from the cut to the rim, as a moon wanes, so it
+        /// ends as a crescent and a hair.
+        /// </summary>
+        static void MoonCrescent(Ribbon rib, Vector2 o, float r, Vector2 axis, Vector2 n, float face, float wane, Color rim)
+        {
+            float left = 1f - wane, thin = Mathf.Min(1f, left * 7f);
+            if (left <= .012f) return;
+            const int seg = 40;
+            // The rim is what a smaller circle, set away from the light, leaves of this one.
+            Vector2 light = new Vector2(-face, 0f);
+            float lx = Vector2.Dot(light, axis) * .09f * r, ly = Vector2.Dot(light, n) * .09f * r;
+            for (int layer = 0; layer < 5; layer++)
             {
-                Vector2 centre = c + (axis * 0.69f + up * 0.21f) * (radius * e * s);
-                Vector2 edge = axis * radius;
-                for (int layer = lit ? 1 : 0; layer < (lit ? 3 : 1); layer++)
+                rib.Break();
+                float e = layer == 0 ? .02f * thin : 0f;
+                for (int i = 0; i <= seg; i++)
                 {
-                    rib.Break();
-                    for (int i = 0; i <= 38; i++)
+                    float x = -Mathf.Cos(Mathf.PI * i / seg), y = Mathf.Sqrt(Mathf.Max(0f, 1f - x * x));
+                    Vector2 p = o + axis * (x * (r + e));
+                    float low = y * r * wane, high = y * r;
+                    if (layer == 0) rib.Add(p + n * (low - e), p + n * (high + e), SayoInk, SayoInk);
+                    else if (layer == 1) rib.Add(p + n * low, p + n * high, SayoMoonFace, SayoMoonFace);
+                    else if (layer < 4)
                     {
-                        float angle = Mathf.PI * i / 38f, x = Mathf.Cos(angle), y = Mathf.Sin(angle);
-                        Vector2 d = axis * x + up * (s * y), p = centre + d * radius;
-                        float bright = 0.5f - 0.5f * x;
-                        if (layer == 0)
-                            rib.Add(p, centre + edge * x, SayoPalette.Indigo.WithA(0.92f * a), SayoBandBody.WithA(0.72f * a));
-                        else if (layer == 1)
-                            rib.Add(p, p - d * (radius * (0.018f + 0.42f * bright * bright)),
-                                SayoSilverShade.WithA(0.9f * a), SayoEdgeDeep.WithA(0f));
-                        else
-                            rib.Add(p + d * 0.011f, p - d * 0.012f, SayoEdge.WithA(0.62f * a), SayoSilver.WithA(a));
+                        float in2 = r * r * .92f - (x * r + lx) * (x * r + lx), root = Mathf.Sqrt(Mathf.Max(0f, in2));
+                        float from = layer == 2 ? Mathf.Max(low, in2 > 0f ? root - ly : low) : low, to = layer == 2 ? high : Mathf.Min(high, in2 > 0f ? -root - ly : high);
+                        if (to < from) { rib.Break(); continue; }
+                        rib.Add(p + n * from, p + n * to, rim, rim);
                     }
-                    rib.Break();
+                    else rib.Add(p + n * low, p + n * Mathf.Min(high, low + .024f * thin * y), SayoEdgeDeep, SayoEdgeDeep);
                 }
-                if (!lit) continue;
-                // Lines like the horizon in a lacquer screen, blown sideways on release.
-                for (int i = 0; i < 4; i++)
-                {
-                    float h = 0.23f + i * 0.164f, reach = radius * Mathf.Sqrt(1f - h * h);
-                    Vector2 p = centre + up * (s * radius * h) + axis * (e * i * s * 0.17f);
-                    AkariInk.Segment(rib, p - axis * (reach + 0.18f), p + axis * reach * 0.84f,
-                        i % 2 == 0 ? 0.009f : 0.004f, SayoSilverShade.WithA(a * 0.58f), SayoEdge.WithA(0f));
-                }
-                if (split > 0f)
-                {
-                    AkariInk.Segment(rib, centre - edge, centre + edge, 0.012f * a, SayoEdge.WithA(a), SayoSilver.WithA(a));
-                    GlintShape(rib, centre + edge * s, 0.18f * a, face * 10f, SayoSilver.WithA(a), SayoEdge.WithA(0f));
-                }
+                rib.Break();
+            }
+            foreach (var line in SayoMoonLines)
+            {
+                Vector2 a = new Vector2(line.y * face, line.x) * r, b = new Vector2(line.z * face, line.x) * r;
+                float ha = Vector2.Dot(a, n) - r * (wane + .06f), hb = Vector2.Dot(b, n) - r * (wane + .06f);
+                if (ha < 0f && hb < 0f) continue;
+                if (ha < 0f) a = Vector2.Lerp(a, b, ha / (ha - hb));
+                else if (hb < 0f) b = Vector2.Lerp(b, a, hb / (hb - ha));
+                if ((b - a).magnitude > .12f * r) Sliver(rib, o + a, o + b, .016f * r, SayoIndigo, 0f, .6f);
             }
         }
 
-        void SayoMoonrise(Fighter f, bool phase = false)
+        /// <summary>
+        /// The moon of a cut that has landed, behind both fighters. It runs on fight time, so it stands whole for as long as the blow is held, and then falls in two and is gone in
+        /// <paramref name="life"/> seconds.
+        /// </summary>
+        void SayoMoonFalls(string name, Vector2 c, float r, float face, float axisDeg, Color rim, float slip = .34f, float gap = .06f, float life = .2f)
         {
-            MoonPass(f, phase, false);
-            MoonPass(f, phase, true);
+            Dyn(name, MeshKit.Alpha, SayoBehind, life, false, (rib, u) => MoonDisc(rib, c, r, face, u, axisDeg, rim, slip, gap));
         }
 
-        void MoonPass(Fighter f, bool phase, bool lit)
+        /// <summary>
+        /// A blow of hers has hit him at <paramref name="p"/>: the cuts she is known for show their moon, and a low one parts a band of kasumi round his shins. Every other blow has none.
+        /// </summary>
+        void SayoProof(Fighter f, Vector2 p, HitWindow w)
         {
-            int order = f.rig.baseOrder - (lit ? 33 : 34);
-            Material mat = lit ? AddHDR(1.6f) : MeshKit.Alpha;
-            string name = lit ? "SayoSplitMoon" : "SayoMoonShadow";
-            if (phase)
+            if (f == null || f.rig == null || f.move == null) return;
+            float face = f.facing >= 0f ? 1f : -1f, deck = SayoDeck(f);
+            switch (f.move.id)
             {
-                Vector2 at = f.Pos + Vector2.up * 1.48f;
-                Dyn(name, mat, order, 0.93f, false, (rib, u) =>
-                {
-                    float rise = KMath.Apply(Ease.OutCubic, Mathf.Clamp01(u * 3.2f));
-                    SayoMoon(rib, at - Vector2.up * (0.65f * (1f - rise)), 1.15f * rise, 1f, rise,
-                        Mathf.Clamp01((u - 0.36f) / 0.64f), lit);
-                    if (!lit) return;
-                    SweepEdge(rib, at, new Vector2(1.84f, 0.32f), Vector2.up * 0.06f, 0.28f,
-                        (u - 0.32f) * 2.5f, SayoEdgeDeep, SayoSilver);
-                });
-                return;
+                case SayoAbilities.Slow:
+                case SayoAbilities.Answer:
+                case SayoAbilities.SecondAnswer:
+                    SayoMoonFalls("SayoSplitMoon", p + new Vector2(-face * .2f, .3f), .95f, face, face * 9f, SayoSilver);
+                    break;
+                case SayoAbilities.FallingMoon:
+                    // Red, for no guard stopped it. It lies on the deck, cut upright, and its halves fall away to both sides.
+                    SayoMoonFalls("SayoFallingMoon", new Vector2(p.x, deck + .9f), .9f, face, 90f, UnguardableRed, 0f, .5f);
+                    break;
+                case SayoAbilities.MistSweep:
+                    SayoDeckBand(new Vector2(p.x, deck + .16f), face);
+                    break;
+                case SayoAbilities.LateMoon:
+                    if (w.knockdown) SayoGreatMoon(p, face);
+                    break;
             }
-            var m = f.move;
-            if (m == null || m.hits.Count == 0) return;
-            float beat = m.hits[0].from, start = -1f, life = (m.total + 6f) / 60f + 0.4f;
-            float face = f.facing;
-            Vector2 c = default;
-            Track(name, mat, order, life, (rib, u) =>
-            {
-                float now = u * life;
-                if (start < 0f)
-                {
-                    if (f == null || f.rig == null || f.state != FState.Attack || f.move != m) return false;
-                    float t = Mathf.Clamp01(f.MoveTime / Mathf.Max(1f, beat));
-                    float rise = KMath.Apply(Ease.OutCubic, Mathf.Clamp01(t * 1.6f));
-                    c = f.Pos + new Vector2(-face * 0.44f, 1.24f + rise * 0.46f);
-                    if (t < 1f)
-                    {
-                        SayoMoon(rib, c, 0.84f * rise, face, rise * (0.5f + 0.36f * t), 0f, lit);
-                        return true;
-                    }
-                    start = now;
-                }
-                float split = (now - start) / 0.35f;
-                if (split >= 1f) return false;
-                SayoMoon(rib, c, 0.84f, face, 0.86f, split, lit);
-                return true;
-            });
-        }
-
-        void SayoSilverCuts(Fighter f)
-        {
-            string id = f.move.id;
-            bool rising = id == SayoAbilities.Rising, down = id == SayoAbilities.Overhead;
-            bool longCut = id == SayoAbilities.Answer || id == SayoAbilities.Slow;
-            BladeImprints(f, "SayoSilverCut", 0.26f, (rib, p, face, u, index) =>
-            {
-                float tilt = rising ? 0.96f : down ? -0.94f : index == 0 ? 0.32f : -0.48f;
-                Vector2 d = new Vector2(face, tilt).normalized;
-                Vector2 n = new(-d.y * face, d.x * face);
-                float length = longCut ? 1.32f : 0.92f;
-                SweepEdge(rib, p, d * length, n * (tilt > 0f ? -0.28f : 0.28f), 0.21f, u, SayoEdgeDeep, SayoSilver);
-                // The blade leaves lengths of silver suspended, then they shear in opposite directions.
-                for (int i = -2; i <= 2; i++)
-                {
-                    if (i == 0) continue;
-                    float s = Mathf.Sign(i), slide = s * u * u;
-                    Vector2 mid = p + n * (0.064f * i + 0.15f * slide) + d * (0.14f * i + slide * 0.65f);
-                    Streak(rib, mid - d * (s * length * 0.6f), mid + d * (s * length * 0.48f),
-                        0.012f * (1f - u), SayoSilverShade.WithA(0.88f * (1f - u)));
-                }
-            });
         }
     }
 }

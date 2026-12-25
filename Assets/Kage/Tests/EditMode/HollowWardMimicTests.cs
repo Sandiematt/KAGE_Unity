@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Kage.Tests
 {
     /// <summary>
-    /// The two Hollows that first walk Act II's roads (SAN-159): the Hollow Ward (a staff on the spear family, the defensive profile)
-    /// and the Hollow Mimic (the twin family, the ranged profile, kunai). Built like Act I's Hollows: a small character definition
+    /// The two Hollows that first walk Act II's roads (SAN-159): the Hollow Ward (a staff of the spear family, the defensive profile)
+    /// and the Hollow Mimic (crescents of the twin family, the ranged profile, kunai). Each has moves of its own since SAN-214. Built like Act I's Hollows: a small character definition
     /// with converted JS stats in the shared Hollow look, registered by id so a stretch wave can spawn them. How they fight is in
     /// HollowWardMimicFightTests.
     /// </summary>
@@ -32,7 +32,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheWardFightsWithTheStaffOnTheSpearSetAndTheDefensiveProfile()
+        public void TheWardFightsWithAStaffOfTheSpearFamilyAndTheDefensiveProfile()
         {
             var d = CharacterCatalog.Get("hollow_ward");
             Assert.AreEqual("temple_staff", d.weaponId);
@@ -61,7 +61,7 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void TheMimicFightsWithTheTwinSetKunaiAndTheRangedProfile()
+        public void TheMimicFightsWithCrescentsOfTheTwinFamilyKunaiAndTheRangedProfile()
         {
             var d = CharacterCatalog.Get("hollow_mimic");
             Assert.AreEqual("hollow_crescents", d.weaponId);

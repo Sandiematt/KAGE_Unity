@@ -73,7 +73,7 @@ namespace Kage.Tests
             var boss = BossCatalog.Get(d.bossId);
 
             CollectionAssert.Contains(boss.phases[0].abilities, SayoAbilities.MistSweep);
-            CollectionAssert.Contains(boss.phases[1].abilities, SayoAbilities.MistSweep);
+            CollectionAssert.DoesNotContain(boss.phases[1].abilities, SayoAbilities.MistSweep, "Second Hand has a low blow of its own (SAN-214)");
             CollectionAssert.DoesNotContain(boss.phases[0].abilities, SayoAbilities.QuietPierce);
             CollectionAssert.Contains(boss.phases[1].abilities, SayoAbilities.QuietPierce);
 
@@ -111,10 +111,14 @@ namespace Kage.Tests
         [Test]
         public void Quiet_Pierce_closes_mid_range_and_deals_heavy_guard_pressure()
         {
-            Duel(new ScriptedInput().Add(90, buttons: "G"), new ScriptedInput(), separation: 2.2f);
+            Duel(new ScriptedInput().Add(400, buttons: "G"), new ScriptedInput(), separation: 2.2f);
             _sayo.health = _sayo.maxHealth * 0.45f;
             _sayo.Phases.Tick();
             Assert.AreEqual(1, _sayo.Phases.Index);
+            // the draw that opens Second Hand comes first (PhaseDef.enterMove, SAN-214)
+            Run(200, () => _sayo.move == SayoAbilities.SecondHandMove);
+            Run(200, () => !_sayo.Busy);
+            Assert.IsFalse(_sayo.Busy);
 
             ((ScriptedInput)_sayo.input).Add(1, ability: AIInputSource.SlotOf(_sayo, SayoAbilities.QuietPierce));
             Run(70);
@@ -153,22 +157,29 @@ namespace Kage.Tests
             Duel(new ScriptedInput(), ai, separation: 2.2f);
             _sayo.health = _sayo.maxHealth * 0.45f;
             _sayo.Phases.Tick();
-            Run(200, () => Started(SayoAbilities.QuietPierce));
+            // the draw that opens Second Hand comes first, and the pierce is one of several things she may do from there (SAN-214)
+            Run(480, () => Started(SayoAbilities.QuietPierce));
             Assert.IsTrue(Started(SayoAbilities.QuietPierce), "Sayo uses Quiet Pierce in Phase 2");
 
-            // Counter Stance against a mashing Kage in Phase 2
-            ai = new AIInputSource { level = 0.8f };
-            var masher = new ScriptedInput();
-            for (int i = 0; i < 12; i++) masher.Add(4, buttons: "P").Add(8);
-            Duel(masher, ai, separation: 1.5f, seed: 1642);
-            _sayo.health = _sayo.maxHealth * 0.45f;
-            _sayo.Phases.Tick();
-            ai.passive = true;
-            Run(60, () => ai.Reader.Mash >= 3);
-            Assert.GreaterOrEqual(ai.Reader.Mash, 3, "reader observed Kage's flurry");
-            ai.passive = false;
-            Run(120, () => Started(SayoAbilities.Counter));
-            Assert.IsTrue(Started(SayoAbilities.Counter), "Sayo enters Counter Stance against a flurry in Phase 2");
+            // Counter Stance against a mashing Kage in Phase 2. It takes four attacks, and she rolls for it on every free frame at one in twenty: a flurry finds the scabbard held
+            // out about every other time. The first of a few long flurries in which it does.
+            bool held = false;
+            for (int seed = 1642; seed < 1650 && !held; seed++)
+            {
+                ai = new AIInputSource { level = 0.8f };
+                var masher = new ScriptedInput();
+                for (int i = 0; i < 60; i++) masher.Add(4, buttons: "P").Add(8);
+                Duel(masher, ai, separation: 1.5f, seed: seed);
+                _sayo.health = _sayo.maxHealth * 0.45f;
+                _sayo.Phases.Tick();
+                ai.passive = true;
+                Run(90, () => ai.Reader.Mash >= 4);
+                Assert.GreaterOrEqual(ai.Reader.Mash, 4, "reader observed Kage's flurry");
+                ai.passive = false;
+                Run(600, () => Started(SayoAbilities.Counter));
+                held = Started(SayoAbilities.Counter);
+            }
+            Assert.IsTrue(held, "Sayo enters Counter Stance against a flurry in Phase 2");
         }
     }
 }

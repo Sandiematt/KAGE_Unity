@@ -302,3 +302,7 @@ Kasane guards the last playable street in the City of Echoes (`act2.sub4`). His 
 **Ledger Chain** spins overhead for 30 authored frames. The weight uses the chain family's melee hit geometry, so a guard press can parry it at range. A hit starts a separate move with a floor pull followed by a critical sickle window. `MoveDef.contactRequiresHit` gates this use of `onContact`. Holding guard takes 1.9 times the usual posture for the damage dealt and 25 frames of blockstun under the shipped guard tuning. A parry uses the weight's `HitWindow.parriedStun` of 44 frames before resistance and opens the ordinary counter window. Kasane's flick has a shorter tell and an ordinary reap. His Ledger Fang and phase-two Ledger Step use the reduced Akari data. The eye flashes use the existing eye cue with its sound muted.
 
 `KasaneFightTests` drives the cast, guard, riposte and throw through the deterministic fight loop. `KasaneReviewRender` captures the stance, overhead wind-up and extended weight for visual review.
+
+## Addendum, 2026-12-25 (SAN-214): Act II's sub-bosses
+
+The kits of Tsugumi, Sayo, Utsushi and Kasane described above are history. Their moves and phases are in the move sheets ([Tsugumi](../act2-sprite-moves/tsugumi.md), [Sayo](../act2-sprite-moves/sayo.md), [Utsushi](../act2-sprite-moves/utsushi.md), [Kasane](../act2-sprite-moves/kasane.md)), and how they choose them is in the [addendum to ADR-0012](0012-foe-style-layer-and-act-two-reader.md#addendum-2026-12-25-the-styles-after-the-sprite-run). The shape of the phase data did not change.

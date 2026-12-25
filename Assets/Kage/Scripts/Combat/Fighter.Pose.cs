@@ -323,16 +323,32 @@ namespace Kage
             }
         }
 
+        Pose _firstStance, _secondStance;
+
+        /// <summary>
+        /// How Act II's four sub-bosses stand between their moves, null for anybody else. Each keeps two stances with its moves: the second from the moment its phase has
+        /// brought it there (<see cref="PhaseController.InStance"/>), so that the hidden skeleton stands as the drawing does.
+        /// </summary>
+        Pose ActTwoStance()
+        {
+            bool second = Phases is { InStance: true } && !string.IsNullOrEmpty(Phases.Current.stance);
+            switch (CharacterId)
+            {
+                case Tsugumi.Id: return second ? _secondStance ??= TsugumiMoves.Sender() : _firstStance ??= TsugumiMoves.Ready();
+                case Sayo.Id: return second ? _secondStance ??= SayoMoves.Second() : _firstStance ??= SayoMoves.Quiet();
+                case Utsushi.Id: return second ? _secondStance ??= UtsushiMoves.Worn() : _firstStance ??= UtsushiMoves.Face();
+                case Kasane.Id: return second ? _secondStance ??= KasaneMoves.Balance() : _firstStance ??= KasaneMoves.Ledger();
+                default: return null;
+            }
+        }
+
         // Keep the ankles pinned by the same IK as the walk cycle. The blade and both wrists
         // resolve from the new guard before we blend out into an attack.
         bool SubBossStance(Pose p)
         {
+            if (ActTwoStance() is { } own) { p.CopyFrom(own); return true; }
             switch (CharacterId)
             {
-                case Sayo.Id:
-                    p.Hip(-0.04f, -0.13f, 2f).Chest(-4f).Head(3f).Feet(0.28f, -0.28f)
-                        .HandF(0.24f, 0.79f).Blade(-148f);
-                    break;
                 case Kuroe.Id:
                     p.Hip(0.04f,-0.11f,-5f).Chest(-17f).Head(13f).Feet(0.34f,-0.32f)
                         .HandF(0.30f,0.86f).Blade(24f);
@@ -345,16 +361,9 @@ namespace Kage
                     p.Hip(0.045f,-0.08f,-4f).Chest(-14f).Head(12f).Feet(0.30f,-0.30f)
                         .HandF(0.34f,0.99f).Blade(8f).BladeN(48f);
                     break;
-                case Kasane.Id:
-                    p.Hip(-0.04f, -0.11f, 4f).Chest(6f).Head(-4f).Feet(0.33f, -0.32f)
-                        .HandN(0.12f, 1.14f).HandF(0.28f, 0.9f).Blade(46f);
-                    break;
                 case Shiden.Id:
                     p.Hip(0,-0.11f,1f).Chest(-3f).Head(2f).Feet(0.27f,-0.28f)
                         .HandF(0.23f,1.06f).Blade(40f);
-                    break;
-                case Tsugumi.Id:
-                    TsugumiAbilities.Stance(p);
                     break;
                 default: return false;
             }
@@ -511,6 +520,7 @@ namespace Kage
             if (Sprites != null)
             {
                 _trailBlade.Tick(blade, Sprites.Weapon(0f), Sprites.Weapon(1f));
+                if (SpriteRoster.IsActTwos(CharacterId) && Sprites.OffWeapon(0f, out var offHilt) && Sprites.OffWeapon(1f, out var offTip)) _trailBladeN.Tick(bladeN, offHilt, offTip);
                 return;
             }
             bool powered = false;

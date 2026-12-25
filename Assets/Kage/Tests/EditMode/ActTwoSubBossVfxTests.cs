@@ -73,7 +73,11 @@ namespace Kage.Tests
             Assert.IsNotNull(aura, "Utsushi has SubBossAura");
             Assert.AreEqual(SubBossAura.Kind.Utsushi, aura.BossKind);
             Assert.AreEqual(0, aura.Level, "phase 1 starts at level 0");
+            var cut = boss.moves.Select(Btn.S, 0, 0, false, boss);
             boss.health = boss.maxHealth * 0.49f;
+            boss.Phases.Tick();
+            Assert.IsFalse(boss.Phases.InStance);
+            Assert.AreSame(cut, boss.moves.Select(Btn.S, 0, 0, false, boss), "it keeps the first phase's buttons until its head begins to turn");
             for (int i = 0; i < 60; i++) loop.StepHeadless();
             Assert.AreEqual(1, boss.Phases.Index, "Utsushi entered phase 2");
             Assert.AreEqual("Borrowed Blade", boss.Phases.Current.name);
@@ -90,10 +94,10 @@ namespace Kage.Tests
             // the light of each set sits on the hue its costume glows in (FighterColors.main); Kasane's weight on the rose-gold of his crown and trim
             foreach (var (id, colours) in new (string, Color[])[]
             {
-                (Tsugumi.Id, new[] { Vfx.TsugumiGlint, Vfx.TsugumiGlintDeep }),
+                (Tsugumi.Id, new[] { Vfx.TsugumiGlint, Vfx.TsugumiGlintDeep, Vfx.TsugumiDeep }),
                 (Sayo.Id, new[] { Vfx.SayoEdge, Vfx.SayoEdgeDeep }),
-                (Utsushi.Id, new[] { Vfx.UtsushiEcho }),
-                (Kasane.Id, new[] { Vfx.KasaneSickle, Vfx.KasaneLedgerRed, Vfx.KasaneLedgerEdge }),
+                (Utsushi.Id, new[] { Vfx.UtsushiEcho, Vfx.UtsushiEchoDeep }),
+                (Kasane.Id, new[] { Vfx.KasaneSickle, Vfx.KasaneSickleDeep, Vfx.KasaneLedgerRed, Vfx.KasaneLedgerEdge }),
             })
             {
                 Color own = CharacterCatalog.Get(id).colors.main;
@@ -123,7 +127,11 @@ namespace Kage.Tests
             Assert.AreEqual(0, aura.Level, "phase 1 starts at level 0");
 
             float wind0 = boss.rig.wind.steady.magnitude;
+            var cut = boss.moves.Select(Btn.S, 0, 0, false, boss);
             boss.health = boss.maxHealth * 0.49f;
+            boss.Phases.Tick();
+            Assert.IsFalse(boss.Phases.InStance);
+            Assert.AreSame(cut, boss.moves.Select(Btn.S, 0, 0, false, boss), id + " keeps the first phase's buttons until the change begins");
             for (int i = 0; i < 60; i++) loop.StepHeadless();
 
             Assert.AreEqual(1, boss.Phases.Index, id + " entered phase 2");
@@ -182,9 +190,11 @@ namespace Kage.Tests
         }
 
         // ============================================================== the motifs (docs/act2-subbosses-vfx.md): one each, under Akari
+        // The owner's rule of 2026-12-25: the scenes stay as they are. What warns is small, and a piece as large as scenery comes only with a blow that has
+        // landed. A test about such a piece runs with contacts and asks that nothing of it is there before.
 
         // the budget of one sub-boss motif at its busiest frame, cues and contacts together, with the signature pass's set pieces (Akari's cues run to
-        // 60 particles each; the shards, coins, bands and masks are ribbons, not particles)
+        // 60 particles each; the shards, coins, moons and masks are ribbons, not particles). A piece in two layers, flat and lit, counts as two.
         const int MaxLiveEffects = 18, MaxParticles = 40;
 
         static void AssertRestrained(ActTwoMotifRun run, string what)
@@ -202,86 +212,114 @@ namespace Kage.Tests
         {
             using var run = new ActTwoMotifRun(Tsugumi.Id, 4.5f);
             var fan = AbilityCatalog.Get(TsugumiAbilities.FanId).move;
-            var releases = new List<int> { fan.projectileFrame };
-            releases.AddRange(fan.extraThrows.Select(t => t.frame));
-            Assert.AreEqual(3, releases.Count, "high, mid and low");
+            Assert.AreEqual(2, fan.extraThrows.Count, "high, mid and low");
 
             run.boss.QueueForcedMove(fan);
-            var glintY = new float[3];
+            // where each glint was seen last: on the frame before its knife leaves
+            var glintY = new[] { float.NaN, float.NaN, float.NaN };
             var onFloor = new HashSet<object>();
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
-                if (run.boss.move == fan)
-                    for (int k = 0; k < 3; k++)
-                        if (run.boss.moveFrame == releases[k] - 1)
-                        {
-                            var g = run.Drawn("TsugumiFanGlint");
-                            Assert.AreEqual(1, g.Count, $"the glint is lit the frame before release {k}");
-                            glintY[k] = g[0].center.y;
-                            Vector2 hand = run.boss.rig.World(B.HandN, run.boss.NearBladeBaseLocal);
-                            Assert.Less(Vector2.Distance(g[0].center, hand), 0.05f, $"glint {k} is on the throwing hand");
-                        }
+                int thrown = run.played.Count(p => p.cue == TsugumiAbilities.FanCastCue);
+                var g = run.Drawn("TsugumiFanGlint");
+                Assert.LessOrEqual(g.Count, 1, "one glint at a time");
+                if (g.Count == 1)
+                {
+                    Assert.Less(thrown, 3, "none is left once the last knife has gone");
+                    glintY[thrown] = g[0].center.y;
+                    Vector2 hand = run.boss.rig.World(B.HandN, Vector2.zero);
+                    Assert.Less(Vector2.Distance(g[0].center, hand), 0.05f, $"glint {thrown} is on the throwing hand");
+                }
                 foreach (var (fx, b) in run.DrawnEach("TsugumiKunaiTrail"))
                     if (b.min.y < 0.1f) onFloor.Add(fx);
                 if (i > 5 && !run.boss.IsAttacking && run.context.Projectiles.Count == 0) break;
             }
+            for (int k = 0; k < 3; k++) Assert.IsFalse(float.IsNaN(glintY[k]), $"a glint is lit before release {k}");
             Assert.Greater(glintY[0], glintY[1], "the high glint sits above the mid one");
             Assert.Greater(glintY[1], glintY[2], "the mid glint sits above the low one");
             Assert.AreEqual(3, run.played.Count(p => p.cue == TsugumiAbilities.FanCastCue), "three kunai thrown");
+            Assert.AreEqual(1, run.Count("TsugumiFanCards"), "one hand of cards counts the knives that are left");
             Assert.AreEqual(3, run.Count("TsugumiKunaiTrail"), "one trail per kunai");
             Assert.AreEqual(1, onFloor.Count, "the low kunai, and only the low kunai, marks the floor under it");
             AssertRestrained(run, "Courier's Fan");
         }
 
         [Test]
-        public void Slow_Hand_holds_a_thin_line_traces_one_arc_and_the_overhead_warns_on_the_raised_hands()
+        public void Slow_Hand_keeps_still_counts_from_the_click_to_the_cut_and_the_overhead_warns_on_the_raised_blade()
         {
-            using var run = new ActTwoMotifRun(Sayo.Id, 1.0f);
+            using var run = new ActTwoMotifRun(Sayo.Id, 1.0f, contacts: true);
             var slow = AbilityCatalog.Get(SayoAbilities.Slow).move;
-            int beat = slow.hits[0].from;
+            int beat = slow.hits[0].from, click = beat - SayoMoves.Count;
             run.boss.QueueForcedMove(slow);
-            float holdLen = 0f, arcSpan = 0f, lateLen = 0f;
-            bool overhead = false, warnedHigh = false, warnedLate = false, lineEarly = false;
+            float hold = -1f, open = 0f, shut = float.MaxValue, lateLen = 0f, moon = 0f;
+            int cutAt = -1, cutsOfSlow = -1, moonFrames = 0, lineFrames = 0;
+            bool countEarly = false, countLeft = false, overhead = false, warnedHigh = false, warnedLate = false, lineEarly = false, moonEarly = false;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
                 var m = run.boss.move;
-                foreach (var b in run.Drawn("SayoLateLine")) lateLen = Mathf.Max(lateLen, b.size.magnitude);
-                if (m == slow && run.boss.moveFrame < beat + 3 && run.Drawn("SayoLateLine").Count > 0) lineEarly = true;
-                if (m == slow && run.boss.moveFrame == 20)
+                int f = run.boss.moveFrame;
+                if (m == slow)
                 {
-                    var hold = run.Drawn("BladeHoldArc");
-                    Assert.AreEqual(1, hold.Count, "the line is held mid-windup");
-                    holdLen = hold[0].size.magnitude;
+                    if (f >= beat && cutAt < 0) cutAt = i;
+                    if (f >= 14 && f < click)
+                    {
+                        var still = run.Drawn("SayoHush");
+                        Assert.AreEqual(1, still.Count, "lines hang still while she waits");
+                        Assert.Less(Vector2.Distance(still[0].center, run.boss.rig.World(B.HandF, Vector2.zero)), 0.25f, "round her hand");
+                        hold = still[0].size.magnitude;
+                    }
+                    var count = run.Drawn("SayoCount");
+                    if (f < click && count.Count > 0) countEarly = true;
+                    if (f >= beat && count.Count > 0) countLeft = true;
+                    if (f >= click + 4 && f <= click + 7) foreach (var b in count) open = Mathf.Max(open, b.size.y);
+                    if (f >= beat - 5 && f < beat) foreach (var b in count) shut = Mathf.Min(shut, b.size.y);
                 }
-                // the cut: the overhead takes the move on the contact frame, and the arc carries on fading through its first frames
-                if ((m == slow && run.boss.moveFrame >= beat) || (m != null && m.id == SayoAbilities.Overhead && run.boss.moveFrame <= 3))
-                    foreach (var b in run.Drawn("BladeHoldArc")) arcSpan = Mathf.Max(arcSpan, b.size.magnitude);
+                var line = run.Drawn("SayoLateLine");
+                foreach (var b in line) lateLen = Mathf.Max(lateLen, b.size.magnitude);
+                if (line.Count > 0) lineFrames++;
+                if (line.Count > 0 && cutAt < 0) lineEarly = true;
+                foreach (var b in run.Drawn("SayoSplitMoon"))
+                {
+                    if (run.landed == 0) moonEarly = true;
+                    moonFrames++;
+                    moon = Mathf.Max(moon, b.size.x);
+                }
                 if (m != null && m.id == SayoAbilities.Overhead)
                 {
+                    if (!overhead) cutsOfSlow = run.Count("SayoCut");
                     overhead = true;
                     var warn = run.Drawn("SayoOverheadWarning");
-                    int f = run.boss.moveFrame, off = m.hits[0].from - 4;
-                    if (f == 10)
+                    if (f >= 10 && f < m.hits[0].from - 4)
                     {
-                        Assert.AreEqual(1, warn.Count, "the raised hands carry the warning");
-                        Vector2 hands = Vector2.Lerp(run.boss.rig.World(B.HandF, run.boss.rig.def.fistLocal), run.boss.rig.World(B.HandN, run.boss.rig.def.fistLocal), 0.5f);
-                        Assert.Less(Vector2.Distance(warn[0].center, hands), 0.12f, "on the hands");
+                        Assert.AreEqual(1, warn.Count, "the raised blade carries the warning");
+                        Vector2 blade = run.boss.rig.World(B.Sword, Vector2.Lerp(run.boss.BladeBaseLocal, run.boss.BladeTipLocal, 0.55f));
+                        Assert.Less(Vector2.Distance(warn[0].center, blade), 0.15f, "on the steel");
                         warnedHigh = warn[0].center.y > run.boss.rig.World(B.Chest, Vector2.zero).y;
                     }
-                    if (f >= off + 2 && warn.Count > 0) warnedLate = true;
+                    if (f >= m.hits[0].from && warn.Count > 0) warnedLate = true;
                 }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            Assert.Greater(holdLen, 0.2f, "a line along the kodachi");
-            Assert.Greater(arcSpan, holdLen * 0.8f, "the cut leaves an arc");
+            Assert.Greater(hold, 0f, "she waits before the click");
+            Assert.Less(hold, 1f, "small, and close to her");
+            Assert.IsFalse(countEarly, "nothing counts before the click");
+            Assert.Greater(open, 0f, "the count opens on the click");
+            Assert.Less(shut, open * 0.7f, "and closes towards the cut");
+            Assert.IsFalse(countLeft, "it is gone as the cut lands");
+            Assert.AreEqual(1, cutsOfSlow, "one painted cut for the swing");
             Assert.IsTrue(overhead, "Slow Hand's contact brought the overhead");
-            Assert.IsTrue(warnedHigh, "the warning is up on the raised hands");
-            Assert.IsFalse(warnedLate, "the warning is out before the blade comes down");
-            Assert.IsFalse(lineEarly, "the late line comes after the cut");
+            Assert.IsTrue(warnedHigh, "the warning is up on the raised blade");
+            Assert.IsFalse(warnedLate, "the warning is out as the blade comes down");
+            Assert.IsFalse(lineEarly, "the late line comes behind the cut, never ahead of it");
+            Assert.LessOrEqual(lineFrames, 11, "and is gone within ten frames");
             Assert.Greater(lateLen, 2f, "one long hairline along the cut");
-            Assert.AreEqual(1, run.Count("SayoStrobe"), "the swing is stamped as a strobe");
+            Assert.AreEqual(1, run.Count("SayoLateLine"), "one, and the overhead has none");
+            Assert.IsFalse(moonEarly, "the scene stays as it is until the cut has landed");
+            Assert.AreEqual(1, run.Count("SayoSplitMoon"), "then its moon stands behind them");
+            Assert.Greater(moon, 1.5f, "a moon, not a spark");
+            Assert.LessOrEqual(moonFrames, 15, "gone in a fifth of a second");
             AssertRestrained(run, "Slow Hand");
         }
 
@@ -294,7 +332,7 @@ namespace Kage.Tests
             int release = cast.hits[0].from;
             run.boss.QueueForcedMove(cast);
             float windupSpan = -1f;
-            bool caught = false, accentAfterCatch = false, sickle = false;
+            bool caught = false, accentAfterCatch = false, sickleWaits = false, sickle = false;
             int stampAt = -1;
             for (int i = 0; i < 220; i++)
             {
@@ -303,37 +341,46 @@ namespace Kage.Tests
                 if (m == cast && windupSpan < 0f && run.boss.moveFrame >= release - 5 && run.boss.moveFrame < release - 3)
                 {
                     var accent = run.Drawn("KasaneWeightAccent");
-                    Assert.AreEqual(1, accent.Count, "the weight is lit through the windup");
-                    windupSpan = Mathf.Max(accent[0].size.x, accent[0].size.y);
+                    Assert.AreEqual(1, accent.Count, "the weight draws its wheel through the windup");
+                    var b = accent[0];
+                    windupSpan = Mathf.Max(b.size.x, b.size.y);
                     Assert.IsTrue(run.boss.TryChainWhipWorld(0f, out _, out var weight, out _, out _));
-                    Assert.IsTrue(accent[0].Contains(new Vector3(weight.x, weight.y, accent[0].center.z)), "the accent rides the weight");
+                    b.Expand(0.1f);
+                    Assert.IsTrue(b.Contains(new Vector3(weight.x, weight.y, b.center.z)), "the wheel ends at the weight");
                 }
                 if (m != null && m == cast.onContact)
                 {
+                    int f = run.boss.moveFrame, cut = m.hits[0].from;
                     caught = true;
                     if (run.Drawn("KasaneWeightAccent").Count > 0) accentAfterCatch = true;
                     var stamp = run.Drawn("KasaneStampInk");
                     if (stamp.Count > 0 && stampAt < 0)
                     {
-                        stampAt = run.boss.moveFrame;
+                        stampAt = f;
                         Vector2 chest = run.kage.rig.World(B.Chest, Vector2.zero);
                         Assert.Less(Vector2.Distance(stamp[0].center, chest), 0.15f, "the stamp is on the caught fighter");
                         Assert.Less(Mathf.Max(stamp[0].size.x, stamp[0].size.y), 0.5f, "a small stamp");
                     }
-                    if (run.boss.moveFrame == m.hits[0].from && run.Drawn("BladeHoldArc").Count > 0) sickle = true;
-                    if (run.boss.moveFrame >= 6 && run.boss.moveFrame < m.hits[0].from - 3)
-                        foreach (var b in run.Drawn("BladeHoldArc"))
-                            Assert.Less(b.size.magnitude, 1f, "the held line lies on the sickle, not along the chain it is reeling in");
-                    if (run.boss.moveFrame >= m.hits[0].from - 2) Assert.AreEqual(0, run.Drawn("KasaneStampInk").Count, "the stamp is gone before the reap");
+                    var teeth = run.Drawn("KasaneGoldenReap");
+                    if (f < cut) Assert.IsEmpty(teeth, "nothing breaks off the hook before the reap");
+                    else if (teeth.Count > 0) sickle = true;
+                    foreach (var b in run.Drawn("KasaneSickleGlint"))
+                    {
+                        Assert.Less(b.size.magnitude, 1.2f, "a light on the sickle, not along the chain it is reeling in");
+                        Assert.Less(Vector2.Distance(b.center, run.boss.rig.World(B.Sword, run.boss.BladeTipLocal - run.boss.BladeDirLocal * run.boss.BladeExtension)), 0.15f, "on its point");
+                        sickleWaits = true;
+                    }
+                    if (f >= cut - 2) Assert.AreEqual(0, run.Drawn("KasaneStampInk").Count, "the stamp is gone before the reap");
                 }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            if (castId == KasaneAbilities.Chain) Assert.Greater(windupSpan, 0.7f, "the full cast's turn traces a circle");
-            else Assert.Less(windupSpan, 0.35f, "the flick shows only a point on the weight");
+            if (castId == KasaneAbilities.Chain) Assert.Greater(windupSpan, 1.1f, "the full cast's turn traces a circle, and pulls");
+            else Assert.Less(windupSpan, 1.1f, "the flick shows half a turn, and nothing round it");
             Assert.IsTrue(caught, "the cast caught Kage and the reap followed");
             Assert.AreEqual(1, run.played.Count(p => p.cue.EndsWith(".catch")), "one catch");
             Assert.AreEqual(1, run.Count("KasaneStampInk"), "one stamp");
             Assert.IsFalse(accentAfterCatch, "the weight's accent stops at the catch");
+            Assert.IsTrue(sickleWaits, "the sickle catches the light before it reaps");
             Assert.IsTrue(sickle, "the sickle carries the reap");
             AssertRestrained(run, castId);
         }
@@ -359,68 +406,88 @@ namespace Kage.Tests
             return Particles(run, "Dust").Any(q => Mathf.Abs(q.x - feet.x) < near && q.y - feet.y < 0.6f);
         }
 
+        /// <summary>True when a bank of drawn smoke (one effect, no particles) lies on the deck at the boss's feet, no higher than a shin.</summary>
+        static bool BankAtFeet(ActTwoMotifRun run, string effect)
+        {
+            Vector2 feet = new(run.boss.Pos.x, run.boss.rig.groundY);
+            return run.Drawn(effect).Any(b => b.min.x - 0.4f < feet.x && b.max.x + 0.4f > feet.x && Mathf.Abs(b.min.y - feet.y) < 0.1f && b.size.y < 0.4f);
+        }
+
         [Test]
-        public void Courier_Step_curls_smoke_where_she_leaves_and_where_she_stops_and_cuts_one_short_arc()
+        public void Courier_Step_rolls_smoke_where_she_leaves_and_where_she_stops_and_cuts_once_with_each_knife()
         {
             using var run = new ActTwoMotifRun(Tsugumi.Id, 2.2f);
             var step = AbilityCatalog.Get(TsugumiAbilities.StepId).move;
+            int off = step.motions[0].from;
             run.boss.QueueForcedMove(step);
-            float leaveX = float.NaN, stopX = float.NaN, arcSpan = 0f;
-            bool smokeLeaving = false, smokeStopping = false, paneAtLeave = false;
+            float leaveX = float.NaN, stopX = float.NaN, cutSpan = 0f;
+            bool smokeLeaving = false, smokeStopping = false, paneBeforeHer = false;
             for (int i = 0; i < 200; i++)
             {
                 int tells = run.played.Count(c => c.cue == TsugumiAbilities.StepTellCue), stops = run.played.Count(c => c.cue == TsugumiAbilities.StepArriveCue);
                 run.Step();
-                if (run.played.Count(c => c.cue == TsugumiAbilities.StepTellCue) > tells) { leaveX = run.boss.Pos.x; smokeLeaving = SmokeAtFeet(run); }
-                if (!float.IsNaN(leaveX) && run.boss.move == step && Mathf.Abs(run.boss.Pos.x - leaveX) < 0.05f)
-                    foreach (var b in run.Drawn("TsugumiGlassPane")) paneAtLeave |= b.min.x < leaveX && b.max.x > leaveX && b.size.y > 1f;
-                if (run.played.Count(c => c.cue == TsugumiAbilities.StepArriveCue) > stops) { stopX = run.boss.Pos.x; smokeStopping = SmokeAtFeet(run); }
-                foreach (var b in run.Drawn("BladeArc")) arcSpan = Mathf.Max(arcSpan, Mathf.Max(b.size.x, b.size.y));
+                if (run.played.Count(c => c.cue == TsugumiAbilities.StepTellCue) > tells) { leaveX = run.boss.Pos.x; smokeLeaving = BankAtFeet(run, "TsugumiWineSmoke"); }
+                // whole from the seventh frame after the tell until she sets off
+                if (!float.IsNaN(leaveX) && run.boss.move == step && run.boss.moveFrame >= off - 12 && run.boss.MoveTime < off)
+                    foreach (var b in run.Drawn("TsugumiGlassPane"))
+                    {
+                        Assert.Less(b.size.y, 1f, "the pane is the size of a letter: nothing as large as scenery stands there while she prepares");
+                        float ahead = (b.center.x - run.boss.rig.World(B.Chest, Vector2.zero).x) * run.boss.facing;
+                        paneBeforeHer |= Mathf.Abs(ahead - 0.5f) < 0.15f;
+                    }
+                if (run.played.Count(c => c.cue == TsugumiAbilities.StepArriveCue) > stops) { stopX = run.boss.Pos.x; smokeStopping = BankAtFeet(run, "TsugumiWineSmoke"); }
+                foreach (var b in run.Drawn("TsugumiPrismCut")) cutSpan = Mathf.Max(cutSpan, Mathf.Max(b.size.x, b.size.y));
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
             Assert.IsFalse(float.IsNaN(leaveX), "the tell played");
             Assert.IsFalse(float.IsNaN(stopX), "she reached the end of the step");
             Assert.Greater(Mathf.Abs(stopX - leaveX), 1.5f, "she stops well away from where she left");
-            Assert.IsTrue(smokeLeaving, "smoke curls at her feet on the tell");
-            Assert.IsTrue(smokeStopping, "a second curl where she stops");
-            Assert.AreEqual(1, run.Count("BladeArc"), "one arc for the step's one blow");
-            Assert.AreEqual(2, run.Count("TsugumiGlassPane"), "a glass pane where she leaves and one where she stops");
-            Assert.IsTrue(paneAtLeave, "the first pane stands where she left");
-            Assert.Greater(arcSpan, 0.15f, "the knife leaves an arc");
-            Assert.Less(arcSpan, 1.4f, "an arc, not a smear along the 17 m/s step");
+            Assert.IsTrue(smokeLeaving, "smoke rolls from her feet on the tell");
+            Assert.IsTrue(smokeStopping, "a second bank where she stops");
+            Assert.AreEqual(2, run.Count("TsugumiPrismCut"), "one break in the air for each knife of the step's one blow");
+            Assert.AreEqual(1, run.Count("TsugumiGlassPane"), "a glass pane where she leaves, and none where she stops");
+            Assert.IsTrue(paneBeforeHer, "it stands before her breast until she goes through it");
+            Assert.Greater(cutSpan, 0.15f, "the knives leave their mark");
+            Assert.Less(cutSpan, 1.4f, "a mark, not a smear along the 17 m/s step");
             AssertRestrained(run, "Courier Step");
         }
 
         [Test]
-        public void Half_Fang_glints_on_the_low_blade_before_the_first_cut_and_each_cut_leaves_an_arc()
+        public void Half_Fang_clicks_a_count_before_the_first_cut_and_each_cut_is_painted_once()
         {
-            using var run = new ActTwoMotifRun(Sayo.Id, 1.3f);
+            using var run = new ActTwoMotifRun(Sayo.Id, 1.3f, contacts: true);
             var fang = AbilityCatalog.Get(SayoAbilities.Fang).move;
-            int first = fang.hits[0].from;
+            int first = fang.hits[0].from, second = fang.hits[1].from, click = first - SayoMoves.Count;
             run.boss.QueueForcedMove(fang);
-            bool glinted = false, glintAtCut = false;
+            bool lit = false, litAtCut = false, countLeft = false, cutEarly = false;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
                 if (run.boss.move == fang)
                 {
                     int f = run.boss.moveFrame;
-                    var g = run.Drawn("SayoFangGlint");
-                    if (!glinted && f >= first - 5 && f <= first - 3)
+                    var g = run.Drawn("SayoClick");
+                    if (!lit && f >= click + 2 && f <= click + 6)
                     {
-                        Assert.AreEqual(1, g.Count, "the blade glints before the first cut");
-                        Vector2 tip = run.boss.rig.World(B.Sword, run.boss.BladeTipLocal);
-                        Assert.Less(Vector2.Distance(g[0].center, tip), 0.2f, "on the kodachi");
-                        glinted = true;
+                        Assert.AreEqual(1, g.Count, "the guard of the blade lights on the click");
+                        Vector2 guard = run.boss.rig.World(B.Sword, Vector2.Lerp(run.boss.BladeBaseLocal, run.boss.BladeTipLocal, 0.12f));
+                        Assert.Less(Vector2.Distance(g[0].center, guard), 0.25f, "on the kodachi, by the guard");
+                        lit = true;
                     }
-                    if (f >= first && g.Count > 0) glintAtCut = true;
+                    if (f >= first && g.Count > 0) litAtCut = true;
+                    if (f < first && run.Count("SayoCut") > 0) cutEarly = true;
+                    // a count is over on the frame its cut lands: the first one's, and after the dip the second one's
+                    foreach (int cut in new[] { first, second })
+                        if (f >= cut && f <= cut + 3 && run.Drawn("SayoCount").Count > 0) countLeft = true;
                 }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            Assert.IsTrue(glinted, "Half Fang glinted");
-            Assert.IsFalse(glintAtCut, "the glint is out before the cut");
-            Assert.AreEqual(2, run.Count("BladeArc"), "one arc for each of the two cuts");
-            Assert.AreEqual(2, run.Count("SayoStrobe"), "each cut is stamped as a strobe of still lines");
+            Assert.IsTrue(lit, "Half Fang clicked");
+            Assert.IsFalse(litAtCut, "the light is out before the cut");
+            Assert.AreEqual(2, run.Count("SayoCount"), "one count from the click to the first cut, one from the dip to the second");
+            Assert.IsFalse(countLeft, "each count is gone as its cut lands");
+            Assert.IsFalse(cutEarly, "no cut is painted ahead of the first blow");
+            Assert.AreEqual(2, run.Count("SayoCut"), "one painted cut for each of the two");
             AssertRestrained(run, "Half Fang");
         }
 
@@ -430,7 +497,8 @@ namespace Kage.Tests
             using var run = new ActTwoMotifRun(Sayo.Id, 1.3f);
             var counter = AbilityCatalog.Get(SayoAbilities.Counter).move;
             run.boss.QueueForcedMove(counter);
-            bool held = false, late = false, banded = false;
+            bool held = false, late = false;
+            float reach = 0f, left = 0f;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
@@ -438,17 +506,24 @@ namespace Kage.Tests
                 {
                     int f = run.boss.moveFrame;
                     var still = run.Drawn("SayoCounterStance");
-                    var bands = run.Drawn("SayoKasumiBand");
-                    if (f >= counter.counterFrom + 6 && f <= counter.counterTo - 2 && still.Count == 1) held = true;
-                    if (f >= counter.counterFrom + 6 && f <= counter.counterTo - 2 && bands.Count == 1)
-                        banded = bands[0].size.x > 1.2f && bands[0].min.y > run.boss.rig.groundY + 0.4f;
-                    if (f >= counter.counterTo + 4 && (still.Count > 0 || bands.Count > 0)) late = true;
+                    if (f >= counter.counterFrom + 6 && f <= counter.counterTo - 2 && still.Count == 1)
+                    {
+                        var b = still[0];
+                        held = true;
+                        Assert.Greater(b.min.y, run.boss.rig.groundY + 0.4f, "off the floor");
+                        Assert.Less(b.size.y, 1.5f, "close to her, no larger than she is");
+                        float ahead = run.boss.facing > 0f ? b.max.x - run.boss.Pos.x : run.boss.Pos.x - b.min.x;
+                        if (f <= counter.counterFrom + 9) reach = Mathf.Max(reach, ahead);
+                        if (f >= counter.counterTo - 8) left = Mathf.Max(left, ahead);
+                    }
+                    if (f >= counter.counterTo + 4 && still.Count > 0) late = true;
                 }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            Assert.IsTrue(held, "the stance's hairline is drawn while the counter is live");
-            Assert.IsTrue(banded, "two kasumi bands hold behind her while the counter is live, off the floor");
-            Assert.IsFalse(late, "both go out when the window closes");
+            Assert.IsTrue(held, "the lunes stand before the scabbard while the counter is live");
+            Assert.Greater(left, 0f, "the last of them lasts nearly to the end of the window");
+            Assert.Less(left, reach - 0.1f, "the outer ones go first, so what is left of the window can be seen");
+            Assert.IsFalse(late, "all are out when the window closes");
             AssertRestrained(run, "Counter Stance");
         }
 
@@ -484,6 +559,7 @@ namespace Kage.Tests
                     var (a, b) = Blade(90f - i * 15f);
                     last = now;
                     trail.Tick(true, a, b);
+                    if (i == 1) Assert.AreEqual(0, edge.vertexCount + band.vertexCount, "a blade that has gone less than 0.35 m leaves nothing");
                     now += 1f / 60f;
                 }
                 var (ea, eb) = Blade(0f);
@@ -497,7 +573,7 @@ namespace Kage.Tests
                 trail.Tick(false, ea, eb);
                 Assert.AreEqual(0, edge.vertexCount, "the stroke itself is gone");
                 Assert.Greater(band.vertexCount, 0, "its echo still runs behind it");
-                Assert.Less(band.colors.Max(c => c.a), strokeAlpha * 0.5f, "the echo is fainter");
+                Assert.Less(band.colors.Max(c => c.a), strokeAlpha * 0.7f, "the echo is fainter");
                 float back = -boss.facing * Vfx.UtsushiEchoSetBack;
                 Assert.Greater(band.bounds.max.x * Mathf.Sign(back), (strokeRight + back * 0.5f) * Mathf.Sign(back), "the echo is set back from the way it faces");
 
@@ -543,20 +619,25 @@ namespace Kage.Tests
             Assert.IsTrue(landedOnMark, "it lands on the mark");
             Assert.IsTrue(cleared, "the mark goes once it has landed");
             Assert.AreEqual(1, run.seen.Keys.Count(k => k.EndsWith("_Ghost")), "a ghost is left where it stood");
+            Assert.AreEqual(4, Doubles(run), "its double and the faint one after it, where it goes and where it comes out");
             Assert.AreEqual(1, run.Count("UtsushiShedMask"), "the borrowed mask is left where it stood");
             Assert.AreEqual(1, run.played.Count(c => c.cue == UtsushiAbilities.BlinkArriveCue), "one arrival");
             AssertRestrained(run, "Stolen Blink");
         }
 
+        /// <summary>How many copies of the boss's own picture have been left (<see cref="FighterRig.Snapshot"/>).</summary>
+        static int Doubles(ActTwoMotifRun run) => run.seen.Where(k => k.Key.EndsWith("_Ghost")).Sum(k => k.Value.Count);
+
         [Test]
-        public void Ledger_Fang_glints_twice_on_the_sickle_before_its_two_cuts()
+        public void Ledger_Fang_glints_on_the_sickle_before_each_of_its_two_cuts()
         {
             using var run = new ActTwoMotifRun(Kasane.Id, 1.6f);
             var fang = AbilityCatalog.Get(KasaneAbilities.Fang).move;
-            int cut = fang.hits[0].from;
+            int cut = fang.hits[0].from, low = fang.hits[1].from;
             run.boss.QueueForcedMove(fang);
             int most = 0;
-            bool lateGlint = false;
+            bool glintInCut = false;
+            float byHisEar = float.NaN, behindHisKnee = float.NaN;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
@@ -564,22 +645,30 @@ namespace Kage.Tests
                 {
                     var g = run.Drawn("KasaneFangGlint");
                     most = Mathf.Max(most, g.Count);
-                    if (run.boss.moveFrame >= cut && g.Count > 0) lateGlint = true;
+                    int f = run.boss.moveFrame;
+                    if (g.Count > 0 && fang.hits.Any(w => f >= w.from && f <= w.to)) glintInCut = true;
                     foreach (var b in g)
+                    {
                         Assert.Less(Vector2.Distance(b.center, run.boss.rig.World(B.Sword, run.boss.BladeTipLocal)), 0.3f, "the glint is on the sickle");
+                        if (f < cut) byHisEar = b.center.y;
+                        else if (f < low) behindHisKnee = b.center.y;
+                    }
                 }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
             Assert.AreEqual(2, run.Count("KasaneFangGlint"), "two glints");
             Assert.AreEqual(1, most, "one after the other");
-            Assert.IsFalse(lateGlint, "both are out before the first cut");
-            Assert.AreEqual(2, run.Count("BladeArc"), "one arc for each cut");
+            Assert.IsFalse(float.IsNaN(byHisEar), "one before the first cut");
+            Assert.IsFalse(float.IsNaN(behindHisKnee), "one between the two");
+            Assert.Greater(byHisEar, behindHisKnee + 0.3f, "each where its cut comes from: by his ear, then behind his knee");
+            Assert.IsFalse(glintInCut, "each is out before its cut");
+            Assert.AreEqual(2, run.Count("KasaneGoldenReap"), "teeth break off the hook on each cut");
             Assert.AreEqual(2, run.Count("KasaneLedgerRule"), "an underline ruled under each cut");
             AssertRestrained(run, "Ledger Fang");
         }
 
         [Test]
-        public void Ledger_Step_leaves_and_returns_through_ink_smoke_and_cuts_one_arc()
+        public void Ledger_Step_leaves_and_returns_through_ink_smoke_and_cuts_once()
         {
             using var run = new ActTwoMotifRun(Kasane.Id, 2.4f);
             var step = AbilityCatalog.Get(KasaneAbilities.Step).move;
@@ -595,8 +684,8 @@ namespace Kage.Tests
             }
             Assert.IsTrue(leaving, "smoke where he leaves");
             Assert.IsTrue(returning, "smoke where he reappears");
-            Assert.AreEqual(2, run.Count("KasaneLedgerPage"), "a ledger page where he leaves and one where he reappears");
-            Assert.AreEqual(1, run.Count("BladeArc"), "one arc for the cut");
+            Assert.AreEqual(2, run.Count("KasaneLedgerPage"), "loose leaves of the ledger where he leaves and where he reappears");
+            Assert.AreEqual(1, run.Count("KasaneGoldenReap"), "teeth break off the hook on his one cut");
             AssertRestrained(run, "Ledger Step");
         }
 
@@ -623,19 +712,27 @@ namespace Kage.Tests
                         break;
                     case Sayo.Id:
                         Then(() => v.SayoPhaseBurst(run.boss)); Then(() => v.SayoNick(p, d, true)); Then(() => v.SayoGuardTick(p, d));
-                        Assert.AreEqual(1, run.Count("SayoKasumiWipe"), "kasumi bands sweep across her as Second Hand begins");
+                        Assert.AreEqual(1, run.Count("SayoEyes"), "one hairline of silver opens across her eyes as Second Hand begins, and nothing else");
                         for (int i = 0; i < 12; i++) { v.SayoAura(run.boss, 1); for (int k = 0; k < 15; k++) run.Step(); }
                         break;
                     case Utsushi.Id:
                         Then(() => v.UtsushiPhaseBurst(run.boss)); Then(() => v.UtsushiNick(p, d, true)); Then(() => v.UtsushiGuardTick(p, d));
-                        Assert.AreEqual(1, run.Count("UtsushiCurtain"), "a curtain is drawn across it as Borrowed Blade begins");
+                        Assert.AreEqual(2, Doubles(run), "two outlines of itself close on its body as Borrowed Blade begins");
                         Assert.AreEqual(1, run.Count("UtsushiMaskCrack"), "the heavy hit cracks a mask");
                         for (int i = 0; i < 12; i++) { v.UtsushiAura(run.boss, 1); for (int k = 0; k < 15; k++) run.Step(); }
                         break;
                     default:
                         Then(() => v.KasanePhaseBurst(run.boss)); Then(() => v.KasaneIronHit(p, d, true)); Then(() => v.KasaneGuardSparks(p, d));
-                        Assert.AreEqual(1, run.Count("KasaneBalanceBeam"), "the balance hangs over him as Balanced Accounts begins");
+                        Assert.AreEqual(1, run.Count("KasaneBalanceBeam"), "two small pans dip on his iron as Balanced Accounts begins");
                         Then(() => v.KasaneLedgerStamp(null, p)); Then(() => v.KasaneCatch(null, p));
+                        var great = new HitWindow { knockdown = true, heavy = true, points = new[] { HitPoint.Blade } };
+                        Then(() => run.boss.Look.Quake(run.boss, new Vector2(p.x, run.boss.rig.groundY))); Then(() => run.boss.Look.Block(run.boss, p, d, great));
+                        Assert.Zero(run.Count("KasaneCrater"), "missed or guarded, a great blow leaves a flat mark");
+                        Then(() => run.boss.Look.Hit(run.boss, p, d, great, false));
+                        Assert.AreEqual(1, run.Count("KasaneCrater"), "the deck breaks once it has hit");
+                        run.Step();
+                        run.Step();
+                        Assert.IsEmpty(run.Drawn("KasaneCrater"), "and is whole again half a second later");
                         for (int i = 0; i < 12; i++) { v.KasaneAura(run.boss, 1); for (int k = 0; k < 15; k++) run.Step(); }
                         break;
                 }
@@ -646,36 +743,51 @@ namespace Kage.Tests
         // ============================================================== the signature pass (docs/act2-subbosses-vfx.md, "Signature pass")
 
         [Test]
-        public void Return_to_Sender_gathers_shards_into_a_vial_on_the_knife_and_returns_it_down_one_long_line()
+        public void Return_to_Sender_gathers_shards_into_a_vial_on_the_knife_and_returns_it_down_one_long_line_when_it_lands()
         {
-            using var run = new ActTwoMotifRun(Tsugumi.Id, 4.5f);
+            using var run = new ActTwoMotifRun(Tsugumi.Id, 4.5f, contacts: true);
             var lunge = AbilityCatalog.Get(TsugumiAbilities.LungeId).move;
             int cut = lunge.hits[0].from;
             run.boss.QueueForcedMove(lunge);
-            bool gathered = false, shardsAfterCut = false;
-            float lineLen = 0f;
+            bool gathered = false, glassAfterCut = false, lineEarly = false;
+            float lineLen = 0f, wide = 0f, close = float.NaN;
+            int wingFrames = 0;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
+                var line = run.Drawn("TsugumiReturnLine");
+                int wings = run.Drawn("TsugumiPrismWings").Count;
+                if (wings > 0) wingFrames++;
+                if (run.landed == 0 && line.Count + wings > 0) lineEarly = true;
+                foreach (var b in line) lineLen = Mathf.Max(lineLen, b.size.x);
                 if (run.boss.move == lunge)
                 {
                     int f = run.boss.moveFrame;
                     var shards = run.Drawn("TsugumiReturnShards");
+                    var vial = run.Drawn("TsugumiReturnVial");
+                    foreach (var b in shards) { close = b.size.magnitude; wide = Mathf.Max(wide, close); }
                     if (!gathered && f >= cut - 2 && f < cut)
                     {
-                        Assert.AreEqual(1, shards.Count, "the vial is on the knife just before the cut");
-                        Vector2 knife = run.boss.rig.World(B.Sword, Vector2.Lerp(run.boss.BladeBaseLocal, run.boss.BladeTipLocal, 0.6f));
-                        Assert.Less(Vector2.Distance(shards[0].center, knife), 0.3f, "gathered on the blade");
-                        Assert.Less(shards[0].size.magnitude, 0.6f, "drawn in close, no longer spread round her");
+                        Assert.AreEqual(1, vial.Count, "the vial is on the knife just before the cut");
+                        Vector2 knife = run.boss.rig.World(B.Sword, Vector2.Lerp(run.boss.BladeBaseLocal, run.boss.BladeTipLocal, 0.55f));
+                        Assert.Less(Vector2.Distance(vial[0].center, knife), 0.1f, "gathered on the blade");
+                        Assert.Less(Mathf.Max(vial[0].size.x, vial[0].size.y), 0.7f, "small, and on the weapon");
+                        Assert.IsEmpty(shards, "the shards have all gone into it");
                         gathered = true;
                     }
-                    if (f >= cut + 1 && shards.Count > 0) shardsAfterCut = true;
+                    if (f >= cut + 1 && shards.Count + vial.Count > 0) glassAfterCut = true;
                 }
-                foreach (var b in run.Drawn("NeedleBody")) lineLen = Mathf.Max(lineLen, b.size.x);
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            Assert.IsTrue(gathered, "the shards gathered into a vial");
-            Assert.IsFalse(shardsAfterCut, "the vial is returned on the cut");
+            Assert.Greater(wide, 0f, "shards come out of the air");
+            Assert.Less(close, wide * 0.8f, "and close on the knife");
+            Assert.IsTrue(gathered, "they gathered into a vial");
+            Assert.IsFalse(glassAfterCut, "the vial goes with the cut");
+            Assert.AreEqual(1, run.landed, "the thrust landed");
+            Assert.IsFalse(lineEarly, "nothing runs across the stage before it has, and no wings stand on it");
+            Assert.AreEqual(1, run.Count("TsugumiPrismWings"), "her wings burst as it does");
+            Assert.LessOrEqual(wingFrames, 28, "and are gone within half a second");
+            Assert.AreEqual(1, run.Count("TsugumiReturnLine"), "then it is returned");
             Assert.Greater(lineLen, 2f, "one long line along the thrust");
             AssertRestrained(run, "Return to Sender");
         }
@@ -699,62 +811,67 @@ namespace Kage.Tests
             }
             Assert.AreEqual(1, run.Count("TsugumiVialBurst"), "one vial breaks");
             Assert.Less(lowest, p.y - 0.25f, "its shards fall");
-            Assert.GreaterOrEqual(lowest, floor - 0.1f, "and stop at the floor");
+            Assert.GreaterOrEqual(lowest, floor - 0.2f, "and stop at the floor: a piece lies there round its own middle, and none is longer than 0.2 m");
             Assert.Greater(highest, p.y + 0.4f, "the memory rises out of the break");
             AssertRestrained(run, "Vial Burst");
         }
 
         [Test]
-        public void Kaeshi_cuts_the_kasumi_bands_and_its_late_line_follows_the_cut()
+        public void Kaeshi_splits_its_moon_when_it_lands_and_has_no_late_line()
         {
-            using var run = new ActTwoMotifRun(Sayo.Id, 1.3f);
+            using var run = new ActTwoMotifRun(Sayo.Id, 1.3f, contacts: true);
             var answer = AbilityCatalog.Get(SayoAbilities.Answer).move;
-            int cut = answer.hits[0].from;
             run.boss.QueueForcedMove(answer);
-            float whole = 0f, parted = 0f, line = 0f;
-            bool lineBeforeCut = false;
+            float whole = 0f, parted = 0f;
+            int moonFrames = 0;
+            bool moonEarly = false;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
-                var bands = run.Drawn("SayoBandsCut");
-                bool before = run.boss.move == answer && run.boss.moveFrame < cut;
-                if (before && bands.Count == 1) whole = Mathf.Max(whole, bands[0].size.x);
-                if (before && run.Drawn("SayoLateLine").Count > 0) lineBeforeCut = true;
-                if (!before && bands.Count == 1) parted = Mathf.Max(parted, bands[0].size.x);
-                foreach (var b in run.Drawn("SayoLateLine")) line = Mathf.Max(line, b.size.magnitude);
+                foreach (var b in run.Drawn("SayoSplitMoon"))
+                {
+                    if (run.landed == 0) moonEarly = true;
+                    if (moonFrames++ == 0) whole = b.size.x;
+                    parted = Mathf.Max(parted, b.size.x);
+                }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            Assert.Greater(whole, 1.2f, "the stance's bands hold until the cut");
-            Assert.Greater(parted, whole + 0.2f, "the cut parts them and the halves slide apart");
-            Assert.IsFalse(lineBeforeCut, "the late line comes after the cut");
-            Assert.Greater(line, 2f, "one long hairline along the cut");
+            Assert.IsFalse(moonEarly, "the scene stays as it is until the cut has landed");
+            Assert.AreEqual(1, run.Count("SayoSplitMoon"), "then its moon stands behind the two of them");
+            Assert.Greater(whole, 1.2f, "a moon, not a spark");
+            Assert.Greater(parted, whole + 0.15f, "the cut parts it and the halves slide apart");
+            Assert.LessOrEqual(moonFrames, 15, "and it is gone in a fifth of a second");
+            Assert.Zero(run.Count("SayoLateLine"), "the moon says it all: she has him at arm's length");
             AssertRestrained(run, "Kaeshi");
         }
 
         [Test]
-        public void Stolen_Fang_readies_under_a_spotlight_that_goes_out_on_the_cut()
+        public void Stolen_Fang_counts_its_cuts_with_small_masks_that_break_one_after_the_other()
         {
             using var run = new ActTwoMotifRun(Utsushi.Id, 1.6f);
             var fang = AbilityCatalog.Get(UtsushiAbilities.Fang).move;
             int first = fang.hits[0].from;
             run.boss.QueueForcedMove(fang);
-            bool lit = false, late = false;
+            bool hung = false;
             for (int i = 0; i < 200; i++)
             {
                 run.Step();
-                if (run.boss.move == fang)
+                // all three hang by the fourteenth frame, and none is let go before the third frame ahead of its cut
+                if (run.boss.move == fang && run.boss.moveFrame >= 14 && run.boss.moveFrame <= first - 5)
                 {
-                    int f = run.boss.moveFrame;
-                    var spot = run.Drawn("UtsushiSpotlight");
-                    if (f >= 7 && f <= first - 2 && spot.Count == 1)
-                        lit |= spot[0].min.x < run.boss.Pos.x && spot[0].max.x > run.boss.Pos.x && spot[0].min.y < run.boss.rig.groundY + 0.05f
-                            && spot[0].max.y > run.boss.rig.World(B.Head, Vector2.zero).y + 1f;
-                    if (f >= first + 4 && spot.Count > 0) late = true;
+                    var masks = run.Drawn("UtsushiChorus");
+                    Assert.AreEqual(1, masks.Count, $"the masks hang at frame {run.boss.moveFrame}");
+                    Assert.Greater(masks[0].min.y, run.boss.rig.World(B.Head, Vector2.zero).y, "higher than its head, over the gap between the two");
+                    Assert.Less(Mathf.Max(masks[0].size.x, masks[0].size.y), 1.3f, "small and close to it: no light falls on the stage while it prepares");
+                    hung = true;
                 }
                 if (i > 5 && !run.boss.IsAttacking) break;
             }
-            Assert.IsTrue(lit, "a cone of light from above falls on it through the tell");
-            Assert.IsFalse(late, "the light goes out on the cut");
+            Assert.IsTrue(hung, "the masks count through the tell");
+            Assert.IsEmpty(run.Drawn("UtsushiChorus"), "the last has broken and fallen by the end of the move");
+            Assert.AreEqual(1, run.Count("UtsushiChorus"), "one count for the move");
+            Assert.AreEqual(1, run.Count("UtsushiFangGlint"), "the light runs up the blades");
+            Assert.AreEqual(fang.hits.Count, run.Count("UtsushiMirrorCut"), "and every cut is said again");
             AssertRestrained(run, "Stolen Fang");
         }
 

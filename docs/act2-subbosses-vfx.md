@@ -1,10 +1,60 @@
-# Act II sub-bosses: VFX in each character's own colour
+# Act II's effects: each in its own shape and colour
 
-Each Act II sub-boss builds up to a different silhouette. Glass wings open behind Tsugumi, Sayo cuts an indigo moon in half, Utsushi raises a chorus of masks and Kasane drops chained weights around a giant coin. Akari keeps her petals, fan blooms and arena-scale effects.
+Each Act II sub-boss builds up to a different silhouette. Wings of cut glass open behind Tsugumi, Sayo's moon falls in two, Utsushi hangs masks over the fight and Kasane stands as the beam of a scale. The Hollows of the roads have effects of their own too. Akari keeps her petals, fan blooms and arena-scale effects.
 
-## Current attack and phase effects
+## The effects now (2026-12-25)
 
-The sections below record the earlier passes. These changes supersede their limits on stroke width, size and duration for special attacks. The existing move clocks, warnings, collision shapes and damage are unchanged.
+SAN-214 drew all of them again, for fighters who are sprites ([ADR-0015](adr/0015-sprite-fighters-over-the-gameplay-skeleton.md#amendment-2026-12-25-act-iis-own-fighters)) and fight with new moves. Which cue plays on which frame is in the move sheets, `docs/act2-sprite-moves/<game id>.md`. The code is in `Assets/Kage/Scripts/VFX/SubBoss`.
+
+| Fighter | The idea | What warns | A blow | The change of phase, and the ultimate | Files |
+| --- | --- | --- | --- | --- | --- |
+| Tsugumi | Sealed glass. What gathers is glass, what cuts is a razor with teeth, what is hit breaks | A glint of glass on the throwing hand, on the knife or in her eye. A black-edged mark flat on the deck under a dive. The knife itself while it hangs behind him | A porcelain edge with pink saw teeth on its inner side, which break off and drop. A heavy hit breaks a vial, and the memory in it rises as light. Copies of her in a fast step crack and fall apart | The light runs out of her vials into her, tips of glass gather at her mantle, and the thrust that follows bursts them into wings. **Dead Letters**: a handful of glass where she was, three marks, and with each dive that lands the wings and glass that stands up out of the deck | `Vfx.Tsugumi*.cs` |
+| Sayo | The count, and a cut that arrives late | The click: a sliver of steel at the scabbard's mouth. The tap: the same on the sword's spine. A needle of light for one quick cut, a small lune beside the blade for a heavy one or a series | A silver flash, a hair, and then the cut opens with indigo night in it. Where Slow Hand, a Kaeshi or Falling Moon **lands**, a moon stands behind the two of them through the hit-stop and falls in two along the cut | She draws straight up through a small moon on the point of her sword, and its halves sink to her hands. **Late Moon**: three thin lines hang in the air she came through, two lights run together along each, and where they meet it opens. The last one brings the largest moon if it lands | `Vfx.Sayo*.cs` |
+| Utsushi | Everything happens twice, the second time as an outline | A string from above draws taut on the limb that will strike, and a bead slides down it. In the second phase a loose string winds itself onto that limb. A mask no larger than its head opens its eyes | A pearl edge on a lavender body whose tail comes apart into threads, then its outline again. The echoes of the second phase hang where the blade was. A knockdown or a critical that lands tears the air behind the one it hits | Its strings are cut, and the face goes round. **Masquerade**: three small masks hang over the fight, and the one that strikes next opens its eyes and comes down where it will strike. **Unmasked** ends it: the face bursts, and the stolen role is reeled up out of the body | `Vfx.Utsushi*.cs` |
+| Kasane | Weight, metal and paper | The wheel the weight draws while it gathers. A light on whatever strikes next, hook or weight. Marks on the deck: gold for what a guard stops, red for the seal | The way the iron went, teeth off the hook, coins that fall and lie flat. A catch presses a seal on Kage and holds him in four lengths of chain | The coil falls off him, two pans hang from his iron until they are level, and four weights come down as they are. **The Account Is Closed**: a page of the ledger is struck out and falls for each cast that lands, and the seal comes down on the floor | `Vfx.Kasane*.cs` |
+| Hollow Ward | The wards of a lock: notched, concentric bars, cut square at every end | Bars along the staff. A small latch on the set staff while it stays shut | Bars that follow the staff, a paling that jumps out of the deck. The whole door is only there for the moment it catches a blow | none | `Vfx.HollowWard*.cs` |
+| Hollow Mimic | A cracked mirror. Slats that slide **together** mean a blow is coming, slats **apart** that it is over | A picture of the crescent closing along the cracks, no larger than the crescent. The lie is one that never closes, in ash | Cuts and contacts in slats that slide apart. Kage's own shape for a quarter of a second where his blow is caught, and again as it is given back. The knife and the crescent have bodies that read across the arena | none | `Vfx.HollowMimic*.cs` |
+| Hollow Shade, on Act II's roads | Hollow: two edges with nothing between them | An empty diamond closes on the raised blade before its heaviest blow. A lit edge: strike now and it answers | Its stance stays standing where it was while it strikes | none | `Vfx.EchoShade.cs` |
+| Hollow Flicker, on Act II's roads | What is left where it was | Light fills the blade while three marks climb the way the blow will go. A hairline to the place it will come out at | A short torn smear, slivers, a cut that is gone in eight frames | none | `Vfx.EchoFlicker.cs` |
+| Hollow Husk, on Act II's roads | The deck breaks under it | Broken rings close on the raised fist, stones lift off the boards. Red only round the fists of Grave Clutch | Three furrows behind the knuckles, cracks with violet light in them, slabs that heave up | none | `Vfx.EchoHusk.cs` |
+
+### What they hang on
+
+- **The drawing.** The hidden skeleton is not where the picture is, so every place is asked of the drawing on show: blade, hands, eyes, feet and chest through `fighter.Sprites` (`Weapon`, `OffWeapon`, `Point` with a `SpritePoint`, `Contact`). Each sub-boss has one class that does it (`TsugumiPlaces`, `SayoAnchors`, `UtsushiSeen`, `KasaneAnchors`) and falls back to the rig when there is no set. The parts of the cut-out are not drawn any more, so nothing copies them: a ghost is a copy of the drawing.
+- **The way of the weapon.** The cut of a blade is painted along the places its point went through between the drawings. For the sub-bosses it needs no cue: it reads the hit windows of whatever move is on. So a retimed move keeps its cut.
+- **The move's clock** (`Fighter.MoveTime`). An effect that belongs to a move holds in hit-stop, keeps pace with a faster phase, and goes when the move is cut short. What has struck the deck or left the hand lives on and dies by itself.
+- **One door for the cues.** All cues of a sub-boss are registered to one method, `Vfx.TsugumiCue`, `Vfx.SayoMoveCue`, `Vfx.UtsushiCue` or `Vfx.KasaneCue`, which picks the picture by the id. The Ward's and the Mimic's are registered in their own effect files. The three returning Hollows play nothing unless Act II's style is in charge of them ([ADR-0012](adr/0012-foe-style-layer-and-act-two-reader.md#the-roads)).
+- **The flash before a blow** (`Fighter.BlowTells`) stays on the drawn blade for these six while the windup carries it round (`Vfx.Glint` with a fighter). For everybody else the star stands where it lit. The cues of a sub-boss mostly only draw, so the tell is heard unless one of the move's own cues has a sound.
+- **Contacts and guards** come from the fight and not from a frame: `CombatLook.Hit` and `CombatLook.Block`, by the table in `CombatLook.cs`.
+- **The chain is in Kasane's drawing.** `ChainLine` shows nothing for a sprite fighter, and where it last was means nothing. The one length an effect draws is the one from his fist to a caught Kage.
+
+### Rules they share
+
+- **The scene stays as it is** (the owner, 2026-12-25). No effect dresses, covers or darkens the street while an attack is being prepared. A piece as large as scenery, over about a metre and standing still, appears only at the moment a blow lands and is gone within about half a second. Warnings are small: on the weapon, near the fighter, or flat on the floor. Tsugumi's wings of glass follow it too: before a blow only short tips show from behind her drawn mantle, and the full wings burst out when one lands and are gone in 0.45 s. The first versions had a dusk, a moon that filled, a curtain, standing ledger pages and standing wings, and lost them to this rule.
+- **The picture's light belongs to the hit.** `GameFeel.Punch`, `GameFeel.Kick` and `GameFeel.ImpactFrame` tint the whole screen (vignette, bloom, colour fringes). They are for a blow that has hit, a catch, or a blow of Kage's that was caught. A swing, a miss and a change of phase have `GameFeel.Shake` alone.
+- **Broken off is over.** What a move has put into the air is gone 8 frames after somebody breaks the move off, but for a spark or two.
+- **Behind both.** A large piece stands behind both fighters, a warning in front of them (`BehindBoth`).
+- **Flat, like the drawings**: hard edges, three values and a dark outline. A piece opens in two or three frames and then gets narrower, breaks, or is eaten. It never fades to grey.
+- **Laid over the street, not added to it.** Act II's sky is bright pink, where added light turns white. Bodies are alpha, and only the hot middle is additive.
+- **Red (`#FF2D55`) only for what no guard stops**: Sayo's Overhead, Scabbard Throw and Falling Moon, Utsushi's Mirrored Throw, the seal of Kasane's ultimate, the Husk's Grave Clutch. Kasane's seal red (`#B8123B`) is the colour of his stamp and a darker one.
+- **Budget**: at most 18 effects and 40 particles alive in a sub-boss's busiest frame. A foe of the roads comes in groups, so one of them has six effects and 12 particles at most (the Shade five of each, the Husk ten particles). Ribbons before particles. Everything a move leaves is gone about 1.5 s after it.
+- The colour table below still holds, and so does the shape language of each sub-boss.
+
+### What the sections below no longer describe
+
+They are the record of the passes of December before the sprites, and they stay for the ideas in them.
+
+- Every place "on the rig", every cut with a fixed angle and radius, and `BladeImprints` for these four. The cuts are painted from the drawings now.
+- The tables of moves. Most of the moves in them have other frames, and more than half of today's moves are not in them.
+- Everything as large as scenery that shows while a blow is prepared or a phase opens: Sayo's kasumi bands and her moon, Utsushi's spotlight, curtain and chorus of masks, Kasane's standing page and his balance beam. The rule above took them out or moved them to the hit.
+- Where they give another picture for the same moment: Tsugumi's kunai trail and knife arc, Sayo's half-speed strobe and red hands, Utsushi's trail band, Kasane's circle and beads.
+- The Verification section. `ActTwoSubBossVfxTests` and `ActTwoStrikeTests` were edited for the new effects, and **no test has been run on them** ([the commands](act2-character-design.md#not-tested-yet)). `ActTwoMotifReviewRender` is the older picture tool. They were looked at in pictures painted from the C# over the drawings, and in the game's own strips (`ActTwoGalleryRender`, [the command](act2-character-design.md#pictures)). The bloom of Play mode has not been seen on them.
+
+## The passes before the sprites
+
+### Attack and phase effects (2026-12-20)
+
+This pass made the special attacks larger than the ones below it allow. The move clocks, warnings, collision shapes and damage stayed as they were.
 
 | Fighter | Windup and release | Phase change |
 |---|---|---|

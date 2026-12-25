@@ -206,15 +206,19 @@ namespace Kage.Tests
             Assert.IsTrue(_events.Any(e => e.Type == CombatEventType.BossPhaseChanged
                 && e.Target == _courier && e.Index == 1 && e.Name == "Return to Sender"));
             Assert.IsTrue(_courier.AbilityReady(AIInputSource.SlotOf(_courier, Lunge)));
-            Assert.IsTrue(Started(LungeMove), "the phase opens with a lunge on the next fighter frame");
+            Assert.IsTrue(Started(TsugumiAbilities.Unsealed.id), "the phase opens with the change on the next fighter frame (SAN-214)");
+            Run(200, () => Started(LungeMove));
+            Assert.IsTrue(Started(LungeMove), "and goes straight on into the lunge");
             // berserk's 0.7 on top of her rung's Phase 2 cooldowns (ActTwoSubBossLadder.Tsugumi)
             float mul = PhaseController.BerserkCooldownMul * ActTwoSubBossLadder.Tsugumi.cooldown2;
             Assert.AreEqual(mul, _courier.AbilityCooldownMul, 1e-6);
             Run(100, () => !_courier.Busy);
-            Play(Fan);
-            int elapsed = _ctx.Clock.Frame - _events.Last(e => e.Type == CombatEventType.MoveStarted && e.MoveId == Fan).Frame;
-            Assert.AreEqual(Mathf.RoundToInt(360 * mul), _courier.AbilityCooldownLeft(Fan) + elapsed,
-                "the fan's 360-frame cooldown is cut by berserk and the rung");
+            // the fan is Delivery's alone now: Glass Scissor is measured in its place
+            const string scissor = TsugumiAbilities.GlassScissorId;
+            Play(scissor);
+            int elapsed = _ctx.Clock.Frame - _events.Last(e => e.Type == CombatEventType.MoveStarted && e.MoveId == scissor).Frame;
+            Assert.AreEqual(Mathf.RoundToInt(AbilityCatalog.Get(scissor).cooldownFrames * mul), _courier.AbilityCooldownLeft(scissor) + elapsed,
+                "Glass Scissor's cooldown is cut by berserk and the rung");
         }
 
         [Test]
@@ -223,7 +227,10 @@ namespace Kage.Tests
             BossDifficultyTests.UseOriginalReader();
             Fight(-0.6f, 0.6f, useAi: true);
             _player.next.dy = 1;
-            Run(4);
+            _ai.passive = true;     // or she might decide on something else before he has left the ground
+            Run(1);
+            _ai.passive = false;
+            Run(3);
             Assert.IsFalse(_kage.Grounded);
             Assert.IsTrue(Started(RisingKnife));
             Run(40);
@@ -244,12 +251,14 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void She_grabs_a_held_guard()
+        public void She_opens_a_held_guard_from_below()
         {
+            // she has no throw since SAN-214: a guard is opened by height, and a standing one at the feet
             Fight(-0.36f, 0.36f, useAi: true);
             _player.next.guard = true;
-            Run(28, () => _kage.state == FState.Thrown);
-            Assert.AreEqual(FState.Thrown, _kage.state);
+            bool Opened() => _events.Any(e => e.Source == _courier && e.Target == _kage && e.Type == CombatEventType.Hit && e.Level == HitLevel.Low);
+            Run(480, Opened);       // she notices a guard after a fifth of a second on average, not at once
+            Assert.IsTrue(Opened());
         }
 
         [Test]
@@ -265,11 +274,12 @@ namespace Kage.Tests
         {
             Fight(-0.48f, 0.48f, useAi: true);
             _kage.AddPosture(_kage.PostureMax * 0.85f, _courier);
-            var twin = (TwinMoves)_courier.moves;
-            Run(105, () => Started(twin.fang3.id));
-            Assert.IsTrue(Started(twin.fang1.id));
-            Assert.IsTrue(Started(twin.fang2.id));
-            Assert.IsTrue(Started(twin.fang3.id));
+            // her own three heights in place of the twin family's fang string (SAN-214)
+            var hers = (TsugumiMoves)_courier.moves;
+            Run(240, () => Started(hers.waxSeal.id));
+            Assert.IsTrue(Started(hers.slit.id));
+            Assert.IsTrue(Started(hers.doorstep.id));
+            Assert.IsTrue(Started(hers.waxSeal.id));
         }
 
         [Test]
@@ -277,7 +287,9 @@ namespace Kage.Tests
         {
             BossDifficultyTests.UseOriginalReader();
             Fight(-0.45f, 0.45f, useAi: true);
+            _ai.passive = true;     // she begins nothing before the cut
             Run(1);     // Kage is grounded from his first tick on: a cut started before it reads as a jump attack
+            _ai.passive = false;
             var cut = _kage.moves.Select(Btn.S, 0, 0, false, _kage);
             _kage.StartMove(cut);
             Run(22, () => _courier.move == _courier.moves.backflip);
