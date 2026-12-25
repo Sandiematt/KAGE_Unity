@@ -1,6 +1,6 @@
 """The Armory's helmets as head pieces of the sprite Kage: flat ink shapes for hairkit.
 
-  python D:/kage_swarm/gear/job.py <ticket> hair rain_bell        the kit asks style('rain_bell')
+  python Tools/hair_art/preview.py rain_bell        the kit asks style('rain_bell')
 
 The drawings are the ones the Armory shows and Tools/helmet_art/bake_headwear.py bakes for the old rig: the portraits
 Resources/UI/Img/hair_<id>.png. The baked regions (HelmetProfiles.txt) break up into blotches at the size of the sheets, so

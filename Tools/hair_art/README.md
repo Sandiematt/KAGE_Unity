@@ -3,14 +3,14 @@
 Every hairstyle and helmet is a set of flat ink shapes in profile. The kit turns it into `Assets/Kage/Resources/Kage/Gear/Head/<id>.bytes`, which the game draws on the head of whatever drawing is on show, by depth: his scarf, his arms and his weapon come in front of it by themselves.
 
 ```
-python D:/kage_swarm/gear/job.py <ticket> hair spike                    # saves spike.bytes and draws it on nine of his drawings
-python D:/kage_swarm/gear/job.py <ticket> hair spike --close            # the head, large
-python D:/kage_swarm/gear/job.py <ticket> hair spike --silhouette       # black, at fight size
-python D:/kage_swarm/gear/job.py <ticket> hair spike --blow             # in a run's wind
-python D:/kage_swarm/gear/job.py <ticket> hair spike --dash --close     # through a dash and its stop: whip and settle
-python D:/kage_swarm/gear/job.py <ticket> hair spike --poses Idle:0,Run:6,Parry      # a clip's middle drawing, or picture n (Death:-1 is the last)
-python D:/kage_swarm/gear/job.py <ticket> hair --all --silhouette       # every style, one to a row. Saves nothing
-python D:/kage_swarm/gear/job.py <ticket> hair spike --armor raiko_yoroi             # over an armour
+python Tools/hair_art/preview.py spike                    # saves spike.bytes and draws it on nine of his drawings
+python Tools/hair_art/preview.py spike --close            # the head, large
+python Tools/hair_art/preview.py spike --silhouette       # black, at fight size
+python Tools/hair_art/preview.py spike --blow             # in a run's wind
+python Tools/hair_art/preview.py spike --dash --close     # through a dash and its stop: whip and settle
+python Tools/hair_art/preview.py spike --poses Idle:0,Run:6,Parry      # a clip's middle drawing, or picture n (Death:-1 is the last)
+python Tools/hair_art/preview.py --all --silhouette       # every style, one to a row. Saves nothing
+python Tools/hair_art/preview.py spike --armor raiko_yoroi             # over an armour
 ```
 
 Also `--set KageOnikiri` (his drawings with another weapon), `--bare` (the bald head alone), `--look` (save nothing). The picture shows what the game shows: the sheet's pixels, blended in linear light, the depth read as `KageBody.shader` reads it. The job prints `LOOK:` for a polygon that crosses itself or has no area, and for a tail that would cross his scarf with a torn edge.

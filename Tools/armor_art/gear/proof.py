@@ -1,8 +1,8 @@
 """Builds one gear, saves its file and draws it on real drawings of his, by the rule the game uses. Plain Python with numpy and Pillow: no Blender.
 
-python D:/kage_swarm/gear/job.py <ticket> gear <gear id> [args]          the arguments: README.md
+python Tools/armor_art/gear/proof.py <gear id> [args]          the arguments: README.md
 
-What is drawn is read back from the saved file: what the game gets. KAGE_OUT is the folder and KAGE_PROOF the name of the pictures.
+What is drawn is read back from the saved file: what the game gets. KAGE_OUT is the folder (D:/kage_renders/02-gearkit if it is not set) and KAGE_PROOF the name of the pictures.
 """
 import importlib
 import os

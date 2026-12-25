@@ -1,6 +1,6 @@
 """Draws a hairstyle or helmet on real drawings of Kage, as the game puts them together, and saves its gear file. No Blender.
 
-  python D:/kage_swarm/gear/job.py <ticket> hair <id> [args]
+  python Tools/hair_art/preview.py <id> [args]
 
   --poses Idle:0,Run:6,Parry   drawings to show: a clip's middle one, or picture n of it
   --close                      the head, large
@@ -13,7 +13,7 @@
   --bare                       the bald head alone
   --look                       save nothing
 
-It writes D:/kage_renders/<ticket>/proof-<job>.png and Assets/Kage/Resources/Kage/Gear/Head/<id>.bytes.
+It writes proof-<KAGE_PROOF>.png into the folder KAGE_OUT (D:/kage_renders/04-hairkit if it is not set) and Assets/Kage/Resources/Kage/Gear/Head/<id>.bytes.
 """
 import json
 import math

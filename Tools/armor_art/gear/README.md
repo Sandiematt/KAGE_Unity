@@ -1,9 +1,9 @@
 # The gear kit
 
-Armour for the sprite Kage: a Python model of closed solids, saved as one small file that the game draws on every drawing of his. **Look at the changes at the top of `D:/kage_swarm/gear/CONTRACT.md` before each round**; its sections 2 to 7 and 10 are the rules behind this page. Start from `sample.py`. A model imports `gearkit` and `math`, nothing else: the proof is plain Python, without Blender.
+Armour for the sprite Kage: a Python model of closed solids, saved as one small file that the game draws on every drawing of his. Sections 2 to 7 and 10 of [CONTRACT.md](CONTRACT.md) are the rules behind this page. Start from `sample.py`. A model imports `gearkit` and `math`, nothing else: the proof is plain Python, without Blender.
 
 ```
-python D:/kage_swarm/gear/job.py <ticket> gear <gear id> [args]
+python Tools/armor_art/gear/proof.py <gear id> [args]
 ```
 
 builds `<gear id>.py`, saves `Assets/Kage/Resources/Kage/Gear/Armor/<gear id>.bytes`, and draws the **saved file** on real drawings of his by the game's own rule. It prints the triangles, the heaviest pieces and every `CHECK`.
@@ -17,7 +17,7 @@ builds `<gear id>.py`, saves `Assets/Kage/Resources/Kage/Gear/Armor/<gear id>.by
 | `--head topknot` | another head piece (`spike` when it is there, `none` for the bald head) |
 | `--set KageOnikiri` | another weapon's drawings |
 | `--bare` | Kage without the gear, to compare |
-| `--cells` | every cell alone, 768 px, straight alpha, foot pivot at (.5, .15): `D:/kage_renders/<ticket>/cells/<gear id>-<Clip>-<n>.png` |
+| `--cells` | every cell alone, 768 px, straight alpha, foot pivot at (.5, .15): `cells/<gear id>-<Clip>-<n>.png` beside the proof |
 | `--save` | the file only, no picture |
 | `--file` | the picture of the saved file as it is, nothing built or written: for somebody else's armour |
 

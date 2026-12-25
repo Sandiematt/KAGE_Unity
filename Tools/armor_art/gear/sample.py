@@ -1,6 +1,6 @@
 """The example every armour starts from: a breastplate, a shoulder guard, a waist panel on two joints, a crest and a coat tail.
 
-python D:/kage_swarm/gear/job.py <ticket> gear sample           its file goes to D:/kage_renders/02-gearkit, never into the game
+python Tools/armor_art/gear/proof.py sample           its file goes to D:/kage_renders/02-gearkit, never into the game
 """
 from gearkit import *
 

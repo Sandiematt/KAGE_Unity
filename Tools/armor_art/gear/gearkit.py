@@ -1,4 +1,4 @@
-"""The kit for Kage's armour: solids, paint, joints, cloth, and the file the game reads (D:/kage_swarm/gear/CONTRACT.md, sections 2 to 6 and 10).
+"""The kit for Kage's armour: solids, paint, joints, cloth, and the file the game reads (CONTRACT.md beside this file, sections 2 to 6 and 10).
 
 A model is a module <armour id>.py beside this file with build(), which returns a Gear. README.md has the page every artist reads, sample.py the example.
 Millimetres. +X is his left (away from the camera), -Y is ahead of him, +Z is up. The camera looks along +X, so a smaller x is nearer.
