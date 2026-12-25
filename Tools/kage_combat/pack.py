@@ -7,7 +7,7 @@ python pack.py --character OrderIronclad --moves
 whose moves alone follow the table. Use it to add clips without redrawing approved ones.
 --exposures leaves the in-betweens off the contact strips, for a sheet small enough to keep.
 --anchors draws the points for effects (contract.py, ANCHORS) on the contact strips, on cells twice the size: a dot, or a cross where his body hides it.
-A fighter with a <game>_reach.json beside this file (Raikon) has every strike held to its hit point: the gap is printed for each hit window, one
+A fighter with a <game>_reach.json beside this file (Raikon and Act II's own) has every strike held to its hit point: the gap is printed for each hit window, one
 over .45 m is a check to look at, and the strike's picture shows the hit point in orange next to the drawn contact in blue.
 --moves only copies each clip's moves list from the character file into the exported manifest. It needs no render.
 A character with borrow shows clips of another set, the lender: the manifest names them and their moves here, and the game

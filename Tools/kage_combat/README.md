@@ -28,7 +28,7 @@ Attacks face the held direction, or the dummy when none is held. Three unblocked
 ## Files
 
 - `characters/` holds one file per fighter: size, timing, palette, armour, weapon, clips and output folder. `characters/__init__.py` lists the fields and what every foe gets by default. A fighter's own models and costume code go in `characters/<snake_case_id>_parts.py`. Kage has one for each set of his: `kage.py` with his plain katana, `kage_kagetsu.py` and `kage_shizuka.py` with the two of a design of their own, `kage_bare.py` with empty hands, and one for each other weapon.
-- `stance.py` is Kage's stance, the turn toward the camera that every foe shares.
+- `stance.py` is Kage's stance, the turn toward the camera that every foe shares. A second stance may have a line of its own ([below](#kages-stance)).
 - `parts.py` is the shared catalogue of solid equipment, in millimetres. `wardrobe.py` mounts it on the skeleton, fits the armour to each pose and runs the tassel chain.
 - `cloth.py` holds the soft parts: kosode, sleeves, sash, split robe, scarf and ponytail tails, and hair locks. Kage takes only the tail ribbons from it; the rest of his costume is drawn by `dynamics.py`.
 - `gown.py` is a solid robe skirt and obi that go all the way round. It is stretched round both legs, so it holds up in the open stance, in a kick and through a turn. Use it for robes. `cloth.py`'s split `robe` is flat panels.
@@ -51,7 +51,13 @@ Everyone faces in Kage's plane. The camera is fixed and orthographic. Nobody is 
 | Run | 2 | 2 | 2 |
 | Block | 68 | 59 | 7 |
 
-Heads stay near profile, while Idle and Block open the body. The table is in `stance.py` and nowhere else, and every foe follows it without asking.
+Heads stay near profile, while Idle and Block open the body. The table is in `stance.py` and nowhere else, and every foe follows it without asking. One second stance has lines of its own in its character file, because it stands another way on purpose: Utsushi turns its back to the camera in Borrowed Blade.
+
+```python
+stance={**KAGE, 'Idle@borrowed':(-50,-46,1), 'Walk@borrowed':(-8,-30,3), 'Run@borrowed':(-20,-40,2), 'Block@borrowed':(-66,-58,7)}
+```
+
+A clip `<clip>@<stance>` without a line follows the plain clip's, and the plain ones are held to Kage's either way. `pack.py` checks both against their own line.
 
 - The renderer turns the pelvis and the chest separately, blends the spine between them and moves the leg sockets back, so the stride and the root travel stay as they were. A loop turns as a whole until its average is right, so it keeps the swing of its hips and shoulders.
 - In every other clip the body keeps the turn of its source and the eyes look at the opponent, 2 degrees from profile. A clip with `head='free'` lets the head follow the source.
@@ -70,7 +76,7 @@ Heads stay near profile, while Idle and Block open the body. The table is in `st
 | `'Great Sword Pack/great sword slash'` | that path under `D:/SETUP's/kage_2`, without `.fbx` |
 | `'raikon:Great Sword Slash(1)'` | the file of that name in any subfolder of `E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves` |
 
-- **A frame is always a thirtieth of a second, and a take starts at frame 1.** Raikon's 37 takes are recorded at 60 a second. The renderer converts them as it loads them, so for all of them `frames`, splice times, `period`, the warm-up and `FAR` mean what they mean for the old pack. `Great Sword Slash` has 212 recorded frames and runs from 1 to 106 here. For a frame number read in Blender or a player at 60, take `1 + (n - 1) / 2`. Use whole numbers in `frames`.
+- **A frame is always a thirtieth of a second, and a take starts at frame 1.** Raikon's 37 takes are recorded at 60 a second. The renderer converts them as it loads them, so for all of them `frames`, splice times, `period`, the warm-up and `FAR` mean what they mean for the old pack. `Great Sword Slash` has 212 recorded frames and runs from 1 to 106 here. For a frame number read in Blender or a player at 60, take `1 + (n - 1) / 2`. Use whole numbers in `frames` where you can; the last source frame of a clip may be a fraction (2026-12-25).
 - One splice may mix both folders: `source=[(0,'Great Sword Pack/great sword idle',1), (8,'raikon:Punching(1)',1), (20,'raikon:Punching(1)',13)]`.
 - **Size.** His skeleton is 8 times the master's by leg length, and `GROW` scales the hips by that. Checked against the takes that are in both folders: the hips of `Great Sword Jump Attack` go 5.25 units, and 5.13 in the old pack.
 - **Skeleton.** His spine, right arm and some leg bones are turned about their own length against the master's, by up to 180 degrees, and his thighs and shins have other proportions. `ROLLS` turns them back and `fit_legs` puts each ankle where it is in the take. Head and hands then come out within a millimetre of the same take in the old pack (he is 80 mm tall), the ankles within 6. A new folder of takes needs both checked: a cape or a breastplate on back to front is the sign.
@@ -87,6 +93,8 @@ Heads stay near profile, while Idle and Block open the body. The table is in `st
 
 A fighter is only new files, so two people can add fighters at the same time. Don't edit `characters/__init__.py`, `parts.py` or `wardrobe.py` for one character.
 
+Several people can work on one fighter as well. `raikon.py` and Act II's sub-bosses name their clip modules in `TABLES` (`tsugumi_states`, `tsugumi_attacks`, `tsugumi_arts`): each is a file with a `CLIPS` table, and a later one wins where two name the same clip. `size`, the leg lengths and the weapon's length have to be settled first, because every clip leans on them.
+
 1. **Copy a file.** Copy the nearest example in `characters/` to `characters/<snake_case_id>.py` and give it a new `id`, `out`, `dest` (`Roster/<Id>`), `manifest` (`<snake_case_id>_anims.json`) and `game` (the character's id in the game).
 
    | Example | Shows |
@@ -100,6 +108,15 @@ A fighter is only new files, so two people can add fighters at the same time. Do
    | `hisame.py` | A fan in each hand that folds and opens (`open`, `off_open`), a hood, and a short jacket that drapes over raised thighs |
    | `garan.py` | A brute: bare arms, a fur mantle, blows with different limbs in one clip, a weapon that hangs on his back until one clip draws it, and a second stance with it in his hands (`Idle@storm`) |
    | `shiden.py` | Laced plates over silk with a haori that trails in two tails, a long spear that slides through both hands, and fields written as {source time: value} (`clip`) |
+   | `raikon.py` | Clip tables in modules of their own (`TABLES`), points for effects, three phases, flat patterns that are warped onto simulated cloth |
+   | `tsugumi.py` | A mantle of feathers that opens as a pair of wings (`wing`), a knife in each hand that turns over in it (`roll`, `off_roll`), and two stances with every clip between the blows drawn twice |
+   | `sayo.py` | A sword that lives in its scabbard (`bared` pushes it out a little), and the scabbard as the left hand's weapon (`off_carry`) |
+   | `utsushi.py` | Two faces under one hood that go round (`face`), and a second stance with its back to the camera |
+   | `kasane.py` | A chain that is wound on an arm, whirled and cast (`cast`, `swing`, `coil`, `taut`, `whip`). `land` puts its weight on a hit point of the reach file |
+   | `hollow_ward.py` | A gate for a costume: stiff boards on hinges that clear the arms, and a staff that slides (`slide`) |
+   | `hollow_mimic.py` | Kage's own shape gone wrong, quills for hair, and hands that throw and catch what they hold (`kunai`, `open_hand`, `carry`) |
+
+   The first lines of each `<id>_parts.py` explain the clip fields that only that figure reads. The takes and what they are good for are described in [docs/act2-motion-library.md](../../docs/act2-motion-library.md).
 
 2. **Size.** Set `size` to the character's scale times Kage's 1.07. The ink corrects itself. If `pack.py` says a drawing touches the edge, set `canvas` to 1.2 or more. The pixels per unit stay the same, and points in the manifest may then lie outside 0 to 1.
 3. **Look.** Change `paint`, then choose `head`, `throat`, `trunk`, `sode`, `tassets`, `belt`, `limbs`, `gear`, `soft` (torso, sleeves, sash, gown, or the older flat robe), `tails` (ponytails, scarves, cloak ties) and `locks`. `dye` maps Kage's paint names to the character's own. `head` also takes a `face` and a `hair` model, and `limbs` a `hand` model for an empty fist.
@@ -118,12 +135,13 @@ A fighter is only new files, so two people can add fighters at the same time. Do
 7. **Draft.** Unity empties `Temp` when it starts, so set `KAGE_OUT` to a folder elsewhere if you test in between. Render a few clips with `--character <Id> --draft <Clips>`, pack them and look at `Temp/<out>/proof.png` and `proof-faces.png`. Check his stance beside Kage, the silhouette, the grip, the far shoulder, grounded feet, and gaps or plates that cut through each other. Repeat until every clip is right.
 8. **Render** without `--draft`, a few clips at a time, pack, look again, then pack with `--export`. It prints INCOMPLETE and still exports when only `Launched`, `GetUp` or `Kneel` is missing. It stops when the set is broken.
 9. **Put him in the game.** No scene and no character data names a sprite set. The game loads `Assets/Kage/Resources/Sprites/<game id>.asset`, so a character is a sprite fighter as soon as that asset exists.
-   - `python Tools/kage_test.py . SpriteSetBuilder build` imports the sheets and writes the asset of every folder under `Art/Sprites/Roster` whose manifest has a `character` (the `game` field). With the Editor open, Kage > Sprites > Build Roster does the same.
+   - `python Tools/kage_test.py . SpriteSetBuilder build` imports the sheets and writes the asset of every folder under `Art/Sprites/Roster` whose manifest has a `character` (the `game` field). With the Editor open, Kage > Sprites > Build Roster does the same. `-executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets <Id>` builds the sets it names alone, without the test runner ([the commands](#a-foes-drawings)).
    - `SpriteRoster` holds the exceptions: the characters who keep their part sets, the tutorial Hollow who borrows the Shade's set, and the weapons Kage is drawn with. `StageSprites` loads the sets a stage needs. Neither needs a line for an ordinary foe.
    - Run `SpriteContractTests|SpriteFighterTests|StageSpritesTests`. They pick up every set by themselves, and check that each blow is drawn during its hit window and within .45 m of its hit point.
    - `SpriteFighterReviewRender` draws every set in a real fight, to `Logs/sprites`. Look at those pictures too.
    - Commit the sheets, the JSON, the set asset and all their .meta files, and keep a proof sheet as `Screenshots/review/act1-sprites/<Id>.png`: `pack.py --exposures` draws one without the in-betweens.
    - A foe for the Prototype scene also needs wiring like `Ironclad` in `CombatSceneSetup.cs`. The game doesn't.
+   - Without the test runner, `Kage.Tests.ActTwoGalleryRender.CommandLine` takes the pictures of Act II's nine ([the command](../../docs/act2-character-design.md#pictures)).
 
 ## A foe's drawings
 
@@ -139,16 +157,28 @@ The owner's rule: a sub-boss (2026-12-23) and every other foe (2026-12-24) runs 
 - **The stances agree.** Walk, Idle and Block are cut between all the time: a foe who keeps a distance shifts his feet by a step about once a second. Carry the weapon in Walk as in Idle. Kuroe walked with her brush 28 degrees higher, and it leapt a metre up and back each time: she flickered. The game lowers a guard the way it went up, so a `Block` has to start where he stands: in the idle's carry, or with `enter=True`. Its last exposure is held as long as the guard is up, so don't repeat it. `Run` may hold the weapon elsewhere: the game shows it only once he has run for an eighth of a second, because most runs in a fight last two to six frames.
 - **Falls keep the weapon together too.** Between two neighbouring drawings of a clip that is no blow its point may move 1.5 m at most. Turn it a little with each exposure instead of flinging it round in one. A long shaft has to be past upright before the hand is down: the renderer tips a shaft that would go through the deck, forwards below 90 degrees and backwards above, and Kuroe's leapt 2.2 m from one to the other.
 - **An idle only breathes.** `breath(first, last)` with `pendulum`, `calm` and `fps=12` plays half a cycle of the source out and back in 2.7 seconds and keeps `calm` of its sway. It is all that moves on the "Prepare for battle" screen. Played as fast as a stride, the same source swung Kuroe's brush 15 cm twice a second. The foes of the roads take 24 exposures, two seconds.
-- **Another stance** is a clip named `<clip>@<stance>`, such as `Idle@storm`: Garan with the cleaver in his hands. The game shows it instead of the plain clip while the phase asks for that stance (`PhaseDef.stance`). An attack made in a stance says so with `stance`, and settles into that idle.
+- **Another stance** is a clip named `<clip>@<stance>`, such as `Idle@storm`: Garan with the cleaver in his hands. The game shows it instead of the plain clip while the phase asks for that stance (`PhaseDef.stance`). An attack made in a stance says so with `stance`, and settles into that idle. A clip that is found by its move has a stance's version too: `BackStep@second` shows Sayo's back step with the sword in her hand (`SpriteFighterSet.ForMove`, 2026-12-25).
 - **What it costs.** As BC7 the sheets take 344 MB for Kuroe, 600 MB for Garan (two stances), 276 MB for Hisame, 517 MB for Shiden and 998 MB for Raikon (three phases, 70 clips); 138 MB for the Shade, 124 MB for the Husk, 123 MB for the Shieldbearer, 116 MB for the Ironclad, 82 MB for the Footman, 81 MB for the Flicker, 70 MB for the Runner and 64 MB for the Chainthrower. Stepped, each of the last eight took 36 to 62 MB. Kage's katana set takes 309 MB. A stage loads only the sets it needs, behind the loading screen: Raikon's fight is the largest: his 998 MB beside about 550 MB of Kage's (2026-12-25, read in 5.3 s in the Editor). Garan's takes 835 MB, then the last road of Act I at 814 MB (six foes, 517 MB before 2026-12-24).
-- **Three ways to save memory, made for Raikon** (SAN-204), whose set is the largest. Nobody else's sheets or timings change with them.
-  - *The speed of each move.* A move that only his later phases play is never played as slowly as the others. `speeds` in his entry of `played.json` says how slowly it is (1.14 or 1.2 against 1.1), and it gets that many fewer drawings. The exporter finds out in which phases each move can start, and writes it for Raikon alone.
+- **What Act II's six cost** (measured 2026-12-25, 1 MB is 1,048,576 pixels):
+
+  | Set | Clips | Of the second stance | Drawings | MB |
+  | --- | --- | --- | --- | --- |
+  | Tsugumi | 56 | 16 states, 13 moves | 2283 | 658 |
+  | Sayo | 56 | 16 states, 12 moves | 2245 | 632 |
+  | Utsushi | 57 | 16 states, 14 moves | 2116 | 579 |
+  | Kasane | 56 | 15 states, 13 moves | 2310 | 827 |
+  | Hollow Ward | 26 | | 1072 | 311 |
+  | Hollow Mimic | 26 | | 1060 | 184 |
+
+  With the largest of Kage's sets beside them (and his empty-handed one where a spear can stay in a sub-boss) the stages take: The Repeating Street 755, Tsugumi 1249, Lantern Row 1175, Sayo 1223, The Two-Ended Bridge 1389, Utsushi 1170, The Unfinished Ward 1314, Kasane 1418 MB. The limit set for them was 1526 MB (1.6 GB). The sets of Act I have grown since the figures above by their falls and close-range clips. Measured the same way they are 394 MB (Kuroe), 704 (Garan), 321 (Hisame), 569 (Shiden), 149 (the Shade), 139 (the Husk), 138 (the Shieldbearer), 121 (the Ironclad), 91 (the Flicker), 87 (the Footman), 75 (the Runner) and 69 (the Chainthrower), and Kage's katana set 441.
+- **Three ways to save memory, made for Raikon** (SAN-204), whose set is the largest. Act I's other foes don't use them. Act II's sub-bosses have `speeds`, and some of their holds `breathe`.
+  - *The speed of each move.* A move that only his later phases play is never played as slowly as the others. `speeds` in his entry of `played.json` says how slowly it is (1.14 or 1.2 against 1.1), and it gets that many fewer drawings. The exporter finds out in which phases each move can start, and writes it for Raikon and for Act II's sub-bosses. Act I's other foes have none, so that their entries stay as they are.
   - *Moves nobody plays.* The retired six (`raikon.thunderSwing`, `stormBreak`, `skyfall`, `redlineCounter`, `redlineCounterShort`, `redlinePunish`) are not in `played.json` and not in the sums of the rate test. Keep them in `moves` on a clip, so that they still find a drawing, and `raikon_reach.json` still holds their hit points.
   - *`breathe`.* A pose held for half a second needs 25 drawings that hardly differ. With `breathe=True` every held pose of a clip (a source frame repeated in `frames`) goes a part of its creep, out and back over the same third of its drawings, slower where it turns, and ends where the next exposure begins (`breath` in `played.py`). A list of exposures does it for those holds alone. It is written into `drawings`, still 45 a second, and no picture comes twice in a row. In such a hold the cloth stands still but for the breath, so let it come to rest first: two or three exposures in which a splice's time runs on while its source stays. The first exposure of a blow can't breathe.
   - *`cloth_hold=(8,20)`* starts the cloth at source time 20 on exposure 8, the first exposure of a breathing hold. Choose a time between the preceding pose and the hold, so that hair and cape move on through the breath without extra drawings. The breath runs back to that time, so it has to be one at which they already stream: at 18 Raikon's hair still folds up from the blow before. The body and weapon keep their timing.
 - **In the air, ground the body.** Give the exposures of a leap `ground='body'`. With `'foot'` the drawings in which he tucks his feet up drop his knees through the line.
 
-After a move's frames or a foe's speed changed, write `played.json` and `raikon_reach.json` again (the first line), then render, pack and build. Raikon is in both before he has a set. `--tween` renders every drawing at half size for a look first.
+After a move's frames or a foe's speed changed, write `played.json` and the `<game id>_reach.json` files again (the first line), then render, pack and build. A foe is in them before he has a set: he is measured on his skeleton. `--tween` renders every drawing at half size for a look first.
 
 ```powershell
 python Tools/kage_test.py . SubBossDrawingRateTests.Write_WhatTheRendererReads played
@@ -158,11 +188,24 @@ python Tools/kage_test.py . SpriteSetBuilder build
 python Tools/kage_test.py . SubBossDrawingRateTests rate
 ```
 
+The first and the fourth line are no tests: they write files, and only use the test runner to do it. Both steps can also be started without it, for some foes alone:
+
+```powershell
+$unity = 'C:\Program Files\Unity\Hub\Editor\6000.6.9f1\Editor\Unity.exe'
+& $unity -batchmode -projectPath . -logFile Logs/played.log -executeMethod KageEditor.SpriteTimingExport.Write -only tsugumi,sayo | Out-Null
+& $unity -batchmode -projectPath . -logFile Logs/build.log -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets Tsugumi,HollowWard | Out-Null
+```
+
+- They end Unity themselves (no `-quit`), with exit code 0, or with 1 and the reason in the log after `FAILED`. The project may not be open in an Editor.
+- `-only` takes game ids or set ids. Without it everybody is written. The entries of the others keep their text and their places. If one foe can't be measured, nothing is written, and the log names every move at fault.
+- `-sets` takes the names of folders under `Art/Sprites/Roster`. A set that can't be built keeps the asset it had, and the others named are built all the same.
+- For Act II's own six the log also names the moves no phase is seen to play. They are written at the slowest speed. A move that only code starts is found when a lambda of a `Step` holds it, or a field of one of the foe's own classes (`TsugumiAbilities`, `HollowWardMoves`, `EchoWardStyle`). One that is neither, such as a technique copied from Kage, is not in the files.
+
 `SubBossDrawingRateTests` plays every move of every foe at his slowest and fails if any exposure is drawn less than 45 times a second, or if a sub-boss's idle does more than breathe. `SpriteFlickerTests` follows each of them through real fights, frame by frame, and fails if the weapon leaps while he stands, steps or guards.
 
 ## How far a blow reaches
 
-The game slides a picture .45 m at most towards the point where the skeleton lands the blow (`SpriteBridge.MaxSlide`), so the drawn weapon or limb has to be within that of it. A quick foe passes over the first drawing of a strike; when the ones he does show end more than 6 cm short, the slide makes up for it (Raikon's Kabuto-Wari and Gale Sever). For a fighter with a `<game id>_reach.json` beside `pack.py`, the packer checks it without the game. Raikon has one: `raikon_reach.json`, from the same exporter as `played.json`.
+The game slides a picture .45 m at most towards the point where the skeleton lands the blow (`SpriteBridge.MaxSlide`), so the drawn weapon or limb has to be within that of it. A quick foe passes over the first drawing of a strike; when the ones he does show end more than 6 cm short, the slide makes up for it (Raikon's Kabuto-Wari and Gale Sever). For a fighter with a `<game id>_reach.json` beside `pack.py`, the packer checks it without the game. Raikon has one, and Tsugumi, Sayo, Utsushi, Kasane, the Hollow Ward and the Hollow Mimic get theirs from the same exporter as `played.json`.
 
 - It holds every hit window of every move: its frames, its hit points, the one that gets furthest ahead (`point`) and on which frame, how far that is ahead of his feet (`reach`, which is `Fighter.StrikeExtent`) and how high (`height`), in metres.
 - `pack.py` prints one line for each window of each move a clip shows, by the sums of `SpriteBridge.Gap`: `gap +0.20` means the hit point lies .2 m beyond the drawing. More than .45 either way is a `CHECK`. The height is only printed.
@@ -171,7 +214,7 @@ The game slides a picture .45 m at most towards the point where the skeleton lan
 
 ## Points for effects
 
-A character file with `anchors=True` gets the places effects are fixed to in every drawing of his manifest: `eyes`, `hands`, `feet`, `knees`, `elbows`, `guard`, `scabbard`, `chest` and `hips` (`ANCHORS` in `contract.py`). Each is x and y in cell coordinates and 1 if his body hides the point, else 0. The pairs hold his right one, then his left. They are taken from the finished pose, after the cloth and with his feet on the deck.
+A character file with `anchors=True` (Raikon and Act II's six) gets the places effects are fixed to in every drawing of his manifest: `eyes`, `hands`, `feet`, `knees`, `elbows`, `guard`, `scabbard`, `chest` and `hips` (`ANCHORS` in `contract.py`). Each is x and y in cell coordinates and 1 if his body hides the point, else 0. The pairs hold his right one, then his left. They are taken from the finished pose, after the cloth and with his feet on the deck.
 
 - **Hidden** means something of his is drawn in front of the point: his body, the other leg, his cape. A limb's own sleeve doesn't count (`OWN` in `render.py`), and neither does a weapon passing over him. The point is given all the same.
 - **The costume may know better than the bones.** Give its class a method `anchors()` that returns `{name: world place}`, a Vector in metres such as `self.eye`, for any of `eyes`, `handR`, `handL`, `footR`, `footL`, `kneeR`, `kneeL`, `elbowR`, `elbowL`, `guard`, `scabbard`, `chest` and `hips`. None leaves the point out, and a pair needs both its sides. It is called once the pose, the cloth and the weapon are in place. Without it the eyes are `self.eye` (hidden when `self.eye_facing` is False), the scabbard's mouth is a place at his left hip, and the guard is the weapon's `hilt`, or the scabbard's mouth while the sword is put away.
@@ -186,7 +229,7 @@ python Tools/kage_combat/pack.py --character Raikon --anchors --exposures raikon
 
 ## Chest to chest
 
-Kuroe, Garan, Hisame and Shiden each have two attacks for a Kage who stands against them, and Garan two more with the cleaver in his hands: `kuroe.stampSeal`, `kuroe.shortStrokes`, `garan.grindstone`, `garan.threshingKnee`, `garan.butcherBlock`, `garan.hornRam`, `hisame.patter`, `hisame.eavesElbow`, `shiden.shortDrill`, `shiden.hobnail` ([foe-move-sets.md](../../docs/foe-move-sets.md#chest-to-chest)).
+Act II's sub-bosses have theirs in their own tables ([foe-move-sets.md](../../docs/foe-move-sets.md#chest-to-chest)). Kuroe, Garan, Hisame and Shiden each have two attacks for a Kage who stands against them, and Garan two more with the cleaver in his hands: `kuroe.stampSeal`, `kuroe.shortStrokes`, `garan.grindstone`, `garan.threshingKnee`, `garan.butcherBlock`, `garan.hornRam`, `hisame.patter`, `hisame.eavesElbow`, `shiden.shortDrill`, `shiden.hobnail` ([foe-move-sets.md](../../docs/foe-move-sets.md#chest-to-chest)).
 
 - A key of `closeup.py` is a moment of the clip: the source under it, the angle of each limb in the picture, how far the chest and hips are turned and the back is bent, where the weapon is, and which limb lands from there on (`blow`). The upper bone is always aimed before the lower one, or turning a thigh swings the shin away again.
 - A long weapon goes back into one hand, behind the head (`hands='right'`, `blade` about 115), or its shaft crosses the face.

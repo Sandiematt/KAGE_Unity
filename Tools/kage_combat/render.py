@@ -861,7 +861,7 @@ for key in wanted:
     for o in extra:
         o.hide_render = True
     off_blade = spec.get('off_blade') or blade
-    first, last = min(frames), max(frames)
+    first, last = min(frames), math.ceil(max(frames))
     # A pendulum loop plays its source out and back again over the same drawings, as breathing does.
     swings = spec.get('pendulum')
     assert not swings or loop and frames[0]==first and 'period' not in spec, (key,'a pendulum loops from its first source frame and has no period')

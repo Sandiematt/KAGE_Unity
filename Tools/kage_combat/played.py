@@ -2,10 +2,12 @@
 
 played.json holds a sub-boss's moves (total frames and hit windows), the slowest he plays them and his steps in metres a frame. Raikon's entry has
 speeds besides: the moves that only his later phases play, each with the slowest it is ever played at. It leaves out the six moves no phase plays any more.
-SubBossDrawingRateTests in the game writes it, and holds the finished sheets to the same sums.
+The entries of Act II's own six have speeds too where a phase of theirs calls for it, and leave nothing out.
+KageEditor.SpriteTimingExport in the game writes it, and SubBossDrawingRateTests holds the finished sheets to the same sums.
 played_kage.json holds Kage's sets, from KageDrawingRateTests: clip by clip, the fight frames of every exposure as the game itself plays it, the
 longest of all the moves that show it. A set of his lends clips to others, so their moves count too.
-raikon_reach.json, from SubBossDrawingRateTests too, holds how far each blow of Raikon's gets and how high (hits below). pack.py holds his strikes to it.
+<game id>_reach.json, from SpriteTimingExport too, holds how far each blow of a fighter gets and how high (hits below). pack.py holds his strikes to it.
+Raikon has one, and Tsugumi, Sayo, Utsushi, Kasane, the Hollow Ward and the Hollow Mimic.
 """
 import math
 
