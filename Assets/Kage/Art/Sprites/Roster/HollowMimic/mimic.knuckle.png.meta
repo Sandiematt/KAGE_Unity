@@ -1,0 +1,937 @@
+fileFormatVersion: 2
+guid: 1980bc97ef242934f90a50610c573515
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mimic.knuckle_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 440
+        width: 400
+        height: 452
+      alignment: 9
+      pivot: {x: 0.59, y: 0.013716814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a3cb7934f875cd498d1b86d6534ebd3
+      internalID: -743571905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_01
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 452
+        width: 408
+        height: 440
+      alignment: 9
+      pivot: {x: 0.59068626, y: 0.009545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 271f445108c9800449b80c7f583260e3
+      internalID: 1583938267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_02
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 12
+        width: 416
+        height: 424
+      alignment: 9
+      pivot: {x: 0.60096157, y: 0.012264151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db6587b88973334aa9844c036068cfc
+      internalID: 319691332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_03
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 16
+        width: 408
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6127451, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45b12b99fc06f6345a0781c5903fc45e
+      internalID: -1698122197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_04
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 16
+        width: 412
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6213592, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b198a1a4a3b21634e9a95db98c5da216
+      internalID: -1189639173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_05
+      rect:
+        serializedVersion: 2
+        x: 2792
+        y: 16
+        width: 420
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6238095, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d80282b044798a646a4a45322d9085e9
+      internalID: 1738341681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_06
+      rect:
+        serializedVersion: 2
+        x: 3216
+        y: 16
+        width: 424
+        height: 420
+      alignment: 9
+      pivot: {x: 0.629717, y: 0.012380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1857e17ae282e8c41966aada6051bb43
+      internalID: -1274533416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_07
+      rect:
+        serializedVersion: 2
+        x: 3644
+        y: 16
+        width: 424
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6320755, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 067e4d4830a989340af875f92688041c
+      internalID: -1688264551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_08
+      rect:
+        serializedVersion: 2
+        x: 4072
+        y: 16
+        width: 424
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6367925, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d726e8484a056ce47a6655f91199ea74
+      internalID: 1688778871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_09
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 16
+        width: 424
+        height: 420
+      alignment: 9
+      pivot: {x: 0.6391509, y: 0.0076190475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b9e5b5b4d75744ab63b146fe6713f7
+      internalID: -876562004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_10
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 12
+        width: 416
+        height: 424
+      alignment: 9
+      pivot: {x: 0.6394231, y: 0.014622642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca748104b8a81b4f8394f93a2af3546
+      internalID: 2113308692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_11
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 12
+        width: 416
+        height: 424
+      alignment: 9
+      pivot: {x: 0.5985577, y: 0.014622642}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd024e9c8f064b442978b84f81f275bf
+      internalID: -1151635071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_12
+      rect:
+        serializedVersion: 2
+        x: 4928
+        y: 16
+        width: 416
+        height: 420
+      alignment: 9
+      pivot: {x: 0.5480769, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76bbe991af3ee864ab6f4620e1ecbf7b
+      internalID: 1065634197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_13
+      rect:
+        serializedVersion: 2
+        x: 5348
+        y: 16
+        width: 412
+        height: 420
+      alignment: 9
+      pivot: {x: 0.54126215, y: 0.014761905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b79d8a9fc794244a17fb750d213b7a
+      internalID: -1090053105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_14
+      rect:
+        serializedVersion: 2
+        x: 5764
+        y: 20
+        width: 416
+        height: 416
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.0076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff7655d12fcf5f74a872262cb4cc8c49
+      internalID: -394590704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_15
+      rect:
+        serializedVersion: 2
+        x: 6184
+        y: 20
+        width: 416
+        height: 416
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.014903846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e551038ab3fec74eba7a1e2784c9ccb
+      internalID: -113192971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_16
+      rect:
+        serializedVersion: 2
+        x: 6604
+        y: 20
+        width: 388
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5103093, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1cf7b67854d8644ea8335d412bb994a
+      internalID: -2046596148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_17
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 12
+        width: 332
+        height: 424
+      alignment: 9
+      pivot: {x: 0.45783132, y: 0.012264151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12d091462b524604ca608f5711d2c86f
+      internalID: -164563038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_18
+      rect:
+        serializedVersion: 2
+        x: 6792
+        y: 460
+        width: 340
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5088235, y: 0.014351852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6536086538e1a094e8f6b96158b99f95
+      internalID: 146711502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_19
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 360
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5361111, y: 0.009722223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f07b515e1c134bf46afee9c8c0dd8297
+      internalID: -271459072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_20
+      rect:
+        serializedVersion: 2
+        x: 5220
+        y: 456
+        width: 376
+        height: 436
+      alignment: 9
+      pivot: {x: 0.5611702, y: 0.014220184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685f205413841e341a3eeb34c9345372
+      internalID: -1225206218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_21
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 456
+        width: 392
+        height: 436
+      alignment: 9
+      pivot: {x: 0.57653064, y: 0.011926605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85b62cd553a782342aa702baab9d4046
+      internalID: -19163787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_22
+      rect:
+        serializedVersion: 2
+        x: 5996
+        y: 456
+        width: 400
+        height: 436
+      alignment: 9
+      pivot: {x: 0.585, y: 0.0073394496}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c3559c6149c194495dd2aabe02b96b
+      internalID: -1256611617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_23
+      rect:
+        serializedVersion: 2
+        x: 2804
+        y: 452
+        width: 404
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5891089, y: 0.014090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f9460facafdda48bade900f0884c9a
+      internalID: -440824695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_24
+      rect:
+        serializedVersion: 2
+        x: 3212
+        y: 452
+        width: 404
+        height: 440
+      alignment: 9
+      pivot: {x: 0.59653467, y: 0.011818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8923e4fda45c99418f35cef0f2ee961
+      internalID: 1351158966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_25
+      rect:
+        serializedVersion: 2
+        x: 3620
+        y: 452
+        width: 404
+        height: 440
+      alignment: 9
+      pivot: {x: 0.60643566, y: 0.009545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0d67c9a5723c904faf53e64fe8bc800
+      internalID: 2132183133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_26
+      rect:
+        serializedVersion: 2
+        x: 4028
+        y: 452
+        width: 400
+        height: 440
+      alignment: 9
+      pivot: {x: 0.6125, y: 0.009545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e348734e793e0ce488701c42f7eec5dc
+      internalID: 1381114766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_27
+      rect:
+        serializedVersion: 2
+        x: 4432
+        y: 452
+        width: 392
+        height: 440
+      alignment: 9
+      pivot: {x: 0.61734694, y: 0.014090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 755cc51c4b8b09946aadfbd24eda9120
+      internalID: 1707100693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_28
+      rect:
+        serializedVersion: 2
+        x: 6400
+        y: 456
+        width: 388
+        height: 436
+      alignment: 9
+      pivot: {x: 0.6159794, y: 0.009633028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3d0cf6cbdc29f54a90483a553a18c75
+      internalID: 1392599285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_29
+      rect:
+        serializedVersion: 2
+        x: 4828
+        y: 452
+        width: 388
+        height: 440
+      alignment: 9
+      pivot: {x: 0.61082476, y: 0.014090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d2a223e4c9eab147a6647a066ced033
+      internalID: 315226070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_30
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 448
+        width: 388
+        height: 444
+      alignment: 9
+      pivot: {x: 0.6056701, y: 0.011711712}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d48a2827e2ff0e48843e63d08680534
+      internalID: 227750590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_31
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 444
+        width: 388
+        height: 448
+      alignment: 9
+      pivot: {x: 0.6030928, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97ee0d02924471a4cb94abae361e0138
+      internalID: 589323843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_32
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 440
+        width: 392
+        height: 452
+      alignment: 9
+      pivot: {x: 0.59438777, y: 0.009292035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4b8d5bd254b1b42a1da86d07d573d9
+      internalID: -1978955200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_33
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 440
+        width: 396
+        height: 452
+      alignment: 9
+      pivot: {x: 0.59090906, y: 0.007079646}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcad49d36f4806e4295425e7002c4de3
+      internalID: -1421950453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mimic.knuckle_34
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 440
+        width: 400
+        height: 452
+      alignment: 9
+      pivot: {x: 0.5875, y: 0.009292035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa339ce747165ca43b3203b2b68d281a
+      internalID: 988379746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 25bdbdf5aa8828b4fae2b9ffc2bcced3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mimic.knuckle_00: -743571905
+      mimic.knuckle_01: 1583938267
+      mimic.knuckle_02: 319691332
+      mimic.knuckle_03: -1698122197
+      mimic.knuckle_04: -1189639173
+      mimic.knuckle_05: 1738341681
+      mimic.knuckle_06: -1274533416
+      mimic.knuckle_07: -1688264551
+      mimic.knuckle_08: 1688778871
+      mimic.knuckle_09: -876562004
+      mimic.knuckle_10: 2113308692
+      mimic.knuckle_11: -1151635071
+      mimic.knuckle_12: 1065634197
+      mimic.knuckle_13: -1090053105
+      mimic.knuckle_14: -394590704
+      mimic.knuckle_15: -113192971
+      mimic.knuckle_16: -2046596148
+      mimic.knuckle_17: -164563038
+      mimic.knuckle_18: 146711502
+      mimic.knuckle_19: -271459072
+      mimic.knuckle_20: -1225206218
+      mimic.knuckle_21: -19163787
+      mimic.knuckle_22: -1256611617
+      mimic.knuckle_23: -440824695
+      mimic.knuckle_24: 1351158966
+      mimic.knuckle_25: 2132183133
+      mimic.knuckle_26: 1381114766
+      mimic.knuckle_27: 1707100693
+      mimic.knuckle_28: 1392599285
+      mimic.knuckle_29: 315226070
+      mimic.knuckle_30: 227750590
+      mimic.knuckle_31: 589323843
+      mimic.knuckle_32: -1978955200
+      mimic.knuckle_33: -1421950453
+      mimic.knuckle_34: 988379746
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

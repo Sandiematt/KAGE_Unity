@@ -1,0 +1,960 @@
+fileFormatVersion: 2
+guid: d44e56cc88178a84f8c92fae596722c2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ward.knock_00
+      rect:
+        serializedVersion: 2
+        x: 4348
+        y: 456
+        width: 648
+        height: 436
+      alignment: 9
+      pivot: {x: 0.38734567, y: 0.012844036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb7c14681f2c224bb058f1ab8894a14
+      internalID: -2109483924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_01
+      rect:
+        serializedVersion: 2
+        x: 5000
+        y: 456
+        width: 628
+        height: 436
+      alignment: 9
+      pivot: {x: 0.3933121, y: 0.012844036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a1320cba59aa8458833b81b3383429
+      internalID: 1725561625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_02
+      rect:
+        serializedVersion: 2
+        x: 5632
+        y: 456
+        width: 604
+        height: 436
+      alignment: 9
+      pivot: {x: 0.40231788, y: 0.012844036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82957461c423f62479307e9dbccbf7df
+      internalID: -597623348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_03
+      rect:
+        serializedVersion: 2
+        x: 3096
+        y: 452
+        width: 592
+        height: 440
+      alignment: 9
+      pivot: {x: 0.4206081, y: 0.010454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d8cb0cd124b30a45862264c8d741e02
+      internalID: 539065484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_04
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 448
+        width: 580
+        height: 444
+      alignment: 9
+      pivot: {x: 0.43448275, y: 0.012612613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cfab4dd8d8311e44816bfc8d7c6ee11
+      internalID: 1261677494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_05
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 448
+        width: 572
+        height: 444
+      alignment: 9
+      pivot: {x: 0.4458042, y: 0.008108108}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e955768ad5125f41b8604f1b33bff94
+      internalID: -355200685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 444
+        width: 568
+        height: 448
+      alignment: 9
+      pivot: {x: 0.45422536, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c1b6d05bff53bf44ae1e30f41f128c5
+      internalID: -1994521629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_07
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 444
+        width: 564
+        height: 448
+      alignment: 9
+      pivot: {x: 0.4609929, y: 0.008035715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99888a24f10c57e4ba906d22b4bb789d
+      internalID: 508187182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_08
+      rect:
+        serializedVersion: 2
+        x: 4736
+        y: 916
+        width: 560
+        height: 452
+      alignment: 9
+      pivot: {x: 0.46607143, y: 0.0123893805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24832ab68a6062342983623e10dbe3e4
+      internalID: -62626567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_09
+      rect:
+        serializedVersion: 2
+        x: 5300
+        y: 916
+        width: 552
+        height: 452
+      alignment: 9
+      pivot: {x: 0.4728261, y: 0.007964602}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a04a0ef3118d43340b28356c8af8e23f
+      internalID: -1708211789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_10
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 904
+        width: 620
+        height: 464
+      alignment: 9
+      pivot: {x: 0.42741936, y: 0.0120689655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eb7d62d6500b8d40a7ade7f4a1140a2
+      internalID: 1427421245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_11
+      rect:
+        serializedVersion: 2
+        x: 4160
+        y: 1376
+        width: 728
+        height: 472
+      alignment: 9
+      pivot: {x: 0.3708791, y: 0.011864407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e297c10ec3f5ab346a73e1c45ebb95e1
+      internalID: -1045860335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1372
+        width: 800
+        height: 476
+      alignment: 9
+      pivot: {x: 0.34625, y: 0.013865546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd95a4e30d83f9645a990e29607b913b
+      internalID: 1031547574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_13
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 1372
+        width: 820
+        height: 476
+      alignment: 9
+      pivot: {x: 0.34756097, y: 0.013865546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 741131f5654819140a70f42496d7c373
+      internalID: -1316557348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_14
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1372
+        width: 832
+        height: 476
+      alignment: 9
+      pivot: {x: 0.3497596, y: 0.013865546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7deb5955092e4449b84377ab2a7f6c0
+      internalID: -629843228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_15
+      rect:
+        serializedVersion: 2
+        x: 4892
+        y: 1376
+        width: 848
+        height: 472
+      alignment: 9
+      pivot: {x: 0.35023585, y: 0.007627119}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c06f0bbf29f641c4e9f4b00f878c946a
+      internalID: 1291456880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_16
+      rect:
+        serializedVersion: 2
+        x: 5744
+        y: 1376
+        width: 848
+        height: 472
+      alignment: 9
+      pivot: {x: 0.35259435, y: 0.007627119}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faef43be6f73cc04c88e942ade7cde07
+      internalID: -1749332076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_17
+      rect:
+        serializedVersion: 2
+        x: 2468
+        y: 1372
+        width: 844
+        height: 476
+      alignment: 9
+      pivot: {x: 0.35308057, y: 0.013865546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caeb64e7bcb76624a91c7c851362b6e1
+      internalID: -327774612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_18
+      rect:
+        serializedVersion: 2
+        x: 3316
+        y: 1372
+        width: 840
+        height: 476
+      alignment: 9
+      pivot: {x: 0.35119048, y: 0.013865546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d3af595731e3a34f9ba3494d87473d6
+      internalID: -1335668839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_19
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 896
+        width: 832
+        height: 472
+      alignment: 9
+      pivot: {x: 0.34855768, y: 0.007627119}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf805d06ebb33fc4cb446d6e22b53d0e
+      internalID: -15274788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 896
+        width: 828
+        height: 472
+      alignment: 9
+      pivot: {x: 0.3442029, y: 0.011864407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9900a31d03c4c3f49b69d9c85f4c63ec
+      internalID: -936223011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_21
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 900
+        width: 816
+        height: 468
+      alignment: 9
+      pivot: {x: 0.34313726, y: 0.0076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3efb5e9985fed10479ef8ecca62d8e92
+      internalID: 301174430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_22
+      rect:
+        serializedVersion: 2
+        x: 3116
+        y: 904
+        width: 808
+        height: 464
+      alignment: 9
+      pivot: {x: 0.3440594, y: 0.009913793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e9c06ed29f3a2a4dae246402e3d9842
+      internalID: -1755361938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_23
+      rect:
+        serializedVersion: 2
+        x: 3928
+        y: 908
+        width: 804
+        height: 460
+      alignment: 9
+      pivot: {x: 0.34577113, y: 0.014347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ce62d8636f0f5a4ea9799fa25f6934b
+      internalID: 201504029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_24
+      rect:
+        serializedVersion: 2
+        x: 5856
+        y: 916
+        width: 796
+        height: 452
+      alignment: 9
+      pivot: {x: 0.3517588, y: 0.0123893805}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a020660c0698b254b975b4b7b3af83bb
+      internalID: -327676970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_25
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 448
+        width: 788
+        height: 444
+      alignment: 9
+      pivot: {x: 0.3604061, y: 0.01036036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 321123639b631be49bc42b25c4e06798
+      internalID: 1756204831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_26
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 780
+        height: 436
+      alignment: 9
+      pivot: {x: 0.36923078, y: 0.008256881}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ab58955d51e6d7459e5c366d0f0cc69
+      internalID: 1294790097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_27
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 8
+        width: 772
+        height: 432
+      alignment: 9
+      pivot: {x: 0.376943, y: 0.015277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb8d5b81f22c1054ba85d031300acba1
+      internalID: -636194747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_28
+      rect:
+        serializedVersion: 2
+        x: 2876
+        y: 8
+        width: 760
+        height: 432
+      alignment: 9
+      pivot: {x: 0.38289472, y: 0.015277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 907df38e66e437b43b24fd185253311a
+      internalID: -1923660463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_29
+      rect:
+        serializedVersion: 2
+        x: 3640
+        y: 8
+        width: 744
+        height: 432
+      alignment: 9
+      pivot: {x: 0.38709676, y: 0.0129629625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8683c7bb2ca66954d988150aad96756d
+      internalID: 1441734217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_30
+      rect:
+        serializedVersion: 2
+        x: 4388
+        y: 8
+        width: 720
+        height: 432
+      alignment: 9
+      pivot: {x: 0.39166668, y: 0.0129629625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b8a427086893bc4ea306977ea98d394
+      internalID: -1292475472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_31
+      rect:
+        serializedVersion: 2
+        x: 5112
+        y: 8
+        width: 692
+        height: 432
+      alignment: 9
+      pivot: {x: 0.3916185, y: 0.010648148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e8bb842b05ed7e46b9d36471a14c5da
+      internalID: -583827894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_32
+      rect:
+        serializedVersion: 2
+        x: 5808
+        y: 8
+        width: 664
+        height: 432
+      alignment: 9
+      pivot: {x: 0.39307228, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36907c31d6c5f664aa20034e035b0a24
+      internalID: -480036712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_33
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 4
+        width: 652
+        height: 436
+      alignment: 9
+      pivot: {x: 0.39263803, y: 0.010550459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeca6cb87bc6ee54db549d9e5b6a9ffd
+      internalID: 491717065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_34
+      rect:
+        serializedVersion: 2
+        x: 3692
+        y: 452
+        width: 652
+        height: 440
+      alignment: 9
+      pivot: {x: 0.38957056, y: 0.012727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db94ce7efd3e0b048bde82ee464a511d
+      internalID: 1801891674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ward.knock_35
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 4
+        width: 652
+        height: 436
+      alignment: 9
+      pivot: {x: 0.38957056, y: 0.010550459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ab2a70780fe0a041a586e39a6e55006
+      internalID: -611462273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 38cb27175d69fdd4d9869a6caa29f1c4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ward.knock_00: -2109483924
+      ward.knock_01: 1725561625
+      ward.knock_02: -597623348
+      ward.knock_03: 539065484
+      ward.knock_04: 1261677494
+      ward.knock_05: -355200685
+      ward.knock_06: -1994521629
+      ward.knock_07: 508187182
+      ward.knock_08: -62626567
+      ward.knock_09: -1708211789
+      ward.knock_10: 1427421245
+      ward.knock_11: -1045860335
+      ward.knock_12: 1031547574
+      ward.knock_13: -1316557348
+      ward.knock_14: -629843228
+      ward.knock_15: 1291456880
+      ward.knock_16: -1749332076
+      ward.knock_17: -327774612
+      ward.knock_18: -1335668839
+      ward.knock_19: -15274788
+      ward.knock_20: -936223011
+      ward.knock_21: 301174430
+      ward.knock_22: -1755361938
+      ward.knock_23: 201504029
+      ward.knock_24: -327676970
+      ward.knock_25: 1756204831
+      ward.knock_26: 1294790097
+      ward.knock_27: -636194747
+      ward.knock_28: -1923660463
+      ward.knock_29: 1441734217
+      ward.knock_30: -1292475472
+      ward.knock_31: -583827894
+      ward.knock_32: -480036712
+      ward.knock_33: 491717065
+      ward.knock_34: 1801891674
+      ward.knock_35: -611462273
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
