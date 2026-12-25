@@ -1,0 +1,615 @@
+fileFormatVersion: 2
+guid: 711e1a199c4dcac498083df0de9e1dd3
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jump@balanced_00
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 1320
+        width: 472
+        height: 668
+      alignment: 9
+      pivot: {x: 0.51059324, y: 0.0064371256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22ce141b58f456344981bb0909356112
+      internalID: 636505067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_01
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1324
+        width: 468
+        height: 664
+      alignment: 9
+      pivot: {x: 0.50641024, y: 0.0064759036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24a1d9bb090b68a4ebade842d9e2c7e6
+      internalID: -1804440751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_02
+      rect:
+        serializedVersion: 2
+        x: 2488
+        y: 1324
+        width: 532
+        height: 664
+      alignment: 9
+      pivot: {x: 0.5206767, y: 0.007981928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32a04df20545b9b44896333a4a5303bf
+      internalID: 2133357383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_03
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1312
+        width: 536
+        height: 676
+      alignment: 9
+      pivot: {x: 0.54664177, y: 0.007840237}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 740d5146d99ea9549bcabcf90b947c3b
+      internalID: 980541243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_04
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1316
+        width: 516
+        height: 672
+      alignment: 9
+      pivot: {x: 0.5251938, y: 0.0063988096}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8682a77597409c54e9ee3707530f6114
+      internalID: -2092876878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_05
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 1324
+        width: 532
+        height: 664
+      alignment: 9
+      pivot: {x: 0.52255636, y: 0.007981928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5409f4221b5700a48ac6de23fc54bcec
+      internalID: 974991287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_06
+      rect:
+        serializedVersion: 2
+        x: 2908
+        y: 664
+        width: 544
+        height: 644
+      alignment: 9
+      pivot: {x: 0.52205884, y: 0.011335404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3eb4efe8c428a2488491d92992fd17d
+      internalID: 481938347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_07
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 548
+        height: 636
+      alignment: 9
+      pivot: {x: 0.520073, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2fb74a7480d96d4782b98aa20bb5a67
+      internalID: -122314742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_08
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 16
+        width: 552
+        height: 624
+      alignment: 9
+      pivot: {x: 0.5018116, y: 0.0068910257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 482f0a580d3f0924bbd3beb078f6a016
+      internalID: -379358236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_09
+      rect:
+        serializedVersion: 2
+        x: 2556
+        y: 24
+        width: 548
+        height: 616
+      alignment: 9
+      pivot: {x: 0.479927, y: 0.0118506495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a36e0b42fdedee499cd7fce5dbfa754
+      internalID: 2129440762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_10
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 8
+        width: 524
+        height: 632
+      alignment: 9
+      pivot: {x: 0.48282441, y: 0.0083860755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 805613cb3ad2e0649b6c86c077c8c08c
+      internalID: 1939836553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_11
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 660
+        width: 500
+        height: 648
+      alignment: 9
+      pivot: {x: 0.486, y: 0.011265432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f54d05fc4d971d4aafe3d3ced7b7152
+      internalID: 378595373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_12
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 648
+        width: 484
+        height: 660
+      alignment: 9
+      pivot: {x: 0.47933885, y: 0.008030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 261aa22fd54e92941952734f6090a903
+      internalID: -39946652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_13
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 644
+        width: 480
+        height: 664
+      alignment: 9
+      pivot: {x: 0.4875, y: 0.009487952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13d9cad6dfa9c0542b2fb4cade85489d
+      internalID: 38592743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_14
+      rect:
+        serializedVersion: 2
+        x: 2420
+        y: 660
+        width: 484
+        height: 648
+      alignment: 9
+      pivot: {x: 0.49586776, y: 0.0066358023}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d28818b2dd84f946b666ecd83b33a6c
+      internalID: -363645500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_15
+      rect:
+        serializedVersion: 2
+        x: 2084
+        y: 16
+        width: 468
+        height: 624
+      alignment: 9
+      pivot: {x: 0.48076922, y: 0.011698718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83ab89df3c2594d4094333e9a6b670de
+      internalID: 31332073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_16
+      rect:
+        serializedVersion: 2
+        x: 3108
+        y: 24
+        width: 456
+        height: 616
+      alignment: 9
+      pivot: {x: 0.44956142, y: 0.008603896}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b454778d8d4a5714390bcae78aae2a81
+      internalID: 763233008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_17
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 4
+        width: 440
+        height: 636
+      alignment: 9
+      pivot: {x: 0.4409091, y: 0.011477987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92c0680be92e72b4193ad2761ceb5c32
+      internalID: -279643961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_18
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 656
+        width: 476
+        height: 652
+      alignment: 9
+      pivot: {x: 0.4327731, y: 0.008128834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94af5a996a596f143bf9bb6a3c5c7ec0
+      internalID: 970705591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_19
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 644
+        width: 456
+        height: 664
+      alignment: 9
+      pivot: {x: 0.4890351, y: 0.0064759036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5da7b894a0331941b05ce7a05cae791
+      internalID: 511206178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump@balanced_20
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1316
+        width: 472
+        height: 672
+      alignment: 9
+      pivot: {x: 0.5084746, y: 0.0108630955}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 535f0753d72ce5946afefc40c81448af
+      internalID: -1872328770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a63cdb82b61f1f14bac19283d8558389
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Jump@balanced_00: 636505067
+      Jump@balanced_01: -1804440751
+      Jump@balanced_02: 2133357383
+      Jump@balanced_03: 980541243
+      Jump@balanced_04: -2092876878
+      Jump@balanced_05: 974991287
+      Jump@balanced_06: 481938347
+      Jump@balanced_07: -122314742
+      Jump@balanced_08: -379358236
+      Jump@balanced_09: 2129440762
+      Jump@balanced_10: 1939836553
+      Jump@balanced_11: 378595373
+      Jump@balanced_12: -39946652
+      Jump@balanced_13: 38592743
+      Jump@balanced_14: -363645500
+      Jump@balanced_15: 31332073
+      Jump@balanced_16: 763233008
+      Jump@balanced_17: -279643961
+      Jump@balanced_18: 970705591
+      Jump@balanced_19: 511206178
+      Jump@balanced_20: -1872328770
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
