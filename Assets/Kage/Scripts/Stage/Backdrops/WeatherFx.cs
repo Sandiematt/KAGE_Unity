@@ -38,6 +38,9 @@ namespace Kage
         /// <summary>The wind's current extra slant (degrees) of a downpour: it gusts, the same for every layer of rain at the same time.</summary>
         public float Gust => _gustDeg <= 0f ? 0f : GustAt(_t, _gustDeg);
 
+        // on the clock of the wind it follows, so that rain and cloth feel one gust
+        void Awake() => _t = StageWind.Now;
+
         /// <summary>The slant (degrees from straight down) drop <paramref name="i"/> of a downpour falls at now.</summary>
         public float SlantOf(int i) => _ang == null ? 0f : _ang[i] + Gust;
 
@@ -277,8 +280,8 @@ namespace Kage
             _ownMat.SetColor("_Color", new Color(1f + 2.2f * l, 1f + 1.7f * l, 1f + 1.8f * l, 1f));
         }
 
-        /// <summary>The wind's gust at time <paramref name="t"/>: two slow swells, never steady, never more than <paramref name="amp"/>.</summary>
-        static float GustAt(float t, float amp) => amp * (0.5f + 0.3f * Mathf.Sin(t * 0.83f) + 0.2f * Mathf.Sin(t * 2.07f + 1.3f));
+        /// <summary>The wind's gust at time <paramref name="t"/>, never steady, never more than <paramref name="amp"/>: the gust that moves the cloth and the clouds (<see cref="StageWind"/>).</summary>
+        static float GustAt(float t, float amp) => amp * (0.35f + 0.65f * StageWind.Gust(0f, t));
 
         static Vector2 Dir(float deg) => new Vector2(Mathf.Sin(deg * Mathf.Deg2Rad), -Mathf.Cos(deg * Mathf.Deg2Rad));
 

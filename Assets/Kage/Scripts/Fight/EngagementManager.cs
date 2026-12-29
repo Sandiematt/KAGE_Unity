@@ -61,10 +61,10 @@ namespace Kage
         /// <summary>The rules for turns and places hold among foes who press on (AIInputSource.Pressure.cs), on the roads of both acts, and not for a foe driven some other way.</summary>
         static bool Shares(Fighter f) => f != null && f.input is AIInputSource { passive: false, PressesOn: true };
         /// <summary>
-        /// The Chainthrower is one too, though he has no armour and so no finisher's tier: until 2026-12-29 he counted as a footman, and beside two mini-bosses, who yield only
+        /// The Chainthrower is one too, though he has no armour: until 2026-12-29 he counted as a footman, and beside two mini-bosses, who yield only
         /// to another, he watched the whole fight.
         /// </summary>
-        static bool MiniBoss(Fighter f) => Shares(f) && (Finishers.TierOf(f) == FinisherTier.MiniBoss || f.CharacterId == OrderChainthrower.Id);
+        static bool MiniBoss(Fighter f) => Shares(f) && Finishers.TierOf(f) == FinisherTier.MiniBoss;
 
         /// <summary>
         /// <paramref name="f"/> struck last, and a partner beside Kage is free to go now (<see cref="EngagementTuning.turnFrames"/>). Or that partner has not struck for

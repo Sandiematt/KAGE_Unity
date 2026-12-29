@@ -99,6 +99,23 @@ uses its original decisions and random draws.
 
 The fixed-seed EditMode cases live in `Assets/Kage/Tests/EditMode/AiDefenceTests.cs`.
 
+### Sub-bosses meet what they can't react to (2026-12-29)
+
+The owner, after playing: "the sub bosses are not even deflecting our attacks. in act 2 the sub bosses should do dodge, deflect and avoid spam attacks as well". A foe answers a blow 10 frames after it began at the soonest (Normal), and Kage's jab, first cut and kick land after 5 to 9. So the chance to turn one aside was 0, whatever the parry rate, for a masher's blows too. Only a slow cleave could be parried.
+
+A sub-boss now also *expects* blows (`AIInputSource.Deflect.cs`). Once for each attack of Kage's that reaches him while he stands free he rolls whether he was ready for it, and then the press or the back step is timed by the blow. `boss.json`:
+
+| | Kuroe | Garan | Hisame | Shiden | Tsugumi | Sayo | Utsushi | Kasane |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| parried | .24 | .28 | .20 | .36 | .24 | .44 | .32 | .42 |
+| dodged | 0 | 0 | .16 | .05 | .24 | .08 | .22 | .14 |
+
+- On top: `deflectRepeat` for each time he has just seen the same blow, `deflectPressed` for each he has taken without striking back, never more than `deflectCap` together. Difficulty scales it (`styleMul`). A player who has been read (`SpamStage` 2) is parried at least at `spamParrySub`.
+- **No wall.** Not while he strikes, reels or lies open after a miss. After a blow he has met he is ready for none for `deflectRest` (75) frames (14 against spam), and after two in a row he has to strike or be hit first. A heavy blow is parried `deflectHeavy` (.6) as often. A throw, a shot and an unblockable blow are never met.
+- A deflect costs Kage `deflectPosture` (.6) of the posture any other foe's parry does. After a dodge he comes straight back `slipAnswer` (.65) of the time.
+- **It shows.** Kuroe, Hisame and Shiden had no `Parry` clip and got one (`SpriteSplices.ActOne.cs`); Garan holds his guard up. White steel over the crimson, a wider ring and a camera kick come on top of a foe's usual parry.
+- `BossTuning.deflect` turns it all off.
+
 ## 2b. The contact-matched parry: blade meets blade
 
 Code: `Combat/ParryContactSolver.cs`, `Combat/DynamicParryController.cs` (wired in `Fighter.Parry.cs`, `Fighter.HitDetection.cs`,
@@ -330,12 +347,14 @@ What `FoePressureReport` found, and what was done about it:
 | --- | --- |
 | Act II was left out of all of the above | It is in. A foe with a style is asked for a blow of that style first when his patience is out, whatever chance the rule gives it but never past its cooldown, and when none holds the steps and waits of the style are left out and the shared AI decides, as for a foe without one (`PressStyle`, `LeavesOut`) |
 | A style's "step nearer" from far off, and a pause to think after it | From beyond 2.8 m he runs instead (`RunsInstead`) |
-| A foe who throws or casts a chain never came near | After `comeInAfter` (270) frames away from Kage, `throwerComesInAfter` (420) while he has something to throw, he has `comeInFrames` (150) to come in, and goes back behind the first blow he strikes there (`ComesIn`) |
+| A foe who throws or casts a chain never came near | After `comeInAfter` (200) frames away from Kage, `throwerComesInAfter` (320) while he has something to throw, he has `comeInFrames` (150) to come in, and goes back behind the first blow he strikes there (`ComesIn`) |
 | Reeling, a step back and Kage's whole recovery began his patience again or held it up | They only stop the count, and a blow that is spent is no reason to wait |
 | A guard was the only answer to a string | When it is over he strikes, with a chance of `guardAnswer` (0.7) on the stage's curve (`AnswerGuarded`) |
 | Foes push each other, so one behind another walked into his back and never reached Kage | After `blockedFrames` (10) he slides past, and past Kage when he is that near (`SlipsPast`), at most every `slipPastRest` (150) frames |
 | A style that moves its feet on every frame was never asked for anything else | After twice his patience its steps are left out until he strikes (`LeavesOut`) |
 | Nothing ended a long time under blows | **Pressed long** (`PressedLong`): after 120 (easy) to 70 (hard) frames without a blow of his own, with `breakBlows` (3) taken or stopped, he strikes his way out: his shove, out of the stun too, or a close-range string. Nothing stops it before its first blow has landed, all of it hurts, it is shown with the tell of an answered parry, and it can be guarded and parried. `shoveRest` (270) frames lie between two |
+
+**A mini-boss comes in for his close-range strings (2026-12-29, after the owner had played: "the martial for mini bosses at check point is not coming").** The strings are asked for within 1.12 m, and a foe on his way to Kage stops at 1.55 m, so only a Kage who walked into his chest ever saw one, as the tests did. A mini-boss now walks up for one: the first `artsFirst` (45) frames after he has got his turn, then every `artsAfter` (170) frames without one (`WatchArts`). The Ward, whose staff wants its distance, half as often.
 
 `FoePressureTests` holds the limits for both acts: nobody stands still for more than 1.2 seconds at a time, everybody begins at least 28 attacks a minute against a Kage who stands there, the first blow comes within 4.5 seconds from nine metres off, no more than 4.5 seconds pass without a blow against a Kage who fights, and on the road every mini-boss gets his turn. `MiniBossCloseRangeTests` and `CloseQuartersTests` holds the attacks. To measure, run `FoePressureReport` (explicit): it writes `Logs/pressure-*.txt` and `.csv`, and `AsTheyWere` the same fights with the old brain.
 
@@ -458,3 +477,27 @@ The motion pass keeps the combat pose for the next state and restores it on the 
   (`lowReap` 14, `tachi.sweep` 25); `PacingTuningTests`' damage hash gains their four lines (without them it is the old hash). PlayMode
   baselines may move where a profiled foe now throws a kata or a parry's clash pose shifts a hurt circle; the legacy AI is gated off
   the kata. The clash poses and kata are judged on the skeleton and in headless fights, not yet looked at in a playing build.
+
+## The brothers' spar in two halves
+
+The owner's order of 2026-12-29 for the Interlude: "at midway the weapon should go down and both do martial arts combat with hand and legs only".
+
+1. **Bokken.** As before (`BokkenMoves`). Nobody falls under 56 % health in this half (`FightSession.SwordsFloor`), so the second one is always fought.
+2. **The swords go down** (`SparHands.Drop`, 54 frames, nothing can touch either). When either brother is at 66 % (`SwordsDownAt`) or half the clock has run, and both stand on their feet, they close in, cross blades, and on frame 12 both bokken spring out of their hands. `DroppedBokken` turns them over in the air and leaves them lying in the yard. The clock stands still meanwhile.
+3. **Hands and legs** (`Fighter.HandsOnly`, `SparHands`). At least 30 seconds of it (`HandsSeconds`). Takashi stops it at 30 % health or at the end of the clock, as he always did, and nobody wins.
+
+| Press | Kage | Rem |
+| --- | --- | --- |
+| Punch, Punch, Punch | straight lead, rear straight, short hook | two quick hands, four hands |
+| Forward + Punch | stepping elbow, Punch: rising fist | four hands |
+| Down + Punch | rising fist | quick hand |
+| Kick, Kick | snap kick, roundhouse | hammer kick, armada |
+| Forward + Kick | side kick | a push with the sole |
+| Down + Kick | shin to the thigh (low) | sweeping leg (low) |
+| Weapon | roundhouse | compass half moon |
+| Forward + Weapon | leaping knee | tumbling heel |
+| Back + Weapon | turns a blow aside and answers with the rear straight | cartwheel out of it |
+| Special | elbow, elbow, rising fist | ducks under, fist, heel |
+| In the air | hammer fist, dropping kick | slap down, turning heel |
+
+No blow of this half knocks down or launches. Both brothers are sprite fighters with one set each; the clips without a sword are the stance `bare` of it (`Idle@bare`), and `SpriteRoster.For` asks for it while `HandsOnly` holds. Rem's rules for it are the `Hands...` ones in `YoungRemStyle`.

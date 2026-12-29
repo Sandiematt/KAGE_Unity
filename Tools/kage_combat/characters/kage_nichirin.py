@@ -16,6 +16,8 @@ RUNJUMP = 'Standing Melee Run Jump Attack'
 HIGH, LOW, BACK, DOWN = (AXE+'melee attack '+n for n in ('360 high','360 low','backhand','downward'))
 COMBO1, COMBO2, COMBO3 = (AXE+'melee combo attack ver. '+n for n in '123')
 SIDE = -10
+PLANT = (19.5,50)         # where his fist holds the standing glaive: mm ahead of his hips, mm over the deck
+STOOD_SLIDE = -18.2     # the shaft in that fist, so that its butt touches the deck
 
 
 def arm(upper, fore, weight):
@@ -24,37 +26,38 @@ def arm(upper, fore, weight):
 
 
 # How the weapon goes over with him and comes to rest (moves_body.py)
-FALLS = laid(-22,1)
+FALLS = laid(88,1)
 
 CLIPS = {
-    # Low and wide, the blade by the foe's shins, the butt over his rear shoulder.
-    'Idle': dict(source=GREAT+'idle', frames=[1,11,21,32,42,52], blade=[-24,-23,-22,-21,-22,-23], loop=True, fps=12, cancel=0, period=62,
-                 weapon_yaw=SIDE, stand=dict(front=27, back=25, reach=.965, flat=True), bend=dict(Spine=4),
-                 point=dict(LeftShoulder=(-20,.9), RightArm=(-140,.9), RightForeArm=(14,.9))),
-    'Walk': dict(source=GREAT+'walk', frames=[1,6,11,16,21,26,31,36], blade=[-16,-15,-14,-15,-16,-15,-14,-15], loop=True, cancel=0, period=41,
-                 weapon_yaw=SIDE, bend=dict(Spine=2), point=dict(LeftShoulder=(-20,.9), RightArm=(-136,.85), RightForeArm=(8,.85))),
+    # He stands tall behind the glaive: its butt on the deck, the shaft upright before him and his fist round it at the height of his chest. The owner's order of
+    # 2026-12-29: "keep the weapon on the ground and Kage holds it". Until then it lay low across him, the blade by the foe's shins.
+    'Idle': dict(source=GREAT+'idle', frames=[1,11,21,32,42,52], blade=[90]*6, slide=STOOD_SLIDE, loop=True, fps=12, cancel=0, period=62, hands='right', plant=PLANT, calm=.6,
+                 weapon_yaw=0, stand=dict(front=19, back=17, reach=.992, flat=True), bend=dict(Spine=-6),
+                 point=dict(RightArm=(-46,.95), RightForeArm=(24,.95), LeftShoulder=(-60,.8), LeftArm=(-104,.95), LeftForeArm=(-62,.95))),
+    # Lifted a hand's breadth off the deck, still upright.
+    'Walk': dict(source=AXE+'walk forward', frames=[1,6,11,16,21,26,31,36], blade=[76,77,78,78,76,77,78,77], loop=True, cancel=0, period=40, slide=-7,
+                 weapon_yaw=SIDE, bend=dict(Spine=-4)),
     # The glaive trails behind him, blade low, ready to come round.
     'Run': dict(source=AXE+'run forward', frames=[1,4,7,10,13,16,19], blade=[194,192,191,193,194,192,191], loop=True, cancel=0, period=22, hands='right',
                 weapon_yaw=14, slide=-12, bend=dict(Spine=10), point=dict(RightArm=(-146,.9), RightForeArm=(-160,.85))),
-    # The shaft hangs before him, blade down, both hands high.
-    'Block': dict(moves=['spear.guardRaise'], source=[(0,GREAT+'idle',1),(8,GREAT+'blocking',12),(26,GREAT+'blocking',30)], frames=[0,3,7,10], blade=[-24,-50,-72,-72], cancel=0,
-                  weapon_yaw=SIDE, stand=dict(front=25, back=24, reach=.965, flat=True), slide=[0,-14,-24,-24],
-                  point=dict(LeftShoulder=(-20,.9), RightShoulder=([0,0,0,0],[0,.6,.9,.9]), RightArm=([-140,-40,8,8],[.9,.9,1,1]), RightForeArm=([14,30,34,34],[.9,.9,1,1]))),
-    # The hanging shaft is swept across and turns the blow away.
-    'Parry': dict(source=[(0,GREAT+'blocking',12),(20,GREAT+'blocking',28),(30,GREAT+'idle',1)], frames=[0,2,5,9,18,30], blade=[-74,-46,-34,-44,-40,-24], cancel=3, settle=True,
-                  weapon_yaw=SIDE, stand=dict(front=26, back=23, reach=.94, flat=True), slide=[-24,-14,-10,-14,-8,0],
-                  point=dict(RightArm=([24,16,8,0,-60,-140],[.95,.95,.95,.9,.8,.9]), RightForeArm=([52,40,34,30,10,14],[.95,.95,.95,.9,.8,.9]))),
+    # The standing shaft is taken in both hands and held up against the blow.
+    'Block': dict(moves=['spear.guardRaise'], source=[(0,AXE+'idle',1),(7,AXE+'block idle',1),(20,AXE+'block idle',14)], frames=[0,3,7,10], blade=[90,93,98,98], cancel=0,
+                  weapon_yaw=-10, slide=[-17,-12,-6,-6], hands=['right','right','both','both'], stand=dict(front=21, back=21, reach=.95, flat=True),
+                  point=dict(RightArm=([-46,-24,0,0],[.95,.9,0,0]), RightForeArm=([24,36,0,0],[.95,.9,0,0]))),
+    # The shaft is snapped out against the blow and springs back upright.
+    'Parry': dict(source=AXE+'block react large', frames=[1,3,6,9,30,41], blade=[96,66,72,84,88,89], cancel=3, settle=True, weapon_yaw=-10, slide=[-6,-2,-2,-5,-11,STOOD_SLIDE],
+                  hands=['both']*5+['right'], stand=dict(front=21, back=21, reach=.94, flat=True)),
     # Tide Turn with the glaive: the shaft raised level over his brow, the sun ahead of him.
     'IronGuard': clip([0,4,7,10,13,16,20,26], moves=['spear.counterGuard'], lead=None, source=[(0,GREAT+'idle',1),(4,GREAT+'blocking',14),(16,GREAT+'blocking',28),(26,GREAT+'idle',2)],
                       cancel=6, settle=True, weapon_yaw=SIDE, stand=dict(front=25, back=24, reach=.95, flat=True), bend=dict(Spine={0:4,4:-6,16:-6,26:4}),
                       point=arm({0:-140,4:62,16:62,20:0,26:-140},{0:14,4:88,16:88,20:40,26:14},{0:.9,4:.95,16:.95,26:.9}),
-                      blade={0:-24,4:5,16:7,20:-6,26:-24}, slide={0:0,4:-20,16:-20,26:0}),
-    'HitRecoil': dict(source=AXE+'react large gut', frames=[3,7,11,17,29,45], blade=[-20,-4,4,0,-12,-22], cancel=4, settle=True, weapon_yaw=SIDE,
+                      blade={0:84,4:5,16:7,20:40,26:86}, slide={0:-14,4:-20,16:-20,26:STOOD_SLIDE}),
+    'HitRecoil': dict(source=AXE+'react large gut', frames=[3,7,11,17,29,45], blade=[82,58,40,44,68,86], slide=[-14,-8,-4,-4,-10,STOOD_SLIDE], cancel=4, settle=True, weapon_yaw=SIDE,
                       stand=dict(front=22, back=26, reach=.955), bend=dict(Spine=[0,-20,-26,-20,-8,2])),
     'Crouch': dict(source='Pro Magic Pack/Crouch Idle', frames=[1,8,15,22,29,36], blade=[-7,-6,-5,-5,-6,-7], loop=True, fps=12, cancel=0, weapon_yaw=SIDE, slide=-6,
                    point=dict(RightArm=(-124,.9), RightForeArm=(0,.9))),
-    'Jump': dict(source=GREAT+'jump (2)', frames=[3,8,13,18,23,28,34], blade=[-18,-4,6,2,-10,-18,-22], cancel=1, weapon_yaw=SIDE, ground='body', air=True),
-    'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,8,12,17,22,28,36,48], blade=[-20,-14,-10,-8,-10,-14,-20,-24], slide=[0,-6,-8,-8,-8,-6,-2,0],
+    'Jump': dict(source=GREAT+'jump (2)', frames=[3,8,13,18,23,28,34], blade=[74,40,14,4,2,26,66], slide=[-10,-4,0,0,0,-4,-10], cancel=1, weapon_yaw=SIDE, ground='body', air=True),
+    'BackStep': dict(moves=['backflip'], source='Agile/Standing Dodge Backward', frames=[3,8,12,17,22,28,36,48], blade=[74,48,26,16,16,30,62,84], slide=[-12,-8,-8,-8,-8,-8,-12,STOOD_SLIDE],
                      cancel=6, settle=True, weapon_yaw=SIDE, bend=dict(Spine=[0,-4,-6,-6,-2,2,2,4])),
     # His own fall and rise, the glaive slipping back along his side.
     'Death': dict(BODY['Death'], hands='right', weapon_yaw=SIDE, blade=FALLS['Death']),
@@ -169,7 +172,35 @@ BORROWS = {'Throw': ['throw'], 'Grab': ['throwWhiff'], 'Roll': ['roll'],
            'FinisherLegCombo': [], 'FinisherSpinKick': [], 'FinisherKnockoutBlow': [], 'FinisherPunchBarrage': []}
 
 # His own three kicks (KageArts.cs), the glaive riding along in his right hand
-CLIPS.update(techniques([-10,50,110,155,170,174,172,168,150,110,60,10,-22], [0,60,120,160,170,172,172,172,168,150,100,30,-22], [-4,50,100,126,138,138,134,126,100,40,-22], weapon_yaw=-10))
+CLIPS.update(techniques([88,98,122,155,170,174,172,168,150,128,110,98,90], [88,102,130,160,170,172,172,172,168,150,122,102,90], [88,96,110,126,138,138,134,126,112,98,90], weapon_yaw=-10))
+
+
+def out_of_the_stand(clips):
+    """Every clip that comes out of the Idle stance starts with the glaive standing under his one fist, and every one that ends in it swings the blade up and sets the butt down."""
+    for key, spec in clips.items():
+        blow = spec.get('kind','none')!='none' and key!='FinisherYariPillar'
+        ends = spec.get('settle', blow) and key not in ('Parry','IronGuard','HitRecoil','BackStep') and key!='FinisherYariPillar'
+        leaps = key in KAGE['leaps']
+        if not (blow or ends):
+            continue
+        n, strikes = len(spec['frames']), spec.get('strikes') or [0]
+        full = lambda name, plain: list(spec[name]) if isinstance(spec.get(name),list) else [spec.get(name,plain)]*n
+        blade, slide, hands = full('blade',0), full('slide',0), full('hands','both')
+        if ends:
+            free = max(1,min(3,n-max(strikes)-2))       # exposures of the recovery the blade may take to come up
+            up = 90+360*round((blade[-1-free]-20)/360)
+            for i, share in zip(range(n-free,n),{1:(.6,),2:(.4,.8),3:(.25,.58,.88)}[free]):
+                blade[i] = round(blade[n-1-free]+(up-blade[n-1-free])*share,2)
+                slide[i] = round(slide[n-1-free]+(STOOD_SLIDE-slide[n-1-free])*share,2)
+            slide[-1], hands[-1] = STOOD_SLIDE, 'right'
+        if blow and not leaps:
+            first = [i for i,f in enumerate(spec['frames']) if f==spec['frames'][0]]
+            for i in first:
+                slide[i], hands[i] = (STOOD_SLIDE+slide[i])/2, 'right'
+        spec.update(blade=blade,slide=slide,hands=hands)
+
+
+out_of_the_stand(CLIPS)
 
 CHARACTER = dict(BASE, id='KageNichirin', clips=CLIPS, borrow=BORROWS, lender='KageCombat', canvas=1.8, out='kage-nichirin-render', dest='KageNichirin',
                  manifest='kage_nichirin_anims.json', dress=('characters.kage_nichirin_parts','Nichirin'),

@@ -51,11 +51,11 @@ In the order of the Armory: by tier, and inside a tier by price. Yari and Yamiga
 
 ## Hairstyles
 
-Spike, Messy Layers, Low Ponytail, Topknot (Samurai), Long Flowing and Undercut are available from the start. Selecting an ink silhouette saves the style and shows it on the live preview. Calm, Breeze and Gust adjust the preview wind. Every armor can be worn with every style. Each one is a **head piece** with locks and tails that swing (`Resources/Kage/Gear/Head/<id>.bytes`), on the same drawn head in the gallery, the profile and combat. Existing saves default to Spike.
+Spike, Messy Layers, Topknot (Samurai), Long Flowing and Undercut are available from the start. Low Ponytail was taken out on 2026-12-29, and a save that wore it goes back to Spike. Selecting an ink silhouette saves the style and shows it on the live preview. Calm, Breeze and Gust adjust the preview wind. Every armor can be worn with every style. Each one is a **head piece** with locks and tails that swing (`Resources/Kage/Gear/Head/<id>.bytes`), on the same drawn head in the gallery, the profile and combat. Existing saves default to Spike.
 
 ## Helmets
 
-The Helmets tab groups fourteen helmets by tier and shows the combat bonuses for each one. Common uses charcoal, Rare uses tidal blue, Epic uses amethyst, Trophy uses antique gold, and Legendary uses ember orange. Selecting a helmet equips it in the same saved head slot as a hairstyle, and it is a head piece as they are. Opening either gallery previews its first item when the equipped headwear belongs to the other gallery.
+The Helmets tab groups fourteen helmets by tier and shows the combat bonuses for each one. Common uses charcoal, Rare uses tidal blue, Epic uses amethyst, Trophy uses antique gold, and Legendary uses ember orange. Every tier has its price (`Hairstyles.HelmetPrices`, the owner's order of 2026-12-29): common 250, rare 700, epic 1400, trophy 2200, legendary 3200 coins. It stands beside the tier's name and on each helmet that is not owned. Selecting one of those only tries it on; **Buy** takes the price and keeps it on. Selecting an owned helmet equips it. Owned helmets are in the save (`owned.helmets`). A save from before the prices keeps the helmet worn then, and dev mode owns them all.
 
 Helmet health scales the total from Kage's level and armor. Damage, movement speed and Rage bonuses add to the corresponding armor perks. Both Legendary helmets regenerate health in combat. Landing a critical hit or parrying an enemy makes that enemy lose a percentage of its own max HP for four seconds. Each trigger refreshes the duration. Cinder Fox restores 2% per second and drains 1.5% per second. Ash Dragon restores 1% per second and drains 2% per second.
 
@@ -96,7 +96,7 @@ Helmet health scales the total from Kage's level and armor. Damage, movement spe
 
 ## Counts
 
-The current campaign offers nine weapons, six hairstyles, fourteen helmets and ten armors, including two reward armors.
+The current campaign offers nine weapons, five hairstyles, fourteen helmets and ten armors, including two reward armors.
 
 ## Withheld weapons
 

@@ -30,10 +30,15 @@ import look
 import characters
 import contract
 import layers
+import master as master_body
 import played
 import stance
 
-source = Path("D:/SETUP's/kage_2")
+# The packs. The old folder came with the master body and was lost in December 2026. The Combat Library is the same packs downloaded again onto another
+# model, so its takes are turned and fitted as Raikon's are (ROLLS), and the master is built from master.json (master.py). KAGE_TAKES names another folder.
+OLD, LIBRARY = Path("D:/SETUP's/kage_2"), Path('D:/GAME DEV/Combat Library')
+source = Path(os.environ.get('KAGE_TAKES') or (OLD if OLD.exists() else LIBRARY))
+AGAIN = 'raikon'    # whose bone turns the takes of the Combat Library need: they were exported with the same model
 # More folders of takes. 'raikon:Great Sword Slash(1)' is the file of that name in any subfolder of his.
 FOLDERS = {'raikon': Path('E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves')}
 # How each bone of a folder's skeleton is turned about itself against the master's: a source turn times this is the master's. Bones not named are the
@@ -72,6 +77,9 @@ PLAYED = {}
 for name in ('played.json','played_kage.json'):
     if (here/name).exists():
         PLAYED.update(json.loads((here/name).read_text()))
+# A fighter the exporter does not know may bring his moves with him, in the same form.
+if who.get('played'):
+    PLAYED.setdefault(who['id'],who['played'])
 # The clips as the project's manifest has them, for --approved.
 APPROVED = {}
 if '--approved' in args:
@@ -110,19 +118,31 @@ FIT = {}       # the bone turns of ROLLS, by armature, for a take whose skeleton
 
 
 def take(name):
-    """The FBX of a source: a path under kage_2, or 'raikon:' and a file name."""
+    """The FBX of a source: a path under the folder of the packs, or 'raikon:' and a file name.
+
+    The Combat Library sorts a few singles into other folders, so a take that is not where the old packs had it is looked for by its name.
+    """
     folder, _, file = name.rpartition(':')
     if not folder:
-        return source / (name + '.fbx')
+        path = source / (name + '.fbx')
+        if path.exists():
+            return path
+        found = sorted(p for p in source.rglob('*.fbx') if p.stem.lower()==Path(name).name.lower())
+        assert found, f'No take is called {name} in {source}'
+        assert len({p.stat().st_size for p in found})==1, (name,'could be any of',found)
+        return found[0]
     assert folder in FOLDERS, f'No folder of takes is called {folder}: {name}'
     found = [p for p in FOLDERS[folder].rglob('*.fbx') if p.stem==file]
     assert len(found)==1, (name, 'is in no subfolder' if not found else 'is in more than one subfolder', FOLDERS[folder])
     return found[0]
 
 
-def slow_down(armature):
-    """Count a take in frames of FPS, whatever rate it was recorded at. The importer has set the scene to that rate and put the first key on frame 1."""
-    k = FPS*s.render.fps_base/s.render.fps
+def slow_down(armature, per=1):
+    """Count a take in frames of FPS, whatever rate it was recorded at. The importer has set the scene to that rate and put the first key on frame 1.
+
+    per: how many frames of the clip tables a thirtieth of a second is. The old Finishers/ takes were recorded at 60 a second and the tables count them so.
+    """
+    k = FPS*s.render.fps_base/s.render.fps*per
     if abs(k-1)<1e-6:
         return
     for layer in armature.animation_data.action.layers:
@@ -145,7 +165,8 @@ def load(name):
     new = [o for o in bpy.data.objects if o not in before]
     armature = next(o for o in new if o.type == 'ARMATURE')
     FIT.pop(armature.name,None)     # Blender gives the name of a take that is gone to the next one
-    if ':' in name:
+    whose = name.split(':')[0] if ':' in name else AGAIN if source!=OLD else None
+    if whose:
         # These come with a skinned model, which only costs time and memory: the take is all that is wanted.
         for o in new:
             if o.type=='MESH':
@@ -153,15 +174,15 @@ def load(name):
         new = [armature]
         for image in set(bpy.data.images)-pictures:
             bpy.data.images.remove(image)
-        slow_down(armature)
-        FIT[armature.name] = {'mixamorig:'+bone: Quaternion(q).normalized() for bone,q in ROLLS[name.split(':')[0]].items()}
+        slow_down(armature,2 if name.startswith('Finishers/') else 1)
+        FIT[armature.name] = {'mixamorig:'+bone: Quaternion(q).normalized() for bone,q in ROLLS[whose].items()}
     if GROW:
         k = GROW['master']/leg(armature)
         GROW[armature.name] = k if abs(k-1) > .25 else 1
     return armature, new
 
 
-rig, parts = load(master)
+rig, parts = load(master) if source==OLD else master_body.build(bpy)
 GROW['master'] = leg(rig)
 rig.animation_data_clear()
 body = next(o for o in parts if o.type == 'MESH')
@@ -476,15 +497,18 @@ def shaped(spec, grabbed, frame):
             leg[5].z -= drop/1000
     else:
         lift = []
-        for leg, ahead in zip(legs,(stand['front'],-stand['back'])):
-            # The ankle stays at its own height and depth, at a fixed place under the hips.
+        front, back, bent_to, sway = (eased(spec,stand.get(k,0),frame) for k in ('front','back','reach','sway'))
+        middle = root.y
+        root.y -= sway/1000
+        for leg, ahead in zip(legs,(front,-back)):
+            # The ankle stays at its own height and depth, at a fixed place under the hips, which sway may carry forward over it.
             ankle = leg[5]
-            ankle.y = root.y-ahead/1000
+            ankle.y = middle-ahead/1000
             gap = ankle-(root+leg[2])
-            reach = (leg[3].length+leg[4].length)*stand['reach']
+            reach = (leg[3].length+leg[4].length)*bent_to
             lift.append(ankle.z+math.sqrt(reach**2-gap.x**2-gap.y**2)-(root+leg[2]).z)
-        sway = root.z-stand.setdefault('level',root.z)
-        root.z += min(lift)+sway*.5
+        breathing = root.z-stand.setdefault('level',root.z)
+        root.z += min(lift)+breathing*.5
     for up, low, socket, thigh, shin, ankle in legs:
         hip = root+socket
         axis = ankle-hip
@@ -778,7 +802,9 @@ def pose(spec, body_pose, yaw, frame, offset, tick, ground, angle=None, off_angl
     boot, floor, cuffs = costume.measure()
     # foot: lowest boot on the deck. body: lowest skin point on the deck. natural: source height.
     heights = {'foot':boot,'body':floor,'natural':0}
-    drop = heights[ground[0]]+(heights[ground[1]]-heights[ground[0]])*ground[2]
+    # a number: his lowest point is that many mm over the deck, for a leap the game gives no height
+    under, after = (floor-g/1000 if isinstance(g,(int,float)) else heights[g] for g in ground[:2])
+    drop = under+(after-under)*ground[2]
     rig.location.z = -drop
     for cuff in cuffs:
         cuff.z -= drop*1000
@@ -926,7 +952,10 @@ for key in wanted:
         # The idle is the one of the stance he strikes in: Garan's cleaver is in his hands before his cleaver blows, not on his back.
         leap = key in who.get('leaps',())
         stand = contract.variant('Idle',spec.get('stance') or contract.stance(key))
-        begun = rests['leap' if leap else stand] = rests.get('leap' if leap else stand) or (resting('Jump',3) if leap else resting(stand))
+        above = contract.variant('Jump',spec.get('stance'))
+        if leap:
+            stand = above if above in CLIPS else 'Jump'
+        begun = rests['leap '+stand if leap else stand] = rests.get('leap '+stand if leap else stand) or resting(stand,3 if leap else 0)
     if settle:
         # He settles into the idle of the stance he is in.
         idle = contract.variant('Idle',spec.get('stance') or contract.stance(key))

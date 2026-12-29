@@ -19,7 +19,16 @@ namespace Kage.Tests
         {
             CharacterCatalog.Get(Tsugumi.Id); // initialise shared ability definitions before the per-test override
             var t = JsonUtility.FromJson<BossTuning>(JsonUtility.ToJson(BossTuning.Current));
-            t.delayedReads = t.difficulty = t.risingKnifeGate = false;
+            t.delayedReads = t.difficulty = t.risingKnifeGate = t.deflect = false;
+            Tuning.Override(t);
+        }
+
+        /// <summary>For a test of a foe's reactions: what he expects and meets without one (AIInputSource.Deflect.cs) is left out, and DeflectTests holds that.</summary>
+        internal static void WithoutDeflects()
+        {
+            CharacterCatalog.Get(Tsugumi.Id);
+            var t = JsonUtility.FromJson<BossTuning>(JsonUtility.ToJson(BossTuning.Current));
+            t.deflect = false;
             Tuning.Override(t);
         }
 
@@ -173,6 +182,7 @@ namespace Kage.Tests
         [Test]
         public void Normal_floors_a_fast_profile_at_ten_ticks()
         {
+            WithoutDeflects();
             Fight(Garan.Id);
             ai.SetProfile(new AiProfile { guardRate = 1f, reactMinFrames = 1, reactMaxFrames = 1 });
             ai.parryRate = 0f;

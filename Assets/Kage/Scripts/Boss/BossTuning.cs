@@ -39,6 +39,42 @@ namespace Kage
             new Whiff { id = "tsubaPress", whiffChainMul = 0.55f },
         };
 
+        /// <summary>
+        /// How often a sub-boss is ready for a blow of Kage's that comes too fast to react to (AIInputSource.Deflect.cs): the share of them he turns aside with a parry and the share he steps out
+        /// of, on Normal, while he stands free. By rank through both acts; Act II's dodge and deflect more than half of what comes at them. <see cref="Mode.styleMul"/> scales it.
+        /// </summary>
+        public bool deflect = true;
+        public Deflect[] deflects =
+        {
+            new Deflect { id = "kuroe", parry = 0.24f, dodge = 0f },
+            new Deflect { id = "garan", parry = 0.28f, dodge = 0f },
+            new Deflect { id = "hisame", parry = 0.2f, dodge = 0.16f },
+            new Deflect { id = "shiden", parry = 0.36f, dodge = 0.05f },
+            new Deflect { id = "tsugumi", parry = 0.24f, dodge = 0.24f },
+            new Deflect { id = "sayo", parry = 0.44f, dodge = 0.08f },
+            new Deflect { id = "utsushi", parry = 0.32f, dodge = 0.22f },
+            new Deflect { id = "kasane", parry = 0.42f, dodge = 0.14f },
+        };
+        /// <summary>Frames after a blow he has met in which he is ready for none, and how many he may meet in a row before he has struck himself or been hit.</summary>
+        public int deflectRest = 75, deflectRun = 2;
+        /// <summary>On top of it for each time he has just seen the same blow (up to three) and for each he has taken or stopped since his last own (up to four); a heavy blow is parried this much more seldom; the most of all.</summary>
+        public float deflectRepeat = 0.08f, deflectPressed = 0.05f, deflectHeavy = 0.6f, deflectCap = 0.7f;
+        /// <summary>How often he comes straight back with a blow after a step out of one. And the share of the posture a deflect costs Kage against any other foe's: it happens far more often.</summary>
+        public float slipAnswer = 0.65f, deflectPosture = 0.6f;
+
+        [Serializable]
+        public class Deflect
+        {
+            public string id;
+            public float parry, dodge;
+        }
+
+        public Deflect DeflectOf(string id)
+        {
+            foreach (var row in deflects) if (row.id == id) return row;
+            return null;
+        }
+
         [Serializable]
         public class Mode
         {

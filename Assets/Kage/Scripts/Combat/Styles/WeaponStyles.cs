@@ -123,7 +123,7 @@ namespace Kage
             {
                 weaponId = "yamigama", name = "Reaper Chain", summary = "Hook and reap: a cut marks the foe, the next one spends the mark, cuts deeper and drags the foe in.",
                 footwork = Footwork.Shadow,
-                hookFrames = 90, hookDamage = 1.4f, hookPull = 5.5f,
+                hookFrames = 90, hookDamage = 1.4f, hookPull = 8.5f,
                 buildMoves = chain => new YamigamaMoves((ChainMoves)chain),
                 look = WeaponLook.Reaper,
             });

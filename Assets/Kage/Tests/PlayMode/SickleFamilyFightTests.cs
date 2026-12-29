@@ -107,6 +107,8 @@ namespace Kage.Tests
 
         [TestCase("P", 0, 0, "chain.jab")]
         [TestCase("P", 1, 0, "chain.pull")]
+        [TestCase("P", -1, 0, "chain.cyclone")]
+        [TestCase("P", 0, 1, "chain.reapUp")]
         [TestCase("P", 0, -1, "chain.crouchJab")]
         [TestCase("K", 0, 0, "chain.kick1")]
         [TestCase("K", 1, 0, "chain.pushKick")]
@@ -207,7 +209,8 @@ namespace Kage.Tests
             f.Run(10);
             f.KageInput.Add(1, fwd: 1, buttons: "P").Add(24).Add(1, buttons: "S");
             f.Run(110);
-            CollectionAssert.AreEqual(new[] { "chain.pull", "chain.reap" }, Started(f), "the pull drags the foe in, the reap cuts him");
+            // The owner's new string ends on the rising sickle instead of looping to its opener.
+            CollectionAssert.AreEqual(new[] { "chain.pull", "chain.reapUp" }, Started(f), "the pull sets up the launcher");
         }
 
         [Test]
@@ -239,7 +242,7 @@ namespace Kage.Tests
             }
             var body = new[] { set.roll, set.backflip, set.getUp, set.getUpFront, set.throwWhiff };
             // the ground hook needs a downed foe, the throw a close one that can be thrown and the Shadow Reap one that carries the hook mark
-            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.groundHook, set.throwGrab, ((YamigamaMoves)set).shadowReap, set.cyclone }).ToList();      // the Cyclone is the legacy AI's Back + S
+            var missing = set.All.Except(reachable).Except(body).Except(new[] { set.groundHook, set.throwGrab, ((YamigamaMoves)set).shadowReap }).ToList();
             CollectionAssert.IsEmpty(missing.Select(m => m.id));
         }
 
@@ -256,33 +259,87 @@ namespace Kage.Tests
             float best = 0f;
             for (int i = 0; i < m.total + 2 && k.state == FState.Attack && k.move == m; i++)
             {
+                // Sweeps are recorded before this tick's physics step moves his feet.
+                float root = k.Pos.x;
                 f.Run(1);
-                foreach (var w in m.hits)
-                {
-                    if (k.moveFrame < w.from || k.moveFrame > w.to || !w.points.Contains(HitPoint.Blade)) continue;
-                    best = Mathf.Max(best, (k.ActiveWeaponTipWorld(w) - k.Pos).x * k.facing);
-                }
+                foreach (var sweep in f.Ctx.Sweeps)
+                    if (sweep.owner == k && sweep.move == m && sweep.point is HitPoint.Blade or HitPoint.BladeN)
+                        best = Mathf.Max(best, (sweep.to.x - root) * k.facing);
             }
             return best;
         }
 
         [Test]
-        public void The_lash_reaches_mid_range_and_the_pull_a_little_further_but_both_stay_below_the_spear()
+        public void The_chain_reaches_the_actual_weight_on_each_cast()
         {
-            // the spear's own reach as it is now: both weapons reach as far as they are drawn since 2026-12-23
-            var g = Alone("mizuchi");
-            float spear = MoveReach(g, g.Kage.moves.Select(Btn.S, 0, 0, false, g.Kage));
-            Done(g);
+            // The owner asked for the whole visible chain. The old cap at the spear's unstepped tip
+            // cut the last 10 cm off this drawing and had the two casts in the wrong order.
             var f = Alone();
-            var set = (ChainMoves)f.Kage.moves;
-            float lash = MoveReach(f, set.lash), pull = MoveReach(f, set.pull), reap = MoveReach(f, set.reap);
-            Debug.Log($"chain reach: lash {lash:0.00} m, pull {pull:0.00} m, reap {reap:0.00} m, against the spear's thrust {spear:0.00} m");
-            Assert.That(lash, Is.GreaterThan(1.75f).And.LessThan(spear), "mid range: beyond the katana, short of the spear");
-            Assert.Greater(lash, reap + 0.3f, "the lash is the long reach of the set");
-            Assert.That(pull, Is.GreaterThan(lash).And.LessThan(spear));
-            // the Cyclone is drawn a hand further out than the thrust. Only the old AI still throws it (ChainMoves.Select)
-            foreach (var m in set.All.Where(m => m.hits.Count > 0 && !m.isThrow && m != set.cyclone).Distinct())
-                Assert.Less(MoveReach(f, m), spear, $"{m.id} stays below the spear");
+            var set = (YamigamaMoves)f.Kage.moves;
+            Assert.AreEqual(2.35f, MoveReach(f, set.lash), .055f);
+            Assert.AreEqual(2.30f, MoveReach(f, set.pull), .055f);
+            Assert.AreEqual(2.34f, MoveReach(f, set.cyclone), .055f);
+            Assert.AreEqual(2.07f, MoveReach(f, set.graveHook), .055f);
+            Assert.AreEqual(2.24f, MoveReach(f, set.tether), .055f);
+            Assert.That(MoveReach(f, set.reap), Is.InRange(1.10f, 1.25f));
+            Assert.Less(MoveReach(f, set.crescentLift), 1.6f, "the chain length must not extend the sickle");
+            foreach (var m in set.All.Where(m => m.hits.Count > 0 && !m.isThrow).Distinct())
+                Assert.LessOrEqual(MoveReach(f, m), 2.40f, m.id + " never beyond the longest cast");
+        }
+
+        [TestCase("chain.lash", .72f)]
+        [TestCase("chain.lash", 1.05f)]
+        [TestCase("chain.lash", 2.30f)]
+        [TestCase("chain.graveHook", .72f)]
+        [TestCase("chain.graveHook", 2.00f)]
+        [TestCase("chain.cyclone", .72f)]
+        [TestCase("chain.cyclone", 2.55f)]
+        public void Inside_and_outside_the_chain_give_one_hit(string id, float distance)
+        {
+            var f = Duel(distance);
+            f.Run(10);
+            var move = f.Kage.moves.All.Single(m => m.id == id);
+            f.Kage.StartMove(move);
+            f.Run(move.total + 20);
+            Assert.AreEqual(1, f.Events(CombatEventType.Hit).Count(e => e.MoveId == id));
+        }
+
+        [TestCase(-1.05f, 1)]
+        [TestCase(-2.30f, 1)]
+        [TestCase(-3.20f, 0)]
+        [TestCase(3.20f, 0)]
+        public void Facing_changes_the_side_of_the_lash_but_never_its_length(float x, int hits)
+        {
+            var f = Duel(x);
+            f.Run(20);
+            f.KageInput.Add(1, fwd: 1, buttons: "S");
+            f.Run(60);
+            Assert.AreEqual(hits, f.Events(CombatEventType.Hit).Count(e => e.MoveId == "chain.lash"));
+        }
+
+        [TestCase(.72f)]
+        [TestCase(1.95f)]
+        [TestCase(2.40f)]
+        public void A_clean_cast_brings_the_return_cut_in_range(float gap)
+        {
+            var f = Duel(gap);
+            f.Run(10);
+            f.Kage.StartMove(((YamigamaMoves)f.Kage.moves).pull);
+            f.Run(80);
+            Assert.AreEqual(2, f.Events(CombatEventType.Hit).Count(e => e.MoveId == "chain.pull"));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void A_buffered_sickle_lash_return_and_launcher_connect_in_order(int forward)
+        {
+            var f = Duel(.9f);
+            f.Run(10);
+            f.KageInput.Add(1, buttons: "S").Add(5).Add(1, buttons: "S").Add(10)
+                .Add(1, fwd: forward, buttons: "S").Add(13).Add(1, fwd: forward, buttons: "S");
+            f.Run(140);
+            CollectionAssert.AreEqual(new[] { "chain.reap", "chain.lash", "chain.pull", "chain.pull", "chain.reapUp" },
+                f.Events(CombatEventType.Hit).Where(e => e.SourceId == "kage").Select(e => e.MoveId));
         }
 
         /// <summary>The farthest the lash lands on the training bag (metres between Kage's start and the bag).</summary>
@@ -319,7 +376,10 @@ namespace Kage.Tests
             foreach (var m in new[] { set.reap, set.reapUp, set.lash, set.pull, set.cyclone, set.graveHook, set.crescentLift, set.dashHook, set.groundHook, set.airReap, set.shadowFall })
                 foreach (var w in m.hits)
                 {
-                    CollectionAssert.AreEqual(new[] { HitPoint.Blade }, w.points, m.id);
+                    // Both hands strike on the dives. Separate runs let a clash pass between them.
+                    var parts = m == set.airReap || m == set.shadowFall
+                        ? new[] { HitPoint.Blade, HitPoint.BladeN } : new[] { HitPoint.Blade };
+                    CollectionAssert.AreEqual(parts, w.points, m.id);
                     Assert.IsTrue(w.sword, m.id + " is a sword-class window (clash eligible)");
                 }
             foreach (var m in new[] { set.kick1, set.kick2, set.pushKick, set.backKick, set.sweep, set.jab, set.crouchJab, set.airJab, set.airKick })
@@ -375,8 +435,10 @@ namespace Kage.Tests
             var line = ChainVisual.LineOf(f.Kage.rig);
             line.Refresh();
             Vector2 hand = f.Kage.rig.World(B.HandN, f.Kage.def.fistLocal);
-            Vector2 tip = f.Kage.ActiveWeaponTipWorld(set.lash.hits[0]);
-            Assert.AreEqual(f.Kage.BladeExtension, line.HeadDistance, 0.03f, "the chain line draws the exact extension the hit line has");
+            // The owner's new hit line ends at the drawn weight. Measure the actual sweep,
+            // including the offset from the rig wrist to the fist in the drawing.
+            Vector2 tip = f.Ctx.Sweeps.Last(s => s.owner == f.Kage && s.window == set.lash.hits[0]).to;
+            Assert.AreEqual((tip - hand).magnitude, line.HeadDistance, 0.03f, "the hand-to-weight distance");
             Assert.Less((line.WeightWorld - tip).magnitude, 0.02f, "the iron fundo sits at the hit-line tip");
             Assert.Greater((tip - hand).magnitude, 1.2f);
         }

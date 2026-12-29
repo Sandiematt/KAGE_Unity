@@ -5,6 +5,7 @@ from math import cos, pi, radians, sin
 from mathutils import Vector as V
 from characters.kage_weapons_parts import FIST, KageWeaponCostume
 from costume import X, Y, Z, smooth
+from dynamics import KageCostume
 from parts import Solid, radial
 
 BUTT, NECK, TIP = -27, 59, 81       # the butt spike, the dragon's collar and the point, mm from the rear hand
@@ -75,6 +76,9 @@ class Polearm(KageWeaponCostume):
         return at
 
     def take(self, frame):
+        if self.clip.get('plant'):
+            self.stand_it(frame)
+            return
         self.reach_haft(frame)
         held = self.held[0]
         if held.at!='hand':
@@ -92,6 +96,29 @@ class Polearm(KageWeaponCostume):
                 wrist = target-self.palm('Left',elbow,wrist)
                 elbow = self.bent(shoulder,elbow,wrist,(e-shoulder).length,(w-e).length)
             self.moved = {'LeftForeArm':elbow,'LeftHand':wrist}
+
+    def stand_it(self, frame):
+        """The butt on the deck and the shaft standing: plant=(mm ahead of his hips, mm over the deck) is where his fist holds it, whatever his shoulder does.
+
+        He breathes, the weapon doesn't. The clip's slide is stood(height), so that the butt touches the deck.
+        """
+        held = self.held[0]
+        self.moved, self.both = {}, False
+        ahead, height = self.clip['plant']
+        shoulder, elbow, wrist = (KageCostume.position(self,'Right'+n) for n in ('Arm','ForeArm','Hand'))
+        upper, lower = (elbow-shoulder).length, (wrist-elbow).length
+        spot = V((wrist.x,self.position('Hips').y-ahead,height))
+        for _ in range(6):
+            wrist = spot-self.palm('Right',elbow,wrist)
+            elbow = self.bent(shoulder,elbow,wrist,upper,lower)
+        self.moved = {'RightForeArm':elbow,'RightHand':wrist}
+        slide = self.at_exposure('slide',0,frame)
+        blade = radial(-radians(held.yaw))*cos(radians(held.aim))+Z*sin(radians(held.aim))
+        if not hasattr(held,'home'):
+            held.home = held.rest.copy()
+        hand = (self.rig.matrix_world@self.bone('RightHand').matrix).to_quaternion()
+        shift = spot-KageWeaponCostume.grip(self,'Right')+blade*slide
+        held.rest = held.home+hand.inverted()@(shift/1000/self.rig.matrix_world.to_scale().x)
 
     def reach_haft(self, frame):
         """Where the guiding hand can't reach the haft ahead of the rear one, it takes the length behind it."""

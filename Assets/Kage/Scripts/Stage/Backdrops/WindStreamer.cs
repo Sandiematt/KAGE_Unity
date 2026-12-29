@@ -2,14 +2,18 @@ using UnityEngine;
 
 namespace Kage
 {
-    /// <summary>A strip of cloth tethered at the hoist. The inked hem and seam share the cloth vertices.</summary>
+    /// <summary>
+    /// A strip of cloth tethered at the hoist. The inked hem and seam share the cloth vertices.
+    /// It hangs in the stage's wind (<see cref="StageWind"/>): a lull lets it sink and barely stir, a gust lifts it straight and sends quick ripples down it. The ripples run from the
+    /// hoist to the tip on two clocks that the wind turns faster or slower, so it never comes back to where it was (until 2026-12-29 it was one sine of two seconds).
+    /// </summary>
     public sealed class WindStreamer : MonoBehaviour
     {
         const int Sections = 14, Rows = 6;
         readonly Vector3[] _vertices = new Vector3[(Sections + 1) * Rows];
         static readonly float[] Across = { 0f, 0.09f, 0.22f, 0.29f, 0.88f, 1f };
         Mesh _mesh;
-        float _length, _height, _phase;
+        float _length, _height, _phase, _quick, _time, _pull = 0.4f;
 
         public static void Hang(BackdropCanvas c, BackdropLayer layer, Vector2 at, float length, float height, Color cloth, int order)
         {
@@ -21,6 +25,8 @@ namespace Kage
             streamer._length = length;
             streamer._height = height;
             streamer._phase = at.x * 1.7f;
+            streamer._quick = at.x * 2.9f;
+            streamer._time = StageWind.Now;
             streamer._mesh = mesh;
             streamer.Tick(0f);
             var colors = new Color[streamer._vertices.Length];
@@ -42,23 +48,30 @@ namespace Kage
             mesh.colors = colors;
             mesh.triangles = triangles;
             mesh.bounds = new Bounds(new Vector3(length * 0.5f, -height * 0.5f),
-                new Vector3(Mathf.Abs(length) + 0.05f, height * 4f, 0.1f));
+                new Vector3(Mathf.Abs(length) + 0.05f, height * 5f, 0.1f));
         }
 
         void Update() => Tick(Time.deltaTime);
 
         public void Tick(float dt)
         {
-            _phase += dt * 3.2f;
+            _time += dt;
+            float force = StageWind.Force(transform.position.x, _time);
+            // cloth takes the wind a moment late, and lets it go more slowly than it takes it
+            _pull = Mathf.Lerp(_pull, force, 1f - Mathf.Exp(-dt * (force > _pull ? 5f : 2.2f)));
+            _phase += dt * (1.6f + 4.2f * _pull);
+            _quick += dt * (2.9f + 7.4f * _pull);
+            float roll = _height * (0.62f - 0.2f * _pull), flap = _height * (0.05f + 0.2f * _pull), sink = _height * Mathf.Lerp(0.75f, -0.1f, _pull);
             for (int i = 0; i <= Sections; i++)
             {
                 float u = i / (float)Sections;
-                float lift = u * (_height * 0.55f * Mathf.Sin(_phase - u * 6.2f) - _height * 0.24f);
+                float lift = u * (roll * Mathf.Sin(_phase - u * 5.6f) + u * flap * Mathf.Sin(_quick - u * 13.3f)) - u * u * sink;
+                float drawn = _length * u * (1f - 0.1f * u * (1f - _pull));          // slack cloth reaches less far
                 for (int j = 0; j < Rows; j++)
                 {
                     float v = Across[j];
                     float tip = Mathf.Max(0f, 1f - Mathf.Abs(v - 0.5f) * 2f) * 0.2f * u * u * u;
-                    _vertices[i * Rows + j] = new Vector3(_length * (u - tip), lift - v * _height * (1f - 0.35f * u));
+                    _vertices[i * Rows + j] = new Vector3(drawn - _length * tip, lift - v * _height * (1f - 0.35f * u));
                 }
             }
             _mesh.vertices = _vertices;

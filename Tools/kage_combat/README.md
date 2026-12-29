@@ -77,7 +77,7 @@ A clip `<clip>@<stance>` without a line follows the plain clip's, and the plain 
 
 | Source | File |
 | --- | --- |
-| `'Great Sword Pack/great sword slash'` | that path under `D:/SETUP's/kage_2`, without `.fbx` |
+| `'Great Sword Pack/great sword slash'` | that path under `D:/GAME DEV/Combat Library`, without `.fbx` (`KAGE_TAKES` names another folder) |
 | `'raikon:Great Sword Slash(1)'` | the file of that name in any subfolder of `E:/PROJECTS/KAGE MATERIALS/RAIKON/raikon combat moves` |
 
 - **A frame is always a thirtieth of a second, and a take starts at frame 1.** Raikon's 37 takes are recorded at 60 a second. The renderer converts them as it loads them, so for all of them `frames`, splice times, `period`, the warm-up and `FAR` mean what they mean for the old pack. `Great Sword Slash` has 212 recorded frames and runs from 1 to 106 here. For a frame number read in Blender or a player at 60, take `1 + (n - 1) / 2`. Use whole numbers in `frames` where you can; the last source frame of a clip may be a fraction (2026-12-25).
@@ -85,6 +85,17 @@ A clip `<clip>@<stance>` without a line follows the plain clip's, and the plain 
 - **Size.** His skeleton is 8 times the master's by leg length, and `GROW` scales the hips by that. Checked against the takes that are in both folders: the hips of `Great Sword Jump Attack` go 5.25 units, and 5.13 in the old pack.
 - **Skeleton.** His spine, right arm and some leg bones are turned about their own length against the master's, by up to 180 degrees, and his thighs and shins have other proportions. `ROLLS` turns them back and `fit_legs` puts each ankle where it is in the take. Head and hands then come out within a millimetre of the same take in the old pack (he is 80 mm tall), the ankles within 6. A new folder of takes needs both checked: a cape or a breastplate on back to front is the sign.
 - To add a folder, name it in `FOLDERS` in `render.py`, with its bone turns in `ROLLS`.
+
+## The master body
+
+The old folder `D:/SETUP's/kage_2` was lost in December 2026, with the FBX every fighter was posed on. `master.json` and `master.py` stand in for it (2026-12-29):
+
+- **The skeleton was solved from the approved sheets.** The pose files keep the place and the turn of 18 joints for ten thousand drawings, and the manifests his fists and feet. Spine, neck, arms and hands come out within .1 mm of the approved drawings, the head within .02 degrees.
+- **The boots are modelled after the outline of the approved ones.** Nothing else of the old mesh was ever drawn.
+- **The takes come from the Combat Library**, the same packs exported with another model: the one Raikon's takes have, so they go through the same `ROLLS` and `fit_legs`. Clips whose feet are planted (`stand`: Idle, Block, Parry, Kunai) come out as approved, within half a millimetre. In the others a foot can lie 6 to 9 mm (of his 80) from the old drawing, because the library's own legs are cut differently. So **don't redraw single exposures of an approved clip and mix them with old ones**: draw a whole clip.
+- The takes the clip tables call `'Finishers/...'` lie in Capoeira and Unarmed now, at 30 frames a second. The tables count them at 60, as the old files were recorded, and the renderer still reads them so. Name them by their new folder in a new clip, and count at 30.
+- Not in the library: Raikon's own takes (`raikon:`), the Rokoko takes (`Finishers/..._mixamo`) and `Front Facing`. A single that lies in another folder now is found by its name.
+- If the old folder is ever back at its place, `render.py` uses it as before.
 
 ## Drawing rules
 
@@ -119,6 +130,7 @@ Several people can work on one fighter as well. `raikon.py` and Act II's sub-bos
    | `kasane.py` | A chain that is wound on an arm, whirled and cast (`cast`, `swing`, `coil`, `taut`, `whip`). `land` puts its weight on a hit point of the reach file |
    | `hollow_ward.py` | A gate for a costume: stiff boards on hinges that clear the arms, and a staff that slides (`slide`) |
    | `hollow_mimic.py` | Kage's own shape gone wrong, quills for hair, and hands that throw and catch what they hold (`kunai`, `open_hand`, `carry`) |
+   | `young_kage.py`, `young_rem.py` | Two fighters on one costume module (`young_parts.py`) and one table (`young_school.py`), two stances, hips that sway over planted feet (`stand` with `sway`), a leap drawn at its height (`ground` as a number), open hands (`palm`) |
 
    The first lines of each `<id>_parts.py` explain the clip fields that only that figure reads. The takes and what they are good for are described in [docs/act2-motion-library.md](../../docs/act2-motion-library.md).
 
@@ -323,7 +335,7 @@ Its own sheets take 96 MB as BC7, most of it the loops and falls, about what the
 
 Once a mini-boss or a sub-boss is down to 3 % of its health (`Finishers.LowHealth`), the next attack Kage starts on the ground within 3.2 m of it is a finisher instead. A blow that takes its last health some other way (from the air, in a juggle, a throw, from up to 6 m) starts one too. The fight slows for a breath and "FINISH!" goes up, the foe is held on its feet (one in the air drops to the deck), every other blow passes through it, and Kage dashes in through the wind-up. Each blow staggers the foe again and takes a share of what health is left; the last knocks it out and empties the bar. A sprite foe then falls with `KnockOutLoser`, or with `Death` where its set has none. `Finishers.cs` and `Fighter.Finisher.cs` in `Assets/Kage/Scripts/Combat` hold the game's side; `FinisherTests` checks it.
 
-A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shieldbearer) or one of the Hollow mini-bosses (the Shade, the Flicker, the Mimic, the Ward), not the tutorial's Hollow. A sub-boss is one by its JS type, Act I's and Act II's.
+A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shieldbearer), the Chainthrower (since 2026-12-29: without armour he had counted as a footman, and he is the mini-boss of Checkpoint Row) or one of the Hollow mini-bosses (the Shade, the Flicker, the Mimic, the Ward), not the tutorial's Hollow. A sub-boss is one by its JS type, Act I's and Act II's.
 
 | Clip | For | Source | Blows | Length |
 | --- | --- | --- | --- | --- |
@@ -333,7 +345,7 @@ A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shi
 | `FinisherPunchBarrage` | until 2026-12-29 a sub-boss, with no finisher of the weapon's own; now material | `Finishers/Boxing_mixamo` 59, 69, 139 and 147, spliced into `Unarmed/Uppercut` | four punches and the uppercut | 2.47 s |
 | `FinisherBladeCut` | a sub-boss, with a katana | a splice (`iai_finish` in `moves_sword.py`): `Finishers/Quad Punch`, `Meia Lua De Compasso`, `Chapa Giratoria 2`, `Meia Lua De Compasso Back`, then the draw on the knees of `great sword slide attack` and the sheathing | exposures 3, 6, 9, 12 (fists), 22, 33, 44 (kicks), 54 (the draw), and the knock-out at 69, as the blade clicks home | 5.1 s |
 
-**The mixed finishers** (the owner, 2026-12-29: "leg and hand mixed, a seamless martial arts fight"). Every mini-boss gets one, whatever Kage holds, and so does a sub-boss when his weapon has none of its own (Tsubame, Onikiri, bare hands). His weapon is put away for all of it. Which one is drawn on the fight's stream `finisher/<FighterId>`, and never the same twice running (`Finishers.For`). They have no sheets: `SpriteSplices.Kage.cs` cuts them together from the clips above and from `Grab` and `Throw`, which every set of his has or borrows.
+**The mixed finishers** (the owner, 2026-12-29: "leg and hand mixed, a seamless martial arts fight"). Every mini-boss gets one, whatever Kage holds. (So did a sub-boss without a finisher of Kage's weapon, for a day: see the quick finishers below.) His weapon is put away for all of it. Which one is drawn on the fight's stream `finisher/<FighterId>`, and never the same twice running (`Finishers.For`). They have no sheets: `SpriteSplices.Kage.cs` cuts them together from the clips above and from `Grab` and `Throw`, which every set of his has or borrows.
 
 | Clip | Name | Blows | Length |
 | --- | --- | --- | --- |
@@ -342,10 +354,18 @@ A mini-boss is an elite foe (armour or a shield: the Ironclad, the Husk, the Shi
 | `FinisherIronGate` | Iron Gate | the grab, then jab, cross, jab, low sweep, knee, rear cross | 3.2 s |
 | `FinisherTurningSky` | Turning Sky | cross, jab, cross, double palm and pull, knee, roundhouse | 3.1 s |
 
+**The quick finishers** (the owner, 2026-12-29, after playing: "should be changed to fast paced, it is very slow, does not feel like a finisher") have taken the mixed ones' place on a sub-boss, when Kage's weapon has none of its own. `SpriteSplices.Finishers.cs` cuts them from the same clips, without the long windups and recoils, still at 45 drawings a second. He dashes in at 20 m/s, and with the hit-stops and the one breath of slow motion the knock-out comes 1.3 to 1.5 seconds after the press.
+
+| Clip | Name | Blows | Knock-out on frame |
+| --- | --- | --- | --- |
+| `FinisherThunderclap` | Thunderclap | jab, knee, roundhouse, heel out of the air | 64 |
+| `FinisherHailfall` | Hailfall | jab, cross, jab, cross, uppercut | 60 |
+| `FinisherBrokenGate` | Broken Gate | low sweep, knee, jab, rear cross | 56 |
+
 `contact` of the knee (`FinisherLegCombo`, exposure 10) and of the uppercut (`FinisherPunchBarrage`, 26 and 27) was set by hand in the manifests of KageCombat, KageKagetsu, KageShizuka and KageLent: the packer had it on the standing leg and on his chest. A new pack of these two clips needs it again.
 
 - The finisher move has no hit windows, so nothing can whiff: the drawing's strikes are the blows (one exposure is 60 / fps frames). Kage closes in at up to 12 m/s to where the first strike's contact lands on the foe, and the drawing's `travel` carries him from there. He is untouchable and unpushed through it.
-- A sub-boss gets the finisher of the weapon whole in his hands (`Finishers.WeaponOf`): the blade cut with a katana, the four below with a spear, a yari, a hammer or the chain sickle, and a mixed finisher with the fists, a broken weapon or any other (Onikiri's cleaver too). `KageBare` and every weapon's set borrow the four unarmed finishers from `KageCombat` (`borrow`), so a set without its weapon's drawing gives the punches. A set with no drawing of the tier knocks the foe out at once.
+- A sub-boss gets the finisher of the weapon whole in his hands (`Finishers.WeaponOf`): the blade cut with a katana, the four below with a spear, a yari, a hammer or the chain sickle, and a quick finisher with the fists, a broken weapon or any other (Onikiri's cleaver too). `KageBare` and every weapon's set borrow the four unarmed finishers from `KageCombat` (`borrow`), so a set without its weapon's drawing gives the punches. A set with no drawing of the tier knocks the foe out at once.
 
 The weapons' own finishers, each a five to six second clip cut together from his approved clips of that weapon (`characters/kage_finishers.py`: `span` takes exposures of an approved clip, `pose` a source of its own, `join` lays them end to end on one splice at two source frames an exposure). Their frames and the game's are the same exposures, four at 60 a second, and `Finishers.cs` holds the same timing for the rig:
 
@@ -510,6 +530,32 @@ All three write one file that the game finds by the id he has equipped. No sheet
 - Limits: 12,000 triangles and 2 MB a piece, 6 cloths on 14 lines, 16 locks.
 - Try a piece on another weapon's drawings (`--set KageOnikiri`), and hair with an armour (`--armor raiko_yoroi`; `--head topknot` the other way round).
 - Look at `Roll`, `HighKick`, `Death` and `Block` before anything else. There one looks into a breastplate, and the hair lies on his arm or on the deck.
+
+## Young Kage and young Rem
+
+The Interlude spar before Act II (2026-12-29): the first half with wooden swords, the second with hands and legs only. Each brother is one set with both halves in it, `Roster/YoungKage` (`young_kage`) and `Roster/YoungRem` (`young_rem`). The plain clips hold the bokken, `<clip>@bare` and the `kspar.*` and `rspar.*` attacks are empty-handed, and `DropWeapon` goes from the one to the other.
+
+| File | What it holds |
+| --- | --- |
+| `young_parts.py` | The costume of both, their paints and their heads. The outlines and colours are those of `YoungPartSet.cs`, turned to face right. A brother differs in `TONES`, hair, `SLEEVE`, `HEM` and the length of his legs |
+| `young_kage_parts.py`, `young_rem_parts.py` | Only name his costume and the `bokken`, for `render.py` |
+| `young_school.py` | What they share: `school` (everything with the bokken), `bare` (between the blows without it), `drop` (`DropWeapon`) and `MOVES`, the frames of every move |
+| `young_kage.py` | His stance, and his 14 empty-handed clips: karate and boxing takes over planted feet |
+| `young_rem.py` | His ginga, and his 13: the takes of `Capoeira/` |
+
+- **Their moves come with them.** `played.json` has no entry for the two, so the character file brings one (`played`, `MOVES`). After a move's frames changed, change them there and render that clip again.
+- **Feet.** Kage's hand blows keep both feet where `Idle@bare` has them, and `sway` carries his hips over them. `travel` holds the way of the hips, so the feet stand still in the game.
+- **Two leaps are drawn at their height**: `kspar.knee` and `rspar.flipKick`, with a number in `ground` for each exposure in the air. Give those moves no height of their own, or they leap twice. The `air*` clips are on the deck line as everybody's.
+- `rspar.au` is the take played backwards, so its `travel` goes back.
+- `kspar.turnAside`, `bokkenReceive` and `rspar.au` land no blow. Their strike is the exposure of the touch, because the contract wants one.
+- A clip whose poses go out and back over the same source frames needs a splice with a clock of its own: every field is read by source time, and two exposures on one frame would share a value.
+
+```powershell
+$env:KAGE_OUT = '<a folder outside the project>'
+& $blender -b --factory-startup --python-exit-code 1 -P Tools/kage_combat/render.py -- --character YoungKage
+python Tools/kage_combat/pack.py --character YoungKage --export
+& $unity -batchmode -projectPath . -logFile Logs/build.log -executeMethod Kage.CombatLab.Editor.SpriteSheetImport.BuildSome -sets YoungKage,YoungRem | Out-Null
+```
 
 ## Order Ironclad
 

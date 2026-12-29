@@ -129,6 +129,13 @@ namespace Kage.Rules
             // a slot wearing something unowned or unknown goes back to the starter item
             if (!Owns(s, GearKind.Weapons, s.equipped.weapon ?? "")) s.equipped.weapon = StarterWeapon;
             s.equipped.hairstyle = Hairstyles.Resolve(s.equipped.hairstyle);
+            // helmets were free until 2026-12-29: whoever wore one then keeps it. Unknown ones are dropped, the JS game's among them
+            bool freeHelmets = s.owned.helmets == null;
+            var helmets = OwnedOf(s, GearKind.Hairstyles);
+            foreach (var id in new List<string>(helmets.Keys))
+                if (Hairstyles.HelmetTier(id) == null || helmets[id] <= 0) helmets.Remove(id);
+            if (freeHelmets && Hairstyles.HelmetTier(s.equipped.hairstyle) != null) helmets[s.equipped.hairstyle] = 1;
+            if (!Owns(s, GearKind.Hairstyles, s.equipped.hairstyle)) s.equipped.hairstyle = Hairstyles.Default;
             if (!Owns(s, GearKind.Armors, s.equipped.armor ?? "")) s.equipped.armor = StarterArmor;
             // clears and defeats are keyed by stage id; keys the map doesn't know (old saves, removed stages, Coming soon slots) are dropped
             var cleared = new Dictionary<string, bool>();
@@ -168,6 +175,8 @@ namespace Kage.Rules
                 if (!w.Enemy && w.Id != "fists") EnsureOwned(save.owned.weapons, w.Id);
             foreach (var a in JsTables.Armors)
                 if (!a.Enemy && !a.Retired) EnsureOwned(save.owned.armors, a.Id);
+            foreach (var id in Hairstyles.Ids)
+                if (Hairstyles.HelmetTier(id) != null) EnsureOwned(OwnedOf(save, GearKind.Hairstyles), id);
             save.coins = Math.Max(save.coins, DevDefaults.Coins);
             save.gems = Math.Max(save.gems, DevDefaults.Gems);
             return save;

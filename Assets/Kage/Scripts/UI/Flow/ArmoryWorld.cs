@@ -48,18 +48,22 @@ namespace Kage
         bool snap = true;
         // which of the row's fighters stand inside the cards' window (null: all of them); the others are hidden
         List<bool> rowShown;
+        StageSprites sharedSprites;
+        string activeSetId;
         StudioSprites sheets;
         // what is to stand on the stage once his sheets are read, and how solid those who came late are by now
         System.Action waiting;
         string waitingFor;
+        double swapStart;
         float solid = 1f;
         Wind hairWind;
 
-        public static ArmoryWorld Create(Transform parent)
+        public static ArmoryWorld Create(Transform parent, StageSprites sharedSprites = null)
         {
             var go = new GameObject("ArmoryWorld");
             go.transform.SetParent(parent, false);
             var w = go.AddComponent<ArmoryWorld>();
+            w.sharedSprites = sharedSprites;
             w.Build();
             return w;
         }
@@ -191,9 +195,27 @@ namespace Kage
             if (Signature == key) fighters[0].rig.wind = previewWind;
         }
 
-        /// <summary>Holds at most one sprite set at a time: destroys fighters on the old set and releases it before starting a new background read.</summary>
+        /// <summary>
+        /// Ensures <paramref name="want"/> is loaded or loading. With the shared session cache, previous weapons stay resident
+        /// under the LRU budget and the current Kage stays visible until the new weapon's Idle sheet is ready.
+        /// </summary>
         void EnsureSet(string want)
         {
+            if (sharedSprites != null)
+            {
+                if (activeSetId == want) return;
+                activeSetId = want;
+                waiting = null;
+                waitingFor = null;
+                if (string.IsNullOrEmpty(want))
+                {
+                    if (Signature != null || fighters.Count > 0) Clear();
+                    return;
+                }
+                if (!sharedSprites.HasIdleReady(want))
+                    sharedSprites.RequestAsync(want, priority: true);
+                return;
+            }
             if (sheets != null && sheets.SetId == want) return;
             waiting = null;
             waitingFor = null;
@@ -205,32 +227,52 @@ namespace Kage
             sheets.Begin(want);
         }
 
-        /// <summary>Builds what the signature names, now or as soon as his sheets are read. The same again changes nothing.</summary>
+        static bool SamePreviewKind(string a, string b)
+        {
+            if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+            int ia = a.IndexOf('|'), ib = b.IndexOf('|');
+            return ia > 0 && ia == ib && string.CompareOrdinal(a, 0, b, 0, ia) == 0;
+        }
+
+        /// <summary>Builds what the signature names, now or as soon as his Idle sheet is read. The same again changes nothing.</summary>
         void Stand(string sig, System.Action build)
         {
             if (sig == Signature) { waiting = null; waitingFor = null; return; }
-            if (sheets == null || sheets.Ready)
+            swapStart = TransitionTiming.Now;
+            bool ready = sharedSprites != null
+                ? (string.IsNullOrEmpty(activeSetId) || sharedSprites.StepIdle(activeSetId, 0.008))
+                : (sheets == null || sheets.Ready);
+            if (ready)
             {
                 waiting = null;
                 waitingFor = null;
                 solid = 1f;
                 build();
+                TransitionTiming.Log("Armory preview (resident)", swapStart, activeSetId ?? sig);
                 return;
             }
             if (sig == waitingFor) return;
-            if (Signature != null) Clear();         // the other tab's Kages
+            // Keep the old weapon Kage standing during a weapon->weapon switch so there is no blank gap;
+            // clear only when switching between different tab layouts (e.g. 10-card armor row -> weapon preview).
+            if (Signature != null && !SamePreviewKind(Signature, sig)) Clear();
             waiting = build;
             waitingFor = sig;
         }
 
         void Update()
         {
-            if (waiting == null || !sheets.Ready) return;
+            if (waiting == null) return;
+            bool ready = sharedSprites != null
+                ? (string.IsNullOrEmpty(activeSetId) || sharedSprites.StepIdle(activeSetId, 0.012))
+                : (sheets == null || sheets.Ready);
+            if (!ready) return;
             var build = waiting;
             waiting = null;
             waitingFor = null;
-            solid = 0f;                             // his card has been on show without him: he fades in
+            // If an old weapon Kage stayed on screen while Idle streamed in, swap crisply without dipping to alpha 0.
+            solid = fighters.Count > 0 ? 1f : 0f;
             build();
+            TransitionTiming.Log("Armory preview (async Idle)", swapStart, activeSetId ?? Signature);
         }
 
         /// <summary>Kage in what the save has him wear, his sword in its scabbard: the one set of drawings every gallery shares.</summary>
@@ -256,7 +298,7 @@ namespace Kage
             studio.transform.SetParent(transform, false);
             var fight = new FightBuilder(studio.transform, 7, manualClock: false);
             fight.Context.SpriteFighters = true;
-            fight.Context.StageSprites = sheets?.Held;
+            fight.Context.StageSprites = sharedSprites ?? sheets?.Held;
             // Cards can extend well past the combat arena. Give the mannequins a continuous
             // studio floor and matching movement limits across the entire scrollable row.
             float left = 0f, right = 0f;
@@ -474,7 +516,7 @@ namespace Kage
             };
         }
 
-        /// <summary>True once the set is in memory, or known not to exist. Ask again each frame until then.</summary>
+        /// <summary>True once the set's Idle colour and depth sheets are in memory, or known not to exist. Ask again each frame until then.</summary>
         public bool Ready
         {
             get
@@ -483,8 +525,8 @@ namespace Kage
                 if (!reading.isDone) return false;
                 double until = Time.realtimeSinceStartupAsDouble + ReadSeconds;
                 if (reading.asset is SpriteFighterSet set)
-                    while (set.ReadNextSheet())
-                        if (Time.realtimeSinceStartupAsDouble >= until) return false;
+                    while (set.ReadNextIdleSheet())
+                        if (Time.realtimeSinceStartupAsDouble >= until && !set.IdleSheetsRead) return false;
                 Held.Get(id);
                 reading = null;
                 return true;

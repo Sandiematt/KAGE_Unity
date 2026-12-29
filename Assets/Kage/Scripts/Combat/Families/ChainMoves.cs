@@ -72,26 +72,23 @@ namespace Kage
 
         ChainMoves(KatanaMoves katana) { ShareBodyMoves(katana); }
 
-        /// <summary>
-        /// A set of one weapon's own over <paramref name="family"/>, whose moves it plays by reference (<see cref="YamigamaMoves"/>). Nothing here
-        /// may be changed on the family's moves: Kasane and the Order's chainthrower fight with the same family.
-        /// </summary>
+        /// <summary>Yamigama needs its own windows and links. Only the body moves are shared with the set the foes play.</summary>
         protected ChainMoves(ChainMoves family)
         {
             ShareBodyMoves(family);
-            arts = family.arts;
-            jab = family.jab; hilt = family.hilt; crouchJab = family.crouchJab; pull = family.pull; groundHook = family.groundHook;
-            kick1 = family.kick1; kick2 = family.kick2; pushKick = family.pushKick; backKick = family.backKick; sweep = family.sweep;
-            reap = family.reap; reapUp = family.reapUp; lash = family.lash; cyclone = family.cyclone; graveHook = family.graveHook;
-            crescentLift = family.crescentLift; dashHook = family.dashHook;
-            airJab = family.airJab; airKick = family.airKick; airReap = family.airReap; shadowFall = family.shadowFall;
-            counterGuard = family.counterGuard; counterReap = family.counterReap;
+            Populate(this);
+            if (family.arts != null) KageArts.Teach(this);
         }
 
         public static ChainMoves Build(KatanaMoves katana)
         {
             var m = new ChainMoves(katana);
+            Populate(m);
+            return m;
+        }
 
+        static void Populate(ChainMoves m)
+        {
             // ===================== PUNCH BUTTON =====================
             m.jab = new MoveDef("chain.jab", "Chain Jab", 16)
                 .Key(4, Guard().Chest(-10f).HandN(0.15f, 1.18f, 10f), Ease.OutQuad)
@@ -414,8 +411,6 @@ namespace Kage
                 .Gust(2, new Vector2(7.5f, 1.0f), 0.13f)
                 .Invuln(0, 12).Fx(0, 8, FxKind.TrailBlade).Fx(3, 3, FxKind.SlashLine).Sword();
             m.counterGuard.counterAnswer = m.counterReap;
-
-            return m;
         }
 
         /// <summary>Picks a technique from button + direction (relative to facing) + context.</summary>

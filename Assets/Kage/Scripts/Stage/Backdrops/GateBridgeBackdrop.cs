@@ -166,7 +166,7 @@ namespace Kage
                 else if (Mathf.Abs(x) > 4f && post % 4 == 0)
                 {
                     wall.Add((Line(new(x, ParapetY + 0.2f), new(x, ParapetY + 1.05f), 0.045f), Post));
-                    WindStreamer.Hang(c, N, new(x, ParapetY + 1f), -0.93f, 0.23f, KMath.Hex("#8F424F"), 3);
+                    WindStreamer.Hang(c, N, new(x, ParapetY + 1f), 0.93f, 0.23f, KMath.Hex("#8F424F"), 3);
                 }
             }
             c.Ink(N, "Parapet", wall);
@@ -253,6 +253,18 @@ namespace Kage
         static void DrawThunderheads(BackdropCanvas c, ThunderFx thunder)
         {
             const BackdropLayer layer = BackdropLayer.FarWeather;
+            // The great clouds along the top are inked ones (the owner, 2026-12-29: "the clouds appearing above does not have definition"), one strip high over the other, their feet above the moon.
+            // They hang before the far bolts, which come out from under them, and before the soft glow of a strike: only their own hard edges catch it.
+            // The thin wisps across the moon's face stay. Without the clouds' picture the painted banks stay too.
+            bool inked = false;
+            for (int row = 0; row < 2; row++)
+            {
+                var clouds = StormCloudBank.Make(c.Layer(layer), "Crimson thunderheads", BackdropCanvas.OrderOf(layer) - 22 + row * 2, c.From(layer), c.To(layer), row == 0 ? 6.4f : 4.75f, row == 0 ? 2.2f : 1.9f,
+                    0.05f, MoonX, new StormClouds.Strip { near = 0.18f + 0.3f * row, hang = 1f, step = 2.5f - 0.35f * row, width = 4.4f - 0.9f * row, drift = 0.8f + 0.5f * row, parallax = 1f, seed = 51 + row * 8 });
+                if (clouds == null) break;
+                inked = true;
+                thunder.Add(clouds.Renderer, 0.62f);
+            }
             for (int bank = 0; bank < 2; bank++)
             {
                 var clouds = new List<(Vector2[], Color)>();
@@ -298,7 +310,7 @@ namespace Kage
                     }
                 }
 
-                for (int i = 0; i < 16; i++)
+                for (int i = 0; i < 16 && !inked; i++)
                 {
                     int seed = 2500 + 80 * bank + 4 * i;
                     float x = -16f + i * 2f;
@@ -329,8 +341,8 @@ namespace Kage
                 var light = c.Multi(layer, "Storm-lit wisps", rims, order + 1);
                 light.transform.SetParent(silhouette.transform, false);
                 thunder.Add(light, 0.52f);
-                // A distant pivot gives the banks a slow, nearly horizontal drift.
-                SceneryMotion.Hinge(silhouette.transform, new Vector2(0f, -12f), 0.88f, 24f + bank * 9f, bank * 2.4f);
+                // They wander slowly on the wind and never by the same way.
+                WispDrift.On(silhouette.transform, 0.34f + 0.16f * bank, 5 + bank);
             }
         }
 

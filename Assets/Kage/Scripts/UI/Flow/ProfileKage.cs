@@ -48,19 +48,21 @@ namespace Kage
         bool framed;
         // his sheets, the fighter who waits for them, and how solid he is drawn by now
         StudioSprites sheets;
-        (string sig, CharacterDef def)? waiting;
-        // a foe portrait's own sheets (one foe at a time, read in the background via StageSprites and released when closed)
+        (string sig, CharacterDef def, string setId)? waiting;
+        // a foe portrait's own sheets (when standalone; under GameFlow, shares its session cache)
         static readonly SaveData FoeOnlySave = new() { equipped = new Equipped { weapon = "" } };
         StageSprites foeSheets;
         IEnumerator foePrefetch;
         string foeLoadedStage;
-        (string sig, CharacterDef def, float minHalf)? waitingFoe;
+        (string sig, CharacterDef def, float minHalf, string setId)? waitingFoe;
         float solid = 1f;
         const float FadeIn = 0.18f, Room = 0.07f;       // seconds, and metres between his picture and the frame
         // the location painted behind (null: the red sun), and what the painted backdrop was built for
         Location? place;
         bool hideForeground;
         string builtBackdrop;
+
+        StageSprites SharedSprites => GetComponentInParent<GameFlow>()?.Sprites;
 
         /// <summary>
         /// The Kage for <paramref name="save"/>, drawn for a box of <paramref name="w"/> x <paramref name="h"/> stage px, kept while
@@ -267,6 +269,20 @@ namespace Kage
             if (waiting?.sig == sig) return;
             var def = KageCharacter.Def(save);
             string wantSet = SpriteRoster.KageSet(def.weaponId) ?? SpriteRoster.KageBare;
+            if (SharedSprites is { } shared)
+            {
+                if (shared.StepIdle(wantSet, 0.008))
+                {
+                    solid = 1f;
+                    Spawn(sig, def, 1f, useSprites: true, spriteBank: shared);
+                }
+                else
+                {
+                    shared.RequestAsync(wantSet, priority: true);
+                    waiting = (sig, def, wantSet);
+                }
+                return;
+            }
             if (sheets == null || sheets.SetId != wantSet)
             {
                 Clear();
@@ -275,7 +291,7 @@ namespace Kage
                 sheets.Begin(wantSet);
             }
             if (sheets.Ready) { solid = 1f; Spawn(sig, def, 1f, useSprites: true, spriteBank: sheets.Held); }
-            else waiting = (sig, def);
+            else waiting = (sig, def, wantSet);
         }
 
         void ShowFoe(string enemyId, CharacterDef def, string stageId, float minHalf)
@@ -298,6 +314,22 @@ namespace Kage
                 FrameHim(minHalf);
                 return;
             }
+            // Under GameFlow, share the session LRU cache and show the portrait as soon as Idle is ready (leaving the set warm for Fight).
+            if (SharedSprites is { } shared)
+            {
+                if (shared.StepIdle(setId, 0.008))
+                {
+                    solid = 1f;
+                    Spawn(sig, def, -1f, useSprites: true, spriteBank: shared);
+                    FrameHim(minHalf);
+                }
+                else
+                {
+                    shared.RequestAsync(setId, priority: true);
+                    waitingFoe = (sig, def, minHalf, setId);
+                }
+                return;
+            }
             string foeStage = stageId ?? FindFoeStage(enemyId);
             if (foeStage != null)
             {
@@ -311,7 +343,7 @@ namespace Kage
                 }
                 if (foePrefetch != null && foePrefetch.MoveNext())
                 {
-                    waitingFoe = (sig, def, minHalf);
+                    waitingFoe = (sig, def, minHalf, setId);
                     return;
                 }
                 foePrefetch = null;
@@ -409,18 +441,37 @@ namespace Kage
         {
             // the card was closed (or rebuilt without him): put the studio away
             if (owner == null || !owner.gameObject.activeInHierarchy) { Destroy(gameObject); return; }
-            if (waiting is { } him && sheets != null && sheets.Ready)
+            var shared = SharedSprites;
+            if (waiting is { } him)
             {
-                solid = 0f;                         // the card has been open without him: he fades in
-                Spawn(him.sig, him.def, 1f, useSprites: true, spriteBank: sheets.Held);
-                FrameHim();
+                if (shared != null && shared.StepIdle(him.setId, 0.010))
+                {
+                    solid = 0f;
+                    Spawn(him.sig, him.def, 1f, useSprites: true, spriteBank: shared);
+                    FrameHim();
+                }
+                else if (shared == null && sheets != null && sheets.Ready)
+                {
+                    solid = 0f;                         // the card has been open without him: he fades in
+                    Spawn(him.sig, him.def, 1f, useSprites: true, spriteBank: sheets.Held);
+                    FrameHim();
+                }
             }
-            if (waitingFoe is { } wf && foePrefetch != null && !foePrefetch.MoveNext())
+            if (waitingFoe is { } wf)
             {
-                foePrefetch = null;
-                solid = 0f;
-                Spawn(wf.sig, wf.def, -1f, useSprites: true, spriteBank: foeSheets);
-                FrameHim(wf.minHalf);
+                if (shared != null && shared.StepIdle(wf.setId, 0.012))
+                {
+                    solid = 0f;
+                    Spawn(wf.sig, wf.def, -1f, useSprites: true, spriteBank: shared);
+                    FrameHim(wf.minHalf);
+                }
+                else if (shared == null && foePrefetch != null && !foePrefetch.MoveNext())
+                {
+                    foePrefetch = null;
+                    solid = 0f;
+                    Spawn(wf.sig, wf.def, -1f, useSprites: true, spriteBank: foeSheets);
+                    FrameHim(wf.minHalf);
+                }
             }
             if (Fighter == null || Fighter.rig == null || shadow == null) return;
             if (solid < 1f)

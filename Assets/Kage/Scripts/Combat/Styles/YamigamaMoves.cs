@@ -13,7 +13,7 @@ namespace Kage
     /// <item><b>Shadow Reap</b> (<c>chain.shadowReap</c>, X while the foe carries his hook mark): he sinks into his shadow, stands behind the foe and
     /// closes both arms through it.</item>
     /// </list>
-    /// Everything else is the family's, by reference. The frames here are the ones the clips are drawn to and the effects are timed by.
+    /// The family supplies the starting poses. The windows, footwork and links belong to Kage alone. The frames here are the ones the clips are drawn to and the effects are timed by.
     /// </summary>
     public sealed class YamigamaMoves : ChainMoves
     {
@@ -155,8 +155,10 @@ namespace Kage
                 .Fx(24, 42, FxKind.TrailBlade).Sword().Normalize().ProfiledOnly();
             shadowReap.meterCost = ShadowReapCost;
 
-            // The family's lash has no Punch link. It gets one in Kage's own copy of the family alone (MoveSets.Kage), never in the one foes fight with,
-            // and as it begins, once it is known whether his drawings have the wheel.
+            Flow();
+            FitWeapons();
+
+            // Offer Punch only when this fighter has the wheel drawing.
             if (family.arts != null)
             {
                 (lash.taught ??= new HashSet<Btn>()).Add(Btn.P);
@@ -167,6 +169,212 @@ namespace Kage
                 });
             }
         }
+
+        /// <summary>The owner found that the opening hook barely connected, then the lash went over the foe it had just hit.
+        /// Take a short step on the hook, catch with the whole cast, and travel with the returning weight only on a clean hit.</summary>
+        void Flow()
+        {
+            // TryLink runs before the active window, so leave even the last drawing a chance to hit.
+            jab.Travel(2, 5, .21f).Cancel(9);
+            crouchJab.Travel(2, 5, .16f).Cancel(9);
+            hilt.Travel(3, 7, .20f).Cancel(11);
+            kick1.Cancel(10);
+            kick2.Cancel(10);
+            foreach (var m in new[] { jab, hilt, crouchJab, kick1, kick2, backKick, sweep, airJab })
+                m.hits[0].radius = .12f;
+            kick1.Travel(2, 5, .14f);
+            kick2.Travel(2, 5, .16f);
+            backKick.Travel(3, 6, .14f);
+            sweep.Travel(3, 6, .12f);
+            reap.motions.Clear();
+            reap.Travel(2, 6, .32f).Cancel(11);
+            reap.hits[0].kb.x = .6f;
+            reap.hits[0].hitstop = 4;
+            reapUp.motions.Clear();
+            reapUp.Travel(3, 7, .27f).JumpCancel(12);
+            // Plant the foot before casting. A dash hook used to keep sliding through its recovery.
+            dashHook.motions.Clear();
+            dashHook.Travel(1, 8, .94f);
+            lash.motions.Clear();
+            lash.Travel(3, 6, .12f);
+            lash.hits[0].kb.x = -2.9f;
+            lash.hits[0].stun = 24;
+            lash.hits[0].hitstop = 6;
+            graveHook.Travel(3, 8, .26f);
+            crescentLift.motions.Clear();
+            crescentLift.Travel(2, 6, .37f);
+            // The early hand launches. The rising chain must meet the jump before it passes above it.
+            crescentLift.hits[1].from = 7;
+            cyclone.motions.Clear();
+            cyclone.Travel(9, 21, .61f);
+            cyclone.hits[0].hitstop = 11;
+            cyclone.hits[0].shake = .34f;
+            cyclone.Fx(22, 22, FxKind.Dust);
+            airReap.Travel(2, 11, .65f);
+            airReap.hits[0].hitstop = 6;
+
+            // A missed cast cannot pull a foe, and the mark's lighter drag must still leave time to get in.
+            // Stop short of the push bodies, without ever changing the victim's position or velocity.
+            pull.motions.Clear();
+            pull.Travel(4, 8, .14f).Move(13, 20, 0f);
+            for (int f = 13; f < 20; f++) pull.Step(f, FollowWeight);
+            pull.hits[1].hitstop = 8;
+            pull.hits[1].heavy = true;
+            pull.hits[1].shake = .21f;
+            pull.chain[Btn.S] = reapUp;
+            pull.chain[Btn.P] = cyclone;
+            reap.chain[Btn.K] = graveHook;
+            lash.chain[Btn.K] = graveHook;
+            dashHook.chain[Btn.P] = pull;
+            crouchJab.chain[Btn.S] = graveHook;
+            hilt.chain[Btn.P] = cyclone;
+
+            // Keep the part-set fallback in time with the descending weight too. The twirl unwinds
+            // before the blow, then crosses chest height on 20 and shin height on 22.
+            lash.chainArc.Clear();
+            lash.Chain(4, .44f, 146f, bow: .26f).Chain(7, 1.73f, 9f, e: Ease.OutExpo)
+                .Chain(10, 1.80f, 4f, e: Ease.Linear).Chain(13, 1.89f, -6f, e: Ease.Linear)
+                .Chain(20, .34f, -20f, bow: -.18f, e: Ease.InQuad).Chain(26, 0f, -65f);
+            cyclone.chainArc.RemoveAll(k => k.frame > 15);
+            cyclone.Chain(18, 1.70f, 21f, bow: .04f, e: Ease.OutExpo).Chain(19, 1.69f, 24f)
+                .Chain(20, 1.75f, 9f).Chain(22, 1.95f, -31f, e: Ease.Linear).Chain(25, 1.77f, -39f)
+                .Chain(33, .34f, -45f, bow: -.20f, e: Ease.InQuad).Chain(38, 0f, -80f);
+        }
+
+        static void FollowWeight(Fighter self)
+        {
+            var foe = self.opponent;
+            if (self.moveFrame >= 20 || !self.moveHit || foe == null || foe.state != FState.Hitstun) return;
+            float room = (foe.Pos.x - self.Pos.x) * self.facing - .90f;
+            float speed = Mathf.Clamp(room * 60f, 0f, 10.2f * self.PlaybackRate);
+            self.rb.linearVelocity = new Vector2(speed * self.facing, self.rb.linearVelocity.y);
+        }
+
+
+        // The sprite names one of the two weapons in Blade_Hilt / Blade_Tip. The rig used to
+        // add the length of the cast to the sickle as well, and to lose the first half of a cast.
+        // These are hit keys in rig space, baked from the two strike exposures (docs/yamigama-moves.md).
+        // They play identically with or without the sheets loaded, including in a headless fight.
+        readonly Dictionary<HitWindow, Stroke> _strokes = new();
+        enum Edge { Chain, Down, Up }
+
+        sealed class Stroke
+        {
+            public Edge edge;
+            public int from, length, split;
+            public Vector4[] keys;
+            public Stroke other;
+
+            public Vector4 Key(float time)
+            {
+                // The exposures have equal time but not always equal numbers of drawings (SpriteClip.Slot).
+                float e = Mathf.Clamp((time - from) * 2f / length, 0f, 1.999f);
+                int slot = e < 1f ? (int)(e * split + .001f) : split + (int)((e - 1f) * (keys.Length - split) + .001f);
+                return keys[Mathf.Min(keys.Length - 1, slot)];
+            }
+        }
+
+        /// <summary>One stable row of samples per striking part, one hit log per blow. The two hands can never score the same blow twice.</summary>
+        internal bool Strike(HitPoint kind, HitWindow w, float time, float reach, RootFrame frame, List<Vector2> points, out Vector2 grip, out Vector2 end)
+        {
+            grip = end = default;
+            if (w == null || !_strokes.TryGetValue(w, out var stroke)) return false;
+            var part = kind == HitPoint.BladeN ? stroke.other : stroke;
+            if (part == null) return false;
+            var key = part.Key(time);
+            var a = new Vector2(key.x, key.y);
+            var d = new Vector2(key.z, key.w) - a;
+            var b = a + d * reach;
+            grip = frame.ToWorld(a);
+            end = frame.ToWorld(b);
+            if (points == null) return true;  // parry and reach only need the ends
+            if (part.edge == Edge.Chain)
+            {
+                // The taut run back into his other hand still catches someone inside his fist.
+                Vector2 inner = new Vector2(Mathf.Min(a.x, .38f), a.y);
+                Line(points, frame, inner, a, 3);
+                Line(points, frame, a, b, 15);
+            }
+            else
+            {
+                // In the model the hilt is 8 mm up the shaft, the beak at (29.5,-19.5) mm.
+                // Turn back from the diagonal to find the haft, then follow the crescent round its shoulder.
+                Vector2 normal = new Vector2(-d.y, d.x) * (part.edge == Edge.Down ? 1f : -1f);
+                Vector2 shaft = d * .74f + normal * .67f;
+                Vector2 shoulder = a + shaft * (.69f * reach);
+                Line(points, frame, a - shaft * .40f, shoulder, 6);
+                Line(points, frame, shoulder, b, 4);
+            }
+            points.Add(end);
+            return true;
+        }
+
+        static void Line(List<Vector2> points, RootFrame frame, Vector2 a, Vector2 b, int steps)
+        {
+            for (int i = 0; i < steps; i++) points.Add(frame.ToWorld(Vector2.Lerp(a, b, i / (float)steps)));
+        }
+
+        void FitWeapons()
+        {
+            // Centimetres ahead and up from the feet, grip then point, in drawing order.
+            void Fit(HitWindow w, Edge edge, int split, params (int x, int y, int tx, int ty)[] keys)
+            {
+                var s = new Stroke { edge = edge, from = w.from, length = w.to - w.from + 1, split = split, keys = new Vector4[keys.Length] };
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    var k = keys[i];
+                    s.keys[i] = new Vector4(k.x, k.y, k.tx, k.ty) * .01f;
+                }
+                if (_strokes.TryGetValue(w, out var main))
+                {
+                    // ClashGeometry joins consecutive samples of one kind. Separate the two hands
+                    // so it cannot clash along an invisible line between the weight and the sickle.
+                    main.other = s;
+                    w.points = new[] { HitPoint.Blade, HitPoint.BladeN };
+                }
+                else _strokes.Add(w, s);
+                w.bladeFrom = 0f;
+                w.radius = Mathf.Max(w.radius, .13f);
+            }
+
+            Fit(reap.hits[0], Edge.Down, 3, (67,102,115,67), (70,94,108,49), (71,88,102,37), (72,83,99,31), (71,82,99,30), (69,84,100,33));
+            Fit(reapUp.hits[0], Edge.Up, 3, (74,102,105,152), (63,134,69,193), (48,155,34,212), (32,171,8,225), (30,178,3,230), (28,182,-1,234));
+            Fit(counterReap.hits[0], Edge.Down, 3, (67,120,119,92), (68,112,116,78), (69,105,114,67), (70,98,111,56), (71,89,108,43), (73,82,105,32));
+            Fit(dashHook.hits[0], Edge.Down, 3, (77,91,128,64), (76,76,115,32), (73,64,97,10), (69,56,90,1), (69,57,90,2), (69,60,96,8));
+            Fit(groundHook.hits[0], Edge.Down, 3, (55,97,105,65), (55,67,94,23), (52,47,89,1), (47,37,94,2), (47,33,97,2), (47,31,98,2));
+            Fit(lash.hits[0], Edge.Chain, 3, (73,118,216,146), (77,115,222,141), (80,113,226,136), (82,110,228,131), (83,106,233,115), (84,102,235,98));
+            Fit(pull.hits[0], Edge.Chain, 3, (56,151,218,171), (60,148,223,157), (64,143,227,141), (67,138,230,127), (70,119,217,96), (68,100,202,71));
+            Fit(pull.hits[1], Edge.Up, 3, (74,104,106,154), (65,132,72,191), (51,153,39,211), (36,170,14,224), (34,175,9,229), (31,180,5,233));
+            Fit(graveHook.hits[0], Edge.Chain, 3, (72,77,207,62), (73,76,207,60), (73,76,207,59), (73,76,207,57), (73,78,201,55), (73,79,196,53));
+            Fit(cyclone.hits[0], Edge.Chain, 3, (52,130,207,184), (59,113,225,137), (63,95,234,86), (64,77,233,35), (63,69,223,21), (57,62,209,8), (50,56,193,8));
+
+            // Both blows use one strike of the strip. Its points name the chain, so the sickle is measured
+            // from the right hand and the handle angles of kage_yamigama.py, as on the two dives below.
+            Fit(crescentLift.hits[0], Edge.Up, 4, (42,114,75,163), (38,137,53,194), (28,156,22,215), (13,174,-15,226), (-15,188,-50,236), (-16,190,-52,237), (-16,192,-54,237));
+            Fit(crescentLift.hits[1], Edge.Chain, 4, (29,164,153,254), (30,165,146,267), (32,166,138,277), (32,167,130,285), (31,168,122,292), (33,168,118,283), (33,168,113,276));
+            foreach (var w in crescentLift.hits)
+            {
+                _strokes[w].from = crescentLift.hits[0].from;
+                _strokes[w].length = crescentLift.hits[1].to - crescentLift.hits[0].from + 1;
+            }
+            Fit(airReap.hits[0], Edge.Chain, 3, (81,133,159,95), (83,135,160,92), (83,135,160,87), (80,134,156,82), (74,133,148,80), (68,132,140,77));
+            Fit(airReap.hits[0], Edge.Down, 3, (69,118,113,78), (67,106,102,58), (63,92,88,39), (60,81,74,24), (62,79,75,22), (65,77,78,20));
+            // The dive holds the same vertical pose for 20 drawings, drifting nine centimetres in all.
+            Fit(shadowFall.hits[0], Edge.Chain, 2, (50,52,61,-54), (51,51,59,-56), (50,51,56,-55), (48,54,52,-53));
+            Fit(shadowFall.hits[0], Edge.Down, 1, (-3,36,-33,-15), (1,33,-33,-15));
+
+            Fit(lasso.hits[0], Edge.Chain, 3, (-6,183,97,190), (-10,181,68,162), (-10,177,-40,152), (-8,172,-115,166), (-23,164,-134,170), (-39,151,-143,186));
+            Fit(lasso.hits[1], Edge.Chain, 3, (73,89,175,9), (74,89,175,6), (75,88,174,3), (75,88,173,0), (75,87,172,-4), (73,85,169,-9));
+            // At the end of the bite the manifest swaps back to the blade. The weight stays pinned.
+            Fit(tether.hits[0], Edge.Chain, 3, (51,55,224,7), (51,51,224,7), (50,48,224,7), (49,44,224,7), (51,46,224,7), (52,48,224,7));
+            Fit(tether.hits[1], Edge.Down, 3, (81,121,125,81), (44,57,64,1), (-49,41,-108,45), (-105,85,-157,111), (-106,151,-114,210), (-57,191,-14,231));
+            Fit(tether.hits[2], Edge.Down, 3, (0,180,59,179), (30,139,79,105), (52,99,79,47), (66,42,108,1), (65,36,113,1), (63,30,115,2));
+            Fit(shadowReap.hits[0], Edge.Down, 3, (68,112,121,86), (74,100,119,62), (76,89,115,44), (77,79,110,30), (77,73,104,20), (77,67,97,12));
+            Fit(shadowReap.hits[0], Edge.Chain, 3, (68,104,131,108), (73,110,137,125), (76,115,135,138), (76,120,134,151), (77,122,132,159), (76,125,129,164));
+            Fit(shadowReap.hits[1], Edge.Up, 3, (54,149,87,198), (49,160,70,215), (42,169,52,227), (35,175,37,234), (33,176,30,234), (31,176,24,235));
+            Fit(shadowReap.hits[1], Edge.Chain, 3, (42,89,102,31), (26,81,60,5), (9,79,5,7), (-7,82,-47,9), (-10,82,-55,10), (-14,83,-61,12));
+        }
+
 
         /// <summary>His drawings show this technique. A set that lacks its clip keeps to what the weapon did without it; with no drawings at all the rig plays it.</summary>
         static bool Drawn(Fighter self, string id) => self.Sprites == null || self.Sprites.Set == null || self.Sprites.Set.ForMove(id) != null;
@@ -205,18 +413,29 @@ namespace Kage
 
         public override MoveDef Select(Btn b, int fwd, int dy, bool air, Fighter self)
         {
-            // a match against the legacy AI replays as it always did
+            // Keep the legacy button map when directional chains and Kage's own techniques are off.
             if (self != null && !self.OldRules && !LegacyAi(self))
             {
                 if (air)
                 {
                     if (b == Btn.S && dy > 0 && Drawn(self, LassoId)) return lasso;
                 }
-                else if (b == Btn.P && dy == 0 && self.state == FState.Attack && self.move == lash && Drawn(self, TetherId)) return tether;      // Forward is often still held from the lash
-                else if (b == Btn.X && dy >= 0 && Marked(self) && Drawn(self, ShadowReapId))
+                else if (b == Btn.P && !self.IsForwardDash && dy > 0) return reapUp;
+                else if (b == Btn.P && !self.IsForwardDash && dy == 0 && fwd < 0) return cyclone;
+                // Holding forward used to repeat the same cast, which directional chains reject.
+                // Follow the weight all the way through the return and the launch.
+                else if (b == Btn.S && dy == 0 && fwd > 0 && self.state == FState.Attack)
                 {
-                    // Out of a blow, Special without the Rage for it stays the Iron Whip Lash (MoveSet.CancelSpecial). From a stand the press says what is missing.
-                    if (self.state != FState.Attack || self.meter >= ShadowReapCost) return shadowReap;
+                    if (self.move == lash) return pull;
+                    if (self.move == pull) return reapUp;
+                }
+                else if (b == Btn.P && dy == 0 && self.state == FState.Attack && self.move == lash && Drawn(self, TetherId)) return tether;      // Forward is often still held from the lash
+                else if (b == Btn.X && dy >= 0)
+                {
+                    if (Marked(self) && Drawn(self, ShadowReapId) && (self.state != FState.Attack || self.meter >= ShadowReapCost))
+                        return shadowReap;
+                    // Preserve Special's ordinary on-hit lash even when Forward + Weapon would be a link to Pull.
+                    if (self.state == FState.Attack && self.moveHit) return lash;
                 }
             }
             return base.Select(b, fwd, dy, air, self);

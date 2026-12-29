@@ -60,7 +60,8 @@ namespace Kage
             var v = View;
             if (id == null || v.Tiles.All(t => t.Id != id)) return;
             selected = id;
-            if (v.Kind == GearKind.Hairstyles && save.equipped.hairstyle != id)
+            // his hair, and a helmet he owns, go on at once. One he does not own is only tried on
+            if (v.Kind == GearKind.Hairstyles && save.equipped.hairstyle != id && GameRules.Owns(save, GearKind.Hairstyles, id))
             {
                 GameRules.EquipItem(save, GearKind.Hairstyles, id);
                 persist(save);
@@ -71,6 +72,7 @@ namespace Kage
         public bool Buy()
         {
             if (!GameRules.BuyItem(save, ArmoryView.KindOf(Tab), SelectedId)) return false;
+            if (Tab == ArmoryTab.Helmets) GameRules.EquipItem(save, GearKind.Hairstyles, SelectedId);      // he had it on already
             Persist();
             toast("Acquired", GameRules.Item(ArmoryView.KindOf(Tab), SelectedId).Name);
             return true;

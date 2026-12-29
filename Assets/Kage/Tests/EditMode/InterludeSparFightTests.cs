@@ -114,13 +114,14 @@ namespace Kage.Tests
         public void A_blow_that_would_knock_Rem_out_stops_him_at_the_threshold_and_interrupts_the_spar()
         {
             var s = Begin();
+            LayDownTheSwords(s);
             Assert.AreEqual(s.rem.maxHealth * 0.3f, s.rem.healthFloor, 1e-4f, "Rem's floor is 30% of his health");
             s.rem.ReceiveHit(Blow(s.kage, s.rem, 9999));
             Assert.AreEqual(s.rem.healthFloor, s.rem.health, 1e-4f, "the blow takes him down to the floor and no further");
             Assert.Greater(s.rem.health, 0f);
             Step(s, () => s.session.State != FightSession.Stage.Fight, 2);
             Assert.AreEqual(FightSession.Stage.RoundOver, s.session.State, "the round ends on the next update");
-            Assert.Less(s.session.Elapsed, 2f, "well before the clock");
+            Assert.Greater(s.session.TimeLeft, 10f, "well before the clock");
             AssertInterruptedAndCleared(s);
         }
 
@@ -128,6 +129,7 @@ namespace Kage.Tests
         public void A_blow_that_would_knock_young_Kage_out_also_stops_at_the_threshold_and_interrupts_the_spar()
         {
             var s = Begin();
+            LayDownTheSwords(s);
             Assert.AreEqual(s.kage.maxHealth * 0.3f, s.kage.healthFloor, 1e-4f);
             s.kage.ReceiveHit(Blow(s.rem, s.kage, 9999));
             Assert.AreEqual(s.kage.healthFloor, s.kage.health, 1e-4f);
@@ -150,13 +152,53 @@ namespace Kage.Tests
         public void The_clock_running_out_interrupts_the_spar_at_full_health()
         {
             var s = Begin();
-            Step(s, () => s.session.State != FightSession.Stage.Fight, 46 * 60);
+            Step(s, () => s.session.Part == SparPart.Hands, 26 * 60);
+            Assert.AreEqual(SparPart.Hands, s.session.Part, "the swords go down at half time, though nobody is hurt");
+            Assert.AreEqual(FightSession.HandsSeconds, s.session.TimeLeft, .1f, "and the second half is as long as it has to be");
+            Step(s, () => s.session.State != FightSession.Stage.Fight, 31 * 60);
             Assert.AreEqual(FightSession.Stage.RoundOver, s.session.State, "the round ended");
             Assert.AreEqual(0f, s.session.TimeLeft, 1e-4f, "on the clock");
             Assert.AreEqual(45f, s.session.Elapsed, 0.05f);
             Assert.AreEqual(s.kage.maxHealth, s.kage.health, 1e-4f, "with nobody hurt");
             Assert.AreEqual(s.rem.maxHealth, s.rem.health, 1e-4f);
             AssertInterruptedAndCleared(s);
+        }
+
+        /// <summary>Takes Rem to the middle of the spar and lets both bokken go down (the owner's order of 2026-12-29).</summary>
+        static void LayDownTheSwords(Spar s)
+        {
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, Mathf.CeilToInt(s.rem.maxHealth * .36f)));
+            Step(s, () => s.session.Part == SparPart.Hands, 240);
+            Assert.AreEqual(SparPart.Hands, s.session.Part, "the second half began");
+        }
+
+        [Test]
+        public void At_the_middle_both_lose_their_bokken_on_one_frame_and_fight_on_with_hands_and_legs()
+        {
+            var s = Begin();
+            Assert.AreEqual(s.rem.maxHealth * FightSession.SwordsFloor, s.rem.healthFloor, 1e-4f, "no string takes him past the middle before the swords are down");
+            s.rem.ReceiveHit(Blow(s.kage, s.rem, 9999));
+            Step(s, () => s.kage.HandsOnly || s.rem.HandsOnly, 240);
+            Assert.IsTrue(s.kage.HandsOnly && s.rem.HandsOnly, "the same frame, though Rem's moves run faster");
+            Assert.AreEqual(SparPart.SwordsDown, s.session.Part);
+            Assert.IsFalse(s.session.Interrupted, "nothing ends the bout meanwhile");
+            Step(s, () => s.session.Part == SparPart.Hands, 120);
+            Assert.IsTrue(s.kage.controlEnabled && s.rem.controlEnabled);
+            foreach (var f in new[] { s.kage, s.rem })
+            {
+                Assert.IsInstanceOf<SparHands>(f.moves);
+                foreach (var m in f.moves.All)
+                    foreach (var w in m.hits)
+                    {
+                        Assert.IsFalse(w.sword, m.id);
+                        Assert.IsFalse(w.knockdown || w.launch, m.id + ": a lesson between brothers");
+                    }
+            }
+            Assert.AreEqual("kspar.jab", s.kage.moves.Select(Btn.P, 0, 0, false, s.kage).id);
+            Assert.AreEqual("rspar.jab", s.rem.moves.Select(Btn.P, 0, 0, false, s.rem).id);
+            s.session.Restart();
+            Assert.IsFalse(s.kage.HandsOnly || s.rem.HandsOnly, "a new bout starts with the swords again");
+            Assert.IsInstanceOf<BokkenMoves>(s.kage.moves);
         }
 
         [Test]

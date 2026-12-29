@@ -3,6 +3,8 @@ namespace Kage
     /// <summary>
     /// Rem takes the initiative at measure, tries to turn Kage's blade aside when pressed,
     /// and disengages before his own guard breaks. Every response uses the same buttons as Kage.
+    /// Once the bokken are down (<see cref="SparHands"/>) he never stands still: he comes in behind a
+    /// tumbling heel, hits in quick strings, goes under a guard and cartwheels out of trouble.
     /// </summary>
     public sealed class YoungRemStyle : FoeStyle
     {
@@ -19,6 +21,16 @@ namespace Kage
         public const string FeintRule = "short retreat, pause, lunge";
         public const string ReceiveRule = "invite a close cut and turn it back";
         public const string DiveRule = "jump into a descending cut";
+        public const string HandsRiseRule = "hands: under the jump, the fist and the heel";
+        public const string HandsAwayRule = "hands: a cartwheel out of the crowd";
+        public const string HandsSweepRule = "hands: the leg from under a guard";
+        public const string HandsStringRule = "hands: dash into three quick fists";
+        public const string HandsLeapRule = "hands: the tumbling heel from afar";
+        public const string HandsKicksRule = "hands: hammer kick into the armada";
+        public const string HandsMoonRule = "hands: the half moon";
+        public const string HandsPushRule = "hands: a sole to make room";
+        public const string HandsJabRule = "hands: two quick hands";
+        public const string HandsCrossRule = "hands: hand, hand, kick";
 
         // The shared combo picker must not spend the next input of a planned string.
         public override bool SharedFollowUps => false;
@@ -64,12 +76,41 @@ namespace Kage
 
             Rule(FeintRule, StyleResponse.String(StyleStep.Walk(-1, 6), StyleStep.Wait(6), StyleStep.Press(Btn.S, fwd:1)))
                 .Within(.65f, 1.32f).Chance(.65f).Cooldown(155);
+
+            // all of the above are cuts
+            foreach (var rule in Rules)
+            {
+                var also = rule.when;
+                rule.when = v => !v.Self.HandsOnly && (also == null || also(v));
+            }
+
+            Hands(HandsRiseRule, StyleResponse.Move(Btn.X)).Within(0f, 1.7f).KageAirborne().Chance(.7f).Cooldown(90);
+            Hands(HandsAwayRule, StyleResponse.Move(Btn.S, fwd: -1)).Within(0f, 1.05f).OwnPostureAtLeast(.5f).OwnCornered(false).Chance(.6f).Cooldown(210);
+            Hands(HandsSweepRule, StyleResponse.String(StyleStep.Press(Btn.K, dy: -1), StyleStep.Press(Btn.K))).Within(0f, 1.2f).KageGuarding().Chance(.8f).Cooldown(120);
+            Hands(HandsStringRule, StyleResponse.String(StyleStep.Dash(1), StyleStep.Press(Btn.P), StyleStep.Press(Btn.P), StyleStep.Press(Btn.P)))
+                .Within(1.35f, 3.1f).Chance(.55f).Cooldown(150);
+            Hands(HandsLeapRule, StyleResponse.Move(Btn.S, fwd: 1)).Within(1.45f, 2.3f).KageAirborne(false).Chance(.5f).Cooldown(220);
+            Hands(HandsKicksRule, StyleResponse.String(StyleStep.Press(Btn.K), StyleStep.Press(Btn.K))).Within(.6f, 1.3f).Chance(.55f).Cooldown(135);
+            Hands(HandsMoonRule, StyleResponse.Move(Btn.S)).Within(.6f, 1.3f).KageGuarding(false).Chance(.4f).Cooldown(180);
+            Hands(HandsPushRule, StyleResponse.Move(Btn.K, fwd: 1)).Within(.7f, 1.35f).Chance(.4f).Cooldown(140);
+            Hands(HandsCrossRule, StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.P), StyleStep.Press(Btn.K))).Within(0f, 1.05f).Chance(.5f).Cooldown(130);
+            Hands(HandsJabRule, StyleResponse.String(StyleStep.Press(Btn.P), StyleStep.Press(Btn.P))).Within(0f, 1.05f).Chance(.6f).Cooldown(85);
         }
+
+        StyleRule Hands(string name, StyleResponse response) => Rule(name, response).When(v => v.Self.HandsOnly);
 
         // Read the incoming blade, never the player's button history. The shared profile
         // handles unarmed blows and the landing after Rem's jumping finish stays vulnerable.
         public override BlowRead ReadBlow(StyleView v, MoveDef blow)
         {
+            if (v.Self != null && v.Self.HandsOnly)
+            {
+                // without a sword he would rather not be there than stop it
+                if (!v.Self.Grounded || v.Self.state == FState.Land || v.Distance > 1.7f || blow == null || blow.hits.Count == 0) return BlowRead.Pass;
+                if (!v.OwnCornered && v.Chance((v.OwnPosture > .6f ? .5f : .3f) * v.Edge)) return BlowRead.Dodge;
+                if (v.Chance(.3f * v.Edge)) return BlowRead.Parry;
+                return v.Chance(.42f) ? BlowRead.Guard : BlowRead.Pass;
+            }
             if (v.Self == null || !v.Self.Grounded || v.Self.state == FState.Land ||
                 v.Distance > 1.8f || blow == null || blow.hits.Count == 0 || !blow.hits[0].sword) return BlowRead.Pass;
             if (v.OwnPosture > .7f && !v.OwnCornered && v.Chance(.55f)) return BlowRead.Dodge;
@@ -79,6 +120,10 @@ namespace Kage
 
         public override StyleResponse AfterParry(StyleView v)
         {
+            if (v.Self != null && v.Self.HandsOnly)
+                return v.Distance > 1.1f ? StyleResponse.String(StyleStep.Wait(8), StyleStep.Press(Btn.K, fwd: 1))
+                    : v.Chance(.5f) ? StyleResponse.String(StyleStep.Wait(9), StyleStep.Press(Btn.K), StyleStep.Press(Btn.K))
+                    : StyleResponse.String(StyleStep.Wait(9), StyleStep.Press(Btn.P), StyleStep.Press(Btn.P), StyleStep.Press(Btn.P));
             // Leave a beat for Kage to recover into Guard, then answer at the new distance.
             if (v.Distance > 1.04f)
                 return StyleResponse.String(StyleStep.Wait(10), StyleStep.Press(Btn.S, fwd:1));

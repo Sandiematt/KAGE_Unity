@@ -118,7 +118,9 @@ namespace Kage
         // way out. The chance that a string which met his guard is answered. And how long one who fights from further off stays away before he comes in, and has for it.
         public int breakAfterEasy = 120, breakAfterHard = 70, breakBlows = 3;
         public float guardAnswer = 0.7f;
-        public int comeInAfter = 270, throwerComesInAfter = 560, comeInFrames = 150;
+        public int comeInAfter = 200, throwerComesInAfter = 320, comeInFrames = 150;
+        // The mini-bosses of the roads come in for a close-range string of theirs: the first after so many frames of having the turn, the next so many after the last.
+        public int artsFirst = 45, artsAfter = 170;
         // A fellow in his way for so many frames, with Kage no further than this (metres): he slides past, and not again for so long.
         public int blockedFrames = 10, slipPastRest = 150;
         public float slipPast = 3.2f;

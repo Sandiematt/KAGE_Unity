@@ -169,7 +169,8 @@ namespace Kage
         /// </summary>
         void WatchDistance(Fighter self, float dist)
         {
-            if (!Eager || !profile.ranged) return;
+            if (!Eager) return;
+            if (!profile.ranged) { WatchArts(self); return; }
             if (_comesIn > 0)
             {
                 _comesIn--;
@@ -181,6 +182,37 @@ namespace Kage
                 _apart = 0;
                 _comesIn = T.comeInFrames;
             }
+        }
+
+        int _sinceArt;
+        bool _artShown;
+
+        /// <summary>
+        /// The same for a mini-boss who fights at a weapon's length (the owner, 2026-12-29, after playing: "the martial for mini bosses at check point is not coming"). His close-range strings
+        /// are asked for within <see cref="AiTuning.insideReach"/> (1.12 m), but he runs in no nearer than <see cref="PursueStop"/> (1.55 m), and a Kage with a blade stands off at a metre and a half: on the road they were
+        /// only ever seen by one who walked into his chest, as the tests did. So he comes in for one: the first soon after he has got his turn, then every <see cref="AiTuning.artsAfter"/> frames without
+        /// one. A foe with a long weapon of his own (the Ward) half as often.
+        /// </summary>
+        void WatchArts(Fighter self)
+        {
+            if (_role.Id == "sub" || !KnowsArts(self)) return;
+            if (AbilityOf(self, self.IsAttacking ? self.move : null)?.inside == true)
+            {
+                _sinceArt = _comesIn = 0;
+                _artShown = true;
+            }
+            else if (_comesIn > 0) _comesIn--;
+            else if (++_sinceArt >= (_artShown ? T.artsAfter : T.artsFirst) * (fightRange > 0f ? 2 : 1))
+            {
+                _sinceArt = 0;
+                _comesIn = T.comeInFrames;
+            }
+        }
+
+        static bool KnowsArts(Fighter self)
+        {
+            foreach (string id in self.AbilityIds) if (AbilityCatalog.Get(id)?.inside == true) return true;
+            return false;
         }
 
         /// <summary>He is on his way in: up to Kage, and then whatever he has for close range. His style only gets its reactions meanwhile.</summary>

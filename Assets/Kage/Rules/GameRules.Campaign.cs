@@ -43,6 +43,7 @@ namespace Kage.Rules
             var s = new SaveData { devMode = devMode };
             s.owned.weapons[StarterWeaponId] = 1;          // Mumei, the plain katana (Kagetsu is sold now)
             s.owned.armors["tachibana_yoroi"] = 1;
+            s.owned.helmets = new Dictionary<string, int>();
             return s;
         }
 

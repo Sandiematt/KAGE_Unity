@@ -7,8 +7,9 @@ namespace Kage
     /// The thunderstorm in the backdrop of Raikon's fight (docs/raikon-ascendant-vfx.md, "Thunder pass"), one level per boss phase:
     /// <list type="bullet">
     /// <item><b>A storm bank</b> hanging across the top of the sky, fixed to the view like the sky (in front of the moon and the painted clouds, behind
-    /// the far city): two flat ragged layers with hard edges, like the painted clouds, drifting past each other. Thicker and lower each phase.</item>
-    /// <item><b>Sheet lightning</b>: a flash has no shape of its own: it runs along the ragged underside of the bank near it, hard-edged.</item>
+    /// the far city): three strips of inked clouds (<see cref="StormClouds"/>, modelled in Tripo) of different size and depth, drifting past each other on the stage's wind. Thicker and lower each phase.
+    /// Until their picture is imported it is the two flat ragged ribbons it was.</item>
+    /// <item><b>Sheet lightning</b>: a flash has no shape of its own: it stands behind and inside the clouds near it, their rims catch first and it eats its way in, hard-edged.</item>
     /// <item><b>Far bolts</b> forking down out of the bank behind the far city (its blocks and pagodas stand black against them).</item>
     /// <item>From phase 2, <b>crawlers</b>: a bolt running sideways along the bank's underside.</item>
     /// <item>From phase 3, <b>near strikes</b> on the roofs behind the arena (their ridges hide the foot) that light the whole backdrop.</item>
@@ -29,7 +30,7 @@ namespace Kage
         /// <summary>A bolt far off in the haze: paler than the sky behind it, with no white core.</summary>
         static readonly Color FarBody = new(1f, 0.5f, 0.45f, 1f), FarInk = new(0.3f, 0.03f, 0.09f, 1f);
 
-        static readonly float[] ThicknessOf = { 0.55f, 0.85f, 1.15f, 1.35f };
+        static readonly float[] ThicknessOf = { 0.55f, 0.85f, 1.15f, 1.35f }, CloudsOf = { 0.72f, 0.92f, 1.1f, 1.25f };
         static readonly Vector2[] IntervalOf = { new(3.5f, 7f), new(1.8f, 3.6f), new(0.8f, 1.9f), new(0.45f, 1.1f) };
         static readonly float[] SheetShareOf = { 0.55f, 0.35f, 0.2f, 0.15f };
 
@@ -40,6 +41,8 @@ namespace Kage
         float _next = 1.2f, _t;
         GameObject _root;
         Ribbon _bank;
+        StormClouds _back, _front;
+        float _thick = -1f;
         struct Flash { public float x, age, life, amp, rx; }
         readonly List<Flash> _flashes = new();
 
@@ -67,7 +70,16 @@ namespace Kage
             if (_bank != null && _bank.mesh != null) MeshKit.DestroySafe(_bank.mesh);
             _root = new GameObject("RaikonSkyStorm");
             _root.transform.SetParent(v.transform, false);
-            _bank = new Ribbon("StormBank", _root.transform, MeshKit.Alpha, OrderBank);
+            _back?.Free(); _front?.Free();
+            (_back, _front, _bank) = (null, null, null);
+            var art = StormCloudArt.Load();
+            if (art == null) { _bank = new Ribbon("StormBank", _root.transform, MeshKit.Alpha, OrderBank); return; }
+            // the great heads far off, a shelf before them, and torn dark ones nearest, fastest and lowest at the sides
+            _back = new StormClouds(art, "StormBank", _root.transform, OrderBankBack,
+                new StormClouds.Strip { near = 0f, hang = 1.25f, step = 1.95f, width = 3.5f, drift = 0.45f, parallax = 0.07f, seed = 11 },
+                new StormClouds.Strip { near = 0.5f, hang = 0.95f, step = 1.7f, width = 2.7f, drift = 0.8f, parallax = 0.1f, seed = 23 }) { Lit = Lit };
+            _front = new StormClouds(art, "StormBankFront", _root.transform, OrderBank,
+                new StormClouds.Strip { near = 1f, hang = 0.62f, step = 1.45f, width = 2.05f, drift = 1.45f, parallax = 0.14f, seed = 37 }) { Lit = Lit };
         }
 
         void LateUpdate() => Draw(Time.deltaTime);
@@ -94,10 +106,34 @@ namespace Kage
                 if (f.age >= f.life) _flashes.RemoveAt(i);
                 else _flashes[i] = f;
             }
+            if (_back != null) { Clouds(view, dt); return; }
             _bank.Begin();
             Bank(view, 0);
             Bank(view, 1);
             _bank.End();
+        }
+
+        /// <summary>The bank as clouds: it rolls down to a phase's thickness over a second or two, and drifts by the wind that blows everything else (<see cref="StageWind"/>), faster in a gust.</summary>
+        void Clouds(Rect view, float dt)
+        {
+            _thick = _thick < 0f ? CloudsOf[_level] : Mathf.MoveTowards(_thick, CloudsOf[_level], dt * 0.4f);
+            float force = StageWind.Force(view.center.x), speed = (0.1f + 0.16f * _level) * (0.4f + 1.2f * force);
+            foreach (var c in Sets)
+            {
+                (c.MoonX, c.MoonHalf) = (view.center.x, 0.31f * view.width);
+                c.Hang(dt, view.xMin, view.xMax, view.yMax, _thick, speed, force, view.center.x);
+            }
+        }
+
+        StormClouds[] _sets;
+        StormClouds[] Sets => _sets != null && _sets[0] == _back ? _sets : _sets = new[] { _back, _front };
+
+        /// <summary>How far the bank hangs down at <paramref name="x"/>, metres: the clouds that hang there now, or the ribbons.</summary>
+        float Depth(Rect view, float x)
+        {
+            if (_back == null) return Mathf.Max(Hang(view, x, 0), Hang(view, x, 1));
+            float deep = Mathf.Max(_back.Depth(x, view.yMax), _front.Depth(x, view.yMax));
+            return Mathf.Max(deep, 0.12f);          // through a gap a bolt comes from above the view
         }
 
         /// <summary>
@@ -136,7 +172,7 @@ namespace Kage
         }
 
         /// <summary>Where a bolt leaves the bank at <paramref name="x"/>: just inside its lower edge.</summary>
-        Vector2 Edge(Rect view, float x) => new(x, view.yMax - Mathf.Max(Hang(view, x, 0), Hang(view, x, 1)) + 0.08f);
+        Vector2 Edge(Rect view, float x) => new(x, view.yMax - Depth(view, x) + 0.08f);
 
         /// <summary>How strongly the flashes light the bank at <paramref name="x"/>, 0 to 1.</summary>
         float Lit(float x)
@@ -219,6 +255,7 @@ namespace Kage
 
         void OnDestroy()
         {
+            _back?.Free(); _front?.Free();
             if (_root != null) MeshKit.DestroySafe(_root);
             if (_bank != null && _bank.mesh != null) MeshKit.DestroySafe(_bank.mesh);
         }

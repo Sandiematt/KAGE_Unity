@@ -312,7 +312,7 @@ procedural `Vfx`, no Effekseer runtime.
 | Standing red aura | `RaikonAura` (Boss/) | always on, round the whole body; says "boss" at a glance |
 | Storm cloud | `ThunderCloud` (VFX/) | the anticipation of every bolt from above: it gathers, then the bolt falls out of its base |
 | Thunder strike | `Vfx.ThunderStrike` (Vfx.Thunder.cs) | a sky bolt, its splash along the deck, cracks, and the backdrop lit |
-| Backdrop storm | `RaikonSkyStorm` (Boss/) | a storm bank across the sky, sheet lightning, far bolts behind the city, near strikes on the roofs |
+| Backdrop storm | `RaikonSkyStorm` (Boss/), `StormClouds` (Stage/) | a bank of inked storm clouds across the sky, sheet lightning, far bolts behind the city, near strikes on the roofs |
 | Thunder on his moves | `RaikonStorm.Surge` | lightning along the blade (and the swept path behind its tip) through every active window, down the striking limb, a streak behind every dash |
 | Thunder on his blows | `Vfx.ThunderImpact`, `RaikonStorm.OnEvent` | arcs out of each landed blow; from phase 3 a heavy blow calls a bolt down from a cloud onto the one he hit |
 | A slam's thunder | `VFX_Raikon_Slam_Thunder` → `Vfx.SlamThunder` | the floor cracks open where the blade lands; bolts erupt out of the cracks from phase 2 |
@@ -547,6 +547,35 @@ Ascendant Rush it hid the next blow.
 **Cost.** Everything drawn at the bolts' order shares two draw calls, all marks one. A cloud has one instead of three, and the sky bank one instead of
 three. Final Overload at 1080p, first round of this pass, before → after: draw median 5.07 → 4.49 ms, 95 % 6.53 → 5.19, worst 14.2 → 6.95; moving
 the effects 1.57 → 1.35 ms median, 3.81 → 2.31 at 95 %. The second round was not measured.
+
+## One wind, and clouds with an outline (2026-12-29)
+
+The owner, after playing: "raikon wind physics feels like a loop, make it flowyyy"; "the clouds appearing above does not have
+definition"; "design the clouds using tripo mcp, they should have 2d aesthetic".
+
+**What looped.** Standing, he plays 32 exposures in 2.67 s that go there and back: the same drawings twice in every breath, his
+cloak with them. The streamers were one sine of 1.96 s. The painted clouds rocked on a hinge, the storm bank slid at one speed the
+other way, and the streamers hung against the rain. No two of them felt the same gust.
+
+**One wind** (`StageWind`). It blows to the right, as the rain slants, and has a level from 0 (any other stage) to 1 (the Final
+Overload): 0.25, 0.52, 0.8 and 1 by phase. Its gusts are the value noise of `Wind`; `Wind.Flow` adds eddies, the curl of a noise that
+drifts along. The wind on the rigs (`PhaseDef.wind`) is unchanged, and nothing of the fight reads this one.
+
+| What | Where | How it moves |
+|---|---|---|
+| His cloak, coat, plume and tassels | `RaikonCloth`, `Kage/RaikonCloth` | The shader bends the picture itself. Waves run out from his chest on three clocks the wind turns; a gust lifts and leans. The points of his manifest say where limbs, hat, blade and scabbard are, and there the bend is nothing. Half as strong in a blow. The aura's line and glow bend with him |
+| His breath | `RaikonCloth.Idle` through `SpriteBridge.IdleAt` | The pace follows the gusts, and he turns round at another drawing each time |
+| Ribbons of air, torn leaves | `StormGusts` | Carried by the flow and nothing else, in steps of a sixtieth. In on the near side, out on the far one: 2 / 4 / 7 / 9 ribbons and 7 / 14 / 24 / 34 leaves. Order −1103, behind the fighters |
+| Streamers, flames, embers, his eye's trail, clouds | `WindStreamer`, `RaikonAura`, `RaikonStorm`, `StormClouds` | Ask the same wind. The streamers now hang the way the rain slants |
+
+**The clouds** (`StormClouds`, `Kage/StormCloud`). Forms modelled in Tripo, turned into four maps by `Tools/tripo_ink`: the light from
+above, the ink line, how soon lightning shows, the cover. The shader cuts them into three flat tones, so an edge is hard at any zoom.
+Lightning is two more tones: the thin rim catches first and it eats its way in. A strip is an endless row of places; the place's number
+decides the cloud, its size, height and side, so the row never repeats. The backdrop has two strips of its own with or without him.
+His storm adds three nearer ones, 0.72 / 0.92 / 1.1 / 1.25 m deep by phase, that roll down over a second or two and draw back from
+the moon. The bolts still start at the clouds' lower edge, which the picture's `under` numbers give. Orders are what they were.
+
+**Without the pictures** the bank is the two flat ribbons and the banks are painted, as before.
 
 ## Not verified
 

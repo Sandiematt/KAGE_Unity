@@ -46,10 +46,36 @@ namespace Kage.Tests
             var save = Money(0, 0);
             var a = New(save);
             a.SelectTab(ArmoryTab.Hairstyles);
-            a.Select("low_ponytail");
-            a.Select("low_ponytail");
-            Assert.AreEqual("low_ponytail", save.equipped.hairstyle);
+            a.Select("topknot");
+            a.Select("topknot");
+            Assert.AreEqual("topknot", save.equipped.hairstyle);
             Assert.AreEqual(1, saved.Count);
+        }
+
+        [Test]
+        public void AHelmetCostsWhatItsTierDoes_IsTriedOnFirst_AndStaysOnOnceBought()
+        {
+            var save = Money(1500, 0);
+            var a = New(save);
+            a.SelectTab(ArmoryTab.Helmets);
+            a.Select("crow_wing");
+            Assert.AreEqual("spike", save.equipped.hairstyle, "only tried on");
+            Assert.AreEqual(0, saved.Count);
+            Assert.AreEqual(1400, a.View.Primary.Coins, "an epic helmet");
+            Assert.IsTrue(a.Buy());
+            Assert.AreEqual(100, save.coins);
+            Assert.AreEqual("crow_wing", save.equipped.hairstyle);
+            Assert.IsNull(a.View.Primary);
+            a.Select("rain_bell");
+            Assert.IsFalse(a.Buy(), "100 coins do not buy a common one");
+            a.Select("crow_wing");
+            Assert.AreEqual("crow_wing", save.equipped.hairstyle);
+            int last = 0;
+            foreach (string tier in new[] { "common", "rare", "epic", "trophy", "legendary" })
+            {
+                Assert.Greater(Hairstyles.HelmetPrices[tier], last, tier + " costs more than the tier under it");
+                last = Hairstyles.HelmetPrices[tier];
+            }
         }
 
         [Test]

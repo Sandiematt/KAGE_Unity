@@ -256,7 +256,9 @@ namespace Kage
                             Finishers.Technique.Sweep => k.sweep,
                             _ => k.kick2,
                         };
-                        p.Strike(move, i, to: i + 1 < frames.Length ? Mathf.Min(at + 12, frames[i + 1] - 5) : int.MaxValue);
+                        // the heel's own keys begin 20 frames before it lands, and in the quick finishers the next punch winds up as this one ends
+                        int next = i + 1 < frames.Length ? frames[i + 1] - (kinds[i + 1] == Finishers.Technique.Heel ? 21 : frames[i + 1] - at < 12 ? 7 : 5) : int.MaxValue;
+                        p.Strike(move, i, to: i + 1 < frames.Length ? Mathf.Min(at + 12, next) : int.MaxValue);
                         break;
                 }
             }

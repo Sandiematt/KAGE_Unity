@@ -77,8 +77,8 @@ namespace Kage.Tests
             Assert.AreEqual("big_w_onikiri", w.PreviewKey);
             Assert.IsNotNull(Ui.Tex(w.PreviewKey), "the illustration exists");
             Assert.IsNull(Ui.Tex("armory_ghost"), "the old ghost silhouette is gone");
-            Assert.AreEqual(ArmoryPreview.LiveKage, ArmoryView.Build(save, ArmoryTab.Hairstyles, "low_ponytail").Preview);
-            Assert.IsNull(ArmoryView.Build(save, ArmoryTab.Hairstyles, "low_ponytail").PreviewKey);
+            Assert.AreEqual(ArmoryPreview.LiveKage, ArmoryView.Build(save, ArmoryTab.Hairstyles, "topknot").Preview);
+            Assert.IsNull(ArmoryView.Build(save, ArmoryTab.Hairstyles, "topknot").PreviewKey);
             Assert.AreEqual(ArmoryPreview.LiveKage, ArmoryView.Build(save, ArmoryTab.Armor).Preview);
         }
 

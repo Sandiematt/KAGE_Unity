@@ -142,6 +142,7 @@ namespace Kage.Tests
             [SpriteClips.FinisherPunchBarrage] = SpriteClips.FinisherPunchBarrage, [SpriteClips.FinisherBladeCut] = SpriteClips.FinisherBladeCut,
             [Finishers.BreakingWave] = Finishers.BreakingWave, [Finishers.RisingReed] = Finishers.RisingReed,
             [Finishers.IronGate] = Finishers.IronGate, [Finishers.TurningSky] = Finishers.TurningSky,
+            [Finishers.Thunderclap] = Finishers.Thunderclap, [Finishers.Hailfall] = Finishers.Hailfall, [Finishers.BrokenGate] = Finishers.BrokenGate,
         };
 
         /// <summary>Every move he can do with what is in his hand: the move set's, his style's iai counter and the kunai, which no set holds.</summary>
@@ -593,15 +594,11 @@ namespace Kage.Tests
         }
 
         [Test]
-        public void YoungKage_KeepsHisPartSet_EvenWithAKatana()
+        public void YoungKage_HasASetOfHisOwn_AndNeverTheElders()
         {
-            foreach (string weapon in new[] { "bokken", "kagetsu" })
-            {
-                var def = YoungKage.Def();
-                def.weaponId = weapon;
-                var (_, young, _) = Fight(def);
-                AssertDrawnBy(young, false, weapon);
-            }
+            var (_, young, _) = Fight(YoungKage.Def());
+            AssertDrawnBy(young, true, "his spar was drawn on 2026-12-29");
+            Assert.AreEqual("YoungKage", young.Sprites.Set.Library.id);
         }
 
         [Test]

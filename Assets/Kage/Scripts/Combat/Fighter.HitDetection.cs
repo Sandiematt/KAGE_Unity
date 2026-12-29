@@ -17,6 +17,9 @@ namespace Kage
 
         void HitPoints(HitPoint hp, HitWindow w, List<Vector2> into)
         {
+            // A hook and an independently thrown weight. Stable sample indices keep RecordSweeps continuous.
+            if (moves is YamigamaMoves y && hp is HitPoint.Blade or HitPoint.BladeN &&
+                y.Strike(hp, w, _moveTime, Weapon.reach, RootFrame.Of(rig.transform), into, out _, out _)) return;
             switch (hp)
             {
                 case HitPoint.Fist: into.Add(rig.World(B.HandN, def.fistLocal)); break;
@@ -331,6 +334,8 @@ namespace Kage
         /// <summary>The world segment of a hit point's striking part on the posed rig, hilt/elbow/knee end to tip.</summary>
         void StrikeSegment(HitPoint kind, HitWindow w, out Vector2 a, out Vector2 b)
         {
+            if (moves is YamigamaMoves y && kind is HitPoint.Blade or HitPoint.BladeN &&
+                y.Strike(kind, w, _moveTime, Weapon.reach, RootFrame.Of(rig.transform), null, out a, out b)) return;
             switch (kind)
             {
                 case HitPoint.Blade:
@@ -380,6 +385,8 @@ namespace Kage
             if (move == null || rig == null) return false;
             var frame = RootFrame.Of(rig.transform);
             if (!frame.Valid) return false;
+            if (moves is YamigamaMoves y && kind is HitPoint.Blade or HitPoint.BladeN &&
+                y.Strike(kind, w, at, Weapon.reach, frame, null, out a, out b)) return true;
             if (_strikeFk == null || _strikeFk.def != def) _strikeFk = new PoseFK(def);
             move.Evaluate(def, at, _start, StrikePoseTmp);
             ApplyGrip(StrikePoseTmp);

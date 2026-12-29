@@ -39,6 +39,9 @@ namespace Kage
         public static FightFormat For(CharacterDef foe) => foe != null && foe.bossId != null ? Boss : Duel;
     }
 
+    /// <summary>The two halves of the brothers' spar and the moment between them (the owner, 2026-12-29): wooden swords, the swords going down, hands and legs only.</summary>
+    public enum SparPart { Swords, SwordsDown, Hands }
+
     /// <summary>Why a round ended. <see cref="Interrupted"/>: the spar was stopped (SAN-158), with no winner.</summary>
     public enum RoundEnd { KnockOut, TimeUp, Draw, Interrupted }
 
@@ -75,6 +78,20 @@ namespace Kage
         readonly IReadOnlyList<Fighter> _foes;
         readonly string _stageId;
         bool _koHandled, _beatShown, _beatSilent;
+
+        /// <summary>The health at which the swords go down, as a share of the maximum: the middle between a fresh brother and Takashi's call.</summary>
+        public const float SwordsDownAt = .66f;
+        /// <summary>Nobody falls below this before they have, however long the string: the second half is always fought.</summary>
+        public const float SwordsFloor = .56f;
+        /// <summary>The second half has at least this long on the clock, seconds.</summary>
+        public const float HandsSeconds = 30f;
+
+        /// <summary>Which half of the spar is fought. Always <see cref="SparPart.Swords"/> in every other fight.</summary>
+        public SparPart Part { get; private set; }
+        /// <summary>The swords are going down: both brothers are in <see cref="SparHands.Drop"/>.</summary>
+        public event Action SwordsWentDown;
+        /// <summary>Their fists are up, and the second half is on.</summary>
+        public event Action HandsBegan;
 
         public FightFormat Format { get; }
         public Stage State { get; private set; } = Stage.Intro;
@@ -137,10 +154,14 @@ namespace Kage
             StateTime = 0f;
             TimeLeft = Format.Timer;
             // the spar: nobody's health falls below the interrupt threshold, so nobody is ever knocked out (JS preventKO)
+            Part = SparPart.Swords;
             if (Format.Interrupts)
             {
-                _player.healthFloor = _player.maxHealth * Format.InterruptAt;
-                foreach (var f in _foes) f.healthFloor = f.maxHealth * Format.InterruptAt;
+                if (_player.HandsOnly) _player.RestoreSword();
+                foreach (var f in _foes) if (f.HandsOnly) f.RestoreSword();
+                DroppedBokken.Clear();
+                // the first half is fought down to its middle, the second to Takashi's call
+                FloorAt(Fighter.CanDropSwords(_player, Lead) ? SwordsFloor : Format.InterruptAt);
             }
             RoundStarting?.Invoke();
         }
@@ -167,10 +188,10 @@ namespace Kage
                     }
                     break;
                 case Stage.Fight:
-                    if (Format.HasClock) TimeLeft = Mathf.Max(0f, TimeLeft - scaledDt);
+                    if (Format.HasClock && Part != SparPart.SwordsDown) TimeLeft = Mathf.Max(0f, TimeLeft - scaledDt);
                     if (Format.Interrupts)
                     {
-                        if (SparOver()) Interrupt();
+                        if (!Halfway() && SparOver()) Interrupt();
                     }
                     else if (Format.HasClock && TimeLeft <= 0f) TimeUp();
                     break;
@@ -201,6 +222,40 @@ namespace Kage
             foreach (var f in _foes) f.controlEnabled = false;
             if (Group && loser == _player) foreach (var f in _foes) if (f.state != FState.KO) { winner = f; break; }   // a foe still standing takes the bow
             EndRound(new RoundOutcome(RoundEnd.KnockOut, winner));
+        }
+
+        void FloorAt(float share)
+        {
+            _player.healthFloor = _player.maxHealth * share;
+            foreach (var f in _foes) f.healthFloor = f.maxHealth * share;
+        }
+
+        /// <summary>
+        /// The middle of the spar. When either brother is down to <see cref="SwordsDownAt"/>, or half the clock has run, both lose their bokken as soon as both stand, and
+        /// go on with hands and legs only. True while it holds the bout: nothing ends it before the second half has begun.
+        /// </summary>
+        bool Halfway()
+        {
+            if (Part == SparPart.Hands) return false;
+            if (Part == SparPart.SwordsDown)
+            {
+                if (_player.DroppingSword || Lead.DroppingSword) return true;
+                Part = SparPart.Hands;
+                FloorAt(Format.InterruptAt);
+                TimeLeft = Mathf.Max(TimeLeft, HandsSeconds);
+                _player.controlEnabled = Lead.controlEnabled = true;
+                HandsBegan?.Invoke();
+                return false;
+            }
+            if (!Fighter.CanDropSwords(_player, Lead)) return false;
+            if (Mathf.Min(_player.health / _player.maxHealth, Lead.health / Lead.maxHealth) > SwordsDownAt && Elapsed < Format.Timer * .5f) return false;
+            if (!(_player.FreeForTheDrop && Lead.FreeForTheDrop)) return true;      // one is in the air, on his back or in a throw: it is let end
+            Part = SparPart.SwordsDown;
+            _player.controlEnabled = Lead.controlEnabled = false;
+            _player.DropSwordWith(Lead);
+            Lead.DropSwordWith(_player);
+            SwordsWentDown?.Invoke();
+            return true;
         }
 
         /// <summary>Takashi's call (<see cref="Rules.GameRules.SparInterrupted"/>): either side at the threshold, or the clock run out.</summary>

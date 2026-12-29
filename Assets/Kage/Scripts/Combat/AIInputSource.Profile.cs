@@ -230,7 +230,14 @@ namespace Kage
                 PlayStyle(self, answer);
                 return true;
             }
-            Enqueue(Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier)), 0, 0, Btn.None);
+            int delay = Mathf.Max(1, Tuning.Get<ParryTuning>().AnswerDelayFor(self.Tier));
+            // a sub-boss without a drawing of the parry (Garan) keeps the guard that caught it up for most of the wait: it was down on the next frame, and nobody saw what had happened
+            if (_role.Id == "sub" && !read && self.Sprites is { } drawn && !drawn.Set.Clips.ContainsKey("Parry"))
+            {
+                _guardFrames = delay * 2 / 3;
+                delay -= _guardFrames;
+            }
+            Enqueue(delay, 0, 0, Btn.None);
             if (!SharedPresses) StrikeBack(self, dist);
             else if (!QuickAttack(self, dist)) Attack(self, dist);
             return true;

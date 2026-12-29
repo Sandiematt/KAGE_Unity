@@ -69,7 +69,7 @@ namespace Kage.Tests
         [Test]
         public void HairstylesAndHelmetsHaveTheirOwnGalleries()
         {
-            CollectionAssert.AreEqual(new[] { "spike", "messy_layers", "low_ponytail", "topknot", "long_flowing", "undercut" },
+            CollectionAssert.AreEqual(new[] { "spike", "messy_layers", "topknot", "long_flowing", "undercut" },
                 ArmoryView.Items(ArmoryTab.Hairstyles, Fresh()));
             var helmets = ArmoryView.Items(ArmoryTab.Helmets, Fresh());
             CollectionAssert.AreEqual(new[] { "rain_bell", "reed_warden", "eclipse_guard", "tidefin", "frost_heron", "rain_drum",

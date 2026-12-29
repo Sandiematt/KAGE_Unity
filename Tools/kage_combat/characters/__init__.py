@@ -18,6 +18,7 @@ code of his own. Nobody edits a shared file to add one. FOE below fills in what 
   game      id of the game character he is drawn after. His clips must then keep contract.py
   sub_boss  True for Kuroe, Garan, Hisame and Shiden: his set needs a Kneel
   plays     whose entry of played_kage.json times his drawings: 'Kage' for the katanas drawn apart from his plain one. His own id by default
+  played    his own entry of played.json, for a fighter the exporter does not write one for: young Kage and young Rem
   out       render folder under Temp
   dest      Unity folder of the sheets, under Assets/Kage/Art/Sprites
   manifest  JSON the game reads, in dest

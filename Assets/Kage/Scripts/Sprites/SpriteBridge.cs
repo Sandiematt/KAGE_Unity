@@ -45,6 +45,9 @@ namespace Kage
         Vector2 _feet;
         readonly float[] _uv = new float[2];
 
+        /// <summary>The exposure of his standing clip after so many seconds of standing, for a fighter whose breath follows something else than the clock (<see cref="RaikonCloth"/>). Null for everybody else.</summary>
+        internal System.Func<SpriteClip, float, float> IdleAt;
+
         public SpriteFighterSet Set => _view.set;
         public SpriteRenderer Body => _view.body;
         /// <summary>The clip on show, and the time in it counted in exposures.</summary>
@@ -428,7 +431,9 @@ namespace Kage
                 case FState.Crouch when Has("Crouch", out var crouch): return Once(crouch, _clock);
                 case FState.Victory when Has("Noto", out var noto): return (noto, Mathf.Min(NotoFrom + _clock * WinExposures, NotoTo - .01f));
                 case FState.Victory when Has("IronGuard", out var salute): return (salute, Mathf.Min(_clock * WinExposures, salute.frameCount - .01f));
-                default: return Once(Set.Clips[SpriteClips.Idle], _clock);
+                default:
+                    var idle = Set.Clips[SpriteClips.Idle];
+                    return IdleAt != null ? (idle, IdleAt(idle, _clock)) : Once(idle, _clock);
             }
         }
 
@@ -468,6 +473,7 @@ namespace Kage
             var clip = Set.ForMove(move.id);
             if (clip == null && move == moves.roll && !Has("Roll", out clip)) return Steps(Set.Clips[SpriteClips.Run], moved);
             if (clip == null && move == moves.backflip) return Guard(_clock);       // straight back, as a dash back: his guard up, not a run in reverse
+            if (clip == null && move == SparHands.Drop) Has(SpriteClips.DropWeapon, out clip);
             clip ??= Closest(move);
             if (clip == null || clip.id == SpriteClips.Block) return Guard(_clock);
             // moveFrame rounds a time a hair short of a frame up to it, and the hit windows go by moveFrame.

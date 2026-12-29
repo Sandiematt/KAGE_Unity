@@ -184,7 +184,11 @@ namespace Kage
             {
                 float f = ink.f;
                 if (f < 2f) Reap.Slit(ink, at, dir, size * (heavy ? 1f : .85f) * (f < 1f ? 1.15f : 1f), size * (f < 1f ? .13f : .17f));
+                // A hard edge catches the light right at contact, before the hooks close. A mark
+                // spent on this blow already has its own flash in ReaperClose.
                 if (contact.quiet) return;
+                if (heavy && f < 3f)
+                    Reap.Slit(ink, at, Reap.Across(dir), size * (.62f - .12f * f), .04f * (1f - f / 3f));
                 if (f >= 2f)
                 {
                     float d = Mathf.Clamp01((f - 2f) / (life * .75f));

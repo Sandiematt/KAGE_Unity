@@ -46,6 +46,9 @@ namespace Kage
         /// </summary>
         public static readonly IReadOnlyCollection<string> WithHair = new HashSet<string> { "KageTachi", "KageYari" };
 
+        /// <summary>The stance of the brothers' sets in which they have nothing in their hands ("Idle@bare").</summary>
+        public const string EmptyHanded = "bare";
+
         internal static bool DrawnWithHair(SpriteFighterSet set) => WithHair.Contains(set.Library.id);
 
         /// <summary>His sets beside his plain katana's and his empty-handed one: a folder of sheets each.</summary>
@@ -67,12 +70,12 @@ namespace Kage
         }
 
         /// <summary>
-        /// Whose set draws a character: his own as a rule. Null for those who keep their part sets, set or no set: young Kage, young Rem and Akari.
+        /// Whose set draws a character: his own as a rule. Null for Akari, who keeps her part set, set or no set. Young Kage and young Rem have theirs since 2026-12-29.
         /// </summary>
         internal static string SetId(string id) => id switch
         {
             HollowTutorial.Id => HollowShade.Id,
-            YoungKage.Id or YoungRem.Id or Akari.Id => null,
+            Akari.Id => null,
             _ => id,
         };
 
@@ -103,10 +106,49 @@ namespace Kage
             // rather read late than drawn with the weapon that stands in the foe
             if (set == null && f.WeaponLeftShown) set = Get(id);
             if (set == null) Missing(id, f);
+            // the brothers have both halves of their spar in one set: once the bokken are down, the clips without one
+            else if (f.HandsOnly) set = set.InStance(EmptyHanded);
             return set;
         }
 
         static readonly HashSet<string> Missed = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatic() => Missed.Clear();
+
+        // Measured resident VRAM per set (MiB): BC7 colour (1 B/px) + BC4 depth (0.5 B/px, half-res), own sheets only.
+        // Sets that borrow clips from KageCombat (kage) add BorrowedFromKageMiB when kage is not already resident.
+        const long MiB = 1024L * 1024L;
+        static readonly Dictionary<string, int> OwnSizeMiB = new()
+        {
+            [KageCharacter.Id] = 496, [KageBare] = 109,
+            ["kage_kagetsu"] = 463, ["kage_shizuka"] = 484, ["kage_tsubame"] = 191, ["kage_onikiri"] = 206,
+            ["kage_mizuchi"] = 356, ["kage_nichirin"] = 335, ["kage_yamigama"] = 392, ["kage_iwakudaki"] = 390,
+            ["kage_tachi"] = 353, ["kage_yari"] = 386,
+            ["hollow_shade"] = 149, ["hollow_flicker"] = 91, ["hollow_husk"] = 140,
+            ["hollow_mimic"] = 185, ["hollow_ward"] = 311,
+            ["order_footman"] = 88, ["order_runner"] = 76, ["order_chainthrower"] = 70,
+            ["order_shieldbearer"] = 138, ["order_ironclad"] = 122,
+            ["kuroe"] = 394, ["garan"] = 704, ["hisame"] = 321, ["shiden"] = 569, ["raikon"] = 999,
+            ["tsugumi"] = 659, ["sayo"] = 632, ["utsushi"] = 579, ["kasane"] = 827,
+            ["young_kage"] = 206, ["young_rem"] = 200,
+        };
+
+        static readonly Dictionary<string, int> BorrowedFromKageMiB = new()
+        {
+            [KageBare] = 201,
+            ["kage_tsubame"] = 86, ["kage_onikiri"] = 86, ["kage_mizuchi"] = 86,
+            ["kage_nichirin"] = 86, ["kage_yamigama"] = 86, ["kage_iwakudaki"] = 86,
+        };
+
+        /// <summary>Estimated VRAM bytes that loading <paramref name="setId"/> adds, given whether Kage's plain set is already resident.</summary>
+        internal static long EstimatedBytes(string setId, bool kageResident = false)
+        {
+            if (string.IsNullOrEmpty(setId)) return 0;
+            int own = OwnSizeMiB.TryGetValue(setId, out int mb) ? mb : 350;
+            int extra = !kageResident && BorrowedFromKageMiB.TryGetValue(setId, out int bor) ? bor : 0;
+            return (own + extra) * MiB;
+        }
 
         /// <summary>A fighter whose set is not built is drawn by his part set, and the log says so once. Raikon's draws nothing.</summary>
         static void Missing(string id, Fighter f)

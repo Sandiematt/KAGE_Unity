@@ -1,0 +1,638 @@
+fileFormatVersion: 2
+guid: 1e8e6dc94db07834684b742129f9bb1b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jab_00
+      rect:
+        serializedVersion: 2
+        x: 4752
+        y: 28
+        width: 316
+        height: 404
+      alignment: 9
+      pivot: {x: 0.39556962, y: 0.012376238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3796725e376cf9a4db938bff7c4206ba
+      internalID: -71229678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_01
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 12
+        width: 236
+        height: 420
+      alignment: 9
+      pivot: {x: 0.5211864, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd559a3a54343fc4a83df7c5b81cd020
+      internalID: 155447347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_02
+      rect:
+        serializedVersion: 2
+        x: 3172
+        y: 16
+        width: 244
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5409836, y: 0.0072115385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aad22eabe273e1409440ef4e904bdc4
+      internalID: 719097378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_03
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 24
+        width: 268
+        height: 408
+      alignment: 9
+      pivot: {x: 0.5634328, y: 0.009803922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57ee589652e8aa84c95ffcb3e2504f06
+      internalID: -1698674218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_04
+      rect:
+        serializedVersion: 2
+        x: 5392
+        y: 32
+        width: 296
+        height: 400
+      alignment: 9
+      pivot: {x: 0.625, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f5ba8eb26e4ee243815287220fe9090
+      internalID: -993484915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_05
+      rect:
+        serializedVersion: 2
+        x: 2044
+        y: 12
+        width: 264
+        height: 420
+      alignment: 9
+      pivot: {x: 0.60227275, y: 0.011904762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93da6f0a4ad26ac4cacf17aab7f449ed
+      internalID: 2135561366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_06
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 268
+        height: 428
+      alignment: 9
+      pivot: {x: 0.4402985, y: 0.014018691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e04fa6ee1957ce42aaeb5163086612b
+      internalID: -1721512407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_07
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 4
+        width: 268
+        height: 428
+      alignment: 9
+      pivot: {x: 0.43283582, y: 0.011682243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d37b53bf635ac345b0ffe532101eba3
+      internalID: 494036453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_08
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 4
+        width: 264
+        height: 428
+      alignment: 9
+      pivot: {x: 0.43560606, y: 0.011682243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f577781b4de911441aa2f0a1d2ae4c38
+      internalID: 2027923615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_09
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 4
+        width: 260
+        height: 428
+      alignment: 9
+      pivot: {x: 0.43461537, y: 0.014018691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcfab302c19dcee49900cc2d672228a5
+      internalID: -969003360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_10
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 4
+        width: 248
+        height: 428
+      alignment: 9
+      pivot: {x: 0.4516129, y: 0.014018691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db9c12e28b38f14fa14f20ebc510295
+      internalID: 1354146607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_11
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 8
+        width: 236
+        height: 424
+      alignment: 9
+      pivot: {x: 0.47033897, y: 0.009433962}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5397bf1fd3a0562499407c451d7ab0fa
+      internalID: -1093432048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_12
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 8
+        width: 228
+        height: 424
+      alignment: 9
+      pivot: {x: 0.5263158, y: 0.014150944}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3931084ab9867841b551f308bab36a9
+      internalID: 1256747901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_13
+      rect:
+        serializedVersion: 2
+        x: 2312
+        y: 12
+        width: 228
+        height: 420
+      alignment: 9
+      pivot: {x: 0.5394737, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 843fffe0fe84e7446b48ab008acb8a1c
+      internalID: 188977377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_14
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 16
+        width: 240
+        height: 416
+      alignment: 9
+      pivot: {x: 0.55833334, y: 0.014423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1db3a3cbcf3d7ba48a2052d69f09de70
+      internalID: -663465480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_15
+      rect:
+        serializedVersion: 2
+        x: 3664
+        y: 16
+        width: 244
+        height: 416
+      alignment: 9
+      pivot: {x: 0.55737704, y: 0.014423077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8642755ae0165b54e9425fe419670d3b
+      internalID: 1358572097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_16
+      rect:
+        serializedVersion: 2
+        x: 3912
+        y: 16
+        width: 240
+        height: 416
+      alignment: 9
+      pivot: {x: 0.55833334, y: 0.009615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f12d7cd1348564f9f43380ecf70c1f
+      internalID: 1907328447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_17
+      rect:
+        serializedVersion: 2
+        x: 2544
+        y: 12
+        width: 296
+        height: 420
+      alignment: 9
+      pivot: {x: 0.42905405, y: 0.011904762}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c33941d430a9d104da4e9be7106cee61
+      internalID: 1660387351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_18
+      rect:
+        serializedVersion: 2
+        x: 2844
+        y: 12
+        width: 324
+        height: 420
+      alignment: 9
+      pivot: {x: 0.38271606, y: 0.014285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfeb626c581c6f94a90b1f11cc889205
+      internalID: 1325615858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_19
+      rect:
+        serializedVersion: 2
+        x: 4156
+        y: 20
+        width: 320
+        height: 412
+      alignment: 9
+      pivot: {x: 0.39375, y: 0.009708738}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d17eb7cdec18204388ecb152513c942
+      internalID: -1802549231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_20
+      rect:
+        serializedVersion: 2
+        x: 5072
+        y: 28
+        width: 316
+        height: 404
+      alignment: 9
+      pivot: {x: 0.4050633, y: 0.012376238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58930985d098fdb488abec672b87f070
+      internalID: 1781515254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jab_21
+      rect:
+        serializedVersion: 2
+        x: 5692
+        y: 40
+        width: 316
+        height: 392
+      alignment: 9
+      pivot: {x: 0.41455695, y: 0.010204081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e27afbd51a97ee042baeabff5c444338
+      internalID: 1812096544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 486e42d83b4adf242b37ba38b6b643e9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jab_00: -71229678
+      jab_01: 155447347
+      jab_02: 719097378
+      jab_03: -1698674218
+      jab_04: -993484915
+      jab_05: 2135561366
+      jab_06: -1721512407
+      jab_07: 494036453
+      jab_08: 2027923615
+      jab_09: -969003360
+      jab_10: 1354146607
+      jab_11: -1093432048
+      jab_12: 1256747901
+      jab_13: 188977377
+      jab_14: -663465480
+      jab_15: 1358572097
+      jab_16: 1907328447
+      jab_17: 1660387351
+      jab_18: 1325615858
+      jab_19: -1802549231
+      jab_20: 1781515254
+      jab_21: 1812096544
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

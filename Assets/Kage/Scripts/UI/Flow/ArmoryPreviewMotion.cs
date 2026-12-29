@@ -94,6 +94,13 @@ namespace Kage
 
         static Material rimMat, shadowMat;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatic()
+        {
+            rimMat = null;
+            shadowMat = null;
+        }
+
         static Material FlatMaterial(ref Material cache, string hex)
         {
             if (cache != null) return cache;

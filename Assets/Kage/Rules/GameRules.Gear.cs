@@ -124,7 +124,7 @@ namespace Kage.Rules
             if (kind == GearKind.Hairstyles)
             {
                 string name = Hairstyles.Name(id);
-                return name == null ? null : new GearItem { Kind = kind, Id = id, Name = name };
+                return name == null ? null : new GearItem { Kind = kind, Id = id, Name = name, Tier = Hairstyles.HelmetTier(id), Price = Hairstyles.Price(id) };
             }
             var g = JsTables.Armor(id);
             if (g == null) return null;
@@ -141,14 +141,14 @@ namespace Kage.Rules
             switch (kind)
             {
                 case GearKind.Weapons: return save.owned.weapons;
-                case GearKind.Hairstyles: throw new System.ArgumentException("Hairstyles have no inventory levels.", nameof(kind));
+                case GearKind.Hairstyles: return save.owned.helmets ?? (save.owned.helmets = new Dictionary<string, int>());      // helmets alone: hair is everybody's
                 default: return save.owned.armors;
             }
         }
 
         public static bool Owns(SaveData save, GearKind kind, string id)
         {
-            if (kind == GearKind.Hairstyles) return Hairstyles.Name(id) != null;
+            if (kind == GearKind.Hairstyles && Hairstyles.HelmetTier(id) == null) return Hairstyles.Name(id) != null;
             int lvl;
             return OwnedOf(save, kind).TryGetValue(id, out lvl) && lvl > 0;
         }

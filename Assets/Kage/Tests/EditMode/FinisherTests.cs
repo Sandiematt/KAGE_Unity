@@ -189,13 +189,14 @@ namespace Kage.Tests
         }
 
         static readonly string[] Mixed = { Finishers.BreakingWave, Finishers.RisingReed, Finishers.IronGate, Finishers.TurningSky };
+        static readonly string[] Quick = { Finishers.Thunderclap, Finishers.Hailfall, Finishers.BrokenGate };
 
-        /// <summary>The owner replaced both of the old mini-boss choices and the unarmed sub-boss's barrage with one pool.</summary>
+        /// <summary>The owner replaced both of the old mini-boss choices with one pool, and on 2026-12-29, after playing it, asked for something fast on a sub-boss.</summary>
         [Test]
         public void TheTiers_PickTheirFinishers()
         {
-            CollectionAssert.AreEqual(Mixed.Prepend(SpriteClips.FinisherBladeCut), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Katana));
-            CollectionAssert.AreEqual(Mixed, Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Bare));
+            CollectionAssert.AreEqual(Quick.Prepend(SpriteClips.FinisherBladeCut), Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Katana));
+            CollectionAssert.AreEqual(Quick, Finishers.Order(FinisherTier.SubBoss, FinisherWeapon.Bare));
             foreach (FinisherWeapon weapon in System.Enum.GetValues(typeof(FinisherWeapon)))
                 CollectionAssert.AreEqual(Mixed, Finishers.Order(FinisherTier.MiniBoss, weapon));
             CollectionAssert.IsEmpty(Finishers.Order(FinisherTier.None, FinisherWeapon.Katana));
@@ -236,6 +237,48 @@ namespace Kage.Tests
                     Assert.That(slow.frame, Is.InRange(def.blows[^2] + 1, def.knockOut - 1));
                 }
             }
+        }
+
+        /// <summary>
+        /// The owner's order of 2026-12-29: "should be changed to fast paced, it is very slow, does not feel like a finisher". From the press to the knock-out, the hit-stops and the breath before the
+        /// last blow with it, no more than 1.6 seconds, at the 45 drawings a second everything of his has.
+        /// </summary>
+        [Test]
+        public void TheQuickFinishers_AreOverInASecondAndAHalf()
+        {
+            foreach (string id in SpriteRoster.KageSets.Append(KageCharacter.Id).Append(SpriteRoster.KageBare))
+                foreach (string name in Quick)
+                {
+                    var clip = SpriteRoster.Get(id).ForMove(name);
+                    Assert.IsNotNull(clip, id + " " + name);
+                    Assert.IsTrue(clip.sources.All(s => s.clip.weapon == "sheathed"), id + " " + name);
+                    Assert.GreaterOrEqual(clip.drawings.Length * clip.fps, clip.frameCount * 45, id + " " + name);
+                    var def = Finishers.Build(name, FinisherTier.SubBoss, null);
+                    Assert.AreEqual(def.move.total, clip.frameCount * 60 / clip.fps, name);
+                    CollectionAssert.AreEqual(def.blows, clip.strikes.Select(e => e * 60 / clip.fps), name);
+                    Assert.LessOrEqual(def.blows[0], 12, name + ": no wait before the first blow");
+                    Assert.GreaterOrEqual(def.blows.Length, 4, name);
+                    var stops = def.blowFx.Take(def.blows.Length - 1).Select(b => b.hitstop).Append(def.knockOutHitstop).ToArray();
+                    CollectionAssert.AreEqual(stops.OrderBy(x => x).Distinct(), stops, name + ": each blow weighs more than the last");
+                    var slow = def.beats.Single(b => (b.cues & FinisherCue.SlowMo) != 0);
+                    Assert.That(slow.frame, Is.InRange(def.blows[^2] + 1, def.knockOut - 1), name);
+                    const float breath = .3f * 60f * (1f - .3f);         // GameFeel.SlowMo(.3f, .3f)
+                    Assert.LessOrEqual((def.knockOut + stops.Take(stops.Length - 1).Sum() + breath) / 60f, 1.6f, name);
+                    Assert.Greater(def.launch.magnitude, 8f, name + " throws it across the deck");
+                }
+        }
+
+        /// <summary>He has no armour, so he counted as a footman, and he is the only mini-boss of Checkpoint Row (the owner, 2026-12-29: "the martial for mini bosses at check point is not coming").</summary>
+        [Test]
+        public void TheChainthrower_IsAMiniBoss_AndIsFinished()
+        {
+            var (loop, kage, foe) = Fight("mumei", global::Kage.OrderChainthrower.Id);
+            Assert.AreEqual(FinisherTier.MiniBoss, Finishers.TierOf(foe));
+            Beat(kage, foe);
+            Assert.IsTrue(foe.Pinned);
+            CollectionAssert.Contains(Mixed, kage.Finisher.id);
+            StepUntil(loop, () => foe.state == FState.KO, "the last blow", 300);
+            Assert.IsTrue(foe.FinisherKO);
         }
 
         [Test]
@@ -310,14 +353,14 @@ namespace Kage.Tests
             Assert.AreEqual(SpriteClips.KnockOutLoser, foe.Sprites.Clip.id, "it falls with its collapse");
         }
 
-        /// <summary>These weapons have no exclusive sub-boss finisher. All take the same draw as a checkpoint foe.</summary>
+        /// <summary>These weapons have no exclusive sub-boss finisher. All take one of the quick ones.</summary>
         [TestCase("fists"), TestCase("tsubame"), TestCase("onikiri")]
         public void WithoutAWeaponFinish_TheSubBossTakesEveryBlow(string weapon)
         {
             var (loop, kage, foe) = Fight(weapon, global::Kage.Shiden.Id);
             Beat(kage, foe);
             var def = kage.Finisher;
-            Assert.IsTrue(Finishers.IsMixed(def.id));
+            CollectionAssert.Contains(Quick, def.id);
             for (int i = 0; i < def.blows.Length - 1; i++)
             {
                 // by the blow's own frame: the bar has a floor (TakeFinisherBlow), and a later blow of a long finisher may take nothing off it
@@ -367,9 +410,13 @@ namespace Kage.Tests
         {
             var (_, kage, foe) = Fight("fists", global::Kage.Shiden.Id);
             var set = kage.Sprites.Set;
-            var clips = Mixed.ToDictionary(id => id, id => set.Clips[id]);
+            var clips = Mixed.Concat(Quick).ToDictionary(id => id, id => set.Clips[id]);
             try
             {
+                foreach (string id in Quick.Skip(1)) set.Clips.Remove(id);
+                Assert.AreEqual(Quick[0], Finishers.For(kage, foe).id);
+                set.Clips.Remove(Quick[0]);
+                CollectionAssert.Contains(Mixed, Finishers.For(kage, foe).id, "without a quick one a sub-boss gets a mini-boss's");
                 foreach (string id in Mixed.Skip(1)) set.Clips.Remove(id);
                 Assert.AreEqual(Mixed[0], Finishers.For(kage, foe).id);
                 set.Clips.Remove(Mixed[0]);

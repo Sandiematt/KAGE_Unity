@@ -21,8 +21,10 @@ namespace Kage.CombatLab
         public const string KnockOutLoser = "KnockOutLoser";
         /// <summary>A sub-boss with Kage's spear or yari through its head: down on both knees, hanging on the shaft. A set without it takes Kneel.</summary>
         public const string Impaled = "Impaled";
+        /// <summary>The brothers' practice swords knocked out of their hands (<see cref="SparHands.Drop"/>, the move of this name).</summary>
+        public const string DropWeapon = "DropWeapon";
         /// <summary>Clips a fighter may have that are not attacks.</summary>
-        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled };
+        public static readonly string[] Optional = { "Crouch", "Jump", "Roll", "BackStep", "Parry", "PowerUp", "IronGuard", KnockOutLoser, Impaled, DropWeapon };
         /// <summary>
         /// Kage's knockout finishers (<see cref="Kage.Finishers"/>): attacks, so no set needs them. Mini-bosses get the first three, sub-bosses the
         /// others, by the weapon in his hand: the blade cut with a katana, and the punches with empty hands or where his set has no drawing.

@@ -82,9 +82,13 @@ namespace Kage.Tests
             CollectionAssert.AreEquivalent(BossSpamReport.Bosses.Append(OrderIronclad.Id), CharacterCatalog.Ids.Where(id => CharacterCatalog.Get(id).oneButtonGuard > 0f));
         }
 
+        [TearDown] public void TearDown() => Tuning.ClearOverrides();
+
+        /// <summary>Of the guard alone. Since 2026-12-29 a sub-boss also turns single blows aside without having read anything (DeflectTests), which would hide what is compared here.</summary>
         [TestCaseSource(nameof(Who))]
         public void TheSwordButtonAlone_IsReadAndGuarded(string id)
         {
+            BossDifficultyTests.WithoutDeflects();
             float guard = CharacterCatalog.Get(id).oneButtonGuard;
             int with = 0, without = 0;
             for (int seed = 0; seed < 4; seed++)

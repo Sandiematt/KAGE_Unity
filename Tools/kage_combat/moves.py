@@ -10,14 +10,16 @@ Clip fields:
   cancel   first exposure the next move may interrupt
   fps      12 to 15
   loop     True for looping clips
-  ground   foot, body or natural. One value or one per exposure
+  ground   foot, body or natural, or a number: mm between the deck and his lowest point, for a leap to which the game adds no height. One value or
+           one per exposure
   head     level keeps the eyes on the opponent, free follows the source
   lifts    [(source frame, mm)] raise the chin where a shoulder hides the eye
   limb     (bone, fraction) or a list of them for unarmed contact points
   limbs    one of limb per exposure, for a clip whose blows land with different ones. 'foot' or 'knee': the one further forward
   blend    exposures that blend straight to the next pose instead of playing the source between them
   stand    front and back: how far each ankle is planted from the hips, mm. reach: 1 is a straight leg. flat: both
-           soles level on the deck, toes forward
+           soles level on the deck, toes forward. sway: mm the hips go forward over the planted feet (with calm 0, or the picture would follow
+           them). Each number may be a list, one value per exposure
   point    bone: (degrees up from forward, weight) aims that limb in the picture plane. (None, weight) only
            turns it to face forward, which keeps a sole flat. Either number may be a list, one value per exposure
   bend     degrees to turn a limb in the picture plane, by bone. Positive lowers a forward limb, or bows

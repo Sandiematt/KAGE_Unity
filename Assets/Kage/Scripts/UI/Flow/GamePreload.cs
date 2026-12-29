@@ -28,18 +28,41 @@ namespace Kage
         /// <summary>The sounds and effects the load read, held for the run: Unity unloads an asset nothing refers to when a scene changes.</summary>
         static readonly List<UnityEngine.Object> Held = new();
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatic() => Held.Clear();
+
+        /// <summary>
+        /// The sprite sets every session needs right from startup: Kage's equipped weapon, his plain katana set (lender for
+        /// non-katana weapons and bare hands), and his bare set (used by Armory armor/headwear previews, fists and sword breaks).
+        /// </summary>
+        public static List<string> StartupSets(SaveData save)
+        {
+            var list = new List<string>(3);
+            void Add(string id) { if (!string.IsNullOrEmpty(id) && !list.Contains(id)) list.Add(id); }
+            string equipped = save?.equipped?.weapon;
+            Add(equipped == null ? KageCharacter.Id : (SpriteRoster.KageSet(equipped) ?? KageCharacter.Id));
+            Add(KageCharacter.Id);
+            Add(SpriteRoster.KageBare);
+            return list;
+        }
+
         /// <summary>
         /// Everything to load, in order, for the player with <paramref name="save"/>. What is built goes under <paramref name="parent"/>;
         /// <paramref name="panels"/> are the flow's screens and overlays that can be drawn from the title.
+        /// When <paramref name="sessionSprites"/> is supplied, Kage's bare set is read into and kept resident in that session cache
+        /// instead of being unloaded at the end of the splash.
         /// </summary>
-        public static List<Step> Plan(Transform parent, SaveData save, IEnumerable<FlowPanel> panels = null)
+        public static List<Step> Plan(Transform parent, SaveData save, IEnumerable<FlowPanel> panels = null) =>
+            Plan(parent, save, panels, sessionSprites: null);
+
+        public static List<Step> Plan(Transform parent, SaveData save, IEnumerable<FlowPanel> panels, StageSprites sessionSprites)
         {
             var steps = new List<Step>
             {
                 new("pictures", 400f, () => { Ui.LoadAll(); return null; }),
                 new("sounds", 250f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/SFX")); return null; }),
                 new("voices", 170f, () => { Hold(Resources.LoadAll<AudioClip>("Audio/Voice")); return null; }),
-                new("effects", 60f, () => { AkariAttackEffects.Load(); KageInk.Load(); WeaponAccents.Load(); return Shaders(parent); }),
+                new("effects", 60f, () => { AkariAttackEffects.Load(); KageInk.Load(); WeaponAccents.Load(); _ = KageDresser.Ready; return Shaders(parent); }),
             };
             // what Kage can wear and carry, so the loadout and the Armory put it on at once; a few to a step, since each step waits for a frame
             var looks = new List<(ArmoryTab tab, string id)>();
@@ -48,10 +71,19 @@ namespace Kage
             foreach (var w in JsTables.AllWeapons)
                 if (WeaponFamilies.FamilyIdOf(w.Id) != null) looks.Add((ArmoryTab.Weapons, w.Id));
             StudioSprites studio = null;
+            StageSprites armoryBank = sessionSprites;
             steps.Add(new Step("armory", 250f, () =>
             {
-                studio = new StudioSprites();
-                studio.Held.Get(SpriteRoster.KageBare);
+                if (armoryBank == null)
+                {
+                    studio = new StudioSprites();
+                    armoryBank = studio.Held;
+                    armoryBank.Get(SpriteRoster.KageBare);
+                }
+                else
+                {
+                    armoryBank.EnsureLoaded(SpriteRoster.KageBare);
+                }
                 return null;
             }));
             for (int i = 0; i < looks.Count; i += LooksPerStep)
@@ -63,10 +95,10 @@ namespace Kage
                     var worn = some.FindAll(l => HasGear(l.tab, l.id));
                     var rest = some.FindAll(l => !worn.Contains(l));
                     return Stand(parent, rest.ConvertAll(l => KageCharacter.Def(ArmoryView.PreviewSave(save, l.tab, l.id))),
-                        worn.ConvertAll(l => ArmoryWorld.Unarmed(ArmoryView.PreviewSave(save, l.tab, l.id))), studio?.Held);
+                        worn.ConvertAll(l => ArmoryWorld.Unarmed(ArmoryView.PreviewSave(save, l.tab, l.id))), armoryBank);
                 }));
             }
-            // after the last of them is put away
+            // after the last of them is put away (only unload when no session cache keeps kage_bare resident)
             steps.Add(new Step("armory-away", 5f, () => { studio?.Close(); return null; }));
             // Warm the rigs for every wave. Only the chosen stage should bring in sheets.
             foreach (string id in CharacterCatalog.Ids)

@@ -78,6 +78,56 @@ namespace Kage
         }
     }
 
+    /// <summary>Where one petal of a <see cref="SakuraDrift"/> is and how it is turned: px in the box, y down; how opaque; its roll in the picture, degrees; how far through one turn of its tumble, 0 to 1.</summary>
+    public struct DriftingPetal
+    {
+        public float X, Y, Size, Alpha, Roll, Turn;
+    }
+
+    /// <summary>
+    /// Petals on one wind over a w x h box, for the drawn petals of <see cref="SakuraSprites"/>. A pure function of the time, like <see cref="PetalField"/>, but nothing in it goes round: every flight
+    /// takes a new way, the petals waver on noise and lean together in the same gust, and each one comes in and goes out beyond the box's edges, so none is seen to begin or end.
+    /// </summary>
+    public sealed class SakuraDrift
+    {
+        public readonly int Count;
+        public readonly float Width, Height;
+        readonly bool wind;
+
+        public SakuraDrift(int count, float w, float h, PetalField.Direction way) { Count = count; Width = w; Height = h; wind = way == PetalField.Direction.Wind; }
+
+        /// <summary>How long petal <paramref name="i"/> takes to cross, seconds.</summary>
+        public float Crossing(int i) { return (wind ? 7f : 12f) + (wind ? 6f : 11f) * Wind.Hash(101, i); }
+
+        public DriftingPetal Sample(int i, float time)
+        {
+            const float Out = 60f;              // px beyond the edges, further than a petal wavers
+            float near = Wind.Hash(103, i);     // the nearer ones are larger, clearer and thrown about more
+            // spread over the box from the first moment: the flights begin evenly apart
+            float age = time / Crossing(i) + (i + 0.6f * Wind.Hash(107, i)) / UnityEngine.Mathf.Max(1, Count);
+            int flight = (int)Math.Floor(age);
+            float k = age - flight;
+            int s = i * 977 + flight * 7919;
+            float a = Wind.Hash(109, s), b = Wind.Hash(113, s), c = Wind.Hash(127, s);
+            float waver = Wind.Noise(131 + i, time * 0.55f) - 0.5f, dip = Wind.Noise(431 + i, time * 0.47f) - 0.5f, gust = Wind.Noise(17, time * 0.21f) - 0.5f;
+            var p = new DriftingPetal { Size = 0.62f + 0.72f * near, Alpha = 0.6f + 0.4f * near };
+            if (wind)
+            {
+                p.X = UnityEngine.Mathf.Lerp(Width + Out, -Out, k) - 60f * gust * near * 4f * k * (1f - k);
+                p.Y = (b * 1.05f - 0.1f) * Height + (0.16f + 0.3f * c) * Height * k + dip * 46f + waver * 18f;
+            }
+            else
+            {
+                p.X = a * (Width * 1.15f + 200f) - Width * 0.15f - 200f + (150f + 260f * b) * k + (90f * waver + 130f * gust) * (0.5f + 0.5f * near);
+                p.Y = UnityEngine.Mathf.Lerp(-Out, Height + Out, k) + dip * 50f;
+            }
+            float turns = time * (0.16f + 0.3f * Wind.Hash(137, i)) + Wind.Hash(139, i) + 0.7f * Wind.Noise(631 + i, time * 0.6f);
+            p.Turn = turns - (float)Math.Floor(turns);
+            p.Roll = 360f * Wind.Hash(149, i) + 150f * (Wind.Noise(831 + i, time * 0.33f) - 0.5f) + (Wind.Hash(151, i) - 0.5f) * 34f * time;
+            return p;
+        }
+    }
+
     /// <summary>One drifting cloud band of the title (JS wClouds: [y, width, seconds, delay, opacity, tone]).</summary>
     public struct CloudBand
     {

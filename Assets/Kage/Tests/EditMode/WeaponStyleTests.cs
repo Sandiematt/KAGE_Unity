@@ -199,6 +199,28 @@ namespace Kage.Tests
         }
 
         [Test]
+        public void Yamigama_owns_its_windows_and_never_changes_the_chainthrowers_links()
+        {
+            var family = ChainMoves.Build(KatanaMoves.Build());
+            var set = new YamigamaMoves(family);
+            Assert.AreSame(family.throwGrab, set.throwGrab);
+            Assert.AreNotSame(family.lash.hits[0], set.lash.hits[0]);
+            Assert.AreEqual(.46f, family.lash.hits[0].bladeFrom);
+            Assert.AreEqual(2.2f, family.lash.hits[0].kb.x);
+            Assert.AreSame(family.reap, family.pull.chain[Btn.S]);
+            Assert.IsFalse(family.pull.chain.ContainsKey(Btn.P));
+            Assert.AreSame(set.reapUp, set.pull.chain[Btn.S]);
+            Assert.AreSame(set.cyclone, set.pull.chain[Btn.P]);
+            Assert.AreSame(set.graveHook, set.lash.chain[Btn.K]);
+            foreach (var move in set.All.Where(m => m.id.StartsWith("chain.")))
+            {
+                foreach (var w in move.hits.Where(w => w.chainWhip))
+                    Assert.AreEqual(0f, w.bladeFrom, move.id + " strikes from the hand");
+                if (move.chain.Count > 0) Assert.Greater(move.cancelFrom, move.hits.Max(w => w.to), move.id);
+            }
+        }
+
+        [Test]
         public void Shizuka_plays_the_Weapon_button_as_four_draws_and_every_other_button_as_the_katana()
         {
             var katana = KatanaMoves.Build();

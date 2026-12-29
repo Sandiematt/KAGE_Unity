@@ -388,5 +388,111 @@ namespace Kage.Tests
                 Physics2D.simulationMode = mode;
             }
         }
+
+        SpriteFighterSet LoadWithTwoClips(string id)
+        {
+            _loads.Add(id);
+            var set = ScriptableObject.CreateInstance<SpriteFighterSet>();
+            set.name = id;
+            var idleTex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+            var atkTex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+            var depthTex = new Texture2D(4, 4, TextureFormat.R8, false) { name = "Idle" };
+            var idle = Sprite.Create(idleTex, new Rect(0, 0, 4, 4), Vector2.zero);
+            idle.name = "Idle_00";
+            var atk = Sprite.Create(atkTex, new Rect(0, 0, 4, 4), Vector2.zero);
+            atk.name = "Slash_00";
+            set.sprites = new[] { atk, idle };
+            set.depths = new[] { depthTex };
+            set.timing = new TextAsset(@"{""clips"":[{""id"":""Slash"",""frameCount"":1,""fps"":1,""loop"":false,""images"":[{}],""drawings"":[0]},{""id"":""Idle"",""frameCount"":1,""fps"":1,""loop"":true,""images"":[{}],""drawings"":[0]}]}");
+            _made.Add(idleTex);
+            _made.Add(atkTex);
+            _made.Add(depthTex);
+            _made.Add(idle);
+            _made.Add(atk);
+            _made.Add(set.timing);
+            _made.Add(set);
+            return set;
+        }
+
+        [Test]
+        public void Idle_colour_and_depth_sheets_read_before_attack_sheets()
+        {
+            var set = LoadWithTwoClips("kage_test");
+            Assert.IsFalse(set.IdleSheetsRead);
+            Assert.IsFalse(set.AllSheetsRead);
+            while (set.ReadNextIdleSheet()) { }
+            Assert.IsTrue(set.IdleSheetsRead, "Idle colour and depth are ready first");
+            Assert.IsFalse(set.AllSheetsRead, "attack sheet has not been read yet");
+            while (set.ReadNextSheet()) { }
+            Assert.IsTrue(set.AllSheetsRead);
+        }
+
+        [Test]
+        public void Budgeted_cache_keeps_recent_stages_and_evicts_least_recently_used_unpinned_sets()
+        {
+            const long Unit = 100;
+            var sprites = new StageSprites(Load, budgetBytes: 3 * Unit) { EstimateBytesOverride = _ => Unit };
+            sprites.Prepare("prologue.1"); // kage + hollow_shade (200 / 300)
+            var shade = sprites.Get("hollow_shade");
+            Assert.IsNotNull(shade);
+
+            sprites.Prepare("act1.sub1"); // kage + kuroe -> shade stays warm (300 / 300)
+            Assert.AreSame(shade, sprites.Peek("hollow_shade"), "fits in budget so it stays resident");
+            Assert.AreEqual(300, sprites.ResidentBytes);
+
+            // Touching shade above made kuroe pinned; now move to act1.sub2 (kage + garan = 200, plus shade/kuroe would be 400 > 300).
+            // kuroe was used BEFORE we peeked shade, so kuroe is the least-recently-used unpinned set and evicts first.
+            sprites.Prepare("act1.sub2");
+            Assert.IsNotNull(sprites.Peek("garan"));
+            Assert.IsNotNull(sprites.Peek("kage"));
+            Assert.IsNotNull(sprites.Peek("hollow_shade"), "more recently used set stays");
+            Assert.IsNull(sprites.Peek("kuroe"), "least recently used unpinned set was evicted");
+            Assert.LessOrEqual(sprites.ResidentBytes, sprites.BudgetBytes);
+        }
+
+        [Test]
+        public void Budgeted_cache_never_evicts_a_set_still_being_drawn()
+        {
+            const long Unit = 100;
+            var sprites = new StageSprites(Load, budgetBytes: 2 * Unit) { EstimateBytesOverride = _ => Unit };
+            sprites.Prepare("act1.sub1"); // kage + kuroe
+            var kuroe = sprites.Get("kuroe");
+            var go = new GameObject("DrawnKuroe");
+            try
+            {
+                var view = go.AddComponent<SpriteFighterView>();
+                view.set = kuroe;
+                view.body = go.AddComponent<SpriteRenderer>();
+                view.Show(kuroe.Clips[SpriteClips.Idle], 0f, Vector2.zero, 1f);
+                sprites.Prepare("act1.sub2"); // kage + garan: over budget, but kuroe is still drawn!
+                Assert.AreSame(kuroe, sprites.Peek("kuroe"), "drawn set cannot be evicted while its renderer lives");
+                Object.DestroyImmediate(go);
+                go = null;
+                sprites.Prepare("act1.sub3"); // now kuroe has no live renderer and can be evicted
+                Assert.IsNull(sprites.Peek("kuroe"));
+            }
+            finally
+            {
+                if (go != null) Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Background_preloader_respects_priority_budget_and_reprioritisation()
+        {
+            const long Unit = 100;
+            var sprites = new StageSprites(Load, budgetBytes: 2 * Unit) { EstimateBytesOverride = _ => Unit };
+            sprites.SetTargets(new[] { "kage", "kuroe", "garan" }, new[] { "kage" });
+            while (sprites.TickBackground(0.05)) { }
+            Assert.IsNotNull(sprites.Peek("kage"));
+            Assert.IsNotNull(sprites.Peek("kuroe"));
+            Assert.IsNull(sprites.Peek("garan"), "third set skipped because budget is 200 and kage+kuroe are higher priority");
+
+            // Reprioritise to hisame: kuroe is no longer in targets and unpinned, so it evicts for hisame.
+            sprites.SetTargets(new[] { "kage", "hisame" }, new[] { "kage" });
+            while (sprites.TickBackground(0.05)) { }
+            Assert.IsNotNull(sprites.Peek("hisame"));
+            Assert.IsNull(sprites.Peek("kuroe"));
+        }
     }
 }

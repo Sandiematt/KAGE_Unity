@@ -25,7 +25,7 @@ namespace Kage.Tests
         // Kage's own look (the starter, whose plain coat is the design itself), retired armours, and bad ids
         static readonly string[] NoDrawing = { "tachibana_yoroi", "kozane_do", "kawa_do", "no_such_armor", "", null };
 
-        static readonly string[] Hairstyles = { "spike", "messy_layers", "low_ponytail", "topknot", "long_flowing", "undercut" };
+        static readonly string[] Hairstyles = { "spike", "messy_layers", "topknot", "long_flowing", "undercut" };
 
         static RigDef Kage(string armor, string hairstyle = null)
         {

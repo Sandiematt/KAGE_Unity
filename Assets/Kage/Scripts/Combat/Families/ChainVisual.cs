@@ -326,6 +326,19 @@ namespace Kage
             // 2. Dynamic weighted chain (off-hand HandN -> iron fundo)
             if (_fighter != null && _fighter.TryChainWhipWorld(alpha, out var whipHand, out var whipWeight, out var whipCtrl, out float whipExt) && whipExt > 0.02f)
             {
+                // The sprite set paints its own chain. On the fallback rig meet the same weight
+                // with the links from its real hand, keeping the free wind-up and recoil either side.
+                if (_fighter.moves is YamigamaMoves y && _fighter.state == FState.Attack && _fighter.move != null)
+                {
+                    foreach (var w in _fighter.move.hits)
+                    {
+                        if (!w.chainWhip || _fighter.moveFrame < w.from || _fighter.moveFrame > w.to) continue;
+                        if (!y.Strike(HitPoint.Blade, w, _fighter.MoveTime, _fighter.Weapon.reach, RootFrame.Of(_rig.transform), null, out _, out var end)) continue;
+                        whipWeight = end;
+                        whipCtrl = (whipHand + end) * .5f;
+                        break;
+                    }
+                }
                 HeadDistance = (whipWeight - whipHand).magnitude;
                 Vector2 chord = whipWeight - whipHand;
                 float chordLen = chord.magnitude;

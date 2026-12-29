@@ -9,6 +9,9 @@ namespace Kage.CombatLab
     {
         static partial void OfActOne(Table t)
         {
+            QuickFinishers(t);          // SpriteSplices.Finishers.cs
+            Deflects(t);
+
             t.For("Kuroe");
             t.Clip(CloseQuarters.HookAndShove).Cut("kuroe.shortStrokes", 0, 2).Cut("kuroe.shortStrokes", 7, 9).Cut("kuroe.sumiBarai", 2, 8).Cut("kuroe.haftShove", 1, 9).Strikes(4, 10, 16).As("palm");
             t.Clip(CloseQuarters.StrikeOut).Cut("kuroe.haftShove", 0, 7).Cut("kuroe.shomenDrop", 2, 11).Strikes(4, 11).As("palm");
@@ -39,6 +42,20 @@ namespace Kage.CombatLab
             t.Clip(CloseQuarters.BootDrill).Cut("shiden.hobnail", 0, 7).Cut("shiden.shortDrill", 7, 11).Cut("shiden.kneeCheck", 1, 10).Strikes(5, 10, 16);
             t.Clip(CloseQuarters.LastDrill).Cut("shiden.shortDrill", 0, 5).Cut("shiden.hobnail", 1, 6).Cut("shiden.gateSplitter", 2, 9).Cut("shiden.makiOtoshi", 10, 17).Strikes(4, 10, 16, 22);
             t.Clip(CloseQuarters.TurnedHaft).Cut("shiden.shortDrill", 0, 5).Cut("shiden.shortDrill", 11, 18).Strikes(4, 9);
+        }
+
+        /// <summary>
+        /// Their parries (the owner, 2026-12-29: "the sub bosses are not even deflecting our attacks"). They had none: a blow turned aside looked like one stopped by the guard. The first
+        /// picture is the guard that catches it, the next beat his blade away, and they come back into their stance. Garan has two, one with his gauntlets and one with the cleaver in
+        /// his hands (the stance "storm").
+        /// </summary>
+        static void Deflects(Table t)
+        {
+            t.For("Kuroe").Clip("Parry").Cut("Block", 4, 4).Cut("kuroe.haftShove", 4, 8).As("none");               // the haft driven forward against his blade
+            t.For("Hisame").Clip("Parry").Cut("Block", 4, 4).Cut("hisame.rainGust", 4, 6).Cut("hisame.rainGust", 8, 9).As("none");        // both fans flung open
+            t.For("Garan").Clip("Parry").Cut("Block", 3, 3).Cut("garan.gateLift", 9, 12).As("none");              // the forearm turns the blade over his brow
+            t.Clip("Parry@storm").Cut("Block@storm", 3, 3).Cut("cleaver.hack2", 5, 8).As("none");                 // the cleaver sweeps it down and away
+            t.For("Shiden").Clip("Parry").Cut("Block", 3, 3).Cut("shiden.makiOtoshi", 4, 5).Cut("spear.poke2", 4, 5).As("none");         // the shaft wound over it and down
         }
     }
 }

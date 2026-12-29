@@ -46,6 +46,7 @@ namespace Kage
         {
             if (def == null) return;
             _friendly = def.id == YoungRem.Id;
+            _characterId = def.id;
             profile = AiProfiles.Get(def.aiProfile);
             _role = Rules.JsTables.AiRole(Fighter.TierOf(def) switch
             {
@@ -74,6 +75,7 @@ namespace Kage
         /// </summary>
         public float parryRate;
         float _characterParryRate;
+        string _characterId;
         /// <summary>True while the guard being held is a parry attempt. A foe's parry only happens then (see Fighter.Parry.cs), so a plain guard that goes up by chance inside the window is only a block.</summary>
         public bool ParryAttempt { get; private set; }
         bool _parryTry;
@@ -110,6 +112,7 @@ namespace Kage
             WatchPatience(self, opp);        // how long since his last blow (AIInputSource.Pressure.cs)
             if (!waiting) WatchDistance(self, dist);
             WatchRoom(self, opp, dist);      // how long he has been crowded (AIInputSource.Defence.cs)
+            WatchMeeting(self);              // the blows a sub-boss has met (AIInputSource.Deflect.cs)
             StyleWatch(self, opp, dist, waiting);    // a foe style's reader watches Kage and reads each new attack (AIInputSource.Style.cs)
             CheckPattern(self, waiting);
             if (UsesPatterns && _stance && self.PostureFill >= T.patternPosture)
@@ -150,7 +153,8 @@ namespace Kage
             // the style's timed answer to a blow it read: the parry press, a guard or the back step, on the blow's own timing
             if (!passive && !waiting) StyleDefend(self, opp, dist);
 
-            if (!passive && !waiting) { AnswerSpentString(self, opp, dist); AnswerGuarded(self, opp, dist); MeetOneButton(self, dist); }
+            // a sub-boss who was ready for this blow turns it aside or is not there (AIInputSource.Deflect.cs); else what he does about a string that is over, or comes again
+            if (!passive && !waiting && !MeetBlow(self, opp, dist)) { AnswerSpentString(self, opp, dist); AnswerGuarded(self, opp, dist); MeetOneButton(self, dist); }
 
             // held down for too long: out of it with a blow, whatever is on its way
             if (!passive && !waiting && !self.Busy && GetsOut(self, opp, dist, out int wayOut))
@@ -190,6 +194,7 @@ namespace Kage
                 return o;
             }
             if (passive) return o;
+            if (!waiting && AwaitsBlow) { DropPattern(); return o; }
             if (waiting)
             {
                 if (!group.IsEngaged(self)) return WaitTurn(self, opp, dist, o);
@@ -270,7 +275,7 @@ namespace Kage
                     _why = "decided";
                     // the foe style's rules first (ADR-0012); when none fires, the shared AI decides as it always has
                     // chest to chest a foe with attacks for it fights there before anything else (AIInputSource.Pressure.cs)
-                    if (!FightInside(self, opp, dist) && !ComesIn(self, opp, dist) && !PressStyle(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false))
+                    if (!AnswersSlip(self, opp, dist) && !FightInside(self, opp, dist) && !ComesIn(self, opp, dist) && !PressStyle(self, opp, dist) && !StyleRules(self, opp, dist, everyFrame: false))
                     {
                         if (Profiled) DecideProfiled(self, opp, dist); else Decide(self, opp, dist);
                         Restrain(self, opp, dist);

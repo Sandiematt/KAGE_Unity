@@ -40,6 +40,8 @@ namespace Kage.CombatLab
             var clips = new Dictionary<string, SpriteClip>(_clips);
             foreach (var clip in _library.clips)
                 if (SpriteClips.Stance(clip.id) == stance) clips[SpriteClips.Base(clip.id)] = clip;
+            foreach (var pair in _clips)        // and those cut together from others (SpriteSplices)
+                if (SpriteClips.Stance(pair.Key) == stance) clips[SpriteClips.Base(pair.Key)] = pair.Value;
             found = CreateInstance<SpriteFighterSet>();
             found.name = name + "@" + stance;
             found.hideFlags = HideFlags.HideAndDontSave;
@@ -68,7 +70,27 @@ namespace Kage.CombatLab
         /// <summary>The slices of <see cref="sprites"/> that are never drawn because of that. A build loads their sheets with the asset; StageSprites drops them.</summary>
         [NonSerialized] internal List<Sprite> Superseded;
         [NonSerialized] Dictionary<string, Texture2D> _depths;
-        [NonSerialized] int _nextSlice, _nextDepth;
+        [NonSerialized] int _nextSlice, _nextDepth, _nextPriorityClip, _nextIdleSlice;
+        [NonSerialized] bool _idleRead;
+
+        // Cached decoded joint poses across LRU evictions: pure short[] data with zero Unity asset references.
+        static readonly Dictionary<string, SpritePose> PoseCache = new();
+
+        // Clips drawn first when a fighter stands up on a screen or enters combat: read before attack sheets.
+        static readonly string[] PriorityClips = { SpriteClips.Idle, SpriteClips.Walk, SpriteClips.Run, SpriteClips.Block, SpriteClips.HitRecoil, SpriteClips.Death };
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatic() => PoseCache.Clear();
+
+        static SpritePose ReadPoseCached(TextAsset file)
+        {
+            if (file == null) return null;
+            if (string.IsNullOrEmpty(file.name)) return SpritePose.Read(file);
+            if (PoseCache.TryGetValue(file.name, out var cached)) return cached;
+            var parsed = SpritePose.Read(file);
+            if (parsed != null) PoseCache[file.name] = parsed;
+            return parsed;
+        }
 
         /// <summary>Writes the 18 joints of a drawing into two arrays (<see cref="GearSpace"/>). False for a set, or a clip, that has none.</summary>
         internal bool Joints(SpriteClip clip, int image, Vector3[] place, Quaternion[] turn)
@@ -86,16 +108,64 @@ namespace Kage.CombatLab
             return _depths != null && _depths.TryGetValue(clip.id, out var sheet) ? sheet : null;
         }
 
-        // In the Editor a slice can be loaded while its sheet is still on disk.
-        internal bool AllSheetsRead => _clips != null && _nextSlice >= Slices.Length && (depths == null || _nextDepth >= depths.Length);
+        /// <summary>True once the manifest is parsed and Idle's colour and depth sheets are resident, enough to show the fighter in menus and loadouts.</summary>
+        public bool IdleSheetsRead => _clips != null && _idleRead;
 
-        internal bool ReadNextSheet()
+        // In the Editor a slice can be loaded while its sheet is still on disk.
+        public bool AllSheetsRead => _clips != null && _idleRead && _nextSlice >= Slices.Length && (depths == null || _nextDepth >= depths.Length);
+
+        /// <summary>
+        /// Reads one sheet needed to display <see cref="SpriteClips.Idle"/> (colour first, then its depth sheet).
+        /// Returns false once Idle is completely resident and ready to draw.
+        /// </summary>
+        public bool ReadNextIdleSheet()
         {
+            Load();
+            if (_idleRead) return false;
+            if (_clips.TryGetValue(SpriteClips.Idle, out var idle) && idle.sprites != null)
+            {
+                while (_nextIdleSlice < idle.sprites.Length)
+                {
+                    var sp = idle.sprites[_nextIdleSlice++];
+                    var sheet = sp != null ? sp.texture : null;
+                    if (sheet != null && Sheets.Add(sheet)) return true;
+                }
+            }
+            if (_depths != null && _depths.TryGetValue(SpriteClips.Idle, out var idleDepth) && idleDepth != null)
+            {
+                if (Sheets.Add(idleDepth)) return true;
+            }
+            _idleRead = true;
+            return false;
+        }
+
+        public bool ReadNextSheet()
+        {
+            Load();
+            if (!_idleRead && ReadNextIdleSheet()) return true;
+            while (_nextPriorityClip < PriorityClips.Length)
+            {
+                string clipId = PriorityClips[_nextPriorityClip++];
+                if (clipId == SpriteClips.Idle) continue;
+                bool readAny = false;
+                if (_clips.TryGetValue(clipId, out var clip) && clip.sprites != null)
+                {
+                    for (int i = 0; i < clip.sprites.Length; i++)
+                    {
+                        var sp = clip.sprites[i];
+                        var sheet = sp != null ? sp.texture : null;
+                        if (sheet != null && Sheets.Add(sheet)) readAny = true;
+                    }
+                }
+                if (_depths != null && _depths.TryGetValue(clipId, out var depth) && depth != null && Sheets.Add(depth))
+                    readAny = true;
+                if (readAny) return true;
+            }
             while (_nextSlice < Slices.Length)
             {
-                var sheet = Slices[_nextSlice].texture;
-                _nextSlice++;
-                if (Sheets.Add(sheet)) return true;
+                var sp = Slices[_nextSlice++];
+                var sheet = sp != null ? sp.texture : null;
+                if (sheet != null && Sheets.Add(sheet)) return true;
             }
             while (depths != null && _nextDepth < depths.Length)
             {
@@ -103,6 +173,28 @@ namespace Kage.CombatLab
                 if (sheet != null && Sheets.Add(sheet)) return true;
             }
             return false;
+        }
+
+        /// <summary>Estimated VRAM footprint of a single texture from its dimensions, format and mip count.</summary>
+        internal static long TextureBytes(Texture2D tex)
+        {
+            if (tex == null) return 0;
+            long pixels = (long)tex.width * tex.height;
+            long bytes = tex.format switch
+            {
+                TextureFormat.BC4 or TextureFormat.DXT1 or TextureFormat.DXT1Crunched
+                    or TextureFormat.ETC_RGB4 or TextureFormat.ETC2_RGB => (pixels + 1) / 2,
+                TextureFormat.BC7 or TextureFormat.BC5 or TextureFormat.BC6H
+                    or TextureFormat.DXT5 or TextureFormat.DXT5Crunched
+                    or TextureFormat.ETC2_RGBA8 or TextureFormat.R8 or TextureFormat.Alpha8 => pixels,
+                TextureFormat.RGBA4444 or TextureFormat.RGB565 or TextureFormat.R16 or TextureFormat.RG16 => pixels * 2,
+                TextureFormat.RGB24 => pixels * 3,
+                TextureFormat.RGBAHalf => pixels * 8,
+                TextureFormat.RGBAFloat => pixels * 16,
+                _ => pixels * 4,
+            };
+            if (tex.mipmapCount > 1) bytes += bytes / 3;
+            return bytes;
         }
 
         /// <summary>Drawn size on Kage's scale (<see cref="SpriteClips.KageSize"/>).</summary>
@@ -153,7 +245,8 @@ namespace Kage.CombatLab
             _slices = null;
             Superseded = null;
             Sheets.Clear();
-            _nextSlice = _nextDepth = 0;
+            _nextSlice = _nextDepth = _nextPriorityClip = _nextIdleSlice = 0;
+            _idleRead = false;
         }
 
         /// <summary>True for a clip of Kage without his hair, which is drawn to be dressed (<see cref="SpriteExposure.headAnchor"/>).</summary>
@@ -223,8 +316,8 @@ namespace Kage.CombatLab
                 if (SpriteClips.IsAttack(clip.id)) moves[clip.id] = clip;
                 foreach (string move in clip.moves) moves[move] = clip;
             }
-            _joints = SpritePose.Read(pose);
-            _lentJoints = SpritePose.Read(lentPose);
+            _joints = ReadPoseCached(pose);
+            _lentJoints = ReadPoseCached(lentPose);
             if (depths is { Length: > 0 })
             {
                 _depths = new Dictionary<string, Texture2D>();

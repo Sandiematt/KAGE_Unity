@@ -75,6 +75,10 @@ namespace Kage
 
         float ForwardExtent(PoseFK pose, HitPoint point, MoveDef attack, HitWindow window, int frame)
         {
+            // SpriteBridge uses this too. Never slide the sickle forward by the length of its other hand's chain.
+            if (moves is YamigamaMoves y && point is HitPoint.Blade or HitPoint.BladeN &&
+                y.Strike(point, window, frame, Weapon.reach, RootFrame.Of(Vector2.zero, 1f, 1f), null, out var grip, out var end))
+                return Mathf.Max(grip.x, end.x);
             switch (point)
             {
                 case HitPoint.Blade:

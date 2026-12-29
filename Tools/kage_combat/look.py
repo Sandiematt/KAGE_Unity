@@ -188,6 +188,7 @@ def paint_body(body, costume):
 
     Black everywhere, and the tabi boots get a charcoal sole and a toe split.
     """
+    own = getattr(costume,'BOOTS',{})      # a costume may paint the pair in colours of its own: shoe, collar, sole, and a strap over the instep
     data = body.data
     points = [body.matrix_world @ v.co * 1000 for v in data.vertices]
     bind = data.attributes.new('bind','FLOAT_VECTOR','POINT')
@@ -230,13 +231,16 @@ def paint_body(body, costume):
     color = mix(band(height, 6.6, 16.5), color, rgb((21,17,18)))
     # Tabi: matte black with a turned collar, a charcoal sole and one slit at the toe.
     boot = math_('LESS_THAN', height, 6.6)
-    color = mix(boot, color, rgb((28,25,26)))
-    color = mix(band(height,5.4,6.2), color, rgb((40,36,37)))
+    color = mix(boot, color, rgb(own.get('shoe',(28,25,26))))
+    color = mix(band(height,*((4.9,7) if own else (5.4,6.2))), color, rgb(own.get('collar',(40,36,37))))
     color = mix(band(height,4.9,5.4), color, rgb((4,3,3)))
-    color = mix(band(height,-1,1.35), color, rgb((35,31,32)))
+    color = mix(band(height,-1,1.35), color, rgb(own.get('sole',(35,31,32))))
     color = mix(band(height,1.35,1.85), color, rgb((4,3,3)))
     slit = math_('LESS_THAN', math_('ABSOLUTE', math_('SUBTRACT', back, math_('ADD', math_('MULTIPLY',height,.55), 1.2))), .26)
     color = mix(math_('MULTIPLY', slit, band(height,.0,3.6)), color, rgb((4,3,3)))
+    if 'strap' in own:
+        across = math_('ADD', back, math_('MULTIPLY',height,-1.1))
+        color = mix(math_('MULTIPLY', band(across,2.6,5.2), band(height,1.85,4.9)), color, rgb(own['strap']))
 
     paint = node('Emission')
     shade(tree,paint,color)

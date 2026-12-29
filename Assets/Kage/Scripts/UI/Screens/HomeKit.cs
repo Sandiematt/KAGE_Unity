@@ -19,6 +19,9 @@ namespace Kage
 
         // ---------------- backdrops ----------------
 
+        /// <summary>The blossoms by the red light of the home's sky.</summary>
+        static readonly Color Dusk = Ui.Hex("#ffdcd8");
+
         /// <summary>The screen behind an overlay: dimmed, with a faint crimson bloom in the middle so the card sits in light, not in a hole.</summary>
         public static void Dim(Transform root, float alpha = 0.74f)
         {
@@ -44,7 +47,9 @@ namespace Kage
             Ui.Ground2(root, Hills(1600, 560, 70, 3), 900, Ui.A(Ui.Mix(Ui.Acc, Ui.Sky1, 0.22f), 0.8f), Ui.A(Ui.Ground, 0.85f));
             Ui.Ground2(root, Hills(1600, 660, 50, 11), 900, Ui.Mix(Ui.Ground, Color.black, 0.55f));
             Ui.Ground2(root, Hills(1600, 760, 30, 23), 900, Ui.Mix(Ui.Ground, Color.black, 0.85f));
-            UiPetalView.Build(root, "Petals", 0, 0, 1600, 900, new PetalField(22, 1600f, 900f, PetalField.Direction.Fall), 14f, 10f, Ui.Hot, Ui.Hex("#d9302a"));
+            // the title's cherry branch goes on into the screens behind it: in from the top right, over the free sky beside the screen's name
+            SakuraSprites.Branch(SakuraSprites.Window(root), 1624, 132, 560, true, 8f, Dusk, 4);
+            SakuraSprites.Petals(root, "Petals", 1600, 900, 22, PetalField.Direction.Fall, 14f, 10f, Ui.Hot, Ui.Hex("#d9302a"), Dusk);
             SideShade(root, 760f, 0.82f);
         }
 
@@ -92,7 +97,9 @@ namespace Kage
                 Ui.Ground2(paint, Hills(w, h - foot * 0.62f, foot * 0.28f, 5), h, Ui.A(Ui.Mix(Ui.Acc, Ui.Sky1, 0.42f), 0.5f));
                 Ui.Ground2(paint, Hills(w, h - foot * 0.38f, foot * 0.2f, 9), h, Ui.Mix(Ui.Acc, Ui.Ground, 0.3f));
                 Ui.Ground2(paint, Hills(w, h - foot * 0.14f, foot * 0.12f, 17), h, Ui.Mix(Ui.Ground, Color.black, 0.62f));
-                if (petals) UiPetalView.Build(paint, "Petals", 0, 0, w, h, new PetalField(Mathf.Clamp(Mathf.RoundToInt(w / 80f), 5, 14), w, h, PetalField.Direction.Wind), 16f, 12f, Ui.Hot, Ui.Hex("#d9302a"));
+                // a branch across the moon, under the veil and the panel's text; a small panel has no room for one
+                if (moon && w >= 500f && h >= 180f) SakuraSprites.Branch(paint, w + 18f, my + 10f, Mathf.Min(230f, w * 0.37f), true, -3f, Ui.A(Dusk, 0.8f), 5);
+                if (petals) SakuraSprites.Petals(paint, "Petals", w, h, Mathf.Clamp(Mathf.RoundToInt(w / 80f), 5, 14), PetalField.Direction.Wind, 13f, 10f, Ui.Hot, Ui.Hex("#d9302a"), Dusk);
             }
             // the veil: the Continue card's left-to-right darkening, kept over most of the panel because a panel holds more text
             Ui.Grad(paint, 0, 0, w, h, Ui.PanelA(0.9f), Ui.PanelA(art ? 0.22f : 0.6f), true, Ui.PanelA(0.78f));

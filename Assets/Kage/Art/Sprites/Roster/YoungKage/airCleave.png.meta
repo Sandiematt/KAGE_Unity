@@ -1,0 +1,822 @@
+fileFormatVersion: 2
+guid: b750e9b0a730f994e8ec18a25abe5b30
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: airCleave_00
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1184
+        width: 260
+        height: 392
+      alignment: 9
+      pivot: {x: 0.46923077, y: 0.015306123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a375b0ac8f1665e41b6309922f3e7831
+      internalID: -1580843291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_01
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 3308
+        width: 236
+        height: 476
+      alignment: 9
+      pivot: {x: 0.61864406, y: 0.006302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 380d3b7760a05eb4ea7dd42540532152
+      internalID: -84503773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_02
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3280
+        width: 228
+        height: 504
+      alignment: 9
+      pivot: {x: 0.6622807, y: 0.007936508}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c258feccf76fe54bacbac5214effeb2
+      internalID: 945799522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_03
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3304
+        width: 264
+        height: 480
+      alignment: 9
+      pivot: {x: 0.5871212, y: 0.008333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3f451da3751069439d263bb805e8640
+      internalID: 103257675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_04
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 3300
+        width: 272
+        height: 484
+      alignment: 9
+      pivot: {x: 0.5808824, y: 0.010330578}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec3a4c92a104e9346b7e6bace9edcae9
+      internalID: 1496661468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_05
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2800
+        width: 244
+        height: 476
+      alignment: 9
+      pivot: {x: 0.65983605, y: 0.006302521}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d8e2b1230e4b74a93f115a2d481a2b
+      internalID: -559420392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_06
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 2824
+        width: 316
+        height: 452
+      alignment: 9
+      pivot: {x: 0.46518987, y: 0.0088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6782c88ca1ac03c4b84ebe8a103c707d
+      internalID: 583147026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_07
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 2872
+        width: 376
+        height: 404
+      alignment: 9
+      pivot: {x: 0.33510637, y: 0.014851485}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e11fbf25c66290b4ba0b453f1ee67a84
+      internalID: -111470892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_08
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1988
+        width: 348
+        height: 400
+      alignment: 9
+      pivot: {x: 0.33620688, y: 0.015}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 909fa0c8acaf23e4a8d22cae3beec89b
+      internalID: -399490346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_09
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 784
+        width: 324
+        height: 392
+      alignment: 9
+      pivot: {x: 0.3425926, y: 0.0076530613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9fe5eb84e7b9bd4dadd2c095d4ddd8f
+      internalID: -2106043393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_10
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 392
+        width: 296
+        height: 388
+      alignment: 9
+      pivot: {x: 0.3614865, y: 0.0077319588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e072f306adabda04e8c2a1fd63ab24bf
+      internalID: -30203268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_11
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 392
+        width: 272
+        height: 388
+      alignment: 9
+      pivot: {x: 0.38235295, y: 0.012886598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a21f18ea6d3edda49b7a0befc67bccfa
+      internalID: 814460373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 248
+        height: 384
+      alignment: 9
+      pivot: {x: 0.41129032, y: 0.0078125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9373f6329569ca04ba9d5ffb5c380ca7
+      internalID: -917606850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 4
+        width: 220
+        height: 384
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35440d7893a27d54399488ddc820af14
+      internalID: -136582035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_14
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 4
+        width: 204
+        height: 384
+      alignment: 9
+      pivot: {x: 0.49019608, y: 0.015625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad36da719ac22df4b86a22c9fb591ad2
+      internalID: 53363291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_15
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 4
+        width: 196
+        height: 384
+      alignment: 9
+      pivot: {x: 0.53061223, y: 0.010416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c92fe1d4a6b2dc94e8401d6452efbc0d
+      internalID: -1357497243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_16
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 392
+        width: 204
+        height: 388
+      alignment: 9
+      pivot: {x: 0.60784316, y: 0.0154639175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ffa85abfa7b7094287bcb5420dd127c
+      internalID: 1445841738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_17
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 392
+        width: 220
+        height: 388
+      alignment: 9
+      pivot: {x: 0.6, y: 0.010309278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3587f4def661bf4f8ddcebbceb9c428
+      internalID: -235970698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_18
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 784
+        width: 328
+        height: 392
+      alignment: 9
+      pivot: {x: 0.44207317, y: 0.0127551025}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12403f4581aee0844bcaba1a3baeb0ad
+      internalID: -1812835342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_19
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1180
+        width: 352
+        height: 396
+      alignment: 9
+      pivot: {x: 0.41761363, y: 0.015151516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 924acfe9c6ce6dd41818cf75d199d79e
+      internalID: -695403703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_20
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1988
+        width: 352
+        height: 400
+      alignment: 9
+      pivot: {x: 0.4034091, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ef006797755f054893d160473ecdd6f
+      internalID: -577068380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_21
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2392
+        width: 352
+        height: 404
+      alignment: 9
+      pivot: {x: 0.4005682, y: 0.012376238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba083d03785758f47a9ddbb2d1d16fb7
+      internalID: -1480908546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1580
+        width: 348
+        height: 400
+      alignment: 9
+      pivot: {x: 0.3994253, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68449d2705cd2a04d95dd4d060e544ad
+      internalID: -81889447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_23
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1580
+        width: 336
+        height: 400
+      alignment: 9
+      pivot: {x: 0.37797618, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c75f24547b59d148924a0607c40738d
+      internalID: 86253387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_24
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 2392
+        width: 324
+        height: 404
+      alignment: 9
+      pivot: {x: 0.37037036, y: 0.012376238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c510a7431d19243821d1c2970fe940
+      internalID: -322990808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_25
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 2392
+        width: 320
+        height: 404
+      alignment: 9
+      pivot: {x: 0.38125, y: 0.00990099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31b983a5f66f6814182c7f2a88c27f38
+      internalID: -1609297043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_26
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1984
+        width: 320
+        height: 404
+      alignment: 9
+      pivot: {x: 0.3875, y: 0.012376238}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 164154b291e5f8b4caa3810a45cfa014
+      internalID: 1082660092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_27
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 1580
+        width: 316
+        height: 400
+      alignment: 9
+      pivot: {x: 0.40189874, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92b36f3713809c945bef824271134c49
+      internalID: -112130054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_28
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1180
+        width: 316
+        height: 396
+      alignment: 9
+      pivot: {x: 0.40822786, y: 0.012626262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09fe9ff0a64b7e043874f63b0a193964
+      internalID: -1743311203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: airCleave_29
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 784
+        width: 312
+        height: 392
+      alignment: 9
+      pivot: {x: 0.4198718, y: 0.015306123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0cd2621ff2edb94292f5b7223ad2b4d
+      internalID: 977482420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31f663a2f9a561c41be7c98516f575fa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      airCleave_00: -1580843291
+      airCleave_01: -84503773
+      airCleave_02: 945799522
+      airCleave_03: 103257675
+      airCleave_04: 1496661468
+      airCleave_05: -559420392
+      airCleave_06: 583147026
+      airCleave_07: -111470892
+      airCleave_08: -399490346
+      airCleave_09: -2106043393
+      airCleave_10: -30203268
+      airCleave_11: 814460373
+      airCleave_12: -917606850
+      airCleave_13: -136582035
+      airCleave_14: 53363291
+      airCleave_15: -1357497243
+      airCleave_16: 1445841738
+      airCleave_17: -235970698
+      airCleave_18: -1812835342
+      airCleave_19: -695403703
+      airCleave_20: -577068380
+      airCleave_21: -1480908546
+      airCleave_22: -81889447
+      airCleave_23: 86253387
+      airCleave_24: -322990808
+      airCleave_25: -1609297043
+      airCleave_26: 1082660092
+      airCleave_27: -112130054
+      airCleave_28: -1743311203
+      airCleave_29: 977482420
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

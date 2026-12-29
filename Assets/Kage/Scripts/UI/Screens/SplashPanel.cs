@@ -254,6 +254,7 @@ namespace Kage
         // the load's bar, where the prompt goes: the share done, the share drawn (it eases up) and when the load was done
         const float BarW = 460f;
         RectTransform loadFill, loadTip;
+        Text loadLabel;
         float load = 1f, loadShown, loadedAt = -1f;
 
         struct Petal { public float x, y, vx, vy, r, a, va, ph; }
@@ -347,7 +348,7 @@ namespace Kage
                 n.pivot = new Vector2(0.5f, 0.5f);
                 var g = n.gameObject.AddComponent<ShapeGraphic>();
                 g.raycastTarget = false;
-                g.Set(Ui.Circle(12, 12, 12, 16), Ui.Hex("#d42a2a"), Ui.Hex("#d42a2a"), Ui.Hex("#d42a2a"), false);
+                g.Set(PetalShape, Ui.Hex("#d42a2a"), Ui.Hex("#d42a2a"), Ui.Hex("#d42a2a"), false);
                 n.gameObject.SetActive(false);
                 petalNodes.Add(n);
             }
@@ -424,7 +425,7 @@ namespace Kage
             var bar = Ui.Node(art, "Load", 887 - BarW / 2f, 832 - 30, BarW, 60);
             loadGroup = bar.gameObject.AddComponent<CanvasGroup>();
             loadGroup.alpha = 0f;
-            Ui.Label(bar, "LOADING", UiFont.Teko, 26, Ui.Hex("#efe4d2"), 0, 0, BarW, 30, TextAnchor.MiddleCenter, 9f);
+            loadLabel = Ui.Label(bar, "LOADING", UiFont.Teko, 26, Ui.Hex("#efe4d2"), 0, 0, BarW, 30, TextAnchor.MiddleCenter, 9f);
             const float y = 42f;
             Ui.Box(bar, 0, y, BarW, 2f, Ui.A(Ui.Bone, 0.18f), "Track");
             Ui.Diamond(bar, -9f, y + 1f, 8f, Ui.A(Ui.GoldDim, 0.9f), Ui.Gold, 1f);
@@ -454,6 +455,12 @@ namespace Kage
             if (!Loading) return;
             load = Mathf.Max(load, Mathf.Clamp01(share));
             if (!Loading) loadedAt = manualAt >= 0f ? manualAt : Elapsed();
+        }
+
+        /// <summary>Updates the short progress caption above the splash load bar while startup assets stream in.</summary>
+        public void SetLoadLabel(string text)
+        {
+            if (loadLabel != null && !string.IsNullOrEmpty(text)) loadLabel.text = text;
         }
 
         /// <summary>The time the prompt's pulse is at: its own on the timeline, or from the moment the load was done when that is later.</summary>
@@ -486,6 +493,13 @@ namespace Kage
             art.localScale = new Vector3(s, s, 1f);
             art.anchoredPosition = Vector2.zero;
         }
+
+        // A cherry petal, notched at its broad end, in the splash's one flat red (the owner, 2026-12-29: cherry blossoms in the menus). It was an oval.
+        static readonly Vector2[] PetalShape =
+        {
+            new Vector2(0f, 12f), new Vector2(5f, 6.6f), new Vector2(11f, 3f), new Vector2(17f, 2f), new Vector2(21.5f, 4.4f), new Vector2(24f, 8.6f), new Vector2(20.4f, 12f),
+            new Vector2(24f, 15.4f), new Vector2(21.5f, 19.6f), new Vector2(17f, 22f), new Vector2(11f, 21f), new Vector2(5f, 17.4f),
+        };
 
         void SpawnPetal(bool init)
         {

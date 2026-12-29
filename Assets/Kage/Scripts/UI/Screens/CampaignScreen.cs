@@ -163,6 +163,8 @@ namespace Kage
             Ui.Grad(p, 0, 0, 1600, 900, Ui.Sky1, Ui.Sky3, false, Ui.Sky2);
             Ui.Glow(p, 1320, 180, 420, Ui.A(Ui.Acc, 0.35f), 1.2f);
             Ui.Disc(p, 1320, 180, 130, Ui.A(Ui.Deep, 0.55f));
+            // a cherry branch across the red moon, behind the map and its card
+            SakuraSprites.Branch(SakuraSprites.Window(p), 1622, 372, 640, true, -4f, Ui.Hex("#ffd2cf"), 6);
             Ui.Ground2(p, BackdropGround, 900, Ui.Ground);
         }
 
@@ -185,7 +187,7 @@ namespace Kage
         static void SakuraBackdrop(Transform p)
         {
             SakuraArt.Backdrop(p);
-            UiPetalView.Build(p, "Petals", 0, 0, 1600, 900, new PetalField(30, 1600f, 900f, PetalField.Direction.Fall), 14f, 10f, PetalLight, PetalDeep);
+            SakuraSprites.Petals(p, "Petals", 1600, 900, 30, PetalField.Direction.Fall, 14f, 10f, PetalLight, PetalDeep, Color.white);
         }
 
         /// <summary>
@@ -213,7 +215,7 @@ namespace Kage
         /// <summary>A sparse layer of larger petals over everything, faint enough to read through and with no raycasts.</summary>
         static void SakuraFront(Transform p)
         {
-            var v = UiPetalView.Build(p, "PetalsFront", 0, 0, 1600, 900, new PetalField(9, 1600f, 900f, PetalField.Direction.Fall), 18f, 13f, PetalLight, PetalDeep);
+            var v = SakuraSprites.Petals(p, "PetalsFront", 1600, 900, 9, PetalField.Direction.Fall, 18f, 13f, PetalLight, PetalDeep, Color.white);
             var g = v.gameObject.AddComponent<CanvasGroup>();
             g.alpha = 0.7f;
             g.blocksRaycasts = false;

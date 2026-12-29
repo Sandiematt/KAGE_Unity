@@ -61,14 +61,38 @@ namespace Kage
             && StageId == stageId && Player.WeaponId != save.equipped.weapon
             && LoadoutKey == KageCharacter.LoadoutKey(save, Player.WeaponId);
 
-        internal void SwapWeapon(SaveData save)
+        /// <summary>The weapon set id waiting for its Idle sheet to arrive during a non-blocking Loadout swap; null when current.</summary>
+        internal string PendingWeaponSetId { get; private set; }
+
+        internal void SwapWeapon(SaveData save, bool deferVisual = false)
         {
             var equipped = KageCharacter.Def(save);
+            string wantSet = SpriteRoster.KageSet(equipped.weaponId);
+            var bank = Fight?.StageSprites;
+            if (deferVisual && bank != null && wantSet != null && Player.Sprites != null)
+            {
+                bank.DeferVisual(wantSet, Player.Sprites.Set.Whole);
+                PendingWeaponSetId = wantSet;
+            }
+            else
+            {
+                bank?.DeferVisual(null, null);
+                PendingWeaponSetId = null;
+            }
             Player.Character.family = equipped.family;
             Player.Character.weaponId = equipped.weaponId;
             Player.Character.weaponLevel = equipped.weaponLevel;
             Player.EquipWeapon(equipped.weaponId, equipped.weaponLevel);
             LoadoutKey = KageCharacter.LoadoutKey(save);
+        }
+
+        /// <summary>Completes a deferred Loadout weapon visual swap once the new weapon's Idle sheet is resident.</summary>
+        internal void FinishPendingWeaponSprites()
+        {
+            if (PendingWeaponSetId == null) return;
+            Fight?.StageSprites?.DeferVisual(null, null);
+            PendingWeaponSetId = null;
+            if (Player != null) Player.RefreshSprites();
         }
 
         /// <summary>Time since the current phase began, in unscaled seconds (the title card reads it).</summary>
@@ -239,6 +263,7 @@ namespace Kage
                 Match.FightBegan += OnMatchFightBegan;
                 Match.RoundEnded += OnRoundEnded;
                 Match.MatchEnded += _ => OnMatchEnded();
+                Match.HandsBegan += () => Hud.Announce("HANDS ONLY", KMath.Hex("#f2cf85"), 1.1f);     // the second half of the brothers' spar
                 Hud.SetFormat(format);
                 if (foeDef.bossId != null) Hud.BindBoss(Foe, BossCatalog.Get(foeDef.bossId), Fight.Events);
                 PlaceFighters();

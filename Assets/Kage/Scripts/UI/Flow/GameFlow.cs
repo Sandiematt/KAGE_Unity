@@ -68,7 +68,12 @@ namespace Kage
         Vector2 lastMouse;
         bool loading, syncAfterLoad;
         NavItem submittedButton;
-        readonly StageSprites sprites = new();
+        readonly StageSprites sprites = new(budgetBytes: StageSprites.DefaultBudgetBytes);
+        bool startupSpritesDone;
+        double weaponSwapStart;
+
+        /// <summary>The session's budgeted sprite cache, shared by stages, the Armory and live portraits.</summary>
+        internal StageSprites Sprites => sprites;
 
         /// <summary>A world is being built under the held ink stroke: the screens and input wait for it.</summary>
         public bool Loading { get { return loading; } }
@@ -116,8 +121,10 @@ namespace Kage
             KageAudio.Menu.AmbienceOn = false;
             music = MenuMusic.Create(transform);
             music.Held = splash != null;
+            TransitionTiming.Enabled = Controller.Save.devMode;
             Sync();
             if (splash != null) { splash.BeginLoad(); StartCoroutine(Preload()); }
+            else startupSpritesDone = true;
         }
 
         void BuildCanvas()
@@ -195,12 +202,26 @@ namespace Kage
         {
             // a build under way syncs again once it is done, from the controller as it is then
             if (loading) { syncAfterLoad = true; return; }
+            TransitionTiming.Enabled = Controller.Save.devMode;
             if (shown == FlowScreen.Loadout && Controller.Screen == FlowScreen.Loadout && World != null
                 && World.CanSwapWeapon(Controller.StageId, Controller.Save))
             {
-                sprites.Prepare(Controller.StageId, Controller.Save);       // the new weapon has drawings of its own
-                World.SwapWeapon(Controller.Save);
-                sprites.ReleaseUnused();
+                double swapT0 = TransitionTiming.Now;
+                string wantSet = SpriteRoster.KageSet(Controller.Save.equipped.weapon);
+                if (!coverBuilds || string.IsNullOrEmpty(wantSet) || sprites.StepIdle(wantSet, 0.008))
+                {
+                    if (!coverBuilds) sprites.Prepare(Controller.StageId, Controller.Save);
+                    World.SwapWeapon(Controller.Save, deferVisual: false);
+                    sprites.ReleaseUnused();
+                    TransitionTiming.Log("Loadout weapon swap (resident)", swapT0, $"{Controller.Save.equipped.weapon}, {sprites.ResidentBytes / (1024 * 1024)} MiB");
+                }
+                else
+                {
+                    // Keep the previous weapon drawn without blocking the main thread; swap the sprite once Idle arrives.
+                    weaponSwapStart = swapT0;
+                    sprites.RequestAsync(wantSet, priority: true);
+                    World.SwapWeapon(Controller.Save, deferVisual: true);
+                }
             }
             if (coverBuilds && Application.isPlaying && wipe != null && (splash == null || !splash.Active) && shown.HasValue
                 && FlowLoads.NeedsWorldWork(Controller.Screen, Worlds()))
@@ -231,67 +252,177 @@ namespace Kage
             return World != null && World.StageId == c.StageId && World.phase == StageWorld.Phase.Tableau && World.LoadoutKey == KageCharacter.LoadoutKey(c.Save);
         }
 
+        // Small remaining stage reads (<= 250 MiB) overlap directly inside the 225 ms ink slide-in instead of waiting behind a spinner first.
+        const long OverlapReadThresholdBytes = 250L * 1024L * 1024L;
+
         /// <summary>
-        /// A screen change with a world to build: when sprite sets still need reading from disk, a loading circle spins in the
-        /// clicked button while they prefetch so the click responds at once; then the ink stroke slides over the old screen,
-        /// the world and new screen are built under it, and it slides off.
+        /// A screen change with a world to build: when large sprite sets still need reading from disk, a loading circle spins in the
+        /// clicked button while they stream at high priority; small or already-resident transitions go straight into the ink wipe,
+        /// overlapping any tail reads with the slide-in so the transition finishes as soon as the new screen is ready.
         /// </summary>
         System.Collections.IEnumerator BuildUnderStroke(NavItem trigger)
         {
             loading = true;
             syncAfterLoad = false;
+            double totalStart = TransitionTiming.Now;
+            double readMs = 0.0, buildMs = 0.0;
+            FlowScreen targetScreen = Controller.Screen;
+            string targetStage = Controller.StageId;
             ButtonSpinner spinner = null;
-            bool needsReads = Controller.StageId != null && sprites.NeedsPrefetch(Controller.StageId, Controller.Save);
+            bool stageScreen = targetScreen == FlowScreen.Loadout || targetScreen == FlowScreen.Stage || targetScreen == FlowScreen.Results;
+            bool needsReads = stageScreen && targetStage != null && sprites.NeedsPrefetch(targetStage, Controller.Save);
+            var prevPriority = Application.backgroundLoadingPriority;
             try
             {
+                System.Collections.IEnumerator reads = null;
+                bool moreReads = false;
                 if (needsReads)
                 {
-                    spinner = ButtonSpinner.Attach(trigger);
-                    // Yield one frame first so the loading circle renders in the button immediately with zero click freeze.
-                    yield return null;
-                    // from the map: the last stage's world is gone, and its sheets were only kept in case it was chosen again
-                    if (World == null && Controller.StageId != null) sprites.ReleaseOthers(Controller.StageId, Controller.Save);
-                    var reads = sprites.Prefetch(Controller.StageId, Controller.Save);
-                    while (reads.MoveNext()) yield return null;
+                    Application.backgroundLoadingPriority = ThreadPriority.High;
+                    double readStart = TransitionTiming.Now;
+                    long remaining = sprites.EstimateRemainingBytes(targetStage, Controller.Save);
+                    bool showSpinner = remaining > OverlapReadThresholdBytes;
+                    if (showSpinner)
+                    {
+                        spinner = ButtonSpinner.Attach(trigger);
+                        // Yield one frame first so the loading circle renders in the button immediately with zero click freeze.
+                        yield return null;
+                    }
+                    if (World == null) sprites.ReleaseOthers(targetStage, Controller.Save);
+                    reads = sprites.Prefetch(targetStage, Controller.Save);
+                    moreReads = true;
+                    if (showSpinner)
+                    {
+                        while (moreReads && sprites.EstimateRemainingBytes(targetStage, Controller.Save) > OverlapReadThresholdBytes)
+                        {
+                            moreReads = reads.MoveNext();
+                            if (moreReads) yield return null;
+                        }
+                    }
+                    readMs = (TransitionTiming.Now - readStart) * 1000.0;
                 }
                 if (wipe.Running) wipe.Finish(true);
                 KageAudio.PlayUi("ui_ink_wipe");
                 wipe.BeginHold();
-                while (!wipe.Covered) yield return null;
-                yield return null;                      // one frame of the covered screen before the long one
-                if (!needsReads && World == null && Controller.StageId != null)
-                    sprites.ReleaseOthers(Controller.StageId, Controller.Save);
+                if (moreReads && reads != null)
+                {
+                    double tailStart = TransitionTiming.Now;
+                    while (!wipe.Covered || moreReads)
+                    {
+                        if (moreReads) moreReads = reads.MoveNext();
+                        yield return null;
+                    }
+                    readMs += (TransitionTiming.Now - tailStart) * 1000.0;
+                }
+                else
+                {
+                    while (!wipe.Covered) yield return null;
+                }
+                if (spinner != null) { spinner.Detach(); spinner = null; }
+                if (!needsReads && World == null && stageScreen && targetStage != null)
+                    sprites.ReleaseOthers(targetStage, Controller.Save);
+                double buildStart = TransitionTiming.Now;
                 try { SyncNow(false); }
                 catch (System.Exception e) { Debug.LogException(e); }
-                yield return null;                      // the new screen's first frame draws under the stroke
+                buildMs = (TransitionTiming.Now - buildStart) * 1000.0;
+                // Only yield one settle frame when the build spiked past a 60 fps frame; fast warm builds release immediately.
+                if (buildMs > 16.0) yield return null;
             }
             finally
             {
+                Application.backgroundLoadingPriority = prevPriority;
                 if (spinner != null) spinner.Detach();
                 // A failed read or build must not leave input off under the stroke.
                 if (wipe != null) wipe.Release();
                 loading = false;
+                TransitionTiming.Log($"Transition -> {targetScreen}{(targetStage != null ? " (" + targetStage + ")" : "")}",
+                    totalStart, $"read={readMs:0.0} ms, build={buildMs:0.0} ms, resident={sprites.ResidentBytes / (1024 * 1024)} MiB");
             }
             if (syncAfterLoad) { syncAfterLoad = false; Sync(); }
         }
 
         /// <summary>
-        /// The game's one load (<see cref="GamePreload"/>), behind the splash: it starts once the name is written, so the opening plays
-        /// smoothly, and the splash opens the title only when it is done. A frame is drawn between the pieces: the bar moves, and what
-        /// was built is on the graphics card before it is put away.
+        /// The game's startup load (<see cref="GamePreload"/>), overlapped with the opening splash: Kage's essential sprite sets
+        /// (equipped weapon, plain katana and bare set) start streaming asynchronously after the first two frames while the title
+        /// slashes play smoothly; once the name is written, shaders, UI, audio, gear and remaining sprite sheets finish with live
+        /// progress on the splash bar, leaving Kage's sets resident in the session cache.
         /// </summary>
         System.Collections.IEnumerator Preload()
         {
-            while (!splash.Written) yield return null;
-            var screens = new FlowPanel[] { panels[FlowScreen.Campaign], panels[FlowScreen.Settings], controls, records, trophies, profile };
-            var load = GamePreload.Run(GamePreload.Plan(transform, Controller.Save, screens));
-            while (load.MoveNext())
+            double startT = TransitionTiming.Now;
+            // Let the first two splash frames render cleanly with zero hitch.
+            yield return null;
+            yield return null;
+
+            var startupSets = GamePreload.StartupSets(Controller.Save);
+            sprites.SetTargets(startupSets, startupSets);
+            var prevPriority = Application.backgroundLoadingPriority;
+            try
             {
-                splash.SetLoad(Mathf.Min(load.Current, 0.99f));
-                yield return null;
+                // Phase 1: stream Kage's essential sprite sets asynchronously DURING the 3.2 s K-A-G-E animation.
+                Application.backgroundLoadingPriority = ThreadPriority.BelowNormal;
+                for (int i = 0; i < startupSets.Count; i++) sprites.RequestAsync(startupSets[i], priority: true);
+                while (!splash.Written)
+                {
+                    for (int i = 0; i < startupSets.Count; i++)
+                        if (!sprites.HasAllReady(startupSets[i]))
+                        {
+                            sprites.StepAll(startupSets[i], 0.002);
+                            break;
+                        }
+                    yield return null;
+                }
+
+                // Phase 2: name is written (or skipped). Ensure kage_bare Idle is async-ready before GamePreload's armory step.
+                Application.backgroundLoadingPriority = ThreadPriority.High;
+                splash.SetLoadLabel("LOADING");
+                const float PreloadWeight = 0.65f, SpriteWeight = 0.35f;
+                while (!sprites.StepIdle(SpriteRoster.KageBare, 0.012))
+                {
+                    splash.SetLoad(Mathf.Min(sprites.PreloadProgress(startupSets) * SpriteWeight, 0.99f));
+                    yield return null;
+                }
+                var screens = new FlowPanel[] { panels[FlowScreen.Campaign], panels[FlowScreen.Settings], controls, records, trophies, profile };
+                var load = GamePreload.Run(GamePreload.Plan(transform, Controller.Save, screens, sprites));
+                while (load.MoveNext())
+                {
+                    float spriteShare = sprites.PreloadProgress(startupSets);
+                    splash.SetLoad(Mathf.Min(load.Current * PreloadWeight + spriteShare * SpriteWeight, 0.99f));
+                    yield return null;
+                }
+
+                // Finish any remaining startup sprite sheets (usually already done during the 3.2 s animation).
+                bool allDone = true;
+                for (int i = 0; i < startupSets.Count; i++)
+                    if (!sprites.HasAllReady(startupSets[i])) { allDone = false; break; }
+                if (!allDone)
+                {
+                    splash.SetLoadLabel("LOADING SPRITES");
+                    while (true)
+                    {
+                        bool pending = false;
+                        for (int i = 0; i < startupSets.Count; i++)
+                        {
+                            if (sprites.HasAllReady(startupSets[i])) continue;
+                            pending = true;
+                            sprites.StepAll(startupSets[i], 0.012);
+                            break;
+                        }
+                        splash.SetLoad(Mathf.Min(PreloadWeight + sprites.PreloadProgress(startupSets) * SpriteWeight, 0.99f));
+                        if (!pending) break;
+                        yield return null;
+                    }
+                }
+            }
+            finally
+            {
+                Application.backgroundLoadingPriority = prevPriority;
             }
             System.GC.Collect();                        // what the load threw away, here rather than in a fight
+            startupSpritesDone = true;
+            RefreshPreloadTargets();
             splash.SetLoad(1f);
+            TransitionTiming.Log("Startup preload", startT, $"resident={sprites.ResidentBytes / (1024 * 1024)} MiB, sets={sprites.CachedSetCount}");
         }
 
         void SyncNow(bool wipeIn)
@@ -328,6 +459,7 @@ namespace Kage
             if (World != null && scr == FlowScreen.Stage) World.Paused = c.Paused;
             if (music != null) music.Want(MenuMusic.LevelOn(scr) * Loudness(c.Save.settings.MusicLevel()));
             ApplySettings();
+            if (startupSpritesDone) RefreshPreloadTargets();
         }
 
         /// <summary>Hands the player's settings to what they change: the effects' and voices' loudness, the camera's shake and the screen flashes.</summary>
@@ -404,8 +536,8 @@ namespace Kage
                 case FlowScreen.Campaign:
                 case FlowScreen.Settings:
                     DestroyWorld();
-                    // Keep the last stage on the map until a choice tells us which sheets can be reused.
-                    if (scr != FlowScreen.Campaign) sprites.Prepare(null);
+                    // Keep sets warm in the LRU cache; only unpin stage sets so future screens can reclaim space if needed.
+                    sprites.UnpinStage();
                     break;
                 case FlowScreen.Loadout:
                     if (WorldFitsTableau()) break;
@@ -421,9 +553,10 @@ namespace Kage
                     if (World == null && c.StageId != null) BuildStageWorld();
                     break;
                 case FlowScreen.Armory:
-                    // the Armory has its own camera and fighters
+                    // the Armory has its own camera and fighters, sharing the session sprite cache
                     DestroyWorld();
-                    if (ArmoryWorld == null) ArmoryWorld = ArmoryWorld.Create(transform);
+                    sprites.UnpinStage();
+                    if (ArmoryWorld == null) ArmoryWorld = ArmoryWorld.Create(transform, sprites);
                     break;
             }
         }
@@ -440,6 +573,11 @@ namespace Kage
             var c = Controller;
             if (World != null && World.StageId == c.StageId && World.phase == StageWorld.Phase.Tableau && World.LoadoutKey == KageCharacter.LoadoutKey(c.Save))
             {
+                if (World.PendingWeaponSetId != null || sprites.NeedsPrefetch(c.StageId, c.Save))
+                {
+                    sprites.Prepare(c.StageId, c.Save);
+                    World.FinishPendingWeaponSprites();
+                }
                 BeginWorld();
                 return;
             }
@@ -470,6 +608,7 @@ namespace Kage
 
         void DestroyWorld()
         {
+            sprites.DeferVisual(null, null);
             if (World == null) return;
             World.Finished -= OnWorldFinished;
             World.SceneSeen -= OnSceneSeen;
@@ -491,9 +630,129 @@ namespace Kage
             if (wipe != null) wipe.Finish(false);
             DestroyArmoryWorld();
             DestroyWorld();
-            sprites.Prepare(null);
+            sprites.Clear();
             GameFeel.paused = false;
             Time.timeScale = 1f;
+        }
+
+        // ---------------- predictive background preloading ----------------
+
+        static string StageAfter(string stageId)
+        {
+            if (string.IsNullOrEmpty(stageId)) return null;
+            var stages = GameRules.Stages;
+            for (int i = 0; i + 1 < stages.Length; i++)
+                if (stages[i].Id == stageId && !stages[i + 1].ComingSoon) return stages[i + 1].Id;
+            return null;
+        }
+
+        static void AddNeighbourWeapons(List<string> queue, SaveData save, string anchorWeapon, bool ownedOnly)
+        {
+            var items = ArmoryView.Items(ArmoryTab.Weapons, save);
+            if (items == null || items.Length == 0) return;
+            int at = System.Array.IndexOf(items, anchorWeapon);
+            if (at < 0) at = 0;
+            void AddWeapon(string wId)
+            {
+                if (ownedOnly && !save.owned.weapons.ContainsKey(wId)) return;
+                string set = SpriteRoster.KageSet(wId);
+                if (!string.IsNullOrEmpty(set) && !queue.Contains(set)) queue.Add(set);
+            }
+            AddWeapon(items[at]);
+            for (int step = 1; step < items.Length; step++)
+            {
+                if (at + step < items.Length) AddWeapon(items[at + step]);
+                if (at - step >= 0) AddWeapon(items[at - step]);
+            }
+        }
+
+        static void AddStageSets(List<string> queue, string stageId)
+        {
+            foreach (string id in StageSprites.FoeSetsOf(stageId))
+                if (!queue.Contains(id)) queue.Add(id);
+        }
+
+        /// <summary>
+        /// Re-prioritises the session sprite cache's background preload queue for whichever screen, stage or weapon
+        /// the player is looking at now. Higher-priority targets come first and anything already queued outside the new
+        /// plan is dropped immediately.
+        /// </summary>
+        void RefreshPreloadTargets()
+        {
+            var c = Controller;
+            if (c == null || c.Save == null) return;
+            var save = c.Save;
+            var pinned = new HashSet<string>();
+            var queue = new List<string>();
+            void Add(string id) { if (!string.IsNullOrEmpty(id) && !queue.Contains(id)) queue.Add(id); }
+
+            string equippedSet = SpriteRoster.KageSet(save.equipped.weapon) ?? KageCharacter.Id;
+
+            switch (c.Screen)
+            {
+                case FlowScreen.Title:
+                case FlowScreen.Settings:
+                    foreach (string id in GamePreload.StartupSets(save)) { pinned.Add(id); Add(id); }
+                    string frontier = GameRules.NextStage(save);
+                    AddStageSets(queue, frontier);
+                    AddStageSets(queue, StageAfter(frontier));
+                    AddNeighbourWeapons(queue, save, save.equipped.weapon, ownedOnly: false);
+                    break;
+
+                case FlowScreen.Campaign:
+                    pinned.Add(equippedSet);
+                    pinned.Add(SpriteRoster.KageBare);
+                    Add(equippedSet);
+                    Add(SpriteRoster.KageBare);
+                    AddStageSets(queue, c.SelectedStage);
+                    AddStageSets(queue, StageAfter(c.SelectedStage));
+                    Add(KageCharacter.Id);
+                    string mapFrontier = GameRules.NextStage(save);
+                    if (mapFrontier != c.SelectedStage) AddStageSets(queue, mapFrontier);
+                    break;
+
+                case FlowScreen.Loadout:
+                    foreach (string id in sprites.Needed(c.StageId, save)) { pinned.Add(id); Add(id); }
+                    AddNeighbourWeapons(queue, save, save.equipped.weapon, ownedOnly: true);
+                    Add(SpriteRoster.KageBare);
+                    Add(KageCharacter.Id);
+                    break;
+
+                case FlowScreen.Stage:
+                    foreach (string id in sprites.Needed(c.StageId, save)) pinned.Add(id);
+                    // No speculative background reads while fighting.
+                    break;
+
+                case FlowScreen.Results:
+                    foreach (string id in sprites.Needed(c.StageId, save)) { pinned.Add(id); Add(id); }
+                    string nextStage = c.LastOutcome?.Next ?? StageAfter(c.StageId);
+                    AddStageSets(queue, nextStage);
+                    Add(SpriteRoster.KageBare);
+                    AddNeighbourWeapons(queue, save, save.equipped.weapon, ownedOnly: true);
+                    break;
+
+                case FlowScreen.Armory:
+                    pinned.Add(SpriteRoster.KageBare);
+                    if (c.Armory != null && c.Armory.Tab == ArmoryTab.Weapons)
+                    {
+                        string selectedSet = SpriteRoster.KageSet(c.Armory.SelectedId) ?? SpriteRoster.KageBare;
+                        pinned.Add(selectedSet);
+                        Add(selectedSet);
+                        Add(SpriteRoster.KageBare);
+                        Add(KageCharacter.Id);
+                        AddNeighbourWeapons(queue, save, c.Armory.SelectedId, ownedOnly: false);
+                    }
+                    else
+                    {
+                        pinned.Add(equippedSet);
+                        Add(SpriteRoster.KageBare);
+                        Add(equippedSet);
+                        Add(KageCharacter.Id);
+                        AddNeighbourWeapons(queue, save, save.equipped.weapon, ownedOnly: false);
+                    }
+                    break;
+            }
+            sprites.SetTargets(queue, pinned);
         }
 
         // ---------------- input ----------------
@@ -522,8 +781,22 @@ namespace Kage
         void Update()
         {
             if (!loading) sprites.ReleaseUnused();     // a pending read may be taking the set back
+            // Complete a non-blocking Loadout weapon swap the frame its Idle sheet is ready.
+            if (!loading && World != null && World.PendingWeaponSetId != null)
+            {
+                if (sprites.StepIdle(World.PendingWeaponSetId, 0.010))
+                {
+                    World.FinishPendingWeaponSprites();
+                    TransitionTiming.Log("Loadout weapon swap (async Idle)", weaponSwapStart,
+                        $"{Controller.Save.equipped.weapon}, {sprites.ResidentBytes / (1024 * 1024)} MiB");
+                }
+            }
             // the splash has only its slash sounds: the menu theme waits until it is dismissed
             if (music != null) music.Held = splash != null && splash.Active;
+            // Speculative background preloading on menus (and on the finished splash card waiting for a press),
+            // paused during active combat and foreground transitions.
+            if (startupSpritesDone && coverBuilds && !loading && !InFight)
+                sprites.TickBackground(0.004);
             // the splash takes the first press once the game is loaded (any key, click or button); the menu hears nothing until it is open
             if (splash != null && splash.Active) return;
             // under the held stroke the screens wait for the build; a press made then is dropped, not queued

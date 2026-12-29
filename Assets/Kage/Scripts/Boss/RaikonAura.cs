@@ -59,11 +59,12 @@ namespace Kage
 
         GameObject _root;
         Outline _line, _glowRing;
+        RaikonCloth _cloth;
         readonly List<MeshRenderer> _src = new(), _seen = new();
         readonly List<Transform> _srcT = new();
         readonly List<FlowField> _srcFlow = new();
         readonly List<bool> _srcUsesSil = new();
-        float _groundY;
+        float _groundY, _lick;
         readonly List<MeshFilter> _srcMf = new();
         readonly List<MeshRenderer>[] _dst = { new(), new(), new() };
         readonly List<Transform>[] _dstT = { new(), new(), new() };
@@ -195,7 +196,7 @@ namespace Kage
             {
                 foreach (var r in _dst[l]) if (r != null) r.sortingOrder = baseOrder + LayerOrder[l];
             }
-            if (_line != null) (_line.renderer.sortingOrder, _glowRing.renderer.sortingOrder) = (baseOrder + RimOrder, baseOrder + GlowOrder);
+            if (_line != null) (_line.Order, _glowRing.Order) = (baseOrder + RimOrder, baseOrder + GlowOrder);
             _tRim.renderer.sortingOrder = baseOrder + TongueRimOrder;
             _tBody.renderer.sortingOrder = baseOrder + TongueOrder;
             _tCore.renderer.sortingOrder = baseOrder + TongueCoreOrder;
@@ -244,7 +245,9 @@ namespace Kage
             if (_f.Grounded || !_hasLast) _groundY = pos.y;
             Vector2 vel = _hasLast && dt > 0f ? (pos - _lastPos) / dt : Vector2.zero;
             _lastPos = pos; _hasLast = true;
-            float lean = Mathf.Clamp(-_f.facing * (0.06f + 0.05f * _level) - vel.x * 0.035f, -0.45f, 0.45f);
+            // the flames lean the way the stage's wind blows and lie over in a gust; his own run lays them back
+            float gust = StageWind.Force(pos.x);
+            float lean = Mathf.Clamp((0.06f + 0.05f * _level) * (0.4f + 1.9f * gust) - vel.x * 0.035f, -0.5f, 0.5f);
 
             if (body != null) Edge(body, look, flick, sway: Mathf.PerlinNoise(_t * 1.7f, 4.2f) - 0.5f);
             // the silhouette of his part meshes: rim, glow, halo
@@ -310,7 +313,7 @@ namespace Kage
                 {
                     _emberAcc -= 1f;
                     Vector2 at = OnOutline(c, out _) + Random.insideUnitCircle * 0.06f;
-                    v.Embers(at, new Vector2(lean * 2.2f + Random.Range(-0.25f, 0.25f), Random.Range(0.6f, 1.4f)), Random.value < 0.2f ? Vfx.HotWhite : Vfx.AuraRed,
+                    v.Embers(at, StageWind.At(at) * 0.45f + new Vector2(Random.Range(-0.25f, 0.25f), Random.Range(0.6f, 1.4f)), Random.value < 0.2f ? Vfx.HotWhite : Vfx.AuraRed,
                         Random.Range(0.03f, 0.05f), Random.Range(0.5f, 0.9f));
                 }
                 if (look.arcEvery > 0f && (_arcT -= dt) <= 0f)
@@ -322,38 +325,44 @@ namespace Kage
                         v.Bolt(a, b, 0.014f, Random.Range(0.08f, 0.13f), new Color(0.75f, 0.03f, 0.08f, 1f), 6, dd * 0.22f, 0, false, Vfx.Order + 46, 0.85f, 0f);
                 }
             }
+            _lick += dt * (5f + 7f * gust);
             DrawTongues(dt, lean);
             _floor.Begin();
             float lift = Mathf.Clamp01(1f - (pos.y - _groundY) / 2.5f);           // dimmer the higher he leaps
             Vfx.SoftBlob(_floor, new Vector2(RaikonAnchors.Floor(_f).x, _groundY + 0.01f), 0.95f + 0.1f * _level, 0.13f,
-                Vfx.AuraRed.WithA(look.floorA * (1f + 0.15f * Mathf.Sin(_t * 5f)) * boost * lift), 0.1f, 20);
+                Vfx.AuraRed.WithA(look.floorA * (0.82f + 0.36f * Wind.Noise(61, _t * 1.9f)) * boost * lift), 0.1f, 20);
             _floor.End();
         }
 
         /// <summary>The line and the glow round his drawing. The unblockable tell's flare is the line white-hot and the glow a hard crimson band outside it.</summary>
         void Edge(SpriteRenderer body, in Look look, float flick, float sway)
         {
+            if (_cloth == null) _cloth = GetComponent<RaikonCloth>();
             float hot = Mathf.Clamp01(_flare * 1.6f), wide = 1f + 0.6f * _surge;
             Color line = Color.Lerp(Color.Lerp(Vfx.BloodBlack, Vfx.Crimson, look.lineLit * Mathf.Lerp(1f, flick, 0.5f)), Color.white, hot);
-            _line.Draw(body, Mathf.Lerp(look.line * wide, 0.034f, hot), line, _alive, 1f + hot, _groundY - 0.012f);
+            _line.Draw(body, Mathf.Lerp(look.line * wide, 0.034f, hot), line, _alive, 1f + hot, _groundY - 0.012f, _cloth);
             float glow = Mathf.Lerp(look.glow * wide * (1f + 0.25f * sway), 0.078f, hot);
-            _glowRing.Draw(body, glow, Vfx.Crimson, Mathf.Lerp(look.glowAdd * (1f + _surge), 0.5f, hot) * _alive, 1.4f, _groundY - 0.012f);
+            _glowRing.Draw(body, glow, Vfx.Crimson, Mathf.Lerp(look.glowAdd * (1f + _surge), 0.5f, hot) * _alive, 1.4f, _groundY - 0.012f, _cloth);
         }
 
         /// <summary>
         /// His drawing's silhouette in one flat colour, as one mesh of copies of its cell shifted a fixed distance in twelve directions, so what shows round him has that width everywhere. One
-        /// draw call. A copy is cut off at the deck, so nothing lies under his boots.
+        /// draw call. A copy is cut off at the deck, so nothing lies under his boots. While the wind bends his picture (<see cref="RaikonCloth"/>) the copies are grids that bend with it.
         /// </summary>
         sealed class Outline
         {
             const int Copies = 12;
             static readonly Vector2[] Ways = Ring();
-            public readonly MeshRenderer renderer;
+            readonly MeshRenderer renderer;
             readonly Mesh _mesh;
             readonly Material _mat;
             readonly Vector3[] _at = new Vector3[Copies * 4];
             readonly Vector2[] _uv = new Vector2[Copies * 4];
             MaterialPropertyBlock _block;
+            MeshRenderer _bent;             // the same copies with the wind in them; null without the shader
+            Material _bentMat;
+            static Mesh _grid;
+            static readonly int OutlineId = Shader.PropertyToID("_Outline"), WidthId = Shader.PropertyToID("_Width"), DeckId = Shader.PropertyToID("_Deck");
             Sprite _sprite;
             Vector2 _min, _max, _uvMin, _uvMax;
 
@@ -383,13 +392,55 @@ namespace Kage
                 _mesh.SetColors(tints);
                 _mesh.SetTriangles(faces, 0, false);
                 renderer = MeshKit.MakeRenderer(name, parent, _mesh, _mat, 0);
+                _bentMat = RaikonCloth.Make(name + "InWind", additive ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                if (_bentMat == null) return;
+                _bentMat.SetFloat(MeshKit.PropFlash, 1f);
+                _bentMat.SetFloat(OutlineId, 1f);
+                if (_grid == null) _grid = Grid();
+                _bent = MeshKit.MakeRenderer(name + "InWind", parent, _grid, _bentMat, 0);
+                _bent.enabled = false;
             }
 
-            public void Draw(SpriteRenderer body, float width, Color colour, float alpha, float gain, float deck)
+            public int Order { get => renderer.sortingOrder; set { renderer.sortingOrder = value; if (_bent != null) _bent.sortingOrder = value; } }
+
+            /// <summary>Twelve grids over the cell and a margin round it, each with the way it is shifted. The shader puts them in the world, so the mesh never changes.</summary>
+            static Mesh Grid()
+            {
+                const int Across = 18, Up = 24;
+                const float Margin = 0.14f;
+                int each = (Across + 1) * (Up + 1);
+                var at = new Vector3[each * Copies];
+                var way = new Vector2[each * Copies];
+                var tints = new Color[each * Copies];
+                var faces = new int[Across * Up * 6 * Copies];
+                for (int c = 0, t = 0; c < Copies; c++)
+                    for (int y = 0; y <= Up; y++)
+                        for (int x = 0; x <= Across; x++)
+                        {
+                            int v = c * each + y * (Across + 1) + x;
+                            at[v] = new Vector3(Mathf.Lerp(-Margin, 1f + Margin, x / (float)Across), Mathf.Lerp(-Margin, 1f + Margin, y / (float)Up));
+                            (way[v], tints[v]) = (Ways[c], Color.white);
+                            if (x == Across || y == Up) continue;
+                            (faces[t], faces[t + 1], faces[t + 2], faces[t + 3], faces[t + 4], faces[t + 5]) = (v, v + Across + 1, v + Across + 2, v, v + Across + 2, v + 1);
+                            t += 6;
+                        }
+                var m = new Mesh { name = "Aura copies in the wind" };
+                m.SetVertices(at);
+                m.SetUVs(0, new Vector2[at.Length]);
+                m.SetUVs(1, way);
+                m.SetColors(tints);
+                m.SetTriangles(faces, 0, false);
+                m.bounds = new Bounds(Vector3.zero, Vector3.one * 12f);         // he is somewhere in it: the renderer goes where he goes
+                m.UploadMeshData(true);
+                return m;
+            }
+
+            public void Draw(SpriteRenderer body, float width, Color colour, float alpha, float gain, float deck, RaikonCloth cloth)
             {
                 var sprite = body.sprite;
-                bool on = sprite != null && alpha > 0.004f;
-                if (renderer.enabled != on) renderer.enabled = on;
+                bool on = sprite != null && alpha > 0.004f, bent = on && _bent != null && cloth != null && cloth.Live;
+                if (renderer.enabled != (on && !bent)) renderer.enabled = on && !bent;
+                if (_bent != null && _bent.enabled != bent) _bent.enabled = bent;
                 if (!on) return;
                 if (!ReferenceEquals(sprite, _sprite))
                 {
@@ -403,6 +454,17 @@ namespace Kage
                     _block ??= new MaterialPropertyBlock();
                     _block.SetTexture(MeshKit.PropMainTex, texture);
                     renderer.SetPropertyBlock(_block);
+                    if (_bent != null) _bent.SetPropertyBlock(_block);
+                }
+                if (bent)
+                {
+                    cloth.ApplyTo(_bentMat);
+                    _bentMat.SetColor(MeshKit.PropFlashColor, colour);
+                    _bentMat.SetVector(MeshKit.PropColor, new Vector4(gain, gain, gain, alpha));
+                    _bentMat.SetFloat(WidthId, width);
+                    _bentMat.SetFloat(DeckId, deck);
+                    _bent.transform.position = body.transform.position;
+                    return;
                 }
                 _mat.SetColor(MeshKit.PropFlashColor, colour);
                 _mat.SetVector(MeshKit.PropColor, new Vector4(gain, gain, gain, alpha));
@@ -450,6 +512,8 @@ namespace Kage
             public void Free()
             {
                 if (renderer != null) MeshKit.DestroySafe(renderer.gameObject);
+                if (_bent != null) MeshKit.DestroySafe(_bent.gameObject);
+                if (_bentMat != null) MeshKit.DestroySafe(_bentMat);
                 MeshKit.DestroySafe(_mesh);
                 MeshKit.DestroySafe(_mat);
             }
@@ -503,7 +567,7 @@ namespace Kage
                 for (int s = 0; s <= seg; s++)
                 {
                     float q = Mathf.Lerp(tail, head, s / (float)seg);
-                    float x = Mathf.Sin(tg.ph + q * 2.6f + _t * 7f) * 0.05f * q + lean * q * q * tg.h;
+                    float x = Mathf.Sin(tg.ph + q * 2.6f - _lick) * 0.05f * q + lean * q * q * tg.h;
                     _pts.Add(root + new Vector2(x, q * tg.h));
                 }
                 float w0 = tg.w * (1f - tail) * Mathf.Min(1f, u / 0.12f), w1 = tg.w * 0.1f;

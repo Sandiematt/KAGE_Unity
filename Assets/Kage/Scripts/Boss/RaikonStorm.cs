@@ -57,7 +57,14 @@ namespace Kage
             s.SetLevel(Mathf.Clamp(phase, 0, 2));
             RaikonAura.Attach(f, s.Phase);
             RaikonSkyStorm.Attach(f, s.Phase);
+            // one wind for all of it, harder each phase: the sky, the streamers, what flies past, his cloth and his flames (the owner, 2026-12-29)
+            StageWind.Blow(WindOf[s.Phase]);
+            RaikonCloth.Attach(f);
+            StormGusts.Attach(f, s.Phase);
         }
+
+        /// <summary>How hard the stage's wind blows in each phase (<see cref="StageWind.Level"/>).</summary>
+        static readonly float[] WindOf = { 0.25f, 0.52f, 0.8f, 1f };
 
         /// <summary>The thunder power of <paramref name="f"/>'s storm: its phase, 0 without one.</summary>
         public static int PowerOf(Fighter f)
@@ -181,7 +188,10 @@ namespace Kage
                 for (int i = 0; i < _eyeCount; i++)
                 {
                     float age = _t - _eyeTime[i], left = 1f - age / EyeLasts;
-                    Vector2 p = _eyeAt[i] + new Vector2(-_f.facing * 1.35f * age, 0.35f * age + 0.018f * Mathf.Sin(_eyeTime[i] * 38f) * (1f - left));
+                    // carried on by the wind as it blew when the eye was there, so no two flicks of the tail are alike
+                    float then = StageWind.Now - age, gust = StageWind.Gust(_eyeAt[i].x, then);
+                    Vector2 p = _eyeAt[i] + new Vector2(-_f.facing * (0.9f + 0.9f * gust) * age,
+                        (0.2f + 0.35f * gust) * age + 0.036f * (Wind.Noise(83, then * 13f) - 0.5f) * (1f - left));
                     float half = 0.017f * left + (layer == 0 ? 0.011f * left : 0f);
                     _eye.Add(p + Vector2.up * half, p - Vector2.up * half, layer == 0 ? Vfx.BloodBlack : Vfx.EyeRed, layer == 0 ? Vfx.BloodBlack : Vfx.EyeRed);
                 }
@@ -322,8 +332,14 @@ namespace Kage
 
         static bool OwnStorm(MoveDef m) => m == RaikonAscendant.HeavensVerdict || m == RaikonAscendant.TempestCage || m == RaikonAscendant.ZenithGuillotine || m == RaikonAscendant.FinalOverload;
 
+        void OnEnable()
+        {
+            if (_f != null) StageWind.Blow(WindOf[Phase]);
+        }
+
         void OnDisable()
         {
+            StageWind.Blow(0f);
             _dashing = _streaking = false;
             DropEye();
             if (_view != null) _view.Blinked = false;
@@ -338,6 +354,7 @@ namespace Kage
             }
             if (_subscribed != null) _subscribed.Events.Published -= OnEvent;
             _subscribed = null;
+            StageWind.Blow(0f);
         }
     }
 }

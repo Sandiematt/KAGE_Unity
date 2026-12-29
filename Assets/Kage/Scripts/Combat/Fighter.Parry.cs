@@ -131,7 +131,7 @@ namespace Kage
             _relocked = false;
             _parryAge = 0;
             // A second press can catch the return of the brothers' double cut.
-            _parryLock = moves is BokkenMoves ? 12 : ParryT.lockoutFrames;
+            _parryLock = moves is BokkenMoves or SparHands ? 12 : ParryT.lockoutFrames;
         }
 
         void ResetParry()
@@ -328,6 +328,7 @@ namespace Kage
             var tier = Tier;
             int frames = Mathf.Max(t.StaggerFor(tier), info.w?.parriedStun ?? 0) + (perfect ? t.perfectStaggerBonus : 0) + (by.Style?.parryStagger ?? 0);
             float share = t.PostureShareFor(tier) * ParryWeight(by, perfect);
+            if (isPlayer && by.Tier == CombatTier.Sub) share *= BossTuning.Current.deflectPosture;     // they turn far more of his blows aside than any other foe (AIInputSource.Deflect.cs)
             // Brush the point aside and stay in reach. A last-instant catch buys
             // a longer opening. Both use the solver's blade lock and recoil.
             bool wood = moves is BokkenMoves && by.moves is BokkenMoves && info.w?.sword == true;
@@ -524,6 +525,14 @@ namespace Kage
             {
                 var c = i % 3 == 0 ? Color.white : t.foeParryTint;
                 Vfx.I.Spark(pos, KMath.Dir(KMath.Ang(toward) + Random.Range(-60f, 60f)) * Random.Range(3f, 7f), c, Random.Range(0.025f, 0.05f), Random.Range(0.22f, 0.45f));
+            }
+            if (a.owner != null && a.owner.Tier == CombatTier.Sub)
+            {
+                // a sub-boss's deflect has to be seen in the middle of a string: white steel over the crimson, the ring wider, and the camera thrown the way his blade is
+                Vfx.I.CrossedSteel(pos, toward, Color.white, t.foeParryTint, 0.62f);
+                Vfx.I.Ring(pos, 0.08f, 1.15f, 0.06f, Color.white, 0.22f, true);
+                GameFeel.Kick(toward, 0.1f);
+                GameFeel.Punch(t.impactPunch);
             }
             GameFeel.Flash(t.foeParryFlashTint, t.flashSeconds);
             a.owner?.CombatAudio?.PlayAt(pos, "def_parry_foe", SfxKind.FoeParry);

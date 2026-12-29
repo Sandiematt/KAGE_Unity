@@ -168,6 +168,8 @@ namespace Kage
         public bool Fells => !impale && launch.sqrMagnitude is > .01f and < 4f;
         /// <summary>Metres from Kage's feet to the foe's where the first blow lands.</summary>
         public float reach;
+        /// <summary>How fast he closes a gap to the foe in it, metres a second.</summary>
+        public float dash = Finishers.DashSpeed;
         /// <summary>A cut of the blade rather than a fist or a boot: the sparks and sounds of a sword.</summary>
         public bool blade;
         /// <summary>A kick, for the sound of the blows.</summary>
@@ -235,7 +237,8 @@ namespace Kage
     /// that takes its last health some other way starts one too. The foe is held on its feet, he dashes in through the wind-up, each blow takes a
     /// share of what is left, the last knocks it out, and a sprite foe falls with <see cref="SpriteClips.KnockOutLoser"/>.
     /// The owner wants a mix of fists and kicks at the checkpoints, whatever he holds. A sub-boss gets his
-    /// weapon's own finisher if he has one. Otherwise it gets the same choice as the mini-bosses.
+    /// weapon's own finisher if he has one. Otherwise it gets one of the <see cref="Quick"/> ones: until 2026-12-29 it was a mini-boss's, three seconds of it, and the owner said
+    /// "very slow, does not feel like a finisher".
     /// </summary>
     public static class Finishers
     {
@@ -259,6 +262,8 @@ namespace Kage
         public const float Sliver = .005f;
         /// <summary>How fast Kage closes in on the foe through the wind-up, metres a second.</summary>
         public const float DashSpeed = 12f;
+        /// <summary>The same in a sub-boss's quick finishers: 3.2 m (<see cref="Reach"/>) are gone in the 12 frames before the first blow.</summary>
+        public const float QuickDash = 20f;
         /// <summary>Frames a shove (<see cref="FinisherBlow.push"/>) takes to carry the foe its distance.</summary>
         public const int ShoveFrames = 10;
         /// <summary>How far past the striking fist, boot or blade tip the foe's feet stand.</summary>
@@ -266,7 +271,8 @@ namespace Kage
 
         /// <summary>
         /// A sub-boss by the JS enemy type; a mini-boss: an elite foe (armour or a shield) or one of the Hollow mini-bosses (the Shade, the Flicker, the
-        /// Husk, the Mimic, the Ward), not the tutorial's Hollow. Every other foe, the bosses and Kage get none.
+        /// Husk, the Mimic, the Ward), not the tutorial's Hollow. The Chainthrower is one too, though he wears no armour: he is the mini-boss of Checkpoint Row, and until 2026-12-29
+        /// he counted as a footman here, so nobody on that road was ever finished. Every other foe, the bosses and Kage get none.
         /// </summary>
         public static FinisherTier TierOf(Fighter foe)
         {
@@ -277,7 +283,7 @@ namespace Kage
                 case CombatTier.Elite: return FinisherTier.MiniBoss;
                 case CombatTier.Regular:
                     string id = foe.CharacterId ?? "";
-                    return id.StartsWith("hollow_") && id != "hollow_tutorial" ? FinisherTier.MiniBoss : FinisherTier.None;
+                    return id == OrderChainthrower.Id || (id.StartsWith("hollow_") && id != "hollow_tutorial") ? FinisherTier.MiniBoss : FinisherTier.None;
                 default: return FinisherTier.None;
             }
         }
@@ -317,12 +323,19 @@ namespace Kage
         public const string BreakingWave = "FinisherBreakingWave", RisingReed = "FinisherRisingReed",
             IronGate = "FinisherIronGate", TurningSky = "FinisherTurningSky";
 
+        /// <summary>A sub-boss's, when his weapon has none of its own: four or five blows, each closer on the last, and he is down inside a second and a half.</summary>
+        public const string Thunderclap = "FinisherThunderclap", Hailfall = "FinisherHailfall", BrokenGate = "FinisherBrokenGate";
+
         static readonly string[] Mixed = { BreakingWave, RisingReed, IronGate, TurningSky };
-        public static bool IsMixed(string id) => System.Array.IndexOf(Mixed, id) >= 0;
+        static readonly string[] Quick = { Thunderclap, Hailfall, BrokenGate };
+        /// <summary>Hands and feet, cut together from the unarmed drawings with his weapon put away: a mini-boss's or a sub-boss's.</summary>
+        public static bool IsMixed(string id) => System.Array.IndexOf(Mixed, id) >= 0 || IsQuick(id);
+        public static bool IsQuick(string id) => System.Array.IndexOf(Quick, id) >= 0;
 
         /// <summary>
-        /// Try the weapon's own drawing first. With none, draw once from the available mixed finishers, taking
-        /// the previous one out of the draw. A partial set with just that one can still play it.
+        /// Try the weapon's own drawing first. With none, draw once from the available finishers of hand and foot for this
+        /// tier, taking the previous one out of the draw. A partial set with just that one can still play it. A sub-boss's set
+        /// without a quick one falls back on the mini-bosses'.
         /// </summary>
         public static FinisherDef For(Fighter kage, Fighter foe)
         {
@@ -332,8 +345,8 @@ namespace Kage
                 if (!IsMixed(id) && Drawn(kage, id)) return Build(id, tier, kage);
 
             var choices = new List<string>(Mixed.Length);
-            foreach (string id in Mixed)
-                if (Drawn(kage, id)) choices.Add(id);
+            if (tier == FinisherTier.SubBoss) foreach (string id in Quick) if (Drawn(kage, id)) choices.Add(id);
+            if (choices.Count == 0) foreach (string id in Mixed) if (Drawn(kage, id)) choices.Add(id);
             if (choices.Count == 0) return null;
             if (choices.Count > 1) choices.Remove(kage.LastMixedFinisher);
             int pick = kage.ctx?.Random.Stream("finisher/" + kage.FighterId).Range(0, choices.Count) ?? 0;
@@ -356,7 +369,7 @@ namespace Kage
                     case FinisherWeapon.Chain: ids.Add(SpriteClips.FinisherChainExecution); break;
                 }
             }
-            ids.AddRange(Mixed);
+            ids.AddRange(tier == FinisherTier.SubBoss ? Quick : Mixed);
             return ids.ToArray();
         }
 
@@ -408,7 +421,7 @@ namespace Kage
             public int[] blows;
             public int pause;                           // exposures between the last blow and the knock-out
             public Vector2 launch;
-            public float reach;
+            public float reach, dash = DashSpeed;
             public bool blade, kick, impale;
             public int knockOutHitstop = 9, emptyFrom = -1;
             public FinisherWeapon weapon;
@@ -428,7 +441,7 @@ namespace Kage
         /// drawing. In particular the knee passes close to his chest and the next kick needs room to unfold.
         /// </summary>
         static Spec Sequence(string name, int total, Vector2 launch, (int frame, Technique kind, float gap, float push)[] hits,
-            FinisherBeat[] beats, FinisherSpot[] arc = null)
+            FinisherBeat[] beats, FinisherSpot[] arc = null, int lastStop = 14, float dash = DashSpeed)
         {
             int[] frames = System.Array.ConvertAll(hits, h => h.frame);
             var techniques = System.Array.ConvertAll(hits, h => h.kind);
@@ -451,12 +464,12 @@ namespace Kage
                 };
                 bool last = i == hits.Length - 1;
                 if (last) cue |= FinisherCue.Sparks | FinisherCue.ImpactBurst | FinisherCue.InkSmear;
-                blows[i] = new FinisherBlow(reaction, cue, h.push, kick: leg, hitstop: last ? 14 : 3 + i, fist: !leg);
+                blows[i] = new FinisherBlow(reaction, cue, h.push, kick: leg, hitstop: last ? lastStop : 3 + i, fist: !leg);
             }
             return new Spec
             {
                 display = name, total = total, blows = frames, knockOut = frames[^1], knockOutHitstop = blows[^1].hitstop,
-                launch = launch, reach = hits[0].gap, blowFx = blows, beats = beats, arc = arc ?? System.Array.Empty<FinisherSpot>(),
+                launch = launch, reach = hits[0].gap, dash = dash, blowFx = blows, beats = beats, arc = arc ?? System.Array.Empty<FinisherSpot>(),
                 gaps = System.Array.ConvertAll(hits, h => new FinisherSpot(h.frame, h.gap)),
                 rig = () => FinisherRigs.Mixed(frames, techniques),
             };
@@ -515,6 +528,43 @@ namespace Kage
                 new FinisherBeat(16, FinisherCue.Whoosh), new FinisherBeat(115, FinisherCue.Dust),
                 new FinisherBeat(130, FinisherCue.Whoosh), new FinisherBeat(151, FinisherCue.SlowMo | FinisherCue.Whoosh),
             }),
+            // A sub-boss's three (the owner, 2026-12-29: "should be changed to fast paced, it is very slow, does not feel like a finisher"). He is on the foe with a dash and the first
+            // blow after 12 frames, every one of the next comes sooner or lands harder, then one breath and the last throws it across the deck. The knock-out is on frame 64, 60
+            // and 56: with the hit-stops and the breath about a second and a half after the press. The speed is in the cuts (SpriteSplices.Finishers.cs), not in fewer drawings.
+            // Straight left, the knee off it, the same leg on up into the roundhouse, round with it and the heel out of the air.
+            [Thunderclap] = Sequence("Thunderclap", 96, new Vector2(9f, 4.4f), new[]
+            {
+                (12, Technique.Jab, .82f, 0f), (28, Technique.Knee, .54f, .2f),
+                (40, Technique.Roundhouse, 1.02f, .12f), (64, Technique.Heel, .86f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(2, FinisherCue.Dust), new FinisherBeat(24, FinisherCue.Whoosh), new FinisherBeat(36, FinisherCue.Whoosh),
+                new FinisherBeat(48, FinisherCue.Leap), new FinisherBeat(55, FinisherCue.SlowMo | FinisherCue.Whoosh), new FinisherBeat(76, FinisherCue.Land),
+            }, new[]
+            {
+                new FinisherSpot(46, 1.18f), new FinisherSpot(49, 1.12f, .12f, Ease.InQuad), new FinisherSpot(56, .98f, .5f, Ease.OutQuad),
+                new FinisherSpot(64, .86f, .28f, Ease.InQuad), new FinisherSpot(76, .98f),
+            }, lastStop: 10, dash: QuickDash),
+            // Four straight punches, the last three eight frames apart, down into his heels and the fist up through the chin.
+            [Hailfall] = Sequence("Hailfall", 92, new Vector2(5.6f, 6f), new[]
+            {
+                (12, Technique.Jab, .82f, .04f), (24, Technique.Cross, .76f, .04f), (32, Technique.Jab, .78f, .04f),
+                (40, Technique.Cross, .76f, .1f), (60, Technique.Uppercut, .59f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(2, FinisherCue.Dust), new FinisherBeat(20, FinisherCue.Whoosh), new FinisherBeat(46, FinisherCue.Dust),
+                new FinisherBeat(51, FinisherCue.SlowMo | FinisherCue.Whoosh),
+            }, lastStop: 10, dash: QuickDash),
+            // His legs from under it, the knee that stands it up again, a straight left to hold it there and the whole of him behind the right.
+            [BrokenGate] = Sequence("Broken Gate", 88, new Vector2(9.5f, 3.4f), new[]
+            {
+                (12, Technique.Sweep, 1.02f, 0f), (28, Technique.Knee, .52f, .22f),
+                (40, Technique.Jab, .8f, .04f), (56, Technique.Cross, .81f, 0f),
+            }, new[]
+            {
+                new FinisherBeat(4, FinisherCue.Dust | FinisherCue.Whoosh), new FinisherBeat(24, FinisherCue.Whoosh),
+                new FinisherBeat(47, FinisherCue.SlowMo | FinisherCue.Whoosh),
+            }, lastStop: 10, dash: QuickDash),
             // The leg combo: his heel takes the foe's legs from under it, the knee stands it up again, the roundhouse turns its head, and the heel
             // comes over the top out of the air. Each lands harder and stops the fight longer than the last. 2.2 seconds.
             [SpriteClips.FinisherLegCombo] = new Spec
@@ -799,7 +849,7 @@ namespace Kage
             var spec = Specs[id];
             var def = new FinisherDef
             {
-                id = id, tier = tier, launch = spec.launch, reach = spec.reach, blade = spec.blade, kick = spec.kick, impale = spec.impale,
+                id = id, tier = tier, launch = spec.launch, reach = spec.reach, dash = spec.dash, blade = spec.blade, kick = spec.kick, impale = spec.impale,
                 blows = (int[])spec.blows.Clone(), knockOut = spec.knockOut, knockOutHitstop = spec.knockOutHitstop, weapon = spec.weapon,
                 blowFx = spec.blowFx,
             };

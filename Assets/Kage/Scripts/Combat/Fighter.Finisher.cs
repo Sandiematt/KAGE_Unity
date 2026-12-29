@@ -367,7 +367,8 @@ namespace Kage
             if (_finisherLanded) target = _landedX + travel - _landedTravel;
             else if (shown != null && shown.gaps.Length > 0) target = FinisherClamp(foeX - facing * FinisherDef.At(shown.gaps, _moveTime).gap) + travel;
             else target = _finisherFrom + travel;
-            float speed = Mathf.Clamp((target - Pos.x) / dt, -Finishers.DashSpeed, Finishers.DashSpeed);
+            float dash = shown?.dash ?? Finishers.DashSpeed;
+            float speed = Mathf.Clamp((target - Pos.x) / dt, -dash, dash);
             rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
         }
 

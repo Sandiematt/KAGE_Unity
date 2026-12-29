@@ -259,5 +259,47 @@ namespace Kage.Tests
             Assert.IsTrue(first[0] != null, "a world put away leaves them for the next");
             Assert.AreSame(first[0], second[0]);
         }
+
+        [Test]
+        public void Startup_sets_include_equipped_weapon_plain_katana_and_bare_without_duplicates()
+        {
+            var fresh = GameRules.DefaultSave(false);
+            CollectionAssert.AreEqual(new[] { KageCharacter.Id, SpriteRoster.KageBare }, GamePreload.StartupSets(fresh));
+
+            var kagetsu = GameRules.DefaultSave(false);
+            kagetsu.equipped.weapon = "kagetsu";
+            CollectionAssert.AreEqual(new[] { "kage_kagetsu", KageCharacter.Id, SpriteRoster.KageBare }, GamePreload.StartupSets(kagetsu));
+
+            var fists = GameRules.DefaultSave(false);
+            fists.equipped.weapon = "fists";
+            CollectionAssert.AreEqual(new[] { SpriteRoster.KageBare, KageCharacter.Id }, GamePreload.StartupSets(fists));
+        }
+
+        [Test]
+        public void Session_preload_keeps_kage_bare_resident_in_the_shared_cache()
+        {
+            var loads = new List<string>();
+            var session = new StageSprites(id =>
+            {
+                loads.Add(id);
+                var set = ScriptableObject.CreateInstance<Kage.CombatLab.SpriteFighterSet>();
+                set.name = id;
+                var idle = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.zero);
+                idle.name = "Idle_00";
+                set.sprites = new[] { idle };
+                set.timing = new TextAsset(@"{""clips"":[{""id"":""Idle"",""frameCount"":1,""fps"":1,""loop"":true,""images"":[{}],""drawings"":[0]}]}");
+                return set;
+            }, budgetBytes: StageSprites.DefaultBudgetBytes);
+            var steps = GamePreload.Plan(root.transform, GameRules.DefaultSave(false), panels: null, sessionSprites: session);
+            var open = steps.Find(s => s.Name == "armory");
+            var close = steps.Find(s => s.Name == "armory-away");
+            open.Run();
+            close.Run();
+            Assert.IsNotNull(session.Peek(SpriteRoster.KageBare), "shared session cache keeps kage_bare after armory-away");
+            CollectionAssert.AreEqual(new[] { SpriteRoster.KageBare }, loads);
+            Object.DestroyImmediate(session.Peek(SpriteRoster.KageBare).timing);
+            Object.DestroyImmediate(session.Peek(SpriteRoster.KageBare).sprites[0]);
+            Object.DestroyImmediate(session.Peek(SpriteRoster.KageBare));
+        }
     }
 }

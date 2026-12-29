@@ -172,12 +172,15 @@ namespace Kage
     /// <summary>
     /// The Act II campaign backdrop's cherry tree, as one mesh: a trunk rising from the bottom right, boughs reaching left over the
     /// moon and up past the top, blossom masses on them (a deep under-layer, the wood, then flowers in lighter shades, some
-    /// five-petalled). Seeded, so every build and every copy (the wipe's ghost) draws the same tree. Screen px, y down.
+    /// five-petalled). With the drawn blossoms at hand (<see cref="SakuraSprites"/>) the flowers are those, fewer and larger, in the same places and shades; the mesh stays one, its plain parts painted from
+    /// a white corner of their picture. Seeded, so every build and every copy (the wipe's ghost) draws the same tree. Screen px, y down.
     /// </summary>
     public sealed class BlossomTreeGraphic : MaskableGraphic
     {
         [SerializeField] int seed = 11;
         [SerializeField] Color bark, deep, mid, light, pale;
+
+        public override Texture mainTexture { get { var t = SakuraSprites.Tex(SakuraSprites.BlossomArt); return t != null ? t : base.mainTexture; } }
 
         public void Set(int s, Color barkC, Color deepC, Color midC, Color lightC, Color paleC)
         {
@@ -238,6 +241,8 @@ namespace Kage
 
             foreach (var b in Boughs) Bough(vh, b);
 
+            if (SakuraSprites.Tex(SakuraSprites.BlossomArt) != null) { DrawnFlowers(vh, rnd); return; }
+
             // the flowers: deeper shades first so the lighter ones sit on top
             var flowers = new List<(Vector2 p, float r, int shade, bool petals, float rot)>();
             for (int m = 0; m < Masses.Length; m += 5)
@@ -265,6 +270,37 @@ namespace Kage
                     Disc(vh, f.p + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * f.r * 0.5f, f.r * 0.52f, c, 8);
                 }
                 Disc(vh, f.p, f.r * 0.26f, Ui.Mix(deep, mid, 0.3f), 6);
+            }
+        }
+
+        /// <summary>The flowers of the masses as pictures: the ones in the bough's shade first, small and deep, the light ones over them.</summary>
+        void DrawnFlowers(VertexHelper vh, System.Random rnd)
+        {
+            var flowers = new List<(Vector2 p, float r, int shade, int side, float turn)>();
+            for (int m = 0; m < Masses.Length; m += 5)
+            {
+                int n = Mathf.Max(3, (int)(Masses[m + 4] * 0.34f));
+                for (int k = 0; k < n; k++)
+                {
+                    var at = InMass(rnd, m, 0.98f);
+                    float low = (at.y - Masses[m + 1]) / Masses[m + 3], roll = (float)rnd.NextDouble() - low * 0.25f;
+                    int shade = roll < 0.3f ? 0 : roll < 0.62f ? 1 : 2;
+                    flowers.Add((at, 11f + 3f * shade + (float)rnd.NextDouble() * 5f, shade, rnd.Next(SakuraSprites.BlossomSides), (float)rnd.NextDouble() * Mathf.PI * 2f));
+                }
+            }
+            flowers.Sort((a, b) => a.shade.CompareTo(b.shade));
+            foreach (var f in flowers)
+            {
+                Color c = (f.shade == 0 ? Ui.Mix(deep, Color.white, 0.25f) : f.shade == 1 ? Ui.Mix(light, Color.white, 0.45f) : Color.white) * color;
+                var uv = SakuraSprites.SideUv(f.side);
+                Vector2 x = new Vector2(Mathf.Cos(f.turn), Mathf.Sin(f.turn)) * f.r, y = new Vector2(-x.y, x.x);
+                int i0 = vh.currentVertCount;
+                vh.AddVert(V(f.p - x - y), c, new Vector2(uv.xMin, uv.yMin));
+                vh.AddVert(V(f.p - x + y), c, new Vector2(uv.xMin, uv.yMax));
+                vh.AddVert(V(f.p + x + y), c, new Vector2(uv.xMax, uv.yMax));
+                vh.AddVert(V(f.p + x - y), c, new Vector2(uv.xMax, uv.yMin));
+                vh.AddTriangle(i0, i0 + 1, i0 + 2);
+                vh.AddTriangle(i0, i0 + 2, i0 + 3);
             }
         }
 
@@ -304,10 +340,10 @@ namespace Kage
             Vector2 nrm = new Vector2(-d.y, d.x).normalized;
             int i0 = vh.currentVertCount;
             c *= color;
-            vh.AddVert(V(a + nrm * wa * 0.5f), c, Vector2.zero);
-            vh.AddVert(V(a - nrm * wa * 0.5f), c, Vector2.zero);
-            vh.AddVert(V(b - nrm * wb * 0.5f), c, Vector2.zero);
-            vh.AddVert(V(b + nrm * wb * 0.5f), c, Vector2.zero);
+            vh.AddVert(V(a + nrm * wa * 0.5f), c, SakuraSprites.White);
+            vh.AddVert(V(a - nrm * wa * 0.5f), c, SakuraSprites.White);
+            vh.AddVert(V(b - nrm * wb * 0.5f), c, SakuraSprites.White);
+            vh.AddVert(V(b + nrm * wb * 0.5f), c, SakuraSprites.White);
             vh.AddTriangle(i0, i0 + 1, i0 + 2);
             vh.AddTriangle(i0, i0 + 2, i0 + 3);
         }
@@ -316,11 +352,11 @@ namespace Kage
         {
             int i0 = vh.currentVertCount;
             c *= color;
-            vh.AddVert(V(p), c, Vector2.zero);
+            vh.AddVert(V(p), c, SakuraSprites.White);
             for (int i = 0; i < seg; i++)
             {
                 float a = i / (float)seg * Mathf.PI * 2f;
-                vh.AddVert(V(p + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r), c, Vector2.zero);
+                vh.AddVert(V(p + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r), c, SakuraSprites.White);
             }
             for (int i = 0; i < seg; i++) vh.AddTriangle(i0, i0 + 1 + i, i0 + 1 + (i + 1) % seg);
         }

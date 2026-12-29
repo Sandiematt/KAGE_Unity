@@ -11,6 +11,7 @@
   Crouch Jump Roll      optional, and not attacks: a fighter may have them
   BackStep Parry PowerUp
   IronGuard
+  DropWeapon            the brothers' spar: the bokken is knocked out of his hands, and he goes from Idle to Idle@bare. No blow
   KnockOutLoser         a fighter knocked out by one of Kage's finishers, falling onto his back. It holds its last exposure.
                         A set without it falls with Death
   Impaled               a sub-boss driven down onto both knees by the spear or yari Kage leaves in its head. It holds its last exposure.
@@ -38,7 +39,7 @@ REQUIRED = LOOPS+('Block','HitRecoil','Death')
 LATER = ('Launched','GetUp')        # every fighter needs them, but a set without them still plays
 KNEEL = 'Kneel'                     # the same, for sub-bosses
 FALLS = LATER+(KNEEL,'KnockOutLoser','Impaled')  # never loop
-OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','KnockOutLoser','Impaled')
+OPTIONAL = ('Crouch','Jump','Roll','BackStep','Parry','PowerUp','IronGuard','DropWeapon','KnockOutLoser','Impaled')
 
 # Where effects take hold of a fighter whose character file has anchors=True, for every drawing. Each field of the manifest holds x and y in cell
 # coordinates and 1 when his body hides the point, else 0; the pairs hold his right one, then his left. SpritePoint in SpriteClips.cs names the same.

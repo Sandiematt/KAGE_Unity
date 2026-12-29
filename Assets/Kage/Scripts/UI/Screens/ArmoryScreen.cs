@@ -6,7 +6,7 @@ using Kage.Rules;
 namespace Kage
 {
     /// <summary>
-    /// Draws the weapon shop, the six hairstyle profiles and the armor gallery.
+    /// Draws the weapon shop, the five hairstyle profiles, the helmets and the armor gallery.
     /// The camera-space backdrop sits behind the live fighters and the selectable cards sit in front.
     /// </summary>
     public sealed class ArmoryScreen : FlowPanel
@@ -667,7 +667,7 @@ namespace Kage
             bool helmet = v.Tab == ArmoryTab.Helmets;
             float captionY = helmet ? 646 : 716;
             Ui.Box(Root, 54, captionY, 38, 3, Ui.Hot);
-            string caption = v.Equipped ? "EQUIPPED" : "PREVIEW";
+            string caption = v.Equipped ? "EQUIPPED" : v.Owned ? "OWNED" : "TRYING ON";
             if (v.TierId != null) caption += $"   /   {v.TierId.ToUpperInvariant()}   /   {v.TierLine.ToUpperInvariant()}";
             Ui.Label(Root, caption, UiFont.Title, 14, v.TierId == null ? Ui.Gold : TierColor(v.TierId), 54, captionY + 18, 790, 24, TextAnchor.MiddleLeft, 2.4f);
             Ui.Label(Root, v.Name, UiFont.Mincho, 58, Ui.Bone, 52, captionY + 48, 804, 77, TextAnchor.MiddleLeft);
@@ -683,6 +683,10 @@ namespace Kage
                     Ui.Label(Root, decay, UiFont.Cond, 22, Ui.Gold, 54, 845, 790, 34, TextAnchor.MiddleLeft);
                 }
             }
+
+            // a helmet he does not own is on his head to try; the button takes its price and keeps it there
+            if (v.Primary != null)
+                Button(Root, "primary", 588, captionY + 52, 264, v.Primary, ButtonStyle.Buy, () => KageAudio.PlayUi(A.Buy() ? "ui_armory_buy" : "ui_toast_alert"));
 
             var panel = Ui.Node(Root, "StyleSelection", 884, 96, 716, 804);
             Ui.Box(panel, 0, 0, 716, 804, Ui.Hex("#171819"));
@@ -731,11 +735,26 @@ namespace Kage
                     column = 0;
                     var ink = TierColor(tier);
                     Ui.Label(panel, tier.ToUpperInvariant(), UiFont.Title, 15, ink, 40, top, 150, 23, TextAnchor.MiddleLeft, 1.8f);
-                    Ui.Box(panel, 171, top + 12, 503, 1, Ui.A(ink, .35f));
+                    Ui.Box(panel, 171, top + 12, 420, 1, Ui.A(ink, .35f));
+                    Coins(panel, tile.Coins, 674, top + 1, 22, 15, Ui.Gold);        // what every helmet of the tier costs
                 }
                 StyleCard(panel, tile, 40 + column * 161, top + 26, 151, 108);
                 column++;
             }
+        }
+
+        /// <summary>A coin and an amount ending at <paramref name="right"/>. Returns how wide it is; only measured when <paramref name="draw"/> is false.</summary>
+        static float Coins(Transform p, int amount, float right, float y, float h, int size, Color ink, bool draw = true)
+        {
+            var label = Ui.Label(p, UiParts.Num(amount), UiFont.Title, size, ink, 0, y, 120, h, TextAnchor.MiddleLeft);
+            float text = UiParts.Width(label), r = size * .46f, wide = text + r * 2f + 6f;
+            if (!draw) { Object.DestroyImmediate(label.gameObject); return wide; }
+            label.rectTransform.anchoredPosition = new Vector2(right - text, -y);
+            float cx = right - text - 6f - r, cy = y + h / 2f;
+            Ui.Disc(p, cx, cy, r, Ui.Gold);
+            Ui.Disc(p, cx, cy, r * .6f, Ui.Mix(Ui.Gold, Ui.Panel, .45f));
+            Ui.Disc(p, cx, cy, r * .32f, Ui.Gold);
+            return wide;
         }
 
         void StyleCard(Transform panel, ArmoryTile style, float x, float y, float w, float h)
@@ -746,10 +765,19 @@ namespace Kage
                 style.Equipped ? Ui.Hex("#2E2322") : Ui.Hex("#242526"), true);
             Ui.Frame(card, 0, 0, w, h, 1, edge);
             bool helmet = style.TierId != null;
-            float artH = helmet ? 81 : 111;
+            float artH = helmet ? 68 : 111;
             float artW = artH * (helmet ? 480f / 464f : 1.25f);
             Ui.Pic(card, style.Art.Key, (w - artW) / 2, 3, artW, artH);
-            Ui.Label(card, style.Name, UiFont.Mincho, helmet ? 17 : 21, Ui.Bone, 4, artH + 1, w - 8, h - artH - 2, TextAnchor.MiddleCenter);
+            Ui.Label(card, style.Name, UiFont.Mincho, helmet ? 17 : 21, Ui.Bone, 4, artH + 1, w - 8, helmet ? 21 : h - artH - 2, TextAnchor.MiddleCenter);
+            if (helmet)
+            {
+                if (style.Owned) Ui.Label(card, style.Equipped ? "Worn" : "Owned", UiFont.Cond, 14, Ui.Muted, 4, h - 20, w - 8, 17, TextAnchor.MiddleCenter);
+                else
+                {
+                    float wide = Coins(card, style.Coins, 0, h - 20, 17, 13, Ui.Gold, false);
+                    Coins(card, style.Coins, (w + wide) / 2f, h - 20, 17, 13, Ui.Gold);
+                }
+            }
             if (style.Equipped)
             {
                 Ui.Box(card, 0, 0, 4, h, Ui.Hot);

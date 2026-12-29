@@ -14,6 +14,8 @@ namespace Kage.Rules
         /// <summary>Weapon id to weapon level.</summary>
         public Dictionary<string, int> weapons = new Dictionary<string, int>();
         public Dictionary<string, int> armors = new Dictionary<string, int>();
+        /// <summary>Helmet id to 1. Null in a save from before helmets had a price (2026-12-29): the one worn then is his (GameRules.NormalizeSave).</summary>
+        public Dictionary<string, int> helmets;
     }
 
     public sealed class Equipped

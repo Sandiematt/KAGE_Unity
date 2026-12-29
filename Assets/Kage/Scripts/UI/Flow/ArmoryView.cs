@@ -195,18 +195,22 @@ namespace Kage
             if (!ids.Contains(id) && ids.Length > 0) id = ids[0];
 
             if (kind == GearKind.Hairstyles)
+            {
+                bool his = GameRules.Owns(save, kind, id);
                 return new ArmoryView
                 {
                     Tab = tab, Kind = kind, SelectedId = id, Name = Hairstyles.Name(id),
                     TierId = Hairstyles.HelmetTier(id), TierLine = Hairstyles.Theme(id),
-                    Preview = ArmoryPreview.LiveKage, Owned = true, Equipped = id == worn,
+                    Preview = ArmoryPreview.LiveKage, Owned = his, Equipped = id == worn,
+                    Primary = his ? null : PrimaryButton(save, kind, GameRules.Item(kind, id), 0, 1),
                     Stats = Array.Empty<ArmoryStat>(), Boxes = Array.Empty<ArmoryBox>(),
                     Tiles = ids.Select(style => new ArmoryTile
                     {
                         Id = style, Name = Hairstyles.Name(style), Selected = style == id, Equipped = style == worn,
-                        Owned = true, Art = GearArt.For(kind, style), TierId = Hairstyles.HelmetTier(style),
+                        Owned = GameRules.Owns(save, kind, style), Coins = Hairstyles.Price(style), Art = GearArt.For(kind, style), TierId = Hairstyles.HelmetTier(style),
                     }).ToArray(),
                 };
+            }
 
             var item = GameRules.Item(kind, id);
             int owned;

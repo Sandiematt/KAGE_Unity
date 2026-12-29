@@ -27,7 +27,7 @@ The JS keeps the screens in `70-ui.js` (`UIManager`), the palette in `71-theme.j
 | Gold and ghost buttons (overlays): hover, sheen, press dip | `styles.css` `.btn-primary`, `.btn-ghost` | `UiParts.Plate`, `ButtonSheen` | ported now (hover tween, sheen, press) |
 | Segmented control | `wonder.css` `.w-seg` | `UiParts.Seg` | ported |
 | Keyboard, gamepad and mouse menu navigation (arrows, Enter, Esc, Q/E) | `70-ui.js` `UIManager.onKey`, `onPad` | `NavGroup`, `MenuInput`, `GameFlow.Send` | ported |
-| Drifting sakura petals, drifting clouds | `70-ui.js` `wPetals`, `wClouds`; `wonder.css` `.w-petals`, `.w-cloud` | `PetalField`, `UiPetalView`, `UiCloudView` | ported now |
+| Drifting sakura petals, drifting clouds | `70-ui.js` `wPetals`, `wClouds`; `wonder.css` `.w-petals`, `.w-cloud` | `PetalField`, `UiPetalView`, `UiCloudView` | ported now. Changed after the port (2026-12-29, the owner): with their pictures the petals are `SakuraPetals` on a `SakuraDrift`, and cherry branches frame the title, the settings and the campaign (`SakuraSprites`); `UiPetalView` is what is left without them |
 | Swaying maple leaves | `70-ui.js` `wLeaves`; `wonder.css` `.w-leaves` | `ArmoryScreen.Leaves` | ported now |
 | Act palettes and the ink bloom between acts | `71-theme.js` `ActTheme` | none (`Ui` holds the crimson palette) | not ported: the JS pins every screen to Raikon's crimson (`MENU_THEME_PIN`), so the bloom and the other palettes never show |
 | Canvas title scene (parallax key art, embers, scarf) | `55-title.js` `TitleScene` | none | not ported: dead code in the JS; `Game.setScene('title')` is never called, the Wonder home screen replaced it |

@@ -19,13 +19,13 @@ namespace Kage
         public WeaponCombat Weapon { get; private set; } = WeaponCombat.One;
 
         /// <summary>Attack playback rate: the character's move rate × the weapon's speed. 1 = authored frames.</summary>
-        public float PlaybackRate => MoveRate * Weapon.speed;
+        public float PlaybackRate => DroppingSword ? 1f : MoveRate * Weapon.speed;       // the brothers lose their swords on the same frame, though Rem is the quicker
 
         /// <summary>True when the family has a blade (every family but the fists).</summary>
         public bool HasBlade => Family == null || Family.HasBlade;
 
-        /// <summary>No blade to fight with: the fists family, or a broken sword (SAN-113).</summary>
-        bool BareHanded => SwordBroken || !HasBlade || WeaponLeft;
+        /// <summary>No blade to fight with: the fists family, a broken sword (SAN-113), or a bokken that lies on the floor of the yard (Fighter.SparHands.cs).</summary>
+        bool BareHanded => SwordBroken || !HasBlade || WeaponLeft || HandsOnly;
 
         /// <summary>The stance's two-handed grip is held: a whole blade held with both hands (katana, heavy tachi, polearm).</summary>
         bool GripHeld => !BareHanded && (Family == null || Family.grip is GripPose.TwoHand or GripPose.HeavyTwoHand or GripPose.Polearm);
@@ -190,6 +190,8 @@ namespace Kage
             DropFx();                                    // what the old weapon has in the air goes with it
             if (state == FState.Attack) SetState(FState.Idle);
             TakeWeaponBack();                            // the one he left in a foe is no longer the one he fights with
+            bool offTheFloor = HandsOnly;                // the bokken he lost at the middle of the spar
+            TakeBokkenBack();
             if (Family != null && Family != fam) Family.visual?.Detach(rig);
             Family = fam;
             WeaponId = weaponId;
@@ -220,6 +222,7 @@ namespace Kage
                 if (_trailFootF is MotionTrail farFoot) farFoot.SetWeaponLook(palette, fxMain, fxCore);
             }
             if (SwordBroken) rig.SetSwordVisible(false);
+            else if (offTheFloor) rig.SetSwordVisible(true);
             RefreshSprites();
             _ = Fx;                                      // takes up the new one's effects, where a fight is shown
         }

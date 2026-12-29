@@ -29,7 +29,7 @@ import proof
 
 ARMOURS = ('tachibana_yoroi','ronin_yoroi','yami_yoroi','shinsen_yoroi','raiko_yoroi','kagehira_yoroi','yurei_yoroi','mugen_yoroi',
            'ikazuchi_do','shiden_yoroi')
-HAIR = ('spike','messy_layers','low_ponytail','topknot','long_flowing','undercut')
+HAIR = ('spike','messy_layers','topknot','long_flowing','undercut')
 CARDS = ROOT/'Assets/Kage/Resources/UI/Img'
 # He stands at ease with the sword in its scabbard, so no blade lies across the armour: the throw begins so.
 SET, CLIP, IMAGE = 'KageCombat', 'Throw', 0
